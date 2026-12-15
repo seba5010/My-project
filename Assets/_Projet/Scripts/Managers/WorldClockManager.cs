@@ -107,6 +107,7 @@ namespace VillaDelChef.Managers
                 currentMinutesOfDay = 0;
                 currentDay++;
                 EnsureDailyMenuSpecials(forceRefresh: true);
+                SyncToSave();
             }
 
             EvaluateInterval(suppressEvents: false);

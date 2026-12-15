@@ -497,7 +497,7 @@ namespace VillaDelChef.EditorTools
                 new Vector3(7.5f, -6.35f, 0f), 1f, 4);
             EnsureSpriteProp(scene, stationsRoot, "Prop_Plant_Dispatch",
                 "Assets/_Projet/Art/Furniture/Plants/plant_potted.png",
-                new Vector3(7.55f, -10.15f, 0f), 0.9f, 4);
+                new Vector3(7.60f, -10.15f, 0f), 0.75f, 4);
 
             EnsureSpriteProp(scene, stationsRoot, "Prop_WasteBin",
                 "Assets/_Projet/Art/Kitchen/BasicPack/waste_bin.png",
@@ -797,7 +797,7 @@ namespace VillaDelChef.EditorTools
                         sr.sprite = blueChecker;
                         sr.drawMode = SpriteDrawMode.Tiled;
                         sr.size = new Vector2(16f, 6f);
-                        sr.sortingOrder = -50;
+                        sr.sortingOrder = -30;
                         EditorUtility.SetDirty(floorKitchen);
                     }
                 }
@@ -2401,7 +2401,7 @@ namespace VillaDelChef.EditorTools
             var shops = new[]
             {
                 new {
-                    objectName = "Tienda_Pescaderia_Lucas",
+                    objectName = "Tienda_Pescaderia_Marina",
                     id = "shop_marina",
                     name = "Pescadería de Marina",
                     npcId = "npc_marina",
@@ -2443,7 +2443,7 @@ namespace VillaDelChef.EditorTools
                 new {
                     objectName = "Tienda_Especias_Condimentos",
                     id = "shop_condimentos",
-                    name = "Especias de Don Amaro",
+                    name = "Especias del Valle",
                     npcId = "npc_condimentos",
                     worldX = 6f,
                     gridPos = new Vector2Int(17, 20),
@@ -2623,7 +2623,7 @@ namespace VillaDelChef.EditorTools
             ambientWorldRT.anchorMax = Vector2.one;
             ambientWorldRT.offsetMin = Vector2.zero;
             ambientWorldRT.offsetMax = Vector2.zero;
-            ambientWorldGO.SetActive(false); // Directiva de usuario: los NPC no deben aparecer en la vista del menú
+            ambientWorldGO.SetActive(true); // Living Main Menu: Personajes ambientales paseando por la plaza
 
             GameObject backCharGO = new GameObject("BackCharacters");
             backCharGO.transform.SetParent(ambientWorldGO.transform, false);
@@ -2796,12 +2796,12 @@ namespace VillaDelChef.EditorTools
             visualController.menuButtonsPanel = mpRT;
             visualController.transitionOverlay = toImg;
 
-            // Cableado AmbientCharacterSpawner (Deshabilitado: los NPC no deben aparecer en la vista del menú)
-            spawner.enabled = false;
-            spawner.enableAmbientSpawning = false;
+            // Cableado AmbientCharacterSpawner (Living Main Menu: Personajes ambientales paseando por la plaza)
+            spawner.enabled = true;
+            spawner.enableAmbientSpawning = true;
             spawner.ambientContainer = midCharGO.GetComponent<RectTransform>();
-            spawner.initialAmbientCharacters = 0;
-            spawner.maxAmbientCharacters = 0;
+            spawner.initialAmbientCharacters = 4;
+            spawner.maxAmbientCharacters = 6;
             spawner.spawnIntervalMin = 5.0f;
             spawner.spawnIntervalMax = 10.0f;
 

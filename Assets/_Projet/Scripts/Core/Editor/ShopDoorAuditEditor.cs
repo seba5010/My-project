@@ -27,7 +27,7 @@ namespace VillaDelChef.EditorTools
 
         private static readonly string[] CanonicalStorefronts =
         {
-            "Tienda_Pescaderia_Lucas",
+            "Tienda_Pescaderia_Marina",
             "Tienda_Carniceria_Bruno",
             "Tienda_Verduleria_Elena",
             "Tienda_Panaderia_Tomas",

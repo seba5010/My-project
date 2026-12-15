@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9217dabd3063bdf44ab12671316124b1, type: 3}
+  m_Name: milagro_gracia_culinaria
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.MiracleSO
+  miracleID: milagro_gracia_culinaria
+  miracleName: Gracia del Fenix
+  description: "Permite salvar un plato quemado u olvidado al fuego, devolviendolo a su punto optimo."
+  unlockLevel: 10
+  miraclePointsCost: 150
+  miracleType: 9
+  duration: 25
+  cooldown: 360
+  cookSpeedMultiplier: 1.2
+  moveSpeedMultiplier: 1.2
+  goldMultiplier: 1
+  xpMultiplier: 1.2
+  reputationMultiplier: 1.1
+  criticalChance: 0.2
+  ingredientCostReduction: 0.2
+  healsStress: 1
+  revivesBurnedDish: 1
+  icon: {fileID: 0}
+  activationVFX: {fileID: 0}
+  activationSFX: {fileID: 0}
+  miracleColor: {r: 0.85, g: 0.25, b: 0.65, a: 1}

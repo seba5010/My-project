@@ -63,6 +63,7 @@ namespace VillaDelChef.Workers
         private Coroutine activeTaskRoutine;
         private DishInstance currentlyReservedDish;
         private Table currentlyReservedTable;
+        private CustomerController currentlyTargetedCustomer;
         private Table.DinerOrderInfo currentlyReservedDinerOrder;
         private bool kitchenControlled;
         private float nextAutonomousProductionTime;
@@ -786,7 +787,12 @@ namespace VillaDelChef.Workers
             // 2. A través de CustomerManager por respaldo
             WorkerOrderPriority.Sort(waitingOrders);
             foreach (var order in waitingOrders)
-                if (!waitingRecipes.Contains(order.recipe)) waitingRecipes.Add(order.recipe);
+            {
+                if (order != null && order.recipe != null)
+                {
+                    waitingRecipes.Add(order.recipe);
+                }
+            }
 
             if (CustomerManager.Instance != null && CustomerManager.Instance.activeCustomers != null)
             {
@@ -1176,6 +1182,56 @@ namespace VillaDelChef.Workers
             activeTaskRoutine = null;
         }
 
+        /// <summary>
+        /// Notifica a todos los ayudantes activos que el jugador está interactuando con un cliente o mesa,
+        /// cancelando de inmediato cualquier desplazamiento o comanda que intentaran tomar.
+        /// </summary>
+        public static void NotifyPlayerAttending(CustomerController customer, Table table)
+        {
+            var workers = UnityEngine.Object.FindObjectsByType<WorkerController>(FindObjectsSortMode.None);
+            for (int i = 0; i < workers.Length; i++)
+            {
+                if (workers[i] != null)
+                {
+                    workers[i].CancelOrderTakingIfTargeting(table, customer);
+                }
+            }
+        }
+
+        public void CancelOrderTakingIfTargeting(Table table, CustomerController customer)
+        {
+            if (currentState == WorkerState.WalkingToTakeOrder || currentState == WorkerState.TakingOrder)
+            {
+                bool matchesTable = (table != null && currentlyReservedTable == table) ||
+                                    (customer != null && customer.assignedTable != null && currentlyReservedTable == customer.assignedTable);
+                bool matchesCustomer = (customer != null && (currentlyTargetedCustomer == customer ||
+                    (currentlyReservedTable != null && (currentlyReservedTable.currentCustomer == customer ||
+                    (currentlyReservedTable.currentParty != null && currentlyReservedTable.currentParty.members != null && currentlyReservedTable.currentParty.members.Contains(customer))))));
+
+                if (matchesTable || matchesCustomer)
+                {
+                    if (activeTaskRoutine != null)
+                    {
+                        StopCoroutine(activeTaskRoutine);
+                        activeTaskRoutine = null;
+                    }
+                    if (currentlyReservedTable != null)
+                    {
+                        currentlyReservedTable.isOrderTakingReserved = false;
+                        currentlyReservedTable = null;
+                    }
+                    currentlyTargetedCustomer = null;
+                    if (animator != null && animator.enabled)
+                    {
+                        animator.SetBool("IsThinking", false);
+                        animator.SetBool("IsWalking", false);
+                    }
+                    currentState = WorkerState.Idle;
+                    ReportBlockReason(BlockReason.None, "Cedido al usuario/jugador");
+                }
+            }
+        }
+
         private bool FindTableNeedingOrderTaking(out Table targetTable, out CustomerController targetCustomer)
         {
             targetTable = null;
@@ -1187,10 +1243,11 @@ namespace VillaDelChef.Workers
                 {
                     if (item is Table table && table != null)
                     {
-                        if (!table.isCleaningReserved && !table.isOrderTakingReserved && table.HasPendingOrderToTake)
+                        // Directiva expresa: si el jugador está viendo o atendiendo a la mesa o cliente, el ayudante no interviene
+                        if (!table.isCleaningReserved && !table.isOrderTakingReserved && !table.HasPlayerFocus && table.HasPendingOrderToTake)
                         {
                             var cust = table.GetCustomerWaitingForOrderTaking();
-                            if (cust != null)
+                            if (cust != null && !cust.HasPlayerFocus)
                             {
                                 targetTable = table;
                                 targetCustomer = cust;
@@ -1204,10 +1261,10 @@ namespace VillaDelChef.Workers
             Table[] sceneTables = Object.FindObjectsByType<Table>();
             foreach (var table in sceneTables)
             {
-                if (table != null && !table.isCleaningReserved && !table.isOrderTakingReserved && table.HasPendingOrderToTake)
+                if (table != null && !table.isCleaningReserved && !table.isOrderTakingReserved && !table.HasPlayerFocus && table.HasPendingOrderToTake)
                 {
                     var cust = table.GetCustomerWaitingForOrderTaking();
-                    if (cust != null)
+                    if (cust != null && !cust.HasPlayerFocus)
                     {
                         targetTable = table;
                         targetCustomer = cust;
@@ -1221,6 +1278,7 @@ namespace VillaDelChef.Workers
 
         private IEnumerator TakeOrderTaskRoutine(Table targetTable, CustomerController targetCustomer)
         {
+            currentlyTargetedCustomer = targetCustomer;
             currentState = WorkerState.WalkingToTakeOrder;
 
             bool reached = false;
@@ -1230,15 +1288,18 @@ namespace VillaDelChef.Workers
             {
                 if (targetTable != null) targetTable.isOrderTakingReserved = false;
                 currentlyReservedTable = null;
+                currentlyTargetedCustomer = null;
                 currentState = WorkerState.Idle;
                 activeTaskRoutine = null;
                 yield break;
             }
 
-            if (targetTable == null || targetCustomer == null || targetCustomer.currentState != CustomerState.WaitingForOrderTaking)
+            // Comprobar si el jugador tomó el foco o el cliente/mesa está siendo visto/atendido por el usuario
+            if (targetTable == null || targetCustomer == null || targetTable.HasPlayerFocus || targetCustomer.HasPlayerFocus || targetCustomer.currentState != CustomerState.WaitingForOrderTaking)
             {
                 if (targetTable != null) targetTable.isOrderTakingReserved = false;
                 currentlyReservedTable = null;
+                currentlyTargetedCustomer = null;
                 currentState = WorkerState.ReturningToIdle;
                 yield return StartCoroutine(WalkToRoutine(idleGridPos, null));
                 currentState = WorkerState.Idle;
@@ -1251,9 +1312,23 @@ namespace VillaDelChef.Workers
             yield return new WaitForSeconds(0.8f);
             if (animator != null && animator.enabled) animator.SetBool("IsThinking", false);
 
+            // Comprobación defensiva final antes de confirmar:
+            if (targetCustomer.HasPlayerFocus || (targetTable != null && targetTable.HasPlayerFocus))
+            {
+                if (targetTable != null) targetTable.isOrderTakingReserved = false;
+                currentlyReservedTable = null;
+                currentlyTargetedCustomer = null;
+                currentState = WorkerState.ReturningToIdle;
+                yield return StartCoroutine(WalkToRoutine(idleGridPos, null));
+                currentState = WorkerState.Idle;
+                activeTaskRoutine = null;
+                yield break;
+            }
+
             targetCustomer.ConfirmOrderTaken(this);
             if (targetTable != null) targetTable.isOrderTakingReserved = false;
             currentlyReservedTable = null;
+            currentlyTargetedCustomer = null;
 
             currentState = WorkerState.ReturningToIdle;
             yield return StartCoroutine(WalkToRoutine(idleGridPos, null));

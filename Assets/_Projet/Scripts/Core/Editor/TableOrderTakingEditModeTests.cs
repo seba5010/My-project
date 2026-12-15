@@ -174,6 +174,45 @@ namespace VillaDelChef.Core.Editor
             Transform slip = notesUI.notesContainer.Find("Slip_Table_5");
             Assert.IsNotNull(slip, "Debe generarse una ficha de comanda para la Mesa #5.");
         }
+
+        [Test]
+        public void WhenCustomerHasPlayerFocus_WorkerCannotStealOrder()
+        {
+            GameObject workerGO = new GameObject("TestWorkerFocus");
+            WorkerController worker = workerGO.AddComponent<WorkerController>();
+            _spawnedObjects.Add(workerGO);
+
+            _table.currentCustomer = _customer;
+            _customer.currentState = CustomerState.WaitingForOrderTaking;
+
+            // El jugador está viendo/atendiendo al cliente
+            _customer.SetPlayerFocus(20f);
+
+            Assert.IsTrue(_customer.HasPlayerFocus, "El comensal debe tener HasPlayerFocus activo.");
+            Assert.IsTrue(_table.HasPlayerFocus, "La mesa debe heredar HasPlayerFocus del comensal.");
+
+            // El ayudante intenta tomar la comanda: debe ser RECHAZADO
+            bool workerConfirmed = _customer.ConfirmOrderTaken(worker);
+            Assert.IsFalse(workerConfirmed, "El ayudante NO debe poder tomar la comanda si el usuario tiene el foco activo.");
+            Assert.AreEqual(CustomerState.WaitingForOrderTaking, _customer.currentState, "El comensal debe permanecer en WaitingForOrderTaking para el jugador.");
+
+            // El jugador toma la comanda
+            bool playerConfirmed = _customer.ConfirmOrderTaken(null);
+            Assert.IsTrue(playerConfirmed, "El jugador sí debe poder tomar la comanda.");
+            Assert.AreEqual(CustomerState.WaitingForFood, _customer.currentState);
+        }
+
+        [Test]
+        public void Customer_Interact_SetsPlayerFocus_AndTakesOrderDirectly()
+        {
+            _table.currentCustomer = _customer;
+            _customer.currentState = CustomerState.WaitingForOrderTaking;
+
+            _customer.Interact();
+
+            Assert.AreEqual(CustomerState.WaitingForFood, _customer.currentState, "Interactuar directamente con el cliente debe tomar la orden.");
+            Assert.IsTrue(_customer.HasPlayerFocus, "Interactuar directamente con el cliente debe activar HasPlayerFocus para proteger diálogos.");
+        }
     }
 }
 #endif

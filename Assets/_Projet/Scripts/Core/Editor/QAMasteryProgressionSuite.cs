@@ -678,6 +678,9 @@ namespace VillaDelChef.Core.Editor
             bool uiCreated = masteryUI != null && masteryUI.panelRoot != null;
 
             Assert(uiCreated, "T30", "Panel RecipeMasteryUI se instancia e inicializa limpiamente.");
+            Canvas parentCanvas = masteryUI != null ? masteryUI.GetComponentInParent<Canvas>() : null;
+            Assert(parentCanvas != null && parentCanvas.renderMode != RenderMode.WorldSpace, "T30_Canvas", "RecipeMasteryUI debe anclarse a un Canvas ScreenSpace, nunca WorldSpace.");
+            Assert(masteryUI != null && masteryUI.windowTransform != null, "T30_Window", "RecipeMasteryUI debe contener ventana modal adaptable windowTransform.");
         }
 
         private static void Test_T31_ZeroRegressionsCoreSystems()

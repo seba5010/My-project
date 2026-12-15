@@ -3,10 +3,12 @@ using UnityEngine.EventSystems;
 using VillaDelChef.Building;
 using VillaDelChef.Cooking;
 using VillaDelChef.Core;
+using VillaDelChef.Customers;
 using VillaDelChef.Farming;
 using VillaDelChef.Interaction;
 using VillaDelChef.Managers;
 using VillaDelChef.Restaurant;
+using VillaDelChef.UI;
 
 namespace VillaDelChef.PlayerInput
 {
@@ -47,7 +49,7 @@ namespace VillaDelChef.PlayerInput
                 Destroy(gameObject);
                 return;
             }
-            mainCamera = Camera.main;
+            mainCamera = VillaDelChef.Core.MainCameraCache.Get();
 
             try
             {
@@ -62,7 +64,7 @@ namespace VillaDelChef.PlayerInput
 
         private void Update()
         {
-            if (mainCamera == null) mainCamera = Camera.main;
+            if (mainCamera == null) mainCamera = VillaDelChef.Core.MainCameraCache.Get();
             if (mainCamera == null) return;
 
 #if ENABLE_INPUT_SYSTEM
@@ -93,6 +95,14 @@ namespace VillaDelChef.PlayerInput
 
             if (touch != null && touch.touches.Count > 0)
             {
+                // UAT-003: No procesar gestos en el mundo ni zoom si la UI del teléfono bloquea el input
+                if (PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput)
+                {
+                    wasPinching = false;
+                    isDragging = false;
+                    prevNewInputPinchDistance = -1f;
+                    return;
+                }
                 // Pinch to zoom with 2 fingers
                 if (touch.touches.Count >= 2 && touch.touches[0].press.isPressed && touch.touches[1].press.isPressed)
                 {
@@ -294,6 +304,14 @@ namespace VillaDelChef.PlayerInput
 
         private void HandleTouches()
         {
+            // UAT-003: No procesar gestos en el mundo ni zoom si la UI del teléfono bloquea el input
+            if (PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput)
+            {
+                wasPinching = false;
+                isDragging = false;
+                return;
+            }
+
             // Pinch to zoom with 2 fingers
             if (Input.touchCount >= 2)
             {
@@ -497,20 +515,24 @@ namespace VillaDelChef.PlayerInput
             }
         }
 
+        private static readonly Collider2D[] _pickKitchenBuffer = new Collider2D[24];
+
         // A worktop and its appliances overlap in 2D. Prefer the mounted appliance at the tap,
         // then the nearest eligible object, instead of relying on physics enumeration order.
         private static Collider2D PickKitchenCollider(Vector2 point,float assistRadius,bool building)
         {
-            var hits=Physics2D.OverlapPointAll(point);
-            if(hits.Length==0)hits=Physics2D.OverlapCircleAll(point,assistRadius);
+            int count=Physics2D.OverlapPoint(point,ContactFilter2D.noFilter,_pickKitchenBuffer);
+            if(count==0)count=Physics2D.OverlapCircle(point,assistRadius,ContactFilter2D.noFilter,_pickKitchenBuffer);
             Collider2D best=null;float bestScore=float.NegativeInfinity;
-            foreach(var hit in hits)
+            for(int i=0;i<count;i++)
             {
+                var hit=_pickKitchenBuffer[i];
                 if(hit==null)continue;var obj=hit.GetComponentInParent<GridObject>();
                 if(!building&&hit.GetComponentInParent<VillaDelChef.NPC.StorefrontCollisionSegment>()!=null)continue;
                 var actor=hit.GetComponentInParent<KitchenActor>();
                 if(building&&(obj==null||!obj.playerMovable))continue;
-                float priority=!building&&actor!=null?100:obj!=null&&obj.SurfaceHost!=null?90:obj is KitchenWorkSurface?10:30;
+                var customer=hit.GetComponentInParent<VillaDelChef.Customers.CustomerController>();
+                float priority=!building&&actor!=null?100:!building&&customer!=null?95:obj!=null&&obj.SurfaceHost!=null?90:obj is KitchenWorkSurface?10:30;
                 float score=priority-Vector2.SqrMagnitude((Vector2)hit.bounds.center-point);
                 if(score>bestScore){best=hit;bestScore=score;}
             }
@@ -556,6 +578,16 @@ namespace VillaDelChef.PlayerInput
                 IInteractable interactable = col.GetComponentInParent<IInteractable>();
                 if (interactable != null)
                 {
+                    // Si el usuario presiona a un cliente o mesa, marcar el foco del jugador de inmediato
+                    if (interactable is CustomerController custInteract)
+                    {
+                        custInteract.SetPlayerFocus(20f);
+                    }
+                    else if (interactable is Table tableInteract)
+                    {
+                        tableInteract.SetPlayerFocus(20f);
+                    }
+
                     if (interactable.CanInteract)
                     {
                         interactable.Interact();

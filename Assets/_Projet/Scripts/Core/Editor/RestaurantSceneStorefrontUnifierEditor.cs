@@ -107,12 +107,12 @@ namespace VillaDelChef.EditorTools
                 new CanonicalShopConfig
                 {
                     shopID = "shop_marina",
-                    cleanName = "Tienda_Pescaderia_Lucas",
+                    cleanName = "Tienda_Pescaderia_Marina",
                     shopDisplayName = "Pescadería de Marina",
                     npcID = "npc_marina",
                     storeSpritePath = "Exterior/store_pescaderia_lucas",
                     signSpritePath = "Assets/_Projet/Art/Exterior/Signs/sign_stall_marina.png",
-                    defaultPos = new Vector3(-7.31f, 23.13f, 0f),
+                    defaultPos = new Vector3(-18f, 21f, 0f),
                     minLevel = 2
                 },
                 new CanonicalShopConfig
@@ -123,7 +123,7 @@ namespace VillaDelChef.EditorTools
                     npcID = "npc_bruno",
                     storeSpritePath = "Exterior/store_carniceria_bruno",
                     signSpritePath = "Assets/_Projet/Art/Exterior/Signs/sign_stall_bruno.png",
-                    defaultPos = new Vector3(-1.31f, 23.13f, 0f),
+                    defaultPos = new Vector3(-12f, 21f, 0f),
                     minLevel = 1
                 },
                 new CanonicalShopConfig
@@ -134,19 +134,8 @@ namespace VillaDelChef.EditorTools
                     npcID = "npc_elena",
                     storeSpritePath = "Exterior/store_verduleria_elena",
                     signSpritePath = "Assets/_Projet/Art/Exterior/Signs/sign_stall_elena.png",
-                    defaultPos = new Vector3(4.69f, 23.13f, 0f),
+                    defaultPos = new Vector3(-6f, 21f, 0f),
                     minLevel = 1
-                },
-                new CanonicalShopConfig
-                {
-                    shopID = "shop_sofia",
-                    cleanName = "Tienda_Queseria_Sofia",
-                    shopDisplayName = "Decoraciones y Paisajismo de Sofía",
-                    npcID = "npc_sofia",
-                    storeSpritePath = "Exterior/store_queseria_sofia",
-                    signSpritePath = "Assets/_Projet/Art/Exterior/Signs/sign_stall_sofia.png",
-                    defaultPos = new Vector3(10.28f, 23.14f, 0f),
-                    minLevel = 2
                 },
                 new CanonicalShopConfig
                 {
@@ -156,19 +145,19 @@ namespace VillaDelChef.EditorTools
                     npcID = "npc_tomas",
                     storeSpritePath = "Exterior/store_panaderia_tomas",
                     signSpritePath = "Assets/_Projet/Art/Exterior/Signs/sign_stall_tomas.png",
-                    defaultPos = new Vector3(-7.41f, 15.87f, 0f),
+                    defaultPos = new Vector3(0f, 21f, 0f),
                     minLevel = 1
                 },
                 new CanonicalShopConfig
                 {
-                    shopID = "shop_lucas",
+                    shopID = "shop_condimentos",
                     cleanName = "Tienda_Especias_Condimentos",
-                    shopDisplayName = "Carpintería de Lucas",
-                    npcID = "npc_lucas",
+                    shopDisplayName = "Especias del Valle",
+                    npcID = "npc_condimentos",
                     storeSpritePath = "Exterior/store_especias_condimentos",
-                    signSpritePath = "Assets/_Projet/Art/Exterior/Signs/sign_stall_lucas.png",
-                    defaultPos = new Vector3(-1.41f, 15.87f, 0f),
-                    minLevel = 2
+                    signSpritePath = "Assets/_Projet/Art/Exterior/Signs/sign_stall_condimentos.png",
+                    defaultPos = new Vector3(6f, 21f, 0f),
+                    minLevel = 1
                 },
                 new CanonicalShopConfig
                 {
@@ -178,8 +167,19 @@ namespace VillaDelChef.EditorTools
                     npcID = "npc_amelia",
                     storeSpritePath = "Exterior/store_bazar_amelia",
                     signSpritePath = "Assets/_Projet/Art/Exterior/Signs/sign_stall_amelia.png",
-                    defaultPos = new Vector3(4.59f, 15.87f, 0f),
+                    defaultPos = new Vector3(12f, 21f, 0f),
                     minLevel = 3
+                },
+                new CanonicalShopConfig
+                {
+                    shopID = "shop_sofia",
+                    cleanName = "Tienda_Queseria_Sofia",
+                    shopDisplayName = "Decoraciones y Paisajismo de Sofía",
+                    npcID = "npc_sofia",
+                    storeSpritePath = "Exterior/store_queseria_sofia",
+                    signSpritePath = "Assets/_Projet/Art/Exterior/Signs/sign_stall_sofia.png",
+                    defaultPos = new Vector3(18f, 21f, 0f),
+                    minLevel = 2
                 }
             };
 
@@ -320,8 +320,11 @@ namespace VillaDelChef.EditorTools
 
                 BoxCollider2D npcCol = npcGO.GetComponent<BoxCollider2D>();
                 if (npcCol == null) npcCol = npcGO.AddComponent<BoxCollider2D>();
-                npcCol.size = new Vector2(0.8f, 1.2f);
-                npcCol.isTrigger = false;
+                float sx = Mathf.Max(0.005f, Mathf.Abs(npcGO.transform.localScale.x));
+                float sy = Mathf.Max(0.005f, Mathf.Abs(npcGO.transform.localScale.y));
+                npcCol.size = new Vector2(0.8f / sx, 1.2f / sy);
+                npcCol.offset = Vector2.zero;
+                npcCol.isTrigger = true;
 
                 NPCController npcCtrl = npcGO.GetComponent<NPCController>();
                 if (npcCtrl == null) npcCtrl = npcGO.AddComponent<NPCController>();
@@ -329,12 +332,13 @@ namespace VillaDelChef.EditorTools
                 npcCtrl.characterRenderer = npcSR;
                 vb.associatedNPC = npcCtrl;
 
+                shopGO.transform.position = shopConfig.defaultPos;
                 shopGO.SetActive(true);
                 EditorUtility.SetDirty(shopGO);
                 Debug.Log($"[StorefrontUnifier] Puesto '{shopConfig.cleanName}' consolidado en {shopGO.transform.position}.");
             }
 
-            // Desactivar las fachadas duplicadas sueltas en San Martín (03_Landmarks_Facades_Stores)
+            // Eliminar las fachadas duplicadas sueltas/inactivas en San Martín (03_Landmarks_Facades_Stores)
             string[] duplicateFacadeNames = new string[]
             {
                 "Store_store_carniceria_bruno",
@@ -350,8 +354,7 @@ namespace VillaDelChef.EditorTools
                 GameObject dup = FindAnySceneObjectByName(dupName);
                 if (dup != null)
                 {
-                    dup.SetActive(false);
-                    EditorUtility.SetDirty(dup);
+                    Object.DestroyImmediate(dup);
                 }
             }
         }
@@ -428,6 +431,12 @@ namespace VillaDelChef.EditorTools
             var col = matiasRoot.AddComponent<CircleCollider2D>();
             col.isTrigger = true;
             col.radius = 1.3f;
+            float mScaleX = Mathf.Max(0.005f, Mathf.Abs(matiasRoot.transform.localScale.x));
+            float mScaleY = Mathf.Max(0.005f, Mathf.Abs(matiasRoot.transform.localScale.y));
+            var boxCol = matiasRoot.AddComponent<BoxCollider2D>();
+            boxCol.isTrigger = true;
+            boxCol.size = new Vector2(1.4f / mScaleX, 1.8f / mScaleY);
+            boxCol.offset = new Vector2(0f, 0.4f / mScaleY);
 
             // 4. Vendor Controller de Matías con catálogo rotativo
             var matiasVendor = matiasRoot.AddComponent<ChefMatiasVendorController>();

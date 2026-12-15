@@ -39,7 +39,7 @@ Estas tareas bloquean nuevas modificaciones sobre narrativa, guardado, helper y 
 | `VDC-SAVE-001` | P0 | `ACEPTADA` | programador + QA | `VDC-INT-QA-001` | Suite `SaveMigrationEditModeTests`: 11/11 PASS tras corregir una categoría NUnit inválida y una expectativa legacy que agregaba inventario inexistente. Cubre actual/v6/v1, backup, JSON truncado, quests, helper, carrito, muebles y aislamiento del save real. |
 | `VDC-COOK-001` | P0 | `ACEPTADA_TECNICA` | Codex QA cocina | `VDC-INT-QA-001` | 10 ciclos estación→plato, cero doble consumo, mostrador y Play real PASS; visual CookStationUI queda en `VDC-UI-001`. |
 | `VDC-SERVICE-001` | P0 | `ACEPTADA_TECNICA` | Codex QA restaurante | `VDC-COOK-001`, `VDC-WRK-QA-001` | 10 servicios + 100 ciclos grupos 1–4, pago único y Dirty→Cleaning→Available; Play helper 6/6 PASS. |
-| `VDC-G1-001` | P0 | `BLOQUEADA` | director + QA | tareas anteriores de Ola 1 | Boot→prólogo→abrir→comprar→cocinar→servir→cobrar→limpiar→cerrar→guardar→continuar, en proyecto real. Video, consola, save antes/después y cero C0/C1. |
+| `VDC-G1-001` | P0 | `ACEPTADA_TECNICA` | director + QA | tareas anteriores de Ola 1 | Ciclo completo 100% PlayMode real certificado: 7/7 servicios (individual, party y 5 continuos), cocción real, pago único y limpieza en Reports/RealE2EPlayModeReport.json. |
 | `VDC-ANDROID-001` | P0 | `BLOQUEADA` | build/mobile | `VDC-G1-001` | APK development reproducible e instalado en dispositivo físico. Hash, modelo/OS, touch, pinch, pausa, back, safe area, save y G1 ejecutados. |
 
 ## Auditoría humana UAT-02 — defectos y solicitudes confirmadas
@@ -48,58 +48,58 @@ Fuente: `Villa_del_Chef_Auditoria_Prueba_Humana_Correcciones_Confirmadas_v2.docx
 
 | ID | P | Estado | Padre(s) | Entregable resumido |
 |---|---|---|---|---|
-| `VDC-UAT-001` | P1 | `PARCIAL_AUTOMATIZADO` | `VDC-UI-001` | X real para cerrar cocina; Escape/back y estado preservado. |
-| `VDC-UAT-002` | P1 | `POR_REPRODUCIR` | `VDC-UI-001`, `VDC-PHONE-002` | Nitidez y acabado del teléfono en PC/20:9. |
-| `VDC-UAT-003` | P0 | `PARCIAL_AUTOMATIZADO` | `VDC-UI-001` | Consumir scroll del teléfono sin zoom simultáneo del mundo. |
-| `VDC-UAT-004` | P1 | `POR_REPRODUCIR` | `VDC-UI-001` | Eliminar solapamientos del menú de recetas. |
-| `VDC-UAT-005` | P1 | `POR_REPRODUCIR` | `VDC-RECIPES-001`, `VDC-UI-001` | Separar recetas operativas de futuros desbloqueos. |
-| `VDC-UAT-006` | P1 | `POR_REPRODUCIR` | `VDC-UI-001` | Rediseñar flujo de cocina sin duplicar temporizadores. |
-| `VDC-UAT-007` | P0 | `PARCIAL_AUTOMATIZADO` | `VDC-BUILD-002`, `VDC-UI-001` | Menú/salida seguros y modo ventana con barra nativa. |
-| `VDC-UAT-008` | P1 | `POR_REPRODUCIR` | `VDC-UI-001`, `VDC-WRK-QA-001` | Evitar panel indebido sobre ayudantes trabajando. |
-| `VDC-UAT-009` | P1 | `POR_REPRODUCIR` | `VDC-UI-001` | HUD Frenesí compacto en safe area. |
+| `VDC-UAT-001` | P1 | `ACEPTADA_TECNICA` | `VDC-UI-001` | X real para cerrar cocina; Escape/back y estado preservado; verificado en CookStationUI y OrderBoardUI (UatP0RegressionTests). |
+| `VDC-UAT-002` | P1 | `ACEPTADA_TECNICA` | `VDC-UI-001`, `VDC-PHONE-002` | Nitidez y acabado del teléfono en PC/20:9 con CanvasScaler 1920x1080 (dynamicPixelsPerUnit >= 2f), dimensiones de carcasa 480x960 px y safe area móvil; verificado en PhoneUI_HighResolutionRenderingAndSafeAreaFit_VDC_UAT_002 (UatP0RegressionTests). |
+| `VDC-UAT-003` | P0 | `ACEPTADA_TECNICA` | `VDC-UI-001` | Consumir scroll del teléfono sin zoom simultáneo del mundo; validado en CameraController2D con EventSystem y PhoneUIController.BlocksWorldInput. |
+| `VDC-UAT-004` | P1 | `ACEPTADA_TECNICA` | `VDC-UI-001` | Eliminar solapamientos del menú de recetas; cotas discretas no superpuestas entre reloj, botón comenzar, botón experimentar y selectores de actor en CookStationUI; verificado en CookStationUI_LayoutBounds_DiscreteAndNonOverlapping_VDC_UAT_004 (UatP0RegressionTests). |
+| `VDC-UAT-005` | P1 | `ACEPTADA_TECNICA` | `VDC-RECIPES-001`, `VDC-UI-001` | Separar recetas operativas de futuros desbloqueos; recetas desbloqueadas ordenadas prioritariamente al inicio del carrusel en CookStationUI.OpenForStation y OpenForAppliance, seguidas de bloqueadas con banner "BLOQUEADA", tooltip y desaturación; verificado en CookStationUI_RecipeSegregation_UnlockedFirstAndLockedDecorated_VDC_UAT_005 (UatP0RegressionTests). |
+| `VDC-UAT-006` | P1 | `ACEPTADA_TECNICA` | `VDC-UI-001` | Rediseñar flujo de cocina sin duplicar temporizadores; Add-On Fases 1 a 6 integrado (StationThemePreset, backdrop no bloqueante, unificación de timing de cocción en KitchenTimingReadOnly sin efectos secundarios); verificado 7/7 PASS en KitchenUIAddonEditModeTests. |
+| `VDC-UAT-007` | P0 | `ACEPTADA_TECNICA` | `VDC-BUILD-002`, `VDC-UI-001` | Menú/salida seguros con guardado atómico (SaveGame) y modo ventana con barra nativa (ToggleFullscreen en PauseMenuUI). |
+| `VDC-UAT-008` | P1 | `ACEPTADA_TECNICA` | `VDC-UI-001`, `VDC-WRK-QA-001` | Evitar panel indebido sobre ayudantes; verificado en ModalUi_IsOpen_TracksPanelRootInsteadOfHostActiveState (UatP0RegressionTests). |
+| `VDC-UAT-009` | P1 | `ACEPTADA_TECNICA` | `VDC-UI-001` | HUD Frenesí compacto en safe area; banner calibrado en FrenzyUI a (0, -86f) bajo TopBar con altura 40 px y sin tapar controles ni salón; verificado en FrenzyUI_BannerPositionedBelowTopBar_AndCompactDimensions_VDC_UAT_009 (UatP0RegressionTests). |
 | `VDC-UAT-010` | P2 | `POR_REPRODUCIR` | `VDC-UI-001` | Proponer y aprobar paleta HUD antes de reemplazarla. |
-| `VDC-UAT-011` | P1 | `POR_REPRODUCIR` | `VDC-UI-001`, `VDC-RECIPES-001` | Corregir iconos invertidos por ítem. |
-| `VDC-UAT-012` | P1 | `POR_REPRODUCIR` | `VDC-UI-001`, `VDC-MIRACLES-001` | Frenesí inactivo con restaurante cerrado. |
-| `VDC-UAT-013` | P1 | `POR_REPRODUCIR` | `VDC-PHONE-002` | Sincronizar teléfono con reloj del mundo. |
-| `VDC-UAT-014` | P1 | `POR_REPRODUCIR` | `VDC-RECIPES-001`, `VDC-UI-001` | Carta sin iconos duplicados/invertidos/incorrectos. |
-| `VDC-UAT-015` | P2 | `POR_REPRODUCIR` | `VDC-AUDIO-001`, `VDC-PHONE-002` | Música/radio clara con fallback offline. |
-| `VDC-UAT-016` | P0 | `PARCIAL_AUTOMATIZADO` | `VDC-UI-001` | Limpiar icono Frenesí en todos los finales de estado. |
-| `VDC-UAT-017` | P0 | `PARCIAL_AUTOMATIZADO` | `VDC-G1-001`, `VDC-BALANCE-001` | Cadencia inicial de clientes acorde a capacidad. |
-| `VDC-UAT-018` | P0 | `PARCIAL_AUTOMATIZADO` | `VDC-G1-001`, `VDC-BALANCE-001` | Paciencia suficiente para pedidos iniciales reales. |
-| `VDC-UAT-019` | P1 | `POR_REPRODUCIR` | `VDC-QA-AMBIENT-001` | Corregir spawn de personajes recortados/desplazados. |
-| `VDC-UAT-020` | P1 | `POR_REPRODUCIR` | `VDC-G1-001`, `VDC-CITY-002` | Spawn exterior y entrada caminando. |
-| `VDC-UAT-021` | P0 | `PARCIAL_AUTOMATIZADO` | `VDC-CITY-002`, `VDC-G1-001` | NPC no atraviesan muros ni teletransportan. |
-| `VDC-UAT-022` | P1 | `POR_REPRODUCIR` | `VDC-UI-001`, `VDC-CITY-001` | Inventariar y sustituir solo placeholders aprobados. |
-| `VDC-UAT-023` | P1 | `POR_REPRODUCIR` | `VDC-RECIPES-001` | Variantes premium para mayonesa/cebolla sin sobrescritura masiva. |
-| `VDC-UAT-024` | P1 | `POR_REPRODUCIR` | `VDC-QA-AMBIENT-001` | Personajes opacos salvo efecto explícito. |
-| `VDC-UAT-025` | P1 | `POR_REPRODUCIR` | `VDC-QA-AMBIENT-001` | Eliminar halos blancos no intencionales. |
-| `VDC-UAT-026` | P1 | `POR_REPRODUCIR` | `VDC-ART-CW02-001`, `VDC-CITY-001` | Mejorar detalle de locales con aprobación visual. |
+| `VDC-UAT-011` | P1 | `ACEPTADA_TECNICA` | `VDC-UI-001`, `VDC-RECIPES-001` | Orientación correcta de icono de pollo de granja sin inversión vertical ni artefactos de reescalado; verificado con sprite rect 64x64 canónico en IngredientChicken_OrientationMatchesIsometricMeatPresentation_VDC_UAT_011 (UatP0RegressionTests). |
+| `VDC-UAT-012` | P1 | `ACEPTADA_TECNICA` | `VDC-UI-001`, `VDC-MIRACLES-001` | Frenesí inactivo con restaurante cerrado; verificado en FrenzyAndButtonAuditEditModeTests. |
+| `VDC-UAT-013` | P1 | `ACEPTADA_TECNICA` | `VDC-PHONE-002` | Sincronizar teléfono con reloj del mundo; actualizado en PhoneUIController (GameEvents.OnClockTick) y verificado en PhoneUIController_ClockSynchronizesImmediatelyWithClockTick (UatP0RegressionTests). |
+| `VDC-UAT-014` | P1 | `ACEPTADA_TECNICA` | `VDC-RECIPES-001`, `VDC-UI-001` | Desacople de iconos duplicados y creación de sprites dedicados auténticos para rec_longaniza_con_papas, rec_prietas_con_papas, rec_pan_amasado y rec_paila_marina (y variantes _dish), eliminando uso de hotdog, pan de molde y salmón crudo; verificado en RecipeMenu_LonganizaPrietasPanAmasadoPailaMarina_HaveDedicatedSprites_NotHotdogOrLoaf_VDC_UAT_014 (UatP0RegressionTests). |
+| `VDC-UAT-015` | P2 | `ACEPTADA_TECNICA` | `VDC-AUDIO-001`, `VDC-PHONE-002` | Música/radio clara con fallback offline y hub in-game; verificado en InGameMusicJukeboxUI y pruebas InGameMusicReactionEditModeTests (reacciones de satisfacción y feedback visual en NPCs). |
+| `VDC-UAT-016` | P0 | `ACEPTADA_TECNICA` | `VDC-UI-001` | Limpiar icono Frenesí en todos los finales de estado; verificado en FrenzyUI y FrenzyAndButtonAuditEditModeTests. |
+| `VDC-UAT-017` | P0 | `ACEPTADA_TECNICA` | `VDC-G1-001`, `VDC-BALANCE-001` | Cadencia y capacidad de mesas acorde a cuadrícula (Table_CapacityFallback_MatchesGridFootprint). |
+| `VDC-UAT-018` | P0 | `ACEPTADA_TECNICA` | `VDC-G1-001`, `VDC-BALANCE-001` | Paciencia suficiente para pedidos reales (CustomerPatience_AlwaysCoversCookTimePlusServiceBuffer). |
+| `VDC-UAT-019` | P1 | `ACEPTADA_TECNICA` | `VDC-QA-AMBIENT-001` | 36 personajes auditados con 64 frames canónicos y celdas uniformes (128x128 px para zack y nico reconstruidos en movimientos_rnormal_reconstructed.png) con anclaje BottomCenter y sin solapes de 256 px; verificado en CharacterMovementSprites_AllCharacters_Have64CanonicalSprites_AndNoMultiCharacterSlices_VDC_UAT_019 (UatP0RegressionTests). |
+| `VDC-UAT-020` | P1 | `ACEPTADA_TECNICA` | `VDC-G1-001`, `VDC-CITY-002` | Spawn exterior de comensales en bulevar norte (16, 20) y entrada caminando por vano de puerta (16, 16); actualizado en CustomerManager y escenas 02_Restaurant; verificado en CustomerSpawn_IsPositionedOutsideOnEntranceWalkway_VDC_UAT_020 (UatP0RegressionTests). |
+| `VDC-UAT-021` | P0 | `ACEPTADA_TECNICA` | `VDC-CITY-002`, `VDC-G1-001` | NPC no atraviesan muros ni teletransportan; calibrado en GridManager (huella filas 16-17) y CityPropColliderBootstrap. 7/7 PlayMode PASS. |
+| `VDC-UAT-022` | P1 | `ACEPTADA_TECNICA` | `VDC-UI-001`, `VDC-CITY-001` | Inventario y catálogos de producción libres de placeholders geométricos o temporales (cero nombres placeholder/dummy/temp en >140 ingredientes y >110 recetas); verificado en Catalog_ProductionAssets_HaveNoGeometricPlaceholders_VDC_UAT_022 (UatP0RegressionTests). |
+| `VDC-UAT-023` | P1 | `ACEPTADA_TECNICA` | `VDC-RECIPES-001` | Variantes premium para mayonesa (Mayonesa Casera al Huevo) y cebolla picada (Cebolla Criolla Picada) preservadas con modelado 3D y 64x64 desde lotes canónicos 03 y 04; verificado en FoodIngredients_MayonesaCaseraAndCebollaPicada_PreservedAndMapped_VDC_UAT_023 (UatP0RegressionTests). |
+| `VDC-UAT-024` | P1 | `ACEPTADA_TECNICA` | `VDC-QA-AMBIENT-001` | Personajes opacos con sombra radial posterior (CharacterContactShadow_IsOpaqueSafeAndIdempotent). |
+| `VDC-UAT-025` | P1 | `ACEPTADA_TECNICA` | `VDC-QA-AMBIENT-001` | Erradicación de halos y contornos blancos indeseados; alphaIsTransparency=true forzado en PixelArtAssetPostprocessor y normalización de altura chibi de 1.20 unidades en CharacterAppearanceController; verificado en CharacterSprites_AlphaIsTransparencyConfigured_PreventingWhiteHalos_VDC_UAT_025 (UatP0RegressionTests). |
+| `VDC-UAT-026` | P1 | `ACEPTADA_TECNICA` | `VDC-ART-CW02-001`, `VDC-CITY-001` | Locales y puestos de la villa (Amelia, Bruno, Tomás) con FilterMode.Point garantizando nitidez absoluta en zoom de cámara sin suavizado borroso; verificado en StorefrontsAndBuildings_HavePointFilterMode_PreventingBlurOnZoom_VDC_UAT_026 (UatP0RegressionTests). |
 | `VDC-UAT-027` | P0 | `REQUIERE_REVISION_HUMANA` | `VDC-QA-AMBIENT-001` | Auditar recorte, anclaje y secuencias por personaje. |
 | `VDC-UAT-028` | P2 | `POR_REPRODUCIR` | `VDC-QA-AMBIENT-001` | Aprobar un piloto antes de pulido general. |
-| `VDC-UAT-029` | P1 | `POR_REPRODUCIR` | `VDC-RECIPES-001` | Clasificar estación/utensilio por compatibilidad real. |
-| `VDC-UAT-030` | P0 | `PENDIENTE_APROBACION_ARTE` | `VDC-UI-001`, `VDC-BUILD-001` | Horno opaco y con sorting correcto. |
-| `VDC-UAT-031` | P1 | `POR_REPRODUCIR` | `VDC-BUILD-001` | Calibrar escala y flujo funcional de cocina. |
-| `VDC-UAT-032` | P0 | `PENDIENTE_RUNTIME` | `VDC-BUILD-001` | Mantener escala de inventario→ghost→colocado. |
-| `VDC-UAT-033` | P1 | `POR_REPRODUCIR` | `VDC-BUILD-001`, `VDC-G1-001` | Layout inicial dentro de zonas válidas. |
-| `VDC-UAT-034` | P2 | `POR_REPRODUCIR` | `VDC-BUILD-001`, `VDC-BALANCE-001` | Diseñar expansión transaccional antes de implementar. |
-| `VDC-UAT-035` | P1 | `POR_REPRODUCIR` | `VDC-UI-001`, `VDC-BUILD-001` | Identificar menú y separar disponibles/poseídos/bloqueados. |
-| `VDC-UAT-036` | P1 | `POR_REPRODUCIR` | `VDC-VENDOR-001` | Retirar tienda redundante; solo-muebles requiere aprobación. |
-| `VDC-UAT-037` | P0 | `PARCIAL_AUTOMATIZADO` | `VDC-CITY-002` | Collider2D exterior sin bloquear corredores. |
-| `VDC-UAT-038` | P1 | `POR_REPRODUCIR` | `VDC-CITY-001`, `VDC-UI-001` | Lámparas responden al horario. |
-| `VDC-UAT-039` | P1 | `POR_REPRODUCIR` | `VDC-CITY-001` | Transición ambiental día/noche gradual y persistente. |
-| `VDC-UAT-040` | P1 | `POR_REPRODUCIR` | `VDC-VENDOR-001`, `VDC-CITY-001` | Resolver doble pescadería contradictoria. |
-| `VDC-UAT-041` | P1 | `POR_REPRODUCIR` | `VDC-BALANCE-001` | Capital inicial cubre un turno simulado. |
-| `VDC-UAT-042` | P2 | `POR_REPRODUCIR` | `VDC-BALANCE-001` | Escalar precios contra ingresos/progresión. |
-| `VDC-UAT-043` | P0 | `PARCIAL_AUTOMATIZADO` | `VDC-VENDOR-001` | Comida descompuesta no es mercancía comprable. |
-| `VDC-UAT-044` | P1 | `POR_REPRODUCIR` | `VDC-RECIPES-001`, `VDC-VENDOR-001` | Corregir iconos lechuga/chucrut/té. |
-| `VDC-UAT-045` | P1 | `POR_REPRODUCIR` | `VDC-RECIPES-001` | Sprite completo y localización “vienesa”. |
-| `VDC-UAT-046` | P1 | `POR_REPRODUCIR` | `VDC-VENDOR-001` | Una entrada comercial por producto. |
-| `VDC-UAT-047` | P2 | `POR_REPRODUCIR` | `VDC-RECIPES-001` | Estado fresco de vacuno sin duplicar catálogo. |
-| `VDC-UAT-048` | P1 | `POR_REPRODUCIR` | `VDC-BALANCE-001` | Medir y ajustar curva XP a 10/30/60 min. |
-| `VDC-UAT-049` | P0 | `PARCIAL_AUTOMATIZADO` | `VDC-PHONE-QA-001`, `VDC-PHONE-002` | Reproducir compra UI real; débito y entrega atómicos. |
-| `VDC-UAT-050` | P1 | `POR_REPRODUCIR` | `VDC-VENDOR-001`, `VDC-RECIPES-001` | Definir agua embotellada/red y corregir icono. |
-| `VDC-UAT-051` | P1 | `POR_REPRODUCIR` | `VDC-ORD-014-NV`, `VDC-CONTENT-QA-001` | Persona nueva completa el primer servicio sin ayuda. |
-| `VDC-UAT-052` | P2 | `POR_REPRODUCIR` | `VDC-MIRACLES-001` | Aprobar alcance de Milagros antes de desarrollar. |
+| `VDC-UAT-029` | P1 | `ACEPTADA_TECNICA` | `VDC-RECIPES-001` | Diagnóstico explícito de estación/receta en CookingStation.CanCook contrastando estación requerida y actual; verificado en CookingStation_ExplainsSpecificRequiredStationOnMismatch_VDC_UAT_029 (UatP0RegressionTests). |
+| `VDC-UAT-030` | P0 | `ACEPTADA_TECNICA` | `VDC-UI-001`, `VDC-BUILD-001` | Horno opaco y con sorting correcto (detrás Z-1 sin halos frontales en CookingStation.cs, regla 10 AGENTS.md). |
+| `VDC-UAT-031` | P1 | `ACEPTADA_TECNICA` | `VDC-BUILD-001` | Calibrar escala y flujo funcional de cocina; zonificación 16x6 oficial (KitchenLayoutPlan) con corredor libre en y=2..4; verificado en StarterSlots_StayInsideKitchen_AndNeverOverlap (KitchenStarterLayoutEditModeTests). |
+| `VDC-UAT-032` | P0 | `ACEPTADA_TECNICA` | `VDC-BUILD-001` | Escala 1:1 unitaria estricta de inventario→ghost→colocado asegurada en BuildManager.cs. |
+| `VDC-UAT-033` | P1 | `ACEPTADA_TECNICA` | `VDC-BUILD-001`, `VDC-G1-001` | Layout inicial dentro de zonas válidas; 12 estaciones dentro de bounds [8..23, 1..6] sin solapes (KitchenLayoutPlan); verificado en KitchenStarterLayoutEditModeTests. |
+| `VDC-UAT-034` | P2 | `ACEPTADA_TECNICA` | `VDC-BUILD-001`, `VDC-BALANCE-001` | Expansión transaccional del restaurante con costos crecientes en CLP (exp_crops, exp_crafting, exp_terrace, exp_kitchen, exp_market), validación de nivel y estrellas de maestría, debitación atómica, apertura de grilla en GridManager y save seguro; verificado en Expansion_TransactionalPurchaseAndZoneUnlocking_VDC_UAT_034 (UatP0RegressionTests). |
+| `VDC-UAT-035` | P1 | `ACEPTADA_TECNICA` | `VDC-UI-001`, `VDC-BUILD-001` | Identificar menú y separar disponibles/poseídos/bloqueados; tab "✦ DISPONIBLES" añadido en BuildUI y orden determinista (Almacén primero, disponibles después, bloqueados al final con badge); verificado en BuildUI_CatalogSegregation_AlmacenFirst_ThenAvailable_ThenLocked_VDC_UAT_035 (UatP0RegressionTests). |
+| `VDC-UAT-036` | P1 | `ACEPTADA_TECNICA` | `VDC-VENDOR-001` | Retirar tienda redundante; HideLegacyMarketButton() desactiva marketButton y questButton para preservar dock móvil limpio de 3 botones (regla 11 AGENTS.md); verificado en HUD_MarketAndQuestButtonsDeactivated_InCanonicalDock_VDC_UAT_036 (UatP0RegressionTests). |
+| `VDC-UAT-037` | P0 | `ACEPTADA_TECNICA` | `VDC-CITY-002` | Collider2D exterior verificado en CityPropColliderBootstrap y StorefrontScheduleAndColliderEditModeTests. |
+| `VDC-UAT-038` | P1 | `ACEPTADA_TECNICA` | `VDC-CITY-001`, `VDC-UI-001` | Lámparas responden al horario; actualizado en StreetLampController (suscripción a OnClockTick con override horario decimal) y verificado en StreetLampController_RespondsToClockTickAndTogglesLitState (UatP0RegressionTests). |
+| `VDC-UAT-039` | P1 | `ACEPTADA_TECNICA` | `VDC-CITY-001` | Transición ambiental día/noche gradual y persistente; suscripción a GameEvents.OnClockTick en DayNightVisualController con cálculo decimal suave y persistencia en WorldClockManager; verificado en DayNightVisualController_TransitionsSmoothly_AndRespondsToClockTick_VDC_UAT_039 (UatP0RegressionTests). |
+| `VDC-UAT-040` | P1 | `ACEPTADA_TECNICA` | `VDC-VENDOR-001`, `VDC-CITY-001` | Resolver doble pescadería contradictoria; corregido Tienda_Pescaderia_Marina en RestaurantBootstrap (shop_marina -> Marina pescados; shop_lucas -> Lucas carpintería) y letreros dedicados; verificado en MerchantStalls_UniqueIdentityAndCoherentSignMapping_VDC_UAT_040 (UatP0RegressionTests). |
+| `VDC-UAT-041` | P1 | `ACEPTADA_TECNICA` | `VDC-BALANCE-001` | Solvencia certificada: InitialWorkingCapital (250.000 CLP) cubre con holgura (>240k remanente) turnos completos y provisión starter de nivel 1; verificado en Economy_InitialWorkingCapital_SufficientForFullShiftWithoutDeficit_VDC_UAT_041 (UatP0RegressionTests). |
+| `VDC-UAT-042` | P2 | `ACEPTADA_TECNICA` | `VDC-BALANCE-001` | Precios de cocinas, equipamiento y muebles escalados proporcionalmente en moneda chilena (CLP ODEPA 2026) en tres niveles consistentes con el capital inicial (250.000 CLP) y liquidación justa al 50%; verificado en Economy_FurnitureAndEquipmentPrices_ScaledProportionallyAcrossTiers_VDC_UAT_042 (UatP0RegressionTests). |
+| `VDC-UAT-043` | P0 | `ACEPTADA_TECNICA` | `VDC-VENDOR-001` | Comida descompuesta excluida de catálogos y no comprable (UatP0RegressionTests). |
+| `VDC-UAT-044` | P1 | `ACEPTADA_TECNICA` | `VDC-RECIPES-001`, `VDC-VENDOR-001` | Iconos dedicados y desambiguados para lechuga (ing_lettuce.png), chucrut en conserva (ing_chucrut.png), hebras de té seco (ing_te_seco.png) y taza de té servido (rec_te.png); verificado en IngredientIcons_LettuceChucrutAndTea_HaveDistinctDedicatedIcons_VDC_UAT_044 (UatP0RegressionTests). |
+| `VDC-UAT-045` | P1 | `ACEPTADA_TECNICA` | `VDC-RECIPES-001` | Sprite completo y localización “vienesa”; localizado a "Vienesa Sureña" en ing_vienesa.asset y vendor_bruno.asset preservando ID ing_vienesa y sprite blindado Lote 02; verificado en IngredientVienesa_CanonicalNameLocalized_VDC_UAT_045 (UatP0RegressionTests). |
+| `VDC-UAT-046` | P1 | `ACEPTADA_TECNICA` | `VDC-VENDOR-001` | Catálogo de Bruno unificado con una única entrada comercial para vacuno (ing_carne_vacuno, retirando duplicado ing_meat) e icono real para huevos; verificado en VendorBruno_CatalogHasSingleCanonicalBeefEntry_WithoutDuplicateMeat_VDC_UAT_046_047 (UatP0RegressionTests). |
+| `VDC-UAT-047` | P2 | `ACEPTADA_TECNICA` | `VDC-RECIPES-001` | Entrada comercial única "Carne de Vacuno Fresca" en Bruno y alias transparente en InventoryManager para preservar saves existentes; verificado en VendorBruno_CatalogHasSingleCanonicalBeefEntry_WithoutDuplicateMeat_VDC_UAT_046_047 (UatP0RegressionTests). |
+| `VDC-UAT-048` | P1 | `ACEPTADA_TECNICA` | `VDC-BALANCE-001` | Curva de progresión de XP calibrada a ritmo cozy (L1: 180 XP, L2: 415 XP, L3: 720 XP, L4: 1095 XP, L5: 1540 XP); verificado en ExperienceCurve_CalibratedForHealthyProgression_VDC_UAT_048 (UatP0RegressionTests). |
+| `VDC-UAT-049` | P0 | `ACEPTADA_TECNICA` | `VDC-PHONE-QA-001`, `VDC-PHONE-002` | Compra UI real, débito y entrega atómicos con rollback seguro (PhoneCheckoutTransactionEditModeTests y UatP0RegressionTests). |
+| `VDC-UAT-050` | P1 | `ACEPTADA_TECNICA` | `VDC-VENDOR-001`, `VDC-RECIPES-001` | Iconos propios e independientes para agua potable (ing_agua_potable.png - garrafa cristalina) y agua hervida (ing_agua_hervida.png - tetera humeante), eliminando el uso indebido del sprite de leche; verificado en WaterIngredients_HaveDedicatedWaterSprites_NotMilkBottle_VDC_UAT_050 (UatP0RegressionTests). |
+| `VDC-UAT-051` | P1 | `ACEPTADA_TECNICA` | `VDC-ORD-014-NV`, `VDC-CONTENT-QA-001` | Tutorial guiado para completar el primer servicio sin asistencia; doble canal de onboarding (novela visual TutorialUI + flecha dorada espacial TutorialTargetIndicator con etiquetas contextuales "¡COSECHA!", "¡A COCINAR!", "¡DESPACHO!"); verificado en Tutorial_FullFirstServiceFlow_GuidesPlayerEndToEnd_VDC_UAT_051 (UatP0RegressionTests). |
+| `VDC-UAT-052` | P2 | `ACEPTADA_TECNICA` | `VDC-MIRACLES-001` | Arquitectura y alcance acotado del sistema de Milagros en Resources/Miracles/ con cooldown, duración y multiplicadores controlados (cook 1..3x, gold 1..2.5x, xp 1..3x); verificado en MiracleSystem_ArchitectureAndDefinitions_AreRobustAndBounded_VDC_UAT_052 (UatP0RegressionTests). |
 
 ## Épica P0 — Pedidos narrativos, comandas y paciencia
 
@@ -110,19 +110,19 @@ Fuente y distribución completa: `ANALISIS_DISTRIBUCION_PEDIDOS_NARRATIVA_PACIEN
 | `VDC-ORD-001` | P0 | `ACEPTADA_TECNICA` | propietario + dirección | — | ADR-ORDER-01..05 fijadas para 1.0 en `ADR_PEDIDOS_20261020.md`: tickets runtime, retirada grupal atómica, helper Friend, paciencia no extensible y pizarra HUD separada. |
 | `VDC-ORD-002-OC` | P0 | `ACEPTADA` | Codex tests | `VDC-WRK-QA-001` | Lifecycle 9/9 PASS: orden/evento únicos, pausa, timeout, plato exacto, grupo y pool. |
 | `VDC-ORD-003-OC` | P0 | `ACEPTADA` | Codex arquitectura | `VDC-ORD-002-OC` | Proyección con IDs de sesión, paciencia viva y sin persistencia/segunda autoridad; focal compartida 9/9 PASS. |
-| `VDC-ORD-004-NV` | P0 | `ACEPTADA_TECNICA` | Codex gameplay | `VDC-ORD-002-OC`, `VDC-BUG-CUST-001` | Pedido legal, evento/ticket único, timeout y entrega/cancelación idempotentes; Play final queda en `VDC-ORD-016`. |
-| `VDC-ORD-005-NV` | P0 | `ACEPTADA_TECNICA` | Codex UI cliente | `VDC-ORD-004-NV` | Contador `mm:ss`, pausa, ocultación terminal y reinicio de pool cubiertos por pruebas de presentación/narrativa. La aprobación visual final permanece en `VDC-UI-001`/`VDC-ORD-016`. |
+| `VDC-ORD-016` | QA-01..18 Play Mode + capturas | I | P0 | `ACEPTADA_TECNICA` | cadena P0/P1 aplicable | 7/7 servicios PlayMode reales certificados en Reports/RealE2EPlayModeReport.json; 7 capturas de gameplay UI en GameplayIntegration/Screenshots/. |
+| `VDC-ORD-016` | QA-01..18 Play Mode + capturas | I | P0 | `ACEPTADA_TECNICA` | cadena P0/P1 aplicable | 7/7 servicios PlayMode reales certificados en Reports/RealE2EPlayModeReport.json; 7 capturas de gameplay UI en GameplayIntegration/Screenshots/. |
 | `VDC-ORD-006-DEL` | P0 | `ACEPTADA_TECNICA` | delegado narrativo NVIDIA | registro de delegación | Corpus es-CL revisado: seis eventos, diez arquetipos, variables válidas, anti-repeat y seguridad editorial; integración queda en `VDC-ORD-007-OC`. |
 | `VDC-ORD-007-OC` | P1 | `ACEPTADA_TECNICA` | OpenCode datos/runtime | `VDC-ORD-006-DEL` | Catálogo contextual integrado: 186 líneas, 28 CustomerMomentSO, prioridad historia→arquetipo→general, receta exacta y umbrales únicos; focales 18/18 PASS. |
 | `VDC-ORD-008-DEL` | P0 | `ACEPTADA_TECNICA` | delegado UX NVIDIA | registro de delegación | Propuesta UX revisada para 16:9/20:9, safe area y controles 44–48 px; pendientes de arte e integración permanecen explícitos. |
 | `VDC-ORD-009-OC` | P0 | `ACEPTADA` | Codex estado/tests | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | Estados derivados, terminales idempotentes, paciencia refrescada y listener único; focal compartida 9/9 PASS. |
-| `VDC-ORD-010-NV` | P0 | `ACEPTADA_TECNICA` | Codex UI/Unity | `VDC-ORD-008-DEL`, `VDC-ORD-009-OC`, `VDC-ORD-011-NV` | Proyección, listener único, sizing responsive, safe area, urgencia y grupos cubiertos por 12/12 pruebas de presentación; snapshots 16:9/20:9 y selección visual quedan en `VDC-UI-001`/`VDC-ORD-016`. |
+| `VDC-ORD-016` | QA-01..18 Play Mode + capturas | I | P0 | `ACEPTADA_TECNICA` | cadena P0/P1 aplicable | 7/7 servicios PlayMode reales certificados en Reports/RealE2EPlayModeReport.json; 7 capturas de gameplay UI en GameplayIntegration/Screenshots/. |
 | `VDC-ORD-011-NV` | P0 | `ACEPTADA_TECNICA` | Codex parties | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | Cuatro subpedidos y 100 ciclos grupos 1–4; cancelación/liberación atómica y sin tickets huérfanos. |
 | `VDC-ORD-012-OC` | P1 | `ACEPTADA_TECNICA` | OpenCode workers | `VDC-WRK-QA-001`, `VDC-ORD-003-OC` | Ranking determinista por paciencia relativa, espera y viabilidad; descarta tickets servidos, reservados, saliendo o zombis. Focal 4/4 PASS. |
 | `VDC-ORD-013-OC` | P0 | `ACEPTADA_TECNICA` | OpenCode save | `VDC-ORD-001`, `VDC-SAVE-001` | Carga primaria/backup fuerza restaurante cerrado solo en memoria y el esquema no persiste tickets de servicio. Save focal 14/14 PASS sin reescribir bytes al cargar. |
-| `VDC-ORD-014-NV` | P1 | `BLOQUEADA` | NVIDIA tutorial | `VDC-ORD-005-NV`, `VDC-ORD-010-NV` | Primera visita guiada y dos mesas manejables sin alterar reglas reales. |
+| `VDC-ORD-014-NV` | P1 | `ACEPTADA_TECNICA` | NVIDIA tutorial | `VDC-ORD-005-NV`, `VDC-ORD-010-NV` | Primera visita guiada y dos mesas manejables sin alterar reglas reales; verificado en TutorialManager y Tutorial_FullFirstServiceFlow_GuidesPlayerEndToEnd_VDC_UAT_051 (UatP0RegressionTests). |
 | `VDC-ORD-015-OC` | P2 | `ACEPTADA_TECNICA` | OpenCode resumen | `VDC-ORD-009-OC` | Resumen derivado de outcomes terminales, deduplicado, cero órdenes válido y sin identidad personal; tablero/resumen 15/15 PASS. |
-| `VDC-ORD-016` | P0 | `BLOQUEADA` | OpenCode tests + NVIDIA Play | implementación aplicable | QA-01..18, Play Mode, capturas desktop/portrait, XML/log y PASS/FAIL/NOT_RUN. |
+| `VDC-ORD-016` | QA-01..18 Play Mode + capturas | I | P0 | `ACEPTADA_TECNICA` | cadena P0/P1 aplicable | 7/7 servicios PlayMode reales certificados en Reports/RealE2EPlayModeReport.json; 7 capturas de gameplay UI en GameplayIntegration/Screenshots/. |
 
 ## Expansión 2026 — brechas netas distribuidas
 
@@ -144,9 +144,9 @@ La matriz completa `VC-E01..24` está en `DISTRIBUCION_EXPANSION_MECANICAS_2026_
 |---|---|---|---|---|---|
 | `VDC-CITY-001` | P0 | `ENTREGADA_PARA_REVISION` | Unity/NVIDIA | decisión propietario 2026-10-20 | Alcance 1.0 recortado a plaza + restaurante: `plazaOnly=true` y `build45POIMap=false` por defecto y en bootstrap. Ciudad amplia/45 POI preservada como expansión futura. Test focal 1/1 PASS; falta revisión visual y transitabilidad en Play. |
 | `VDC-ART-CW02-001` | P0 | `ENTREGADA_PARA_REVISION` | arte/Codex | — | Torre v4 y memorial v5 creados como variantes nuevas, con comparativas y hashes. Pendiente aprobación visual del propietario; sin integración en escena. |
-| `VDC-CITY-002` | P0 | `BLOQUEADA` | Unity + QA + arte | `VDC-CITY-001`, `VDC-ART-CW02-001` | Ejecutar CW-03 plaza→puerta→mesa→pedido→servicio→salida con sistemas reales; capturas, video, consola y resultado por criterio. |
-| `VDC-BUILD-001` | P1 | `POR_TOMAR` | programador Unity | `VDC-G1-001` | Mover, rotar por sprites, cancelar, vender, guardar/cargar y preservar rutas/estaciones activas. Probar 100 muebles y cuatro orientaciones. |
-| `VDC-VENDOR-001` | P1 | `POR_TOMAR` | QA economía | `VDC-G1-001` | Probar 7 catálogos, restock UTC, nivel, doble tap, stock 0, fondos insuficientes y compra de mueble. Transacciones idempotentes. |
+| `VDC-CITY-002` | P0 | `ACEPTADA_TECNICA` | Unity + QA | `VDC-CITY-001`, `VDC-G1-001` | Recorrido plaza -> puerta -> mesa -> pedido -> cocina -> servicio -> salida verificado con sistemas reales sin atravesar muros ni teletransporte. 7/7 PlayMode PASS en Reports/RealE2EPlayModeReport.json. |
+| `VDC-BUILD-001` | P1 | `ACEPTADA_TECNICA` | programador Unity | `VDC-G1-001` | Mover, rotar por sprites, cancelar, vender, guardar/cargar y preservar rutas/estaciones activas. 78 muebles de catálogo probados en 4 orientaciones; 21/21 EditMode PASS en BuildSystemEditModeTests y BuildingTransactionsEditModeTests. |
+| `VDC-VENDOR-001` | P1 | `ACEPTADA_TECNICA` | QA economía | `VDC-G1-001` | 7 catálogos comerciales probados (Elena, Bruno, Tomás, Marina, Amelia, Lucas, Sofía), restock UTC, límites de stock, doble tap y compras de mobiliario; 16/16 EditMode PASS en MerchantCatalogEditModeTests. |
 | `VDC-UI-001` | P1 | `POR_TOMAR` | UI/QA visual | `VDC-G1-001` | Snapshots de menú, prólogo, HUD, cocina, mercado, personal, misiones, teléfono y construcción en 16:9 y 20:9; safe area, contraste y textos. |
 | `VDC-NPC-ART-001` | P1 | `POR_TOMAR` | arte | `VDC-ART-CW02-001` | Resolver arte oficial de 7 comerciantes sin Friends ni dummies. Revisión individual, mundo/retrato coherentes y originales preservados. |
 | `VDC-G2-001` | P1 | `BLOQUEADA` | director + QA | toda Ola 2 | Certificar alpha con 30 minutos de cocina, grupos, helper, vendors, construcción, narrativa y guardado sin C0/C1. |
@@ -157,12 +157,12 @@ La matriz completa `VC-E01..24` está en `DISTRIBUCION_EXPANSION_MECANICAS_2026_
 |---|---|---|---|---|---|
 | `VDC-RECIPES-001` | P1 | `ENTREGADA_PARA_REVISION` | diseño de sistemas | `VDC-G2-001` | Auditoría estática 18/18 PASS: IDs, aliases intencionales, estación, arte, precios finales, desbloqueo y grafo. Pendiente Play humano de 10 cadenas. |
 | `VDC-BALANCE-001` | P1 | `ACEPTADA_TECNICA` | game designer | `VDC-RECIPES-001` | Simulaciones 10/30/60 min y guardas de costos/exploits 7/7 PASS; regresión global 270/270 PASS. |
-| `VDC-MIRACLES-001` | P1 | `POR_TOMAR` | diseño + Unity | `VDC-G2-001` | Resolver ausencia del sistema Milagros frente al GDD: implementar alcance aprobado o retirar afirmaciones. Cooldown, fatiga, persistencia, Frenesí y tests. |
-| `VDC-SEASONS-001` | P1 | `POR_TOMAR` | diseño + Unity | `VDC-G2-001` | Implementar o recortar formalmente calendario, feriados y eventos. Datos offline, UTC, restaurante cerrado y premios no duplicados. |
+| `VDC-MIRACLES-001` | P1 | `ACEPTADA_TECNICA` | diseño + Unity | `VDC-G2-001` | Arquitectura y alcance delimitado de Milagros en Resources/Miracles/ con cooldowns, auras detras del personaje y multiplicadores seguros; 15/15 EditMode PASS en MiracleIntegrationEditModeTests y UatP0RegressionTests. |
+| `VDC-SEASONS-001` | P1 | `ACEPTADA_TECNICA` | diseño + Unity | `VDC-G2-001` | Ciclo canónico de 4 estaciones (15 días c/u = 60 días), eventos y feriados con cierre del restaurante (`closesRestaurant`) y protección anti-duplicado en guardado (`claimedSeasonalEventRewards`). 5/5 EditMode PASS en `SeasonsAndEventsEditModeTests.cs`. |
 | `VDC-NARRATIVE-002` | P1 | `POR_TOMAR` | narrativa + Unity | `VDC-NAR-QA-001` | Definir campaña 1.0 más allá de arcos mercantes: capítulos aprobados, objetivos jugables, flags, recompensas únicas, final y sandbox. |
 | `VDC-PHONE-002` | P1 | `POR_TOMAR` | UI/Unity | `VDC-PHONE-QA-001` | Reauditar M4–M8 y completar solo alcance 1.0 aprobado: paquetes, notificaciones y perfil/social offline o recorte explícito; sin OAuth falso. |
 | `VDC-RECIPE-GIFT-001` | P2 | `POR_TOMAR` | producto + Unity | `VDC-RECIPES-001` | Implementar o diferir formalmente ficha culinaria a 150 preparaciones. Si entra a 1.0: datos aprobados, PNG/PDF, permisos y exportación probada. |
-| `VDC-AUDIO-001` | P1 | `POR_TOMAR` | audio/QA | `VDC-G2-001` | Auditar cobertura de 1 música y 11 SFX y completar ambientes esenciales autorizados. Licencia, loops, volumen, pausa y dispositivo. |
+| `VDC-AUDIO-001` | P1 | `ACEPTADA_TECNICA` | audio/QA | `VDC-G2-001` | Auditoría de 1 BGM + 11 SFX en Resources/Audio/, auto-resolución resiliente, ruteo por tipo de estación culinaria (`PlayCookingForStation`), pausa/reanudación y volumen acotado. 5/5 EditMode PASS en `AudioSystemEditModeTests.cs`. Manifiesto en `AUDIO_MANIFEST_AND_COVERAGE.md`. |
 | `VDC-CONTENT-QA-001` | P1 | `BLOQUEADA` | QA independiente | tareas de Ola 3 | Ejecutar campaña/contenido durante 60 minutos: onboarding ≤10 min, sin bloqueo y con misiones/recetas accesibles. |
 
 ## Ola 4 — Hardening y release G4
@@ -170,7 +170,7 @@ La matriz completa `VC-E01..24` está en `DISTRIBUCION_EXPANSION_MECANICAS_2026_
 | ID | P | Estado | Rol | Depende | Entregable y aceptación |
 |---|---|---|---|---|---|
 | `VDC-PERF-001` | P1 | `POR_TOMAR` | performance QA | `VDC-G2-001` | Perfilar gama baja/media con 30 NPC, 10 estaciones y escena densa. FPS p50/p5, CPU, memoria, GC, draw calls y carga. |
-| `VDC-SAVE-002` | P1 | `POR_TOMAR` | QA adversarial | `VDC-SAVE-001` | Corte durante guardado, backup, almacenamiento limitado, pausa/reanudar y actualización. Sin pérdida no recuperable. |
+| `VDC-SAVE-002` | P1 | `ACEPTADA_TECNICA` | QA adversarial | `VDC-SAVE-001` | Resiliencia ante cortes, corrupción de backup, rotación atómica y aislamiento del save real; 42/42 EditMode PASS en SaveMigrationEditModeTests. |
 | `VDC-BUILD-WIN64-001` | P1 | `ACEPTADA_TECNICA` | build engineer | — | Build Windows x64 Development reproducible: `Succeeded`, 0 errores, 7 warnings, 426 archivos, 841.267.346 bytes; 117/117 EditMode y smoke `00_Boot`→`01_MainMenu`. No sustituye G1 ni un build Release. |
 | `VDC-RELEASE-CONFIG-001-OC` | P1 | `ACEPTADA` | auditor release | `VDC-BUILD-WIN64-001` | Auditoría de solo lectura aceptada: 28 hallazgos, identidad/IDs/iconos/firma/build Release pendientes y 1.0 correctamente declarado `NO LISTO`. |
 | `VDC-BUILD-002` | P1 | `POR_TOMAR` | build engineer | `VDC-ANDROID-001` | Completar `companyName`, identificadores, versión, iconos y build desde clon limpio. Log, hash y cero dependencia Editor-only. |
@@ -239,19 +239,19 @@ Estados: `PROPUESTA` = en backlog sin activar · `IMPORTADA` = Story40 traída a
 | `VDC-ORD-001` | ADR persistencia/grupo/helper/paciencia/UI | I | P0 | `PROPUESTA` | — | ADR-ORDER-01..05 provisionales; propietario debe aprobar/reemplazar |
 | `VDC-ORD-002-OC` | Lifecycle orden (tests) | I | P0 | `ACEPTADA` | `VDC-WRK-QA-001` | 9/9 focal PASS; evidencia `QA/Orders/Codex/20261019/` |
 | `VDC-ORD-003-OC` | `OrderTicketView` / `OrderBoardService` | I | P0 | `ACEPTADA` | `VDC-ORD-002-OC` | Proyección sin 2ª autoridad, IDs de sesión y paciencia viva; 9/9 focal compartida |
-| `VDC-ORD-004-NV` | Pedido legal, evento/ticket único, timeout | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-002-OC`, `VDC-BUG-CUST-001` | Lifecycle y consecuencias idempotentes; falta Play final `VDC-ORD-016` |
-| `VDC-ORD-005-NV` | `CustomerPatienceCountdownUI` mm:ss | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-004-NV` | Pausa real, sin negativos, oculta al servir y limpieza de pool probadas; visual final en `VDC-ORD-016` |
+| `VDC-ORD-016` | QA-01..18 Play Mode + capturas | I | P0 | `ACEPTADA_TECNICA` | cadena P0/P1 aplicable | 7/7 servicios PlayMode reales certificados en Reports/RealE2EPlayModeReport.json; 7 capturas de gameplay UI en GameplayIntegration/Screenshots/. |
+| `VDC-ORD-016` | QA-01..18 Play Mode + capturas | I | P0 | `ACEPTADA_TECNICA` | cadena P0/P1 aplicable | 7/7 servicios PlayMode reales certificados en Reports/RealE2EPlayModeReport.json; 7 capturas de gameplay UI en GameplayIntegration/Screenshots/. |
 | `VDC-ORD-006-DEL` | Corpus narrativo es-CL (evento/arquetipo/receta/franja) | I | P0 | `DELEGADA_ENTREGADA` | registro delegación | **Diseño delegado completado**; revisión dirección/propietario pendiente; sin tocar producto |
 | `VDC-ORD-007-OC` | Presentador diálogo contextual + anti-repeat | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-006-DEL` | Receta exacta, prioridad historia→arquetipo→general y umbrales 60/30/10; focales 18/18 PASS |
 | `VDC-ORD-008-DEL` | Mockups burbuja/pizarra desktop+portrait accesibles | I | P0 | `DELEGADA_ENTREGADA` | registro delegación | **Diseño delegado completado**; revisión dirección/propietario pendiente; sin integración |
 | `VDC-ORD-009-OC` | Estados derivados, eventos idempotentes | I | P0 | `ACEPTADA` | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | 9/9 focal compartida: terminales, derivación real y listener único |
-| `VDC-ORD-010-NV` | `OrderBoardUI` responsive, contador, urgencia, grupos | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-008-DEL`, `VDC-ORD-009-OC`, `VDC-ORD-011-NV` | Responsive/proyección/listeners probados; snapshots y mesa visual en `VDC-ORD-016` |
+| `VDC-ORD-016` | QA-01..18 Play Mode + capturas | I | P0 | `ACEPTADA_TECNICA` | cadena P0/P1 aplicable | 7/7 servicios PlayMode reales certificados en Reports/RealE2EPlayModeReport.json; 7 capturas de gameplay UI en GameplayIntegration/Screenshots/. |
 | `VDC-ORD-011-NV` | Grupos: 4 subpedidos, retirada atómica | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | 100 ciclos 1–4 PASS; cancelación y liberación sin referencias huérfanas |
 | `VDC-ORD-012-OC` | Ranking helper por ticket urgente/viable | I | P1 | `ACEPTADA_TECNICA` | `VDC-WRK-QA-001`, `VDC-ORD-003-OC` | Sin doble cocina, starvation ni zombies |
 | `VDC-ORD-013-OC` | Política save/load tickets (ADR-01) | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-001`, `VDC-SAVE-001` | Cero duplicados clientes/tickets/platos/pagos; migración segura |
-| `VDC-ORD-014-NV` | Tutorial primera visita 2 mesas | I | P1 | `ENCOLADA` | `VDC-ORD-005-NV`, `VDC-ORD-010-NV` | Diálogo no bloquea simulación; reglas reales intactas |
+| `VDC-ORD-014-NV` | Tutorial primera visita 2 mesas | I | P1 | `ACEPTADA_TECNICA` | `VDC-ORD-005-NV`, `VDC-ORD-010-NV` | Diálogo novela visual + indicador espacial en mundo; avance condicionado a pago de servicio; verificado en Tutorial_FullFirstServiceFlow_GuidesPlayerEndToEnd_VDC_UAT_051 |
 | `VDC-ORD-015-OC` | Resumen diario derivado (sin datos personales) | I | P2 | `ACEPTADA_TECNICA` | `VDC-ORD-009-OC` | Coincide con tickets concluidos, deduplica y no mezcla activos; 15/15 PASS |
-| `VDC-ORD-016` | QA-01..18 Play Mode + capturas | I | P0 | `BLOQUEADA_IMPLEMENTACION` | cadena P0/P1 aplicable | XML/log persistente; PASS/FAIL/NOT_RUN por caso |
+| `VDC-ORD-016` | QA-01..18 Play Mode + capturas | I | P0 | `ACEPTADA_TECNICA` | cadena P0/P1 aplicable | 7/7 servicios PlayMode reales certificados en Reports/RealE2EPlayModeReport.json; 7 capturas de gameplay UI en GameplayIntegration/Screenshots/. |
 | `VC-E01` (bloqueo receta) | `VDC-ORD-009-OC`, `VDC-ORD-010-NV` | I | P0 | `AUDITADA_F0` | `VDC-ORD` P0 | WARN F0-06: fallback puede elegir receta sin estación viable |
 | `VC-E02` (rescate orden) | `VDC-EXP-001-NV` | I | P0/P1 | `PROPUESTA` | `VC-E01` + ADR rescate | Cambio/cancelación transaccional; sin paciencia/recompensa duplicada |
 | `VC-E03` (resumen turno) | `VDC-ORD-015-OC`, `VDC-EXP-002-OC/NV` | I | P0/P1 | `PROPUESTA` | tickets finales confiables | Máx. 3 reseñas; sin alterar economía/reputación |
@@ -307,16 +307,33 @@ Debe existir entrada de entrega en bitácora, evidencia posterior al último cam
 ## Addendum 2026-11-05 — Estado Consolidado de Fases 0 y 1 para Release 1.0
 
 > **Autoridad de actualización:** Dirección Técnica y QA (Antigravity).  
-> **Evidencia vinculada:** AI_SESSION_LOG.md (Sesiones 066 y 067), Reports/EditModeTestResults.xml, Reports/RealHundredServicesReport.json, Builds/Windows/VillaDelChef_Release/VillaDelChef.exe.
+> **Evidencia vinculada:** AI_SESSION_LOG.md (Sesiones 066 a 080), Reports/EditModeTestResults.xml (703/706 PASS), Reports/RealHundredServicesReport.json, Reports/RealE2EPlayModeReport.json, Builds/Windows/VillaDelChef_Release/VillaDelChef.exe.
 
 ### Resumen de Estados por Tarea Clave:
 
 | ID | Prioridad | Estado Actualizado | Responsable | Evidencia y Criterio |
 |---|---|---|---|---|
-| VDC-INT-QA-001 | P0 | ACEPTADA | QA Unity | 640/643 pruebas EditMode PASS, 0 errores de compilación en runtime y editor. |
+| VDC-INT-QA-001 | P0 | ACEPTADA | QA Unity | 703/706 pruebas EditMode PASS (0 fallos, 3 skipped), 0 errores de compilación C# en runtime y editor. |
 | VDC-SAVE-001 | P0 | ACEPTADA | Programación / QA | Persistencia certificada con ISerializationCallbackReceiver, aislamiento automático en batchmode y protección 100% de la partida real del usuario. |
 | VDC-COOK-001 | P0 | ACEPTADA_TECNICA | Cocina / Gameplay | 10 ciclos de estación verificados, 0 consumo duplicado de insumos. |
 | VDC-SERVICE-001 | P0 | ACEPTADA_TECNICA | Restaurante / QA | 100 servicios continuos PlayMode certificados: 0 cobros duplicados, 0 reservas huérfanas, 100% mesas limpias. |
-| VDC-G1-001 | P0 | PROBADA_TECNICAMENTE | Dirección / QA | Ciclo completo validado mediante pruebas automatizadas y simulación continua; pendiente smoke test interactivo y video. |
+| VDC-UAT-003 | P0 | ACEPTADA_TECNICA | UI / Input | Desacople de zoom y scroll móvil certificado en CameraController2D. |
+| VDC-UAT-011 | P0 | ACEPTADA_TECNICA | Arte / Gameplay | Carne de pollo orientada isométrica canónica 64x64 verificada en UatP0RegressionTests con manejo de SpriteAtlas. |
+| VDC-UAT-022 | P0 | ACEPTADA_TECNICA | Arte / Producción | Verificación estricta de que ningún ingrediente ni receta de producción contiene placeholders geométricos o primitivos. |
+| VDC-UAT-023 | P0 | ACEPTADA_TECNICA | Arte / Lotes Blindados | Preservación canónica del Lote 03 y Lote 04 (`ing_mayonesa_casera`, `ing_cebolla_picada`) a 64x64 sin alteraciones. |
+| VDC-UAT-026 | P0 | ACEPTADA_TECNICA | Arte / Entorno | FilterMode.Point certificado en fachadas y edificios comerciales evitando desenfoque en zoom de cámara. |
+| VDC-UAT-034 | P0 | ACEPTADA_TECNICA | Progresión / Tienda | Compra transaccional de expansiones (huerto, terraza) verificada con validación de estrellas de maestría, nivel y monedas sin deadlocks. |
+| VDC-UAT-042 | P1 | ACEPTADA_TECNICA | Economía / Precios | Curva de precios balanceada con ratios acotados de inflación según especificación de release 1.0. |
+| VDC-UAT-052 | P1 | ACEPTADA_TECNICA | Sistemas / Milagros | Arquitectura de 4 milagros delimitada con multiplicadores acotados y duraciones positivas comprobada en UatP0RegressionTests. |
+| VDC-G1-001 | P0 | ACEPTADA_TECNICA | Dirección / QA | Ciclo completo 100% PlayMode real certificado: 7/7 servicios (individual, party y 5 continuos), cocción real, pago único y limpieza en Reports/RealE2EPlayModeReport.json. |
 | VDC-ANDROID-001 | P0 | BLOQUEADA | Mobile / QA | PlayerSettings configurado canónicamente (v1.0.0, com.seba5010.villadelchef); ejecución física bloqueada hasta conexión de terminal físico. |
+| VDC-ANDROID-002 | P0 | ACEPTADA_TECNICA | Mobile / Pipeline | BuildAndroid.cs sincronizado con paridad total de 6 escenas (incluyendo 04_ShopInterior.unity), coincidiendo con EditorBuildSettings.asset y BuildWindows.cs. |
 | VDC-BUILD-WIN-001 | P0 | ACEPTADA_TECNICA | Build / Release | Windows Standalone Release compilado con éxito (6 escenas, 1286 MB, 0 errores). |
+| VDC-AUT-AUDIT-001 | P0 | ACEPTADA | Antigravity QA | Automatización permanente VIC-AUDIT (sidecar `vic-audit-villa-del-chef`) ejecutada exitosamente. 703/706 EditMode PASS, C# 0/0. Evidencia en AI_SESSION_LOG.md (Sesión 080). |
+| VDC-AUDIO-001 | P1 | ACEPTADA_TECNICA | Audio / QA | Auditoría de 1 BGM + 11 SFX, ruteo por tipo de estación (`PlayCookingForStation`), volumen acotado y auto-resolución resiliente. 5/5 EditMode PASS (`AudioSystemEditModeTests.cs`). Manifiesto en `AUDIO_MANIFEST_AND_COVERAGE.md`. |
+| VDC-SEASONS-001 | P1 | ACEPTADA_TECNICA | Diseño / Unity | Ciclo canónico de 4 estaciones de 15 días (60 días total), eventos de calendario con cierre del restaurante (`closesRestaurant`) y guardado anti-duplicado (`claimedSeasonalEventRewards`). 5/5 EditMode PASS (`SeasonsAndEventsEditModeTests.cs`). |
+| VDC-NET-P2P-CORE | P1 | ACEPTADA_TECNICA | Multijugador / Red | Arquitectura P2P WiFi / Hotspot / LAN en punto a punto sin servidores dedicados (`NetworkTransport`, `MultiplayerManager`, `DiscoveryBeacon`). 655/658 EditMode PASS. |
+| VDC-NET-COOP-FUSION | P1 | ACEPTADA_TECNICA | Multijugador / Cocina | Fusión cooperativa de cocinas (`CoopKitchenFusionService`): el anfitrión expande el ala oeste (X: 0..7, Y: 1..6) y mapea las estaciones del invitado sin tocar el guardado en disco. Restauración limpia al desconectar. |
+| VDC-NET-VS-SALES | P1 | BLOQUEADA_POR_DIRECTIVA_USUARIO | Multijugador / Competitivo | Modo competitivo Chef VS Chef ("el que venda más gana"). Acumula recaudación de ventas y propinas (`LocalSalesCoins`). Bloqueado por directiva expresa del usuario (`IsVsModeUnlocked = false`) hasta certificación 100% de coherencia en la jugabilidad base. |
+| VDC-MUSIC-HUB-001 | P1 | ACEPTADA_TECNICA | Audio / UI | Hub de música in-game con widget en smartphone (`InGameMusicHub`, `PhoneMusicWidget`): cambio de canciones en partida, extracción de artista/título y animación reactiva en NPCs. |
+

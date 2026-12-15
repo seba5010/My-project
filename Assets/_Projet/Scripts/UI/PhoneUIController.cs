@@ -33,9 +33,19 @@ namespace VillaDelChef.UI
     /// </summary>
     public sealed partial class PhoneUIController : MonoBehaviour
     {
-        public static PhoneUIController Instance => active;
+        public static PhoneUIController Instance
+        {
+            get
+            {
+                if (active == null)
+                {
+                    active = UnityEngine.Object.FindAnyObjectByType<PhoneUIController>(FindObjectsInactive.Include);
+                }
+                return active;
+            }
+        }
 
-        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes, Recetario, RecetaPagina, RecetarioLaboratorio, Misiones }
+        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes, Recetario, RecetaPagina, RecetarioLaboratorio, Misiones, Multijugador, Mapa }
         public enum ShopCategory { Todos = 0, Verduras = 1, Carnes = 2, Despensa = 3, Condimentos = 4, Procesados = 5, Semillas = 6, Decoracion = 7 }
         public enum ChatSubtab { Conversaciones, Amigos }
 
@@ -48,6 +58,7 @@ namespace VillaDelChef.UI
         private RectTransform panel;
         private CanvasGroup panelGroup;
         private RectTransform phoneTab;
+        private RectTransform mapTab;
         private RectTransform screenContent;
         private Text heading;
         private Text phoneTabText;
@@ -98,8 +109,8 @@ namespace VillaDelChef.UI
         private float refreshTimer;
 
         // Dimensiones Canónicas del Smartphone (Proporción Óptima de Pantalla Completa Móvil)
-        private const float PanelWidth = 480f;
-        private const float PanelHeight = 960f;
+        public const float PanelWidth = 480f;
+        public const float PanelHeight = 960f;
         private float openOffset = -24f;
         private float bottomOffset = 110f;
 
@@ -163,12 +174,69 @@ namespace VillaDelChef.UI
 
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if ((scene.name != "02_Restaurant" && scene.name != "Restaurant") || active != null) return;
+            if (scene.name == "00_Boot" || scene.name == "01_MainMenu") return;
+            if (active != null && active.phoneCanvas != null && active.phoneTab != null) return;
+
+            if (scene.name.StartsWith("02_Restaurant") || scene.name == "Restaurant" || UnityEngine.Object.FindAnyObjectByType<HUDController>(FindObjectsInactive.Include) != null)
+            {
+                EnsureInstalled();
+            }
+        }
+
+        /// <summary>
+        /// Asegura que exista una instancia activa de PhoneUIController y que su interfaz esté construida.
+        /// Llamado automáticamente por HUDController y hooks de escena para garantizar la presencia
+        /// de la pestaña del teléfono en todas las escenas jugables con HUD.
+        /// </summary>
+        public static PhoneUIController EnsureInstalled()
+        {
+            PhoneUIController current = Instance;
+            if (current != null)
+            {
+                current.EnsureUIBuilt();
+                if (current.phoneTab != null)
+                {
+                    current.phoneTab.gameObject.SetActive(!current.IsBuildModeBlocked);
+                }
+                if (current.mapTab != null)
+                {
+                    current.mapTab.gameObject.SetActive(!current.IsBuildModeBlocked);
+                }
+                return current;
+            }
+
+            PhoneUIController existing = UnityEngine.Object.FindAnyObjectByType<PhoneUIController>(FindObjectsInactive.Include);
+            if (existing != null)
+            {
+                active = existing;
+                existing.gameObject.SetActive(true);
+                existing.EnsureUIBuilt();
+                if (existing.phoneTab != null)
+                {
+                    existing.phoneTab.gameObject.SetActive(!existing.IsBuildModeBlocked);
+                }
+                if (existing.mapTab != null)
+                {
+                    existing.mapTab.gameObject.SetActive(!existing.IsBuildModeBlocked);
+                }
+                return existing;
+            }
+
             GameObject go = new GameObject("VillaPhone_Runtime");
             go.AddComponent<PhoneShopService>();
             go.AddComponent<CustomRadioManager>();
             go.AddComponent<UnifiedMusicHub>();
-            go.AddComponent<PhoneUIController>();
+            var controller = go.AddComponent<PhoneUIController>();
+            controller.EnsureUIBuilt();
+            if (controller.phoneTab != null)
+            {
+                controller.phoneTab.gameObject.SetActive(!controller.IsBuildModeBlocked);
+            }
+            if (controller.mapTab != null)
+            {
+                controller.mapTab.gameObject.SetActive(!controller.IsBuildModeBlocked);
+            }
+            return controller;
         }
 
         private void Awake()
@@ -223,6 +291,7 @@ namespace VillaDelChef.UI
             {
                 if (opened) ForceClosePhone();
                 if (phoneTab != null) phoneTab.gameObject.SetActive(false);
+                if (mapTab != null) mapTab.gameObject.SetActive(false);
                 if (phoneCanvas != null)
                 {
                     var cg = phoneCanvas.GetComponent<CanvasGroup>();
@@ -234,6 +303,7 @@ namespace VillaDelChef.UI
             else
             {
                 if (phoneTab != null) phoneTab.gameObject.SetActive(true);
+                if (mapTab != null) mapTab.gameObject.SetActive(true);
                 if (phoneCanvas != null)
                 {
                     var cg = phoneCanvas.GetComponent<CanvasGroup>();
@@ -258,10 +328,7 @@ namespace VillaDelChef.UI
 
         private void HandleClockTick(int hour, int minute, string intervalName)
         {
-            // El evento se emite después de incrementar el minuto canónico.
-            // Refrescar aquí elimina el desfase de un frame frente al HUD,
-            // incluso si PhoneUIController.Update corre antes que WorldClockManager.
-            if (opened) RefreshClockDisplay();
+            RefreshClockDisplay(hour, minute);
         }
 
         private void OnDestroy()
@@ -269,6 +336,11 @@ namespace VillaDelChef.UI
             DisconnectMusicHub();
             if (active == this) active = null;
             if (phoneCanvas != null) RemoveUIObject(phoneCanvas.gameObject);
+        }
+
+        private static Sprite LoadSprite(string resourcePath)
+        {
+            return string.IsNullOrEmpty(resourcePath) ? null : Resources.Load<Sprite>(resourcePath);
         }
 
         private void LoadResources()
@@ -358,10 +430,10 @@ namespace VillaDelChef.UI
             float bottom = Mathf.Max(0, safe.yMin) / scale;
             // Fit the entire chassis within the safe area in canvas units.
             float availableWidth = Mathf.Max(1f, safe.width / scale - 48f);
-            float tabFit = Mathf.Min(availableWidth / 215f, Mathf.Max(1f, 44f / (62f * scale)));
+            float tabFit = Mathf.Clamp(availableWidth / 215f, 0.7f, 1f);
             float phoneBottom = Mathf.Max(110f, 22f + 62f * tabFit + 16f);
             float availableHeight = Mathf.Max(1f, safe.height / scale - phoneBottom - 24f);
-            float fit = Mathf.Min(availableWidth / PanelWidth, availableHeight / PanelHeight);
+            float fit = Mathf.Min(1f, Mathf.Min(availableWidth / PanelWidth, availableHeight / PanelHeight));
             panel.localScale = new Vector3(fit, fit, 1f);
             openOffset = -24f - right;
             bottomOffset = phoneBottom + bottom;
@@ -371,6 +443,16 @@ namespace VillaDelChef.UI
             ApplyPhoneReveal();
             phoneTab.anchoredPosition = new Vector2(-24f - right, 22f + bottom);
             phoneTab.localScale = new Vector3(tabFit, tabFit, 1f);
+            var tabJuice = phoneTab.GetComponent<VillaDelChef.UI.MainMenu.JuicyButton>();
+            if (tabJuice != null) tabJuice.SetBaseScale(phoneTab.localScale);
+            if (mapTab != null)
+            {
+                bool isMobile = MobileTouchControlsUI.IsMobilePlatform();
+                float mapX = isMobile ? -140f - right : -24f - right;
+                float mapY = isMobile ? 102f + bottom : 94f + bottom;
+                mapTab.anchoredPosition = new Vector2(mapX, mapY);
+                mapTab.localScale = new Vector3(tabFit, tabFit, 1f);
+            }
         }
 
         private void OnRectTransformDimensionsChange()
@@ -435,12 +517,19 @@ namespace VillaDelChef.UI
         /// Sincroniza inmediatamente la barra de estado con el reloj del mundo.
         /// La auditoría y los cambios de hora no deben esperar al refresco periódico.
         /// </summary>
-        public void RefreshClockDisplay()
+        public void RefreshClockDisplay(int? hour = null, int? minute = null)
         {
             if (statusBarClock == null) return;
-            statusBarClock.text = WorldClockManager.Instance != null
-                ? WorldClockManager.Instance.GetFormattedTimeString()
-                : DateTime.Now.ToString("HH:mm");
+            if (hour.HasValue && minute.HasValue)
+            {
+                statusBarClock.text = $"{hour.Value:D2}:{minute.Value:D2}";
+            }
+            else
+            {
+                statusBarClock.text = WorldClockManager.Instance != null
+                    ? WorldClockManager.Instance.GetFormattedTimeString()
+                    : DateTime.Now.ToString("HH:mm");
+            }
         }
 
         private void ApplyPhoneReveal()
@@ -459,10 +548,15 @@ namespace VillaDelChef.UI
         {
             if (!pendingScreenLayout || screenContent == null || !panel.gameObject.activeInHierarchy) return;
             pendingScreenLayout = false;
-            foreach (Button button in panel.GetComponentsInChildren<Button>(true))
-                if (button.GetComponent<JuicyButton>() == null) button.gameObject.AddComponent<JuicyButton>();
-            LayoutRebuilder.ForceRebuildLayoutImmediate(screenContent);
-            if (currentView == View.Carta) FitDishMenuCards();
+            if (currentView == View.Carta)
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate(screenContent);
+                FitDishMenuCards();
+            }
+            else
+            {
+                LayoutRebuilder.MarkLayoutForRebuild(screenContent);
+            }
             foreach (LayoutElement element in screenContent.GetComponentsInChildren<LayoutElement>())
             {
                 var vertical = element.transform.parent.GetComponent<VerticalLayoutGroup>();
@@ -490,6 +584,14 @@ namespace VillaDelChef.UI
             {
                 BuildUI();
             }
+            if (phoneTab != null)
+            {
+                phoneTab.gameObject.SetActive(!IsBuildModeBlocked);
+            }
+            if (mapTab != null)
+            {
+                mapTab.gameObject.SetActive(!IsBuildModeBlocked);
+            }
             ApplySafeArea();
         }
 
@@ -514,6 +616,7 @@ namespace VillaDelChef.UI
 
             Image tabImg = phoneTab.gameObject.AddComponent<Image>();
             ApplySprite(tabImg, hudTabSprite, hudTabSprite != null ? Color.white : new Color(0.24f, 0.16f, 0.10f, 1f));
+            tabImg.raycastTarget = true;
             Button tabBtn = phoneTab.gameObject.AddComponent<Button>();
             tabBtn.targetGraphic = tabImg;
             ApplyButtonColors(tabBtn);
@@ -569,6 +672,8 @@ namespace VillaDelChef.UI
             phoneTabBadgeText = AddFullText(bRt, "0", 14, TextAnchor.MiddleCenter, DarkText, true);
             phoneTabBadgeText.raycastTarget = false;
             phoneTabBadgeObj.SetActive(false);
+
+            BuildQuickMapTab();
 
             // 2. Chasis del Teléfono (Smartphone Sleek Bezel)
             panel = NewUIObject("SlidingSmartphone", phoneCanvas.transform).GetComponent<RectTransform>();
@@ -678,6 +783,19 @@ namespace VillaDelChef.UI
             GameObject canvasObj = GameObject.Find("PhoneCanvas_Root");
             if (canvasObj == null)
             {
+                var allCanvases = UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include);
+                for (int i = 0; i < allCanvases.Length; i++)
+                {
+                    if (allCanvases[i] != null && allCanvases[i].name == "PhoneCanvas_Root")
+                    {
+                        canvasObj = allCanvases[i].gameObject;
+                        canvasObj.SetActive(true);
+                        break;
+                    }
+                }
+            }
+            if (canvasObj == null)
+            {
                 canvasObj = new GameObject("PhoneCanvas_Root", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             }
             Canvas canvas = canvasObj.GetComponent<Canvas>();
@@ -685,19 +803,26 @@ namespace VillaDelChef.UI
             canvas.sortingOrder = 850;
 
             CanvasScaler scaler = canvasObj.GetComponent<CanvasScaler>();
+            if (scaler == null) scaler = canvasObj.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 0.5f;
             scaler.dynamicPixelsPerUnit = 3f;
             scaler.referencePixelsPerUnit = 100f;
 
+            if (canvasObj.GetComponent<GraphicRaycaster>() == null)
+            {
+                canvasObj.AddComponent<GraphicRaycaster>();
+            }
+
             if (EventSystem.current == null)
             {
-#if UNITY_2023_1_OR_NEWER
-                if (FindAnyObjectByType<EventSystem>() == null)
-#else
-                if (FindObjectOfType<EventSystem>() == null)
-#endif
+                var existingEs = UnityEngine.Object.FindAnyObjectByType<EventSystem>(FindObjectsInactive.Include);
+                if (existingEs != null)
+                {
+                    existingEs.gameObject.SetActive(true);
+                }
+                else
                 {
                     new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
                 }
@@ -708,8 +833,11 @@ namespace VillaDelChef.UI
 
         private void BuildTopBar(RectTransform parent)
         {
-            // Barra de Estado (Signal, Reloj, Batería)
+            // Barra de Estado (Signal, Reloj, Batería) aislada en sub-Canvas para no invalidar todo el teléfono al avanzar el reloj
             RectTransform statusBar = NewUIObject("StatusBar", parent).GetComponent<RectTransform>();
+            Canvas statusSubCanvas = statusBar.gameObject.AddComponent<Canvas>();
+            statusSubCanvas.overrideSorting = false;
+            statusSubCanvas.pixelPerfect = false;
             statusBar.anchorMin = new Vector2(0, 1);
             statusBar.anchorMax = new Vector2(1, 1);
             statusBar.pivot = new Vector2(0.5f, 1);
@@ -789,6 +917,8 @@ namespace VillaDelChef.UI
         public void TogglePhone()
         {
             if (IsBuildModeBlocked) return;
+            if (panel == null || phoneTab == null) EnsureUIBuilt();
+            if (panel == null) return;
             opened = !opened;
             if (opened)
             {
@@ -803,6 +933,8 @@ namespace VillaDelChef.UI
         public void OpenToView(View view)
         {
             if (IsBuildModeBlocked) return;
+            if (panel == null || phoneTab == null) EnsureUIBuilt();
+            if (panel == null) return;
             if (!opened)
             {
                 opened = true;
@@ -823,6 +955,8 @@ namespace VillaDelChef.UI
                 case View.Chat: ShowChat(); break;
                 case View.Perfil: ShowProfile(); break;
                 case View.Carta: ShowDishMenu(); break;
+                case View.Multijugador: ShowMultijugador(); break;
+                case View.Mapa: ShowMapa(); break;
                 default: ShowHome(); break;
             }
         }
@@ -830,7 +964,7 @@ namespace VillaDelChef.UI
         private void NavigateBack()
         {
             if (currentView == View.RecetaPagina || currentView == View.RecetarioLaboratorio) ShowRecipeBook();
-            else if (currentView == View.Recetario || currentView == View.Misiones) ShowHome();
+            else if (currentView == View.Recetario || currentView == View.Misiones || currentView == View.Multijugador || currentView == View.Mapa) ShowHome();
             else if (currentView == View.Carrito || currentView == View.CarritoResultado) ShowShop();
             else if (currentView == View.CartaDetalle) ShowDishMenu();
             else if (currentView != View.Inicio) ShowHome();
@@ -892,8 +1026,8 @@ namespace VillaDelChef.UI
             AddTextShadow(logoTxt, new Color(0.15f, 0.08f, 0.02f, 0.12f), new Vector2(0.5f, -0.5f));
             AddLabel(logoCard, "Tu rincón del Valle de Elqui", 18, TextAnchor.MiddleCenter, DarkText, false, 24);
 
-            // Six apps in two rows, including the restaurant dish catalog.
-            RectTransform gridContainer = AddCard("AppGridContainer", 408);
+            // Eight apps in four balanced rows (Tienda/Paquetes/Musica, Social/Amigos/Perfil, Recetario/Misiones, Mapa/Multijugador).
+            RectTransform gridContainer = AddCard("AppGridContainer", 518);
             VerticalLayoutGroup gvlg = gridContainer.gameObject.AddComponent<VerticalLayoutGroup>();
             gvlg.childAlignment = TextAnchor.MiddleCenter;
             gvlg.childControlWidth = true;
@@ -958,6 +1092,24 @@ namespace VillaDelChef.UI
                 ? QuestManager.Instance.activeQuests.Count(q => q != null && !q.isCompleted)
                 : 0;
             CreateAppTile(row3, "Misiones", iconMissions, ShowMissions, activeQuestsCount, 160f);
+
+            RectTransform row4 = NewUIObject("Row4_Apps", gridContainer).GetComponent<RectTransform>();
+            HorizontalLayoutGroup r4hlg = row4.gameObject.AddComponent<HorizontalLayoutGroup>();
+            r4hlg.childAlignment = TextAnchor.MiddleCenter;
+            r4hlg.childControlWidth = false;
+            r4hlg.childControlHeight = true;
+            r4hlg.childForceExpandWidth = false;
+            r4hlg.childForceExpandHeight = true;
+            r4hlg.spacing = 16;
+            LayoutElement r4le = row4.gameObject.AddComponent<LayoutElement>();
+            r4le.minHeight = r4le.preferredHeight = 114;
+
+            Sprite iconMap = LoadSprite("Urban/Vicuna2026/Marcadores/marcador_espacio_publico")
+                          ?? LoadSprite("UI/Phone/icon_app_parcels");
+            Sprite iconMp = LoadSprite("UI/Phone/icon_app_chat")
+                         ?? LoadSprite("UI/Icons/ui_icon_star_3d");
+            CreateAppTile(row4, "Mapa", iconMap, ShowMapa, 0, 160f);
+            CreateAppTile(row4, "Multijugador", iconMp, ShowMultijugador, 0, 160f);
 
             // Highlight authored dish art instead of the old low-detail house banner.
             RectTransform bannerRow = AddCard("HomeBanner", 164);
@@ -3078,6 +3230,7 @@ namespace VillaDelChef.UI
 
         private static void RemoveUIObject(GameObject target)
         {
+            if (target == null) return;
             target.SetActive(false);
             target.transform.SetParent(null, false);
             if (Application.isPlaying) Destroy(target);
@@ -3130,3 +3283,4 @@ namespace VillaDelChef.UI
         }
     }
 }
+

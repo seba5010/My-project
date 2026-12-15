@@ -300,11 +300,18 @@ namespace VillaDelChef.Restaurant
 
         private void RealignDishes()
         {
-            for (int i = 0; i < readyDishes.Count; i++)
+            SpriteRenderer counterSR = GetComponent<SpriteRenderer>();
+            int baseOrder = counterSR != null ? counterSR.sortingOrder : 10;
+            int count = readyDishes.Count;
+            int effectiveCap = GetEffectiveCapacity();
+
+            for (int i = 0; i < count; i++)
             {
                 if (readyDishes[i] == null) continue;
 
                 Vector3 targetLocalPos;
+                int sortingOffset = 2;
+
                 if (dishSlots != null && i < dishSlots.Count && dishSlots[i] != null)
                 {
                     readyDishes[i].transform.SetParent(dishSlots[i]);
@@ -313,12 +320,41 @@ namespace VillaDelChef.Restaurant
                 else
                 {
                     readyDishes[i].transform.SetParent(transform);
-                    targetLocalPos = new Vector3((i - (GetEffectiveCapacity() / 2f) + 0.5f) * 0.35f, 0.2f, 0f);
+                    if (effectiveCap >= 6 && count > 4)
+                    {
+                        // 2 Staggered rows for 5-6 dishes: back row staggered in X between front plates
+                        int row = i % 2; // 0 = front, 1 = back
+                        int col = i / 2; // 0, 1, 2
+                        float x = (row == 0) ? (col - 1f) * 0.70f : (col - 0.5f) * 0.70f;
+                        float y = row == 0 ? 0.12f : 0.32f;
+                        targetLocalPos = new Vector3(x, y, 0f);
+                        sortingOffset = row == 0 ? 3 : 1;
+                    }
+                    else
+                    {
+                        // Wide spacing that prevents overlap (each dish is 0.55f wide)
+                        float step = effectiveCap <= 2 ? 0.90f : 0.60f;
+                        float startX = -((count - 1) * step) * 0.5f;
+                        targetLocalPos = new Vector3(startX + i * step, 0.20f, 0f);
+                        sortingOffset = 2;
+                    }
                 }
+
                 readyDishes[i].transform.localPosition = targetLocalPos;
                 readyDishes[i].RefreshPresentationScale();
                 readyDishes[i].SetMotionState(FoodMotionState.IdleFloating);
                 readyDishes[i].motionAnimator?.RecalibrateOrigin(targetLocalPos);
+
+                SpriteRenderer dishSR = readyDishes[i].dishRenderer != null ? readyDishes[i].dishRenderer : readyDishes[i].GetComponent<SpriteRenderer>();
+                if (dishSR != null)
+                {
+                    dishSR.sortingOrder = baseOrder + sortingOffset;
+                }
+                var childRenderers = readyDishes[i].GetComponentsInChildren<SpriteRenderer>();
+                foreach (var cr in childRenderers)
+                {
+                    if (cr != dishSR) cr.sortingOrder = baseOrder + sortingOffset + 1;
+                }
             }
         }
     }

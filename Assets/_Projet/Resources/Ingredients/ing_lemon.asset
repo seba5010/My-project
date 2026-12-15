@@ -16,7 +16,7 @@ MonoBehaviour:
   ingredientName: "Lim\xF3n"
   description: 
   category: 0
-  icon: {fileID: 21300000, guid: 3ba1aa549ec65e9580e3fc437386522b, type: 3}
+  icon: {fileID: 21300000, guid: c75b92ba74d83494ea051b6c64284556, type: 3}
   leaveningType: 0
   hasLeaveningAgent: 0
   meatType: 0

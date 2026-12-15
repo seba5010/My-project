@@ -73,7 +73,7 @@ namespace VillaDelChef.Narrative.V8
 
         public static bool IsVisibleFromCamera(Vector3 worldPosition)
         {
-            Camera camera = Camera.main;
+            Camera camera = VillaDelChef.Core.MainCameraCache.Get();
             // Sin cámara no se puede demostrar que el NPC sea visible; no se
             // inventa una conversación ambiental.
             if (camera == null) return false;

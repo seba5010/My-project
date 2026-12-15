@@ -169,11 +169,21 @@ namespace VillaDelChef.NPC
         /// Calibra dinámicamente la escala del NPC para que su altura en unidades de mundo coincida
         /// con la escala humana canónica (~1.20 unidades, idéntica a PlayerAvatar_Chef y Worker_Tomas).
         /// </summary>
+        private Sprite _lastCalibratedSprite;
+        private float _lastCalibratedScale = -1f;
+
         public void CalibrateScale()
         {
             if (characterRenderer == null) characterRenderer = GetComponentInChildren<SpriteRenderer>();
             if (characterRenderer != null && characterRenderer.sprite != null)
             {
+                if (_lastCalibratedSprite == characterRenderer.sprite &&
+                    _lastCalibratedScale > 0.005f &&
+                    Mathf.Abs(transform.localScale.y - _lastCalibratedScale) <= 0.001f)
+                {
+                    return;
+                }
+
                 float currentHeight = characterRenderer.sprite.rect.height / characterRenderer.sprite.pixelsPerUnit;
                 if (currentHeight > 0.05f)
                 {
@@ -183,8 +193,21 @@ namespace VillaDelChef.NPC
                     {
                         transform.localScale = new Vector3(desiredScale, desiredScale, 1f);
                     }
+                    _lastCalibratedSprite = characterRenderer.sprite;
+                    _lastCalibratedScale = transform.localScale.y;
                 }
             }
+        }
+
+        public void EnsureWorldInteractionCollider(Vector2 worldSize, Vector2 worldOffset)
+        {
+            BoxCollider2D col = GetComponent<BoxCollider2D>();
+            if (col == null) col = gameObject.AddComponent<BoxCollider2D>();
+            float sx = Mathf.Max(0.005f, Mathf.Abs(transform.localScale.x));
+            float sy = Mathf.Max(0.005f, Mathf.Abs(transform.localScale.y));
+            col.isTrigger = true;
+            col.size = new Vector2(worldSize.x / sx, worldSize.y / sy);
+            col.offset = new Vector2(worldOffset.x / sx, worldOffset.y / sy);
         }
     }
 }

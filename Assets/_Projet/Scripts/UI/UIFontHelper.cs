@@ -175,5 +175,92 @@ namespace VillaDelChef.UI
             }
         }
     }
-}
 
+    /// <summary>
+    /// Utilidad centralizada para resolver y validar el Canvas de interfaz de pantalla (Screen Space),
+    /// garantizando que nunca se use un Canvas de Mundo (World Space) como WorldFloatingCanvas para
+    /// modales, menús o elementos HUD.
+    /// </summary>
+    public static class UICanvasHelper
+    {
+        private static Canvas _modalOverlayCanvas;
+
+        /// <summary>
+        /// Obtiene o crea el Canvas de pantalla de superposición (ScreenSpaceOverlay)
+        /// con CanvasScaler (1920x1080) independiente de cámaras, zooms o planos 2D.
+        /// Garantiza que ventanas modales y popups se adapten con precisión milimétrica en cualquier resolución (4K, 1080p, móviles).
+        /// </summary>
+        public static Canvas GetModalOverlayCanvas()
+        {
+            if (_modalOverlayCanvas != null) return _modalOverlayCanvas;
+
+            GameObject existing = GameObject.Find("ModalOverlay_Canvas");
+            if (existing != null)
+            {
+                _modalOverlayCanvas = existing.GetComponent<Canvas>();
+                if (_modalOverlayCanvas != null) return _modalOverlayCanvas;
+            }
+
+            GameObject go = new GameObject("ModalOverlay_Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            _modalOverlayCanvas = go.GetComponent<Canvas>();
+            _modalOverlayCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            _modalOverlayCanvas.sortingOrder = 650; // Por encima del HUD normal, por debajo del dock del teléfono (850)
+
+            CanvasScaler scaler = go.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = 0.5f;
+            scaler.dynamicPixelsPerUnit = 16f;
+            scaler.referencePixelsPerUnit = 100f;
+
+            Object.DontDestroyOnLoad(go);
+            return _modalOverlayCanvas;
+        }
+
+        /// <summary>
+        /// Obtiene el Canvas de interfaz principal adecuado para ventanas modales (Overlay independiente).
+        /// </summary>
+        public static Canvas FindInterfaceCanvas()
+        {
+            return GetModalOverlayCanvas();
+        }
+
+        /// <summary>
+        /// Comprueba si un Canvas es de espacio de mundo (o un canvas flotante de texto en el mundo).
+        /// </summary>
+        public static bool IsWorldSpace(Canvas canvas)
+        {
+            if (canvas == null) return true;
+            if (canvas.renderMode == RenderMode.WorldSpace) return true;
+            if (canvas.rootCanvas != null && canvas.rootCanvas.renderMode == RenderMode.WorldSpace) return true;
+            if (!string.IsNullOrEmpty(canvas.name))
+            {
+                if (canvas.name.IndexOf("world", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    canvas.name.IndexOf("floating", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Asegura que un RectTransform esté anidado bajo un Canvas de pantalla válido,
+        /// reparentándolo de inmediato si está en un World Canvas o huérfano.
+        /// </summary>
+        public static void EnsureScreenCanvasParent(RectTransform targetRect)
+        {
+            if (targetRect == null) return;
+            Canvas currentCanvas = targetRect.GetComponentInParent<Canvas>();
+            if (currentCanvas == null || IsWorldSpace(currentCanvas))
+            {
+                Canvas screenCanvas = FindInterfaceCanvas();
+                if (screenCanvas != null)
+                {
+                    targetRect.SetParent(screenCanvas.transform, false);
+                    targetRect.localScale = Vector3.one;
+                }
+            }
+        }
+    }
+}

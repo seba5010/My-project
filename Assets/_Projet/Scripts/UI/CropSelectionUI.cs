@@ -27,7 +27,7 @@ namespace VillaDelChef.UI
                     _instance = Object.FindAnyObjectByType<CropSelectionUI>(FindObjectsInactive.Include);
                     if (_instance == null)
                     {
-                        Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+                        Canvas canvas = UICanvasHelper.FindInterfaceCanvas();
                         if (canvas != null)
                         {
                             GameObject modalGO = new GameObject("CropSelectionModal_Auto", typeof(RectTransform), typeof(CropSelectionUI));

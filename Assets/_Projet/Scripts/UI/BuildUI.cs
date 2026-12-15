@@ -36,6 +36,7 @@ namespace VillaDelChef.UI
         public enum BuildFilter
         {
             Almacen,
+            Disponibles,
             Todos,
             Comedor,
             Cocina,
@@ -130,8 +131,8 @@ namespace VillaDelChef.UI
             hlg.childForceExpandWidth = true;
             hlg.childForceExpandHeight = true;
 
-            string[] tabNames = new[] { "📦 ALMACÉN", "✦ TODOS", "🪑 COMEDOR", "🍳 COCINA", "🪵 PISOS", "🧱 MUROS", "🌱 EXTERIOR" };
-            BuildFilter[] filters = new[] { BuildFilter.Almacen, BuildFilter.Todos, BuildFilter.Comedor, BuildFilter.Cocina, BuildFilter.Pisos, BuildFilter.Muros, BuildFilter.Exterior };
+            string[] tabNames = new[] { "📦 ALMACÉN", "✦ DISPONIBLES", "✦ TODOS", "🪑 COMEDOR", "🍳 COCINA", "🪵 PISOS", "🧱 MUROS", "🌱 EXTERIOR" };
+            BuildFilter[] filters = new[] { BuildFilter.Almacen, BuildFilter.Disponibles, BuildFilter.Todos, BuildFilter.Comedor, BuildFilter.Cocina, BuildFilter.Pisos, BuildFilter.Muros, BuildFilter.Exterior };
 
             for (int i = 0; i < tabNames.Length; i++)
             {
@@ -215,7 +216,7 @@ namespace VillaDelChef.UI
         private void RefreshTabsVisuals()
         {
             if (tabsContainer == null) return;
-            BuildFilter[] filters = new[] { BuildFilter.Almacen, BuildFilter.Todos, BuildFilter.Comedor, BuildFilter.Cocina, BuildFilter.Pisos, BuildFilter.Muros, BuildFilter.Exterior };
+            BuildFilter[] filters = new[] { BuildFilter.Almacen, BuildFilter.Disponibles, BuildFilter.Todos, BuildFilter.Comedor, BuildFilter.Cocina, BuildFilter.Pisos, BuildFilter.Muros, BuildFilter.Exterior };
 
             for (int i = 0; i < tabsContainer.childCount && i < filters.Length; i++)
             {
@@ -255,13 +256,34 @@ namespace VillaDelChef.UI
                 ? VillaDelChef.Progression.ProgressionManager.Instance.CurrentLevel 
                 : 1;
 
-            int matchedCount = 0;
-
+            var filteredItems = new List<FurnitureSO>();
             foreach (var item in catalogItems)
             {
-                if (item == null) continue;
-                if (!MatchesFilter(item, currentFilter)) continue;
+                if (item != null && MatchesFilter(item, currentFilter))
+                {
+                    filteredItems.Add(item);
+                }
+            }
 
+            // Segregación determinista (VDC-UAT-035): Almacén primero, disponibles después, bloqueados al final
+            filteredItems.Sort((a, b) =>
+            {
+                bool aPending = BuildManager.HasPendingFurniture(a.furnitureID) && BuildManager.GetPendingCount(a.furnitureID) > 0;
+                bool bPending = BuildManager.HasPendingFurniture(b.furnitureID) && BuildManager.GetPendingCount(b.furnitureID) > 0;
+                if (aPending != bPending) return bPending.CompareTo(aPending);
+
+                bool aLocked = !aPending && (a.unlockLevel > currentLevel);
+                bool bLocked = !bPending && (b.unlockLevel > currentLevel);
+                if (aLocked != bLocked) return aLocked.CompareTo(bLocked);
+
+                if (a.unlockLevel != b.unlockLevel) return a.unlockLevel.CompareTo(b.unlockLevel);
+                return a.cost.CompareTo(b.cost);
+            });
+
+            int matchedCount = 0;
+
+            foreach (var item in filteredItems)
+            {
                 matchedCount++;
                 bool hasPending = BuildManager.HasPendingFurniture(item.furnitureID);
                 int pendingCount = BuildManager.GetPendingCount(item.furnitureID);
@@ -495,6 +517,12 @@ namespace VillaDelChef.UI
             {
                 case BuildFilter.Almacen:
                     return BuildManager.HasPendingFurniture(item.furnitureID) && BuildManager.GetPendingCount(item.furnitureID) > 0;
+                case BuildFilter.Disponibles:
+                    int curLvl = VillaDelChef.Progression.ProgressionManager.Instance != null 
+                        ? VillaDelChef.Progression.ProgressionManager.Instance.CurrentLevel 
+                        : 1;
+                    bool hasPend = BuildManager.HasPendingFurniture(item.furnitureID);
+                    return hasPend || (item.unlockLevel <= curLvl);
                 case BuildFilter.Todos:
                     return true;
                 case BuildFilter.Comedor:

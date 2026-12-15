@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="18" result="Passed" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-06 19:19:56Z" end-time="2026-11-06 19:20:03Z" duration="6,713241">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="779" result="Passed" start-time="2026-11-06 19:19:56Z" end-time="2026-11-06 19:20:03Z" duration="6.713241" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1886" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="779" result="Passed" start-time="2026-11-06 19:19:56Z" end-time="2026-11-06 19:20:03Z" duration="6.687998" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21260" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1887" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="779" result="Passed" start-time="2026-11-06 19:19:56Z" end-time="2026-11-06 19:20:03Z" duration="6.657914" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1888" name="Tests" fullname="VillaDelChef.Tests" runstate="Runnable" testcasecount="92" result="Passed" start-time="2026-11-06 19:19:56Z" end-time="2026-11-06 19:20:03Z" duration="6.634750" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1889" name="Editor" fullname="VillaDelChef.Tests.Editor" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-11-06 19:19:56Z" end-time="2026-11-06 19:20:03Z" duration="6.632645" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1087" name="PhoneHUDVerificationEditModeTests" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-11-06 19:19:56Z" end-time="2026-11-06 19:20:03Z" duration="6.630325" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1093" name="BuildMode_HidesAndRestoresPhoneTab_InHUD" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.BuildMode_HidesAndRestoresPhoneTab_InHUD" methodname="BuildMode_HidesAndRestoresPhoneTab_InHUD" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="278435670" result="Passed" start-time="2026-11-06 19:19:56Z" end-time="2026-11-06 19:19:58Z" duration="2.074464" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1095" name="BuildMode_RapidToggleWhilePhoneOpening_GracefullyCancelsAndRestoresTab" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.BuildMode_RapidToggleWhilePhoneOpening_GracefullyCancelsAndRestoresTab" methodname="BuildMode_RapidToggleWhilePhoneOpening_GracefullyCancelsAndRestoresTab" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="1720593458" result="Passed" start-time="2026-11-06 19:19:58Z" end-time="2026-11-06 19:19:58Z" duration="0.020286" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1101" name="FindOrCreatePhoneCanvas_ReusesInactiveExistingCanvas_WithoutDuplication" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.FindOrCreatePhoneCanvas_ReusesInactiveExistingCanvas_WithoutDuplication" methodname="FindOrCreatePhoneCanvas_ReusesInactiveExistingCanvas_WithoutDuplication" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="423253633" result="Passed" start-time="2026-11-06 19:19:58Z" end-time="2026-11-06 19:19:58Z" duration="0.002086" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1104" name="FindOrCreatePhoneCanvas_WhenReusedCanvasMissingComponents_AddsScalerAndRaycaster" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.FindOrCreatePhoneCanvas_WhenReusedCanvasMissingComponents_AddsScalerAndRaycaster" methodname="FindOrCreatePhoneCanvas_WhenReusedCanvasMissingComponents_AddsScalerAndRaycaster" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="720262515" result="Passed" start-time="2026-11-06 19:19:58Z" end-time="2026-11-06 19:19:58Z" duration="0.000753" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1103" name="OpenToView_WhenPanelInitiallyNull_AutoBuildsUIAndOpensView" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.OpenToView_WhenPanelInitiallyNull_AutoBuildsUIAndOpensView" methodname="OpenToView_WhenPanelInitiallyNull_AutoBuildsUIAndOpensView" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="1363825000" result="Passed" start-time="2026-11-06 19:19:58Z" end-time="2026-11-06 19:19:58Z" duration="0.022977" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1088" name="PhoneController_InstallsAndShowsPhoneTab_InHUDControllerStart" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.PhoneController_InstallsAndShowsPhoneTab_InHUDControllerStart" methodname="PhoneController_InstallsAndShowsPhoneTab_InHUDControllerStart" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="1024805215" result="Passed" start-time="2026-11-06 19:19:58Z" end-time="2026-11-06 19:19:58Z" duration="0.051828" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1100" name="PhoneController_Instance_ResolvesInactiveGameObject" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.PhoneController_Instance_ResolvesInactiveGameObject" methodname="PhoneController_Instance_ResolvesInactiveGameObject" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="1089768706" result="Passed" start-time="2026-11-06 19:19:58Z" end-time="2026-11-06 19:19:58Z" duration="0.000646" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1092" name="PhoneTab_ClickingOpensPhoneInterface" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.PhoneTab_ClickingOpensPhoneInterface" methodname="PhoneTab_ClickingOpensPhoneInterface" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="111373563" result="Passed" start-time="2026-11-06 19:19:58Z" end-time="2026-11-06 19:19:58Z" duration="0.013594" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1097" name="PhoneTab_JuicyButtonBaseScale_SynchronizedWithApplySafeArea" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.PhoneTab_JuicyButtonBaseScale_SynchronizedWithApplySafeArea" methodname="PhoneTab_JuicyButtonBaseScale_SynchronizedWithApplySafeArea" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="17777935" result="Passed" start-time="2026-11-06 19:19:58Z" end-time="2026-11-06 19:19:58Z" duration="0.012250" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1096" name="PhoneTab_NoOverlapAcrossResolutionsAndSafeAreas" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.PhoneTab_NoOverlapAcrossResolutionsAndSafeAreas" methodname="PhoneTab_NoOverlapAcrossResolutionsAndSafeAreas" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="372757653" result="Passed" start-time="2026-11-06 19:19:58Z" end-time="2026-11-06 19:19:58Z" duration="0.019858" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1094" name="PhoneTab_PositionedInLowerRight_AndNotOccludedByDock" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.PhoneTab_PositionedInLowerRight_AndNotOccludedByDock" methodname="PhoneTab_PositionedInLowerRight_AndNotOccludedByDock" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="1253198525" result="Passed" start-time="2026-11-06 19:19:58Z" end-time="2026-11-06 19:19:58Z" duration="0.023437" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1099" name="PhoneTab_RapidClickToggling_HandlesMidAnimationGracefully" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.PhoneTab_RapidClickToggling_HandlesMidAnimationGracefully" methodname="PhoneTab_RapidClickToggling_HandlesMidAnimationGracefully" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="1897596365" result="Passed" start-time="2026-11-06 19:19:58Z" end-time="2026-11-06 19:19:58Z" duration="0.013986" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1098" name="PhoneTab_SimulatedTouchPointerLifecycle_DownUpClick_OpensPhoneAndTriggersJuice" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.PhoneTab_SimulatedTouchPointerLifecycle_DownUpClick_OpensPhoneAndTriggersJuice" methodname="PhoneTab_SimulatedTouchPointerLifecycle_DownUpClick_OpensPhoneAndTriggersJuice" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="764975266" result="Passed" start-time="2026-11-06 19:19:58Z" end-time="2026-11-06 19:19:59Z" duration="0.017801" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1105" name="RemoveUIObject_HandlesNullTargetWithoutThrowing" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.RemoveUIObject_HandlesNullTargetWithoutThrowing" methodname="RemoveUIObject_HandlesNullTargetWithoutThrowing" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="1071157512" result="Passed" start-time="2026-11-06 19:19:59Z" end-time="2026-11-06 19:19:59Z" duration="0.000432" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1089" name="Scene_02_Restaurant_HasPhoneAccessTab_OnStartup" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.Scene_02_Restaurant_HasPhoneAccessTab_OnStartup" methodname="Scene_02_Restaurant_HasPhoneAccessTab_OnStartup" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="624941458" result="Passed" start-time="2026-11-06 19:19:59Z" end-time="2026-11-06 19:20:02Z" duration="3.727103" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1090" name="Scene_02_Restaurant_Plaza_HasPhoneAccessTab_OnStartup" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.Scene_02_Restaurant_Plaza_HasPhoneAccessTab_OnStartup" methodname="Scene_02_Restaurant_Plaza_HasPhoneAccessTab_OnStartup" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="1273364112" result="Passed" start-time="2026-11-06 19:20:02Z" end-time="2026-11-06 19:20:03Z" duration="0.404459" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1091" name="Scene_02_Restaurant_Vicuna2026_Prototype_HasPhoneAccessTab_OnStartup" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.Scene_02_Restaurant_Vicuna2026_Prototype_HasPhoneAccessTab_OnStartup" methodname="Scene_02_Restaurant_Vicuna2026_Prototype_HasPhoneAccessTab_OnStartup" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="1534551460" result="Passed" start-time="2026-11-06 19:20:03Z" end-time="2026-11-06 19:20:03Z" duration="0.180969" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1102" name="TogglePhone_WhenPanelInitiallyNull_AutoBuildsUIAndTogglesState" fullname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests.TogglePhone_WhenPanelInitiallyNull_AutoBuildsUIAndTogglesState" methodname="TogglePhone_WhenPanelInitiallyNull_AutoBuildsUIAndTogglesState" classname="VillaDelChef.Tests.Editor.PhoneHUDVerificationEditModeTests" runstate="Runnable" seed="449569459" result="Passed" start-time="2026-11-06 19:20:03Z" end-time="2026-11-06 19:20:03Z" duration="0.018917" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

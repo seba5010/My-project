@@ -16,7 +16,7 @@ MonoBehaviour:
   ingredientName: Frutilla
   description: 
   category: 0
-  icon: {fileID: 21300000, guid: d52341647e1e5685bea8b1d40ad0447e, type: 3}
+  icon: {fileID: 21300000, guid: 5541c28aa3e6dd54f9f728b8935b3687, type: 3}
   leaveningType: 0
   hasLeaveningAgent: 0
   meatType: 0

@@ -61,7 +61,7 @@
        - **Paleta y Sombreado**: Mínimo de 5 a 8 tonos por material. Sombra de oclusión ambiental suave en la base (`draw_shadow`), medios tonos apetitosos y destellos especulares en jugos, mayonesa o vidriados.
        - **Micro-detalles Sensoriales**: Inclusión de vapor caliente ascendente (`draw_steam_wisps`), cintas de mayonesa en zigzag ondulado, queso fundido elástico con burbujas tostadas, granos de choclo, cilantro fresco picado y costras doradas.
        - **Contrato de Importación en Unity**: `TextureType = Sprite (2D and UI)`, `SpriteMode = Single`, `Pixels Per Unit = 16`, `Filter Mode = Point (no filter)`, `Compression = None`.
-     - **Blindaje y Protección Patrimonial de Alimentos (Lotes 01 a 08 CONSOLIDADOS)**:
+     - **Blindaje y Protección Patrimonial de Alimentos (LOTES 01 a 08 CONSOLIDADOS)**:
        - **DIRECTIVA TAXATIVA DEL USUARIO**: Los diseños gastronómicos integrados desde `Villa_del_Chef_Comida_LOTES_01_a_08_COMPLETO.zip` representan el canon oficial y definitivo del juego.
        - **ESTÁ TERMINANTEMENTE PROHIBIDO TOCAR, REHACER, RETOCAR O SOBREESCRIBIR ESTOS ASSETS**.
        - Inventario blindado:
@@ -244,6 +244,15 @@
         4. *Noche con luz (20:30 - 23:30)*: `_night` o `_closed_lit` (cerrado a la venta, luz cálida 2400K tras el cristal).
         5. *Madrugada (23:30 - 05:00)*: `_closed` (postigos de madera bajados en penumbra).
       - `VendorScheduleController`: Horario de atención comercial oficial de 06:00 a 20:30 (`openAtMinute = 360`, `closeAtMinute = 1230`).
+28. **Invocación Resiliente en el Bus de Eventos Estáticos (`GameEvents`) [R34] (DIRECTIVA TÉCNICA OBLIGATORIA)**:
+    - **DIRECTIVA TÉCNICA OBLIGATORIA**: En delegados multicast estáticos con múltiples observadores (como `OnClockTick`), **NUNCA invocar directamente `OnEvent?.Invoke()` a ciegas**.
+    - Se debe recorrer `GetInvocationList()`, omitir instancias de `UnityEngine.Object` destruidas (`target == null`) y encapsular la llamada de cada delegado en un bloque `try-catch` individual para impedir que una excepción aislada en un suscriptor interrumpa la cadena de eventos del juego.
+29. **Canon de Equidad, Aislamiento y Gating en el Modo Chef VS Chef [R35] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA EXPRESA DEL USUARIO**: El modo versus opera bajo la regla de "el que venda más gana", pero **permanece estrictamente bloqueado (`ChefVsChefController.IsVsModeUnlocked = false`) hasta que la jugabilidad base esté 100% certificada**.
+    - En la arena de competencia (`ArenaVsLayoutBuilder`, `ArenaVsSandboxInventory`), ambos jugadores reciben una dotación simétrica idéntica de estaciones, recetas e ingredientes en memoria sandbox. La partida individual de guardado está 100% protegida y aislada.
+30. **Canon de Métodos de Juego Tripartitos (PC, Táctil y Gamepad) [R36] (DIRECTIVA EXPRESA)**:
+    - Villa del Chef ofrece paridad de control en PC (WASD/flechas + click/E/Enter), Táctil Móvil (Joystick Virtual en cuadrante inferior izquierdo + tap contextual) y Gamepad (stick analógico 360° + botón A para interactuar + botón Y para teléfono).
+    - Todo control de cámara y movimiento respeta `UIInputFocusGuard` y el bloqueo de interfaz del teléfono para evitar zooms o movimientos inadvertidos al manipular menús.
 
 ---
 

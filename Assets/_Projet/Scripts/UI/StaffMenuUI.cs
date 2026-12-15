@@ -137,20 +137,7 @@ namespace VillaDelChef.UI
 
         private static Canvas FindInterfaceCanvas()
         {
-            HUDController hud = Object.FindAnyObjectByType<HUDController>();
-            Canvas hudCanvas = hud != null ? hud.GetComponentInParent<Canvas>() : null;
-            if (hudCanvas != null && hudCanvas.rootCanvas.renderMode != RenderMode.WorldSpace) return hudCanvas.rootCanvas;
-            foreach (Canvas canvas in Object.FindObjectsByType<Canvas>())
-                if (canvas.isRootCanvas && canvas.renderMode != RenderMode.WorldSpace && canvas.name != "PhoneCanvas_Root") return canvas;
-            GameObject go = new GameObject("StaffCanvas_Root", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            Canvas created = go.GetComponent<Canvas>();
-            created.renderMode = RenderMode.ScreenSpaceOverlay;
-            created.sortingOrder = 520;
-            CanvasScaler scaler = go.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = 0.5f;
-            return created;
+            return UICanvasHelper.FindInterfaceCanvas();
         }
 
         private void LateUpdate()

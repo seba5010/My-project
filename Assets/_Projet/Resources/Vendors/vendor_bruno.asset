@@ -17,7 +17,7 @@ MonoBehaviour:
   restockIntervalSeconds: 180
   catalog:
   - itemID: ing_carne_vacuno
-    displayName: Carne de Vacuno
+    displayName: Carne de Vacuno Fresca
     icon: {fileID: 21300000, guid: a163c9cf5c3f4ebbbf35bec24ee44fa1, type: 3}
     buyPrice: 18
     maxStock: 20
@@ -37,15 +37,8 @@ MonoBehaviour:
     maxStock: 20
     requiredPlayerLevel: 1
     isInventoryItem: 1
-  - itemID: ing_meat
-    displayName: Carne Fresca
-    icon: {fileID: 21300000, guid: a163c9cf5c3f4ebbbf35bec24ee44fa1, type: 3}
-    buyPrice: 18
-    maxStock: 20
-    requiredPlayerLevel: 1
-    isInventoryItem: 1
   - itemID: ing_vienesa
-    displayName: "Salchicha Vienesa Sure\xF1a"
+    displayName: "Vienesa Sure\xF1a"
     icon: {fileID: 21300000, guid: 1fad8a3ba5cd4ce2aff86c03894cb5f9, type: 3}
     buyPrice: 16
     maxStock: 25

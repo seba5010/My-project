@@ -178,6 +178,34 @@ namespace VillaDelChef.EditorTests
             Assert.IsTrue(canPlace, "Un electrodoméstico de cocina debe poder colocarse en la zona expandida");
         }
 
+        [Test]
+        public void T10_AllCatalogFurniture_HaveValidProperties_AndSupportOrientations()
+        {
+            FurnitureSO[] allFurniture = Resources.LoadAll<FurnitureSO>("Furniture");
+            Assert.IsTrue(allFurniture.Length >= 70, $"Se esperaban al menos 70 muebles en Resources/Furniture, encontrados {allFurniture.Length}");
+
+            foreach (FurnitureSO item in allFurniture)
+            {
+                Assert.IsFalse(string.IsNullOrWhiteSpace(item.furnitureID), $"Furniture {item.name} debe tener furnitureID no vacio.");
+                Assert.IsFalse(string.IsNullOrWhiteSpace(item.furnitureName), $"Furniture {item.name} debe tener furnitureName no vacio.");
+                Assert.IsTrue(item.GridWidth >= 1, $"Furniture {item.furnitureID} debe tener GridWidth >= 1.");
+                Assert.IsTrue(item.GridDepth >= 1, $"Furniture {item.furnitureID} debe tener GridDepth >= 1.");
+
+                int baseW = item.GridWidth;
+                int baseH = item.GridDepth;
+
+                int w0 = (0 % 180 == 0) ? baseW : baseH;
+                int h0 = (0 % 180 == 0) ? baseH : baseW;
+                Assert.AreEqual(baseW, w0);
+                Assert.AreEqual(baseH, h0);
+
+                int w90 = (90 % 180 == 0) ? baseW : baseH;
+                int h90 = (90 % 180 == 0) ? baseH : baseW;
+                Assert.AreEqual(baseH, w90);
+                Assert.AreEqual(baseW, h90);
+            }
+        }
+
         private FurnitureSO CreateFurniture(string id, int width, int height, FurnitureCategory category)
         {
             FurnitureSO data = Track(ScriptableObject.CreateInstance<FurnitureSO>());

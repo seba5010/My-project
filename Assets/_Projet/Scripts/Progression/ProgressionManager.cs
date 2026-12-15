@@ -39,8 +39,13 @@ namespace VillaDelChef.Progression
 
         public int GetExperienceRequiredForLevel(int level)
         {
-            // Cozy linear-exponential curve
-            return 50 + (level - 1) * 75;
+            if (level <= 1) return 180;
+            // Curva de progresion cozy balanceada (VDC-UAT-048):
+            // Requiere turnos reales de servicio (~10 a 12 platos + misiones por nivel temprano)
+            // preservando el ritmo y valor de los desbloqueos a 10, 30 y 60 min.
+            // Nivel 1: 180 XP | Nivel 2: 415 XP | Nivel 3: 720 XP | Nivel 4: 1095 XP | Nivel 5: 1540 XP
+            int step = level - 1;
+            return 180 + step * 200 + step * step * 35;
         }
 
         public void AddExperience(int amount)

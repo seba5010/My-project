@@ -19,12 +19,74 @@ namespace VillaDelChef.Restaurant
         Cleaning
     }
 
+    [System.Serializable]
+    public class TableSurfaceSlot
+    {
+        public int slotIndex;
+        public string slotId; // "South", "North", "West", "East", "Center"
+        public Vector3 localOffset;
+        public int sortingOffset;
+        public Chair boundChair;
+        public DishInstance placedDish;
+        public GameObject placeSettingVisual;
+
+        public bool IsOccupied => placedDish != null;
+    }
+
     public class Table : GridObject, IInteractable
     {
+        public Table()
+        {
+            overrideSizeX = 2;
+            overrideSizeY = 2;
+        }
+
+        private float tablePlayerFocusUntilTime = 0f;
+        public bool HasPlayerFocus => (Time.time < tablePlayerFocusUntilTime) || (currentCustomer != null && currentCustomer.HasPlayerFocus);
+
+        public void SetPlayerFocus(float duration = 20f)
+        {
+            float targetTime = Time.time + duration;
+            if (tablePlayerFocusUntilTime >= targetTime) return;
+            tablePlayerFocusUntilTime = targetTime;
+            if (currentCustomer != null)
+            {
+                currentCustomer.SetPlayerFocus(duration);
+            }
+            if (currentParty != null && currentParty.members != null)
+            {
+                foreach (var member in currentParty.members)
+                {
+                    if (member != null) member.SetPlayerFocus(duration);
+                }
+            }
+            VillaDelChef.Workers.WorkerController.NotifyPlayerAttending(currentCustomer, this);
+        }
+
+        public void ClearPlayerFocus()
+        {
+            if (tablePlayerFocusUntilTime <= 0f) return;
+            tablePlayerFocusUntilTime = 0f;
+            if (currentCustomer != null)
+            {
+                currentCustomer.ClearPlayerFocus();
+            }
+            if (currentParty != null && currentParty.members != null)
+            {
+                foreach (var member in currentParty.members)
+                {
+                    if (member != null) member.ClearPlayerFocus();
+                }
+            }
+        }
+
         public string InteractionPrompt => (tableState == TableState.Dirty || needsCleaning) ? "Mesa Sucia (toca para limpiar)" : (HasPendingOrderToTake ? "Tomar Orden (toca para anotar)" : "Mesa del Restaurante");
         public bool CanInteract => true;
         public void Interact()
         {
+            // Directiva expresa del usuario: al presionar a la mesa o cliente, el usuario está atendiéndolo.
+            SetPlayerFocus(20f);
+
             if (tableState == TableState.Dirty || needsCleaning)
             {
                 FinishCleaning();
@@ -68,12 +130,143 @@ namespace VillaDelChef.Restaurant
             }
         }
 
+        [Header("Sims Surface Rig System")]
+        public List<TableSurfaceSlot> surfaceSlots = new List<TableSurfaceSlot>();
+        public List<DishInstance> placedDishes = new List<DishInstance>();
+        private static Sprite cachedPlacematSprite;
+        private static Sprite cachedDirtySprite;
+
+        public void EnsureSurfaceSlots()
+        {
+            if (surfaceSlots != null && surfaceSlots.Count > 0) return;
+            if (surfaceSlots == null) surfaceSlots = new List<TableSurfaceSlot>();
+
+            int w = CurrentSizeX;
+            int h = CurrentSizeY;
+
+            if (w <= 1 && h <= 1)
+            {
+                // 1x1 Small Bistro Table (1 to 2 diners: West/East or South/North)
+                surfaceSlots.Add(new TableSurfaceSlot { slotIndex = 0, slotId = "West", localOffset = new Vector3(-0.18f, 0.14f, 0f), sortingOffset = 3 });
+                surfaceSlots.Add(new TableSurfaceSlot { slotIndex = 1, slotId = "East", localOffset = new Vector3(0.18f, 0.14f, 0f), sortingOffset = 3 });
+                surfaceSlots.Add(new TableSurfaceSlot { slotIndex = 2, slotId = "South", localOffset = new Vector3(0f, 0.04f, 0f), sortingOffset = 5 });
+                surfaceSlots.Add(new TableSurfaceSlot { slotIndex = 3, slotId = "North", localOffset = new Vector3(0f, 0.22f, 0f), sortingOffset = 2 });
+                surfaceSlots.Add(new TableSurfaceSlot { slotIndex = 4, slotId = "Center", localOffset = new Vector3(0f, 0.14f, 0f), sortingOffset = 3 });
+            }
+            else
+            {
+                // 2x2 Standard Dining Table (e.g. table_dining_white, table_wood, table_round)
+                // Dispersed slot layout: West/East for 2-top pairs, North/South centered and contained (strictly symmetric)
+                surfaceSlots.Add(new TableSurfaceSlot { slotIndex = 0, slotId = "West", localOffset = new Vector3(-0.40f, 0.16f, 0f), sortingOffset = 3 });
+                surfaceSlots.Add(new TableSurfaceSlot { slotIndex = 1, slotId = "East", localOffset = new Vector3(0.40f, 0.16f, 0f), sortingOffset = 3 });
+                surfaceSlots.Add(new TableSurfaceSlot { slotIndex = 2, slotId = "South", localOffset = new Vector3(0f, 0.04f, 0f), sortingOffset = 5 });
+                surfaceSlots.Add(new TableSurfaceSlot { slotIndex = 3, slotId = "North", localOffset = new Vector3(0f, 0.28f, 0f), sortingOffset = 2 });
+                surfaceSlots.Add(new TableSurfaceSlot { slotIndex = 4, slotId = "Center", localOffset = new Vector3(0f, 0.16f, 0f), sortingOffset = 3 });
+            }
+            RebindChairsToSlots();
+        }
+
+        public void RebindChairsToSlots()
+        {
+            if (surfaceSlots == null || surfaceSlots.Count == 0)
+            {
+                EnsureSurfaceSlots();
+                return;
+            }
+
+            if (chairs.Count == 0)
+            {
+                var sceneChairs = GetComponentsInChildren<Chair>();
+                foreach (var sc in sceneChairs)
+                {
+                    if (sc != null && !chairs.Contains(sc))
+                    {
+                        chairs.Add(sc);
+                        sc.attachedTable = this;
+                    }
+                }
+            }
+
+            foreach (var slot in surfaceSlots)
+            {
+                slot.boundChair = null;
+            }
+
+            foreach (var chair in chairs)
+            {
+                if (chair == null) continue;
+                Vector3 diff = chair.transform.position - transform.position;
+                TableSurfaceSlot bestSlot = null;
+
+                if (diff.y < -0.3f && Mathf.Abs(diff.x) < 0.8f)
+                {
+                    bestSlot = surfaceSlots.Find(s => s.slotId == "South" && s.boundChair == null);
+                }
+                else if (diff.y > 0.3f && Mathf.Abs(diff.x) < 0.8f)
+                {
+                    bestSlot = surfaceSlots.Find(s => s.slotId == "North" && s.boundChair == null);
+                }
+                else if (diff.x < -0.3f)
+                {
+                    bestSlot = surfaceSlots.Find(s => s.slotId == "West" && s.boundChair == null);
+                }
+                else if (diff.x > 0.3f)
+                {
+                    bestSlot = surfaceSlots.Find(s => s.slotId == "East" && s.boundChair == null);
+                }
+
+                if (bestSlot == null)
+                {
+                    bestSlot = surfaceSlots.Find(s => s.boundChair == null && s.slotId != "Center");
+                }
+
+                if (bestSlot != null)
+                {
+                    bestSlot.boundChair = chair;
+                }
+            }
+        }
+
+        public TableSurfaceSlot FindSlotForCustomer(CustomerController customer)
+        {
+            EnsureSurfaceSlots();
+            if (customer != null)
+            {
+                if (customer.assignedChair != null)
+                {
+                    var match = surfaceSlots.Find(s => s.boundChair == customer.assignedChair && !s.IsOccupied);
+                    if (match != null) return match;
+                }
+
+                TableSurfaceSlot closest = null;
+                float minDist = float.MaxValue;
+                foreach (var s in surfaceSlots)
+                {
+                    if (s.IsOccupied) continue;
+                    Vector3 worldSlotPos = transform.position + s.localOffset;
+                    float d = Vector3.Distance(worldSlotPos, customer.transform.position);
+                    if (d < minDist)
+                    {
+                        minDist = d;
+                        closest = s;
+                    }
+                }
+                if (closest != null) return closest;
+            }
+
+            var freeSlot = surfaceSlots.Find(s => !s.IsOccupied);
+            if (freeSlot != null) return freeSlot;
+
+            return surfaceSlots.Count > 0 ? surfaceSlots[0] : null;
+        }
+
         private void Start()
         {
             if (!gameObject.name.StartsWith("Table_", System.StringComparison.OrdinalIgnoreCase))
             {
                 gameObject.name = $"Table_{gridPosition.x}_{gridPosition.y}";
             }
+            EnsureSurfaceSlots();
             AutoDetectAdjacentChairs();
             EnsureNumberDisplay();
         }
@@ -85,6 +278,7 @@ namespace VillaDelChef.Restaurant
             {
                 gameObject.name = $"Table_{pos.x}_{pos.y}";
             }
+            EnsureSurfaceSlots();
             AutoDetectAdjacentChairs();
             EnsureNumberDisplay();
         }
@@ -98,6 +292,7 @@ namespace VillaDelChef.Restaurant
             chairs.Add(chair);
             chair.attachedTable = this;
             chair.UpdateChairFacing(this);
+            RebindChairsToSlots();
             return true;
         }
 
@@ -108,6 +303,7 @@ namespace VillaDelChef.Restaurant
             {
                 chairs.Remove(chair);
                 if (chair.attachedTable == this) chair.attachedTable = null;
+                RebindChairsToSlots();
 
                 // NUNCA intentar reparentar si la silla o la mesa están siendo destruidas, o si la escena se está descargando
                 if (reparent && !chair.IsBeingDestroyed && !this.IsBeingDestroyed && chair.gameObject != null && chair.gameObject.scene.isLoaded)
@@ -142,6 +338,7 @@ namespace VillaDelChef.Restaurant
                 }
             }
             chairs.Clear();
+            RebindChairsToSlots();
         }
 
         /// <summary>
@@ -196,6 +393,7 @@ namespace VillaDelChef.Restaurant
         public bool isOrderTakingReserved = false;
         public int tableNumber = 0;
         public RecipeSO currentOrder;
+        public RecipeSO tableCoordinatedDish;
         public DishInstance servedDish;
         public bool needsCleaning = false;
 
@@ -234,9 +432,11 @@ namespace VillaDelChef.Restaurant
 
         public bool TakePendingOrderManual()
         {
+            SetPlayerFocus(20f);
             CustomerController cust = GetCustomerWaitingForOrderTaking();
             if (cust != null)
             {
+                cust.SetPlayerFocus(20f);
                 return cust.ConfirmOrderTaken(null);
             }
             return false;
@@ -337,6 +537,7 @@ namespace VillaDelChef.Restaurant
                     if (chair != null) chair.SetOccupied(false);
                 }
                 currentOrder = pendingDinerOrders.Find(order => !order.isServed)?.recipe;
+                tableCoordinatedDish = null;
                 if (tableState != TableState.Dirty && tableState != TableState.Cleaning && !needsCleaning)
                 {
                     tableState = pendingDinerOrders.Exists(order => !order.isServed) ? TableState.WaitingFood : TableState.Available;
@@ -374,6 +575,7 @@ namespace VillaDelChef.Restaurant
                 isReserved = false;
                 tableState = TableState.Available;
                 currentOrder = null;
+                tableCoordinatedDish = null;
                 needsCleaning = false;
                 isCleaningReserved = false;
 
@@ -430,6 +632,7 @@ namespace VillaDelChef.Restaurant
             }
 
             currentOrder = order;
+            if (tableCoordinatedDish == null) tableCoordinatedDish = order;
             tableState = TableState.WaitingFood;
         }
 
@@ -540,19 +743,56 @@ namespace VillaDelChef.Restaurant
 
             if (dish != null)
             {
-                dish.transform.SetParent(dishSpot != null ? dishSpot : transform);
-                Vector3 targetLocalPos = dishSpot != null ? Vector3.zero : new Vector3(0f, 0.2f, 0f);
-                dish.transform.localPosition = targetLocalPos;
-                dish.motionAnimator?.RecalibrateOrigin(targetLocalPos);
+                if (!placedDishes.Contains(dish))
+                {
+                    placedDishes.Add(dish);
+                }
+
+                CustomerController customerForPlacement = targetCustomer != null ? targetCustomer : matchingOrder?.customer;
+                TableSurfaceSlot slot = FindSlotForCustomer(customerForPlacement);
+
+                dish.transform.SetParent(transform);
+
+                SpriteRenderer tableSR = GetComponent<SpriteRenderer>();
+                int baseOrder = tableSR != null ? tableSR.sortingOrder : 10;
+
+                if (slot != null)
+                {
+                    slot.placedDish = dish;
+                    dish.transform.localPosition = slot.localOffset;
+
+                    int dishOrder = baseOrder + slot.sortingOffset;
+                    SpriteRenderer dishSR = dish.dishRenderer != null ? dish.dishRenderer : dish.GetComponent<SpriteRenderer>();
+                    if (dishSR != null)
+                    {
+                        dishSR.sortingOrder = dishOrder;
+                    }
+                    var childRenderers = dish.GetComponentsInChildren<SpriteRenderer>();
+                    foreach (var cr in childRenderers)
+                    {
+                        if (cr != dishSR) cr.sortingOrder = dishOrder + 1;
+                    }
+
+                    EnsurePlaceSettingVisual(slot, transform, baseOrder);
+                }
+                else
+                {
+                    Vector3 targetLocalPos = dishSpot != null ? dishSpot.localPosition : new Vector3(0f, 0.2f, 0f);
+                    dish.transform.localPosition = targetLocalPos;
+                }
+
+                dish.RefreshPresentationScale();
+                dish.motionAnimator?.RecalibrateOrigin(dish.transform.localPosition);
                 dish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.OnTable);
                 dish.TriggerServeBounce(0.12f, 0.32f);
 
+                if (customerForPlacement != null)
+                {
+                    customerForPlacement.personalDish = dish;
+                }
+
                 if (matchingOrder != null)
                 {
-                    if (matchingOrder.customer != null)
-                    {
-                        matchingOrder.customer.personalDish = dish;
-                    }
                     FulfillDinerOrder(matchingOrder, dish);
                 }
             }
@@ -574,6 +814,57 @@ namespace VillaDelChef.Restaurant
             {
                 tableState = TableState.Eating;
             }
+        }
+
+        private void EnsurePlaceSettingVisual(TableSurfaceSlot slot, Transform parentT, int baseOrder)
+        {
+            if (slot == null) return;
+            if (slot.placeSettingVisual == null)
+            {
+                GameObject placematGO = new GameObject($"Placemat_{slot.slotId}");
+                placematGO.transform.SetParent(parentT);
+                placematGO.transform.localPosition = slot.localOffset + new Vector3(0f, -0.02f, 0f);
+                SpriteRenderer sr = placematGO.AddComponent<SpriteRenderer>();
+                if (cachedPlacematSprite == null)
+                {
+                    cachedPlacematSprite = Resources.Load<Sprite>("Decorations/prop_placemat_linen");
+                }
+                sr.sprite = cachedPlacematSprite;
+                sr.sortingOrder = baseOrder + slot.sortingOffset - 1;
+                slot.placeSettingVisual = placematGO;
+            }
+            if (slot.placeSettingVisual != null)
+            {
+                slot.placeSettingVisual.SetActive(true);
+            }
+        }
+
+        public DishInstance GetDishForCustomer(CustomerController customer)
+        {
+            if (customer == null) return servedDish;
+            if (customer.personalDish != null) return customer.personalDish;
+
+            if (surfaceSlots != null)
+            {
+                foreach (var slot in surfaceSlots)
+                {
+                    if (slot.boundChair != null && slot.boundChair == customer.assignedChair && slot.placedDish != null)
+                    {
+                        return slot.placedDish;
+                    }
+                }
+            }
+
+            if (pendingDinerOrders != null)
+            {
+                var order = pendingDinerOrders.Find(o => o.customer == customer);
+                if (order != null && order.deliveredDish != null)
+                {
+                    return order.deliveredDish;
+                }
+            }
+
+            return servedDish;
         }
 
         private static bool OrderMatchesDish(DinerOrderInfo order, DishInstance dish)
@@ -613,12 +904,7 @@ namespace VillaDelChef.Restaurant
 
         public void FinishCleaning()
         {
-            if (servedDish != null)
-            {
-                if (Application.isPlaying) Destroy(servedDish.gameObject);
-                else DestroyImmediate(servedDish.gameObject);
-                servedDish = null;
-            }
+            ClearAllPlacedDishes();
 
             if (dirtyIndicator != null)
             {
@@ -627,11 +913,47 @@ namespace VillaDelChef.Restaurant
 
             currentOrder = null;
             currentCustomer = null;
+            tableCoordinatedDish = null;
             pendingDinerOrders.Clear();
             isReserved = false;
             isCleaningReserved = false;
             needsCleaning = false;
             tableState = TableState.Available;
+        }
+
+        public void ClearAllPlacedDishes()
+        {
+            if (placedDishes != null)
+            {
+                foreach (var d in placedDishes)
+                {
+                    if (d != null)
+                    {
+                        if (Application.isPlaying) Destroy(d.gameObject);
+                        else DestroyImmediate(d.gameObject);
+                    }
+                }
+                placedDishes.Clear();
+            }
+
+            if (servedDish != null)
+            {
+                if (Application.isPlaying) Destroy(servedDish.gameObject);
+                else DestroyImmediate(servedDish.gameObject);
+            }
+            servedDish = null;
+
+            if (surfaceSlots != null)
+            {
+                foreach (var slot in surfaceSlots)
+                {
+                    slot.placedDish = null;
+                    if (slot.placeSettingVisual != null)
+                    {
+                        slot.placeSettingVisual.SetActive(false);
+                    }
+                }
+            }
         }
 
         public void ClearTable()
@@ -651,27 +973,25 @@ namespace VillaDelChef.Restaurant
             {
                 dirtyIndicator = new GameObject("DirtyVisual");
                 dirtyIndicator.transform.SetParent(transform);
-                dirtyIndicator.transform.localPosition = new Vector3(0f, 0.25f, 0f);
+                dirtyIndicator.transform.localPosition = new Vector3(0f, 0.22f, 0f);
 
                 SpriteRenderer sr = dirtyIndicator.AddComponent<SpriteRenderer>();
-                sr.color = new Color(0.6f, 0.45f, 0.25f, 0.85f);
                 SpriteRenderer baseSR = GetComponent<SpriteRenderer>();
-                sr.sortingOrder = (baseSR != null ? baseSR.sortingOrder : 10) + 2;
+                sr.sortingOrder = (baseSR != null ? baseSR.sortingOrder : 10) + 7;
 
-                // Simple 8x8 dirty crumbs texture
-                Texture2D tex = new Texture2D(8, 8);
-                Color c = new Color(0.45f, 0.3f, 0.15f, 1f);
-                Color clear = Color.clear;
-                for (int x = 0; x < 8; x++)
+                if (cachedDirtySprite == null)
                 {
-                    for (int y = 0; y < 8; y++)
-                    {
-                        tex.SetPixel(x, y, (x % 3 == 0 && y % 2 == 0) ? c : clear);
-                    }
+                    cachedDirtySprite = Resources.Load<Sprite>("Decorations/prop_table_dirty_dishes");
                 }
-                tex.filterMode = FilterMode.Point;
-                tex.Apply();
-                sr.sprite = Sprite.Create(tex, new Rect(0, 0, 8, 8), new Vector2(0.5f, 0.5f), 16);
+
+                if (cachedDirtySprite != null)
+                {
+                    sr.sprite = cachedDirtySprite;
+                }
+                else
+                {
+                    sr.color = new Color(0.85f, 0.80f, 0.75f, 0.9f);
+                }
             }
             dirtyIndicator.SetActive(true);
         }
@@ -679,6 +999,7 @@ namespace VillaDelChef.Restaurant
         protected override void OnDestroy()
         {
             IsBeingDestroyed = true;
+            ClearAllPlacedDishes();
             UnlinkAllChairs(reparent: false);
             base.OnDestroy();
         }

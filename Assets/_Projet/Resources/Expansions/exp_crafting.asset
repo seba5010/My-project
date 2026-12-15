@@ -26,4 +26,4 @@ MonoBehaviour:
   costGold: 750
   requiredMasteryStars: 6
   rewardXP: 150
-  worldSignPosition: {x: 8, y: 4.5}
+  worldSignPosition: {x: 10.5, y: 4.5}

@@ -27,6 +27,7 @@ namespace VillaDelChef.Cooking
         public string Status { get; private set; } = "Disponible";
         private PlayerController player;
         private WorkerController worker;
+        private SpriteRenderer playerSpriteRenderer;
         private Animator animator;
         private Rigidbody2D body;
         private Coroutine routine;
@@ -35,6 +36,9 @@ namespace VillaDelChef.Cooking
         private DishInstance applianceReservedDish;
         private GameObject ingredientCarryVisual;
         private GameObject toolVisual;
+        private SpriteRenderer cachedToolRenderer;
+        private RuntimeAnimatorController cachedAnimCtrl;
+        private readonly Dictionary<(int, AnimatorControllerParameterType), bool> paramCache = new Dictionary<(int, AnimatorControllerParameterType), bool>();
         private DeliveryCounter reservedCounter;
         private Table servingTable;
         private Table.DinerOrderInfo servingOrder;
@@ -49,6 +53,7 @@ namespace VillaDelChef.Cooking
         private void Awake()
         {
             player = GetComponent<PlayerController>(); worker = GetComponent<WorkerController>();
+            playerSpriteRenderer = GetComponent<SpriteRenderer>();
             animator = GetComponent<Animator>(); body = GetComponent<Rigidbody2D>();
             if (worker != null && GetComponentInChildren<Collider2D>() == null)
             {
@@ -347,8 +352,8 @@ namespace VillaDelChef.Cooking
         private void ShowTool(RecipeSO recipe,ProductionAction action,int direction,int index=0)
         {
             var sprite=KitchenEquipment.ToolSprite(recipe,action,direction,index);if(sprite==null)return;
-            if(toolVisual!=null&&toolVisual.GetComponent<SpriteRenderer>().sprite==sprite)return;
-            if(toolVisual!=null)Destroy(toolVisual);
+            if(toolVisual!=null&&cachedToolRenderer!=null&&cachedToolRenderer.sprite==sprite)return;
+            if(toolVisual!=null){Destroy(toolVisual);cachedToolRenderer=null;}
             var required=KitchenEquipment.Required(recipe!=null?recipe.requiredToolIDs:null,action);
             var definition=required.Count>0?KitchenEquipment.Find(required[Mathf.Clamp(index,0,required.Count-1)]):null;
             var target=station!=null?(GridObject)station:appliance!=null?appliance.Object:null;
@@ -358,7 +363,7 @@ namespace VillaDelChef.Cooking
             toolVisual.transform.localPosition=new Vector3(0.22f/parentScale,0.32f/parentScale,0);
             float size=Mathf.Max(sprite.bounds.size.x,sprite.bounds.size.y);
             toolVisual.transform.localScale=Vector3.one*(0.34f/Mathf.Max(0.001f,size)/parentScale);
-            var sr=toolVisual.GetComponent<SpriteRenderer>();sr.sprite=sprite;sr.sortingOrder=40;
+            cachedToolRenderer=toolVisual.GetComponent<SpriteRenderer>();cachedToolRenderer.sprite=sprite;cachedToolRenderer.sortingOrder=40;
         }
         public bool RequestUtility(GridObject target,System.Action action)
         {
@@ -517,12 +522,13 @@ namespace VillaDelChef.Cooking
             else if(appliance!=null&&appliance.IsPreparingAtStation)ShowTool(appliance.DisplayRecipe,appliance.Action,appliance.Object.rotationDegrees,appliance.PreparationStep-(appliance.CurrentOperation?.requirements?.Count??0));
             if (IsBusy && player != null)
             {
-                var sr = player.GetComponent<SpriteRenderer>();
-                if (sr != null) sr.sortingOrder = Mathf.Max(6, Mathf.RoundToInt(-transform.position.y * 10f) + 10);
+                if (playerSpriteRenderer == null) playerSpriteRenderer = player.GetComponent<SpriteRenderer>();
+                if (playerSpriteRenderer != null) playerSpriteRenderer.sortingOrder = Mathf.Max(6, Mathf.RoundToInt(-transform.position.y * 10f) + 10);
             }
             if (CarriedDish?.dishRenderer != null)
             {
-                var sr = player != null ? player.GetComponent<SpriteRenderer>() : worker != null ? worker.characterRenderer : null;
+                if (player != null && playerSpriteRenderer == null) playerSpriteRenderer = player.GetComponent<SpriteRenderer>();
+                var sr = player != null ? playerSpriteRenderer : worker != null ? worker.characterRenderer : null;
                 if (sr != null) CarriedDish.dishRenderer.sortingOrder = sr.sortingOrder + 1;
             }
         }
@@ -535,8 +541,19 @@ namespace VillaDelChef.Cooking
         private bool HasParameter(string name, AnimatorControllerParameterType type)
         {
             if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null) return false;
-            foreach (var p in animator.parameters) if (p.name == name && p.type == type) return true;
-            return false;
+            RuntimeAnimatorController ctrl = animator.runtimeAnimatorController;
+            if (ctrl != cachedAnimCtrl)
+            {
+                cachedAnimCtrl = ctrl;
+                paramCache.Clear();
+                int count = animator.parameterCount;
+                for (int i = 0; i < count; i++)
+                {
+                    AnimatorControllerParameter p = animator.GetParameter(i);
+                    paramCache[(p.nameHash, p.type)] = true;
+                }
+            }
+            return paramCache.ContainsKey((Animator.StringToHash(name), type));
         }
         private void SetBool(string name, bool value) { if (HasParameter(name, AnimatorControllerParameterType.Bool)) animator.SetBool(name, value); }
         private void SetFloat(string name, float value) { if (HasParameter(name, AnimatorControllerParameterType.Float)) animator.SetFloat(name, value); }

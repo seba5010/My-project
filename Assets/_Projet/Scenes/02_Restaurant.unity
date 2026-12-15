@@ -241,7 +241,7 @@ Transform:
   m_GameObject: {fileID: 5671579}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.28, y: 23.14, z: 0}
+  m_LocalPosition: {x: 18, y: 21, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -16882,6 +16882,7 @@ MonoBehaviour:
   playerMovable: 1
   overrideSizeX: 0
   overrideSizeY: 0
+  stationId: 
   stationType: 2
   stationData: {fileID: 11400000, guid: 6951a62a2e300b74faf0c1c252035444, type: 2}
   currentState: 0
@@ -20428,7 +20429,7 @@ GameObject:
   - component: {fileID: 325579237}
   - component: {fileID: 325579241}
   m_Layer: 0
-  m_Name: Tienda_Pescaderia_Lucas
+  m_Name: Tienda_Pescaderia_Marina
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20443,7 +20444,7 @@ Transform:
   m_GameObject: {fileID: 325579235}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.3099995, y: 23.130001, z: 0}
+  m_LocalPosition: {x: -18, y: 21, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -28119,6 +28120,11 @@ MonoBehaviour:
   dishReadySFX: {fileID: 8300000, guid: 5d7f40d94a746b24d8a2b6ec5484fd17, type: 3}
   levelUpSFX: {fileID: 8300000, guid: fc788f2d3697aa24aae9d09c4267ba59, type: 3}
   buttonClickSFX: {fileID: 8300000, guid: 836307cdb7109b24b88de168ef6de7c5, type: 3}
+  doorOpenSFX: {fileID: 0}
+  doorCloseSFX: {fileID: 0}
+  touchPopSFX: {fileID: 0}
+  microwaveHumSFX: {fileID: 0}
+  ovenFlameSFX: {fileID: 0}
   dawnChorusClip: {fileID: 0}
   dayStartClip: {fileID: 0}
   noonBellsClip: {fileID: 0}
@@ -40883,7 +40889,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 1.2}
+  m_Size: {x: 5.833333, y: 8.75}
   m_EdgeRadius: 0
 --- !u!212 &659082899
 SpriteRenderer:
@@ -46254,6 +46260,8 @@ MonoBehaviour:
   chairs:
   - {fileID: 525433586}
   - {fileID: 956488229}
+  surfaceSlots: []
+  placedDishes: []
   dishSpot: {fileID: 0}
   dirtyIndicator: {fileID: 0}
   tableState: 0
@@ -46263,6 +46271,7 @@ MonoBehaviour:
   isOrderTakingReserved: 0
   tableNumber: 0
   currentOrder: {fileID: 0}
+  tableCoordinatedDish: {fileID: 0}
   servedDish: {fileID: 0}
   needsCleaning: 0
   currentParty: {fileID: 0}
@@ -46991,6 +47000,8 @@ MonoBehaviour:
   chairs:
   - {fileID: 397656257}
   - {fileID: 1125957532}
+  surfaceSlots: []
+  placedDishes: []
   dishSpot: {fileID: 0}
   dirtyIndicator: {fileID: 0}
   tableState: 0
@@ -47000,6 +47011,7 @@ MonoBehaviour:
   isOrderTakingReserved: 0
   tableNumber: 0
   currentOrder: {fileID: 0}
+  tableCoordinatedDish: {fileID: 0}
   servedDish: {fileID: 0}
   needsCleaning: 0
   currentParty: {fileID: 0}
@@ -50294,6 +50306,8 @@ MonoBehaviour:
   chairs:
   - {fileID: 639786442}
   - {fileID: 14996002}
+  surfaceSlots: []
+  placedDishes: []
   dishSpot: {fileID: 0}
   dirtyIndicator: {fileID: 0}
   tableState: 0
@@ -50303,6 +50317,7 @@ MonoBehaviour:
   isOrderTakingReserved: 0
   tableNumber: 0
   currentOrder: {fileID: 0}
+  tableCoordinatedDish: {fileID: 0}
   servedDish: {fileID: 0}
   needsCleaning: 0
   currentParty: {fileID: 0}
@@ -56403,8 +56418,8 @@ MonoBehaviour:
   availableCustomerTypes: []
   customerPrefab: {fileID: 0}
   availableFriends: []
-  entranceGridPos: {x: 0, y: 15}
-  exitGridPos: {x: 0, y: 15}
+  entranceGridPos: {x: 16, y: 20}
+  exitGridPos: {x: 16, y: 20}
   minSpawnInterval: 8
   maxSpawnInterval: 18
   maxSimultaneousCustomers: 5
@@ -58332,7 +58347,7 @@ Transform:
   m_GameObject: {fileID: 920000917}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.6900005, y: 23.130001, z: 0}
+  m_LocalPosition: {x: -6, y: 21, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -58523,7 +58538,7 @@ Transform:
   m_GameObject: {fileID: 920000967}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.4099998, y: 15.87, z: 0}
+  m_LocalPosition: {x: 6, y: 21, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -58654,7 +58669,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shopID: shop_condimentos
-  shopName: Especias de Don Amaro
+  shopName: Especias del Valle
   npcData: {fileID: 11400000, guid: 30e7412d81354860bfc11a5d73b81236, type: 2}
   unlockLevelRequirement: 2
   gridPosition: {x: 17, y: 20}
@@ -70158,6 +70173,7 @@ MonoBehaviour:
   playerMovable: 1
   overrideSizeX: 0
   overrideSizeY: 0
+  stationId: 
   stationType: 0
   stationData: {fileID: 11400000, guid: 0b92dc96000ae274fa4e5e1942a4cf3d, type: 2}
   currentState: 0
@@ -74232,7 +74248,7 @@ Transform:
   m_GameObject: {fileID: 1225649205}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.59, y: 15.87, z: 0}
+  m_LocalPosition: {x: 12, y: 21, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -78631,7 +78647,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 4}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -78641,7 +78657,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 1.2}
+  m_Size: {x: 5.833333, y: 8.75}
   m_EdgeRadius: 0
 --- !u!212 &1295179615
 SpriteRenderer:
@@ -79038,6 +79054,8 @@ MonoBehaviour:
   chairs:
   - {fileID: 1517621420}
   - {fileID: 1971920893}
+  surfaceSlots: []
+  placedDishes: []
   dishSpot: {fileID: 0}
   dirtyIndicator: {fileID: 0}
   tableState: 0
@@ -79047,6 +79065,7 @@ MonoBehaviour:
   isOrderTakingReserved: 0
   tableNumber: 0
   currentOrder: {fileID: 0}
+  tableCoordinatedDish: {fileID: 0}
   servedDish: {fileID: 0}
   needsCleaning: 0
   currentParty: {fileID: 0}
@@ -80736,7 +80755,7 @@ Transform:
   m_GameObject: {fileID: 1344893424}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.41, y: 15.87, z: 0}
+  m_LocalPosition: {x: 0, y: 21, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -95203,7 +95222,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 1.2}
+  m_Size: {x: 5.833333, y: 8.75}
   m_EdgeRadius: 0
 --- !u!212 &1568586523
 SpriteRenderer:
@@ -103867,7 +103886,7 @@ Transform:
   m_GameObject: {fileID: 1683626037}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.3099995, y: 23.130001, z: 0}
+  m_LocalPosition: {x: -12, y: 21, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -108334,6 +108353,7 @@ MonoBehaviour:
   playerMovable: 1
   overrideSizeX: 0
   overrideSizeY: 0
+  stationId: 
   stationType: 11
   stationData: {fileID: 11400000, guid: a6ec4e4170a44ed2ac9e819afb0e2b93, type: 2}
   currentState: 0
@@ -108915,7 +108935,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 1.2}
+  m_Size: {x: 60.333332, y: 90.5}
   m_EdgeRadius: 0
 --- !u!212 &1780765609
 SpriteRenderer:
@@ -111822,7 +111842,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.NPC.ShopDoorTrigger
   shopID: shop_condimentos
-  shopName: Especias de Don Amaro
+  shopName: Especias del Valle
   npcID: npc_condimentos
   closedDoorVisual: {fileID: 1209015718}
   openDoorVisual: {fileID: 908111822}
@@ -121520,7 +121540,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 1.2}
+  m_Size: {x: 5.833333, y: 8.75}
   m_EdgeRadius: 0
 --- !u!212 &2004259458
 SpriteRenderer:
@@ -122068,7 +122088,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 1.2}
+  m_Size: {x: 5.833333, y: 8.75}
   m_EdgeRadius: 0
 --- !u!212 &2013826065
 SpriteRenderer:
@@ -124564,6 +124584,7 @@ MonoBehaviour:
   playerMovable: 1
   overrideSizeX: 0
   overrideSizeY: 0
+  stationId: 
   stationType: 3
   stationData: {fileID: 11400000, guid: 702a63c9cbfedda438b78ab07d77c2f8, type: 2}
   currentState: 0
@@ -129186,6 +129207,7 @@ MonoBehaviour:
   playerMovable: 1
   overrideSizeX: 0
   overrideSizeY: 0
+  stationId: 
   stationType: 1
   stationData: {fileID: 11400000, guid: 62cc50e58b80eb248b0b5b425b0c61f5, type: 2}
   currentState: 0
@@ -129888,7 +129910,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 1.2}
+  m_Size: {x: 5.833333, y: 8.75}
   m_EdgeRadius: 0
 --- !u!212 &2109449039
 SpriteRenderer:

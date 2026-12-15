@@ -38,6 +38,7 @@ namespace VillaDelChef.Characters
         public NarrativeAttitude playerAttitude = NarrativeAttitude.Pragmatico;
 
         public bool IsMoving => isMoving;
+        public Vector2 MoveInput => moveInput;
         public Vector2 FacingDirection => lastFacingDir;
         public CharacterMiracleAura MiracleAura => GetComponent<CharacterMiracleAura>();
 
@@ -227,11 +228,29 @@ namespace VillaDelChef.Characters
             ReadMovementInput();
             UpdateAnimation(moveInput);
 
-            // Teclas de atajo de interacción rápida en PC (E o Enter)
-            if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return))
+            // Teclas de atajo de interacción rápida en PC (E o Enter) y Gamepad (Botón A / Botón 0)
+            if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.JoystickButton0))
             {
                 TryInteractWithNearby();
             }
+
+#if ENABLE_INPUT_SYSTEM
+            if (UnityEngine.InputSystem.Gamepad.current != null)
+            {
+                var pad = UnityEngine.InputSystem.Gamepad.current;
+                if (pad.buttonSouth.wasPressedThisFrame)
+                {
+                    TryInteractWithNearby();
+                }
+                if (pad.buttonNorth.wasPressedThisFrame)
+                {
+                    if (VillaDelChef.UI.PhoneUIController.Instance != null)
+                    {
+                        VillaDelChef.UI.PhoneUIController.Instance.TogglePhone();
+                    }
+                }
+            }
+#endif
         }
 
         private void FixedUpdate()
@@ -262,6 +281,23 @@ namespace VillaDelChef.Characters
                 if (kb.sKey.isPressed || kb.downArrowKey.isPressed) v -= 1f;
                 if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) h -= 1f;
                 if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) h += 1f;
+            }
+
+            if (UnityEngine.InputSystem.Gamepad.current != null)
+            {
+                var pad = UnityEngine.InputSystem.Gamepad.current;
+                Vector2 stick = pad.leftStick.ReadValue();
+                if (stick.sqrMagnitude > 0.04f)
+                {
+                    h += stick.x;
+                    v += stick.y;
+                }
+                Vector2 dpad = pad.dpad.ReadValue();
+                if (dpad.sqrMagnitude > 0.04f)
+                {
+                    h += dpad.x;
+                    v += dpad.y;
+                }
             }
 #endif
 
@@ -351,18 +387,21 @@ namespace VillaDelChef.Characters
             }
         }
 
+        private static readonly Collider2D[] _interactOverlapBuffer = new Collider2D[16];
+
         public void TryInteractWithNearby()
         {
             // Radio de interacción de 1.2 unidades alrededor de los pies del personaje
             Vector2 checkPos = (Vector2)transform.position + new Vector2(0f, -0.2f);
-            Collider2D[] hits = Physics2D.OverlapCircleAll(checkPos, 1.2f);
+            int hitCount = Physics2D.OverlapCircle(checkPos, 1.2f, ContactFilter2D.noFilter, _interactOverlapBuffer);
 
             IInteractable bestInteractable = null;
             float closestDist = float.MaxValue;
 
-            foreach (var hit in hits)
+            for (int i = 0; i < hitCount; i++)
             {
-                if (hit.gameObject == gameObject) continue;
+                Collider2D hit = _interactOverlapBuffer[i];
+                if (hit == null || hit.gameObject == gameObject) continue;
                 if (hit.GetComponentInParent<VillaDelChef.NPC.StorefrontCollisionSegment>() != null) continue;
 
                 var interactable = hit.GetComponentInParent<IInteractable>();

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_chucrut
   ingredientName: Chucrut en Conserva
-  description: 
+  description: Conservas tradicionales de repollo fermentado crocante en salmuera aromática.
   category: 2
-  icon: {fileID: 21300000, guid: dc3f9c6949ea4041b43bd329bf9336e5, type: 3}
+  icon: {fileID: 21300000, guid: 73dd137efe8c46e28aa3601c6294a559, type: 3}
   leaveningType: 0
   hasLeaveningAgent: 0
   meatType: 0

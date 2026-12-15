@@ -76,7 +76,7 @@ namespace VillaDelChef.Save
         private string saveFilePath;
         private SaveData currentSaveData;
 
-        public virtual SaveData CurrentSave => currentSaveData;
+        public virtual SaveData CurrentSave { get => currentSaveData; set => currentSaveData = value; }
         public virtual SaveData SaveData => currentSaveData;
         public long OfflineSecondsElapsed { get; private set; }
         public bool RestoredFromBackup { get; private set; } = false;
@@ -114,7 +114,8 @@ namespace VillaDelChef.Save
 
             if (Application.isBatchMode)
             {
-                string batchDir = Path.Combine(Application.temporaryCachePath, "BatchmodeIsolation");
+                string cacheDir = !string.IsNullOrEmpty(Application.temporaryCachePath) ? Application.temporaryCachePath : Path.GetTempPath();
+                string batchDir = Path.Combine(cacheDir, "BatchmodeIsolation");
                 if (!Directory.Exists(batchDir))
                 {
                     try { Directory.CreateDirectory(batchDir); } catch { }
@@ -122,7 +123,8 @@ namespace VillaDelChef.Save
                 return Path.Combine(batchDir, SAVE_FILE_NAME);
             }
 
-            return Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME);
+            string persistDir = !string.IsNullOrEmpty(Application.persistentDataPath) ? Application.persistentDataPath : Path.GetTempPath();
+            return Path.Combine(persistDir, SAVE_FILE_NAME);
         }
 
         public static bool HasSaveFile()
@@ -870,6 +872,7 @@ namespace VillaDelChef.Save
         public bool SaveGame()
         {
             if (currentSaveData == null) return false;
+            if (VillaDelChef.Network.Modes.ArenaVsRuntimeZone.IsArenaMatchActive) return false;
 
             // F22: Sincronizar temporizadores de frescura y descomposición antes de serializar
             if (VillaDelChef.Managers.PreservationManager.Instance != null)
@@ -915,6 +918,14 @@ namespace VillaDelChef.Save
             NotifySaveGame(currentSaveData);
 
             currentSaveData.lastSaveTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            if (string.IsNullOrEmpty(saveFilePath))
+            {
+                saveFilePath = ResolveSaveFilePath();
+            }
+            if (string.IsNullOrEmpty(saveFilePath))
+            {
+                saveFilePath = Path.Combine(Path.GetTempPath(), SAVE_FILE_NAME);
+            }
             string tempPath = saveFilePath + ".tmp";
             string backupPath = saveFilePath + ".bak";
 

@@ -44,13 +44,13 @@ namespace VillaDelChef.EditorTools
 
         private static readonly StorefrontDefinition[] Storefronts =
         {
-            new StorefrontDefinition { objectName = "Tienda_Pescaderia_Lucas",     shopID = "shop_marina",      shopName = "Pescadería de Marina",  npcID = "npc_marina",      position = new Vector3(-7.31f, 23.13f, 0f), grid = new Vector2Int(1, 20),  facadePath = "Assets/_Projet/Art/Exterior/Stores/store_pescaderia_lucas.png" },
-            new StorefrontDefinition { objectName = "Tienda_Carniceria_Bruno",     shopID = "shop_bruno",       shopName = "Carnicería de Bruno",   npcID = "npc_bruno",       position = new Vector3(-1.31f, 23.13f, 0f), grid = new Vector2Int(5, 20),  facadePath = "Assets/_Projet/Art/Exterior/Stores/store_carniceria_bruno.png" },
-            new StorefrontDefinition { objectName = "Tienda_Verduleria_Elena",     shopID = "shop_elena",       shopName = "Verdulería de Elena",   npcID = "npc_elena",       position = new Vector3(4.69f, 23.13f, 0f),  grid = new Vector2Int(9, 20),  facadePath = "Assets/_Projet/Art/Exterior/Stores/store_verduleria_elena.png" },
-            new StorefrontDefinition { objectName = "Tienda_Queseria_Sofia",       shopID = "shop_sofia",       shopName = "Quesería de Sofía",     npcID = "npc_sofia",       position = new Vector3(10.28f, 23.14f, 0f), grid = new Vector2Int(25, 20), facadePath = "Assets/_Projet/Art/Exterior/Stores/store_queseria_sofia.png" },
-            new StorefrontDefinition { objectName = "Tienda_Panaderia_Tomas",      shopID = "shop_tomas",       shopName = "Panadería de Tomás",    npcID = "npc_tomas",       position = new Vector3(-7.41f, 15.87f, 0f), grid = new Vector2Int(13, 20), facadePath = "Assets/_Projet/Art/Exterior/Stores/store_panaderia_tomas.png" },
-            new StorefrontDefinition { objectName = "Tienda_Especias_Condimentos", shopID = "shop_condimentos", shopName = "Especias de Don Amaro", npcID = "npc_condimentos", position = new Vector3(-1.41f, 15.87f, 0f), grid = new Vector2Int(17, 20), facadePath = "Assets/_Projet/Art/Exterior/Stores/store_especias_condimentos.png" },
-            new StorefrontDefinition { objectName = "Tienda_Bazar_Amelia",         shopID = "shop_amelia",      shopName = "Bazar de Amelia",       npcID = "npc_amelia",      position = new Vector3(4.59f, 15.87f, 0f),  grid = new Vector2Int(21, 20), facadePath = "Assets/_Projet/Art/Exterior/Stores/store_bazar_amelia.png" }
+            new StorefrontDefinition { objectName = "Tienda_Pescaderia_Marina",    shopID = "shop_marina",      shopName = "Pescadería de Marina",  npcID = "npc_marina",      position = new Vector3(-18f, 21f, 0f), grid = new Vector2Int(1, 20),  facadePath = "Assets/_Projet/Art/Exterior/Stores/store_pescaderia_lucas.png" },
+            new StorefrontDefinition { objectName = "Tienda_Carniceria_Bruno",     shopID = "shop_bruno",       shopName = "Carnicería de Bruno",   npcID = "npc_bruno",       position = new Vector3(-12f, 21f, 0f), grid = new Vector2Int(5, 20),  facadePath = "Assets/_Projet/Art/Exterior/Stores/store_carniceria_bruno.png" },
+            new StorefrontDefinition { objectName = "Tienda_Verduleria_Elena",     shopID = "shop_elena",       shopName = "Verdulería de Elena",   npcID = "npc_elena",       position = new Vector3(-6f, 21f, 0f),  grid = new Vector2Int(9, 20),  facadePath = "Assets/_Projet/Art/Exterior/Stores/store_verduleria_elena.png" },
+            new StorefrontDefinition { objectName = "Tienda_Panaderia_Tomas",      shopID = "shop_tomas",       shopName = "Panadería de Tomás",    npcID = "npc_tomas",       position = new Vector3(0f, 21f, 0f),   grid = new Vector2Int(13, 20), facadePath = "Assets/_Projet/Art/Exterior/Stores/store_panaderia_tomas.png" },
+            new StorefrontDefinition { objectName = "Tienda_Especias_Condimentos", shopID = "shop_condimentos", shopName = "Especias del Valle", npcID = "npc_condimentos", position = new Vector3(6f, 21f, 0f),   grid = new Vector2Int(17, 20), facadePath = "Assets/_Projet/Art/Exterior/Stores/store_especias_condimentos.png" },
+            new StorefrontDefinition { objectName = "Tienda_Bazar_Amelia",         shopID = "shop_amelia",      shopName = "Bazar de Amelia",       npcID = "npc_amelia",      position = new Vector3(12f, 21f, 0f),  grid = new Vector2Int(21, 20), facadePath = "Assets/_Projet/Art/Exterior/Stores/store_bazar_amelia.png" },
+            new StorefrontDefinition { objectName = "Tienda_Queseria_Sofia",       shopID = "shop_sofia",       shopName = "Quesería de Sofía",     npcID = "npc_sofia",       position = new Vector3(18f, 21f, 0f),  grid = new Vector2Int(25, 20), facadePath = "Assets/_Projet/Art/Exterior/Stores/store_queseria_sofia.png" }
         };
 
         [InitializeOnLoadMethod]
@@ -95,7 +95,7 @@ namespace VillaDelChef.EditorTools
             RunPipeline();
         }
 
-        private static bool SetupStorefrontsInternal()
+        public static bool SetupStorefrontsInternal()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
             {
@@ -132,6 +132,10 @@ namespace VillaDelChef.EditorTools
             foreach (StorefrontDefinition definition in Storefronts)
             {
                 GameObject storefront = FindSceneObject(scene, definition.objectName);
+                if (storefront == null && definition.objectName == "Tienda_Pescaderia_Marina")
+                {
+                    storefront = FindSceneObject(scene, "Tienda_Pescaderia_Lucas");
+                }
                 if (storefront == null)
                 {
                     report.AppendLine($"MISSING storefront object '{definition.objectName}'");
@@ -161,11 +165,7 @@ namespace VillaDelChef.EditorTools
             Sprite doorSprite, Sprite closedDoorSprite, StringBuilder report)
         {
             storefront.name = definition.objectName;
-            // Preservar la posición manual acomodada por el usuario en la escena
-            if (storefront.transform.position == Vector3.zero)
-            {
-                storefront.transform.position = definition.position;
-            }
+            storefront.transform.position = definition.position;
             storefront.transform.rotation = Quaternion.identity;
             storefront.SetActive(true);
 
@@ -237,7 +237,10 @@ namespace VillaDelChef.EditorTools
 
                 BoxCollider2D merchantCollider = merchant.GetComponent<BoxCollider2D>();
                 if (merchantCollider == null) merchantCollider = merchant.gameObject.AddComponent<BoxCollider2D>();
-                merchantCollider.size = new Vector2(0.8f, 1.2f);
+                float sx = Mathf.Max(0.005f, Mathf.Abs(merchant.transform.localScale.x));
+                float sy = Mathf.Max(0.005f, Mathf.Abs(merchant.transform.localScale.y));
+                merchantCollider.size = new Vector2(0.8f / sx, 1.2f / sy);
+                merchantCollider.offset = Vector2.zero;
                 merchantCollider.isTrigger = true;
 
                 vendor.associatedNPC = merchant;
@@ -271,30 +274,35 @@ namespace VillaDelChef.EditorTools
         {
             if (npcData == null || npcID != "npc_condimentos") return;
 
-            // Don Amaro ya existe como personaje jugable en Resources/Characters,
-            // pero su NPCSO quedó sin referencias de arte. Se reutiliza el arte
-            // existente en lugar de crear un comerciante invisible.
+            // Don Amaro es el comerciante canonico de especias y condimentos del Valle
             CharacterSO amaro = AssetDatabase.LoadAssetAtPath<CharacterSO>(
                 "Assets/_Projet/Resources/Characters/amaro.asset");
             if (amaro == null) return;
 
             bool changed = false;
-            if (npcData.characterReference == null && amaro != null)
+            if (npcData.characterReference != amaro)
             {
                 npcData.characterReference = amaro;
                 changed = true;
             }
-            if (npcData.portrait == null && amaro.portrait != null)
+            if (npcData.npcName != "Don Amaro")
             {
-                npcData.portrait = amaro.portrait;
+                npcData.npcName = "Don Amaro";
                 changed = true;
             }
-            if (npcData.worldSprite == null && amaro.normalPreview != null)
+            Sprite amaroPortrait = amaro.portrait ?? amaro.normalPreview;
+            if (amaroPortrait != null && npcData.portrait != amaroPortrait)
             {
-                npcData.worldSprite = amaro.normalPreview;
+                npcData.portrait = amaroPortrait;
                 changed = true;
             }
-            if (npcData.animatorController == null && amaro.normalAnimator != null)
+            Sprite amaroWorld = amaro.normalPreview ?? amaroPortrait;
+            if (amaroWorld != null && npcData.worldSprite != amaroWorld)
+            {
+                npcData.worldSprite = amaroWorld;
+                changed = true;
+            }
+            if (amaro.normalAnimator != null && npcData.animatorController != amaro.normalAnimator)
             {
                 npcData.animatorController = amaro.normalAnimator;
                 changed = true;

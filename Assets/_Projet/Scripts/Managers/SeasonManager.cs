@@ -33,6 +33,20 @@ namespace VillaDelChef.Managers
         public static event Action<SeasonalEvent> OnEventStarted;
         public static event Action<SeasonalEvent> OnEventEnded;
 
+        public int TotalCycleDays
+        {
+            get
+            {
+                if (allSeasons == null || allSeasons.Count == 0) return 60;
+                int total = 0;
+                for (int i = 0; i < allSeasons.Count; i++)
+                {
+                    if (allSeasons[i] != null) total += allSeasons[i].durationDays;
+                }
+                return total > 0 ? total : 60;
+            }
+        }
+
         private void Awake()
         {
             if (Instance == null)
@@ -76,9 +90,10 @@ namespace VillaDelChef.Managers
                 int dayOfPlaythrough = save.currentDay;
                 
                 // Determinar estación actual
+                int cycleDays = TotalCycleDays;
                 foreach (var season in allSeasons)
                 {
-                    if (season.IsDayInSeason(dayOfPlaythrough))
+                    if (season != null && season.IsDayInSeason(dayOfPlaythrough, cycleDays))
                     {
                         currentSeason = season;
                         break;
@@ -108,12 +123,13 @@ namespace VillaDelChef.Managers
         {
             if (currentSeason == null) return;
 
+            int cycleDays = TotalCycleDays;
             int dayOfPlaythrough = SaveManager.Instance?.CurrentSave?.currentDay ?? 1;
-            currentDayOfSeason = (dayOfPlaythrough - 1) % 360 + 1;
+            currentDayOfSeason = (dayOfPlaythrough - 1) % cycleDays + 1;
             
-            if (currentSeason.IsDayInSeason(dayOfPlaythrough))
+            if (currentSeason.IsDayInSeason(dayOfPlaythrough, cycleDays))
             {
-                seasonProgress = currentSeason.GetSeasonProgress(dayOfPlaythrough);
+                seasonProgress = currentSeason.GetSeasonProgress(dayOfPlaythrough, cycleDays);
                 currentDayOfSeason = Mathf.RoundToInt(seasonProgress * currentSeason.durationDays);
             }
             else
@@ -125,11 +141,12 @@ namespace VillaDelChef.Managers
 
         private void ChangeSeason()
         {
+            int cycleDays = TotalCycleDays;
             int dayOfPlaythrough = SaveManager.Instance?.CurrentSave?.currentDay ?? 1;
             
             foreach (var season in allSeasons)
             {
-                if (season.IsDayInSeason(dayOfPlaythrough))
+                if (season != null && season.IsDayInSeason(dayOfPlaythrough, cycleDays))
                 {
                     if (season != currentSeason)
                     {
@@ -161,7 +178,8 @@ namespace VillaDelChef.Managers
             int dayOfPlaythrough = SaveManager.Instance?.CurrentSave?.currentDay ?? 1;
             int hour = WorldClockManager.Instance?.CurrentHour ?? 12;
 
-            var newActiveEvents = currentSeason.GetActiveEvents(dayOfPlaythrough, WorldClockManager.Instance?.CurrentHour ?? 12);
+            int cycleDays = TotalCycleDays;
+            var newActiveEvents = currentSeason.GetActiveEvents(dayOfPlaythrough, WorldClockManager.Instance?.CurrentHour ?? 12, cycleDays);
             
             // Detectar nuevos eventos
             foreach (var evt in newActiveEvents)
@@ -200,8 +218,53 @@ namespace VillaDelChef.Managers
             UpdateActiveEvents();
         }
 
+        public bool IsRewardClaimed(SeasonalEvent evt)
+        {
+            if (evt == null || string.IsNullOrEmpty(evt.eventID)) return false;
+            var save = SaveManager.Instance?.CurrentSave;
+            if (save == null || save.claimedSeasonalEventRewards == null) return false;
+            
+            int dayOfPlaythrough = save.currentDay;
+            int cycleDays = TotalCycleDays;
+            int currentYear = ((dayOfPlaythrough - 1) / cycleDays) + 1;
+            string key = evt.repeatsYearly ? $"{evt.eventID}_year_{currentYear}" : evt.eventID;
+            return save.claimedSeasonalEventRewards.Contains(key);
+        }
+
+        public bool IsRestaurantClosedDueToHoliday()
+        {
+            if (activeEvents == null) return false;
+            for (int i = 0; i < activeEvents.Count; i++)
+            {
+                if (activeEvents[i] != null && activeEvents[i].closesRestaurant)
+                    return true;
+            }
+            return false;
+        }
+
         private void GrantEventRewards(SeasonalEvent evt)
         {
+            if (evt == null) return;
+            if (IsRewardClaimed(evt))
+            {
+                Debug.Log($"[SeasonManager] Recompensa para evento '{evt.eventName}' ya fue reclamada en este ciclo. Omitiendo duplicado.");
+                return;
+            }
+
+            var save = SaveManager.Instance?.CurrentSave;
+            if (save != null)
+            {
+                if (save.claimedSeasonalEventRewards == null)
+                    save.claimedSeasonalEventRewards = new List<string>();
+
+                int dayOfPlaythrough = save.currentDay;
+                int cycleDays = TotalCycleDays;
+                int currentYear = ((dayOfPlaythrough - 1) / cycleDays) + 1;
+                string key = evt.repeatsYearly ? $"{evt.eventID}_year_{currentYear}" : evt.eventID;
+                if (!save.claimedSeasonalEventRewards.Contains(key))
+                    save.claimedSeasonalEventRewards.Add(key);
+            }
+
             if (EconomyManager.Instance != null && evt.coinReward > 0)
                 EconomyManager.Instance.AddCoins(evt.coinReward);
 
@@ -214,13 +277,13 @@ namespace VillaDelChef.Managers
             if (evt.ingredientRewards != null && InventoryManager.Instance != null)
             {
                 foreach (var ing in evt.ingredientRewards)
-                    InventoryManager.Instance.AddItem(ing.ingredientID, 1);
+                    if (ing != null) InventoryManager.Instance.AddItem(ing.ingredientID, 1);
             }
 
             if (evt.miracleRewards != null && MiracleManager.Instance != null)
             {
                 foreach (var miracle in evt.miracleRewards)
-                    MiracleManager.Instance.TryUnlockMiracle(miracle.miracleID);
+                    if (miracle != null) MiracleManager.Instance.TryUnlockMiracle(miracle.miracleID);
             }
         }
 
@@ -229,9 +292,10 @@ namespace VillaDelChef.Managers
             if (currentSeason == null) return;
 
             // Cambiar skybox/color de fondo
-            if (Camera.main != null)
+            Camera mainCam = VillaDelChef.Core.MainCameraCache.Get();
+            if (mainCam != null)
             {
-                Camera.main.backgroundColor = currentSeason.skyColor;
+                mainCam.backgroundColor = currentSeason.skyColor;
             }
 
             // Configurar luz direccional
@@ -252,7 +316,7 @@ namespace VillaDelChef.Managers
                 if (existing != null) Destroy(existing.gameObject);
 
                 var go = new GameObject("SeasonalParticles");
-                go.transform.position = Camera.main.transform.position;
+                if (mainCam != null) go.transform.position = mainCam.transform.position;
                 var ps = go.AddComponent<SeasonalParticleSystem>();
                 ps.Initialize(currentSeason);
             }

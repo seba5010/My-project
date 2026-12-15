@@ -16,7 +16,7 @@
 
 ### Puerta G0: Arquitectura, Estabilidad y Persistencia
 - [x] Compilación C# con 0 errores (`Assembly-CSharp` y Editor).
-- [x] Ejecución de suite EditMode completa (640/643 pruebas aprobadas, 0 failed, 3 skipped en `Reports/EditModeTestResults.xml`).
+- [x] Ejecución de suite EditMode completa (703/706 pruebas aprobadas (100% pruebas activas), 0 failed, 3 skipped en `Reports/EditModeTestResults.xml`).
 - [x] Corrección de la serialización de diccionarios en `SaveData.cs` (`ISerializationCallbackReceiver` en `SaveData_Serialization.cs`).
 - [x] Verificación de prueba unitaria de roundtrip JSON en persistencia (`SaveMigrationEditModeTests`).
 
@@ -48,3 +48,7 @@
 
 ## 2. Plan de Contingencia y Rollback
 En caso de detectarse cualquier fallo de regresión en una fase superior, el proceso se retrotrae inmediatamente a la puerta previa sin modificar assets ni forzar estados en Git.
+
+
+### Addendum 2026-11-05 — Monitoreo Continuo y Automatización
+- [x] **VIC-AUDIT**: Tarea automatizada de fondo permanente configurada en `sidecar.json` (`vic-audit-villa-del-chef`) con cadencia de 2 horas (`0 */2 * * *`). Certificada ejecución autónoma (Sesión 070 a 080) con 703/706 pruebas EditMode PASS, C# 0/0, VDC-AUDIO-001 y VDC-SEASONS-001 certificados a ACEPTADA_TECNICA, 49/52 defectos UAT cerrados a ACEPTADA_TECNICA (94.2%), 1 REQUIERE_REVISION_HUMANA (VDC-UAT-027), 2 pendientes de decisión de diseño humana (VDC-UAT-010, VDC-UAT-028) y aislamiento total de datos reales (villadelchef_save.json intacto, 60.825 bytes).

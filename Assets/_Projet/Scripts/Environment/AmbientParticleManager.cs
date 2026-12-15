@@ -422,14 +422,16 @@ namespace VillaDelChef.Environment
             SetEmission(_heatSystem, heatRate);
 
             // Posicionar sistemas alrededor de la cámara
-            if (Camera.main != null)
+            Camera mainCam = VillaDelChef.Core.MainCameraCache.Get();
+            if (mainCam != null)
             {
-                if (_dustSystem != null) _dustSystem.transform.position = new Vector3(Camera.main.transform.position.x, Camera.main.transform.position.y + 5f, 0f);
-                if (_fireflySystem != null) _fireflySystem.transform.position = new Vector3(Camera.main.transform.position.x, Camera.main.transform.position.y + 3f, 0f);
-                if (_pollenSystem != null) _pollenSystem.transform.position = new Vector3(Camera.main.transform.position.x, Camera.main.transform.position.y + 10f, 0f);
-                if (_leavesSystem != null) _leavesSystem.transform.position = new Vector3(Camera.main.transform.position.x, Camera.main.transform.position.y + 18f, 0f);
-                if (_snowSystem != null) _snowSystem.transform.position = new Vector3(Camera.main.transform.position.x, Camera.main.transform.position.y + 20f, 0f);
-                if (_heatSystem != null) _heatSystem.transform.position = new Vector3(Camera.main.transform.position.x, Camera.main.transform.position.y + 1f, 0f);
+                Vector3 camPos = mainCam.transform.position;
+                if (_dustSystem != null) _dustSystem.transform.position = new Vector3(camPos.x, camPos.y + 5f, 0f);
+                if (_fireflySystem != null) _fireflySystem.transform.position = new Vector3(camPos.x, camPos.y + 3f, 0f);
+                if (_pollenSystem != null) _pollenSystem.transform.position = new Vector3(camPos.x, camPos.y + 10f, 0f);
+                if (_leavesSystem != null) _leavesSystem.transform.position = new Vector3(camPos.x, camPos.y + 18f, 0f);
+                if (_snowSystem != null) _snowSystem.transform.position = new Vector3(camPos.x, camPos.y + 20f, 0f);
+                if (_heatSystem != null) _heatSystem.transform.position = new Vector3(camPos.x, camPos.y + 1f, 0f);
             }
         }
 

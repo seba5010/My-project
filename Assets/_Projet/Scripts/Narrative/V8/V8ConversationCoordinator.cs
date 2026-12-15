@@ -1,4 +1,4 @@
-﻿// Villa del Chef V8 — coordinador de conversaciones vivas.
+// Villa del Chef V8 — coordinador de conversaciones vivas.
 // Cola priorizada, una sola burbuja activa, 0.5-1 s entre turnos, cancelación
 // por desaparición/pausa/menú/teléfono/build/misión y fallback silencioso.
 using System;
@@ -46,7 +46,6 @@ namespace VillaDelChef.Narrative.V8
         {
             V8ConversationCoordinator existing = GetExistingInstance();
             if (existing != null) return existing;
-            if (!Application.isPlaying) return null;
             var go = new GameObject("[V8ConversationCoordinator]");
             _instance = go.AddComponent<V8ConversationCoordinator>();
             return _instance;
@@ -85,7 +84,8 @@ namespace VillaDelChef.Narrative.V8
 
         public bool IsBusy => _active != null || _queue.Count > 0;
         public int PendingCount => _queue.Count + (_active != null ? 1 : 0);
-        public V8ConversationBubbleUI BubbleUI => _ui;
+        public V8ConversationBubbleUI BubbleUI => _ui != null ? _ui : EnsureUi();
+        public bool HasActiveExplicitDialogue => _active != null && !_active.Cancelled && _active.IsExplicitPlayerInteraction;
 
         public bool IsOwnerBusy(Component owner) => HasOwnerRequest(owner);
 
@@ -115,15 +115,39 @@ namespace VillaDelChef.Narrative.V8
         // ── API de cliente solo ─────────────────────────────────────────────
 
         public bool TryRequestSolo(string characterId, string soloKey, V8DialogueContext ctx,
-            Component owner, int priority, out V8SpokenTurn turn, Action<string> onLine = null)
+            Component owner, int priority, out V8SpokenTurn turn, Action<string> onLine = null,
+            bool isExplicitPlayerInteraction = false)
         {
             turn = null;
             if (!CanAccept(ctx)) return false;
             if (string.IsNullOrWhiteSpace(characterId) || string.IsNullOrWhiteSpace(soloKey)) return false;
             if (V8GameplayState.IsBlocked) return false;
             if (onLine == null && EnsureUi() == null) return false;
-            if (IsOnCooldown(characterId, soloKey)) return false;
+
+            if (isExplicitPlayerInteraction)
+            {
+                // Limpiar cualquier diálogo previo en cola (tanto modales previos para evitar acumulación
+                // o cascadas, como solicitudes de fondo del mismo propietario para que el toque del jugador
+                // tenga prioridad absoluta y nunca sea bloqueado).
+                for (int i = _queue.Count - 1; i >= 0; i--)
+                {
+                    if (_queue[i].IsExplicitPlayerInteraction || (owner != null && _queue[i].Owner == owner))
+                    {
+                        _pendingTokens.Remove(_queue[i].Token);
+                        _queue.RemoveAt(i);
+                    }
+                }
+
+                // Si hay una conversación activa, si es modal o de fondo, cancelarla de inmediato
+                // para que el diálogo explícito del jugador aparezca al instante sin esperar retardos.
+                if (_active != null)
+                {
+                    CancelCurrent();
+                }
+            }
+
             if (HasOwnerRequest(owner)) return false;
+            if (!isExplicitPlayerInteraction && IsOnCooldown(characterId, soloKey)) return false;
 
             // Conservar el selector V8 para eventos/autorización y alternar con la
             // voz V7 corregida. Cada sesión obtiene una variante estable.
@@ -134,7 +158,7 @@ namespace VillaDelChef.Narrative.V8
                 turn = legacyTurn;
             if (turn == null) return false;
             string token = V8ConversationBank.BuildEventToken(ctx, soloKey, new[] { characterId });
-            if (!CanUseToken(token)) { turn = null; return false; }
+            if (!CanUseToken(token, isExplicitPlayerInteraction)) { turn = null; return false; }
 
             var request = new Request
             {
@@ -149,11 +173,13 @@ namespace VillaDelChef.Narrative.V8
                 Actors = new List<string> { characterId },
                 CooldownKey = characterId,
                 CooldownSeconds = SoloCooldownSeconds,
+                IsExplicitPlayerInteraction = isExplicitPlayerInteraction,
                 OnTurn = onLine == null ? null : (speaker, text) => onLine(text),
                 Validity = owner is CustomerController customer
                     ? (Func<bool>)(() => IsSoloOwnerValid(customer, soloKey))
                     : null
             };
+
             if (!Enqueue(request))
             {
                 turn = null;
@@ -171,7 +197,8 @@ namespace VillaDelChef.Narrative.V8
         // ── API de grupo / plaza ────────────────────────────────────────────
 
         public bool TryRequestParty(CustomerPartyController party, string topic, string eventKey,
-            IList<CustomerController> speakers, int priority, out V8SpokenTurn[] turns)
+            IList<CustomerController> speakers, int priority, out V8SpokenTurn[] turns,
+            bool isExplicitPlayerInteraction = false)
         {
             turns = null;
             if (party == null || !party.gameObject.activeInHierarchy || V8GameplayState.IsBlocked) return false;
@@ -224,7 +251,7 @@ namespace VillaDelChef.Narrative.V8
             };
 
             Func<bool> validity = () => IsPartyOwnerValid(party, validSpeakers, topic);
-            return TryRequestCompose(topic, ids, ctx, party, priority, validity, out turns, null);
+            return TryRequestCompose(topic, ids, ctx, party, priority, validity, out turns, null, isExplicitPlayerInteraction);
         }
 
         public bool TryRequestAmbient(IList<PedestrianWalker> walkers, string topic, string eventKey,
@@ -284,19 +311,36 @@ namespace VillaDelChef.Narrative.V8
 
         public bool TryRequestCompose(string topic, IList<string> participants, V8DialogueContext ctx,
             Component owner, int priority, Func<bool> validity, out V8SpokenTurn[] turns,
-            Action<string, string> onTurn)
+            Action<string, string> onTurn, bool isExplicitPlayerInteraction = false)
         {
             turns = null;
             if (!CanAccept(ctx) || participants == null) return false;
             if (participants.Count < 2 || participants.Count > 4) return false;
             if (V8GameplayState.IsBlocked) return false;
             if (onTurn == null && EnsureUi() == null) return false;
+
+            if (isExplicitPlayerInteraction)
+            {
+                for (int i = _queue.Count - 1; i >= 0; i--)
+                {
+                    if (_queue[i].IsExplicitPlayerInteraction || (owner != null && _queue[i].Owner == owner))
+                    {
+                        _pendingTokens.Remove(_queue[i].Token);
+                        _queue.RemoveAt(i);
+                    }
+                }
+                if (_active != null)
+                {
+                    CancelCurrent();
+                }
+            }
+
             if (HasOwnerRequest(owner)) return false;
-            if (IsOnCooldown(string.Join(",", participants), topic)) return false;
+            if (!isExplicitPlayerInteraction && IsOnCooldown(string.Join(",", participants), topic)) return false;
 
             if (!_bank.TryCompose(topic, participants, ctx, out turns)) return false;
             string token = V8ConversationBank.BuildEventToken(ctx, topic, participants);
-            if (!CanUseToken(token)) { turns = null; return false; }
+            if (!CanUseToken(token, isExplicitPlayerInteraction)) { turns = null; return false; }
 
             bool ambient = string.Equals(topic, "plaza", StringComparison.Ordinal) ||
                            string.Equals(topic, "festival", StringComparison.Ordinal) ||
@@ -315,9 +359,11 @@ namespace VillaDelChef.Narrative.V8
                 CooldownKey = string.Join(",", participants),
                 CooldownSeconds = ambient ? AmbientPairCooldownSeconds : PartyCooldownSeconds,
                 IsAmbient = ambient,
+                IsExplicitPlayerInteraction = isExplicitPlayerInteraction,
                 OnTurn = onTurn,
                 Validity = validity
             };
+
             if (!Enqueue(request))
             {
                 turns = null;
@@ -382,7 +428,6 @@ namespace VillaDelChef.Narrative.V8
 
         private V8ConversationBubbleUI EnsureUi()
         {
-            if (!Application.isPlaying) return null;
             if (_ui != null) return _ui;
             _ui = V8ConversationBubbleUI.EnsureInstalled(transform);
             return _ui;
@@ -394,11 +439,13 @@ namespace VillaDelChef.Narrative.V8
                    !ctx.IsGameplayBlocked && !string.IsNullOrWhiteSpace(ctx.EventSessionId);
         }
 
-        private bool CanUseToken(string token)
+        private bool CanUseToken(string token, bool isExplicit = false)
         {
-            return !string.IsNullOrEmpty(token) &&
-                   !_pendingTokens.Contains(token) &&
-                   !_completedTokens.Contains(token);
+            if (string.IsNullOrEmpty(token) || _pendingTokens.Contains(token))
+                return false;
+            if (!isExplicit && _completedTokens.Contains(token))
+                return false;
+            return true;
         }
 
         private bool Enqueue(Request request)
@@ -453,7 +500,20 @@ namespace VillaDelChef.Narrative.V8
             if (request == null || request.Turns == null || request.Turns.Length == 0) yield break;
 
             V8ConversationBubbleUI ui = null;
-            if (request.OnTurn == null)
+            bool shouldShowModalUI = false;
+
+            // Directiva expresa R1: Restricción absoluta del cuadro de diálogo / modal de chat en pantalla.
+            // Los cuadros de chat interactivos y controles modales (V8ConversationBubbleUI con botones Cerrar, Omitir, Siguiente)
+            // SOLO se abren en respuesta a una interacción explícita del jugador (ej. clic directo en un NPC o cliente).
+            // Acciones de fondo, aproximación de NPCs, ejecución de tareas del ayudante, llegadas de clientes,
+            // consumo (eating), partidas (departures) y eventos de comanda/cocina NUNCA deben desplegar
+            // ventanas de diálogo interactivas o controles de chat modales en pantalla.
+            if (!request.IsAmbient && request.IsExplicitPlayerInteraction)
+            {
+                shouldShowModalUI = true;
+            }
+
+            if (request.OnTurn == null && shouldShowModalUI)
             {
                 ui = EnsureUi();
                 if (ui == null) yield break;
@@ -480,9 +540,8 @@ namespace VillaDelChef.Narrative.V8
                         yield return null;
                     }
                 }
-                else
+                else if (ui != null)
                 {
-                    if (ui == null) yield break;
                     ui.ShowLine(V8IdentityResolver.GetDisplayName(turn.SpeakerId), turn.Text,
                         V8IdentityResolver.GetPortrait(turn.SpeakerId), i + 1, request.Turns.Length);
 
@@ -504,7 +563,46 @@ namespace VillaDelChef.Narrative.V8
                     if (cancelledByUser)
                     {
                         request.Cancelled = true;
+                        // Si el usuario canceló explícitamente el modal de chat (Cerrar / Omitir),
+                        // purgar cualquier diálogo explícito adicional que hubiera quedado en cola
+                        // para que no sigan apareciendo modales no deseados.
+                        for (int j = _queue.Count - 1; j >= 0; j--)
+                        {
+                            if (_queue[j].IsExplicitPlayerInteraction)
+                            {
+                                _pendingTokens.Remove(_queue[j].Token);
+                                _queue.RemoveAt(j);
+                            }
+                        }
                         yield break;
+                    }
+                }
+                else
+                {
+                    // Diálogo de fondo sin foco o directo: mostrar en burbuja flotante del mundo si corresponde
+                    if (request.Owner is CustomerController singleCust)
+                    {
+                        singleCust.ShowInWorldSpeech(turn.Text, 2.2f);
+                    }
+                    else if (request.Owner is CustomerPartyController partyCust && partyCust.members != null)
+                    {
+                        foreach (var m in partyCust.members)
+                        {
+                            if (m != null && m.characterAppearance != null &&
+                                string.Equals(V8IdentityResolver.NormalizeId(m.characterAppearance.characterID), turn.SpeakerId, StringComparison.OrdinalIgnoreCase))
+                            {
+                                m.ShowInWorldSpeech(turn.Text, 2.2f);
+                                break;
+                            }
+                        }
+                    }
+
+                    float bgWait = 0f;
+                    while (bgWait < 2.2f)
+                    {
+                        if (!CanContinue(request)) yield break;
+                        bgWait += Time.unscaledDeltaTime;
+                        yield return null;
                     }
                 }
 
@@ -540,15 +638,25 @@ namespace VillaDelChef.Narrative.V8
         private static bool IsSoloOwnerValid(CustomerController customer, string scenario)
         {
             if (customer == null || !customer.gameObject.activeInHierarchy) return false;
+
+            // Directiva expresa del usuario: Si el cliente está siendo atendido o visto por el usuario,
+            // proteger la conversación activa para que no se cierre ni se corte el cuadro de chat.
+            if (customer.HasPlayerFocus)
+            {
+                return customer.currentState != CustomerState.Leaving;
+            }
+
             // La conversación en cola sólo puede mostrarse si el estado real que
             // la originó sigue vigente. Si el cliente avanzó, se cancela y el
             // sistema propietario conserva su flujo normal.
             switch (scenario)
             {
                 case "solo_arrival":
-                    return customer.currentState == CustomerState.DecidingOrder;
+                    return customer.currentState == CustomerState.DecidingOrder ||
+                           customer.currentState == CustomerState.WaitingForOrderTaking;
                 case "solo_order":
-                    return customer.currentState == CustomerState.WaitingForFood &&
+                    return (customer.currentState == CustomerState.WaitingForFood ||
+                            customer.currentState == CustomerState.WaitingForOrderTaking) &&
                            customer.orderedDish != null;
                 case "solo_wait":
                     return customer.currentState == CustomerState.WaitingForFood &&
@@ -739,6 +847,7 @@ namespace VillaDelChef.Narrative.V8
             public int Priority;
             public int Sequence;
             public bool IsAmbient;
+            public bool IsExplicitPlayerInteraction;
             public bool Cancelled;
         }
     }

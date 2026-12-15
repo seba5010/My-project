@@ -162,13 +162,13 @@ namespace VillaDelChef.EditorTests
             {
                 var expectedPositions = new System.Collections.Generic.Dictionary<string, Vector3>
                 {
-                    { "Tienda_Pescaderia_Lucas",     new Vector3(-7.31f, 23.13f, 0f) },
-                    { "Tienda_Carniceria_Bruno",     new Vector3(-1.31f, 23.13f, 0f) },
-                    { "Tienda_Verduleria_Elena",     new Vector3(4.69f, 23.13f, 0f) },
-                    { "Tienda_Queseria_Sofia",       new Vector3(10.28f, 23.14f, 0f) },
-                    { "Tienda_Panaderia_Tomas",      new Vector3(-7.41f, 15.87f, 0f) },
-                    { "Tienda_Especias_Condimentos", new Vector3(-1.41f, 15.87f, 0f) },
-                    { "Tienda_Bazar_Amelia",         new Vector3(4.59f, 15.87f, 0f) }
+                    { "Tienda_Pescaderia_Marina",    new Vector3(-18f, 21f, 0f) },
+                    { "Tienda_Carniceria_Bruno",     new Vector3(-12f, 21f, 0f) },
+                    { "Tienda_Verduleria_Elena",     new Vector3(-6f,  21f, 0f) },
+                    { "Tienda_Panaderia_Tomas",      new Vector3(0f,   21f, 0f) },
+                    { "Tienda_Especias_Condimentos", new Vector3(6f,   21f, 0f) },
+                    { "Tienda_Bazar_Amelia",         new Vector3(12f,  21f, 0f) },
+                    { "Tienda_Queseria_Sofia",       new Vector3(18f,  21f, 0f) }
                 };
 
                 foreach (var kvp in expectedPositions)

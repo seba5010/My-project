@@ -38,6 +38,7 @@ namespace VillaDelChef.Customers
 
         [Header("Party State")]
         public bool isSeated = false;
+        public RecipeSO partyCoordinatedDish;
         public int dishesServedCount = 0;
         public bool hasFinishedEating = false;
         private bool isDisbanding;
@@ -215,6 +216,7 @@ namespace VillaDelChef.Customers
                 targetTable.CancelPartyReservation(this);
                 targetTable = null;
             }
+            partyCoordinatedDish = null;
             assignedChairs.Clear();
 
             foreach (var m in members)

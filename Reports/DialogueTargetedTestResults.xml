@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="69" result="Passed" total="69" passed="69" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-06 18:48:50Z" end-time="2026-11-06 18:48:52Z" duration="1,6437855">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="775" result="Passed" start-time="2026-11-06 18:48:50Z" end-time="2026-11-06 18:48:52Z" duration="1.643786" total="69" passed="69" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1882" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="775" result="Passed" start-time="2026-11-06 18:48:50Z" end-time="2026-11-06 18:48:52Z" duration="1.618533" total="69" passed="69" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="35908" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1883" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="775" result="Passed" start-time="2026-11-06 18:48:50Z" end-time="2026-11-06 18:48:52Z" duration="1.603978" total="69" passed="69" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1886" name="Core" fullname="VillaDelChef.Core" runstate="Runnable" testcasecount="188" result="Passed" start-time="2026-11-06 18:48:50Z" end-time="2026-11-06 18:48:51Z" duration="0.451319" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1888" name="Editor" fullname="VillaDelChef.Core.Editor" runstate="Runnable" testcasecount="183" result="Passed" start-time="2026-11-06 18:48:50Z" end-time="2026-11-06 18:48:51Z" duration="0.446455" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1193" name="TableOrderTakingEditModeTests" fullname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests" classname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-11-06 18:48:50Z" end-time="2026-11-06 18:48:51Z" duration="0.436247" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="VDC_ORDER_TAKING" />
+              </properties>
+              <test-case id="1195" name="Customer_EntersWaitingForOrderTaking_State" fullname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests.Customer_EntersWaitingForOrderTaking_State" methodname="Customer_EntersWaitingForOrderTaking_State" classname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests" runstate="Runnable" seed="12309556" result="Passed" start-time="2026-11-06 18:48:50Z" end-time="2026-11-06 18:48:50Z" duration="0.021679" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1203" name="Customer_Interact_SetsPlayerFocus_AndTakesOrderDirectly" fullname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests.Customer_Interact_SetsPlayerFocus_AndTakesOrderDirectly" methodname="Customer_Interact_SetsPlayerFocus_AndTakesOrderDirectly" classname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests" runstate="Runnable" seed="1766806612" result="Passed" start-time="2026-11-06 18:48:50Z" end-time="2026-11-06 18:48:50Z" duration="0.004740" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1198" name="Customer_InteractDirectly_TakesOrder" fullname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests.Customer_InteractDirectly_TakesOrder" methodname="Customer_InteractDirectly_TakesOrder" classname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests" runstate="Runnable" seed="56792200" result="Passed" start-time="2026-11-06 18:48:50Z" end-time="2026-11-06 18:48:50Z" duration="0.000566" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1200" name="OrderNotesUI_BuildsLayoutAndSlipWithoutRaycastBlocking" fullname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests.OrderNotesUI_BuildsLayoutAndSlipWithoutRaycastBlocking" methodname="OrderNotesUI_BuildsLayoutAndSlipWithoutRaycastBlocking" classname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests" runstate="Runnable" seed="50793545" result="Passed" start-time="2026-11-06 18:48:50Z" end-time="2026-11-06 18:48:50Z" duration="0.122501" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1201" name="OrderNotesUI_DisplaysTableOrdersAccurately" fullname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests.OrderNotesUI_DisplaysTableOrdersAccurately" methodname="OrderNotesUI_DisplaysTableOrdersAccurately" classname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests" runstate="Runnable" seed="1096352415" result="Passed" start-time="2026-11-06 18:48:50Z" end-time="2026-11-06 18:48:51Z" duration="0.251786" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1197" name="Player_CanTakeOrderDirectly_FromTable" fullname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests.Player_CanTakeOrderDirectly_FromTable" methodname="Player_CanTakeOrderDirectly_FromTable" classname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests" runstate="Runnable" seed="666408527" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.001873" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1194" name="Table_AssignsSequentialNumberCorrectly" fullname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests.Table_AssignsSequentialNumberCorrectly" methodname="Table_AssignsSequentialNumberCorrectly" classname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests" runstate="Runnable" seed="1456203320" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.002653" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1196" name="Table_DetectsPendingOrderToTake" fullname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests.Table_DetectsPendingOrderToTake" methodname="Table_DetectsPendingOrderToTake" classname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests" runstate="Runnable" seed="171923866" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.000810" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1202" name="WhenCustomerHasPlayerFocus_WorkerCannotStealOrder" fullname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests.WhenCustomerHasPlayerFocus_WorkerCannotStealOrder" methodname="WhenCustomerHasPlayerFocus_WorkerCannotStealOrder" classname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests" runstate="Runnable" seed="1439254076" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.002708" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1199" name="Worker_ConfirmOrderTaken_WorksWithWorkerReference" fullname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests.Worker_ConfirmOrderTaken_WorksWithWorkerReference" methodname="Worker_ConfirmOrderTaken_WorksWithWorkerReference" classname="VillaDelChef.Core.Editor.TableOrderTakingEditModeTests" runstate="Runnable" seed="554986980" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.001177" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+        <test-suite type="TestSuite" id="1890" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="470" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:52Z" duration="1.106968" total="59" passed="59" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1377" name="CustomerOrderBubbleTests" fullname="VillaDelChef.EditorTests.CustomerOrderBubbleTests" classname="VillaDelChef.EditorTests.CustomerOrderBubbleTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.063783" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1378" name="OrderBubble_IsAboveCharacter_WithStableWorldScale" fullname="VillaDelChef.EditorTests.CustomerOrderBubbleTests.OrderBubble_IsAboveCharacter_WithStableWorldScale" methodname="OrderBubble_IsAboveCharacter_WithStableWorldScale" classname="VillaDelChef.EditorTests.CustomerOrderBubbleTests" runstate="Runnable" seed="832422797" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.053069" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1379" name="OrderBubble_ShowsCanonicalNames_AndFinishedDishSprite" fullname="VillaDelChef.EditorTests.CustomerOrderBubbleTests.OrderBubble_ShowsCanonicalNames_AndFinishedDishSprite" methodname="OrderBubble_ShowsCanonicalNames_AndFinishedDishSprite" classname="VillaDelChef.EditorTests.CustomerOrderBubbleTests" runstate="Runnable" seed="688224962" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.008585" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1380" name="CustomerOrderDialoguePresenterEditModeTests" fullname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests" classname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.031822" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_ORD_007_DIALOGUE" />
+            </properties>
+            <test-case id="1381" name="T1_StoryHasPriorityOverArchetypeAndGeneral" fullname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests.T1_StoryHasPriorityOverArchetypeAndGeneral" methodname="T1_StoryHasPriorityOverArchetypeAndGeneral" classname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests" runstate="Runnable" seed="1639091386" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.008307" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1382" name="T2_ExactRecipeNameIsSanitizedAndInserted" fullname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests.T2_ExactRecipeNameIsSanitizedAndInserted" methodname="T2_ExactRecipeNameIsSanitizedAndInserted" classname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests" runstate="Runnable" seed="774956304" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.003011" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1383" name="T3_EventEmitsOnlyOncePerOrder" fullname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests.T3_EventEmitsOnlyOncePerOrder" methodname="T3_EventEmitsOnlyOncePerOrder" classname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests" runstate="Runnable" seed="1967583439" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.000641" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1384" name="T4_ArchetypePrecedesGeneralFallback" fullname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests.T4_ArchetypePrecedesGeneralFallback" methodname="T4_ArchetypePrecedesGeneralFallback" classname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests" runstate="Runnable" seed="2019234478" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.000358" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1385" name="T5_MultipleThresholdCrossingEmitsOnlyMostSevere" fullname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests.T5_MultipleThresholdCrossingEmitsOnlyMostSevere" methodname="T5_MultipleThresholdCrossingEmitsOnlyMostSevere" classname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests" runstate="Runnable" seed="1768509450" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.001678" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1386" name="T6_ThresholdsEmitOnceWhenCrossedSeparately" fullname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests.T6_ThresholdsEmitOnceWhenCrossedSeparately" methodname="T6_ThresholdsEmitOnceWhenCrossedSeparately" classname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests" runstate="Runnable" seed="343748846" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.001662" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1387" name="T7_RoundRobinAvoidsImmediateRepeat" fullname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests.T7_RoundRobinAvoidsImmediateRepeat" methodname="T7_RoundRobinAvoidsImmediateRepeat" classname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests" runstate="Runnable" seed="303313282" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.003648" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1388" name="T8_TerminalEventCancelsPendingThresholds" fullname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests.T8_TerminalEventCancelsPendingThresholds" methodname="T8_TerminalEventCancelsPendingThresholds" classname="VillaDelChef.EditorTests.CustomerOrderDialoguePresenterEditModeTests" runstate="Runnable" seed="1891253332" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.004912" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1419" name="DialogueInteractionRestrictionTests" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:52Z" duration="0.773824" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1425" name="AssistantService_IsDirectAndDoesNotDisplayModalControls" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.AssistantService_IsDirectAndDoesNotDisplayModalControls" methodname="AssistantService_IsDirectAndDoesNotDisplayModalControls" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="479647261" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.029867" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1424" name="BackgroundAmbientPlaza_DoesNotOpenModalBubbleUI" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.BackgroundAmbientPlaza_DoesNotOpenModalBubbleUI" methodname="BackgroundAmbientPlaza_DoesNotOpenModalBubbleUI" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="330119055" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.012394" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1420" name="BackgroundCustomerArrival_DoesNotOpenModalBubbleUI" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.BackgroundCustomerArrival_DoesNotOpenModalBubbleUI" methodname="BackgroundCustomerArrival_DoesNotOpenModalBubbleUI" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="1214193513" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.010453" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1422" name="BackgroundCustomerDeparture_DoesNotOpenModalBubbleUI" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.BackgroundCustomerDeparture_DoesNotOpenModalBubbleUI" methodname="BackgroundCustomerDeparture_DoesNotOpenModalBubbleUI" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="1688800706" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.013619" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1421" name="BackgroundCustomerEating_DoesNotOpenModalBubbleUI" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.BackgroundCustomerEating_DoesNotOpenModalBubbleUI" methodname="BackgroundCustomerEating_DoesNotOpenModalBubbleUI" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="780846570" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.005528" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1423" name="BackgroundPartySeatedAndWait_DoesNotOpenModalBubbleUI" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.BackgroundPartySeatedAndWait_DoesNotOpenModalBubbleUI" methodname="BackgroundPartySeatedAndWait_DoesNotOpenModalBubbleUI" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="657567758" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.003174" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1429" name="BackgroundRequestWithoutOwner_DoesNotOpenModalBubbleUI" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.BackgroundRequestWithoutOwner_DoesNotOpenModalBubbleUI" methodname="BackgroundRequestWithoutOwner_DoesNotOpenModalBubbleUI" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="793409906" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.002550" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1428" name="CustomerInteraction_EnablesEatingInteraction" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.CustomerInteraction_EnablesEatingInteraction" methodname="CustomerInteraction_EnablesEatingInteraction" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="1940611693" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.000476" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1436" name="DirectShowLineCall_WhenCoordinatorIsNull_IsBlockedByDefenseInDepth" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.DirectShowLineCall_WhenCoordinatorIsNull_IsBlockedByDefenseInDepth" methodname="DirectShowLineCall_WhenCoordinatorIsNull_IsBlockedByDefenseInDepth" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="2077884285" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.003227" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1435" name="DirectShowLineCall_WithoutExplicitDialogue_IsBlockedByDefenseInDepth" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.DirectShowLineCall_WithoutExplicitDialogue_IsBlockedByDefenseInDepth" methodname="DirectShowLineCall_WithoutExplicitDialogue_IsBlockedByDefenseInDepth" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="2034187527" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.000839" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1434" name="ExplicitPlayerInteraction_BypassesAutonomousBackgroundCooldown" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.ExplicitPlayerInteraction_BypassesAutonomousBackgroundCooldown" methodname="ExplicitPlayerInteraction_BypassesAutonomousBackgroundCooldown" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="766598393" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.646424" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1426" name="ExplicitPlayerInteraction_FlaggedCorrectlyInRequest" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.ExplicitPlayerInteraction_FlaggedCorrectlyInRequest" methodname="ExplicitPlayerInteraction_FlaggedCorrectlyInRequest" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="996641935" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.005241" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1433" name="ExplicitPlayerInteraction_WhenBackgroundActive_PreemptsBackgroundAndShowsModalImmediately" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.ExplicitPlayerInteraction_WhenBackgroundActive_PreemptsBackgroundAndShowsModalImmediately" methodname="ExplicitPlayerInteraction_WhenBackgroundActive_PreemptsBackgroundAndShowsModalImmediately" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="1336098202" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.005190" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1432" name="ExplicitPlayerInteraction_WhenCustomerHasPendingBackgroundRequest_PreemptsAndSucceeds" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.ExplicitPlayerInteraction_WhenCustomerHasPendingBackgroundRequest_PreemptsAndSucceeds" methodname="ExplicitPlayerInteraction_WhenCustomerHasPendingBackgroundRequest_PreemptsAndSucceeds" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="1220431055" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.005645" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1430" name="RapidDoubleTapDifferentCustomers_CancelsPreviousExplicitAndDoesNotCascadeModals" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.RapidDoubleTapDifferentCustomers_CancelsPreviousExplicitAndDoesNotCascadeModals" methodname="RapidDoubleTapDifferentCustomers_CancelsPreviousExplicitAndDoesNotCascadeModals" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="723560131" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.005790" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1427" name="ThoughtBubble_InWorldSpeech_DoesNotOpenModalControls" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.ThoughtBubble_InWorldSpeech_DoesNotOpenModalControls" methodname="ThoughtBubble_InWorldSpeech_DoesNotOpenModalControls" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="556663312" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:51Z" duration="0.001817" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1431" name="UserClosingModal_DiscardsAnyPendingExplicitInteractions" fullname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests.UserClosingModal_DiscardsAnyPendingExplicitInteractions" methodname="UserClosingModal_DiscardsAnyPendingExplicitInteractions" classname="VillaDelChef.EditorTests.DialogueInteractionRestrictionTests" runstate="Runnable" seed="581797554" result="Passed" start-time="2026-11-06 18:48:51Z" end-time="2026-11-06 18:48:52Z" duration="0.005568" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1437" name="DirectHelperAndCustomerFocusTests" fullname="VillaDelChef.EditorTests.DirectHelperAndCustomerFocusTests" classname="VillaDelChef.EditorTests.DirectHelperAndCustomerFocusTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.026699" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1441" name="ManualPlayerOrderTaking_ClearsAttendedByWorker_AndSetsFocus" fullname="VillaDelChef.EditorTests.DirectHelperAndCustomerFocusTests.ManualPlayerOrderTaking_ClearsAttendedByWorker_AndSetsFocus" methodname="ManualPlayerOrderTaking_ClearsAttendedByWorker_AndSetsFocus" classname="VillaDelChef.EditorTests.DirectHelperAndCustomerFocusTests" runstate="Runnable" seed="427055119" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.002089" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1438" name="PlayerFocus_BlocksWorkerFromStealingCustomer" fullname="VillaDelChef.EditorTests.DirectHelperAndCustomerFocusTests.PlayerFocus_BlocksWorkerFromStealingCustomer" methodname="PlayerFocus_BlocksWorkerFromStealingCustomer" classname="VillaDelChef.EditorTests.DirectHelperAndCustomerFocusTests" runstate="Runnable" seed="1244953911" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.001143" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1439" name="PlayerFocus_CancelsWorkerOrderTakingTask" fullname="VillaDelChef.EditorTests.DirectHelperAndCustomerFocusTests.PlayerFocus_CancelsWorkerOrderTakingTask" methodname="PlayerFocus_CancelsWorkerOrderTakingTask" classname="VillaDelChef.EditorTests.DirectHelperAndCustomerFocusTests" runstate="Runnable" seed="1818722248" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.003374" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1442" name="SeatedCustomer_MaintainsKinematicTriggerPhysics_ForTouchDetection" fullname="VillaDelChef.EditorTests.DirectHelperAndCustomerFocusTests.SeatedCustomer_MaintainsKinematicTriggerPhysics_ForTouchDetection" methodname="SeatedCustomer_MaintainsKinematicTriggerPhysics_ForTouchDetection" classname="VillaDelChef.EditorTests.DirectHelperAndCustomerFocusTests" runstate="Runnable" seed="1658849076" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.004438" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1440" name="WorkerOrderTaking_IsDirect_AndMarksAttendedByWorker" fullname="VillaDelChef.EditorTests.DirectHelperAndCustomerFocusTests.WorkerOrderTaking_IsDirect_AndMarksAttendedByWorker" methodname="WorkerOrderTaking_IsDirect_AndMarksAttendedByWorker" classname="VillaDelChef.EditorTests.DirectHelperAndCustomerFocusTests" runstate="Runnable" seed="142530654" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.001752" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1544" name="NarrativeBubbleUIEditModeTests" fullname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests" classname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.036690" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_NARRATIVE_UI" />
+            </properties>
+            <test-case id="1545" name="T1_InitialPool_HasConfiguredUniqueBubble" fullname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T1_InitialPool_HasConfiguredUniqueBubble" methodname="T1_InitialPool_HasConfiguredUniqueBubble" classname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests" runstate="Runnable" seed="1490030545" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.007667" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1546" name="T2_ExhaustedPool_CreatesDistinctBubbleNotStillQueued" fullname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T2_ExhaustedPool_CreatesDistinctBubbleNotStillQueued" methodname="T2_ExhaustedPool_CreatesDistinctBubbleNotStillQueued" classname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests" runstate="Runnable" seed="1352743036" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.003418" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1547" name="T3_ReturnToPool_IsIdempotent" fullname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T3_ReturnToPool_IsIdempotent" methodname="T3_ReturnToPool_IsIdempotent" classname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests" runstate="Runnable" seed="1051851433" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.002671" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1548" name="T4_VisualAlpha_UpdatesSpriteAndTextMesh" fullname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T4_VisualAlpha_UpdatesSpriteAndTextMesh" methodname="T4_VisualAlpha_UpdatesSpriteAndTextMesh" classname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests" runstate="Runnable" seed="1197741276" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.003036" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1551" name="T5_Duration_IsClampedAndProportional" fullname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T5_Duration_IsClampedAndProportional" classname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.005175" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1549" name="T5_Duration_IsClampedAndProportional(&quot;Breve&quot;,2.0f)" fullname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T5_Duration_IsClampedAndProportional(&quot;Breve&quot;,2.0f)" methodname="T5_Duration_IsClampedAndProportional" classname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests" runstate="Runnable" seed="1842398842" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.002124" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1550" name="T5_Duration_IsClampedAndProportional(&quot;Este texto tiene una longitud intermedia para lectura&quot;,3.4f)" fullname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T5_Duration_IsClampedAndProportional(&quot;Este texto tiene una longitud intermedia para lectura&quot;,3.4f)" methodname="T5_Duration_IsClampedAndProportional" classname="VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests" runstate="Runnable" seed="1228739614" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.000797" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1562" name="OrderLifecycleEditModeTests" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.085309" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_ORD_002_OC" />
+            </properties>
+            <test-case id="1563" name="T1_RegisteringSameCustomerTwice_KeepsExactlyOneActiveOrder" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T1_RegisteringSameCustomerTwice_KeepsExactlyOneActiveOrder" methodname="T1_RegisteringSameCustomerTwice_KeepsExactlyOneActiveOrder" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="1867627966" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.002492" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1572" name="T10_PoolReuse_ResetsPrivateOrderAndIdentityState" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T10_PoolReuse_ResetsPrivateOrderAndIdentityState" methodname="T10_PoolReuse_ResetsPrivateOrderAndIdentityState" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="1474797419" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.019367" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1573" name="T11_ObjectPool_PrewarmAndDoubleReturnAreIdempotent" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T11_ObjectPool_PrewarmAndDoubleReturnAreIdempotent" methodname="T11_ObjectPool_PrewarmAndDoubleReturnAreIdempotent" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="1000136075" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.012385" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1564" name="T2_OrderEvent_IsPublishedOnlyOncePerPoolAppearance" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T2_OrderEvent_IsPublishedOnlyOncePerPoolAppearance" methodname="T2_OrderEvent_IsPublishedOnlyOncePerPoolAppearance" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="1885003104" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.004396" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1565" name="T3_Patience_UsesScaledDeltaClampsAtZeroAndTimesOutOnce" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T3_Patience_UsesScaledDeltaClampsAtZeroAndTimesOutOnce" methodname="T3_Patience_UsesScaledDeltaClampsAtZeroAndTimesOutOnce" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="2106019744" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.002648" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1566" name="T4_WrongDish_IsRejectedWithoutServingOrChangingTheOrder" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T4_WrongDish_IsRejectedWithoutServingOrChangingTheOrder" methodname="T4_WrongDish_IsRejectedWithoutServingOrChangingTheOrder" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="818925283" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.007283" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[CustomerController] Pedido no coincide. Esperado: rec_order_a, Recibido: rec_order_b
+[CustomerController] Pedido no coincide. Esperado: rec_order_a, Recibido: rec_order_b
+]]></output>
+            </test-case>
+            <test-case id="1567" name="T5_ExplicitCustomerTarget_NeverRedirectsWrongDishToAnotherDiner" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T5_ExplicitCustomerTarget_NeverRedirectsWrongDishToAnotherDiner" methodname="T5_ExplicitCustomerTarget_NeverRedirectsWrongDishToAnotherDiner" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="623285050" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.003373" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Table] El plato no coincide con ningun pedido pendiente; la mesa lo rechazo.
+[Table] El plato no coincide con ningun pedido pendiente; la mesa lo rechazo.
+]]></output>
+            </test-case>
+            <test-case id="1568" name="T6_IdenticalRecipes_AreResolvedByExactCustomerIdentity" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T6_IdenticalRecipes_AreResolvedByExactCustomerIdentity" methodname="T6_IdenticalRecipes_AreResolvedByExactCustomerIdentity" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="1487218068" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.021284" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1569" name="T7_GroupOfFour_KeepsIndependentSubordersAfterOneServing" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T7_GroupOfFour_KeepsIndependentSubordersAfterOneServing" methodname="T7_GroupOfFour_KeepsIndependentSubordersAfterOneServing" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="400016247" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.002188" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1570" name="T8_PoolReuse_RemovesOldTicketAndResetsTransientOrderState" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T8_PoolReuse_RemovesOldTicketAndResetsTransientOrderState" methodname="T8_PoolReuse_RemovesOldTicketAndResetsTransientOrderState" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="726051723" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.002627" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1571" name="T9_FulfillOrder_RejectsWrongDishAndDuplicateCommit" fullname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T9_FulfillOrder_RejectsWrongDishAndDuplicateCommit" methodname="T9_FulfillOrder_RejectsWrongDishAndDuplicateCommit" classname="VillaDelChef.EditorTests.OrderLifecycleEditModeTests" runstate="Runnable" seed="1593301557" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.000825" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1821" name="V8RegressionTests" fullname="VillaDelChef.EditorTests.V8RegressionTests" classname="VillaDelChef.EditorTests.V8RegressionTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.021953" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1822" name="BankClearCacheResetsState" fullname="VillaDelChef.EditorTests.V8RegressionTests.BankClearCacheResetsState" methodname="BankClearCacheResetsState" classname="VillaDelChef.EditorTests.V8RegressionTests" runstate="Runnable" seed="862851644" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.000818" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1823" name="ComposeAlwaysFails_WhenEventNotValidated" fullname="VillaDelChef.EditorTests.V8RegressionTests.ComposeAlwaysFails_WhenEventNotValidated" methodname="ComposeAlwaysFails_WhenEventNotValidated" classname="VillaDelChef.EditorTests.V8RegressionTests" runstate="Runnable" seed="1241892670" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.000476" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1826" name="ComposeWithEmptyParticipantsIsRejectedSafely" fullname="VillaDelChef.EditorTests.V8RegressionTests.ComposeWithEmptyParticipantsIsRejectedSafely" methodname="ComposeWithEmptyParticipantsIsRejectedSafely" classname="VillaDelChef.EditorTests.V8RegressionTests" runstate="Runnable" seed="753226473" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.001930" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1828" name="DiegoSerenaAndDiegoVallenarTokensAreIndependent" fullname="VillaDelChef.EditorTests.V8RegressionTests.DiegoSerenaAndDiegoVallenarTokensAreIndependent" methodname="DiegoSerenaAndDiegoVallenarTokensAreIndependent" classname="VillaDelChef.EditorTests.V8RegressionTests" runstate="Runnable" seed="1541166726" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.000539" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1825" name="EmitTokenIncludesSessionAndTopic" fullname="VillaDelChef.EditorTests.V8RegressionTests.EmitTokenIncludesSessionAndTopic" methodname="EmitTokenIncludesSessionAndTopic" classname="VillaDelChef.EditorTests.V8RegressionTests" runstate="Runnable" seed="178027068" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.000416" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1829" name="ExpectedProfileIDsArePresent" fullname="VillaDelChef.EditorTests.V8RegressionTests.ExpectedProfileIDsArePresent" methodname="ExpectedProfileIDsArePresent" classname="VillaDelChef.EditorTests.V8RegressionTests" runstate="Runnable" seed="437689065" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.008879" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1830" name="MarkEmittedWithInvalidContextIsRejectedSafely" fullname="VillaDelChef.EditorTests.V8RegressionTests.MarkEmittedWithInvalidContextIsRejectedSafely" methodname="MarkEmittedWithInvalidContextIsRejectedSafely" classname="VillaDelChef.EditorTests.V8RegressionTests" runstate="Runnable" seed="1089759025" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.000735" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1831" name="NicoRequiresQuestValidation_ViaOwningSystem" fullname="VillaDelChef.EditorTests.V8RegressionTests.NicoRequiresQuestValidation_ViaOwningSystem" methodname="NicoRequiresQuestValidation_ViaOwningSystem" classname="VillaDelChef.EditorTests.V8RegressionTests" runstate="Runnable" seed="659369065" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.000519" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1827" name="SebaAndSebasTokensAreIndependent" fullname="VillaDelChef.EditorTests.V8RegressionTests.SebaAndSebasTokensAreIndependent" methodname="SebaAndSebasTokensAreIndependent" classname="VillaDelChef.EditorTests.V8RegressionTests" runstate="Runnable" seed="1849653627" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.000583" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1824" name="SoloAlwaysFails_WhenGameBlocked" fullname="VillaDelChef.EditorTests.V8RegressionTests.SoloAlwaysFails_WhenGameBlocked" methodname="SoloAlwaysFails_WhenGameBlocked" classname="VillaDelChef.EditorTests.V8RegressionTests" runstate="Runnable" seed="121675077" result="Passed" start-time="2026-11-06 18:48:52Z" end-time="2026-11-06 18:48:52Z" duration="0.000397" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

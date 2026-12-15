@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9217dabd3063bdf44ab12671316124b1, type: 3}
+  m_Name: milagro_inspiracion_mistral
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.MiracleSO
+  miracleID: milagro_inspiracion_mistral
+  miracleName: Inspiracion de Gabriela
+  description: "La poesia del Valle ilumina cada preparacion, otorgando experiencia culinaria multiplicada."
+  unlockLevel: 7
+  miraclePointsCost: 100
+  miracleType: 7
+  duration: 60
+  cooldown: 300
+  cookSpeedMultiplier: 1.1
+  moveSpeedMultiplier: 1
+  goldMultiplier: 1.1
+  xpMultiplier: 1.5
+  reputationMultiplier: 1.3
+  criticalChance: 0.15
+  ingredientCostReduction: 0
+  healsStress: 1
+  revivesBurnedDish: 0
+  icon: {fileID: 0}
+  activationVFX: {fileID: 0}
+  activationSFX: {fileID: 0}
+  miracleColor: {r: 0.35, g: 0.65, b: 0.95, a: 1}

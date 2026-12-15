@@ -94,6 +94,22 @@ namespace VillaDelChef.UI
         {
             Transform root = panelRoot != null ? panelRoot.transform : transform;
 
+            // 0. Marco y fondo exterior de madera para la ventana modal
+            Image rootImg = root.GetComponent<Image>();
+            if (rootImg != null)
+            {
+                if (rootImg.sprite == null)
+                {
+                    rootImg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
+                                  ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice");
+                }
+                if (rootImg.sprite != null)
+                {
+                    rootImg.type = Image.Type.Sliced;
+                }
+                rootImg.color = new Color(0.25f, 0.18f, 0.13f, 0.98f);
+            }
+
             // 1. Close Button top-right anchor
             if (closeButton == null)
             {
@@ -105,19 +121,23 @@ namespace VillaDelChef.UI
                 GameObject closeBtnObj = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
                 closeBtnObj.transform.SetParent(root, false);
                 closeButton = closeBtnObj.GetComponent<Button>();
-                closeButton.onClick.AddListener(Close);
             }
 
             if (closeButton != null)
             {
+                closeButton.transform.SetAsLastSibling();
+                closeButton.interactable = true;
+                closeButton.onClick.RemoveListener(Close);
+                closeButton.onClick.AddListener(Close);
+
                 RectTransform closeRt = closeButton.GetComponent<RectTransform>();
                 if (closeRt != null)
                 {
                     closeRt.anchorMin = new Vector2(1f, 1f);
                     closeRt.anchorMax = new Vector2(1f, 1f);
                     closeRt.pivot = new Vector2(1f, 1f);
-                    closeRt.sizeDelta = new Vector2(46f, 46f);
-                    closeRt.anchoredPosition = new Vector2(-14f, -14f);
+                    closeRt.sizeDelta = new Vector2(50f, 50f);
+                    closeRt.anchoredPosition = new Vector2(-12f, -12f);
                 }
 
                 Image img = closeButton.GetComponent<Image>();
@@ -130,6 +150,7 @@ namespace VillaDelChef.UI
                     }
                     if (img.sprite != null) img.type = Image.Type.Sliced;
                     img.color = new Color(0.92f, 0.25f, 0.25f, 1f);
+                    img.raycastTarget = true;
                 }
 
                 Text txt = closeButton.GetComponentInChildren<Text>();
@@ -158,7 +179,31 @@ namespace VillaDelChef.UI
                 }
             }
 
-            // 2. Portrait top-left
+            // 2. Portrait top-left con marco decorativo de madera
+            Transform frameTr = root.Find("NpcPortraitBackdrop");
+            if (frameTr == null)
+            {
+                GameObject fObj = new GameObject("NpcPortraitBackdrop", typeof(RectTransform), typeof(Image));
+                fObj.transform.SetParent(root, false);
+                frameTr = fObj.transform;
+                frameTr.SetSiblingIndex(0);
+            }
+            if (frameTr != null)
+            {
+                RectTransform fRT = frameTr.GetComponent<RectTransform>();
+                fRT.anchorMin = new Vector2(0f, 1f);
+                fRT.anchorMax = new Vector2(0f, 1f);
+                fRT.pivot = new Vector2(0f, 1f);
+                fRT.sizeDelta = new Vector2(74f, 74f);
+                fRT.anchoredPosition = new Vector2(21f, -13f);
+                Image fImg = frameTr.GetComponent<Image>();
+                fImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_wood")
+                           ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+                if (fImg.sprite != null) fImg.type = Image.Type.Sliced;
+                fImg.color = new Color(0.48f, 0.34f, 0.22f, 1f);
+                fImg.raycastTarget = false;
+            }
+
             if (npcPortraitImage == null)
             {
                 Transform pTr = root.Find("NpcPortrait") ?? root.Find("Portrait");
@@ -177,7 +222,10 @@ namespace VillaDelChef.UI
                 vpRT.anchorMax = new Vector2(0f, 1f);
                 vpRT.pivot = new Vector2(0f, 1f);
                 vpRT.sizeDelta = new Vector2(68f, 68f);
-                vpRT.anchoredPosition = new Vector2(24f, -14f);
+                vpRT.anchoredPosition = new Vector2(24f, -16f);
+                npcPortraitImage.preserveAspect = true;
+                npcPortraitImage.color = Color.white;
+                npcPortraitImage.raycastTarget = false;
             }
 
             // 3. Name & Role (beside portrait)
@@ -191,17 +239,18 @@ namespace VillaDelChef.UI
                 GameObject nObj = new GameObject("NpcName", typeof(RectTransform), typeof(Text));
                 nObj.transform.SetParent(root, false);
                 npcNameText = nObj.GetComponent<Text>();
-                UIFontHelper.ApplyCozyStyle(npcNameText, 20, new Color(1f, 0.95f, 0.8f), true);
             }
             if (npcNameText != null)
             {
+                UIFontHelper.ApplyCozyStyle(npcNameText, 22, new Color(1f, 0.92f, 0.50f), true);
                 RectTransform nRT = npcNameText.rectTransform;
                 nRT.anchorMin = new Vector2(0f, 1f);
                 nRT.anchorMax = new Vector2(0f, 1f);
                 nRT.pivot = new Vector2(0f, 1f);
-                nRT.anchoredPosition = new Vector2(105f, -18f);
+                nRT.anchoredPosition = new Vector2(105f, -14f);
                 nRT.sizeDelta = new Vector2(260f, 30f);
                 npcNameText.alignment = TextAnchor.MiddleLeft;
+                npcNameText.raycastTarget = false;
             }
 
             if (npcRoleText == null)
@@ -214,20 +263,45 @@ namespace VillaDelChef.UI
                 GameObject rObj = new GameObject("NpcRole", typeof(RectTransform), typeof(Text));
                 rObj.transform.SetParent(root, false);
                 npcRoleText = rObj.GetComponent<Text>();
-                UIFontHelper.ApplyCozyStyle(npcRoleText, 14, new Color(0.85f, 0.85f, 0.9f), false);
             }
             if (npcRoleText != null)
             {
+                UIFontHelper.ApplyCozyStyle(npcRoleText, 14, new Color(0.85f, 0.90f, 0.95f), false);
                 RectTransform rRT = npcRoleText.rectTransform;
                 rRT.anchorMin = new Vector2(0f, 1f);
                 rRT.anchorMax = new Vector2(0f, 1f);
                 rRT.pivot = new Vector2(0f, 1f);
-                rRT.anchoredPosition = new Vector2(105f, -48f);
+                rRT.anchoredPosition = new Vector2(105f, -44f);
                 rRT.sizeDelta = new Vector2(260f, 22f);
                 npcRoleText.alignment = TextAnchor.MiddleLeft;
+                npcRoleText.raycastTarget = false;
             }
 
-            // 4. Dialogue & Timer (middle header)
+            // 4. Banner para Diálogo & Temporizador
+            Transform bubbleTr = root.Find("DialogueBanner");
+            if (bubbleTr == null)
+            {
+                GameObject bObj = new GameObject("DialogueBanner", typeof(RectTransform), typeof(Image));
+                bObj.transform.SetParent(root, false);
+                bubbleTr = bObj.transform;
+                bubbleTr.SetSiblingIndex(1);
+            }
+            if (bubbleTr != null)
+            {
+                RectTransform bRT = bubbleTr.GetComponent<RectTransform>();
+                bRT.anchorMin = new Vector2(0f, 1f);
+                bRT.anchorMax = new Vector2(0f, 1f);
+                bRT.pivot = new Vector2(0f, 1f);
+                bRT.sizeDelta = new Vector2(350f, 66f);
+                bRT.anchoredPosition = new Vector2(370f, -12f);
+                Image bImg = bubbleTr.GetComponent<Image>();
+                bImg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
+                           ?? Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice");
+                if (bImg.sprite != null) bImg.type = Image.Type.Sliced;
+                bImg.color = new Color(0.16f, 0.12f, 0.08f, 0.90f);
+                bImg.raycastTarget = false;
+            }
+
             if (dialogueText == null)
             {
                 Transform dTr = root.Find("DialogueText") ?? root.Find("GreetingText");
@@ -238,17 +312,18 @@ namespace VillaDelChef.UI
                 GameObject dObj = new GameObject("DialogueText", typeof(RectTransform), typeof(Text));
                 dObj.transform.SetParent(root, false);
                 dialogueText = dObj.GetComponent<Text>();
-                UIFontHelper.ApplyCozyStyle(dialogueText, 13, new Color(0.92f, 0.90f, 0.82f), false);
             }
             if (dialogueText != null)
             {
+                UIFontHelper.ApplyCozyStyle(dialogueText, 13, new Color(0.96f, 0.94f, 0.88f), false);
                 RectTransform dRT = dialogueText.rectTransform;
                 dRT.anchorMin = new Vector2(0f, 1f);
                 dRT.anchorMax = new Vector2(0f, 1f);
                 dRT.pivot = new Vector2(0f, 1f);
-                dRT.anchoredPosition = new Vector2(380f, -18f);
-                dRT.sizeDelta = new Vector2(390f, 32f);
+                dRT.anchoredPosition = new Vector2(380f, -16f);
+                dRT.sizeDelta = new Vector2(330f, 32f);
                 dialogueText.alignment = TextAnchor.MiddleLeft;
+                dialogueText.raycastTarget = false;
             }
 
             if (restockTimerText == null)
@@ -261,17 +336,18 @@ namespace VillaDelChef.UI
                 GameObject tObj = new GameObject("RestockTimerText", typeof(RectTransform), typeof(Text));
                 tObj.transform.SetParent(root, false);
                 restockTimerText = tObj.GetComponent<Text>();
-                UIFontHelper.ApplyCozyStyle(restockTimerText, 12, new Color(0.95f, 0.80f, 0.40f), true);
             }
             if (restockTimerText != null)
             {
+                UIFontHelper.ApplyCozyStyle(restockTimerText, 12, new Color(1f, 0.82f, 0.35f), true);
                 RectTransform tRT = restockTimerText.rectTransform;
                 tRT.anchorMin = new Vector2(0f, 1f);
                 tRT.anchorMax = new Vector2(0f, 1f);
                 tRT.pivot = new Vector2(0f, 1f);
                 tRT.anchoredPosition = new Vector2(380f, -48f);
-                tRT.sizeDelta = new Vector2(390f, 22f);
+                tRT.sizeDelta = new Vector2(330f, 22f);
                 restockTimerText.alignment = TextAnchor.MiddleLeft;
+                restockTimerText.raycastTarget = false;
             }
 
             // 4b. Vínculo narrativo (relación + capítulo) bajo el rol del comerciante
@@ -293,10 +369,11 @@ namespace VillaDelChef.UI
                 bRT.anchorMin = new Vector2(0f, 1f);
                 bRT.anchorMax = new Vector2(0f, 1f);
                 bRT.pivot = new Vector2(0f, 1f);
-                bRT.anchoredPosition = new Vector2(105f, -78f);
+                bRT.anchoredPosition = new Vector2(105f, -74f);
                 bRT.sizeDelta = new Vector2(420f, 22f);
                 merchantBondText.alignment = TextAnchor.MiddleLeft;
-                UIFontHelper.ApplyCozyStyle(merchantBondText, 14, new Color(1f, 0.72f, 0.82f), true);
+                merchantBondText.raycastTarget = false;
+                UIFontHelper.ApplyCozyStyle(merchantBondText, 13, new Color(1f, 0.72f, 0.82f), true);
                 merchantBondText.raycastTarget = false;
             }
 
@@ -308,14 +385,14 @@ namespace VillaDelChef.UI
                 sObj.transform.SetParent(root, false);
                 scrollTr = sObj.transform;
                 Image sImg = sObj.GetComponent<Image>();
-                sImg.color = new Color(0.08f, 0.06f, 0.05f, 0.45f);
+                sImg.color = new Color(0.10f, 0.08f, 0.06f, 0.55f);
             }
 
             RectTransform sRT = scrollTr.GetComponent<RectTransform>();
             if (sRT != null)
             {
-                sRT.anchorMin = new Vector2(0.03f, 0.03f);
-                sRT.anchorMax = new Vector2(0.97f, 0.77f);
+                sRT.anchorMin = new Vector2(0.025f, 0.03f);
+                sRT.anchorMax = new Vector2(0.975f, 0.76f);
                 sRT.offsetMin = Vector2.zero;
                 sRT.offsetMax = Vector2.zero;
             }
@@ -358,6 +435,8 @@ namespace VillaDelChef.UI
                 itemsContainer = contentTr;
                 if (scrollRect != null) scrollRect.content = itemsContainer as RectTransform;
             }
+
+            closeButton?.transform.SetAsLastSibling();
         }
 
         private void Update()
@@ -537,9 +616,11 @@ namespace VillaDelChef.UI
             if (itemsContainer == null) return;
 
             // Clear previous items
-            foreach (Transform child in itemsContainer)
+            for (int i = itemsContainer.childCount - 1; i >= 0; i--)
             {
-                Destroy(child.gameObject);
+                Transform child = itemsContainer.GetChild(i);
+                if (Application.isPlaying) Destroy(child.gameObject);
+                else DestroyImmediate(child.gameObject);
             }
 
             // Fase 3: tarjeta narrativa del comerciante (primera posición del catálogo)
@@ -748,6 +829,32 @@ namespace VillaDelChef.UI
                 bool hasStock = stock > 0;
                 buyBtn.interactable = !isRecipeOwned && purchasable && canAfford && hasStock;
 
+                Text btnTxt = buyBtn.GetComponentInChildren<Text>();
+                Image btnImg = buyBtn.GetComponent<Image>();
+                if (btnTxt != null)
+                {
+                    if (isRecipeOwned)
+                    {
+                        btnTxt.text = "Aprendida";
+                        if (btnImg != null) btnImg.color = new Color(0.40f, 0.45f, 0.50f, 0.70f);
+                    }
+                    else if (!hasStock)
+                    {
+                        btnTxt.text = "Agotado";
+                        if (btnImg != null) btnImg.color = new Color(0.45f, 0.35f, 0.30f, 0.70f);
+                    }
+                    else if (!canAfford)
+                    {
+                        btnTxt.text = "Sin oro";
+                        if (btnImg != null) btnImg.color = new Color(0.50f, 0.45f, 0.40f, 0.70f);
+                    }
+                    else
+                    {
+                        btnTxt.text = "Comprar";
+                        if (btnImg != null) btnImg.color = new Color(0.24f, 0.68f, 0.32f, 1f);
+                    }
+                }
+
                 buyBtn.onClick.RemoveAllListeners();
                 buyBtn.onClick.AddListener(() =>
                 {
@@ -756,9 +863,21 @@ namespace VillaDelChef.UI
                         // Refresh stock display
                         int updatedStock = currentVendor.GetStock(item.itemID);
                         if (stockTxt != null) stockTxt.text = $"Stock: {updatedStock}/{item.maxStock}";
-                        buyBtn.interactable = purchasable &&
-                            (EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(item.buyPrice)) &&
-                            updatedStock > 0;
+                        bool affordNow = EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(item.buyPrice);
+                        buyBtn.interactable = purchasable && affordNow && updatedStock > 0;
+                        if (btnTxt != null)
+                        {
+                            if (updatedStock <= 0)
+                            {
+                                btnTxt.text = "Agotado";
+                                if (btnImg != null) btnImg.color = new Color(0.45f, 0.35f, 0.30f, 0.70f);
+                            }
+                            else if (!affordNow)
+                            {
+                                btnTxt.text = "Sin oro";
+                                if (btnImg != null) btnImg.color = new Color(0.50f, 0.45f, 0.40f, 0.70f);
+                            }
+                        }
                     }
                 });
             }
@@ -781,13 +900,40 @@ namespace VillaDelChef.UI
                     int stock = currentVendor.GetStock(item.itemID);
                     Button buyBtn = child.Find("BuyButton")?.GetComponent<Button>();
                     Text stockTxt = child.Find("Stock")?.GetComponent<Text>();
+                    Text btnTxt = buyBtn != null ? buyBtn.GetComponentInChildren<Text>() : null;
+                    Image btnImg = buyBtn != null ? buyBtn.GetComponent<Image>() : null;
 
-                    if (stockTxt != null) stockTxt.text = $"Stock: {stock}/{item.maxStock}";
+                    bool isRecipe = !item.isInventoryItem && (Resources.Load<RecipeSO>($"Recipes/{item.itemID}") != null || (RecipeManager.Instance != null && RecipeManager.Instance.GetRecipeByID(item.itemID) != null));
+                    bool isRecipeOwned = isRecipe && RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(item.itemID);
+
+                    if (stockTxt != null) stockTxt.text = isRecipeOwned ? "En tu recetario" : $"Stock disponible: {stock}/{item.maxStock}";
                     if (buyBtn != null)
                     {
-                        buyBtn.interactable = currentVendor.IsCatalogEntryPurchasable(item) &&
-                            (EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(item.buyPrice)) &&
-                            stock > 0;
+                        bool canAfford = EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(item.buyPrice);
+                        buyBtn.interactable = !isRecipeOwned && currentVendor.IsCatalogEntryPurchasable(item) && canAfford && stock > 0;
+                        if (btnTxt != null)
+                        {
+                            if (isRecipeOwned)
+                            {
+                                btnTxt.text = "Aprendida";
+                                if (btnImg != null) btnImg.color = new Color(0.40f, 0.45f, 0.50f, 0.70f);
+                            }
+                            else if (stock <= 0)
+                            {
+                                btnTxt.text = "Agotado";
+                                if (btnImg != null) btnImg.color = new Color(0.45f, 0.35f, 0.30f, 0.70f);
+                            }
+                            else if (!canAfford)
+                            {
+                                btnTxt.text = "Sin oro";
+                                if (btnImg != null) btnImg.color = new Color(0.50f, 0.45f, 0.40f, 0.70f);
+                            }
+                            else
+                            {
+                                btnTxt.text = "Comprar";
+                                if (btnImg != null) btnImg.color = new Color(0.24f, 0.68f, 0.32f, 1f);
+                            }
+                        }
                     }
                 }
                 index++;
@@ -798,18 +944,18 @@ namespace VillaDelChef.UI
         {
             GameObject card = new GameObject("VendorItemCard", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
             RectTransform rt = card.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(500, 76);
+            rt.sizeDelta = new Vector2(500, 80);
 
             LayoutElement le = card.GetComponent<LayoutElement>();
-            le.minHeight = 76;
-            le.preferredHeight = 76;
+            le.minHeight = 80;
+            le.preferredHeight = 80;
             le.flexibleHeight = 0;
 
             Image bg = card.GetComponent<Image>();
             bg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
                      ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice");
             if (bg.sprite != null) bg.type = Image.Type.Sliced;
-            bg.color = new Color(0.85f, 0.75f, 0.65f, 0.98f);
+            bg.color = new Color(0.38f, 0.26f, 0.18f, 0.98f);
 
             // Pergamino interior
             GameObject parchObj = new GameObject("ParchmentInner", typeof(RectTransform), typeof(Image));
@@ -832,13 +978,14 @@ namespace VillaDelChef.UI
             RectTransform ifRt = iconFrame.GetComponent<RectTransform>();
             ifRt.anchorMin = new Vector2(0, 0.5f);
             ifRt.anchorMax = new Vector2(0, 0.5f);
-            ifRt.sizeDelta = new Vector2(56, 56);
-            ifRt.anchoredPosition = new Vector2(36, 0);
+            ifRt.pivot = new Vector2(0f, 0.5f);
+            ifRt.sizeDelta = new Vector2(58, 58);
+            ifRt.anchoredPosition = new Vector2(16, 0);
             Image ifImg = iconFrame.GetComponent<Image>();
             ifImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_wood")
                         ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
             if (ifImg.sprite != null) ifImg.type = Image.Type.Sliced;
-            ifImg.color = new Color(0.55f, 0.40f, 0.28f);
+            ifImg.color = new Color(0.52f, 0.36f, 0.24f);
             ifImg.raycastTarget = false;
 
             // Placa interna oscura para dar contraste y relieve al sprite
@@ -850,7 +997,7 @@ namespace VillaDelChef.UI
             plateRt.offsetMin = new Vector2(3, 3);
             plateRt.offsetMax = new Vector2(-3, -3);
             Image plateImg = iconPlate.GetComponent<Image>();
-            plateImg.color = new Color(0.24f, 0.18f, 0.14f, 0.55f);
+            plateImg.color = new Color(0.18f, 0.14f, 0.11f, 0.65f);
             plateImg.raycastTarget = false;
 
             // Icon
@@ -859,48 +1006,52 @@ namespace VillaDelChef.UI
             RectTransform iconRt = iconObj.GetComponent<RectTransform>();
             iconRt.anchorMin = Vector2.zero;
             iconRt.anchorMax = Vector2.one;
-            iconRt.offsetMin = new Vector2(5, 5);
-            iconRt.offsetMax = new Vector2(-5, -5);
+            iconRt.offsetMin = new Vector2(4, 4);
+            iconRt.offsetMax = new Vector2(-4, -4);
             Image iconImg = iconObj.GetComponent<Image>();
             iconImg.preserveAspect = true;
             iconImg.color = Color.white;
             iconImg.raycastTarget = false;
 
-            // Name (con ancho suficiente para nombres largos chilenos)
+            // Name (con ancho amplio para nombres largos chilenos)
             GameObject nameObj = new GameObject("Name", typeof(RectTransform), typeof(Text), typeof(Shadow));
             nameObj.transform.SetParent(card.transform, false);
             Text nameT = nameObj.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(nameT, 16, new Color(0.20f, 0.12f, 0.08f), true);
+            UIFontHelper.ApplyCozyStyle(nameT, 17, new Color(0.12f, 0.08f, 0.04f), true);
             RectTransform nameRt = nameObj.GetComponent<RectTransform>();
             nameRt.anchorMin = new Vector2(0, 0.5f);
             nameRt.anchorMax = new Vector2(0, 0.5f);
-            nameRt.sizeDelta = new Vector2(250, 28);
-            nameRt.anchoredPosition = new Vector2(76, 12);
+            nameRt.pivot = new Vector2(0f, 0.5f);
+            nameRt.sizeDelta = new Vector2(400, 28);
+            nameRt.anchoredPosition = new Vector2(86, 13);
             nameT.alignment = TextAnchor.MiddleLeft;
             nameT.raycastTarget = false;
+            nameT.horizontalOverflow = HorizontalWrapMode.Wrap;
 
             // Stock
             GameObject stockObj = new GameObject("Stock", typeof(RectTransform), typeof(Text));
             stockObj.transform.SetParent(card.transform, false);
             Text stockT = stockObj.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(stockT, 13, new Color(0.48f, 0.35f, 0.24f), false);
+            UIFontHelper.ApplyCozyStyle(stockT, 13, new Color(0.42f, 0.32f, 0.22f), false);
             RectTransform stockRt = stockObj.GetComponent<RectTransform>();
             stockRt.anchorMin = new Vector2(0, 0.5f);
             stockRt.anchorMax = new Vector2(0, 0.5f);
-            stockRt.sizeDelta = new Vector2(250, 22);
-            stockRt.anchoredPosition = new Vector2(76, -14);
+            stockRt.pivot = new Vector2(0f, 0.5f);
+            stockRt.sizeDelta = new Vector2(400, 22);
+            stockRt.anchoredPosition = new Vector2(86, -14);
             stockT.alignment = TextAnchor.MiddleLeft;
             stockT.raycastTarget = false;
 
-            // Price
+            // Price (dorado/ámbar con sombra)
             GameObject priceObj = new GameObject("Price", typeof(RectTransform), typeof(Text), typeof(Shadow));
             priceObj.transform.SetParent(card.transform, false);
             Text priceT = priceObj.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(priceT, 16, new Color(0.72f, 0.42f, 0.08f), true);
+            UIFontHelper.ApplyCozyStyle(priceT, 17, new Color(0.78f, 0.44f, 0.05f), true);
             RectTransform priceRt = priceObj.GetComponent<RectTransform>();
             priceRt.anchorMin = new Vector2(1, 0.5f);
             priceRt.anchorMax = new Vector2(1, 0.5f);
-            priceRt.sizeDelta = new Vector2(110, 30);
+            priceRt.pivot = new Vector2(1f, 0.5f);
+            priceRt.sizeDelta = new Vector2(130, 30);
             priceRt.anchoredPosition = new Vector2(-125, 0);
             priceT.alignment = TextAnchor.MiddleRight;
             priceT.raycastTarget = false;
@@ -911,14 +1062,15 @@ namespace VillaDelChef.UI
             RectTransform btnRt = btnObj.GetComponent<RectTransform>();
             btnRt.anchorMin = new Vector2(1, 0.5f);
             btnRt.anchorMax = new Vector2(1, 0.5f);
-            btnRt.sizeDelta = new Vector2(84, 42);
-            btnRt.anchoredPosition = new Vector2(-48, 0);
+            btnRt.pivot = new Vector2(1f, 0.5f);
+            btnRt.sizeDelta = new Vector2(100, 44);
+            btnRt.anchoredPosition = new Vector2(-16, 0);
 
             Image btnImg = btnObj.GetComponent<Image>();
             btnImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice")
                          ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/button_green_9slice");
             if (btnImg.sprite != null) btnImg.type = Image.Type.Sliced;
-            btnImg.color = new Color(0.28f, 0.72f, 0.35f, 1f);
+            btnImg.color = new Color(0.24f, 0.68f, 0.32f, 1f);
 
             Button buyButton = btnObj.GetComponent<Button>();
             UIFontHelper.SetupButton(buyButton, 1.08f, 0.92f);

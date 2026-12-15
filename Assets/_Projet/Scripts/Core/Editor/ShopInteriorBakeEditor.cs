@@ -25,7 +25,7 @@ namespace VillaDelChef.EditorTools
             ("shop_elena",       "Verdulería de Elena",          "npc_elena"),
             ("shop_tomas",       "Panadería y Molino de Tomás",   "npc_tomas"),
             ("shop_lucas",       "Carpintería de Lucas",         "npc_lucas"),
-            ("shop_condimentos", "Especias de Don Amaro",        "npc_condimentos"),
+            ("shop_condimentos", "Especias del Valle",        "npc_condimentos"),
             ("shop_amelia",      "Bazar de Amelia",              "npc_amelia"),
             ("shop_sofia",       "Quesería y Botánica de Sofía", "npc_sofia")
         };
@@ -34,6 +34,11 @@ namespace VillaDelChef.EditorTools
         public static void BakeAllShopInteriorsFromMenu()
         {
             BakeAllShopInteriors();
+        }
+
+        public static void BakeAllShopInteriorsBatchMode()
+        {
+            BakeAllShopInteriors(false);
         }
 
         /// <summary>

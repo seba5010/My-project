@@ -18,13 +18,14 @@ namespace VillaDelChef.EditorTools
         private const string OutputDirectory = "Builds/Android";
         private const string PackageName = "VillaDelChef_1.0.0.apk";
 
-        private static readonly string[] RequiredScenes =
+        public static readonly string[] RequiredScenes =
         {
             "Assets/_Projet/Scenes/00_Boot.unity",
             "Assets/_Projet/Scenes/01_MainMenu.unity",
             "Assets/_Projet/Scenes/02_Restaurant.unity",
             "Assets/_Projet/Scenes/03_Prologue.unity",
-            "Assets/_Projet/Scenes/02_Restaurant_Plaza.unity"
+            "Assets/_Projet/Scenes/02_Restaurant_Plaza.unity",
+            "Assets/_Projet/Scenes/04_ShopInterior.unity"
         };
 
         [MenuItem("Tools/Villa del Chef/Build/Android APK (Release 1.0)")]

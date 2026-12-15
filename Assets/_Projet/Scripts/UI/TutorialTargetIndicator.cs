@@ -117,7 +117,7 @@ namespace VillaDelChef.UI
                 return;
             }
 
-            Camera cam = Camera.main;
+            Camera cam = VillaDelChef.Core.MainCameraCache.Get();
             bool isOffScreen = false;
             if (cam != null)
             {

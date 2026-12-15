@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.Characters;
+using VillaDelChef.Customers;
 using VillaDelChef.Core;
 using VillaDelChef.Economy;
 using VillaDelChef.Interaction;
@@ -131,11 +132,13 @@ namespace VillaDelChef.NPC
             if (string.IsNullOrEmpty(shopID)) shopID = "shop_elena";
             if (string.IsNullOrEmpty(shopName)) shopName = "Verdulería de Elena";
 
+            SuspendRestaurantCustomers();
             EnsureRequiredSystems();
         }
 
         private void Start()
         {
+            SuspendRestaurantCustomers();
             if (!TryActivateBakedRoom())
             {
                 BuildShopEnvironment();
@@ -243,7 +246,10 @@ namespace VillaDelChef.NPC
             // 4. Mobiliario e insumos temáticos convenientes del comercio
             BuildThemedFurnitureAndSupplies(roomRoot);
 
-            // 5. Puerta y tapete de salida hacia la villa
+            // 5. Clientes simulados de la villa (en fila de caja y vitrineando)
+            SpawnAmbientShoppers(roomRoot);
+
+            // 6. Puerta y tapete de salida hacia la villa
             BuildExitDoor(roomRoot);
 
             return roomRoot;
@@ -279,7 +285,7 @@ namespace VillaDelChef.NPC
             }
             else if (s.Contains("tomas") || s.Contains("panaderia") || s.Contains("molino"))
             {
-                floorSpritePath = "Construction/Floors/floor_parquet_fine"; // Parquet dorado de panadería
+                floorSpritePath = "Environment/Tiles/floor_planks_pine"; // Entablado rústico cálido de pino para panadería
             }
             else if (s.Contains("marina") || s.Contains("pescaderia"))
             {
@@ -379,7 +385,7 @@ namespace VillaDelChef.NPC
                 nsr.sortingOrder = -20;
             }
 
-            // Moldura superior de remate colonial
+            // Moldura superior de remate colonial norte
             if (borderSprite != null)
             {
                 GameObject borderGO = new GameObject("North_Wall_Border");
@@ -390,6 +396,46 @@ namespace VillaDelChef.NPC
                 bsr.drawMode = SpriteDrawMode.Tiled;
                 bsr.size = new Vector2(16.5f, 0.6f);
                 bsr.sortingOrder = -15;
+            }
+
+            // Muros visuales laterales y frontales para evitar huecos en la escena
+            if (wallSprite != null)
+            {
+                GameObject westWallVisual = new GameObject("West_Wall_Visual");
+                westWallVisual.transform.SetParent(parent.transform, false);
+                westWallVisual.transform.position = new Vector3(-8.1f, 0.5f, 0f);
+                SpriteRenderer wsr = westWallVisual.AddComponent<SpriteRenderer>();
+                wsr.sprite = wallSprite;
+                wsr.drawMode = SpriteDrawMode.Tiled;
+                wsr.size = new Vector2(0.8f, 13f);
+                wsr.sortingOrder = -20;
+
+                GameObject eastWallVisual = new GameObject("East_Wall_Visual");
+                eastWallVisual.transform.SetParent(parent.transform, false);
+                eastWallVisual.transform.position = new Vector3(8.1f, 0.5f, 0f);
+                SpriteRenderer esr = eastWallVisual.AddComponent<SpriteRenderer>();
+                esr.sprite = wallSprite;
+                esr.drawMode = SpriteDrawMode.Tiled;
+                esr.size = new Vector2(0.8f, 13f);
+                esr.sortingOrder = -20;
+
+                GameObject southWallLeft = new GameObject("South_Wall_Left_Visual");
+                southWallLeft.transform.SetParent(parent.transform, false);
+                southWallLeft.transform.position = new Vector3(-4.8f, -5.7f, 0f);
+                SpriteRenderer swl = southWallLeft.AddComponent<SpriteRenderer>();
+                swl.sprite = wallSprite;
+                swl.drawMode = SpriteDrawMode.Tiled;
+                swl.size = new Vector2(6.8f, 1.2f);
+                swl.sortingOrder = -20;
+
+                GameObject southWallRight = new GameObject("South_Wall_Right_Visual");
+                southWallRight.transform.SetParent(parent.transform, false);
+                southWallRight.transform.position = new Vector3(4.8f, -5.7f, 0f);
+                SpriteRenderer swr = southWallRight.AddComponent<SpriteRenderer>();
+                swr.sprite = wallSprite;
+                swr.drawMode = SpriteDrawMode.Tiled;
+                swr.size = new Vector2(6.8f, 1.2f);
+                swr.sortingOrder = -20;
             }
 
             // Decoraciones de pared (Cuadro de campo y faroles de iluminación indirecta)
@@ -561,11 +607,13 @@ namespace VillaDelChef.NPC
             npcCtrl.UpdateVisuals();
             npcCtrl.CalibrateScale();
 
-            // Collider de interacción táctil, sin bloquear al jugador.
+            // Collider de interacción táctil, sin bloquear al jugador (compensado por escala local).
             BoxCollider2D npcCol = npcGO.AddComponent<BoxCollider2D>();
             npcCol.isTrigger = true;
-            npcCol.size = new Vector2(0.7f, 1.1f);
-            npcCol.offset = new Vector2(0f, 0.55f);
+            float npcScaleX = Mathf.Max(0.005f, Mathf.Abs(npcGO.transform.localScale.x));
+            float npcScaleY = Mathf.Max(0.005f, Mathf.Abs(npcGO.transform.localScale.y));
+            npcCol.size = new Vector2(0.7f / npcScaleX, 1.1f / npcScaleY);
+            npcCol.offset = new Vector2(0f, 0.55f / npcScaleY);
 
             // Letrero indicador flotante, fuera de la escala del personaje.
             GameObject labelGO = new GameObject("Merchant_Sign");
@@ -648,34 +696,55 @@ namespace VillaDelChef.NPC
             display.transform.SetParent(parent.transform, false);
             display.transform.localPosition = position;
 
-            Sprite tableSprite = LoadSprite("Furniture/Tables/table_wood");
-            if (tableSprite != null)
+            // Escaparate de estantería de despensa rústica (shelf_pantry_wood_front) en lugar de mesa de comedor
+            Sprite shelfSprite = LoadSprite("Furniture/Kitchen/Lote04/shelf_pantry_wood_front")
+                              ?? LoadSprite("Furniture/Kitchen/Stations/shelf_kitchen_spices");
+            if (shelfSprite != null)
             {
-                GameObject visual = new GameObject("Mesa_Exhibicion");
+                GameObject visual = new GameObject("Escaparate_Estanteria");
                 visual.transform.SetParent(display.transform, false);
-                visual.transform.localScale = FitSpriteScale(tableSprite, 2.2f, 2.0f);
-                SpriteRenderer tableRenderer = visual.AddComponent<SpriteRenderer>();
-                tableRenderer.sprite = tableSprite;
-                tableRenderer.sortingOrder = 4;
+                visual.transform.localScale = FitSpriteScale(shelfSprite, 2.4f, 2.2f);
+                SpriteRenderer shelfRenderer = visual.AddComponent<SpriteRenderer>();
+                shelfRenderer.sprite = shelfSprite;
+                shelfRenderer.sortingOrder = 4;
             }
 
             BoxCollider2D collider = display.AddComponent<BoxCollider2D>();
-            collider.size = new Vector2(1.7f, 0.78f);
-            collider.offset = new Vector2(0f, -0.02f);
+            collider.size = new Vector2(2.0f, 1.0f);
+            collider.offset = new Vector2(0f, -0.3f);
 
-            float itemSpacing = itemCount > 1 ? Mathf.Min(0.55f, 1.25f / (itemCount - 1)) : 0f;
+            // Distribución tridimensional en las baldas del escaparate
             for (int i = 0; i < itemCount; i++)
             {
                 Sprite product = catalogItems[startIndex + i];
                 if (product == null) continue;
 
-                float x = (i - (itemCount - 1) * 0.5f) * itemSpacing;
-                float y = 0.43f;
+                Vector3 itemLocalPos;
+                if (itemCount == 1)
+                {
+                    itemLocalPos = new Vector3(0f, 0.25f, -0.05f);
+                }
+                else if (itemCount == 2)
+                {
+                    itemLocalPos = new Vector3(i == 0 ? -0.45f : 0.45f, 0.25f, -0.05f);
+                }
+                else if (itemCount == 3)
+                {
+                    if (i == 0) itemLocalPos = new Vector3(0f, 0.50f, -0.05f);
+                    else if (i == 1) itemLocalPos = new Vector3(-0.45f, 0.05f, -0.05f);
+                    else itemLocalPos = new Vector3(0.45f, 0.05f, -0.05f);
+                }
+                else
+                {
+                    float x = (i % 2 == 0) ? -0.45f : 0.45f;
+                    float y = (i < 2) ? 0.50f : 0.05f;
+                    itemLocalPos = new Vector3(x, y, -0.05f);
+                }
 
                 GameObject productObject = new GameObject($"Producto_{product.name}");
                 productObject.transform.SetParent(display.transform, false);
-                productObject.transform.localPosition = new Vector3(x, y, -0.02f);
-                productObject.transform.localScale = FitSpriteScale(product, 0.48f, 0.48f);
+                productObject.transform.localPosition = itemLocalPos;
+                productObject.transform.localScale = FitSpriteScale(product, 0.52f, 0.52f);
 
                 SpriteRenderer productRenderer = productObject.AddComponent<SpriteRenderer>();
                 productRenderer.sprite = product;
@@ -797,26 +866,34 @@ namespace VillaDelChef.NPC
                 case StoreMerchandisingType.Seafood:
                     PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_freezer", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
                     PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_sink_double", new Vector3(6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Decorations/deco_barrel_cask", new Vector3(-6.65f, -2.8f, 0f), 0.75f);
                     break;
                 case StoreMerchandisingType.Meat:
                     PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_freezer", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
                     PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_prep_table_steel", new Vector3(6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Decorations/deco_barrel_cask", new Vector3(-6.65f, -2.8f, 0f), 0.75f);
                     break;
                 case StoreMerchandisingType.Produce:
                     PlaceDecoration(parent, "Furniture/Kitchen/Lote04/shelf_pantry_wood_front", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
                     PlaceDecoration(parent, "Furniture/Plants/plant_potted", new Vector3(6.65f, 3.15f, 0f), 0.75f);
+                    PlaceDecoration(parent, "Furniture/Decorations/deco_wooden_chest", new Vector3(-6.65f, -2.8f, 0f), 0.75f);
+                    PlaceDecoration(parent, "Furniture/Plants/plant_monstera", new Vector3(6.65f, -2.8f, 0f), 0.75f);
                     break;
                 case StoreMerchandisingType.Bakery:
                     PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_oven_stone", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
                     PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_mesaamasado", new Vector3(6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Decorations/deco_barrel_cask", new Vector3(-6.65f, -2.8f, 0f), 0.75f);
+                    PlaceDecoration(parent, "Furniture/Plants/plant_potted", new Vector3(6.65f, -2.8f, 0f), 0.75f);
                     break;
                 case StoreMerchandisingType.Furniture:
-                    PlaceDecoration(parent, "Furniture/Tables/table_wood", new Vector3(-6.65f, 3.15f, 0f), 0.72f);
-                    PlaceDecoration(parent, "Furniture/Chairs/chair_wood", new Vector3(6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Kitchen/Lote04/shelf_pantry_wood_front", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Decorations/deco_wooden_chest", new Vector3(6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Decorations/deco_barrel_cask", new Vector3(-6.65f, -2.8f, 0f), 0.75f);
                     break;
                 case StoreMerchandisingType.Spices:
                     PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_molino", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
                     PlaceDecoration(parent, "Furniture/Kitchen/Stations/shelf_kitchen_spices", new Vector3(6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Decorations/deco_barrel_cask", new Vector3(-6.65f, -2.8f, 0f), 0.75f);
                     break;
                 case StoreMerchandisingType.KitchenEquipment:
                     PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_stove_pro", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
@@ -833,6 +910,98 @@ namespace VillaDelChef.NPC
                     break;
             }
         }
+
+        /// <summary>
+        /// Genera clientes simulados que merodean vitrinas y esperan turno en el mostrador.
+        /// No realizan pedidos de restaurante ni generan burbujas de comida.
+        /// </summary>
+        private void SpawnAmbientShoppers(GameObject parent)
+        {
+            GameObject shoppersRoot = new GameObject("Ambient_Shoppers");
+            shoppersRoot.transform.SetParent(parent.transform, false);
+
+            // Comprador 1: En la caja registradora, esperando atención / haciendo cola frente al mostrador
+            SpawnShopper(shoppersRoot, "Shopper_InQueue", new Vector3(1.15f, 0.85f, 0f), "conny", Vector2.up);
+
+            // Comprador 2: Vitrineando y observando el escaparate de la izquierda
+            SpawnShopper(shoppersRoot, "Shopper_Browsing", new Vector3(-3.5f, -1.55f, 0f), "amaro", Vector2.left);
+        }
+
+        private void SpawnShopper(GameObject parent, string shopperName, Vector3 position, string characterID, Vector2 facingDir)
+        {
+            GameObject shopperGO = new GameObject(shopperName);
+            shopperGO.transform.SetParent(parent.transform, false);
+            shopperGO.transform.localPosition = position;
+
+            CharacterSO charSO = Resources.Load<CharacterSO>($"Characters/{characterID}");
+            if (charSO == null)
+            {
+                CharacterSO[] allChars = Resources.LoadAll<CharacterSO>("Characters");
+                if (allChars != null && allChars.Length > 0) charSO = allChars[0];
+            }
+
+            SpriteRenderer sr = shopperGO.AddComponent<SpriteRenderer>();
+            sr.sortingOrder = 6;
+
+            BoxCollider2D col = shopperGO.AddComponent<BoxCollider2D>();
+            col.size = new Vector2(0.6f, 0.5f);
+            col.offset = new Vector2(0f, 0.25f);
+
+            if (charSO != null)
+            {
+                var appearance = shopperGO.AddComponent<CharacterAppearanceController>();
+                appearance.ApplyCharacter(charSO, CharacterOutfit.Normal);
+                appearance.CalibrateWorldScale();
+
+                Animator anim = shopperGO.GetComponent<Animator>();
+                if (anim != null && anim.runtimeAnimatorController != null)
+                {
+                    anim.SetFloat("MoveX", facingDir.x);
+                    anim.SetFloat("MoveY", facingDir.y);
+                    anim.SetFloat("Speed", 0f);
+                    try { anim.Update(0f); } catch { }
+                }
+                else if (facingDir.x < 0)
+                {
+                    sr.flipX = true;
+                }
+            }
+
+            // Sombra de contacto en los pies
+            GameObject shadowGO = new GameObject("Shadow");
+            shadowGO.transform.SetParent(shopperGO.transform, false);
+            shadowGO.transform.localPosition = new Vector3(0f, 0.05f, 0f);
+            SpriteRenderer shadowSR = shadowGO.AddComponent<SpriteRenderer>();
+            Sprite shadowSprite = LoadSprite("UI/HUD/shadow_bubble") ?? LoadSprite("Environment/shadow_contact_medium");
+            if (shadowSprite != null)
+            {
+                shadowSR.sprite = shadowSprite;
+                shadowSR.sortingOrder = 5;
+                shadowGO.transform.localScale = new Vector3(0.7f, 0.35f, 1f);
+                shadowSR.color = new Color(0f, 0f, 0f, 0.35f);
+            }
+        }
+
+        /// <summary>
+        /// Suspende y retorna al pool cualquier cliente de restaurante que persista de 02_Restaurant.
+        /// </summary>
+        private void SuspendRestaurantCustomers()
+        {
+            CustomerController[] activeCustomers = FindObjectsByType<CustomerController>(FindObjectsInactive.Exclude);
+            foreach (CustomerController customer in activeCustomers)
+            {
+                if (customer == null) continue;
+                if (ObjectPoolManager.Instance != null)
+                {
+                    ObjectPoolManager.Instance.Despawn(customer.gameObject);
+                }
+                else
+                {
+                    customer.gameObject.SetActive(false);
+                }
+            }
+        }
+
 
         private void PlaceDecoration(GameObject parent, string spritePath, Vector3 pos, float scale)
         {
@@ -953,7 +1122,7 @@ namespace VillaDelChef.NPC
             mainCamera = camCtrl != null
                 ? (camCtrl.targetCamera != null ? camCtrl.targetCamera : camCtrl.GetComponent<Camera>())
                 : null;
-            if (mainCamera == null) mainCamera = Camera.main;
+            if (mainCamera == null) mainCamera = VillaDelChef.Core.MainCameraCache.Get();
             if (mainCamera == null)
             {
                 GameObject cameraObject = new GameObject("Main Camera");
@@ -1062,6 +1231,8 @@ namespace VillaDelChef.NPC
             UIFontHelper.SetupButton(exitBtn);
             exitBtn.onClick.AddListener(() =>
             {
+                VendorUI.Instance?.Close();
+                MarketUI.Instance?.Close();
                 ShopTransitionManager.ExitShop();
             });
 
@@ -1248,6 +1419,8 @@ namespace VillaDelChef.NPC
 
         public void Interact()
         {
+            VendorUI.Instance?.Close();
+            MarketUI.Instance?.Close();
             ShopTransitionManager.ExitShop();
         }
 

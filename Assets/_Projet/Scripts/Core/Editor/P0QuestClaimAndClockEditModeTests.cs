@@ -62,6 +62,12 @@ namespace VillaDelChef.EditorTests
         private GameObject saveObject;
         private string savePath;
 
+        [SetUp]
+        public void SetUp()
+        {
+            TearDown();
+        }
+
         [TearDown]
         public void TearDown()
         {
@@ -69,6 +75,15 @@ namespace VillaDelChef.EditorTests
             DestroyImmediateSafe(ref economyObject);
             DestroyImmediateSafe(ref questObject);
             DestroyImmediateSafe(ref saveObject);
+
+            foreach (var sm in UnityEngine.Object.FindObjectsByType<SaveManager>(FindObjectsSortMode.None))
+            {
+                if (sm != null) UnityEngine.Object.DestroyImmediate(sm.gameObject);
+            }
+            foreach (var wc in UnityEngine.Object.FindObjectsByType<WorldClockManager>(FindObjectsSortMode.None))
+            {
+                if (wc != null) UnityEngine.Object.DestroyImmediate(wc.gameObject);
+            }
 
             ClearSingleton(typeof(QuestManager), "Instance");
             ClearSingleton(typeof(EconomyManager), "Instance");
@@ -318,6 +333,7 @@ namespace VillaDelChef.EditorTests
                 worldClockInitialized = false
             };
             SetPrivateField(manager, "currentSaveData", save);
+            SetSingleton(typeof(SaveManager), "Instance", manager);
             return save;
         }
 
@@ -331,7 +347,9 @@ namespace VillaDelChef.EditorTests
         private WorldClockManager CreateClock()
         {
             clockObject = new GameObject("P0_WorldClock");
-            return clockObject.AddComponent<WorldClockManager>();
+            var clock = clockObject.AddComponent<WorldClockManager>();
+            SetSingleton(typeof(WorldClockManager), "Instance", clock);
+            return clock;
         }
 
         private static void InvokePrivate(object target, string method, params object[] args)

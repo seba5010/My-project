@@ -36,6 +36,7 @@ namespace VillaDelChef.Managers
             if (_instance == null)
             {
                 _instance = this;
+                ClearRecentTableOrders();
             }
             else if (_instance != this)
             {
@@ -286,31 +287,264 @@ namespace VillaDelChef.Managers
             return false;
         }
 
-        public RecipeSO ChooseOrderRecipe(IList<RecipeSO> candidates)
+        #region Table Cohesion & Rotation State
+        private readonly List<string> recentTableOrderIDs = new List<string>();
+        private const int MAX_RECENT_TABLE_ORDERS = 5;
+
+        public void RecordTableOrder(string recipeID)
         {
-            if (candidates == null) return null;
+            if (string.IsNullOrEmpty(recipeID)) return;
+            recentTableOrderIDs.Remove(recipeID);
+            recentTableOrderIDs.Insert(0, recipeID);
+            if (recentTableOrderIDs.Count > MAX_RECENT_TABLE_ORDERS)
+            {
+                recentTableOrderIDs.RemoveAt(recentTableOrderIDs.Count - 1);
+            }
+        }
+
+        public void ClearRecentTableOrders()
+        {
+            recentTableOrderIDs.Clear();
+        }
+
+        public IReadOnlyList<string> RecentTableOrderIDs => recentTableOrderIDs;
+
+        private static bool IsOnceMealRecipe(string recipeID)
+        {
+            if (string.IsNullOrEmpty(recipeID)) return false;
+            string lower = recipeID.ToLowerInvariant();
+            return lower.Contains("completo") ||
+                   lower.Contains("churrasco") ||
+                   lower.Contains("sopaipilla") ||
+                   lower.Contains("empanada") ||
+                   lower.Contains("pan_amasado") ||
+                   lower.Contains("hallulla") ||
+                   lower.Contains("dobladita") ||
+                   lower.Contains("ave_palta") ||
+                   lower.Contains("mote_huesillo") ||
+                   lower.Contains("queque") ||
+                   lower.Contains("kuchen") ||
+                   lower.Contains("leche_asada") ||
+                   lower.Contains("te") ||
+                   lower.Contains("cafe");
+        }
+
+        private static bool IsBreakfastRecipe(string recipeID)
+        {
+            if (string.IsNullOrEmpty(recipeID)) return false;
+            string lower = recipeID.ToLowerInvariant();
+            return lower.Contains("pan_amasado") ||
+                   lower.Contains("hallulla") ||
+                   lower.Contains("dobladita") ||
+                   lower.Contains("ave_palta") ||
+                   lower.Contains("huevo_frito") ||
+                   lower.Contains("te") ||
+                   lower.Contains("cafe");
+        }
+        #endregion
+
+        public RecipeSO ChooseOrderRecipe(IList<RecipeSO> candidates, RecipeSO tableCompanionDish = null, bool isNewTableLead = false)
+        {
+            if (candidates == null || candidates.Count == 0) return null;
             var clock = WorldClockManager.Instance;
             clock?.EnsureDailyMenuSpecials();
             var recommended = clock != null ? clock.GetRecommendedRecipesForCurrentInterval() : null;
-            var valid = new List<RecipeSO>(); var weights = new List<float>(); var ids = new HashSet<string>();
+            MealTimeInterval interval = clock != null ? clock.CurrentInterval : MealTimeInterval.Almuerzo;
+
+            // 1. Si hay un companero de mesa y pidio un plato disponible entre los candidatos:
+            // Dar alta probabilidad (35%) de pedir exactamente lo mismo ("Dos pizzas", "Dos cazuelas")
+            if (tableCompanionDish != null && IsRecipeOrderable(tableCompanionDish))
+            {
+                foreach (var r in candidates)
+                {
+                    if (r != null && r.recipeID == tableCompanionDish.recipeID)
+                    {
+                        if (Random.value < 0.35f)
+                        {
+                            return r;
+                        }
+                        break;
+                    }
+                }
+            }
+
+            var valid = new List<RecipeSO>();
+            var weights = new List<float>();
+            var ids = new HashSet<string>();
             float total = 0f;
+
             foreach (var recipe in candidates)
             {
-                if (!IsRecipeOrderable(recipe) || !ids.Add(recipe.recipeID)) continue;
-                float weight = 1f;
-                if (recommended != null && recommended.Contains(recipe.recipeID)) weight += 1f;
-                if (clock != null && clock.CurrentInterval == MealTimeInterval.Almuerzo && clock.IsDailySpecial(recipe.recipeID)) weight += 1f;
-                valid.Add(recipe); weights.Add(weight); total += weight;
+                if (recipe == null || !IsRecipeOrderable(recipe) || !ids.Add(recipe.recipeID)) continue;
+
+                float weight = 1.0f;
+
+                // --- FACTOR A: CATEGORIA Y FRANJA HORARIA ---
+                switch (interval)
+                {
+                    case MealTimeInterval.Almuerzo:
+                    case MealTimeInterval.Cena:
+                        if (recipe.category == RecipeCategory.PlatoPrincipal)
+                        {
+                            weight *= 4.0f;
+                        }
+                        else if (recipe.category == RecipeCategory.Postre)
+                        {
+                            weight *= 0.05f; // Postres fuertemente despriorizados como plato unico de almuerzo/cena
+                        }
+                        else if (recipe.category == RecipeCategory.Acompanamiento)
+                        {
+                            weight *= 1.2f;
+                        }
+                        else if (recipe.category == RecipeCategory.Bebida)
+                        {
+                            weight *= 0.8f;
+                        }
+                        break;
+
+                    case MealTimeInterval.Once:
+                        if (recipe.category == RecipeCategory.Postre)
+                        {
+                            weight *= 3.0f;
+                        }
+                        else if (recipe.category == RecipeCategory.Bebida)
+                        {
+                            weight *= 2.0f;
+                        }
+                        else if (recipe.category == RecipeCategory.PlatoPrincipal)
+                        {
+                            if (IsOnceMealRecipe(recipe.recipeID))
+                            {
+                                weight *= 3.5f;
+                            }
+                            else
+                            {
+                                weight *= 0.35f;
+                            }
+                        }
+                        break;
+
+                    case MealTimeInterval.Desayuno:
+                        if (IsBreakfastRecipe(recipe.recipeID))
+                        {
+                            weight *= 4.0f;
+                        }
+                        else if (recipe.category == RecipeCategory.PlatoPrincipal)
+                        {
+                            weight *= 0.3f;
+                        }
+                        else if (recipe.category == RecipeCategory.Postre)
+                        {
+                            weight *= 0.6f;
+                        }
+                        break;
+
+                    case MealTimeInterval.Prealmuerzo:
+                        if (recipe.category == RecipeCategory.PlatoPrincipal || IsOnceMealRecipe(recipe.recipeID))
+                        {
+                            weight *= 2.5f;
+                        }
+                        else if (recipe.category == RecipeCategory.Postre)
+                        {
+                            weight *= 0.2f;
+                        }
+                        break;
+
+                    default:
+                        if (recipe.category == RecipeCategory.PlatoPrincipal)
+                        {
+                            weight *= 2.5f;
+                        }
+                        break;
+                }
+
+                // --- FACTOR B: RECOMENDADOS DEL RELOJ Y ESPECIALES DEL DIA ---
+                if (recommended != null && recommended.Contains(recipe.recipeID))
+                {
+                    weight += 2.0f;
+                }
+                if (clock != null && clock.IsDailySpecial(recipe.recipeID))
+                {
+                    weight += 2.5f;
+                }
+
+                // --- FACTOR C: ARMONIZACION DE MESA ("Pedidos en Conjunto") ---
+                if (tableCompanionDish != null)
+                {
+                    if (tableCompanionDish.category == RecipeCategory.PlatoPrincipal)
+                    {
+                        if (recipe.category == RecipeCategory.PlatoPrincipal)
+                        {
+                            weight *= 4.0f;
+                        }
+                        else if (recipe.category == RecipeCategory.Postre)
+                        {
+                            weight *= 0.01f; // Practicamente anulado para no pedir queque/chocolate al lado de pizza/cazuela
+                        }
+                    }
+                    else if (tableCompanionDish.category == RecipeCategory.Postre)
+                    {
+                        if (recipe.category == RecipeCategory.Postre)
+                        {
+                            weight *= 3.5f;
+                        }
+                        else if (recipe.category == RecipeCategory.Bebida)
+                        {
+                            weight *= 2.5f;
+                        }
+                        else if (recipe.category == RecipeCategory.PlatoPrincipal)
+                        {
+                            if (IsOnceMealRecipe(recipe.recipeID))
+                            {
+                                weight *= 1.5f;
+                            }
+                            else
+                            {
+                                weight *= 0.05f;
+                            }
+                        }
+                    }
+                }
+
+                // --- FACTOR D: ROTACION ENTRE MESAS ("Que Vaya Variando") ---
+                if (tableCompanionDish == null || isNewTableLead)
+                {
+                    if (recentTableOrderIDs.Count > 0 && recipe.recipeID == recentTableOrderIDs[0])
+                    {
+                        weight *= 0.30f; // Penalizar el plato de la mesa inmediatamente anterior
+                    }
+                    else if (recentTableOrderIDs.Count > 1 && recipe.recipeID == recentTableOrderIDs[1])
+                    {
+                        weight *= 0.60f; // Penalizar el plato de hace 2 mesas
+                    }
+                }
+
+                weight = Mathf.Max(0.001f, weight);
+                valid.Add(recipe);
+                weights.Add(weight);
+                total += weight;
             }
+
             if (valid.Count == 0) return null;
+            if (valid.Count == 1) return valid[0];
+
+            if (total <= 0.0001f)
+            {
+                return valid[Random.Range(0, valid.Count)];
+            }
+
             float pick = Random.value * total;
-            for (int i = 0; i < valid.Count; i++) { pick -= weights[i]; if (pick < 0f) return valid[i]; }
+            for (int i = 0; i < valid.Count; i++)
+            {
+                pick -= weights[i];
+                if (pick <= 0f) return valid[i];
+            }
             return valid[valid.Count - 1];
         }
 
-        public RecipeSO GetRandomUnlockedRecipe()
+        public RecipeSO GetRandomUnlockedRecipe(RecipeSO tableCompanionDish = null, bool isNewTableLead = false)
         {
-            return ChooseOrderRecipe(GetAvailableMenuRecipes());
+            return ChooseOrderRecipe(GetAvailableMenuRecipes(), tableCompanionDish, isNewTableLead);
         }
 
         private void SyncToSave()

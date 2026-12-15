@@ -35,10 +35,10 @@ namespace VillaDelChef.UI.MainMenu
         public AmbientSpriteAnimator spriteAnimator;
 
         [Header("Visual Height & Depth Settings")]
-        public float nearY = -450f;
-        public float farY = -120f;
-        public float nearVisualHeight = 130f; // Altura objetivo corporal en primer plano (~110–140 px)
-        public float farVisualHeight = 80f;   // Altura objetivo corporal al fondo (~75–95 px)
+        public float nearY = -320f;
+        public float farY = -130f;
+        public float nearVisualHeight = 135f; // Altura objetivo corporal en primer plano (~125–140 px)
+        public float farVisualHeight = 85f;   // Altura objetivo corporal al fondo (~75–95 px)
         public float minVisualHeight = 75f;   // Límite inferior duro de legibilidad
         public float maxVisualHeight = 140f;  // Límite superior duro
 

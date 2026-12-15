@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_pan_amasado
   recipeName: Pan Amasado Calentito
-  icon: {fileID: 21300000, guid: 13772b4429730af4ab63c10011d9fdaa, type: 3}
-  cookingPhaseSprite: {fileID: 21300000, guid: 13772b4429730af4ab63c10011d9fdaa, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 13772b4429730af4ab63c10011d9fdaa, type: 3}
+  icon: {fileID: 21300000, guid: a411000100024f9c84a176da6900f805, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: a411000100024f9c84a176da6900f805, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: a411000100024f9c84a176da6900f806, type: 3}
   category: 1
   rarity: 0
   requiredStation: 2

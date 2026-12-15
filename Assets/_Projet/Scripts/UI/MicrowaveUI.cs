@@ -461,7 +461,7 @@ namespace VillaDelChef.UI
         {
             if (panelRoot != null) return;
 
-            Canvas mainCanvas = FindAnyObjectByType<Canvas>();
+            Canvas mainCanvas = UICanvasHelper.FindInterfaceCanvas();
             if (mainCanvas == null)
             {
                 GameObject canvasGO = new GameObject("MainCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));

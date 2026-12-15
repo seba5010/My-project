@@ -6,176 +6,219 @@ namespace VillaDelChef.Core
 {
     public static class GameEvents
     {
+        private static void SafeInvoke(Delegate eventDelegate, string eventName, Action<Delegate> invoker)
+        {
+            if (eventDelegate == null) return;
+            Delegate[] listeners = eventDelegate.GetInvocationList();
+            for (int i = 0; i < listeners.Length; i++)
+            {
+                Delegate d = listeners[i];
+                if (d == null) continue;
+                try
+                {
+                    if (d.Target is UnityEngine.Object unityObj && unityObj == null)
+                    {
+                        continue;
+                    }
+                    invoker(d);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[GameEvents] Excepcion aislada en suscriptor de {eventName}: {ex.Message}");
+                }
+            }
+        }
+
+        private static void SafeInvokeAction(Action evt, string name)
+        {
+            if (evt == null) return;
+            SafeInvoke(evt, name, d => ((Action)d)());
+        }
+
+        private static void SafeInvokeAction<T>(Action<T> evt, T arg, string name)
+        {
+            if (evt == null) return;
+            SafeInvoke(evt, name, d => ((Action<T>)d)(arg));
+        }
+
+        private static void SafeInvokeAction<T1, T2>(Action<T1, T2> evt, T1 a1, T2 a2, string name)
+        {
+            if (evt == null) return;
+            SafeInvoke(evt, name, d => ((Action<T1, T2>)d)(a1, a2));
+        }
+
+        private static void SafeInvokeAction<T1, T2, T3>(Action<T1, T2, T3> evt, T1 a1, T2 a2, T3 a3, string name)
+        {
+            if (evt == null) return;
+            SafeInvoke(evt, name, d => ((Action<T1, T2, T3>)d)(a1, a2, a3));
+        }
+
         // Economy & Progression
         public static event Action<int> OnCoinsChanged;
-        public static void TriggerCoinsChanged(int currentCoins) => OnCoinsChanged?.Invoke(currentCoins);
+        public static void TriggerCoinsChanged(int currentCoins) => SafeInvokeAction(OnCoinsChanged, currentCoins, nameof(OnCoinsChanged));
 
         public static event Action<int, int> OnExperienceChanged;
-        public static void TriggerExperienceChanged(int currentXP, int currentLevel) => OnExperienceChanged?.Invoke(currentXP, currentLevel);
+        public static void TriggerExperienceChanged(int currentXP, int currentLevel) => SafeInvokeAction(OnExperienceChanged, currentXP, currentLevel, nameof(OnExperienceChanged));
 
         public static event Action<int> OnExperienceGained;
-        public static void TriggerExperienceGained(int amount) => OnExperienceGained?.Invoke(amount);
+        public static void TriggerExperienceGained(int amount) => SafeInvokeAction(OnExperienceGained, amount, nameof(OnExperienceGained));
 
         public static event Action<int> OnLevelUp;
-        public static void TriggerLevelUp(int newLevel) => OnLevelUp?.Invoke(newLevel);
+        public static void TriggerLevelUp(int newLevel) => SafeInvokeAction(OnLevelUp, newLevel, nameof(OnLevelUp));
 
         public static event Action<int> OnReputationChanged;
-        public static void TriggerReputationChanged(int reputation) => OnReputationChanged?.Invoke(reputation);
+        public static void TriggerReputationChanged(int reputation) => SafeInvokeAction(OnReputationChanged, reputation, nameof(OnReputationChanged));
 
         // Inventory
         public static event Action<string, int> OnInventoryUpdated;
-        public static void TriggerInventoryUpdated(string itemID, int count) => OnInventoryUpdated?.Invoke(itemID, count);
+        public static void TriggerInventoryUpdated(string itemID, int count) => SafeInvokeAction(OnInventoryUpdated, itemID, count, nameof(OnInventoryUpdated));
 
         // Cooking & Kitchen
         public static event Action<object, RecipeSO> OnCookingStarted;
-        public static void TriggerCookingStarted(object station, RecipeSO recipe) => OnCookingStarted?.Invoke(station, recipe);
+        public static void TriggerCookingStarted(object station, RecipeSO recipe) => SafeInvokeAction(OnCookingStarted, station, recipe, nameof(OnCookingStarted));
 
         public static event Action<object> OnDishReady;
-        public static void TriggerDishReady(object dishInstance) => OnDishReady?.Invoke(dishInstance);
+        public static void TriggerDishReady(object dishInstance) => SafeInvokeAction(OnDishReady, dishInstance, nameof(OnDishReady));
 
         public static event Action<object, object> OnDishDelivered;
-        public static void TriggerDishDelivered(object dishInstance, object table) => OnDishDelivered?.Invoke(dishInstance, table);
+        public static void TriggerDishDelivered(object dishInstance, object table) => SafeInvokeAction(OnDishDelivered, dishInstance, table, nameof(OnDishDelivered));
 
         // Farming
         public static event Action<object, CropSO> OnCropPlanted;
-        public static void TriggerCropPlanted(object plot, CropSO crop) => OnCropPlanted?.Invoke(plot, crop);
+        public static void TriggerCropPlanted(object plot, CropSO crop) => SafeInvokeAction(OnCropPlanted, plot, crop, nameof(OnCropPlanted));
 
         public static event Action<object, CropSO, int> OnCropHarvested;
-        public static void TriggerCropHarvested(object plot, CropSO crop, int amount) => OnCropHarvested?.Invoke(plot, crop, amount);
+        public static void TriggerCropHarvested(object plot, CropSO crop, int amount) => SafeInvokeAction(OnCropHarvested, plot, crop, amount, nameof(OnCropHarvested));
 
         // Crafting
         public static event Action<object, CraftingRecipeSO> OnCraftStarted;
-        public static void TriggerCraftStarted(object station, CraftingRecipeSO recipe) => OnCraftStarted?.Invoke(station, recipe);
+        public static void TriggerCraftStarted(object station, CraftingRecipeSO recipe) => SafeInvokeAction(OnCraftStarted, station, recipe, nameof(OnCraftStarted));
 
         public static event Action<object, CraftingRecipeSO> OnCraftCompleted;
-        public static void TriggerCraftCompleted(object station, CraftingRecipeSO recipe) => OnCraftCompleted?.Invoke(station, recipe);
+        public static void TriggerCraftCompleted(object station, CraftingRecipeSO recipe) => SafeInvokeAction(OnCraftCompleted, station, recipe, nameof(OnCraftCompleted));
 
         public static event Action<object, CraftingRecipeSO, int> OnCraftCollected;
-        public static void TriggerCraftCollected(object station, CraftingRecipeSO recipe, int amount) => OnCraftCollected?.Invoke(station, recipe, amount);
+        public static void TriggerCraftCollected(object station, CraftingRecipeSO recipe, int amount) => SafeInvokeAction(OnCraftCollected, station, recipe, amount, nameof(OnCraftCollected));
 
         // Customers
         public static event Action<object> OnCustomerArrived;
-        public static void TriggerCustomerArrived(object customer) => OnCustomerArrived?.Invoke(customer);
+        public static void TriggerCustomerArrived(object customer) => SafeInvokeAction(OnCustomerArrived, customer, nameof(OnCustomerArrived));
 
         public static event Action<object> OnCustomerOrdered;
-        public static void TriggerCustomerOrdered(object customer) => OnCustomerOrdered?.Invoke(customer);
+        public static void TriggerCustomerOrdered(object customer) => SafeInvokeAction(OnCustomerOrdered, customer, nameof(OnCustomerOrdered));
 
         public static event Action<object, object, RecipeSO> OnOrderTaken;
-        public static void TriggerOrderTaken(object customer, object table, RecipeSO recipe) => OnOrderTaken?.Invoke(customer, table, recipe);
+        public static void TriggerOrderTaken(object customer, object table, RecipeSO recipe) => SafeInvokeAction(OnOrderTaken, customer, table, recipe, nameof(OnOrderTaken));
 
         public static event Action<object, bool> OnCustomerServed;
-        public static void TriggerCustomerServed(object customer, bool satisfied) => OnCustomerServed?.Invoke(customer, satisfied);
+        public static void TriggerCustomerServed(object customer, bool satisfied) => SafeInvokeAction(OnCustomerServed, customer, satisfied, nameof(OnCustomerServed));
 
         public static event Action<object> OnCustomerLeft;
-        public static void TriggerCustomerLeft(object customer) => OnCustomerLeft?.Invoke(customer);
+        public static void TriggerCustomerLeft(object customer) => SafeInvokeAction(OnCustomerLeft, customer, nameof(OnCustomerLeft));
 
         // Build Mode & Furniture
         public static event Action<bool> OnBuildModeToggled;
-        public static void TriggerBuildModeToggled(bool isBuildMode) => OnBuildModeToggled?.Invoke(isBuildMode);
+        public static void TriggerBuildModeToggled(bool isBuildMode) => SafeInvokeAction(OnBuildModeToggled, isBuildMode, nameof(OnBuildModeToggled));
 
         public static event Action<FurnitureSO, Vector2Int> OnFurniturePlaced;
-        public static void TriggerFurniturePlaced(FurnitureSO furniture, Vector2Int position) => OnFurniturePlaced?.Invoke(furniture, position);
+        public static void TriggerFurniturePlaced(FurnitureSO furniture, Vector2Int position) => SafeInvokeAction(OnFurniturePlaced, furniture, position, nameof(OnFurniturePlaced));
 
         public static event Action<FurnitureSO> OnFurnitureSold;
-        public static void TriggerFurnitureSold(FurnitureSO furniture) => OnFurnitureSold?.Invoke(furniture);
+        public static void TriggerFurnitureSold(FurnitureSO furniture) => SafeInvokeAction(OnFurnitureSold, furniture, nameof(OnFurnitureSold));
 
         // Quests
         public static event Action<QuestSO> OnQuestCompleted;
-        public static void TriggerQuestCompleted(QuestSO quest) => OnQuestCompleted?.Invoke(quest);
+        public static void TriggerQuestCompleted(QuestSO quest) => SafeInvokeAction(OnQuestCompleted, quest, nameof(OnQuestCompleted));
 
         public static event Action<QuestType, string, int> OnQuestProgressMade;
-        public static void TriggerQuestProgressMade(QuestType type, string targetID, int amount) => OnQuestProgressMade?.Invoke(type, targetID, amount);
+        public static void TriggerQuestProgressMade(QuestType type, string targetID, int amount) => SafeInvokeAction(OnQuestProgressMade, type, targetID, amount, nameof(OnQuestProgressMade));
 
-        /// <summary>
-        /// Se dispara cuando una misión alcanza su objetivo y queda lista para que el
-        /// jugador reclame la recompensa desde el HUD o el teléfono. La recompensa
-        /// todavía no ha sido acreditada en este punto.
-        /// </summary>
         public static event Action<QuestSO> OnQuestReadyToClaim;
-        public static void TriggerQuestReadyToClaim(QuestSO quest) => OnQuestReadyToClaim?.Invoke(quest);
+        public static void TriggerQuestReadyToClaim(QuestSO quest) => SafeInvokeAction(OnQuestReadyToClaim, quest, nameof(OnQuestReadyToClaim));
 
         // Expansions
         public static event Action<ExpansionSO> OnExpansionUnlocked;
-        public static void TriggerExpansionUnlocked(ExpansionSO expansion) => OnExpansionUnlocked?.Invoke(expansion);
+        public static void TriggerExpansionUnlocked(ExpansionSO expansion) => SafeInvokeAction(OnExpansionUnlocked, expansion, nameof(OnExpansionUnlocked));
 
-        // Frenzy Mode (Idea 2)
-        public static event Action<bool, float> OnFrenzyModeChanged; // (isActive, duration)
-        public static void TriggerFrenzyModeChanged(bool isActive, float duration) => OnFrenzyModeChanged?.Invoke(isActive, duration);
+        // Frenzy Mode
+        public static event Action<bool, float> OnFrenzyModeChanged;
+        public static void TriggerFrenzyModeChanged(bool isActive, float duration) => SafeInvokeAction(OnFrenzyModeChanged, isActive, duration, nameof(OnFrenzyModeChanged));
 
         // Food Preservation & Hygiene System
         public static event Action<string, string, int> OnFoodWashed;
-        public static void TriggerFoodWashed(string rawItemID, string washedItemID, int amount) => OnFoodWashed?.Invoke(rawItemID, washedItemID, amount);
+        public static void TriggerFoodWashed(string rawItemID, string washedItemID, int amount) => SafeInvokeAction(OnFoodWashed, rawItemID, washedItemID, amount, nameof(OnFoodWashed));
 
         public static event Action<string, string, int> OnFoodFrozen;
-        public static void TriggerFoodFrozen(string itemID, string frozenItemID, int amount) => OnFoodFrozen?.Invoke(itemID, frozenItemID, amount);
+        public static void TriggerFoodFrozen(string itemID, string frozenItemID, int amount) => SafeInvokeAction(OnFoodFrozen, itemID, frozenItemID, amount, nameof(OnFoodFrozen));
 
         public static event Action<string, string, int> OnFoodThawed;
-        public static void TriggerFoodThawed(string frozenItemID, string thawedItemID, int amount) => OnFoodThawed?.Invoke(frozenItemID, thawedItemID, amount);
+        public static void TriggerFoodThawed(string frozenItemID, string thawedItemID, int amount) => SafeInvokeAction(OnFoodThawed, frozenItemID, thawedItemID, amount, nameof(OnFoodThawed));
 
         public static event Action<string, int> OnFoodSpoiled;
-        public static void TriggerFoodSpoiled(string itemID, int amount) => OnFoodSpoiled?.Invoke(itemID, amount);
+        public static void TriggerFoodSpoiled(string itemID, int amount) => SafeInvokeAction(OnFoodSpoiled, itemID, amount, nameof(OnFoodSpoiled));
 
         public static event Action OnColdStorageUpdated;
-        public static void TriggerColdStorageUpdated() => OnColdStorageUpdated?.Invoke();
+        public static void TriggerColdStorageUpdated() => SafeInvokeAction(OnColdStorageUpdated, nameof(OnColdStorageUpdated));
 
         // Microwave & Prepared Dish Reheating
         public static event Action<Save.StoredPreparedDishEntry> OnDishStoredInCold;
-        public static void TriggerDishStoredInCold(Save.StoredPreparedDishEntry dish) => OnDishStoredInCold?.Invoke(dish);
+        public static void TriggerDishStoredInCold(Save.StoredPreparedDishEntry dish) => SafeInvokeAction(OnDishStoredInCold, dish, nameof(OnDishStoredInCold));
 
         public static event Action<RecipeSO, bool> OnDishReheated;
-        public static void TriggerDishReheated(RecipeSO recipe, bool fromFrozen) => OnDishReheated?.Invoke(recipe, fromFrozen);
+        public static void TriggerDishReheated(RecipeSO recipe, bool fromFrozen) => SafeInvokeAction(OnDishReheated, recipe, fromFrozen, nameof(OnDishReheated));
 
         public static event Action<string, string> OnFoodDefrostedInMicrowave;
-        public static void TriggerFoodDefrostedInMicrowave(string frozenID, string thawedID) => OnFoodDefrostedInMicrowave?.Invoke(frozenID, thawedID);
+        public static void TriggerFoodDefrostedInMicrowave(string frozenID, string thawedID) => SafeInvokeAction(OnFoodDefrostedInMicrowave, frozenID, thawedID, nameof(OnFoodDefrostedInMicrowave));
 
         // Recipe Mastery
-        public static event Action<string, int> OnRecipeMasteryUpgraded; // (recipeID, newStars)
-        public static void TriggerRecipeMasteryUpgraded(string recipeID, int newStars) => OnRecipeMasteryUpgraded?.Invoke(recipeID, newStars);
+        public static event Action<string, int> OnRecipeMasteryUpgraded;
+        public static void TriggerRecipeMasteryUpgraded(string recipeID, int newStars) => SafeInvokeAction(OnRecipeMasteryUpgraded, recipeID, newStars, nameof(OnRecipeMasteryUpgraded));
 
         // World Clock & Day-Night System
-        public static event Action<int, int, string> OnClockTick; // (hour, minute, intervalName)
-        public static void TriggerClockTick(int hour, int minute, string intervalName) => OnClockTick?.Invoke(hour, minute, intervalName);
+        public static event Action<int, int, string> OnClockTick;
+        public static void TriggerClockTick(int hour, int minute, string intervalName) => SafeInvokeAction(OnClockTick, hour, minute, intervalName, nameof(OnClockTick));
 
-        public static event Action<string> OnMealIntervalChanged; // (newIntervalName)
-        public static void TriggerMealIntervalChanged(string newIntervalName) => OnMealIntervalChanged?.Invoke(newIntervalName);
+        public static event Action<string> OnMealIntervalChanged;
+        public static void TriggerMealIntervalChanged(string newIntervalName) => SafeInvokeAction(OnMealIntervalChanged, newIntervalName, nameof(OnMealIntervalChanged));
 
         // Farming & Compost Fertilization
-        public static event Action<object> OnCropFertilized; // (cropPlot)
-        public static void TriggerCropFertilized(object cropPlot) => OnCropFertilized?.Invoke(cropPlot);
+        public static event Action<object> OnCropFertilized;
+        public static void TriggerCropFertilized(object cropPlot) => SafeInvokeAction(OnCropFertilized, cropPlot, nameof(OnCropFertilized));
 
         // Character Story & Merchant Missions
-        public static event Action<string, int> OnCharacterStoryProgressed; // (characterID, newChapter)
-        public static void TriggerCharacterStoryProgressed(string characterID, int newChapter) => OnCharacterStoryProgressed?.Invoke(characterID, newChapter);
+        public static event Action<string, int> OnCharacterStoryProgressed;
+        public static void TriggerCharacterStoryProgressed(string characterID, int newChapter) => SafeInvokeAction(OnCharacterStoryProgressed, characterID, newChapter, nameof(OnCharacterStoryProgressed));
 
-        public static event Action<string, string> OnMerchantMissionStarted; // (merchantID, missionID)
-        public static void TriggerMerchantMissionStarted(string merchantID, string missionID) => OnMerchantMissionStarted?.Invoke(merchantID, missionID);
+        public static event Action<string, string> OnMerchantMissionStarted;
+        public static void TriggerMerchantMissionStarted(string merchantID, string missionID) => SafeInvokeAction(OnMerchantMissionStarted, merchantID, missionID, nameof(OnMerchantMissionStarted));
 
-        public static event Action<string, string> OnMerchantMissionCompleted; // (merchantID, missionID)
-        public static void TriggerMerchantMissionCompleted(string merchantID, string missionID) => OnMerchantMissionCompleted?.Invoke(merchantID, missionID);
+        public static event Action<string, string> OnMerchantMissionCompleted;
+        public static void TriggerMerchantMissionCompleted(string merchantID, string missionID) => SafeInvokeAction(OnMerchantMissionCompleted, merchantID, missionID, nameof(OnMerchantMissionCompleted));
 
-        public static event Action<string, int> OnMerchantRelationshipChanged; // (merchantID, newLevel)
-        public static void TriggerMerchantRelationshipChanged(string merchantID, int newLevel) => OnMerchantRelationshipChanged?.Invoke(merchantID, newLevel);
+        public static event Action<string, int> OnMerchantRelationshipChanged;
+        public static void TriggerMerchantRelationshipChanged(string merchantID, int newLevel) => SafeInvokeAction(OnMerchantRelationshipChanged, merchantID, newLevel, nameof(OnMerchantRelationshipChanged));
 
-        // Merchant Mission Tracking (new)
-        public static event Action<string, string, int> OnMerchantMissionProgress; // (merchantID, missionID, progressPercentage)
-        public static void TriggerMerchantMissionProgress(string merchantID, string missionID, int progressPercentage) => OnMerchantMissionProgress?.Invoke(merchantID, missionID, progressPercentage);
+        public static event Action<string, string, int> OnMerchantMissionProgress;
+        public static void TriggerMerchantMissionProgress(string merchantID, string missionID, int progressPercentage) => SafeInvokeAction(OnMerchantMissionProgress, merchantID, missionID, progressPercentage, nameof(OnMerchantMissionProgress));
 
-        public static event Action<string, int> OnMerchantRelationshipModified; // (merchantID, newLevel) - alias for TriggerMerchantRelationshipChanged
-        public static void TriggerMerchantRelationshipModified(string merchantID, int newLevel) => OnMerchantRelationshipModified?.Invoke(merchantID, newLevel);
+        public static event Action<string, int> OnMerchantRelationshipModified;
+        public static void TriggerMerchantRelationshipModified(string merchantID, int newLevel) => SafeInvokeAction(OnMerchantRelationshipModified, merchantID, newLevel, nameof(OnMerchantRelationshipModified));
 
         // Chapters & Campaign
-        public static event Action<string, string> OnChapterUnlocked; // (chapterID, chapterName)
+        public static event Action<string, string> OnChapterUnlocked;
         public static void TriggerChapterUnlocked(string chapterID, string chapterName)
         {
-            OnChapterUnlocked?.Invoke(chapterID, chapterName);
-            ChapterEvents.TriggerChapterUnlocked(chapterID, chapterName);
+            SafeInvokeAction(OnChapterUnlocked, chapterID, chapterName, nameof(OnChapterUnlocked));
+            try { ChapterEvents.TriggerChapterUnlocked(chapterID, chapterName); }
+            catch (Exception ex) { Debug.LogWarning($"[GameEvents] Excepcion en ChapterEvents.TriggerChapterUnlocked: {ex.Message}"); }
         }
 
-        public static event Action<RecipeSO> OnRecipeCooked; // receta cocinada
+        public static event Action<RecipeSO> OnRecipeCooked;
         public static void TriggerRecipeCooked(RecipeSO recipe)
         {
-            OnRecipeCooked?.Invoke(recipe);
-            ChapterEvents.TriggerRecipeCooked(recipe);
+            SafeInvokeAction(OnRecipeCooked, recipe, nameof(OnRecipeCooked));
+            try { ChapterEvents.TriggerRecipeCooked(recipe); }
+            catch (Exception ex) { Debug.LogWarning($"[GameEvents] Excepcion en ChapterEvents.TriggerRecipeCooked: {ex.Message}"); }
         }
     }
 }

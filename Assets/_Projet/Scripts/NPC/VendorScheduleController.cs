@@ -449,8 +449,13 @@ namespace VillaDelChef.NPC
         private static bool HasFloat(Animator animator, string name)
         {
             if (animator == null || animator.runtimeAnimatorController == null) return false;
-            foreach (AnimatorControllerParameter parameter in animator.parameters)
-                if (parameter.name == name && parameter.type == AnimatorControllerParameterType.Float) return true;
+            int hash = Animator.StringToHash(name);
+            int count = animator.parameterCount;
+            for (int i = 0; i < count; i++)
+            {
+                AnimatorControllerParameter p = animator.GetParameter(i);
+                if (p.nameHash == hash && p.type == AnimatorControllerParameterType.Float) return true;
+            }
             return false;
         }
     }

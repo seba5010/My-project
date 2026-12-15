@@ -43,8 +43,9 @@ namespace VillaDelChef.Environment
             }
 
             // Seguir a la cámara
-            if (Camera.main != null)
-                transform.SetParent(Camera.main.transform);
+            Camera mainCam = VillaDelChef.Core.MainCameraCache.Get();
+            if (mainCam != null)
+                transform.SetParent(mainCam.transform);
         }
 
         private void CreateDefaultParticleSystem()
@@ -84,9 +85,10 @@ namespace VillaDelChef.Environment
         private void Update()
         {
             // Seguir a la cámara
-            if (Camera.main != null && transform.parent != Camera.main.transform)
+            Camera mainCam = VillaDelChef.Core.MainCameraCache.Get();
+            if (mainCam != null && transform.parent != mainCam.transform)
             {
-                transform.SetParent(Camera.main.transform);
+                transform.SetParent(mainCam.transform);
                 transform.localPosition = Vector3.zero;
             }
         }

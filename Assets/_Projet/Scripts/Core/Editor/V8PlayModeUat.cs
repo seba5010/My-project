@@ -262,7 +262,7 @@ namespace VillaDelChef.EditorTools
             V8ConversationCoordinator coordinator = ResetCoordinator();
             Assert(coordinator != null, "El coordinador V8 debe instalarse en PlayMode.");
             var ctx = BuildSoloContext("uat_show");
-            Assert(coordinator.TryRequestSolo("camilo", "solo_arrival", ctx, null, 80, out _),
+            Assert(coordinator.TryRequestSolo("camilo", "solo_arrival", ctx, null, 80, out _, null, isExplicitPlayerInteraction: true),
                 "La línea real de Camilo debe resolverse.");
 
             yield return WaitFor(() => coordinator.BubbleUI != null && coordinator.BubbleUI.IsShowing,
@@ -283,7 +283,7 @@ namespace VillaDelChef.EditorTools
         {
             V8ConversationCoordinator coordinator = ResetCoordinator();
             var ctx = BuildSoloContext("uat_cancel");
-            Assert(coordinator.TryRequestSolo("camilo", "solo_arrival", ctx, null, 80, out _),
+            Assert(coordinator.TryRequestSolo("camilo", "solo_arrival", ctx, null, 80, out _, null, isExplicitPlayerInteraction: true),
                 "La línea real de Camilo debe resolverse.");
             yield return WaitFor(() => coordinator.BubbleUI != null && coordinator.BubbleUI.IsShowing,
                 4f, "La burbuja debe mostrarse antes de cancelar.");

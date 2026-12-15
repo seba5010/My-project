@@ -18,7 +18,7 @@ MonoBehaviour:
   catalog:
   - itemID: crop_plot
     displayName: Parcela de Cultivo Decorada
-    icon: {fileID: 21300000, guid: f8572a89f69c9534088f188d0830671f, type: 3}
+    icon: {fileID: 21300000, guid: f12a7667754cc6449a4ae489471530be, type: 3}
     buyPrice: 50
     maxStock: 5
     requiredPlayerLevel: 1

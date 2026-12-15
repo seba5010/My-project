@@ -1,4 +1,4 @@
-﻿// Villa del Chef V8 — puente de cliente solo.
+// Villa del Chef V8 — puente de cliente solo.
 // Traduce eventos REALES de CustomerController a líneas V8 y conserva el
 // presentador anterior como fallback. No crea pedidos, XP, misiones ni mesas.
 using System;
@@ -10,7 +10,7 @@ namespace VillaDelChef.Narrative.V8
     public static class V8CustomerSoloBridge
     {
         public static bool TryRequest(CustomerController customer, CustomerDialogueEvent dialogueEvent,
-            out V8SpokenTurn turn)
+            out V8SpokenTurn turn, bool isExplicitPlayerInteraction = false)
         {
             turn = null;
             if (customer == null || !customer.gameObject.activeInHierarchy) return false;
@@ -45,7 +45,7 @@ namespace VillaDelChef.Narrative.V8
                 HelperCharacterId = V8IdentityResolver.HelperCharacterId
             };
             return coordinator.TryRequestSolo(characterId, scenario, context, customer, priority,
-                out turn);
+                out turn, null, isExplicitPlayerInteraction);
         }
 
         public static bool TryMap(CustomerDialogueEvent dialogueEvent, out string scenario,

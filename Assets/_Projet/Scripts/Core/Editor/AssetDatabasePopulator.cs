@@ -42,7 +42,7 @@ namespace VillaDelChef.EditorTools
             var ingLevadura = CreateOrUpdateIngredient("ing_levadura", "Levadura Activa de Panadería", IngredientCategory.Comprable, FindSpriteByName("ing_levadura") ?? ingFlour.icon, 7, 3, PreparationStage.EnteroCrudo, MeatType.None, PreservationState.Ambiente, true, 0, CookingMethod.Ninguno, LeaveningType.LevaduraActiva, true);
             var ingDough = CreateOrUpdateIngredient("ing_dough", "Masa Artesanal con Levadura", IngredientCategory.Procesado, FindSpriteByName("ing_dough") ?? ingBread.icon, 14, 7, PreparationStage.MolidoProcesado, MeatType.None, PreservationState.Ambiente, false, 0, CookingMethod.Ninguno, LeaveningType.MasaFermentada, true);
             var ingSauce = CreateOrUpdateIngredient("ing_sauce", "Salsa de Tomate Casera", IngredientCategory.Procesado, FindSpriteByName("ing_sauce") ?? ingBread.icon, 10, 5, PreparationStage.MolidoProcesado, MeatType.None, PreservationState.Ambiente, false);
-            var ingVienesa = CreateOrUpdateIngredient("ing_vienesa", "Salchicha Vienesa Sureña", IngredientCategory.Carnico, FindSpriteByName("ing_vienesa") ?? ingBread.icon, 16, 8, PreparationStage.EnteroCrudo, MeatType.Cerdo);
+            var ingVienesa = CreateOrUpdateIngredient("ing_vienesa", "Vienesa Sureña", IngredientCategory.Carnico, FindSpriteByName("ing_vienesa") ?? ingBread.icon, 16, 8, PreparationStage.EnteroCrudo, MeatType.Cerdo);
 
             // ====================================================================
             // 1.1 DIFERENCIACIÓN COMPLETA DE CARNES Y VARIANTES DE COCCIÓN
@@ -450,7 +450,7 @@ namespace VillaDelChef.EditorTools
             // 17. Pan amasado
             CreateOrUpdateRecipe("rec_pan_amasado", "Pan Amasado Calentito", StationType.Horno, 10f, 70, 15,
                 FindSpriteByName("rec_pan_amasado") ?? FindSpriteByName("65_loafbread"),
-                FindSpriteByName("rec_pan_amasado") ?? FindSpriteByName("65_loafbread"),
+                FindSpriteByName("rec_pan_amasado_dish") ?? FindSpriteByName("rec_pan_amasado") ?? FindSpriteByName("65_loafbread"),
                 new[] { (ingFlourConPolvo, 1), (ingLeche, 1) },
                 null, 1, RecipeCategory.Acompanamiento, "Pan rústico recién salido del horno de greda con miga tierna y corteza dorada.");
 
@@ -572,7 +572,7 @@ namespace VillaDelChef.EditorTools
             // 33. Paila marina
             CreateOrUpdateRecipe("rec_paila_marina", "Paila Marina Tradicional", StationType.Cocina, 20f, 290, 58,
                 FindSpriteByName("rec_paila_marina") ?? FindSpriteByName("88_salmon"),
-                FindSpriteByName("rec_paila_marina") ?? FindSpriteByName("88_salmon"),
+                FindSpriteByName("rec_paila_marina_dish") ?? FindSpriteByName("rec_paila_marina") ?? FindSpriteByName("88_salmon"),
                 new[] { (ingMariscos, 2), (ingSalmonCocido, 1), (ingCaldo, 1) },
                 null, 14, RecipeCategory.PlatoPrincipal, "Sopa caliente de mariscos surtidos, pescado fresco y caldo reconfortante en paila.");
 
@@ -621,14 +621,14 @@ namespace VillaDelChef.EditorTools
             // 40. Prietas con papas
             CreateOrUpdateRecipe("rec_prietas_con_papas", "Prietas con Papas Cocidas", StationType.Parrilla, 14f, 210, 42,
                 FindSpriteByName("rec_prietas_con_papas") ?? FindSpriteByName("54_hotdog"),
-                FindSpriteByName("rec_prietas_con_papas") ?? FindSpriteByName("56_hotdog_dish"),
+                FindSpriteByName("rec_prietas_con_papas_dish") ?? FindSpriteByName("rec_prietas_con_papas") ?? FindSpriteByName("56_hotdog_dish"),
                 new[] { (ingPrieta, 2), (ingPapaCocida, 1) },
                 null, 10, RecipeCategory.PlatoPrincipal, "Prietas campesinas a la parrilla acompañadas de papas cocidas al vapor.");
 
             // 41. Longaniza con papas
             CreateOrUpdateRecipe("rec_longaniza_con_papas", "Longaniza con Papas y Pebre", StationType.Parrilla, 13f, 200, 40,
                 FindSpriteByName("rec_longaniza_con_papas") ?? FindSpriteByName("54_hotdog"),
-                FindSpriteByName("rec_longaniza_con_papas") ?? FindSpriteByName("56_hotdog_dish"),
+                FindSpriteByName("rec_longaniza_con_papas_dish") ?? FindSpriteByName("rec_longaniza_con_papas") ?? FindSpriteByName("56_hotdog_dish"),
                 new[] { (ingLonganiza, 2), (ingPapaCocida, 1), (ingPebre, 1) },
                 null, 9, RecipeCategory.PlatoPrincipal, "Longaniza chillaneja asada servida con papas cocidas y pebre cuchareado.");
 
@@ -797,11 +797,10 @@ namespace VillaDelChef.EditorTools
             // Bruno: Carnes y embutidos
             var brunoItems = new List<VendorItemEntry>
             {
-                new VendorItemEntry { itemID = "ing_carne_vacuno", displayName = "Carne de Vacuno", icon = ingVacuno.icon, buyPrice = 18, maxStock = 20 },
+                new VendorItemEntry { itemID = "ing_carne_vacuno", displayName = "Carne de Vacuno Fresca", icon = ingVacuno.icon, buyPrice = 18, maxStock = 20 },
                 new VendorItemEntry { itemID = "ing_carne_cerdo", displayName = "Carne de Cerdo", icon = ingCerdo.icon, buyPrice = 16, maxStock = 20 },
                 new VendorItemEntry { itemID = "ing_carne_pollo", displayName = "Pollo de Granja", icon = ingPollo.icon, buyPrice = 14, maxStock = 20 },
-                new VendorItemEntry { itemID = "ing_meat", displayName = "Carne Fresca", icon = ingMeat.icon, buyPrice = 18, maxStock = 20 },
-                new VendorItemEntry { itemID = "ing_vienesa", displayName = "Salchicha Vienesa Sureña", icon = ingVienesa.icon, buyPrice = 16, maxStock = 25 },
+                new VendorItemEntry { itemID = "ing_vienesa", displayName = "Vienesa Sureña", icon = ingVienesa.icon, buyPrice = 16, maxStock = 25 },
                 new VendorItemEntry { itemID = "ing_bacon", displayName = "Tocino Ahumado", icon = ingBacon.icon, buyPrice = 14, maxStock = 15 },
                 new VendorItemEntry { itemID = "ing_egg", displayName = "Huevos de Granja", icon = ingEgg.icon, buyPrice = 6, maxStock = 30 }
             };

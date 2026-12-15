@@ -406,3 +406,4 @@ Leyenda:
 - **Persistencia**: Aislamiento batchmode certificado en SaveManager.cs. Cero sobreescritura de partidas reales del usuario.
 - **Milagros**: Implementados MiracleManager.cs, MiracleSO.cs y auras de personajes; pruebas focales 13/13 PASS.
 - **Empaquetado**: Windows Standalone Release 1.0 generado exitosamente con las 6 escenas canónicas habilitadas.
+- [x] **VIC-AUDIT**: Automatización periódica permanente configurada en `~/.gemini/config/sidecars/vic-audit-villa-del-chef/sidecar.json` para ejecutar ciclos cada 2 horas de auditoría, desarrollo con evidencia y certificación hacia Villa del Chef 1.0.

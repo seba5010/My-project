@@ -114,8 +114,8 @@ namespace VillaDelChef.UI
                 rt.anchorMin = new Vector2(0.5f, 1f);
                 rt.anchorMax = new Vector2(0.5f, 1f);
                 rt.pivot = new Vector2(0.5f, 1f);
-                rt.anchoredPosition = new Vector2(0f, -12f);
-                rt.sizeDelta = new Vector2(540f, 64f);
+                rt.anchoredPosition = new Vector2(0f, -86f);
+                rt.sizeDelta = new Vector2(440f, 40f);
 
                 canvasGroup = bannerRoot.GetComponent<CanvasGroup>();
                 canvasGroup.blocksRaycasts = false;
@@ -157,7 +157,7 @@ namespace VillaDelChef.UI
 
                 titleText = txtObj.GetComponent<Text>();
                 titleText.font = font;
-                titleText.fontSize = 20;
+                titleText.fontSize = 15;
                 titleText.fontStyle = FontStyle.Bold;
                 titleText.alignment = TextAnchor.MiddleCenter;
                 titleText.text = "🔥 ¡MODO FRENESÍ! (x2 ORO — VELOCIDAD 2X) 🔥";
@@ -172,8 +172,8 @@ namespace VillaDelChef.UI
                 var barBgObj = new GameObject("ProgressBar_BG", typeof(RectTransform), typeof(Image));
                 barBgObj.transform.SetParent(frameObj.transform, false);
                 var bRt = barBgObj.GetComponent<RectTransform>();
-                bRt.anchorMin = new Vector2(0.08f, 0.10f);
-                bRt.anchorMax = new Vector2(0.92f, 0.32f);
+                bRt.anchorMin = new Vector2(0.04f, 0.08f);
+                bRt.anchorMax = new Vector2(0.96f, 0.22f);
                 bRt.offsetMin = Vector2.zero;
                 bRt.offsetMax = Vector2.zero;
 

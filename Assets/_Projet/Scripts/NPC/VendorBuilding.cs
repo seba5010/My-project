@@ -244,7 +244,10 @@ namespace VillaDelChef.NPC
                 }
 
                 BoxCollider2D npcCol = npcGO.AddComponent<BoxCollider2D>();
-                npcCol.size = new Vector2(0.8f, 1.2f);
+                float sx = Mathf.Max(0.005f, Mathf.Abs(npcGO.transform.localScale.x));
+                float sy = Mathf.Max(0.005f, Mathf.Abs(npcGO.transform.localScale.y));
+                npcCol.size = new Vector2(0.8f / sx, 1.2f / sy);
+                npcCol.isTrigger = true;
 
                 associatedNPC = npcGO.AddComponent<NPCController>();
                 associatedNPC.npcData = npcData;

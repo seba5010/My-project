@@ -14,13 +14,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4d2fd015f6fc96f4a9a2fc8371504a07, type: 3}
-  m_Name: ing_leche
+  m_Name: ing_te_seco
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_te_seco
   ingredientName: Hojas de té
-  description: Insumo V4. Compra en contenedores de ingredientes.
+  description: Hebras y hojas de té secas seleccionadas para infusiones aromáticas calientes.
   category: 1
-  icon: {fileID: 21300000, guid: dc3f9c6949ea4041b43bd329bf9336e5, type: 3}
+  icon: {fileID: 21300000, guid: 41334cb2fdb140b4bdba6d17d2d6c87d, type: 3}
   leaveningType: 0
   hasLeaveningAgent: 0
   meatType: 0

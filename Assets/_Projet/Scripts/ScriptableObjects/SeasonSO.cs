@@ -73,45 +73,49 @@ namespace VillaDelChef.ScriptableObjects
         [Tooltip("Multiplicador de reputación")]
         public float reputationMultiplier = 1.0f;
 
+        public const int DefaultCycleDays = 60; // 4 estaciones de 15 días cada una
+
         /// <summary>
-        /// Verifica si un día dado cae en esta estación
+        /// Verifica si un día dado cae en esta estación dentro del ciclo anual (por defecto 60 días).
         /// </summary>
-        public bool IsDayInSeason(int dayOfPlaythrough)
+        public bool IsDayInSeason(int dayOfPlaythrough, int cycleDays = DefaultCycleDays)
         {
-            int yearDay = ((dayOfPlaythrough - 1) % 360) + 1; // Año de 360 días
+            if (cycleDays <= 0) cycleDays = DefaultCycleDays;
+            int yearDay = ((dayOfPlaythrough - 1) % cycleDays) + 1;
             int endDay = startDay + durationDays - 1;
             
-            if (endDay <= 360)
+            if (endDay <= cycleDays)
             {
                 return yearDay >= startDay && yearDay <= endDay;
             }
             else
             {
-                // Cruza el año nuevo
-                return yearDay >= startDay || yearDay <= (endDay - 360);
+                // Cruza el cambio de ciclo
+                return yearDay >= startDay || yearDay <= (endDay - cycleDays);
             }
         }
 
         /// <summary>
-        /// Obtiene el progreso (0-1) dentro de la estación
+        /// Obtiene el progreso normalizado (0-1) dentro de la estación.
         /// </summary>
-        public float GetSeasonProgress(int dayOfPlaythrough)
+        public float GetSeasonProgress(int dayOfPlaythrough, int cycleDays = DefaultCycleDays)
         {
-            int yearDay = ((dayOfPlaythrough - 1) % 360) + 1;
+            if (cycleDays <= 0) cycleDays = DefaultCycleDays;
+            int yearDay = ((dayOfPlaythrough - 1) % cycleDays) + 1;
             int endDay = startDay + durationDays - 1;
             
-            if (endDay <= 360)
+            if (endDay <= cycleDays)
             {
                 if (yearDay < startDay) return 0f;
                 if (yearDay > endDay) return 1f;
-                return (float)(yearDay - startDay) / durationDays;
+                return Mathf.Clamp01((float)(yearDay - startDay) / Mathf.Max(1, durationDays));
             }
             else
             {
                 if (yearDay >= startDay)
-                    return (float)(yearDay - startDay) / durationDays;
+                    return Mathf.Clamp01((float)(yearDay - startDay) / Mathf.Max(1, durationDays));
                 else
-                    return (float)(yearDay + 360 - startDay) / durationDays;
+                    return Mathf.Clamp01((float)(yearDay + cycleDays - startDay) / Mathf.Max(1, durationDays));
             }
         }
 
@@ -150,15 +154,22 @@ namespace VillaDelChef.ScriptableObjects
         /// <summary>
         /// Obtiene los eventos activos para hoy
         /// </summary>
-        public List<SeasonalEvent> GetActiveEvents(int dayOfPlaythrough, int hour)
+        public List<SeasonalEvent> GetActiveEvents(int dayOfPlaythrough, int hour, int cycleDays = DefaultCycleDays)
         {
             var active = new List<SeasonalEvent>();
-            if (!IsDayInSeason(dayOfPlaythrough)) return active;
+            if (!IsDayInSeason(dayOfPlaythrough, cycleDays)) return active;
 
-            foreach (var evt in seasonalEvents)
+            if (seasonalEvents != null)
             {
-                if (evt.IsActive(dayOfPlaythrough, hour))
-                    active.Add(evt);
+                foreach (var evt in seasonalEvents)
+                {
+                    if (evt != null)
+                    {
+                        evt.SetParentSeason(this);
+                        if (evt.IsActive(dayOfPlaythrough, hour))
+                            active.Add(evt);
+                    }
+                }
             }
             return active;
         }

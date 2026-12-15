@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9217dabd3063bdf44ab12671316124b1, type: 3}
+  m_Name: milagro_cosecha_dorada
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.MiracleSO
+  miracleID: milagro_cosecha_dorada
+  miracleName: Cosecha Dorada
+  description: "Clientes generosos dejan mayores propinas y pagan con alegria por cada plato servido."
+  unlockLevel: 5
+  miraclePointsCost: 75
+  miracleType: 6
+  duration: 45
+  cooldown: 240
+  cookSpeedMultiplier: 1
+  moveSpeedMultiplier: 1
+  goldMultiplier: 1.35
+  xpMultiplier: 1.1
+  reputationMultiplier: 1.2
+  criticalChance: 0.05
+  ingredientCostReduction: 0.15
+  healsStress: 0
+  revivesBurnedDish: 0
+  icon: {fileID: 0}
+  activationVFX: {fileID: 0}
+  activationSFX: {fileID: 0}
+  miracleColor: {r: 0.95, g: 0.75, b: 0.15, a: 1}

@@ -62,6 +62,21 @@ namespace VillaDelChef.UI.MainMenu
             playClickSound = playSound;
         }
 
+        /// <summary>
+        /// Actualiza la escala base de referencia para animaciones de juice.
+        /// Necesario cuando un layout responsive o safe area modifica localScale dinámicamente.
+        /// </summary>
+        public void SetBaseScale(Vector3 scale)
+        {
+            if (rectTransform == null) rectTransform = GetComponent<RectTransform>();
+            originalScale = scale.sqrMagnitude > 0.0001f ? scale : Vector3.one;
+            if (!isPressed && !isPointerInside)
+            {
+                targetScale = originalScale;
+                if (rectTransform != null) rectTransform.localScale = originalScale;
+            }
+        }
+
         private void OnEnable()
         {
             if (rectTransform != null && originalScale.sqrMagnitude <= 0.0001f)
@@ -74,7 +89,17 @@ namespace VillaDelChef.UI.MainMenu
             isPressed = false;
         }
 
-        private bool CanInteract => button != null && button.IsActive() && button.IsInteractable();
+        private bool CanInteract
+        {
+            get
+            {
+                if (button == null) button = GetComponent<Button>();
+                if (button == null) return false;
+                if (!button.enabled || !button.interactable) return false;
+                if (Application.isPlaying) return button.IsActive() && button.IsInteractable();
+                return button.gameObject.activeInHierarchy;
+            }
+        }
 
         private void OnDisable()
         {

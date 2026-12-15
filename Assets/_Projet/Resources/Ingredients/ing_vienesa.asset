@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ing_vienesa
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_vienesa
-  ingredientName: "Salchicha Vienesa Sure\xF1a"
+  ingredientName: "Vienesa Sure\xF1a"
   description: Vienesa ahumada tradicional con receta criolla, el alma de los completos italianos y hot dogs.
   category: 4
   icon: {fileID: 21300000, guid: 1fad8a3ba5cd4ce2aff86c03894cb5f9, type: 3}

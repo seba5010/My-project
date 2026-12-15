@@ -123,6 +123,14 @@ namespace VillaDelChef.Narrative.V8
         public void ShowLine(string speakerName, string text, Sprite portrait,
             int lineIndex, int lineCount)
         {
+            // Defensa en profundidad: Bloquear cualquier despliegue no solicitado de controles modales
+            // si el coordinador de conversaciones no existe o no tiene un diálogo explícito activo solicitado por el jugador.
+            var coordinator = V8ConversationCoordinator.GetExistingInstance();
+            if (coordinator == null || !coordinator.HasActiveExplicitDialogue)
+            {
+                return;
+            }
+
             BuildIfNeeded();
             if (_panel == null) return;
 

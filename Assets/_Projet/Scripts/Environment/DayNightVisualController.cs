@@ -54,7 +54,8 @@ namespace VillaDelChef.Environment
 
         private readonly Dictionary<SpriteRenderer, Color> backgroundBaseColors = new Dictionary<SpriteRenderer, Color>();
         private float cachedTime = -1f;
-        private float nextVisibilityAuditTime;
+        private bool hasCompletedInitialDiscovery;
+        private bool visibilityDirty = false;
         private static Material gameplayUnlitMaterial;
         public Material unlitSpriteMaterial
         {
@@ -85,7 +86,7 @@ namespace VillaDelChef.Environment
                 return;
             }
 
-            if (targetCamera == null) targetCamera = Camera.main;
+            if (targetCamera == null) targetCamera = VillaDelChef.Core.MainCameraCache.Get();
             EnsureAmbientOverlay();
             DiscoverBackgroundRenderers();
             DiscoverStreetLamps();
@@ -95,19 +96,28 @@ namespace VillaDelChef.Environment
             DiscoverRestaurantNightProps();
             EnsureRestaurantAmbientLighting();
             ApplyGameplayVisibilityPolicy();
+            hasCompletedInitialDiscovery = true;
+            visibilityDirty = false;
             UpdateDayNightVisuals(true);
         }
 
         private void OnEnable()
         {
+            GameEvents.OnClockTick += HandleClockTick;
             GameEvents.OnFurniturePlaced += HandleFurniturePlaced;
             GameEvents.OnCustomerArrived += HandleCustomerArrived;
         }
 
         private void OnDisable()
         {
+            GameEvents.OnClockTick -= HandleClockTick;
             GameEvents.OnFurniturePlaced -= HandleFurniturePlaced;
             GameEvents.OnCustomerArrived -= HandleCustomerArrived;
+        }
+
+        private void HandleClockTick(int hour, int minute, string interval)
+        {
+            UpdateDayNightVisuals(false, hour + minute / 60f);
         }
 
         private void Start()
@@ -127,6 +137,8 @@ namespace VillaDelChef.Environment
             DiscoverRestaurantNightProps();
             EnsureRestaurantAmbientLighting();
             ApplyGameplayVisibilityPolicy();
+            hasCompletedInitialDiscovery = true;
+            visibilityDirty = false;
             UpdateDayNightVisuals(true);
         }
 
@@ -135,19 +147,24 @@ namespace VillaDelChef.Environment
             UpdateDayNightVisuals(false);
 
             // Recupera personajes u objetos creados por pooling sin escanear la escena cada frame.
-            if (Time.unscaledTime >= nextVisibilityAuditTime)
+            if (visibilityDirty)
             {
-                nextVisibilityAuditTime = Time.unscaledTime + 5f;
+                visibilityDirty = false;
+                if (!hasCompletedInitialDiscovery)
+                {
+                    hasCompletedInitialDiscovery = true;
+                    DiscoverStreetLamps();
+                    DiscoverWallsAndDoors();
+                    DiscoverRestaurantNightProps();
+                }
                 ApplyGameplayVisibilityPolicy();
             }
         }
 
         private void HandleFurniturePlaced(VillaDelChef.ScriptableObjects.FurnitureSO furniture, Vector2Int position)
         {
-            ApplyGameplayVisibilityPolicy();
-            DiscoverStreetLamps();
-            DiscoverWallsAndDoors();
-            DiscoverRestaurantNightProps();
+            visibilityDirty = true;
+            hasCompletedInitialDiscovery = false;
         }
 
         private void HandleCustomerArrived(object customer)
@@ -491,8 +508,7 @@ namespace VillaDelChef.Environment
                 sr.color = new Color(1f, 0.88f, 0.55f, 0.40f);
                 sr.sortingOrder = -35;
                 lightGO.transform.localScale = Vector3.one * 2.2f;
-                Shader unlit = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
-                if (unlit != null) sr.sharedMaterial = new Material(unlit) { hideFlags = HideFlags.HideAndDontSave };
+                ApplyUnlit(sr);
                 if (!nightLights.Contains(lightGO)) nightLights.Add(lightGO);
             }
         }
@@ -513,10 +529,12 @@ namespace VillaDelChef.Environment
             return hour >= 20.5f || hour < 8.5f;
         }
 
-        public void UpdateDayNightVisuals(bool force)
+        public void UpdateDayNightVisuals(bool force, float hourOverride = -1f)
         {
             float hour = 9f;
-            if (WorldClockManager.Instance != null)
+            if (hourOverride >= 0f)
+                hour = hourOverride;
+            else if (WorldClockManager.Instance != null)
                 hour = WorldClockManager.Instance.CurrentHour + WorldClockManager.Instance.CurrentMinute / 60f;
 
             if (!force && Mathf.Abs(hour - cachedTime) < 0.01f) return;
@@ -527,8 +545,11 @@ namespace VillaDelChef.Environment
             ApplyBackgroundTint(backgroundTint);
             EnsureAmbientOverlay();
 
-            foreach (StreetLampController lamp in FindObjectsByType<StreetLampController>(FindObjectsInactive.Include))
-                if (lamp != null) lamp.SetNightGlow(IsDecorativeLightActive(hour));
+            bool glowActive = IsDecorativeLightActive(hour);
+            foreach (StreetLampController lamp in StreetLampController.ActiveLamps)
+            {
+                if (lamp != null) lamp.SetNightGlow(glowActive);
+            }
 
             DayNightVisualState currentState = GetVisualState(hour);
             OnVisualStateChanged?.Invoke(currentState, hour);

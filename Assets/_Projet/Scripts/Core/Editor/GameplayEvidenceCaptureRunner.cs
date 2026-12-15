@@ -263,6 +263,15 @@ namespace VillaDelChef.EditorTools
             NPCController npc = matiasGO != null ? matiasGO.GetComponent<NPCController>() : null;
             VendorUI vendorUI = VendorUI.Instance;
 
+            // Ocultar tutorial flotante de fondo si está activo para no tapar la cabecera de la tienda
+            TutorialUI tut = UnityEngine.Object.FindAnyObjectByType<TutorialUI>(FindObjectsInactive.Include);
+            bool wasTutActive = tut != null && tut.gameObject.activeSelf;
+            if (tut != null)
+            {
+                tut.gameObject.SetActive(false);
+                if (tut.panelRoot != null) tut.panelRoot.SetActive(false);
+            }
+
             if (vendorUI != null && npc != null)
             {
                 vendorUI.OpenForNPC(npc);
@@ -273,6 +282,8 @@ namespace VillaDelChef.EditorTools
                 });
                 vendorUI.Close();
             }
+
+            if (wasTutActive && tut != null) tut.gameObject.SetActive(true);
         }
 
         private static void CapturePhoneRecipeBookUI(Camera cam, string absDir)

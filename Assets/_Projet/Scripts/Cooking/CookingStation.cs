@@ -32,6 +32,7 @@ namespace VillaDelChef.Cooking
         public void Interact() => OnInteract();
 
         [Header("Station Configuration")]
+        public string stationId;
         public StationType stationType = StationType.Cocina;
         public StationSO stationData;
         [Header("Runtime State")]
@@ -231,7 +232,7 @@ namespace VillaDelChef.Cooking
             if (recipe == null || currentState != StationState.Idle) reason = "Estación ocupada";
             else if(!KitchenEquipment.Check(recipe.requiredToolIDs,Action,out reason)){}
             else if (!ProductionRecipeValidation.Valid(recipe)) reason="Receta incompleta";
-            else if (!ProductionProfiles.CanCook(stationType,recipe.requiredStation)) reason = "Esta receta necesita otra estación";
+            else if (!ProductionProfiles.CanCook(stationType, recipe.requiredStation)) reason = $"Esta receta requiere estación {recipe.requiredStation} (estación actual: {stationType})";
             else if (RecipeManager.Instance == null || !RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID)) reason = "Receta bloqueada";
             else if (InventoryManager.Instance == null || !InventoryManager.Instance.HasIngredients(recipe.requiredIngredients)) reason = "Faltan ingredientes";
             return reason.Length == 0;

@@ -106,7 +106,7 @@ namespace VillaDelChef.UI
 
             if (canvas == null)
             {
-                canvas = UnityEngine.Object.FindAnyObjectByType<Canvas>();
+                canvas = UICanvasHelper.FindInterfaceCanvas();
             }
 
             if (canvas == null) return null;

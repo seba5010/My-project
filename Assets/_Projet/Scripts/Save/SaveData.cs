@@ -307,6 +307,7 @@ namespace VillaDelChef.Save
         public string currentSeason = "";
         public float seasonProgress = 0f;
         public int dayOfSeason = 0;
+        public List<string> claimedSeasonalEventRewards = new List<string>();
 
         // Tutorial
         public bool tutorialCompleted = false;
@@ -512,6 +513,7 @@ namespace VillaDelChef.Save
             if (string.IsNullOrEmpty(currentSeason)) currentSeason = "";
             if (seasonProgress < 0f) seasonProgress = 0f;
             if (dayOfSeason < 0) dayOfSeason = 0;
+            if (claimedSeasonalEventRewards == null) claimedSeasonalEventRewards = new List<string>();
         }
     }
 }

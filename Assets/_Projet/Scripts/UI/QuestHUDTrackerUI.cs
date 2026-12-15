@@ -79,7 +79,7 @@ namespace VillaDelChef.UI
             Transform parent = hud != null ? hud.transform : null;
             if (parent == null)
             {
-                Canvas mainCanvas = UnityEngine.Object.FindAnyObjectByType<Canvas>();
+                Canvas mainCanvas = UICanvasHelper.FindInterfaceCanvas();
                 if (mainCanvas != null) parent = mainCanvas.transform;
             }
 

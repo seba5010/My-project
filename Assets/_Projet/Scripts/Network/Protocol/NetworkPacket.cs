@@ -1,0 +1,186 @@
+using System;
+using System.IO;
+using System.Text;
+using UnityEngine;
+
+namespace VillaDelChef.Network.Protocol
+{
+    public enum NetworkPacketType
+    {
+        None = 0,
+        HelloHandshake = 1,
+        PlayerTransformSync = 2,
+        StationInteractionSync = 3,
+        ChefVsChefScoreSync = 4,
+        RecipeTradeOffer = 5,
+        RecipeTradeConfirm = 6,
+        MusicSyncNotification = 7,
+        PingPong = 8,
+        Disconnect = 9,
+        CoopKitchenLayoutSync = 10
+    }
+
+    [Serializable]
+    public class NetworkPacket
+    {
+        public int packetType;
+        public string senderId;
+        public long timestamp;
+        public string payloadJson;
+
+        public NetworkPacketType Type => (NetworkPacketType)packetType;
+
+        public NetworkPacket() { }
+
+        public NetworkPacket(NetworkPacketType type, string senderId, object payload = null)
+        {
+            this.packetType = (int)type;
+            this.senderId = senderId ?? "";
+            this.timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            this.payloadJson = payload != null ? JsonUtility.ToJson(payload) : "";
+        }
+
+        public T GetPayload<T>()
+        {
+            if (string.IsNullOrEmpty(payloadJson)) return default;
+            return JsonUtility.FromJson<T>(payloadJson);
+        }
+    }
+
+    [Serializable]
+    public class HandshakePayload
+    {
+        public string playerName;
+        public string characterId;
+        public string outfit;
+        public string gameMode; // "Coop", "ChefVsChef", "RecipeTrading"
+        public int protocolVersion = 1;
+    }
+
+    [Serializable]
+    public class TransformSyncPayload
+    {
+        public float posX;
+        public float posY;
+        public float moveX;
+        public float moveY;
+        public bool isCooking;
+        public string heldDishId;
+    }
+
+    [Serializable]
+    public class StationInteractionPayload
+    {
+        public string stationId;
+        public string stationType;
+        public string actionType; // "Start", "Progress", "Complete", "Pickup"
+        public string recipeId;
+        public float progress;
+    }
+
+    [Serializable]
+    public class ChefVsChefPayload
+    {
+        public float remainingTimeSeconds;
+        public int score;
+        public int totalSalesCoins; // Monedas acumuladas por venta de platos y propinas (el que venda mas gana)
+        public int dishesCompleted;
+        public float satisfactionAverage;
+        public bool isMatchOver;
+        public string winnerId;
+    }
+
+    [Serializable]
+    public class RecipeTradePayload
+    {
+        public string tradeId;
+        public string offeredRecipeId;
+        public bool isConfirmed;
+        public bool isCancelled;
+    }
+
+    [Serializable]
+    public class MusicSyncPayload
+    {
+        public string title;
+        public string artist;
+        public string genre;
+        public bool isPlaying;
+    }
+
+    [Serializable]
+    public class CoopKitchenLayoutPayload
+    {
+        public string chefName;
+        public string kitchenTheme;
+        public System.Collections.Generic.List<CoopFurnitureItem> furnitureItems = new System.Collections.Generic.List<CoopFurnitureItem>();
+    }
+
+    [Serializable]
+    public class CoopFurnitureItem
+    {
+        public string furnitureID;
+        public int gridX;
+        public int gridY;
+        public int rotationDegrees;
+    }
+
+    /// <summary>
+    /// Framing seguro para streaming TCP / sockets.
+    /// Prefija cada paquete con 4 bytes (Int32 Big-Endian) que indican la longitud exacta del payload UTF-8.
+    /// Resuelve de raíz el problema clásico de fragmentación o concatenación de paquetes TCP.
+    /// </summary>
+    public static class NetworkMessageFraming
+    {
+        public const int MaxPacketSize = 65536; // 64 KB límite de seguridad
+
+        public static byte[] Pack(NetworkPacket packet)
+        {
+            if (packet == null) throw new ArgumentNullException(nameof(packet));
+            string json = JsonUtility.ToJson(packet);
+            byte[] jsonBytes = Encoding.UTF8.GetBytes(json);
+            if (jsonBytes.Length > MaxPacketSize)
+            {
+                throw new InvalidOperationException($"Paquete excede el tamaño máximo permitido: {jsonBytes.Length} > {MaxPacketSize}");
+            }
+
+            byte[] framed = new byte[4 + jsonBytes.Length];
+            // Escribir longitud en 4 bytes (Big-Endian)
+            framed[0] = (byte)((jsonBytes.Length >> 24) & 0xFF);
+            framed[1] = (byte)((jsonBytes.Length >> 16) & 0xFF);
+            framed[2] = (byte)((jsonBytes.Length >> 8) & 0xFF);
+            framed[3] = (byte)(jsonBytes.Length & 0xFF);
+
+            Buffer.BlockCopy(jsonBytes, 0, framed, 4, jsonBytes.Length);
+            return framed;
+        }
+
+        public static bool TryUnpack(byte[] buffer, int availableBytes, out NetworkPacket packet, out int bytesConsumed)
+        {
+            packet = null;
+            bytesConsumed = 0;
+
+            if (buffer == null || availableBytes < 4)
+            {
+                return false;
+            }
+
+            int length = (buffer[0] << 24) | (buffer[1] << 16) | (buffer[2] << 8) | buffer[3];
+            if (length <= 0 || length > MaxPacketSize)
+            {
+                throw new InvalidDataException($"Longitud de paquete de red corrupta o excede límite: {length}");
+            }
+
+            if (availableBytes < 4 + length)
+            {
+                // Todavía no ha llegado el paquete completo
+                return false;
+            }
+
+            string json = Encoding.UTF8.GetString(buffer, 4, length);
+            packet = JsonUtility.FromJson<NetworkPacket>(json);
+            bytesConsumed = 4 + length;
+            return true;
+        }
+    }
+}

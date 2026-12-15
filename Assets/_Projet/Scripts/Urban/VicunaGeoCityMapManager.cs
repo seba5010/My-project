@@ -71,6 +71,7 @@ namespace VillaDelChef.URBAN
         public bool buildOnAwake = false;
         public bool instantiateVisualMarkers = true;
         public bool visualizeRoadGizmos = true;
+        public bool renderRuntimeRoads = false;
         public float markerScale = 1f;
 
         [Header("Runtime State")]
@@ -198,7 +199,40 @@ namespace VillaDelChef.URBAN
                 }
             }
 
+            if (renderRuntimeRoads && cachedData.roads != null)
+            {
+                BuildRuntimeRoadLines(roadRoot.transform);
+            }
+
             Debug.Log($"[VicunaGeoCityMapManager] Mapa construido con éxito en '{parentRoot.name}': {cachedData.pois.Count} POIs generados.", this);
+        }
+
+        public void BuildRuntimeRoadLines(Transform roadRoot)
+        {
+            if (roadRoot == null || MapData == null || MapData.roads == null) return;
+            Shader spriteShader = Shader.Find("Sprites/Default");
+            Material sharedLineMat = spriteShader != null ? new Material(spriteShader) : null;
+
+            foreach (RoadData road in MapData.roads)
+            {
+                if (road == null || road.segments == null || road.segments.Count == 0) continue;
+                GameObject lineGo = new GameObject($"Road_{road.id}_{road.name}", typeof(LineRenderer));
+                lineGo.transform.SetParent(roadRoot, false);
+                LineRenderer lr = lineGo.GetComponent<LineRenderer>();
+                lr.useWorldSpace = false;
+                lr.sortingOrder = 1;
+                lr.startWidth = lr.endWidth = road.kind != null && road.kind.Contains("primary") ? 0.35f : 0.22f;
+                Color c = GetRoadKindColor(road.kind);
+                lr.startColor = lr.endColor = c;
+                if (sharedLineMat != null) lr.sharedMaterial = sharedLineMat;
+
+                lr.positionCount = road.segments.Count + 1;
+                lr.SetPosition(0, new Vector3(road.segments[0].a.x, road.segments[0].a.y, 0f));
+                for (int i = 0; i < road.segments.Count; i++)
+                {
+                    lr.SetPosition(i + 1, new Vector3(road.segments[i].b.x, road.segments[i].b.y, 0f));
+                }
+            }
         }
 
         /// <summary>

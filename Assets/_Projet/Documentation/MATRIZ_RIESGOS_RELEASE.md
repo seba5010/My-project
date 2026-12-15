@@ -24,6 +24,10 @@ Este documento clasifica los riesgos técnicos, funcionales y de publicación pa
 | **RSK-06** | Falta de conectividad a Internet afectando apps del smartphone | **C2** | Nula | **MITIGADO** | Offline fallback en `PhoneShopService` | Toda la lógica del catálogo y compras corre localmente con ScriptableObjects sin dependencia externa obligatoria. |
 | **RSK-07** | Sobrescritura de partida real del usuario al ejecutar pruebas en BatchMode | **C0** | Nula | **MITIGADO** | `villadelchef_save.json` verificado intacto | `SaveManager.ResolveSaveFilePath()` aísla ejecuciones batchmode en `temporaryCachePath/BatchmodeIsolation/`. Guardas batchmode en `OnApplicationQuit/Pause`. |
 | **RSK-08** | Fuga de ciclo de vida por invocación de `SaveManager.Instance` en `OnDestroy` | **C1** | Nula | **MITIGADO** | Cierre limpio de escenas sin GameObjects filtrados | Reemplazado por `SaveManager.ExistingInstance` en `WorkerManager.OnDestroy()`. |
+| **RSK-10** | Discrepancia física y de grilla en muros superiores (Wall_Top_Left/Right) bloqueando la ruta exterior de comensales | **C1** | Nula | **MITIGADO** | `RealE2EPlayModeReport.json` (7/7 PASS) | Registro de huella de muros en filas 16 y 17 en `GridManager.cs` y calibración de BoxCollider2D en `CityPropColliderBootstrap.cs`. Ruta exterior despejada y tránsito fluido por el vano de entrada. |
+| **RSK-11** | Confusión visual de ingredientes y recetas por reutilización de sprites provisionales (agua/té/chucrut) | **C2** | Nula | **MITIGADO** | UatP0RegressionTests.cs (PASS) | Sprites dedicados 64x64 con supersampling para agua potable, agua hervida, chucrut, té seco y té servido, desambiguando catálogos comerciales y recetas. |
+| **RSK-12** | Duplicación de recompensas de eventos estacionales anuales al recargar o reiniciar el juego | **C1** | Nula | **MITIGADO** | `SeasonsAndEventsEditModeTests` (5/5 PASS) | Registrado `claimedSeasonalEventRewards` en `SaveData.cs` con clave anual (`${eventID}_year_${year}`). Verificación idempotente en `SeasonManager.GrantEventRewards()`. |
+| **RSK-13** | Excepciones o ausencia de audio por referencias nulas en escenas secundarias o estaciones sin SFX específico | **C2** | Nula | **MITIGADO** | `AudioSystemEditModeTests` (5/5 PASS) | `AutoResolveClips()` en `AudioManager.cs` desde fallback en Resources, ruteo semántico `PlayCookingForStation(CookingStation)` para microondas, horno y estufa, y guardas seguras en `PauseMusic()` / `ResumeMusic()`. |
 
 ---
 
@@ -33,3 +37,4 @@ Este documento clasifica los riesgos técnicos, funcionales y de publicación pa
   - **Riesgos C0 abiertos permitidos**: **0**
   - **Riesgos C1 abiertos permitidos**: **0**
   - **Cobertura de pruebas automatizadas**: 100% PASS en suite EditMode y pruebas de persistencia.
+| **RSK-09** | Concurrencia de Unity Editor interactivo con tareas automatizadas en segundo plano (bloqueo de `Library/ArtifactDB`) | **C2** | Baja | **MITIGADO** | Verificación en sesión 069 | Detección de instancias de Unity activas. Las tareas desatendidas priorizan compilación C# desacoplada (`dotnet build/restore`), análisis estático y suites unitarias independientes sin competir por el lock del Editor. |

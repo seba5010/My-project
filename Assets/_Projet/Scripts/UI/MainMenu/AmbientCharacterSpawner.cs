@@ -15,8 +15,8 @@ namespace VillaDelChef.UI.MainMenu
     public class AmbientCharacterSpawner : MonoBehaviour
     {
         [Header("Spawn Settings")]
-        [Tooltip("Directiva expresa del usuario: los NPC no deben aparecer en la vista del menú.")]
-        public bool enableAmbientSpawning = false;
+        [Tooltip("Activa la aparición y paseo de personajes ambientales en la plaza del Living Main Menu.")]
+        public bool enableAmbientSpawning = true;
         [Range(3, 5)] public int initialAmbientCharacters = 4;
         [Range(3, 6)] public int maxAmbientCharacters = 5;
         public float spawnIntervalMin = 6.0f;
@@ -58,6 +58,18 @@ namespace VillaDelChef.UI.MainMenu
                 ambientContainer = go.GetComponent<RectTransform>();
             }
 
+            if (ambientContainer != null)
+            {
+                ambientContainer.gameObject.SetActive(true);
+                if (ambientContainer.parent != null)
+                {
+                    ambientContainer.parent.gameObject.SetActive(true);
+                }
+            }
+
+            if (initialAmbientCharacters <= 0) initialAmbientCharacters = 4;
+            if (maxAmbientCharacters <= 0) maxAmbientCharacters = 5;
+
             InitializeDefaultObstaclesIfEmpty();
             InitializeDefaultPathsIfEmpty();
             ValidateAllPathsAgainstObstacles();
@@ -69,9 +81,17 @@ namespace VillaDelChef.UI.MainMenu
         {
             if (!enableAmbientSpawning)
             {
-                // Directiva expresa del usuario: los NPC no deben aparecer en la vista del menú.
                 if (ambientContainer != null) ambientContainer.gameObject.SetActive(false);
                 return;
+            }
+
+            if (ambientContainer != null)
+            {
+                ambientContainer.gameObject.SetActive(true);
+                if (ambientContainer.parent != null)
+                {
+                    ambientContainer.parent.gameObject.SetActive(true);
+                }
             }
 
             InitializeSpawner();
@@ -81,68 +101,105 @@ namespace VillaDelChef.UI.MainMenu
             spawnLoopCoroutine = StartCoroutine(SpawnLoopRoutine());
         }
 
-        public void InitializeDefaultObstaclesIfEmpty()
+        public void InitializeDefaultObstaclesIfEmpty(bool forceReset = false)
         {
-            if (obstacleZones != null && obstacleZones.Count > 0) return;
+            if (!forceReset && obstacleZones != null && obstacleZones.Count > 0)
+            {
+                // Verificar si los obstáculos tienen límites antiguos desalineados
+                bool hasOldBounds = false;
+                foreach (var obs in obstacleZones)
+                {
+                    if (obs != null && obs.bounds.yMin < -500f && obs.bounds.xMin < 200f)
+                    {
+                        hasOldBounds = true;
+                        break;
+                    }
+                }
+                if (!hasOldBounds) return;
+            }
             if (obstacleZones == null) obstacleZones = new List<AmbientObstacleZone>();
+            obstacleZones.Clear();
 
-            // 1. Fuente Memorial Gabriela Mistral (Pileta circular con agua y rostro pétreo reclinado en sector inferior derecho)
-            // X: [140, 920], Y: [-540, -180]
-            obstacleZones.Add(new AmbientObstacleZone("Fountain_Water_And_Statue", new Rect(140f, -540f, 780f, 360f)));
+            // 1. Fuente Memorial Gabriela Mistral (Pileta circular con agua y rostro pétreo reclinado en sector lateral/inferior derecho)
+            // X: [480, 960], Y: [-540, -180]
+            obstacleZones.Add(new AmbientObstacleZone("Fountain_Water_And_Statue", new Rect(480f, -540f, 480f, 360f)));
 
             // 2. Kiosco Cocina Chilena (Lateral Izquierdo)
-            // X: [-960, -580], Y: [-350, 100]
-            obstacleZones.Add(new AmbientObstacleZone("Left_Kiosk_Cocina_Chilena", new Rect(-960f, -350f, 380f, 450f)));
+            // X: [-960, -580], Y: [-320, 100]
+            obstacleZones.Add(new AmbientObstacleZone("Left_Kiosk_Cocina_Chilena", new Rect(-960f, -320f, 380f, 420f)));
 
             // 3. Puesto de Mercado / Mote con Huesillos (Lateral Derecho Fondo)
             // X: [650, 960], Y: [-200, 150]
             obstacleZones.Add(new AmbientObstacleZone("Right_Kiosk_Market", new Rect(650f, -200f, 310f, 350f)));
 
             // 4. Monumento Central Mistral (Pedestal con busto en fondo plaza)
-            // X: [-100, 100], Y: [-160, 40]
-            obstacleZones.Add(new AmbientObstacleZone("Central_Mistral_Bust", new Rect(-100f, -160f, 200f, 200f)));
+            // X: [-100, 100], Y: [-100, 100]
+            obstacleZones.Add(new AmbientObstacleZone("Central_Mistral_Bust", new Rect(-100f, -100f, 200f, 200f)));
         }
 
-        public void InitializeDefaultPathsIfEmpty()
+        public void InitializeDefaultPathsIfEmpty(bool forceReset = false)
         {
-            if (predefinedPaths != null && predefinedPaths.Count > 0) return;
+            if (!forceReset && predefinedPaths != null && predefinedPaths.Count > 0)
+            {
+                // Verificar si las rutas existentes tienen coordenadas obsoletas (ocultas tras la UI o en el fondo Y < -350)
+                bool hasOutdatedCoords = false;
+                foreach (var p in predefinedPaths)
+                {
+                    if (p != null && p.waypoints != null)
+                    {
+                        foreach (var wp in p.waypoints)
+                        {
+                            if (wp != null && wp.position.y < -350f)
+                            {
+                                hasOutdatedCoords = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (!hasOutdatedCoords) return;
+            }
             if (predefinedPaths == null) predefinedPaths = new List<AmbientPath>();
+            predefinedPaths.Clear();
 
-            // Ruta 1: Front Promenade Left-to-Right (Paseo frontal por pavimento abierto frente a la fuente)
+            // Ruta 1: Central Plaza Left-to-Right (Paseo abierto por el adoquinado soleado de la plaza central)
             var p1 = new AmbientPath { pathName = "Front_Promenade_LtoR", defaultSpeed = 48f, maxConcurrentActors = 2 };
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-750f, -460f), AmbientWaypointType.Transit));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-400f, -460f), AmbientWaypointType.Transit));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-150f, -460f), AmbientWaypointType.Transit));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(0f, -460f), AmbientWaypointType.Stop, 1.2f, AmbientAction.Idle)); // Mirador hacia la plaza y pileta
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(50f, -410f), AmbientWaypointType.Transit));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(70f, -280f), AmbientWaypointType.Transit));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-540f, -220f), AmbientWaypointType.Transit));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-340f, -210f), AmbientWaypointType.Transit));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-140f, -230f), AmbientWaypointType.Stop, 1.4f, AmbientAction.Idle)); // Mirador hacia el centro de la plaza
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(80f, -220f), AmbientWaypointType.Transit));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(280f, -240f), AmbientWaypointType.Stop, 1.2f, AmbientAction.Idle)); // Mirador hacia la fuente
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(440f, -260f), AmbientWaypointType.Transit));
             predefinedPaths.Add(p1);
 
-            // Ruta 2: Front Promenade Right-to-Left (Paseo frontal en sentido inverso)
+            // Ruta 2: Central Plaza Right-to-Left (Paseo frontal en sentido inverso)
             var p2 = new AmbientPath { pathName = "Front_Promenade_RtoL", defaultSpeed = 46f, maxConcurrentActors = 2 };
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(70f, -280f), AmbientWaypointType.Transit));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(50f, -410f), AmbientWaypointType.Transit));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-50f, -460f), AmbientWaypointType.Stop, 1.0f, AmbientAction.Idle));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-350f, -460f), AmbientWaypointType.Transit));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-750f, -460f), AmbientWaypointType.Transit));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(440f, -260f), AmbientWaypointType.Transit));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(280f, -240f), AmbientWaypointType.Transit));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(80f, -220f), AmbientWaypointType.Stop, 1.1f, AmbientAction.Idle));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-140f, -230f), AmbientWaypointType.Transit));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-340f, -210f), AmbientWaypointType.Stop, 1.0f, AmbientAction.Idle));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-540f, -220f), AmbientWaypointType.Transit));
             predefinedPaths.Add(p2);
 
-            // Ruta 3: Cocina Chilena hacia la Plaza (bordeando el sector izquierdo)
-            var p3 = new AmbientPath { pathName = "Cocina_Chilena_To_Plaza", defaultSpeed = 50f, maxConcurrentActors = 1 };
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-560f, -370f), AmbientWaypointType.Transit));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-380f, -390f), AmbientWaypointType.Transit));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-220f, -410f), AmbientWaypointType.Stop, 1.4f, AmbientAction.Idle));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-150f, -460f), AmbientWaypointType.Transit));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-550f, -480f), AmbientWaypointType.Transit));
+            // Ruta 3: Mistral Garden Walk (Paseo medio en el sector ajardinado frente a los bancos y monumento)
+            var p3 = new AmbientPath { pathName = "Cocina_Chilena_To_Plaza", defaultSpeed = 48f, maxConcurrentActors = 2 };
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-360f, -140f), AmbientWaypointType.Transit));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-200f, -130f), AmbientWaypointType.Stop, 1.5f, AmbientAction.Idle));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-120f, -150f), AmbientWaypointType.Transit));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(120f, -140f), AmbientWaypointType.Transit));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(260f, -150f), AmbientWaypointType.Stop, 1.2f, AmbientAction.Idle));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(400f, -160f), AmbientWaypointType.Transit));
             predefinedPaths.Add(p3);
 
-            // Ruta 4: Paseo Central de la Plaza (plaza abierta y despejada)
-            var p4 = new AmbientPath { pathName = "Central_Plaza_Stroll", defaultSpeed = 50f, maxConcurrentActors = 1 };
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-300f, -280f), AmbientWaypointType.Transit));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-180f, -330f), AmbientWaypointType.Transit));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-80f, -390f), AmbientWaypointType.Stop, 1.1f, AmbientAction.Idle));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(20f, -440f), AmbientWaypointType.Transit));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-250f, -470f), AmbientWaypointType.Transit));
+            // Ruta 4: Front Plaza Stroll (Paseo despejado sobre el sector frontal superior al botón de inicio)
+            var p4 = new AmbientPath { pathName = "Central_Plaza_Stroll", defaultSpeed = 50f, maxConcurrentActors = 2 };
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-520f, -300f), AmbientWaypointType.Transit));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-300f, -290f), AmbientWaypointType.Transit));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-80f, -310f), AmbientWaypointType.Stop, 1.2f, AmbientAction.Idle));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(140f, -290f), AmbientWaypointType.Transit));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(340f, -310f), AmbientWaypointType.Stop, 1.0f, AmbientAction.Idle));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(440f, -300f), AmbientWaypointType.Transit));
             predefinedPaths.Add(p4);
         }
 
@@ -226,8 +283,8 @@ namespace VillaDelChef.UI.MainMenu
                 CharacterSO chosen = candidates[Random.Range(0, candidates.Count)];
                 AmbientPath path = predefinedPaths[i % predefinedPaths.Count];
 
-                // Distribuir en diferentes waypoints para que no salgan agrupados
-                int startWpIndex = (path.Count > 3) ? (i % 2) : 0;
+                // Distribuir en diferentes waypoints para que salgan distribuidos con vida en la plaza
+                int startWpIndex = (path.Count > 3) ? (i % 3) : 0;
                 SpawnActorOnPath(chosen, path, startWpIndex);
             }
         }
@@ -236,12 +293,22 @@ namespace VillaDelChef.UI.MainMenu
         {
             while (true)
             {
-                float delay = Random.Range(spawnIntervalMin, spawnIntervalMax);
-                yield return new WaitForSeconds(delay);
-
-                if (activeActors.Count < maxAmbientCharacters)
+                // Si la población activa cae por debajo de la cuota inicial (ej. un personaje terminó su recorrido),
+                // reabastecer rápidamente para que la plaza nunca quede vacía.
+                if (activeActors.Count < initialAmbientCharacters)
                 {
                     TrySpawnAmbientCharacter();
+                    yield return new WaitForSeconds(Random.Range(1.2f, 2.5f));
+                }
+                else
+                {
+                    float delay = Random.Range(spawnIntervalMin, spawnIntervalMax);
+                    yield return new WaitForSeconds(delay);
+
+                    if (activeActors.Count < maxAmbientCharacters)
+                    {
+                        TrySpawnAmbientCharacter();
+                    }
                 }
             }
         }

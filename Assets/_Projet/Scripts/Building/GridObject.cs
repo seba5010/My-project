@@ -59,7 +59,7 @@ namespace VillaDelChef.Building
                 SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
                 // Base restaurant floors use -50; the player's floor finish must sit above
                 // that base layer while still remaining below every furniture sprite.
-                if (sr != null) sr.sortingOrder = -40;
+                if (sr != null) sr.sortingOrder = -25;
             }
 
             ApplyRotationVisuals(rotation);

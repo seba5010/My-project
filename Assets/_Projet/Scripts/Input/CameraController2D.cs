@@ -35,6 +35,9 @@ namespace VillaDelChef.PlayerInput
         private Vector3 targetPosition;
         private float targetZoom;
 
+        public Vector3 TargetPosition => targetPosition;
+        public float TargetZoom => targetZoom;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
@@ -56,7 +59,7 @@ namespace VillaDelChef.PlayerInput
             if (targetCamera == null)
             {
                 targetCamera = GetComponent<Camera>();
-                if (targetCamera == null) targetCamera = Camera.main;
+                if (targetCamera == null) targetCamera = VillaDelChef.Core.MainCameraCache.Get();
             }
 
             targetPosition = transform.position;
@@ -87,7 +90,7 @@ namespace VillaDelChef.PlayerInput
             // Asegurar que la cámara cubra toda la Plaza Gabriela Mistral y el este de Vicuña
             if (!useCustomBounds && maxBounds.x < 70f)
             {
-                minBounds = new Vector2(-15.0f, -23.0f);
+                minBounds = new Vector2(-28.0f, -23.0f);
                 maxBounds = new Vector2(75.0f, 43.0f);
             }
         }
@@ -104,7 +107,8 @@ namespace VillaDelChef.PlayerInput
             HandleMouseWheelZoom();
 
             // Tecla de acceso rápido para re-centrar la cámara en el personaje (Espacio o C)
-            if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.C))
+            if (!VillaDelChef.UI.UIInputFocusGuard.IsTextInputFocused &&
+                (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.C)))
             {
                 ResumeFollowing();
                 if (targetToFollow != null)

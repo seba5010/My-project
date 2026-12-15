@@ -52,7 +52,7 @@ namespace VillaDelChef.UI
         private void Build()
         {
             root=new GameObject("StationActionBubbles",typeof(RectTransform),typeof(Canvas),typeof(GraphicRaycaster));
-            var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;canvas.sortingOrder=120;canvas.worldCamera=Camera.main;
+            var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;canvas.sortingOrder=120;canvas.worldCamera=VillaDelChef.Core.MainCameraCache.Get();
             board=root.GetComponent<RectTransform>();board.sizeDelta=new Vector2(460,210);
             steps=K.Rect(board,"PreparationSteps",230,105,460,210);
             pointer=K.Shape(board,"ActiveStepPointer",230,30,72,37,KitchenGlyph.Arrow,K.Gold,new Color(1,0.61f,0.07f)).rectTransform;pointer.localRotation=Quaternion.Euler(0,0,-90);
@@ -122,7 +122,7 @@ namespace VillaDelChef.UI
             bool visible=!isWorkerPreparing && station.State!=StationState.Idle &&
                 (BuildManager.Instance==null||!BuildManager.Instance.isBuildMode);
             root.SetActive(visible);if(!visible)return;
-            var camera=Camera.main;
+            var camera=VillaDelChef.Core.MainCameraCache.Get();
             root.GetComponent<Canvas>().worldCamera=camera;
             float scale=camera!=null?camera.orthographicSize*2f/Mathf.Max(360,Screen.height):0.01f;
             // Fit the arc on narrow devices instead of letting the last bubble be clipped.

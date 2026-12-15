@@ -255,7 +255,19 @@ namespace VillaDelChef.UI
             Sprite appliance=station.stationData!=null?(station.stationData.spriteFront!=null?station.stationData.spriteFront:station.stationData.icon):null;
             if(appliance==null){var renderer=station.GetComponent<SpriteRenderer>();if(renderer!=null)appliance=renderer.sprite;}
             stationImage.sprite=appliance;stationImage.enabled=appliance!=null;
-            recipes.Clear();if(RecipeManager.Instance!=null)recipes.AddRange(RecipeManager.Instance.allRecipes.FindAll(r=>r!=null&&ProductionProfiles.CanCook(station.stationType,r.requiredStation)));
+            recipes.Clear();
+            if(RecipeManager.Instance!=null)
+            {
+                var matched=RecipeManager.Instance.allRecipes.FindAll(r=>r!=null&&ProductionProfiles.CanCook(station.stationType,r.requiredStation));
+                matched.Sort((a,b)=>
+                {
+                    bool unA=RecipeManager.Instance.IsRecipeUnlocked(a.recipeID);
+                    bool unB=RecipeManager.Instance.IsRecipeUnlocked(b.recipeID);
+                    if(unA!=unB)return unB.CompareTo(unA);
+                    return a.unlockLevel.CompareTo(b.unlockLevel);
+                });
+                recipes.AddRange(matched);
+            }
             selectedIndex=recipes.FindIndex(r=>RecipeManager.Instance.IsRecipeUnlocked(r.recipeID));if(selectedIndex<0)selectedIndex=0;
             selectedRecipe=recipes.Count>0?recipes[selectedIndex]:null;
             BuildStripItems(appliance);RenderSelectedRecipe();view.SetActive(true);VillaDelChef.UIEnhancement.KitchenVisualOverlayAddon.Show(view, station.stationType);FitToSafeArea();UpdatePortrait();
@@ -267,6 +279,13 @@ namespace VillaDelChef.UI
             stationTitleText.text=appliance.Title;stationImage.sprite=appliance.ApplianceSprite;stationImage.enabled=stationImage.sprite!=null;
             // The adapter catalog is already filtered by exact backend, station type and transformation direction.
             foreach(var op in appliance.Operations()){var recipe=appliance.Preview(op);operations[recipe]=op;recipes.Add(recipe);}
+            recipes.Sort((a,b)=>
+            {
+                bool unA=Unlocked(a);
+                bool unB=Unlocked(b);
+                if(unA!=unB)return unB.CompareTo(unA);
+                return a.unlockLevel.CompareTo(b.unlockLevel);
+            });
             selectedIndex=recipes.FindIndex(Unlocked);if(selectedIndex<0)selectedIndex=0;selectedRecipe=recipes.Count>0?recipes[selectedIndex]:null;
             BuildStripItems(appliance.ApplianceSprite);RenderSelectedRecipe();view.SetActive(true);VillaDelChef.UIEnhancement.KitchenVisualOverlayAddon.Show(view, VillaDelChef.ScriptableObjects.StationType.None, appliance.Title);FitToSafeArea();UpdatePortrait();
         }

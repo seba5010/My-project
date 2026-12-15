@@ -66,6 +66,29 @@ namespace VillaDelChef.URBAN
                     EnsureCollider(go, fullSprite: false);
                 }
             }
+
+            // Calibracion de muros superiores para garantizar que no obstruyan el umbral de entrada (UAT-037/VDC-CITY-002)
+            var wallLeft = GameObject.Find("Wall_Top_Left");
+            if (wallLeft != null)
+            {
+                var box = wallLeft.GetComponent<BoxCollider2D>();
+                if (box != null)
+                {
+                    box.size = new Vector2(6.8f, 1.9f);
+                    box.offset = new Vector2(-0.1f, 0f);
+                }
+            }
+
+            var wallRight = GameObject.Find("Wall_Top_Right");
+            if (wallRight != null)
+            {
+                var box = wallRight.GetComponent<BoxCollider2D>();
+                if (box != null)
+                {
+                    box.size = new Vector2(6.8f, 1.9f);
+                    box.offset = new Vector2(0.1f, 0f);
+                }
+            }
         }
 
         public static bool EnsureCollider(GameObject go, bool fullSprite)

@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using VillaDelChef.Core;
 using VillaDelChef.Save;
+using VillaDelChef.Cooking;
 
 namespace VillaDelChef.Managers
 {
@@ -42,6 +43,11 @@ namespace VillaDelChef.Managers
         public AudioClip dishReadySFX;
         public AudioClip levelUpSFX;
         public AudioClip buttonClickSFX;
+        public AudioClip doorOpenSFX;
+        public AudioClip doorCloseSFX;
+        public AudioClip touchPopSFX;
+        public AudioClip microwaveHumSFX;
+        public AudioClip ovenFlameSFX;
 
         [Header("Audio Clips - Ambient Events (Día/Noche)")]
         public AudioClip dawnChorusClip;      // Amanecer: canto de pájaros
@@ -59,6 +65,7 @@ namespace VillaDelChef.Managers
                 DontDestroyOnLoad(gameObject);
                 if (musicSource == null) musicSource = gameObject.AddComponent<AudioSource>();
                 if (sfxSource == null) sfxSource = gameObject.AddComponent<AudioSource>();
+                AutoResolveClips();
             }
             else if (_instance != this)
             {
@@ -70,6 +77,11 @@ namespace VillaDelChef.Managers
                 if (_instance.dishReadySFX == null && this.dishReadySFX != null) _instance.dishReadySFX = this.dishReadySFX;
                 if (_instance.levelUpSFX == null && this.levelUpSFX != null) _instance.levelUpSFX = this.levelUpSFX;
                 if (_instance.buttonClickSFX == null && this.buttonClickSFX != null) _instance.buttonClickSFX = this.buttonClickSFX;
+                if (_instance.doorOpenSFX == null && this.doorOpenSFX != null) _instance.doorOpenSFX = this.doorOpenSFX;
+                if (_instance.doorCloseSFX == null && this.doorCloseSFX != null) _instance.doorCloseSFX = this.doorCloseSFX;
+                if (_instance.touchPopSFX == null && this.touchPopSFX != null) _instance.touchPopSFX = this.touchPopSFX;
+                if (_instance.microwaveHumSFX == null && this.microwaveHumSFX != null) _instance.microwaveHumSFX = this.microwaveHumSFX;
+                if (_instance.ovenFlameSFX == null && this.ovenFlameSFX != null) _instance.ovenFlameSFX = this.ovenFlameSFX;
 
                 if (this.backgroundMusic != null && this.backgroundMusic != _instance.backgroundMusic)
                 {
@@ -79,6 +91,21 @@ namespace VillaDelChef.Managers
 
                 Destroy(gameObject);
             }
+        }
+
+        public void AutoResolveClips()
+        {
+            if (coinSFX == null) coinSFX = Resources.Load<AudioClip>("SFX/coin_clink");
+            if (cookingSFX == null) cookingSFX = Resources.Load<AudioClip>("SFX/cooking_sizzle");
+            if (harvestSFX == null) harvestSFX = Resources.Load<AudioClip>("SFX/crop_harvest");
+            if (dishReadySFX == null) dishReadySFX = Resources.Load<AudioClip>("SFX/dish_ready");
+            if (levelUpSFX == null) levelUpSFX = Resources.Load<AudioClip>("SFX/level_up");
+            if (buttonClickSFX == null) buttonClickSFX = Resources.Load<AudioClip>("SFX/button_click");
+            if (doorOpenSFX == null) doorOpenSFX = Resources.Load<AudioClip>("SFX/door_open");
+            if (doorCloseSFX == null) doorCloseSFX = Resources.Load<AudioClip>("SFX/door_close");
+            if (touchPopSFX == null) touchPopSFX = Resources.Load<AudioClip>("SFX/touch_pop");
+            if (microwaveHumSFX == null) microwaveHumSFX = Resources.Load<AudioClip>("SFX/microwave_hum");
+            if (ovenFlameSFX == null) ovenFlameSFX = Resources.Load<AudioClip>("SFX/oven_flame");
         }
 
         private void Start()
@@ -121,13 +148,34 @@ namespace VillaDelChef.Managers
             }
         }
 
+        public void PauseMusic()
+        {
+            if (musicSource != null && musicSource.isPlaying)
+            {
+                musicSource.Pause();
+            }
+        }
+
+        public void ResumeMusic()
+        {
+            if (VillaDelChef.Phone.CustomRadioManager.Instance != null &&
+                (VillaDelChef.Phone.CustomRadioManager.Instance.IsPlaying ||
+                 VillaDelChef.Phone.CustomRadioManager.Instance.IsLoading)) return;
+            if (musicSource != null && !musicSource.isPlaying && musicSource.clip != null)
+            {
+                musicSource.UnPause();
+            }
+        }
+
+        public bool IsMusicPlaying => musicSource != null && musicSource.isPlaying;
+
         private void RegisterEvents()
         {
             GameEvents.OnCoinsChanged += (coins) => PlaySFX(coinSFX);
             GameEvents.OnCropHarvested += (plot, crop, amount) => PlaySFX(harvestSFX);
             GameEvents.OnDishReady += (dish) => PlaySFX(dishReadySFX);
             GameEvents.OnLevelUp += (lvl) => PlaySFX(levelUpSFX);
-            GameEvents.OnCookingStarted += (st, rec) => PlaySFX(cookingSFX);
+            GameEvents.OnCookingStarted += (st, rec) => PlayCookingForStation(st as CookingStation);
             GameEvents.OnBuildModeToggled += (bm) => PlaySFX(buttonClickSFX);
         }
 
@@ -172,6 +220,32 @@ namespace VillaDelChef.Managers
         {
             PlaySFX(cookingSFX);
         }
+
+        public void PlayCookingForStation(CookingStation station, float volume = 1f)
+        {
+            string id = station?.furnitureData?.furnitureID ?? station?.stationData?.stationID ?? station?.stationType.ToString() ?? "";
+            if (!string.IsNullOrEmpty(id))
+            {
+                id = id.ToLowerInvariant();
+                if (id.Contains("microondas") && microwaveHumSFX != null)
+                {
+                    PlaySFX(microwaveHumSFX, volume);
+                    return;
+                }
+                if (id.Contains("horno") && ovenFlameSFX != null)
+                {
+                    PlaySFX(ovenFlameSFX, volume);
+                    return;
+                }
+            }
+            PlaySFX(cookingSFX, volume);
+        }
+
+        public void PlayDoorOpen(float volume = 0.9f) => PlaySFX(doorOpenSFX, volume);
+        public void PlayDoorClose(float volume = 0.8f) => PlaySFX(doorCloseSFX, volume);
+        public void PlayTouchPop(float volume = 0.45f) => PlaySFX(touchPopSFX, volume);
+        public void PlayMicrowave(float volume = 1f) => PlaySFX(microwaveHumSFX != null ? microwaveHumSFX : cookingSFX, volume);
+        public void PlayOven(float volume = 1f) => PlaySFX(ovenFlameSFX != null ? ovenFlameSFX : cookingSFX, volume);
 
         public void SetMusicVolume(float volume)
         {

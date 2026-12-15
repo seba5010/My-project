@@ -139,8 +139,8 @@ namespace VillaDelChef.UI
                 masteryButton.onClick.RemoveAllListeners();
                 masteryButton.onClick.AddListener(() =>
                 {
-                    if (RecipeMasteryUI.Instance != null) RecipeMasteryUI.Instance.Toggle();
-                    else RecipeMasteryUI.CreateFallbackModal();
+                    RecipeMasteryUI mastery = RecipeMasteryUI.Instance ?? RecipeMasteryUI.CreateFallbackModal();
+                    if (mastery != null) mastery.Toggle();
                 });
             }
             else
@@ -200,6 +200,8 @@ namespace VillaDelChef.UI
             MobileTouchControlsUI.EnsureInstalled(mainCanvas);
 
             NPCConversationDialogueUI.EnsureInstalled(this);
+
+            PhoneUIController.EnsureInstalled();
         }
 
         /// <summary>
@@ -487,8 +489,8 @@ namespace VillaDelChef.UI
             masteryButton.targetGraphic = img;
             masteryButton.onClick.AddListener(() =>
             {
-                if (RecipeMasteryUI.Instance != null) RecipeMasteryUI.Instance.Toggle();
-                else RecipeMasteryUI.CreateFallbackModal();
+                RecipeMasteryUI mastery = RecipeMasteryUI.Instance ?? RecipeMasteryUI.CreateFallbackModal();
+                if (mastery != null) mastery.Toggle();
             });
 
             GameObject textGO = new GameObject("Label");
@@ -606,6 +608,27 @@ namespace VillaDelChef.UI
             if (buildPanel != null)
             {
                 buildPanel.SetActive(isBuildMode);
+            }
+        }
+
+        public void OpenMultiplayerLobby()
+        {
+            VillaDelChef.UI.Multiplayer.MultiplayerLobbyUI.ShowLobby();
+        }
+
+        public void ToggleMusicJukebox()
+        {
+            var jukebox = VillaDelChef.UI.Music.InGameMusicJukeboxUI.Instance
+                ?? Object.FindAnyObjectByType<VillaDelChef.UI.Music.InGameMusicJukeboxUI>(FindObjectsInactive.Include);
+            if (jukebox != null)
+            {
+                jukebox.ShowWidget();
+            }
+            else
+            {
+                var go = new GameObject("InGameMusicJukeboxUI");
+                jukebox = go.AddComponent<VillaDelChef.UI.Music.InGameMusicJukeboxUI>();
+                jukebox.ShowWidget();
             }
         }
     }

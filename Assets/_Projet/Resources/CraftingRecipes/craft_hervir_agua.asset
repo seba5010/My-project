@@ -21,7 +21,7 @@ MonoBehaviour:
   description: V4. Receta filtrada por aparato; recogida física y transporte según
     salida.
   requiredStation: 11
-  icon: {fileID: 21300000, guid: b843c9ac32214ac3bbb373932bf4477e, type: 3}
+  icon: {fileID: 21300000, guid: 2c7719e6cb7b46758b6ec3487bab70ef, type: 3}
   availableInRecipeBook: 1
   canSpoilOnStation: 0
   collectionGraceSeconds: 0

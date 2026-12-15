@@ -328,7 +328,7 @@ namespace VillaDelChef.UI
 
         private static void CreateFallbackModal()
         {
-            Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+            Canvas canvas = UICanvasHelper.FindInterfaceCanvas();
             if (canvas == null) return;
 
             GameObject root = new GameObject("HelperIntroModal_Fallback");

@@ -430,7 +430,7 @@ namespace VillaDelChef.UI
             if (panelRoot != null) return;
 
             Canvas canvas = GetComponentInParent<Canvas>();
-            if (canvas == null) canvas = FindAnyObjectByType<Canvas>();
+            if (canvas == null) canvas = UICanvasHelper.FindInterfaceCanvas();
             if (canvas == null) return;
 
             Font font = UIFontHelper.GetCozyFont();

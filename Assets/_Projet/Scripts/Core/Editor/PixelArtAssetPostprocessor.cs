@@ -12,13 +12,14 @@ namespace VillaDelChef.EditorTools
         [InitializeOnLoadMethod]
         private static void ScheduleBasicPackRepair()
         {
+            if (Application.isBatchMode) return;
             EditorApplication.delayCall += EnsureBasicPackImports;
         }
 
         public static void EnsureBasicPackImports()
         {
             const string folder = "Assets/_Projet/Art/Kitchen/BasicPack";
-            if (!AssetDatabase.IsValidFolder(folder) || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            if (!AssetDatabase.IsValidFolder(folder) || EditorApplication.isPlayingOrWillChangePlaymode || Application.isBatchMode) return;
             foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { folder }))
             {
                 var importer = AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid)) as TextureImporter;
@@ -32,6 +33,7 @@ namespace VillaDelChef.EditorTools
                 importer.filterMode = FilterMode.Point;
                 importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.mipmapEnabled = false;
+                importer.alphaIsTransparency = true;
                 importer.SaveAndReimport();
             }
         }
@@ -100,6 +102,7 @@ namespace VillaDelChef.EditorTools
                         importer.filterMode = FilterMode.Point;
                         importer.textureCompression = TextureImporterCompression.Uncompressed;
                         importer.mipmapEnabled = false;
+                        importer.alphaIsTransparency = true;
 
                         if (path.Contains("Assets/_Projet/Art/UI/MenusExternos/"))
                         {

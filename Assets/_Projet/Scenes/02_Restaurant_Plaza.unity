@@ -11355,8 +11355,8 @@ MonoBehaviour:
   availableCustomerTypes: []
   customerPrefab: {fileID: 0}
   availableFriends: []
-  entranceGridPos: {x: 0, y: 15}
-  exitGridPos: {x: 0, y: 15}
+  entranceGridPos: {x: 16, y: 20}
+  exitGridPos: {x: 16, y: 20}
   minSpawnInterval: 8
   maxSpawnInterval: 18
   maxSimultaneousCustomers: 5

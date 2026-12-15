@@ -22,8 +22,10 @@ namespace VillaDelChef.Managers
         public List<CharacterSO> availableFriends = new List<CharacterSO>();
 
         [Header("Spawn Positions (Grid Coordinates)")]
-        public Vector2Int entranceGridPos = new Vector2Int(0, 15);
-        public Vector2Int exitGridPos = new Vector2Int(0, 15);
+        [Tooltip("Punto exterior de spawn sobre la vereda/bulevar norte de la entrada (VDC-UAT-020).")]
+        public Vector2Int entranceGridPos = new Vector2Int(16, 20);
+        [Tooltip("Punto exterior de retiro y despawn tras salir del restaurante.")]
+        public Vector2Int exitGridPos = new Vector2Int(16, 20);
 
         [Header("Spawning Dynamics")]
         public float minSpawnInterval = 8f;
@@ -68,6 +70,15 @@ namespace VillaDelChef.Managers
 
         private void Start()
         {
+            // Migracion canonica (VDC-UAT-020): Punto de spawn exterior sobre la vereda norte de la entrada (16, 20)
+            if (entranceGridPos == new Vector2Int(0, 15) || entranceGridPos == Vector2Int.zero)
+            {
+                entranceGridPos = new Vector2Int(16, 20);
+            }
+            if (exitGridPos == new Vector2Int(0, 15) || exitGridPos == Vector2Int.zero)
+            {
+                exitGridPos = new Vector2Int(16, 20);
+            }
             if (availableCustomerTypes == null || availableCustomerTypes.Count == 0)
             {
                 availableCustomerTypes = new List<CustomerSO>(Resources.LoadAll<CustomerSO>("Customers"));

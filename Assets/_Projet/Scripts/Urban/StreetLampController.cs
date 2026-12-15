@@ -46,8 +46,11 @@ namespace VillaDelChef.Environment
             EnsureGroundPuddle();
         }
 
+        public static readonly System.Collections.Generic.HashSet<StreetLampController> ActiveLamps = new System.Collections.Generic.HashSet<StreetLampController>();
+
         private void OnEnable()
         {
+            ActiveLamps.Add(this);
             GameEvents.OnClockTick += HandleClockTick;
             DayNightVisualController.OnVisualStateChanged += HandleVisualStateChanged;
             UpdateLampLighting();
@@ -55,6 +58,7 @@ namespace VillaDelChef.Environment
 
         private void OnDisable()
         {
+            ActiveLamps.Remove(this);
             GameEvents.OnClockTick -= HandleClockTick;
             DayNightVisualController.OnVisualStateChanged -= HandleVisualStateChanged;
         }
@@ -66,22 +70,17 @@ namespace VillaDelChef.Environment
 
         private void HandleClockTick(int hour, int minute, string interval)
         {
-            UpdateLampLighting();
+            UpdateLampLighting(hour + minute / 60f);
         }
 
         private void HandleVisualStateChanged(DayNightVisualState state, float hour)
         {
-            UpdateLampLighting();
+            UpdateLampLighting(hour);
         }
 
-        public void UpdateLampLighting()
+        public void UpdateLampLighting(float hourOverride = -1f)
         {
-            float hour = 12f;
-            if (WorldClockManager.Instance != null)
-            {
-                hour = WorldClockManager.Instance.CurrentHour + WorldClockManager.Instance.CurrentMinute / 60f;
-            }
-
+            float hour = hourOverride >= 0f ? hourOverride : (WorldClockManager.Instance != null ? WorldClockManager.Instance.CurrentHour + WorldClockManager.Instance.CurrentMinute / 60f : 12f);
             SetNightGlow(DayNightVisualController.IsDecorativeLightActive(hour));
         }
 

@@ -358,7 +358,7 @@ namespace VillaDelChef.Core
             }
 
             // Ensure camera has CameraController2D
-            Camera mainCam = Camera.main;
+            Camera mainCam = MainCameraCache.Get();
             if (mainCam != null && mainCam.GetComponent<CameraController2D>() == null)
             {
                 mainCam.gameObject.AddComponent<CameraController2D>();
@@ -453,15 +453,7 @@ namespace VillaDelChef.Core
 
         private void EnsurePhoneUI()
         {
-            if (FindAnyObjectByType<VillaDelChef.UI.PhoneUIController>() == null)
-            {
-                var phoneGO = new GameObject("VillaPhone_Runtime");
-                phoneGO.AddComponent<VillaDelChef.Phone.PhoneShopService>();
-                phoneGO.AddComponent<VillaDelChef.Phone.CustomRadioManager>();
-                phoneGO.AddComponent<VillaDelChef.Phone.SpotifyRemoteBridge>();
-                var phone = phoneGO.AddComponent<VillaDelChef.UI.PhoneUIController>();
-                phone.EnsureUIBuilt();
-            }
+            VillaDelChef.UI.PhoneUIController.EnsureInstalled();
         }
 
         public static Canvas GetScreenCanvas()
@@ -502,7 +494,8 @@ namespace VillaDelChef.Core
 
             if (result != null && result.renderMode == RenderMode.ScreenSpaceCamera && result.worldCamera == null)
             {
-                result.worldCamera = Camera.main ?? Object.FindAnyObjectByType<Camera>();
+                Camera fallbackCam = MainCameraCache.Get();
+                result.worldCamera = fallbackCam != null ? fallbackCam : Object.FindAnyObjectByType<Camera>();
                 result.planeDistance = 10f;
                 result.sortingOrder = 100;
             }
@@ -572,10 +565,23 @@ namespace VillaDelChef.Core
             playerObj.name = "PlayerAvatar_Chef";
             playerObj.tag = "Player";
 
-            // Posicionar en el pasillo central de cocina libre y transitable (fila y=3, x=13)
-            if (playerObj.transform.position.y < -11.0f || playerObj.transform.position.y > 15.0f || Mathf.Abs(playerObj.transform.position.y - (-6.2f)) < 0.2f)
+            Vector3 designatedSpawn = Vector3.zero;
+            bool hasDesignatedSpawn = false;
+
+            // Si regresa de una tienda comercial, restaurar la posición exterior exacta frente a la fachada
+            if (VillaDelChef.NPC.ShopTransitionManager.HasReturnPosition)
             {
-                playerObj.transform.position = new Vector3(-2.5f, -8.0f, 0f);
+                designatedSpawn = VillaDelChef.NPC.ShopTransitionManager.ReturnPosition;
+                hasDesignatedSpawn = true;
+                playerObj.transform.position = designatedSpawn;
+                VillaDelChef.NPC.ShopTransitionManager.HasReturnPosition = false;
+            }
+            // Posicionar en el pasillo central de cocina sólo si no hay posición de retorno y está fuera de límites
+            else if (playerObj.transform.position.y < -11.0f || playerObj.transform.position.y > 28.0f || Mathf.Abs(playerObj.transform.position.y - (-6.2f)) < 0.2f)
+            {
+                designatedSpawn = new Vector3(-2.5f, -8.0f, 0f);
+                hasDesignatedSpawn = true;
+                playerObj.transform.position = designatedSpawn;
             }
 
             var sr = playerObj.GetComponent<SpriteRenderer>();
@@ -632,10 +638,15 @@ namespace VillaDelChef.Core
                 playerController = playerObj.AddComponent<Characters.PlayerController>();
             }
 
-            if (VillaDelChef.NPC.ShopTransitionManager.HasReturnPosition)
+            if (hasDesignatedSpawn)
             {
-                playerObj.transform.position = VillaDelChef.NPC.ShopTransitionManager.ReturnPosition;
-                VillaDelChef.NPC.ShopTransitionManager.HasReturnPosition = false;
+                playerObj.transform.position = designatedSpawn;
+                var rb2d = playerObj.GetComponent<Rigidbody2D>();
+                if (rb2d != null)
+                {
+                    rb2d.position = designatedSpawn;
+                    rb2d.linearVelocity = Vector2.zero;
+                }
             }
 
             if (CameraController2D.Instance != null)
@@ -1301,6 +1312,7 @@ namespace VillaDelChef.Core
                             }
                         }
                     }
+                    t.RebindChairsToSlots();
                 }
             }
 
@@ -1880,7 +1892,7 @@ namespace VillaDelChef.Core
                 lWSR.sortingOrder = -40;
                 if (unlitMat != null) lWSR.sharedMaterial = unlitMat;
                 var lCol = leftWall.AddComponent<BoxCollider2D>();
-                lCol.size = new Vector2(1f, 15f);
+                lCol.size = new Vector2(0.92f, 14.92f);
 
                 // Right Border Wall
                 Vector3 rightWallPos = GridManager.Instance != null ? GridManager.Instance.GridToWorld(new Vector2Int(24, 1), 1, 15) : new Vector3(8.5f, -4f, 0f);
@@ -1894,7 +1906,7 @@ namespace VillaDelChef.Core
                 rWSR.sortingOrder = -40;
                 if (unlitMat != null) rWSR.sharedMaterial = unlitMat;
                 var rCol = rightWall.AddComponent<BoxCollider2D>();
-                rCol.size = new Vector2(1f, 15f);
+                rCol.size = new Vector2(0.92f, 14.92f);
 
                 // Bottom Border Wall
                 Vector3 bottomWallPos = GridManager.Instance != null ? GridManager.Instance.GridToWorld(new Vector2Int(7, 0), 18, 1) : new Vector3(0f, -11.5f, 0f);
@@ -1908,7 +1920,7 @@ namespace VillaDelChef.Core
                 bWSR.sortingOrder = -40;
                 if (unlitMat != null) bWSR.sharedMaterial = unlitMat;
                 var bCol = bottomWall.AddComponent<BoxCollider2D>();
-                bCol.size = new Vector2(18f, 1f);
+                bCol.size = new Vector2(17.92f, 0.92f);
 
                 // Top Partition Walls with doorway (Entrance between dining and garden)
                 Vector3 topWallLeftPos = GridManager.Instance != null ? GridManager.Instance.GridToWorld(new Vector2Int(7, 16), 7, 1) : new Vector3(-5f, 4.5f, 0f);
@@ -1922,7 +1934,7 @@ namespace VillaDelChef.Core
                 tWLSR.sortingOrder = -40;
                 if (unlitMat != null) tWLSR.sharedMaterial = unlitMat;
                 var tlCol = topWallL.AddComponent<BoxCollider2D>();
-                tlCol.size = new Vector2(7f, 1f);
+                tlCol.size = new Vector2(6.92f, 0.92f);
 
                 Vector3 topWallRightPos = GridManager.Instance != null ? GridManager.Instance.GridToWorld(new Vector2Int(18, 16), 7, 1) : new Vector3(5f, 4.5f, 0f);
                 GameObject topWallR = new GameObject("Wall_Top_Right");
@@ -1935,7 +1947,7 @@ namespace VillaDelChef.Core
                 tWRSR.sortingOrder = -40;
                 if (unlitMat != null) tWRSR.sharedMaterial = unlitMat;
                 var trCol = topWallR.AddComponent<BoxCollider2D>();
-                trCol.size = new Vector2(7f, 1f);
+                trCol.size = new Vector2(6.92f, 0.92f);
             }
         }
 
@@ -1960,13 +1972,13 @@ namespace VillaDelChef.Core
 
             var shops = new[]
             {
-                new { objectName = "Tienda_Pescaderia_Lucas",     id = "shop_marina",      name = "Pescadería de Marina",       npcId = "npc_marina",      x = -7.31f, y = 23.13f, pos = new Vector2Int(1, 20),  minLevel = 2 },
-                new { objectName = "Tienda_Carniceria_Bruno",     id = "shop_bruno",       name = "Carnicería de Bruno",        npcId = "npc_bruno",       x = -1.31f, y = 23.13f, pos = new Vector2Int(5, 20),  minLevel = 1 },
-                new { objectName = "Tienda_Verduleria_Elena",     id = "shop_elena",       name = "Verdulería de Elena",        npcId = "npc_elena",       x = 4.69f,  y = 23.13f, pos = new Vector2Int(9, 20),  minLevel = 1 },
-                new { objectName = "Tienda_Queseria_Sofia",       id = "shop_sofia",       name = "Quesería de Sofía",          npcId = "npc_sofia",       x = 10.28f, y = 23.14f, pos = new Vector2Int(25, 20), minLevel = 2 },
-                new { objectName = "Tienda_Panaderia_Tomas",      id = "shop_tomas",       name = "Panadería de Tomás",         npcId = "npc_tomas",       x = -7.41f, y = 15.87f, pos = new Vector2Int(13, 20), minLevel = 1 },
-                new { objectName = "Tienda_Especias_Condimentos", id = "shop_condimentos", name = "Especias de Don Amaro",      npcId = "npc_condimentos", x = -1.41f, y = 15.87f, pos = new Vector2Int(17, 20), minLevel = 1 },
-                new { objectName = "Tienda_Bazar_Amelia",         id = "shop_amelia",      name = "Bazar de Amelia",            npcId = "npc_amelia",      x = 4.59f,  y = 15.87f, pos = new Vector2Int(21, 20), minLevel = 3 }
+                new { objectName = "Tienda_Pescaderia_Marina",    id = "shop_marina",      name = "Pescadería de Marina",       npcId = "npc_marina",      x = -18f, y = 21f, pos = new Vector2Int(1, 20),  minLevel = 2 },
+                new { objectName = "Tienda_Carniceria_Bruno",     id = "shop_bruno",       name = "Carnicería de Bruno",        npcId = "npc_bruno",       x = -12f, y = 21f, pos = new Vector2Int(5, 20),  minLevel = 1 },
+                new { objectName = "Tienda_Verduleria_Elena",     id = "shop_elena",       name = "Verdulería de Elena",        npcId = "npc_elena",       x = -6f,  y = 21f, pos = new Vector2Int(9, 20),  minLevel = 1 },
+                new { objectName = "Tienda_Panaderia_Tomas",      id = "shop_tomas",       name = "Panadería de Tomás",         npcId = "npc_tomas",       x = 0f,   y = 21f, pos = new Vector2Int(13, 20), minLevel = 1 },
+                new { objectName = "Tienda_Especias_Condimentos", id = "shop_condimentos", name = "Especias del Valle",         npcId = "npc_condimentos", x = 6f,   y = 21f, pos = new Vector2Int(17, 20), minLevel = 1 },
+                new { objectName = "Tienda_Bazar_Amelia",         id = "shop_amelia",      name = "Bazar de Amelia",            npcId = "npc_amelia",      x = 12f,  y = 21f, pos = new Vector2Int(21, 20), minLevel = 3 },
+                new { objectName = "Tienda_Queseria_Sofia",       id = "shop_sofia",       name = "Quesería de Sofía",          npcId = "npc_sofia",       x = 18f,  y = 21f, pos = new Vector2Int(25, 20), minLevel = 2 }
             };
 
             foreach (var s in shops)

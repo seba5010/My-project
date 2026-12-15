@@ -14,6 +14,7 @@ namespace VillaDelChef.UI
         [Header("Menu Buttons")]
         public Button playButton;
         public Button continueButton;
+        public Button multiplayerButton;
         public Button optionsButton;
         public Button creditsButton;
         public Button quitButton;
@@ -52,7 +53,12 @@ namespace VillaDelChef.UI
             if (visualController == null) visualController = FindObjectOfType<VillaDelChef.UI.MainMenu.MainMenuVisualController>();
 #endif
 
-            Button[] buttons = { playButton, continueButton, optionsButton, creditsButton, quitButton,
+            if (multiplayerButton == null && playButton != null)
+            {
+                multiplayerButton = CreateFallbackMultiplayerButton();
+            }
+
+            Button[] buttons = { playButton, continueButton, multiplayerButton, optionsButton, creditsButton, quitButton,
                 confirmNewGameBtn, cancelNewGameBtn, closeOptionsButton, closeCreditsButton,
                 fpsToggle30Button, fpsToggle60Button };
             foreach (Button button in buttons)
@@ -74,6 +80,11 @@ namespace VillaDelChef.UI
                 continueButton.onClick.AddListener(OnContinueClicked);
             }
 
+            if (multiplayerButton != null)
+            {
+                multiplayerButton.onClick.RemoveListener(OnMultiplayerClicked);
+                multiplayerButton.onClick.AddListener(OnMultiplayerClicked);
+            }
             if (optionsButton != null) optionsButton.onClick.AddListener(OnOptionsClicked);
             if (closeOptionsButton != null) closeOptionsButton.onClick.AddListener(OnCloseOptionsClicked);
 
@@ -193,6 +204,73 @@ namespace VillaDelChef.UI
         {
             AudioManager.Instance?.PlayButtonClick();
             if (confirmNewGamePanel != null) confirmNewGamePanel.SetActive(false);
+        }
+
+        public void OnMultiplayerClicked()
+        {
+            AudioManager.Instance?.PlayButtonClick();
+            VillaDelChef.UI.Multiplayer.MultiplayerLobbyUI.ShowLobby();
+        }
+
+        private Button CreateFallbackMultiplayerButton()
+        {
+            Transform parent = playButton.transform.parent;
+            RectTransform parentRt = parent as RectTransform;
+            if (parentRt != null && parentRt.sizeDelta.y < 495f)
+            {
+                parentRt.sizeDelta = new Vector2(parentRt.sizeDelta.x, 500f);
+                // Reacomodar botones en columna limpia sin solapes (paso 62px)
+                SetAnchoredY(continueButton, 158f);
+                SetAnchoredY(playButton, 96f);
+                SetAnchoredY(optionsButton, -28f);
+                SetAnchoredY(creditsButton, -90f);
+                SetAnchoredY(quitButton, -152f);
+            }
+
+            GameObject btnGO = new GameObject("MultiplayerBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+            btnGO.transform.SetParent(parent, false);
+
+            int index = playButton != null ? playButton.transform.GetSiblingIndex() + 1 : 0;
+            btnGO.transform.SetSiblingIndex(index);
+
+            RectTransform rt = btnGO.GetComponent<RectTransform>();
+            RectTransform playRt = playButton.GetComponent<RectTransform>();
+            rt.anchorMin = playRt != null ? playRt.anchorMin : new Vector2(0.5f, 0.5f);
+            rt.anchorMax = playRt != null ? playRt.anchorMax : new Vector2(0.5f, 0.5f);
+            rt.pivot = playRt != null ? playRt.pivot : new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = playRt != null ? new Vector2(playRt.sizeDelta.x, 52f) : new Vector2(310f, 52f);
+            rt.anchoredPosition = new Vector2(0f, 34f);
+
+            Image img = btnGO.GetComponent<Image>();
+            img.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice")
+                      ?? Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice");
+            if (img.sprite != null) img.type = Image.Type.Sliced;
+            img.color = new Color(0.24f, 0.45f, 0.65f, 1f);
+            Button btn = btnGO.GetComponent<Button>();
+            btn.targetGraphic = img;
+
+            GameObject tGO = new GameObject("Text", typeof(RectTransform), typeof(Text));
+            tGO.transform.SetParent(btnGO.transform, false);
+            RectTransform trt = tGO.GetComponent<RectTransform>();
+            trt.anchorMin = Vector2.zero;
+            trt.anchorMax = Vector2.one;
+            trt.offsetMin = Vector2.zero;
+            trt.offsetMax = Vector2.zero;
+            Text txt = tGO.GetComponent<Text>();
+            txt.text = "MULTIJUGADOR";
+            UIFontHelper.ApplyCozyStyle(txt, 20, Color.white, true);
+            txt.alignment = TextAnchor.MiddleCenter;
+            txt.raycastTarget = false;
+
+            UIFontHelper.SetupButton(btn, 1.06f, 0.94f);
+            return btn;
+        }
+
+        private static void SetAnchoredY(Button btn, float y)
+        {
+            if (btn == null) return;
+            RectTransform rt = btn.GetComponent<RectTransform>();
+            if (rt != null) rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, y);
         }
 
         private void StartNewGameAndLoad()

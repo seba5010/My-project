@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Passed" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-06 19:21:05Z" end-time="2026-11-06 19:21:06Z" duration="0,7940084">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="779" result="Passed" start-time="2026-11-06 19:21:05Z" end-time="2026-11-06 19:21:06Z" duration="0.794008" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1886" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="779" result="Passed" start-time="2026-11-06 19:21:05Z" end-time="2026-11-06 19:21:06Z" duration="0.769127" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21876" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1887" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="779" result="Passed" start-time="2026-11-06 19:21:05Z" end-time="2026-11-06 19:21:06Z" duration="0.747158" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1894" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="470" result="Passed" start-time="2026-11-06 19:21:05Z" end-time="2026-11-06 19:21:06Z" duration="0.736250" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1621" name="PhoneShopAndHUDRefinementEditModeTests" fullname="VillaDelChef.EditorTests.PhoneShopAndHUDRefinementEditModeTests" classname="VillaDelChef.EditorTests.PhoneShopAndHUDRefinementEditModeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-06 19:21:05Z" end-time="2026-11-06 19:21:06Z" duration="0.692827" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1622" name="MarketButtonIsDeactivatedAndExcludedFromHUD" fullname="VillaDelChef.EditorTests.PhoneShopAndHUDRefinementEditModeTests.MarketButtonIsDeactivatedAndExcludedFromHUD" methodname="MarketButtonIsDeactivatedAndExcludedFromHUD" classname="VillaDelChef.EditorTests.PhoneShopAndHUDRefinementEditModeTests" runstate="Runnable" seed="1702500919" result="Passed" start-time="2026-11-06 19:21:05Z" end-time="2026-11-06 19:21:05Z" duration="0.428996" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1627" name="PhoneChatAvatars_ResolveCorrectlyAndNoPlaceholderSmileys" fullname="VillaDelChef.EditorTests.PhoneShopAndHUDRefinementEditModeTests.PhoneChatAvatars_ResolveCorrectlyAndNoPlaceholderSmileys" methodname="PhoneChatAvatars_ResolveCorrectlyAndNoPlaceholderSmileys" classname="VillaDelChef.EditorTests.PhoneShopAndHUDRefinementEditModeTests" runstate="Runnable" seed="86935571" result="Passed" start-time="2026-11-06 19:21:06Z" end-time="2026-11-06 19:21:06Z" duration="0.023558" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1623" name="PhoneShopCategories_AllReturnProducts" fullname="VillaDelChef.EditorTests.PhoneShopAndHUDRefinementEditModeTests.PhoneShopCategories_AllReturnProducts" methodname="PhoneShopCategories_AllReturnProducts" classname="VillaDelChef.EditorTests.PhoneShopAndHUDRefinementEditModeTests" runstate="Runnable" seed="1597634447" result="Passed" start-time="2026-11-06 19:21:06Z" end-time="2026-11-06 19:21:06Z" duration="0.211366" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1624" name="PhoneShopCategories_SemanticAccuracy" fullname="VillaDelChef.EditorTests.PhoneShopAndHUDRefinementEditModeTests.PhoneShopCategories_SemanticAccuracy" methodname="PhoneShopCategories_SemanticAccuracy" classname="VillaDelChef.EditorTests.PhoneShopAndHUDRefinementEditModeTests" runstate="Runnable" seed="2092130354" result="Passed" start-time="2026-11-06 19:21:06Z" end-time="2026-11-06 19:21:06Z" duration="0.001147" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1625" name="PhoneShopPricing_CalculateTotalMath" fullname="VillaDelChef.EditorTests.PhoneShopAndHUDRefinementEditModeTests.PhoneShopPricing_CalculateTotalMath" methodname="PhoneShopPricing_CalculateTotalMath" classname="VillaDelChef.EditorTests.PhoneShopAndHUDRefinementEditModeTests" runstate="Runnable" seed="1853598195" result="Passed" start-time="2026-11-06 19:21:06Z" end-time="2026-11-06 19:21:06Z" duration="0.000943" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1626" name="V8IdentityResolver_ResolvesAccentsAndPortraitsForRealNPCs" fullname="VillaDelChef.EditorTests.PhoneShopAndHUDRefinementEditModeTests.V8IdentityResolver_ResolvesAccentsAndPortraitsForRealNPCs" methodname="V8IdentityResolver_ResolvesAccentsAndPortraitsForRealNPCs" classname="VillaDelChef.EditorTests.PhoneShopAndHUDRefinementEditModeTests" runstate="Runnable" seed="1010868001" result="Passed" start-time="2026-11-06 19:21:06Z" end-time="2026-11-06 19:21:06Z" duration="0.000539" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

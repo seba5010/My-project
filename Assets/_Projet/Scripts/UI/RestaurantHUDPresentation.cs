@@ -228,6 +228,8 @@ namespace VillaDelChef.UI
 
         private void LayoutCounters(float levelWidth, float moneyWidth)
         {
+            EnsureSubCanvas(levelPanel);
+            EnsureSubCanvas(moneyPanel);
             Place(levelIcon.rectTransform, 10, 7, 24, 24);
             Style(hud.levelText, 16, UIDesignTheme.ColorTextDark, true, TextAnchor.MiddleLeft);
             PlaceText(hud.levelText, 38, 5, levelWidth - 48, 26);
@@ -259,6 +261,7 @@ namespace VillaDelChef.UI
         {
             if (clock == null) return;
             RectTransform clockRT = clock.transform as RectTransform;
+            EnsureSubCanvas(clockRT);
             if (clockRT != null)
             {
                 // La presentación responsive calcula el ancho disponible; no se
@@ -410,6 +413,15 @@ namespace VillaDelChef.UI
         private static void ReparentButton(Button button, RectTransform parent)
         {
             if (button != null) button.transform.SetParent(parent, false);
+        }
+
+        private static void EnsureSubCanvas(RectTransform rt)
+        {
+            if (rt == null) return;
+            Canvas sub = rt.GetComponent<Canvas>();
+            if (sub == null) sub = rt.gameObject.AddComponent<Canvas>();
+            sub.overrideSorting = false;
+            sub.pixelPerfect = false;
         }
 
         private static RectTransform NewRect(string name, Transform parent)

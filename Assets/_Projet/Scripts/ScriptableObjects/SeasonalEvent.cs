@@ -32,6 +32,9 @@ namespace VillaDelChef.ScriptableObjects
         [Tooltip("Se repite cada año")]
         public bool repeatsYearly = true;
 
+        [Tooltip("Si es verdadero, el restaurante permanece cerrado por festividad/evento comunal")]
+        public bool closesRestaurant = false;
+
         [Header("Recompensas")]
         public int coinReward = 0;
         public int xpReward = 0;

@@ -1546,6 +1546,7 @@ namespace VillaDelChef.Building
             if (selectedFurniture == null) return;
 
             ghostPreviewInstance = new GameObject("GhostPreview");
+            ghostPreviewInstance.transform.localScale = Vector3.one;
             SpriteRenderer sr = ghostPreviewInstance.AddComponent<SpriteRenderer>();
             sr.sortingOrder = 100;
             UpdateGhostVisuals();
@@ -1571,6 +1572,7 @@ namespace VillaDelChef.Building
                 sr.flipX = false;
                 ghostPreviewInstance.transform.rotation = Quaternion.identity;
             }
+            ghostPreviewInstance.transform.localScale = Vector3.one;
             KitchenFurniturePresentation.EnsurePreview(ghostPreviewInstance,selectedFurniture,currentRotation);
         }
 

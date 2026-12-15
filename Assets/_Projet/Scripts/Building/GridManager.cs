@@ -181,18 +181,33 @@ namespace VillaDelChef.Building
             // Muro inferior: (7..24, 0)
             for (int x = 7; x <= 24; x++) BlockStaticWall(x, 0);
 
-            // Muro superior izquierdo: (7..13, 16)
-            for (int x = 7; x <= 13; x++) BlockStaticWall(x, 16);
+            // Muro superior izquierdo: (7..13, 16..17) - cubre la huella fisica de Wall_Top_Left
+            for (int x = 7; x <= 13; x++)
+            {
+                BlockStaticWall(x, 16);
+                BlockStaticWall(x, 17);
+            }
 
-            // Muro superior derecho: (18..24, 16)
-            for (int x = 18; x <= 24; x++) BlockStaticWall(x, 16);
+            // Muro superior derecho: (18..24, 16..17) - cubre la huella fisica de Wall_Top_Right
+            for (int x = 18; x <= 24; x++)
+            {
+                BlockStaticWall(x, 16);
+                BlockStaticWall(x, 17);
+            }
 
-            // Vano de puerta principal: (14..17, 16) siempre transitable
+            // Vano de puerta principal: (14..17, 16..17) siempre transitable
             for (int x = 14; x <= 17; x++)
             {
-                if (!IsInsideGrid(x, 16)) continue;
-                cells[x, 16].isStaticObstacle = false;
-                cells[x, 16].isWalkable = true;
+                if (IsInsideGrid(x, 16))
+                {
+                    cells[x, 16].isStaticObstacle = false;
+                    cells[x, 16].isWalkable = true;
+                }
+                if (IsInsideGrid(x, 17))
+                {
+                    cells[x, 17].isStaticObstacle = false;
+                    cells[x, 17].isWalkable = true;
+                }
             }
         }
 
