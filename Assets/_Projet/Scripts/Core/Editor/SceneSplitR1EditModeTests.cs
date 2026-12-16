@@ -108,15 +108,17 @@ namespace VillaDelChef.EditorTests
                     $"02_Restaurant no debe contener el objeto urbano {cityChild}.");
             }
 
-            // Debe conservar Entrance_DoubleDoors con RestaurantExitDoorTrigger, expansiones y WorldBounds propios
+            // Debe conservar Entrance_DoubleDoors con RestaurantExitDoorTrigger, expansiones como habitaciones y WorldBounds propios
             GameObject entrance = FindInScene(mockRestaurantScene, "Entrance_DoubleDoors");
             Assert.IsNotNull(entrance, "02_Restaurant debe conservar Entrance_DoubleDoors.");
             Assert.IsNotNull(entrance.GetComponent<RestaurantExitDoorTrigger>(),
                 "Entrance_DoubleDoors debe tener RestaurantExitDoorTrigger.");
             Assert.IsNotNull(FindInScene(mockRestaurantScene, "ExpansionSign_exp_crops"),
                 "02_Restaurant debe conservar ExpansionSign_exp_crops.");
-            Assert.IsNotNull(FindInScene(mockRestaurantScene, PlazaCompositionBuilder.RestaurantPatioRootName),
-                "02_Restaurant debe tener patio perimetral cerrado.");
+            Assert.IsNull(FindInScene(mockRestaurantScene, PlazaCompositionBuilder.RestaurantPatioRootName),
+                "R1C: 02_Restaurant no debe tener patio exterior (Restaurant_Patio_Enclosure eliminado).");
+            Assert.IsNotNull(FindInScene(mockRestaurantScene, PlazaCompositionBuilder.RestaurantExpansionRoomsRootName),
+                "R1C: 02_Restaurant debe tener las 4 habitaciones interiores de expansión.");
             Assert.IsNotNull(FindInScene(mockRestaurantScene, PlazaCompositionBuilder.RestaurantWorldBoundsRootName),
                 "02_Restaurant debe tener WorldBounds propios.");
 
@@ -280,7 +282,7 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
-        public void RestaurantInterior_HasNoCityPavementObjects_AndNoFloorCementVicuna()
+        public void RestaurantInterior_HasNoExteriorRenderersOutsideBuildingAndRooms_AndNoCityPavement()
         {
             GameObject structRoot = CreateRootInScene(mockRestaurantScene, "--- RESTAURANT STRUCTURE & FLOORS ---");
             CreateChild(structRoot, "Floor_Dining");
@@ -290,12 +292,17 @@ namespace VillaDelChef.EditorTests
             CreateChild(structRoot, "Floor_Exterior_Ground (2)");
             CreateChild(structRoot, "Floor_Exterior_Ground (3)");
 
+            // Simular restos de patio R1B que deben ser destruidos definitivamente
+            GameObject oldPatio = CreateRootInScene(mockRestaurantScene, PlazaCompositionBuilder.RestaurantPatioRootName);
+            CreateChild(oldPatio, "Patio_Maicillo_Ground");
+            CreateChild(oldPatio, "Valley_Parronal_North");
+
             GameObject extRoot = CreateRootInScene(mockRestaurantScene, "--- EXTERIOR & FARMING ---");
             CreateChild(extRoot, "Entrance_Cobblestone_Walkway");
 
             PlazaCompositionBuilder.PolishRestaurantInteriorScene(mockRestaurantScene);
 
-            AssertNoCityPavementInRestaurant(mockRestaurantScene, "sintética");
+            AssertNoExteriorOrCityRenderersOutsideBuilding(mockRestaurantScene, "sintética");
 
             // Conservar pisos interiores protegidos (R18)
             Assert.IsNotNull(FindInScene(mockRestaurantScene, "Floor_Dining"), "Floor_Dining (R18) debe permanecer intacto.");
@@ -304,15 +311,16 @@ namespace VillaDelChef.EditorTests
             if (File.Exists(PlazaCompositionBuilder.RestaurantScenePath))
             {
                 Scene realRest = OpenRealSceneSingle(PlazaCompositionBuilder.RestaurantScenePath);
-                AssertNoCityPavementInRestaurant(realRest, "02_Restaurant.unity en disco");
+                AssertNoExteriorOrCityRenderersOutsideBuilding(realRest, "02_Restaurant.unity en disco");
             }
         }
 
         [Test]
-        public void RestaurantInterior_CameraBounds_StayInsidePatioPerimeterWall()
+        public void RestaurantInterior_CameraIsBlackBackground_FollowsPlayer_AndClampsToBuildingAndUnlockedRooms()
         {
             GameObject camGO = CreateRootInScene(mockRestaurantScene, "Main Camera");
-            camGO.AddComponent<Camera>();
+            Camera cam = camGO.AddComponent<Camera>();
+            cam.backgroundColor = new Color(0.36f, 0.45f, 0.30f, 1f);
             CameraController2D camCtrl = camGO.AddComponent<CameraController2D>();
             camCtrl.minBounds = new Vector2(-28f, -23f);
             camCtrl.maxBounds = new Vector2(91f, 61f);
@@ -320,30 +328,45 @@ namespace VillaDelChef.EditorTests
 
             PlazaCompositionBuilder.PolishRestaurantInteriorScene(mockRestaurantScene);
 
-            AssertCameraBoundsWithinPatio(mockRestaurantScene, "sintética");
+            AssertInteriorCameraContract(mockRestaurantScene, "sintética");
+
+            // Al desbloquear Room_Huerto, los límites dinámicos deben expandirse hacia el oeste
+            GameObject huertoRoomGO = FindInScene(mockRestaurantScene, "Room_Huerto");
+            Assert.IsNotNull(huertoRoomGO, "Debe existir Room_Huerto.");
+            RestaurantExpansionRoom huertoRoom = huertoRoomGO.GetComponent<RestaurantExpansionRoom>();
+            Assert.IsNotNull(huertoRoom, "Room_Huerto debe tener RestaurantExpansionRoom.");
+            huertoRoom.ApplyLockState(true, notifyCamera: false);
+            camCtrl.RefreshInteriorRoomBounds();
+            Assert.AreEqual(PlazaCompositionBuilder.HuertoZoneBounds.xMin, camCtrl.minBounds.x, 0.05f,
+                "Al desbloquear Room_Huerto, CameraController2D debe expandir minBounds.x a la habitación.");
 
             if (File.Exists(PlazaCompositionBuilder.RestaurantScenePath))
             {
                 Scene realRest = OpenRealSceneSingle(PlazaCompositionBuilder.RestaurantScenePath);
-                AssertCameraBoundsWithinPatio(realRest, "02_Restaurant.unity en disco");
+                AssertInteriorCameraContract(realRest, "02_Restaurant.unity en disco");
             }
         }
 
         [Test]
-        public void RestaurantInterior_PatioIsClosed_BfsFromDoorCannotEscapePerimeterWall()
+        public void RestaurantInterior_CustomerSpawnAtDoorThreshold_AndExpansionRoomsClosedWithoutPurchase()
         {
             GameObject extRoot = CreateRootInScene(mockRestaurantScene, "--- EXTERIOR & FARMING ---");
             GameObject door = CreateChild(extRoot, "Entrance_DoubleDoors");
             door.transform.position = new Vector3(0f, 4.75f, 0f);
 
+            GameObject cmGO = CreateRootInScene(mockRestaurantScene, "CustomerManager");
+            CustomerManager cm = cmGO.AddComponent<CustomerManager>();
+            cm.entranceGridPos = new Vector2Int(16, 16);
+            cm.exitGridPos = new Vector2Int(16, 16);
+
             PlazaCompositionBuilder.PolishRestaurantInteriorScene(mockRestaurantScene);
 
-            AssertPatioClosedByBfs(mockRestaurantScene, "sintética");
+            AssertCustomerSpawnAndClosedRooms(mockRestaurantScene, "sintética");
 
             if (File.Exists(PlazaCompositionBuilder.RestaurantScenePath))
             {
                 Scene realRest = OpenRealSceneSingle(PlazaCompositionBuilder.RestaurantScenePath);
-                AssertPatioClosedByBfs(realRest, "02_Restaurant.unity en disco");
+                AssertCustomerSpawnAndClosedRooms(realRest, "02_Restaurant.unity en disco");
             }
         }
 
@@ -374,8 +397,15 @@ namespace VillaDelChef.EditorTests
             }
         }
 
-        private static void AssertNoCityPavementInRestaurant(Scene scene, string label)
+        private static void AssertNoExteriorOrCityRenderersOutsideBuilding(Scene scene, string label)
         {
+            Assert.IsNull(FindInScene(scene, PlazaCompositionBuilder.RestaurantPatioRootName),
+                $"[{label}] Restaurant_Patio_Enclosure (R1B) debe haberse eliminado de 02_Restaurant.");
+            Assert.IsNull(FindInScene(scene, PlazaCompositionBuilder.RestaurantValleyBackdropRootName),
+                $"[{label}] Patio_Outer_Valley_Backdrop (R1B) debe haberse eliminado de 02_Restaurant.");
+            Assert.IsNull(FindInScene(scene, PlazaCompositionBuilder.RestaurantPerimeterWallRootName),
+                $"[{label}] Patio_Perimeter_Walls (R1B) debe haberse eliminado de 02_Restaurant.");
+
             GameObject[] roots = scene.GetRootGameObjects();
             for (int i = 0; i < roots.Length; i++)
             {
@@ -391,100 +421,83 @@ namespace VillaDelChef.EditorTests
                         $"[{label}] No debe existir '{n}' en 02_Restaurant.");
 
                     SpriteRenderer sr = go.GetComponent<SpriteRenderer>();
-                    if (sr != null && sr.sprite != null)
+                    if (sr != null && sr.enabled)
                     {
-                        bool isCityCement = sr.sprite.name.IndexOf("floor_cement_vicuna", StringComparison.OrdinalIgnoreCase) >= 0;
-                        Assert.IsFalse(isCityCement,
-                            $"[{label}] '{n}' usa pavimento de ciudad floor_cement_vicuna en 02_Restaurant.");
+                        if (sr.sprite != null)
+                        {
+                            string sName = sr.sprite.name;
+                            Assert.IsFalse(sName.IndexOf("floor_cement_vicuna", StringComparison.OrdinalIgnoreCase) >= 0,
+                                $"[{label}] '{n}' usa pavimento de ciudad floor_cement_vicuna en 02_Restaurant.");
+                            Assert.IsFalse(sName.IndexOf("maicillo", StringComparison.OrdinalIgnoreCase) >= 0,
+                                $"[{label}] '{n}' usa maicillo exterior en 02_Restaurant.");
+                            Assert.IsFalse(sName.IndexOf("parronal", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                           sName.IndexOf("patio_parron", StringComparison.OrdinalIgnoreCase) >= 0,
+                                $"[{label}] '{n}' usa parronal exterior en 02_Restaurant.");
+                            Assert.IsFalse(sName.IndexOf("decor_arbol_pimiento", StringComparison.OrdinalIgnoreCase) >= 0,
+                                $"[{label}] '{n}' usa árbol exterior en 02_Restaurant.");
+                        }
+
+                        Vector3 pos = go.transform.position;
+                        Assert.IsTrue(
+                            PlazaCompositionBuilder.IsPointInsideBuildingOrExpansionRooms(new Vector2(pos.x, pos.y), 1.0f),
+                            $"[{label}] SpriteRenderer '{n}' en ({pos.x:F2}, {pos.y:F2}) queda fuera del edificio y sus 4 habitaciones de expansión.");
                     }
                 }
             }
         }
 
-        private static void AssertCameraBoundsWithinPatio(Scene scene, string label)
+        private static void AssertInteriorCameraContract(Scene scene, string label)
         {
+            Camera cam = FindComponentInScene<Camera>(scene);
+            Assert.IsNotNull(cam, $"[{label}] Debe existir Main Camera en 02_Restaurant.");
+            Assert.AreEqual(CameraClearFlags.SolidColor, cam.clearFlags,
+                $"[{label}] Main Camera debe usar SolidColor para fondo negro puro.");
+            Assert.AreEqual(0f, cam.backgroundColor.r, 0.01f, $"[{label}] Fondo de cámara debe ser negro (R=0).");
+            Assert.AreEqual(0f, cam.backgroundColor.g, 0.01f, $"[{label}] Fondo de cámara debe ser negro (G=0).");
+            Assert.AreEqual(0f, cam.backgroundColor.b, 0.01f, $"[{label}] Fondo de cámara debe ser negro (B=0).");
+
             CameraController2D camCtrl = FindComponentInScene<CameraController2D>(scene);
             Assert.IsNotNull(camCtrl, $"[{label}] Main Camera debe tener CameraController2D.");
             Assert.IsTrue(camCtrl.useCustomBounds, $"[{label}] CameraController2D.useCustomBounds debe ser true en 02_Restaurant.");
-            Assert.GreaterOrEqual(camCtrl.minBounds.x, PlazaCompositionBuilder.RestaurantWorldMinX - 0.05f,
-                $"[{label}] minBounds.x debe quedar dentro del muro oeste.");
-            Assert.LessOrEqual(camCtrl.maxBounds.x, PlazaCompositionBuilder.RestaurantWorldMaxX + 0.05f,
-                $"[{label}] maxBounds.x debe quedar dentro del muro este.");
-            Assert.GreaterOrEqual(camCtrl.minBounds.y, PlazaCompositionBuilder.RestaurantWorldMinY - 0.05f,
-                $"[{label}] minBounds.y debe quedar dentro del muro sur.");
-            Assert.LessOrEqual(camCtrl.maxBounds.y, PlazaCompositionBuilder.RestaurantWorldMaxY + 0.05f,
-                $"[{label}] maxBounds.y debe quedar dentro del muro norte.");
+            Assert.IsTrue(camCtrl.dynamicRoomBounds, $"[{label}] CameraController2D.dynamicRoomBounds debe ser true en 02_Restaurant.");
+            Assert.IsTrue(camCtrl.isFollowing, $"[{label}] CameraController2D debe seguir al jugador centrado.");
+            Assert.LessOrEqual(camCtrl.defaultZoom, 5.5f, $"[{label}] Zoom por defecto debe ser cercano para legibilidad móvil.");
+            Assert.AreEqual(PlazaCompositionBuilder.RestaurantBuildingBounds.xMin, camCtrl.minBounds.x, 0.05f,
+                $"[{label}] minBounds.x inicial debe ajustarse al muro oeste del edificio.");
+            Assert.AreEqual(PlazaCompositionBuilder.RestaurantBuildingBounds.xMax, camCtrl.maxBounds.x, 0.05f,
+                $"[{label}] maxBounds.x inicial debe ajustarse al muro este del edificio.");
+            Assert.AreEqual(PlazaCompositionBuilder.RestaurantBuildingBounds.yMin, camCtrl.minBounds.y, 0.05f,
+                $"[{label}] minBounds.y inicial debe ajustarse al muro sur del edificio.");
+            Assert.AreEqual(PlazaCompositionBuilder.RestaurantBuildingBounds.yMax, camCtrl.maxBounds.y, 0.05f,
+                $"[{label}] maxBounds.y inicial debe ajustarse al muro norte del edificio.");
         }
 
-        private static void AssertPatioClosedByBfs(Scene scene, string label)
+        private static void AssertCustomerSpawnAndClosedRooms(Scene scene, string label)
         {
-            var wallBoxes = new List<Bounds>();
-            CollectSolidBoxBounds(FindInScene(scene, PlazaCompositionBuilder.RestaurantPerimeterWallRootName), wallBoxes);
-            CollectSolidBoxBounds(FindInScene(scene, PlazaCompositionBuilder.RestaurantWorldBoundsRootName), wallBoxes);
-            Assert.GreaterOrEqual(wallBoxes.Count, 4,
-                $"[{label}] El patio debe tener al menos 4 colliders perimetrales sólidos.");
-
-            // BFS sobre grilla de 0.5u iniciando frente a Entrance_DoubleDoors (0, 6.5) dentro del patio
-            const float step = 0.5f;
-            float minLimitX = PlazaCompositionBuilder.RestaurantWorldMinX - 1.5f;
-            float maxLimitX = PlazaCompositionBuilder.RestaurantWorldMaxX + 1.5f;
-            float minLimitY = PlazaCompositionBuilder.RestaurantWorldMinY - 1.5f;
-            float maxLimitY = PlazaCompositionBuilder.RestaurantWorldMaxY + 1.5f;
-
-            var startCell = new Vector2Int(0, Mathf.RoundToInt(6.5f / step));
-            var visited = new HashSet<Vector2Int> { startCell };
-            var queue = new Queue<Vector2Int>();
-            queue.Enqueue(startCell);
-
-            Vector2Int[] dirs = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
-            while (queue.Count > 0)
+            CustomerManager cm = FindComponentInScene<CustomerManager>(scene);
+            if (cm != null)
             {
-                Vector2Int cur = queue.Dequeue();
-                float wx = cur.x * step;
-                float wy = cur.y * step;
-
-                bool escaped = wx < minLimitX || wx > maxLimitX || wy < minLimitY || wy > maxLimitY;
-                Assert.IsFalse(escaped,
-                    $"[{label}] BFS desde la puerta escapó del muro perimetral en ({wx:F1}, {wy:F1}).");
-
-                for (int d = 0; d < dirs.Length; d++)
-                {
-                    Vector2Int nxt = cur + dirs[d];
-                    if (visited.Contains(nxt)) continue;
-
-                    Vector3 pt = new Vector3(nxt.x * step, nxt.y * step, 0f);
-                    if (IsBlockedByWall(pt, wallBoxes)) continue;
-
-                    visited.Add(nxt);
-                    queue.Enqueue(nxt);
-                }
+                Assert.AreEqual(PlazaCompositionBuilder.CanonicalCustomerEntranceGridPos, cm.entranceGridPos,
+                    $"[{label}] CustomerManager.entranceGridPos debe estar en el umbral interior de Entrance_DoubleDoors (16, 15).");
+                Assert.AreEqual(PlazaCompositionBuilder.CanonicalCustomerEntranceGridPos, cm.exitGridPos,
+                    $"[{label}] CustomerManager.exitGridPos debe estar en el umbral interior de Entrance_DoubleDoors (16, 15).");
             }
 
-            Assert.Greater(visited.Count, 20, $"[{label}] El área transitable frente a la puerta debe estar despejada.");
-        }
-
-        private static void CollectSolidBoxBounds(GameObject root, List<Bounds> output)
-        {
-            if (root == null) return;
-            BoxCollider2D[] cols = root.GetComponentsInChildren<BoxCollider2D>(true);
-            for (int i = 0; i < cols.Length; i++)
+            string[] expectedRooms = { "Room_Huerto", "Room_Terraza", "Room_Taller", "Room_Mercado" };
+            for (int i = 0; i < expectedRooms.Length; i++)
             {
-                BoxCollider2D col = cols[i];
-                if (col == null || !col.enabled || col.isTrigger) continue;
-                Vector3 center = col.transform.TransformPoint(col.offset);
-                Vector3 lossy = col.transform.lossyScale;
-                Vector3 size = new Vector3(Mathf.Abs(col.size.x * lossy.x), Mathf.Abs(col.size.y * lossy.y), 2f);
-                output.Add(new Bounds(new Vector3(center.x, center.y, 0f), size));
+                GameObject roomGO = FindInScene(scene, expectedRooms[i]);
+                Assert.IsNotNull(roomGO, $"[{label}] Debe existir la habitación de expansión '{expectedRooms[i]}'.");
+                RestaurantExpansionRoom room = roomGO.GetComponent<RestaurantExpansionRoom>();
+                Assert.IsNotNull(room, $"[{label}] '{expectedRooms[i]}' debe tener componente RestaurantExpansionRoom.");
+                Assert.IsFalse(room.IsUnlocked, $"[{label}] '{expectedRooms[i]}' debe iniciar bloqueada sin compra.");
+                Assert.IsNotNull(room.lockedDoorBlocker, $"[{label}] '{expectedRooms[i]}' debe tener bloqueador de muro sellado.");
+                Assert.IsTrue(room.lockedDoorBlocker.activeSelf, $"[{label}] Bloqueador de '{expectedRooms[i]}' debe estar activo sin compra.");
+                Assert.IsNotNull(room.openDoorVisual, $"[{label}] '{expectedRooms[i]}' debe tener referencia a puerta interior abierta.");
+                Assert.IsFalse(room.openDoorVisual.activeSelf, $"[{label}] Puerta interior abierta de '{expectedRooms[i]}' debe estar oculta sin compra.");
+                Assert.IsNotNull(room.openDoorTrigger, $"[{label}] '{expectedRooms[i]}' debe tener trigger de puerta interior.");
+                Assert.IsFalse(room.openDoorTrigger.enabled, $"[{label}] Trigger de puerta de '{expectedRooms[i]}' debe estar deshabilitado sin compra.");
             }
-        }
-
-        private static bool IsBlockedByWall(Vector3 point, List<Bounds> wallBoxes)
-        {
-            for (int i = 0; i < wallBoxes.Count; i++)
-            {
-                if (wallBoxes[i].Contains(point)) return true;
-            }
-            return false;
         }
 
         private static void AssertSixCropPlotsInsideHuerto(Scene scene, string label)

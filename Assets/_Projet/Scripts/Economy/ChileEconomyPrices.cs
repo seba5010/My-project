@@ -18,6 +18,26 @@ namespace VillaDelChef.Economy
         public const int CatalogYear = 2026;
         public const int SuggestedTipPercent = 10; // Propina sugerida en restaurantes chilenos; voluntaria.
 
+        /// <summary>
+        /// Tarifa real aproximada de micro / taxi colectivo urbano dentro del radio urbano de Vicuña
+        /// (Región de Coquimbo, Chile, referencia 2025-2026: $600-$800 CLP urbano local; $700 CLP canónico).
+        /// </summary>
+        public const int MicroFareLocalVicunaClp = 700;
+
+        /// <summary>
+        /// Tarifa de micro / colectivo con tramo periférico hacia o desde el Mirador Cerro de La Virgen
+        /// (referencia real 2025-2026 en Vicuña para recorrido extendido al cerro: $1.000 CLP).
+        /// </summary>
+        public const int MicroFareMiradorVicunaClp = 1000;
+
+        /// <summary>
+        /// Retorna la tarifa en CLP para un viaje rápido entre paraderos de micro/colectivo en Vicuña.
+        /// </summary>
+        public static int GetFastTravelFareClp(bool involvesMirador)
+        {
+            return involvesMirador ? MicroFareMiradorVicunaClp : MicroFareLocalVicunaClp;
+        }
+
         private static readonly Dictionary<string, int> IngredientUnitPrices = Map(@"
 agua_potable:40;aji_chileno:100;aji_color:200;albahaca:100;apple:120;arroz:220;
 azucar:80;bacon:180;banana:120;blueberry:70;bread:80;cabrito_crudo:1350;cafe_molido:300;

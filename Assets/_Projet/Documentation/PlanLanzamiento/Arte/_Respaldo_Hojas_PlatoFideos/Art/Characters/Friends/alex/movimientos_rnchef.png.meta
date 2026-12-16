@@ -1,0 +1,2732 @@
+fileFormatVersion: 2
+guid: d793d712ff4c05045b81ef6476a42d1d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8314207568500663837
+    second: movimientos_rnchef_0
+  - first:
+      213: -7898025011058271125
+    second: movimientos_rnchef_1
+  - first:
+      213: 6648987205605735270
+    second: movimientos_rnchef_2
+  - first:
+      213: 8145120259850410262
+    second: movimientos_rnchef_3
+  - first:
+      213: -8713264978082234366
+    second: movimientos_rnchef_4
+  - first:
+      213: 1316270926173303065
+    second: movimientos_rnchef_5
+  - first:
+      213: 8023402326799629932
+    second: movimientos_rnchef_6
+  - first:
+      213: 5828943675364552629
+    second: movimientos_rnchef_7
+  - first:
+      213: -4621258489513088165
+    second: movimientos_rnchef_8
+  - first:
+      213: 6346624334455454041
+    second: movimientos_rnchef_9
+  - first:
+      213: -4312495169843146941
+    second: movimientos_rnchef_10
+  - first:
+      213: -2257012948924332063
+    second: movimientos_rnchef_11
+  - first:
+      213: 900880783481021591
+    second: movimientos_rnchef_12
+  - first:
+      213: -1136659989893206901
+    second: movimientos_rnchef_13
+  - first:
+      213: -1154628068637170117
+    second: movimientos_rnchef_14
+  - first:
+      213: 4324420058109421891
+    second: movimientos_rnchef_15
+  - first:
+      213: 8997741308360692211
+    second: movimientos_rnchef_16
+  - first:
+      213: -5694922619600257665
+    second: movimientos_rnchef_17
+  - first:
+      213: 1852009442530214522
+    second: movimientos_rnchef_18
+  - first:
+      213: 8141152425581243274
+    second: movimientos_rnchef_19
+  - first:
+      213: -5617143486523236035
+    second: movimientos_rnchef_20
+  - first:
+      213: -3808832193001976159
+    second: movimientos_rnchef_21
+  - first:
+      213: -3922960559708441026
+    second: movimientos_rnchef_22
+  - first:
+      213: 4674425791671371255
+    second: movimientos_rnchef_23
+  - first:
+      213: 2048563258055891726
+    second: movimientos_rnchef_24
+  - first:
+      213: -4602239625209654265
+    second: movimientos_rnchef_25
+  - first:
+      213: 941932289288595659
+    second: movimientos_rnchef_26
+  - first:
+      213: -9212865074401749483
+    second: movimientos_rnchef_27
+  - first:
+      213: -6075070774215357870
+    second: movimientos_rnchef_28
+  - first:
+      213: -3988106569027038552
+    second: movimientos_rnchef_29
+  - first:
+      213: -7589508155005664766
+    second: movimientos_rnchef_30
+  - first:
+      213: -5805090460047516942
+    second: movimientos_rnchef_31
+  - first:
+      213: 6796255133964849980
+    second: movimientos_rnchef_32
+  - first:
+      213: -1246097196841098369
+    second: movimientos_rnchef_33
+  - first:
+      213: -284460048068695667
+    second: movimientos_rnchef_34
+  - first:
+      213: -35309409445510276
+    second: movimientos_rnchef_35
+  - first:
+      213: -3666999892883539412
+    second: movimientos_rnchef_36
+  - first:
+      213: -6156995055669838344
+    second: movimientos_rnchef_37
+  - first:
+      213: 2039503003570232158
+    second: movimientos_rnchef_38
+  - first:
+      213: -4284106720452543836
+    second: movimientos_rnchef_39
+  - first:
+      213: 7936105000563514762
+    second: movimientos_rnchef_40
+  - first:
+      213: 4061893541289279728
+    second: movimientos_rnchef_41
+  - first:
+      213: -5396779768758526730
+    second: movimientos_rnchef_42
+  - first:
+      213: -884827626795683470
+    second: movimientos_rnchef_43
+  - first:
+      213: -819146805231605313
+    second: movimientos_rnchef_44
+  - first:
+      213: 4945911078907293952
+    second: movimientos_rnchef_45
+  - first:
+      213: 2020971729871060485
+    second: movimientos_rnchef_46
+  - first:
+      213: -8838767300713445013
+    second: movimientos_rnchef_47
+  - first:
+      213: 3658940294234685272
+    second: movimientos_rnchef_48
+  - first:
+      213: 8648635960464041736
+    second: movimientos_rnchef_49
+  - first:
+      213: -574538716680767227
+    second: movimientos_rnchef_50
+  - first:
+      213: -689231963820621490
+    second: movimientos_rnchef_51
+  - first:
+      213: 2790629136202506579
+    second: movimientos_rnchef_52
+  - first:
+      213: 2528500543350434880
+    second: movimientos_rnchef_53
+  - first:
+      213: 1243841292229389165
+    second: movimientos_rnchef_54
+  - first:
+      213: 610487514881292937
+    second: movimientos_rnchef_55
+  - first:
+      213: 2861934058957054692
+    second: movimientos_rnchef_56
+  - first:
+      213: 4994738109464532502
+    second: movimientos_rnchef_57
+  - first:
+      213: -8853351087139276612
+    second: movimientos_rnchef_58
+  - first:
+      213: -1866376292203445771
+    second: movimientos_rnchef_59
+  - first:
+      213: 3623912834271862005
+    second: movimientos_rnchef_60
+  - first:
+      213: -4889608673960752880
+    second: movimientos_rnchef_61
+  - first:
+      213: -1341394213039279769
+    second: movimientos_rnchef_62
+  - first:
+      213: 3622858742820344794
+    second: movimientos_rnchef_63
+  - first:
+      213: -5183026827410737129
+    second: movimientos_rnchef_64
+  - first:
+      213: -6009786636356911274
+    second: movimientos_rnchef_65
+  - first:
+      213: -5806718009241194173
+    second: movimientos_rnchef_66
+  - first:
+      213: -3414843396192179324
+    second: movimientos_rnchef_67
+  - first:
+      213: 1653065538722002190
+    second: movimientos_rnchef_68
+  - first:
+      213: 8009747549322976154
+    second: movimientos_rnchef_69
+  - first:
+      213: -74996047338028748
+    second: movimientos_rnchef_70
+  - first:
+      213: -8379526002081131932
+    second: movimientos_rnchef_71
+  - first:
+      213: 7132026797122791750
+    second: movimientos_rnchef_72
+  - first:
+      213: 3107476729924311687
+    second: movimientos_rnchef_73
+  - first:
+      213: -3649251911018651240
+    second: movimientos_rnchef_74
+  - first:
+      213: -3184525891273833661
+    second: movimientos_rnchef_75
+  - first:
+      213: -8748187880045035139
+    second: movimientos_rnchef_76
+  - first:
+      213: 6166812264598638669
+    second: movimientos_rnchef_77
+  - first:
+      213: -7782408517331162107
+    second: movimientos_rnchef_78
+  - first:
+      213: 3545563411194317539
+    second: movimientos_rnchef_79
+  - first:
+      213: -6278229281102934243
+    second: movimientos_rnchef_80
+  - first:
+      213: 3419301171754158302
+    second: movimientos_rnchef_81
+  - first:
+      213: 6101218812020551254
+    second: movimientos_rnchef_82
+  - first:
+      213: -5297689786163803422
+    second: movimientos_rnchef_83
+  - first:
+      213: 9014230854330946792
+    second: movimientos_rnchef_84
+  - first:
+      213: 4313688447936557873
+    second: movimientos_rnchef_85
+  - first:
+      213: 7403203856246270046
+    second: movimientos_rnchef_86
+  - first:
+      213: 5326271781019633152
+    second: movimientos_rnchef_87
+  - first:
+      213: -1120637229587645573
+    second: movimientos_rnchef_88
+  - first:
+      213: 8995496024053175674
+    second: movimientos_rnchef_89
+  - first:
+      213: 5467535327468566700
+    second: movimientos_rnchef_90
+  - first:
+      213: 291393115108012829
+    second: movimientos_rnchef_91
+  - first:
+      213: 4356016142331211411
+    second: movimientos_rnchef_92
+  - first:
+      213: -8357763461169234117
+    second: movimientos_rnchef_93
+  - first:
+      213: 2242079362389573427
+    second: movimientos_rnchef_94
+  - first:
+      213: -387159661382515769
+    second: movimientos_rnchef_95
+  - first:
+      213: 3045577187330294115
+    second: movimientos_rnchef_96
+  - first:
+      213: -1176778250436854646
+    second: movimientos_rnchef_97
+  - first:
+      213: -2550534341254218431
+    second: movimientos_rnchef_98
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 28.736841
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimientos_rnchef_0
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 3429
+        width: 157
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e957aa54400e9c80800000000000000
+      internalID: -8314207568500663837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_1
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 3429
+        width: 156
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6c98b41914946290800000000000000
+      internalID: -7898025011058271125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_2
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 3429
+        width: 156
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66b3f3ab2a2f54c50800000000000000
+      internalID: 6648987205605735270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_3
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 3429
+        width: 156
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 619983db8b7490170800000000000000
+      internalID: 8145120259850410262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_4
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 3429
+        width: 156
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2008e83daa3441780800000000000000
+      internalID: -8713264978082234366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_5
+      rect:
+        serializedVersion: 2
+        x: 1626
+        y: 3429
+        width: 157
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 911fbb6fe65544210800000000000000
+      internalID: 1316270926173303065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_6
+      rect:
+        serializedVersion: 2
+        x: 1935
+        y: 3429
+        width: 159
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6e3fea08e9d85f60800000000000000
+      internalID: 8023402326799629932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_7
+      rect:
+        serializedVersion: 2
+        x: 2248
+        y: 3429
+        width: 154
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bf2dd1c36194e050800000000000000
+      internalID: 5828943675364552629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_8
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 3119
+        width: 167
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b605563edfddfb0800000000000000
+      internalID: -4621258489513088165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_9
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 3119
+        width: 167
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9593112d43db31850800000000000000
+      internalID: 6346624334455454041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_10
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 3119
+        width: 163
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34f49e9dd70f624c0800000000000000
+      internalID: -4312495169843146941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_11
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 3119
+        width: 169
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e788ed5eaa7da0e0800000000000000
+      internalID: -2257012948924332063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_12
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 3119
+        width: 166
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 794ac5cac42908c00800000000000000
+      internalID: 900880783481021591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_13
+      rect:
+        serializedVersion: 2
+        x: 1622
+        y: 3119
+        width: 165
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c2400f2c5c930f0800000000000000
+      internalID: -1136659989893206901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_14
+      rect:
+        serializedVersion: 2
+        x: 1931
+        y: 3119
+        width: 167
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36af2993efe9ffe0800000000000000
+      internalID: -1154628068637170117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_15
+      rect:
+        serializedVersion: 2
+        x: 2242
+        y: 3119
+        width: 165
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349af2f812d630c30800000000000000
+      internalID: 4324420058109421891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_16
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 2809
+        width: 167
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f192b14c066edc70800000000000000
+      internalID: 8997741308360692211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_17
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 2809
+        width: 166
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7db36bec0297f0b0800000000000000
+      internalID: -5694922619600257665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_18
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 2809
+        width: 169
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a72ceae86c8a3b910800000000000000
+      internalID: 1852009442530214522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_19
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 2809
+        width: 171
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8b64155ffe2bf070800000000000000
+      internalID: 8141152425581243274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_20
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 2809
+        width: 165
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d31226982c5eb02b0800000000000000
+      internalID: -5617143486523236035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_21
+      rect:
+        serializedVersion: 2
+        x: 1622
+        y: 2809
+        width: 165
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae8b0fec4f442bc0800000000000000
+      internalID: -3808832193001976159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_22
+      rect:
+        serializedVersion: 2
+        x: 1930
+        y: 2809
+        width: 169
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e36f5bad728de89c0800000000000000
+      internalID: -3922960559708441026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_23
+      rect:
+        serializedVersion: 2
+        x: 2242
+        y: 2809
+        width: 165
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f50f79cd75eed040800000000000000
+      internalID: 4674425791671371255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_24
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 2499
+        width: 168
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0b9650fd65fd6c10800000000000000
+      internalID: 2048563258055891726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_25
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 2499
+        width: 166
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 704d620d17f8120c0800000000000000
+      internalID: -4602239625209654265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_26
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 2499
+        width: 167
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc864813d6a621d00800000000000000
+      internalID: 941932289288595659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_27
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 2499
+        width: 169
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5165ea4d604552080800000000000000
+      internalID: -9212865074401749483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_28
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 2499
+        width: 165
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25a4985615301bba0800000000000000
+      internalID: -6075070774215357870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_29
+      rect:
+        serializedVersion: 2
+        x: 1622
+        y: 2499
+        width: 165
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a2ddb2943667a8c0800000000000000
+      internalID: -3988106569027038552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_30
+      rect:
+        serializedVersion: 2
+        x: 1930
+        y: 2499
+        width: 169
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20205f04b86aca690800000000000000
+      internalID: -7589508155005664766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_31
+      rect:
+        serializedVersion: 2
+        x: 2241
+        y: 2499
+        width: 167
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fadbd7bbfc207fa0800000000000000
+      internalID: -5805090460047516942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_32
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 2189
+        width: 173
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3356e64906215e50800000000000000
+      internalID: 6796255133964849980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_33
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 2189
+        width: 174
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f732daa9339f4bee0800000000000000
+      internalID: -1246097196841098369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_34
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 2189
+        width: 174
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d89231ae7156d0cf0800000000000000
+      internalID: -284460048068695667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_35
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 2189
+        width: 176
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7385c8774e828ff0800000000000000
+      internalID: -35309409445510276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_36
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 2189
+        width: 168
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2af749a6033c1dc0800000000000000
+      internalID: -3666999892883539412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_37
+      rect:
+        serializedVersion: 2
+        x: 1622
+        y: 2189
+        width: 165
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fd76f63e95fd8aa0800000000000000
+      internalID: -6156995055669838344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_38
+      rect:
+        serializedVersion: 2
+        x: 1931
+        y: 2189
+        width: 168
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5b552e0d25cd4c10800000000000000
+      internalID: 2039503003570232158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_39
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 2189
+        width: 169
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aaff8bc2abcb84c0800000000000000
+      internalID: -4284106720452543836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_40
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 1879
+        width: 175
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8d1ac26375b22e60800000000000000
+      internalID: 7936105000563514762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_41
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 1879
+        width: 173
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f0400ca7aebe5830800000000000000
+      internalID: 4061893541289279728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_42
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 1879
+        width: 177
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc1228c469ca15b0800000000000000
+      internalID: -5396779768758526730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_43
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 1879
+        width: 173
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 271346126f578b3f0800000000000000
+      internalID: -884827626795683470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_44
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 1879
+        width: 170
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb92647125ec1a4f0800000000000000
+      internalID: -819146805231605313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_45
+      rect:
+        serializedVersion: 2
+        x: 1619
+        y: 1879
+        width: 172
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00130f4fbe763a440800000000000000
+      internalID: 4945911078907293952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_46
+      rect:
+        serializedVersion: 2
+        x: 1927
+        y: 1879
+        width: 175
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e321ca41feb0c10800000000000000
+      internalID: 2020971729871060485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_47
+      rect:
+        serializedVersion: 2
+        x: 2239
+        y: 1879
+        width: 172
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6903a448f3665580800000000000000
+      internalID: -8838767300713445013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_48
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 1569
+        width: 171
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85fb83ccfca27c230800000000000000
+      internalID: 3658940294234685272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_49
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 1569
+        width: 174
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 807e0276590260870800000000000000
+      internalID: 8648635960464041736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_50
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 1569
+        width: 175
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 509b88ac414d608f0800000000000000
+      internalID: -574538716680767227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_51
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 1569
+        width: 177
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4180ac3e2b5f66f0800000000000000
+      internalID: -689231963820621490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_52
+      rect:
+        serializedVersion: 2
+        x: 1307
+        y: 1569
+        width: 175
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 351a43bf96e4ab620800000000000000
+      internalID: 2790629136202506579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_53
+      rect:
+        serializedVersion: 2
+        x: 1617
+        y: 1569
+        width: 175
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ce8ccf8d9071320800000000000000
+      internalID: 2528500543350434880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_54
+      rect:
+        serializedVersion: 2
+        x: 1928
+        y: 1569
+        width: 173
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6bab4ca013034110800000000000000
+      internalID: 1243841292229389165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_55
+      rect:
+        serializedVersion: 2
+        x: 2238
+        y: 1569
+        width: 174
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98a7f480923e87800800000000000000
+      internalID: 610487514881292937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_56
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 1259
+        width: 172
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e22aba0dd1a7b720800000000000000
+      internalID: 2861934058957054692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_57
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 1259
+        width: 172
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6165db8e8dfd05540800000000000000
+      internalID: 4994738109464532502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_58
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 1259
+        width: 171
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb8be33e714922580800000000000000
+      internalID: -8853351087139276612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_59
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 1259
+        width: 175
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f1c00696ac4916e0800000000000000
+      internalID: -1866376292203445771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_60
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 1259
+        width: 169
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fcd0cfb589ba4230800000000000000
+      internalID: 3623912834271862005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_61
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 1259
+        width: 169
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01986e931de942cb0800000000000000
+      internalID: -4889608673960752880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_62
+      rect:
+        serializedVersion: 2
+        x: 1930
+        y: 1259
+        width: 170
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 761770cf119626de0800000000000000
+      internalID: -1341394213039279769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_63
+      rect:
+        serializedVersion: 2
+        x: 2239
+        y: 1259
+        width: 171
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad39935f4daf64230800000000000000
+      internalID: 3622858742820344794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_64
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 949
+        width: 171
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 718fcd2bf803218b0800000000000000
+      internalID: -5183026827410737129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_65
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 949
+        width: 173
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65f7e0c35e2f89ca0800000000000000
+      internalID: -6009786636356911274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_66
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 949
+        width: 170
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 341b0546cb46a6fa0800000000000000
+      internalID: -5806718009241194173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_67
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 949
+        width: 174
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48b6066160a0c90d0800000000000000
+      internalID: -3414843396192179324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_68
+      rect:
+        serializedVersion: 2
+        x: 1295
+        y: 949
+        width: 199
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e05f6f1695ed0f610800000000000000
+      internalID: 1653065538722002190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_69
+      rect:
+        serializedVersion: 2
+        x: 1605
+        y: 949
+        width: 200
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b93f965f6582f60800000000000000
+      internalID: 8009747549322976154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_70
+      rect:
+        serializedVersion: 2
+        x: 1918
+        y: 949
+        width: 193
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 431cbd60e7f85fef0800000000000000
+      internalID: -74996047338028748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_71
+      rect:
+        serializedVersion: 2
+        x: 2228
+        y: 949
+        width: 194
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4621ecb6f71f5bb80800000000000000
+      internalID: -8379526002081131932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_72
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 639
+        width: 221
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 649221bb59c0af260800000000000000
+      internalID: 7132026797122791750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_73
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 639
+        width: 226
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78a5eea2f99ff1b20800000000000000
+      internalID: 3107476729924311687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_74
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 639
+        width: 240
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89161d3b8b04b5dc0800000000000000
+      internalID: -3649251911018651240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_75
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 639
+        width: 228
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 343c690039a4ec3d0800000000000000
+      internalID: -3184525891273833661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_76
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 639
+        width: 214
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d71c9851971389680800000000000000
+      internalID: -8748187880045035139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_77
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 639
+        width: 214
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d409cebd41be49550800000000000000
+      internalID: 6166812264598638669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_78
+      rect:
+        serializedVersion: 2
+        x: 1913
+        y: 639
+        width: 203
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50c608bbfa45ff390800000000000000
+      internalID: -7782408517331162107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_79
+      rect:
+        serializedVersion: 2
+        x: 2219
+        y: 639
+        width: 212
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ea0cd4232f543130800000000000000
+      internalID: 3545563411194317539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_80
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 329
+        width: 163
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f47697bbf3fd8a0800000000000000
+      internalID: -6278229281102934243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_81
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 329
+        width: 163
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed8cb7aac4cc37f20800000000000000
+      internalID: 3419301171754158302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_82
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 329
+        width: 163
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e6a631f22eba450800000000000000
+      internalID: 6101218812020551254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_83
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 535
+        width: 60
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eacd753533da76b0800000000000000
+      internalID: -5297689786163803422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_84
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 329
+        width: 155
+        height: 262
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e413cbd33bf81d70800000000000000
+      internalID: 9014230854330946792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_85
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 329
+        width: 216
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 133f6fad9cc4ddb30800000000000000
+      internalID: 4313688447936557873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_86
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 329
+        width: 219
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e586c53fea67db660800000000000000
+      internalID: 7403203856246270046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_87
+      rect:
+        serializedVersion: 2
+        x: 1921
+        y: 329
+        width: 188
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006ccdc07f7bae940800000000000000
+      internalID: 5326271781019633152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_88
+      rect:
+        serializedVersion: 2
+        x: 2227
+        y: 329
+        width: 195
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7bb9588062b270f0800000000000000
+      internalID: -1120637229587645573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_89
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 19
+        width: 162
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a75d02449fb66dc70800000000000000
+      internalID: 8995496024053175674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_90
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 19
+        width: 222
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca8b9ae796690eb40800000000000000
+      internalID: 5467535327468566700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_91
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 19
+        width: 235
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13f10c8e7c3b0400800000000000000
+      internalID: 291393115108012829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_92
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 19
+        width: 232
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39ee48f2a9da37c30800000000000000
+      internalID: 4356016142331211411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_93
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 237
+        width: 48
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3fb444d962430c80800000000000000
+      internalID: -8357763461169234117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_94
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 19
+        width: 231
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ff6711d477d1f10800000000000000
+      internalID: 2242079362389573427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_95
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 19
+        width: 220
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c34fe7d65880aaf0800000000000000
+      internalID: -387159661382515769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_96
+      rect:
+        serializedVersion: 2
+        x: 1901
+        y: 19
+        width: 224
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3610bd2d050144a20800000000000000
+      internalID: 3045577187330294115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_97
+      rect:
+        serializedVersion: 2
+        x: 2210
+        y: 19
+        width: 230
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8c3e438a6e3bafe0800000000000000
+      internalID: -1176778250436854646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_98
+      rect:
+        serializedVersion: 2
+        x: 2086
+        y: 121
+        width: 43
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14d7b1aa78eaa9cd0800000000000000
+      internalID: -2550534341254218431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_rnchef_0: -8314207568500663837
+      movimientos_rnchef_1: -7898025011058271125
+      movimientos_rnchef_10: -4312495169843146941
+      movimientos_rnchef_11: -2257012948924332063
+      movimientos_rnchef_12: 900880783481021591
+      movimientos_rnchef_13: -1136659989893206901
+      movimientos_rnchef_14: -1154628068637170117
+      movimientos_rnchef_15: 4324420058109421891
+      movimientos_rnchef_16: 8997741308360692211
+      movimientos_rnchef_17: -5694922619600257665
+      movimientos_rnchef_18: 1852009442530214522
+      movimientos_rnchef_19: 8141152425581243274
+      movimientos_rnchef_2: 6648987205605735270
+      movimientos_rnchef_20: -5617143486523236035
+      movimientos_rnchef_21: -3808832193001976159
+      movimientos_rnchef_22: -3922960559708441026
+      movimientos_rnchef_23: 4674425791671371255
+      movimientos_rnchef_24: 2048563258055891726
+      movimientos_rnchef_25: -4602239625209654265
+      movimientos_rnchef_26: 941932289288595659
+      movimientos_rnchef_27: -9212865074401749483
+      movimientos_rnchef_28: -6075070774215357870
+      movimientos_rnchef_29: -3988106569027038552
+      movimientos_rnchef_3: 8145120259850410262
+      movimientos_rnchef_30: -7589508155005664766
+      movimientos_rnchef_31: -5805090460047516942
+      movimientos_rnchef_32: 6796255133964849980
+      movimientos_rnchef_33: -1246097196841098369
+      movimientos_rnchef_34: -284460048068695667
+      movimientos_rnchef_35: -35309409445510276
+      movimientos_rnchef_36: -3666999892883539412
+      movimientos_rnchef_37: -6156995055669838344
+      movimientos_rnchef_38: 2039503003570232158
+      movimientos_rnchef_39: -4284106720452543836
+      movimientos_rnchef_4: -8713264978082234366
+      movimientos_rnchef_40: 7936105000563514762
+      movimientos_rnchef_41: 4061893541289279728
+      movimientos_rnchef_42: -5396779768758526730
+      movimientos_rnchef_43: -884827626795683470
+      movimientos_rnchef_44: -819146805231605313
+      movimientos_rnchef_45: 4945911078907293952
+      movimientos_rnchef_46: 2020971729871060485
+      movimientos_rnchef_47: -8838767300713445013
+      movimientos_rnchef_48: 3658940294234685272
+      movimientos_rnchef_49: 8648635960464041736
+      movimientos_rnchef_5: 1316270926173303065
+      movimientos_rnchef_50: -574538716680767227
+      movimientos_rnchef_51: -689231963820621490
+      movimientos_rnchef_52: 2790629136202506579
+      movimientos_rnchef_53: 2528500543350434880
+      movimientos_rnchef_54: 1243841292229389165
+      movimientos_rnchef_55: 610487514881292937
+      movimientos_rnchef_56: 2861934058957054692
+      movimientos_rnchef_57: 4994738109464532502
+      movimientos_rnchef_58: -8853351087139276612
+      movimientos_rnchef_59: -1866376292203445771
+      movimientos_rnchef_6: 8023402326799629932
+      movimientos_rnchef_60: 3623912834271862005
+      movimientos_rnchef_61: -4889608673960752880
+      movimientos_rnchef_62: -1341394213039279769
+      movimientos_rnchef_63: 3622858742820344794
+      movimientos_rnchef_64: -5183026827410737129
+      movimientos_rnchef_65: -6009786636356911274
+      movimientos_rnchef_66: -5806718009241194173
+      movimientos_rnchef_67: -3414843396192179324
+      movimientos_rnchef_68: 1653065538722002190
+      movimientos_rnchef_69: 8009747549322976154
+      movimientos_rnchef_7: 5828943675364552629
+      movimientos_rnchef_70: -74996047338028748
+      movimientos_rnchef_71: -8379526002081131932
+      movimientos_rnchef_72: 7132026797122791750
+      movimientos_rnchef_73: 3107476729924311687
+      movimientos_rnchef_74: -3649251911018651240
+      movimientos_rnchef_75: -3184525891273833661
+      movimientos_rnchef_76: -8748187880045035139
+      movimientos_rnchef_77: 6166812264598638669
+      movimientos_rnchef_78: -7782408517331162107
+      movimientos_rnchef_79: 3545563411194317539
+      movimientos_rnchef_8: -4621258489513088165
+      movimientos_rnchef_80: -6278229281102934243
+      movimientos_rnchef_81: 3419301171754158302
+      movimientos_rnchef_82: 6101218812020551254
+      movimientos_rnchef_83: -5297689786163803422
+      movimientos_rnchef_84: 9014230854330946792
+      movimientos_rnchef_85: 4313688447936557873
+      movimientos_rnchef_86: 7403203856246270046
+      movimientos_rnchef_87: 5326271781019633152
+      movimientos_rnchef_88: -1120637229587645573
+      movimientos_rnchef_89: 8995496024053175674
+      movimientos_rnchef_9: 6346624334455454041
+      movimientos_rnchef_90: 5467535327468566700
+      movimientos_rnchef_91: 291393115108012829
+      movimientos_rnchef_92: 4356016142331211411
+      movimientos_rnchef_93: -8357763461169234117
+      movimientos_rnchef_94: 2242079362389573427
+      movimientos_rnchef_95: -387159661382515769
+      movimientos_rnchef_96: 3045577187330294115
+      movimientos_rnchef_97: -1176778250436854646
+      movimientos_rnchef_98: -2550534341254218431
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

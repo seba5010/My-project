@@ -2767,9 +2767,23 @@ namespace VillaDelChef.UI
             return avatarSofia;
         }
 
+        public static string ResolveContactDefaultGreeting(string contactIdOrName, string fallbackGreeting = "")
+        {
+            string norm = VillaDelChef.Narrative.V8.V8IdentityResolver.NormalizeId(contactIdOrName);
+            if (string.IsNullOrEmpty(norm)) return fallbackGreeting ?? string.Empty;
+            return PersonalityDatabase.GetLine(norm, PersonalityDatabase.TelefonoChat, fallbackGreeting);
+        }
+
         private void ShowContactDefaultGreeting(string contact)
         {
             string norm = VillaDelChef.Narrative.V8.V8IdentityResolver.NormalizeId(contact);
+            string personalityGreeting = ResolveContactDefaultGreeting(norm, string.Empty);
+            if (!string.IsNullOrEmpty(personalityGreeting))
+            {
+                CreateChatBubble(personalityGreeting, true);
+                return;
+            }
+
             if (norm == "sofia")
             {
                 CreateChatBubble("¡Hola chef! Vi cómo quedó la cocina y está bellísima.", true);

@@ -132,26 +132,13 @@ namespace VillaDelChef.EditorTests
                 var restaurantAll = CollectAllTransforms(restaurantScene);
                 var cityAll = CollectAllTransforms(cityScene);
 
-                // 1. 7 tiendas en 1 fila continua a Y = 21.0 (en 05_Vicuna tras R1 / R37)
-                // Nombres canónicos de la escena y de AGENTS.md R21 (la pescadería es de Marina,
-                // coherente con sus misiones quest_marina_*). Los nombres anteriores del test no existían.
-                string[] expectedStores =
+                // 1. 7 tiendas reubicadas al orden Word/OSM en 05_Vicuna (R2)
+                foreach (var kvp in VillaDelChef.EditorTools.PlazaCompositionBuilder.City2026StorefrontPositions)
                 {
-                    "Tienda_Pescaderia_Marina",
-                    "Tienda_Carniceria_Bruno",
-                    "Tienda_Verduleria_Elena",
-                    "Tienda_Panaderia_Tomas",
-                    "Tienda_Especias_Condimentos",
-                    "Tienda_Bazar_Amelia",
-                    "Tienda_Queseria_Sofia"
-                };
-                float[] expectedXs = { -12f, -8f, -4f, 2f, 6f, 10f, 16f };
-                for (int i = 0; i < expectedStores.Length; i++)
-                {
-                    GameObject store = FindByName(cityAll, expectedStores[i]);
-                    Assert.IsNotNull(store, $"Falta fachada {expectedStores[i]} en 05_Vicuna.");
-                    Assert.AreEqual(21f, store.transform.position.y, 0.2f, $"{expectedStores[i]} debe estar alineada en Y=21.");
-                    Assert.AreEqual(expectedXs[i], store.transform.position.x, 0.25f, $"{expectedStores[i]} debe estar en X={expectedXs[i]}.");
+                    GameObject store = FindByName(cityAll, kvp.Key);
+                    Assert.IsNotNull(store, $"Falta fachada {kvp.Key} en 05_Vicuna.");
+                    Assert.AreEqual(kvp.Value.y, store.transform.position.y, 0.2f, $"{kvp.Key} debe estar alineada en Y={kvp.Value.y}.");
+                    Assert.AreEqual(kvp.Value.x, store.transform.position.x, 0.25f, $"{kvp.Key} debe estar en X={kvp.Value.x}.");
                 }
 
                 Assert.IsNull(FindByName(cityAll, "Tienda_Pescaderia_Lucas"), "No debe existir el alias duplicado Tienda_Pescaderia_Lucas.");

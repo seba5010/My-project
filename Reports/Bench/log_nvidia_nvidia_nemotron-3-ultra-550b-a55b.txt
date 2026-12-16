@@ -1,0 +1,12 @@
+[0m
+> build · nvidia/nemotron-3-ultra-550b-a55b
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · nvidia/nemotron-3-ultra-550b-a55b
+[0m← [0mWrite Reports/Bench/nvidia_nvidia_nemotron-3-ultra-550b-a55b.md
+Created file successfully: Reports/Bench/nvidia_nvidia_nemotron-3-ultra-550b-a55b.md
+> build · nvidia/nemotron-3-ultra-550b-a55b
+Listo. Resultados escritos en `Reports/Bench/nvidia_nvidia_nemotron-3-ultra-550b-a55b.md`:
+
+- **LOCALES=12** (secciones numeradas ## 01 a ## 13, falta el **08**)
+- **SIN_EVIDENCIA=48** (filas de tabla `|...|` que contienen ese texto)
+- **PORTADAS=11** (URLs de solo dominio sin ruta)

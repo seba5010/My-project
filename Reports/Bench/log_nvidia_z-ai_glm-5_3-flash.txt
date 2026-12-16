@@ -1,0 +1,16 @@
+[0m
+> build · z-ai/glm-5.3-flash
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · z-ai/glm-5.3-flash
+[0m✱ [0mGrep "^## \d+ —" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 12 matches[0m
+[0m✱ [0mGrep "https?://[^\s)\|"<>]+" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 55 matches[0m
+[0m✱ [0mGrep "^\|.*SIN_EVIDENCIA" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 50 matches[0m
+> build · z-ai/glm-5.3-flash
+[0m← [0mWrite Reports/Bench/nvidia_z-ai_glm-5_3_flash.md
+Created file successfully: Reports/Bench/nvidia_z-ai_glm-5_3_flash.md
+> build · z-ai/glm-5.3-flash
+Listo. Resultado escrito en `Reports/Bench/nvidia_z-ai_glm-5_3_flash.md` (único archivo modificado, sin commit):
+
+- **LOCALES=12** — secciones `## NN —` : 01–07 y 09–13; **FALTA=08**.
+- **SIN_EVIDENCIA=50** — filas que empiezan con `|` y contienen el texto: 49 de datos + 1 encabezado de la tabla de resumen (nota aclaratoria incluida en el reporte).
+- **PORTADAS=10** — URLs solo-dominio sin repetir: munivicuna.cl, diarioeldia.cl, commons.wikimedia.org, municipalidadesturisticaschile.cl, osm.org, cultu.cl, vicunacultura.cl, caminoagabrielamistral.cl, www.registromuseoschile.cl, www.tripadvisor.com.

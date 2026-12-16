@@ -1,0 +1,8 @@
+CORR2 - Densidad urbana de Vicuna (05_Vicuna). Lee primero Reports/L4_12/pass22/RESUMEN_CORR1.md y mira Reports/QA_Capturas/09_ciudad_general.png y 11_ciudad_barrios.png.
+Problemas que ve Claude:
+1. Manzanas al oeste y este de la plaza muestran tejados rojos estirados verticalmente (sprites de fachada escalados en Y). Ninguna fachada debe escalarse de forma no uniforme: usa escala 1 y repite fachadas a lo largo del frente de la manzana.
+2. Las manzanas quedan casi vacias: grandes areas de cemento gris sin nada. Cada manzana debe tener fachadas continuas en sus 4 frentes de calle (fachada continua colonial tipica de Vicuna, una pegada a la otra), y el interior de la manzana con patio_parron, tejados o huerto en baldosa de escala 1, nunca cemento vacio.
+3. En la vista general las casas lejanas son puntos aislados con mucho gris. Aplica la misma regla de frentes continuos a todas las manzanas del damero, respetando el presupuesto de chunks y renderers de los tests (VicunaChunkCuller).
+4. Revisa que no haya veredas dobles ni franjas de cemento entre calle y fachada mayores a 1 tile.
+Reglas: no tocar memorial v5, Torre Bauer v4, Lotes de comida ni 02_Restaurant. Reutiliza fachadas existentes en Art y Resources, no generes arte nuevo. Prohibido commit, push, reset, checkout, clean y borrar archivos.
+Unity autorizado: PolishRestaurantInteriorMenu, BuildVicunaCity2026Batch, EditMode tests y capture.ps1, salida en Reports/L4_12/pass23 y RESUMEN_CORR2.md con tabla de vueltas. Repite hasta 0 fallos y capturas 09 y 11 densas.

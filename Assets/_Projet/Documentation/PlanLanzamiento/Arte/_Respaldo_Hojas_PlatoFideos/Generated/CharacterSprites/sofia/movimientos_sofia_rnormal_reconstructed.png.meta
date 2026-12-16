@@ -1,0 +1,1894 @@
+fileFormatVersion: 2
+guid: f8d0753efe8b3fd46b65dd6ecce2663a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5963480939213868631
+    second: movimientos_sofia_rnormal_reconstructed_0
+  - first:
+      213: 7375892073673372172
+    second: movimientos_sofia_rnormal_reconstructed_1
+  - first:
+      213: 4077120204826091919
+    second: movimientos_sofia_rnormal_reconstructed_2
+  - first:
+      213: 6261867745294646644
+    second: movimientos_sofia_rnormal_reconstructed_3
+  - first:
+      213: 7697563089330826138
+    second: movimientos_sofia_rnormal_reconstructed_4
+  - first:
+      213: 334538865988331209
+    second: movimientos_sofia_rnormal_reconstructed_5
+  - first:
+      213: 7197043435614875450
+    second: movimientos_sofia_rnormal_reconstructed_6
+  - first:
+      213: -3007058219018086277
+    second: movimientos_sofia_rnormal_reconstructed_7
+  - first:
+      213: -5885595050109602779
+    second: movimientos_sofia_rnormal_reconstructed_8
+  - first:
+      213: -7718103097650374474
+    second: movimientos_sofia_rnormal_reconstructed_9
+  - first:
+      213: -2898724469283275837
+    second: movimientos_sofia_rnormal_reconstructed_10
+  - first:
+      213: -3176193910281931892
+    second: movimientos_sofia_rnormal_reconstructed_11
+  - first:
+      213: 6950344566998322932
+    second: movimientos_sofia_rnormal_reconstructed_12
+  - first:
+      213: 5885179899870136689
+    second: movimientos_sofia_rnormal_reconstructed_13
+  - first:
+      213: -3680659362666392906
+    second: movimientos_sofia_rnormal_reconstructed_14
+  - first:
+      213: 6447223660942209422
+    second: movimientos_sofia_rnormal_reconstructed_15
+  - first:
+      213: -4361825739513350773
+    second: movimientos_sofia_rnormal_reconstructed_16
+  - first:
+      213: 5805369188575649469
+    second: movimientos_sofia_rnormal_reconstructed_17
+  - first:
+      213: -8071997485665250992
+    second: movimientos_sofia_rnormal_reconstructed_18
+  - first:
+      213: 8815648748506458621
+    second: movimientos_sofia_rnormal_reconstructed_19
+  - first:
+      213: -7626742169695742965
+    second: movimientos_sofia_rnormal_reconstructed_20
+  - first:
+      213: 8738833463146457133
+    second: movimientos_sofia_rnormal_reconstructed_21
+  - first:
+      213: -4825491215692712482
+    second: movimientos_sofia_rnormal_reconstructed_22
+  - first:
+      213: 9155130487125954271
+    second: movimientos_sofia_rnormal_reconstructed_23
+  - first:
+      213: -4180433498046136706
+    second: movimientos_sofia_rnormal_reconstructed_24
+  - first:
+      213: -1337585115299563676
+    second: movimientos_sofia_rnormal_reconstructed_25
+  - first:
+      213: 4932774226565275959
+    second: movimientos_sofia_rnormal_reconstructed_26
+  - first:
+      213: -3399227858586313245
+    second: movimientos_sofia_rnormal_reconstructed_27
+  - first:
+      213: 1278263319561621053
+    second: movimientos_sofia_rnormal_reconstructed_28
+  - first:
+      213: 112564588858814573
+    second: movimientos_sofia_rnormal_reconstructed_29
+  - first:
+      213: -7834137105316868321
+    second: movimientos_sofia_rnormal_reconstructed_30
+  - first:
+      213: -7726805060004596147
+    second: movimientos_sofia_rnormal_reconstructed_31
+  - first:
+      213: 3876186385109845898
+    second: movimientos_sofia_rnormal_reconstructed_32
+  - first:
+      213: -8016138713494797806
+    second: movimientos_sofia_rnormal_reconstructed_33
+  - first:
+      213: -442677846475714857
+    second: movimientos_sofia_rnormal_reconstructed_34
+  - first:
+      213: 75803264993622955
+    second: movimientos_sofia_rnormal_reconstructed_35
+  - first:
+      213: -6754463738578465998
+    second: movimientos_sofia_rnormal_reconstructed_36
+  - first:
+      213: 7765726775161376584
+    second: movimientos_sofia_rnormal_reconstructed_37
+  - first:
+      213: -3323875962435325189
+    second: movimientos_sofia_rnormal_reconstructed_38
+  - first:
+      213: 3410601153915502127
+    second: movimientos_sofia_rnormal_reconstructed_39
+  - first:
+      213: -5845698639902490147
+    second: movimientos_sofia_rnormal_reconstructed_40
+  - first:
+      213: -6490931618482233900
+    second: movimientos_sofia_rnormal_reconstructed_41
+  - first:
+      213: 4702631870818417123
+    second: movimientos_sofia_rnormal_reconstructed_42
+  - first:
+      213: -8286034930065126004
+    second: movimientos_sofia_rnormal_reconstructed_43
+  - first:
+      213: 4938595441838032677
+    second: movimientos_sofia_rnormal_reconstructed_44
+  - first:
+      213: -2143702834458598106
+    second: movimientos_sofia_rnormal_reconstructed_45
+  - first:
+      213: -7272611290271309010
+    second: movimientos_sofia_rnormal_reconstructed_46
+  - first:
+      213: -750282183795332178
+    second: movimientos_sofia_rnormal_reconstructed_47
+  - first:
+      213: 7035930582555392944
+    second: movimientos_sofia_rnormal_reconstructed_48
+  - first:
+      213: -712013979321513896
+    second: movimientos_sofia_rnormal_reconstructed_49
+  - first:
+      213: -148385334622976457
+    second: movimientos_sofia_rnormal_reconstructed_50
+  - first:
+      213: -5467750987485029082
+    second: movimientos_sofia_rnormal_reconstructed_51
+  - first:
+      213: 603499190247932247
+    second: movimientos_sofia_rnormal_reconstructed_52
+  - first:
+      213: 1214450387251251163
+    second: movimientos_sofia_rnormal_reconstructed_53
+  - first:
+      213: 1750306348523058824
+    second: movimientos_sofia_rnormal_reconstructed_54
+  - first:
+      213: 5825117606572303970
+    second: movimientos_sofia_rnormal_reconstructed_55
+  - first:
+      213: 5102714952232925126
+    second: movimientos_sofia_rnormal_reconstructed_56
+  - first:
+      213: 5042463603749531127
+    second: movimientos_sofia_rnormal_reconstructed_57
+  - first:
+      213: 3490471505029036798
+    second: movimientos_sofia_rnormal_reconstructed_58
+  - first:
+      213: -2736952115205544002
+    second: movimientos_sofia_rnormal_reconstructed_59
+  - first:
+      213: 2163702317455120169
+    second: movimientos_sofia_rnormal_reconstructed_60
+  - first:
+      213: -6912093337798124532
+    second: movimientos_sofia_rnormal_reconstructed_61
+  - first:
+      213: -6983651537199687077
+    second: movimientos_sofia_rnormal_reconstructed_62
+  - first:
+      213: 6812162708237777544
+    second: movimientos_sofia_rnormal_reconstructed_63
+  - first:
+      213: 5896398093493362739
+    second: movimientos_sofia_rnormal_reconstructed_64
+  - first:
+      213: 8239085204176495863
+    second: movimientos_sofia_rnormal_reconstructed_65
+  - first:
+      213: -8776998722996077406
+    second: movimientos_sofia_rnormal_reconstructed_66
+  - first:
+      213: -4995731320142763746
+    second: movimientos_sofia_rnormal_reconstructed_67
+  - first:
+      213: -6624458875257324291
+    second: movimientos_sofia_rnormal_reconstructed_68
+  - first:
+      213: 8123916333423754821
+    second: movimientos_sofia_rnormal_reconstructed_69
+  - first:
+      213: 3131931303412503521
+    second: movimientos_sofia_rnormal_reconstructed_70
+  - first:
+      213: -5759043666936269873
+    second: movimientos_sofia_rnormal_reconstructed_71
+  - first:
+      213: 2842319304356516081
+    second: movimientos_sofia_rnormal_reconstructed_00
+  - first:
+      213: -4983999759710334411
+    second: movimientos_sofia_rnormal_reconstructed_01
+  - first:
+      213: 8354276173901945050
+    second: movimientos_sofia_rnormal_reconstructed_02
+  - first:
+      213: 7182252978442169857
+    second: movimientos_sofia_rnormal_reconstructed_03
+  - first:
+      213: 5176957455753993532
+    second: movimientos_sofia_rnormal_reconstructed_04
+  - first:
+      213: -1402075086783714145
+    second: movimientos_sofia_rnormal_reconstructed_05
+  - first:
+      213: 6171456226247894738
+    second: movimientos_sofia_rnormal_reconstructed_06
+  - first:
+      213: -9023740420957024841
+    second: movimientos_sofia_rnormal_reconstructed_07
+  - first:
+      213: 3272776327084467198
+    second: movimientos_sofia_rnormal_reconstructed_08
+  - first:
+      213: -6183374945949651663
+    second: movimientos_sofia_rnormal_reconstructed_09
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f0d76a1952f17720800000000000000
+      internalID: 2842319304356516081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53255d9ff9645dab0800000000000000
+      internalID: -4983999759710334411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad85fe4dae950f370800000000000000
+      internalID: 8354276173901945050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10e690bd70d7ca360800000000000000
+      internalID: 7182252978442169857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3dd687906f38d740800000000000000
+      internalID: 5176957455753993532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_05
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ce4d71324da8ce0800000000000000
+      internalID: -1402075086783714145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_06
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d6e0607dba65a550800000000000000
+      internalID: 6171456226247894738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_07
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bdc58f95eb35c280800000000000000
+      internalID: -9023740420957024841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef36d25cabc3b6d20800000000000000
+      internalID: 3272776327084467198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13dee916f3d303aa0800000000000000
+      internalID: -6183374945949651663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cb33aa0479a5c7d0800000000000000
+      internalID: -2898724469283275837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c83f2ef7774ebe3d0800000000000000
+      internalID: -3176193910281931892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fe40862f85947060800000000000000
+      internalID: 6950344566998322932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_13
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 179470b10fb5ca150800000000000000
+      internalID: 5885179899870136689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_14
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b2dd058fcbabecc0800000000000000
+      internalID: -3680659362666392906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_15
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8134f1c2c3297950800000000000000
+      internalID: 6447223660942209422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b85b620999ea773c0800000000000000
+      internalID: -4361825739513350773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbe9c03d480d09050800000000000000
+      internalID: 5805369188575649469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0519317dd018aff80800000000000000
+      internalID: -8071997485665250992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df9285754d9775a70800000000000000
+      internalID: 8815648748506458621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b041bc5a76e582690800000000000000
+      internalID: -7626742169695742965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_21
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2824220cb2964970800000000000000
+      internalID: 8738833463146457133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_22
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed53edd4e49680db0800000000000000
+      internalID: -4825491215692712482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_23
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdecd7d0cae8d0f70800000000000000
+      internalID: 9155130487125954271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7ef0d5e1ed1cf5c0800000000000000
+      internalID: -4180433498046136706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46738b9ac61ff6de0800000000000000
+      internalID: -1337585115299563676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73120ab260cb47440800000000000000
+      internalID: 4932774226565275959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3edd952c54483d0d0800000000000000
+      internalID: -3399227858586313245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3ec1e377bd4db110800000000000000
+      internalID: 1278263319561621053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_29
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d60b73da5e8ef8100800000000000000
+      internalID: 112564588858814573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_30
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1f81eb4fcd874390800000000000000
+      internalID: -7834137105316868321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_31
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d463cbd7cbfd4c490800000000000000
+      internalID: -7726805060004596147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a878da7fafafac530800000000000000
+      internalID: 3876186385109845898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 212c2e7bf44f0c090800000000000000
+      internalID: -8016138713494797806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de41e218da4bd9f0800000000000000
+      internalID: -442677846475714857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bab72cafaae4d0100800000000000000
+      internalID: 75803264993622955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23b06c534035342a0800000000000000
+      internalID: -6754463738578465998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_37
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84fcb308b5765cb60800000000000000
+      internalID: 7765726775161376584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_38
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf2359d3c683fd1d0800000000000000
+      internalID: -3323875962435325189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_39
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2ebba9eda3e45f20800000000000000
+      internalID: 3410601153915502127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd1c0a01f08efdea0800000000000000
+      internalID: -5845698639902490147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ddd30b55149be5a0800000000000000
+      internalID: -6490931618482233900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9ff8955ca134140800000000000000
+      internalID: 4702631870818417123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8d4df4e127120d80800000000000000
+      internalID: -8286034930065126004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_44
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5278e18736a698440800000000000000
+      internalID: 4938595441838032677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_45
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 625e81041a90042e0800000000000000
+      internalID: -2143702834458598106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_46
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2322ed309e721b90800000000000000
+      internalID: -7272611290271309010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_47
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab239934567695f0800000000000000
+      internalID: -750282183795332178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb758d3695a4a160800000000000000
+      internalID: 7035930582555392944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858cd67ee0b6e16f0800000000000000
+      internalID: -712013979321513896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7368be70354d0fdf0800000000000000
+      internalID: -148385334622976457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62dd9ae3275ae14b0800000000000000
+      internalID: -5467750987485029082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_52
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 751c6f8e05f006800800000000000000
+      internalID: 603499190247932247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_53
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd7427951389ad010800000000000000
+      internalID: 1214450387251251163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_54
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 886f3d7b9565a4810800000000000000
+      internalID: 1750306348523058824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_55
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 266ad92b999f6d050800000000000000
+      internalID: 5825117606572303970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c7fae5b63c70d640800000000000000
+      internalID: 5102714952232925126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_57
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fda3567eed6af540800000000000000
+      internalID: 5042463603749531127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_58
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efaf0eb2755a07030800000000000000
+      internalID: 3490471505029036798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_59
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb76bed5d84640ad0800000000000000
+      internalID: -2736952115205544002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9271a9f3bc3070e10800000000000000
+      internalID: 2163702317455120169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_61
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0cd23a2bbf4310a0800000000000000
+      internalID: -6912093337798124532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_62
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5a1a1a8de5151f90800000000000000
+      internalID: -6983651537199687077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_sofia_rnormal_reconstructed_63
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88afca804e9a98e50800000000000000
+      internalID: 6812162708237777544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_sofia_rnormal_reconstructed_0: 5963480939213868631
+      movimientos_sofia_rnormal_reconstructed_00: 2842319304356516081
+      movimientos_sofia_rnormal_reconstructed_01: -4983999759710334411
+      movimientos_sofia_rnormal_reconstructed_02: 8354276173901945050
+      movimientos_sofia_rnormal_reconstructed_03: 7182252978442169857
+      movimientos_sofia_rnormal_reconstructed_04: 5176957455753993532
+      movimientos_sofia_rnormal_reconstructed_05: -1402075086783714145
+      movimientos_sofia_rnormal_reconstructed_06: 6171456226247894738
+      movimientos_sofia_rnormal_reconstructed_07: -9023740420957024841
+      movimientos_sofia_rnormal_reconstructed_08: 3272776327084467198
+      movimientos_sofia_rnormal_reconstructed_09: -6183374945949651663
+      movimientos_sofia_rnormal_reconstructed_1: 7375892073673372172
+      movimientos_sofia_rnormal_reconstructed_10: -2898724469283275837
+      movimientos_sofia_rnormal_reconstructed_11: -3176193910281931892
+      movimientos_sofia_rnormal_reconstructed_12: 6950344566998322932
+      movimientos_sofia_rnormal_reconstructed_13: 5885179899870136689
+      movimientos_sofia_rnormal_reconstructed_14: -3680659362666392906
+      movimientos_sofia_rnormal_reconstructed_15: 6447223660942209422
+      movimientos_sofia_rnormal_reconstructed_16: -4361825739513350773
+      movimientos_sofia_rnormal_reconstructed_17: 5805369188575649469
+      movimientos_sofia_rnormal_reconstructed_18: -8071997485665250992
+      movimientos_sofia_rnormal_reconstructed_19: 8815648748506458621
+      movimientos_sofia_rnormal_reconstructed_2: 4077120204826091919
+      movimientos_sofia_rnormal_reconstructed_20: -7626742169695742965
+      movimientos_sofia_rnormal_reconstructed_21: 8738833463146457133
+      movimientos_sofia_rnormal_reconstructed_22: -4825491215692712482
+      movimientos_sofia_rnormal_reconstructed_23: 9155130487125954271
+      movimientos_sofia_rnormal_reconstructed_24: -4180433498046136706
+      movimientos_sofia_rnormal_reconstructed_25: -1337585115299563676
+      movimientos_sofia_rnormal_reconstructed_26: 4932774226565275959
+      movimientos_sofia_rnormal_reconstructed_27: -3399227858586313245
+      movimientos_sofia_rnormal_reconstructed_28: 1278263319561621053
+      movimientos_sofia_rnormal_reconstructed_29: 112564588858814573
+      movimientos_sofia_rnormal_reconstructed_3: 6261867745294646644
+      movimientos_sofia_rnormal_reconstructed_30: -7834137105316868321
+      movimientos_sofia_rnormal_reconstructed_31: -7726805060004596147
+      movimientos_sofia_rnormal_reconstructed_32: 3876186385109845898
+      movimientos_sofia_rnormal_reconstructed_33: -8016138713494797806
+      movimientos_sofia_rnormal_reconstructed_34: -442677846475714857
+      movimientos_sofia_rnormal_reconstructed_35: 75803264993622955
+      movimientos_sofia_rnormal_reconstructed_36: -6754463738578465998
+      movimientos_sofia_rnormal_reconstructed_37: 7765726775161376584
+      movimientos_sofia_rnormal_reconstructed_38: -3323875962435325189
+      movimientos_sofia_rnormal_reconstructed_39: 3410601153915502127
+      movimientos_sofia_rnormal_reconstructed_4: 7697563089330826138
+      movimientos_sofia_rnormal_reconstructed_40: -5845698639902490147
+      movimientos_sofia_rnormal_reconstructed_41: -6490931618482233900
+      movimientos_sofia_rnormal_reconstructed_42: 4702631870818417123
+      movimientos_sofia_rnormal_reconstructed_43: -8286034930065126004
+      movimientos_sofia_rnormal_reconstructed_44: 4938595441838032677
+      movimientos_sofia_rnormal_reconstructed_45: -2143702834458598106
+      movimientos_sofia_rnormal_reconstructed_46: -7272611290271309010
+      movimientos_sofia_rnormal_reconstructed_47: -750282183795332178
+      movimientos_sofia_rnormal_reconstructed_48: 7035930582555392944
+      movimientos_sofia_rnormal_reconstructed_49: -712013979321513896
+      movimientos_sofia_rnormal_reconstructed_5: 334538865988331209
+      movimientos_sofia_rnormal_reconstructed_50: -148385334622976457
+      movimientos_sofia_rnormal_reconstructed_51: -5467750987485029082
+      movimientos_sofia_rnormal_reconstructed_52: 603499190247932247
+      movimientos_sofia_rnormal_reconstructed_53: 1214450387251251163
+      movimientos_sofia_rnormal_reconstructed_54: 1750306348523058824
+      movimientos_sofia_rnormal_reconstructed_55: 5825117606572303970
+      movimientos_sofia_rnormal_reconstructed_56: 5102714952232925126
+      movimientos_sofia_rnormal_reconstructed_57: 5042463603749531127
+      movimientos_sofia_rnormal_reconstructed_58: 3490471505029036798
+      movimientos_sofia_rnormal_reconstructed_59: -2736952115205544002
+      movimientos_sofia_rnormal_reconstructed_6: 7197043435614875450
+      movimientos_sofia_rnormal_reconstructed_60: 2163702317455120169
+      movimientos_sofia_rnormal_reconstructed_61: -6912093337798124532
+      movimientos_sofia_rnormal_reconstructed_62: -6983651537199687077
+      movimientos_sofia_rnormal_reconstructed_63: 6812162708237777544
+      movimientos_sofia_rnormal_reconstructed_64: 5896398093493362739
+      movimientos_sofia_rnormal_reconstructed_65: 8239085204176495863
+      movimientos_sofia_rnormal_reconstructed_66: -8776998722996077406
+      movimientos_sofia_rnormal_reconstructed_67: -4995731320142763746
+      movimientos_sofia_rnormal_reconstructed_68: -6624458875257324291
+      movimientos_sofia_rnormal_reconstructed_69: 8123916333423754821
+      movimientos_sofia_rnormal_reconstructed_7: -3007058219018086277
+      movimientos_sofia_rnormal_reconstructed_70: 3131931303412503521
+      movimientos_sofia_rnormal_reconstructed_71: -5759043666936269873
+      movimientos_sofia_rnormal_reconstructed_8: -5885595050109602779
+      movimientos_sofia_rnormal_reconstructed_9: -7718103097650374474
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

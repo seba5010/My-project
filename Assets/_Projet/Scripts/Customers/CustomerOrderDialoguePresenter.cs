@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VillaDelChef.Characters;
 using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.Customers
@@ -105,6 +106,33 @@ namespace VillaDelChef.Customers
             int stableSeed,
             out string dialogue)
         {
+            return TryPresent(
+                orderId,
+                dialogueEvent,
+                archetype,
+                recipeName,
+                recipeId,
+                storyId,
+                authoredStoryText,
+                gameTime,
+                stableSeed,
+                string.Empty,
+                out dialogue);
+        }
+
+        public bool TryPresent(
+            string orderId,
+            CustomerDialogueEvent dialogueEvent,
+            CustomerArchetype archetype,
+            string recipeName,
+            string recipeId,
+            string storyId,
+            string authoredStoryText,
+            float gameTime,
+            int stableSeed,
+            string characterId,
+            out string dialogue)
+        {
             dialogue = string.Empty;
             if (string.IsNullOrWhiteSpace(orderId)) return false;
 
@@ -137,15 +165,30 @@ namespace VillaDelChef.Customers
                     : generalCandidates;
 
             state.emittedEvents.Add(dialogueEvent);
-            if (selectedPool.Count == 0) return false;
+            string selected = string.Empty;
+            if (selectedPool.Count > 0)
+            {
+                string poolKey = BuildPoolKey(dialogueEvent, archetype, storyCandidates.Count > 0, archetypeCandidates.Count == 0);
+                int cursor = poolCursors.TryGetValue(poolKey, out int storedCursor)
+                    ? storedCursor
+                    : PositiveModulo(stableSeed, selectedPool.Count);
 
-            string poolKey = BuildPoolKey(dialogueEvent, archetype, storyCandidates.Count > 0, archetypeCandidates.Count == 0);
-            int cursor = poolCursors.TryGetValue(poolKey, out int storedCursor)
-                ? storedCursor
-                : PositiveModulo(stableSeed, selectedPool.Count);
+                selected = SelectCandidate(selectedPool, cursor, state, recipeName, recipeId, gameTime);
+                poolCursors[poolKey] = PositiveModulo(cursor + 1, selectedPool.Count);
+            }
 
-            string selected = SelectCandidate(selectedPool, cursor, state, recipeName, recipeId, gameTime);
-            poolCursors[poolKey] = PositiveModulo(cursor + 1, selectedPool.Count);
+            // Story conserva prioridad absoluta. PersonalityDatabase sólo reemplaza
+            // el fallback genérico y recibe ese mismo texto para no romper su ausencia.
+            if (storyCandidates.Count == 0)
+            {
+                string personalityContext = GetPersonalityContext(dialogueEvent);
+                if (!string.IsNullOrEmpty(personalityContext))
+                {
+                    selected = PersonalityDatabase.GetLine(characterId, personalityContext, selected);
+                    selected = Format(selected, recipeName, recipeId);
+                }
+            }
+
             if (string.IsNullOrWhiteSpace(selected)) return false;
 
             dialogue = selected;
@@ -153,6 +196,24 @@ namespace VillaDelChef.Customers
             while (state.recentLines.Count > 2) state.recentLines.Dequeue();
             globalLineTimes[dialogue] = gameTime;
             return true;
+        }
+
+        private static string GetPersonalityContext(CustomerDialogueEvent dialogueEvent)
+        {
+            switch (dialogueEvent)
+            {
+                case CustomerDialogueEvent.Arrival: return PersonalityDatabase.Saludo;
+                case CustomerDialogueEvent.Order: return PersonalityDatabase.Pedido;
+                case CustomerDialogueEvent.WaitingSoft:
+                case CustomerDialogueEvent.WaitingSoft30:
+                case CustomerDialogueEvent.WaitingUrgent:
+                    return PersonalityDatabase.EsperaLarga;
+                case CustomerDialogueEvent.Served: return PersonalityDatabase.ComidaRica;
+                case CustomerDialogueEvent.LeavingAngry: return PersonalityDatabase.Enojo;
+                case CustomerDialogueEvent.Farewell: return PersonalityDatabase.Despedida;
+                case CustomerDialogueEvent.Tip: return PersonalityDatabase.Propina;
+                default: return string.Empty;
+            }
         }
 
         public void EndOrder(string orderId)

@@ -1,0 +1,10 @@
+CALLES2 - Segunda vuelta de calles de Vicuna (05_Vicuna). Lee Reports/L4_12/pass23/RESUMEN_CALLES1.md y mira Reports/QA_Capturas/09_ciudad_general.png y 11_ciudad_barrios.png. Siguen siendo solo calles, sin rellenar manzanas.
+Problemas que ve Claude:
+1. Escalones: las calles casi verticales u horizontales del damero central zigzaguean un tile cada pocos tiles por la rotacion de 5.875 grados (se ve en 09 junto a la plaza y en San Martin y Arturo Prat). En el damero central, endereza cada calle recta a un solo X o Y constante (snap al eje); conserva la diagonal real solo en calles que en OSM son claramente diagonales (avenidas de acceso, camino al rio).
+2. Racimos de tramos cortos paralelos tipo peineta al oeste (cerca de x 380-520 en 11), al noreste y al suroeste: son pasajes o service de OSM. Dejalos como pasaje peatonal de tierra de 1 tile o eliminalos si no conectan dos calles. Nada de asfalto en ellos.
+3. Al sur de la plaza hay lazos y rectangulos de calle sin sentido (centro abajo en 09 y 11). Verifica con OSM y deja solo lo real.
+4. Calles sin salida que mueren a media manzana: si en OSM no siguen, terminalas en la vereda de la calle mas cercana o eliminalas si miden menos de 6 tiles.
+5. Las veredas quedan en dientes de sierra en las esquinas: esquinas limpias en L con solera continua.
+Entrega: actualiza Reports/QA_Arte/calles_osm_vs_unity.png y capturas 08, 09 y 11.
+Reglas: no tocar plaza, memorial v5, Torre Bauer v4, Lotes de comida ni 02_Restaurant. No generar arte nuevo. Prohibido commit, push, reset, checkout, clean y borrar archivos.
+Unity autorizado: BuildVicunaCity2026Batch, EditMode tests y capture.ps1, salida en Reports/L4_12/pass24 y RESUMEN_CALLES2.md con tabla de vueltas. Repite hasta 0 fallos.

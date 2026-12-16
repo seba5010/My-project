@@ -883,19 +883,19 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void CustomerSpawn_IsPositionedOutsideOnEntranceWalkway_VDC_UAT_020()
         {
-            // VDC-UAT-020 (actualizado por decisión del dueño R37 / R1B):
-            // Tras separar 02_Restaurant y 05_Vicuna, los clientes ya no spawnean en el bulevar
-            // urbano (16, 20), sino en la vereda/terraza frente a Entrance_DoubleDoors (16, 16)
-            // dentro del patio cerrado de 02_Restaurant.
-            var expectedEntrance = new Vector2Int(16, 16);
+            // VDC-UAT-020 (actualizado por decisión del dueño R37 / R1C):
+            // 02_Restaurant es exclusivamente el interior del edificio rodeado de fondo negro.
+            // Los clientes aparecen y se retiran en el umbral interior de Entrance_DoubleDoors (16, 15)
+            // dentro del comedor y caminan hacia adentro hasta su mesa.
+            var expectedEntrance = new Vector2Int(16, 15);
             var customerMgrObj = new GameObject("TestCustomerManager");
             var customerMgr = customerMgrObj.AddComponent<CustomerManager>();
             try
             {
                 Assert.AreEqual(expectedEntrance, customerMgr.entranceGridPos,
-                    "Por R37, entranceGridPos debe estar frente a Entrance_DoubleDoors (16, 16) dentro del patio de 02_Restaurant.");
+                    "Por R37 / R1C, entranceGridPos debe estar en el umbral interior de Entrance_DoubleDoors (16, 15).");
                 Assert.AreEqual(expectedEntrance, customerMgr.exitGridPos,
-                    "Por R37, exitGridPos debe coincidir con la puerta/vereda de salida interior (16, 16).");
+                    "Por R37 / R1C, exitGridPos debe coincidir con el umbral interior de salida (16, 15).");
 
                 var gridObj = new GameObject("TestGridManager");
                 var grid = gridObj.AddComponent<Building.GridManager>();
@@ -908,9 +908,9 @@ namespace VillaDelChef.EditorTests
 
                 try
                 {
-                    var path = Utilities.GridPathfinding.FindPath(expectedEntrance, new Vector2Int(16, 15));
-                    Assert.IsNotNull(path, "Debe existir una ruta transitable desde la puerta/vereda del patio (16, 16) al interior del comedor (16, 15).");
-                    Assert.Greater(path.Count, 0, "La ruta debe contener pasos hacia el interior del restaurante.");
+                    var path = Utilities.GridPathfinding.FindPath(expectedEntrance, new Vector2Int(16, 14));
+                    Assert.IsNotNull(path, "Debe existir una ruta transitable desde el umbral interior de Entrance_DoubleDoors (16, 15) hacia el comedor (16, 14).");
+                    Assert.Greater(path.Count, 0, "La ruta debe contener pasos hacia el interior del comedor.");
                 }
                 finally
                 {

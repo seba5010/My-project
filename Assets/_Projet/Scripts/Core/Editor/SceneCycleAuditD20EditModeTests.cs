@@ -290,6 +290,7 @@ namespace VillaDelChef.EditorTools
             {
                 MethodInfo raiseCoins = typeof(EconomyManager).GetMethod("RaiseCoinsEarned", BindingFlags.Static | BindingFlags.NonPublic);
                 Assert.IsNotNull(raiseCoins);
+                UnityEngine.TestTools.LogAssert.Expect(LogType.Exception, new System.Text.RegularExpressions.Regex("Simulated coins error"));
                 Assert.DoesNotThrow(() => raiseCoins.Invoke(null, new object[] { 100, CoinSource.Venta }));
                 Assert.AreEqual(1, validCoinsCalls, "EconomyManager.OnCoinsEarned debe omitir targets destruidos y aislar excepciones (R34).");
 
@@ -313,6 +314,9 @@ namespace VillaDelChef.EditorTools
         [Test]
         public void D20_07_AudioManager_OnDestroy_CleansSingletonAndEventSubscriptions()
         {
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            typeof(AudioManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic)?.SetValue(null, null);
+
             GameObject audioGO = Track(new GameObject("D20_AudioManager"));
             AudioManager audio = audioGO.AddComponent<AudioManager>();
             InvokeLifecycle(audio, "Awake");

@@ -94,7 +94,7 @@ namespace VillaDelChef.Restaurant
 
             if (notifyCamera && CameraController2D.Instance != null)
             {
-                CameraController2D.Instance.RefreshInteriorBoundsFromRooms();
+                CameraController2D.Instance.RefreshInteriorRoomBounds();
             }
         }
 
@@ -131,7 +131,7 @@ namespace VillaDelChef.Restaurant
             BoxCollider2D primaryCollider = wallGO.GetComponent<BoxCollider2D>();
             if (primaryCollider == null) return;
 
-            var allRooms = FindObjectsByType<ExpansionRoomController>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var allRooms = FindObjectsByType<ExpansionRoomController>(FindObjectsInactive.Include);
             var unlockedOnWall = new List<ExpansionRoomController>();
             for (int i = 0; i < allRooms.Length; i++)
             {

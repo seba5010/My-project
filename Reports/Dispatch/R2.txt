@@ -1,5 +1,5 @@
 TAREA R2 - Mapa completo de Vicuna 2026 en la escena 05_Vicuna (despues de R1). Repo: D:\escritorio\juego creado\My project.
-NOTA 11:33 (Claude): el PASO 0 lo termina opencode en la tarea OSM0 antes de que empieces. Usa Tools/Map/vicuna_osm_to_grid.py, OSM/vicuna_trama.json y OSM/README_TRAMA.md: revisalos y corrigelos si hace falta, no los rehagas desde cero. Si no existen, haz tu el paso 0.
+NOTA 13:26 (Claude): opencode no alcanzo a terminar el PASO 0. Continua tu propio script Tools/Map/vicuna_osm_to_grid.py y OSM/overpass_raw.json que dejaste antes de quedarte sin cuota (no empieces de cero) y genera vicuna_trama.json, preview, ATRIBUCION_OSM.md y OSM/README_TRAMA.md.
 
 REFERENCIAS OBLIGATORIAS (mirarlas, son el boceto del dueño en su Word de investigacion):
 - Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/ReferenciasWord/mapa_45_referencias_vicuna.png : trama de calles real y 45 puntos numerados (leyenda abajo de la imagen).

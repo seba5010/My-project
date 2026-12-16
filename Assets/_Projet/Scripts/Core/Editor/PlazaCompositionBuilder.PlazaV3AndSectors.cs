@@ -44,19 +44,37 @@ namespace VillaDelChef.EditorTools
         /// <summary>Prefijo obligatorio para marcadores vacíos de arte faltante para Codex.</summary>
         public const string TodoArtePrefix = "TODO_ARTE_";
 
-        /// <summary>Centro de la Plaza Gabriela Mistral (X 26..72, Y 2..40).</summary>
-        public static readonly Vector2 PlazaV3Center = new Vector2(49f, 21f);
+        /// <summary>Límites canónicos de la Plaza Gabriela Mistral V3 ampliada (60×50 tiles, R2).</summary>
+        public const float PlazaV3MinX = 26f;
+        public const float PlazaV3MaxX = 86f;
+        public const float PlazaV3MinY = 2f;
+        public const float PlazaV3MaxY = 52f;
 
-        /// <summary>Semiejes del anillo medio oval (sección 11).</summary>
-        public const float MiddleRingRx = 11.5f;
-        public const float MiddleRingRy = 9.2f;
+        /// <summary>Centro de la Plaza Gabriela Mistral V3 ampliada (X 26..86, Y 2..52).</summary>
+        public static readonly Vector2 PlazaV3Center = new Vector2(56f, 27f);
 
-        /// <summary>Semiejes del anillo exterior oval (sección 11).</summary>
-        public const float OuterRingRx = 19.0f;
-        public const float OuterRingRy = 14.0f;
+        /// <summary>Posición canónica del memorial v5 al centro de Plaza V3 ampliada.</summary>
+        public static readonly Vector3 PlazaV3MemorialPosition = new Vector3(56f, 27f, 0f);
+
+        /// <summary>Posición canónica del escenario cultural en el borde sur de Plaza V3 ampliada.</summary>
+        public static readonly Vector3 PlazaV3EscenarioPosition = new Vector3(56f, 6f, 0f);
+
+        /// <summary>Extremos de las dos diagonales esquina a esquina de Plaza V3 (60×50).</summary>
+        public static readonly Vector2 PlazaV3Diag0Start = new Vector2(27f, 3f);
+        public static readonly Vector2 PlazaV3Diag0End = new Vector2(85f, 51f);
+        public static readonly Vector2 PlazaV3Diag1Start = new Vector2(27f, 51f);
+        public static readonly Vector2 PlazaV3Diag1End = new Vector2(85f, 3f);
+
+        /// <summary>Semiejes del anillo medio oval escalado proporcionalmente a 60×50 (sección 11).</summary>
+        public const float MiddleRingRx = 15.0f;
+        public const float MiddleRingRy = 12.0f;
+
+        /// <summary>Semiejes del anillo exterior oval escalado proporcionalmente a 60×50 (sección 11).</summary>
+        public const float OuterRingRx = 24.5f;
+        public const float OuterRingRy = 18.5f;
 
         /// <summary>Radio aproximado del círculo pequeño central alrededor del rostro.</summary>
-        public const float CenterCircleRadius = 4.35f;
+        public const float CenterCircleRadius = 5.2f;
 
         private static readonly string[] PlazaV3AdditionalTiles =
         {
@@ -395,56 +413,71 @@ namespace VillaDelChef.EditorTools
             Transform luzGroup = CreateGroup(root.transform, "Luz");
             Transform todoGroup = CreateGroup(root.transform, "MarcadoresArte");
 
-            // 1. Suelo base: vereda perimetral + césped continuo único (SIN 4 cuadrantes jardin_grande que
-            // dibujaban bordes grises en cruz sobre X=49 / Y=21) + 2 diagonales esquina a esquina.
-            CreatePlazaV3Sprite(sueloGroup, "PlazaTile_vereda0", PlazaV2Path("vereda_grande.png"), 49f, 21f, -10);
+            // 1. Suelo base 60×50 (X 26..86, Y 2..52, centro 56, 27): vereda perimetral + césped continuo único
+            // (SIN 4 cuadrantes jardin_grande que dibujaban bordes grises en cruz) + 2 diagonales esquina a esquina.
+            const float plazaScaleX = (PlazaV3MaxX - PlazaV3MinX) / 46f;
+            const float plazaScaleY = (PlazaV3MaxY - PlazaV3MinY) / 38f;
+
+            GameObject vereda = CreatePlazaV3Sprite(sueloGroup, "PlazaTile_vereda0", PlazaV2Path("vereda_grande.png"),
+                PlazaV3Center.x, PlazaV3Center.y, -10);
+            if (vereda != null)
+                vereda.transform.localScale = new Vector3(plazaScaleX, plazaScaleY, 1f);
+
             string cespedPath = ResolveExistingSpritePath(
                 ArtEnvironmentPlazaV2Folder + "/cesped_centro.png",
                 AssetRoot + "Documentation/PlanLanzamiento/Arte/Candidatos/Plaza_V2/cesped_centro.png");
-            CreatePlazaV3TiledSprite(sueloGroup, "PlazaV3_CespedUnico", cespedPath, 49f, 21f, 44f, 36f, -9);
-            CreatePlazaV3Sprite(sueloGroup, "PlazaTile_diagonales5", PlazaV2Path("diagonales_grande.png"), 49f, 21f, -8);
+            CreatePlazaV3TiledSprite(sueloGroup, "PlazaV3_CespedUnico", cespedPath,
+                PlazaV3Center.x, PlazaV3Center.y, 58f, 48f, -9);
+
+            GameObject diagonales = CreatePlazaV3Sprite(sueloGroup, "PlazaTile_diagonales5", PlazaV2Path("diagonales_grande.png"),
+                PlazaV3Center.x, PlazaV3Center.y, -8);
+            if (diagonales != null)
+                diagonales.transform.localScale = new Vector3(plazaScaleX, plazaScaleY, 1f);
 
             // Explanada del escenario en el sur conectada con el anillo exterior
-            CreatePlazaV3Sprite(sueloGroup, "PlazaTile_explanada7", PlazaV2Path("explanada_grande.png"), 49f, 5.5f, -6);
+            CreatePlazaV3Sprite(sueloGroup, "PlazaTile_explanada7", PlazaV2Path("explanada_grande.png"),
+                PlazaV3Center.x, 5.5f, -6);
 
-            // 2. Anillo medio oval y anillo exterior oval (cruzando las diagonales, 100% caminables sin collider)
+            // 2. Anillo medio oval y anillo exterior oval escalados a 60×50 (cruzando las diagonales, 100% caminables sin collider)
             string adoquinPath = ResolveExistingSpritePath(
                 ArtEnvironmentPlazaV2Folder + "/adoquin.png",
                 AssetRoot + "Documentation/PlanLanzamiento/Arte/Candidatos/Plaza_V2/adoquin.png");
 
             BuildOvalRing(sueloGroup, "PlazaV3_AnilloMedio", adoquinPath,
-                PlazaV3Center, MiddleRingRx, MiddleRingRy, 48, 1.85f, -6);
+                PlazaV3Center, MiddleRingRx, MiddleRingRy, 60, 1.95f, -6);
             BuildOvalRing(sueloGroup, "PlazaV3_AnilloExterior", adoquinPath,
-                PlazaV3Center, OuterRingRx, OuterRingRy, 72, 2.05f, -6);
+                PlazaV3Center, OuterRingRx, OuterRingRy, 96, 2.15f, -6);
 
-            // 3. Círculo pequeño central para el rostro de Gabriela Mistral (ronda_mistral escalada a ~8.7u)
+            // 3. Círculo pequeño central para el rostro de Gabriela Mistral (ronda_mistral escalada proporcionalmente)
             GameObject centerCircle = CreatePlazaV3Sprite(
-                sueloGroup, "PlazaV3_CirculoCentral", PlazaV2Path("ronda_mistral.png"), 49f, 21f, -5);
+                sueloGroup, "PlazaV3_CirculoCentral", PlazaV2Path("ronda_mistral.png"),
+                PlazaV3Center.x, PlazaV3Center.y, -5);
             if (centerCircle != null)
-                centerCircle.transform.localScale = new Vector3(0.62f, 0.62f, 1f);
+                centerCircle.transform.localScale = new Vector3(0.74f, 0.74f, 1f);
 
-            // 4. Hitos: Escenario (49,6) GUID protegido R24 + Pedestal central
+            // 4. Hitos: Escenario (56,6) GUID protegido R24 + Pedestal central
             BuildPlazaV3Escenario(hitoGroup);
             GameObject pedestal = CreatePlazaV3Sprite(
-                hitoGroup, "Pedestal_Mistral", PlazaV2Path("pedestal.png"), 49f, 19.8f, 8);
+                hitoGroup, "Pedestal_Mistral", PlazaV2Path("pedestal.png"),
+                PlazaV3Center.x, PlazaV3Center.y - 1.2f, 8);
             if (pedestal != null)
                 AddSolidBox(pedestal, 5.6f, 1.3f, new Vector2(0f, 0.65f));
 
-            // Asegurar que el memorial protegido quede en el centro (49, 21) si existe en la escena
+            // Asegurar que el memorial protegido quede en el centro (56, 27) si existe en la escena
             RelocateProtectedMemorialToCenter(scene);
 
-            // 5. 8 puestos de artesanía al sur (Y = 3.6, desplazados hacia el interior para dejar 100%
-            // despejadas las entradas SO y SE de las diagonales desde la vereda).
+            // 5. 8 puestos de artesanía al sur (Y = 3.6, simétricos respecto al escenario en X=56 y
+            // dejando 100% despejadas las entradas SO y SE de las diagonales desde la vereda).
             (string name, string file, float x)[] stalls =
             {
-                ("feria_telar",      "plaza_feria_telar.png", 32.6f),
-                ("feria_greda",      "plaza_feria_greda.png", 36.0f),
-                ("feria_papaya",     "feria_papaya.png",      39.4f),
-                ("feria_pisco",      "feria_pisco.png",       42.8f),
-                ("feria_dulces",     "feria_dulces.png",      55.2f),
-                ("feria_telar_este", "plaza_feria_telar.png", 58.6f),
-                ("feria_cobre",      "feria_cobre.png",       62.0f),
-                ("feria_greda_este", "feria_greda.png",       65.4f)
+                ("feria_telar",      "plaza_feria_telar.png", 35.0f),
+                ("feria_greda",      "plaza_feria_greda.png", 39.2f),
+                ("feria_papaya",     "feria_papaya.png",      43.4f),
+                ("feria_pisco",      "feria_pisco.png",       47.6f),
+                ("feria_dulces",     "feria_dulces.png",      64.4f),
+                ("feria_telar_este", "plaza_feria_telar.png", 68.6f),
+                ("feria_cobre",      "feria_cobre.png",       72.8f),
+                ("feria_greda_este", "feria_greda.png",       77.0f)
             };
             for (int i = 0; i < stalls.Length; i++)
             {
@@ -463,10 +496,10 @@ namespace VillaDelChef.EditorTools
             // 7. Buganvilias en el césped junto a las 4 esquinas exteriores (fuera de las entradas diagonales)
             Vector2[] cornerPlanters =
             {
-                new Vector2(31.5f, 38.0f),
-                new Vector2(66.5f, 38.0f),
-                new Vector2(28.2f, 7.6f),
-                new Vector2(69.8f, 7.6f)
+                new Vector2(33.2f, 49.0f),
+                new Vector2(78.8f, 49.0f),
+                new Vector2(29.0f,  9.2f),
+                new Vector2(83.0f,  9.2f)
             };
             string planterPath = AssetRoot + "Resources/Decorations/decor_planter_bougainvillea.png";
             for (int i = 0; i < cornerPlanters.Length; i++)
@@ -523,14 +556,14 @@ namespace VillaDelChef.EditorTools
             if (DistanceToEllipse(p, PlazaV3Center, OuterRingRx, OuterRingRy) <= OuterRingHalfWidth + margin)
                 return true;
 
-            // 4. Dos diagonales esquina a esquina: (27,3)-(71,39) y (27,39)-(71,3)
-            if (DistancePointToSegment(p, new Vector2(27f, 3f), new Vector2(71f, 39f)) <= DiagonalHalfWidth + margin)
+            // 4. Dos diagonales esquina a esquina: (27,3)-(85,51) y (27,51)-(85,3)
+            if (DistancePointToSegment(p, PlazaV3Diag0Start, PlazaV3Diag0End) <= DiagonalHalfWidth + margin)
                 return true;
-            if (DistancePointToSegment(p, new Vector2(27f, 39f), new Vector2(71f, 3f)) <= DiagonalHalfWidth + margin)
+            if (DistancePointToSegment(p, PlazaV3Diag1Start, PlazaV3Diag1End) <= DiagonalHalfWidth + margin)
                 return true;
 
-            // 5. Explanada frente al escenario (49, 6)
-            if (p.x >= 44.0f - margin && p.x <= 54.0f + margin && p.y >= 4.0f && p.y <= 8.5f + margin)
+            // 5. Explanada frente al escenario (56, 6)
+            if (p.x >= PlazaV3Center.x - 5.0f - margin && p.x <= PlazaV3Center.x + 5.0f + margin && p.y >= 4.0f && p.y <= 8.5f + margin)
                 return true;
 
             return false;
@@ -638,7 +671,7 @@ namespace VillaDelChef.EditorTools
         {
             GameObject go = new GameObject("Decor_Escenario_Plaza_Mistral");
             go.transform.SetParent(hitoGroup, false);
-            go.transform.localPosition = CanonicalEscenarioPosition;
+            go.transform.localPosition = PlazaV3EscenarioPosition;
             go.transform.localRotation = Quaternion.identity;
             go.transform.localScale = Vector3.one;
 
@@ -668,7 +701,7 @@ namespace VillaDelChef.EditorTools
             if (memorial == null)
                 return;
 
-            memorial.transform.position = CanonicalMemorialPosition;
+            memorial.transform.position = PlazaV3MemorialPosition;
             memorial.transform.localScale = CanonicalMemorialScale;
             SpriteRenderer sr = memorial.GetComponent<SpriteRenderer>();
             if (sr != null)
@@ -686,34 +719,36 @@ namespace VillaDelChef.EditorTools
             string canonPimiento = AssetRoot + "Resources/Decorations/decor_arbol_pimiento.png";
             string sombraPath = PlazaV2Path("plaza_sombra_copa.png");
 
-            // Pimientos distribuidos EXCLUSIVAMENTE en los prados entre anillos y exteriores,
+            // Pimientos distribuidos EXCLUSIVAMENTE en los prados entre anillos y exteriores (plaza 60×50),
             // verificando tanto la base como la copa contra los anillos ovales, diagonales, círculo central
-            // y escenario (PV5: cero árboles pisando senderos).
+            // y escenario (cero árboles pisando senderos).
             (float x, float y, bool young, int variant)[] candidates =
             {
-                // Prado interior (solo bolsas anchas Oeste/Este; Norte/Sur son angostos y se reservan a bancas)
-                (41.2f, 19.8f, true,  2),
-                (56.8f, 19.8f, true,  0),
+                // Prado interior (bolsas Oeste/Este entre círculo central y anillo medio)
+                (46.0f, 25.8f, true,  2),
+                (66.0f, 25.8f, true,  0),
+                (56.0f, 35.2f, true,  1),
+                (56.0f, 18.2f, true,  2),
 
                 // Prado medio (bolsas anchas Oeste/Este entre anillo medio y exterior)
-                (33.8f, 19.6f, true,  0),
-                (64.2f, 19.6f, true,  1),
-                (34.6f, 23.6f, true,  2),
-                (63.4f, 23.6f, true,  0),
-                (34.6f, 15.6f, true,  1),
-                (63.4f, 15.6f, true,  2),
+                (36.2f, 25.6f, true,  0),
+                (75.8f, 25.6f, true,  1),
+                (37.2f, 31.2f, true,  2),
+                (74.8f, 31.2f, true,  0),
+                (37.2f, 20.2f, true,  1),
+                (74.8f, 20.2f, true,  2),
 
                 // Prados exteriores Norte (base y copa hacia arriba, lejos del anillo exterior norte)
-                (38.5f, 36.4f, false, 0),
-                (44.2f, 36.8f, true,  1),
-                (53.8f, 36.8f, true,  2),
-                (59.5f, 36.4f, false, 0),
+                (42.5f, 47.6f, false, 0),
+                (50.0f, 48.2f, true,  1),
+                (62.0f, 48.2f, true,  2),
+                (69.5f, 47.6f, false, 0),
 
                 // Prados exteriores Oeste/Este (entre anillo exterior y vereda, lejos de las diagonales)
-                (29.2f, 27.5f, false, 1),
-                (29.2f, 12.2f, true,  0),
-                (68.8f, 27.5f, false, 1),
-                (68.8f, 12.2f, true,  0)
+                (29.8f, 35.5f, false, 1),
+                (29.8f, 15.8f, true,  0),
+                (82.2f, 35.5f, false, 1),
+                (82.2f, 15.8f, true,  0)
             };
 
             int idx = 0;
@@ -782,15 +817,15 @@ namespace VillaDelChef.EditorTools
             (string name, string path, float x, float y, float w, float h)[] benches =
             {
                 // 4 bancas en el césped interior mirando al memorial (despejadas de diagonales y anillo medio)
-                ("Banca_V3_0", bancaNO, 47.0f, 26.8f, 2.0f, 0.85f),
-                ("Banca_V3_1", bancaNE, 51.0f, 26.8f, 2.0f, 0.85f),
-                ("Banca_V3_2", bancaSO, 47.0f, 14.8f, 2.0f, 0.85f),
-                ("Banca_V3_3", bancaSE, 51.0f, 14.8f, 2.0f, 0.85f),
+                ("Banca_V3_0", bancaNO, 53.5f, 34.4f, 2.0f, 0.85f),
+                ("Banca_V3_1", bancaNE, 58.5f, 34.4f, 2.0f, 0.85f),
+                ("Banca_V3_2", bancaSO, 53.5f, 19.0f, 2.0f, 0.85f),
+                ("Banca_V3_3", bancaSE, 58.5f, 19.0f, 2.0f, 0.85f),
                 // 4 bancas en el césped junto al borde exterior del anillo (mirando al sendero, sin pisarlo)
-                ("Banca_V3_4", bancaStd, 49.0f, 37.2f, 2.2f, 0.7f),
-                ("Banca_V3_5", bancaStd, 39.5f,  5.8f, 2.2f, 0.7f),
-                ("Banca_V3_6", bancaStd, 58.5f,  5.8f, 2.2f, 0.7f),
-                ("Banca_V3_7", bancaStd, 49.0f,  2.8f, 2.2f, 0.7f)
+                ("Banca_V3_4", bancaStd, 56.0f, 48.2f, 2.2f, 0.7f),
+                ("Banca_V3_5", bancaStd, 43.5f,  6.2f, 2.2f, 0.7f),
+                ("Banca_V3_6", bancaStd, 68.5f,  6.2f, 2.2f, 0.7f),
+                ("Banca_V3_7", bancaStd, 56.0f,  2.8f, 2.2f, 0.7f)
             };
 
             for (int i = 0; i < benches.Length; i++)
@@ -811,10 +846,10 @@ namespace VillaDelChef.EditorTools
 
             Vector2[] bins =
             {
-                new Vector2(34.8f, 26.2f),
-                new Vector2(63.2f, 26.2f),
-                new Vector2(34.8f, 13.8f),
-                new Vector2(63.2f, 13.8f)
+                new Vector2(37.5f, 34.0f),
+                new Vector2(74.5f, 34.0f),
+                new Vector2(37.5f, 18.0f),
+                new Vector2(74.5f, 18.0f)
             };
             for (int i = 0; i < bins.Length; i++)
             {
@@ -828,10 +863,10 @@ namespace VillaDelChef.EditorTools
 
             Vector2[] drinkers =
             {
-                new Vector2(46.2f, 32.3f),
-                new Vector2(51.8f, 32.3f),
-                new Vector2(43.0f, 10.2f),
-                new Vector2(55.0f, 10.2f)
+                new Vector2(52.5f, 41.8f),
+                new Vector2(59.5f, 41.8f),
+                new Vector2(48.5f, 12.6f),
+                new Vector2(63.5f, 12.6f)
             };
             for (int i = 0; i < drinkers.Length; i++)
             {
@@ -849,24 +884,24 @@ namespace VillaDelChef.EditorTools
             string lampPath = AssetRoot + "Resources/Decorations/street_lamp_vicuna.png";
             List<Vector2> placed = new List<Vector2>();
 
-            // Posiciones exactas de faroles en el césped junto al borde de ambos anillos (sin pisar
-            // anillos, diagonales ni el escenario en (49,6)).
+            // Posiciones exactas de faroles en el césped junto al borde de ambos anillos (plaza 60×50, sin pisar
+            // anillos, diagonales ni el escenario en (56,6)).
             Vector2[] lampCandidates =
             {
                 // Borde exterior del anillo exterior
-                new Vector2(41.4f, 36.6f),
-                new Vector2(56.6f, 36.6f),
-                new Vector2(28.0f, 24.5f),
-                new Vector2(28.0f, 17.5f),
-                new Vector2(70.0f, 24.5f),
-                new Vector2(70.0f, 17.5f),
-                new Vector2(42.6f,  6.2f),
-                new Vector2(55.4f,  6.2f),
+                new Vector2(46.0f, 47.4f),
+                new Vector2(66.0f, 47.4f),
+                new Vector2(28.8f, 31.5f),
+                new Vector2(28.8f, 22.5f),
+                new Vector2(83.2f, 31.5f),
+                new Vector2(83.2f, 22.5f),
+                new Vector2(48.0f,  6.5f),
+                new Vector2(64.0f,  6.5f),
                 // Prado medio (entre anillo medio y anillo exterior)
-                new Vector2(43.6f, 31.9f),
-                new Vector2(54.4f, 31.9f),
-                new Vector2(36.0f, 27.6f),
-                new Vector2(62.0f, 27.6f)
+                new Vector2(49.0f, 41.2f),
+                new Vector2(63.0f, 41.2f),
+                new Vector2(39.0f, 35.6f),
+                new Vector2(73.0f, 35.6f)
             };
 
             int lampIdx = 0;
@@ -886,7 +921,7 @@ namespace VillaDelChef.EditorTools
             List<Vector2> occupiedPoints,
             ref int lampIdx)
         {
-            if (p.x < PlazaMinX + 1f || p.x > PlazaMaxX - 1f || p.y < PlazaMinY + 2f || p.y > PlazaMaxY - 1f)
+            if (p.x < PlazaV3MinX + 1f || p.x > PlazaV3MaxX - 1f || p.y < PlazaV3MinY + 2f || p.y > PlazaV3MaxY - 1f)
                 return false;
             if (IsDecorativeFootprintOnPlazaV3Walkway(p, 0.3f, 1.4f, 0.25f))
                 return false;
@@ -920,10 +955,10 @@ namespace VillaDelChef.EditorTools
             // 3. 4 jardineras monumentales de piedra labrada junto a los cruces diagonales/anillo medio
             Vector2[] monumentalPlanters =
             {
-                new Vector2(39.0f, 27.2f),
-                new Vector2(59.0f, 27.2f),
-                new Vector2(39.0f, 14.8f),
-                new Vector2(59.0f, 14.8f)
+                new Vector2(43.0f, 35.2f),
+                new Vector2(69.0f, 35.2f),
+                new Vector2(43.0f, 18.8f),
+                new Vector2(69.0f, 18.8f)
             };
             for (int i = 0; i < monumentalPlanters.Length; i++)
                 CreateTodoArtMarker(todoGroup, "jardinera_monumental_" + (i + 1), monumentalPlanters[i]);
@@ -946,10 +981,10 @@ namespace VillaDelChef.EditorTools
             // 6. Marcadores de reemplazo para bebederos de piedra
             Vector2[] stoneDrinkers =
             {
-                new Vector2(46.2f, 32.3f),
-                new Vector2(51.8f, 32.3f),
-                new Vector2(43.0f, 10.2f),
-                new Vector2(55.0f, 10.2f)
+                new Vector2(52.5f, 41.8f),
+                new Vector2(59.5f, 41.8f),
+                new Vector2(48.5f, 12.6f),
+                new Vector2(63.5f, 12.6f)
             };
             for (int i = 0; i < stoneDrinkers.Length; i++)
                 CreateTodoArtMarker(todoGroup, "bebedero_piedra_" + (i + 1), stoneDrinkers[i]);
@@ -1525,21 +1560,21 @@ namespace VillaDelChef.EditorTools
             if (spawner == null)
                 return;
 
-            // Waypoints siguiendo los anillos ovales y diagonales de Plaza V3 (sin cruzar ejes inexistentes)
+            // Waypoints siguiendo los anillos ovales y diagonales de Plaza V3 ampliada 60×50 (centro 56, 27)
             spawner.plazaWaypoints = new List<Vector3>
             {
-                new Vector3(30.0f, 21.0f, 0f), // Anillo exterior Oeste
-                new Vector3(35.5f, 31.0f, 0f), // Cruce diagonal NO / anillo exterior
-                new Vector3(49.0f, 35.0f, 0f), // Anillo exterior Norte
-                new Vector3(62.5f, 31.0f, 0f), // Cruce diagonal NE / anillo exterior
-                new Vector3(68.0f, 21.0f, 0f), // Anillo exterior Este
-                new Vector3(62.5f, 11.0f, 0f), // Cruce diagonal SE / anillo exterior
-                new Vector3(49.0f,  7.2f, 0f), // Anillo exterior Sur (frente al escenario)
-                new Vector3(35.5f, 11.0f, 0f), // Cruce diagonal SO / anillo exterior
-                new Vector3(40.8f, 27.5f, 0f), // Anillo medio NO
-                new Vector3(57.2f, 27.5f, 0f), // Anillo medio NE
-                new Vector3(57.2f, 14.5f, 0f), // Anillo medio SE
-                new Vector3(40.8f, 14.5f, 0f)  // Anillo medio SO
+                new Vector3(31.5f, 27.0f, 0f), // Anillo exterior Oeste
+                new Vector3(38.6f, 40.0f, 0f), // Cruce diagonal NO / anillo exterior
+                new Vector3(56.0f, 45.5f, 0f), // Anillo exterior Norte
+                new Vector3(73.4f, 40.0f, 0f), // Cruce diagonal NE / anillo exterior
+                new Vector3(80.5f, 27.0f, 0f), // Anillo exterior Este
+                new Vector3(73.4f, 14.0f, 0f), // Cruce diagonal SE / anillo exterior
+                new Vector3(56.0f,  8.5f, 0f), // Anillo exterior Sur (frente al escenario)
+                new Vector3(38.6f, 14.0f, 0f), // Cruce diagonal SO / anillo exterior
+                new Vector3(45.4f, 35.5f, 0f), // Anillo medio NO
+                new Vector3(66.6f, 35.5f, 0f), // Anillo medio NE
+                new Vector3(66.6f, 18.5f, 0f), // Anillo medio SE
+                new Vector3(45.4f, 18.5f, 0f)  // Anillo medio SO
             };
             EditorUtility.SetDirty(spawner);
         }

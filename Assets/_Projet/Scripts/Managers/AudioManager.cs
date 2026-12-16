@@ -77,7 +77,8 @@ namespace VillaDelChef.Managers
             if (_instance == null)
             {
                 _instance = this;
-                DontDestroyOnLoad(gameObject);
+                if (Application.isPlaying)
+                    DontDestroyOnLoad(gameObject);
                 if (musicSource == null) musicSource = gameObject.AddComponent<AudioSource>();
                 if (sfxSource == null) sfxSource = gameObject.AddComponent<AudioSource>();
                 AutoResolveClips();

@@ -1,0 +1,441 @@
+{
+  "project_title": "VILLA DEL CHEF",
+  "subtitle": "TÍTULO PROVISIONAL · TU CIUDAD, TU COCINA",
+  "cta": "EN DESARROLLO · PRÓXIMAMENTE",
+  "voice": "es-CL-CatalinaNeural",
+  "voice_rate": "+2%",
+  "voice_pitch": "+2Hz",
+  "whisper_prompt": "Villa del Chef, Milagros del Chef, Nico, Pan Amasado, Tomás, Tiempo Lento.",
+  "source_video": "D:/escritorio/juego creado/My project/video de introduccion/videos de referencia/trailer.mp4",
+  "music_dir": "D:/escritorio/juego creado/My project/video de introduccion/pista de musica",
+  "dishes_dir": "D:/escritorio/juego creado/My project/Assets/_Projet/Art/Food/InUse/PreparedDishes",
+  "segments": [
+    {
+      "id": "ext_01_intro_music",
+      "act": "intro_hype",
+      "title_card": {
+        "kicker": "PROYECTO EN DESARROLLO",
+        "headline": "¿LISTO PARA COCINAR?",
+        "style": "sunrise",
+        "duration": 2.6
+      },
+      "narration": "",
+      "silent_duration": 8.8,
+      "clips": [
+        {
+          "src_start": 0.5,
+          "src_end": 9.3,
+          "speed": 1.0,
+          "zoom": 1.04,
+          "badge": "¿PODRÁS CONQUISTAR LA CIUDAD?"
+        }
+      ]
+    },
+    {
+      "id": "ext_02_characters",
+      "act": "day",
+      "narration": [
+        {
+          "text": "Oye, chef… ¿quién se pone el delantal hoy?",
+          "rate": "-4%",
+          "pitch": "+4Hz",
+          "pause_ms": 300
+        },
+        {
+          "text": "Treinta y seis personajes únicos, y cada uno con su propia historia en la ciudad.",
+          "rate": "+5%",
+          "pitch": "+2Hz",
+          "pause_ms": 180
+        }
+      ],
+      "min_duration": 14.0,
+      "clips": [
+        {
+          "src_start": 9.5,
+          "src_end": 17.5,
+          "speed": 1.05,
+          "zoom": 1.04,
+          "badge": "ELIGE TU PERSONAJE · 1/3"
+        },
+        {
+          "src_start": 17.5,
+          "src_end": 25.0,
+          "speed": 1.05,
+          "zoom": 1.04,
+          "badge": "36 PERSONAJES ÚNICOS"
+        }
+      ]
+    },
+    {
+      "id": "ext_03_city_map",
+      "act": "day",
+      "narration": "",
+      "silent_duration": 8.5,
+      "clips": [
+        {
+          "src_start": 25.5,
+          "src_end": 34.0,
+          "speed": 1.0,
+          "zoom": 1.05,
+          "badge": "EXPLORA TU CIUDAD"
+        }
+      ]
+    },
+    {
+      "id": "ext_04_neighbors",
+      "act": "day",
+      "narration": [
+        {
+          "text": "Sal a la calle.",
+          "rate": "+2%",
+          "pitch": "+3Hz",
+          "pause_ms": 220
+        },
+        {
+          "text": "Conoce a tus vecinos, regatea en sus comercios…",
+          "rate": "+5%",
+          "pitch": "+3Hz",
+          "pause_ms": 200
+        },
+        {
+          "text": "y consigue los ingredientes que le darán alma a tu menú.",
+          "rate": "+2%",
+          "pitch": "+2Hz",
+          "pause_ms": 180
+        }
+      ],
+      "min_duration": 14.5,
+      "clips": [
+        {
+          "src_start": 34.0,
+          "src_end": 42.0,
+          "speed": 1.05,
+          "zoom": 1.04,
+          "badge": "CONOCE A TUS VECINOS"
+        },
+        {
+          "src_start": 42.5,
+          "src_end": 50.0,
+          "speed": 1.05,
+          "zoom": 1.05,
+          "badge": "DOS MESAS Y UNA COCINA"
+        }
+      ]
+    },
+    {
+      "id": "ext_05_market_breathe",
+      "act": "day",
+      "narration": "",
+      "silent_duration": 13.5,
+      "clips": [
+        {
+          "src_start": 50.5,
+          "src_end": 58.0,
+          "speed": 1.05,
+          "zoom": 1.05,
+          "badge": "CAMINO AL COMERCIO"
+        },
+        {
+          "src_start": 58.5,
+          "src_end": 65.5,
+          "speed": 1.05,
+          "zoom": 1.06,
+          "badge": "PANADERÍA DE TOMÁS"
+        }
+      ]
+    },
+    {
+      "id": "ext_06_cooking_rush",
+      "act": "horde",
+      "title_card": {
+        "kicker": "HORA PUNTA",
+        "headline": "¡FUEGO EN LA COCINA!",
+        "style": "rush",
+        "duration": 2.2
+      },
+      "narration": [
+        {
+          "text": "Prende el horno, coordina a tu equipo…",
+          "rate": "+8%",
+          "pitch": "+4Hz",
+          "pause_ms": 200
+        },
+        {
+          "text": "¡y corre contra el reloj!",
+          "rate": "+13%",
+          "pitch": "+8Hz",
+          "pause_ms": 260
+        },
+        {
+          "text": "Porque aquí, el hambre no espera.",
+          "rate": "-4%",
+          "pitch": "+1Hz",
+          "pause_ms": 180
+        }
+      ],
+      "min_duration": 20.5,
+      "clips": [
+        {
+          "src_start": 66.0,
+          "src_end": 74.0,
+          "speed": 1.05,
+          "zoom": 1.06,
+          "badge": "HORNO INDUSTRIAL"
+        },
+        {
+          "src_start": 74.5,
+          "src_end": 82.0,
+          "speed": 1.08,
+          "zoom": 1.08,
+          "badge": "COCINA A CONTRARRELOJ"
+        },
+        {
+          "src_start": 82.5,
+          "src_end": 89.5,
+          "speed": 1.05,
+          "zoom": 1.07,
+          "badge": "¡AL MESÓN!"
+        }
+      ]
+    },
+    {
+      "id": "ext_07_mastery_breathe",
+      "act": "horde",
+      "narration": "",
+      "silent_duration": 13.5,
+      "clips": [
+        {
+          "src_start": 90.0,
+          "src_end": 97.5,
+          "speed": 1.08,
+          "zoom": 1.05,
+          "badge": "DOMINA CADA RECETA"
+        },
+        {
+          "src_start": 98.0,
+          "src_end": 105.0,
+          "speed": 1.08,
+          "zoom": 1.06,
+          "badge": "CINCO ESTRELLAS · 5★"
+        }
+      ]
+    },
+    {
+      "id": "ext_08_miracles",
+      "act": "hora_pico_drop",
+      "title_card": {
+        "kicker": "CUANDO SUBE LA PRESIÓN",
+        "headline": "DOMINA EL CAOS",
+        "style": "rush",
+        "duration": 2.0
+      },
+      "narration": [
+        {
+          "text": "¿Los clientes ya no aguantan más?",
+          "rate": "+6%",
+          "pitch": "+5Hz",
+          "pause_ms": 260
+        },
+        {
+          "text": "¡Tranqui!",
+          "rate": "+10%",
+          "pitch": "+9Hz",
+          "pause_ms": 220
+        },
+        {
+          "text": "Desata los Milagros del Chef y dale vuelta al servicio.",
+          "rate": "+9%",
+          "pitch": "+5Hz",
+          "pause_ms": 180
+        }
+      ],
+      "min_duration": 21.0,
+      "clips": [
+        {
+          "src_start": 106.0,
+          "src_end": 114.0,
+          "speed": 1.05,
+          "zoom": 1.05,
+          "badge": "MILAGROS DEL CHEF"
+        },
+        {
+          "src_start": 114.5,
+          "src_end": 122.0,
+          "speed": 1.05,
+          "zoom": 1.07,
+          "badge": "PACIENCIA · TIEMPO LENTO"
+        },
+        {
+          "src_start": 122.5,
+          "src_end": 129.5,
+          "speed": 1.05,
+          "zoom": 1.05,
+          "badge": "8 PODERES ESTRATÉGICOS"
+        }
+      ]
+    },
+    {
+      "id": "ext_09_phone_secrets",
+      "act": "hora_pico_drop",
+      "narration": [
+        {
+          "text": "Maneja todo tu negocio desde el bolsillo…",
+          "rate": "+4%",
+          "pitch": "+2Hz",
+          "pause_ms": 240
+        },
+        {
+          "text": "y atrévete a experimentar.",
+          "rate": "+2%",
+          "pitch": "+3Hz",
+          "pause_ms": 260
+        },
+        {
+          "text": "Las mejores recetas no se compran…",
+          "rate": "-6%",
+          "pitch": "+0Hz",
+          "pause_ms": 300
+        },
+        {
+          "text": "se descubren.",
+          "rate": "-12%",
+          "pitch": "-2Hz",
+          "pause_ms": 180
+        }
+      ],
+      "min_duration": 14.5,
+      "clips": [
+        {
+          "src_start": 130.5,
+          "src_end": 138.0,
+          "speed": 1.05,
+          "zoom": 1.05,
+          "badge": "TODO EN TU BOLSILLO"
+        },
+        {
+          "src_start": 138.5,
+          "src_end": 146.0,
+          "speed": 1.05,
+          "zoom": 1.06,
+          "badge": "RECETAS SECRETAS"
+        }
+      ]
+    },
+    {
+      "id": "ext_10_night_suspense",
+      "act": "night",
+      "title_card": {
+        "kicker": "CUANDO CAE EL SOL",
+        "headline": "SECRETOS DE LA CIUDAD",
+        "style": "night",
+        "duration": 2.4
+      },
+      "narration": "",
+      "silent_duration": 13.5,
+      "clips": [
+        {
+          "src_start": 147.0,
+          "src_end": 154.5,
+          "speed": 1.0,
+          "zoom": 1.04,
+          "badge": "EL COLLAR DE NICO"
+        },
+        {
+          "src_start": 155.0,
+          "src_end": 162.5,
+          "speed": 1.05,
+          "zoom": 1.05,
+          "badge": "AMANECER · MEDIODÍA · NOCHE"
+        }
+      ]
+    },
+    {
+      "id": "ext_11_living_town",
+      "act": "night",
+      "narration": [
+        {
+          "text": "Y cuando cae la noche…",
+          "rate": "-15%",
+          "pitch": "-4Hz",
+          "pause_ms": 480
+        },
+        {
+          "text": "la ciudad cambia.",
+          "rate": "-10%",
+          "pitch": "-3Hz",
+          "pause_ms": 300
+        },
+        {
+          "text": "Nuevos encuentros, nuevos misterios en cada rincón.",
+          "rate": "-6%",
+          "pitch": "-2Hz",
+          "pause_ms": 180
+        }
+      ],
+      "min_duration": 14.0,
+      "clips": [
+        {
+          "src_start": 163.0,
+          "src_end": 171.0,
+          "speed": 1.05,
+          "zoom": 1.05,
+          "badge": "UNA CIUDAD CON VIDA"
+        },
+        {
+          "src_start": 171.5,
+          "src_end": 179.5,
+          "speed": 1.05,
+          "zoom": 1.05,
+          "badge": "CADA VECINO, UNA HISTORIA"
+        }
+      ]
+    },
+    {
+      "id": "ext_12_finale",
+      "act": "finale",
+      "narration": [
+        {
+          "text": "Tu cocina. Tu historia. Tu ciudad.",
+          "rate": "-5%",
+          "pitch": "+2Hz",
+          "pause_ms": 320
+        },
+        {
+          "text": "¡La aventura está por comenzar!",
+          "rate": "+10%",
+          "pitch": "+8Hz",
+          "pause_ms": 180
+        }
+      ],
+      "min_duration": 11.5,
+      "clips": [
+        {
+          "src_start": 180.0,
+          "src_end": 187.0,
+          "speed": 1.05,
+          "zoom": 1.04,
+          "badge": "EL ELENCO COMPLETO"
+        },
+        {
+          "src_start": 187.5,
+          "src_end": 194.0,
+          "speed": 1.05,
+          "zoom": 1.04,
+          "badge": "CADA PERSONAJE, UNA HISTORIA"
+        }
+      ],
+      "outro_duration": 5.0
+    }
+  ],
+  "music_plan_nota": "Dueño 2026-12-16: hora pico continua era muy movida; se vuelve a la mezcla por actos (día, horda, noche; hora pico solo en paciencia/Milagros y cierre)",
+  "music_plan_hora_pico_respaldo": [
+    [
+      0.0,
+      55.08
+    ],
+    [
+      72.38,
+      199.05
+    ]
+  ]
+}

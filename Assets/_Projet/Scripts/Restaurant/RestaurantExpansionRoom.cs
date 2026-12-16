@@ -1,0 +1,156 @@
+using System;
+using UnityEngine;
+using VillaDelChef.Building;
+using VillaDelChef.Core;
+using VillaDelChef.Managers;
+using VillaDelChef.PlayerInput;
+
+namespace VillaDelChef.Restaurant
+{
+    /// <summary>
+    /// R1C / R37: Controlador de habitación interior de expansión pegada a los muros de 02_Restaurant.
+    /// - Mientras no esté comprada: bloquea el paso con muro sellado (lockedDoorBlocker),
+    ///   oculta la puerta interior abierta (openDoorVisual) y desactiva el paso por la puerta.
+    /// - Al comprarse (ExpansionManager / GameEvents.OnExpansionUnlocked): abre la puerta interior,
+    ///   habilita el paso limpio a través del muro compartido sin alterar la jerarquía R18 y
+    ///   actualiza los límites dinámicos de CameraController2D.
+    /// </summary>
+    public class RestaurantExpansionRoom : MonoBehaviour
+    {
+        [Header("Expansion Identity")]
+        public string expansionID;
+        public Rect roomBounds;
+        [Tooltip("Nombre del muro estructural R18 compartido con el restaurante (Wall_Left, Wall_Top_Left, Wall_Right).")]
+        public string sharedWallName;
+
+        [Header("Door & Lock References")]
+        [Tooltip("Bloqueador sólido (muro sellado + puerta cerrada + BoxCollider2D) activo mientras la habitación está cerrada.")]
+        public GameObject lockedDoorBlocker;
+        [Tooltip("Visual de puerta interior abierta, activo solo cuando la habitación está comprada.")]
+        public GameObject openDoorVisual;
+        [Tooltip("Trigger de paso en la puerta abierta para permitir al jugador cruzar el muro compartido.")]
+        public BoxCollider2D openDoorTrigger;
+
+        [Header("Interior Lock/Unlock Visuals")]
+        [Tooltip("Sombreado/cierre visual interior (no parche negro plano) activo mientras la habitación está bloqueada.")]
+        public GameObject lockedInteriorOverlay;
+        [Tooltip("Mobiliario interior coherente de la habitación, activo al desbloquearla.")]
+        public GameObject unlockedInteriorGroup;
+
+        [SerializeField] private bool isUnlocked;
+
+        private Collider2D cachedSharedWallCollider;
+
+        public bool IsUnlocked => isUnlocked;
+        public Rect RoomBounds => roomBounds;
+
+        private void OnEnable()
+        {
+            GameEvents.OnExpansionUnlocked += HandleExpansionUnlocked;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.OnExpansionUnlocked -= HandleExpansionUnlocked;
+        }
+
+        private void Start()
+        {
+            bool unlocked = IsPurchasedInRuntime();
+            ApplyLockState(unlocked, notifyCamera: true);
+        }
+
+        private bool IsPurchasedInRuntime()
+        {
+            if (string.IsNullOrEmpty(expansionID)) return isUnlocked;
+            if (ExpansionManager.Instance != null && ExpansionManager.Instance.IsExpansionUnlocked(expansionID))
+                return true;
+
+            var save = Save.SaveManager.ExistingInstance?.CurrentSave;
+            if (save != null && save.unlockedExpansions != null && save.unlockedExpansions.Contains(expansionID))
+                return true;
+
+            return isUnlocked;
+        }
+
+        private void HandleExpansionUnlocked(ExpansionSO exp)
+        {
+            if (exp == null || string.IsNullOrEmpty(expansionID)) return;
+            if (!string.Equals(exp.expansionID, expansionID, StringComparison.OrdinalIgnoreCase)) return;
+
+            ApplyLockState(true, notifyCamera: true);
+        }
+
+        /// <summary>
+        /// Aplica el estado visual y físico (cerrada vs. puerta interior abierta) de la habitación.
+        /// </summary>
+        public void ApplyLockState(bool unlocked, bool notifyCamera = true)
+        {
+            isUnlocked = unlocked;
+
+            if (lockedDoorBlocker != null)
+                lockedDoorBlocker.SetActive(!unlocked);
+
+            if (openDoorVisual != null)
+                openDoorVisual.SetActive(unlocked);
+
+            if (openDoorTrigger != null)
+                openDoorTrigger.enabled = unlocked;
+
+            if (lockedInteriorOverlay != null)
+                lockedInteriorOverlay.SetActive(!unlocked);
+
+            if (unlockedInteriorGroup != null)
+                unlockedInteriorGroup.SetActive(unlocked);
+
+            if (notifyCamera && CameraController2D.Instance != null)
+            {
+                CameraController2D.Instance.RefreshInteriorRoomBounds();
+            }
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (!isUnlocked || other == null) return;
+            if (!IsPlayerCollider(other)) return;
+
+            Collider2D wallCol = ResolveSharedWallCollider();
+            if (wallCol != null)
+            {
+                Physics2D.IgnoreCollision(other, wallCol, true);
+            }
+        }
+
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (other == null) return;
+            if (!IsPlayerCollider(other)) return;
+
+            Collider2D wallCol = ResolveSharedWallCollider();
+            if (wallCol != null)
+            {
+                Physics2D.IgnoreCollision(other, wallCol, false);
+            }
+        }
+
+        private Collider2D ResolveSharedWallCollider()
+        {
+            if (cachedSharedWallCollider != null) return cachedSharedWallCollider;
+            if (string.IsNullOrEmpty(sharedWallName)) return null;
+
+            GameObject wallGO = GameObject.Find(sharedWallName);
+            if (wallGO != null)
+            {
+                cachedSharedWallCollider = wallGO.GetComponent<Collider2D>();
+            }
+            return cachedSharedWallCollider;
+        }
+
+        private static bool IsPlayerCollider(Collider2D col)
+        {
+            if (col == null) return false;
+            if (col.CompareTag("Player")) return true;
+            return col.GetComponentInParent<VillaDelChef.Characters.PlayerController>() != null;
+        }
+    }
+}

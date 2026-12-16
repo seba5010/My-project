@@ -22,10 +22,10 @@ namespace VillaDelChef.Managers
         public List<CharacterSO> availableFriends = new List<CharacterSO>();
 
         [Header("Spawn Positions (Grid Coordinates)")]
-        [Tooltip("Punto interior de spawn frente a Entrance_DoubleDoors dentro de 02_Restaurant (R1 / R37).")]
-        public Vector2Int entranceGridPos = new Vector2Int(16, 16);
-        [Tooltip("Punto interior de retiro y despawn en la puerta del restaurante.")]
-        public Vector2Int exitGridPos = new Vector2Int(16, 16);
+        [Tooltip("Umbral interior de Entrance_DoubleDoors dentro del comedor de 02_Restaurant (R1C / R37).")]
+        public Vector2Int entranceGridPos = new Vector2Int(16, 15);
+        [Tooltip("Punto interior de retiro y despawn en el umbral de Entrance_DoubleDoors (R1C / R37).")]
+        public Vector2Int exitGridPos = new Vector2Int(16, 15);
 
         [Header("Spawning Dynamics")]
         public float minSpawnInterval = 8f;
@@ -70,14 +70,14 @@ namespace VillaDelChef.Managers
 
         private void Start()
         {
-            // Migración R1 / R37: clientes aparecen y se van por la puerta interior del restaurante (16, 16), ya no desde la plaza.
-            if (entranceGridPos == new Vector2Int(0, 15) || entranceGridPos == Vector2Int.zero || entranceGridPos == new Vector2Int(16, 20))
+            // Migración R1C / R37: clientes aparecen y se van en el umbral interior de Entrance_DoubleDoors (16, 15), dentro del edificio.
+            if (entranceGridPos == new Vector2Int(0, 15) || entranceGridPos == Vector2Int.zero || entranceGridPos == new Vector2Int(16, 20) || entranceGridPos == new Vector2Int(16, 16))
             {
-                entranceGridPos = new Vector2Int(16, 16);
+                entranceGridPos = new Vector2Int(16, 15);
             }
-            if (exitGridPos == new Vector2Int(0, 15) || exitGridPos == Vector2Int.zero || exitGridPos == new Vector2Int(16, 20))
+            if (exitGridPos == new Vector2Int(0, 15) || exitGridPos == Vector2Int.zero || exitGridPos == new Vector2Int(16, 20) || exitGridPos == new Vector2Int(16, 16))
             {
-                exitGridPos = new Vector2Int(16, 16);
+                exitGridPos = new Vector2Int(16, 15);
             }
 
             // En 05_Vicuna o 04_ShopInterior no se generan comensales de mesa (solo en el restaurante).

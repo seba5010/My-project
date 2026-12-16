@@ -33,7 +33,8 @@ namespace VillaDelChef.UI
             if (Instance == null)
             {
                 Instance = this;
-                DontDestroyOnLoad(gameObject);
+                if (Application.isPlaying)
+                    DontDestroyOnLoad(gameObject);
             }
             else if (Instance != this)
             {

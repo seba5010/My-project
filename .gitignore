@@ -129,3 +129,18 @@ _Drop_Archive/
 creado/
 [Bb]uild/
 [Bb]uilds/
+
+# Video trailer engine — ignore >100MB MP4 renders, virtualenvs, node_modules & caches
+video de introduccion/*.mp4
+video de introduccion/terminado/*.mp4
+video de introduccion/videos de referencia/*.mp4
+video de introduccion/motor_video/.venv/
+video de introduccion/motor_video/node_modules/
+video de introduccion/motor_video/hf_cache/
+video de introduccion/motor_video/work/
+video de introduccion/motor_video/hf_trailer/renders/
+video de introduccion/motor_video/hf_trailer/assets/clips/
+video de introduccion/motor_video/hf_trailer/assets/audio/
+video de introduccion/motor_video/hf_trailer/.hyperframes/
+video de introduccion/motor_video/hf_trailer/node_modules/
+

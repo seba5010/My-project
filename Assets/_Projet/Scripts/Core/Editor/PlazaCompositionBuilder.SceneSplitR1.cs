@@ -18,11 +18,12 @@ using VillaDelChef.Restaurant;
 namespace VillaDelChef.EditorTools
 {
     /// <summary>
-    /// R1 / R37: Separación canónica entre el mundo interior del restaurante (02_Restaurant.unity)
+    /// R1 / R1C / R37: Separación canónica entre el mundo interior del restaurante (02_Restaurant.unity)
     /// y la ciudad de Vicuña (05_Vicuna.unity).
     /// - Mueve (sin duplicar) todos los objetos urbanos desde 02_Restaurant hacia 05_Vicuna.
     /// - Instala RestaurantFacade + RestaurantFacadeStage + RestaurantDoor + TODO_ARTE_restaurant_facade en 05_Vicuna.
-    /// - Encierra 02_Restaurant con patio perimetral, expansiones adyacentes y WorldBounds propios (cero vacío negro).
+    /// - Configura 02_Restaurant como SOLO EL INTERIOR DEL EDIFICIO rodeado de fondo negro sólido,
+    ///   con las 4 expansiones como habitaciones interiores pegadas a los muros (bloqueadas hasta compra).
     /// - Registra 05_Vicuna en EditorBuildSettings.
     /// - Nunca invoca EditorApplication.Exit (R30).
     /// </summary>
@@ -32,25 +33,43 @@ namespace VillaDelChef.EditorTools
         public const string RestaurantDoorName = "RestaurantDoor";
         public const string RestaurantFacadeTodoName = "TODO_ARTE_restaurant_facade";
         public const string RestaurantPatioRootName = "Restaurant_Patio_Enclosure";
+        public const string RestaurantExpansionRoomsRootName = "Restaurant_Expansion_Rooms";
         public const string RestaurantWorldBoundsRootName = "Restaurant_WorldBounds";
         public const string RestaurantPerimeterWallRootName = "Patio_Perimeter_Walls";
         public const string RestaurantValleyBackdropRootName = "Patio_Outer_Valley_Backdrop";
         public const string TodoArteQuitasolPrefix = "TODO_ARTE_quitasol_terraza_";
+        public const string TodoArteTragaluzHuertoName = "TODO_ARTE_tragaluz_huerto";
+        public const string TodoArteGaleriaTerrazaName = "TODO_ARTE_galeria_terraza_arco";
+        public const string TodoArteSalaTallerName = "TODO_ARTE_sala_taller_mesones";
+        public const string TodoArteSalaMercadoName = "TODO_ARTE_sala_mercado_estanterias";
 
         /// <summary>
-        /// Límites compactos del patio de casona elquina de 02_Restaurant (R1B / R37):
-        /// 4 a 6 casillas alrededor del edificio (X -9..+9, Y -12..+5).
+        /// Límites base del edificio principal de 02_Restaurant (R1C / R37):
+        /// Comedor + Cocina 16x6 + muros estructurales (X -9..+9, Y -12..+6). Todo fuera es negro.
         /// </summary>
-        public const float RestaurantWorldMinX = -15.5f;
-        public const float RestaurantWorldMaxX = 15.5f;
-        public const float RestaurantWorldMinY = -16.5f;
-        public const float RestaurantWorldMaxY = 11.5f;
+        public const float RestaurantWorldMinX = -9.0f;
+        public const float RestaurantWorldMaxX = 9.0f;
+        public const float RestaurantWorldMinY = -12.0f;
+        public const float RestaurantWorldMaxY = 6.0f;
 
-        /// <summary>Zonas de expansión diseñadas dentro del patio interior de 02_Restaurant (R1B).</summary>
-        public static readonly Rect HuertoZoneBounds = new Rect(-15.0f, -6.5f, 6.0f, 9.0f);
-        public static readonly Rect TerrazaZoneBounds = new Rect(-8.5f, 5.2f, 17.0f, 5.6f);
-        public static readonly Rect TallerZoneBounds = new Rect(9.2f, -1.5f, 5.8f, 6.0f);
-        public static readonly Rect MercadoZoneBounds = new Rect(9.2f, -11.0f, 5.8f, 7.5f);
+        /// <summary>Zoom ortográfico por defecto en 02_Restaurant (cocina y comedor legibles en móvil).</summary>
+        public const float DefaultRestaurantInteriorZoom = 5.0f;
+
+        /// <summary>Umbral interior de Entrance_DoubleDoors donde aparecen y salen los clientes (R1C / R37).</summary>
+        public static readonly Vector2Int CanonicalCustomerEntranceGridPos = new Vector2Int(16, 15);
+
+        /// <summary>Huella del edificio principal del restaurante (incluyendo muros R18).</summary>
+        public static readonly Rect RestaurantBuildingBounds = new Rect(
+            RestaurantWorldMinX,
+            RestaurantWorldMinY,
+            RestaurantWorldMaxX - RestaurantWorldMinX,
+            RestaurantWorldMaxY - RestaurantWorldMinY);
+
+        /// <summary>Habitaciones de expansión pegadas a los muros del restaurante (R1C).</summary>
+        public static readonly Rect HuertoZoneBounds = new Rect(-16.0f, -5.5f, 7.0f, 10.0f);
+        public static readonly Rect TerrazaZoneBounds = new Rect(-9.0f, 6.0f, 7.0f, 5.5f);
+        public static readonly Rect TallerZoneBounds = new Rect(9.0f, -2.0f, 6.5f, 6.5f);
+        public static readonly Rect MercadoZoneBounds = new Rect(9.0f, -11.5f, 6.5f, 9.0f);
 
         private static readonly string[] CityPavementRemnantPrefixes =
         {
@@ -59,7 +78,16 @@ namespace VillaDelChef.EditorTools
             "PlazaTile_",
             "PlazaV3_",
             "RellenoVisualV5",
-            "Entrance_Cobblestone_Walkway"
+            "Entrance_Cobblestone_Walkway",
+            "Patio_",
+            "Valley_",
+            "PatioWall_",
+            "PatioCorner_",
+            "Zone_Patio_",
+            "Zone_Terraza_",
+            "Zone_Huerto_",
+            "Zone_Taller_",
+            "Zone_Mercado_"
         };
 
         private static readonly string[] CityPavementRemnantSubstrings =
@@ -69,15 +97,28 @@ namespace VillaDelChef.EditorTools
             "floor_cement_vicuna"
         };
 
-        /// <summary>Posiciones ordenadas 3x2 para las 6 parcelas CropPlot dentro de la zona HUERTO (oeste).</summary>
+        private static readonly string[] ForbiddenExteriorSpriteSubstrings =
+        {
+            "floor_cement_vicuna",
+            "maicillo",
+            "parronal_borde",
+            "patio_parron",
+            "telon_cerros_elqui",
+            "fence_rustic",
+            "decor_arbol_pimiento",
+            "decor_banca_vicuna",
+            "street_lamp_vicuna"
+        };
+
+        /// <summary>Posiciones ordenadas 3x2 para las 6 parcelas CropPlot dentro de la habitación HUERTO (patio interior techado oeste).</summary>
         private static readonly Vector3[] CanonicalHuertoCropPositions =
         {
-            new Vector3(-13.3f, -4.2f, 0f),
-            new Vector3(-11.1f, -4.2f, 0f),
-            new Vector3(-13.3f, -2.2f, 0f),
-            new Vector3(-11.1f, -2.2f, 0f),
-            new Vector3(-13.3f, -0.2f, 0f),
-            new Vector3(-11.1f, -0.2f, 0f)
+            new Vector3(-13.4f, -3.0f, 0f),
+            new Vector3(-11.0f, -3.0f, 0f),
+            new Vector3(-13.4f, -0.5f, 0f),
+            new Vector3(-11.0f, -0.5f, 0f),
+            new Vector3(-13.4f,  2.0f, 0f),
+            new Vector3(-11.0f,  2.0f, 0f)
         };
 
         /// <summary>Posición de RestaurantFacade en 05_Vicuna (donde se ubicaba el restaurante).</summary>
@@ -112,13 +153,17 @@ namespace VillaDelChef.EditorTools
             "Spot_Tarro_Elena"
         };
 
+        /// <summary>Escala compacta y legible para los carteles ExpansionSign pegados al muro de cada habitación (CORR1).</summary>
+        private static readonly Vector3 CanonicalExpansionSignScale = new Vector3(0.55f, 0.55f, 1f);
+
         private static readonly Dictionary<string, Vector3> AdjacentExpansionSignPositions =
             new Dictionary<string, Vector3>(StringComparer.Ordinal)
             {
-                { "ExpansionSign_exp_crops",    new Vector3(-10.5f,  2.2f, 0f) },
-                { "ExpansionSign_exp_terrace",  new Vector3( -4.8f,  6.2f, 0f) },
-                { "ExpansionSign_exp_crafting", new Vector3( 10.8f,  1.5f, 0f) },
-                { "ExpansionSign_exp_market",   new Vector3( 10.8f, -7.2f, 0f) }
+                // Pegados al muro de cada habitación, en el umbral de su puerta, sin solapar mesas, sillas ni cocina (R15)
+                { "ExpansionSign_exp_crops",    new Vector3(-8.2f, -0.5f, 0f) },
+                { "ExpansionSign_exp_terrace",  new Vector3(-5.5f,  4.15f, 0f) },
+                { "ExpansionSign_exp_crafting", new Vector3( 8.2f,  1.25f, 0f) },
+                { "ExpansionSign_exp_market",   new Vector3( 8.2f, -4.2f, 0f) }
             };
 
         [MenuItem("Tools/Villa del Chef/Urbanismo/R1: Separar Restaurante y Ciudad Vicuña (Batch)", false, 214)]
@@ -134,11 +179,11 @@ namespace VillaDelChef.EditorTools
         }
 
         /// <summary>
-        /// Punto de entrada por lotes R1B (R30: nunca invoca EditorApplication.Exit).
-        /// Abre 02_Restaurant.unity, elimina restos de pavimento de ciudad, construye el patio
-        /// compacto de casona elquina con muro perimetral, telón de cerros/parronal, las 4 zonas
-        /// de expansión (HUERTO 3x2, TERRAZA junto a la puerta, TALLER y MERCADO), limita la cámara
-        /// al patio y guarda 02_Restaurant.unity.
+        /// Punto de entrada por lotes R1C (R30: nunca invoca EditorApplication.Exit).
+        /// Abre 02_Restaurant.unity, elimina todo patio/exterior R1B y restos de ciudad,
+        /// configura fondo negro puro, construye las 4 expansiones como habitaciones interiores
+        /// pegadas a los muros (bloqueadas hasta comprar), configura CameraController2D (seguimiento
+        /// centrado + clamp dinámico + zoom cercano móvil) y umbral de clientes (16, 15), y guarda.
         /// </summary>
         public static bool PolishRestaurantInteriorBatch()
         {
@@ -154,7 +199,7 @@ namespace VillaDelChef.EditorTools
             bool saved = EditorSceneManager.SaveScene(restaurantScene, RestaurantScenePath);
             AssetDatabase.SaveAssets();
 
-            Debug.Log($"[PolishRestaurantInteriorBatch] Pulido R1B completado. saved={saved} ({RestaurantScenePath}).");
+            Debug.Log($"[PolishRestaurantInteriorBatch] Pulido interior R1C completado. saved={saved} ({RestaurantScenePath}).");
             return saved;
         }
 
@@ -439,9 +484,12 @@ namespace VillaDelChef.EditorTools
         }
 
         /// <summary>
-        /// Aplica el pulido R1B completo sobre una escena de restaurante ya cargada
+        /// Aplica la configuración R1C completa sobre una escena de restaurante ya cargada
         /// (reutilizable desde SplitRestaurantAndCityBatch, PolishRestaurantInteriorBatch y tests EditMode).
-        /// Respeta R15 (cocina 16x6) y R18 (pisos y muros interiores del restaurante intactos).
+        /// - 02_Restaurant = SOLO el interior del edificio rodeado de fondo negro puro.
+        /// - Elimina definitivamente todo patio, parronales, cercos, árboles, banca, faroles y suelos exteriores R1B.
+        /// - Construye las 4 expansiones como habitaciones interiores pegadas a los muros (bloqueadas hasta comprar).
+        /// - Respeta estrictamente R15 (cocina 16x6) y R18 (pisos y muros interiores del restaurante intactos).
         /// </summary>
         public static void PolishRestaurantInteriorScene(Scene restaurantScene)
         {
@@ -451,10 +499,10 @@ namespace VillaDelChef.EditorTools
                 return;
             }
 
-            // 1. Eliminar definitivamente restos de pavimento de ciudad y raíces urbanos que no deban existir en 02_Restaurant
+            // 1. Eliminar definitivamente todo patio R1B, objetos exteriores y restos urbanos de 02_Restaurant
             RemoveCityRemnantsFromRestaurantScene(restaurantScene);
 
-            // 2. Puerta principal Entrance_DoubleDoors (norte) despejada con RestaurantExitDoorTrigger (salida a 05_Vicuna)
+            // 2. Puerta principal Entrance_DoubleDoors (norte) con RestaurantExitDoorTrigger (salida a 05_Vicuna bloqueada hasta fin de tutorial)
             GameObject entrance = FindAnyInSceneByName(restaurantScene, "Entrance_DoubleDoors");
             if (entrance != null)
             {
@@ -474,43 +522,77 @@ namespace VillaDelChef.EditorTools
                 col.isTrigger = true;
             }
 
-            // 3. Reubicar carteles de expansión en sus 4 zonas pegadas al edificio (HUERTO, TERRAZA, TALLER, MERCADO)
+            // 3. Reubicar carteles ExpansionSign pegados al muro en el umbral de cada habitación (sin solapar mesas/sillas/cocina)
             foreach (var kvp in AdjacentExpansionSignPositions)
             {
                 GameObject signGO = FindAnyInSceneByName(restaurantScene, kvp.Key);
                 if (signGO != null)
                 {
                     signGO.transform.position = kvp.Value;
+                    signGO.transform.localScale = CanonicalExpansionSignScale;
+                    SpriteRenderer signSr = signGO.GetComponent<SpriteRenderer>();
+                    if (signSr != null)
+                    {
+                        signSr.sortingOrder = 15;
+                    }
                 }
             }
 
-            // 4. Ordenar las 6 parcelas CropPlot en cuadrícula 3x2 dentro de la zona HUERTO (oeste)
+            // 4. Ordenar las 6 parcelas CropPlot en cuadrícula 3x2 dentro de la habitación HUERTO (oeste)
             ArrangeHuertoCropPlots(restaurantScene);
 
-            // 5. Patio compacto de casona elquina + muro perimetral con collider + telón de cerros/parronal + WorldBounds
-            BuildRestaurantPatioEnclosure(restaurantScene);
+            // 5. Construir las 4 habitaciones interiores de expansión (bloqueadas por defecto) + WorldBounds de seguridad
+            BuildRestaurantExpansionRooms(restaurantScene);
 
-            // 6. Limitar cámara del interior al rectángulo del patio (useCustomBounds = true para evitar override urbano en Start)
+            // 6. Cámara interior: fondo negro sólido, seguimiento centrado en jugador, clamp al edificio + habitaciones desbloqueadas y zoom cercano móvil
             Camera cam = FindComponentInScene<Camera>(restaurantScene);
             if (cam != null)
             {
-                cam.backgroundColor = new Color(0.36f, 0.45f, 0.30f, 1f);
+                cam.clearFlags = CameraClearFlags.SolidColor;
+                cam.backgroundColor = Color.black;
+                cam.orthographic = true;
+                cam.orthographicSize = DefaultRestaurantInteriorZoom;
                 CameraController2D camCtrl = cam.GetComponent<CameraController2D>();
                 if (camCtrl != null)
                 {
-                    camCtrl.minBounds = new Vector2(RestaurantWorldMinX, RestaurantWorldMinY);
-                    camCtrl.maxBounds = new Vector2(RestaurantWorldMaxX, RestaurantWorldMaxY);
-                    camCtrl.useCustomBounds = true;
+                    camCtrl.targetCamera = cam;
+                    camCtrl.SetupInteriorFollowCamera(
+                        RestaurantBuildingBounds.min,
+                        RestaurantBuildingBounds.max,
+                        DefaultRestaurantInteriorZoom,
+                        3.5f,
+                        7.5f);
                 }
             }
 
-            // 7. Clientes: aparecen y salen por la puerta interior del restaurante (16, 16) dentro del patio (R37)
+            // 7. Clientes: aparecen y salen en el umbral interior de Entrance_DoubleDoors (16, 15) (R1C / R37)
             CustomerManager customerMgr = FindComponentInScene<CustomerManager>(restaurantScene);
             if (customerMgr != null)
             {
-                customerMgr.entranceGridPos = new Vector2Int(16, 16);
-                customerMgr.exitGridPos = new Vector2Int(16, 16);
+                customerMgr.entranceGridPos = CanonicalCustomerEntranceGridPos;
+                customerMgr.exitGridPos = CanonicalCustomerEntranceGridPos;
             }
+        }
+
+        /// <summary>
+        /// Verifica si un punto de mundo pertenece a la huella del edificio principal
+        /// o a alguna de las 4 habitaciones de expansión pegadas a los muros (con margen opcional).
+        /// </summary>
+        public static bool IsPointInsideBuildingOrExpansionRooms(Vector2 point, float margin = 0.75f)
+        {
+            return ContainsWithMargin(RestaurantBuildingBounds, point, margin) ||
+                   ContainsWithMargin(HuertoZoneBounds, point, margin) ||
+                   ContainsWithMargin(TerrazaZoneBounds, point, margin) ||
+                   ContainsWithMargin(TallerZoneBounds, point, margin) ||
+                   ContainsWithMargin(MercadoZoneBounds, point, margin);
+        }
+
+        private static bool ContainsWithMargin(Rect rect, Vector2 point, float margin)
+        {
+            return point.x >= rect.xMin - margin &&
+                   point.x <= rect.xMax + margin &&
+                   point.y >= rect.yMin - margin &&
+                   point.y <= rect.yMax + margin;
         }
 
         private static void RemoveCityRemnantsFromRestaurantScene(Scene restaurantScene)
@@ -522,7 +604,11 @@ namespace VillaDelChef.EditorTools
                 GameObject root = roots[i];
                 if (root == null) continue;
 
-                if (Array.IndexOf(CityRootObjectNames, root.name) >= 0)
+                // Eliminar definitivamente el patio exterior R1B, sus muros y telones de valle
+                if (Array.IndexOf(CityRootObjectNames, root.name) >= 0 ||
+                    string.Equals(root.name, RestaurantPatioRootName, StringComparison.Ordinal) ||
+                    string.Equals(root.name, RestaurantPerimeterWallRootName, StringComparison.Ordinal) ||
+                    string.Equals(root.name, RestaurantValleyBackdropRootName, StringComparison.Ordinal))
                 {
                     toDestroy.Add(root);
                     continue;
@@ -546,10 +632,9 @@ namespace VillaDelChef.EditorTools
                         continue;
                     }
 
-                    // Detectar cualquier renderer suelto con pavimento urbano floor_cement_vicuna en 02_Restaurant
+                    // Detectar cualquier renderer exterior prohibido en 02_Restaurant (pavimento urbano, maicillo, parronales, cercos, árboles, banca, faroles)
                     SpriteRenderer sr = tf.GetComponent<SpriteRenderer>();
-                    if (sr != null && sr.sprite != null &&
-                        sr.sprite.name.IndexOf("floor_cement_vicuna", StringComparison.OrdinalIgnoreCase) >= 0)
+                    if (sr != null && sr.sprite != null && MatchesForbiddenExteriorSprite(sr.sprite.name))
                     {
                         toDestroy.Add(tf.gameObject);
                     }
@@ -563,6 +648,17 @@ namespace VillaDelChef.EditorTools
                     UnityEngine.Object.DestroyImmediate(toDestroy[i]);
                 }
             }
+        }
+
+        private static bool MatchesForbiddenExteriorSprite(string spriteName)
+        {
+            if (string.IsNullOrEmpty(spriteName)) return false;
+            for (int i = 0; i < ForbiddenExteriorSpriteSubstrings.Length; i++)
+            {
+                if (spriteName.IndexOf(ForbiddenExteriorSpriteSubstrings[i], StringComparison.OrdinalIgnoreCase) >= 0)
+                    return true;
+            }
+            return false;
         }
 
         private static bool IsProtectedRestaurantStructureName(string name)
@@ -615,207 +711,308 @@ namespace VillaDelChef.EditorTools
             }
         }
 
-        private static void BuildRestaurantPatioEnclosure(Scene restaurantScene)
+        private static void BuildRestaurantExpansionRooms(Scene restaurantScene)
         {
-            GameObject existingPatio = FindRootByName(restaurantScene, RestaurantPatioRootName);
-            if (existingPatio != null)
+            GameObject existingRooms = FindRootByName(restaurantScene, RestaurantExpansionRoomsRootName);
+            if (existingRooms != null)
             {
-                UnityEngine.Object.DestroyImmediate(existingPatio);
+                UnityEngine.Object.DestroyImmediate(existingRooms);
             }
 
-            GameObject patioRoot = new GameObject(RestaurantPatioRootName);
-            SceneManager.MoveGameObjectToScene(patioRoot, restaurantScene);
+            GameObject roomsRoot = new GameObject(RestaurantExpansionRoomsRootName);
+            SceneManager.MoveGameObjectToScene(roomsRoot, restaurantScene);
 
-            float patioWidth = RestaurantWorldMaxX - RestaurantWorldMinX;
-            float patioHeight = RestaurantWorldMaxY - RestaurantWorldMinY;
-            float centerX = (RestaurantWorldMinX + RestaurantWorldMaxX) * 0.5f;
-            float centerY = (RestaurantWorldMinY + RestaurantWorldMaxY) * 0.5f;
+            // Usar el mismo muro del edificio del restaurante (Wall_Left/Wall_Right o border_restaurant_wall.png)
+            // para continuidad arquitectónica total (CORR1: reemplaza wall_adobe_rustic.png de 16px).
+            Sprite buildingWallSprite =
+                GetSpriteFromNamedObject(restaurantScene, "Wall_Left")
+                ?? GetSpriteFromNamedObject(restaurantScene, "Wall_Right")
+                ?? LoadExistingSprite("Assets/_Projet/Art/Construction/border_restaurant_wall.png");
+            Sprite wallSeal = buildingWallSprite;
+            Sprite doorClosed = LoadExistingSprite("Assets/_Projet/Art/Construction/Doors/door_wood_closed.png")
+                             ?? LoadExistingSprite("Assets/_Projet/Art/Construction/Doors/door_cantina_wood_closed.png");
+            Sprite doorOpen = LoadExistingSprite("Assets/_Projet/Art/Construction/Doors/door_wood_open.png");
 
-            // --- 1. Telón exterior del Valle del Elqui (cerros + parronal + prado, sin colliders, cero vacío negro) ---
-            GameObject backdropRoot = new GameObject(RestaurantValleyBackdropRootName);
-            backdropRoot.transform.SetParent(patioRoot.transform, false);
-
-            Sprite grassSprite = LoadExistingSprite("Assets/_Projet/Art/Environment/PlazaV2/cesped_centro.png");
-            CreateTiledPatch(backdropRoot.transform, "Valley_Grass_Base", grassSprite,
-                new Vector3(centerX, centerY, 0f), new Vector2(96f, 84f), -75);
-
-            Sprite hillsSprite = LoadExistingSprite("Assets/_Projet/Art/Environment/SectoresV1/telon_cerros_elqui.png");
-            if (hillsSprite != null)
-            {
-                float[] hillXs = { -32f, -16f, 0f, 16f, 32f };
-                for (int i = 0; i < hillXs.Length; i++)
-                {
-                    CreatePropSprite(backdropRoot.transform, $"Valley_Cerros_Elqui_{i}", hillsSprite,
-                        new Vector3(hillXs[i], RestaurantWorldMaxY + 5.5f, 0f), -68, Vector3.one);
-                }
-            }
-
-            Sprite parronBorde = LoadExistingSprite("Assets/_Projet/Art/Environment/SectoresV1/parronal_borde.png");
-            Sprite patioParron = LoadExistingSprite("Assets/_Projet/Art/Environment/SectoresV1/patio_parron.png");
-            if (parronBorde != null)
-            {
-                CreateTiledPatch(backdropRoot.transform, "Valley_Parronal_North", parronBorde,
-                    new Vector3(centerX, RestaurantWorldMaxY + 2.6f, 0f), new Vector2(patioWidth + 12f, 4.0f), -66);
-                CreateTiledPatch(backdropRoot.transform, "Valley_Parronal_South", parronBorde,
-                    new Vector3(centerX, RestaurantWorldMinY - 2.6f, 0f), new Vector2(patioWidth + 12f, 4.0f), -66);
-            }
-            if (patioParron != null)
-            {
-                CreateTiledPatch(backdropRoot.transform, "Valley_Parronal_West", patioParron,
-                    new Vector3(RestaurantWorldMinX - 4.2f, centerY, 0f), new Vector2(7.0f, patioHeight + 8f), -66);
-                CreateTiledPatch(backdropRoot.transform, "Valley_Parronal_East", patioParron,
-                    new Vector3(RestaurantWorldMaxX + 4.2f, centerY, 0f), new Vector2(7.0f, patioHeight + 8f), -66);
-            }
-
-            Sprite pimientoSprite = LoadExistingSprite("Assets/_Projet/Art/Environment/Decorations/decor_arbol_pimiento.png");
-            if (pimientoSprite != null)
-            {
-                Vector3[] outerTrees =
-                {
-                    new Vector3(RestaurantWorldMinX - 3.2f, RestaurantWorldMaxY + 1.2f, 0f),
-                    new Vector3(RestaurantWorldMaxX + 3.2f, RestaurantWorldMaxY + 1.2f, 0f),
-                    new Vector3(RestaurantWorldMinX - 3.2f, RestaurantWorldMinY - 1.2f, 0f),
-                    new Vector3(RestaurantWorldMaxX + 3.2f, RestaurantWorldMinY - 1.2f, 0f)
-                };
-                for (int i = 0; i < outerTrees.Length; i++)
-                {
-                    CreatePropSprite(backdropRoot.transform, $"Valley_Outer_Pimiento_{i}", pimientoSprite, outerTrees[i], -62, Vector3.one);
-                }
-            }
-
-            // --- 2. Suelo de patio interior de casona elquina (maicillo / greda, cero floor_cement_vicuna, sortingOrder -60 < R18 -30) ---
-            Sprite maicilloSprite = LoadExistingSprite("Assets/_Projet/Art/Environment/PlazaV2/maicillo.png")
-                                 ?? LoadExistingSprite("Assets/_Projet/Art/Construction/Floors/floor_clay_terracotta.png");
-            CreateTiledPatch(patioRoot.transform, "Patio_Maicillo_Ground", maicilloSprite,
-                new Vector3(centerX, centerY, 0f), new Vector2(patioWidth, patioHeight), -60);
-
-            // --- 3. Zonas de expansión diseñadas alrededor del restaurante ---
-            Sprite stonePatio = LoadExistingSprite("Assets/_Projet/Art/Construction/Floors/floor_stone_paving_patio.png");
-            Sprite woodDeck = LoadExistingSprite("Assets/_Projet/Art/Construction/Floors/floor_wood_plank_rustic.png");
+            Sprite diningFloorSprite = GetSpriteFromNamedObject(restaurantScene, "Floor_Dining");
+            Sprite grassSoil = LoadExistingSprite("Assets/_Projet/Art/Environment/PlazaV2/cesped_centro.png");
             Sprite terracottaFloor = LoadExistingSprite("Assets/_Projet/Art/Construction/Floors/floor_clay_terracotta.png");
-            Sprite fenceRustic = LoadExistingSprite("Assets/_Projet/Art/Environment/fence_rustic.png");
+            Sprite seamlessInteriorFloor = diningFloorSprite
+                                        ?? terracottaFloor
+                                        ?? LoadExistingSprite("Assets/_Projet/Art/Construction/Floors/floor_parquet_fine.png");
+
             Sprite bougainvillea = LoadExistingSprite("Assets/_Projet/Art/Environment/Decorations/decor_planter_bougainvillea.png");
             Sprite lavender = LoadExistingSprite("Assets/_Projet/Art/Furniture/Plants/plant_lavanda.png");
-            Sprite flowerPlanter = LoadExistingSprite("Assets/_Projet/Art/Furniture/Plants/plant_flores_jardinera.png");
             Sprite pottedPlant = LoadExistingSprite("Assets/_Projet/Art/Furniture/Plants/plant_potted.png");
-            Sprite rosesRed = LoadExistingSprite("Assets/_Projet/Art/Furniture/Plants/plant_rosas_rojas.png");
-            Sprite rosesPink = LoadExistingSprite("Assets/_Projet/Art/Furniture/Plants/plant_rosas_rosadas.png");
             Sprite vinedoTrellis = LoadExistingSprite("Assets/_Projet/Art/Furniture/Plants/plant_vinedo_trellis.png");
             Sprite barrelCask = LoadExistingSprite("Assets/_Projet/Art/Furniture/Decorations/deco_barrel_cask.png");
             Sprite tonelRiego = LoadExistingSprite("Assets/_Projet/Art/Environment/SectoresV1/tonel_riego.png");
             Sprite carritoFeria = LoadExistingSprite("Assets/_Projet/Art/Environment/Decorations/decor_carrito_feria_elqui.png");
-            Sprite bancaVicuna = LoadExistingSprite("Assets/_Projet/Art/Environment/Decorations/decor_banca_vicuna.png");
-            Sprite lampVicuna = LoadExistingSprite("Assets/_Projet/Art/Environment/Decorations/street_lamp_vicuna.png");
+            Sprite terraceTable = LoadExistingSprite("Assets/_Projet/Art/Furniture/Tables/table_terrace_wicker.png")
+                               ?? LoadExistingSprite("Assets/_Projet/Art/Furniture/Tables/table_bistro_small.png");
+            Sprite terraceChairFront = LoadExistingSprite("Assets/_Projet/Art/Furniture/Chairs/chair_terrace_wicker.png");
+            Sprite terraceChairBack = LoadExistingSprite("Assets/_Projet/Art/Furniture/Chairs/chair_terrace_wicker_back.png") ?? terraceChairFront;
+            Sprite workTable = LoadExistingSprite("Assets/_Projet/Art/Furniture/Kitchen/Stations/station_mesaamasado.png")
+                            ?? LoadExistingSprite("Assets/_Projet/Art/Kitchen/station_dough_table.png");
+            Sprite grainMill = LoadExistingSprite("Assets/_Projet/Art/Furniture/Kitchen/Stations/station_molino.png")
+                            ?? LoadExistingSprite("Assets/_Projet/Art/Kitchen/station_mill.png");
+            Sprite marketShelf = LoadExistingSprite("Assets/_Projet/Art/Furniture/Kitchen/Lote04/shelf_pantry_wood_front.png")
+                              ?? LoadExistingSprite("Assets/_Projet/Art/Furniture/Decorations/deco_bookshelf_wood.png");
+            Sprite marketShelfAlt = LoadExistingSprite("Assets/_Projet/Art/Furniture/Decorations/deco_bookshelf_wood.png") ?? marketShelf;
 
-            // 3A. Acceso principal despejado frente a Entrance_DoubleDoors (norte)
-            CreateTiledPatch(patioRoot.transform, "Patio_Entrance_Walkway", stonePatio,
-                new Vector3(0f, 7.9f, 0f), new Vector2(4.2f, 5.8f), -48);
-            if (lampVicuna != null)
+            // 1. HUERTO (exp_crops): patio de luz / patio interior techado pegado a Wall_Left (Oeste)
             {
-                CreatePropSprite(patioRoot.transform, "Patio_Entrance_Lamp_West", lampVicuna, new Vector3(-2.6f, 5.6f, 0f), 6, Vector3.one);
-                CreatePropSprite(patioRoot.transform, "Patio_Entrance_Lamp_East", lampVicuna, new Vector3( 2.6f, 5.6f, 0f), 6, Vector3.one);
+                GameObject room = CreateExpansionRoomShell(
+                    roomsRoot.transform,
+                    "Room_Huerto",
+                    "exp_crops",
+                    HuertoZoneBounds,
+                    "Wall_Left",
+                    new Vector3(-8.5f, -0.5f, 0f),
+                    new Vector2(1.4f, 2.0f),
+                    grassSoil,
+                    buildingWallSprite,
+                    wallSeal,
+                    doorClosed,
+                    doorOpen,
+                    out Transform unlockedGroup,
+                    skipEastWall: true);
+                CreatePropSprite(unlockedGroup, "Huerto_Tonel_Riego", tonelRiego, new Vector3(-14.2f, 2.8f, 0f), 4, Vector3.one);
+                CreatePropSprite(unlockedGroup, "Huerto_Vinedo_Trellis", vinedoTrellis, new Vector3(-14.2f, -3.8f, 0f), 4, Vector3.one);
+                CreateEmptyTodoMarker(room.transform, TodoArteTragaluzHuertoName, new Vector3(-12.5f, -0.5f, 0f));
             }
 
-            // 3B. TERRAZA (norte, a ambos lados de Entrance_DoubleDoors, sin obstruir la puerta)
-            GameObject terrazaRoot = new GameObject("Zone_Terraza_North");
-            terrazaRoot.transform.SetParent(patioRoot.transform, false);
-            CreateTiledPatch(terrazaRoot.transform, "Terraza_Deck_West", woodDeck ?? terracottaFloor,
-                new Vector3(-5.5f, 7.8f, 0f), new Vector2(6.0f, 4.4f), -50);
-            CreateTiledPatch(terrazaRoot.transform, "Terraza_Deck_East", woodDeck ?? terracottaFloor,
-                new Vector3( 5.5f, 7.8f, 0f), new Vector2(6.0f, 4.4f), -50);
-            CreatePropSprite(terrazaRoot.transform, "Terraza_Bougainvillea_NW", bougainvillea, new Vector3(-8.2f, 9.8f, 0f), 4, Vector3.one);
-            CreatePropSprite(terrazaRoot.transform, "Terraza_Bougainvillea_NE", bougainvillea, new Vector3( 8.2f, 9.8f, 0f), 4, Vector3.one);
-            CreatePropSprite(terrazaRoot.transform, "Terraza_Lavanda_SW", lavender, new Vector3(-8.2f, 5.8f, 0f), 4, Vector3.one);
-            CreatePropSprite(terrazaRoot.transform, "Terraza_Flores_SE", flowerPlanter, new Vector3( 8.2f, 5.8f, 0f), 4, Vector3.one);
-            // Marcadores TODO_ARTE sin SpriteRenderer ni Collider2D para quitasoles de terraza (documentados en PIEZAS_FALTANTES_PV4.md)
-            CreateEmptyTodoMarker(terrazaRoot.transform, TodoArteQuitasolPrefix + "1", new Vector3(-5.5f, 8.2f, 0f));
-            CreateEmptyTodoMarker(terrazaRoot.transform, TodoArteQuitasolPrefix + "2", new Vector3( 5.5f, 8.2f, 0f));
-
-            // 3C. HUERTO (oeste: tierra/prado de cultivo, 6 CropPlot en 3x2, cerco rústico y tonel de riego)
-            GameObject huertoRoot = new GameObject("Zone_Huerto_West");
-            huertoRoot.transform.SetParent(patioRoot.transform, false);
-            CreateTiledPatch(huertoRoot.transform, "Huerto_Garden_Base", grassSprite,
-                new Vector3(-12.2f, -2.0f, 0f), new Vector2(5.4f, 8.0f), -52);
-            if (fenceRustic != null)
+            // 2. TERRAZA (exp_terrace): galería interior con piso de baldosa de greda pegada a Wall_Top_Left (Norte-Oeste, despejando Entrance_DoubleDoors)
             {
-                CreateTiledPatch(huertoRoot.transform, "Huerto_Fence_South", fenceRustic,
-                    new Vector3(-12.2f, -6.0f, 0f), new Vector2(5.4f, 0.8f), 2);
-                CreateTiledPatch(huertoRoot.transform, "Huerto_Fence_North_West", fenceRustic,
-                    new Vector3(-13.4f, 2.0f, 0f), new Vector2(3.0f, 0.8f), 2);
+                GameObject room = CreateExpansionRoomShell(
+                    roomsRoot.transform,
+                    "Room_Terraza",
+                    "exp_terrace",
+                    TerrazaZoneBounds,
+                    "Wall_Top_Left",
+                    new Vector3(-5.5f, 5.0f, 0f),
+                    new Vector2(2.0f, 2.4f),
+                    terracottaFloor,
+                    buildingWallSprite,
+                    wallSeal,
+                    doorClosed,
+                    doorOpen,
+                    out Transform unlockedGroup,
+                    skipSouthWall: true);
+                CreatePropSprite(unlockedGroup, "Terraza_Mesa_Oeste", terraceTable, new Vector3(-7.0f, 8.2f, 0f), 4, Vector3.one);
+                CreatePropSprite(unlockedGroup, "Terraza_Silla_Oeste_N", terraceChairFront, new Vector3(-7.0f, 9.2f, 0f), 3, Vector3.one);
+                CreatePropSprite(unlockedGroup, "Terraza_Silla_Oeste_S", terraceChairBack, new Vector3(-7.0f, 7.2f, 0f), 5, Vector3.one);
+                CreatePropSprite(unlockedGroup, "Terraza_Mesa_Este", terraceTable, new Vector3(-4.0f, 8.2f, 0f), 4, Vector3.one);
+                CreatePropSprite(unlockedGroup, "Terraza_Silla_Este_N", terraceChairFront, new Vector3(-4.0f, 9.2f, 0f), 3, Vector3.one);
+                CreatePropSprite(unlockedGroup, "Terraza_Silla_Este_S", terraceChairBack, new Vector3(-4.0f, 7.2f, 0f), 5, Vector3.one);
+                CreatePropSprite(unlockedGroup, "Terraza_Bougainvillea_NW", bougainvillea, new Vector3(-7.6f, 10.0f, 0f), 4, Vector3.one);
+                CreatePropSprite(unlockedGroup, "Terraza_Lavanda_NE", lavender, new Vector3(-3.4f, 10.0f, 0f), 4, Vector3.one);
+                CreateEmptyTodoMarker(room.transform, TodoArteGaleriaTerrazaName, new Vector3(-5.5f, 8.75f, 0f));
             }
-            CreatePropSprite(huertoRoot.transform, "Huerto_Tonel_Riego", tonelRiego, new Vector3(-14.2f, 1.3f, 0f), 4, Vector3.one);
-            CreatePropSprite(huertoRoot.transform, "Huerto_Vinedo_Trellis", vinedoTrellis, new Vector3(-14.2f, -5.3f, 0f), 4, Vector3.one);
 
-            // 3D. TALLER (este-norte, pegado al edificio)
-            GameObject tallerRoot = new GameObject("Zone_Taller_East");
-            tallerRoot.transform.SetParent(patioRoot.transform, false);
-            CreateTiledPatch(tallerRoot.transform, "Taller_Terracotta_Pad", terracottaFloor,
-                new Vector3(12.0f, 1.5f, 0f), new Vector2(5.2f, 5.4f), -50);
-            CreatePropSprite(tallerRoot.transform, "Taller_Barrel_1", barrelCask, new Vector3(14.0f, 3.6f, 0f), 4, Vector3.one);
-            CreatePropSprite(tallerRoot.transform, "Taller_Barrel_2", barrelCask, new Vector3(14.0f, 2.5f, 0f), 4, Vector3.one);
-            CreatePropSprite(tallerRoot.transform, "Taller_Plant_Corner", pottedPlant, new Vector3(14.0f, -0.8f, 0f), 4, Vector3.one);
+            // 3. TALLER (exp_crafting): sala interior pegada a Wall_Right (Este-Norte)
+            {
+                GameObject room = CreateExpansionRoomShell(
+                    roomsRoot.transform,
+                    "Room_Taller",
+                    "exp_crafting",
+                    TallerZoneBounds,
+                    "Wall_Right",
+                    new Vector3(8.5f, 1.25f, 0f),
+                    new Vector2(1.4f, 2.0f),
+                    seamlessInteriorFloor,
+                    buildingWallSprite,
+                    wallSeal,
+                    doorClosed,
+                    doorOpen,
+                    out Transform unlockedGroup,
+                    skipWestWall: true);
+                CreatePropSprite(unlockedGroup, "Taller_Mesa_Trabajo", workTable, new Vector3(11.4f, 2.2f, 0f), 4, Vector3.one);
+                CreatePropSprite(unlockedGroup, "Taller_Molino", grainMill, new Vector3(13.6f, 2.2f, 0f), 4, Vector3.one);
+                CreatePropSprite(unlockedGroup, "Taller_Barrel_1", barrelCask, new Vector3(13.8f, 0.2f, 0f), 4, Vector3.one);
+                CreatePropSprite(unlockedGroup, "Taller_Plant_Corner", pottedPlant, new Vector3(11.0f, -0.4f, 0f), 4, Vector3.one);
+                CreateEmptyTodoMarker(room.transform, TodoArteSalaTallerName, new Vector3(12.25f, 1.25f, 0f));
+            }
 
-            // 3E. MERCADO (este-sur, pegado al edificio)
-            GameObject mercadoRoot = new GameObject("Zone_Mercado_East");
-            mercadoRoot.transform.SetParent(patioRoot.transform, false);
-            CreateTiledPatch(mercadoRoot.transform, "Mercado_Stone_Pad", stonePatio,
-                new Vector3(12.0f, -7.2f, 0f), new Vector2(5.2f, 6.8f), -50);
-            CreatePropSprite(mercadoRoot.transform, "Mercado_Carrito_Elqui", carritoFeria, new Vector3(13.8f, -9.6f, 0f), 4, Vector3.one);
-            CreatePropSprite(mercadoRoot.transform, "Mercado_Bougainvillea", bougainvillea, new Vector3(14.0f, -4.4f, 0f), 4, Vector3.one);
+            // 4. MERCADO (exp_market): sala interior pegada a Wall_Right (Este-Sur, acceso desde comedor)
+            {
+                GameObject room = CreateExpansionRoomShell(
+                    roomsRoot.transform,
+                    "Room_Mercado",
+                    "exp_market",
+                    MercadoZoneBounds,
+                    "Wall_Right",
+                    new Vector3(8.5f, -4.2f, 0f),
+                    new Vector2(1.4f, 2.0f),
+                    seamlessInteriorFloor,
+                    buildingWallSprite,
+                    wallSeal,
+                    doorClosed,
+                    doorOpen,
+                    out Transform unlockedGroup,
+                    skipWestWall: true);
+                CreatePropSprite(unlockedGroup, "Mercado_Estante_Norte", marketShelf, new Vector3(11.4f, -4.2f, 0f), 4, Vector3.one);
+                CreatePropSprite(unlockedGroup, "Mercado_Estante_Este", marketShelfAlt, new Vector3(13.4f, -4.2f, 0f), 4, Vector3.one);
+                CreatePropSprite(unlockedGroup, "Mercado_Carrito_Elqui", carritoFeria, new Vector3(12.4f, -8.5f, 0f), 4, Vector3.one);
+                CreatePropSprite(unlockedGroup, "Mercado_Bougainvillea", bougainvillea, new Vector3(13.8f, -6.4f, 0f), 4, Vector3.one);
+                CreateEmptyTodoMarker(room.transform, TodoArteSalaMercadoName, new Vector3(12.25f, -7.0f, 0f));
+            }
 
-            // 3F. Patio trasero sur (plantas locales, banca y pimientos ornamentales en esquinas)
-            GameObject southYard = new GameObject("Zone_Patio_South_Garden");
-            southYard.transform.SetParent(patioRoot.transform, false);
-            CreatePropSprite(southYard.transform, "Patio_South_Pimiento_SW", pimientoSprite, new Vector3(-13.4f, -14.2f, 0f), 4, new Vector3(0.85f, 0.85f, 1f));
-            CreatePropSprite(southYard.transform, "Patio_South_Pimiento_SE", pimientoSprite, new Vector3( 13.4f, -14.2f, 0f), 4, new Vector3(0.85f, 0.85f, 1f));
-            CreatePropSprite(southYard.transform, "Patio_South_Banca", bancaVicuna, new Vector3(0f, -14.6f, 0f), 4, Vector3.one);
-            CreatePropSprite(southYard.transform, "Patio_South_Roses_West", rosesRed, new Vector3(-5.0f, -15.2f, 0f), 4, Vector3.one);
-            CreatePropSprite(southYard.transform, "Patio_South_Roses_East", rosesPink, new Vector3( 5.0f, -15.2f, 0f), 4, Vector3.one);
-
-            // --- 4. Muro perimetral de adobe/pirca con BoxCollider2D sólido en los 4 lados ---
-            BuildPatioPerimeterWalls(patioRoot.transform, centerX, centerY, patioWidth, patioHeight);
-
-            // --- 5. WorldBounds físicos propios del restaurante cerrando el mismo rectángulo ---
+            // 5. WorldBounds físicos de respaldo envolviendo el edificio + las 4 habitaciones
             GameObject existingBounds = FindRootByName(restaurantScene, RestaurantWorldBoundsRootName);
             if (existingBounds != null)
             {
                 UnityEngine.Object.DestroyImmediate(existingBounds);
             }
+            float totalMinX = Mathf.Min(RestaurantBuildingBounds.xMin, HuertoZoneBounds.xMin);
+            float totalMaxX = Mathf.Max(RestaurantBuildingBounds.xMax, Mathf.Max(TallerZoneBounds.xMax, MercadoZoneBounds.xMax));
+            float totalMinY = Mathf.Min(RestaurantBuildingBounds.yMin, MercadoZoneBounds.yMin);
+            float totalMaxY = Mathf.Max(RestaurantBuildingBounds.yMax, TerrazaZoneBounds.yMax);
             CreateWorldBoundsBox(
                 restaurantScene,
                 RestaurantWorldBoundsRootName,
-                RestaurantWorldMinX,
-                RestaurantWorldMaxX,
-                RestaurantWorldMinY,
-                RestaurantWorldMaxY);
+                totalMinX,
+                totalMaxX,
+                totalMinY,
+                totalMaxY);
         }
 
-        private static void BuildPatioPerimeterWalls(Transform patioParent, float centerX, float centerY, float width, float height)
+        private static GameObject CreateExpansionRoomShell(
+            Transform parent,
+            string roomName,
+            string expansionId,
+            Rect roomBounds,
+            string sharedWallName,
+            Vector3 doorwayWorldPos,
+            Vector2 doorwaySize,
+            Sprite floorSprite,
+            Sprite wallSprite,
+            Sprite wallSealSprite,
+            Sprite closedDoorSprite,
+            Sprite openDoorSprite,
+            out Transform unlockedInteriorGroupTransform,
+            bool skipNorthWall = false,
+            bool skipSouthWall = false,
+            bool skipWestWall = false,
+            bool skipEastWall = false)
         {
-            GameObject wallsRoot = new GameObject(RestaurantPerimeterWallRootName);
-            wallsRoot.transform.SetParent(patioParent, false);
+            GameObject roomGO = new GameObject(roomName);
+            roomGO.transform.SetParent(parent, false);
+            roomGO.transform.position = doorwayWorldPos;
 
-            Sprite adobeWall = LoadExistingSprite("Assets/_Projet/Art/Construction/Walls/wall_adobe_rustic.png")
-                            ?? LoadExistingSprite("Assets/_Projet/Art/Environment/SectoresV1/pirca_baja_recta.png");
-            Sprite pircaCorner = LoadExistingSprite("Assets/_Projet/Art/Environment/SectoresV1/pirca_baja_esquina.png");
+            // Piso interior de la habitación (sortingOrder = -35, debajo de muebles/props y sin interferir con R18 -30)
+            const float wallThick = 1.0f;
+            float floorMinX = roomBounds.xMin + (skipWestWall ? 0f : wallThick);
+            float floorMaxX = roomBounds.xMax - (skipEastWall ? 0f : wallThick);
+            float floorMinY = roomBounds.yMin + (skipSouthWall ? 0f : wallThick);
+            float floorMaxY = roomBounds.yMax - (skipNorthWall ? 0f : wallThick);
+            Vector3 floorCenter = new Vector3((floorMinX + floorMaxX) * 0.5f, (floorMinY + floorMaxY) * 0.5f, 0f);
+            Vector2 floorSize = new Vector2(Mathf.Max(1f, floorMaxX - floorMinX), Mathf.Max(1f, floorMaxY - floorMinY));
+            CreateTiledPatch(roomGO.transform, $"{roomName}_Floor", floorSprite, floorCenter, floorSize, -35);
 
-            const float wallThickness = 1.0f;
-            CreateSolidPerimeterSegment(wallsRoot.transform, "PatioWall_North", adobeWall,
-                new Vector3(centerX, RestaurantWorldMaxY, 0f), new Vector2(width + wallThickness, wallThickness), -18);
-            CreateSolidPerimeterSegment(wallsRoot.transform, "PatioWall_South", adobeWall,
-                new Vector3(centerX, RestaurantWorldMinY, 0f), new Vector2(width + wallThickness, wallThickness), -18);
-            CreateSolidPerimeterSegment(wallsRoot.transform, "PatioWall_West", adobeWall,
-                new Vector3(RestaurantWorldMinX, centerY, 0f), new Vector2(wallThickness, height + wallThickness), -18);
-            CreateSolidPerimeterSegment(wallsRoot.transform, "PatioWall_East", adobeWall,
-                new Vector3(RestaurantWorldMaxX, centerY, 0f), new Vector2(wallThickness, height + wallThickness), -18);
-
-            if (pircaCorner != null)
+            // Sombreado/interior cerrado mientras está bloqueada (textura del propio piso oscurecida, sin parches negros planos)
+            GameObject lockedOverlay = CreateTiledPatch(
+                roomGO.transform,
+                $"{roomName}_LockedInteriorShade",
+                floorSprite,
+                floorCenter,
+                floorSize,
+                -25);
+            SpriteRenderer shadeSr = lockedOverlay.GetComponent<SpriteRenderer>();
+            if (shadeSr != null)
             {
-                CreatePropSprite(wallsRoot.transform, "PatioCorner_NW", pircaCorner, new Vector3(RestaurantWorldMinX + 0.5f, RestaurantWorldMaxY - 0.5f, 0f), -15, Vector3.one);
-                CreatePropSprite(wallsRoot.transform, "PatioCorner_NE", pircaCorner, new Vector3(RestaurantWorldMaxX - 0.5f, RestaurantWorldMaxY - 0.5f, 0f), -15, Vector3.one);
-                CreatePropSprite(wallsRoot.transform, "PatioCorner_SW", pircaCorner, new Vector3(RestaurantWorldMinX + 0.5f, RestaurantWorldMinY + 0.5f, 0f), -15, Vector3.one);
-                CreatePropSprite(wallsRoot.transform, "PatioCorner_SE", pircaCorner, new Vector3(RestaurantWorldMaxX - 0.5f, RestaurantWorldMinY + 0.5f, 0f), -15, Vector3.one);
+                shadeSr.color = new Color(0.14f, 0.11f, 0.09f, 0.72f);
             }
+
+            // Grupo de mobiliario interior coherente (activo al desbloquear la habitación)
+            GameObject unlockedGroupGO = new GameObject($"{roomName}_UnlockedFurniture");
+            unlockedGroupGO.transform.SetParent(roomGO.transform, false);
+            unlockedGroupGO.transform.position = Vector3.zero;
+            unlockedInteriorGroupTransform = unlockedGroupGO.transform;
+
+            // Muros exteriores de la habitación (solid BoxCollider2D, sortingOrder = -20)
+            if (!skipNorthWall)
+            {
+                CreateSolidPerimeterSegment(roomGO.transform, $"{roomName}_Wall_North", wallSprite,
+                    new Vector3(roomBounds.center.x, roomBounds.yMax - wallThick * 0.5f, 0f),
+                    new Vector2(roomBounds.width, wallThick), -20);
+            }
+            if (!skipSouthWall)
+            {
+                CreateSolidPerimeterSegment(roomGO.transform, $"{roomName}_Wall_South", wallSprite,
+                    new Vector3(roomBounds.center.x, roomBounds.yMin + wallThick * 0.5f, 0f),
+                    new Vector2(roomBounds.width, wallThick), -20);
+            }
+            if (!skipWestWall)
+            {
+                CreateSolidPerimeterSegment(roomGO.transform, $"{roomName}_Wall_West", wallSprite,
+                    new Vector3(roomBounds.xMin + wallThick * 0.5f, roomBounds.center.y, 0f),
+                    new Vector2(wallThick, roomBounds.height), -20);
+            }
+            if (!skipEastWall)
+            {
+                CreateSolidPerimeterSegment(roomGO.transform, $"{roomName}_Wall_East", wallSprite,
+                    new Vector3(roomBounds.xMax - wallThick * 0.5f, roomBounds.center.y, 0f),
+                    new Vector2(wallThick, roomBounds.height), -20);
+            }
+
+            // Bloqueador sellado mientras la habitación NO está comprada (muro sólido + puerta cerrada)
+            GameObject lockedBlocker = CreateSolidPerimeterSegment(
+                roomGO.transform,
+                $"{roomName}_LockedDoorBlocker",
+                wallSealSprite,
+                doorwayWorldPos,
+                doorwaySize,
+                -18);
+            if (closedDoorSprite != null)
+            {
+                GameObject closedDoorVisual = new GameObject($"{roomName}_ClosedDoorVisual");
+                closedDoorVisual.transform.SetParent(lockedBlocker.transform, false);
+                closedDoorVisual.transform.position = doorwayWorldPos;
+                SpriteRenderer closedSr = closedDoorVisual.AddComponent<SpriteRenderer>();
+                closedSr.sprite = closedDoorSprite;
+                closedSr.sortingOrder = -14;
+            }
+
+            // Visual de puerta interior abierta (inactivo hasta comprar)
+            GameObject openDoorGO = new GameObject($"{roomName}_OpenDoorVisual");
+            openDoorGO.transform.SetParent(roomGO.transform, false);
+            openDoorGO.transform.position = doorwayWorldPos;
+            SpriteRenderer doorSr = openDoorGO.AddComponent<SpriteRenderer>();
+            doorSr.sprite = openDoorSprite;
+            doorSr.sortingOrder = -15;
+            if (openDoorSprite == null) doorSr.enabled = false;
+            openDoorGO.SetActive(false);
+
+            // Trigger de paso en el umbral de la puerta interior (desactivado mientras está cerrada)
+            BoxCollider2D passTrigger = roomGO.AddComponent<BoxCollider2D>();
+            passTrigger.isTrigger = true;
+            passTrigger.size = doorwaySize + new Vector2(0.4f, 0.4f);
+            passTrigger.offset = Vector2.zero;
+            passTrigger.enabled = false;
+
+            // Controlador runtime de bloqueo/apertura de habitación
+            RestaurantExpansionRoom roomCtrl = roomGO.AddComponent<RestaurantExpansionRoom>();
+            roomCtrl.expansionID = expansionId;
+            roomCtrl.roomBounds = roomBounds;
+            roomCtrl.sharedWallName = sharedWallName;
+            roomCtrl.lockedDoorBlocker = lockedBlocker;
+            roomCtrl.openDoorVisual = openDoorGO;
+            roomCtrl.openDoorTrigger = passTrigger;
+            roomCtrl.lockedInteriorOverlay = lockedOverlay;
+            roomCtrl.unlockedInteriorGroup = unlockedGroupGO;
+            roomCtrl.ApplyLockState(false, notifyCamera: false);
+
+            return roomGO;
+        }
+
+        private static Sprite GetSpriteFromNamedObject(Scene scene, string objectName)
+        {
+            GameObject go = FindAnyInSceneByName(scene, objectName);
+            if (go != null && go.TryGetComponent<SpriteRenderer>(out SpriteRenderer sr) && sr != null)
+            {
+                return sr.sprite;
+            }
+            return null;
         }
 
         private static Sprite LoadExistingSprite(string assetPath)

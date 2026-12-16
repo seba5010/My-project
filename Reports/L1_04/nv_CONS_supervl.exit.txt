@@ -1,0 +1,41 @@
+﻿EXIT 0 (model nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b)
+apoya en el brief y en `REVISION_CLAUDE_TRAILER.md`, `INVESTIGACION_TRAILERS.md`, `script_trailer_extendido.json` y 
+los `.srt` de v3/v4.
++  - El l├¡mite de ~400 palabras del brief se respeta como m├íximo orientativo.
++- **Pendientes:**
++  - Revisi├│n y consolidaci├│n del consenso por el propietario/direcci├│n junto a las dem├ís respuestas de IA.
++- **Tests:**
++  - Ninguno (consulta solo de opini├│n; sin cambios de c├│digo ni ejecuci├│n de Unity o motor de video).
+
+> build ┬À nvidia/nemotron-3.5-super-vl-120b-a12b
+Ambas operaciones se completaron. Verifico que ambos archivos queden correctos.
+[0mÔåÆ [0mRead video de introduccion/CONSENSO_IA/resp_supervl.md 
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=10000][0m
+> build ┬À nvidia/nemotron-3.5-super-vl-120b-a12b
+Tarea completada. He seguido estrictamente todas las instrucciones:
+
+## ┬┐Qu├® hice?
+
+**1. Le├¡ los archivos de protocolo requeridos antes de empezar:**
+- `video de introduccion/CONSENSO_IA/BRIEF_TRAILER_INTRO.md` (el brief del trailer)
+- `AGENTS.md` (reglas del proyecto, incluida la Regla del Due├▒o de no nombrar "Vicu├▒a" y la regla de arte de no tocar PNG protegidos)
+- ├Ültimas l├¡neas de `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (sesiones hasta 2026-12-16)
+- `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` (plan de lanzamiento)
+
+**2. Cre├® `video de introduccion/CONSENSO_IA/resp_supervl.md` con mi respuesta completa en espa├▒ol**, conteniendo las 7 secciones pedidas por el brief:
+1. **Estructura** ÔÇö 12 bloques mantenidos (~3 min), solo reordeno bloque 2 despu├®s del 3 para fluir "lugar ÔåÆ chef ÔåÆ cocina"
+2. **Narraci├│n** ÔÇö l├¡neas reescritas con < 14 s por bloque, espa├▒ol chileno cercano y con energ├¡a; respetando la regla del due├▒o: "Vicu├▒a" ÔåÆ "el pueblo" / "tu pueblo" (bloques B3 y B12)
+3. **Voz** ÔÇö una sola narradora (es-CL-CatalinaNeural), sin mezclar con Lorenzo
+4. **Versi├│n 1 min y TikTok 25 s** ÔÇö 6 momentos y gancho de primeros 2 s ("┬┐Qui├®n se pone el delantal hoy?")
+5. **M├║sica** ÔÇö de acuerdo con el mapa por bloques (d├¡a/horda/hora pico/noche/cierre)
+6. **Top 3 prioridades** ÔÇö regla del "el pueblo", partes sin voz al inicio, y cl├¡max sin halos que opaquen la cocina (Regla 10 AGENTS.md)
+7. **Viralidad** ÔÇö frase gancho, momento memorable y pregunta al p├║blico
+
+**3. Apend├® mi entrada a `AI_SESSION_LOG.md`** siguiendo el protocolo ┬º13 (solo append, nunca editar ni borrar entradas ajenas), con el formato `### FECHA - AGENTE (MODELO): ID TARJETA -> ENTREGADA_PARA_REVISION`, listando archivos tocados, lo que hice, supuestos, pendientes y tests.
+
+## Reglas respetadas (cero violaciones)
+- Ô£à Sin commit / push / reset / checkout / clean
+- Ô£à No modifiqu├®, borr├® ni cre├® ning├║n otro archivo (solo `resp_supervl.md` nuevo y append al log, que es obligatorio por el protocolo)
+- Ô£à No toqu├® ning├║n `.png` de arte protegido; no dibuj├® ni gener├® im├ígenes (la regla de arte deja eso a Codex)
+- Ô£à M├íximo ~400 palabras en la respuesta
+- Ô£à No us├® la palabra "Vicu├▒a" en la narraci├│n ni textos nuevos

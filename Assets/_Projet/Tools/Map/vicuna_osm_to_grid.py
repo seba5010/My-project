@@ -24,24 +24,31 @@ from datetime import datetime, timezone
 from PIL import Image, ImageDraw, ImageFont
 
 OVERPASS_ENDPOINTS = [
+    "https://lz4.overpass-api.de/api/interpreter",
+    "https://z.overpass-api.de/api/interpreter",
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
-    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
 ]
 USER_AGENT = "VillaDelChefMapTool/1.0 (OpenStreetMap ODbL attribution)"
 
-# Rectángulo completo del centro de Vicuña + sectores pedidos por el dueño
-# Cubre: Los Guindos / C. Néstor Iribarren / Hospital / ex-Línea Férrea / Cerro de La Virgen (N)
-# hasta Av. Las Delicias / Río Elqui / Puente Fiscal (S),
-# y Ruta D-463 / Av. Sargento Aldea (O) hasta Riquelme / Ruta 41 / Hierro Viejo / La Purísima (E).
-BBOX_SOUTH = -30.0415
-BBOX_WEST = -70.7250
-BBOX_NORTH = -30.0245
-BBOX_EAST = -70.6995
+# Rectángulo completo del radio urbano de Vicuña (R2B)
+# Cubre: Los Guindos / C. Néstor Iribarren / poblaciones poniente / Hospital / ex-Línea Férrea /
+# Cerro de La Virgen y Mirador (N/NE), Av. Las Delicias / Río Elqui / Puente Fiscal (S),
+# Ruta D-463 / Av. Sargento Aldea / Maipú (O) hasta La Purísima / Hierro Viejo / Av. San Isidro / Ruta 41 (E).
+BBOX_SOUTH = -30.0445
+BBOX_WEST = -70.7295
+BBOX_NORTH = -30.0215
+BBOX_EAST = -70.6930
 
-# Escala comprimida canónica
+# Escala por anillos (R2B):
+# - Anillo central (manzanas alrededor de la plaza): 1 tile = 3.0 m (detalle completo, idéntico a R2)
+# - Zona de transición suave C1 (60 m): interpolación continua de 3.0 m/tile a 5.0 m/tile sin cortes
+# - Barrios exteriores: 1 tile = 5.0 m
 METERS_PER_TILE = 3.0
+OUTER_METERS_PER_TILE = 5.0
+CENTER_RING_EXTENT_M = 240.0
+TRANSITION_BAND_M = 60.0
 ROAD_WIDTH_TILES = 4.0
 SIDEWALK_WIDTH_TILES = 2.0
 
@@ -63,8 +70,9 @@ EXTRA_LANDMARKS_FALLBACK = [
     ("EXT-06", "COPEC", "servicios", -30.03655, -70.71625, "Av. Sargento Aldea / Av. Las Delicias"),
     ("EXT-07", "Restaurante La Picá", "gastronomia", -30.03695, -70.71135, "Av. Las Delicias / Arturo Prat"),
     ("EXT-08", "Restorante Charito", "gastronomia", -30.03775, -70.71415, "Av. Las Delicias / Infante"),
-    ("EXT-09", "Mirador Cerro de La Virgen", "borde_no_caminable", -30.02680, -70.70420, "Cerro de La Virgen (NE)"),
+    ("EXT-09", "Mirador Cerro de La Virgen", "mirador", -30.02711, -70.70336, "Cerro de La Virgen (NE, sendero peatonal)"),
     ("EXT-10", "Puente Fiscal Vicuña", "borde_no_caminable", -30.03940, -70.71960, "Acceso surponiente / Río Elqui"),
+    ("EXT-11", "Av. San Isidro", "barrio_oriente", -30.02985, -70.69840, "Sector oriente / Hierro Viejo"),
 ]
 
 
@@ -129,6 +137,10 @@ def fetch_overpass(raw_path: str, force_download: bool = False) -> dict:
             print(f"[OSM] Fallo en {url}: {exc}")
             last_err = exc
     if parsed is None:
+        if os.path.exists(raw_path):
+            print(f"[OSM] Advertencia: Overpass no disponible ({last_err}); usando caché local existente: {raw_path}")
+            with open(raw_path, "r", encoding="utf-8") as f:
+                return json.load(f)
         raise RuntimeError(f"No se pudo descargar desde Overpass API: {last_err}")
     os.makedirs(os.path.dirname(raw_path), exist_ok=True)
     with open(raw_path, "w", encoding="utf-8") as f:
@@ -156,8 +168,8 @@ def compute_grid_angle_rad(ways, nodes, ref_lat, ref_lon) -> float:
     angles = []
     for w in ways:
         tags = w.get("tags", {})
-        name = (tags.get("name") or "").lower()
-        if "gabriela mistral" in name or "chacabuco" in name:
+        name = (tags.get("name") or "").strip().lower()
+        if name in ("gabriela mistral", "chacabuco"):
             coords = way_latlons(w, nodes)
             for i in range(len(coords) - 1):
                 x1, y1 = latlon_to_local_meters(coords[i][0], coords[i][1], ref_lat, ref_lon)
@@ -228,10 +240,12 @@ def find_plaza_osm_bounds(ways, nodes, ref_lat, ref_lon, rot_rad):
 
 class PlazaWarpTransform:
     """
-    Transformación piecewise-linear por eje:
+    Transformación continua C1 por anillos (por eje):
     - Dentro de la manzana de la plaza: escala a [PLAZA_MIN_X..PLAZA_MAX_X] x [PLAZA_MIN_Y..PLAZA_MAX_Y] (60x50 tiles).
-    - Fuera de la plaza: escala comprimida constante 1 tile = METERS_PER_TILE (3.0 m), desplazada hacia afuera
-      sin romper continuidad ni ortogonalidad de las intersecciones.
+    - Anillo central (hasta CENTER_RING_EXTENT_M desde los bordes de la plaza): escala exacta 1 tile = 3.0 m.
+    - Zona de transición (TRANSITION_BAND_M): rampa lineal suave de densidad du/dm desde 1/3 hasta 1/5 tiles/m,
+      garantizando continuidad C1 sin cortes en calles que cruzan entre anillos.
+    - Anillo exterior (barrios periféricos): escala constante 1 tile = 5.0 m.
     """
 
     def __init__(self, ref_lat, ref_lon, rot_rad, p_min_x, p_max_x, p_min_y, p_max_y):
@@ -244,22 +258,61 @@ class PlazaWarpTransform:
         self.p_max_y = p_max_y
         self.plaza_w_m = max(1.0, p_max_x - p_min_x)
         self.plaza_h_m = max(1.0, p_max_y - p_min_y)
+        self.r_center = 1.0 / METERS_PER_TILE
+        self.r_outer = 1.0 / OUTER_METERS_PER_TILE
+        self.center_span_tiles = CENTER_RING_EXTENT_M * self.r_center
+        self.transition_span_tiles = 0.5 * (self.r_center + self.r_outer) * TRANSITION_BAND_M
+
+    def _offset_meters_to_tiles(self, dist_m: float) -> float:
+        """Convierte una distancia positiva (en metros) desde el borde de la plaza a tiles continuos."""
+        if dist_m <= CENTER_RING_EXTENT_M:
+            return dist_m * self.r_center
+        s = dist_m - CENTER_RING_EXTENT_M
+        if s <= TRANSITION_BAND_M:
+            return self.center_span_tiles + self.r_center * s + 0.5 * (self.r_outer - self.r_center) * (s * s) / TRANSITION_BAND_M
+        return self.center_span_tiles + self.transition_span_tiles + (s - TRANSITION_BAND_M) * self.r_outer
 
     def warp_x(self, rx_m: float) -> float:
         if rx_m < self.p_min_x:
-            return PLAZA_MIN_X + (rx_m - self.p_min_x) / METERS_PER_TILE
+            return PLAZA_MIN_X - self._offset_meters_to_tiles(self.p_min_x - rx_m)
         if rx_m > self.p_max_x:
-            return PLAZA_MAX_X + (rx_m - self.p_max_x) / METERS_PER_TILE
+            return PLAZA_MAX_X + self._offset_meters_to_tiles(rx_m - self.p_max_x)
         t = (rx_m - self.p_min_x) / self.plaza_w_m
         return PLAZA_MIN_X + t * (PLAZA_MAX_X - PLAZA_MIN_X)
 
     def warp_y(self, ry_m: float) -> float:
         if ry_m < self.p_min_y:
-            return PLAZA_MIN_Y + (ry_m - self.p_min_y) / METERS_PER_TILE
+            return PLAZA_MIN_Y - self._offset_meters_to_tiles(self.p_min_y - ry_m)
         if ry_m > self.p_max_y:
-            return PLAZA_MAX_Y + (ry_m - self.p_max_y) / METERS_PER_TILE
+            return PLAZA_MAX_Y + self._offset_meters_to_tiles(ry_m - self.p_max_y)
         t = (ry_m - self.p_min_y) / self.plaza_h_m
         return PLAZA_MIN_Y + t * (PLAZA_MAX_Y - PLAZA_MIN_Y)
+
+    def center_ring_tile_bounds(self):
+        return {
+            "min_x": round(PLAZA_MIN_X - self.center_span_tiles, 2),
+            "max_x": round(PLAZA_MAX_X + self.center_span_tiles, 2),
+            "min_y": round(PLAZA_MIN_Y - self.center_span_tiles, 2),
+            "max_y": round(PLAZA_MAX_Y + self.center_span_tiles, 2),
+        }
+
+    def transition_ring_tile_bounds(self):
+        span = self.center_span_tiles + self.transition_span_tiles
+        return {
+            "min_x": round(PLAZA_MIN_X - span, 2),
+            "max_x": round(PLAZA_MAX_X + span, 2),
+            "min_y": round(PLAZA_MIN_Y - span, 2),
+            "max_y": round(PLAZA_MAX_Y + span, 2),
+        }
+
+    def classify_ring_tile(self, tx: float, ty: float) -> str:
+        cb = self.center_ring_tile_bounds()
+        if cb["min_x"] <= tx <= cb["max_x"] and cb["min_y"] <= ty <= cb["max_y"]:
+            return "center"
+        tb = self.transition_ring_tile_bounds()
+        if tb["min_x"] <= tx <= tb["max_x"] and tb["min_y"] <= ty <= tb["max_y"]:
+            return "transition"
+        return "outer"
 
     def latlon_to_tile(self, lat: float, lon: float):
         mx, my = latlon_to_local_meters(lat, lon, self.ref_lat, self.ref_lon)
@@ -272,6 +325,8 @@ def classify_highway(hw_type: str):
         return "road", ROAD_WIDTH_TILES
     if hw_type in ("service", "pedestrian", "track"):
         return "alley", 2.0
+    if hw_type in ("footway", "path", "steps"):
+        return "footpath", 2.0
     return None, 0.0
 
 
@@ -412,22 +467,22 @@ def write_attribution_md(trama: dict, out_md: str):
 - **Fuente de datos geográficos:** © OpenStreetMap contributors (`https://www.openstreetmap.org/copyright`), licencia **Open Database License (ODbL 1.0)**.
 - **Endpoint consultado:** `https://overpass-api.de/api/interpreter` (1 solicitud única con `User-Agent: VillaDelChefMapTool/1.0`).
 - **Fecha de descarga:** {meta['generated_utc']}
-- **Bounding box consultado:** `south={BBOX_SOUTH}, west={BBOX_WEST}, north={BBOX_NORTH}, east={BBOX_EAST}` (centro urbano completo de Vicuña + sector poniente hasta D-463 / Av. Sargento Aldea, norte hasta Los Guindos / Hospital San Juan de Dios / ex-Línea Férrea / Cerro de La Virgen, sur hasta Av. Las Delicias / Río Elqui / Puente Fiscal y este hasta Riquelme / Ruta 41 / Hierro Viejo / La Purísima).
+- **Bounding box consultado:** `south={BBOX_SOUTH}, west={BBOX_WEST}, north={BBOX_NORTH}, east={BBOX_EAST}` (radio urbano completo de Vicuña R2B: Los Guindos, Néstor Iribarren, Maipú y poblaciones poniente/norte, Hospital San Juan de Dios, ex-Línea Férrea, Cerro de La Virgen y sendero peatonal al Mirador, sector oriente La Purísima, Hierro Viejo y Av. San Isidro, Ruta 41, Av. Las Delicias, Puente Fiscal y Río Elqui).
 
-## Proyección, Rotación y Exageración Local de la Plaza
+## Proyección, Rotación y Escala por Anillos (R2B)
 1. **Proyección local a metros:** Equirectangular centrada en la Plaza Gabriela Mistral (`ref_lat={meta['ref_lat']:.6f}, ref_lon={meta['ref_lon']:.6f}`), con `110852 m/°lat` y `111320 * cos(ref_lat) m/°lon`.
 2. **Rotación de alineación:** Se rotó la trama en `{meta['rotation_deg']:.2f}°` calculada a partir de los tramos OSM de Calle Gabriela Mistral y Calle Chacabuco para alinear el damero colonial a los ejes X/Y de Unity (Norte arriba).
-3. **Escala comprimida base:** `1 tile = {METERS_PER_TILE:.1f} metros` (manzana real de ~110 m ≈ 36 tiles; calzada = {ROAD_WIDTH_TILES:.0f} tiles; vereda = {SIDEWALK_WIDTH_TILES:.0f} tiles).
-4. **Exageración local permitida de Plaza Gabriela Mistral (`60×50` tiles):**
-   - Caja real de la plaza en OSM (rotada): `{meta['plaza_osm_width_m']:.1f} m × {meta['plaza_osm_height_m']:.1f} m` (~`{meta['plaza_osm_width_m']/METERS_PER_TILE:.1f} × {meta['plaza_osm_height_m']/METERS_PER_TILE:.1f}` tiles a 3 m/tile).
-   - Objetivo canónico en escena: `X: [{PLAZA_MIN_X:.0f}, {PLAZA_MAX_X:.0f}]` (`60` tiles), `Y: [{PLAZA_MIN_Y:.0f}, {PLAZA_MAX_Y:.0f}]` (`50` tiles), centro `({PLAZA_CENTER_X:.0f}, {PLAZA_CENTER_Y:.0f})`.
-   - Transformación *piecewise-linear* por eje: dentro de la manzana de la plaza se interpola linealmente a `[26..86] × [2..52]`; fuera de la plaza se mantiene exactamente `1 tile = 3.0 m` desplazado desde el borde exterior de la plaza. Esto desplaza las 4 calles perimetrales (`San Martín`, `Arturo Prat`, `Gabriela Mistral`, `Chacabuco`) y toda la trama exterior sin romper intersecciones de 90° ni la pertenencia de ningún edificio o POI a su manzana real.
+3. **Escala por anillos con transición continua C1 (sin cortes en calles):**
+   - **Plaza Gabriela Mistral (`60×50` tiles):** caja real OSM `{meta['plaza_osm_width_m']:.1f} m × {meta['plaza_osm_height_m']:.1f} m`, interpolada linealmente a `X: [{PLAZA_MIN_X:.0f}, {PLAZA_MAX_X:.0f}]`, `Y: [{PLAZA_MIN_Y:.0f}, {PLAZA_MAX_Y:.0f}]`, centro `({PLAZA_CENTER_X:.0f}, {PLAZA_CENTER_Y:.0f})`.
+   - **Anillo Central (`1 tile = {METERS_PER_TILE:.1f} m`):** hasta `{CENTER_RING_EXTENT_M:.0f} m` (`{CENTER_RING_EXTENT_M/METERS_PER_TILE:.0f}` tiles) alrededor de la plaza (`X: {meta['center_ring_bounds']['min_x']}..{meta['center_ring_bounds']['max_x']}`, `Y: {meta['center_ring_bounds']['min_y']}..{meta['center_ring_bounds']['max_y']}`), preservando idénticas todas las coordenadas de R2 (plaza, restaurante, 7 tiendas, comercios céntricos y Terminal de Buses).
+   - **Zona de Transición Suave (`{TRANSITION_BAND_M:.0f} m`):** rampa continua C1 de densidad desde `1/3` hasta `1/5` tiles/m (`X: {meta['transition_ring_bounds']['min_x']}..{meta['transition_ring_bounds']['max_x']}`, `Y: {meta['transition_ring_bounds']['min_y']}..{meta['transition_ring_bounds']['max_y']}`), ensamblando sin cortes ni huecos todas las calles que cruzan entre anillos.
+   - **Anillo Exterior (`1 tile = {OUTER_METERS_PER_TILE:.1f} m`):** poblaciones y barrios periféricos (Los Guindos, Néstor Iribarren, Maipú, La Purísima, Hierro Viejo, Av. San Isidro, sur hasta Av. Las Delicias / Río Elqui, Ruta 41 y Cerro de La Virgen con sendero peatonal al Mirador).
 
-## Dimensiones Resultantes y Propuesta de Escala Periférica
+## Dimensiones Resultantes y Rendimiento Móvil (R2B)
 - **Área total en `vicuna_trama.json` (incluyendo bordes escénicos no caminables):** `{w_tiles} × {h_tiles}` tiles (`X: {wb['min_x']}..{wb['max_x']}`, `Y: {wb['min_y']}..{wb['max_y']}`).
-- **Área caminable principal:** `{pw_tiles} × {ph_tiles}` tiles (`X: {pb['min_x']}..{pb['max_x']}`, `Y: {pb['min_y']}..{pb['max_y']}`).
-- **Estadísticas extraídas:** `{len(trama['streets'])}` tramos de calles (`{len(trama['named_streets'])}` calles con nombre único), `{len(trama['buildings'])}` huellas de edificios OSM, `{len(trama['pois'])}` puntos de interés (45 leyenda + hitos extra del dueño) y `{len(trama['borders'])}` elementos de borde no caminable.
-- **Propuesta de rendimiento para periferia (móvil):** Con `1 tile = 3 m`, el mapa completo abarca ~`{w_tiles:.0f} × {h_tiles:.0f}` tiles. Suelo y calzadas se renderizan mediante `Tilemap` y las manzanas lejanas mediante bloques de techos agrupados bajo `VicunaChunkCuller` (chunks de 32×32 tiles). Si en pruebas reales en dispositivos Android de gama baja se busca acortar tiempos de caminata hacia la periferia (Hospital, D-463, Museo Gabriela Mistral, Av. Las Delicias), se recomienda aplicar `1 tile = 4.0 m` fuera del anillo céntrico 3×3 manzanas alrededor de la plaza (reduciría los recorridos periféricos en un 25% sin comprimir el casco histórico).
+- **Área caminable principal (`playable_bounds`):** `{pw_tiles} × {ph_tiles}` tiles (`X: {pb['min_x']}..{pb['max_x']}`, `Y: {pb['min_y']}..{pb['max_y']}`).
+- **Estadísticas extraídas:** `{len(trama['streets'])}` tramos de calles/pasajes/senderos (`{len(trama['named_streets'])}` calles con nombre único), `{len(trama['buildings'])}` huellas de edificios OSM, `{len(trama['blocks'])}` manzanas, `{len(trama['pois'])}` puntos de interés, `{len(trama.get('fast_travel_stops', []))}` paraderos de micro/colectivo y `{len(trama['borders'])}` elementos de borde no caminable.
+- **Rendimiento móvil:** Suelo, veredas y calzadas se renderizan mediante 3 `Tilemap` continuos (`Tilemap_GroundBase`, `Tilemap_Sidewalks`, `Tilemap_Roads`) y las manzanas, casas genéricas variadas y arbolado periférico se agrupan en chunks de `32×32` tiles controlados por `VicunaChunkCuller`. La compresión `1 tile = 5 m` en barrios exteriores reduce en ~64% el área periférica respecto a `3 m/tile` manteniendo conectividad BFS completa y tiempos de viaje ágiles.
 """
     with open(out_md, "w", encoding="utf-8") as f:
         f.write(content)
@@ -437,6 +492,7 @@ def write_attribution_md(trama: dict, out_md: str):
 def main():
     parser = argparse.ArgumentParser(description="Convierte datos OSM de Vicuña a vicuna_trama.json")
     parser.add_argument("--force", action="store_true", help="Fuerza nueva descarga desde Overpass API")
+    parser.add_argument("--no-preview", action="store_true", help="No genera ni modifica vicuna_trama_preview.png")
     args = parser.parse_args()
 
     script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -520,11 +576,14 @@ def main():
                 if not inside_plaza:
                     if name:
                         named_streets_set.add(name)
+                    mid_pt = pts[len(pts) // 2]
+                    ring = warp.classify_ring_tile(mid_pt["x"], mid_pt["y"])
                     streets.append({
                         "id": f"way_{w['id']}",
                         "name": name,
                         "highway": hw,
                         "kind": kind,
+                        "ring": ring,
                         "width_tiles": width_t,
                         "points": pts,
                     })
@@ -583,21 +642,86 @@ def main():
             "source": "owner_maps_extra",
         })
 
-    # Calcular límites caminables (de D-463/Sargento Aldea a Riquelme/Las Delicias, y de Los Guindos/Hospital a Av. Las Delicias)
-    p_nw = warp.latlon_to_tile(-30.0278, -70.7222)  # D-463 / Los Guindos
-    p_se = warp.latlon_to_tile(-30.0385, -70.7032)  # Riquelme / Av. Las Delicias
-    playable_min_x = round(min(p_nw[0], p_se[0]), 1)
-    playable_max_x = round(max(p_nw[0], p_se[0]), 1)
-    playable_min_y = round(min(p_nw[1], p_se[1]), 1)
-    playable_max_y = round(max(p_nw[1], p_se[1]), 1)
+    # Calcular límites caminables R2B cubriendo TODO el radio urbano de Vicuña:
+    # Poniente/Norte: Los Guindos, Néstor Iribarren, Maipú, D-463 (-30.0252, -70.7260)
+    # Oriente/Norte: Cerro de La Virgen y Mirador (-30.0252, -70.6970), La Purísima, Hierro Viejo, Av. San Isidro
+    # Sur: Av. Las Delicias hasta el borde del Río Elqui (-30.0398, -70.6970)
+    p_nw = warp.latlon_to_tile(-30.0252, -70.7260)
+    p_ne = warp.latlon_to_tile(-30.0252, -70.6970)
+    p_sw = warp.latlon_to_tile(-30.0398, -70.7260)
+    p_se = warp.latlon_to_tile(-30.0398, -70.6970)
+    playable_min_x = round(min(p_nw[0], p_ne[0], p_sw[0], p_se[0]), 1)
+    playable_max_x = round(max(p_nw[0], p_ne[0], p_sw[0], p_se[0]), 1)
+    playable_min_y = round(min(p_nw[1], p_ne[1], p_sw[1], p_se[1]), 1)
+    playable_max_y = round(max(p_nw[1], p_ne[1], p_sw[1], p_se[1]), 1)
 
-    # Límites visibles totales (incluyendo bordes no caminables: cerro, río, ex-línea férrea, Puente Fiscal)
+    # Límites visibles totales (incluyendo bordes no caminables: cerro, río, ex-línea férrea, Puente Fiscal, Ruta 41)
     w_nw = warp.latlon_to_tile(BBOX_NORTH, BBOX_WEST)
+    w_ne = warp.latlon_to_tile(BBOX_NORTH, BBOX_EAST)
+    w_sw = warp.latlon_to_tile(BBOX_SOUTH, BBOX_WEST)
     w_se = warp.latlon_to_tile(BBOX_SOUTH, BBOX_EAST)
-    world_min_x = round(min(w_nw[0], w_se[0]), 1)
-    world_max_x = round(max(w_nw[0], w_se[0]), 1)
-    world_min_y = round(min(w_nw[1], w_se[1]), 1)
-    world_max_y = round(max(w_nw[1], w_se[1]), 1)
+    world_min_x = round(min(w_nw[0], w_ne[0], w_sw[0], w_se[0]), 1)
+    world_max_x = round(max(w_nw[0], w_ne[0], w_sw[0], w_se[0]), 1)
+    world_min_y = round(min(w_nw[1], w_ne[1], w_sw[1], w_se[1]), 1)
+    world_max_y = round(max(w_nw[1], w_ne[1], w_sw[1], w_se[1]), 1)
+
+    # 5 paraderos de colectivo/micro canónicos (R2B):
+    # Restaurante, Plaza, Terminal de Buses, Hospital San Juan de Dios y Mirador Cerro de La Virgen
+    terminal_poi = next((p for p in pois if p["id"] == "VIC-032"), None)
+    hospital_poi = next((p for p in pois if p["id"] == "EXT-01"), None)
+    mirador_poi = next((p for p in pois if p["id"] == "EXT-09"), None)
+    fast_travel_stops = [
+        {
+            "id": "paradero_restaurante",
+            "display_name": "Paradero Restaurante Villa del Chef",
+            "sector": "Calle Chacabuco (frente a la plaza)",
+            "x": 51.0,
+            "y": -5.0,
+            "arrival_x": 53.0,
+            "arrival_y": -5.0,
+            "is_mirador": False,
+        },
+        {
+            "id": "paradero_plaza",
+            "display_name": "Paradero Plaza Gabriela Mistral",
+            "sector": "Gabriela Mistral / San Martín",
+            "x": 25.0,
+            "y": 53.0,
+            "arrival_x": 25.0,
+            "arrival_y": 51.0,
+            "is_mirador": False,
+        },
+        {
+            "id": "paradero_terminal",
+            "display_name": "Paradero Terminal de Buses",
+            "sector": "Terminal de Buses de Vicuña",
+            "x": round(terminal_poi["x"], 1) if terminal_poi else 78.0,
+            "y": round(terminal_poi["y"], 1) if terminal_poi else -22.0,
+            "arrival_x": round((terminal_poi["x"] if terminal_poi else 78.0) - 2.0, 1),
+            "arrival_y": round(terminal_poi["y"] if terminal_poi else -22.0, 1),
+            "is_mirador": False,
+        },
+        {
+            "id": "paradero_hospital",
+            "display_name": "Paradero Hospital San Juan de Dios",
+            "sector": "Arturo Prat / San Juan de Dios",
+            "x": round(hospital_poi["x"], 1) if hospital_poi else 94.0,
+            "y": round(hospital_poi["y"], 1) if hospital_poi else 148.0,
+            "arrival_x": round((hospital_poi["x"] if hospital_poi else 94.0) - 2.0, 1),
+            "arrival_y": round(hospital_poi["y"] if hospital_poi else 148.0, 1),
+            "is_mirador": False,
+        },
+        {
+            "id": "paradero_mirador",
+            "display_name": "Paradero Mirador Cerro de La Virgen",
+            "sector": "Mirador Cerro de La Virgen (NE)",
+            "x": round(mirador_poi["x"], 1) if mirador_poi else 235.0,
+            "y": round(mirador_poi["y"], 1) if mirador_poi else 195.0,
+            "arrival_x": round((mirador_poi["x"] if mirador_poi else 235.0) - 2.0, 1),
+            "arrival_y": round((mirador_poi["y"] if mirador_poi else 195.0) - 2.0, 1),
+            "is_mirador": True,
+        },
+    ]
 
     # Extraer ejes aproximados de calles principales nombradas para generación de manzanas
     street_axes = {}
@@ -653,6 +777,7 @@ def main():
             bcx = 0.5 * (bx0 + bx1)
             bcy = 0.5 * (by0 + by1)
             is_plaza = (PLAZA_MIN_X - 2 <= bcx <= PLAZA_MAX_X + 2 and PLAZA_MIN_Y - 2 <= bcy <= PLAZA_MAX_Y + 2)
+            ring = warp.classify_ring_tile(bcx, bcy)
             blocks.append({
                 "id": f"BLK_{bid:03d}",
                 "min_x": bx0,
@@ -660,6 +785,7 @@ def main():
                 "min_y": by0,
                 "max_y": by1,
                 "is_plaza": is_plaza,
+                "ring": ring,
             })
             bid += 1
 
@@ -678,10 +804,16 @@ def main():
             "ref_lon": ref_lon,
             "rotation_deg": round(math.degrees(rot_rad), 3),
             "meters_per_tile": METERS_PER_TILE,
+            "center_meters_per_tile": METERS_PER_TILE,
+            "outer_meters_per_tile": OUTER_METERS_PER_TILE,
+            "center_ring_extent_m": CENTER_RING_EXTENT_M,
+            "transition_band_m": TRANSITION_BAND_M,
             "road_width_tiles": ROAD_WIDTH_TILES,
             "sidewalk_width_tiles": SIDEWALK_WIDTH_TILES,
             "plaza_osm_width_m": round(p_max_x - p_min_x, 2),
             "plaza_osm_height_m": round(p_max_y - p_min_y, 2),
+            "center_ring_bounds": warp.center_ring_tile_bounds(),
+            "transition_ring_bounds": warp.transition_ring_tile_bounds(),
             "playable_bounds": {
                 "min_x": playable_min_x,
                 "max_x": playable_max_x,
@@ -716,14 +848,18 @@ def main():
         "blocks": blocks,
         "buildings": buildings,
         "pois": pois,
+        "fast_travel_stops": fast_travel_stops,
         "borders": borders,
     }
 
     with open(trama_path, "w", encoding="utf-8") as f:
         json.dump(trama, f, ensure_ascii=False, indent=2)
-    print(f"[OSM] vicuna_trama.json generado ({len(streets)} tramos, {len(buildings)} edificios, {len(blocks)} manzanas, {len(pois)} POIs).")
+    print(f"[OSM] vicuna_trama.json generado ({len(streets)} tramos, {len(buildings)} edificios, {len(blocks)} manzanas, {len(pois)} POIs, {len(fast_travel_stops)} paraderos).")
 
-    render_preview(trama, preview_path)
+    if not args.no_preview:
+        render_preview(trama, preview_path)
+    else:
+        print("[OSM] --no-preview activo: se omite la generación de vicuna_trama_preview.png.")
     write_attribution_md(trama, attr_path)
 
 

@@ -174,7 +174,8 @@ namespace VillaDelChef.Workers
                 ? character.GetPreviewSprite(appearance.CurrentOutfit, false)
                 : worker.workerData != null ? worker.workerData.characterSprite : null;
             portrait.enabled = portrait.sprite != null;
-            label.text = message;
+            string characterId = character != null ? character.characterID : string.Empty;
+            label.text = PersonalityDatabase.GetLine(characterId, PersonalityDatabase.ComoAyudante, message);
             overlay.SetActive(true);
             if (hideRoutine != null) StopCoroutine(hideRoutine);
             hideRoutine = StartCoroutine(HideAfterDelay());

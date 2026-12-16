@@ -1,0 +1,1878 @@
+fileFormatVersion: 2
+guid: 1ffc48f2135d5c5478b4c7bef46ab6a7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5247528825426593914
+    second: movimientos_elena_rnormal_reconstructed_0
+  - first:
+      213: 8807319845165564321
+    second: movimientos_elena_rnormal_reconstructed_1
+  - first:
+      213: 1983308120867192955
+    second: movimientos_elena_rnormal_reconstructed_2
+  - first:
+      213: 4175093027468048737
+    second: movimientos_elena_rnormal_reconstructed_3
+  - first:
+      213: -3903789840441653272
+    second: movimientos_elena_rnormal_reconstructed_4
+  - first:
+      213: -3146017187435648356
+    second: movimientos_elena_rnormal_reconstructed_5
+  - first:
+      213: 9283004266290395
+    second: movimientos_elena_rnormal_reconstructed_6
+  - first:
+      213: -3476487458867127364
+    second: movimientos_elena_rnormal_reconstructed_7
+  - first:
+      213: 7418882873804223314
+    second: movimientos_elena_rnormal_reconstructed_8
+  - first:
+      213: 6516129861244816869
+    second: movimientos_elena_rnormal_reconstructed_9
+  - first:
+      213: 7858658301923096219
+    second: movimientos_elena_rnormal_reconstructed_10
+  - first:
+      213: 922937338404616731
+    second: movimientos_elena_rnormal_reconstructed_11
+  - first:
+      213: 783172746570038441
+    second: movimientos_elena_rnormal_reconstructed_12
+  - first:
+      213: -4593790491255130680
+    second: movimientos_elena_rnormal_reconstructed_13
+  - first:
+      213: -5630289457783459372
+    second: movimientos_elena_rnormal_reconstructed_14
+  - first:
+      213: -8234411851461966078
+    second: movimientos_elena_rnormal_reconstructed_15
+  - first:
+      213: -5328062799439455612
+    second: movimientos_elena_rnormal_reconstructed_16
+  - first:
+      213: 4418989901046418137
+    second: movimientos_elena_rnormal_reconstructed_17
+  - first:
+      213: -6298610439982601276
+    second: movimientos_elena_rnormal_reconstructed_18
+  - first:
+      213: -4117193028988671129
+    second: movimientos_elena_rnormal_reconstructed_19
+  - first:
+      213: -5854020423271990687
+    second: movimientos_elena_rnormal_reconstructed_20
+  - first:
+      213: 2667016452125603896
+    second: movimientos_elena_rnormal_reconstructed_21
+  - first:
+      213: -6136960417694240158
+    second: movimientos_elena_rnormal_reconstructed_22
+  - first:
+      213: 1399938224636090779
+    second: movimientos_elena_rnormal_reconstructed_23
+  - first:
+      213: 2921684184197722471
+    second: movimientos_elena_rnormal_reconstructed_24
+  - first:
+      213: 8928604963520496518
+    second: movimientos_elena_rnormal_reconstructed_25
+  - first:
+      213: -4063519058242159009
+    second: movimientos_elena_rnormal_reconstructed_26
+  - first:
+      213: 6650039204127580729
+    second: movimientos_elena_rnormal_reconstructed_27
+  - first:
+      213: 6537832616561222074
+    second: movimientos_elena_rnormal_reconstructed_28
+  - first:
+      213: 8938431982983214433
+    second: movimientos_elena_rnormal_reconstructed_29
+  - first:
+      213: -7623511785604437786
+    second: movimientos_elena_rnormal_reconstructed_30
+  - first:
+      213: 4542083538258273726
+    second: movimientos_elena_rnormal_reconstructed_31
+  - first:
+      213: 1520319666759651330
+    second: movimientos_elena_rnormal_reconstructed_32
+  - first:
+      213: 1346816376552674832
+    second: movimientos_elena_rnormal_reconstructed_33
+  - first:
+      213: 5878087105470172282
+    second: movimientos_elena_rnormal_reconstructed_34
+  - first:
+      213: -8120531356680781331
+    second: movimientos_elena_rnormal_reconstructed_35
+  - first:
+      213: 5685330806723623041
+    second: movimientos_elena_rnormal_reconstructed_36
+  - first:
+      213: -2902238976725222693
+    second: movimientos_elena_rnormal_reconstructed_37
+  - first:
+      213: -3644786761949589258
+    second: movimientos_elena_rnormal_reconstructed_38
+  - first:
+      213: 8741879368981467927
+    second: movimientos_elena_rnormal_reconstructed_39
+  - first:
+      213: -454603784483835992
+    second: movimientos_elena_rnormal_reconstructed_40
+  - first:
+      213: 457413289294164223
+    second: movimientos_elena_rnormal_reconstructed_41
+  - first:
+      213: 4494349915489345763
+    second: movimientos_elena_rnormal_reconstructed_42
+  - first:
+      213: 7245672783210497861
+    second: movimientos_elena_rnormal_reconstructed_43
+  - first:
+      213: 6688697190396634959
+    second: movimientos_elena_rnormal_reconstructed_44
+  - first:
+      213: 6798128014527569503
+    second: movimientos_elena_rnormal_reconstructed_45
+  - first:
+      213: 6216971200475349951
+    second: movimientos_elena_rnormal_reconstructed_46
+  - first:
+      213: 8268665293521073306
+    second: movimientos_elena_rnormal_reconstructed_47
+  - first:
+      213: 1633914214313327140
+    second: movimientos_elena_rnormal_reconstructed_48
+  - first:
+      213: 2602167864901425643
+    second: movimientos_elena_rnormal_reconstructed_49
+  - first:
+      213: -6996543263339256713
+    second: movimientos_elena_rnormal_reconstructed_50
+  - first:
+      213: -7077873105748586244
+    second: movimientos_elena_rnormal_reconstructed_51
+  - first:
+      213: -6294407974036125813
+    second: movimientos_elena_rnormal_reconstructed_52
+  - first:
+      213: -8221545000880622654
+    second: movimientos_elena_rnormal_reconstructed_53
+  - first:
+      213: 1592772981566570166
+    second: movimientos_elena_rnormal_reconstructed_54
+  - first:
+      213: -4460198107746575518
+    second: movimientos_elena_rnormal_reconstructed_55
+  - first:
+      213: -8451361245350700349
+    second: movimientos_elena_rnormal_reconstructed_56
+  - first:
+      213: 8005067925872352468
+    second: movimientos_elena_rnormal_reconstructed_57
+  - first:
+      213: 3698364385220851684
+    second: movimientos_elena_rnormal_reconstructed_58
+  - first:
+      213: -8527957139876866446
+    second: movimientos_elena_rnormal_reconstructed_59
+  - first:
+      213: -2012106546282702182
+    second: movimientos_elena_rnormal_reconstructed_60
+  - first:
+      213: 2120140975234553179
+    second: movimientos_elena_rnormal_reconstructed_61
+  - first:
+      213: 8116028753537642907
+    second: movimientos_elena_rnormal_reconstructed_62
+  - first:
+      213: -6295981805497438893
+    second: movimientos_elena_rnormal_reconstructed_63
+  - first:
+      213: -3736969284998419597
+    second: movimientos_elena_rnormal_reconstructed_64
+  - first:
+      213: 7740167033984141889
+    second: movimientos_elena_rnormal_reconstructed_65
+  - first:
+      213: 2834517932866348452
+    second: movimientos_elena_rnormal_reconstructed_66
+  - first:
+      213: 7307467823491091790
+    second: movimientos_elena_rnormal_reconstructed_67
+  - first:
+      213: 4446841765163631119
+    second: movimientos_elena_rnormal_reconstructed_00
+  - first:
+      213: 2526128357777544766
+    second: movimientos_elena_rnormal_reconstructed_01
+  - first:
+      213: 7683500848339856743
+    second: movimientos_elena_rnormal_reconstructed_02
+  - first:
+      213: 332905266007019115
+    second: movimientos_elena_rnormal_reconstructed_03
+  - first:
+      213: -8022675954116361552
+    second: movimientos_elena_rnormal_reconstructed_04
+  - first:
+      213: 4881939741157149139
+    second: movimientos_elena_rnormal_reconstructed_05
+  - first:
+      213: 3219438246822619970
+    second: movimientos_elena_rnormal_reconstructed_06
+  - first:
+      213: -4251551157797557361
+    second: movimientos_elena_rnormal_reconstructed_07
+  - first:
+      213: -112494543081184083
+    second: movimientos_elena_rnormal_reconstructed_08
+  - first:
+      213: 7790235379217731713
+    second: movimientos_elena_rnormal_reconstructed_09
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0203f8660b56bd30800000000000000
+      internalID: 4446841765163631119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e361f5e7b5c9e0320800000000000000
+      internalID: 2526128357777544766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76da5b8005741aa60800000000000000
+      internalID: 7683500848339856743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6e843c5397be9400800000000000000
+      internalID: 332905266007019115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b283d6c9bab9a090800000000000000
+      internalID: -8022675954116361552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_05
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d9c886345220c340800000000000000
+      internalID: 4881939741157149139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_06
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b2b26370ebdac20800000000000000
+      internalID: 3219438246822619970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_07
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8b63176fb47ff4c0800000000000000
+      internalID: -4251551157797557361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da4e9702fc6507ef0800000000000000
+      internalID: -112494543081184083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18014fe8dc97c1c60800000000000000
+      internalID: 7790235379217731713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b96fc41b6109f0d60800000000000000
+      internalID: 7858658301923096219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1a3d8d8e9eeecc00800000000000000
+      internalID: 922937338404616731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9acf21da6736eda00800000000000000
+      internalID: 783172746570038441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_13
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c5bb2c13e39f30c0800000000000000
+      internalID: -4593790491255130680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_14
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1b03691913dd1b0800000000000000
+      internalID: -5630289457783459372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_15
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207c7538c0e79bd80800000000000000
+      internalID: -8234411851461966078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48a107afc1bee06b0800000000000000
+      internalID: -5328062799439455612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9da09e5f6e7635d30800000000000000
+      internalID: 4418989901046418137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cb25422d27d698a0800000000000000
+      internalID: -6298610439982601276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76b6a6301caccd6c0800000000000000
+      internalID: -4117193028988671129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16abdf2e07752cea0800000000000000
+      internalID: -5854020423271990687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_21
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 838b11f2555230520800000000000000
+      internalID: 2667016452125603896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_22
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 262b3bed30325daa0800000000000000
+      internalID: -6136960417694240158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_23
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b99dceae5649d6310800000000000000
+      internalID: 1399938224636090779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7617bf82948eb8820800000000000000
+      internalID: 2921684184197722471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 683cd6698e6c8eb70800000000000000
+      internalID: 8928604963520496518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e327b22fa7b97c0800000000000000
+      internalID: -4063519058242159009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93222783c6fa94c50800000000000000
+      internalID: 6650039204127580729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab12817302c0bba50800000000000000
+      internalID: 6537832616561222074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_29
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16574bad780bb0c70800000000000000
+      internalID: 8938431982983214433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_30
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e82b0e0c68d33690800000000000000
+      internalID: -7623511785604437786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_31
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb5a80eb9e8b80f30800000000000000
+      internalID: 4542083538258273726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 200df329ea2491510800000000000000
+      internalID: 1520319666759651330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 016d916db5ad0b210800000000000000
+      internalID: 1346816376552674832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c8a583419239150800000000000000
+      internalID: 5878087105470172282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de10f9961c31e4f80800000000000000
+      internalID: -8120531356680781331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 188b85d1f3a56ee40800000000000000
+      internalID: 5685330806723623041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_37
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdafff2070d29b7d0800000000000000
+      internalID: -2902238976725222693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_38
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f0d2fb30cd1b6dc0800000000000000
+      internalID: -3644786761949589258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_39
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 713d47938f4615970800000000000000
+      internalID: 8741879368981467927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8afea40444ce0b9f0800000000000000
+      internalID: -454603784483835992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff0fbef86fe095600800000000000000
+      internalID: 457413289294164223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e0ac01af632f5e30800000000000000
+      internalID: 4494349915489345763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5474af1d10dcd8460800000000000000
+      internalID: 7245672783210497861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_44
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f47aebb08a603dc50800000000000000
+      internalID: 6688697190396634959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_45
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e1c83496dc75e50800000000000000
+      internalID: 6798128014527569503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_46
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb3ca2f2e5e174650800000000000000
+      internalID: 6216971200475349951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_47
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a94bce2764330c270800000000000000
+      internalID: 8268665293521073306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42a7b913254dca610800000000000000
+      internalID: 1633914214313327140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be9d261e2e1cc1420800000000000000
+      internalID: 2602167864901425643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 774e205a8f847ee90800000000000000
+      internalID: -6996543263339256713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf0909619e756cd90800000000000000
+      internalID: -7077873105748586244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_52
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87c03cfb45c5a8a0800000000000000
+      internalID: -6294407974036125813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_53
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c33f9d916437ed80800000000000000
+      internalID: -8221545000880622654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_54
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be7d1e769aaa1610800000000000000
+      internalID: 1592772981566570166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_55
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26b55efb3713a12c0800000000000000
+      internalID: -4460198107746575518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ca5e5e79bbb6ba80800000000000000
+      internalID: -8451361245350700349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_57
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dc9e7cadd6b71f60800000000000000
+      internalID: 8005067925872352468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_58
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e77b0740da335330800000000000000
+      internalID: 3698364385220851684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_59
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27612e11a2c96a980800000000000000
+      internalID: -8527957139876866446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9ad49ab1cf8314e0800000000000000
+      internalID: -2012106546282702182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_61
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b551b96ebf04c6d10800000000000000
+      internalID: 2120140975234553179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_62
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b91b779962de1a070800000000000000
+      internalID: 8116028753537642907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_elena_rnormal_reconstructed_63
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35da00bc7ed20a8a0800000000000000
+      internalID: -6295981805497438893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_elena_rnormal_reconstructed_0: 5247528825426593914
+      movimientos_elena_rnormal_reconstructed_00: 4446841765163631119
+      movimientos_elena_rnormal_reconstructed_01: 2526128357777544766
+      movimientos_elena_rnormal_reconstructed_02: 7683500848339856743
+      movimientos_elena_rnormal_reconstructed_03: 332905266007019115
+      movimientos_elena_rnormal_reconstructed_04: -8022675954116361552
+      movimientos_elena_rnormal_reconstructed_05: 4881939741157149139
+      movimientos_elena_rnormal_reconstructed_06: 3219438246822619970
+      movimientos_elena_rnormal_reconstructed_07: -4251551157797557361
+      movimientos_elena_rnormal_reconstructed_08: -112494543081184083
+      movimientos_elena_rnormal_reconstructed_09: 7790235379217731713
+      movimientos_elena_rnormal_reconstructed_1: 8807319845165564321
+      movimientos_elena_rnormal_reconstructed_10: 7858658301923096219
+      movimientos_elena_rnormal_reconstructed_11: 922937338404616731
+      movimientos_elena_rnormal_reconstructed_12: 783172746570038441
+      movimientos_elena_rnormal_reconstructed_13: -4593790491255130680
+      movimientos_elena_rnormal_reconstructed_14: -5630289457783459372
+      movimientos_elena_rnormal_reconstructed_15: -8234411851461966078
+      movimientos_elena_rnormal_reconstructed_16: -5328062799439455612
+      movimientos_elena_rnormal_reconstructed_17: 4418989901046418137
+      movimientos_elena_rnormal_reconstructed_18: -6298610439982601276
+      movimientos_elena_rnormal_reconstructed_19: -4117193028988671129
+      movimientos_elena_rnormal_reconstructed_2: 1983308120867192955
+      movimientos_elena_rnormal_reconstructed_20: -5854020423271990687
+      movimientos_elena_rnormal_reconstructed_21: 2667016452125603896
+      movimientos_elena_rnormal_reconstructed_22: -6136960417694240158
+      movimientos_elena_rnormal_reconstructed_23: 1399938224636090779
+      movimientos_elena_rnormal_reconstructed_24: 2921684184197722471
+      movimientos_elena_rnormal_reconstructed_25: 8928604963520496518
+      movimientos_elena_rnormal_reconstructed_26: -4063519058242159009
+      movimientos_elena_rnormal_reconstructed_27: 6650039204127580729
+      movimientos_elena_rnormal_reconstructed_28: 6537832616561222074
+      movimientos_elena_rnormal_reconstructed_29: 8938431982983214433
+      movimientos_elena_rnormal_reconstructed_3: 4175093027468048737
+      movimientos_elena_rnormal_reconstructed_30: -7623511785604437786
+      movimientos_elena_rnormal_reconstructed_31: 4542083538258273726
+      movimientos_elena_rnormal_reconstructed_32: 1520319666759651330
+      movimientos_elena_rnormal_reconstructed_33: 1346816376552674832
+      movimientos_elena_rnormal_reconstructed_34: 5878087105470172282
+      movimientos_elena_rnormal_reconstructed_35: -8120531356680781331
+      movimientos_elena_rnormal_reconstructed_36: 5685330806723623041
+      movimientos_elena_rnormal_reconstructed_37: -2902238976725222693
+      movimientos_elena_rnormal_reconstructed_38: -3644786761949589258
+      movimientos_elena_rnormal_reconstructed_39: 8741879368981467927
+      movimientos_elena_rnormal_reconstructed_4: -3903789840441653272
+      movimientos_elena_rnormal_reconstructed_40: -454603784483835992
+      movimientos_elena_rnormal_reconstructed_41: 457413289294164223
+      movimientos_elena_rnormal_reconstructed_42: 4494349915489345763
+      movimientos_elena_rnormal_reconstructed_43: 7245672783210497861
+      movimientos_elena_rnormal_reconstructed_44: 6688697190396634959
+      movimientos_elena_rnormal_reconstructed_45: 6798128014527569503
+      movimientos_elena_rnormal_reconstructed_46: 6216971200475349951
+      movimientos_elena_rnormal_reconstructed_47: 8268665293521073306
+      movimientos_elena_rnormal_reconstructed_48: 1633914214313327140
+      movimientos_elena_rnormal_reconstructed_49: 2602167864901425643
+      movimientos_elena_rnormal_reconstructed_5: -3146017187435648356
+      movimientos_elena_rnormal_reconstructed_50: -6996543263339256713
+      movimientos_elena_rnormal_reconstructed_51: -7077873105748586244
+      movimientos_elena_rnormal_reconstructed_52: -6294407974036125813
+      movimientos_elena_rnormal_reconstructed_53: -8221545000880622654
+      movimientos_elena_rnormal_reconstructed_54: 1592772981566570166
+      movimientos_elena_rnormal_reconstructed_55: -4460198107746575518
+      movimientos_elena_rnormal_reconstructed_56: -8451361245350700349
+      movimientos_elena_rnormal_reconstructed_57: 8005067925872352468
+      movimientos_elena_rnormal_reconstructed_58: 3698364385220851684
+      movimientos_elena_rnormal_reconstructed_59: -8527957139876866446
+      movimientos_elena_rnormal_reconstructed_6: 9283004266290395
+      movimientos_elena_rnormal_reconstructed_60: -2012106546282702182
+      movimientos_elena_rnormal_reconstructed_61: 2120140975234553179
+      movimientos_elena_rnormal_reconstructed_62: 8116028753537642907
+      movimientos_elena_rnormal_reconstructed_63: -6295981805497438893
+      movimientos_elena_rnormal_reconstructed_64: -3736969284998419597
+      movimientos_elena_rnormal_reconstructed_65: 7740167033984141889
+      movimientos_elena_rnormal_reconstructed_66: 2834517932866348452
+      movimientos_elena_rnormal_reconstructed_67: 7307467823491091790
+      movimientos_elena_rnormal_reconstructed_7: -3476487458867127364
+      movimientos_elena_rnormal_reconstructed_8: 7418882873804223314
+      movimientos_elena_rnormal_reconstructed_9: 6516129861244816869
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

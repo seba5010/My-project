@@ -1,0 +1,14 @@
+[0m
+> build · thinkingmachines/inkling-2-small
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · thinkingmachines/inkling-2-small
+[0m⚙ [0mexecute {"code":"const fs = await tools.fs.readFile({ path: \"D:\\\\escritorio\\\\juego creado\\\\My project\\\\Assets\\\\_Projet\\\\Documentation\\\\PlanLanzamiento\\\\Arte\\\\Plaza\\\\FICHAS_EVIDENCIA_NEMOTRON.md\" });\nreturn \"no-fs-tool\";"} 
+> build · thinkingmachines/inkling-2-small
+[0m✱ [0mGrep "^## .*" [90m100 matches[0m
+[0m✱ [0mGrep "^## [0-9]+ - " [90m0 matches[0m
+> build · thinkingmachines/inkling-2-small
+[0m✱ [0mGrep "^## [0-9]+ - " [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 0 matches[0m
+[0m✱ [0mGrep "^[|].*SIN_EVIDENCIA" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 50 matches[0m
+> build · thinkingmachines/inkling-2-small
+[0m✱ [0mGrep "^## " [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 14 matches[0m
+> build · thinkingmachines/inkling-2-small

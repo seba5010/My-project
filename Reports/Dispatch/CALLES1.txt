@@ -1,0 +1,12 @@
+CALLES1 - Solo calles de Vicuna (05_Vicuna). NO rellenar manzanas todavia: el dueno quiere primero calles limpias y despues disenar cuadra por cuadra con detalle.
+Mira Reports/QA_Capturas/11_ciudad_barrios.png y 09_ciudad_general.png, y compara con OSM/vicuna_trama.json y vicuna_trama_preview.png.
+Problemas que ve Claude:
+1. Manchones oscuros de asfalto donde varios segmentos se superponen (columna oeste, noreste y suroeste). Une segmentos duplicados o paralelos muy cercanos en una sola calle.
+2. Calles que terminan a media manzana y tramos cortos sueltos. Elimina tramos menores a 4 tiles que no conectan y cierra intersecciones reales en T o en cruz.
+3. Ancho segun clase OSM: primary y secondary 3 tiles, tertiary y residential 2 tiles, service y living_street 1 tile sin linea amarilla, footway, path y track sin asfalto (sendero de tierra o se omiten). Linea amarilla discontinua solo en calles de 3 tiles.
+4. Vereda de cemento de 1 tile con solera de andesita a ambos lados de cada calle con asfalto, sin veredas dobles ni franjas de cemento sobrantes. Al sur de la plaza hay dos calles paralelas con franjas grises entre ellas: revisa si en OSM es una sola.
+5. Pasos de cebra solo en los cruces alrededor de la plaza y en el frente del restaurante.
+6. El cemento de relleno de fondo se ve como papel cuadriculado al alejarse: el interior de manzanas sin construir debe ser tierra o pasto seco elquino, no cemento. El cemento es solo vereda.
+Entrega: Reports/QA_Arte/calles_osm_vs_unity.png con OSM a la izquierda y la captura nueva a la derecha. Regenera capturas 08, 09 y 11.
+Reglas: no tocar plaza, memorial v5, Torre Bauer v4, Lotes de comida ni 02_Restaurant. No generar arte nuevo. Prohibido commit, push, reset, checkout, clean y borrar archivos.
+Unity autorizado: BuildVicunaCity2026Batch, EditMode tests y capture.ps1, salida en Reports/L4_12/pass23 y RESUMEN_CALLES1.md con tabla de vueltas. Repite hasta 0 fallos.

@@ -1,0 +1,102 @@
+[0m
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+[0m✱ [0mGlob "Reports/Bench/opencode_flint-v1_1_free.md" [90m0 matches[0m
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · flint-v1.1-free
+[0m✱ [0mGrep "Total campos SIN_EVIDENCIA" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 1 match[0m
+[0m✱ [0mGrep "https://[a-z0-9.-]+(\.|$)" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 55 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGrep "https?://[^\s\)\]]+" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 55 matches[0m
+[0m✱ [0mGrep "^#{2} 0?8|^#{2} 0?1[0-3]|Total campos SIN_EVIDENCIA|foto propia del local" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 11 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGrep "https?://[^ )\`\]"]+$" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 0 matches[0m
+[0m✱ [0mGrep "Total campos SIN_EVIDENCIA|foto propia del local" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 7 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGrep "^(## |### )|^## |^# " [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 15 matches[0m
+[0m✱ [0mGlob "Reports/**" [90m100 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGrep "^## |^### |^# |Total campos SIN_EVIDENCIA|foto propia del local" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 22 matches[0m
+[0m✱ [0mGrep "https?://[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/?$" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 0 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGrep "https?://[^\s)]*" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 55 matches[0m
+[0m✱ [0mGlob "Reports/Bench/opencode_flint-v1_1_free.md" [90m0 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGrep "Total campos SIN_EVIDENCIA|foto propia del local|^#+ 0?8" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 7 matches[0m
+[0m✱ [0mGlob "Reports/**" [90m100 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGrep "^## |Total campos SIN_EVIDENCIA|https?://[^\s)]*" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 70 matches[0m
+[0m✱ [0mGrep "foto propia del local" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 6 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGrep "https?://[^\s)]+" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 55 matches[0m
+[0m✱ [0mGlob "Reports/**" [90m100 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGrep "https?://[^\s\)\]"<>]+" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 55 matches[0m
+[0m✱ [0mGlob "Reports/**/*.md" [90m19 matches[0m
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+[0m✱ [0mGlob "Reports/Bench/opencode_flint*" [90m0 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGrep "https?://[^\s\)\]\"]*$" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 0 matches[0m
+[0m✱ [0mGlob "Reports/Bench/opencode_flint*" [90m0 matches[0m
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+[0m✱ [0mGlob "Reports/Bench/*" [90m41 matches[0m
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · flint-v1.1-free
+[0m✱ [0mGrep "^\d+\.|Total campos|LOCALES|Resumen general|foto propia del local" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 38 matches[0m
+[0m✱ [0mGlob "Reports/Bench/*" [90m41 matches[0m
+> build · flint-v1.1-free
+I'll verify the source file and output directory state before writing.
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+[0m✱ [0mGlob "Reports/Bench/*" [90m41 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGrep "^(##|#) |^### |Total campos SIN_EVIDENCIA|foto propia del local" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 22 matches[0m
+[0m✱ [0mGlob "Reports/Bench/opencode_flint*" [90m0 matches[0m
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+[0m✱ [0mGlob "Reports/Bench/opencode_flint-v1_1_free.md" [90m0 matches[0m
+> build · flint-v1.1-free
+I'll quickly re-verify the key facts from the source file before writing the output.
+[0m✱ [0mGrep "^(##|\d+\.) " [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 14 matches[0m
+[0m✱ [0mGrep "Total campos SIN_EVIDENCIA|foto propia del local" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 7 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGrep "^\d{2}\." [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 0 matches[0m
+[0m✱ [0mGrep "Total campos SIN_EVIDENCIA|foto propia del local" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 7 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGrep "Total campos SIN_EVIDENCIA|foto propia del local|^### 0?8|municipalidadesturisticaschile|registromuseos|commons.wikimedia|tripadvisor|cultu\.cl|osm\.org|munivicuna|diarioeldia" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 29 matches[0m
+[0m✱ [0mGlob "Reports/Bench/opencode_flint-v1_1_free.md" [90m0 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGrep "Total campos SIN_EVIDENCIA" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 1 match[0m
+[0m✱ [0mGrep "foto propia del local" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 6 matches[0m
+[0m✱ [0mGrep "https?://[^/) ]+$" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 0 matches[0m
+> build · flint-v1.1-free
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+[0m✱ [0mGlob "Reports/Bench/**" [90m41 matches[0m
+> build · flint-v1.1-free
+I'll re-verify the source file's key counts before writing the output, to be safe.
+[0m✱ [0mGrep "^\d+\. |Total campos SIN_EVIDENCIA|foto propia del local" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 7 matches[0m
+[0m✱ [0mGrep "^https?://[^\s]+/?$" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 0 matches[0m
+> build · flint-v1.1-free
+[0m✱ [0mGlob "Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md" [90m1 match[0m
+[0m✱ [0mGlob "Reports/Bench/opencode_flint-v1_1_free.md" [90m0 matches[0m

@@ -1,0 +1,41 @@
+﻿EXIT 0 (model nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b)
+modificó ningún otro archivo, no se renderizó ni ejecutó el motor de video, no se tocaron `.png` de arte ni se 
+ejecutaron comandos de Git (`commit`, `push`, `reset`, `checkout`, `clean`) ni borrados.
++- **Supuestos:**
++  - La consulta es exclusivamente de opinión creativa; no existe tarjeta `VDC-L` específica asignada en 
+`PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` para este brief.
++  - No se reprodujo ningún binario `.mp4` de referencia; se apoyó en el brief, `REVISION_CLAUDE_TRAILER.md`, 
+`INVESTIGACION_TRAILERS.md`, `motor_video/script_trailer_extendido.json` y los `.srt` de v3/v4.
++  - El límite de 700 palabras es tope superior; voz Edge TTS es-CL (Catalina).
++- **Pendientes:**
++  - Consolidación del consenso de ronda 2 por dirección/propietario junto con las demás IA.
++- **Tests ejecutados:**
++  - Verificación estática de conteo de palabras (≤700), ausencia de términos prohibidos y presencia de las 7 
+secciones en `r2_supervl.md`. Sin cambios de código ni ejecución de Unity o motor de video.
+
+> build · nvidia/nemotron-3.5-super-vl-120b-a12b
+Ambas operaciones se completaron. Verifico que ambos archivos quedaron correctos.
+[0m→ [0mRead video de introduccion/CONSENSO_IA/r2_supervl.md 
+[0m→ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=10143, limit=60][0m
+> build · nvidia/nemotron-3.5-super-vl-120b-a12b
+Tarea completa. He seguido todas las instrucciones:
+
+**1. Lectura previa obligatoria (protocolo de bitácora §13):**
+- `AGENTS.md` (reglas del proyecto, incluida la de no tocar .png de arte protegido y no nombrar "Vicuña").
+- Últimas ~300 líneas de `AI_SESSION_LOG.md` (líneas 9843–10143, incluidas las entregas de ronda 2 de las demás IA).
+- `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` (confirmé que no hay tarjeta `VDC-L` asignada para esta tarea de consenso; el rol NVIDIA del plan apunta históricamente a `VDC-L0-02`, sin activar; mi tarjeta de ejecución es `CONSENSO_TRAILER_MAESTRO_R2`).
+
+**2. Archivo creado únicamente:** `video de introduccion/CONSENSO_IA/r2_supervl.md` con mi respuesta en español (≈340 palabras, por debajo del tope de 700), respetando el orden de las 7 secciones del brief:
+1. Duración y estructura (1:45, 58 cortes acelerando 14/18/26 por tercio, adaptado a Villa del Chef).
+2. Narrador: voz mínima (3–5 frases), solo Catalina (es-CL), con justificación.
+3. Desfile del elenco (~30 personajes, 2 por panel diagonal, saludo de cuerpo completo, Cliente Enojado como "villano" cómico, protagonista y ayudante excluidos del pool de clientes).
+4. Textos golpe (máx. 3 palabras con segundos: "VILLA DEL CHEF", "CLIENTE ENOJADO", "¡HORA PUNTA!", "¡TRANQUI!", "PRÓXIMAMENTE").
+5. Música (lofi nocturno de base + tramo de "hora pico" solo en la cocina frenética, nunca la canción completa).
+6. Versión TikTok vertical (≤30 s, gancho de 2 s).
+7. Idea viral ("Pausa y cocina" / #MiCompleto).
+
+Se respetaron las reglas del dueño: nunca se nombra "Vicuña" (se usa "tu pueblo"/"el pueblo"), juego en desarrollo ("Próximamente"), máximo 3 minutos, identidad propia pixel art chileno, sin marcas reales.
+
+**3. Bitácora:** se agregó solo al final de `AI_SESSION_LOG.md` (append, sin editar ni borrar entradas ajenas) con el título `### 2026-12-16 - Nemotron (nvidia/nemotron-3.5-super-vl-120b-a12b): CONSENSO_TRAILER_MAESTRO_R2 -> ENTREGADA_PARA_REVISION`, listando archivos tocados, qué hice, supuestos, pendientes y tests (verificación estática de ≤700 palabras, ausencia del nombre prohibido y presencia de las 7 secciones).
+
+**No se tocó ningún otro archivo, no se generó ni modificó ningún PNG de arte (eso le corresponde a Codex), no se ejecutó Unity ni el motor de video, y no hubo commit/push/reset/checkout/clean.** El pendiente es la consolidación del consenso de ronda 2 por el propietario/dirección junto a las demás IA.

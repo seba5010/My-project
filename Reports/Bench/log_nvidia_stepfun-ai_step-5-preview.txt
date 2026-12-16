@@ -1,0 +1,20 @@
+[0m
+> build · stepfun-ai/step-5-preview
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · stepfun-ai/step-5-preview
+Leo el archivo y lo verifico con búsquedas objetivas antes de escribir el reporte.
+[0m✱ [0mGrep "^\|.*SIN_EVIDENCIA" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 50 matches[0m
+[0m✱ [0mGrep "^## \d+" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 12 matches[0m
+[0m✱ [0mGrep "https?://[^)\s|]+" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 55 matches[0m
+> build · stepfun-ai/step-5-preview
+Verificación completada. Escribo el reporte:
+[0m← [0mWrite Reports/Bench/nvidia_stepfun-ai_step-5-preview.md
+Created file successfully: Reports/Bench/nvidia_stepfun-ai_step-5-preview.md
+> build · stepfun-ai/step-5-preview
+Listo. Reporte escrito en `Reports/Bench/nvidia_stepfun-ai_step-5-preview.md` (único archivo creado, sin commit).
+
+**Resultados** (verificados con grep sobre el .md):
+- **LOCALES=12** — encabezados `## NN —` : 01–07, 09–13
+- **FALTA=08** — la secuencia salta de 07 a 09
+- **SIN_EVIDENCIA=50** — filas `|` con ese texto: 49 filas de datos de fichas + 1 encabezado de la tabla "Resumen general" (línea 241)
+- **PORTADAS=10** — URLs que son solo dominio sin ruta: munivicuna.cl, diarioeldia.cl, municipalidadesturisticaschile.cl, osm.org, commons.wikimedia.org, cultu.cl, vicunacultura.cl, caminoagabrielamistral.cl, www.registromuseoschile.cl, www.tripadvisor.com

@@ -1,0 +1,22 @@
+[0m
+> build · moonshotai/kimi-k3.1-pro
+> build · moonshotai/kimi-k3.1-pro
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md [90m[limit=2000][0m
+> build · moonshotai/kimi-k3.1-pro
+[0m✱ [0mGrep "^\|.*SIN_EVIDENCIA" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 50 matches[0m
+[0m✱ [0mGrep "^## [0-9]{2} " [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 12 matches[0m
+[0m✱ [0mGrep "\]\(https?://[^)/]+\)" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 21 matches[0m
+> build · moonshotai/kimi-k3.1-pro
+[0m← [0mWrite Reports/Bench/nvidia_moonshotai_kimi-k3_1-pro.md
+Created file successfully: Reports/Bench/nvidia_moonshotai_kimi-k3_1-pro.md
+> build · moonshotai/kimi-k3.1-pro
+> build · moonshotai/kimi-k3.1-pro
+> build · moonshotai/kimi-k3.1-pro
+> build · moonshotai/kimi-k3.1-pro
+Listo. Creado `Reports/Bench/nvidia_moonshotai_kimi-k3_1-pro.md`.
+
+- **LOCALES:** 12; falta **08**.
+- **SIN_EVIDENCIA:** 50 filas.
+- **PORTADAS:** 10 URLs únicas.
+
+No se modificó ningún otro archivo ni se hizo commit.

@@ -1,0 +1,41 @@
+﻿EXIT 0 (model nvidia/nvidia/nemotron-3.5-lightning-30b-a3b)
+
+## Entregado Ô£à
+
+**Archivo:** `video de introduccion/CONSENSO_IA/resp_lightning.md`
+
+### Estructura (12 bloques, ~2:48 total)
+- 12 bloques con duraciones ajustadas que suman ~2 min 48 s (margen de 12 s dentro del l├¡mite de 3 min)
+- Orden l├│gico: gancho ÔåÆ personajes ÔåÆ escenario ÔåÆ premisa ÔåÆ mec├ínica ÔåÆ poderes ÔåÆ m├│vil ÔåÆ historia ÔåÆ cierre
+
+### Narraci├│n
+- **Una sola voz:** Catalina (es-CL-CatalinaNeural) throughout
+- 12 l├¡neas de narraci├│n por bloque, todas usando **"el pueblo"** en lugar de "Vicu├▒a"
+- Frases cortas y directas, vocabulario coloquial chileno, <14 s por bloque
+
+### Formatos de salida
+- **3-min trailer:** Estructura completa con 12 bloques
+- **1-min version:** 10 segmentos esenciales de 0:00 a 2:00
+- **TikTok ~25 s:** Gancho en los primeros 2 seg ("┬┐SABES COCINAR?"), secuencia r├ípida, milagros, tel├®fono/collar, logo final
+
+### M├║sica
+- **Hora pico exactamente al 2:00 min** durante el bloque 8 (milagros del chef)
+- Mapeo de bloques con transiciones de ambiente de d├¡a / horda / noche
+
+### Top 3 Prioridades
+1. Personalidad de la narradora (Catalina con energ├¡a chilena)
+2. Estructura y ritmo dentro de 3 min
+3. **Prohibici├│n de mencionar "Vicu├▒a"** ÔÇö usar "el pueblo" (no negociable)
+
+### Viralidad (3 elementos)
+1. **Frase gancho:** "Tu cocina. Tu historia. Tu pueblo" (cierre bloque 12)
+2. **Momento memorable:** Milagros del chef (bloque 8) con lista de 8 poderes
+3. **Pregunta al p├║blico:** "┬┐Cu├íl ser├¡a tu milagro en la cocina?" ÔÇö provoca comentarios
+
+### Cumplimiento de reglas
+- Ô£à Sin menci├│n de "Vicu├▒a" en textos nuevos (solo en contexto de reglas existentes en l├¡neas 100, 114)
+- Ô£à Sin halos frontales, sin cuadros negros
+- Ô£à Sin reemplazo masivo de sprites
+- Ô£à M├║sica con segmento "hora pico" a los 2:00 min exactos
+
+El contenido est├í listo para revisi├│n del propietario.

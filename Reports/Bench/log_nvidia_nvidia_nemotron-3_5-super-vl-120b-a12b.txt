@@ -1,0 +1,29 @@
+[0m
+> build · nvidia/nemotron-3.5-super-vl-120b-a12b
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · nvidia/nemotron-3.5-super-vl-120b-a12b
+[0m✱ [0mGrep "^\|.*SIN_EVIDENCIA" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 50 matches[0m
+[0m✱ [0mGrep "^## \d+" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 12 matches[0m
+[0m✱ [0mGrep "https?://[^)\s`*<]+" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 55 matches[0m
+> build · nvidia/nemotron-3.5-super-vl-120b-a12b
+[0m← [0mWrite Reports/Bench/nvidia_nvidia_nemotron-3_5-super-vl-120b-a12b.md
+Created file successfully: Reports/Bench/nvidia_nvidia_nemotron-3_5-super-vl-120b-a12b.md
+> build · nvidia/nemotron-3.5-super-vl-120b-a12b
+Listo. Lectura de `FICHAS_EVIDENCIA_NEMOTRON.md` completada y resultado escrito en `Reports/Bench/nvidia_nvidia_nemotron-3_5-super-vl-120b-a12b.md` (solo ese archivo, sin commits):
+
+- **LOCALES=12** — secciones numeradas `## NN — nombre`: 01, 02, 03, 04, 05, 06, 07, 09, 10, 11, 12, 13.
+- **FALTA=Sí, falta el 08** (la secuencia salta de 07 a 09).
+- **SIN_EVIDENCIA=50** — líneas que empiezan con `|` y contienen `SIN_EVIDENCIA` (49 celdas de datos + la fila de encabezado de la tabla de resumen).
+- **PORTADAS=10** — URLs sin ruta (dominio solo), sin repetir:
+  - https://munivicuna.cl
+  - https://diarioeldia.cl
+  - https://commons.wikimedia.org
+  - https://municipalidadesturisticaschile.cl
+  - https://osm.org
+  - https://cultu.cl
+  - https://vicunacultura.cl
+  - https://caminoagabrielamistral.cl
+  - https://www.registromuseoschile.cl
+  - https://www.tripadvisor.com
+
+Quedan excluidos de PORTADAS los enlaces con ruta (p. ej. `facebook.com/munivicuna`, `wikipedia.org/wiki/...`, etc.) y no se modificó ningún otro archivo.

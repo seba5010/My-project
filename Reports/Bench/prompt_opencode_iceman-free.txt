@@ -1,0 +1,6 @@
+﻿PRUEBA DE RENDIMIENTO (tarea simple, solo lectura salvo tu archivo de salida). Repo: D:\escritorio\juego creado\My project.
+Lee Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md y responde:
+1. LOCALES: cuantos locales tienen su propia seccion numerada (encabezados ## NN - nombre). Indica si falta algun numero en la secuencia.
+2. SIN_EVIDENCIA: cuantas filas de tabla (lineas que empiezan con |) contienen el texto SIN_EVIDENCIA.
+3. PORTADAS: lista sin repetir de las URLs citadas que son solo la portada de un sitio (dominio sin ruta, por ejemplo https://munivicuna.cl) y cuantas son.
+Escribe el resultado en Reports/Bench/opencode_iceman-free.md con las lineas LOCALES=n, FALTA=..., SIN_EVIDENCIA=n, PORTADAS=n y luego la lista. No modifiques ningun otro archivo. No hagas commit. Responde breve.

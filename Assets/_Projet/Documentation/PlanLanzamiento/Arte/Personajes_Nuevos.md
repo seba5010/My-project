@@ -24,3 +24,14 @@ Para las hojas usé poses de Amaro en calle y Extended y de Jorge en cocina, con
 2. En Extended definir los 64 rectángulos Unity `(col * 128, (15 - row) * 128, 128, 128)` y pivote BottomCenter (0.5, 0).
 3. Crear clips y controladores, enlazar retratos y secuencias en cada CharacterSO y probar giros, cocina, servicio y acciones Extended en Unity. Respetar la exclusión dinámica de protagonista y ayudante del grupo de clientes. No se definieron rasgos de CustomerSO.
 4. No se abrió Unity ni se modificaron referencias activas. Falta la validación en movimiento y en escena.
+
+## V2 · 16 de diciembre de 2026
+
+Esta sección sustituye la entrega V1. Gabriel, Jerry, Luis Óscar y Mike quedan como candidatos para revisión. Cada carpeta contiene tres retratos RGBA de 1024 × 1536 y cuatro hojas. Se conservaron los nueve retratos de la sesión V2 anterior. Para Mike se recortó el fondo de las copias de ambos uniformes de prueba, conservando la gorra personal. El retrato de calle lleva un rombo dorado y zapatillas sin marcas.
+
+Las poses se generaron como figuras completas por personaje y vestuario. Se sustituyeron pasos de Gabriel, la hoja Extended de Jerry y la de chef blanco de Luis Óscar. Se ordenó el salto de Mike desde la flexión hasta el aterrizaje. Conny sirve de referencia visual y geométrica.
+
+- Principales de 682 × 2048 con centros X de 85, 256, 426 y 597. Apoyo local en Y 119. Reposo y marcha por dirección, cocina en cuatro vistas, reflexión, caja, servicio y celebración.
+- Extended de 512 × 2048 en ropa normal. Filas por acción y dirección en orden frente, espalda, izquierda y derecha. Piso en Y 121 y salto en Y 121, 111, 99 y 121.
+- En cada carpeta de origen bajo _Drop_Archive/personajes nuevos, generado contiene las copias y las láminas qa_strip_{id}.png y comparativa_conny_{id}.png. La tira muestra normal, negro, blanco y Extended. La comparativa alterna Conny y candidato por cada hoja. Las miniaturas de revisión son auxiliares.
+- Se revisaron las láminas estáticas y se comprobaron 1024 celdas con alfa superior a 50 y 28 copias idénticas. La generación puede variar detalles pequeños entre fotogramas. Falta evaluar la continuidad de los ciclos en Unity y obtener aprobación artística antes de integrar.

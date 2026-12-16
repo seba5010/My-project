@@ -118,16 +118,16 @@ namespace VillaDelChef.EditorTests
             Assert.GreaterOrEqual(cypressTodos, 8, "Deben existir marcadores de cipreses en el anillo exterior.");
             Assert.Greater(todoMarkers, 20);
 
-            // Memorial al centro (49, 21)
-            Assert.That(memorial.transform.position.x, Is.EqualTo(49f).Within(PosTol));
-            Assert.That(memorial.transform.position.y, Is.EqualTo(21f).Within(PosTol));
+            // Memorial al centro (56, 27) — Plaza V3 ampliada 60×50 (R2)
+            Assert.That(memorial.transform.position.x, Is.EqualTo(PlazaCompositionBuilder.PlazaV3MemorialPosition.x).Within(PosTol));
+            Assert.That(memorial.transform.position.y, Is.EqualTo(PlazaCompositionBuilder.PlazaV3MemorialPosition.y).Within(PosTol));
             Assert.That(memorial.transform.localScale.x, Is.EqualTo(1.25f).Within(PosTol));
 
-            // Escenario intacto en (49, 6), sortingOrder 8, BoxCollider2D y GUID protegido
+            // Escenario intacto en (56, 6), sortingOrder 8, BoxCollider2D y GUID protegido
             Transform escenario = FindDeep(root.transform, "Decor_Escenario_Plaza_Mistral");
             Assert.IsNotNull(escenario, "Decor_Escenario_Plaza_Mistral debe existir (R24).");
-            Assert.That(escenario.position.x, Is.EqualTo(49f).Within(PosTol));
-            Assert.That(escenario.position.y, Is.EqualTo(6f).Within(PosTol));
+            Assert.That(escenario.position.x, Is.EqualTo(PlazaCompositionBuilder.PlazaV3EscenarioPosition.x).Within(PosTol));
+            Assert.That(escenario.position.y, Is.EqualTo(PlazaCompositionBuilder.PlazaV3EscenarioPosition.y).Within(PosTol));
             SpriteRenderer escSr = escenario.GetComponent<SpriteRenderer>();
             Assert.IsNotNull(escSr);
             Assert.AreEqual(8, escSr.sortingOrder);
@@ -157,8 +157,8 @@ namespace VillaDelChef.EditorTests
             }
 
             // Verificar caminabilidad de ambas diagonales fuera del pedestal central
-            Vector2[] diagStarts = { new Vector2(27f, 3f), new Vector2(27f, 39f) };
-            Vector2[] diagEnds = { new Vector2(71f, 39f), new Vector2(71f, 3f) };
+            Vector2[] diagStarts = { PlazaCompositionBuilder.PlazaV3Diag0Start, PlazaCompositionBuilder.PlazaV3Diag1Start };
+            Vector2[] diagEnds = { PlazaCompositionBuilder.PlazaV3Diag0End, PlazaCompositionBuilder.PlazaV3Diag1End };
             for (int d = 0; d < 2; d++)
             {
                 for (int s = 1; s < 40; s++)
@@ -301,10 +301,10 @@ namespace VillaDelChef.EditorTests
                 ("Tienda Queseria Sofia",       new Vector2(16f,  19.5f)),
                 ("Feria Libre Paseo",           new Vector2(0f,   11.0f)),
                 ("Acceso Huerto Norte",         new Vector2(-10.25f, 5.5f)),
-                ("Plaza Entrada Oeste",         new Vector2(27.0f, 21.0f)),
-                ("Plaza Anillo Exterior Norte", new Vector2(49.0f, 35.0f)),
-                ("Plaza Anillo Exterior Sur",   new Vector2(49.0f,  7.5f)),
-                ("Plaza Anillo Medio Norte",    new Vector2(49.0f, 30.2f))
+                ("Plaza Entrada Oeste",         new Vector2(27.0f, 27.0f)),
+                ("Plaza Anillo Exterior Norte", new Vector2(56.0f, 45.5f)),
+                ("Plaza Anillo Exterior Sur",   new Vector2(56.0f,  8.5f)),
+                ("Plaza Anillo Medio Norte",    new Vector2(56.0f, 39.0f))
             };
 
             for (int i = 0; i < destinations.Length; i++)
@@ -360,11 +360,11 @@ namespace VillaDelChef.EditorTests
                     Assert.Greater(distOuterRing, PlazaCompositionBuilder.OuterRingHalfWidth,
                         "Objeto decorativo '" + objName + "' en " + pos + " invade el ancho del anillo exterior oval (dist=" + distOuterRing + ").");
 
-                    float distDiag0 = DistancePointToSegment(pos, new Vector2(27f, 3f), new Vector2(71f, 39f));
+                    float distDiag0 = DistancePointToSegment(pos, PlazaCompositionBuilder.PlazaV3Diag0Start, PlazaCompositionBuilder.PlazaV3Diag0End);
                     Assert.Greater(distDiag0, PlazaCompositionBuilder.DiagonalHalfWidth,
                         "Objeto decorativo '" + objName + "' en " + pos + " invade el ancho de la diagonal SO-NE (dist=" + distDiag0 + ").");
 
-                    float distDiag1 = DistancePointToSegment(pos, new Vector2(27f, 39f), new Vector2(71f, 3f));
+                    float distDiag1 = DistancePointToSegment(pos, PlazaCompositionBuilder.PlazaV3Diag1Start, PlazaCompositionBuilder.PlazaV3Diag1End);
                     Assert.Greater(distDiag1, PlazaCompositionBuilder.DiagonalHalfWidth,
                         "Objeto decorativo '" + objName + "' en " + pos + " invade el ancho de la diagonal NO-SE (dist=" + distDiag1 + ").");
                 }

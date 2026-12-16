@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Building;
+using VillaDelChef.Characters;
 using VillaDelChef.Cooking;
 using VillaDelChef.Core;
 using VillaDelChef.Economy;
@@ -392,7 +393,10 @@ namespace VillaDelChef.Customers
                 }
                 if (gameObject.activeInHierarchy)
                 {
-                    UI.FloatingTextManager.Instance?.Show($"♪ ¡Le encanta {genre}!", transform.position + Vector3.up * 1.5f, new Color(0.95f, 0.45f, 0.95f));
+                    string fallback = $"♪ ¡Le encanta {genre}!";
+                    string characterId = characterAppearance != null ? characterAppearance.characterID : string.Empty;
+                    string reaction = PersonalityDatabase.GetLine(characterId, PersonalityDatabase.MusicaGusta, fallback);
+                    UI.FloatingTextManager.Instance?.Show(reaction, transform.position + Vector3.up * 1.5f, new Color(0.95f, 0.45f, 0.95f));
                 }
             }
         }
@@ -1578,6 +1582,7 @@ namespace VillaDelChef.Customers
                 authoredStoryText,
                 Time.time,
                 GetStableDialogueSeed(),
+                characterAppearance != null ? characterAppearance.characterID : string.Empty,
                 out dialogue);
         }
 

@@ -1,0 +1,15 @@
+LOCALES=12
+FALTA=08
+SIN_EVIDENCIA=48
+PORTADAS=11
+https://munivicuna.cl
+https://diarioeldia.cl
+https://commons.wikimedia.org
+https://municipalidadesturisticaschile.cl
+https://cultu.cl
+https://vicunacultura.cl
+https://caminoagabrielamistral.cl
+https://registromuseoschile.cl
+https://tripadvisor.com
+https://geocomercio.cl
+https://osm.org

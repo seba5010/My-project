@@ -1,5 +1,8 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using VillaDelChef.Building;
+using VillaDelChef.Core;
+using VillaDelChef.Restaurant;
 using VillaDelChef.UI;
 
 namespace VillaDelChef.PlayerInput
@@ -29,8 +32,12 @@ namespace VillaDelChef.PlayerInput
         [Header("World Limits")]
         public Vector2 minBounds = new Vector2(-28.0f, -23.0f);
         public Vector2 maxBounds = new Vector2(91.0f, 61.0f);
-        [Tooltip("Mantiene estos límites para escenas con encuadre propio, como el interior de las tiendas.")]
+        [Tooltip("Mantiene estos límites para escenas con encuadre propio, como el interior de las tiendas o el restaurante.")]
         public bool useCustomBounds;
+        [Tooltip("R1C / R37: Expande dinámicamente los límites desde baseMinBounds/baseMaxBounds sumando habitaciones RestaurantExpansionRoom desbloqueadas.")]
+        public bool dynamicRoomBounds;
+        public Vector2 baseMinBounds = new Vector2(-9.0f, -12.0f);
+        public Vector2 baseMaxBounds = new Vector2(9.0f, 6.0f);
 
         private Vector3 targetPosition;
         private float targetZoom;
@@ -66,16 +73,43 @@ namespace VillaDelChef.PlayerInput
             targetZoom = targetCamera != null ? targetCamera.orthographicSize : defaultZoom;
         }
 
+        private void OnEnable()
+        {
+            GameEvents.OnExpansionUnlocked += HandleExpansionUnlocked;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.OnExpansionUnlocked -= HandleExpansionUnlocked;
+        }
+
         private void OnDestroy()
         {
+            GameEvents.OnExpansionUnlocked -= HandleExpansionUnlocked;
             if (Instance == this)
             {
                 Instance = null;
             }
         }
 
+        private void HandleExpansionUnlocked(ExpansionSO _)
+        {
+            if (dynamicRoomBounds)
+            {
+                RefreshInteriorRoomBounds();
+            }
+        }
+
         private void Start()
         {
+            if (dynamicRoomBounds)
+            {
+                useCustomBounds = true;
+                isFollowing = true;
+                followOffset = Vector2.zero;
+                RefreshInteriorRoomBounds();
+            }
+
             // Si no se asignó manualmente un target, buscar al protagonista
             if (targetToFollow == null)
             {
@@ -278,6 +312,60 @@ namespace VillaDelChef.PlayerInput
                 targetCamera.orthographic = true;
                 targetCamera.orthographicSize = zoom;
             }
+            ClampPosition();
+        }
+
+        /// <summary>
+        /// R1C / R37: Configura seguimiento centrado en el jugador para el interior del restaurante,
+        /// acotado a los muros del edificio base + habitaciones desbloqueadas y con zoom cercano móvil.
+        /// </summary>
+        public void SetupInteriorFollowCamera(Vector2 buildingMin, Vector2 buildingMax, float zoom = 5.0f, float minZ = 3.5f, float maxZ = 7.5f)
+        {
+            useCustomBounds = true;
+            dynamicRoomBounds = true;
+            isFollowing = true;
+            followOffset = Vector2.zero;
+            baseMinBounds = buildingMin;
+            baseMaxBounds = buildingMax;
+            minBounds = buildingMin;
+            maxBounds = buildingMax;
+            minZoom = minZ;
+            maxZoom = maxZ;
+            defaultZoom = zoom;
+            targetZoom = Mathf.Clamp(zoom, minZoom, maxZoom);
+            if (targetCamera != null)
+            {
+                targetCamera.orthographic = true;
+                targetCamera.orthographicSize = targetZoom;
+            }
+            RefreshInteriorRoomBounds();
+        }
+
+        /// <summary>
+        /// Recalcula minBounds y maxBounds combinando el edificio base con todas las habitaciones
+        /// RestaurantExpansionRoom actualmente desbloqueadas.
+        /// </summary>
+        public void RefreshInteriorRoomBounds()
+        {
+            Vector2 computedMin = baseMinBounds;
+            Vector2 computedMax = baseMaxBounds;
+
+            RestaurantExpansionRoom[] rooms = Object.FindObjectsByType<RestaurantExpansionRoom>(FindObjectsInactive.Include);
+            for (int i = 0; i < rooms.Length; i++)
+            {
+                RestaurantExpansionRoom room = rooms[i];
+                if (room == null || !room.IsUnlocked) continue;
+                Rect r = room.RoomBounds;
+                if (r.width <= 0f || r.height <= 0f) continue;
+
+                computedMin.x = Mathf.Min(computedMin.x, r.xMin);
+                computedMin.y = Mathf.Min(computedMin.y, r.yMin);
+                computedMax.x = Mathf.Max(computedMax.x, r.xMax);
+                computedMax.y = Mathf.Max(computedMax.y, r.yMax);
+            }
+
+            minBounds = computedMin;
+            maxBounds = computedMax;
             ClampPosition();
         }
 

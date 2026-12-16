@@ -1,0 +1,18 @@
+[0m
+> build · qwen/qwen4-35b-a3b
+[0m→ [0mRead Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md 
+> build · qwen/qwen4-35b-a3b
+[0m✱ [0mGrep "^\|.*SIN_EVIDENCIA" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 50 matches[0m
+[0m✱ [0mGrep "^## \d+" [90min Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_EVIDENCIA_NEMOTRON.md · 12 matches[0m
+> build · qwen/qwen4-35b-a3b
+[0m← [0mWrite Reports/Bench/nvidia_qwen_qwen4-35b-a3b.md
+Created file successfully: Reports/Bench/nvidia_qwen_qwen4-35b-a3b.md
+> build · qwen/qwen4-35b-a3b
+Listo. Resultado en `Reports/Bench/nvidia_qwen_qwen4-35b-a3b.md`:
+
+- **LOCALES=12** (secciones 01–07, 09–13)
+- **FALTA=08** (el número 08 no existe en la secuencia)
+- **SIN_EVIDENCIA=50** filas de tabla (49 de fichas + 1 encabezado del Resumen)
+- **PORTADAS=10**: munivicuna.cl, diarioeldia.cl, municipalidadesturisticaschile.cl, osm.org, cultu.cl, commons.wikimedia.org, vicunacultura.cl, caminoagabrielamistral.cl, www.registromuseoschile.cl, www.tripadvisor.com
+
+No se modificó ningún otro archivo ni se hizo commit.
