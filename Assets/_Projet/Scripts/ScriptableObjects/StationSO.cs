@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace VillaDelChef.ScriptableObjects
@@ -44,6 +45,10 @@ namespace VillaDelChef.ScriptableObjects
         public int unlockLevel = 1;
         [TextArea(2, 4)]
         public string description;
+
+        [Header("Puntos de Apoyo (Sockets VDC-K2)")]
+        [Tooltip("Puntos de apoyo opcionales sobre esta estación. Si está vacía, FurnitureSocketHost genera un socket automático 'Cubierta_Auto' usando K1.")]
+        public List<FurnitureSocket> sockets = new List<FurnitureSocket>();
 
         /// <summary>
         /// Obtiene el sprite correspondiente según el ángulo cardinal de rotación (0, 90, 180, 270).

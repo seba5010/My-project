@@ -20,8 +20,8 @@ MonoBehaviour:
   allowedZones: []
   sizeX: 1
   sizeY: 1
-  cost: 80
-  sellPrice: 40
+  cost: 1170
+  sellPrice: 585
   unlockLevel: 1
   comfortRating: 8
   description: "Maceta de arcilla con espigas aromáticas de lavanda violeta. Su perfume natural relaja a los comensales."

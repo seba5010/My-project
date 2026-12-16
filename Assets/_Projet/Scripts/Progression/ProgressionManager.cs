@@ -27,6 +27,11 @@ namespace VillaDelChef.Progression
             }
         }
 
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
         private void Start()
         {
             if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
@@ -63,6 +68,11 @@ namespace VillaDelChef.Progression
             {
                 currentExperience -= xpRequired;
                 currentLevel++;
+                if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+                {
+                    SaveManager.Instance.CurrentSave.level = currentLevel;
+                    SaveManager.Instance.CurrentSave.experience = currentExperience;
+                }
                 OnLevelUp();
                 xpRequired = GetExperienceRequiredForLevel(currentLevel);
             }

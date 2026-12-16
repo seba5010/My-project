@@ -370,6 +370,7 @@ namespace VillaDelChef.UI
                         if (!IsServableDish(r)) continue;
 
                         bool isUnlocked = RecipeManager.Instance.IsRecipeUnlocked(r.recipeID);
+                        if (r.hiddenInV1 && !isUnlocked) continue; // Recetario V1: no listar ocultas pendientes
 
                         if (currentTab == MasteryTab.PlatosAprendidos)
                         {

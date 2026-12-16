@@ -31,11 +31,21 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: b730c0d45e6f7a8b0c9d8e7f6a5b4c32, type: 2}
     amount: 1
+  requiredToolIDs: []
   cookTimeSeconds: 17
-  sellPrice: 270
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 595
   experienceReward: 52
-  unlockLevel: 8
+  unlockLevel: 18
+  hiddenInV1: 0
   requiredMasteryRecipeID: 
   requiredMasteryStars: 0
   requiredTotalMasteryStars: 0
+  discoveryMode: 0
+  minExperimentLevel: 0
+  experimentMethod: 0
+  requiredDiscoveryFragments: 3
   description: Cortes selectos asados a la parrilla con papas asadas.

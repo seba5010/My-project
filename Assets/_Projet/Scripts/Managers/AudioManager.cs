@@ -31,6 +31,21 @@ namespace VillaDelChef.Managers
             private set => _instance = value;
         }
 
+        /// <summary>
+        /// Devuelve el AudioManager registrado (singleton) o, si aún no fue registrado,
+        /// el primero presente en escena, sin crear GameObjects nuevos.
+        /// Necesario en EditMode (donde Awake no corre) y para no depender de un
+        /// FindAnyObjectByType que pueda devolver otra instancia distinta a la activa.
+        /// </summary>
+        public static AudioManager ExistingInstance
+        {
+            get
+            {
+                if (_instance != null) return _instance;
+                return FindAnyObjectByType<AudioManager>(FindObjectsInactive.Include);
+            }
+        }
+
         [Header("Audio Sources")]
         public AudioSource musicSource;
         public AudioSource sfxSource;
@@ -89,8 +104,22 @@ namespace VillaDelChef.Managers
                     _instance.PlayMusic(this.backgroundMusic);
                 }
 
-                Destroy(gameObject);
+                bool isSharedObject = (transform.parent != null) || (GetComponents<MonoBehaviour>().Length > 1);
+                if (isSharedObject)
+                {
+                    Destroy(this);
+                }
+                else
+                {
+                    Destroy(gameObject);
+                }
             }
+        }
+
+        private void OnDestroy()
+        {
+            UnregisterEvents();
+            if (_instance == this) _instance = null;
         }
 
         public void AutoResolveClips()
@@ -114,6 +143,15 @@ namespace VillaDelChef.Managers
             {
                 SetMusicVolume(SaveManager.Instance.CurrentSave.musicVolume);
                 SetSFXVolume(SaveManager.Instance.CurrentSave.sfxVolume);
+            }
+
+            if (PlayerPrefs.HasKey("VDC_MusicVolume"))
+            {
+                SetMusicVolume(Mathf.Clamp01(PlayerPrefs.GetFloat("VDC_MusicVolume", 1f)));
+            }
+            if (PlayerPrefs.HasKey("VDC_SfxVolume"))
+            {
+                SetSFXVolume(Mathf.Clamp01(PlayerPrefs.GetFloat("VDC_SfxVolume", 1f)));
             }
 
             EnsureMusicPlaying();
@@ -169,15 +207,38 @@ namespace VillaDelChef.Managers
 
         public bool IsMusicPlaying => musicSource != null && musicSource.isPlaying;
 
+        private bool eventsRegistered;
+
         private void RegisterEvents()
         {
-            GameEvents.OnCoinsChanged += (coins) => PlaySFX(coinSFX);
-            GameEvents.OnCropHarvested += (plot, crop, amount) => PlaySFX(harvestSFX);
-            GameEvents.OnDishReady += (dish) => PlaySFX(dishReadySFX);
-            GameEvents.OnLevelUp += (lvl) => PlaySFX(levelUpSFX);
-            GameEvents.OnCookingStarted += (st, rec) => PlayCookingForStation(st as CookingStation);
-            GameEvents.OnBuildModeToggled += (bm) => PlaySFX(buttonClickSFX);
+            if (eventsRegistered) return;
+            GameEvents.OnCoinsChanged += HandleCoinsChangedSFX;
+            GameEvents.OnCropHarvested += HandleCropHarvestedSFX;
+            GameEvents.OnDishReady += HandleDishReadySFX;
+            GameEvents.OnLevelUp += HandleLevelUpSFX;
+            GameEvents.OnCookingStarted += HandleCookingStartedSFX;
+            GameEvents.OnBuildModeToggled += HandleBuildModeToggledSFX;
+            eventsRegistered = true;
         }
+
+        private void UnregisterEvents()
+        {
+            if (!eventsRegistered) return;
+            GameEvents.OnCoinsChanged -= HandleCoinsChangedSFX;
+            GameEvents.OnCropHarvested -= HandleCropHarvestedSFX;
+            GameEvents.OnDishReady -= HandleDishReadySFX;
+            GameEvents.OnLevelUp -= HandleLevelUpSFX;
+            GameEvents.OnCookingStarted -= HandleCookingStartedSFX;
+            GameEvents.OnBuildModeToggled -= HandleBuildModeToggledSFX;
+            eventsRegistered = false;
+        }
+
+        private void HandleCoinsChangedSFX(int coins) => PlaySFX(coinSFX);
+        private void HandleCropHarvestedSFX(object plot, VillaDelChef.ScriptableObjects.CropSO crop, int amount) => PlaySFX(harvestSFX);
+        private void HandleDishReadySFX(object dish) => PlaySFX(dishReadySFX);
+        private void HandleLevelUpSFX(int lvl) => PlaySFX(levelUpSFX);
+        private void HandleCookingStartedSFX(object st, VillaDelChef.ScriptableObjects.RecipeSO rec) => PlayCookingForStation(st as CookingStation);
+        private void HandleBuildModeToggledSFX(bool bm) => PlaySFX(buttonClickSFX);
 
         public void PlaySFX(AudioClip clip, float volume = 1f)
         {

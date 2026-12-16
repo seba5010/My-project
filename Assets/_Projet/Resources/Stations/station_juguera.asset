@@ -21,4 +21,9 @@ MonoBehaviour:
   stationType: 13
   icon: {fileID: 5054619317170096111, guid: 162fd9ac0d6a59aaa164c97052b4c7f8, type: 3}
   unlockLevel: 1
-  description: Estación de sobremesa para jugos y bebidas de fruta.
+  description: "Estaci\xF3n de sobremesa para jugos y bebidas de fruta."
+  sockets:
+  - id: cubierta_1
+    kind: 0
+    localPos: {x: 0, y: 0.26}
+    sortingOffset: 1

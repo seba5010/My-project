@@ -48,6 +48,6 @@ MonoBehaviour:
   previousStage:
     fileID: 0
   stageSprites: []
-  buyPrice: 14
-  sellPrice: 7
+  buyPrice: 42
+  sellPrice: 14
   unlockLevel: 1

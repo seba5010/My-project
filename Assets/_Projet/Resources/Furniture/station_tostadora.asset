@@ -3,33 +3,33 @@
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject:
-    fileID: 0
-  m_PrefabInstance:
-    fileID: 0
-  m_PrefabAsset:
-    fileID: 0
-  m_GameObject:
-    fileID: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6af216b743840d4f9c0b491c9ca90f5, type: 3}
   m_Name: station_tostadora
-  m_EditorClassIdentifier: ''
+  m_EditorClassIdentifier: 
   furnitureID: station_tostadora
   furnitureName: Tostadora
   category: 5
   shopIcon: {fileID: 5473391295128986344, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
-  prefab:
-    fileID: 0
+  prefab: {fileID: 0}
   useExplicitCraftStation: 1
   craftStationType: 9
   useExplicitCookingStation: 0
+  cookingStationType: 0
   requiresWorkSurface: 1
   workSurfaceSlots: 0
-  kitchenUtility: ''
-  allowedZones:
-  - 0
+  kitchenUtility: 
+  sockets:
+  - id: cubierta_1
+    kind: 0
+    localPos: {x: 0, y: 0.26}
+    sortingOffset: 1
+  allowedZones: 00000000i
   useKitchenModules: 1
   kitchenModuleWidth: 1
   kitchenModuleDepth: 1
@@ -40,9 +40,8 @@ MonoBehaviour:
   spriteBack: {fileID: 6455119064542880792, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
   spriteSideRight: {fileID: 3861163761560802225, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
   spriteSideLeft: {fileID: -1844998770448587847, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
-  cost: 150
-  sellPrice: 75
+  cost: 2930
+  sellPrice: 1465
   unlockLevel: 1
   comfortRating: 0
-  description: V4. Aparato de sobremesa; incluye base si falta un mesón. Recetario
-    exclusivo por elaboración.
+  description: "V4. Aparato de sobremesa; incluye base si falta un mes\xF3n. Recetario exclusivo por elaboraci\xF3n."

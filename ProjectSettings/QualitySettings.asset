@@ -327,5 +327,5 @@ QualitySettings:
   m_TextureMipmapLimitGroupNames: []
   m_PerPlatformDefaultQuality:
     Android: 2
-    iPhone: 2
     Nintendo Switch 2: 5
+    iPhone: 2

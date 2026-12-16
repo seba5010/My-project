@@ -28,7 +28,7 @@ namespace VillaDelChef.PlayerInput
 
         [Header("World Limits")]
         public Vector2 minBounds = new Vector2(-28.0f, -23.0f);
-        public Vector2 maxBounds = new Vector2(75.0f, 43.0f);
+        public Vector2 maxBounds = new Vector2(91.0f, 61.0f);
         [Tooltip("Mantiene estos límites para escenas con encuadre propio, como el interior de las tiendas.")]
         public bool useCustomBounds;
 
@@ -88,7 +88,7 @@ namespace VillaDelChef.PlayerInput
             }
 
             // Asegurar que la cámara cubra toda la Plaza Gabriela Mistral y el este de Vicuña
-            if (!useCustomBounds && maxBounds.x < 70f)
+            if (!useCustomBounds && (maxBounds.x < 90f || maxBounds.y < 60f))
             {
                 minBounds = new Vector2(-28.0f, -23.0f);
                 maxBounds = new Vector2(75.0f, 43.0f);

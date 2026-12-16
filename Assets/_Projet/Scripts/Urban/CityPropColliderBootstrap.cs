@@ -11,6 +11,7 @@ namespace VillaDelChef.URBAN
     public static class CityPropColliderBootstrap
     {
         private const string RestaurantSceneName = "02_Restaurant";
+        private const string CitySceneName = "05_Vicuna";
 
         private static readonly string[] FullPropNames =
         {
@@ -52,7 +53,7 @@ namespace VillaDelChef.URBAN
 
         public static void EnsureForScene(Scene scene)
         {
-            if (!scene.IsValid() || scene.name != RestaurantSceneName) return;
+            if (!scene.IsValid() || (scene.name != RestaurantSceneName && scene.name != CitySceneName)) return;
 
             foreach (GameObject go in Object.FindObjectsByType<GameObject>(FindObjectsInactive.Include))
             {

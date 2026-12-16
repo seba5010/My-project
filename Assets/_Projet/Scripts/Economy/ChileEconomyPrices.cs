@@ -19,80 +19,77 @@ namespace VillaDelChef.Economy
         public const int SuggestedTipPercent = 10; // Propina sugerida en restaurantes chilenos; voluntaria.
 
         private static readonly Dictionary<string, int> IngredientUnitPrices = Map(@"
-agua_potable:80;agua_hervida:80;aji_chileno:180;aji_color:100;albahaca:120
-apple:380;arroz:300;azucar:130;bacon:850;banana:300;blueberry:950;bread:450
-cabrito_crudo:3000;cafe_molido:450;caldo:400;camaron:2100
-carne_cerdo:1450;carne_pollo:1300;carne_vacuno:2600;cebolla:260
-chancaca:250;cheese:700;cherry:650;chimichurri:220;choclo:850
-chocolate:650;chucrut:300;comino_molido:100;congrio:2700
-dough:450;egg:300;fertilizante_organico:1200;fideos_ramen:700
-flour:200;flour_con_polvo:200;huesillo:450;jaiba:2500;jam:450
-ketchup:150;leche:400;lemon:180;lentejas:550;lettuce:220
-levadura:170;longaniza:1100;machas:2600;mariscos:2300
-mayonesa:180;meat:2600;mostaza:120;mote:400;nori:500
-orange:320;oregano_elqui:120;palta:850;papaya_entera:1000
-peach:400;pebre:280;pineapple:520;pollo_desmenuzado:1300
-polvo_hornear:120;porotos:600;potato:340;prieta:950
-queso_cabra:1050;rosas:1300;sal_mar:70;salmon:2900
-salsa_tartara:230;sauce:250;strawberry:380;te_seco:140
-tomate:280;tortilla:350;uva:550;vienesa:500;walnut:550
-watermelon:450;zanahoria:230;zapallo:400
+agua_potable:40;aji_chileno:100;aji_color:200;albahaca:100;apple:120;arroz:220;
+azucar:80;bacon:180;banana:120;blueberry:70;bread:80;cabrito_crudo:1350;cafe_molido:300;
+caldo:500;camaron:850;carne_cerdo:160;carne_pollo:140;carne_vacuno:180;cebolla:50;
+cebolla_asada:100;cebolla_congelada:60;cebolla_frita:220;cebolla_lavada:70;
+cebolla_picada:190;cerdo_asado:650;cerdo_cocido:520;cerdo_congelado:160;cerdo_frito:480;
+cerdo_trozado:180;chancaca:120;cheese:160;cherry:80;chimichurri:130;choclo:80;
+choclo_asado:120;choclo_cocido:300;choclo_congelado:90;choclo_lavado:100;
+choclo_pastelera:500;chocolate:100;chucrut:80;comino_molido:180;congrio:850;dough:200;
+egg:80;fertilizante_organico:250;fideos_ramen:300;flour:140;flour_con_polvo:140;
+huesillo:200;huevo_cocido:280;huevo_frito:140;jaiba:950;jam:180;ketchup:80;leche:150;
+lemon:100;lentejas:600;lettuce:100;lettuce_congelada:70;lettuce_cosechada:60;
+lettuce_lavada:80;levadura:70;longaniza:500;machas:900;mariscos:650;masa_amasada:350;
+mayonesa:50;meat:180;mezcla_chocolate:420;mezcla_reposteria:140;mostaza:110;mote:120;
+nori:180;orange:120;oregano_elqui:150;palta:100;palta_congelada:110;palta_lavada:120;
+palta_molida:100;papa_asada:150;papa_cocida:250;papa_congelada:60;papa_frita:180;
+papa_lavada:70;papaya_entera:700;peach:70;pebre:160;pescado_frito:650;pineapple:120;
+pino_carne:500;pollo_cocido:650;pollo_congelado:140;pollo_desmenuzado:400;
+pollo_dorado:220;pollo_frito:550;polvo_hornear:60;porotos:300;potato:50;prieta:320;
+queso_cabra:450;rosas:140;sal_mar:80;salmon:700;salmon_asado:850;salmon_cocido:750;
+salsa_tartara:140;sauce:200;strawberry:140;te_seco:220;tomate:60;tomate_congelado:70;
+tomate_lavado:80;tomate_picado:60;tortilla:200;uva:160;vacuno_asado:800;
+vacuno_cocido:700;vacuno_congelado:180;vacuno_frito:700;vacuno_picado:850;vienesa:160;
+vienesa_asada:200;vienesa_cocida:150;vienesa_frita:200;walnut:100;watermelon:140;
+zanahoria:100;zapallo:240;zapallo_congelado:80;zapallo_lavado:120;
 ");
         private static readonly Dictionary<string, int> DishMenuPrices = Map(@"
-anticuchos:6500;apple_pie:3500;arroz_con_leche:2500;as_italiano:7500
-asado_parrillero:13000;ave_palta:6500;barros_jarpa:5500;barros_luco:7000
-bebida_frutilla:3200;bebida_mandarina:3000;bebida_manzana:3000
-burger:6900;cabrito_al_jugo:14500;cafe:2300;caldillo_de_congrio:12500
-calzones_rotos:2800;carbonada:6900;cazuela:7900;cazuela_pollo:7500
-cazuela_vacuno:8900;chacarero:7900;chapaleles:4000;charquican:6900
-charquican_con_huevo:7500;chupe_de_jaiba:14000
-churrasca_queso_cabra:6500;churrasco_italiano:8500
-completo_completo:3500;completo_dinamico:3800;completo_italiano:3300
-costillar_de_cerdo:12900;curanto_en_olla:16000;dobladitas:2900
-dulce_papaya_elqui:4500;empanada_camaron_queso:4900
-empanada_mariscos:4900;empanada_pino:3500;empanada_queso:3000
-empanada_secreta_elqui:5800;ensalada_chilena:3500;fries:3400
-hallulla:1600;hotdog:3000;humitas:4900;kuchen_de_manzana:3900
-leche_asada:3500;lemon_pie:3900;lentejas_con_longaniza:7400
-lomito_italiano:7900;longaniza_con_papas:7900;machas_a_la_parmesana:14000
-milcao:4000;mote_con_huesillos:3200;mote_huesillos:3200
-paila_marina:13500;pan_amasado:1800;pantrucas:5900
-pastel_choclo:8200;pastel_choclo_abuela:8900;pastel_de_choclo:8200
-pebre:1900;pescado_frito:8900;pizza:10900;pollo_frito:7800
-porotos_con_riendas:6500;porotos_granados:6500;prietas_con_papas:7900
-pulmay:14000;queque_chocolate:3900;ramen:8900;roscas:2900
-salmon_grill:13900;sopaipillas:2200;sopaipillas_pasadas:3400
-steak:14900;strawberry_cake:4500;sushi:10900;tacos:7900
-te:1900;tomatican:6500;tostadas:2400;waffle:4000
+anticuchos:6300;apple_pie:1700;arroz_con_leche:1850;as_italiano:3050;
+asado_parrillero:5950;ave_palta:1950;barros_jarpa:2850;barros_luco:3700;
+bebida_frutilla:1300;bebida_mandarina:750;bebida_manzana:750;burger:3650;
+cabrito_al_jugo:6600;cafe:1050;caldillo_de_congrio:4900;calzones_rotos:1250;
+carbonada:5100;cazuela:5250;cazuela_pollo:5100;cazuela_vacuno:5250;chacarero:4100;
+chapaleles:1950;charquican:4350;charquican_con_huevo:4750;chupe_de_jaiba:7050;
+churrasca_queso_cabra:2200;churrasco_italiano:3350;completo_completo:1400;
+completo_dinamico:1500;completo_italiano:1400;costillar_de_cerdo:5100;
+curanto_en_olla:5900;dobladitas:900;dulce_papaya_elqui:2850;
+empanada_camaron_queso:4200;empanada_mariscos:3750;empanada_pino:3500;
+empanada_queso:2050;empanada_secreta_elqui:3500;ensalada_chilena:950;fries:1350;
+hallulla:900;hotdog:1500;humitas:4050;kuchen_de_manzana:2050;leche_asada:1650;
+lemon_pie:1800;lentejas_con_longaniza:4800;lomito_italiano:2900;
+longaniza_con_papas:4350;machas_a_la_parmesana:6500;milcao:3000;
+mote_con_huesillos:1000;mote_huesillos:1000;paila_marina:7850;pan_amasado:900;
+pantrucas:3400;pastel_choclo:5500;pastel_choclo_abuela:5500;pastel_de_choclo:5500;
+pebre:1100;pescado_frito:3150;pizza:2200;pollo_frito:2250;porotos_con_riendas:4100;
+porotos_granados:4200;prietas_con_papas:2750;pulmay:7100;queque_chocolate:1300;
+ramen:5300;roscas:1450;salmon_grill:3400;sopaipillas:800;sopaipillas_pasadas:1150;
+steak:5400;strawberry_cake:2850;sushi:3400;tacos:3550;te:700;tomatican:4500;
+tostadas:250;waffle:1900;
 ");
         private static readonly Dictionary<string, int> FurniturePrices = Map(@"
-chair_bar_stool:35000;chair_cushion:49000;chair_cushion_emerald:59000
-chair_cushion_sapphire:59000;chair_terrace_wicker:45000;chair_wood:29000
-counter_delivery:125000;crop_plot:45000
-door_kitchen_bistro:85000;door_kitchen_rustic:85000
-door_kitchen_steel:145000;door_kitchen_wood:65000
-door_restaurant_double:230000
-floor_checker_retro:16000;floor_cobblestone:20000
-floor_marble_carrara:46000;floor_planks_pine:18000
-floor_terracotta:21000;floor_wood_oak:26000;floor_wood_walnut:29000
-grill_01:310000;kitchen_dish_rack:32000;kitchen_drawer_cabinet:119000
-kitchen_ingredient_containers:24000;kitchen_spice_shelf:29000
-kitchen_waste_bin:35000;kitchen_worktop:125000
-station_batidora:80000;station_cafetera:180000;station_congelador:430000
-station_fregadero:245000;station_freidora:225000;station_hervidor:35000
-station_horno:490000;station_horno_industrial:1600000
-station_horno_stone:820000;station_juguera:79000
-station_marmitadulce:145000;station_mesaamasado:115000
-station_microondas:115000;station_molino:180000;station_prensalactea:260000
-station_procesador:125000;station_refrigerador:550000
-station_tostadora:45000;stove_01:480000
-table_bistro_small:49000;table_dining_white:119000
-table_round:69000;table_round_wood:72000
-table_terrace_wicker:85000;table_wood:79000
+chair_bar_stool:25600;chair_cushion:31900;chair_cushion_emerald:43200;
+chair_cushion_sapphire:43200;chair_terrace_wicker:29300;chair_wood:18900;
+counter_delivery:81300;crop_plot:29300;door_kitchen_bistro:62300;
+door_kitchen_rustic:55300;door_kitchen_steel:106300;door_kitchen_wood:42300;
+door_restaurant_double:149700;floor_checker_retro:10400;floor_cobblestone:13000;
+floor_marble_carrara:29900;floor_planks_pine:11700;floor_terracotta:13700;
+floor_wood_oak:16900;floor_wood_walnut:18900;grill_01:201700;
+kitchen_dish_rack:20800;kitchen_drawer_cabinet:77400;
+kitchen_ingredient_containers:15600;kitchen_spice_shelf:18900;
+kitchen_waste_bin:22800;kitchen_worktop:81300;station_batidora:52100;
+station_cafetera:117100;station_congelador:315100;station_fregadero:159400;
+station_freidora:146400;station_hervidor:22800;station_horno:318900;
+station_horno_stone:533600;station_juguera:51400;station_marmitadulce:106100;
+station_horno_industrial:1171000;station_mesaamasado:84300;station_microondas:84300;
+station_molino:117100;station_prensalactea:190500;station_procesador:91500;
+station_refrigerador:357900;station_tostadora:29300;stove_01:312400;
+table_bistro_small:35900;table_dining_white:87100;table_round:44900;
+table_round_wood:52800;table_terrace_wicker:55300;table_wood:51400;
 ");
         private static readonly Dictionary<string, int> ExpansionPrices = Map(@"
-exp_crafting:350000;exp_crops:280000;exp_kitchen:650000
-exp_market:890000;exp_terrace:490000
+exp_crafting:220300;exp_crops:300000;exp_kitchen:476300
+exp_market:551600;exp_terrace:359100
 ");
 
         private static Dictionary<string, int> Map(string source)
@@ -140,19 +137,19 @@ exp_market:890000;exp_terrace:490000
         {
             if (string.IsNullOrEmpty(id)) return 0;
             if (FurniturePrices.TryGetValue(id, out int price)) return price;
-            if (id.StartsWith("decor_tuliluffy", StringComparison.OrdinalIgnoreCase)) return 28000;
-            if (id.StartsWith("plant_", StringComparison.OrdinalIgnoreCase)) return 18000;
-            if (id.StartsWith("floor_", StringComparison.OrdinalIgnoreCase)) return 18000;
-            if (id.StartsWith("wall_", StringComparison.OrdinalIgnoreCase)) return 24000;
+            if (id.StartsWith("decor_tuliluffy", StringComparison.OrdinalIgnoreCase)) return 18200;
+            if (id.StartsWith("plant_", StringComparison.OrdinalIgnoreCase)) return 11700;
+            if (id.StartsWith("floor_", StringComparison.OrdinalIgnoreCase)) return 11700;
+            if (id.StartsWith("wall_", StringComparison.OrdinalIgnoreCase)) return 15600;
             switch (category)
             {
-                case FurnitureCategory.Cocina: return 180000;
-                case FurnitureCategory.Silla: return 35000;
-                case FurnitureCategory.Mesa: return 79000;
-                case FurnitureCategory.MesaEntrega: return 125000;
-                case FurnitureCategory.Sembradero: return 45000;
-                case FurnitureCategory.Decoracion: return 25000;
-                default: return 40000;
+                case FurnitureCategory.Cocina: return 117000;
+                case FurnitureCategory.Silla: return 22800;
+                case FurnitureCategory.Mesa: return 51400;
+                case FurnitureCategory.MesaEntrega: return 81300;
+                case FurnitureCategory.Sembradero: return 29300;
+                case FurnitureCategory.Decoracion: return 16300;
+                default: return 26000;
             }
         }
 
@@ -167,10 +164,10 @@ exp_market:890000;exp_terrace:490000
             {
                 switch (recipe.category)
                 {
-                    case RecipeCategory.Bebida: target = 2900; break;
-                    case RecipeCategory.Postre: target = 3900; break;
-                    case RecipeCategory.Acompanamiento: target = 3500; break;
-                    default: target = 7900; break;
+                    case RecipeCategory.Bebida: target = 1200; break;
+                    case RecipeCategory.Postre: target = 1600; break;
+                    case RecipeCategory.Acompanamiento: target = 1500; break;
+                    default: target = 3400; break;
                 }
             }
             // No se vende un plato a perdida: margen bruto para operacion, mermas y salarios.
@@ -179,7 +176,7 @@ exp_market:890000;exp_terrace:490000
                 foreach (IngredientRequirement line in recipe.requiredIngredients)
                     if (line != null && line.ingredient != null && line.amount > 0)
                         rawCost += (long)Mathf.Max(0, line.ingredient.buyPrice) * line.amount;
-            long required = rawCost * 17L / 10L + 400L;
+            long required = rawCost * 17L / 10L + 40L;
             int floor = required > int.MaxValue - 100 ? int.MaxValue - 100 : (int)required;
             return Mathf.Max(target, RoundTo100(floor));
         }
@@ -216,7 +213,7 @@ exp_market:890000;exp_terrace:490000
                     expansion.costGold = price;
             }
             foreach (WorkerSO worker in Resources.LoadAll<WorkerSO>("Workers"))
-                if (worker != null) worker.hireCost = 45000; // Cargo de incorporacion, no sueldo diario.
+                if (worker != null) worker.hireCost = 29300; // Cargo de incorporacion, no sueldo diario.
             foreach (VendorSO vendor in Resources.LoadAll<VendorSO>("Vendors"))
             {
                 if (vendor == null || vendor.catalog == null) continue;

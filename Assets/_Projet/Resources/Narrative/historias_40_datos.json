@@ -687,7 +687,7 @@
       "recipe": {
         "recipe_id": "rec_asado_parrillero",
         "recipe_name": "Asado Criollo a la Parrilla",
-        "unlock_level": 8,
+        "unlock_level": 18,
         "required_station": "Parrilla",
         "base_cook_seconds": 17,
         "sell_price_in_game": 270,
@@ -997,7 +997,7 @@
       "recipe": {
         "recipe_id": "rec_charquican",
         "recipe_name": "Charquicán Campesino",
-        "unlock_level": 7,
+        "unlock_level": 12,
         "required_station": "Cocina",
         "base_cook_seconds": 15,
         "sell_price_in_game": 200,
@@ -1097,7 +1097,7 @@
       "recipe": {
         "recipe_id": "rec_cazuela_pollo",
         "recipe_name": "Cazuela de Pollo de Campo",
-        "unlock_level": 7,
+        "unlock_level": 8,
         "required_station": "Cocina",
         "base_cook_seconds": 17,
         "sell_price_in_game": 220,
@@ -1202,7 +1202,7 @@
       "recipe": {
         "recipe_id": "rec_carbonada",
         "recipe_name": "Carbonada Casera",
-        "unlock_level": 6,
+        "unlock_level": 7,
         "required_station": "Cocina",
         "base_cook_seconds": 15,
         "sell_price_in_game": 210,
@@ -1602,7 +1602,7 @@
       "recipe": {
         "recipe_id": "rec_pastel_choclo",
         "recipe_name": "Pastel de Choclo en Greda",
-        "unlock_level": 10,
+        "unlock_level": 16,
         "required_station": "Horno",
         "base_cook_seconds": 20,
         "sell_price_in_game": 280,
@@ -1697,7 +1697,7 @@
       "recipe": {
         "recipe_id": "rec_porotos_granados",
         "recipe_name": "Porotos Granados con Mazamorra",
-        "unlock_level": 8,
+        "unlock_level": 9,
         "required_station": "Cocina",
         "base_cook_seconds": 19,
         "sell_price_in_game": 250,
@@ -1997,7 +1997,7 @@
       "recipe": {
         "recipe_id": "rec_chupe_de_jaiba",
         "recipe_name": "Chupe de Jaiba Gratinado",
-        "unlock_level": 15,
+        "unlock_level": 17,
         "required_station": "Horno",
         "base_cook_seconds": 20,
         "sell_price_in_game": 310,
@@ -2385,13 +2385,13 @@
       "story_status": "PROPUESTA_NO_IMPLEMENTADA",
       "recipe_asset_exists": true,
       "recipe": {
-        "recipe_id": "rec_cazuela",
-        "recipe_name": "Cazuela de Campo Tradicional",
+        "recipe_id": "rec_cazuela_vacuno",
+        "recipe_name": "Cazuela de Vacuno",
         "unlock_level": 8,
         "required_station": "Cocina",
         "base_cook_seconds": 18,
         "sell_price_in_game": 240,
-        "description_asset": "Cazuela de vacuno con papa, choclo y zapallo.",
+        "description_asset": "Sopa reconstituyente con carne de vacuno de olla, papa, choclo y zapallo.",
         "ingredients_from_recipe_so": [
           {
             "id": "ing_vacuno_cocido",
@@ -2419,8 +2419,8 @@
             "needs_guid_review": false
           }
         ],
-        "scriptable_object_path": "Assets/_Projet/Resources/Recipes/rec_cazuela.asset",
-        "dish_art_path": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_cazuela_dish.png",
+        "scriptable_object_path": "Assets/_Projet/Resources/Recipes/rec_cazuela_vacuno.asset",
+        "dish_art_path": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_cazuela.png",
         "dish_art_reuse_status": "PATH_EXISTS_IN_REPO_VERIFIED",
         "art_category": "PreparedDishes/named"
       },
@@ -2965,13 +2965,13 @@
       "story_status": "PROPUESTA_NO_IMPLEMENTADA",
       "recipe_asset_exists": true,
       "recipe": {
-        "recipe_id": "rec_burger",
-        "recipe_name": "Hamburguesa Clásica",
-        "unlock_level": 1,
+        "recipe_id": "rec_churrasco_italiano",
+        "recipe_name": "Churrasco Italiano",
+        "unlock_level": 4,
         "required_station": "Parrilla",
         "base_cook_seconds": 12,
-        "sell_price_in_game": 130,
-        "description_asset": "Hamburguesa con queso, lechuga y mayonesa.",
+        "sell_price_in_game": 175,
+        "description_asset": "Finas láminas de vacuno a la plancha con suave palta y tomate en pan frica.",
         "ingredients_from_recipe_so": [
           {
             "id": "ing_bread",
@@ -2984,12 +2984,12 @@
             "needs_guid_review": false
           },
           {
-            "id": "ing_cheese",
+            "id": "ing_palta_molida",
             "quantity": 1,
             "needs_guid_review": false
           },
           {
-            "id": "ing_lettuce",
+            "id": "ing_tomate_picado",
             "quantity": 1,
             "needs_guid_review": false
           },
@@ -2999,7 +2999,7 @@
             "needs_guid_review": false
           }
         ],
-        "scriptable_object_path": "Assets/_Projet/Resources/Recipes/rec_burger.asset",
+        "scriptable_object_path": "Assets/_Projet/Resources/Recipes/rec_churrasco_italiano.asset",
         "dish_art_path": "Assets/_Projet/Art/Food/InUse/PreparedDishes/16_burger_dish.png",
         "dish_art_reuse_status": "PATH_EXISTS_IN_REPO_VERIFIED",
         "art_category": "PreparedDishes/numbered"
@@ -3007,9 +3007,9 @@
       "narrative": {
         "participantes": "Turista gastronómico ficticio",
         "time_frame": "Feria gastronómica",
-        "presentation": "Un visitante pregunta por una hamburguesa: el chef quiere demostrar que la carta variada no borra el origen del restaurante.",
+        "presentation": "Un visitante pregunta por un churrasco italiano: el chef quiere demostrar que la carta variada no borra el origen del restaurante.",
         "conflict": "El restaurante podría recomendar un plato que no tiene ingredientes; el sistema debe ofrecer solo opciones viables.",
-        "dialogue_order": "Turista: «¿También hacen hamburguesas?».",
+        "dialogue_order": "Turista: «¿También hacen churrascos?».",
         "dialogue_complication": "Chef: «Tenemos varias cosas; te cuento qué podemos preparar».",
         "dialogue_success": "Turista: «Me gustó que hubiera dónde elegir».",
         "choice_a": "Destacar carta regional",
@@ -3020,11 +3020,11 @@
       },
       "gameplay": {
         "core_mechanic": "Reseña contextual según servicio real.",
-        "special_objective": "Cocinar hamburguesa desde ingredientes correctos y registrar la venta.",
+        "special_objective": "Cocinar churrasco italiano desde ingredientes correctos y registrar la venta.",
         "goals": [
           "Validar que RecipeManager.IsRecipeOrderable acepte el RecipeSO y que exista estación física compatible.",
           "Registrar un pedido real con ID único de comanda, cliente y mesa; mostrar icono y paciencia sin duplicar temporizadores.",
-          "Cocinar hamburguesa desde ingredientes correctos y registrar la venta.",
+          "Cocinar churrasco italiano desde ingredientes correctos y registrar la venta.",
           "Entregar el plato correcto, cobrar exactamente una vez y registrar el éxito narrativo solo después de OnCustomerServed(true)."
         ],
         "conditions": [
@@ -3070,13 +3070,13 @@
       "story_status": "PROPUESTA_NO_IMPLEMENTADA",
       "recipe_asset_exists": true,
       "recipe": {
-        "recipe_id": "rec_hotdog",
-        "recipe_name": "Hot Dog Americano",
-        "unlock_level": 1,
+        "recipe_id": "rec_completo_completo",
+        "recipe_name": "Completo Completo",
+        "unlock_level": 2,
         "required_station": "Parrilla",
         "base_cook_seconds": 10,
-        "sell_price_in_game": 110,
-        "description_asset": "Hot dog con vienesa y salsa.",
+        "sell_price_in_game": 145,
+        "description_asset": "La fórmula tradicional con vienesa, tomate, chucrut crocante y mayonesa.",
         "ingredients_from_recipe_so": [
           {
             "id": "ing_bread",
@@ -3084,17 +3084,27 @@
             "needs_guid_review": false
           },
           {
-            "id": "ing_vienesa_asada",
+            "id": "ing_vienesa_cocida",
             "quantity": 1,
             "needs_guid_review": false
           },
           {
-            "id": "ing_sauce",
+            "id": "ing_tomate_picado",
+            "quantity": 1,
+            "needs_guid_review": false
+          },
+          {
+            "id": "ing_chucrut",
+            "quantity": 1,
+            "needs_guid_review": false
+          },
+          {
+            "id": "ing_mayonesa",
             "quantity": 1,
             "needs_guid_review": false
           }
         ],
-        "scriptable_object_path": "Assets/_Projet/Resources/Recipes/rec_hotdog.asset",
+        "scriptable_object_path": "Assets/_Projet/Resources/Recipes/rec_completo_completo.asset",
         "dish_art_path": "Assets/_Projet/Art/Food/InUse/PreparedDishes/56_hotdog_dish.png",
         "dish_art_reuse_status": "PATH_EXISTS_IN_REPO_VERIFIED",
         "art_category": "PreparedDishes/numbered"
@@ -3102,7 +3112,7 @@
       "narrative": {
         "participantes": "Cliente impaciente ficticio",
         "time_frame": "Tarde de alta demanda",
-        "presentation": "Un cliente pide un hot dog y cree que un plato rápido siempre debe llegar instantáneamente.",
+        "presentation": "Un cliente pide un completo y cree que un plato rápido siempre debe llegar instantáneamente.",
         "conflict": "Aunque el tiempo base es corto, la parrilla puede estar ocupada; no se pueden teletransportar platos a mesa.",
         "dialogue_order": "Cliente: «Uno sencillo, ojalá salga prontito».",
         "dialogue_complication": "Ayudante: «La parrilla está llena. Te digo cuál sigue».",
@@ -3735,34 +3745,44 @@
       "story_status": "PROPUESTA_NO_IMPLEMENTADA",
       "recipe_asset_exists": true,
       "recipe": {
-        "recipe_id": "rec_apple_pie",
-        "recipe_name": "Pie de Manzana Horneado",
-        "unlock_level": 1,
+        "recipe_id": "rec_kuchen_de_manzana",
+        "recipe_name": "Kuchen de Manzana Sureño",
+        "unlock_level": 12,
         "required_station": "Horno",
         "base_cook_seconds": 18,
-        "sell_price_in_game": 175,
-        "description_asset": "Pie de masa y manzanas horneadas.",
+        "sell_price_in_game": 230,
+        "description_asset": "Tarta dulce sureña con base crujiente, láminas de manzana y crema pastelera horneada.",
         "ingredients_from_recipe_so": [
+          {
+            "id": "ing_apple",
+            "quantity": 2,
+            "needs_guid_review": false
+          },
           {
             "id": "ing_dough",
             "quantity": 1,
             "needs_guid_review": false
           },
           {
-            "id": "ing_apple",
-            "quantity": 3,
+            "id": "ing_leche",
+            "quantity": 1,
+            "needs_guid_review": false
+          },
+          {
+            "id": "ing_egg",
+            "quantity": 1,
             "needs_guid_review": false
           }
         ],
-        "scriptable_object_path": "Assets/_Projet/Resources/Recipes/rec_apple_pie.asset",
-        "dish_art_path": "Assets/_Projet/Art/Food/InUse/PreparedDishes/06_apple_pie_dish.png",
+        "scriptable_object_path": "Assets/_Projet/Resources/Recipes/rec_kuchen_de_manzana.asset",
+        "dish_art_path": "Assets/_Projet/Art/Food/InUse/PreparedDishes/91_strawberrycake_dish.png",
         "dish_art_reuse_status": "PATH_EXISTS_IN_REPO_VERIFIED",
         "art_category": "PreparedDishes/numbered"
       },
       "narrative": {
         "participantes": "Elena",
         "time_frame": "Último acto",
-        "presentation": "Elena ve una imagen antigua ficticia del restaurante cuando apenas había dos mesas. Propone un pie de manzana para celebrarlo.",
+        "presentation": "Elena ve una imagen antigua ficticia del restaurante cuando apenas había dos mesas. Propone un kuchen de manzana para celebrarlo.",
         "conflict": "El horno se ocupa justo cuando aparece una comanda urgente; el chef debe decidir cómo ordenar el turno sin cancelar pedidos.",
         "dialogue_order": "Elena: «Mira cómo se veía este lugar cuando partiste».",
         "dialogue_complication": "Chef: «Y todavía nos quedan cosas por aprender».",
@@ -3775,11 +3795,11 @@
       },
       "gameplay": {
         "core_mechanic": "Hitos antes/después opcionales, sin capturar datos externos.",
-        "special_objective": "Hornear pie, completar servicio y guardar un hito visual no duplicable de la evolución del local.",
+        "special_objective": "Hornear kuchen de manzana, completar servicio y guardar un hito visual no duplicable de la evolución del local.",
         "goals": [
           "Validar que RecipeManager.IsRecipeOrderable acepte el RecipeSO y que exista estación física compatible.",
           "Registrar un pedido real con ID único de comanda, cliente y mesa; mostrar icono y paciencia sin duplicar temporizadores.",
-          "Hornear pie, completar servicio y guardar un hito visual no duplicable de la evolución del local.",
+          "Hornear kuchen de manzana, completar servicio y guardar un hito visual no duplicable de la evolución del local.",
           "Entregar el plato correcto, cobrar exactamente una vez y registrar el éxito narrativo solo después de OnCustomerServed(true)."
         ],
         "conditions": [

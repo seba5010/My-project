@@ -25,3 +25,4 @@ MonoBehaviour:
   storySpeakerName: Marina
   unlockedRecipeReward: {fileID: 0}
   unlockedFurnitureReward: {fileID: 0}
+  requiredLevel: 9

@@ -27,11 +27,21 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: ddbf5f470ee2445eb16ba3354d9b43dc, type: 2}
     amount: 1
+  requiredToolIDs: []
   cookTimeSeconds: 20
-  sellPrice: 280
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 550
   experienceReward: 55
   unlockLevel: 10
+  hiddenInV1: 1
   requiredMasteryRecipeID: 
   requiredMasteryStars: 0
   requiredTotalMasteryStars: 0
+  discoveryMode: 0
+  minExperimentLevel: 0
+  experimentMethod: 0
+  requiredDiscoveryFragments: 3
   description: Pastelera dulce gratinada al horno sobre pino de carne, pollo y huevo duro.

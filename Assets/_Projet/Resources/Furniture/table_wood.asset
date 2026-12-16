@@ -17,7 +17,34 @@ MonoBehaviour:
   category: 0
   shopIcon: {fileID: 21300000, guid: fd4172b579b757649b503b12744a7ce5, type: 3}
   prefab: {fileID: 0}
+  useExplicitCraftStation: 0
+  craftStationType: 0
+  useExplicitCookingStation: 0
+  cookingStationType: 0
+  requiresWorkSurface: 0
+  workSurfaceSlots: 0
+  kitchenUtility: 
+  sockets:
+  - id: West
+    kind: 0
+    localPos: {x: -0.5, y: 0.25}
+    sortingOffset: 4
+  - id: East
+    kind: 0
+    localPos: {x: 0.5, y: 0.25}
+    sortingOffset: 4
+  - id: North
+    kind: 0
+    localPos: {x: 0, y: 0.375}
+    sortingOffset: 4
+  - id: South
+    kind: 0
+    localPos: {x: 0, y: 0.125}
+    sortingOffset: 4
   allowedZones: 0100000006000000i
+  useKitchenModules: 1
+  kitchenModuleWidth: 0
+  kitchenModuleDepth: 1
   sizeX: 2
   sizeY: 2
   maxDinersCapacity: 4
@@ -25,8 +52,8 @@ MonoBehaviour:
   spriteBack: {fileID: 21300000, guid: 2526c0249690ef315bc3ed7543bcaa83, type: 3}
   spriteSideRight: {fileID: 21300000, guid: 87410a8c812de9a6642cd636ef7eb311, type: 3}
   spriteSideLeft: {fileID: 0}
-  cost: 80
-  sellPrice: 40
+  cost: 5140
+  sellPrice: 2570
   unlockLevel: 1
   comfortRating: 5
   description: "Mesa r\xFAstica de madera noble para cuatro comensales."

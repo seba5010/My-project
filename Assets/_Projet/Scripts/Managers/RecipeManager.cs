@@ -76,7 +76,7 @@ namespace VillaDelChef.Managers
                 // Unlock level 1 recipes initially
                 foreach (var recipe in allRecipes)
                 {
-                    if (recipe != null && recipe.discoveryMode == RecipeDiscoveryMode.Automatico && CanUnlockRecipe(recipe, out _) && recipe.unlockLevel <= 1)
+                    if (recipe != null && !recipe.hiddenInV1 && recipe.discoveryMode == RecipeDiscoveryMode.Automatico && CanUnlockRecipe(recipe, out _) && recipe.unlockLevel <= 1)
                     {
                         unlockedRecipeIDs.Add(recipe.recipeID);
                     }
@@ -85,7 +85,7 @@ namespace VillaDelChef.Managers
             }
             // Solo recetas automáticas; no saltar maestría ni revelar secretos al cargar.
             foreach (var recipe in allRecipes)
-                if (recipe != null && recipe.discoveryMode == RecipeDiscoveryMode.Automatico && CanUnlockRecipe(recipe, out _))
+                if (recipe != null && !recipe.hiddenInV1 && recipe.discoveryMode == RecipeDiscoveryMode.Automatico && CanUnlockRecipe(recipe, out _))
                     unlockedRecipeIDs.Add(recipe.recipeID);
             SyncToSave();
         }
@@ -132,7 +132,7 @@ namespace VillaDelChef.Managers
             bool anyUnlocked = false;
             foreach (var recipe in allRecipes)
             {
-                if (recipe != null && recipe.discoveryMode == RecipeDiscoveryMode.Automatico && !unlockedRecipeIDs.Contains(recipe.recipeID))
+                if (recipe != null && !recipe.hiddenInV1 && recipe.discoveryMode == RecipeDiscoveryMode.Automatico && !unlockedRecipeIDs.Contains(recipe.recipeID))
                 {
                     if (CanUnlockRecipe(recipe, out _))
                     {
@@ -190,7 +190,7 @@ namespace VillaDelChef.Managers
             bool anyUnlocked = false;
             foreach (var recipe in allRecipes)
             {
-                if (recipe != null && recipe.discoveryMode == RecipeDiscoveryMode.Automatico && !unlockedRecipeIDs.Contains(recipe.recipeID))
+                if (recipe != null && !recipe.hiddenInV1 && recipe.discoveryMode == RecipeDiscoveryMode.Automatico && !unlockedRecipeIDs.Contains(recipe.recipeID))
                 {
                     if (CanUnlockRecipe(recipe, out _))
                     {
@@ -206,6 +206,19 @@ namespace VillaDelChef.Managers
                 }
             }
             if (anyUnlocked) SyncToSave();
+        }
+
+        // Recetario V1 (VDC-L3-09): las recetas ocultas no se desbloquean solas ni entran en pedidos.
+        // Las partidas que ya las tenían desbloqueadas las conservan en el guardado.
+        public static bool IsHiddenInV1(RecipeSO recipe) => recipe != null && recipe.hiddenInV1;
+
+        public static List<RecipeSO> ExcludeHiddenInV1(IEnumerable<RecipeSO> recipes)
+        {
+            var list = new List<RecipeSO>();
+            if (recipes == null) return list;
+            foreach (var recipe in recipes)
+                if (recipe != null && !recipe.hiddenInV1) list.Add(recipe);
+            return list;
         }
 
         public bool IsRecipeUnlocked(string recipeID)
@@ -260,7 +273,7 @@ namespace VillaDelChef.Managers
         // do not remove a recipe that the player can prepare or buy supplies for later.
         public bool IsRecipeOrderable(RecipeSO recipe, bool includePreparedCounter = true)
         {
-            if (recipe == null || string.IsNullOrEmpty(recipe.recipeID) || recipe.outputIngredient != null || !IsRecipeUnlocked(recipe.recipeID)) return false;
+            if (recipe == null || recipe.hiddenInV1 || string.IsNullOrEmpty(recipe.recipeID) || recipe.outputIngredient != null || !IsRecipeUnlocked(recipe.recipeID)) return false;
             var counter = DeliveryCounter.Instance;
             if (includePreparedCounter && counter != null && counter.isActiveAndEnabled && counter.readyDishes != null)
                 foreach (var dish in counter.readyDishes)
@@ -343,6 +356,97 @@ namespace VillaDelChef.Managers
         }
         #endregion
 
+        public static float BandDemand(RecipeSO recipe, MealTimeInterval interval, ICollection<string> recommended)
+        {
+            float weight = 1.0f;
+
+            // --- FACTOR A: CATEGORIA Y FRANJA HORARIA ---
+            switch (interval)
+            {
+                case MealTimeInterval.Almuerzo:
+                case MealTimeInterval.Cena:
+                    if (recipe.category == RecipeCategory.PlatoPrincipal)
+                    {
+                        weight *= 4.0f;
+                    }
+                    else if (recipe.category == RecipeCategory.Postre)
+                    {
+                        weight *= 0.05f; // Postres fuertemente despriorizados como plato unico de almuerzo/cena
+                    }
+                    else if (recipe.category == RecipeCategory.Acompanamiento)
+                    {
+                        weight *= 1.2f;
+                    }
+                    else if (recipe.category == RecipeCategory.Bebida)
+                    {
+                        weight *= 0.8f;
+                    }
+                    break;
+
+                case MealTimeInterval.Once:
+                    if (recipe.category == RecipeCategory.Postre)
+                    {
+                        weight *= 3.0f;
+                    }
+                    else if (recipe.category == RecipeCategory.Bebida)
+                    {
+                        weight *= 2.0f;
+                    }
+                    else if (recipe.category == RecipeCategory.PlatoPrincipal)
+                    {
+                        if (IsOnceMealRecipe(recipe.recipeID))
+                        {
+                            weight *= 3.5f;
+                        }
+                        else
+                        {
+                            weight *= 0.35f;
+                        }
+                    }
+                    break;
+
+                case MealTimeInterval.Desayuno:
+                    if (IsBreakfastRecipe(recipe.recipeID))
+                    {
+                        weight *= 4.0f;
+                    }
+                    else if (recipe.category == RecipeCategory.PlatoPrincipal)
+                    {
+                        weight *= 0.3f;
+                    }
+                    else if (recipe.category == RecipeCategory.Postre)
+                    {
+                        weight *= 0.6f;
+                    }
+                    break;
+
+                case MealTimeInterval.Prealmuerzo:
+                    if (recipe.category == RecipeCategory.PlatoPrincipal || IsOnceMealRecipe(recipe.recipeID))
+                    {
+                        weight *= 2.5f;
+                    }
+                    else if (recipe.category == RecipeCategory.Postre)
+                    {
+                        weight *= 0.2f;
+                    }
+                    break;
+
+                default:
+                    if (recipe.category == RecipeCategory.PlatoPrincipal)
+                    {
+                        weight *= 2.5f;
+                    }
+                    break;
+            }
+
+            // --- FACTOR B: RECOMENDADOS DEL RELOJ Y ESPECIALES DEL DIA ---
+            if (recommended != null && recommended.Contains(recipe.recipeID))
+            {
+                weight += 2.0f;
+            }
+            return weight;
+        }
+
         public RecipeSO ChooseOrderRecipe(IList<RecipeSO> candidates, RecipeSO tableCompanionDish = null, bool isNewTableLead = false)
         {
             if (candidates == null || candidates.Count == 0) return null;
@@ -377,92 +481,7 @@ namespace VillaDelChef.Managers
             {
                 if (recipe == null || !IsRecipeOrderable(recipe) || !ids.Add(recipe.recipeID)) continue;
 
-                float weight = 1.0f;
-
-                // --- FACTOR A: CATEGORIA Y FRANJA HORARIA ---
-                switch (interval)
-                {
-                    case MealTimeInterval.Almuerzo:
-                    case MealTimeInterval.Cena:
-                        if (recipe.category == RecipeCategory.PlatoPrincipal)
-                        {
-                            weight *= 4.0f;
-                        }
-                        else if (recipe.category == RecipeCategory.Postre)
-                        {
-                            weight *= 0.05f; // Postres fuertemente despriorizados como plato unico de almuerzo/cena
-                        }
-                        else if (recipe.category == RecipeCategory.Acompanamiento)
-                        {
-                            weight *= 1.2f;
-                        }
-                        else if (recipe.category == RecipeCategory.Bebida)
-                        {
-                            weight *= 0.8f;
-                        }
-                        break;
-
-                    case MealTimeInterval.Once:
-                        if (recipe.category == RecipeCategory.Postre)
-                        {
-                            weight *= 3.0f;
-                        }
-                        else if (recipe.category == RecipeCategory.Bebida)
-                        {
-                            weight *= 2.0f;
-                        }
-                        else if (recipe.category == RecipeCategory.PlatoPrincipal)
-                        {
-                            if (IsOnceMealRecipe(recipe.recipeID))
-                            {
-                                weight *= 3.5f;
-                            }
-                            else
-                            {
-                                weight *= 0.35f;
-                            }
-                        }
-                        break;
-
-                    case MealTimeInterval.Desayuno:
-                        if (IsBreakfastRecipe(recipe.recipeID))
-                        {
-                            weight *= 4.0f;
-                        }
-                        else if (recipe.category == RecipeCategory.PlatoPrincipal)
-                        {
-                            weight *= 0.3f;
-                        }
-                        else if (recipe.category == RecipeCategory.Postre)
-                        {
-                            weight *= 0.6f;
-                        }
-                        break;
-
-                    case MealTimeInterval.Prealmuerzo:
-                        if (recipe.category == RecipeCategory.PlatoPrincipal || IsOnceMealRecipe(recipe.recipeID))
-                        {
-                            weight *= 2.5f;
-                        }
-                        else if (recipe.category == RecipeCategory.Postre)
-                        {
-                            weight *= 0.2f;
-                        }
-                        break;
-
-                    default:
-                        if (recipe.category == RecipeCategory.PlatoPrincipal)
-                        {
-                            weight *= 2.5f;
-                        }
-                        break;
-                }
-
-                // --- FACTOR B: RECOMENDADOS DEL RELOJ Y ESPECIALES DEL DIA ---
-                if (recommended != null && recommended.Contains(recipe.recipeID))
-                {
-                    weight += 2.0f;
-                }
+                float weight = BandDemand(recipe, interval, recommended);
                 if (clock != null && clock.IsDailySpecial(recipe.recipeID))
                 {
                     weight += 2.5f;

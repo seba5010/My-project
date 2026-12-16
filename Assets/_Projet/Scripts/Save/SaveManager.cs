@@ -829,9 +829,16 @@ namespace VillaDelChef.Save
             if (data.recipeMastery == null) data.recipeMastery = new List<RecipeMasteryEntry>();
             if (data.activeCookingStations == null) data.activeCookingStations = new List<CookingStationSaveEntry>();
             if (data.deliveryCounterDishes == null) data.deliveryCounterDishes = new List<ReadyDishSaveEntry>();
+            if (data.tableServings == null) data.tableServings = new List<TableServingSaveEntry>();
+            if (data.surfaceSlotHosts == null) data.surfaceSlotHosts = new List<SurfaceSlotHostSaveEntry>();
             if (data.inventory == null) data.inventory = new List<InventoryItemEntry>();
             if (data.cropPlots == null) data.cropPlots = new List<CropPlotData>();
             if (data.quests == null) data.quests = new List<QuestSaveData>();
+            if (data.dailyQuestIDs == null) data.dailyQuestIDs = new List<string>();
+            if (data.dailyCompletedQuestIDs == null) data.dailyCompletedQuestIDs = new List<string>();
+            if (data.dailyQuestsDay < 0) data.dailyQuestsDay = 0;
+            if (data.dailyStreak < 0) data.dailyStreak = 0;
+            if (data.lastDailyStreakDay < 0) data.lastDailyStreakDay = 0;
             if (data.vendors == null) data.vendors = new List<VendorSaveData>();
             if (data.craftingStations == null) data.craftingStations = new List<CraftingStationSaveEntry>();
             if (data.unlockedExpansions == null) data.unlockedExpansions = new List<string>();
@@ -869,10 +876,24 @@ namespace VillaDelChef.Save
             if (data.merchantStoryChapters == null) data.merchantStoryChapters = new Dictionary<string, int>();
         }
 
+        /// <summary>
+        /// D20: Indica si una escena jugable corresponde a fuera del restaurante (ciudad o interior de tienda),
+        /// donde los subsistemas exclusivos de 02_Restaurant no están presentes y no deben sobrescribir SaveData.
+        /// </summary>
+        public static bool IsNonRestaurantGameplayScene(string sceneName)
+        {
+            if (string.IsNullOrEmpty(sceneName)) return false;
+            return string.Equals(sceneName, VillaDelChef.NPC.ShopTransitionManager.CitySceneName, StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(sceneName, VillaDelChef.NPC.ShopTransitionManager.ShopInteriorSceneName, StringComparison.OrdinalIgnoreCase);
+        }
+
         public bool SaveGame()
         {
             if (currentSaveData == null) return false;
             if (VillaDelChef.Network.Modes.ArenaVsRuntimeZone.IsArenaMatchActive) return false;
+
+            string activeSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            bool allowRestaurantSceneCapture = !IsNonRestaurantGameplayScene(activeSceneName);
 
             // F22: Sincronizar temporizadores de frescura y descomposición antes de serializar
             if (VillaDelChef.Managers.PreservationManager.Instance != null)
@@ -880,35 +901,41 @@ namespace VillaDelChef.Save
                 VillaDelChef.Managers.PreservationManager.Instance.SyncToSave();
             }
 
-            // F04: Sincronizar mobiliario colocado en grilla
-            if (VillaDelChef.Building.BuildManager.Instance != null)
+            if (allowRestaurantSceneCapture)
             {
-                VillaDelChef.Building.BuildManager.Instance.PopulateSaveData(currentSaveData);
+                // F04: Sincronizar mobiliario colocado en grilla
+                if (VillaDelChef.Building.BuildManager.Instance != null)
+                {
+                    VillaDelChef.Building.BuildManager.Instance.PopulateSaveData(currentSaveData);
+                }
+
+                // F13: Sincronizar estaciones de cocina y mostrador de platos preparados
+                VillaDelChef.Cooking.CookingStation.PopulateAllStationsSaveData(currentSaveData);
+                if (VillaDelChef.Restaurant.DeliveryCounter.Instance != null)
+                {
+                    VillaDelChef.Restaurant.DeliveryCounter.Instance.PopulateSaveData(currentSaveData);
+                }
+                VillaDelChef.Restaurant.Table.PopulateAllTablesSaveData(currentSaveData);
+                VillaDelChef.Restaurant.FurnitureSocketHost.PopulateAllSurfaceSlotsSaveData(currentSaveData);
+
+                // Sincronizar subsistemas exclusivos del restaurante
+                if (VillaDelChef.Managers.FarmingManager.Instance != null)
+                {
+                    VillaDelChef.Managers.FarmingManager.Instance.PopulateSaveData(currentSaveData);
+                }
+                if (VillaDelChef.Managers.CraftingManager.Instance != null)
+                {
+                    VillaDelChef.Managers.CraftingManager.Instance.PopulateSaveData(currentSaveData);
+                }
+
+                VillaDelChef.Cooking.ApplianceWorkstation.PopulateSaveData(currentSaveData);
+                VillaDelChef.Cooking.KitchenActor.PopulateCarrySaveData(currentSaveData);
             }
 
-            // F13: Sincronizar estaciones de cocina y mostrador de platos preparados
-            VillaDelChef.Cooking.CookingStation.PopulateAllStationsSaveData(currentSaveData);
-            if (VillaDelChef.Restaurant.DeliveryCounter.Instance != null)
-            {
-                VillaDelChef.Restaurant.DeliveryCounter.Instance.PopulateSaveData(currentSaveData);
-            }
-
-            // Sincronizar subsistemas adicionales
-            if (VillaDelChef.Managers.FarmingManager.Instance != null)
-            {
-                VillaDelChef.Managers.FarmingManager.Instance.PopulateSaveData(currentSaveData);
-            }
-            if (VillaDelChef.Managers.CraftingManager.Instance != null)
-            {
-                VillaDelChef.Managers.CraftingManager.Instance.PopulateSaveData(currentSaveData);
-            }
             if (VillaDelChef.Managers.ExpansionManager.Instance != null)
             {
                 VillaDelChef.Managers.ExpansionManager.Instance.PopulateSaveData(currentSaveData);
             }
-
-            VillaDelChef.Cooking.ApplianceWorkstation.PopulateSaveData(currentSaveData);
-            VillaDelChef.Cooking.KitchenActor.PopulateCarrySaveData(currentSaveData);
 
             // El reloj es la fuente canónica del tiempo de juego. Sincronizarlo justo
             // antes de serializar evita que un guardado manual capture una hora vieja.
@@ -1017,6 +1044,14 @@ namespace VillaDelChef.Save
             {
                 return "03_Prologue";
             }
+
+            // R1 / R37: Saves antiguos sin currentSceneName arrancan siempre en el restaurante.
+            if (!string.IsNullOrEmpty(currentSaveData.currentSceneName) &&
+                string.Equals(currentSaveData.currentSceneName, "05_Vicuna", StringComparison.OrdinalIgnoreCase))
+            {
+                return "05_Vicuna";
+            }
+
             return "02_Restaurant";
         }
 

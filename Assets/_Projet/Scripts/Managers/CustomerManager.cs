@@ -22,10 +22,10 @@ namespace VillaDelChef.Managers
         public List<CharacterSO> availableFriends = new List<CharacterSO>();
 
         [Header("Spawn Positions (Grid Coordinates)")]
-        [Tooltip("Punto exterior de spawn sobre la vereda/bulevar norte de la entrada (VDC-UAT-020).")]
-        public Vector2Int entranceGridPos = new Vector2Int(16, 20);
-        [Tooltip("Punto exterior de retiro y despawn tras salir del restaurante.")]
-        public Vector2Int exitGridPos = new Vector2Int(16, 20);
+        [Tooltip("Punto interior de spawn frente a Entrance_DoubleDoors dentro de 02_Restaurant (R1 / R37).")]
+        public Vector2Int entranceGridPos = new Vector2Int(16, 16);
+        [Tooltip("Punto interior de retiro y despawn en la puerta del restaurante.")]
+        public Vector2Int exitGridPos = new Vector2Int(16, 16);
 
         [Header("Spawning Dynamics")]
         public float minSpawnInterval = 8f;
@@ -70,14 +70,22 @@ namespace VillaDelChef.Managers
 
         private void Start()
         {
-            // Migracion canonica (VDC-UAT-020): Punto de spawn exterior sobre la vereda norte de la entrada (16, 20)
-            if (entranceGridPos == new Vector2Int(0, 15) || entranceGridPos == Vector2Int.zero)
+            // Migración R1 / R37: clientes aparecen y se van por la puerta interior del restaurante (16, 16), ya no desde la plaza.
+            if (entranceGridPos == new Vector2Int(0, 15) || entranceGridPos == Vector2Int.zero || entranceGridPos == new Vector2Int(16, 20))
             {
-                entranceGridPos = new Vector2Int(16, 20);
+                entranceGridPos = new Vector2Int(16, 16);
             }
-            if (exitGridPos == new Vector2Int(0, 15) || exitGridPos == Vector2Int.zero)
+            if (exitGridPos == new Vector2Int(0, 15) || exitGridPos == Vector2Int.zero || exitGridPos == new Vector2Int(16, 20))
             {
-                exitGridPos = new Vector2Int(16, 20);
+                exitGridPos = new Vector2Int(16, 16);
+            }
+
+            // En 05_Vicuna o 04_ShopInterior no se generan comensales de mesa (solo en el restaurante).
+            string activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (string.Equals(activeScene, VillaDelChef.NPC.ShopTransitionManager.CitySceneName, System.StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(activeScene, VillaDelChef.NPC.ShopTransitionManager.ShopInteriorSceneName, System.StringComparison.OrdinalIgnoreCase))
+            {
+                return;
             }
             if (availableCustomerTypes == null || availableCustomerTypes.Count == 0)
             {
@@ -131,6 +139,33 @@ namespace VillaDelChef.Managers
         [SerializeField] private int helperIntroCustomersRequired = 3;
         public int HelperIntroCustomersRequired => helperIntroCustomersRequired;
 
+        /// <summary>
+        /// D20: Devuelve todos los comensales activos al ObjectPoolManager (DontDestroyOnLoad)
+        /// al abandonar 02_Restaurant para evitar clientes fantasma en 05_Vicuna o 04_ShopInterior.
+        /// </summary>
+        public void ReleaseAllActiveCustomersToPool()
+        {
+            if (activeCustomers == null || activeCustomers.Count == 0) return;
+
+            var snapshot = new List<CustomerController>(activeCustomers);
+            activeCustomers.Clear();
+
+            for (int i = 0; i < snapshot.Count; i++)
+            {
+                CustomerController customer = snapshot[i];
+                if (customer == null) continue;
+
+                if (ObjectPoolManager.Instance != null)
+                {
+                    ObjectPoolManager.Instance.Despawn(customer.gameObject);
+                }
+                else
+                {
+                    customer.gameObject.SetActive(false);
+                }
+            }
+        }
+
         private void OnDestroy()
         {
             GameEvents.OnCustomerLeft -= HandleCustomerLeft;
@@ -138,6 +173,8 @@ namespace VillaDelChef.Managers
             if (RestaurantOperatingManager.Instance != null)
                 RestaurantOperatingManager.Instance.OnOperatingStateChanged -= HandleOperatingStateChanged;
             if (spawnRoutine != null) StopCoroutine(spawnRoutine);
+            ReleaseAllActiveCustomersToPool();
+            if (Instance == this) Instance = null;
         }
 
         private void HandleCustomerServed(object customerObj, bool satisfied)

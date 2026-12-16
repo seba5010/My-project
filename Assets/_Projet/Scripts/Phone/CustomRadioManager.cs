@@ -116,10 +116,55 @@ namespace VillaDelChef.Phone
         public event Action OnUnifiedTrackEnded;
         public event Action<string> OnPlaybackError;
 
+        public const string PersistentHostName = "RadioElqui_Persistent";
+
+        /// <summary>
+        /// D20 / R37: Asegura un host persistente (DontDestroyOnLoad en PlayMode) para Radio Elqui
+        /// (CustomRadioManager + UnifiedMusicHub) para que la música no se corte ni duplique al
+        /// cambiar entre 02_Restaurant, 05_Vicuna y 04_ShopInterior.
+        /// </summary>
+        public static CustomRadioManager EnsurePersistentInstance()
+        {
+            if (Instance != null)
+            {
+                if (UnifiedMusicHub.Instance == null && Instance.GetComponent<UnifiedMusicHub>() == null)
+                {
+                    Instance.gameObject.AddComponent<UnifiedMusicHub>();
+                }
+                return Instance;
+            }
+
+            CustomRadioManager existing = FindAnyObjectByType<CustomRadioManager>(FindObjectsInactive.Include);
+            if (existing != null)
+            {
+                if (UnifiedMusicHub.Instance == null && existing.GetComponent<UnifiedMusicHub>() == null)
+                {
+                    existing.gameObject.AddComponent<UnifiedMusicHub>();
+                }
+                return existing;
+            }
+
+            GameObject host = new GameObject(PersistentHostName);
+            if (Application.isPlaying)
+            {
+                DontDestroyOnLoad(host);
+            }
+            CustomRadioManager radio = host.AddComponent<CustomRadioManager>();
+            if (host.GetComponent<UnifiedMusicHub>() == null)
+            {
+                host.AddComponent<UnifiedMusicHub>();
+            }
+            return radio;
+        }
+
         private void Awake()
         {
             if (Instance != null && Instance != this) { Destroy(this); return; }
             Instance = this;
+            if (Application.isPlaying && transform.parent == null && gameObject.name == PersistentHostName)
+            {
+                DontDestroyOnLoad(gameObject);
+            }
 
             radioSource = gameObject.GetComponent<AudioSource>();
             if (radioSource == null) radioSource = gameObject.AddComponent<AudioSource>();

@@ -25,8 +25,8 @@ MonoBehaviour:
   sizeX: 1
   sizeY: 1
   maxDinersCapacity: 0
-  cost: 15
-  sellPrice: 7
+  cost: 1170
+  sellPrice: 585
   unlockLevel: 1
   comfortRating: 5
   description: "Tablones anchos de pino rústico con clavos de forja."

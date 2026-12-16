@@ -9,6 +9,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 using VillaDelChef.Building;
+using VillaDelChef.Characters;
+using VillaDelChef.Cooking;
 using VillaDelChef.NPC;
 using VillaDelChef.Restaurant;
 using VillaDelChef.ScriptableObjects;
@@ -24,23 +26,28 @@ namespace VillaDelChef.EditorTools
     public static class ScenePositioningAndTilemapRepairEditor
     {
         private const string RestaurantScenePath = "Assets/_Projet/Scenes/02_Restaurant.unity";
+        private const string ShopInteriorScenePath = "Assets/_Projet/Scenes/04_ShopInterior.unity";
         private const string TileAssetsFolder = "Assets/_Projet/Art/Environment/Tiles/Tilemaps";
 
         private static readonly Dictionary<string, Vector3> CanonicalCityBuildingPositions = new Dictionary<string, Vector3>(StringComparer.Ordinal)
         {
-            { "Landmark_Municipalidad_Vicuna",        new Vector3(9.5f, 37.5f, 0f) },
-            { "Landmark_Torre_Bauer",                 new Vector3(15.5f, 38.0f, 0f) },
-            { "Landmark_Iglesia_Inmaculada_Concepcion", new Vector3(29.5f, 38.0f, 0f) },
-            { "Landmark_Museo_Arte_Sacro",            new Vector3(36.5f, 37.5f, 0f) },
-            { "Landmark_Pueblito_de_los_Artesanos",   new Vector3(43.5f, 37.5f, 0f) },
-            { "Store_Heladeria_La_Bilbaina",          new Vector3(50.5f, 37.5f, 0f) },
-            { "Casona_Colonial_1",                    new Vector3(57.0f, 37.5f, 0f) },
-            { "Hotel_Terral_and_Spa",                 new Vector3(13.8f, 9.2f, 0f) },
-            { "Landmark_Teatro_Municipal",            new Vector3(13.8f, 16.6f, 0f) },
+            // Plaza V2 grande (ampliación 2026-12-16): Gabriela Mistral en Y 41..45, Arturo Prat en X 73..77
+            { "Landmark_Municipalidad_Vicuna",        new Vector3(10.5f, 48.0f, 0f) },
+            { "Landmark_Torre_Bauer",                 new Vector3(17.0f, 46.0f, 0f) },
+            { "Landmark_Teatro_Municipal",            new Vector3(3.5f,  48.0f, 0f) },
+            { "Landmark_Iglesia_Inmaculada_Concepcion", new Vector3(30.5f, 49.0f, 0f) },
+            { "Landmark_Museo_Arte_Sacro",            new Vector3(39.0f, 49.0f, 0f) },
+            { "Landmark_Pueblito_de_los_Artesanos",   new Vector3(49.0f, 49.0f, 0f) },
+            { "Store_Heladeria_La_Bilbaina",          new Vector3(58.5f, 49.0f, 0f) },
+            { "Casona_Colonial_1",                    new Vector3(67.5f, 49.0f, 0f) },
+            { "Casona_Colonial_2",                    new Vector3(82.0f, 32.0f, 0f) },
+            { "Casona_Colonial_3",                    new Vector3(82.0f, 20.0f, 0f) },
+            { "Casona_Colonial_4",                    new Vector3(82.0f, 8.0f,  0f) },
+            { "Hotel_Terral_and_Spa",                 new Vector3(18.39f, 8.16f, 0f) },
             { "Store_Farmacia_Cruz_Verde",            new Vector3(28.5f, -7.5f, 0f) },
             { "Casona_Colonial_6",                    new Vector3(35.5f, -7.5f, 0f) },
-            { "Landmark_Casa_de_la_Cultura",          new Vector3(42.5f, -7.5f, 0f) },
-            { "Casona_Colonial_5",                    new Vector3(50.0f, -7.5f, 0f) }
+            { "Landmark_Casa_de_la_Cultura",          new Vector3(49.0f, -7.5f, 0f) },
+            { "Casona_Colonial_5",                    new Vector3(58.0f, -7.5f, 0f) }
         };
 
         /// <summary>Entrada para ejecución desde Unity -batchmode -executeMethod.</summary>
@@ -73,6 +80,685 @@ namespace VillaDelChef.EditorTools
             Debug.Log($"[SceneRepair] Bulevar_Bounds obsoletos eliminados; guardado={saved}.");
         }
 
+        /// <summary>
+        /// VDC-K1: Abre 02_Restaurant, configura KitchenSurfaceAnchor en los props decorativos de cocina,
+        /// ejecuta SnapAllInScene y guarda la escena. Sin EditorApplication.Exit (R30) y sin tocar nada
+        /// fuera de la cocina ni pisos/huella del restaurante (R18).
+        /// </summary>
+        [MenuItem("Tools/Villa del Chef/Cocina/Ajustar Props de Cocina sobre Mesones", false, 198)]
+        public static void FixKitchenPropsBatch()
+        {
+            Scene restaurant = EditorSceneManager.OpenScene(RestaurantScenePath, OpenSceneMode.Single);
+            if (!restaurant.IsValid())
+            {
+                Debug.LogError("[SceneRepair] FixKitchenPropsBatch: No se pudo abrir 02_Restaurant.unity.");
+                return;
+            }
+
+            int configured = ConfigureCanonicalKitchenSurfaceAnchors(restaurant);
+            int snapped = KitchenSurfaceAnchor.SnapAllInScene(restaurant);
+
+            EditorSceneManager.MarkSceneDirty(restaurant);
+            bool saved = EditorSceneManager.SaveScene(restaurant);
+            Debug.Log($"[SceneRepair] FixKitchenPropsBatch completado: configured={configured}, snapped={snapped}, saved={saved}.");
+        }
+
+        /// <summary>
+        /// VDC-K2: Abre 02_Restaurant, agrega FurnitureSocketHost a los muebles de cocina con sockets
+        /// iniciales canónicos, reparenta los 6 props decorativos de la auditoría bajo sus sockets
+        /// y guarda la escena. Sin EditorApplication.Exit (R30) y sin tocar nada fuera de la cocina
+        /// ni pisos/muros (R18).
+        /// </summary>
+        [MenuItem("Tools/Villa del Chef/Cocina/Configurar Sockets de Muebles de Cocina", false, 197)]
+        public static void FixKitchenSocketsBatch()
+        {
+            Scene restaurant = EditorSceneManager.OpenScene(RestaurantScenePath, OpenSceneMode.Single);
+            if (!restaurant.IsValid())
+            {
+                Debug.LogError("[SceneRepair] FixKitchenSocketsBatch: No se pudo abrir 02_Restaurant.unity.");
+                return;
+            }
+
+            int hostsConfigured = ConfigureCanonicalKitchenSockets(restaurant, out int propsReparented);
+
+            EditorSceneManager.MarkSceneDirty(restaurant);
+            bool saved = EditorSceneManager.SaveScene(restaurant);
+            Debug.Log($"[SceneRepair] FixKitchenSocketsBatch completado: hosts={hostsConfigured}, propsReparented={propsReparented}, saved={saved}.");
+        }
+
+        /// <summary>
+        /// VDC-K4: Integra Emplatado V1 (Serving sprites PPU 16/Point/Sin Compresión, sockets de mesas,
+        /// bandeja de DeliveryCounter) y Fachadas V2 (incluida asignación diferenciada de Cruz Verde
+        /// en Store_Farmacia_Cruz_Verde) en 02_Restaurant.unity. Sin EditorApplication.Exit (R30).
+        /// </summary>
+        [MenuItem("Tools/Villa del Chef/K4/Integrar Emplatado V1 y Fachadas V2", false, 195)]
+        public static void IntegrateServingAndFacadesV2Batch()
+        {
+            int servingImported = EnsureServingSpritesImported();
+            int cruzVerdeImported = EnsureCruzVerdeFacadeImported();
+            AssetDatabase.Refresh();
+
+            Scene restaurant = EditorSceneManager.OpenScene(RestaurantScenePath, OpenSceneMode.Single);
+            if (!restaurant.IsValid())
+            {
+                Debug.LogError("[SceneRepair] IntegrateServingAndFacadesV2Batch: No se pudo abrir 02_Restaurant.unity.");
+                return;
+            }
+
+            int kitchenHosts = ConfigureCanonicalKitchenSockets(restaurant, out int propsReparented);
+            int tablesConfigured = ConfigureDiningTableSocketsInScene(restaurant);
+            int countersConfigured = ConfigureDeliveryCounterTrayInScene(restaurant);
+            bool cruzVerdeAssigned = AssignCruzVerdeFacadeInScene(restaurant);
+
+            EditorSceneManager.MarkSceneDirty(restaurant);
+            bool saved = EditorSceneManager.SaveScene(restaurant);
+            Debug.Log($"[SceneRepair] IntegrateServingAndFacadesV2Batch completado: servingImported={servingImported}, cruzVerdeImported={cruzVerdeImported}, kitchenHosts={kitchenHosts}, propsReparented={propsReparented}, tables={tablesConfigured}, counters={countersConfigured}, cruzVerdeAssigned={cruzVerdeAssigned}, saved={saved}.");
+        }
+
+        /// <summary>
+        /// VDC-K5: Configura slots de superficie estilo Los Sims en TODOS los FurnitureSO y StationSO
+        /// de cocina y comedor, y sincroniza FurnitureSocketHost en 02_Restaurant.unity sin tocar
+        /// colliders ni GridObject. Sin EditorApplication.Exit (R30).
+        /// </summary>
+        [MenuItem("Tools/Villa del Chef/K5/Configurar Slots de Superficie (SO + Escena)", false, 194)]
+        public static void ConfigureSurfaceSlotsBatch()
+        {
+            int totalAssets = ConfigureAllSurfaceSlotAssets(out int furnitureUpdated, out int stationsUpdated);
+            AssetDatabase.SaveAssets();
+
+            Scene restaurant = EditorSceneManager.OpenScene(RestaurantScenePath, OpenSceneMode.Single);
+            if (!restaurant.IsValid())
+            {
+                Debug.LogError("[SceneRepair] ConfigureSurfaceSlotsBatch: No se pudo abrir 02_Restaurant.unity.");
+                return;
+            }
+
+            int kitchenHosts = ConfigureCanonicalKitchenSockets(restaurant, out int propsReparented);
+            int tablesConfigured = ConfigureDiningTableSocketsInScene(restaurant);
+            int countersConfigured = ConfigureDeliveryCounterTrayInScene(restaurant);
+            int additionalHosts = EnsureAllSurfaceHostsInScene(restaurant);
+
+            EditorSceneManager.MarkSceneDirty(restaurant);
+            bool saved = EditorSceneManager.SaveScene(restaurant);
+            Debug.Log($"[SceneRepair] ConfigureSurfaceSlotsBatch completado: assets={totalAssets} (furniture={furnitureUpdated}, stations={stationsUpdated}), kitchenHosts={kitchenHosts}, propsReparented={propsReparented}, tables={tablesConfigured}, counters={countersConfigured}, additionalHosts={additionalHosts}, saved={saved}.");
+        }
+
+        internal static int ConfigureAllSurfaceSlotAssets(out int furnitureUpdated, out int stationsUpdated)
+        {
+            furnitureUpdated = 0;
+            stationsUpdated = 0;
+
+            string[] furnitureGuids = AssetDatabase.FindAssets("t:FurnitureSO", new[] { "Assets/_Projet/Resources/Furniture" });
+            for (int i = 0; i < furnitureGuids.Length; i++)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(furnitureGuids[i]);
+                FurnitureSO so = AssetDatabase.LoadAssetAtPath<FurnitureSO>(path);
+                if (so == null) continue;
+
+                List<FurnitureSocket> defs = BuildDefaultSocketsForFurniture(so);
+                if (defs == null || defs.Count == 0) continue;
+
+                so.sockets = defs;
+                EditorUtility.SetDirty(so);
+                furnitureUpdated++;
+            }
+
+            string[] stationGuids = AssetDatabase.FindAssets("t:StationSO", new[] { "Assets/_Projet/Resources/Stations" });
+            for (int i = 0; i < stationGuids.Length; i++)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(stationGuids[i]);
+                StationSO so = AssetDatabase.LoadAssetAtPath<StationSO>(path);
+                if (so == null) continue;
+
+                List<FurnitureSocket> defs = BuildDefaultSocketsForStation(so);
+                if (defs == null || defs.Count == 0) continue;
+
+                so.sockets = defs;
+                EditorUtility.SetDirty(so);
+                stationsUpdated++;
+            }
+
+            return furnitureUpdated + stationsUpdated;
+        }
+
+        internal static List<FurnitureSocket> BuildDefaultSocketsForFurniture(FurnitureSO so)
+        {
+            if (so == null) return null;
+            string id = (so.furnitureID ?? so.name ?? "").Trim().ToLowerInvariant();
+
+            // No configurar slots de superficie en elementos no apoyables
+            if (id.StartsWith("chair_") || id.StartsWith("floor_") || id.StartsWith("wall_") ||
+                id.StartsWith("door_") || id.StartsWith("plant_") || id.StartsWith("decor_") ||
+                id == "crop_plot" || id == "kitchen_waste_bin")
+            {
+                return null;
+            }
+
+            // Mesas de comedor (Emplatado_V1.md)
+            if (so.category == FurnitureCategory.Mesa || id.StartsWith("table_"))
+            {
+                bool isWhite = id.Contains("dining_white");
+                float baseH = isWhite ? 0.484375f : 0.25f;
+                int w = Mathf.Max(1, so.sizeX);
+                int h = Mathf.Max(1, so.sizeY);
+                if (w <= 1 && h <= 1)
+                {
+                    float hSmall = baseH * 0.5f;
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("West", SocketKind.Cubierta, new Vector2(-0.25f, hSmall), 4),
+                        new FurnitureSocket("East", SocketKind.Cubierta, new Vector2(+0.25f, hSmall), 4),
+                        new FurnitureSocket("North", SocketKind.Cubierta, new Vector2(0f, hSmall + 0.0625f), 4),
+                        new FurnitureSocket("South", SocketKind.Cubierta, new Vector2(0f, hSmall - 0.0625f), 4)
+                    };
+                }
+                if (w == 3)
+                {
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("West", SocketKind.Cubierta, new Vector2(-1.0f, baseH), 4),
+                        new FurnitureSocket("East", SocketKind.Cubierta, new Vector2(+1.0f, baseH), 4),
+                        new FurnitureSocket("N1", SocketKind.Cubierta, new Vector2(-0.25f, baseH + 0.125f), 4),
+                        new FurnitureSocket("N2", SocketKind.Cubierta, new Vector2(+0.25f, baseH + 0.125f), 4),
+                        new FurnitureSocket("S1", SocketKind.Cubierta, new Vector2(-0.25f, baseH - 0.125f), 4),
+                        new FurnitureSocket("S2", SocketKind.Cubierta, new Vector2(+0.25f, baseH - 0.125f), 4)
+                    };
+                }
+                if (w >= 4)
+                {
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("West", SocketKind.Cubierta, new Vector2(-1.5f, baseH), 4),
+                        new FurnitureSocket("East", SocketKind.Cubierta, new Vector2(+1.5f, baseH), 4),
+                        new FurnitureSocket("N1", SocketKind.Cubierta, new Vector2(-0.5f, baseH + 0.125f), 4),
+                        new FurnitureSocket("N2", SocketKind.Cubierta, new Vector2(0f, baseH + 0.125f), 4),
+                        new FurnitureSocket("N3", SocketKind.Cubierta, new Vector2(+0.5f, baseH + 0.125f), 4),
+                        new FurnitureSocket("S1", SocketKind.Cubierta, new Vector2(-0.5f, baseH - 0.125f), 4),
+                        new FurnitureSocket("S2", SocketKind.Cubierta, new Vector2(0f, baseH - 0.125f), 4),
+                        new FurnitureSocket("S3", SocketKind.Cubierta, new Vector2(+0.5f, baseH - 0.125f), 4)
+                    };
+                }
+                return new List<FurnitureSocket>
+                {
+                    new FurnitureSocket("West", SocketKind.Cubierta, new Vector2(-0.5f, baseH), 4),
+                    new FurnitureSocket("East", SocketKind.Cubierta, new Vector2(+0.5f, baseH), 4),
+                    new FurnitureSocket("North", SocketKind.Cubierta, new Vector2(0f, baseH + 0.125f), 4),
+                    new FurnitureSocket("South", SocketKind.Cubierta, new Vector2(0f, baseH - 0.125f), 4)
+                };
+            }
+
+            // Mostrador de entrega (Emplatado_V1.md)
+            if (so.category == FurnitureCategory.MesaEntrega || id == "counter_delivery")
+            {
+                return new List<FurnitureSocket>
+                {
+                    new FurnitureSocket("bandeja_1", SocketKind.Bandeja, new Vector2(-0.4375f, 0.140625f), 1),
+                    new FurnitureSocket("bandeja_2", SocketKind.Bandeja, new Vector2(0f, 0.140625f), 1),
+                    new FurnitureSocket("bandeja_3", SocketKind.Bandeja, new Vector2(+0.4375f, 0.140625f), 1)
+                };
+            }
+
+            // Superficies y estaciones específicas de cocina
+            switch (id)
+            {
+                case "kitchen_worktop":
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("frascos", SocketKind.Cubierta, new Vector2(-0.55f, 0.22f), 1),
+                        new FurnitureSocket("batidora", SocketKind.Cubierta, new Vector2(0f, 0.22f), 1),
+                        new FurnitureSocket("plato", SocketKind.Cubierta, new Vector2(+0.55f, 0.22f), 1)
+                    };
+                case "station_mesaamasado":
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("tabla", SocketKind.Cubierta, new Vector2(-0.40f, 0.24f), 1),
+                        new FurnitureSocket("cuchillo", SocketKind.Cubierta, new Vector2(+0.40f, 0.24f), 1)
+                    };
+                case "kitchen_spice_shelf":
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("repisa_sup", SocketKind.Repisa, new Vector2(0f, 0.30f), 1),
+                        new FurnitureSocket("repisa_inf", SocketKind.Repisa, new Vector2(0f, 0.05f), 1)
+                    };
+                case "kitchen_dish_rack":
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("escurridor", SocketKind.Cubierta, new Vector2(0f, 0.26f), 1)
+                    };
+                case "kitchen_drawer_cabinet":
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("cubierta_1", SocketKind.Cubierta, new Vector2(-0.28f, 0.24f), 1),
+                        new FurnitureSocket("cubierta_2", SocketKind.Cubierta, new Vector2(+0.28f, 0.24f), 1)
+                    };
+                case "kitchen_ingredient_containers":
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("repisa_1", SocketKind.Repisa, new Vector2(-0.25f, 0.22f), 1),
+                        new FurnitureSocket("repisa_2", SocketKind.Repisa, new Vector2(+0.25f, 0.22f), 1)
+                    };
+                case "stove_01":
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("hornilla_izq", SocketKind.Hornilla, new Vector2(-0.45f, 0.32f), 1),
+                        new FurnitureSocket("hornilla_der", SocketKind.Hornilla, new Vector2(+0.45f, 0.32f), 1)
+                    };
+                case "grill_01":
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("hornilla_izq", SocketKind.Hornilla, new Vector2(-0.42f, 0.30f), 1),
+                        new FurnitureSocket("hornilla_der", SocketKind.Hornilla, new Vector2(+0.42f, 0.30f), 1)
+                    };
+                case "station_horno_industrial":
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("hornilla_izq", SocketKind.Hornilla, new Vector2(-0.40f, 0.30f), 1),
+                        new FurnitureSocket("hornilla_der", SocketKind.Hornilla, new Vector2(+0.40f, 0.30f), 1)
+                    };
+                case "station_freidora":
+                case "station_horno":
+                case "station_horno_stone":
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("hornilla_1", SocketKind.Hornilla, new Vector2(0f, 0.30f), 1)
+                    };
+                case "station_fregadero":
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("cubierta_izq", SocketKind.Cubierta, new Vector2(-0.42f, 0.24f), 1),
+                        new FurnitureSocket("cubierta_der", SocketKind.Cubierta, new Vector2(+0.42f, 0.24f), 1)
+                    };
+                case "station_refrigerador":
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("repisa_sup", SocketKind.Repisa, new Vector2(0f, 0.34f), 1)
+                    };
+                case "station_congelador":
+                case "station_microondas":
+                case "station_molino":
+                case "station_procesador":
+                case "station_batidora":
+                case "station_cafetera":
+                case "station_hervidor":
+                case "station_juguera":
+                case "station_tostadora":
+                case "station_marmitadulce":
+                case "station_prensalactea":
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("cubierta_1", SocketKind.Cubierta, new Vector2(0f, 0.26f), 1)
+                    };
+            }
+
+            if (so.category == FurnitureCategory.Cocina || so.category == FurnitureCategory.EstacionCrafting)
+            {
+                return new List<FurnitureSocket>
+                {
+                    new FurnitureSocket("cubierta_1", SocketKind.Cubierta, new Vector2(0f, 0.26f), 1)
+                };
+            }
+
+            return null;
+        }
+
+        internal static List<FurnitureSocket> BuildDefaultSocketsForStation(StationSO so)
+        {
+            if (so == null) return null;
+            switch (so.stationType)
+            {
+                case StationType.Cocina:
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("hornilla_izq", SocketKind.Hornilla, new Vector2(-0.45f, 0.32f), 1),
+                        new FurnitureSocket("hornilla_der", SocketKind.Hornilla, new Vector2(+0.45f, 0.32f), 1)
+                    };
+                case StationType.Parrilla:
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("hornilla_izq", SocketKind.Hornilla, new Vector2(-0.42f, 0.30f), 1),
+                        new FurnitureSocket("hornilla_der", SocketKind.Hornilla, new Vector2(+0.42f, 0.30f), 1)
+                    };
+                case StationType.HornoIndustrial:
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("hornilla_izq", SocketKind.Hornilla, new Vector2(-0.40f, 0.30f), 1),
+                        new FurnitureSocket("hornilla_der", SocketKind.Hornilla, new Vector2(+0.40f, 0.30f), 1)
+                    };
+                case StationType.Horno:
+                case StationType.Freidora:
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("hornilla_1", SocketKind.Hornilla, new Vector2(0f, 0.30f), 1)
+                    };
+                case StationType.MesaPreparacion:
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("cubierta_1", SocketKind.Cubierta, new Vector2(-0.45f, 0.22f), 1),
+                        new FurnitureSocket("cubierta_2", SocketKind.Cubierta, new Vector2(0f, 0.22f), 1),
+                        new FurnitureSocket("cubierta_3", SocketKind.Cubierta, new Vector2(+0.45f, 0.22f), 1)
+                    };
+                case StationType.MesaEntrega:
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("bandeja_1", SocketKind.Bandeja, new Vector2(-0.4375f, 0.140625f), 1),
+                        new FurnitureSocket("bandeja_2", SocketKind.Bandeja, new Vector2(0f, 0.140625f), 1),
+                        new FurnitureSocket("bandeja_3", SocketKind.Bandeja, new Vector2(+0.4375f, 0.140625f), 1)
+                    };
+                case StationType.Fregadero:
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("cubierta_izq", SocketKind.Cubierta, new Vector2(-0.42f, 0.24f), 1),
+                        new FurnitureSocket("cubierta_der", SocketKind.Cubierta, new Vector2(+0.42f, 0.24f), 1)
+                    };
+                case StationType.Refrigerador:
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("repisa_sup", SocketKind.Repisa, new Vector2(0f, 0.34f), 1)
+                    };
+                default:
+                    return new List<FurnitureSocket>
+                    {
+                        new FurnitureSocket("cubierta_1", SocketKind.Cubierta, new Vector2(0f, 0.26f), 1)
+                    };
+            }
+        }
+
+        private static int EnsureAllSurfaceHostsInScene(Scene scene)
+        {
+            if (!scene.IsValid() || !scene.isLoaded) return 0;
+
+            int ensured = 0;
+            var gridObjects = scene.GetRootGameObjects()
+                .SelectMany(r => r.GetComponentsInChildren<GridObject>(true))
+                .Where(g => g != null);
+
+            foreach (GridObject gridObj in gridObjects)
+            {
+                bool hasFurnitureSockets = gridObj.furnitureData != null &&
+                                           gridObj.furnitureData.sockets != null &&
+                                           gridObj.furnitureData.sockets.Count > 0;
+                CookingStation station = gridObj.GetComponent<CookingStation>();
+                bool hasStationSockets = station != null &&
+                                         station.stationData != null &&
+                                         station.stationData.sockets != null &&
+                                         station.stationData.sockets.Count > 0;
+
+                if (!hasFurnitureSockets && !hasStationSockets) continue;
+
+                FurnitureSocketHost host = gridObj.GetComponent<FurnitureSocketHost>();
+                if (host == null)
+                {
+                    host = gridObj.gameObject.AddComponent<FurnitureSocketHost>();
+                    ensured++;
+                }
+                host.EnsureSockets(allowPresentationRefresh: true);
+                EditorUtility.SetDirty(host);
+                EditorUtility.SetDirty(gridObj.gameObject);
+            }
+
+            return ensured;
+        }
+
+        private static int EnsureServingSpritesImported()
+        {
+            string[] names =
+            {
+                "bandeja_despacho",
+                "individual_greda",
+                "individual_elqui",
+                "plato_loza",
+                "vaso_agua",
+                "panera_amasado",
+                "cubiertos"
+            };
+            string[] folders =
+            {
+                "Assets/_Projet/Art/Furniture/Serving",
+                "Assets/_Projet/Resources/Furniture/Serving"
+            };
+            string candDir = "Assets/_Projet/Documentation/PlanLanzamiento/Arte/Candidatos/Emplatado_V1";
+            int count = 0;
+
+            foreach (string folder in folders)
+            {
+                if (!Directory.Exists(folder)) Directory.CreateDirectory(folder);
+                foreach (string name in names)
+                {
+                    string assetPath = $"{folder}/{name}.png";
+                    string candPath = $"{candDir}/{name}.png";
+                    if (!File.Exists(assetPath) && File.Exists(candPath))
+                    {
+                        File.Copy(candPath, assetPath, false);
+                        AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+                    }
+                    if (ConfigurePixelArtSingleSpriteImporter(assetPath, 16, SpriteAlignment.Center))
+                    {
+                        count++;
+                    }
+                }
+            }
+            return count;
+        }
+
+        private static int EnsureCruzVerdeFacadeImported()
+        {
+            string[] variants =
+            {
+                "facade_comercio_vicuna_right_cruz_verde.png",
+                "facade_comercio_vicuna_right_cruz_verde_dawn.png",
+                "facade_comercio_vicuna_right_cruz_verde_sunset.png",
+                "facade_comercio_vicuna_right_cruz_verde_night.png",
+                "facade_comercio_vicuna_right_cruz_verde_night_lit.png",
+                "facade_comercio_vicuna_right_cruz_verde_night_unlit.png",
+                "facade_comercio_vicuna_right_cruz_verde_closed.png",
+                "facade_comercio_vicuna_right_cruz_verde_closed_lit.png"
+            };
+            string[] folders =
+            {
+                "Assets/_Projet/Art/Exterior/Facades",
+                "Assets/_Projet/Resources/Exterior"
+            };
+            int count = 0;
+            foreach (string folder in folders)
+            {
+                foreach (string file in variants)
+                {
+                    string assetPath = $"{folder}/{file}";
+                    if (File.Exists(assetPath) && ConfigurePixelArtSingleSpriteImporter(assetPath, 16, SpriteAlignment.Center))
+                    {
+                        count++;
+                    }
+                }
+            }
+            return count;
+        }
+
+        private static bool ConfigurePixelArtSingleSpriteImporter(string assetPath, float ppu, SpriteAlignment alignment)
+        {
+            if (string.IsNullOrEmpty(assetPath)) return false;
+            var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+            if (importer == null) return false;
+
+            bool dirty = false;
+            if (importer.textureType != TextureImporterType.Sprite) { importer.textureType = TextureImporterType.Sprite; dirty = true; }
+            if (importer.spriteImportMode != SpriteImportMode.Single) { importer.spriteImportMode = SpriteImportMode.Single; dirty = true; }
+            if (Mathf.Abs(importer.spritePixelsPerUnit - ppu) > 0.01f) { importer.spritePixelsPerUnit = ppu; dirty = true; }
+            if (importer.filterMode != FilterMode.Point) { importer.filterMode = FilterMode.Point; dirty = true; }
+            if (importer.textureCompression != TextureImporterCompression.Uncompressed) { importer.textureCompression = TextureImporterCompression.Uncompressed; dirty = true; }
+            if (!importer.alphaIsTransparency) { importer.alphaIsTransparency = true; dirty = true; }
+            if (importer.mipmapEnabled) { importer.mipmapEnabled = false; dirty = true; }
+
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            if (settings.spriteAlignment != (int)alignment)
+            {
+                settings.spriteAlignment = (int)alignment;
+                importer.SetTextureSettings(settings);
+                dirty = true;
+            }
+
+            if (dirty)
+            {
+                importer.SaveAndReimport();
+            }
+            return true;
+        }
+
+        internal static int ConfigureDiningTableSocketsInScene(Scene scene)
+        {
+            if (!scene.IsValid() || !scene.isLoaded) return 0;
+            var tables = scene.GetRootGameObjects()
+                .SelectMany(r => r.GetComponentsInChildren<Table>(true))
+                .Where(t => t != null)
+                .ToList();
+
+            for (int i = 0; i < tables.Count; i++)
+            {
+                tables[i].SyncTableSocketsAndSlots();
+                EditorUtility.SetDirty(tables[i]);
+                var host = tables[i].GetComponent<FurnitureSocketHost>();
+                if (host != null) EditorUtility.SetDirty(host);
+            }
+            return tables.Count;
+        }
+
+        internal static int ConfigureDeliveryCounterTrayInScene(Scene scene)
+        {
+            if (!scene.IsValid() || !scene.isLoaded) return 0;
+            var counters = scene.GetRootGameObjects()
+                .SelectMany(r => r.GetComponentsInChildren<DeliveryCounter>(true))
+                .Where(c => c != null)
+                .ToList();
+
+            for (int i = 0; i < counters.Count; i++)
+            {
+                counters[i].EnsureCanonicalTrayVisual();
+                EditorUtility.SetDirty(counters[i]);
+            }
+            return counters.Count;
+        }
+
+        internal static bool AssignCruzVerdeFacadeInScene(Scene scene)
+        {
+            if (!scene.IsValid() || !scene.isLoaded) return false;
+            Sprite cruzVerdeDay = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_comercio_vicuna_right_cruz_verde.png");
+            if (cruzVerdeDay == null) return false;
+
+            var all = GetAllTransforms(scene);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Transform t = all[i];
+                if (t == null || !string.Equals(t.name, "Store_Farmacia_Cruz_Verde", StringComparison.Ordinal)) continue;
+
+                SpriteRenderer sr = t.GetComponent<SpriteRenderer>();
+                if (sr != null)
+                {
+                    sr.sprite = cruzVerdeDay;
+                    EditorUtility.SetDirty(sr);
+                }
+
+                // Actualizar variantes horarias en NightVariantController si el componente existe
+                var nvc = t.GetComponent<VillaDelChef.Environment.NightVariantController>();
+                if (nvc != null)
+                {
+                    nvc.daySprite = cruzVerdeDay;
+                    nvc.dawnSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_comercio_vicuna_right_cruz_verde_dawn.png") ?? cruzVerdeDay;
+                    nvc.sunsetSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_comercio_vicuna_right_cruz_verde_sunset.png") ?? cruzVerdeDay;
+                    nvc.nightSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_comercio_vicuna_right_cruz_verde_night_lit.png") ?? cruzVerdeDay;
+                    nvc.midnightSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_comercio_vicuna_right_cruz_verde_night_unlit.png") ?? nvc.nightSprite;
+                    EditorUtility.SetDirty(nvc);
+                }
+
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// VDC-K3: Abre 04_ShopInterior, elimina los compradores horneados (Shopper_*) que usen
+        /// personajes jugables/ayudante o no tengan sprite válido y guarda la escena limpia.
+        /// Sin EditorApplication.Exit (R30).
+        /// </summary>
+        [MenuItem("Tools/Villa del Chef/Tiendas/Limpiar Compradores Horneados en 04_ShopInterior", false, 196)]
+        public static void FixShopInteriorShoppersBatch()
+        {
+            Scene shopScene = EditorSceneManager.OpenScene(ShopInteriorScenePath, OpenSceneMode.Single);
+            if (!shopScene.IsValid())
+            {
+                Debug.LogError("[SceneRepair] FixShopInteriorShoppersBatch: No se pudo abrir 04_ShopInterior.unity.");
+                return;
+            }
+
+            int cleaned = CleanShopInteriorShoppers(shopScene);
+
+            EditorSceneManager.MarkSceneDirty(shopScene);
+            bool saved = EditorSceneManager.SaveScene(shopScene);
+            Debug.Log($"[SceneRepair] FixShopInteriorShoppersBatch completado: cleaned={cleaned}, saved={saved}.");
+        }
+
+        /// <summary>
+        /// Elimina en la escena de tienda interior los Shopper_* con personajes jugables/ayudante,
+        /// animaciones inválidas o sin sprite válido, dejando intactos a los comerciantes (NPCController).
+        /// </summary>
+        internal static int CleanShopInteriorShoppers(Scene scene)
+        {
+            if (!scene.IsValid() || !scene.isLoaded)
+                return 0;
+
+            var shoppersToRemove = new List<GameObject>();
+            var all = GetAllTransforms(scene);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Transform t = all[i];
+                if (t == null) continue;
+                if (!t.name.StartsWith("Shopper_", StringComparison.OrdinalIgnoreCase)) continue;
+
+                GameObject go = t.gameObject;
+                if (ShouldRemoveBakedShopper(go))
+                {
+                    shoppersToRemove.Add(go);
+                }
+            }
+
+            for (int i = 0; i < shoppersToRemove.Count; i++)
+            {
+                if (shoppersToRemove[i] != null)
+                {
+                    Object.DestroyImmediate(shoppersToRemove[i]);
+                }
+            }
+
+            return shoppersToRemove.Count;
+        }
+
+        private static bool ShouldRemoveBakedShopper(GameObject shopperGo)
+        {
+            if (shopperGo == null) return false;
+
+            SpriteRenderer sr = shopperGo.GetComponent<SpriteRenderer>();
+            if (sr == null || sr.sprite == null)
+                return true;
+
+            CharacterAppearanceController appearance = shopperGo.GetComponent<CharacterAppearanceController>();
+            CharacterSO character = appearance != null ? appearance.CurrentCharacter : null;
+            if (character != null)
+            {
+                if (character.selectableAsPlayer || character.selectableAsHelper)
+                    return true;
+                if (!character.HasValidWalkAndIdle())
+                    return true;
+            }
+
+            string spritePath = AssetDatabase.GetAssetPath(sr.sprite);
+            if (!string.IsNullOrEmpty(spritePath))
+            {
+                if (spritePath.IndexOf("Characters/Friends/", StringComparison.OrdinalIgnoreCase) >= 0)
+                    return true;
+            }
+
+            return false;
+        }
+
         [MenuItem("Tools/Villa del Chef/Urbanismo/Aplicar Reparacion Espacial y Tilemap", false, 199)]
         public static void ApplyAllFixes()
         {
@@ -82,7 +768,7 @@ namespace VillaDelChef.EditorTools
                 return;
             }
 
-            // 1. Alinear tiendas exteriores (Y=21, X=-18..18), Marina/Don Amaro y colliders NPC
+            // 1. Alinear tiendas exteriores (Y=21, X=-18..18), Marina/Don Eliseo y colliders NPC
             bool storefrontsOk = ShopDoorSetupEditor.SetupStorefrontsInternal();
             if (!storefrontsOk)
             {
@@ -115,7 +801,7 @@ namespace VillaDelChef.EditorTools
             AssetDatabase.SaveAssets();
             Debug.Log($"[SceneRepair] 02_Restaurant reparado y guardado={savedRestaurant}.");
 
-            // 4. Rehornear los 8 interiores de 04_ShopInterior.unity (colliders compensados + Don Amaro/Lucas/Sofia/Elena)
+            // 4. Rehornear los 8 interiores de 04_ShopInterior.unity (colliders compensados + Don Eliseo/Lucas/Sofia/Elena)
             ShopInteriorBakeEditor.BakeAllShopInteriors(false);
 
             // 5. Sincronizar 02_Restaurant_Plaza.unity desde la escena funcional reparada
@@ -233,6 +919,406 @@ namespace VillaDelChef.EditorTools
                 if (psr != null) psr.sortingOrder = 4;
                 EditorUtility.SetDirty(plantDispatch);
             }
+
+            ConfigureCanonicalKitchenSurfaceAnchors(scene);
+        }
+
+        private readonly struct KitchenPropAnchorSpec
+        {
+            public readonly string PropName;
+            public readonly string HostName;
+            public readonly string HostFurnitureId;
+            public readonly Vector2 LocalOffset;
+            public readonly float TopMargin;
+            public readonly int SortingOrderOffset;
+
+            public KitchenPropAnchorSpec(
+                string propName,
+                string hostName,
+                string hostFurnitureId,
+                Vector2 localOffset,
+                float topMargin,
+                int sortingOrderOffset = 1)
+            {
+                PropName = propName;
+                HostName = hostName;
+                HostFurnitureId = hostFurnitureId;
+                LocalOffset = localOffset;
+                TopMargin = topMargin;
+                SortingOrderOffset = sortingOrderOffset;
+            }
+        }
+
+        private static readonly KitchenPropAnchorSpec[] CanonicalKitchenPropSpecs =
+        {
+            // Tabla + cuchillo -> station_mesaamasado (14, 5)
+            new KitchenPropAnchorSpec("Prop_Prep_CuttingBoard", "CraftingStation_Mesa de Amasado", "station_mesaamasado", new Vector2(-0.42f, 0f), 0.35f, 1),
+            new KitchenPropAnchorSpec("Prop_Prep_ChefKnife", "CraftingStation_Mesa de Amasado", "station_mesaamasado", new Vector2(0.38f, 0f), 0.35f, 1),
+
+            // Frascos mise-en-place + batidora -> kitchen_worktop (16, 5)
+            new KitchenPropAnchorSpec("Prop_Prep_IngredientContainers", "Station_Mesa de Preparacion", "kitchen_worktop", new Vector2(-0.42f, 0f), 0.35f, 1),
+            new KitchenPropAnchorSpec("Prop_Prep_StandMixer", "Station_Mesa de Preparacion", "kitchen_worktop", new Vector2(0.45f, 0.03f), 0.35f, 1),
+
+            // Olla -> sobre la cocina a gas (stove_01) en la pared sur (y=1).
+            // Prop_SpiceShelf_Low es su propio mueble de piso en la casilla (8,1) (R15) y se asienta por separado.
+            new KitchenPropAnchorSpec("Prop_CookingPot", "Station_Cocina a Gas", "stove_01", new Vector2(-0.10f, 0f), 0.48f, 1),
+
+            // Escurridor de platos -> sobre la mesa de vajilla en (19, 1)
+            new KitchenPropAnchorSpec("Prop_DishRack", "Prop_DishCounterBase", null, new Vector2(0f, 0f), 0.20f, 1),
+        };
+
+        /// <summary>
+        /// Asigna KitchenSurfaceAnchor a los props decorativos de cocina en la escena dada,
+        /// enlazando cada prop a su mueble anfitrión canónico y ajustando posición y sortingOrder.
+        /// </summary>
+        internal static int ConfigureCanonicalKitchenSurfaceAnchors(Scene scene)
+        {
+            if (!scene.IsValid() || !scene.isLoaded)
+                return 0;
+
+            var all = GetAllTransforms(scene);
+            SeatCanonicalSpiceShelfOnFloor(scene, all);
+            all = GetAllTransforms(scene);
+
+            var gridObjects = scene.GetRootGameObjects()
+                .SelectMany(r => r.GetComponentsInChildren<GridObject>(true))
+                .Where(g => g != null)
+                .ToList();
+
+            int configured = 0;
+            SeatCanonicalSpiceShelfOnFloor(scene, all);
+
+            for (int i = 0; i < CanonicalKitchenPropSpecs.Length; i++)
+            {
+                KitchenPropAnchorSpec spec = CanonicalKitchenPropSpecs[i];
+                GameObject prop = FindInList(all, spec.PropName);
+                if (prop == null) continue;
+
+                GameObject hostObj = FindKitchenHost(all, gridObjects, spec.HostName, spec.HostFurnitureId);
+                if (hostObj == null)
+                {
+                    Debug.LogWarning($"[SceneRepair] No se encontró el anfitrión '{spec.HostName}' ({spec.HostFurnitureId}) para '{spec.PropName}'.");
+                    continue;
+                }
+
+                KitchenSurfaceAnchor anchor = prop.GetComponent<KitchenSurfaceAnchor>();
+                if (anchor == null) anchor = prop.AddComponent<KitchenSurfaceAnchor>();
+
+                anchor.ConfigureAndSnap(hostObj.transform, spec.LocalOffset, spec.TopMargin, spec.SortingOrderOffset);
+
+                SpriteRenderer propRenderer = prop.GetComponent<SpriteRenderer>();
+                if (propRenderer != null) EditorUtility.SetDirty(propRenderer);
+                EditorUtility.SetDirty(anchor);
+                EditorUtility.SetDirty(prop);
+                configured++;
+            }
+
+            return configured;
+        }
+
+        /// <summary>
+        /// VDC-K3 / R15: Asienta Prop_SpiceShelf_Low como mueble independiente en la casilla (8,1)
+        /// (worldY = -10.50, base dentro de -11..-10, sin invadir el corredor y=2) con sombra de contacto,
+        /// removiendo cualquier KitchenSurfaceAnchor obsoleto que lo elevara sobre la cocina a gas.
+        /// </summary>
+        private static void SeatCanonicalSpiceShelfOnFloor(Scene scene, List<Transform> all)
+        {
+            GameObject spiceShelf = FindInList(all, "Prop_SpiceShelf_Low");
+            if (spiceShelf == null) return;
+
+            KitchenSurfaceAnchor obsoleteAnchor = spiceShelf.GetComponent<KitchenSurfaceAnchor>();
+            if (obsoleteAnchor != null)
+            {
+                Object.DestroyImmediate(obsoleteAnchor);
+            }
+
+            if (spiceShelf.transform.parent != null &&
+                spiceShelf.transform.parent.name.StartsWith(FurnitureSocketHost.SocketPrefix, StringComparison.Ordinal))
+            {
+                GameObject stove = FindInList(all, "Station_Cocina a Gas");
+                Transform targetParent = stove != null ? stove.transform.parent : null;
+                spiceShelf.transform.SetParent(targetParent, true);
+            }
+
+            spiceShelf.transform.position = new Vector3(-7.45f, -10.50f, 0f);
+            spiceShelf.transform.localRotation = Quaternion.identity;
+            spiceShelf.transform.localScale = new Vector3(0.75f, 0.95f, 1f);
+
+            SpriteRenderer spiceSr = spiceShelf.GetComponent<SpriteRenderer>();
+            if (spiceSr != null)
+            {
+                if (spiceSr.sprite == null)
+                {
+                    AssignSprite(spiceShelf, "Assets/_Projet/Art/Furniture/Kitchen/Shelves/wall_shelf_spices.png", 5);
+                }
+                else if (spiceSr.sortingOrder < 2)
+                {
+                    spiceSr.sortingOrder = 5;
+                }
+                EditorUtility.SetDirty(spiceSr);
+            }
+
+            CharacterContactShadow contactShadow = CharacterContactShadow.Ensure(spiceShelf, spiceSr);
+            if (contactShadow != null)
+            {
+                Transform shadowChild = spiceShelf.transform.Find("ContactShadow");
+                if (shadowChild != null)
+                {
+                    shadowChild.localPosition = new Vector3(0f, -0.32f, 0f);
+                    shadowChild.localScale = new Vector3(1.15f, 0.85f, 1f);
+                    SpriteRenderer shadowSr = shadowChild.GetComponent<SpriteRenderer>();
+                    if (shadowSr != null && spiceSr != null)
+                    {
+                        shadowSr.sortingLayerID = spiceSr.sortingLayerID;
+                        shadowSr.sortingOrder = spiceSr.sortingOrder - 1;
+                        EditorUtility.SetDirty(shadowSr);
+                    }
+                    EditorUtility.SetDirty(shadowChild.gameObject);
+                }
+                EditorUtility.SetDirty(contactShadow);
+            }
+
+            EditorUtility.SetDirty(spiceShelf);
+        }
+
+        private readonly struct KitchenSocketHostSpec
+        {
+            public readonly string HostName;
+            public readonly string HostFurnitureId;
+            public readonly FurnitureSocket[] Sockets;
+
+            public KitchenSocketHostSpec(string hostName, string hostFurnitureId, FurnitureSocket[] sockets)
+            {
+                HostName = hostName;
+                HostFurnitureId = hostFurnitureId;
+                Sockets = sockets;
+            }
+        }
+
+        private readonly struct KitchenPropSocketBinding
+        {
+            public readonly string PropName;
+            public readonly string HostName;
+            public readonly string HostFurnitureId;
+            public readonly string SocketId;
+
+            public KitchenPropSocketBinding(string propName, string hostName, string hostFurnitureId, string socketId)
+            {
+                PropName = propName;
+                HostName = hostName;
+                HostFurnitureId = hostFurnitureId;
+                SocketId = socketId;
+            }
+        }
+
+        private static readonly KitchenSocketHostSpec[] CanonicalKitchenSocketHostSpecs =
+        {
+            new KitchenSocketHostSpec(
+                "CraftingStation_Mesa de Amasado",
+                "station_mesaamasado",
+                new[]
+                {
+                    new FurnitureSocket("tabla", SocketKind.Cubierta, new Vector2(-0.42f, 0.35f), 1),
+                    new FurnitureSocket("cuchillo", SocketKind.Cubierta, new Vector2(0.38f, 0.35f), 1)
+                }),
+            new KitchenSocketHostSpec(
+                "Station_Mesa de Preparacion",
+                "kitchen_worktop",
+                new[]
+                {
+                    new FurnitureSocket("frascos", SocketKind.Cubierta, new Vector2(-0.42f, 0.35f), 1),
+                    new FurnitureSocket("batidora", SocketKind.Cubierta, new Vector2(0.45f, 0.38f), 1),
+                    new FurnitureSocket("plato", SocketKind.Cubierta, new Vector2(0.00f, 0.32f), 1)
+                }),
+            new KitchenSocketHostSpec(
+                "Station_Cocina a Gas",
+                "stove_01",
+                new[]
+                {
+                    new FurnitureSocket("hornilla_izq", SocketKind.Hornilla, new Vector2(-0.28f, 0.34f), 1),
+                    new FurnitureSocket("hornilla_der", SocketKind.Hornilla, new Vector2(0.28f, 0.34f), 1)
+                }),
+            new KitchenSocketHostSpec(
+                "Prop_SpiceShelf_Low",
+                null,
+                new[]
+                {
+                    new FurnitureSocket("repisa_sup", SocketKind.Repisa, new Vector2(0.00f, 0.18f), 1),
+                    new FurnitureSocket("repisa_inf", SocketKind.Repisa, new Vector2(0.00f, -0.10f), 1)
+                }),
+            new KitchenSocketHostSpec(
+                "Prop_DishCounterBase",
+                null,
+                new[]
+                {
+                    new FurnitureSocket("escurridor", SocketKind.Cubierta, new Vector2(0.00f, 0.28f), 1)
+                }),
+            new KitchenSocketHostSpec(
+                "DeliveryCounter",
+                "counter_delivery",
+                new[]
+                {
+                    new FurnitureSocket("bandeja_1", SocketKind.Bandeja, new Vector2(-0.4375f, 0.140625f), 1),
+                    new FurnitureSocket("bandeja_2", SocketKind.Bandeja, new Vector2(0.00f,    0.140625f), 1),
+                    new FurnitureSocket("bandeja_3", SocketKind.Bandeja, new Vector2(0.4375f,  0.140625f), 1)
+                }),
+            new KitchenSocketHostSpec(
+                "Station_Parrilla de Hierro",
+                "grill_01",
+                new[] { new FurnitureSocket("hornilla_1", SocketKind.Hornilla, new Vector2(0.00f, 0.30f), 1) }),
+            new KitchenSocketHostSpec(
+                "Station_Freidora Profesional",
+                "station_freidora",
+                new[] { new FurnitureSocket("hornilla_1", SocketKind.Hornilla, new Vector2(0.00f, 0.30f), 1) }),
+            new KitchenSocketHostSpec(
+                "Station_Horno Industrial",
+                "station_horno_industrial",
+                new[] { new FurnitureSocket("hornilla_1", SocketKind.Hornilla, new Vector2(0.00f, 0.30f), 1) }),
+            new KitchenSocketHostSpec(
+                "Station_Horno a la Piedra",
+                "station_horno",
+                new[] { new FurnitureSocket("hornilla_1", SocketKind.Hornilla, new Vector2(0.00f, 0.30f), 1) }),
+            new KitchenSocketHostSpec("Station_Fregadero Doble", "station_fregadero", Array.Empty<FurnitureSocket>()),
+            new KitchenSocketHostSpec("Station_Refrigerador Alto", "station_refrigerador", Array.Empty<FurnitureSocket>()),
+            new KitchenSocketHostSpec("Station_Microondas Gourmet", "station_microondas", Array.Empty<FurnitureSocket>()),
+            new KitchenSocketHostSpec("CraftingStation_Procesador Culinario", "station_procesador", Array.Empty<FurnitureSocket>()),
+            new KitchenSocketHostSpec("CraftingStation_Molino de Grano", "station_molino", Array.Empty<FurnitureSocket>())
+        };
+
+        private static readonly KitchenPropSocketBinding[] CanonicalAuditPropBindings =
+        {
+            new KitchenPropSocketBinding("Prop_CookingPot", "Station_Cocina a Gas", "stove_01", "hornilla_izq"),
+            new KitchenPropSocketBinding("Prop_DishRack", "Prop_DishCounterBase", null, "escurridor"),
+            new KitchenPropSocketBinding("Prop_Prep_CuttingBoard", "CraftingStation_Mesa de Amasado", "station_mesaamasado", "tabla"),
+            new KitchenPropSocketBinding("Prop_Prep_ChefKnife", "CraftingStation_Mesa de Amasado", "station_mesaamasado", "cuchillo"),
+            new KitchenPropSocketBinding("Prop_Prep_IngredientContainers", "Station_Mesa de Preparacion", "kitchen_worktop", "frascos"),
+            new KitchenPropSocketBinding("Prop_Prep_StandMixer", "Station_Mesa de Preparacion", "kitchen_worktop", "batidora")
+        };
+
+        /// <summary>
+        /// VDC-K2: Configura FurnitureSocketHost en los muebles de cocina de la escena dada,
+        /// asigna sockets iniciales, enlaza dishSpawnPoint / dishSlots y reparenta los 6 props
+        /// de la auditoría como hijos de sus sockets.
+        /// </summary>
+        internal static int ConfigureCanonicalKitchenSockets(Scene scene, out int propsReparented)
+        {
+            propsReparented = 0;
+            if (!scene.IsValid() || !scene.isLoaded)
+                return 0;
+
+            var all = GetAllTransforms(scene);
+            SeatCanonicalSpiceShelfOnFloor(scene, all);
+            all = GetAllTransforms(scene);
+
+            var gridObjects = scene.GetRootGameObjects()
+                .SelectMany(r => r.GetComponentsInChildren<GridObject>(true))
+                .Where(g => g != null)
+                .ToList();
+
+            int hostsConfigured = 0;
+            for (int i = 0; i < CanonicalKitchenSocketHostSpecs.Length; i++)
+            {
+                KitchenSocketHostSpec spec = CanonicalKitchenSocketHostSpecs[i];
+                GameObject hostObj = FindKitchenHost(all, gridObjects, spec.HostName, spec.HostFurnitureId);
+                if (hostObj == null) continue;
+
+                FurnitureSocketHost host = hostObj.GetComponent<FurnitureSocketHost>();
+                if (host == null) host = hostObj.AddComponent<FurnitureSocketHost>();
+
+                host.sockets = new List<FurnitureSocket>();
+                if (spec.Sockets != null)
+                {
+                    for (int s = 0; s < spec.Sockets.Length; s++)
+                    {
+                        FurnitureSocket def = spec.Sockets[s];
+                        host.sockets.Add(new FurnitureSocket(def.id, def.kind, def.localPos, def.sortingOffset));
+                    }
+                }
+
+                host.EnsureSockets(allowPresentationRefresh: true);
+
+                // Enlazar dishSpawnPoint en estaciones de cocina
+                CookingStation cookingStation = hostObj.GetComponent<CookingStation>();
+                if (cookingStation != null)
+                {
+                    Transform burner = host.GetFreeSocket(SocketKind.Hornilla) ?? host.GetFreeSocket(SocketKind.Cubierta);
+                    if (burner != null)
+                    {
+                        cookingStation.dishSpawnPoint = burner;
+                        EditorUtility.SetDirty(cookingStation);
+                    }
+                }
+
+                // Enlazar dishSlots en DeliveryCounter
+                DeliveryCounter deliveryCounter = hostObj.GetComponent<DeliveryCounter>();
+                if (deliveryCounter != null)
+                {
+                    deliveryCounter.dishSlots = new List<Transform>();
+                    for (int s = 0; s < host.sockets.Count; s++)
+                    {
+                        if (host.sockets[s].kind == SocketKind.Bandeja)
+                        {
+                            Transform slotTr = host.GetSocket(host.sockets[s].id);
+                            if (slotTr != null) deliveryCounter.dishSlots.Add(slotTr);
+                        }
+                    }
+                    EditorUtility.SetDirty(deliveryCounter);
+                }
+
+                EditorUtility.SetDirty(host);
+                EditorUtility.SetDirty(hostObj);
+                hostsConfigured++;
+            }
+
+            // Reparentar los 6 props decorativos de la auditoría bajo sus sockets correspondientes
+            all = GetAllTransforms(scene);
+            for (int i = 0; i < CanonicalAuditPropBindings.Length; i++)
+            {
+                KitchenPropSocketBinding binding = CanonicalAuditPropBindings[i];
+                GameObject prop = FindInList(all, binding.PropName);
+                if (prop == null) continue;
+
+                GameObject hostObj = FindKitchenHost(all, gridObjects, binding.HostName, binding.HostFurnitureId);
+                if (hostObj == null) continue;
+
+                FurnitureSocketHost host = hostObj.GetComponent<FurnitureSocketHost>();
+                if (host == null) continue;
+
+                if (host.AttachDecorativeProp(binding.SocketId, prop, applySorting: true))
+                {
+                    SpriteRenderer propSr = prop.GetComponent<SpriteRenderer>();
+                    if (propSr != null) EditorUtility.SetDirty(propSr);
+                    EditorUtility.SetDirty(prop);
+                    propsReparented++;
+                }
+            }
+
+            return hostsConfigured;
+        }
+
+        private static GameObject FindKitchenHost(
+            List<Transform> all,
+            List<GridObject> gridObjects,
+            string hostName,
+            string furnitureId)
+        {
+            GameObject byName = FindInList(all, hostName);
+            if (byName != null) return byName;
+
+            if (!string.IsNullOrEmpty(furnitureId))
+            {
+                for (int i = 0; i < gridObjects.Count; i++)
+                {
+                    GridObject go = gridObjects[i];
+                    if (go != null && go.furnitureData != null &&
+                        string.Equals(go.furnitureData.furnitureID, furnitureId, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return go.gameObject;
+                    }
+                }
+            }
+
+            return null;
         }
 
         private static void RepairKitchenStationsAndFloor(Scene scene)

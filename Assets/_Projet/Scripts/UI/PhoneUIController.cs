@@ -10,6 +10,7 @@ using UnityEngine.UI;
 using VillaDelChef.Characters;
 using VillaDelChef.Core;
 using VillaDelChef.Economy;
+using VillaDelChef.Environment;
 using VillaDelChef.Inventory;
 using VillaDelChef.Managers;
 using VillaDelChef.Phone;
@@ -27,7 +28,7 @@ namespace VillaDelChef.UI
     /// 2. Inicio del Teléfono (Smartphone con notch elegante, barra de estado, reloj en tiempo real, 5 apps estilo squircle y banner casona).
     /// 3. Tienda Online (Catálogo por categorías con pestañas verdes activas, tarjetas de producto 2 columnas con stock y precio en monedas de oro, selector de modo de entrega inmediata  vs paquete , y compra segura).
     /// 4. Paquetes y Entregas (Seguimiento en vivo con barra de progreso, camión de entrega , aceleración express y reclamo al inventario).
-    /// 5. Música (Subtabs para Spotify, YouTube Music y Radio Local; carátula 'Café y Amigos', controles circulares y control de volumen).
+    /// 5. Música: Radio Elqui es la única app de música visible (R29). Las antiguas pestañas de Spotify y YouTube Music quedaron desactivadas: ver IDEA_MUSICA_REACCIONES_CLIENTES.md.
     /// 6. Chat Social (Subtabs Conversaciones / Amigos / Perfil, contactos con avatares y badges rojos, burbujas de diálogo verdes/crema con sombras y respuestas rápidas).
     /// 7. Mi Perfil (Avatar del protagonista real, título honorífico de chef, saldo y nivel).
     /// </summary>
@@ -45,7 +46,7 @@ namespace VillaDelChef.UI
             }
         }
 
-        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes, Recetario, RecetaPagina, RecetarioLaboratorio, Misiones, Multijugador, Mapa }
+        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes, Recetario, RecetaPagina, RecetarioLaboratorio, Misiones, Multijugador, Mapa, Milagros, MiDia, Personal, Album, Ajustes }
         public enum ShopCategory { Todos = 0, Verduras = 1, Carnes = 2, Despensa = 3, Condimentos = 4, Procesados = 5, Semillas = 6, Decoracion = 7 }
         public enum ChatSubtab { Conversaciones, Amigos }
 
@@ -65,6 +66,9 @@ namespace VillaDelChef.UI
         private Text phoneTabBadgeText;
         private GameObject phoneTabBadgeObj;
         private Text statusBarClock;
+        private Text statusBarPhaseText;
+        private Text statusBarGoldText;
+        private Text statusBarStarsText;
         private Text statusToast;
         private float toastRemaining;
         private ScrollRect contentScroll;
@@ -127,8 +131,10 @@ namespace VillaDelChef.UI
         private Sprite bubbleOutSprite;
         private Sprite homeBannerSprite;
         private Sprite albumCafeSprite;
+#if VDC_ENABLE_STREAMING_BRIDGES // Futuro: ver IDEA_MUSICA_REACCIONES_CLIENTES.md
         private Sprite spotifyLogo;
         private Sprite youtubeLogo;
+#endif
         private Sprite radioLogo;
 
         // Sprites de Iconos de Apps (Alta Resolución 128x128)
@@ -162,8 +168,10 @@ namespace VillaDelChef.UI
         private static readonly Color GoldenTitle = new Color(0.48f, 0.28f, 0.09f, 1f);
         private static readonly Color DarkText = new Color(0.16f, 0.14f, 0.13f, 1f);
         private static readonly Color MutedText = new Color(0.34f, 0.32f, 0.29f, 1f);
+        private static readonly Color RadioElquiGreen = new Color(0.12f, 0.84f, 0.38f, 1f);
+#if VDC_ENABLE_STREAMING_BRIDGES // Futuro: ver IDEA_MUSICA_REACCIONES_CLIENTES.md
         private static readonly Color SpotifyDark = new Color(0.08f, 0.09f, 0.11f, 1f);
-        private static readonly Color SpotifyGreen = new Color(0.12f, 0.84f, 0.38f, 1f);
+#endif
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void RegisterSceneHook()
@@ -177,7 +185,7 @@ namespace VillaDelChef.UI
             if (scene.name == "00_Boot" || scene.name == "01_MainMenu") return;
             if (active != null && active.phoneCanvas != null && active.phoneTab != null) return;
 
-            if (scene.name.StartsWith("02_Restaurant") || scene.name == "Restaurant" || UnityEngine.Object.FindAnyObjectByType<HUDController>(FindObjectsInactive.Include) != null)
+            if (scene.name.StartsWith("02_Restaurant") || scene.name == "Restaurant" || scene.name == "05_Vicuna" || UnityEngine.Object.FindAnyObjectByType<HUDController>(FindObjectsInactive.Include) != null)
             {
                 EnsureInstalled();
             }
@@ -222,10 +230,9 @@ namespace VillaDelChef.UI
                 return existing;
             }
 
+            CustomRadioManager.EnsurePersistentInstance();
             GameObject go = new GameObject("VillaPhone_Runtime");
             go.AddComponent<PhoneShopService>();
-            go.AddComponent<CustomRadioManager>();
-            go.AddComponent<UnifiedMusicHub>();
             var controller = go.AddComponent<PhoneUIController>();
             controller.EnsureUIBuilt();
             if (controller.phoneTab != null)
@@ -244,8 +251,14 @@ namespace VillaDelChef.UI
             if (active != null && active != this) { Destroy(gameObject); return; }
             active = this;
             shop = GetComponent<PhoneShopService>();
-            if (GetComponent<CustomRadioManager>() == null) gameObject.AddComponent<CustomRadioManager>();
-            if (GetComponent<UnifiedMusicHub>() == null) gameObject.AddComponent<UnifiedMusicHub>();
+            if (CustomRadioManager.Instance == null && GetComponent<CustomRadioManager>() == null)
+            {
+                CustomRadioManager.EnsurePersistentInstance();
+            }
+            else if (UnifiedMusicHub.Instance == null && GetComponent<UnifiedMusicHub>() == null)
+            {
+                CustomRadioManager.EnsurePersistentInstance();
+            }
 
             LoadResources();
             BuildUI();
@@ -271,6 +284,8 @@ namespace VillaDelChef.UI
         {
             GameEvents.OnClockTick += HandleClockTick;
             GameEvents.OnBuildModeToggled += HandleBuildModeToggled;
+            GameEvents.OnCoinsChanged += HandleGoldChanged;
+            GameEvents.OnReputationChanged += HandleReputationChanged;
             if (IsBuildModeBlocked)
             {
                 HandleBuildModeToggled(true);
@@ -280,6 +295,8 @@ namespace VillaDelChef.UI
         private void OnDisable()
         {
             GameEvents.OnClockTick -= HandleClockTick;
+            GameEvents.OnCoinsChanged -= HandleGoldChanged;
+            GameEvents.OnReputationChanged -= HandleReputationChanged;
             DisconnectMusicHub();
             GameEvents.OnBuildModeToggled -= HandleBuildModeToggled;
         }
@@ -331,6 +348,16 @@ namespace VillaDelChef.UI
             RefreshClockDisplay(hour, minute);
         }
 
+        private void HandleGoldChanged(int newGold)
+        {
+            RefreshStatusBar();
+        }
+
+        private void HandleReputationChanged(int newReputation)
+        {
+            RefreshStatusBar();
+        }
+
         private void OnDestroy()
         {
             DisconnectMusicHub();
@@ -359,8 +386,10 @@ namespace VillaDelChef.UI
             bubbleOutSprite = Resources.Load<Sprite>("UI/Phone/ui_chat_bubble_out_9slice");
             homeBannerSprite = Resources.Load<Sprite>("UI/Phone/phone_home_banner");
             albumCafeSprite = Resources.Load<Sprite>("UI/Phone/phone_album_cafe");
+#if VDC_ENABLE_STREAMING_BRIDGES // Futuro: ver IDEA_MUSICA_REACCIONES_CLIENTES.md
             spotifyLogo = Resources.Load<Sprite>("UI/Phone/icon_spotify");
             youtubeLogo = Resources.Load<Sprite>("UI/Phone/icon_youtube");
+#endif
             radioLogo = Resources.Load<Sprite>("UI/Phone/icon_retro_radio");
 
             iconShop = Resources.Load<Sprite>("UI/Phone/icon_app_shop");
@@ -371,6 +400,7 @@ namespace VillaDelChef.UI
             iconMessages = Resources.Load<Sprite>("UI/Phone/icon_app_messages");
             LoadRecipeBookResources();
             LoadMissionsResources();
+            LoadMilagrosResources();
 
             avatarSofia = Resources.Load<Sprite>("UI/Phone/avatar_sofia") ?? Resources.Load<Sprite>("UI/Phone/Avatars/sofia");
             avatarDiegoSerena = Resources.Load<Sprite>("UI/Phone/avatar_diego_serena") ?? Resources.Load<Sprite>("UI/Phone/Avatars/diego_serena");
@@ -519,17 +549,174 @@ namespace VillaDelChef.UI
         /// </summary>
         public void RefreshClockDisplay(int? hour = null, int? minute = null)
         {
-            if (statusBarClock == null) return;
-            if (hour.HasValue && minute.HasValue)
+            if (statusBarClock != null)
             {
-                statusBarClock.text = $"{hour.Value:D2}:{minute.Value:D2}";
+                if (hour.HasValue && minute.HasValue)
+                {
+                    statusBarClock.text = $"{hour.Value:D2}:{minute.Value:D2}";
+                }
+                else
+                {
+                    statusBarClock.text = WorldClockManager.Instance != null
+                        ? WorldClockManager.Instance.GetFormattedTimeString()
+                        : DateTime.Now.ToString("HH:mm");
+                }
             }
-            else
+
+            RefreshStatusBarDetails(hour, minute);
+        }
+
+        /// <summary>
+        /// Actualiza la barra de estado superior con hora del juego, fase (sol/atardecer/luna),
+        /// oro disponible y estrellas del restaurante (VDC-PH-03).
+        /// </summary>
+        public void RefreshStatusBar(int? hour = null, int? minute = null)
+        {
+            RefreshClockDisplay(hour, minute);
+        }
+
+        private void RefreshStatusBarDetails(int? hour = null, int? minute = null)
+        {
+            float currentHour = hour.HasValue
+                ? hour.Value + (minute.GetValueOrDefault() / 60f)
+                : DayPhaseSchedule.GetCurrentHour();
+            DayPhase phase = DayPhaseSchedule.GetPhase(currentHour);
+
+            if (statusBarPhaseText != null)
             {
-                statusBarClock.text = WorldClockManager.Instance != null
-                    ? WorldClockManager.Instance.GetFormattedTimeString()
-                    : DateTime.Now.ToString("HH:mm");
+                statusBarPhaseText.text = GetDayPhaseIconSymbol(phase);
+                statusBarPhaseText.color = GetDayPhaseColor(phase);
             }
+
+            if (statusBarGoldText != null)
+            {
+                int coins = EconomyManager.Instance != null
+                    ? EconomyManager.Instance.Coins
+                    : (SaveManager.Instance?.CurrentSave?.coins ?? 0);
+                statusBarGoldText.text = ChileanCurrency.Format(coins);
+            }
+
+            if (statusBarStarsText != null)
+            {
+                float stars = ReputationMilestones.ReadCurrentStars();
+                statusBarStarsText.text = $"★ {stars:0.0}";
+            }
+        }
+
+        public static string GetDayPhaseIconSymbol(DayPhase phase)
+        {
+            switch (phase)
+            {
+                case DayPhase.Dawn:
+                case DayPhase.Day:
+                    return "☀";
+                case DayPhase.Sunset:
+                    return "◑";
+                case DayPhase.Night:
+                case DayPhase.DeepNight:
+                default:
+                    return "☾";
+            }
+        }
+
+        public static string GetDayPhaseDisplayName(DayPhase phase)
+        {
+            switch (phase)
+            {
+                case DayPhase.Dawn:
+                    return "Mañana";
+                case DayPhase.Day:
+                    return "Sol";
+                case DayPhase.Sunset:
+                    return "Atardecer";
+                case DayPhase.Night:
+                case DayPhase.DeepNight:
+                default:
+                    return "Luna";
+            }
+        }
+
+        private static Color GetDayPhaseColor(DayPhase phase)
+        {
+            switch (phase)
+            {
+                case DayPhase.Dawn:
+                case DayPhase.Day:
+                    return new Color(0.84f, 0.56f, 0.08f, 1f);
+                case DayPhase.Sunset:
+                    return new Color(0.82f, 0.36f, 0.14f, 1f);
+                case DayPhase.Night:
+                case DayPhase.DeepNight:
+                default:
+                    return new Color(0.24f, 0.30f, 0.56f, 1f);
+            }
+        }
+
+        /// <summary>
+        /// Construye la línea de clima, estación y evento activo del Valle de Elqui
+        /// consultando SeasonManager cuando existe (VDC-PH-03).
+        /// </summary>
+        public static string BuildClimateSeasonLine(SeasonManager seasonMgr = null, DayPhase? phaseOverride = null)
+        {
+            SeasonManager mgr = seasonMgr != null ? seasonMgr : SeasonManager.Instance;
+            DayPhase phase = phaseOverride ?? DayPhaseSchedule.GetPhase(DayPhaseSchedule.GetCurrentHour());
+            string phaseWeather = phase == DayPhase.Sunset
+                ? "Atardecer cálido"
+                : (phase == DayPhase.Night || phase == DayPhase.DeepNight)
+                    ? "Noche estrellada"
+                    : "Cielo despejado";
+
+            if (mgr != null && mgr.CurrentSeason != null)
+            {
+                string seasonName = !string.IsNullOrEmpty(mgr.CurrentSeason.seasonName)
+                    ? mgr.CurrentSeason.seasonName
+                    : mgr.CurrentSeason.seasonID;
+
+                string activeEventName = null;
+                IReadOnlyList<SeasonalEvent> events = mgr.ActiveEvents;
+                if (events != null)
+                {
+                    for (int i = 0; i < events.Count; i++)
+                    {
+                        if (events[i] != null && !string.IsNullOrEmpty(events[i].eventName))
+                        {
+                            activeEventName = events[i].eventName;
+                            break;
+                        }
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(activeEventName))
+                {
+                    return $"{seasonName} · {phaseWeather} · {activeEventName}";
+                }
+
+                return $"{seasonName} · {phaseWeather}";
+            }
+
+            return $"Valle de Elqui · {phaseWeather}";
+        }
+
+        public static int GetUnreadMessagesCount(VillaDelChef.Narrative.VillageMessageService service = null)
+        {
+            VillaDelChef.Narrative.VillageMessageService svc = service != null ? service : VillaDelChef.Narrative.VillageMessageService.Instance;
+            if (svc == null) return 0;
+
+            List<VillaDelChef.Narrative.VillageMessage> messages = svc.GetMessagesForPhone();
+            if (messages == null || messages.Count == 0) return 0;
+
+            int unread = 0;
+            for (int i = 0; i < messages.Count; i++)
+            {
+                if (!messages[i].isRead) unread++;
+            }
+            return unread;
+        }
+
+        private static Sprite LoadAppIcon(string appId, Sprite fallback)
+        {
+            if (string.IsNullOrEmpty(appId)) return fallback;
+            return LoadSprite("UI/Phone/icon_app_" + appId) ?? fallback;
         }
 
         private void ApplyPhoneReveal()
@@ -715,7 +902,7 @@ namespace VillaDelChef.UI
             viewport.anchorMin = Vector2.zero;
             viewport.anchorMax = Vector2.one;
             viewport.offsetMin = new Vector2(12f, 16f);
-            viewport.offsetMax = new Vector2(-12f, -96f);
+            viewport.offsetMax = new Vector2(-12f, -92f);
             viewport.gameObject.AddComponent<RectMask2D>();
             ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
             contentScroll = scroll;
@@ -833,7 +1020,7 @@ namespace VillaDelChef.UI
 
         private void BuildTopBar(RectTransform parent)
         {
-            // Barra de Estado (Signal, Reloj, Batería) aislada en sub-Canvas para no invalidar todo el teléfono al avanzar el reloj
+            // Barra de Estado (Fase, Reloj, Oro, Estrellas) aislada en sub-Canvas para no invalidar todo el teléfono al avanzar el reloj
             RectTransform statusBar = NewUIObject("StatusBar", parent).GetComponent<RectTransform>();
             Canvas statusSubCanvas = statusBar.gameObject.AddComponent<Canvas>();
             statusSubCanvas.overrideSorting = false;
@@ -841,34 +1028,47 @@ namespace VillaDelChef.UI
             statusBar.anchorMin = new Vector2(0, 1);
             statusBar.anchorMax = new Vector2(1, 1);
             statusBar.pivot = new Vector2(0.5f, 1);
-            statusBar.sizeDelta = new Vector2(0, 28f);
+            statusBar.sizeDelta = new Vector2(0, 32f);
             statusBar.anchoredPosition = new Vector2(0, 0);
 
-            Text signal = AddLabel(statusBar, "Villa del Chef", 14, TextAnchor.MiddleLeft, DarkText, true, 28);
-            signal.rectTransform.anchorMin = new Vector2(0, 0);
-            signal.rectTransform.anchorMax = new Vector2(0.35f, 1);
-            signal.rectTransform.offsetMin = new Vector2(16, 0);
-            signal.rectTransform.offsetMax = Vector2.zero;
+            statusBarPhaseText = AddLabel(statusBar, "☀", 16, TextAnchor.MiddleCenter, GoldenTitle, true, 30);
+            statusBarPhaseText.name = "StatusBarPhaseIcon";
+            statusBarPhaseText.rectTransform.anchorMin = new Vector2(0f, 0f);
+            statusBarPhaseText.rectTransform.anchorMax = new Vector2(0.11f, 1f);
+            statusBarPhaseText.rectTransform.offsetMin = new Vector2(10f, 0f);
+            statusBarPhaseText.rectTransform.offsetMax = Vector2.zero;
 
             string initialClock = WorldClockManager.Instance != null ? WorldClockManager.Instance.GetFormattedTimeString() : DateTime.Now.ToString("HH:mm");
-            statusBarClock = AddLabel(statusBar, initialClock, 16, TextAnchor.MiddleCenter, DarkText, true, 28);
-            statusBarClock.rectTransform.anchorMin = new Vector2(0.35f, 0);
-            statusBarClock.rectTransform.anchorMax = new Vector2(0.65f, 1);
-            statusBarClock.rectTransform.offsetMin = statusBarClock.rectTransform.offsetMax = Vector2.zero;
+            statusBarClock = AddLabel(statusBar, initialClock, 15, TextAnchor.MiddleLeft, DarkText, true, 30);
+            statusBarClock.name = "StatusBarClock";
+            statusBarClock.rectTransform.anchorMin = new Vector2(0.11f, 0f);
+            statusBarClock.rectTransform.anchorMax = new Vector2(0.36f, 1f);
+            statusBarClock.rectTransform.offsetMin = new Vector2(2f, 0f);
+            statusBarClock.rectTransform.offsetMax = Vector2.zero;
 
-            Text battery = AddLabel(statusBar, "Elqui", 14, TextAnchor.MiddleRight, MutedText, true, 28);
-            battery.rectTransform.anchorMin = new Vector2(0.65f, 0);
-            battery.rectTransform.anchorMax = new Vector2(1, 1);
-            battery.rectTransform.offsetMin = Vector2.zero;
-            battery.rectTransform.offsetMax = new Vector2(-16, 0);
+            statusBarGoldText = AddLabel(statusBar, "$0", 14, TextAnchor.MiddleRight, GoldenTitle, true, 30);
+            statusBarGoldText.name = "StatusBarGold";
+            statusBarGoldText.rectTransform.anchorMin = new Vector2(0.36f, 0f);
+            statusBarGoldText.rectTransform.anchorMax = new Vector2(0.74f, 1f);
+            statusBarGoldText.rectTransform.offsetMin = Vector2.zero;
+            statusBarGoldText.rectTransform.offsetMax = new Vector2(-6f, 0f);
+
+            statusBarStarsText = AddLabel(statusBar, "★ 0.0", 14, TextAnchor.MiddleRight, WarmAmber, true, 30);
+            statusBarStarsText.name = "StatusBarStars";
+            statusBarStarsText.rectTransform.anchorMin = new Vector2(0.74f, 0f);
+            statusBarStarsText.rectTransform.anchorMax = new Vector2(1f, 1f);
+            statusBarStarsText.rectTransform.offsetMin = Vector2.zero;
+            statusBarStarsText.rectTransform.offsetMax = new Vector2(-12f, 0f);
+
+            RefreshStatusBar();
 
             // Barra de Navegación de App (Botón Atrás, Título, Botón Cerrar)
             RectTransform navBar = NewUIObject("NavBar", parent).GetComponent<RectTransform>();
             navBar.anchorMin = new Vector2(0, 1);
             navBar.anchorMax = new Vector2(1, 1);
             navBar.pivot = new Vector2(0.5f, 1);
-            navBar.sizeDelta = new Vector2(0, 60f);
-            navBar.anchoredPosition = new Vector2(0, -28f);
+            navBar.sizeDelta = new Vector2(0, 56f);
+            navBar.anchoredPosition = new Vector2(0, -32f);
 
             // Botón Atrás
             CreateNavButton(navBar, "BackBtn", "<", new Vector2(32, 0), () =>
@@ -957,6 +1157,11 @@ namespace VillaDelChef.UI
                 case View.Carta: ShowDishMenu(); break;
                 case View.Multijugador: ShowMultijugador(); break;
                 case View.Mapa: ShowMapa(); break;
+                case View.Milagros: ShowMilagros(); break;
+                case View.MiDia: ShowMiDia(); break;
+                case View.Personal: ShowPersonal(); break;
+                case View.Album: ShowAlbum(); break;
+                case View.Ajustes: ShowAjustes(); break;
                 default: ShowHome(); break;
             }
         }
@@ -964,7 +1169,7 @@ namespace VillaDelChef.UI
         private void NavigateBack()
         {
             if (currentView == View.RecetaPagina || currentView == View.RecetarioLaboratorio) ShowRecipeBook();
-            else if (currentView == View.Recetario || currentView == View.Misiones || currentView == View.Multijugador || currentView == View.Mapa) ShowHome();
+            else if (currentView == View.Recetario || currentView == View.Misiones || currentView == View.Multijugador || currentView == View.Mapa || currentView == View.Milagros) ShowHome();
             else if (currentView == View.Carrito || currentView == View.CarritoResultado) ShowShop();
             else if (currentView == View.CartaDetalle) ShowDishMenu();
             else if (currentView != View.Inicio) ShowHome();
@@ -973,7 +1178,9 @@ namespace VillaDelChef.UI
 
         private void RefreshBadge()
         {
-            int ready = Shop != null ? Shop.ReadyParcelCount() : 0;
+            int ready = (Shop != null ? Shop.ReadyParcelCount() : 0)
+                      + GetClaimableMissionsCount()
+                      + GetUnreadMessagesCount();
             if (phoneTabBadgeObj != null)
             {
                 phoneTabBadgeObj.SetActive(ready > 0);
@@ -1004,165 +1211,181 @@ namespace VillaDelChef.UI
         }
 
         // =========================================================================
-        // PANTALLA 1: INICIO DEL TELÉFONO (Mockup 2 Panel 2)
+        // PANTALLA 1: INICIO DEL TELÉFONO (Lanzador 4x4 Canónico — VDC-PH-03)
         // =========================================================================
         public void ShowHome()
         {
+            if (screenContent == null) EnsureUIBuilt();
             BeginScreen(View.Inicio, "TELÉFONO");
+            RefreshStatusBar();
 
-            // 1. Tarjeta de Bienvenida: Logo 'Villa del Chef' + Subtítulo con alto contraste
-            RectTransform logoCard = AddCard("LogoCard", 100);
-            VerticalLayoutGroup lvlg = logoCard.gameObject.AddComponent<VerticalLayoutGroup>();
-            lvlg.childAlignment = TextAnchor.MiddleCenter;
-            lvlg.childControlWidth = true;
-            lvlg.childControlHeight = true;
-            lvlg.childForceExpandWidth = true;
-            lvlg.childForceExpandHeight = false;
-            lvlg.spacing = 3;
-            lvlg.padding = new RectOffset(12, 12, 8, 8);
+            // 1. Widget principal: Próximo objetivo (reutiliza QuestHUDTrackerUI) + Clima / Estación / Evento
+            BuildNextObjectiveWidget();
 
-            Text logoTxt = AddLabel(logoCard, "Villa del Chef", 28, TextAnchor.MiddleCenter, GoldenTitle, true, 40);
-            logoTxt.font = titleFont;
-            AddTextShadow(logoTxt, new Color(0.15f, 0.08f, 0.02f, 0.12f), new Vector2(0.5f, -0.5f));
-            AddLabel(logoCard, "Tu rincón del Valle de Elqui", 18, TextAnchor.MiddleCenter, DarkText, false, 24);
-
-            // Eight apps in four balanced rows (Tienda/Paquetes/Musica, Social/Amigos/Perfil, Recetario/Misiones, Mapa/Multijugador).
-            RectTransform gridContainer = AddCard("AppGridContainer", 518);
+            // 2. Grilla 4x4 uniforme con 16 aplicaciones
+            RectTransform gridContainer = AddCard("AppGridContainer", 464);
             VerticalLayoutGroup gvlg = gridContainer.gameObject.AddComponent<VerticalLayoutGroup>();
             gvlg.childAlignment = TextAnchor.MiddleCenter;
             gvlg.childControlWidth = true;
             gvlg.childControlHeight = true;
             gvlg.childForceExpandWidth = true;
             gvlg.childForceExpandHeight = false;
-            gvlg.spacing = 12;
-            gvlg.padding = new RectOffset(12, 12, 12, 12);
-
-            // Fila 1: Tienda, Paquetes, Música (3 columnas)
-            RectTransform row1 = NewUIObject("Row1_Apps", gridContainer).GetComponent<RectTransform>();
-            HorizontalLayoutGroup r1hlg = row1.gameObject.AddComponent<HorizontalLayoutGroup>();
-            r1hlg.childAlignment = TextAnchor.MiddleCenter;
-            r1hlg.childControlWidth = true;
-            r1hlg.childControlHeight = true;
-            r1hlg.childForceExpandWidth = true;
-            r1hlg.childForceExpandHeight = true;
-            r1hlg.spacing = 12;
-            LayoutElement r1le = row1.gameObject.AddComponent<LayoutElement>();
-            r1le.minHeight = 114;
-            r1le.preferredHeight = 114;
+            gvlg.spacing = 8;
+            gvlg.padding = new RectOffset(10, 10, 10, 10);
 
             int readyParcels = Shop != null ? Shop.ReadyParcelCount() : 0;
-            CreateAppTile(row1, "Tienda", iconShop, ShowShop, 0);
-            CreateAppTile(row1, "Paquetes", iconParcels, ShowPaquetes, readyParcels);
-            CreateAppTile(row1, "Radio Elqui", iconMusic, ShowMusic, 0);
+            int claimableMissions = GetClaimableMissionsCount();
+            int unreadMessages = GetUnreadMessagesCount();
 
-            // Second row: chat, messages, profile and dish catalog.
-            RectTransform row2 = NewUIObject("Row2_Apps", gridContainer).GetComponent<RectTransform>();
-            HorizontalLayoutGroup r2hlg = row2.gameObject.AddComponent<HorizontalLayoutGroup>();
-            r2hlg.childAlignment = TextAnchor.MiddleCenter;
-            r2hlg.childControlWidth = true;
-            r2hlg.childControlHeight = true;
-            r2hlg.childForceExpandWidth = true;
-            r2hlg.childForceExpandHeight = true;
-            r2hlg.spacing = 18;
-            LayoutElement r2le = row2.gameObject.AddComponent<LayoutElement>();
-            r2le.minHeight = 114;
-            r2le.preferredHeight = 114;
-
-            CreateAppTile(row2, "Chat", iconChat, ShowChat, 0);
-            CreateAppTile(row2, "Mensajes", iconMessages, ShowMessages, 0);
-            CreateAppTile(row2, "Mi perfil", iconProfile, ShowProfile, 0);
             RecipeSO menuCover = Resources.Load<RecipeSO>("Recipes/rec_completo_italiano");
-            Sprite menuIcon = menuCover != null ? (menuCover.finishedDishSprite ?? menuCover.icon) : null;
-            CreateAppTile(row2, "Carta", menuIcon, ShowDishMenu, 0);
+            Sprite fallbackMenuIcon = menuCover != null ? (menuCover.finishedDishSprite ?? menuCover.icon) : null;
+            Sprite fallbackMapIcon = LoadSprite("Urban/Vicuna2026/Marcadores/marcador_espacio_publico")
+                                  ?? LoadSprite("UI/Phone/icon_app_parcels");
+            Sprite fallbackMpIcon = LoadSprite("UI/Phone/icon_app_chat")
+                                 ?? LoadSprite("UI/Icons/ui_icon_star_3d");
+            Sprite fallbackRadioIcon = radioLogo != null ? radioLogo : iconMusic;
+            LoadRecipeBookResources();
+            LoadMissionsResources();
+            LoadMilagrosResources();
 
-            // Lote 02 & Misiones: aplicaciones del recetario y misiones de la villa.
-            RectTransform row3 = NewUIObject("Row3_Apps", gridContainer).GetComponent<RectTransform>();
-            HorizontalLayoutGroup r3hlg = row3.gameObject.AddComponent<HorizontalLayoutGroup>();
-            r3hlg.childAlignment = TextAnchor.MiddleCenter;
-            r3hlg.childControlWidth = false;
-            r3hlg.childControlHeight = true;
-            r3hlg.childForceExpandWidth = false;
-            r3hlg.childForceExpandHeight = true;
-            r3hlg.spacing = 16;
-            LayoutElement r3le = row3.gameObject.AddComponent<LayoutElement>();
-            r3le.minHeight = r3le.preferredHeight = 114;
-            CreateAppTile(row3, "Recetario", iconRecipeBook, ShowRecipeBook, 0, 160f);
+            // Fila 1: Tienda, Paquetes, Radio Elqui, Mapa
+            RectTransform row1 = CreateAppGridRow(gridContainer, "Row1_Apps");
+            CreateAppTile(row1, "Tienda", LoadAppIcon("shop", iconShop), ShowShop, 0);
+            CreateAppTile(row1, "Paquetes", LoadAppIcon("parcels", iconParcels), ShowPaquetes, readyParcels);
+            CreateAppTile(row1, "Radio Elqui", LoadAppIcon("radio", fallbackRadioIcon), ShowMusic, 0);
+            CreateAppTile(row1, "Mapa", LoadAppIcon("map", fallbackMapIcon), ShowMapa, 0);
 
-            int activeQuestsCount = QuestManager.Instance != null && QuestManager.Instance.activeQuests != null
-                ? QuestManager.Instance.activeQuests.Count(q => q != null && !q.isCompleted)
-                : 0;
-            CreateAppTile(row3, "Misiones", iconMissions, ShowMissions, activeQuestsCount, 160f);
+            // Fila 2: Misiones, Mi día, Carta, Recetario
+            RectTransform row2 = CreateAppGridRow(gridContainer, "Row2_Apps");
+            CreateAppTile(row2, "Misiones", LoadAppIcon("missions", iconMissions), ShowMissions, claimableMissions);
+            CreateAppTile(row2, "Mi día", LoadAppIcon("midia", null), ShowMiDia, 0);
+            CreateAppTile(row2, "Carta", LoadAppIcon("menu", fallbackMenuIcon), ShowDishMenu, 0);
+            CreateAppTile(row2, "Recetario", LoadAppIcon("recipebook", iconRecipeBook), ShowRecipeBook, 0);
 
-            RectTransform row4 = NewUIObject("Row4_Apps", gridContainer).GetComponent<RectTransform>();
-            HorizontalLayoutGroup r4hlg = row4.gameObject.AddComponent<HorizontalLayoutGroup>();
-            r4hlg.childAlignment = TextAnchor.MiddleCenter;
-            r4hlg.childControlWidth = false;
-            r4hlg.childControlHeight = true;
-            r4hlg.childForceExpandWidth = false;
-            r4hlg.childForceExpandHeight = true;
-            r4hlg.spacing = 16;
-            LayoutElement r4le = row4.gameObject.AddComponent<LayoutElement>();
-            r4le.minHeight = r4le.preferredHeight = 114;
+            // Fila 3: Chat, Mensajes, Personal, Álbum
+            RectTransform row3 = CreateAppGridRow(gridContainer, "Row3_Apps");
+            CreateAppTile(row3, "Chat", LoadAppIcon("chat", iconChat), ShowChat, 0);
+            CreateAppTile(row3, "Mensajes", LoadAppIcon("messages", iconMessages), ShowMessages, unreadMessages);
+            CreateAppTile(row3, "Personal", LoadAppIcon("staff", null), ShowPersonal, 0);
+            CreateAppTile(row3, "Álbum", LoadAppIcon("album", null), ShowAlbum, 0);
 
-            Sprite iconMap = LoadSprite("Urban/Vicuna2026/Marcadores/marcador_espacio_publico")
-                          ?? LoadSprite("UI/Phone/icon_app_parcels");
-            Sprite iconMp = LoadSprite("UI/Phone/icon_app_chat")
-                         ?? LoadSprite("UI/Icons/ui_icon_star_3d");
-            CreateAppTile(row4, "Mapa", iconMap, ShowMapa, 0, 160f);
-            CreateAppTile(row4, "Multijugador", iconMp, ShowMultijugador, 0, 160f);
+            // Fila 4: Milagros, Mi perfil, Multijugador, Ajustes
+            RectTransform row4 = CreateAppGridRow(gridContainer, "Row4_Apps");
+            CreateAppTile(row4, "Milagros", LoadAppIcon("miracles", iconMilagros), ShowMilagros, 0);
+            CreateAppTile(row4, "Mi perfil", LoadAppIcon("profile", iconProfile), ShowProfile, 0);
+            CreateAppTile(row4, "Multijugador", LoadAppIcon("multiplayer", fallbackMpIcon), ShowMultijugador, 0);
+            CreateAppTile(row4, "Ajustes", LoadAppIcon("settings", null), ShowAjustes, 0);
+        }
 
-            // Highlight authored dish art instead of the old low-detail house banner.
-            RectTransform bannerRow = AddCard("HomeBanner", 164);
-            bannerRow.gameObject.AddComponent<RectMask2D>();
-            RectTransform gallery = NewUIObject("DishHighlights", bannerRow).GetComponent<RectTransform>();
-            gallery.anchorMin = new Vector2(0, 0.3f);
-            gallery.anchorMax = Vector2.one;
-            gallery.offsetMin = new Vector2(14, 8);
-            gallery.offsetMax = new Vector2(-14, -8);
-            HorizontalLayoutGroup highlights = gallery.gameObject.AddComponent<HorizontalLayoutGroup>();
-            highlights.childAlignment = TextAnchor.MiddleCenter;
-            highlights.childControlWidth = true;
-            highlights.childControlHeight = true;
-            highlights.childForceExpandWidth = true;
-            highlights.childForceExpandHeight = true;
-            highlights.spacing = 18;
-            List<RecipeSO> featured = GetDishMenuRecipes()
-                .Where(recipe => recipe.finishedDishSprite != null || recipe.icon != null)
-                .OrderBy(recipe => recipe == menuCover ? 0 : 1).Take(3).ToList();
-            foreach (RecipeSO recipe in featured)
+        private RectTransform CreateAppGridRow(RectTransform parent, string rowName)
+        {
+            RectTransform row = NewUIObject(rowName, parent).GetComponent<RectTransform>();
+            HorizontalLayoutGroup hlg = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+            hlg.childAlignment = TextAnchor.MiddleCenter;
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = true;
+            hlg.childForceExpandHeight = true;
+            hlg.spacing = 8;
+            LayoutElement le = row.gameObject.AddComponent<LayoutElement>();
+            le.minHeight = 104;
+            le.preferredHeight = 104;
+            return row;
+        }
+
+        private void BuildNextObjectiveWidget()
+        {
+            RectTransform card = AddCard("NextObjectiveWidget", 142, ScreenCreamColor);
+            VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
+            vlg.childAlignment = TextAnchor.UpperLeft;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+            vlg.spacing = 4;
+            vlg.padding = new RectOffset(14, 14, 10, 10);
+
+            QuestManager questMgr = QuestManager.Instance;
+            ActiveQuest primaryQuest = QuestHUDTrackerUI.SelectPrimaryActiveQuest(questMgr);
+            bool readyToClaim = primaryQuest != null && questMgr != null && questMgr.IsReadyToClaim(primaryQuest);
+
+            // Fila superior: cabecera + botón directo a Misiones
+            RectTransform topRow = NewUIObject("NextObjectiveHeaderRow", card).GetComponent<RectTransform>();
+            LayoutElement topLe = topRow.gameObject.AddComponent<LayoutElement>();
+            topLe.minHeight = 32;
+            topLe.preferredHeight = 32;
+            HorizontalLayoutGroup topHlg = topRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            topHlg.childAlignment = TextAnchor.MiddleLeft;
+            topHlg.childControlWidth = true;
+            topHlg.childControlHeight = true;
+            topHlg.childForceExpandWidth = false;
+            topHlg.childForceExpandHeight = true;
+            topHlg.spacing = 8;
+
+            string headerLabel = readyToClaim ? "¡RECOMPENSA LISTA!" : "PRÓXIMO OBJETIVO";
+            Color headerColor = readyToClaim ? EmeraldGreen : GoldenTitle;
+            Text headerTxt = AddLabel(topRow, headerLabel, 15, TextAnchor.MiddleLeft, headerColor, true, 30);
+            headerTxt.name = "NextObjectiveHeader";
+            LayoutElement headerLe = headerTxt.gameObject.GetComponent<LayoutElement>() ?? headerTxt.gameObject.AddComponent<LayoutElement>();
+            headerLe.flexibleWidth = 1f;
+
+            RectTransform btnObj = NewUIObject("NextObjectiveMissionsBtn", topRow).GetComponent<RectTransform>();
+            LayoutElement btnLe = btnObj.gameObject.AddComponent<LayoutElement>();
+            btnLe.minWidth = 96;
+            btnLe.preferredWidth = 96;
+            btnLe.minHeight = 30;
+            btnLe.preferredHeight = 30;
+            Image btnImg = btnObj.gameObject.AddComponent<Image>();
+            ApplySprite(btnImg, pillActiveSprite, readyToClaim ? WarmAmber : EmeraldGreen);
+            Button missionsBtn = btnObj.gameObject.AddComponent<Button>();
+            missionsBtn.targetGraphic = btnImg;
+            ApplyButtonColors(missionsBtn);
+            missionsBtn.onClick.AddListener(ShowMissions);
+            Text btnTxt = AddFullText(btnObj, readyToClaim ? "Cobrar" : "Misiones", 14, TextAnchor.MiddleCenter, Color.white, true);
+            btnTxt.raycastTarget = false;
+
+            // Título y progreso del objetivo seleccionado por QuestHUDTrackerUI
+            string titleLine;
+            string progressLine;
+            if (primaryQuest != null && primaryQuest.questData != null)
             {
-                Image art = NewUIObject("FeaturedDish_" + recipe.recipeID, gallery).AddComponent<Image>();
-                art.sprite = recipe.finishedDishSprite ?? recipe.icon;
-                art.preserveAspect = true;
-                art.raycastTarget = false;
+                QuestSO qData = primaryQuest.questData;
+                titleLine = string.IsNullOrEmpty(qData.title) ? "Misión en curso" : qData.title;
+                int current = primaryQuest.currentProgress;
+                int required = Mathf.Max(1, qData.requiredAmount);
+                if (readyToClaim)
+                {
+                    progressLine = "Lista para cobrar · Abre Misiones";
+                }
+                else
+                {
+                    string target = QuestHUDTrackerUI.ResolveQuestTargetLabel(qData);
+                    string desc = !string.IsNullOrEmpty(qData.hintText)
+                        ? qData.hintText
+                        : (string.IsNullOrEmpty(qData.description) ? "Completa el objetivo" : qData.description);
+                    if (!string.IsNullOrEmpty(target) && desc.IndexOf(target, StringComparison.OrdinalIgnoreCase) < 0)
+                    {
+                        desc += " · " + target;
+                    }
+                    if (desc.Length > 42) desc = desc.Substring(0, 41).TrimEnd() + "…";
+                    progressLine = $"{desc} ({current}/{required})";
+                }
             }
-            Button galleryButton = bannerRow.gameObject.AddComponent<Button>();
-            galleryButton.targetGraphic = bannerRow.GetComponent<Image>();
-            ApplyButtonColors(galleryButton);
-            galleryButton.onClick.AddListener(ShowDishMenu);
-            bannerRow.gameObject.AddComponent<JuicyButton>().Configure(1.015f, 0.98f, true);
+            else
+            {
+                titleLine = "Sin objetivos activos";
+                progressLine = "Explora la villa o revisa tus encargos diarios.";
+            }
 
-            // Frase cozy inscrita: "Buena comida, mejores historias"
-            RectTransform quoteObj = NewUIObject("QuoteBox", bannerRow).GetComponent<RectTransform>();
-            quoteObj.anchorMin = new Vector2(0f, 0f);
-            quoteObj.anchorMax = new Vector2(1f, 0.28f);
-            quoteObj.offsetMin = new Vector2(12f, 4f);
-            quoteObj.offsetMax = new Vector2(-12f, -4f);
-            Image quoteBg = quoteObj.gameObject.AddComponent<Image>();
-            quoteBg.color = new Color(0.08f, 0.16f, 0.12f, 0.94f);
-            quoteBg.raycastTarget = false;
-            Text quoteTxt = AddFullText(quoteObj, "", 18, TextAnchor.MiddleCenter, Color.white, true);
-            quoteTxt.font = uiFont;
-            quoteTxt.text = "“Buena comida, mejores historias”";
-            quoteTxt.fontSize = 18;
-            quoteTxt.alignment = TextAnchor.MiddleCenter;
-            quoteTxt.color = new Color(0.96f, 0.94f, 0.88f, 1f);
-            quoteTxt.fontStyle = FontStyle.Bold;
-            AddTextShadow(quoteTxt, new Color(0.1f, 0.08f, 0.05f, 0.9f), new Vector2(1.5f, -1.5f));
+            Text titleTxt = AddLabel(card, titleLine, 16, TextAnchor.MiddleLeft, DarkText, true, 24);
+            titleTxt.name = "NextObjectiveTitle";
+            Text progTxt = AddLabel(card, progressLine, 14, TextAnchor.MiddleLeft, MutedText, false, 22);
+            progTxt.name = "NextObjectiveProgress";
 
-            // 4. Saldo actual en pie de página
-            int coins = EconomyManager.Instance != null ? EconomyManager.Instance.Coins : 0;
-            AddInfoText("Saldo disponible: " + ChileanCurrency.Format(coins), 50);
+            // Línea de clima, estación y evento activo (SeasonManager)
+            string climateLine = BuildClimateSeasonLine(SeasonManager.Instance);
+            Text climateTxt = AddLabel(card, climateLine, 14, TextAnchor.MiddleLeft, EmeraldGreen, true, 22);
+            climateTxt.name = "ClimateSeasonLine";
         }
 
         /// <summary>Read-only dish catalog: recipe data never implies prepared stock.</summary>
@@ -1181,7 +1404,7 @@ namespace VillaDelChef.UI
             foreach (RecipeCategory category in Enum.GetValues(typeof(RecipeCategory)))
                 CreateDishCategoryPill(tabs, category, category == RecipeCategory.Acompanamiento ? "Guarniciones" : DishCategoryName(category));
 
-            List<RecipeSO> recipes = GetDishMenuRecipes();
+            List<RecipeSO> recipes = RecipeManager.ExcludeHiddenInV1(GetDishMenuRecipes());
             if (currentDishCategory.HasValue)
                 recipes = recipes.Where(recipe => recipe.category == currentDishCategory.Value).ToList();
             AddInfoText($"{recipes.Count} platos en esta categor\u00eda. Consulta su receta; los platos preparados dependen de la cocina.", 64);
@@ -1309,7 +1532,8 @@ namespace VillaDelChef.UI
         {
             IEnumerable<RecipeSO> recipes = RecipeManager.Instance != null ? RecipeManager.Instance.allRecipes : null;
             if (recipes == null || !recipes.Any()) recipes = Resources.LoadAll<RecipeSO>("Recipes");
-            return recipes.Where(recipe => recipe != null && recipe.outputIngredient == null && !string.IsNullOrWhiteSpace(recipe.recipeID))
+            return RecipeManager.ExcludeHiddenInV1(recipes)
+                .Where(recipe => recipe.outputIngredient == null && !string.IsNullOrWhiteSpace(recipe.recipeID))
                 .GroupBy(recipe => recipe.recipeID).Select(group => group.First())
                 .OrderBy(recipe => recipe.recipeName, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
@@ -1368,8 +1592,8 @@ namespace VillaDelChef.UI
             caption = (caption ?? "").Trim();
             RectTransform tile = NewUIObject("Tile_" + caption, parent).GetComponent<RectTransform>();
             LayoutElement tle = tile.gameObject.AddComponent<LayoutElement>();
-            tle.minHeight = 112;
-            tle.preferredHeight = 112;
+            tle.minHeight = 102;
+            tle.preferredHeight = 102;
             if (forcedWidth > 0)
             {
                 tle.minWidth = forcedWidth;
@@ -1385,28 +1609,38 @@ namespace VillaDelChef.UI
             JuicyButton jb = tile.gameObject.AddComponent<JuicyButton>();
             jb.Configure(1.06f, 0.94f, true);
 
-            // Icono central (tamaño amplio y nítido, sin bloquear clics)
+            // Icono central (nunca Image con sprite null visible — R27)
             RectTransform irt = NewUIObject("Icon", tile).GetComponent<RectTransform>();
-            irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.65f);
-            irt.sizeDelta = new Vector2(52, 52);
+            irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.66f);
+            irt.sizeDelta = new Vector2(46, 46);
             Image img = irt.gameObject.AddComponent<Image>();
             ApplySprite(img, icon, Color.white);
+            img.enabled = icon != null;
             img.preserveAspect = true;
             img.raycastTarget = false;
 
-            // Etiqueta de la app (anclada abajo, tipografía legible)
+            if (icon == null && !string.IsNullOrEmpty(caption))
+            {
+                Text glyph = AddFullText(irt, caption.Substring(0, 1).ToUpperInvariant(), 22, TextAnchor.MiddleCenter, GoldenTitle, true);
+                glyph.name = "FallbackGlyph";
+                glyph.raycastTarget = false;
+            }
+
+            // Etiqueta de la app (anclada abajo, tipografía legible >= 14 pt según R28.4)
             RectTransform ltr = NewUIObject("Label", tile).GetComponent<RectTransform>();
             ltr.anchorMin = new Vector2(0, 0);
-            ltr.anchorMax = new Vector2(1, 0.35f);
-            ltr.offsetMin = new Vector2(4, 4);
-            ltr.offsetMax = new Vector2(-4, 0);
+            ltr.anchorMax = new Vector2(1, 0.36f);
+            ltr.offsetMin = new Vector2(2, 3);
+            ltr.offsetMax = new Vector2(-2, 0);
             Text label = ltr.gameObject.AddComponent<Text>();
             label.font = uiFont;
             label.text = caption;
-            label.fontSize = 19;
+            label.fontSize = 14;
             label.alignment = TextAnchor.MiddleCenter;
             label.color = DarkText;
             label.fontStyle = FontStyle.Bold;
+            label.horizontalOverflow = HorizontalWrapMode.Wrap;
+            label.verticalOverflow = VerticalWrapMode.Truncate;
             label.raycastTarget = false;
 
             // Badge numérico rojo si existen notificaciones
@@ -1415,11 +1649,11 @@ namespace VillaDelChef.UI
                 RectTransform badge = NewUIObject("Badge", tile).GetComponent<RectTransform>();
                 badge.anchorMin = badge.anchorMax = new Vector2(1f, 1f);
                 badge.anchoredPosition = new Vector2(-6f, -6f);
-                badge.sizeDelta = new Vector2(26, 26);
+                badge.sizeDelta = new Vector2(24, 24);
                 Image bImg = badge.gameObject.AddComponent<Image>();
                 bImg.color = new Color(0.92f, 0.18f, 0.18f, 1f);
                 bImg.raycastTarget = false;
-                Text bTxt = AddFullText(badge, badgeCount.ToString(), 13, TextAnchor.MiddleCenter, Color.white, true);
+                Text bTxt = AddFullText(badge, badgeCount.ToString(), 14, TextAnchor.MiddleCenter, Color.white, true);
                 bTxt.raycastTarget = false;
             }
         }
@@ -2303,7 +2537,7 @@ namespace VillaDelChef.UI
             cle.minHeight = cle.preferredHeight = size;
 
             Image img = circle.gameObject.AddComponent<Image>();
-            img.color = isHighlighted ? SpotifyGreen : new Color(0.22f, 0.25f, 0.30f, 1f);
+            img.color = isHighlighted ? RadioElquiGreen : new Color(0.22f, 0.25f, 0.30f, 1f);
             Button b = circle.gameObject.AddComponent<Button>();
             b.targetGraphic = img;
             b.onClick.AddListener(click);
@@ -2912,7 +3146,7 @@ namespace VillaDelChef.UI
 
             CreateButton("Consultar Carta y Recetas de la Casona", GoldenTitle, ShowDishMenu, 44);
             CreateButton("Ver Mis Pedidos en Camino", new Color(0.25f, 0.45f, 0.65f, 1f), ShowPaquetes, 44);
-            CreateButton("Administrar Música del Restaurante", SpotifyGreen, ShowMusic, 44);
+            CreateButton("Administrar Música del Restaurante", RadioElquiGreen, ShowMusic, 44);
             CreateButton("Abastecerse en la Tienda Online", EmeraldGreen, ShowShop, 44);
             CreateButton("Volver al Inicio del Teléfono", SageLight, ShowHome, 44);
         }
@@ -3094,7 +3328,7 @@ namespace VillaDelChef.UI
             Text text = tr.gameObject.AddComponent<Text>();
             text.font = uiFont;
             text.text = content;
-            text.fontSize = Mathf.Max(15, size);
+            text.fontSize = UIFontHelper.ScaleFontSize(Mathf.Max(15, size), 15);
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
             text.verticalOverflow = VerticalWrapMode.Truncate;
             text.alignment = align;
@@ -3115,7 +3349,7 @@ namespace VillaDelChef.UI
             Text text = tr.gameObject.AddComponent<Text>();
             text.font = uiFont;
             text.text = content;
-            text.fontSize = Mathf.Max(15, size);
+            text.fontSize = UIFontHelper.ScaleFontSize(Mathf.Max(15, size), 15);
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
             text.verticalOverflow = VerticalWrapMode.Truncate;
             text.alignment = align;

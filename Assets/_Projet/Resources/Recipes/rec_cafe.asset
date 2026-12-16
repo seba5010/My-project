@@ -37,7 +37,7 @@ MonoBehaviour:
   outputIngredient:
     fileID: 0
   outputAmount: 1
-  sellPrice: 30
+  sellPrice: 105
   experienceReward: 10
   unlockLevel: 1
   description: V4. Se prepara en su aparato y el chef lo lleva al mesón. Icono de

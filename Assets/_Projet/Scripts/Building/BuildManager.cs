@@ -22,6 +22,24 @@ namespace VillaDelChef.Building
         public Material validPlacementMaterial;
         public Material invalidPlacementMaterial;
 
+        public const int KitchenCorridorMinY = 2;
+        public const int KitchenCorridorMaxY = 4;
+        public const int BuildGridSortingOrder = -10;
+        public const float BuildGridLineWidth = 0.035f;
+        public static readonly Color BuildGridLineColor = new Color(1f, 1f, 1f, 0.28f);
+        public static readonly Color ValidGhostTint = new Color(0.2f, 1f, 0.3f, 0.65f);
+        public static readonly Color InvalidGhostTint = new Color(1f, 0.2f, 0.2f, 0.65f);
+
+        private GameObject buildGridOverlay;
+        private Material buildGridLineMaterial;
+        private int cachedGridWidth = -1;
+        private int cachedGridHeight = -1;
+        private float cachedGridCellSize = -1f;
+        private Vector2 cachedGridOrigin;
+
+        public GameObject BuildGridOverlay => buildGridOverlay;
+        public bool IsBuildGridVisible => buildGridOverlay != null && buildGridOverlay.activeSelf;
+
         [Header("Runtime Furniture Tracking")]
         public List<GridObject> activeFurniture = new List<GridObject>();
 
@@ -58,8 +76,26 @@ namespace VillaDelChef.Building
             }
         }
 
+        private void OnDisable()
+        {
+            if (buildGridOverlay != null)
+            {
+                buildGridOverlay.SetActive(false);
+            }
+        }
+
         private void OnDestroy()
         {
+            if (buildGridOverlay != null)
+            {
+                DestroyBuildObject(buildGridOverlay);
+                buildGridOverlay = null;
+            }
+            if (buildGridLineMaterial != null)
+            {
+                DestroyBuildObject(buildGridLineMaterial);
+                buildGridLineMaterial = null;
+            }
             if (Instance == this) Instance = null;
         }
 
@@ -152,19 +188,188 @@ namespace VillaDelChef.Building
             Debug.Log("[BuildManager] Cocina inicial organizada una sola vez. El jugador conserva el control total del layout.");
         }
 
+        /// <summary>
+        /// R1 / R37: El modo construcción solo está permitido dentro del restaurante (02_Restaurant),
+        /// nunca en la ciudad (05_Vicuna) ni en interiores de tienda (04_ShopInterior).
+        /// </summary>
+        public static bool IsBuildModeAllowedInActiveScene()
+        {
+            string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (string.Equals(sceneName, VillaDelChef.NPC.ShopTransitionManager.CitySceneName, System.StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(sceneName, VillaDelChef.NPC.ShopTransitionManager.ShopInteriorSceneName, System.StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+            return true;
+        }
+
         public void ToggleBuildMode()
         {
+            if (!isBuildMode && !IsBuildModeAllowedInActiveScene())
+            {
+                SetBuildMode(false);
+                return;
+            }
             SetBuildMode(!isBuildMode);
         }
 
         public void SetBuildMode(bool enable)
         {
+            if (enable && !IsBuildModeAllowedInActiveScene())
+            {
+                enable = false;
+                Debug.Log("[BuildManager] Modo construcción bloqueado fuera de 02_Restaurant (R1 / R37).");
+            }
             isBuildMode = enable;
             if (!isBuildMode)
             {
                 CancelSelection();
             }
+            RefreshBuildGridOverlay();
             GameEvents.TriggerBuildModeToggled(isBuildMode);
+        }
+
+        public void RefreshBuildGridOverlay()
+        {
+            if (!isBuildMode)
+            {
+                if (buildGridOverlay != null)
+                {
+                    buildGridOverlay.SetActive(false);
+                }
+                return;
+            }
+
+            var grid = GridManager.Instance;
+            if (grid == null || grid.gridWidth <= 0 || grid.gridHeight <= 0 || grid.cellSize <= 0f)
+            {
+                if (buildGridOverlay != null)
+                {
+                    buildGridOverlay.SetActive(false);
+                }
+                return;
+            }
+
+            bool needsRebuild = buildGridOverlay == null
+                || cachedGridWidth != grid.gridWidth
+                || cachedGridHeight != grid.gridHeight
+                || !Mathf.Approximately(cachedGridCellSize, grid.cellSize)
+                || cachedGridOrigin != grid.gridOrigin;
+
+            if (needsRebuild)
+            {
+                RebuildBuildGridOverlay(grid);
+            }
+
+            if (buildGridOverlay != null)
+            {
+                buildGridOverlay.SetActive(true);
+            }
+        }
+
+        private void RebuildBuildGridOverlay(GridManager grid)
+        {
+            if (buildGridOverlay != null)
+            {
+                DestroyBuildObject(buildGridOverlay);
+                buildGridOverlay = null;
+            }
+
+            buildGridOverlay = new GameObject("BuildGridOverlay");
+            buildGridOverlay.transform.SetParent(transform, false);
+
+            if (buildGridLineMaterial == null)
+            {
+                Shader shader = Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Color");
+                if (shader != null)
+                {
+                    buildGridLineMaterial = new Material(shader);
+                    buildGridLineMaterial.hideFlags = HideFlags.DontSave;
+                }
+            }
+
+            float minX = grid.gridOrigin.x;
+            float maxX = grid.gridOrigin.x + grid.gridWidth * grid.cellSize;
+            float minY = grid.gridOrigin.y;
+            float maxY = grid.gridOrigin.y + grid.gridHeight * grid.cellSize;
+
+            for (int x = 0; x <= grid.gridWidth; x++)
+            {
+                float wx = minX + x * grid.cellSize;
+                CreateBuildGridLine(
+                    $"GridLine_V_{x}",
+                    new Vector3(wx, minY, 0f),
+                    new Vector3(wx, maxY, 0f));
+            }
+
+            for (int y = 0; y <= grid.gridHeight; y++)
+            {
+                float wy = minY + y * grid.cellSize;
+                CreateBuildGridLine(
+                    $"GridLine_H_{y}",
+                    new Vector3(minX, wy, 0f),
+                    new Vector3(maxX, wy, 0f));
+            }
+
+            cachedGridWidth = grid.gridWidth;
+            cachedGridHeight = grid.gridHeight;
+            cachedGridCellSize = grid.cellSize;
+            cachedGridOrigin = grid.gridOrigin;
+        }
+
+        private void CreateBuildGridLine(string lineName, Vector3 start, Vector3 end)
+        {
+            var lineGO = new GameObject(lineName);
+            lineGO.transform.SetParent(buildGridOverlay.transform, false);
+
+            var lr = lineGO.AddComponent<LineRenderer>();
+            lr.useWorldSpace = true;
+            lr.positionCount = 2;
+            lr.SetPosition(0, start);
+            lr.SetPosition(1, end);
+            lr.startWidth = BuildGridLineWidth;
+            lr.endWidth = BuildGridLineWidth;
+            lr.startColor = BuildGridLineColor;
+            lr.endColor = BuildGridLineColor;
+            lr.sortingOrder = BuildGridSortingOrder;
+            lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            lr.receiveShadows = false;
+            lr.numCapVertices = 0;
+            if (buildGridLineMaterial != null)
+            {
+                lr.sharedMaterial = buildGridLineMaterial;
+            }
+        }
+
+        public bool BlocksRestrictedPassage(int startX, int startY, int sizeX, int sizeY)
+        {
+            var grid = GridManager.Instance;
+            if (grid == null) return false;
+
+            for (int x = startX; x < startX + sizeX; x++)
+            {
+                for (int y = startY; y < startY + sizeY; y++)
+                {
+                    if (IsKitchenCentralCorridorCell(grid, x, y)) return true;
+                    if (IsDiningDoorwayCell(x, y)) return true;
+                }
+            }
+            return false;
+        }
+
+        public static bool IsKitchenCentralCorridorCell(GridManager grid, int x, int y)
+        {
+            if (grid == null) return false;
+            return grid.IsInsideKitchen(x, y) && y >= KitchenCorridorMinY && y <= KitchenCorridorMaxY;
+        }
+
+        public static bool IsDiningDoorwayCell(int x, int y)
+        {
+            // Puerta interior cocina <-> comedor (R15: x = 13, y = 5..7)
+            if (x == 13 && y >= 5 && y <= 7) return true;
+            // Puerta principal exterior <-> comedor (vano x = 14..17, y = 15..17)
+            if (x >= 14 && x <= 17 && y >= 15 && y <= 17) return true;
+            return false;
         }
 
         public void SelectFurnitureToBuild(FurnitureSO furniture)
@@ -335,16 +540,18 @@ namespace VillaDelChef.Building
             ghostPreviewInstance.transform.position = GridManager.Instance.GridToWorld(gridPos, sizeX, sizeY);
 
             bool isFloor = selectedFurniture.category == FurnitureCategory.Piso;
+            bool isDoor = KitchenModuleRules.IsDoor(selectedFurniture);
             bool areaAvailable = isFloor
                 ? IsFloorPlacementAreaValid(gridPos, sizeX, sizeY)
                 : GridManager.Instance.IsAreaAvailable(gridPos.x, gridPos.y, sizeX, sizeY, movingObject);
             bool zoneAllowed = GridManager.Instance.IsAreaInAllowedZones(gridPos.x, gridPos.y, sizeX, sizeY, selectedFurniture.allowedZones);
             bool isAreaUnlocked = GridManager.Instance.IsAreaUnlocked(gridPos.x, gridPos.y, sizeX, sizeY);
-            isCurrentPosValid = areaAvailable && zoneAllowed && isAreaUnlocked;
+            bool blocksPassage = !isFloor && !isDoor && BlocksRestrictedPassage(gridPos.x, gridPos.y, sizeX, sizeY);
+            isCurrentPosValid = areaAvailable && zoneAllowed && isAreaUnlocked && !blocksPassage;
 
             // Update ghost tint / color
             SpriteRenderer[] renderers = ghostPreviewInstance.GetComponentsInChildren<SpriteRenderer>();
-            Color tintColor = isCurrentPosValid ? new Color(0.2f, 1f, 0.3f, 0.65f) : new Color(1f, 0.2f, 0.2f, 0.65f);
+            Color tintColor = isCurrentPosValid ? ValidGhostTint : InvalidGhostTint;
             foreach (var r in renderers)
             {
                 r.color = tintColor;
@@ -1027,6 +1234,8 @@ namespace VillaDelChef.Building
             {
                 // No snapshot: this is a legacy/adoption path. Never run the organizer.
                 EnsureSceneFurnitureRegistered(true);
+                VillaDelChef.Restaurant.Table.RestoreAllTablesFromSave(data);
+                VillaDelChef.Restaurant.FurnitureSocketHost.RestoreAllSurfaceSlotsFromSave(data);
                 return;
             }
 
@@ -1117,6 +1326,8 @@ namespace VillaDelChef.Building
             }
             data.starterLayoutInitialized = true;
             furnitureLayoutInitialized = true;
+            VillaDelChef.Restaurant.Table.RestoreAllTablesFromSave(data);
+            VillaDelChef.Restaurant.FurnitureSocketHost.RestoreAllSurfaceSlotsFromSave(data);
         }
 
         private void DestroyActiveFurnitureForRestore()
@@ -1579,6 +1790,7 @@ namespace VillaDelChef.Building
         private bool ValidateNavigationSafety(int startX, int startY, int sizeX, int sizeY)
         {
             if (GridManager.Instance == null) return true;
+            if (BlocksRestrictedPassage(startX, startY, sizeX, sizeY)) return false;
 
             var previousWalkability = new Dictionary<GridCell, bool>();
 

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f6fc367763c88409678cdcc8338cf9, type: 3}
+  m_Name: daily_09_harvest_any
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
+  questID: daily_09_harvest_any
+  title: Manos a la tierra
+  description: Cosecha 4 cultivos cualesquiera en tu huerto.
+  questType: 1
+  icon: {fileID: 0}
+  targetID: 
+  requiredAmount: 4
+  rewardCoins: 2000
+  rewardXP: 30
+  rewardReputation: 2
+  storySpeakerName: 
+  unlockedRecipeReward: {fileID: 0}
+  unlockedFurnitureReward: {fileID: 0}
+  merchantID: 
+  relationshipChange: 0
+  isPartOfArc: 0
+  parentArc: 0
+  parentArcID: 
+  requiredAttitude: 0
+  requiresSpecificAttitude: 0
+  requiredLevel: 2
+  prerequisiteQuestIDs: []
+  category: 2
+  chapter: 0
+  sortOrder: 9
+  hintText: Cosecha 4 cultivos cualesquiera en tu huerto.

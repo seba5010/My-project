@@ -195,7 +195,9 @@ namespace VillaDelChef.EditorTools
                 GameObject phoneGO = new GameObject("Phone_Test");
                 phoneGO.AddComponent<VillaDelChef.Phone.PhoneShopService>();
                 phoneGO.AddComponent<VillaDelChef.Phone.CustomRadioManager>();
+#if VDC_ENABLE_STREAMING_BRIDGES // Futuro: ver IDEA_MUSICA_REACCIONES_CLIENTES.md (R29: Spotify desactivado)
                 phoneGO.AddComponent<VillaDelChef.Phone.SpotifyRemoteBridge>();
+#endif
                 var phoneCtrl = phoneGO.AddComponent<PhoneUIController>();
                 if (phoneCtrl != null)
                 {
@@ -206,6 +208,14 @@ namespace VillaDelChef.EditorTools
                     Debug.LogError("[TEST FALLIDO] PhoneUIController: Falló la inicialización del controlador de teléfono.");
                     allPassed = false;
                 }
+#if !VDC_ENABLE_STREAMING_BRIDGES
+                // R29: mientras Radio Elqui sea la única interfaz de música, el puente de Spotify no debe existir en el proyecto.
+                if (typeof(PhoneUIController).Assembly.GetType("VillaDelChef.Phone.SpotifyRemoteBridge") != null)
+                {
+                    Debug.LogError("[TEST FALLIDO] R29: SpotifyRemoteBridge no debe exponerse en la interfaz de música.");
+                    allPassed = false;
+                }
+#endif
                 Object.DestroyImmediate(phoneGO);
 
                 // 11. Resumen Final

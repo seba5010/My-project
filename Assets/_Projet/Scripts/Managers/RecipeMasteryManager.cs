@@ -65,6 +65,11 @@ namespace VillaDelChef.Managers
             }
         }
 
+        private void OnDestroy()
+        {
+            if (_instance == this) _instance = null;
+        }
+
         private void Start()
         {
             LoadFromSave();

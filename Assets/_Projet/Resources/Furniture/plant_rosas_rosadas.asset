@@ -20,8 +20,8 @@ MonoBehaviour:
   allowedZones: []
   sizeX: 1
   sizeY: 1
-  cost: 95
-  sellPrice: 45
+  cost: 1170
+  sellPrice: 585
   unlockLevel: 2
   comfortRating: 10
   description: "Maceta de porcelana esmaltada con elegantes rosas rosadas pastel. Ideal para mesas y rincones acogedores."

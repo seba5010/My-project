@@ -31,11 +31,21 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: 280b6007e5a3450b90cabe269b664023, type: 2}
     amount: 1
+  requiredToolIDs: []
   cookTimeSeconds: 17
-  sellPrice: 220
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 510
   experienceReward: 44
-  unlockLevel: 7
+  unlockLevel: 8
+  hiddenInV1: 0
   requiredMasteryRecipeID: 
   requiredMasteryStars: 0
   requiredTotalMasteryStars: 0
+  discoveryMode: 0
+  minExperimentLevel: 0
+  experimentMethod: 0
+  requiredDiscoveryFragments: 3
   description: Cazuela casera de presa de pollo con verduras de la huerta y caldo claro.

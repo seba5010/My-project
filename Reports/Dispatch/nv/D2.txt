@@ -1,0 +1,20 @@
+TAREA VDC-L6-03-DEV (Villa del Chef, Unity 6, C#). Agente: DeepSeek. Tarea CERRADA: crea SOLO estos 2 archivos nuevos. No modifiques ningún archivo existente.
+
+DATOS: Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/PLANO_COMPOSICION_PLAZA_V1.csv. Columnas: nombre_go, sprite_candidato (ruta relativa a Assets/_Projet), x, y, sortingOrder, collider (none, box o polygon), size_x, size_y, capa. Primera fila = encabezado. Decimales con punto.
+
+ARCHIVO 1: Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilder.cs, namespace VillaDelChef.EditorTools, public static class PlazaCompositionBuilder.
+- public const string CsvPath = la ruta de arriba; public const string RootName = [Plaza_Mistral_Composicion].
+- public static List<Row> ReadPlan(string csvPath): parsea el CSV con CultureInfo.InvariantCulture. public class Row con los campos del CSV.
+- public static GameObject BuildInScene(Scene scene, List<Row> rows): si existe un GameObject raíz llamado RootName en la escena, lo destruye con DestroyImmediate y lo recrea. Esto hace la función idempotente, y solo toca ese raíz. Por cada fila cuyo nombre_go NO empiece con REF_ (esas son patrimonio protegido y nunca se instancian), crea un hijo con nombre nombre_go, posición (x, y, 0), SpriteRenderer con el sprite cargado con AssetDatabase.LoadAssetAtPath<Sprite>(Assets/_Projet/ + sprite_candidato) y sortingOrder de la fila. Si el sprite no carga, registra Debug.LogWarning y deja el SpriteRenderer desactivado (regla R27: nada de cuadros blancos). Si collider es box, agrega BoxCollider2D con size (size_x, size_y) e isTrigger false. Si es polygon, agrega PolygonCollider2D. Si es none, no agrega nada. Agrupa los hijos bajo subobjetos por capa (Suelo, Borde, Vegetacion, Mobiliario, Hito, Luz).
+- public static void BuildBatch(): abre Assets/_Projet/Scenes/02_Restaurant.unity con EditorSceneManager.OpenScene, llama ReadPlan y BuildInScene, MarkSceneDirty y SaveScene, y registra la cantidad creada. NUNCA llames EditorApplication.Exit (regla R30).
+- [MenuItem(Tools/Villa del Chef/Urbanismo/Construir Plaza desde Plano)] que llama a BuildBatch.
+- No toques ningún otro objeto de la escena: ni Torre Bauer, ni memorial, ni restaurante, ni calles.
+
+ARCHIVO 2: Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilderEditModeTests.cs (namespace VillaDelChef.EditorTests, entre #if UNITY_EDITOR y #endif, NUnit), sin abrir escenas reales: usa EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive) y ciérrala en TearDown con EditorSceneManager.CloseScene. Tests:
+a) ReadPlan lee más de 200 filas.
+b) BuildInScene no instancia ninguna fila REF_.
+c) Existe Decor_Escenario_Plaza_Mistral en (42,6) con sortingOrder 8.
+d) Llamarlo 2 veces no duplica el raíz.
+e) Ningún hijo cae fuera de X 26..54 e Y 2..28, salvo la capa suelo.
+
+REGLAS: usings necesarios (System.Collections.Generic, System.Globalization, System.IO, UnityEditor, UnityEditor.SceneManagement, UnityEngine, UnityEngine.SceneManagement). No crees otros archivos. No hagas commit. Lee completo cada archivo después de escribirlo.

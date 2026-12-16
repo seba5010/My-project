@@ -1,0 +1,10 @@
+TAREA VDC-L4-07 (Villa del Chef, Unity 6, C#). Agente: Antigravity, esfuerzo MEDIO. Tarea CERRADA.
+
+PROBLEMA (UAT-008 del propietario): el NPC ayudante (worker/helper) muestra globos o popups de mensaje sobre su cabeza. El propietario quiere que los mensajes sean PARA EL JUGADOR y que el ayudante no muestre popups.
+
+PASO 1. Busca con grep en Assets/_Projet/Scripts/Workers/ y Assets/_Projet/Scripts/UI/ todos los lugares donde WorkerController, KitchenActor o el helper muestren texto flotante, burbujas, FloatingTextManager o speech bubbles asociados al ayudante. Haz una lista.
+PASO 2. En cada uno, reemplaza la burbuja sobre el ayudante por un aviso al jugador en el canal existente de notificaciones del HUD. Usa el que ya existe para avisos al jugador (busca Toast, Notification o ShowMessage en HUDController o en UI). El texto se redacta en segunda persona al jugador, por ejemplo: Tu ayudante llevó el plato a la mesa 3. Si un mensaje del ayudante es puramente decorativo o se repite en cada acción, elimínalo en lugar de convertirlo en aviso, para no saturar al jugador.
+PASO 3. Agrega en WorkerController un campo public static bool ShowHelperBubbles = false, para que la burbuja vieja quede apagada por defecto y no borres código útil.
+PASO 4. Crea Assets/_Projet/Scripts/Core/Editor/HelperMessagesEditModeTests.cs (namespace VillaDelChef.EditorTests, envuelto en #if UNITY_EDITOR y #endif) que verifique que ShowHelperBubbles es false por defecto y, si es posible sin escena, que una acción del ayudante no instancia FloatingText sobre él.
+
+REGLAS: AGENTS.md R14 (nada de modales centrales). Respeta la regla de liberar reservas en WorkerController (R19). No cambies la IA, los tiempos ni el pathfinding del ayudante. No toques arte, escenas ni SaveData. No crees informes sueltos. No hagas commit. Lee completo cada archivo que modifiques después de editarlo.

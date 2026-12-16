@@ -31,11 +31,21 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: b68c42401740e724899736ac27ee7507, type: 2}
     amount: 1
+  requiredToolIDs: []
   cookTimeSeconds: 15
-  sellPrice: 210
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 510
   experienceReward: 42
-  unlockLevel: 6
+  unlockLevel: 7
+  hiddenInV1: 0
   requiredMasteryRecipeID: 
   requiredMasteryStars: 0
   requiredTotalMasteryStars: 0
+  discoveryMode: 0
+  minExperimentLevel: 0
+  experimentMethod: 0
+  requiredDiscoveryFragments: 3
   description: Guiso espeso de carne picada en cubitos finos, verduras y arroz graneado.

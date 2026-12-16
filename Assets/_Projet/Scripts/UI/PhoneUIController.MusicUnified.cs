@@ -45,14 +45,18 @@ namespace VillaDelChef.UI
 
         private int MusicReadableFont(int authoredSize)
         {
-            int minimumForScreen = Mathf.CeilToInt(15f / MusicPhysicalScale());
-            return Mathf.Clamp(Mathf.Max(authoredSize, minimumForScreen), authoredSize, 28);
+            // R28.4: nunca dividir el tamaño de fuente por el factor de escala; garantizar mínimo 14 pt.
+            return Mathf.Clamp(Mathf.Max(14, authoredSize), 14, 28);
         }
 
         private void EnsureMusicHub()
         {
-            musicHub = musicHub != null ? musicHub : GetComponent<UnifiedMusicHub>();
-            if (musicHub == null) musicHub = gameObject.AddComponent<UnifiedMusicHub>();
+            musicHub = musicHub != null ? musicHub : (UnifiedMusicHub.Instance ?? GetComponent<UnifiedMusicHub>());
+            if (musicHub == null)
+            {
+                CustomRadioManager.EnsurePersistentInstance();
+                musicHub = UnifiedMusicHub.Instance ?? gameObject.AddComponent<UnifiedMusicHub>();
+            }
             if (!musicHubSubscribed)
             {
                 musicHub.OnUpdated += HandleMusicHubUpdated;

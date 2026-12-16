@@ -27,11 +27,21 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: bc5c38c3c69a40fea5ffe0702f442170, type: 2}
     amount: 1
+  requiredToolIDs: []
   cookTimeSeconds: 18
-  sellPrice: 270
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 510
   experienceReward: 54
-  unlockLevel: 11
+  unlockLevel: 20
+  hiddenInV1: 0
   requiredMasteryRecipeID: 
   requiredMasteryStars: 0
   requiredTotalMasteryStars: 0
+  discoveryMode: 0
+  minExperimentLevel: 0
+  experimentMethod: 0
+  requiredDiscoveryFragments: 3
   description: "Costillar de cerdo macerado en pasta de aj\xED chileno horneado con papas."

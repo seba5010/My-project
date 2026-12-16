@@ -1,0 +1,833 @@
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 9852)
+VBCSCompiler prewarm took 6.39 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.2f1 (770e33f6875c) revision 7802419'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Channel LicenseClient-seba5 doesn't exist
+OS: 'Windows 10  (10.0.19045) 64bit CoreSingleLanguage' Language: 'es' Physical Memory: 16021 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-16T14:07:56Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 12116)
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.2f1\Editor\Unity.exe
+-projectPath
+D:\escritorio\juego creado\My project
+-batchmode
+-quit
+-executeMethod
+VillaDelChef.EditorTools.QASceneCaptureTool.CaptureOwnerShots
+-logFile
+D:\escritorio\juego creado\My project\Reports\QA_Capturas_log.txt
+Successfully changed project path to: D:\escritorio\juego creado\My project
+D:/escritorio/juego creado/My project
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [7580]  Target information:
+
+Player connection [7580]  * "[IP] 192.168.1.167 [Port] 55504 [Flags] 2 [Guid] 1422835762 [EditorId] 1422835762 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-MM6ADJT) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [7580] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [7580] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-seba5" at "2026-12-16T14:07:57.1119245Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 12116, path: "C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Package Manager] Connected to IPC stream "Upm-23340" after 0.4 seconds.
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              0e58ce843c1740488ac726ae01d252a1
+  Correlation Id:          eb88c8e43a4c2f455cd61edcf40406ab
+  External correlation Id: 9181158017389499873
+  Machine Id:              6PAZP1WzWvAvW2CfXJgixARHYYI=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-seba5" (connect: 0.37s, validation: 0.20s, handshake: 0.04s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-seba5-notifications" at "2026-12-16T14:07:57.3526283Z"
+[Licensing::Module] Connected to LicensingClient (PId: 12116, launch time: 0.00, total connection time: 0.61s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4674258729691-seba501090-UnityProStuXXXX
+  Product: Unity Student
+  Type: Assigned
+  Expiration: 2027-09-28T07:06:04Z
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.01
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.67s
+[Licensing::Module] Licensing is initialized (took 0.13s).
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = D:/escritorio/juego creado/My project[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Active build profile path: `Assets/Settings/Build Profiles/villa chef .exe.asset`
+Unity Data Store running and initialised
+Got setting from build profile YAML, name `m_BuildTarget`, value `19`
+Got setting from build profile YAML, name `m_Subtarget`, value `2`
+Initialize engine version: 6000.6.2f1 (770e33f6875c)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/escritorio/juego creado/My project/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3050 Ti Laptop GPU (ID=0x25a0)
+    Vendor:          NVIDIA
+    VRAM:            3962 MB
+    App VRAM Budget: 3367 MB
+    Driver:          32.0.16.2124
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56340
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.dll
+Registered in 0.008123 seconds.
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.986 seconds
+Domain Reload Profiling: 1678ms
+	BeginReloadAssembly (145ms)
+		CreateAndSetChildDomain (9ms)
+	RebuildCommonClasses (5ms)
+	RebuildNativeTypeToScriptingClass (17ms)
+	initialDomainReloadingComplete (76ms)
+	LoadAllAssembliesAndSetupDomain (448ms)
+		LoadAssemblies (133ms)
+		TypeCache.Refresh (320ms)
+			TypeCache.ScanAssembly (302ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (987ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (16ms)
+			BeforeProcessingInitializeOnLoad (124ms)
+			ProcessInitializeOnLoadAttributes (172ms)
+			ProcessInitializeOnLoadMethodAttributes (399ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 82 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.2d.animation@16.0.1 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.2d.animation@899988b542b9)
+    com.unity.2d.aseprite@6.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.2d.aseprite@ab909e3e9b5f)
+    com.unity.2d.psdimporter@15.0.1 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.2d.psdimporter@e02a9153d8d9)
+    com.unity.2d.spriteshape@16.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.2d.spriteshape@42798c9d35d3)
+    com.unity.2d.tilemap.extras@9.0.1 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.2d.tilemap.extras@9446f3c60919)
+    com.unity.2d.tooling@4.0.1 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.2d.tooling@4e93af4036ee)
+    com.unity.collab-proxy@2.13.6 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4)
+    com.unity.ide.rider@3.0.38 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.ide.rider@1f60b3138684)
+    com.unity.ide.visualstudio@2.0.26 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194)
+    com.unity.learn.iet-framework@6.0.7 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.learn.iet-framework@96330db47073)
+    com.unity.microsoft.gdk@1.7.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.microsoft.gdk@3b45a9994164)
+    com.unity.microsoft.gdk.tools@1.7.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.microsoft.gdk.tools@d61763b7f228)
+    com.unity.pipeline@0.7.0-exp.1 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.pipeline@ab05e9cd7f74)
+    com.unity.purchasing@5.4.4 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.purchasing@215c35b51cf4)
+    com.unity.services.cloud-build@2.1.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.services.cloud-build@f8c8d2d5d060)
+    com.unity.visualscripting@1.9.12 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.visualscripting@4edfcc09512f)
+    com.unity.services.core@1.18.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.services.core@3464cb68d709)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.services.deployment@1.7.2 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.services.deployment@c07c64f9804b)
+    com.unity.nuget.mono-cecil@1.11.6 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.microsoft.gdk.discovery@1.3.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.microsoft.gdk.discovery@9c2d1c88cf7f)
+    com.unity.settings-manager@2.1.1 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+    com.unity.2d.common@15.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.2d.common@b779c433ed47)
+    com.unity.searcher@4.9.5 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+    com.unity.services.deployment.api@1.1.3 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.services.deployment.api@9becf6da0f1a)
+  Built-in packages:
+    com.unity.2d.sprite@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.2d.sprite@947350d67f82)
+    com.unity.2d.tilemap@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.2d.tilemap@2c6966496615)
+    com.unity.render-pipelines.universal@17.6.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.render-pipelines.universal@1e1cf3dcbd40)
+    com.unity.test-framework@1.8.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.test-framework@7a3849e09bd0)
+    com.unity.timeline@6.6.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.timeline@c56d56b0070b)
+    com.unity.ugui@2.6.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.ugui@0f30cee369f3)
+    com.unity.modules.accessibility@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.nvidia@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.nvidia)
+    com.unity.modules.particlesystem@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+    com.unity.render-pipelines.core@17.6.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.render-pipelines.core@a14850be21a6)
+    com.unity.shadergraph@17.6.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.shadergraph@96a7923f6bed)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.editorcoroutines@6.6.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.editorcoroutines@8cd72baa102a)
+    com.unity.mathematics@1.4.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.collections@6.6.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.collections@10fff0607388)
+    com.unity.graph-authoring@1.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.test-framework.performance@6.6.0 (location: D:\escritorio\juego creado\My project\Library\PackageCache\com.unity.test-framework.performance@0a60b857a52e)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.04 seconds
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/zack.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Art/UI/Phone/avatar_bruno.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Art/UI/Phone/avatar_amelia.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 104: Expect ':' between key and value within mapping'
+The contents of 'Assets/_Projet/Art/Furniture/Serving/bandeja_despacho.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Art/UI/Phone/avatar_chef.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+YAML Parsing error 'Parser Failure at line 104: Expect ':' between key and value within mapping'
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/tori.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Art/Furniture/Serving/plato_loza.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Art/UI/Phone/avatar_diego_serena.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 104: Expect ':' between key and value within mapping'
+The contents of 'Assets/_Projet/Art/Furniture/Serving/cubiertos.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Art/UI/Phone/avatar_marco.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 104: Expect ':' between key and value within mapping'
+The contents of 'Assets/_Projet/Art/Furniture/Serving/individual_greda.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+YAML Parsing error 'Parser Failure at line 104: Expect ':' between key and value within mapping'
+The contents of 'Assets/_Projet/Art/UI/Phone/avatar_lucas.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Art/UI/Phone/avatar_sofia.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Art/Furniture/Serving/panera_amasado.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 104: Expect ':' between key and value within mapping'
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/Furniture/Serving/bandeja_despacho.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/tomas.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 104: Expect ':' between key and value within mapping'
+YAML Parsing error 'Parser Failure at line 104: Expect ':' between key and value within mapping'
+The contents of 'Assets/_Projet/Resources/Furniture/Serving/individual_elqui.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Art/Furniture/Serving/vaso_agua.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 104: Expect ':' between key and value within mapping'
+The contents of 'Assets/_Projet/Resources/Furniture/Serving/panera_amasado.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+YAML Parsing error 'Parser Failure at line 104: Expect ':' between key and value within mapping'
+YAML Parsing error 'Parser Failure at line 104: Expect ':' between key and value within mapping'
+The contents of 'Assets/_Projet/Resources/Furniture/Serving/vaso_agua.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Art/UI/Phone/avatar_marina.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Art/Furniture/Serving/individual_elqui.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 104: Expect ':' between key and value within mapping'
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/Furniture/Serving/cubiertos.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Resources/UI/Phone/avatar_bruno.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Art/UI/Phone/avatar_elena.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 104: Expect ':' between key and value within mapping'
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/sofia.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/Furniture/Serving/individual_greda.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Resources/UI/Phone/avatar_lucas.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Art/UI/Phone/avatar_tomas.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/avatar_diego_serena.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Resources/UI/Phone/avatar_marina.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/avatar_tomas.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/avatar_chef.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Resources/UI/Phone/avatar_amelia.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 104: Expect ':' between key and value within mapping'
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/Furniture/Serving/plato_loza.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/amaro.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Resources/UI/Phone/avatar_elena.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/avatar_marco.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/sebas.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/andrea.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Resources/UI/Phone/avatar_sofia.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/bastian.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/benja_bacaba.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/camilo.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/conny.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/amelia.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/alex.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/dana.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/andres_arica.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/belial.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/diego_vallenar.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/seba.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/bruno.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/elena.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/jorge.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/lucas.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/mario.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/carlos.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/dafne.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/mauricio.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/diego_serena.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/duvan.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/nico.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/rafa.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/erin.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/marina.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/juan.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/nikol.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/maty_hermano.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+YAML Parsing error 'Parser Failure at line 50: Expected closing '}''
+The contents of 'Assets/_Projet/Resources/UI/Phone/Avatars/millaray.png.meta' could not be parsed. Please ensure that this file is a valid YAML formatted file.
+The .meta file Assets/_Projet/Art/Furniture/Serving/bandeja_despacho.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/Furniture/Serving/cubiertos.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/Furniture/Serving/individual_elqui.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/Furniture/Serving/individual_greda.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/Furniture/Serving/panera_amasado.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/Furniture/Serving/plato_loza.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/Furniture/Serving/vaso_agua.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/UI/Phone/avatar_amelia.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/UI/Phone/avatar_bruno.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/UI/Phone/avatar_chef.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/UI/Phone/avatar_diego_serena.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/UI/Phone/avatar_elena.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/UI/Phone/avatar_lucas.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/UI/Phone/avatar_marco.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/UI/Phone/avatar_marina.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/UI/Phone/avatar_sofia.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Art/UI/Phone/avatar_tomas.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/Furniture/Serving/bandeja_despacho.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/Furniture/Serving/cubiertos.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/Furniture/Serving/individual_elqui.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/Furniture/Serving/individual_greda.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/Furniture/Serving/panera_amasado.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/Furniture/Serving/plato_loza.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/Furniture/Serving/vaso_agua.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/avatar_amelia.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/avatar_bruno.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/avatar_chef.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/avatar_diego_serena.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/avatar_elena.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/avatar_lucas.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/avatar_marco.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/avatar_marina.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/avatar_sofia.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/avatar_tomas.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/alex.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/amaro.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/amelia.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/andrea.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/andres_arica.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/bastian.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/belial.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/benja_bacaba.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/bruno.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/camilo.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/carlos.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/conny.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/dafne.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/dana.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/diego_serena.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/diego_vallenar.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/duvan.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/elena.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/erin.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/jorge.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/juan.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/lucas.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/marina.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/mario.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/maty_hermano.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/mauricio.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/millaray.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/nico.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/nikol.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/rafa.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/seba.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/sebas.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/sofia.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/tomas.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/tori.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/_Projet/Resources/UI/Phone/Avatars/zack.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.2f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/escritorio/juego creado/My project
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s520ms
+[1371/1810  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.45 seconds), 1 items updated, 1810 evaluated
+AssetDatabase: script compilation time: 1.272495s
+Begin MonoManager ReloadAssembly
+Total cache size 267294524
+Total cache size after purge 267294524, took 00:00:00.3612193
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 10.85 ms, found 6 plugins.
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Start HTTP server: port:7800
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  2.290 seconds
+Domain Reload Profiling: 4091ms
+	BeginReloadAssembly (357ms)
+		DisableScriptedObjects (41ms)
+		CreateAndSetChildDomain (66ms)
+	RebuildCommonClasses (14ms)
+	RebuildNativeTypeToScriptingClass (26ms)
+	initialDomainReloadingComplete (137ms)
+	LoadAllAssembliesAndSetupDomain (1266ms)
+		LoadAssemblies (640ms)
+		TypeCache.Refresh (387ms)
+			TypeCache.ScanAssembly (360ms)
+		AnalyzeDomain (188ms)
+			BuildScriptInfoCaches (172ms)
+			ResolveRequiredComponents (14ms)
+	FinalizeReload (2291ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			InitializePlatformSupportModulesInManaged (13ms)
+			BeforeProcessingInitializeOnLoad (154ms)
+			ProcessInitializeOnLoadAttributes (1198ms)
+			ProcessInitializeOnLoadMethodAttributes (549ms)
+			AfterProcessingInitializeOnLoad (8ms)
+		AwakeInstancesAfterBackupRestoration (43ms)
+Starting new worker id: 0 with log in D:/escritorio/juego creado/My project/Logs/AssetImportWorkerHW0.log
+Importing 'GUID: d19f4f8a13b6edb48b986a47ec96402e - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapShadowMaskIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+
+Compiling Ray Tracing Shader "LightmapShadowMaskIntegration.urtshader", keywords = <no keywords>
+    finished in 0.01 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: d19f4f8a13b6edb48b986a47ec96402e' -> (Import Result ID: '5c45a6444a1e5451b385e17d7d35b9da') in 0.146 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=364a0c01418b503037799fb4897d7d63 DependenciesID=a1bfed3ca6ca49388a6887164fae033d StaticDependenciesID=9fd4e9b2e1ad89e7cbffc601eff4d03f 
+Importing 'GUID: 737a1597422c12547a8714d76a9406ec - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferDebug.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapGBufferDebug.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 737a1597422c12547a8714d76a9406ec' -> (Import Result ID: '16939fc77afa8a21e2612ec94576addf') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=fd8782cb86b4ceed24ba7afb125c6f5f DependenciesID=f5ffc12a302640ff441780074227e52a StaticDependenciesID=b513b01e29d0aa4d28825e4d4fb57fb4 
+Importing 'GUID: f32463968f29423cad25aee15a14b9f1 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/PunctualLightSampling.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "PunctualLightSampling.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: f32463968f29423cad25aee15a14b9f1' -> (Import Result ID: 'f2a9ddf651c2299de536e475e894b18e') in 0.027 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6ad4520a2a4fd03f124e1b4878b55d03 DependenciesID=46db9437817b4cb19b3ec0492242b9b0 StaticDependenciesID=b63d74c4e924df89cb98a36e44fc1845 
+Importing 'GUID: 1451d029813b192429211be28181beab - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapNormalIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapNormalIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1451d029813b192429211be28181beab' -> (Import Result ID: '5a76e3ee8918ed9ce368aa22121e154a') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d7ec30c21259f6191b009c0dd6c32f3f DependenciesID=9b68e68844fe6ab4aaf87af409b1dd56 StaticDependenciesID=5afd8eadeec03e368f74c3a5603c453d 
+Importing 'GUID: 94a070d33e408384bafc1dea4a565df9 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/RenderingLayerMask/TraceRenderingLayerMask.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceRenderingLayerMask.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 94a070d33e408384bafc1dea4a565df9' -> (Import Result ID: 'fa54bdc541c604cdd92446090cade561') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=370f14351580b81860bd0e45b6e77127 DependenciesID=00cc6662fe9c1aa54444d8446f6fbfca StaticDependenciesID=25a592d065c9c4788553066128367c57 
+Importing 'GUID: 94a39d12848d8d64ca962a72b74e7c50 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/Estimation.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "Estimation.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 94a39d12848d8d64ca962a72b74e7c50' -> (Import Result ID: '49f4f1aaff0e8e1ee5e8cd552979f0b1') in 0.011 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f47e594795143a83689e5ef6bf7ea928 DependenciesID=ede442e905891bcdfc894e313fa891e3 StaticDependenciesID=ffb0a11028fb7b99287455d15347e1d8 
+Importing 'GUID: f5ba4d424d4566249b3d94cf81a3e916 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectDirectionalAndEnvironmentIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapDirectDirectionalAndEnvironmentIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: f5ba4d424d4566249b3d94cf81a3e916' -> (Import Result ID: '9298103ef183efce14451bb9d0681de7') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=92da357ad9f2ea292ba0010a49bd242e DependenciesID=54add2eabc34f133beeaf39f2e629e06 StaticDependenciesID=d4bdfd2147f181839dcd88d16b4cc45b 
+Importing 'GUID: 7624adbeb148b5c48ab5ab660cc2602a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapIndirectIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapIndirectIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 7624adbeb148b5c48ab5ab660cc2602a' -> (Import Result ID: '025833a3373de41adf26234cd28d8cd0') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=30176551b5a0947e4812ee0c1f7d44d0 DependenciesID=b14aa07b6fd56d686d3a27d87d32ebd0 StaticDependenciesID=637eaa30376abb268136eb146f59c034 
+Importing 'GUID: 5951703b3d165764c95c653e98350884 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectBRDFIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapDirectBRDFIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5951703b3d165764c95c653e98350884' -> (Import Result ID: '7957e62831e1cc4731511bf7352269d9') in 0.011 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=7d05424750d76fa28ab0369f52f6fc46 DependenciesID=67338537f99bf59ac795b092e3191594 StaticDependenciesID=059ad849da4bff5dcc29e3cff7813344 
+Importing 'GUID: 99ac6221b6ecd7b479be13e8b9866300 - Path: Packages/com.unity.render-pipelines.core/Tests/Editor/PathTracing/Shaders/TerrainRayMarchingTest.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TerrainRayMarchingTest.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 99ac6221b6ecd7b479be13e8b9866300' -> (Import Result ID: 'a0b8c655361917eeab03b6cb3bec927c') in 0.010 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b9a8d12a217d69a346b9e17de84e33e0 DependenciesID=edb0ccd5da4047aac9f2f222d80ab915 StaticDependenciesID=dc53200b7c0c8c0e6f9de4f99348b559 
+Importing 'GUID: e9f4de6d1e07fb94f9a60d35b618f724 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapGBufferIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: e9f4de6d1e07fb94f9a60d35b618f724' -> (Import Result ID: 'dfbc8529e4b9b26f6cfe5067dc195192') in 0.011 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=217fcc79564b4f3163d41497e1cf2854 DependenciesID=21604c09572d69fb1aa49e18e7a39e1f StaticDependenciesID=3c625e26646b7228663e0de2b2c1d69b 
+Importing 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/DynamicGI/DynamicGISkyOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "DynamicGISkyOcclusion.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d' -> (Import Result ID: '3d07901425bf71959187b6d5e9d2ac7e') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d25ee235d31c8fc6f576d85f91d5f995 DependenciesID=63ddf3e6a610305b253f9011ef8d615c StaticDependenciesID=72ee5fda06862b709c15f6cbb7db6f05 
+Importing 'GUID: 5bbebdef5916845478fcef13fa10d89f - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectStochasticLightIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapDirectStochasticLightIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5bbebdef5916845478fcef13fa10d89f' -> (Import Result ID: '36eb3a23f8426af18bf5547a537d1181') in 0.012 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b38101c5cff93f2f4e05e88915437abe DependenciesID=372e8d65f397826f7f6c889dd6d14e8f StaticDependenciesID=471ca71b6b19c4611a46691a7356c8a6 
+Importing 'GUID: 1c410815c01ce1d4d82c645c0cd45747 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapAOIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapAOIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1c410815c01ce1d4d82c645c0cd45747' -> (Import Result ID: 'aa3a21162a5a31757b1aa53c1f22d461') in 0.011 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b2414b56efdc45741e9ed7c4fad8c979 DependenciesID=04e63e201d9471b31dfc57628d776916 StaticDependenciesID=219d1b7269d01f2442d424f53e04d073 
+Importing 'GUID: 2c32233d92a2d0745930664c087c5c9a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationValidity.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationValidity.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 2c32233d92a2d0745930664c087c5c9a' -> (Import Result ID: '3f3254b0c0992a91ab2803fd51202ba2') in 0.010 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=acc316cb3affde584330f8f6753bd30e DependenciesID=d918bb2ccbc2df8bb4e816b7b34be393 StaticDependenciesID=89ce6b5e76d568c473e42bb2e82d857d 
+Importing 'GUID: ace95ac84e213794891b4bd7c9b3c158 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapValidityIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapValidityIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: ace95ac84e213794891b4bd7c9b3c158' -> (Import Result ID: '53482b162d75a660813e87f9b9e9ed5d') in 0.012 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=920c478811a64a0ab32d3431330f9218 DependenciesID=299d22ee760af64052d67eb5e03f8ef7 StaticDependenciesID=af3a8789fbe725883be9c99ebb7cf5e2 
+Importing 'GUID: 5ecdabd800f05984696f22ba95284516 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationIndirect.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationIndirect.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5ecdabd800f05984696f22ba95284516' -> (Import Result ID: '8063c0fb0ccae1d15add62514ba7a0d1') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4b602b79adfabfb7761c9ff4082fa3ff DependenciesID=684370e909e4de5587ca92a617175570 StaticDependenciesID=1ad901001e2e557153e1de5753d25220 
+Importing 'GUID: 6e0b547bab30a804c8123974120d583f - Path: Packages/com.unity.render-pipelines.core/Tests/Runtime/PathTracing/PathIteratorTest.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "PathIteratorTest.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 6e0b547bab30a804c8123974120d583f' -> (Import Result ID: '863ac9ee4572261999f669daa06a07bc') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a7389ffb9853117d28de0f99a7e6ef5d DependenciesID=7be4c3949c5a17212cb97518a9fd9224 StaticDependenciesID=e24ea404bb4dabe55ffbcaa7b840b299 
+Importing 'GUID: de3013e16d99f2746ab1735ec06a660b - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationOcclusion.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: de3013e16d99f2746ab1735ec06a660b' -> (Import Result ID: 'cc56897b9d2d0133f5e23bcfa2abeccf') in 0.012 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=51fc3271b4d84ac9378468db6a1bf4d2 DependenciesID=fe2dff53c62a979b81b20c3384b5f1ab StaticDependenciesID=d23a0c4a2896e547ad436f2fd232bb27 
+Importing 'GUID: fe7f1a959d1d3f544a208b7e8805e6cd - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationDirectDirectionalAndEnvironment.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationDirectDirectionalAndEnvironment.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: fe7f1a959d1d3f544a208b7e8805e6cd' -> (Import Result ID: '5748e5d70f56c8a2aa406eead8d452b9') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=7bb7e75a0eb4c741c77bb03a5506f826 DependenciesID=9c832894c84353046bdbdfb33b12793e StaticDependenciesID=b8525778ccd6bf87644fae631483c773 
+Importing 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationDirectStochasticLight.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationDirectStochasticLight.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c' -> (Import Result ID: 'f16ea29ccee1d536d1361b369fc1022a') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9cf7c5c960469a6a5de484c7c125e46c DependenciesID=58fbd88cac256b78e375a719d6618929 StaticDependenciesID=bb23e9aed0fe8778db1283cad6c57003 
+Importing 'GUID: ff2cbab5da58bf04d82c5f34037ed123 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/VirtualOffset/TraceVirtualOffset.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceVirtualOffset.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: ff2cbab5da58bf04d82c5f34037ed123' -> (Import Result ID: '89666f2ef76c12533c9b52e3b0b1ef96') in 0.011 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4705af056b3bef5dce379b5b28059f1b DependenciesID=0ee8cde32b756f81fa98c316fc09b381 StaticDependenciesID=577fb2ca56f9c9cef1dba593cc7f61b6 
+Refreshing native plugins compatible for Editor in 10.62 ms, found 6 plugins.
+
+Asset Pipeline Refresh (id=720c29d39e4070940809b026c5c96aaf): Total: 8.462 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=22 (actual=22, local cache=0, cache server=0)
+		Asset DB Process Time: managed=8 ms, native=4224 ms
+		Asset DB Callback time: managed=486 ms, native=445 ms
+		Scripting: domain reloads=1, domain reload time=1912 ms, compile time=1274 ms, other=110 ms
+		Project Asset Count: scripts=3408, non-scripts=20151
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 43.225ms
+	ApplyChangesToAssetFolders: 0.905ms
+	Scan: 515.242ms
+	Collect global state as custom dependencies: 27.278ms
+	CategorizeScriptCompilationAssets: 121.004ms
+	ProcessAssetsWithTransientArtifactChanges: 164.318ms
+	CategorizeAssets: 294.854ms
+	CompileScripts: 1273.940ms
+	ImportOutOfDateAssets: 2785.018ms (2321.669ms without children)
+		ImportManagerImport: 444.499ms (5.021ms without children)
+			UpdateCategorizedAssets: 3.655ms
+		ReloadNativeAssets: 0.050ms
+		UnloadImportedAssets: 2.958ms
+		ReloadImportedAssets: 2.130ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 5.449ms
+		ImportSchedulerStart: 10.368ms
+	PostProcessAllAssets: 876.106ms
+		VCAutoAddAssetPostprocess 163.653ms
+		ComputeShaderImportPostprocess 131.445ms
+		RaytracingShaderImportPostprocess 89.552ms
+		XRBuildSystem.XRAssetImported 2.918ms
+		SpriteAtlasDatabase.OnAssetPostprocessCallback 0.119ms
+		PostProcessCallbackCreateDeferredMaterials 0.097ms
+		ShaderAssetModifiedCallback 0.078ms
+		AssemblyValidation.PostprocessAllAssets 0.057ms
+		MonoPostProcessAllAssets: 486.140ms
+			AssetPostprocessor.OnPostprocessAllAssets 114.860ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 37.257ms
+			AssetPostprocessorProxy.OnPostprocessAllAssets 24.810ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 22.509ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 6.069ms
+			SyncVS.PostprocessSyncProject 4.523ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 3.119ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 2.888ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 2.670ms
+			AssetChangedListener.OnPostprocessAllAssets 2.186ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.515ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.384ms
+			MaterialPostprocessor.OnPostprocessAllAssets 1.021ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.929ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.860ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 0.758ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.639ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.612ms
+			SpriteShapeAssetPostProcessor.OnPostprocessAllAssets 0.595ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.579ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.575ms
+			PostProcessor.OnPostprocessAllAssets 0.525ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.507ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.498ms
+			AssetProcessor.OnPostprocessAllAssets 0.450ms
+			GdkAssemblyAssetProcessor.OnPostprocessAllAssets 0.442ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.439ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.384ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.352ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.304ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.302ms
+			AssetEvents.OnPostprocessAllAssets 0.297ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.293ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.292ms
+			SpriteLibraryAssetPostprocessor.OnPostprocessAllAssets 0.283ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.253ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.208ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.181ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.180ms
+			PSDImportPostProcessor.OnPostprocessAllAssets 0.166ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.156ms
+			PSDImporterAssetPostProcessor.OnPostprocessAllAssets 0.098ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.082ms
+	PostAssetChangesProfiler: 14.869ms
+	UnloadStreamsBegin: 2.187ms
+	PersistCurrentRevisions: 1.941ms
+	GenerateScriptTypeHashes: 2.242ms
+	GenerateScriptTypeSerializationHashes: 3.705ms
+	Untracked: 2316.814ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 0.775ms
+Initializing Unity extensions:
+Worker ready: AssetImportWorkerHW0 0
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Villa del Chef
+Unloading 52 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 10824 unused Assets / (10.7 MB). Loaded Objects now: 11752.
+Memory consumption went from 0.60 GB to 0.59 GB.
+Total: 17.690100 ms (FindLiveObjects: 1.657400 ms CreateObjectMapping: 1.171900 ms MarkObjects: 10.145900 ms  DeleteObjects: 4.152700 ms)
+
+Opening scene 'Assets/_Projet/Scenes/02_Restaurant.unity'
+Unloading 123 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Projet/Scenes/02_Restaurant.unity'
+	Deserialize:            207.020 ms
+	Integration:            301.649 ms
+	Integration of assets:  47.274 ms
+	Thread Wait Time:       -0.353 ms
+	Total Operation Time:   555.590 ms
+Unloading 7 unused Assets / (186.3 KB). Loaded Objects now: 13269.
+Memory consumption went from 0.67 GB to 0.67 GB.
+Total: 12.703500 ms (FindLiveObjects: 1.240800 ms CreateObjectMapping: 0.509900 ms MarkObjects: 10.357800 ms  DeleteObjects: 0.054300 ms)
+
+Opening scene 'Assets/_Projet/Scenes/05_Vicuna.unity'
+Unloading 408 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Projet/Scenes/05_Vicuna.unity'
+	Deserialize:            736.932 ms
+	Integration:            208.223 ms
+	Integration of assets:  164.242 ms
+	Thread Wait Time:       0.552 ms
+	Total Operation Time:   1109.948 ms
+Unloading 360 unused Assets / (0.9 MB). Loaded Objects now: 21838.
+Memory consumption went from 0.73 GB to 0.73 GB.
+Total: 23.382100 ms (FindLiveObjects: 2.487900 ms CreateObjectMapping: 0.964900 ms MarkObjects: 17.783300 ms  DeleteObjects: 1.406600 ms)
+
+Opening scene 'Assets/_Projet/Scenes/04_ShopInterior.unity'
+Unloading 263 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Projet/Scenes/04_ShopInterior.unity'
+	Deserialize:            28.781 ms
+	Integration:            31.385 ms
+	Integration of assets:  7.037 ms
+	Thread Wait Time:       7.189 ms
+	Total Operation Time:   74.391 ms
+Unloading 479 unused Assets / (16.1 MB). Loaded Objects now: 14047.
+Memory consumption went from 0.67 GB to 0.65 GB.
+Total: 15.872900 ms (FindLiveObjects: 1.243300 ms CreateObjectMapping: 0.503200 ms MarkObjects: 11.968700 ms  DeleteObjects: 1.694800 ms)
+
+[QASceneCaptureTool] Capturas listas en D:\escritorio\juego creado\My project\Reports\QA_Capturas
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.EditorTools.QASceneCaptureTool:CaptureOwnerShots () (at Assets/_Projet/Scripts/Core/Editor/QASceneCaptureTool.cs:58)
+
+(Filename: Assets/_Projet/Scripts/Core/Editor/QASceneCaptureTool.cs Line: 58)
+
+[Licensing::Client] Successfully resolved entitlement details
+Batchmode quit successfully invoked - shutting down!
+Pipeline Server stopped
+Killing ADB server in 2,0700334 seconds.
+Importing 'GUID: 00000000000000009000000000000000 - Path: ProjectSettings/QualitySettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000009000000000000000' -> (Import Result ID: 'e9db4235df55ad260e02f97830764972') in 0.018 seconds [static dependencies only]. Details - ImportResultOutputID=2a108b3da874f726c62fbe5f12be4a8a DependenciesID=ae6d349c7609cad868765b9e5610e931 StaticDependenciesID=19c043fe674561fa64ccc63e7cd2bd65 
+Refreshing native plugins compatible for Editor in 14.87 ms, found 6 plugins.
+
+Asset Pipeline Refresh (id=7910bcb9310542741ab6a0bc134823a1): Total: 0.579 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=1 ms, native=529 ms
+		Asset DB Callback time: managed=9 ms, native=38 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=3408, non-scripts=20151
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokeCustomDependenciesCallbacks: 0.142ms
+	ApplyChangesToAssetFolders: 0.230ms
+	Scan: 35.285ms
+	Collect global state as custom dependencies: 0.494ms
+	CategorizeScriptCompilationAssets: 0.917ms
+	ProcessAssetsWithTransientArtifactChanges: 0.203ms
+	CategorizeAssets: 392.885ms
+	ImportOutOfDateAssets: 30.265ms (1.698ms without children)
+		ImportManagerImport: 22.707ms (2.200ms without children)
+		ReloadNativeAssets: 0.362ms
+		UnloadImportedAssets: 0.243ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 4.725ms
+		ImportSchedulerStart: 0.517ms
+	PostProcessAllAssets: 32.324ms
+		XRBuildSystem.XRAssetImported 21.114ms
+		PostProcessCallbackCreateDeferredMaterials 0.850ms
+		VCAutoAddAssetPostprocess 0.206ms
+		MonoPostProcessAllAssets: 9.156ms
+			AssetPostprocessor.OnPostprocessAllAssets 5.367ms
+			SpriteShapeAssetPostProcessor.OnPostprocessAllAssets 1.432ms
+			SyncVS.PostprocessSyncProject 0.871ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 0.234ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.129ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.119ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.112ms
+	PostAssetChangesProfiler: 15.654ms
+	GatherAllCurrentPrimaryImportResultRevisions: 2.223ms
+	UnloadStreamsBegin: 0.438ms
+	PersistCurrentRevisions: 1.386ms
+	Untracked: 66.245ms
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-seba5-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-seba5 channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

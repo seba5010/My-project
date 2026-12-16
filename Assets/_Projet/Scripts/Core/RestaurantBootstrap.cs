@@ -44,16 +44,88 @@ namespace VillaDelChef.Core
             }
         }
 
+        public static bool IsCityScene()
+        {
+            string active = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            return string.Equals(active, VillaDelChef.NPC.ShopTransitionManager.CitySceneName, System.StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
+        /// Restaura la posición exterior del jugador al entrar o volver a 05_Vicuna (o al regresar de una tienda).
+        /// </summary>
+        public static bool RestorePlayerExteriorPosition(GameObject playerObj)
+        {
+            if (playerObj == null) return false;
+            string activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (!VillaDelChef.NPC.ShopTransitionManager.ConsumePendingSpawnPosition(activeScene, out Vector3 targetPos))
+            {
+                return false;
+            }
+
+            playerObj.transform.position = targetPos;
+            var rb2d = playerObj.GetComponent<Rigidbody2D>();
+            if (rb2d != null)
+            {
+                rb2d.position = targetPos;
+                rb2d.linearVelocity = Vector2.zero;
+            }
+            if (CameraController2D.Instance != null)
+            {
+                CameraController2D.Instance.SetTarget(playerObj.transform, snapImmediately: true);
+            }
+            return true;
+        }
+
         public void SetupMVP()
         {
+            bool inCity = IsCityScene();
+            if (inCity)
+            {
+                SuspendResidualRestaurantCustomers();
+            }
             EnsureCoreManagers();
             EnsureCampaignSystem();
-            CreateDefaultDataAndObjects();
+            if (!inCity)
+            {
+                CreateDefaultDataAndObjects();
+            }
             EnsurePlayerAvatarAndHelper();
-            EnsureRestaurantCashRegister();
+            if (!inCity)
+            {
+                EnsureRestaurantCashRegister();
+            }
             SanitizeAllButtons();
-            EnsureMiracleHUDButton();
-            DayStatsTracker.Initialize();
+            if (!inCity)
+            {
+                EnsureMiracleHUDButton();
+                DayStatsTracker.Initialize();
+                EnsureDaySummaryUI();
+                ReputationMilestones.Initialize();
+            }
+        }
+
+        /// <summary>
+        /// D20: Garantiza que ningún CustomerController que sobrevivió vía ObjectPoolManager (DontDestroyOnLoad)
+        /// quede activo ni visible al cargar 05_Vicuna.
+        /// </summary>
+        public static void SuspendResidualRestaurantCustomers()
+        {
+            CustomerController[] residual = Object.FindObjectsByType<CustomerController>(FindObjectsInactive.Exclude);
+            if (residual == null || residual.Length == 0) return;
+
+            for (int i = 0; i < residual.Length; i++)
+            {
+                CustomerController customer = residual[i];
+                if (customer == null) continue;
+                if (ObjectPoolManager.Instance != null)
+                {
+                    ObjectPoolManager.Instance.Despawn(customer.gameObject);
+                }
+                else
+                {
+                    customer.gameObject.SetActive(false);
+                }
+            }
         }
 
         /// <summary>
@@ -252,12 +324,13 @@ namespace VillaDelChef.Core
             {
                 new GameObject("FloatingTextManager").AddComponent<VillaDelChef.UI.FloatingTextManager>();
             }
-            if (FindAnyObjectByType<GridManager>() == null)
+            bool inCity = IsCityScene();
+            if (!inCity && FindAnyObjectByType<GridManager>() == null)
             {
                 var gmObj = new GameObject("GridManager");
                 gmObj.AddComponent<GridManager>();
             }
-            if (FindAnyObjectByType<BuildManager>() == null)
+            if (!inCity && FindAnyObjectByType<BuildManager>() == null)
             {
                 var bmObj = new GameObject("BuildManager");
                 bmObj.AddComponent<BuildManager>();
@@ -287,17 +360,17 @@ namespace VillaDelChef.Core
                 var rmmObj = new GameObject("RecipeMasteryManager");
                 rmmObj.AddComponent<RecipeMasteryManager>();
             }
-            if (FindAnyObjectByType<FarmingManager>() == null)
+            if (!inCity && FindAnyObjectByType<FarmingManager>() == null)
             {
                 var fmObj = new GameObject("FarmingManager");
                 fmObj.AddComponent<FarmingManager>();
             }
-            if (FindAnyObjectByType<CustomerManager>() == null)
+            if (!inCity && FindAnyObjectByType<CustomerManager>() == null)
             {
                 var cmObj = new GameObject("CustomerManager");
                 cmObj.AddComponent<CustomerManager>();
             }
-            if (FindAnyObjectByType<WorkerManager>() == null)
+            if (!inCity && FindAnyObjectByType<WorkerManager>() == null)
             {
                 var wmObj = new GameObject("WorkerManager");
                 wmObj.AddComponent<WorkerManager>();
@@ -371,13 +444,13 @@ namespace VillaDelChef.Core
                 mainCam.gameObject.AddComponent<CameraController2D>();
             }
 
-            if (FindAnyObjectByType<CraftingManager>() == null)
+            if (!inCity && FindAnyObjectByType<CraftingManager>() == null)
             {
                 var cmObj = new GameObject("CraftingManager");
                 cmObj.AddComponent<CraftingManager>();
             }
 
-            if (FindAnyObjectByType<VillaDelChef.URBAN.VicunaCityWorldManager>() == null)
+            if (inCity && FindAnyObjectByType<VillaDelChef.URBAN.VicunaCityWorldManager>() == null)
             {
                 var cityObj = new GameObject("[City_Vicuna_World]");
                 var cityManager = cityObj.AddComponent<VillaDelChef.URBAN.VicunaCityWorldManager>();
@@ -409,7 +482,7 @@ namespace VillaDelChef.Core
                 dnObj.AddComponent<VillaDelChef.Environment.DayNightVisualController>();
             }
 
-            if (FindAnyObjectByType<VillaDelChef.Restaurant.TableNumberingService>() == null)
+            if (!inCity && FindAnyObjectByType<VillaDelChef.Restaurant.TableNumberingService>() == null)
             {
                 var tnsObj = new GameObject("TableNumberingService");
                 tnsObj.AddComponent<VillaDelChef.Restaurant.TableNumberingService>();
@@ -421,7 +494,6 @@ namespace VillaDelChef.Core
             EnsureCropSelectionUI();
             EnsureDayNightClockUI();
             EnsureCookStationUI();
-            EnsurePlayerAvatarAndHelper();
             EnsurePhoneUI();
             EnsureTutorialUI();
             EnsureStoryCampaignUI();
@@ -486,7 +558,9 @@ namespace VillaDelChef.Core
             rt.anchorMin = Vector2.zero;
             rt.anchorMax = Vector2.zero;
             rt.pivot = Vector2.zero;
-            rt.anchoredPosition = mobile ? new Vector2(16f, 230f) : new Vector2(16f, 16f);
+            rt.anchoredPosition = mobile
+                ? new Vector2(MiracleHUDButton.DefaultAnchoredX, MiracleHUDButton.MobileAnchoredY)
+                : new Vector2(MiracleHUDButton.DefaultAnchoredX, MiracleHUDButton.DesktopAnchoredY);
             rt.sizeDelta = new Vector2(150f, 56f);
 
             var bg = btnGO.GetComponent<Image>();
@@ -526,6 +600,30 @@ namespace VillaDelChef.Core
             hudButton.button.onClick.RemoveListener(hudButton.TryActivate);
             hudButton.button.onClick.AddListener(hudButton.TryActivate);
             hudButton.RefreshStateFromManager();
+        }
+
+        /// <summary>
+        /// VDC-L3-03: Asegura la presencia del panel inferior de resumen del día al cerrar el restaurante.
+        /// </summary>
+        private void EnsureDaySummaryUI()
+        {
+            if (FindAnyObjectByType<DaySummaryUI>(FindObjectsInactive.Include) != null) return;
+
+            Canvas canvas = GetScreenCanvas();
+            if (canvas == null)
+            {
+                canvas = UICanvasHelper.GetModalOverlayCanvas();
+            }
+            if (canvas == null) return;
+
+            GameObject summaryGO = new GameObject("DaySummaryUI", typeof(RectTransform));
+            summaryGO.transform.SetParent(canvas.transform, false);
+            DaySummaryUI summaryUI = summaryGO.AddComponent<DaySummaryUI>();
+            summaryUI.EnsureUI();
+            if (RestaurantOperatingManager.Instance != null)
+            {
+                summaryUI.AttachOperatingManager(RestaurantOperatingManager.Instance);
+            }
         }
 
         public static Canvas GetScreenCanvas()
@@ -637,16 +735,24 @@ namespace VillaDelChef.Core
             playerObj.name = "PlayerAvatar_Chef";
             playerObj.tag = "Player";
 
+            bool inCity = IsCityScene();
+            string activeSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             Vector3 designatedSpawn = Vector3.zero;
             bool hasDesignatedSpawn = false;
 
-            // Si regresa de una tienda comercial, restaurar la posición exterior exacta frente a la fachada
-            if (VillaDelChef.NPC.ShopTransitionManager.HasReturnPosition)
+            // Restaurar posición de retorno/transición (desde tienda, desde Vicuña o desde el restaurante)
+            if (VillaDelChef.NPC.ShopTransitionManager.ConsumePendingSpawnPosition(activeSceneName, out Vector3 pendingSpawn))
             {
-                designatedSpawn = VillaDelChef.NPC.ShopTransitionManager.ReturnPosition;
+                designatedSpawn = pendingSpawn;
                 hasDesignatedSpawn = true;
                 playerObj.transform.position = designatedSpawn;
-                VillaDelChef.NPC.ShopTransitionManager.HasReturnPosition = false;
+            }
+            else if (inCity)
+            {
+                // En 05_Vicuna sin posición previa, ubicar frente a la puerta del restaurante
+                designatedSpawn = VillaDelChef.NPC.ShopTransitionManager.DefaultCityRestaurantSpawn;
+                hasDesignatedSpawn = true;
+                playerObj.transform.position = designatedSpawn;
             }
             // Posicionar en el pasillo central de cocina sólo si no hay posición de retorno y está fuera de límites
             else if (playerObj.transform.position.y < -11.0f || playerObj.transform.position.y > 28.0f || Mathf.Abs(playerObj.transform.position.y - (-6.2f)) < 0.2f)
@@ -726,7 +832,9 @@ namespace VillaDelChef.Core
                 CameraController2D.Instance.SetTarget(playerObj.transform, snapImmediately: true);
             }
 
-            // 2. Ayudante / Helper si ya fue desbloqueado
+            // 2. Ayudante / Helper si ya fue desbloqueado (solo dentro del restaurante, nunca en la ciudad)
+            if (inCity) return;
+
             if (SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
             {
                 var save = SaveManager.Instance.SaveData;
@@ -1686,11 +1794,25 @@ namespace VillaDelChef.Core
             // 8. Helper Worker: Managed strictly by SaveData/Staff selection from Friends pool.
             // Do not spawn procedural dummy helpers inside the restaurant.
 
-            // 9. Ensure Entrance Double Doors has DoorController
+            // 9. Ensure Entrance Double Doors has DoorController and RestaurantExitDoorTrigger (R1 / R37)
             var doorsObj = GameObject.Find("Entrance_DoubleDoors");
-            if (doorsObj != null && doorsObj.GetComponent<VillaDelChef.Restaurant.DoorController>() == null)
+            if (doorsObj != null)
             {
-                doorsObj.AddComponent<VillaDelChef.Restaurant.DoorController>();
+                if (doorsObj.GetComponent<VillaDelChef.Restaurant.DoorController>() == null)
+                {
+                    doorsObj.AddComponent<VillaDelChef.Restaurant.DoorController>();
+                }
+                if (doorsObj.GetComponent<VillaDelChef.NPC.RestaurantExitDoorTrigger>() == null)
+                {
+                    doorsObj.AddComponent<VillaDelChef.NPC.RestaurantExitDoorTrigger>();
+                }
+                BoxCollider2D doorCol = doorsObj.GetComponent<BoxCollider2D>();
+                if (doorCol == null)
+                {
+                    doorCol = doorsObj.AddComponent<BoxCollider2D>();
+                    doorCol.size = new Vector2(2.4f, 1.4f);
+                }
+                doorCol.isTrigger = true;
             }
         }
 

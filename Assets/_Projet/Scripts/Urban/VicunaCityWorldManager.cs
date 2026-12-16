@@ -231,15 +231,15 @@ namespace VillaDelChef.URBAN
         {
             if (worldBoundsRoot == null) return;
 
-            // 1. Límites perimetrales del mundo (bloquean salida hacia el vacío negro)
+            // 1. Límites perimetrales del mundo (ampliación Plaza V2: X -14.5..90.5, Y -22.5..60.5)
             // Límite Norte (detrás de las fachadas de Gabriela Mistral)
-            CreateBoundary("WorldBounds_North", new Vector3(30f, 42.5f, 0f), new Vector2(92f, 2f), worldBoundsRoot);
+            CreateBoundary("WorldBounds_North", new Vector3(38f, 60.5f, 0f), new Vector2(107f, 2f), worldBoundsRoot);
             // Límite Sur (al sur de Calle Infante)
-            CreateBoundary("WorldBounds_South", new Vector3(30f, -22.5f, 0f), new Vector2(92f, 2f), worldBoundsRoot);
+            CreateBoundary("WorldBounds_South", new Vector3(38f, -22.5f, 0f), new Vector2(107f, 2f), worldBoundsRoot);
             // Límite Este (detrás de las casonas de Arturo Prat)
-            CreateBoundary("WorldBounds_East", new Vector3(74.5f, 10f, 0f), new Vector2(2f, 66f), worldBoundsRoot);
+            CreateBoundary("WorldBounds_East", new Vector3(90.5f, 19f, 0f), new Vector2(2f, 85f), worldBoundsRoot);
             // Límite Oeste (detrás del perímetro del restaurante)
-            CreateBoundary("WorldBounds_West", new Vector3(-14.5f, 10f, 0f), new Vector2(2f, 66f), worldBoundsRoot);
+            CreateBoundary("WorldBounds_West", new Vector3(-14.5f, 19f, 0f), new Vector2(2f, 85f), worldBoundsRoot);
 
             // 2. El bulevar conecta libremente con Calle San Martín y la Plaza Gabriela Mistral.
             // Los límites exteriores (WorldBounds_North, South, East, West) blindan todo el mundo.

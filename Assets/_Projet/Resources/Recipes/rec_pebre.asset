@@ -27,11 +27,21 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: e460f3a78b9c0d1e3f2a1b0c9d8e7f65, type: 2}
     amount: 1
+  requiredToolIDs: []
   cookTimeSeconds: 7
-  sellPrice: 80
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 110
   experienceReward: 16
-  unlockLevel: 1
+  unlockLevel: 2
+  hiddenInV1: 0
   requiredMasteryRecipeID: 
   requiredMasteryStars: 0
   requiredTotalMasteryStars: 0
+  discoveryMode: 0
+  minExperimentLevel: 0
+  experimentMethod: 0
+  requiredDiscoveryFragments: 3
   description: "Aderezo campesino infaltable con tomate, cebolla, cilantro y aj\xED verde."

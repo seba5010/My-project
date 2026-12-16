@@ -66,6 +66,8 @@ namespace VillaDelChef.ScriptableObjects
         public int sellPrice = 50;
         public int experienceReward = 15;
         public int unlockLevel = 1;
+        [Tooltip("Recetario V1 (VDC-L3-09): oculta la receta de la oferta automática y de los pedidos en la versión 1.0. El asset, su ID y el avance guardado se conservan.")]
+        public bool hiddenInV1 = false;
 
         [Header("Mastery Prerequisites")]
         [Tooltip("ID de otra receta que debe dominarse previamente para desbloquear esta")]

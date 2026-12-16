@@ -25,8 +25,8 @@ MonoBehaviour:
   sizeX: 1
   sizeY: 1
   maxDinersCapacity: 0
-  cost: 15
-  sellPrice: 7
+  cost: 1890
+  sellPrice: 945
   unlockLevel: 1
   comfortRating: 5
   description: "Parqué oscuro señorial en madera de nogal profundo."

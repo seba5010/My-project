@@ -31,7 +31,7 @@ MonoBehaviour:
   canSpoilOnStation: 1
   outputIngredient: {fileID: 0}
   outputAmount: 1
-  sellPrice: 390
+  sellPrice: 660
   experienceReward: 57
   unlockLevel: 11
   requiredMasteryRecipeID: 

@@ -25,11 +25,21 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: a5dedf636c5343339a91d55f076ca311, type: 2}
     amount: 1
+  requiredToolIDs: []
   cookTimeSeconds: 8
-  sellPrice: 90
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 80
   experienceReward: 18
-  unlockLevel: 2
+  unlockLevel: 3
+  hiddenInV1: 0
   requiredMasteryRecipeID: 
   requiredMasteryStars: 0
   requiredTotalMasteryStars: 0
+  discoveryMode: 0
+  minExperimentLevel: 0
+  experimentMethod: 0
+  requiredDiscoveryFragments: 3
   description: "Masa frita con pur\xE9 de zapallo camote, crujiente por fuera y tierna por dentro."

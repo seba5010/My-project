@@ -64,6 +64,7 @@ namespace VillaDelChef.UI
             GameEvents.OnCustomerOrdered += OnCustomerOrderedHandler;
             GameEvents.OnCustomerServed += OnCustomerServedHandler;
             GameEvents.OnCustomerLeft += OnCustomerLeftHandler;
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += HandleSceneLoaded;
             subscribed = true;
         }
 
@@ -73,7 +74,60 @@ namespace VillaDelChef.UI
             GameEvents.OnCustomerOrdered -= OnCustomerOrderedHandler;
             GameEvents.OnCustomerServed -= OnCustomerServedHandler;
             GameEvents.OnCustomerLeft -= OnCustomerLeftHandler;
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded -= HandleSceneLoaded;
             subscribed = false;
+        }
+
+        private void HandleSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
+        {
+            if (Save.SaveManager.IsNonRestaurantGameplayScene(scene.name))
+            {
+                ClearAllOrders();
+            }
+            else
+            {
+                PurgeStaleOrders();
+            }
+        }
+
+        /// <summary>
+        /// D20: Limpia todas las órdenes en memoria (usado al abandonar 02_Restaurant).
+        /// </summary>
+        public void ClearAllOrders()
+        {
+            bool changed;
+            lock (_lock)
+            {
+                changed = _activeOrders.Count > 0;
+                _activeOrders.Clear();
+            }
+            if (changed) NotifyOrdersChanged();
+        }
+
+        /// <summary>
+        /// D20: Elimina órdenes cuyas referencias de escena (Table o CustomerController) fueron destruidas.
+        /// </summary>
+        public int PurgeStaleOrders()
+        {
+            int removed = 0;
+            lock (_lock)
+            {
+                var staleKeys = new List<string>();
+                foreach (var kvp in _activeOrders)
+                {
+                    ActiveOrderInfo info = kvp.Value;
+                    if (info == null || info.table == null || info.customer == null)
+                    {
+                        staleKeys.Add(kvp.Key);
+                    }
+                }
+                for (int i = 0; i < staleKeys.Count; i++)
+                {
+                    if (_activeOrders.Remove(staleKeys[i])) removed++;
+                }
+            }
+            if (removed > 0) NotifyOrdersChanged();
+            return removed;
         }
 
         // ==================== EVENT HANDLERS ====================
@@ -119,7 +173,7 @@ namespace VillaDelChef.UI
                         }
                     }
                 }
-                foreach (OrderOutcome outcome in outcomes) OnOrderFinalized?.Invoke(outcome);
+                foreach (OrderOutcome outcome in outcomes) NotifyOrderFinalized(outcome);
                 NotifyOrdersChanged();
             }
         }
@@ -148,7 +202,7 @@ namespace VillaDelChef.UI
                         _activeOrders.Remove(key);
                     }
                 }
-                foreach (OrderOutcome outcome in outcomes) OnOrderFinalized?.Invoke(outcome);
+                foreach (OrderOutcome outcome in outcomes) NotifyOrderFinalized(outcome);
                 NotifyOrdersChanged();
             }
         }
@@ -314,7 +368,44 @@ namespace VillaDelChef.UI
 
         private void NotifyOrdersChanged()
         {
-            OnOrdersChanged?.Invoke();
+            Action handlers = OnOrdersChanged;
+            if (handlers == null) return;
+            Delegate[] list = handlers.GetInvocationList();
+            for (int i = 0; i < list.Length; i++)
+            {
+                Delegate d = list[i];
+                if (d == null) continue;
+                try
+                {
+                    if (d.Target is UnityEngine.Object unityObj && unityObj == null) continue;
+                    ((Action)d)();
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[OrderBoardService] Excepcion aislada en OnOrdersChanged: {ex.Message}");
+                }
+            }
+        }
+
+        private static void NotifyOrderFinalized(OrderOutcome outcome)
+        {
+            Action<OrderOutcome> handlers = OnOrderFinalized;
+            if (handlers == null) return;
+            Delegate[] list = handlers.GetInvocationList();
+            for (int i = 0; i < list.Length; i++)
+            {
+                Delegate d = list[i];
+                if (d == null) continue;
+                try
+                {
+                    if (d.Target is UnityEngine.Object unityObj && unityObj == null) continue;
+                    ((Action<OrderOutcome>)d)(outcome);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[OrderBoardService] Excepcion aislada en OnOrderFinalized: {ex.Message}");
+                }
+            }
         }
 
         // ==================== DATA STRUCTURES ====================

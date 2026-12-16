@@ -1,0 +1,8 @@
+TAREA VDC-L3-11 paciencia por franja horaria (Villa del Chef, Unity C#). Repo: d:\escritorio\juego creado\My project.
+Lee primero AGENTS.md y las ultimas 60 lineas de Assets/_Projet/Documentation/AI_SESSION_LOG.md. Lee Assets/_Projet/Scripts/Environment/DayPhaseSchedule.cs y el metodo AdvancePatience de Assets/_Projet/Scripts/Customers/CustomerController.cs.
+1) En DayPhaseSchedule.cs agrega: public static float GetPatienceDecayMultiplier(float hour) con estas franjas exactas: 12.0<=h<15.0 (almuerzo, hora punta) => 1.15f; 19.5<=h<22.0 (cena) => 1.10f; 15.0<=h<18.0 (once/tarde tranquila) => 0.90f; resto => 1.0f.
+2) En CustomerController.AdvancePatience multiplica el decremento existente tambien por DayPhaseSchedule.GetPatienceDecayMultiplier(DayPhaseSchedule.GetCurrentHour()). No toques nada mas del metodo (conserva el multiplicador de milagro existente). No toques Update.
+3) Tests: agrega a Assets/_Projet/Scripts/Core/Editor/DayPhaseScheduleEditModeTests.cs 4 tests (13h=1.15, 20h=1.10, 16h=0.90, 9h=1.0).
+4) Compila: dotnet build Assembly-CSharp.csproj y Assembly-CSharp-Editor.csproj. 0 errores obligatorio.
+PROHIBIDO: otros archivos, borrar API, .png/.meta/escenas, git commit/push, informes sueltos.
+Al final agrega entrada al final de AI_SESSION_LOG.md: agente DeepSeek, tarea, archivos, compilacion.

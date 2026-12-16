@@ -1,0 +1,19 @@
+TAREA VDC-L2-05 (Villa del Chef, Unity 6, C#). Agente: Antigravity, esfuerzo MEDIO. Tarea CERRADA: haz exactamente esto, sin explorar más allá de los archivos indicados. La especificación ya está aprobada por el propietario.
+
+FUENTE ÚNICA DE DATOS: Assets/_Projet/Documentation/PlanLanzamiento/MISIONES_COLUMNA_V1.md. Lee las secciones 2 (15 misiones de Historia), 3 y 4 (arcos de comerciante: nivel y categoría de los assets existentes) y 5 (recompensas).
+
+PASO 1. Crea Assets/_Projet/Scripts/Core/Editor/StoryQuestGenerator.cs, namespace VillaDelChef.EditorTools, clase public static StoryQuestGenerator, con:
+- [MenuItem(Tools/Villa del Chef/Misiones/Generar Columna de Historia)] public static void GenerateStoryQuests(). Por cada fila de la sección 2 crea o actualiza Assets/_Projet/Resources/Quests/{ID}.asset (QuestSO): questID, title (corto, en español chileno natural), description = la pista, hintText = la pista, category = QuestCategory.Historia, chapter, sortOrder = número de la misión, requiredLevel = Nivel, prerequisiteQuestIDs = el prerrequisito (vacío si dice tutorial completo), questType y targetID según la columna Tipo, requiredAmount = el número tras la x, y las recompensas de la sección 5. storySpeakerName = el mentor. Para assets nuevos usa AssetDatabase.CreateAsset; para existentes, EditorUtility.SetDirty. No borres ni renombres ningún asset existente.
+- En la misma función, para los assets existentes quest_{comerciante}_0N listados en las secciones 3 y 4, asigna SOLO category = QuestCategory.Comerciante, requiredLevel y prerequisiteQuestIDs según el documento. No cambies otros campos.
+- story_14_arcos: questType CompleteMerchantMission, targetID vacío, requiredAmount 3.
+- Al final, AssetDatabase.SaveAssets(). Nunca llames EditorApplication.Exit (regla R30).
+Antes de escribir, abre Assets/_Projet/Scripts/ScriptableObjects/QuestSO.cs para usar los nombres EXACTOS de los campos y enums. No inventes campos.
+
+PASO 2. Crea Assets/_Projet/Scripts/Core/Editor/StoryQuestGeneratorEditModeTests.cs (namespace VillaDelChef.EditorTests, envuelto en #if UNITY_EDITOR y #endif) con un test que llame GenerateStoryQuests y verifique:
+- que existen los 15 assets story_01 a story_15 con category Historia;
+- que cada prerrequisito apunta a un questID existente;
+- que no hay dos misiones de Historia con el mismo sortOrder;
+- que requiredLevel es no decreciente según sortOrder;
+- que story_02 apunta a rec_completo_italiano y story_04 a crop_tomate, y que esos assets existen en Resources/Recipes y Resources/Crops (búscalos por su ID).
+
+REGLAS: no modifiques QuestManager.cs ni QuestSO.cs. No toques arte, escenas ni SaveData.cs. No crees otros archivos ni informes sueltos. No hagas commit. Después de escribir cada archivo, léelo completo y revisa los using, las llaves y los nombres de campos.

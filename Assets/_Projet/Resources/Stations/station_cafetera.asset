@@ -22,3 +22,8 @@ MonoBehaviour:
   icon: {fileID: -3799564870352272093, guid: 6da5501ecc4951b38bcea9f6f703f928, type: 3}
   unlockLevel: 1
   description: 
+  sockets:
+  - id: cubierta_1
+    kind: 0
+    localPos: {x: 0, y: 0.26}
+    sortingOffset: 1

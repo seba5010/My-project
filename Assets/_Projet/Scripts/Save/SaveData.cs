@@ -69,6 +69,47 @@ namespace VillaDelChef.Save
     }
 
     [Serializable]
+    public class TableSlotSaveEntry
+    {
+        public string slotId = "";
+        public string recipeID = "";
+        public int servingState = 0; // 0 = Empty, 1 = Served, 2 = EmptyDirty
+        public string appliedDressingID = "";
+        public float heatLevel = 1.0f;
+    }
+
+    [Serializable]
+    public class TableServingSaveEntry
+    {
+        public string tableInstanceID = "";
+        public int gridX;
+        public int gridY;
+        public bool isDirty;
+        public List<TableSlotSaveEntry> slots = new List<TableSlotSaveEntry>();
+    }
+
+    [Serializable]
+    public class SurfaceSlotItemSaveEntry
+    {
+        public string slotId = "";
+        public string itemKind = ""; // "Dish", "Ingredient", "Prop"
+        public string itemID = "";
+        public string appliedDressingID = "";
+        public float heatLevel = 1.0f;
+        public string spriteResourcePath = "";
+    }
+
+    [Serializable]
+    public class SurfaceSlotHostSaveEntry
+    {
+        public string hostInstanceID = "";
+        public string hostName = "";
+        public int gridX;
+        public int gridY;
+        public List<SurfaceSlotItemSaveEntry> slots = new List<SurfaceSlotItemSaveEntry>();
+    }
+
+    [Serializable]
     public class RecipeMasteryEntry
     {
         public string recipeID;
@@ -283,6 +324,8 @@ namespace VillaDelChef.Save
         public List<CookingStationSaveEntry> activeCookingStations = new List<CookingStationSaveEntry>();
         public List<ReadyDishSaveEntry> deliveryCounterDishes = new List<ReadyDishSaveEntry>();
         public List<ReadyDishSaveEntry> kitchenCarriedDishes = new List<ReadyDishSaveEntry>();
+        public List<TableServingSaveEntry> tableServings = new List<TableServingSaveEntry>();
+        public List<SurfaceSlotHostSaveEntry> surfaceSlotHosts = new List<SurfaceSlotHostSaveEntry>();
         public List<RecipeMasteryEntry> recipeMastery = new List<RecipeMasteryEntry>();
 
         // Crop plots
@@ -292,6 +335,14 @@ namespace VillaDelChef.Save
         public List<QuestSaveData> quests = new List<QuestSaveData>();
         // Seguimiento opt-in. Vacío por defecto: una partida antigua no fija misiones.
         public string pinnedQuestID = "";
+
+        // Encargos diarios (VDC-L3-01) — campos con valores por defecto para migración segura de saves antiguos.
+        public int dailyQuestsDay = 0;
+        public List<string> dailyQuestIDs = new List<string>();
+        public List<string> dailyCompletedQuestIDs = new List<string>();
+        public int dailyStreak = 0;
+        public int lastDailyStreakDay = 0;
+        public bool dailyBonusClaimedToday = false;
 
         // Vendors (NPC shops stock and restock timestamps)
         public List<VendorSaveData> vendors = new List<VendorSaveData>();
@@ -308,6 +359,14 @@ namespace VillaDelChef.Save
         public float seasonProgress = 0f;
         public int dayOfSeason = 0;
         public List<string> claimedSeasonalEventRewards = new List<string>();
+
+        // Escena actual y posición exterior persistida (R1 / R37)
+        // Vacío / false en saves antiguos para arrancar siempre en 02_Restaurant.
+        public string currentSceneName = "";
+        public bool hasExteriorPosition = false;
+        public float exteriorPosX = 0f;
+        public float exteriorPosY = 0f;
+        public float exteriorPosZ = 0f;
 
         // Tutorial
         public bool tutorialCompleted = false;
@@ -474,6 +533,11 @@ namespace VillaDelChef.Save
             if (cropPlots == null) cropPlots = new List<CropPlotData>();
             if (quests == null) quests = new List<QuestSaveData>();
             if (pinnedQuestID == null) pinnedQuestID = "";
+            if (dailyQuestIDs == null) dailyQuestIDs = new List<string>();
+            if (dailyCompletedQuestIDs == null) dailyCompletedQuestIDs = new List<string>();
+            if (dailyQuestsDay < 0) dailyQuestsDay = 0;
+            if (dailyStreak < 0) dailyStreak = 0;
+            if (lastDailyStreakDay < 0) lastDailyStreakDay = 0;
             if (vendors == null) vendors = new List<VendorSaveData>();
             if (craftingStations == null) craftingStations = new List<CraftingStationSaveEntry>();
             if (unlockedExpansions == null) unlockedExpansions = new List<string>();
@@ -514,6 +578,9 @@ namespace VillaDelChef.Save
             if (seasonProgress < 0f) seasonProgress = 0f;
             if (dayOfSeason < 0) dayOfSeason = 0;
             if (claimedSeasonalEventRewards == null) claimedSeasonalEventRewards = new List<string>();
+
+            // Scene split (R1 / R37)
+            if (currentSceneName == null) currentSceneName = "";
         }
     }
 }

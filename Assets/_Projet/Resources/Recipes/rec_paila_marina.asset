@@ -27,11 +27,21 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: c50d93956c1a418199c7e0d3efb93f7a, type: 2}
     amount: 1
+  requiredToolIDs: []
   cookTimeSeconds: 20
-  sellPrice: 290
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 785
   experienceReward: 58
-  unlockLevel: 14
+  unlockLevel: 19
+  hiddenInV1: 0
   requiredMasteryRecipeID: 
   requiredMasteryStars: 0
   requiredTotalMasteryStars: 0
+  discoveryMode: 0
+  minExperimentLevel: 0
+  experimentMethod: 0
+  requiredDiscoveryFragments: 3
   description: Sopa caliente de mariscos surtidos, pescado fresco y caldo reconfortante en paila.

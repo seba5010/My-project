@@ -25,8 +25,8 @@ MonoBehaviour:
   spriteBack: {fileID: 21300000, guid: 1d0fe9d63cf063e7406bf1c4cf51ba61, type: 3}
   spriteSideRight: {fileID: 21300000, guid: e14d11c9c0549f030c325d8e024a9762, type: 3}
   spriteSideLeft: {fileID: 0}
-  cost: 30
-  sellPrice: 15
+  cost: 1890
+  sellPrice: 945
   unlockLevel: 1
   comfortRating: 3
   description: "Silla c\xF3moda para comensales en el sal\xF3n comedor o terraza."

@@ -29,11 +29,21 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: 8b0d8780365154b489c8afbd704436e3, type: 2}
     amount: 1
+  requiredToolIDs: []
   cookTimeSeconds: 20
-  sellPrice: 310
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 705
   experienceReward: 62
-  unlockLevel: 15
+  unlockLevel: 17
+  hiddenInV1: 0
   requiredMasteryRecipeID: 
   requiredMasteryStars: 0
   requiredTotalMasteryStars: 0
+  discoveryMode: 0
+  minExperimentLevel: 0
+  experimentMethod: 0
+  requiredDiscoveryFragments: 3
   description: Crema horneada de carne de jaiba desmenuzada con miga de pan, leche y queso.

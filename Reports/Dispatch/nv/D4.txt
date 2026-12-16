@@ -1,0 +1,10 @@
+TAREA VDC-L3-07b (Villa del Chef, Unity C#). Repo: d:\escritorio\juego creado\My project.
+Lee primero AGENTS.md y las ultimas 60 lineas de Assets/_Projet/Documentation/AI_SESSION_LOG.md.
+Objetivo: tope de multiplicadores combinados de velocidad de cocina.
+1) Con grep encuentra donde se combinan multiplicadores de velocidad de cocina (busca GetActiveMultiplier("cookspeed") y FrenzyManager y cualquier multiplicador de temporada en Assets/_Projet/Scripts).
+2) Agrega en Assets/_Projet/Scripts/Managers/MiracleManager.cs: public const float MaxCombinedCookSpeed = 1.6f; y public static float ClampCombinedCookSpeed(float combined) => Mathf.Clamp(combined, 0.1f, MaxCombinedCookSpeed);
+3) En el punto donde el multiplicador de milagro se multiplica con Frenzy/temporada, aplica ClampCombinedCookSpeed al producto final. No cambies ninguna otra formula.
+4) Tests: crea Assets/_Projet/Scripts/Core/Editor/MiracleCapEditModeTests.cs (categoria VDC_L3_MIRACLES) con 3 tests: 1.35*1.5 queda en 1.6; 1.2 queda 1.2; 0 queda 0.1. Agrega el archivo como <Compile Include> en Assembly-CSharp-Editor.csproj.
+5) Compila: dotnet build Assembly-CSharp.csproj y Assembly-CSharp-Editor.csproj. 0 errores obligatorio.
+PROHIBIDO: borrar API publica de MiracleManager, tocar otros sistemas, .png/.meta/escenas, git commit/push, informes sueltos.
+Al final agrega entrada al final de AI_SESSION_LOG.md: agente DeepSeek, tarea, archivos, compilacion.

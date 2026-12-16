@@ -20,8 +20,8 @@ MonoBehaviour:
   allowedZones: []
   sizeX: 1
   sizeY: 1
-  cost: 90
-  sellPrice: 45
+  cost: 1170
+  sellPrice: 585
   unlockLevel: 1
   comfortRating: 10
   description: "Macetón de piedra con frondoso arbusto de rosas rojas silvestres de aroma embriagador."

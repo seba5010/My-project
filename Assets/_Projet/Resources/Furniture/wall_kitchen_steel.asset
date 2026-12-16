@@ -25,8 +25,8 @@ MonoBehaviour:
   sizeX: 1
   sizeY: 1
   maxDinersCapacity: 0
-  cost: 65
-  sellPrice: 32
+  cost: 1560
+  sellPrice: 780
   unlockLevel: 2
   comfortRating: 12
   description: "Pared industrial de alta gama con paneles de acero inoxidable cepillado con remaches y barra para colgar utensilios."

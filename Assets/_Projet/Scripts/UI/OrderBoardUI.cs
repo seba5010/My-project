@@ -97,10 +97,30 @@ namespace VillaDelChef.UI
             SetupCloseButton();
             SubscribeToService();
             ApplySafeArea();
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded -= HandleSceneLoaded;
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += HandleSceneLoaded;
+        }
+
+        private void HandleSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
+        {
+            if (SaveManager.IsNonRestaurantGameplayScene(scene.name))
+            {
+                _isOpen = false;
+                _targetAlpha = 0f;
+                if (panelCanvasGroup != null)
+                {
+                    panelCanvasGroup.alpha = 0f;
+                    panelCanvasGroup.blocksRaycasts = false;
+                    panelCanvasGroup.interactable = false;
+                }
+                if (panelRoot != null) panelRoot.SetActive(false);
+                if (backdropRoot != null) backdropRoot.SetActive(false);
+            }
         }
 
         private void OnDestroy()
         {
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded -= HandleSceneLoaded;
             UnsubscribeFromService();
             if (Instance == this) Instance = null;
         }

@@ -50,6 +50,8 @@ namespace VillaDelChef.Phone
     /// Radio Elqui: cola, historial, playlists y busqueda Audius.
     /// No recopila datos musicales del usuario; solamente reproduce pistas seleccionadas.
     /// Persistencia local por dispositivo (independiente del save de restaurante).
+    /// Futuro: ver IDEA_MUSICA_REACCIONES_CLIENTES.md (Spotify/YouTube Music siguen desactivados
+    /// tras VDC_ENABLE_STREAMING_BRIDGES; Radio Elqui es la unica interfaz visible por R29).
     /// </summary>
     public sealed class UnifiedMusicHub : MonoBehaviour
     {
@@ -119,7 +121,7 @@ namespace VillaDelChef.Phone
         {
             if (Instance != null && Instance != this) { Destroy(this); return; }
             Instance = this;
-            radio = radio != null ? radio : GetComponent<CustomRadioManager>();
+            radio = radio != null ? radio : (CustomRadioManager.Instance != null ? CustomRadioManager.Instance : GetComponent<CustomRadioManager>());
             if (radio == null) radio = gameObject.AddComponent<CustomRadioManager>();
             localProvider = new LocalMusicProvider(radio);
             searchCoordinator = new MusicSearchCoordinator(this, new IMusicProvider[]
@@ -139,7 +141,7 @@ namespace VillaDelChef.Phone
 
         private void OnEnable()
         {
-            if (radio == null) radio = GetComponent<CustomRadioManager>();
+            if (radio == null) radio = CustomRadioManager.Instance != null ? CustomRadioManager.Instance : GetComponent<CustomRadioManager>();
             if (radio != null)
             {
                 radio.OnUnifiedTrackEnded -= OnTrackEnded;
@@ -160,7 +162,7 @@ namespace VillaDelChef.Phone
             if (searching || string.IsNullOrEmpty(query) || query.Length < 2) return;
 
             // Solo reintentar mientras la app de musica esta visible; evita trafico de fondo.
-            var phone = GetComponent<VillaDelChef.UI.PhoneUIController>();
+            var phone = VillaDelChef.UI.PhoneUIController.Instance ?? GetComponent<VillaDelChef.UI.PhoneUIController>();
             if (phone != null && !phone.RadioElquiV5IsVisible) return;
             if (RadioElquiFederatedProviders.HasExpiredFailures()) SearchOnline(query);
         }

@@ -1,0 +1,7 @@
+Tarea D18 (Villa del Chef, Unity 6, repo D:\escritorio\juego creado\My project). Lee AGENTS.md (R29 Radio Elqui) y Assets/_Projet/Documentation/PlanLanzamiento/IDEA_MUSICA_REACCIONES_CLIENTES.md (decision del dueno).
+El dueno decidio: el codigo de Spotify y YouTube Music NO se borra; queda COMENTADO o desactivado para retomarlo mas adelante. Hoy solo debe existir Radio Elqui en la interfaz.
+1) En Scripts/Phone/SpotifyRemoteBridge.cs, Scripts/Phone/UnifiedMusicHub.cs, Scripts/UI/Music/InGameMusicJukeboxUI.cs, Scripts/UI/PhoneUIController.cs y Scripts/Core/Editor/RestaurantSceneSetupEditor.cs: desactiva todo lo de Spotify/YouTube que sea visible o se agregue a la escena. Prefiere envolverlo con '#if VDC_ENABLE_STREAMING_BRIDGES ... #endif' (simbolo NO definido) en vez de borrar, mas un comentario '// Futuro: ver IDEA_MUSICA_REACCIONES_CLIENTES.md'. Que no se agregue SpotifyRemoteBridge a la escena ni aparezcan botones o pestanas de Spotify/YouTube.
+2) Los iconos icon_spotify.png e icon_youtube.png se conservan sin tocar.
+3) Ajusta los tests (PhoneMusicTests, AllInterfacesVerificationTest y otros que referencien Spotify) para que compilen y validen que NO hay UI de Spotify/YouTube visible; no los borres.
+4) Ignora PhoneUIController.cs.radioelqui.bak (no lo toques).
+Compila mentalmente con cuidado: cualquier referencia de otros archivos a tipos dentro del #if debe quedar tambien protegida. Si no tienes terminal, dilo. No toques .unity ni .png. Agrega tu entrada al final de AI_SESSION_LOG.md.

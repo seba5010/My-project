@@ -38,6 +38,10 @@ namespace VillaDelChef.ScriptableObjects
         public int workSurfaceSlots;
         public string kitchenUtility;
 
+        [Header("Puntos de Apoyo (Sockets VDC-K2)")]
+        [Tooltip("Puntos de apoyo opcionales sobre este mueble. Si está vacía, FurnitureSocketHost genera un socket automático 'Cubierta_Auto' usando K1.")]
+        public List<FurnitureSocket> sockets = new List<FurnitureSocket>();
+
         [Header("Zonification")]
         [Tooltip("Zonas permitidas donde este mueble puede colocarse. Si está vacía, se permite en cualquier zona.")]
         public List<ZoneType> allowedZones = new List<ZoneType>();

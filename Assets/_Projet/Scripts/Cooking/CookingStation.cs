@@ -58,6 +58,7 @@ namespace VillaDelChef.Cooking
         public DishInstance finishedDish;
         public DishInstance FinishedDish => finishedDish;
         private GameObject cookingFoodVisualGO;
+        private string occupiedSocketId;
         private float nextPrepTime;
         private float savedGraceSeconds;
 
@@ -150,6 +151,30 @@ namespace VillaDelChef.Cooking
         {
             DestroyRuntimeObject(cookingFoodVisualGO);
             cookingFoodVisualGO = null;
+            if (finishedDish == null) ReleaseOccupiedSocket();
+        }
+        private bool TryAcquireCookingSocket(GameObject item, out Transform socketTransform, out int hostSortingLayerID)
+        {
+            socketTransform = null;
+            hostSortingLayerID = 0;
+            FurnitureSocketHost host = GetComponent<FurnitureSocketHost>();
+            if (host == null || item == null) return false;
+            host.EnsureSockets(allowPresentationRefresh: true);
+            host.TryGetHostVisualSorting(out _, out hostSortingLayerID);
+            Transform freeSocket = host.GetFreeSocket(SocketKind.Hornilla) ?? host.GetFreeSocket(SocketKind.Cubierta);
+            if (freeSocket != null && host.TryGetSocketId(freeSocket, out string socketId) && host.Occupy(socketId, item))
+            {
+                occupiedSocketId = socketId;
+                socketTransform = freeSocket;
+                return true;
+            }
+            return false;
+        }
+        private void ReleaseOccupiedSocket()
+        {
+            if (string.IsNullOrEmpty(occupiedSocketId)) return;
+            GetComponent<FurnitureSocketHost>()?.Release(occupiedSocketId);
+            occupiedSocketId = null;
         }
         private static void DestroyRuntimeObject(GameObject target)
         {
@@ -222,7 +247,7 @@ namespace VillaDelChef.Cooking
                 Sprite sprite = stationData.GetDirectionalSprite(rotation, out bool flip);
                 if (sprite != null && sr != null)
                 {
-                    sr.sprite = sprite; sr.flipX = flip; transform.rotation = Quaternion.identity; return;
+                    sr.sprite = sprite; sr.flipX = flip; transform.rotation = Quaternion.identity; GetComponent<FurnitureSocketHost>()?.ApplyRotation(rotation); return;
                 }
             }
             base.ApplyRotationVisuals(rotation);
@@ -326,7 +351,7 @@ namespace VillaDelChef.Cooking
             IsPreparingAtStation = false; PreparationStep = 0; currentCookTimer = 0; readyElapsed = 0; savedGraceSeconds = 0;
             if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
             if (cookingFX != null) cookingFX.SetActive(false);
-            ClearFoodVisual(); Changed();
+            ClearFoodVisual(); ReleaseOccupiedSocket(); Changed();
         }
         public void CollectFinishedDish()
         {
@@ -350,9 +375,24 @@ namespace VillaDelChef.Cooking
             if (finishedDish == null)
             {
                 var go = new GameObject($"Dish_{recipe.recipeName}");
-                go.transform.SetParent(transform, true);
-                go.transform.position = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0, 0.3f, 0);
-                finishedDish = go.AddComponent<DishInstance>(); finishedDish.Setup(recipe);
+                if (TryAcquireCookingSocket(go, out Transform socketTransform, out int hostSortingLayerID))
+                {
+                    go.transform.SetParent(socketTransform, false);
+                    go.transform.localPosition = Vector3.zero;
+                    finishedDish = go.AddComponent<DishInstance>(); finishedDish.Setup(recipe);
+                    if (finishedDish.dishRenderer != null)
+                    {
+                        finishedDish.dishRenderer.sortingLayerID = hostSortingLayerID;
+                        finishedDish.dishRenderer.sortingOrder = 10;
+                    }
+                    finishedDish.motionAnimator?.SetBaseTransform(Vector3.zero, go.transform.localScale);
+                }
+                else
+                {
+                    go.transform.SetParent(transform, true);
+                    go.transform.position = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0, 0.3f, 0);
+                    finishedDish = go.AddComponent<DishInstance>(); finishedDish.Setup(recipe);
+                }
             }
         }
         private void BurnDish()
@@ -375,14 +415,31 @@ namespace VillaDelChef.Cooking
         private void SpawnCookingPhaseVisual(RecipeSO recipe)
         {
             ClearFoodVisual(); cookingFoodVisualGO = new GameObject($"Cooking_{recipe.recipeName}");
-            cookingFoodVisualGO.transform.SetParent(transform, true);
-            Vector3 pos = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0, 0.25f, 0);
-            cookingFoodVisualGO.transform.position = pos;
+            bool usedSocket = TryAcquireCookingSocket(cookingFoodVisualGO, out Transform socketTransform, out int hostSortingLayerID);
+            if (usedSocket)
+            {
+                cookingFoodVisualGO.transform.SetParent(socketTransform, false);
+                cookingFoodVisualGO.transform.localPosition = Vector3.zero;
+            }
+            else
+            {
+                cookingFoodVisualGO.transform.SetParent(transform, true);
+                Vector3 pos = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0, 0.25f, 0);
+                cookingFoodVisualGO.transform.position = pos;
+            }
             var sr = cookingFoodVisualGO.AddComponent<SpriteRenderer>();
             sr.sprite = recipe.cookingPhaseSprite != null ? recipe.cookingPhaseSprite : recipe.icon;
-            // La comida debe renderizarse por encima del cuerpo de la estación
-            var bodyRenderer = GetComponent<SpriteRenderer>();
-            sr.sortingOrder = (bodyRenderer != null ? bodyRenderer.sortingOrder : 9) + 1;
+            // La comida debe renderizarse por encima del cuerpo de la estación (cocción = 9 cuando usa host, R10 halo siempre detrás)
+            if (usedSocket)
+            {
+                sr.sortingLayerID = hostSortingLayerID;
+                sr.sortingOrder = 9;
+            }
+            else
+            {
+                var bodyRenderer = GetComponent<SpriteRenderer>();
+                sr.sortingOrder = (bodyRenderer != null ? bodyRenderer.sortingOrder : 9) + 1;
+            }
             var motion = cookingFoodVisualGO.AddComponent<FoodMotionAnimator>();
             Vector3 servingScale = DishInstance.ServingLocalScale(sr.sprite, cookingFoodVisualGO.transform.parent);
             cookingFoodVisualGO.transform.localScale = servingScale;

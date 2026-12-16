@@ -26,7 +26,7 @@ MonoBehaviour:
   - ingredient: {fileID: 11400000, guid: 42d4893abc0b490599776470238160dd, type: 2}
     amount: 1
   cookTimeSeconds: 9
-  sellPrice: 75
+  sellPrice: 90
   experienceReward: 16
   unlockLevel: 2
   requiredMasteryRecipeID: rec_pan_amasado

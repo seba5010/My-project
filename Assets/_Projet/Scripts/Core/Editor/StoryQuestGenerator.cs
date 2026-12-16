@@ -244,7 +244,7 @@ namespace VillaDelChef.EditorTools
 
             // Amelia (entra con story_13_amelia)
             new MerchantArcSpec("quest_amelia_01", 7, "story_13_amelia"),
-            new MerchantArcSpec("quest_amelia_02", 7, "quest_amelia_01"),
+            new MerchantArcSpec("quest_amelia_02", 8, "quest_amelia_01"),
             new MerchantArcSpec("quest_amelia_03", 8, "quest_amelia_02")
         };
 

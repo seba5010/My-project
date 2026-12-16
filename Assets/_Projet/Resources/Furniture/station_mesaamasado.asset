@@ -17,10 +17,26 @@ MonoBehaviour:
   category: 5
   shopIcon: {fileID: 21300000, guid: 610c394410e54d1c92dcfe5b8759840e, type: 3}
   prefab: {fileID: 0}
+  useExplicitCraftStation: 0
+  craftStationType: 0
+  useExplicitCookingStation: 0
+  cookingStationType: 0
+  requiresWorkSurface: 0
+  workSurfaceSlots: 0
+  kitchenUtility: 
+  sockets:
+  - id: tabla
+    kind: 0
+    localPos: {x: -0.4, y: 0.24}
+    sortingOffset: 1
+  - id: cuchillo
+    kind: 0
+    localPos: {x: 0.4, y: 0.24}
+    sortingOffset: 1
+  allowedZones: 00000000i
   useKitchenModules: 1
   kitchenModuleWidth: 2
   kitchenModuleDepth: 1
-  allowedZones: 00000000
   sizeX: 2
   sizeY: 2
   maxDinersCapacity: 0
@@ -28,8 +44,8 @@ MonoBehaviour:
   spriteBack: {fileID: 21300000, guid: 102215153469402a9a2e16b35086e548, type: 3}
   spriteSideRight: {fileID: 21300000, guid: 5b81dd1381d4439ebc5df1738cd3bfb2, type: 3}
   spriteSideLeft: {fileID: 0}
-  cost: 200
-  sellPrice: 100
+  cost: 8430
+  sellPrice: 4215
   unlockLevel: 2
   comfortRating: 5
   description: Mesa de trabajo para amasar masas tradicionales.

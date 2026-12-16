@@ -12,7 +12,7 @@ namespace VillaDelChef.NPC
     /// </summary>
     public static class ChefMatiasWorldBootstrap
     {
-        private const string RestaurantSceneName = "02_Restaurant";
+        private const string CitySceneName = "05_Vicuna";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void OnSceneLoaded()
@@ -29,7 +29,7 @@ namespace VillaDelChef.NPC
 
         public static void EnsureChefMatiasInScene(Scene scene)
         {
-            if (!scene.IsValid() || (scene.name != RestaurantSceneName && scene.name != "Restaurant")) return;
+            if (!scene.IsValid() || scene.name != CitySceneName) return;
 
             // Verificar si ya existe en la escena
             if (Object.FindAnyObjectByType<ChefMatiasVendorController>() != null) return;

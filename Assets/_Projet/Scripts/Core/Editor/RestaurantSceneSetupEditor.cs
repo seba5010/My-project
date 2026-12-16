@@ -301,7 +301,9 @@ namespace VillaDelChef.EditorTools
                 var phoneGO = new GameObject("VillaPhone_Runtime");
                 phoneGO.AddComponent<VillaDelChef.Phone.PhoneShopService>();
                 phoneGO.AddComponent<VillaDelChef.Phone.CustomRadioManager>();
+#if VDC_ENABLE_STREAMING_BRIDGES // Futuro: ver IDEA_MUSICA_REACCIONES_CLIENTES.md (R29: Spotify desactivado)
                 phoneGO.AddComponent<VillaDelChef.Phone.SpotifyRemoteBridge>();
+#endif
                 existingPhone = phoneGO.AddComponent<PhoneUIController>();
                 Undo.RegisterCreatedObjectUndo(phoneGO, "Instantiate VillaPhone");
             }
@@ -461,29 +463,29 @@ namespace VillaDelChef.EditorTools
         {
             EnsureSpriteProp(scene, stationsRoot, "Prop_SpiceShelf_Low",
                 "Assets/_Projet/Art/Furniture/Kitchen/Shelves/wall_shelf_spices.png",
-                new Vector3(-7.0f, -9.62f, 0f), 1f, 5);
+                new Vector3(-7.20f, -10.25f, 0f), 1f, 5);
             EnsureSpriteProp(scene, stationsRoot, "Prop_CookingPot",
                 "Assets/_Projet/Art/Kitchen/BasicPack/lidded_pot.png",
-                new Vector3(-6f, -9.92f, 0f), BasicPackCountertopScale, 5);
+                new Vector3(-6.10f, -10.20f, 0f), BasicPackCountertopScale, 5);
             EnsureSpriteProp(scene, stationsRoot, "Prop_DishCounterBase",
                 "Assets/_Projet/Art/Furniture/Kitchen/Counters/counter_kitchen_steel_cabinet.png",
                 GridToWorldEditor(new Vector2Int(19, 1), 1, 1), 0.9f, 2);
             EnsureSpriteProp(scene, stationsRoot, "Prop_DishRack",
                 "Assets/_Projet/Art/Kitchen/BasicPack/dish_rack.png",
-                new Vector3(3.5f, -9.95f, 0f), BasicPackCountertopScale, 5);
+                new Vector3(3.5f, -10.25f, 0f), BasicPackCountertopScale, 5);
 
             EnsureSpriteProp(scene, stationsRoot, "Prop_Prep_CuttingBoard",
                 "Assets/_Projet/Art/Kitchen/BasicPack/cutting_board.png",
-                new Vector3(-1.42f, -5.93f, 0f), BasicPackCountertopScale, 5);
+                new Vector3(-1.42f, -6.30f, 0f), BasicPackCountertopScale, 5);
             EnsureSpriteProp(scene, stationsRoot, "Prop_Prep_ChefKnife",
                 "Assets/_Projet/Art/Kitchen/BasicPack/chef_knife.png",
-                new Vector3(-0.62f, -5.93f, 0f), BasicPackCountertopScale, 5);
+                new Vector3(-0.62f, -6.30f, 0f), BasicPackCountertopScale, 5);
             EnsureSpriteProp(scene, stationsRoot, "Prop_Prep_IngredientContainers",
                 "Assets/_Projet/Art/Kitchen/BasicPack/ingredient_containers.png",
-                new Vector3(0.58f, -5.93f, 0f), BasicPackCountertopScale, 5);
+                new Vector3(0.58f, -6.30f, 0f), BasicPackCountertopScale, 5);
             EnsureSpriteProp(scene, stationsRoot, "Prop_Prep_StandMixer",
                 "Assets/_Projet/Art/Kitchen/BasicPack/stand_mixer.png",
-                new Vector3(1.45f, -5.88f, 0f), BasicPackCountertopScale, 5);
+                new Vector3(1.45f, -6.27f, 0f), BasicPackCountertopScale, 5);
 
             // La estantería duplicaba exactamente la celda del molino y aglomeraba la
             // zona norte. El almacenamiento funcional queda representado por sus módulos.
@@ -505,6 +507,9 @@ namespace VillaDelChef.EditorTools
             EnsureSpriteProp(scene, stationsRoot, "Prop_CartService",
                 "Assets/_Projet/Art/Furniture/Kitchen/Lote04/cart_service_wood_front.png",
                 new Vector3(6.5f, -10.5f, 0f), ServiceCartPresentationScale, 4);
+
+            // Anclar props decorativos sobre la cubierta de sus muebles anfitriones (VDC-K1 / R15)
+            ScenePositioningAndTilemapRepairEditor.ConfigureCanonicalKitchenSurfaceAnchors(scene);
         }
 
         [MenuItem("Tools/Villa del Chef/Repair 02_Restaurant Scene Stations", false, 2)]

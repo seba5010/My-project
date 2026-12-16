@@ -25,8 +25,8 @@ MonoBehaviour:
   sizeX: 1
   sizeY: 1
   maxDinersCapacity: 0
-  cost: 40
-  sellPrice: 20
+  cost: 1560
+  sellPrice: 780
   unlockLevel: 1
   comfortRating: 8
   description: "Pared divisoria de cocina con azulejos subway blancos biselados y zocalo inferior de madera de nogal."

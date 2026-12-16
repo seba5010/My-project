@@ -24,6 +24,19 @@ MonoBehaviour:
   requiresWorkSurface: 0
   workSurfaceSlots: 0
   kitchenUtility: 
+  sockets:
+  - id: bandeja_1
+    kind: 3
+    localPos: {x: -0.4375, y: 0.140625}
+    sortingOffset: 1
+  - id: bandeja_2
+    kind: 3
+    localPos: {x: 0, y: 0.140625}
+    sortingOffset: 1
+  - id: bandeja_3
+    kind: 3
+    localPos: {x: 0.4375, y: 0.140625}
+    sortingOffset: 1
   allowedZones: 0000000001000000i
   useKitchenModules: 1
   kitchenModuleWidth: 2
@@ -35,8 +48,8 @@ MonoBehaviour:
   spriteBack: {fileID: 21300000, guid: c444921586ba6176e18d285a408a47d1, type: 3}
   spriteSideRight: {fileID: 21300000, guid: 6cbdd427541561d170c4438e1d8a349e, type: 3}
   spriteSideLeft: {fileID: 0}
-  cost: 100
-  sellPrice: 50
+  cost: 8130
+  sellPrice: 4065
   unlockLevel: 1
   comfortRating: 0
   description: Mostrador de servicio donde los cocineros despachan los pedidos.

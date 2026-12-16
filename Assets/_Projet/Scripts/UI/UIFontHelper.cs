@@ -10,8 +10,56 @@ namespace VillaDelChef.UI
     /// </summary>
     public static class UIFontHelper
     {
+        public const string TextScalePrefsKey = "VDC_TextScale";
+        public const float NormalTextScale = 1.0f;
+        public const float LargeTextScale = 1.18f;
+        private const float MaxTextScale = 1.35f;
+
         private static Font cachedCozyFont;
         private static Font cachedModernFont;
+
+        /// <summary>
+        /// Devuelve el multiplicador de tamaño de texto persistido en <c>PlayerPrefs</c> (VDC-PH-04).
+        /// Nunca baja de <see cref="NormalTextScale"/> (1.0) para respetar el piso tipográfico de R28.4.
+        /// </summary>
+        public static float GetTextScale()
+        {
+            float raw = PlayerPrefs.GetFloat(TextScalePrefsKey, NormalTextScale);
+            if (float.IsNaN(raw) || float.IsInfinity(raw)) return NormalTextScale;
+            return Mathf.Clamp(raw, NormalTextScale, MaxTextScale);
+        }
+
+        public static bool IsLargeTextEnabled()
+        {
+            return GetTextScale() > 1.05f;
+        }
+
+        public static void SetTextScale(float scale)
+        {
+            float clamped = (float.IsNaN(scale) || float.IsInfinity(scale))
+                ? NormalTextScale
+                : Mathf.Clamp(scale, NormalTextScale, MaxTextScale);
+            PlayerPrefs.SetFloat(TextScalePrefsKey, clamped);
+            PlayerPrefs.Save();
+        }
+
+        public static void SetLargeTextEnabled(bool large)
+        {
+            SetTextScale(large ? LargeTextScale : NormalTextScale);
+        }
+
+        /// <summary>
+        /// Escala un tamaño de fuente base según <c>VDC_TextScale</c> sin reducirlo nunca por debajo
+        /// del tamaño base ni del mínimo legible (R28.4).
+        /// </summary>
+        public static int ScaleFontSize(int baseSize, int minSize = 14)
+        {
+            if (baseSize <= 0) return baseSize;
+            float scale = GetTextScale();
+            int scaled = Mathf.RoundToInt(baseSize * scale);
+            int floor = Mathf.Min(baseSize, minSize);
+            return Mathf.Max(baseSize, Mathf.Max(floor, scaled));
+        }
 
         public static Font GetCozyFont()
         {
@@ -58,7 +106,7 @@ namespace VillaDelChef.UI
             if (text == null) return;
 
             text.font = GetCozyFont();
-            if (fontSize > 0) text.fontSize = fontSize;
+            if (fontSize > 0) text.fontSize = ScaleFontSize(fontSize);
             if (color.HasValue) text.color = color.Value;
             text.fontStyle = FontStyle.Normal;
             text.raycastTarget = false;
@@ -84,7 +132,7 @@ namespace VillaDelChef.UI
             if (text == null) return;
 
             text.font = GetModernFont();
-            if (fontSize > 0) text.fontSize = fontSize;
+            if (fontSize > 0) text.fontSize = ScaleFontSize(fontSize);
             if (color.HasValue) text.color = color.Value;
             text.fontStyle = FontStyle.Normal;
             text.raycastTarget = false;

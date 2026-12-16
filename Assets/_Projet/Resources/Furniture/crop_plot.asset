@@ -25,8 +25,8 @@ MonoBehaviour:
   spriteBack: {fileID: 0}
   spriteSideRight: {fileID: 0}
   spriteSideLeft: {fileID: 0}
-  cost: 50
-  sellPrice: 25
+  cost: 2930
+  sellPrice: 1465
   unlockLevel: 1
   comfortRating: 0
   description: "Parcela f\xE9rtil para sembrar y cosechar cultivos frescos."

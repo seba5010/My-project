@@ -42,11 +42,30 @@ namespace VillaDelChef.ScriptableObjects
         {
             if (characterReference != null && characterReference.normalMovementSprites != null && characterReference.normalMovementSprites.Length > 0)
             {
-                return characterReference.normalMovementSprites[0];
+                Sprite movementSprite = characterReference.normalMovementSprites[0];
+                if (IsUsableWorldSprite(movementSprite)) return movementSprite;
             }
-            if (worldSprite != null) return worldSprite;
-            if (characterReference != null && characterReference.normalPreview != null) return characterReference.normalPreview;
-            return portrait;
+            if (worldSprite != null && IsUsableWorldSprite(worldSprite)) return worldSprite;
+            if (characterReference != null && characterReference.normalPreview != null &&
+                IsUsableWorldSprite(characterReference.normalPreview))
+            {
+                return characterReference.normalPreview;
+            }
+            // Nunca devolver el retrato de UI como sprite de mundo: si no hay arte de mundo válido,
+            // el llamador debe dejar el SpriteRenderer deshabilitado.
+            return null;
+        }
+
+        private bool IsUsableWorldSprite(Sprite candidate)
+        {
+            if (candidate == null) return false;
+            if (portrait != null && candidate == portrait) return false;
+            if (characterReference != null && characterReference.portrait != null &&
+                candidate == characterReference.portrait)
+            {
+                return false;
+            }
+            return true;
         }
 
         public RuntimeAnimatorController GetAnimator()

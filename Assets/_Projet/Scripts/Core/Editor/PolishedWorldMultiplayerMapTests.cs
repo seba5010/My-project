@@ -33,6 +33,7 @@ namespace VillaDelChef.EditorTests
     public class PolishedWorldMultiplayerMapTests
     {
         private const string RestaurantScenePath = "Assets/_Projet/Scenes/02_Restaurant.unity";
+        private const string CityScenePath = "Assets/_Projet/Scenes/05_Vicuna.unity";
         private const string ShopInteriorScenePath = "Assets/_Projet/Scenes/04_ShopInterior.unity";
 
         private static bool HasEmojiSurrogate(string text)
@@ -93,8 +94,8 @@ namespace VillaDelChef.EditorTests
             Assert.IsNotNull(amaro, "npc_condimentos debe existir en Resources/NPC.");
             Assert.IsNotNull(lucas, "npc_lucas debe existir en Resources/NPC.");
             Assert.IsNotNull(marina, "npc_marina debe existir en Resources/NPC.");
-            Assert.AreEqual("Don Amaro", amaro.npcName);
-            Assert.AreNotEqual(amaro.npcName, lucas.npcName, "Don Amaro y Lucas deben permanecer diferenciados.");
+            Assert.AreEqual("Don Eliseo", amaro.npcName);
+            Assert.AreNotEqual(amaro.npcName, lucas.npcName, "Don Eliseo y Lucas deben permanecer diferenciados.");
             Assert.AreNotEqual(lucas.npcName, marina.npcName, "Lucas y Marina deben permanecer diferenciados.");
 
             VendorSO sofia = Resources.Load<VendorSO>("Vendors/vendor_sofia");
@@ -124,12 +125,14 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void RestaurantScene_Storefronts_Props_Stations_And_CityWorld_AreAligned()
         {
-            Scene scene = OpenSceneSafely(RestaurantScenePath, out bool add);
+            Scene restaurantScene = OpenSceneSafely(RestaurantScenePath, out bool addRestaurant);
+            Scene cityScene = OpenSceneSafely(CityScenePath, out bool addCity);
             try
             {
-                var all = CollectAllTransforms(scene);
+                var restaurantAll = CollectAllTransforms(restaurantScene);
+                var cityAll = CollectAllTransforms(cityScene);
 
-                // 1. 7 tiendas en 1 fila continua a Y = 21.0
+                // 1. 7 tiendas en 1 fila continua a Y = 21.0 (en 05_Vicuna tras R1 / R37)
                 // Nombres canónicos de la escena y de AGENTS.md R21 (la pescadería es de Marina,
                 // coherente con sus misiones quest_marina_*). Los nombres anteriores del test no existían.
                 string[] expectedStores =
@@ -142,57 +145,57 @@ namespace VillaDelChef.EditorTests
                     "Tienda_Bazar_Amelia",
                     "Tienda_Queseria_Sofia"
                 };
-                float[] expectedXs = { -18f, -12f, -6f, 0f, 6f, 12f, 18f };
+                float[] expectedXs = { -12f, -8f, -4f, 2f, 6f, 10f, 16f };
                 for (int i = 0; i < expectedStores.Length; i++)
                 {
-                    GameObject store = FindByName(all, expectedStores[i]);
-                    Assert.IsNotNull(store, $"Falta fachada {expectedStores[i]} en 02_Restaurant.");
+                    GameObject store = FindByName(cityAll, expectedStores[i]);
+                    Assert.IsNotNull(store, $"Falta fachada {expectedStores[i]} en 05_Vicuna.");
                     Assert.AreEqual(21f, store.transform.position.y, 0.2f, $"{expectedStores[i]} debe estar alineada en Y=21.");
                     Assert.AreEqual(expectedXs[i], store.transform.position.x, 0.25f, $"{expectedStores[i]} debe estar en X={expectedXs[i]}.");
                 }
 
-                Assert.IsNull(FindByName(all, "Tienda_Pescaderia_Lucas"), "No debe existir el alias duplicado Tienda_Pescaderia_Lucas.");
-                Assert.IsNull(FindByName(all, "Bulevar_Bounds_North"), "Bulevar_Bounds_North obsoleto debe haberse eliminado.");
-                Assert.IsNull(FindByName(all, "Bulevar_Bounds_South"), "Bulevar_Bounds_South obsoleto debe haberse eliminado.");
-                foreach (Transform t in all)
+                Assert.IsNull(FindByName(cityAll, "Tienda_Pescaderia_Lucas"), "No debe existir el alias duplicado Tienda_Pescaderia_Lucas.");
+                Assert.IsNull(FindByName(cityAll, "Bulevar_Bounds_North"), "Bulevar_Bounds_North obsoleto debe haberse eliminado.");
+                Assert.IsNull(FindByName(cityAll, "Bulevar_Bounds_South"), "Bulevar_Bounds_South obsoleto debe haberse eliminado.");
+                foreach (Transform t in cityAll)
                 {
                     Assert.IsFalse(t != null && t.name.StartsWith("Store_store_", StringComparison.Ordinal),
                         $"No debe quedar clon inactivo {t?.name}.");
                 }
 
-                // 2. Cercas fuera del comedor
+                // 2. Cercas fuera del comedor (02_Restaurant)
                 for (int i = 34; i <= 40; i++)
                 {
-                    Assert.IsNull(FindByName(all, $"Fence_Rustic_Garden_{i}"), $"Fence_Rustic_Garden_{i} no debe invadir el comedor.");
+                    Assert.IsNull(FindByName(restaurantAll, $"Fence_Rustic_Garden_{i}"), $"Fence_Rustic_Garden_{i} no debe invadir el comedor.");
                 }
 
-                // 3. CropPlot_18_17/PlantVisual sin SpriteRenderer flotante en comedor y props con sprite
-                GameObject crop = FindByName(all, "CropPlot_18_17");
+                // 3. CropPlot_18_17/PlantVisual sin SpriteRenderer flotante en comedor y props con sprite (02_Restaurant)
+                GameObject crop = FindByName(restaurantAll, "CropPlot_18_17");
                 Transform pv = crop != null ? crop.transform.Find("PlantVisual") : null;
                 if (pv != null)
                 {
                     Assert.Less(pv.position.x, -8.5f, "PlantVisual no debe flotar dentro del comedor.");
                 }
 
-                GameObject spiceShelf = FindByName(all, "Prop_SpiceShelf_Low");
-                GameObject dishCounter = FindByName(all, "Prop_DishCounterBase");
+                GameObject spiceShelf = FindByName(restaurantAll, "Prop_SpiceShelf_Low");
+                GameObject dishCounter = FindByName(restaurantAll, "Prop_DishCounterBase");
                 Assert.IsNotNull(spiceShelf?.GetComponent<SpriteRenderer>()?.sprite, "Prop_SpiceShelf_Low debe tener sprite asignado.");
                 Assert.IsNotNull(dishCounter?.GetComponent<SpriteRenderer>()?.sprite, "Prop_DishCounterBase debe tener sprite asignado.");
 
-                GameObject floorKitchen = FindByName(all, "Floor_Kitchen");
+                GameObject floorKitchen = FindByName(restaurantAll, "Floor_Kitchen");
                 Assert.IsNotNull(floorKitchen);
                 Assert.AreEqual(-30, floorKitchen.GetComponent<SpriteRenderer>().sortingOrder, "Floor_Kitchen sortingOrder debe ser -30.");
 
-                // 4. Mesas: preservar invariante 4 table_wood
-                var tables = scene.GetRootGameObjects()
+                // 4. Mesas: preservar invariante 4 table_wood (02_Restaurant)
+                var tables = restaurantScene.GetRootGameObjects()
                     .SelectMany(r => r.GetComponentsInChildren<Table>(true))
                     .Where(t => t != null && t.gameObject.activeInHierarchy)
                     .ToArray();
                 Assert.AreEqual(4, tables.Length, "Deben conservarse exactamente 4 mesas starter activas en 02_Restaurant.");
 
-                // 5. NPC_Chef_Matias con collider en mundo real >= 0.4u
-                GameObject matias = FindByName(all, "NPC_Chef_Matias");
-                Assert.IsNotNull(matias, "NPC_Chef_Matias debe existir.");
+                // 5. NPC_Chef_Matias con collider en mundo real >= 0.4u (05_Vicuna)
+                GameObject matias = FindByName(cityAll, "NPC_Chef_Matias");
+                Assert.IsNotNull(matias, "NPC_Chef_Matias debe existir en 05_Vicuna.");
                 BoxCollider2D matiasBox = matias.GetComponent<BoxCollider2D>();
                 Assert.IsNotNull(matiasBox, "NPC_Chef_Matias debe tener BoxCollider2D.");
                 float worldW = matiasBox.size.x * Mathf.Abs(matias.transform.lossyScale.x);
@@ -200,7 +203,7 @@ namespace VillaDelChef.EditorTests
                 Assert.GreaterOrEqual(worldW, 0.4f, "Collider de NPC_Chef_Matias debe estar compensado a escala mundo.");
                 Assert.GreaterOrEqual(worldH, 0.4f, "Collider de NPC_Chef_Matias debe tener altura válida en mundo.");
 
-                // 6. No solapamiento en pares urbanos clave de [City_Vicuna_World]
+                // 6. No solapamiento en pares urbanos clave de [City_Vicuna_World] (05_Vicuna)
                 (string a, string b, float minDist)[] urbanPairs =
                 {
                     ("Landmark_Torre_Bauer", "Landmark_Municipalidad_Vicuna", 4.5f),
@@ -211,8 +214,8 @@ namespace VillaDelChef.EditorTests
                 };
                 foreach (var pair in urbanPairs)
                 {
-                    GameObject goA = FindByName(all, pair.a);
-                    GameObject goB = FindByName(all, pair.b);
+                    GameObject goA = FindByName(cityAll, pair.a);
+                    GameObject goB = FindByName(cityAll, pair.b);
                     if (goA != null && goB != null)
                     {
                         float d = Vector2.Distance(goA.transform.position, goB.transform.position);
@@ -220,8 +223,8 @@ namespace VillaDelChef.EditorTests
                     }
                 }
 
-                // 7. Tilemap SRPBatch en [City_Vicuna_World]
-                GameObject cityRoot = FindByName(all, "[City_Vicuna_World]");
+                // 7. Tilemap SRPBatch en [City_Vicuna_World] (05_Vicuna)
+                GameObject cityRoot = FindByName(cityAll, "[City_Vicuna_World]");
                 Assert.IsNotNull(cityRoot);
                 TilemapRenderer[] tilemaps = cityRoot.GetComponentsInChildren<TilemapRenderer>(true);
                 Assert.Greater(tilemaps.Length, 0, "[City_Vicuna_World] debe usar TilemapRenderer en modo SRPBatch.");
@@ -232,7 +235,8 @@ namespace VillaDelChef.EditorTests
             }
             finally
             {
-                if (add && scene.isLoaded) EditorSceneManager.CloseScene(scene, true);
+                if (addCity && cityScene.isLoaded) EditorSceneManager.CloseScene(cityScene, true);
+                if (addRestaurant && restaurantScene.isLoaded) EditorSceneManager.CloseScene(restaurantScene, true);
             }
         }
 
@@ -267,7 +271,7 @@ namespace VillaDelChef.EditorTests
                 Assert.IsNotNull(npcLucas?.npcData);
                 Assert.IsNotNull(npcAmaro?.npcData);
                 Assert.AreNotEqual(npcLucas.npcData, npcAmaro.npcData, "shop_lucas y shop_condimentos no pueden compartir el mismo NPC.");
-                Assert.AreEqual("Don Amaro", npcAmaro.npcData.npcName);
+                Assert.AreEqual("Don Eliseo", npcAmaro.npcData.npcName);
             }
             finally
             {

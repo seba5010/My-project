@@ -91,6 +91,11 @@ namespace VillaDelChef.Restaurant
 
         [Header("Dishes on Counter")]
         public List<DishInstance> readyDishes = new List<DishInstance>();
+        private readonly List<string> _occupiedTraySockets = new List<string>();
+        private static Sprite _cachedBandejaDespacho;
+        private static Sprite _cachedPlatoLoza;
+        private const string TrayVisualsRootName = "ServingVisuals";
+        private const string TrayBannerName = "BandejaDespacho";
 
         private void Awake()
         {
@@ -116,6 +121,7 @@ namespace VillaDelChef.Restaurant
 
         private void Start()
         {
+            EnsureCanonicalTrayVisual();
             if (Save.SaveManager.Instance != null && Save.SaveManager.Instance.CurrentSave != null)
             {
                 RestoreFromSave(Save.SaveManager.Instance.CurrentSave);
@@ -276,6 +282,7 @@ namespace VillaDelChef.Restaurant
             if (targetDish == null || !readyDishes.Contains(targetDish)) return null;
 
             targetDish.isReserved = false;
+            targetDish.ClearCustomSurfaceFit();
             readyDishes.Remove(targetDish);
             RealignDishes();
             return targetDish;
@@ -290,6 +297,7 @@ namespace VillaDelChef.Restaurant
                 if (readyDishes[i] != null && !readyDishes[i].isReserved && readyDishes[i].IsSafeToServe())
                 {
                     DishInstance dish = readyDishes[i];
+                    dish.ClearCustomSurfaceFit();
                     readyDishes.RemoveAt(i);
                     RealignDishes();
                     return dish;
@@ -300,6 +308,13 @@ namespace VillaDelChef.Restaurant
 
         private void RealignDishes()
         {
+            FurnitureSocketHost socketHost = GetComponent<FurnitureSocketHost>();
+            if (socketHost != null)
+            {
+                RealignDishesWithSockets(socketHost);
+                return;
+            }
+
             SpriteRenderer counterSR = GetComponent<SpriteRenderer>();
             int baseOrder = counterSR != null ? counterSR.sortingOrder : 10;
             int count = readyDishes.Count;
@@ -356,6 +371,234 @@ namespace VillaDelChef.Restaurant
                     if (cr != dishSR) cr.sortingOrder = baseOrder + sortingOffset + 1;
                 }
             }
+            EnsureTrayVisuals(null, null);
+        }
+
+        public void EnsureCanonicalTrayVisual()
+        {
+            FurnitureSocketHost socketHost = GetComponent<FurnitureSocketHost>();
+            EnsureTrayVisuals(socketHost, null);
+        }
+
+        private void EnsureTrayVisuals(FurnitureSocketHost socketHost, HashSet<string> occupiedSocketIds)
+        {
+            bool hasVisual = KitchenSurfaceAnchor.TryResolveHostVisual(
+                transform,
+                allowPresentationRefresh: false,
+                out Bounds visualBounds,
+                out _,
+                out int hostSortLayerID);
+
+            Vector3 visualCenter = hasVisual ? visualBounds.center : transform.position;
+            float scaleX = (hasVisual && visualBounds.size.x > 0.05f) ? (visualBounds.size.x / 1.5f) : 1f;
+            float scaleY = (hasVisual && visualBounds.size.y > 0.05f) ? (visualBounds.size.y / 1.0f) : 1f;
+
+            Transform visualsRoot = transform.Find(TrayVisualsRootName);
+            if (visualsRoot == null)
+            {
+                GameObject rootGO = new GameObject(TrayVisualsRootName);
+                visualsRoot = rootGO.transform;
+                visualsRoot.SetParent(transform, false);
+                visualsRoot.localPosition = Vector3.zero;
+                visualsRoot.localRotation = Quaternion.identity;
+                visualsRoot.localScale = Vector3.one;
+            }
+
+            if (_cachedBandejaDespacho == null)
+                _cachedBandejaDespacho = Resources.Load<Sprite>("Furniture/Serving/bandeja_despacho");
+            if (_cachedPlatoLoza == null)
+                _cachedPlatoLoza = Resources.Load<Sprite>("Furniture/Serving/plato_loza");
+
+            // Emplatado_V1.md: bandeja_despacho en (0, 0.140625) desde C, 1.3125 x 0.1875, sortingOrder = 8
+            Vector3 trayWorldPos = new Vector3(visualCenter.x, visualCenter.y + 0.140625f * scaleY, transform.position.z);
+            Vector3 trayLocalPos = visualsRoot.InverseTransformPoint(trayWorldPos);
+            trayLocalPos.z = 0f;
+            ConfigureCounterPiece(
+                visualsRoot, TrayBannerName, _cachedBandejaDespacho,
+                trayLocalPos,
+                new Vector2(1.3125f * scaleX, 0.1875f * scaleY),
+                hostSortLayerID, 8, active: true);
+
+            // Bajoplato plato_loza en cada plaza ocupada de la bandeja (sortingOrder = 9, 0.28125 x 0.28125)
+            string[] trayIds = { "bandeja_1", "bandeja_2", "bandeja_3" };
+            float[] trayXs = { -0.4375f, 0f, 0.4375f };
+            for (int i = 0; i < trayIds.Length; i++)
+            {
+                string id = trayIds[i];
+                bool occupied = occupiedSocketIds != null && occupiedSocketIds.Contains(id);
+                string plateName = $"PlatoLoza_{id}";
+
+                Vector3 plateWorldPos;
+                Transform sockT = socketHost != null ? socketHost.GetSocket(id) : null;
+                if (sockT != null)
+                {
+                    plateWorldPos = sockT.position;
+                }
+                else
+                {
+                    plateWorldPos = new Vector3(visualCenter.x + trayXs[i] * scaleX, visualCenter.y + 0.140625f * scaleY, transform.position.z);
+                }
+
+                Vector3 plateLocalPos = visualsRoot.InverseTransformPoint(plateWorldPos);
+                plateLocalPos.z = 0f;
+
+                ConfigureCounterPiece(
+                    visualsRoot, plateName, _cachedPlatoLoza,
+                    plateLocalPos,
+                    new Vector2(0.28125f * scaleX, 0.28125f * scaleY),
+                    hostSortLayerID, 9, active: occupied);
+            }
+        }
+
+        private static void ConfigureCounterPiece(
+            Transform parent,
+            string pieceName,
+            Sprite sprite,
+            Vector3 localPos,
+            Vector2 desiredWorldSize,
+            int sortingLayerID,
+            int sortingOrder,
+            bool active)
+        {
+            Transform child = parent.Find(pieceName);
+            if (!active)
+            {
+                if (child != null) child.gameObject.SetActive(false);
+                return;
+            }
+
+            GameObject go;
+            if (child == null)
+            {
+                go = new GameObject(pieceName);
+                child = go.transform;
+                child.SetParent(parent, false);
+            }
+            else
+            {
+                go = child.gameObject;
+            }
+
+            go.SetActive(true);
+            child.localPosition = localPos;
+            child.localRotation = Quaternion.identity;
+
+            SpriteRenderer sr = go.GetComponent<SpriteRenderer>();
+            if (sr == null) sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.sortingLayerID = sortingLayerID;
+            sr.sortingOrder = sortingOrder;
+            sr.enabled = (sprite != null);
+
+            if (sprite != null)
+            {
+                Vector2 spriteSize = sprite.bounds.size;
+                Vector3 parentLossy = parent.lossyScale;
+                float px = Mathf.Max(0.001f, Mathf.Abs(parentLossy.x));
+                float py = Mathf.Max(0.001f, Mathf.Abs(parentLossy.y));
+                float sx = spriteSize.x > 0.0001f ? (desiredWorldSize.x / spriteSize.x) / px : 1f;
+                float sy = spriteSize.y > 0.0001f ? (desiredWorldSize.y / spriteSize.y) / py : 1f;
+                child.localScale = new Vector3(sx, sy, 1f);
+            }
+            else
+            {
+                child.localScale = Vector3.one;
+            }
+        }
+
+        private void RealignDishesWithSockets(FurnitureSocketHost socketHost)
+        {
+            socketHost.EnsureSockets(allowPresentationRefresh: true);
+
+            for (int s = 0; s < _occupiedTraySockets.Count; s++)
+            {
+                socketHost.Release(_occupiedTraySockets[s]);
+            }
+            _occupiedTraySockets.Clear();
+
+            var occupiedSet = new HashSet<string>(System.StringComparer.Ordinal);
+            socketHost.TryGetHostVisualSorting(out _, out int hostSortLayerID);
+            int count = readyDishes.Count;
+            int effectiveCap = GetEffectiveCapacity();
+
+            for (int i = 0; i < count; i++)
+            {
+                DishInstance dish = readyDishes[i];
+                if (dish == null) continue;
+
+                Vector3 targetLocalPos;
+                int targetOrder = 10;
+                bool placedOnTraySocket = false;
+
+                Transform traySocket = socketHost.GetFreeSocket(SocketKind.Bandeja);
+                if (traySocket != null &&
+                    socketHost.TryGetSocketId(traySocket, out string socketId) &&
+                    socketHost.Occupy(socketId, dish.gameObject))
+                {
+                    _occupiedTraySockets.Add(socketId);
+                    occupiedSet.Add(socketId);
+                    dish.transform.SetParent(traySocket, false);
+                    targetLocalPos = new Vector3(0f, 0.0140625f, 0f);
+                    targetOrder = 10;
+                    placedOnTraySocket = true;
+                }
+                else if (dishSlots != null && i < dishSlots.Count && dishSlots[i] != null)
+                {
+                    dish.transform.SetParent(dishSlots[i], false);
+                    targetLocalPos = Vector3.zero;
+                    targetOrder = 10;
+                }
+                else
+                {
+                    dish.transform.SetParent(transform, false);
+                    if (effectiveCap >= 6 && count > 4)
+                    {
+                        int row = i % 2; // 0 = front, 1 = back
+                        int col = i / 2;
+                        float x = (row == 0) ? (col - 1f) * 0.70f : (col - 0.5f) * 0.70f;
+                        float y = row == 0 ? 0.12f : 0.32f;
+                        targetLocalPos = new Vector3(x, y, 0f);
+                        targetOrder = row == 0 ? 10 : 9;
+                    }
+                    else
+                    {
+                        float step = effectiveCap <= 2 ? 0.90f : 0.60f;
+                        float startX = -((count - 1) * step) * 0.5f;
+                        targetLocalPos = new Vector3(startX + i * step, 0.20f, 0f);
+                        targetOrder = 10;
+                    }
+                }
+
+                dish.transform.localPosition = targetLocalPos;
+                if (placedOnTraySocket)
+                {
+                    dish.SetCustomSurfaceFit(new Vector2(0.23625f, 0.203125f));
+                }
+                else
+                {
+                    dish.RefreshPresentationScale();
+                }
+                dish.SetMotionState(FoodMotionState.IdleFloating);
+                dish.motionAnimator?.RecalibrateOrigin(targetLocalPos);
+
+                SpriteRenderer dishSR = dish.dishRenderer != null ? dish.dishRenderer : dish.GetComponent<SpriteRenderer>();
+                if (dishSR != null)
+                {
+                    dishSR.sortingLayerID = hostSortLayerID;
+                    dishSR.sortingOrder = targetOrder;
+                }
+                var childRenderers = dish.GetComponentsInChildren<SpriteRenderer>();
+                foreach (var cr in childRenderers)
+                {
+                    if (cr != dishSR)
+                    {
+                        cr.sortingLayerID = hostSortLayerID;
+                        cr.sortingOrder = targetOrder + 1;
+                    }
+                }
+            }
+
+            EnsureTrayVisuals(socketHost, occupiedSet);
         }
     }
 }

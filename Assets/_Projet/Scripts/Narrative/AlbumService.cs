@@ -342,7 +342,7 @@ namespace VillaDelChef.Narrative
             // 5. Primera receta tradicional servida (hito narrativo)
             if (mastery != null && save != null)
             {
-                string[] traditionalRecipes = { "rec_cazuela", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada" };
+                string[] traditionalRecipes = { "rec_cazuela", "rec_cazuela_vacuno", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada" };
                 foreach (string id in traditionalRecipes)
                 {
                     var rec = mastery.GetAllRecords().Find(r => r.recipeID == id);
@@ -520,7 +520,7 @@ namespace VillaDelChef.Narrative
             // Primera tradicional
             if (mastery != null && save != null)
             {
-                string[] traditionalRecipes = { "rec_cazuela", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada" };
+                string[] traditionalRecipes = { "rec_cazuela", "rec_cazuela_vacuno", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada" };
                 foreach (string id in traditionalRecipes)
                 {
                     var rec = mastery.GetAllRecords().Find(r => r.recipeID == id);
@@ -598,7 +598,7 @@ namespace VillaDelChef.Narrative
                     }
                     else if (chosen.Contains("tradición") || chosen.Contains("Primer"))
                     {
-                        string[] traditionalRecipes = { "rec_cazuela", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada" };
+                        string[] traditionalRecipes = { "rec_cazuela", "rec_cazuela_vacuno", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada" };
                         foreach (string id in traditionalRecipes)
                         {
                             if (chosen.Contains(RecipeManager.Instance?.GetRecipeByID(id)?.recipeName ?? ""))

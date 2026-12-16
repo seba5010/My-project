@@ -1,0 +1,25 @@
+TAREA VDC-L6-06-DEV-A (Villa del Chef, Unity 6, C#). Agente: DeepSeek. Tarea CERRADA: haz exactamente esto, nada más. No necesitas investigar el proyecto fuera de los archivos listados.
+
+OBJETIVO: que los 5 controladores de hora del día usen UNA sola tabla de horarios. Hoy cada uno usa horas distintas y por eso el ciclo día/noche se ve descoordinado.
+
+PASO 1. Crea Assets/_Projet/Scripts/Environment/DayPhaseSchedule.cs con:
+namespace VillaDelChef.Environment
+public enum DayPhase { Dawn, Day, Sunset, Night, DeepNight }
+public static class DayPhaseSchedule con constantes float en horas decimales:
+DawnStart = 5f; DayStart = 8.5f; SunsetStart = 18f; NightStart = 20.5f; DeepNightStart = 23.5f; ShopsOpen = 6f; ShopsClose = 20.5f;
+y métodos estáticos:
+- DayPhase GetPhase(float hour): normaliza hour a [0,24) y devuelve la fase. Los intervalos incluyen el inicio y excluyen el fin: 05:00-08:30 Dawn, 08:30-18:00 Day, 18:00-20:30 Sunset, 20:30-23:30 Night, 23:30-05:00 DeepNight.
+- bool IsShopOpen(float hour): true si ShopsOpen <= hour < ShopsClose.
+- bool AreLightsOn(float hour): true en Night y DeepNight.
+- float GetCurrentHour(): si VillaDelChef.Managers.WorldClockManager.Instance no es null devuelve CurrentHour + CurrentMinute / 60f; si no, devuelve 12f.
+
+PASO 2. Modifica SOLO la lógica de selección de horario (no toques sprites, carga de recursos ni campos serializados) en estos 5 archivos, para que usen DayPhaseSchedule.GetPhase:
+a) Assets/_Projet/Scripts/Environment/NightVariantController.cs: Dawn usa el sprite dawn, Day el base, Sunset el sunset, Night el night, DeepNight el midnightSprite si existe y si no el night. Elimina la noche hasta 06:30: ahora el amanecer empieza a las 05:00.
+b) Assets/_Projet/Scripts/Urban/WindowLightController.cs: Dawn usa _dawn, Day el base, Sunset el _sunset (ahora hasta 20:30, antes 19:30), Night el _night_lit, DeepNight el _night_unlit. Elimina la variación por coordenada X (hash entre 22:30 y 02:00): todas las ventanas se apagan juntas a las 23:30.
+c) Assets/_Projet/Scripts/Urban/StallVisualStateController.cs: si !IsShopOpen, entre 20:30 y 23:30 usa _closed_lit (si no existe, _night; si no existe, _closed) y entre 23:30 y 06:00 usa _closed. Si IsShopOpen, Dawn usa _dawn, Day el base y Sunset el _sunset. Elimina la fase de cierre de duración cero. Si los campos openAtMinute y closeAtMinute siguen existiendo, conserva sus defaults 360 y 1230.
+d) Assets/_Projet/Scripts/Urban/StreetLampController.cs: encendido cuando AreLightsOn.
+e) Assets/_Projet/Scripts/Environment/DayNightVisualController.cs: donde calcule la fase o el corte de 23:00, usa GetPhase (el corte pasa a 23:30). Si activa luces decorativas entre 20:30 y 08:30, cámbialo a AreLightsOn.
+
+PASO 3. Crea Assets/_Projet/Scripts/Core/Editor/DayPhaseScheduleEditModeTests.cs (namespace VillaDelChef.EditorTests, envuelto en #if UNITY_EDITOR ... #endif, NUnit) con tests de GetPhase en 4.99, 5.0, 8.49, 8.5, 17.99, 18.0, 20.49, 20.5, 23.49, 23.5, 0, 24.0 y 26.0 (normaliza a 2 = DeepNight); de IsShopOpen en 5.99 false, 6 true, 20.49 true y 20.5 false; y de AreLightsOn en 20.5 true, 12 false y 3 true.
+
+REGLAS: C# compatible con Unity 6. Revisa los using: UnityEngine; VillaDelChef.Managers para WorldClockManager, y verifica su namespace real con una búsqueda. No borres API pública. No crees otros archivos. No toques arte, escenas ni .meta. No uses Time.timeScale. No hagas commit. Después de escribir cada archivo, léelo completo y revisa que las llaves estén balanceadas y que no falten using ni haya nombres duplicados.

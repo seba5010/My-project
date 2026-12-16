@@ -24,8 +24,8 @@ MonoBehaviour:
   allowedZones: 0100000006000000i
   sizeX: 1
   sizeY: 1
-  cost: 40
-  sellPrice: 20
+  cost: 2560
+  sellPrice: 1280
   unlockLevel: 2
   comfortRating: 4
   description: "Taburete alto con asiento de cuero coñac y aro reposapiés de bronce."

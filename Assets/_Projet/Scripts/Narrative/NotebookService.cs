@@ -87,7 +87,7 @@ namespace VillaDelChef.Narrative
                 pageId = "vc_nota_02",
                 title = "Sabores del Valle",
                 content = "La cazuela humeaba en la paila de greda. Choclo, zapallo, porotos, zanahoria, carne de vacuno cocida hasta deshacerse. Un chorrito de ají de color y cilantro fresco picado arriba. La serví en la mesa junto a la ventana, donde la luz del Elqui dibuja sombras largas al mediodía. El primer cliente que la probó —un arriero de ojos cansados— tardó un instante en hablar. \"Así la hacía mi abuela,\" dijo. \"Así sabe el valle.\"",
-                unlockCondition = "Primera receta regional servida (rec_cazuela, rec_pastel_choclo, rec_charquican, rec_porotos_granados, rec_carbonada)",
+                unlockCondition = "Primera receta regional servida (rec_cazuela, rec_cazuela_vacuno, rec_pastel_choclo, rec_charquican, rec_porotos_granados, rec_carbonada)",
                 illustrationSpritePath = "Art/UI/Notebook/ill_first_regional"
             };
 
@@ -193,7 +193,7 @@ namespace VillaDelChef.Narrative
             {
                 var mastery = RecipeMasteryManager.Instance;
                 if (mastery == null) return false;
-                string[] regionalRecipes = { "rec_cazuela", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada" };
+                string[] regionalRecipes = { "rec_cazuela", "rec_cazuela_vacuno", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada" };
                 foreach (string id in regionalRecipes)
                 {
                     if (mastery.GetServings(id) > 0) return true;

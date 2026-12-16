@@ -35,8 +35,8 @@ MonoBehaviour:
   spriteBack: {fileID: 0}
   spriteSideRight: {fileID: 0}
   spriteSideLeft: {fileID: 0}
-  cost: 300
-  sellPrice: 150
+  cost: 1820
+  sellPrice: 910
   unlockLevel: 1
   comfortRating: 2
   description: Maceta decorativa de Tuliluffy. Se balancea suavemente al pasar el tiempo.

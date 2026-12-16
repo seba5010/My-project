@@ -1,29 +1,51 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using VillaDelChef.Save;
 
 namespace VillaDelChef.NPC
 {
     /// <summary>
-    /// Gestor centralizado de transiciones entre el exterior de la villa (02_Restaurant)
-    /// y el interior temático de cada tienda comercial (04_ShopInterior).
-    /// Persiste la posición de retorno en PlayerPrefs para sobrevivir a Domain Reloads.
+    /// Gestor centralizado de transiciones entre:
+    /// - Interior del restaurante (02_Restaurant)
+    /// - Ciudad de Vicuña (05_Vicuna)
+    /// - Interior temático de cada tienda comercial (04_ShopInterior)
+    /// Persiste posiciones de retorno en PlayerPrefs (Domain Reload safe) y sincroniza
+    /// escena actual / posición exterior en SaveData de forma null-safe (R1 / R37).
     /// </summary>
     public static class ShopTransitionManager
     {
+        public const string RestaurantSceneName = "02_Restaurant";
+        public const string CitySceneName = "05_Vicuna";
+        public const string ShopInteriorSceneName = "04_ShopInterior";
+
+        /// <summary>Punto de aparición interior frente a Entrance_DoubleDoors al volver al restaurante.</summary>
+        public static readonly Vector3 DefaultRestaurantInteriorSpawn = new Vector3(0f, 3.0f, 0f);
+
+        /// <summary>Punto de aparición exterior frente a RestaurantDoor en 05_Vicuna (fuera del trigger).</summary>
+        public static readonly Vector3 DefaultCityRestaurantSpawn = new Vector3(0f, -1.25f, 0f);
+
         private const string PrefHasReturn = "VDC_ShopHasReturn";
         private const string PrefReturnX = "VDC_ShopReturnX";
         private const string PrefReturnY = "VDC_ShopReturnY";
         private const string PrefReturnZ = "VDC_ShopReturnZ";
+        private const string PrefReturnScene = "VDC_ShopReturnScene";
         private const string PrefShopID = "VDC_ShopCurrentID";
         private const string PrefShopName = "VDC_ShopCurrentName";
         private const string PrefNpcID = "VDC_ShopCurrentNPCID";
+        private const string PrefHasCityPos = "VDC_CityHasPos";
+        private const string PrefCityPosX = "VDC_CityPosX";
+        private const string PrefCityPosY = "VDC_CityPosY";
+        private const string PrefCityPosZ = "VDC_CityPosZ";
 
         private static string _currentShopID = "shop_elena";
         private static string _currentShopName = "Verdulería de Elena";
         private static string _currentNPCID = "npc_elena";
+        private static string _returnSceneName = CitySceneName;
         private static Vector3 _returnPosition = new Vector3(0f, 19f, 0f);
         private static bool _hasReturnPosition = false;
+        private static Vector3 _lastCityPosition = DefaultCityRestaurantSpawn;
+        private static bool _hasCityPosition = false;
 
         public static string CurrentShopID
         {
@@ -64,6 +86,22 @@ namespace VillaDelChef.NPC
             {
                 _currentNPCID = value;
                 PlayerPrefs.SetString(PrefNpcID, value ?? "");
+            }
+        }
+
+        public static string ReturnSceneName
+        {
+            get
+            {
+                if (!string.IsNullOrEmpty(_returnSceneName)) return _returnSceneName;
+                string stored = PlayerPrefs.GetString(PrefReturnScene, CitySceneName);
+                return string.IsNullOrEmpty(stored) ? CitySceneName : stored;
+            }
+            set
+            {
+                _returnSceneName = string.IsNullOrEmpty(value) ? CitySceneName : value;
+                PlayerPrefs.SetString(PrefReturnScene, _returnSceneName);
+                PlayerPrefs.Save();
             }
         }
 
@@ -120,18 +158,150 @@ namespace VillaDelChef.NPC
 
         private static void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            // El cargue ya terminó; se permite volver a entrar o salir.
             IsTransitioning = false;
-            if (string.Equals(scene.name, "02_Restaurant", StringComparison.OrdinalIgnoreCase))
+            if (!scene.IsValid()) return;
+
+            if (string.Equals(scene.name, RestaurantSceneName, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(scene.name, CitySceneName, StringComparison.OrdinalIgnoreCase))
             {
                 ShopInteriorController.RestoreSuspendedCanvases();
+                SyncCurrentSceneToSave(scene.name);
             }
+        }
+
+        /// <summary>
+        /// Guarda la escena actual en SaveData de forma null-safe (solo escenas jugables principales).
+        /// </summary>
+        public static void SyncCurrentSceneToSave(string sceneName)
+        {
+            if (string.IsNullOrEmpty(sceneName)) return;
+            if (!string.Equals(sceneName, RestaurantSceneName, StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(sceneName, CitySceneName, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            SaveData save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (save == null) return;
+
+            if (!string.Equals(save.currentSceneName, sceneName, StringComparison.Ordinal))
+            {
+                save.currentSceneName = sceneName;
+                SaveManager.Instance.MarkDirty();
+            }
+        }
+
+        /// <summary>
+        /// Registra la última posición exterior en 05_Vicuna en memoria, PlayerPrefs y SaveData.
+        /// </summary>
+        public static void RecordExteriorPosition(Vector3 exteriorPos)
+        {
+            _lastCityPosition = exteriorPos;
+            _hasCityPosition = true;
+
+            PlayerPrefs.SetFloat(PrefCityPosX, exteriorPos.x);
+            PlayerPrefs.SetFloat(PrefCityPosY, exteriorPos.y);
+            PlayerPrefs.SetFloat(PrefCityPosZ, exteriorPos.z);
+            PlayerPrefs.SetInt(PrefHasCityPos, 1);
+            PlayerPrefs.Save();
+
+            SaveData save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (save != null)
+            {
+                save.hasExteriorPosition = true;
+                save.exteriorPosX = exteriorPos.x;
+                save.exteriorPosY = exteriorPos.y;
+                save.exteriorPosZ = exteriorPos.z;
+                SaveManager.Instance.MarkDirty();
+            }
+        }
+
+        /// <summary>
+        /// Intenta recuperar la última posición exterior guardada (prioridad: memoria/PlayerPrefs, luego SaveData).
+        /// </summary>
+        public static bool TryGetSavedExteriorPosition(out Vector3 exteriorPos)
+        {
+            if (_hasCityPosition)
+            {
+                exteriorPos = _lastCityPosition;
+                return true;
+            }
+
+            if (PlayerPrefs.GetInt(PrefHasCityPos, 0) == 1)
+            {
+                exteriorPos = new Vector3(
+                    PlayerPrefs.GetFloat(PrefCityPosX, DefaultCityRestaurantSpawn.x),
+                    PlayerPrefs.GetFloat(PrefCityPosY, DefaultCityRestaurantSpawn.y),
+                    PlayerPrefs.GetFloat(PrefCityPosZ, DefaultCityRestaurantSpawn.z)
+                );
+                return true;
+            }
+
+            SaveData save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (save != null && save.hasExteriorPosition)
+            {
+                exteriorPos = new Vector3(save.exteriorPosX, save.exteriorPosY, save.exteriorPosZ);
+                return true;
+            }
+
+            exteriorPos = DefaultCityRestaurantSpawn;
+            return false;
+        }
+
+        /// <summary>
+        /// Prepara el estado de transición hacia 05_Vicuna sin cargar la escena (útil para tests EditMode).
+        /// </summary>
+        public static void PrepareTransitionToCity(Vector3? citySpawnOverride = null)
+        {
+            Vector3 targetPos = citySpawnOverride ?? DefaultCityRestaurantSpawn;
+            ReturnSceneName = CitySceneName;
+            ReturnPosition = targetPos;
+            HasReturnPosition = true;
+            RecordExteriorPosition(targetPos);
+            SyncCurrentSceneToSave(CitySceneName);
+        }
+
+        /// <summary>
+        /// Prepara el estado de transición hacia 02_Restaurant sin cargar la escena (útil para tests EditMode).
+        /// </summary>
+        public static void PrepareTransitionToRestaurant(Vector3 exteriorPos, Vector3? interiorSpawnOverride = null)
+        {
+            RecordExteriorPosition(exteriorPos);
+            ReturnSceneName = RestaurantSceneName;
+            ReturnPosition = interiorSpawnOverride ?? DefaultRestaurantInteriorSpawn;
+            HasReturnPosition = true;
+            SyncCurrentSceneToSave(RestaurantSceneName);
+        }
+
+        /// <summary>
+        /// Consume la posición de spawn pendiente para la escena recién cargada.
+        /// Si no hay retorno explícito en 05_Vicuna, usa la posición exterior guardada en SaveData si existe.
+        /// </summary>
+        public static bool ConsumePendingSpawnPosition(string activeSceneName, out Vector3 spawnPos)
+        {
+            if (HasReturnPosition)
+            {
+                spawnPos = ReturnPosition;
+                HasReturnPosition = false;
+                return true;
+            }
+
+            if (string.Equals(activeSceneName, CitySceneName, StringComparison.OrdinalIgnoreCase) &&
+                TryGetSavedExteriorPosition(out Vector3 savedCityPos))
+            {
+                spawnPos = savedCityPos;
+                return true;
+            }
+
+            spawnPos = Vector3.zero;
+            return false;
         }
 
         public static bool EnterShop(string shopId, string shopName, string npcId, Vector3 exteriorPlayerPos)
         {
             if (IsTransitioning) return false;
-            if (string.Equals(SceneManager.GetActiveScene().name, "04_ShopInterior", StringComparison.OrdinalIgnoreCase))
+            string activeName = SceneManager.GetActiveScene().name;
+            if (string.Equals(activeName, ShopInteriorSceneName, StringComparison.OrdinalIgnoreCase))
             {
                 return false;
             }
@@ -139,20 +309,25 @@ namespace VillaDelChef.NPC
             CurrentShopID = shopId;
             CurrentShopName = string.IsNullOrEmpty(shopName) ? "Tienda Comercial" : shopName;
             CurrentNPCID = string.IsNullOrEmpty(npcId) ? "npc_elena" : npcId;
+            // Las tiendas de la ciudad siempre retornan a 05_Vicuna (fallback a escena activa si fuese otra válida).
+            ReturnSceneName = string.Equals(activeName, RestaurantSceneName, StringComparison.OrdinalIgnoreCase)
+                ? RestaurantSceneName
+                : CitySceneName;
             ReturnPosition = exteriorPlayerPos;
             HasReturnPosition = true;
+            RecordExteriorPosition(exteriorPlayerPos);
             IsTransitioning = true;
 
-            Debug.Log($"[ShopTransitionManager] Entrando a '{CurrentShopName}' ({CurrentShopID}) atendido por {CurrentNPCID}. Retorno en {ReturnPosition}");
+            Debug.Log($"[ShopTransitionManager] Entrando a '{CurrentShopName}' ({CurrentShopID}) atendido por {CurrentNPCID}. Retorno a {ReturnSceneName} en {ReturnPosition}");
             try
             {
-                SceneManager.LoadScene("04_ShopInterior");
+                SceneManager.LoadScene(ShopInteriorSceneName);
                 return true;
             }
             catch (Exception exception)
             {
                 IsTransitioning = false;
-                Debug.LogError($"[ShopTransitionManager] No se pudo cargar 04_ShopInterior: {exception.Message}");
+                Debug.LogError($"[ShopTransitionManager] No se pudo cargar {ShopInteriorSceneName}: {exception.Message}");
                 return false;
             }
         }
@@ -160,24 +335,108 @@ namespace VillaDelChef.NPC
         public static bool ExitShop()
         {
             if (IsTransitioning) return false;
-            if (string.Equals(SceneManager.GetActiveScene().name, "02_Restaurant", StringComparison.OrdinalIgnoreCase))
+            string targetScene = ReturnSceneName;
+            if (string.IsNullOrEmpty(targetScene) ||
+                string.Equals(targetScene, ShopInteriorSceneName, StringComparison.OrdinalIgnoreCase))
+            {
+                targetScene = CitySceneName;
+            }
+
+            if (string.Equals(SceneManager.GetActiveScene().name, targetScene, StringComparison.OrdinalIgnoreCase))
             {
                 return false;
             }
 
             IsTransitioning = true;
-            Debug.Log($"[ShopTransitionManager] Saliendo de la tienda. Regresando a 02_Restaurant en {ReturnPosition}...");
+            Debug.Log($"[ShopTransitionManager] Saliendo de la tienda. Regresando a {targetScene} en {ReturnPosition}...");
             try
             {
-                SceneManager.LoadScene("02_Restaurant");
+                SceneManager.LoadScene(targetScene);
                 return true;
             }
             catch (Exception exception)
             {
                 IsTransitioning = false;
-                Debug.LogError($"[ShopTransitionManager] No se pudo cargar 02_Restaurant: {exception.Message}");
+                Debug.LogError($"[ShopTransitionManager] No se pudo cargar {targetScene}: {exception.Message}");
                 return false;
             }
+        }
+
+        /// <summary>
+        /// Sale desde 02_Restaurant por Entrance_DoubleDoors hacia 05_Vicuna frente a RestaurantDoor.
+        /// </summary>
+        public static bool ExitRestaurantToVicuna(Vector3? citySpawnOverride = null)
+        {
+            if (IsTransitioning) return false;
+            if (string.Equals(SceneManager.GetActiveScene().name, CitySceneName, StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+
+            PrepareTransitionToCity(citySpawnOverride);
+            IsTransitioning = true;
+            Debug.Log($"[ShopTransitionManager] Saliendo del restaurante hacia {CitySceneName} en {ReturnPosition}.");
+            try
+            {
+                SceneManager.LoadScene(CitySceneName);
+                return true;
+            }
+            catch (Exception exception)
+            {
+                IsTransitioning = false;
+                Debug.LogError($"[ShopTransitionManager] No se pudo cargar {CitySceneName}: {exception.Message}");
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Entra desde 05_Vicuna por RestaurantDoor hacia 02_Restaurant en la entrada interior.
+        /// </summary>
+        public static bool EnterRestaurantFromVicuna(Vector3 exteriorReturnPos, Vector3? restaurantSpawnOverride = null)
+        {
+            if (IsTransitioning) return false;
+            if (string.Equals(SceneManager.GetActiveScene().name, RestaurantSceneName, StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+
+            PrepareTransitionToRestaurant(exteriorReturnPos, restaurantSpawnOverride);
+            IsTransitioning = true;
+            Debug.Log($"[ShopTransitionManager] Entrando al restaurante {RestaurantSceneName} en {ReturnPosition} (exterior guardado: {exteriorReturnPos}).");
+            try
+            {
+                SceneManager.LoadScene(RestaurantSceneName);
+                return true;
+            }
+            catch (Exception exception)
+            {
+                IsTransitioning = false;
+                Debug.LogError($"[ShopTransitionManager] No se pudo cargar {RestaurantSceneName}: {exception.Message}");
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Limpia el estado estático y de PlayerPrefs (exclusivo para suites de pruebas).
+        /// </summary>
+        public static void ResetTransitionStateForTests()
+        {
+            IsTransitioning = false;
+            _hasReturnPosition = false;
+            _hasCityPosition = false;
+            _returnSceneName = CitySceneName;
+            _returnPosition = new Vector3(0f, 19f, 0f);
+            _lastCityPosition = DefaultCityRestaurantSpawn;
+            PlayerPrefs.DeleteKey(PrefHasReturn);
+            PlayerPrefs.DeleteKey(PrefReturnX);
+            PlayerPrefs.DeleteKey(PrefReturnY);
+            PlayerPrefs.DeleteKey(PrefReturnZ);
+            PlayerPrefs.DeleteKey(PrefReturnScene);
+            PlayerPrefs.DeleteKey(PrefHasCityPos);
+            PlayerPrefs.DeleteKey(PrefCityPosX);
+            PlayerPrefs.DeleteKey(PrefCityPosY);
+            PlayerPrefs.DeleteKey(PrefCityPosZ);
+            PlayerPrefs.Save();
         }
     }
 }

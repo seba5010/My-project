@@ -24,8 +24,8 @@ MonoBehaviour:
   allowedZones: 0100000006000000i
   sizeX: 1
   sizeY: 1
-  cost: 50
-  sellPrice: 25
+  cost: 4320
+  sellPrice: 2160
   unlockLevel: 2
   comfortRating: 5
   description: "Elegante silla de nogal con fino tapizado de terciopelo verde esmeralda."

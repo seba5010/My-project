@@ -181,6 +181,9 @@ namespace VillaDelChef.Core
         public static event Action<string> OnMealIntervalChanged;
         public static void TriggerMealIntervalChanged(string newIntervalName) => SafeInvokeAction(OnMealIntervalChanged, newIntervalName, nameof(OnMealIntervalChanged));
 
+        public static event Action<int> OnNewDay;
+        public static void TriggerNewDay(int newDay) => SafeInvokeAction(OnNewDay, newDay, nameof(OnNewDay));
+
         // Farming & Compost Fertilization
         public static event Action<object> OnCropFertilized;
         public static void TriggerCropFertilized(object cropPlot) => SafeInvokeAction(OnCropFertilized, cropPlot, nameof(OnCropFertilized));

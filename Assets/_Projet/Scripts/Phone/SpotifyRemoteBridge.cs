@@ -1,3 +1,8 @@
+// Futuro: ver IDEA_MUSICA_REACCIONES_CLIENTES.md
+// R29 (AGENTS.md): Radio Elqui es la unica interfaz de musica visible del juego.
+// El puente de Spotify se conserva integro, pero desactivado tras este simbolo
+// (VDC_ENABLE_STREAMING_BRIDGES no esta definido en el proyecto).
+#if VDC_ENABLE_STREAMING_BRIDGES
 using System;
 using UnityEngine;
 
@@ -148,3 +153,4 @@ namespace VillaDelChef.Phone
         public bool HasConfiguredCredentials() => !string.IsNullOrWhiteSpace(clientId);
     }
 }
+#endif

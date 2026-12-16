@@ -3,33 +3,37 @@
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject:
-    fileID: 0
-  m_PrefabInstance:
-    fileID: 0
-  m_PrefabAsset:
-    fileID: 0
-  m_GameObject:
-    fileID: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6af216b743840d4f9c0b491c9ca90f5, type: 3}
   m_Name: kitchen_ingredient_containers
-  m_EditorClassIdentifier: ''
+  m_EditorClassIdentifier: 
   furnitureID: kitchen_ingredient_containers
   furnitureName: Contenedores de ingredientes
   category: 6
   shopIcon: {fileID: 6567686544933842370, guid: 23303f2ba1ae57f9803257d2d87c436f, type: 3}
-  prefab:
-    fileID: 0
+  prefab: {fileID: 0}
   useExplicitCraftStation: 0
   craftStationType: 0
   useExplicitCookingStation: 0
+  cookingStationType: 0
   requiresWorkSurface: 1
   workSurfaceSlots: 0
   kitchenUtility: supplies
-  allowedZones:
-  - 0
+  sockets:
+  - id: repisa_1
+    kind: 2
+    localPos: {x: -0.25, y: 0.22}
+    sortingOffset: 1
+  - id: repisa_2
+    kind: 2
+    localPos: {x: 0.25, y: 0.22}
+    sortingOffset: 1
+  allowedZones: 00000000i
   useKitchenModules: 1
   kitchenModuleWidth: 1
   kitchenModuleDepth: 1
@@ -40,8 +44,8 @@ MonoBehaviour:
   spriteBack: {fileID: -3988623339185112910, guid: 23303f2ba1ae57f9803257d2d87c436f, type: 3}
   spriteSideRight: {fileID: 28516056648110759, guid: 23303f2ba1ae57f9803257d2d87c436f, type: 3}
   spriteSideLeft: {fileID: 7743214968576743805, guid: 23303f2ba1ae57f9803257d2d87c436f, type: 3}
-  cost: 40
-  sellPrice: 0
+  cost: 1560
+  sellPrice: 780
   unlockLevel: 1
   comfortRating: 0
   description: 'V4. Apoyo de cocina: supplies'

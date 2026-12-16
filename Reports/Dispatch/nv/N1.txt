@@ -1,0 +1,18 @@
+TAREA VDC-QA-TXT-01 (auditoría de texto, SOLO LECTURA). Agente: Nemotron.
+
+PROHIBIDO modificar, crear o borrar cualquier archivo, salvo el único informe indicado abajo. No toques código, escenas, assets ni .meta.
+
+OBJETIVO: encontrar textos con codificación rota en los datos del juego.
+
+DÓNDE BUSCAR (usa la herramienta de búsqueda grep):
+1. Assets/_Projet/Resources/Quests/*.asset: campos title, description y hintText.
+2. Assets/_Projet/Resources/NarrativeV8/FullProfiles/*.json y Profiles/*.json.
+3. Assets/_Projet/Resources/Recipes/*.asset: campos de nombre y descripción.
+
+QUÉ BUSCAR:
+a) El carácter de reemplazo (U+FFFD).
+b) Un signo de interrogación pegado a letras donde debería ir una tilde o una ñ, por ejemplo revisi?n, Vicu?a, R?PIDAS o a?o.
+c) Secuencias de doble codificación como Ã¡, Ã©, Ã­, Ã³, Ãº, Ã± o Â.
+d) Escapes unicode en YAML (á, etc.): NO son error, ignóralos.
+
+INFORME: crea SOLO el archivo Reports/QA_TXT/auditoria_codificacion.md con una tabla de columnas archivo | línea | texto encontrado | corrección sugerida. Al final pon un total por carpeta. Si no encuentras nada en una carpeta, dilo. No inventes hallazgos: cada fila debe ser copia exacta de lo encontrado.

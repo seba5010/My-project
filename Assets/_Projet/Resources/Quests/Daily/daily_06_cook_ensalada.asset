@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f6fc367763c88409678cdcc8338cf9, type: 3}
+  m_Name: daily_06_cook_ensalada
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
+  questID: daily_06_cook_ensalada
+  title: Frescura chilena
+  description: Prepara 2 Ensaladas Chilenas Frescas.
+  questType: 0
+  icon: {fileID: 0}
+  targetID: rec_ensalada_chilena
+  requiredAmount: 2
+  rewardCoins: 1800
+  rewardXP: 30
+  rewardReputation: 2
+  storySpeakerName: 
+  unlockedRecipeReward: {fileID: 0}
+  unlockedFurnitureReward: {fileID: 0}
+  merchantID: 
+  relationshipChange: 0
+  isPartOfArc: 0
+  parentArc: 0
+  parentArcID: 
+  requiredAttitude: 0
+  requiresSpecificAttitude: 0
+  requiredLevel: 1
+  prerequisiteQuestIDs: []
+  category: 2
+  chapter: 0
+  sortOrder: 6
+  hintText: Prepara 2 Ensaladas Chilenas Frescas.

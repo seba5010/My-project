@@ -42,6 +42,16 @@ namespace VillaDelChef.EditorTests
             return qm;
         }
 
+        // Diarias del sorteo VDC-L3-01: categoría Diaria o id con prefijo "daily_" (mismo criterio
+        // que QuestManager.IsManagedDailyQuest cuando no hay partida guardada).
+        private static bool IsDailyQuest(QuestSO q)
+        {
+            if (q == null) return false;
+            if (QuestManager.GetEffectiveCategory(q) == QuestCategory.Diaria) return true;
+            return !string.IsNullOrEmpty(q.questID)
+                && q.questID.StartsWith("daily_", System.StringComparison.OrdinalIgnoreCase);
+        }
+
         private static void DestroyQuestManager(QuestManager qm)
         {
             if (qm != null) Object.DestroyImmediate(qm.gameObject);
@@ -183,21 +193,27 @@ namespace VillaDelChef.EditorTests
 
                 // Contrato VDC-L2-02: como máximo 1 de Historia + 3 no-Historia activas a la vez;
                 // las laterales desbloqueadas que no caben esperan en cola, sin perderse.
+                // L4-12: las diarias (VDC-L3-01) las activa solo el sorteo del día y van fuera del
+                // tope 1+3 (QuestManager.CountActiveSlots / CollectEligibleQueuedQuests las excluyen).
+                // Este test es anterior a L3-01, así que se descuentan de los conteos de cupo y de cola.
                 int historiaActivas = 0;
+                int diariasActivas = 0;
                 foreach (var aq in qm.activeQuests)
                 {
-                    if (aq.questData != null && QuestManager.GetEffectiveCategory(aq.questData) == QuestCategory.Historia) historiaActivas++;
+                    if (aq.questData == null) continue;
+                    if (IsDailyQuest(aq.questData)) { diariasActivas++; continue; }
+                    if (QuestManager.GetEffectiveCategory(aq.questData) == QuestCategory.Historia) historiaActivas++;
                 }
                 Assert.LessOrEqual(historiaActivas, 1, "Máximo 1 misión de Historia activa");
-                Assert.LessOrEqual(qm.activeQuests.Count - historiaActivas, 3, "Máximo 3 misiones no-Historia activas");
+                Assert.LessOrEqual(qm.activeQuests.Count - historiaActivas - diariasActivas, 3, "Máximo 3 misiones no-Historia activas");
                 Assert.Greater(qm.activeQuests.Count, 0, "Sin partida guardada debe haber al menos una lateral activa");
 
                 int desbloqueadas = 0;
                 foreach (var q in qm.allQuests)
                 {
-                    if (q != null && !q.isPartOfArc && qm.GetQuestState(q.questID) != QuestState.Bloqueada) desbloqueadas++;
+                    if (q != null && !q.isPartOfArc && !IsDailyQuest(q) && qm.GetQuestState(q.questID) != QuestState.Bloqueada) desbloqueadas++;
                 }
-                Assert.AreEqual(desbloqueadas, qm.activeQuests.Count + qm.GetQueuedQuests().Count,
+                Assert.AreEqual(desbloqueadas, qm.activeQuests.Count - diariasActivas + qm.GetQueuedQuests().Count,
                     "Toda lateral desbloqueada debe estar activa o en cola (las de arco esperan aceptación)");
 
                 foreach (var aq in qm.activeQuests)

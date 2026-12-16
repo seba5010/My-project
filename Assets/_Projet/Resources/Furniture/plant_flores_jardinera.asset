@@ -20,8 +20,8 @@ MonoBehaviour:
   allowedZones: []
   sizeX: 1
   sizeY: 1
-  cost: 110
-  sellPrice: 55
+  cost: 1170
+  sellPrice: 585
   unlockLevel: 1
   comfortRating: 12
   description: "Cajón largo de madera rústica rebosante de margaritas, campanillas y flores silvestres coloridas."

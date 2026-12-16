@@ -25,8 +25,8 @@ MonoBehaviour:
   sizeX: 1
   sizeY: 1
   maxDinersCapacity: 0
-  cost: 120
-  sellPrice: 60
+  cost: 10630
+  sellPrice: 5315
   unlockLevel: 2
   comfortRating: 14
   description: "Puerta de vaiven comercial de acero inoxidable satinado con mirilla redonda de goma, barra de empuje y chapa corrugada antichoque."

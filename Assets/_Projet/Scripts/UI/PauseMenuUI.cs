@@ -15,6 +15,7 @@ namespace VillaDelChef.UI
     public class PauseMenuUI : MonoBehaviour
     {
         private const string RestaurantSceneName = "02_Restaurant";
+        private const string CitySceneName = "05_Vicuna";
 
         private static PauseMenuUI instance;
 
@@ -55,7 +56,7 @@ namespace VillaDelChef.UI
 
         private static void TryCreateForScene(Scene scene)
         {
-            if (!scene.IsValid() || scene.name != RestaurantSceneName) return;
+            if (!scene.IsValid() || (scene.name != RestaurantSceneName && scene.name != CitySceneName)) return;
             if (Object.FindAnyObjectByType<PauseMenuUI>() != null) return;
 
             var go = new GameObject("PauseMenuUI");

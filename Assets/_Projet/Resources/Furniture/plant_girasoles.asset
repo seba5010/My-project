@@ -20,8 +20,8 @@ MonoBehaviour:
   allowedZones: []
   sizeX: 1
   sizeY: 1
-  cost: 120
-  sellPrice: 60
+  cost: 1170
+  sellPrice: 585
   unlockLevel: 2
   comfortRating: 14
   description: "Barril de roble con girasoles radiantes de pétalos dorados que alegran cualquier espacio exterior."

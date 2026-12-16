@@ -11,6 +11,9 @@ namespace VillaDelChef.NPC
 {
     public class VendorController : MonoBehaviour
     {
+        public const int DiscountPercentPerRelationshipLevel = 5;
+        public const int MaxRelationshipDiscountPercent = 20;
+
         [Header("Vendor Definition")]
         public VendorSO vendorData;
 
@@ -60,6 +63,75 @@ namespace VillaDelChef.NPC
                 merchantRelationships[merchantID] = Mathf.Clamp(level, 0, 10);
                 GameEvents.TriggerMerchantRelationshipChanged(merchantID, merchantRelationships[merchantID]);
             }
+        }
+
+        /// <summary>
+        /// VDC-L3-04: descuento porcentual por nivel de relación con el comerciante
+        /// (5% por nivel, con tope máximo de 20%).
+        /// </summary>
+        public static int CalculateRelationshipDiscountPercent(int relationshipLevel)
+        {
+            if (relationshipLevel <= 0) return 0;
+            return Mathf.Min(MaxRelationshipDiscountPercent, relationshipLevel * DiscountPercentPerRelationshipLevel);
+        }
+
+        /// <summary>
+        /// VDC-L3-04: aplica el descuento por nivel de relación al precio base (mínimo 1 si basePrice > 0).
+        /// </summary>
+        public static int ApplyRelationshipDiscount(int basePrice, int relationshipLevel)
+        {
+            if (basePrice <= 0) return 0;
+            int discountPercent = CalculateRelationshipDiscountPercent(relationshipLevel);
+            if (discountPercent <= 0) return basePrice;
+            return Mathf.Max(1, Mathf.RoundToInt(basePrice * (100 - discountPercent) / 100f));
+        }
+
+        /// <summary>
+        /// Resuelve el ID canónico del comerciante ("elena", "bruno", ...) desde NPCSO o VendorSO.
+        /// </summary>
+        public static string ResolveCanonicalMerchantID(VendorSO vendor, NPCSO npcData = null)
+        {
+            if (npcData != null)
+            {
+                if (npcData.characterReference != null && !string.IsNullOrEmpty(npcData.characterReference.characterID))
+                    return npcData.characterReference.characterID.ToLowerInvariant();
+                if (!string.IsNullOrEmpty(npcData.npcID))
+                    return (npcData.npcID.StartsWith("npc_") ? npcData.npcID.Substring(4) : npcData.npcID).ToLowerInvariant();
+            }
+
+            if (vendor != null && !string.IsNullOrEmpty(vendor.vendorID))
+            {
+                string vid = vendor.vendorID;
+                return (vid.StartsWith("vendor_") ? vid.Substring(7) : vid).ToLowerInvariant();
+            }
+
+            return string.Empty;
+        }
+
+        public string GetCanonicalMerchantID()
+        {
+            var npc = GetComponent<NPCController>();
+            return ResolveCanonicalMerchantID(vendorData, npc != null ? npc.npcData : null);
+        }
+
+        public int GetActiveRelationshipLevel()
+        {
+            string merchantID = GetCanonicalMerchantID();
+            if (string.IsNullOrEmpty(merchantID)) return 0;
+            if (QuestManager.Instance != null)
+                return QuestManager.Instance.GetMerchantRelationship(merchantID);
+            return GetMerchantRelationship(merchantID);
+        }
+
+        public int GetRelationshipDiscountPercent()
+        {
+            return CalculateRelationshipDiscountPercent(GetActiveRelationshipLevel());
+        }
+
+        public int GetEffectiveUnitPrice(VendorItemEntry item)
+        {
+            if (item == null || item.buyPrice <= 0) return 0;
+            return ApplyRelationshipDiscount(item.buyPrice, GetActiveRelationshipLevel());
         }
 
         // Method to trigger merchant mission start
@@ -239,7 +311,8 @@ namespace VillaDelChef.NPC
                 return false;
             }
 
-            long totalCostWide = (long)item.buyPrice * amount;
+            int effectiveUnitPrice = GetEffectiveUnitPrice(item);
+            long totalCostWide = (long)effectiveUnitPrice * amount;
             if (totalCostWide > int.MaxValue)
             {
                 Debug.LogWarning($"[VendorController] Importe fuera de rango para {item.displayName}. Compra cancelada sin cambios.");
@@ -291,6 +364,14 @@ namespace VillaDelChef.NPC
                 }
             }
 
+            // L4-12: validar el destino antes de cobrar. Antes se cobraba y luego se devolvía el
+            // dinero si no había inventario, y esa devolución contaba como ingreso ganado.
+            if (item.isInventoryItem && InventoryManager.Instance == null)
+            {
+                Debug.LogWarning($"[VendorController] InventoryManager no disponible para entregar '{item.itemID}'. Compra cancelada sin cobro.");
+                return false;
+            }
+
             // Deducción económica con verificación de éxito
             bool spendOk = economy.SpendCoins(totalCost);
             if (!spendOk)
@@ -310,7 +391,7 @@ namespace VillaDelChef.NPC
                     bool added = InventoryManager.Instance.AddItem(item.itemID, amount);
                     if (!added)
                     {
-                        economy.AddCoins(totalCost);
+                        economy.AddCoins(totalCost, CoinSource.Reembolso);
                         stockMap[item.itemID] = currentStock;
                         Debug.LogError($"[VendorController] Falló la entrega en inventario para {item.displayName}. Rollback completado.");
                         return false;
@@ -318,7 +399,7 @@ namespace VillaDelChef.NPC
                 }
                 else
                 {
-                    economy.AddCoins(totalCost);
+                    economy.AddCoins(totalCost, CoinSource.Reembolso);
                     stockMap[item.itemID] = currentStock;
                     Debug.LogError($"[VendorController] InventoryManager no disponible. Rollback de {totalCost} monedas.");
                     return false;
@@ -357,7 +438,7 @@ namespace VillaDelChef.NPC
                 else
                 {
                     // Reversión total si falló la entrega del objeto
-                    economy.AddCoins(totalCost);
+                    economy.AddCoins(totalCost, CoinSource.Reembolso);
                     stockMap[item.itemID] = currentStock;
                     Debug.LogError($"[VendorController] Fallo inesperado al entregar objeto/receta {item.itemID}. Compra revertida.");
                     return false;

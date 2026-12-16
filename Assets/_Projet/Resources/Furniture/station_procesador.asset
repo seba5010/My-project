@@ -17,10 +17,22 @@ MonoBehaviour:
   category: 5
   shopIcon: {fileID: 21300000, guid: 41a189f72b25484897f2824df94ce101, type: 3}
   prefab: {fileID: 0}
+  useExplicitCraftStation: 0
+  craftStationType: 0
+  useExplicitCookingStation: 0
+  cookingStationType: 0
+  requiresWorkSurface: 0
+  workSurfaceSlots: 0
+  kitchenUtility: 
+  sockets:
+  - id: cubierta_1
+    kind: 0
+    localPos: {x: 0, y: 0.26}
+    sortingOffset: 1
+  allowedZones: 00000000i
   useKitchenModules: 1
   kitchenModuleWidth: 1
   kitchenModuleDepth: 1
-  allowedZones: 00000000i
   sizeX: 2
   sizeY: 2
   maxDinersCapacity: 0
@@ -28,8 +40,8 @@ MonoBehaviour:
   spriteBack: {fileID: 21300000, guid: 78b290a83c364959a8e3935ea05df202, type: 3}
   spriteSideRight: {fileID: 21300000, guid: 99c301b94d474a6ab9f4a46fb16e0303, type: 3}
   spriteSideLeft: {fileID: 0}
-  cost: 300
-  sellPrice: 150
+  cost: 9150
+  sellPrice: 4575
   unlockLevel: 3
   comfortRating: 5
   description: "Triturador y procesador para salsas r\xFAsticas."

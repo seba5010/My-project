@@ -24,8 +24,8 @@ MonoBehaviour:
   allowedZones: 0100000006000000i
   sizeX: 1
   sizeY: 1
-  cost: 55
-  sellPrice: 27
+  cost: 4320
+  sellPrice: 2160
   unlockLevel: 3
   comfortRating: 6
   description: "Silla señorial de madera oscura con tapizado azul zafiro y tachas plateadas."

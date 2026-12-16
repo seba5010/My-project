@@ -258,15 +258,9 @@ namespace VillaDelChef.UI
             recipes.Clear();
             if(RecipeManager.Instance!=null)
             {
-                var matched=RecipeManager.Instance.allRecipes.FindAll(r=>r!=null&&ProductionProfiles.CanCook(station.stationType,r.requiredStation));
-                matched.Sort((a,b)=>
-                {
-                    bool unA=RecipeManager.Instance.IsRecipeUnlocked(a.recipeID);
-                    bool unB=RecipeManager.Instance.IsRecipeUnlocked(b.recipeID);
-                    if(unA!=unB)return unB.CompareTo(unA);
-                    return a.unlockLevel.CompareTo(b.unlockLevel);
-                });
-                recipes.AddRange(matched);
+                var matched=RecipeManager.Instance.allRecipes.FindAll(r=>r!=null&&ProductionProfiles.CanCook(station.stationType,r.requiredStation)&&(!r.hiddenInV1||RecipeManager.Instance.IsRecipeUnlocked(r.recipeID)));// Recetario V1: ocultas solo si no estaban ya desbloqueadas
+                menuSource = matched;
+                SortMenu();
             }
             selectedIndex=recipes.FindIndex(r=>RecipeManager.Instance.IsRecipeUnlocked(r.recipeID));if(selectedIndex<0)selectedIndex=0;
             selectedRecipe=recipes.Count>0?recipes[selectedIndex]:null;
@@ -364,6 +358,40 @@ namespace VillaDelChef.UI
             portrait.sprite=character!=null?character.portrait:null;portrait.enabled=portrait.sprite!=null;
             portraitFallback.gameObject.SetActive(portrait.sprite==null);
         }
+        private List<RecipeSO> menuSource;
+        private HashSet<string> favorites;
+
+        private void SortMenu()
+        {
+            var clock = WorldClockManager.Instance;
+            favorites = RecipeMenuOrdering.LoadFavorites();
+            recipes.Clear();
+            recipes.AddRange(RecipeMenuOrdering.Order(menuSource, favorites,
+                clock != null ? clock.CurrentInterval : MealTimeInterval.Almuerzo,
+                clock != null ? clock.GetRecommendedRecipesForCurrentInterval() : null));
+        }
+
+        private void AddFavorite(RectTransform tile, RecipeSO recipe)
+        {
+            if (targetAppliance != null || string.IsNullOrEmpty(recipe.recipeID)) return;
+            bool pinned = favorites.Contains(recipe.recipeID);
+            var disc = K.Shape(tile, "Favorite", tile.sizeDelta.x - 22, 22, 44, 44,
+                KitchenGlyph.Disc, new Color(0.14f, 0.09f, 0.06f, 0.95f));
+            disc.raycastTarget = true;
+            K.Shape(disc.transform, "Star", 22, 22, 30, 30, KitchenGlyph.Star,
+                pinned ? new Color(1f, 0.77f, 0.15f) : new Color(0.65f, 0.65f, 0.65f));
+            var button = disc.gameObject.AddComponent<Button>();
+            button.targetGraphic = disc;
+            button.onClick.AddListener(() =>
+            {
+                RecipeMenuOrdering.Toggle(recipe.recipeID);
+                SortMenu();
+                selectedIndex = recipes.IndexOf(selectedRecipe);
+                BuildStripItems(stationImage.sprite);
+                RenderSelectedRecipe();
+            });
+        }
+
         private void BuildStripItems(Sprite appliance)
         {
             K.Clear(stripContent);recipeHalos.Clear();
@@ -393,6 +421,7 @@ namespace VillaDelChef.UI
                 K.Shape(tile,"TinyClockFace",29,96,13,13,KitchenGlyph.Disc,new Color(0.08f,0.27f,0.4f));
                 K.Shape(tile,"TinyClockHand",29,93,1.6f,7,KitchenGlyph.Rounded,Color.white).radius=0;
                 K.Text(tile,"Duration",102,96,146,26,unlocked?duration:$"Nivel {recipe.unlockLevel}",19,new Color(0.75f,0.91f,0.98f));
+                AddFavorite(tile, recipe);
             }
             strip.horizontalNormalizedPosition=0;
         }
@@ -605,6 +634,7 @@ namespace VillaDelChef.UI
                 tileHeight=Mathf.Max(tileHeight,122+titleHeight);
                 var button=tile.gameObject.AddComponent<Button>();button.targetGraphic=tile.GetComponent<Image>();
                 button.onClick.AddListener(()=>{selectedIndex=index;selectedRecipe=recipes[index];RenderSelectedRecipe();});UIFontHelper.SetupButton(button);
+                AddFavorite(tile, recipe);
             }
             viewport.GetComponent<LayoutElement>().preferredHeight=tileHeight;
             content.sizeDelta=new Vector2(content.sizeDelta.x,tileHeight);

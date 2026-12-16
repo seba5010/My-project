@@ -22,3 +22,12 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 7c225309033b02b4bbf5d9c88f80144a, type: 3}
   unlockLevel: 1
   description: "Estaci\xF3n de lavado con agua fresca para higienizar verduras de la huerta."
+  sockets:
+  - id: cubierta_izq
+    kind: 0
+    localPos: {x: -0.42, y: 0.24}
+    sortingOffset: 1
+  - id: cubierta_der
+    kind: 0
+    localPos: {x: 0.42, y: 0.24}
+    sortingOffset: 1

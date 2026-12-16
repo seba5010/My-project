@@ -75,8 +75,14 @@ namespace VillaDelChef.EditorTests
         {
             _table.EnsureSurfaceSlots();
 
+            // Contrato unificado Emplatado_V1 + FurnitureSocketHost:
+            // 4 puestos por silla (West, East, North, South); Center no es silla adicional (panera central en mesas 4+).
             Assert.IsNotNull(_table.surfaceSlots);
-            Assert.AreEqual(5, _table.surfaceSlots.Count);
+            Assert.AreEqual(4, _table.surfaceSlots.Count);
+
+            var socketHost = _table.GetComponent<FurnitureSocketHost>();
+            Assert.IsNotNull(socketHost, "Table debe usar FurnitureSocketHost como sistema único de slots.");
+            Assert.AreEqual(4, socketHost.SlotCount);
 
             var south = _table.surfaceSlots.Find(s => s.slotId == "South");
             var north = _table.surfaceSlots.Find(s => s.slotId == "North");
@@ -88,10 +94,16 @@ namespace VillaDelChef.EditorTests
             Assert.IsNotNull(north);
             Assert.IsNotNull(west);
             Assert.IsNotNull(east);
-            Assert.IsNotNull(center);
+            Assert.IsNull(center, "Center no es una silla adicional según Emplatado_V1.md.");
 
-            // South is in front (+6 sorting offset), North is in back (+2 sorting offset)
-            Assert.Greater(south.sortingOffset, north.sortingOffset);
+            Assert.IsNotNull(socketHost.GetSocket("South"));
+            Assert.IsNotNull(socketHost.GetSocket("North"));
+            Assert.IsNotNull(socketHost.GetSocket("West"));
+            Assert.IsNotNull(socketHost.GetSocket("East"));
+
+            // Emplatado_V1: todos los puestos de comida usan B+4 y conservan orientación geométrica N/S y W/E
+            Assert.AreEqual(4, south.sortingOffset);
+            Assert.AreEqual(4, north.sortingOffset);
             Assert.Less(south.localOffset.y, north.localOffset.y);
             Assert.Less(west.localOffset.x, east.localOffset.x);
         }
@@ -158,15 +170,18 @@ namespace VillaDelChef.EditorTests
             Assert.AreSame(dish1, cust1.personalDish);
             Assert.AreSame(dish2, cust2.personalDish);
 
-            // Crucial verification: Dishes MUST NOT be placed at the same coordinates!
-            Assert.AreNotEqual(dish1.transform.localPosition, dish2.transform.localPosition);
+            // Crucial verification: Dishes MUST NOT be stacked; each lives in its own Socket_<id> at distinct world positions!
+            Assert.AreNotSame(dish1.transform.parent, dish2.transform.parent);
+            Assert.AreNotEqual(dish1.transform.position, dish2.transform.position);
+            Assert.Less(dish1.transform.position.y, dish2.transform.position.y, "South dish must be positioned below North dish.");
 
-            // Verify depth sorting: South dish (dish1) has higher sorting order than North dish (dish2)
+            // Emplatado_V1 sorting contract: food sits at B+4 (table baseOrder=10 -> 14) on both slots, above table & underplate (B+3)
             var sr1 = dish1.GetComponent<SpriteRenderer>();
             var sr2 = dish2.GetComponent<SpriteRenderer>();
             Assert.IsNotNull(sr1);
             Assert.IsNotNull(sr2);
-            Assert.Greater(sr1.sortingOrder, sr2.sortingOrder);
+            Assert.AreEqual(14, sr1.sortingOrder);
+            Assert.AreEqual(14, sr2.sortingOrder);
 
             // Verify GetDishForCustomer
             Assert.AreSame(dish1, _table.GetDishForCustomer(cust1));
@@ -267,7 +282,12 @@ namespace VillaDelChef.EditorTests
             bistro.overrideSizeY = 1;
             bistro.EnsureSurfaceSlots();
 
-            Assert.AreEqual(5, bistro.surfaceSlots.Count);
+            // Contrato unificado Emplatado_V1: 1x1 tiene 4 puestos direccionales (West, East, North, South) sin panera ni Center
+            Assert.AreEqual(4, bistro.surfaceSlots.Count);
+            var bistroHost = bistro.GetComponent<FurnitureSocketHost>();
+            Assert.IsNotNull(bistroHost);
+            Assert.AreEqual(4, bistroHost.SlotCount);
+
             var west = bistro.surfaceSlots.Find(s => s.slotId == "West");
             var east = bistro.surfaceSlots.Find(s => s.slotId == "East");
             Assert.IsNotNull(west, "1x1 bistro table must have West slot for left chair.");
@@ -282,6 +302,14 @@ namespace VillaDelChef.EditorTests
 
             Assert.AreSame(chairLeft, west.boundChair);
             Assert.AreSame(chairRight, east.boundChair);
+
+            // Verificar que en mesa bistro 1x1 (Capacity=2) no aparece panera central al servir
+            var r = CreateRecipe("rec_bistro", "Bistro Dish");
+            var dish = CreateDish("Dish_Bistro", r);
+            bistro.PlaceDish(dish);
+            Transform visualsRoot = bistro.transform.Find("TableServingVisuals");
+            Transform panera = visualsRoot != null ? visualsRoot.Find("Panera_Center") : null;
+            Assert.IsTrue(panera == null || !panera.gameObject.activeSelf, "Mesa 1x1 no debe mostrar panera central.");
         }
 
         [Test]

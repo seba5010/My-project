@@ -98,7 +98,7 @@ namespace VillaDelChef.Managers
             ApplySavedPolicy(controller);
 
             activeWorkers.Add(controller);
-            OnWorkersChanged?.Invoke();
+            RaiseWorkersChanged();
         }
 
         public void DespawnWorker(WorkerController worker)
@@ -113,7 +113,28 @@ namespace VillaDelChef.Managers
             {
                 DestroyImmediate(worker.gameObject);
             }
-            OnWorkersChanged?.Invoke();
+            RaiseWorkersChanged();
+        }
+
+        private static void RaiseWorkersChanged()
+        {
+            Action handlers = OnWorkersChanged;
+            if (handlers == null) return;
+            Delegate[] listeners = handlers.GetInvocationList();
+            for (int i = 0; i < listeners.Length; i++)
+            {
+                Delegate d = listeners[i];
+                if (d == null) continue;
+                try
+                {
+                    if (d.Target is UnityEngine.Object unityObj && unityObj == null) continue;
+                    ((Action)d)();
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[WorkerManager] Excepcion aislada en OnWorkersChanged: {ex.Message}");
+                }
+            }
         }
 
         /// <summary>

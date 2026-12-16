@@ -17,10 +17,22 @@ MonoBehaviour:
   category: 2
   shopIcon: {fileID: 21300000, guid: 6d570d8f568d4db4b69e324b3408b123, type: 3}
   prefab: {fileID: 0}
+  useExplicitCraftStation: 0
+  craftStationType: 0
+  useExplicitCookingStation: 0
+  cookingStationType: 0
+  requiresWorkSurface: 0
+  workSurfaceSlots: 0
+  kitchenUtility: 
+  sockets:
+  - id: cubierta_1
+    kind: 0
+    localPos: {x: 0, y: 0.26}
+    sortingOffset: 1
+  allowedZones: 00000000i
   useKitchenModules: 1
   kitchenModuleWidth: 1
   kitchenModuleDepth: 1
-  allowedZones: 00000000i
   sizeX: 2
   sizeY: 2
   maxDinersCapacity: 4
@@ -28,8 +40,8 @@ MonoBehaviour:
   spriteBack: {fileID: 21300000, guid: 479696530546f332799ad04c4ad26520, type: 3}
   spriteSideRight: {fileID: 21300000, guid: f82c6750c6b39e8e4d91deab1d832ed9, type: 3}
   spriteSideLeft: {fileID: 0}
-  cost: 280
-  sellPrice: 140
+  cost: 31510
+  sellPrice: 15755
   unlockLevel: 2
   comfortRating: 0
   description: "Arc\xF3n congelador con enfriamiento a -18\xB0C para detener el deterioro de carnes y verduras al 100%."

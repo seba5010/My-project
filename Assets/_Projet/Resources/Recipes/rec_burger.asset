@@ -31,11 +31,21 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: c7ca0bab85e0496eb82e8e3aab87d7ef, type: 2}
     amount: 1
+  requiredToolIDs: []
   cookTimeSeconds: 12
-  sellPrice: 130
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 365
   experienceReward: 25
   unlockLevel: 1
+  hiddenInV1: 1
   requiredMasteryRecipeID: 
   requiredMasteryStars: 0
   requiredTotalMasteryStars: 0
+  discoveryMode: 0
+  minExperimentLevel: 0
+  experimentMethod: 0
+  requiredDiscoveryFragments: 3
   description: "Hamburguesa Cl\xE1sica"

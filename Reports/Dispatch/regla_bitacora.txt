@@ -1,0 +1,6 @@
+
+REGLA OBLIGATORIA DE BITACORA (PROTOCOLO_DIRECCION_BITACORA.md seccion 13): antes de empezar lee AGENTS.md, las ultimas 300 lineas de Assets/_Projet/Documentation/AI_SESSION_LOG.md y tu tarjeta en PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md. Al terminar AGREGA al final de AI_SESSION_LOG.md tu entrada (solo agregar, nunca editar ni borrar entradas ajenas) con titulo ### FECHA - AGENTE (MODELO): ID TARJETA -> ENTREGADA_PARA_REVISION, y lista de archivos tocados, que hiciste, supuestos, pendientes y tests. Informe veraz. PROHIBIDO crear summary.txt, REPORT_SUMMARY.md u otros informes sueltos. PROHIBIDO mover, renombrar o reorganizar carpetas, namespaces o archivos fuera del alcance, y borrar API publica existente.
+
+PROHIBIDO ABSOLUTO: git commit, git push, git reset, git checkout, git clean, borrar archivos, tocar .png de arte protegido.
+
+REGLA DE ARTE: tu NO dibujas ni generas imagenes PNG (ni variantes horarias, ni sprites, ni iconos). Si falta una imagen, usa la mejor existente o deja un TODO en tu reporte; el arte lo hace Codex.

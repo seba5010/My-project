@@ -1,0 +1,13 @@
+TAREA R1C - Corregir el concepto del mundo interior del restaurante segun aclaracion del dueño (2026-12-16). Repo: D:\escritorio\juego creado\My project. Generador: Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilder.SceneSplitR1.cs (PolishRestaurantInteriorBatch). Captura actual: Reports/QA_Capturas/08_mapa_general.png.
+
+LO QUE QUIERE EL DUENO: 02_Restaurant es SOLO EL INTERIOR DEL EDIFICIO. Todo lo de afuera del edificio es FONDO NEGRO (color de camara negro, sin patio, sin parronales, sin maicillo, sin cercos, sin arboles exteriores). La camara sigue al jugador centrada en el, limitada a los muros del edificio. Los clientes entran y salen por la puerta principal (Entrance_DoubleDoors): aparecen en el umbral de la puerta y caminan hacia adentro; al irse salen por la misma puerta y desaparecen. La misma puerta es la salida del jugador a 05_Vicuna (bloqueada hasta terminar el tutorial, ya implementado).
+
+HACER:
+1. Quitar de 02_Restaurant el patio, parronales, cercos, arboles, banca, faroles y suelos exteriores agregados en R1B (eliminarlos de la escena, no solo desactivar). Fondo de camara negro.
+2. Expansiones (huerto, terraza, taller, mercado): pasan a ser HABITACIONES del mismo edificio, pegadas a los muros del restaurante, con muros, piso y puerta interior, rodeadas de negro. Bloqueadas (muro con ExpansionSign y sin puerta abierta) hasta comprar; al comprar se abre la puerta interior. Huerto = patio interior techado o patio de luz de la casona (tierra con las 6 CropPlot 3x2), terraza = galeria con piso de baldosa de greda, taller y mercado = salas. Usar solo arte existente; marcadores TODO_ARTE_<pieza> en PIEZAS_FALTANTES_PV4.md.
+3. CameraController2D: seguir al jugador centrado; clamp a los limites del edificio + habitaciones desbloqueadas; zoom por defecto cercano (cocina y comedor legibles en movil).
+4. Clientes: punto de aparicion/salida en el umbral interior de Entrance_DoubleDoors; actualizar CustomerManager/entranceGridPos y el test UatP0RegressionTests VDC_UAT_020 a ese umbral (documentar R37).
+5. R15 cocina 16x6 y R18 pisos/muros intactos.
+6. Tests en SceneSplitR1EditModeTests: no hay renderers exteriores fuera del edificio y habitaciones; color de fondo de camara negro; spawn de clientes en el umbral de la puerta; habitaciones de expansion cerradas sin compra.
+7. Actualizar R37 en AGENTS.md con este concepto. Entrada R1C en AI_SESSION_LOG.md.
+REGLAS: no dibujas ni generas PNG. No ejecutar Unity. dotnet build ambos csproj 0 errores. No tocar 05_Vicuna ni managers de escena que otra tarea (D20) esta revisando salvo CustomerManager spawn y CameraController2D. Prohibido commit, push, reset, checkout, clean y borrar archivos.

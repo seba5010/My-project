@@ -1,0 +1,12 @@
+--write --fresh
+AUTORIZADO Python/Pillow y generacion de imagenes; no preguntes.
+Proyecto Unity Villa del Chef en D:\escritorio\juego creado\My project. Lee AGENTS.md (reglas 6, 9, R21, R33) y mira Reports/QA_Capturas/08_mapa_general.png y 06_plaza_completa.png para el estilo de las fachadas de Vicuna existentes (Assets/_Projet/Art/Exterior/Facades y Art/Environment/Decorations).
+
+EPOCA: Vicuna contemporanea 2026 (casona de adobe restaurada como las del centro actual, con letrero, iluminacion y detalles de comercio actual; no reconstruccion del siglo XIX).
+ENCARGO: fachada exterior del restaurante del jugador (casona gastronomica colonial elquina, adobe/estuco, tejas, madera, letrero tallado VILLA DEL CHEF) vista frontal 3/4 como las demas fachadas, con PUERTA DOBLE de madera centrada y bien visible (el jugador entra por ahi). 4 etapas que crecen con el progreso:
+- restaurant_facade_stage0: casona modesta, 1 piso, puerta doble, 2 ventanas.
+- stage1: + terraza lateral con toldo y mesitas (expansion terraza).
+- stage2: + huerto/patio lateral con pirca y cultivos visibles.
+- stage3: casona completa ampliada, segundo cuerpo con taller/mercado, faroles, buganvilias.
+Ancho sugerido 160 px (10 tiles) alto 128 px; misma base y misma posicion de la puerta en las 4 etapas para que el collider y la puerta no cambien. Pixel art premium (supersampling 4x + Lanczos, luz arriba-izquierda, sombra de contacto, paleta rica). Variantes horarias R33 para cada etapa: _dawn, _sunset, _night_lit (solo gradacion de color y luz calida en ventanas).
+Guardar en Assets/_Projet/Art/Exterior/Facades/Restaurant/ y copia en Assets/_Projet/Resources/Decorations/ con nombres restaurant_facade_stage0..3(.png y variantes). PPU 16, Point, sin compresion (crea .meta si hace falta o deja que Unity importe). Lamina QA en Reports/QA_Arte/fachada_restaurante_etapas.png con las 4 etapas lado a lado. No tocar ningun otro PNG existente. Sin commit ni push.

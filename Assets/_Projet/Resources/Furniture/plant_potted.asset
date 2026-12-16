@@ -20,8 +20,8 @@ MonoBehaviour:
   allowedZones: []
   sizeX: 1
   sizeY: 1
-  cost: 45
-  sellPrice: 20
+  cost: 1170
+  sellPrice: 585
   unlockLevel: 1
   comfortRating: 5
   description: "Planta de interior frondosa en maceta de terracota torneada. Purifica el aire y aporta calidez hogareña."

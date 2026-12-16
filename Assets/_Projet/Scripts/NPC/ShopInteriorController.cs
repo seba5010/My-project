@@ -13,6 +13,7 @@ using VillaDelChef.Progression;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
+using VillaDelChef.Workers;
 
 namespace VillaDelChef.NPC
 {
@@ -182,6 +183,12 @@ namespace VillaDelChef.NPC
             selectedRoom.transform.position = Vector3.zero;
             selectedRoom.gameObject.SetActive(true);
             merchantNpc = selectedRoom.GetComponentInChildren<NPCController>(true);
+            if (merchantNpc != null)
+            {
+                if (merchantNpc.npcData == null) merchantNpc.npcData = ResolveNpcData(npcID);
+                merchantNpc.UpdateVisuals();
+            }
+            SanitizeBakedAmbientShoppers(selectedRoom);
             return true;
         }
 
@@ -570,17 +577,7 @@ namespace VillaDelChef.NPC
         private void SpawnMerchantBehindCounter(GameObject parent)
         {
             npcID = NormalizeNpcID(npcID);
-            NPCSO npcData = Resources.Load<NPCSO>($"NPC/{npcID}");
-            if (npcData == null)
-            {
-                var allNPCs = Resources.LoadAll<NPCSO>("NPC");
-                if (allNPCs != null)
-                {
-                    npcData = System.Array.Find(allNPCs,
-                        n => n != null && string.Equals(NormalizeNpcID(n.npcID), npcID,
-                            System.StringComparison.OrdinalIgnoreCase));
-                }
-            }
+            NPCSO npcData = ResolveNpcData(npcID);
 
             if (npcData == null)
             {
@@ -598,7 +595,9 @@ namespace VillaDelChef.NPC
 
             SpriteRenderer nsr = npcGO.AddComponent<SpriteRenderer>();
             nsr.sortingOrder = 4; // Detrás del mostrador (order 5)
-            nsr.sprite = npcData.worldSprite ?? npcData.portrait;
+            Sprite merchantWorldSprite = npcData.GetWorldSprite();
+            nsr.sprite = merchantWorldSprite;
+            nsr.enabled = merchantWorldSprite != null;
 
             var npcCtrl = npcGO.AddComponent<NPCController>();
             npcCtrl.npcData = npcData;
@@ -914,31 +913,243 @@ namespace VillaDelChef.NPC
         /// <summary>
         /// Genera clientes simulados que merodean vitrinas y esperan turno en el mostrador.
         /// No realizan pedidos de restaurante ni generan burbujas de comida.
+        /// Excluye al protagonista, al ayudante y al comerciante de la sala; si el pool
+        /// elegible queda vacío no instancia compradores.
         /// </summary>
         private void SpawnAmbientShoppers(GameObject parent)
         {
+            HashSet<string> reservedIds = BuildReservedAmbientShopperIds(merchantNpc != null ? merchantNpc.npcData : null);
+            List<CharacterSO> pool = GetEligibleAmbientShopperPool(reservedIds);
+            if (pool.Count == 0)
+            {
+                Debug.Log("[ShopInterior] Pool de compradores ambientales vacío tras excluir protagonista, ayudante y comerciante; no se instancia Shopper_Browsing ni Shopper_InQueue.");
+                return;
+            }
+
+            HashSet<string> usedIds = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
             GameObject shoppersRoot = new GameObject("Ambient_Shoppers");
             shoppersRoot.transform.SetParent(parent.transform, false);
 
             // Comprador 1: En la caja registradora, esperando atención / haciendo cola frente al mostrador
-            SpawnShopper(shoppersRoot, "Shopper_InQueue", new Vector3(1.15f, 0.85f, 0f), "conny", Vector2.up);
+            CharacterSO queuedShopper = TakeAmbientShopper(pool, usedIds, "conny");
+            if (queuedShopper != null)
+            {
+                SpawnShopper(shoppersRoot, "Shopper_InQueue", new Vector3(1.15f, 0.85f, 0f), queuedShopper, Vector2.up);
+            }
 
             // Comprador 2: Vitrineando y observando el escaparate de la izquierda
-            SpawnShopper(shoppersRoot, "Shopper_Browsing", new Vector3(-3.5f, -1.55f, 0f), "amaro", Vector2.left);
+            CharacterSO browsingShopper = TakeAmbientShopper(pool, usedIds, "amaro");
+            if (browsingShopper != null)
+            {
+                SpawnShopper(shoppersRoot, "Shopper_Browsing", new Vector3(-3.5f, -1.55f, 0f), browsingShopper, Vector2.left);
+            }
         }
 
-        private void SpawnShopper(GameObject parent, string shopperName, Vector3 position, string characterID, Vector2 facingDir)
+        private HashSet<string> BuildReservedAmbientShopperIds(NPCSO explicitMerchantData)
         {
+            HashSet<string> reserved = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+
+            SaveData saveData = SaveManager.Instance != null ? SaveManager.Instance.SaveData : null;
+            AddReservedIdentity(reserved, saveData != null ? saveData.selectedPlayerCharacterID : null);
+            AddReservedIdentity(reserved, saveData != null ? saveData.selectedHelperCharacterID : null);
+
+            GameObject taggedPlayer = null;
+            try { taggedPlayer = GameObject.FindWithTag("Player"); } catch { }
+            if (taggedPlayer != null)
+            {
+                CharacterAppearanceController playerAppearance = taggedPlayer.GetComponent<CharacterAppearanceController>();
+                if (playerAppearance != null && playerAppearance.CurrentCharacter != null)
+                    AddReservedIdentity(reserved, playerAppearance.CurrentCharacter.characterID);
+            }
+
+            WorkerController[] workers = FindObjectsByType<WorkerController>(FindObjectsInactive.Exclude);
+            foreach (WorkerController worker in workers)
+            {
+                if (worker == null) continue;
+                CharacterAppearanceController workerAppearance = worker.GetComponent<CharacterAppearanceController>();
+                if (workerAppearance != null && workerAppearance.CurrentCharacter != null)
+                    AddReservedIdentity(reserved, workerAppearance.CurrentCharacter.characterID);
+            }
+
+            NPCSO merchantData = explicitMerchantData
+                                 ?? (merchantNpc != null ? merchantNpc.npcData : null)
+                                 ?? ResolveNpcData(npcID);
+            AddReservedIdentity(reserved, npcID);
+            if (merchantData != null)
+            {
+                AddReservedIdentity(reserved, merchantData.npcID);
+                if (merchantData.characterReference != null)
+                    AddReservedIdentity(reserved, merchantData.characterReference.characterID);
+                if (merchantData.vendorData != null)
+                    AddReservedIdentity(reserved, merchantData.vendorData.vendorID);
+            }
+            return reserved;
+        }
+
+        private static void AddReservedIdentity(HashSet<string> reserved, string id)
+        {
+            if (reserved == null || string.IsNullOrWhiteSpace(id)) return;
+            id = id.Trim();
+            reserved.Add(id);
+            if (id.StartsWith("npc_", System.StringComparison.OrdinalIgnoreCase))
+                reserved.Add(id.Substring(4));
+            else
+                reserved.Add("npc_" + id);
+        }
+
+        private static bool IsEligibleAmbientShopper(CharacterSO candidate, HashSet<string> reservedIds)
+        {
+            if (candidate == null || string.IsNullOrWhiteSpace(candidate.characterID)) return false;
+            if (reservedIds != null && reservedIds.Contains(candidate.characterID)) return false;
+            if (!candidate.canAppearAsCustomer) return false;
+            if (!candidate.HasValidWalkAndIdle()) return false;
+            return candidate.GetAnimator(CharacterOutfit.Normal, false) != null;
+        }
+
+        private static List<CharacterSO> GetEligibleAmbientShopperPool(HashSet<string> reservedIds)
+        {
+            List<CharacterSO> pool = new List<CharacterSO>();
+            CharacterSO[] allCharacters = Resources.LoadAll<CharacterSO>("Characters");
+            if (allCharacters == null) return pool;
+
+            HashSet<string> seenIds = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+            foreach (CharacterSO candidate in allCharacters)
+            {
+                if (!IsEligibleAmbientShopper(candidate, reservedIds)) continue;
+                if (!seenIds.Add(candidate.characterID)) continue;
+                pool.Add(candidate);
+            }
+            pool.Sort((a, b) => string.Compare(a.characterID, b.characterID, System.StringComparison.OrdinalIgnoreCase));
+            return pool;
+        }
+
+        private static CharacterSO TakeAmbientShopper(List<CharacterSO> pool, HashSet<string> usedIds, string preferredId)
+        {
+            if (pool == null || pool.Count == 0) return null;
+            if (usedIds == null) usedIds = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+
+            CharacterSO chosen = null;
+            if (!string.IsNullOrEmpty(preferredId))
+            {
+                foreach (CharacterSO candidate in pool)
+                {
+                    if (candidate == null || usedIds.Contains(candidate.characterID)) continue;
+                    if (string.Equals(candidate.characterID, preferredId, System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        chosen = candidate;
+                        break;
+                    }
+                }
+            }
+            if (chosen == null)
+            {
+                foreach (CharacterSO candidate in pool)
+                {
+                    if (candidate == null || usedIds.Contains(candidate.characterID)) continue;
+                    chosen = candidate;
+                    break;
+                }
+            }
+            if (chosen != null) usedIds.Add(chosen.characterID);
+            return chosen;
+        }
+
+        /// <summary>
+        /// Sanea en runtime las salas horneadas sin modificar la escena: los compradores
+        /// ambientales no pueden lucir al protagonista, ayudante ni comerciante de la sala.
+        /// Si no hay reemplazo elegible, el comprador horneado se desactiva.
+        /// </summary>
+        private void SanitizeBakedAmbientShoppers(BakedShopRoom room)
+        {
+            if (room == null) return;
+
+            NPCSO merchantData = merchantNpc != null ? merchantNpc.npcData : ResolveNpcData(npcID);
+            HashSet<string> reservedIds = BuildReservedAmbientShopperIds(merchantData);
+            List<CharacterSO> pool = GetEligibleAmbientShopperPool(reservedIds);
+            HashSet<string> usedIds = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+
+            List<GameObject> bakedShoppers = new List<GameObject>();
+            foreach (Transform child in room.GetComponentsInChildren<Transform>(true))
+            {
+                if (child == null || child == room.transform) continue;
+                if (!child.name.StartsWith("Shopper_", System.StringComparison.OrdinalIgnoreCase)) continue;
+                bakedShoppers.Add(child.gameObject);
+            }
+            bakedShoppers.Sort((a, b) => string.Compare(
+                a != null ? a.name : string.Empty,
+                b != null ? b.name : string.Empty,
+                System.StringComparison.Ordinal));
+
+            foreach (GameObject shopperGO in bakedShoppers)
+            {
+                if (shopperGO == null) continue;
+                bool isBrowsing = shopperGO.name.IndexOf("Browsing", System.StringComparison.OrdinalIgnoreCase) >= 0;
+                Vector2 facingDir = isBrowsing ? Vector2.left : Vector2.up;
+
+                CharacterAppearanceController appearance = shopperGO.GetComponent<CharacterAppearanceController>();
+                CharacterSO currentCharacter = appearance != null ? appearance.CurrentCharacter : null;
+                string currentId = currentCharacter != null ? currentCharacter.characterID : null;
+                bool keepCurrent = IsEligibleAmbientShopper(currentCharacter, reservedIds) &&
+                                   (string.IsNullOrEmpty(currentId) || !usedIds.Contains(currentId));
+
+                if (keepCurrent)
+                {
+                    usedIds.Add(currentId);
+                    SpriteRenderer existingRenderer = shopperGO.GetComponent<SpriteRenderer>();
+                    if (existingRenderer != null) existingRenderer.enabled = existingRenderer.sprite != null;
+                    shopperGO.SetActive(true);
+                    continue;
+                }
+
+                CharacterSO replacement = TakeAmbientShopper(pool, usedIds, isBrowsing ? "amaro" : "conny");
+                if (replacement == null)
+                {
+                    shopperGO.SetActive(false);
+                    continue;
+                }
+
+                ApplyShopperAppearance(shopperGO, replacement, facingDir);
+                shopperGO.SetActive(true);
+            }
+        }
+
+        private static void ApplyShopperAppearance(GameObject shopperGO, CharacterSO charSO, Vector2 facingDir)
+        {
+            if (shopperGO == null || charSO == null) return;
+
+            CharacterAppearanceController appearance = shopperGO.GetComponent<CharacterAppearanceController>();
+            if (appearance == null) appearance = shopperGO.AddComponent<CharacterAppearanceController>();
+            appearance.ApplyCharacter(charSO, CharacterOutfit.Normal, false);
+            appearance.CalibrateWorldScale();
+
+            SpriteRenderer sr = shopperGO.GetComponent<SpriteRenderer>();
+            if (sr != null) sr.enabled = sr.sprite != null;
+            ConfigureShopperFacing(shopperGO, sr, facingDir);
+        }
+
+        private static void ConfigureShopperFacing(GameObject shopperGO, SpriteRenderer sr, Vector2 facingDir)
+        {
+            Animator anim = shopperGO != null ? shopperGO.GetComponent<Animator>() : null;
+            if (anim != null && anim.runtimeAnimatorController != null)
+            {
+                anim.SetFloat("MoveX", facingDir.x);
+                anim.SetFloat("MoveY", facingDir.y);
+                anim.SetFloat("Speed", 0f);
+                try { anim.Update(0f); } catch { }
+            }
+            else if (sr != null)
+            {
+                sr.flipX = facingDir.x < 0f;
+            }
+        }
+
+        private void SpawnShopper(GameObject parent, string shopperName, Vector3 position, CharacterSO charSO, Vector2 facingDir)
+        {
+            if (parent == null || charSO == null) return;
+
             GameObject shopperGO = new GameObject(shopperName);
             shopperGO.transform.SetParent(parent.transform, false);
             shopperGO.transform.localPosition = position;
-
-            CharacterSO charSO = Resources.Load<CharacterSO>($"Characters/{characterID}");
-            if (charSO == null)
-            {
-                CharacterSO[] allChars = Resources.LoadAll<CharacterSO>("Characters");
-                if (allChars != null && allChars.Length > 0) charSO = allChars[0];
-            }
 
             SpriteRenderer sr = shopperGO.AddComponent<SpriteRenderer>();
             sr.sortingOrder = 6;
@@ -947,25 +1158,7 @@ namespace VillaDelChef.NPC
             col.size = new Vector2(0.6f, 0.5f);
             col.offset = new Vector2(0f, 0.25f);
 
-            if (charSO != null)
-            {
-                var appearance = shopperGO.AddComponent<CharacterAppearanceController>();
-                appearance.ApplyCharacter(charSO, CharacterOutfit.Normal);
-                appearance.CalibrateWorldScale();
-
-                Animator anim = shopperGO.GetComponent<Animator>();
-                if (anim != null && anim.runtimeAnimatorController != null)
-                {
-                    anim.SetFloat("MoveX", facingDir.x);
-                    anim.SetFloat("MoveY", facingDir.y);
-                    anim.SetFloat("Speed", 0f);
-                    try { anim.Update(0f); } catch { }
-                }
-                else if (facingDir.x < 0)
-                {
-                    sr.flipX = true;
-                }
-            }
+            ApplyShopperAppearance(shopperGO, charSO, facingDir);
 
             // Sombra de contacto en los pies
             GameObject shadowGO = new GameObject("Shadow");
@@ -1320,17 +1513,7 @@ namespace VillaDelChef.NPC
         public void OpenTrade()
         {
             npcID = NormalizeNpcID(npcID);
-            NPCSO npcData = Resources.Load<NPCSO>($"NPC/{npcID}");
-            if (npcData == null)
-            {
-                var allNPCs = Resources.LoadAll<NPCSO>("NPC");
-                if (allNPCs != null)
-                {
-                    npcData = System.Array.Find(allNPCs,
-                        n => n != null && string.Equals(NormalizeNpcID(n.npcID), npcID,
-                            System.StringComparison.OrdinalIgnoreCase));
-                }
-            }
+            NPCSO npcData = ResolveNpcData(npcID);
 
             if (VendorUI.Instance == null || npcData == null)
             {
@@ -1351,6 +1534,19 @@ namespace VillaDelChef.NPC
             {
                 VendorUI.Instance.OpenForNPC(merchantNpc);
             }
+        }
+
+        private static NPCSO ResolveNpcData(string rawNpcId)
+        {
+            string normalizedNpcId = NormalizeNpcID(rawNpcId);
+            NPCSO npcData = Resources.Load<NPCSO>($"NPC/{normalizedNpcId}");
+            if (npcData != null) return npcData;
+
+            NPCSO[] allNpcs = Resources.LoadAll<NPCSO>("NPC");
+            if (allNpcs == null) return null;
+            return System.Array.Find(allNpcs,
+                n => n != null && string.Equals(NormalizeNpcID(n.npcID), normalizedNpcId,
+                    System.StringComparison.OrdinalIgnoreCase));
         }
 
         private static string NormalizeNpcID(string id)

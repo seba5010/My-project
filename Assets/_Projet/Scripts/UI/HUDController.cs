@@ -69,6 +69,8 @@ namespace VillaDelChef.UI
 
             if (buildModeButton != null)
             {
+                bool allowBuild = BuildManager.IsBuildModeAllowedInActiveScene();
+                buildModeButton.gameObject.SetActive(allowBuild);
                 buildModeButton.onClick.RemoveAllListeners();
                 buildModeButton.onClick.AddListener(OnBuildButtonClicked);
             }
@@ -251,7 +253,7 @@ namespace VillaDelChef.UI
             if (coinsText != null) UIFontHelper.ApplyCozyStyle(coinsText, 17, new Color(1f, 0.90f, 0.40f), true);
             if (levelText != null) UIFontHelper.ApplyCozyStyle(levelText, 15, Color.white, true);
             if (reputationText != null) UIFontHelper.ApplyCozyStyle(reputationText, 16, new Color(1f, 0.85f, 0.50f), true);
-            if (xpText != null) UIFontHelper.ApplyCozyStyle(xpText, 13, new Color(0.92f, 0.94f, 0.96f), true);
+            if (xpText != null) UIFontHelper.ApplyCozyStyle(xpText, 14, new Color(0.92f, 0.94f, 0.96f), true);
 
             UIFontHelper.SetupButton(buildModeButton, 1.06f, 0.94f);
             UIFontHelper.SetupButton(storageButton, 1.06f, 0.94f);
@@ -333,6 +335,15 @@ namespace VillaDelChef.UI
             if (Instance != null)
             {
                 Instance.ShowNotification(message, duration);
+                return true;
+            }
+            // L4-12: si el HUD aún no corrió Awake (orden de inicialización o EditMode, donde
+            // AddComponent no ejecuta Awake), Instance es null aunque exista un HUD activo.
+            // Se busca el HUD vivo para que el aviso no se pierda en la consola.
+            HUDController hud = UnityEngine.Object.FindAnyObjectByType<HUDController>(FindObjectsInactive.Exclude);
+            if (hud != null)
+            {
+                hud.ShowNotification(message, duration);
                 return true;
             }
             Debug.Log("[HUDController] Aviso al jugador: " + message);
@@ -762,6 +773,11 @@ namespace VillaDelChef.UI
 
         private void OnBuildButtonClicked()
         {
+            if (!BuildManager.IsBuildModeAllowedInActiveScene())
+            {
+                if (buildPanel != null) buildPanel.SetActive(false);
+                return;
+            }
             BuildManager manager = BuildManager.Instance
                 ?? Object.FindAnyObjectByType<BuildManager>(FindObjectsInactive.Include);
             if (manager != null)

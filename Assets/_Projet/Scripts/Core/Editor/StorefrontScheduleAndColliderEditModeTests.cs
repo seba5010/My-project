@@ -147,8 +147,8 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void RestaurantScene_Storefronts_ArePositionedInAuthoredPlaza_WithFullSolidCollider()
         {
-            string scenePath = "Assets/_Projet/Scenes/02_Restaurant.unity";
-            Assert.IsTrue(File.Exists(scenePath), "La escena 02_Restaurant.unity debe existir");
+            string scenePath = "Assets/_Projet/Scenes/05_Vicuna.unity";
+            Assert.IsTrue(File.Exists(scenePath), "La escena 05_Vicuna.unity debe existir (ejecutar SplitRestaurantAndCityBatch en Unity)");
 
             // Si la escena ya está abierta (por ejemplo, al ejecutar la prueba
             // desde el editor con el restaurante cargado), se valida esa misma
@@ -164,13 +164,13 @@ namespace VillaDelChef.EditorTests
             {
                 var expectedPositions = new System.Collections.Generic.Dictionary<string, Vector3>
                 {
-                    { "Tienda_Pescaderia_Marina",    new Vector3(-18f, 21f, 0f) },
-                    { "Tienda_Carniceria_Bruno",     new Vector3(-12f, 21f, 0f) },
-                    { "Tienda_Verduleria_Elena",     new Vector3(-6f,  21f, 0f) },
-                    { "Tienda_Panaderia_Tomas",      new Vector3(0f,   21f, 0f) },
+                    { "Tienda_Pescaderia_Marina",    new Vector3(-12f, 21f, 0f) },
+                    { "Tienda_Carniceria_Bruno",     new Vector3(-8f,  21f, 0f) },
+                    { "Tienda_Verduleria_Elena",     new Vector3(-4f,  21f, 0f) },
+                    { "Tienda_Panaderia_Tomas",      new Vector3(2f,   21f, 0f) },
                     { "Tienda_Especias_Condimentos", new Vector3(6f,   21f, 0f) },
-                    { "Tienda_Bazar_Amelia",         new Vector3(12f,  21f, 0f) },
-                    { "Tienda_Queseria_Sofia",       new Vector3(18f,  21f, 0f) }
+                    { "Tienda_Bazar_Amelia",         new Vector3(10f,  21f, 0f) },
+                    { "Tienda_Queseria_Sofia",       new Vector3(16f,  21f, 0f) }
                 };
 
                 foreach (var kvp in expectedPositions)

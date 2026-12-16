@@ -17,7 +17,7 @@ MonoBehaviour:
   description: Asa 4 hamburguesas a la parrilla con tocino y queso fundido.
   questType: 0
   icon: {fileID: 21300000, guid: dfc7a2ffad7f6744a94b20189f4fc040, type: 3}
-  targetID: rec_burger
+  targetID: rec_completo_italiano
   requiredAmount: 4
   rewardCoins: 240
   rewardXP: 50

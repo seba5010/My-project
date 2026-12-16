@@ -30,6 +30,10 @@ namespace VillaDelChef.PlayerInput
         private bool wasPinching = false;
         private float prevNewInputPinchDistance = -1f;
         private bool touchStartedOnUI = false;
+        private bool mouseStartedOnUI = false;
+
+        /// <summary>Indica si el toque actual se originó sobre un elemento de interfaz (R32).</summary>
+        public bool TouchStartedOnUI => touchStartedOnUI;
 
         // PC Right/Middle mouse pan state
         private Vector2 mousePanStartPos;
@@ -60,6 +64,21 @@ namespace VillaDelChef.PlayerInput
             {
                 isLegacyInputAvailable = false;
             }
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
+        private static bool IsTouchOverUI(int touchId)
+        {
+            if (EventSystem.current == null) return false;
+            return EventSystem.current.IsPointerOverGameObject(touchId) ||
+                   EventSystem.current.IsPointerOverGameObject();
         }
 
         private void Update()
@@ -103,9 +122,16 @@ namespace VillaDelChef.PlayerInput
                     prevNewInputPinchDistance = -1f;
                     return;
                 }
-                // Pinch to zoom with 2 fingers
+                // Pinch to zoom with 2 fingers (R32: no hacer zoom si algún toque comenzó sobre UI)
                 if (touch.touches.Count >= 2 && touch.touches[0].press.isPressed && touch.touches[1].press.isPressed)
                 {
+                    if (touchStartedOnUI ||
+                        IsTouchOverUI(touch.touches[0].touchId.ReadValue()) ||
+                        IsTouchOverUI(touch.touches[1].touchId.ReadValue()))
+                    {
+                        prevNewInputPinchDistance = -1f;
+                        return;
+                    }
                     wasPinching = true;
                     Vector2 p0 = touch.touches[0].position.ReadValue();
                     Vector2 p1 = touch.touches[1].position.ReadValue();
@@ -126,11 +152,12 @@ namespace VillaDelChef.PlayerInput
                 }
 
                 var t0 = touch.touches[0];
+                int t0Id = t0.touchId.ReadValue();
                 Vector2 pos = t0.position.ReadValue();
 
                 if (t0.press.wasPressedThisFrame)
                 {
-                    if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+                    if (IsTouchOverUI(t0Id))
                     {
                         touchStartedOnUI = true;
                         isDragging = false;
@@ -148,7 +175,7 @@ namespace VillaDelChef.PlayerInput
                 }
                 else if (t0.press.isPressed)
                 {
-                    if (touchStartedOnUI || (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()))
+                    if (touchStartedOnUI || IsTouchOverUI(t0Id))
                     {
                         return;
                     }
@@ -205,7 +232,7 @@ namespace VillaDelChef.PlayerInput
                     }
                     else if (!isDragging && !isLongPressTriggered && !wasPinching && (Time.time - touchStartTime <= tapThreshold))
                     {
-                        if (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject())
+                        if (!IsTouchOverUI(t0Id))
                         {
                             HandleTap(pos);
                         }
@@ -223,16 +250,22 @@ namespace VillaDelChef.PlayerInput
                 // ni antes de comprobar si el puntero está sobre una UI.
                 Vector2 mousePos = mouse.position.ReadValue();
 
+                bool pointerOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+
                 // Manejo de arrastre de cámara con botón derecho o botón central (rueda)
                 bool isRightPan = mouse.rightButton.isPressed && (BuildManager.Instance == null || !BuildManager.Instance.isBuildMode);
                 bool isMiddlePan = mouse.middleButton.isPressed;
 
                 if (mouse.rightButton.wasPressedThisFrame || mouse.middleButton.wasPressedThisFrame)
                 {
-                    if (isRightPan || isMiddlePan)
+                    if (!pointerOverUI && (isRightPan || isMiddlePan))
                     {
                         mousePanStartPos = mousePos;
                         isMousePanDragging = true;
+                    }
+                    else
+                    {
+                        isMousePanDragging = false;
                     }
                 }
                 else if (isMousePanDragging && (isRightPan || isMiddlePan))
@@ -247,7 +280,25 @@ namespace VillaDelChef.PlayerInput
                     isMousePanDragging = false;
                 }
 
-                if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+                if (mouse.leftButton.wasPressedThisFrame)
+                {
+                    mouseStartedOnUI = pointerOverUI;
+                    if (mouseStartedOnUI)
+                    {
+                        isDragging = false;
+                        isLongPressTriggered = false;
+                        return;
+                    }
+                }
+                else if (mouse.leftButton.wasReleasedThisFrame && mouseStartedOnUI)
+                {
+                    mouseStartedOnUI = false;
+                    isDragging = false;
+                    isLongPressTriggered = false;
+                    return;
+                }
+
+                if (mouseStartedOnUI || pointerOverUI)
                 {
                     return;
                 }
@@ -312,12 +363,17 @@ namespace VillaDelChef.PlayerInput
                 return;
             }
 
-            // Pinch to zoom with 2 fingers
+            // Pinch to zoom with 2 fingers (R32: bloquear si el toque inició o cae sobre UI)
             if (Input.touchCount >= 2)
             {
-                wasPinching = true;
                 Touch touch0 = Input.GetTouch(0);
                 Touch touch1 = Input.GetTouch(1);
+                if (touchStartedOnUI || IsTouchOverUI(touch0.fingerId) || IsTouchOverUI(touch1.fingerId))
+                {
+                    return;
+                }
+
+                wasPinching = true;
 
                 Vector2 prevPos0 = touch0.position - touch0.deltaPosition;
                 Vector2 prevPos1 = touch1.position - touch1.deltaPosition;
@@ -348,11 +404,24 @@ namespace VillaDelChef.PlayerInput
                 return;
             }
 
-            if (touch.phase == TouchPhase.Began)
+            ProcessSingleTouch(touch.phase, touch.position, touch.deltaPosition, IsTouchOverUI(touch.fingerId));
+        }
+
+        /// <summary>
+        /// Procesa un toque individual aplicando la salvaguarda táctil R32: si el toque
+        /// comenzó sobre la UI, jamás desplaza la cámara aunque el dedo salga de la UI.
+        /// </summary>
+        public void ProcessSingleTouch(TouchPhase phase, Vector2 position, Vector2 deltaPosition, bool isOverUI)
+        {
+            if (mainCamera == null) mainCamera = VillaDelChef.Core.MainCameraCache.Get();
+
+            if (phase == TouchPhase.Began)
             {
-                if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(touch.fingerId))
+                if (isOverUI)
                 {
                     touchStartedOnUI = true;
+                    isDragging = false;
+                    isLongPressTriggered = false;
                     return;
                 }
                 touchStartedOnUI = false;
@@ -360,43 +429,48 @@ namespace VillaDelChef.PlayerInput
 
             if (touchStartedOnUI)
             {
-                if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
+                if (phase == TouchPhase.Ended || phase == TouchPhase.Canceled)
                 {
                     touchStartedOnUI = false;
+                    isDragging = false;
+                    isLongPressTriggered = false;
                 }
                 return;
             }
 
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(touch.fingerId))
+            if (isOverUI)
             {
                 return;
             }
 
-            switch (touch.phase)
+            switch (phase)
             {
                 case TouchPhase.Began:
-                    touchStartPos = touch.position;
+                    touchStartPos = position;
                     touchStartTime = Time.time;
                     isDragging = false;
                     isLongPressTriggered = false;
                     break;
 
                 case TouchPhase.Moved:
-                    float distanceMoved = Vector2.Distance(touch.position, touchStartPos);
+                    float distanceMoved = Vector2.Distance(position, touchStartPos);
                     if (distanceMoved > dragThreshold)
                     {
                         isDragging = true;
-                        Vector2 deltaWorld = mainCamera.ScreenToWorldPoint(touch.position) - mainCamera.ScreenToWorldPoint(touch.position - touch.deltaPosition);
+                        if (mainCamera != null)
+                        {
+                            Vector2 deltaWorld = mainCamera.ScreenToWorldPoint(position) - mainCamera.ScreenToWorldPoint(position - deltaPosition);
 
-                        if (BuildManager.Instance != null && BuildManager.Instance.isBuildMode && BuildManager.Instance.selectedFurniture != null)
-                        {
-                            Vector3 worldPos = mainCamera.ScreenToWorldPoint(touch.position);
-                            worldPos.z = 0f;
-                            BuildManager.Instance.UpdateHoverPosition(worldPos);
-                        }
-                        else
-                        {
-                            CameraController2D.Instance?.Pan(deltaWorld);
+                            if (BuildManager.Instance != null && BuildManager.Instance.isBuildMode && BuildManager.Instance.selectedFurniture != null)
+                            {
+                                Vector3 worldPos = mainCamera.ScreenToWorldPoint(position);
+                                worldPos.z = 0f;
+                                BuildManager.Instance.UpdateHoverPosition(worldPos);
+                            }
+                            else
+                            {
+                                CameraController2D.Instance?.Pan(deltaWorld);
+                            }
                         }
                     }
                     break;
@@ -405,21 +479,25 @@ namespace VillaDelChef.PlayerInput
                     if (!isDragging && !isLongPressTriggered && (Time.time - touchStartTime >= longPressDuration))
                     {
                         isLongPressTriggered = true;
-                        HandleLongPress(touch.position);
+                        if (mainCamera != null) HandleLongPress(position);
                     }
                     break;
 
                 case TouchPhase.Ended:
-                    if (BuildManager.Instance != null && BuildManager.Instance.isBuildMode && BuildManager.Instance.selectedFurniture != null)
+                case TouchPhase.Canceled:
+                    if (phase == TouchPhase.Ended && mainCamera != null)
                     {
-                        Vector3 worldPos = mainCamera.ScreenToWorldPoint(touch.position);
-                        worldPos.z = 0f;
-                        BuildManager.Instance.UpdateHoverPosition(worldPos);
-                        BuildManager.Instance.TryPlaceObject();
-                    }
-                    else if (!isDragging && !isLongPressTriggered && !wasPinching && (Time.time - touchStartTime <= tapThreshold))
-                    {
-                        HandleTap(touch.position);
+                        if (BuildManager.Instance != null && BuildManager.Instance.isBuildMode && BuildManager.Instance.selectedFurniture != null)
+                        {
+                            Vector3 worldPos = mainCamera.ScreenToWorldPoint(position);
+                            worldPos.z = 0f;
+                            BuildManager.Instance.UpdateHoverPosition(worldPos);
+                            BuildManager.Instance.TryPlaceObject();
+                        }
+                        else if (!isDragging && !isLongPressTriggered && !wasPinching && (Time.time - touchStartTime <= tapThreshold))
+                        {
+                            HandleTap(position);
+                        }
                     }
                     isDragging = false;
                     isLongPressTriggered = false;
@@ -431,16 +509,22 @@ namespace VillaDelChef.PlayerInput
         {
             // La rueda la procesa únicamente CameraController2D para evitar doble zoom
             // y para respetar la guarda de UI antes de modificar la cámara.
+            bool pointerOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+
             // Manejo de paneo de cámara con botón derecho o botón central (rueda)
             bool isRightPan = Input.GetMouseButton(1) && (BuildManager.Instance == null || !BuildManager.Instance.isBuildMode);
             bool isMiddlePan = Input.GetMouseButton(2);
 
             if (Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2))
             {
-                if (isRightPan || isMiddlePan)
+                if (!pointerOverUI && (isRightPan || isMiddlePan))
                 {
                     mousePanStartPos = Input.mousePosition;
                     isMousePanDragging = true;
+                }
+                else
+                {
+                    isMousePanDragging = false;
                 }
             }
             else if (isMousePanDragging && (isRightPan || isMiddlePan))
@@ -455,7 +539,25 @@ namespace VillaDelChef.PlayerInput
                 isMousePanDragging = false;
             }
 
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            if (Input.GetMouseButtonDown(0))
+            {
+                mouseStartedOnUI = pointerOverUI;
+                if (mouseStartedOnUI)
+                {
+                    isDragging = false;
+                    isLongPressTriggered = false;
+                    return;
+                }
+            }
+            else if (Input.GetMouseButtonUp(0) && mouseStartedOnUI)
+            {
+                mouseStartedOnUI = false;
+                isDragging = false;
+                isLongPressTriggered = false;
+                return;
+            }
+
+            if (mouseStartedOnUI || pointerOverUI)
             {
                 return;
             }

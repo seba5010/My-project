@@ -191,7 +191,7 @@ namespace VillaDelChef.UI
                     : margin;
                 Place(actionDock, dockX, height - margin - 56f, dockWidth, 56f);
                 for (int i = 0; i < actions.Length; i++)
-                    LayoutButton(actions[i], i * (buttonWidth + gap), 4f, buttonWidth, 48, actions.Length > 3 ? 13 : 15);
+                    LayoutButton(actions[i], i * (buttonWidth + gap), 4f, buttonWidth, 48, actions.Length > 3 ? 14 : 15);
             }
             else
             {
@@ -244,7 +244,7 @@ namespace VillaDelChef.UI
                     if (fill != null) SetSkin(fill, Resources.Load<Sprite>("UI/HUD/ui_xp_bar_fill"), Color.white);
                 }
             }
-            Style(hud.xpText, 13, UIDesignTheme.ColorTextDark, false, TextAnchor.MiddleCenter);
+            Style(hud.xpText, 14, UIDesignTheme.ColorTextDark, false, TextAnchor.MiddleCenter);
             PlaceText(hud.xpText, 10, 45, levelWidth - 20, 16);
 
             Place(coinIcon.rectTransform, 10, 6, 24, 24);
@@ -351,7 +351,7 @@ namespace VillaDelChef.UI
         {
             if (text == null) return;
             float fontMultiplier = MobileTouchControlsUI.IsMobilePlatform() ? 1.25f : 1.0f;
-            int size = Mathf.RoundToInt(pixels * fontMultiplier);
+            int size = Mathf.Max(14, Mathf.RoundToInt(pixels * fontMultiplier));
             if (cozy) UIFontHelper.ApplyCozyStyle(text, size, color, false);
             else UIFontHelper.ApplyModernStyle(text, size, color, false);
             Shadow shadow = text.GetComponent<Shadow>();

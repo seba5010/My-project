@@ -43,6 +43,11 @@ namespace VillaDelChef.Managers
             LoadRecipesDatabase();
         }
 
+        private void OnDestroy()
+        {
+            if (_instance == this) _instance = null;
+        }
+
         private void Start()
         {
             LoadFromSave();
@@ -125,6 +130,10 @@ namespace VillaDelChef.Managers
         public void PopulateSaveData(SaveData data)
         {
             if (data == null) return;
+            if (SaveManager.IsNonRestaurantGameplayScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name))
+            {
+                return;
+            }
             if (data.craftingStations == null)
             {
                 data.craftingStations = new List<CraftingStationSaveEntry>();

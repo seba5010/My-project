@@ -25,11 +25,21 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: 61b5cf8e2a8d4b9c240a31ee3af69aba, type: 2}
     amount: 1
+  requiredToolIDs: []
   cookTimeSeconds: 11
-  sellPrice: 160
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 100
   experienceReward: 30
   unlockLevel: 5
+  hiddenInV1: 1
   requiredMasteryRecipeID: 
   requiredMasteryStars: 0
   requiredTotalMasteryStars: 0
+  discoveryMode: 0
+  minExperimentLevel: 0
+  experimentMethod: 0
+  requiredDiscoveryFragments: 3
   description: Bebida refrescante dulce con jugo acaramelado, huesillos secos hidratados y mote de trigo.

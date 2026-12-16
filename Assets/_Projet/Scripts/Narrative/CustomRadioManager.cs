@@ -62,41 +62,72 @@ namespace VillaDelChef.Narrative
             HydrateFromSave();
         }
 
+        private RestaurantOperatingManager _boundOperatingManager;
+
         private void OnDestroy()
         {
             UnsubscribeFromEvents();
+            if (Instance == this) Instance = null;
         }
 
         private void SubscribeToEvents()
         {
-            // Escuchar cierre de turno para generar titulares
-            if (RestaurantOperatingManager.Instance != null)
-            {
-                RestaurantOperatingManager.Instance.OnOperatingPhaseChanged += OnOperatingPhaseChanged;
-            }
+            RebindOperatingManager();
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded -= HandleSceneLoaded;
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += HandleSceneLoaded;
+
             // También escuchar cambio de día
+            GameEvents.OnClockTick -= OnClockTickHandler;
             GameEvents.OnClockTick += OnClockTickHandler;
 
             // Registrar callbacks de guardado/carga
             if (SaveManager.Instance != null)
             {
+                SaveManager.Instance.OnSaveGame -= OnSaveGame;
                 SaveManager.Instance.OnSaveGame += OnSaveGame;
+                SaveManager.Instance.OnLoadGame -= OnLoadGame;
                 SaveManager.Instance.OnLoadGame += OnLoadGame;
+            }
+        }
+
+        private void HandleSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
+        {
+            RebindOperatingManager();
+        }
+
+        private void RebindOperatingManager()
+        {
+            if (_boundOperatingManager != null)
+            {
+                _boundOperatingManager.OnOperatingPhaseChanged -= OnOperatingPhaseChanged;
+                _boundOperatingManager = null;
+            }
+            if (RestaurantOperatingManager.Instance != null)
+            {
+                _boundOperatingManager = RestaurantOperatingManager.Instance;
+                _boundOperatingManager.OnOperatingPhaseChanged += OnOperatingPhaseChanged;
             }
         }
 
         private void UnsubscribeFromEvents()
         {
-            if (RestaurantOperatingManager.Instance != null)
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded -= HandleSceneLoaded;
+            if (_boundOperatingManager != null)
+            {
+                _boundOperatingManager.OnOperatingPhaseChanged -= OnOperatingPhaseChanged;
+                _boundOperatingManager = null;
+            }
+            else if (RestaurantOperatingManager.Instance != null)
             {
                 RestaurantOperatingManager.Instance.OnOperatingPhaseChanged -= OnOperatingPhaseChanged;
             }
             GameEvents.OnClockTick -= OnClockTickHandler;
 
-            if (SaveManager.Instance != null)
+            var saveMgr = SaveManager.ExistingInstance;
+            if (saveMgr != null)
             {
-                SaveManager.Instance.OnSaveGame -= OnSaveGame;
-                SaveManager.Instance.OnLoadGame -= OnLoadGame;
+                saveMgr.OnSaveGame -= OnSaveGame;
+                saveMgr.OnLoadGame -= OnLoadGame;
             }
         }
 
@@ -581,7 +612,7 @@ namespace VillaDelChef.Narrative
             data.firstTraditionalRecipeServed = new List<string>();
             if (mastery != null)
             {
-                string[] traditionalRecipes = { "rec_cazuela", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada", "rec_lentejas_longaniza", "rec_asado_parrillero", "rec_costillar_cerdo" };
+                string[] traditionalRecipes = { "rec_cazuela", "rec_cazuela_vacuno", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada", "rec_lentejas_longaniza", "rec_asado_parrillero", "rec_costillar_cerdo" };
                 foreach (string id in traditionalRecipes)
                 {
                     var rec = mastery.GetAllRecords().Find(r => r.recipeID == id);

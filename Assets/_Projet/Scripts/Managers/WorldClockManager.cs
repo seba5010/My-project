@@ -74,6 +74,11 @@ namespace VillaDelChef.Managers
             }
         }
 
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
         private void Start()
         {
             LoadClockFromSave();
@@ -108,6 +113,7 @@ namespace VillaDelChef.Managers
                 currentDay++;
                 EnsureDailyMenuSpecials(forceRefresh: true);
                 SyncToSave();
+                GameEvents.TriggerNewDay(currentDay);
             }
 
             EvaluateInterval(suppressEvents: false);

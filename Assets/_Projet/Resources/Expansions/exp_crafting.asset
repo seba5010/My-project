@@ -23,7 +23,7 @@ MonoBehaviour:
     width: 14
     height: 3
   requiredRestaurantLevel: 4
-  costGold: 750
+  costGold: 22030
   requiredMasteryStars: 6
   rewardXP: 150
   worldSignPosition: {x: 10.5, y: 4.5}

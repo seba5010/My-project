@@ -72,6 +72,7 @@ namespace VillaDelChef.UI
 
         private void HandleBuildModeToggled(bool active)
         {
+            BuildManager.Instance?.RefreshBuildGridOverlay();
             if (active)
             {
                 PopulateCatalog();

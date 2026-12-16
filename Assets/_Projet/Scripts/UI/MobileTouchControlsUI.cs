@@ -90,18 +90,25 @@ namespace VillaDelChef.UI
 
         /// <summary>
         /// Asegura la existencia e instalación de los controles táctiles en el Canvas especificado.
+        /// R28.1: en PC (no móvil) los controles quedan siempre ocultos y no se crea ninguna instancia.
         /// </summary>
         public static MobileTouchControlsUI EnsureInstalled(Canvas canvas)
         {
-            if (Instance != null)
-            {
-                Instance.gameObject.SetActive(IsMobilePlatform());
-                return Instance;
-            }
-
             if (!IsMobilePlatform())
             {
+                // R28.1: aunque los controles ya estuvieran instalados antes (p. ej. si Awake
+                // todavía no se ejecutó y la referencia Instance no estaba registrada, o si la
+                // plataforma cambió en caliente), en PC deben quedar ocultos.
+                HideInstalledControls();
                 return null;
+            }
+
+            if (Instance != null)
+            {
+                Instance.gameObject.SetActive(true);
+                Instance.BuildUIIfMissing();
+                Instance.LoadPreferences();
+                return Instance;
             }
 
             if (canvas == null)
@@ -123,7 +130,32 @@ namespace VillaDelChef.UI
             var ctrl = go.GetComponent<MobileTouchControlsUI>();
             ctrl.BuildUIIfMissing();
             ctrl.LoadPreferences();
+
+            // Registrar la instancia para no depender de que Awake se ejecute (EditMode o
+            // creación previa a la activación del objeto).
+            if (Instance == null) Instance = ctrl;
             return ctrl;
+        }
+
+        /// <summary>
+        /// R28.1: oculta cualquier control táctil ya presente en escena cuando no estamos en móvil.
+        /// Cubre el caso en que la referencia estática aún no estaba registrada (Awake pendiente),
+        /// garantizando que ningún pad quede visible en PC.
+        /// </summary>
+        private static void HideInstalledControls()
+        {
+            if (Instance != null && Instance.gameObject != null)
+            {
+                Instance.gameObject.SetActive(false);
+            }
+
+            MobileTouchControlsUI[] installed = UnityEngine.Object.FindObjectsByType<MobileTouchControlsUI>(FindObjectsInactive.Include);
+            for (int i = 0; i < installed.Length; i++)
+            {
+                MobileTouchControlsUI controls = installed[i];
+                if (controls == null) continue;
+                if (controls.gameObject.activeSelf) controls.gameObject.SetActive(false);
+            }
         }
 
         public void BuildUIIfMissing()
@@ -368,7 +400,7 @@ namespace VillaDelChef.UI
                 lRect.sizeDelta = new Vector2(180f, 28f);
 
                 Text lbl = lblGO.GetComponent<Text>();
-                UIFontHelper.ApplyCozyStyle(lbl, 13, new Color(0.40f, 1.0f, 0.55f), true);
+                UIFontHelper.ApplyCozyStyle(lbl, 14, new Color(0.40f, 1.0f, 0.55f), true);
                 lbl.text = "[ ARRASTRAR AQUI ]";
                 lbl.alignment = TextAnchor.MiddleCenter;
             }
@@ -437,7 +469,7 @@ namespace VillaDelChef.UI
             tRect.offsetMax = Vector2.zero;
 
             Text txt = txtGO.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(txt, 13, Color.white, true);
+            UIFontHelper.ApplyCozyStyle(txt, 14, Color.white, true);
             txt.text = label;
             txt.alignment = TextAnchor.MiddleCenter;
         }

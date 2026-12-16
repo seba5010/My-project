@@ -57,6 +57,7 @@ namespace VillaDelChef.Discovery
                 switch (cs.stationType)
                 {
                     case StationType.Horno:
+                    case StationType.HornoIndustrial:
                         if (technique == CookingMethod.Horneado || technique == CookingMethod.Asado) return true;
                         reason = $"El Horno requiere técnica de Horneado o Asado (técnica seleccionada: {technique}).";
                         return false;

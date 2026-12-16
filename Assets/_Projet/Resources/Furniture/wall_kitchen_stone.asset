@@ -25,8 +25,8 @@ MonoBehaviour:
   sizeX: 1
   sizeY: 1
   maxDinersCapacity: 0
-  cost: 55
-  sellPrice: 27
+  cost: 1560
+  sellPrice: 780
   unlockLevel: 2
   comfortRating: 11
   description: "Solido muro de canteria elquina con viga superior de pino oregon con herrajes de forja negra."

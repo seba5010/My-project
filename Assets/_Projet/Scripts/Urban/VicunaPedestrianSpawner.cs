@@ -74,56 +74,57 @@ namespace VillaDelChef.URBAN
         
         private void InitializeDefaultWaypoints()
         {
-            // Rutas de calles (modo ciudad completa)
+            // Rutas de calles (Plaza V2 grande: Gabriela Mistral en Y=40.5, San Martín en X=25)
             if (sidewalkWaypointsNorth.Count == 0)
             {
-                sidewalkWaypointsNorth.Add(new Vector3(20f, 29.5f, 0f));
-                sidewalkWaypointsNorth.Add(new Vector3(32f, 29.5f, 0f));
-                sidewalkWaypointsNorth.Add(new Vector3(44f, 29.5f, 0f));
-                sidewalkWaypointsNorth.Add(new Vector3(58f, 29.5f, 0f));
+                sidewalkWaypointsNorth.Add(new Vector3(26f, 40.5f, 0f));
+                sidewalkWaypointsNorth.Add(new Vector3(40f, 40.5f, 0f));
+                sidewalkWaypointsNorth.Add(new Vector3(58f, 40.5f, 0f));
+                sidewalkWaypointsNorth.Add(new Vector3(72f, 40.5f, 0f));
             }
             
             if (sidewalkWaypointsWest.Count == 0)
             {
-                sidewalkWaypointsWest.Add(new Vector3(24.5f, 32f, 0f));
-                sidewalkWaypointsWest.Add(new Vector3(24.5f, 20f, 0f));
-                sidewalkWaypointsWest.Add(new Vector3(24.5f, 10f, 0f));
-                sidewalkWaypointsWest.Add(new Vector3(24.5f, -2f, 0f));
+                sidewalkWaypointsWest.Add(new Vector3(25f, 38f, 0f));
+                sidewalkWaypointsWest.Add(new Vector3(25f, 21f, 0f));
+                sidewalkWaypointsWest.Add(new Vector3(25f, 10f, 0f));
+                sidewalkWaypointsWest.Add(new Vector3(25f, -2f, 0f));
             }
             
-            // Rutas de plaza (modo plazaOnly)
+            // Rutas de plaza V2 (X 26..72, Y 2..40, centro memorial en 49,21)
             if (plazaWaypoints.Count == 0)
             {
-                // Ruta circular alrededor de la plaza
-                plazaWaypoints.Add(new Vector3(30f, 18f, 0f));
-                plazaWaypoints.Add(new Vector3(30f, 10f, 0f));
-                plazaWaypoints.Add(new Vector3(30f, 4f, 0f));
-                plazaWaypoints.Add(new Vector3(54f, 6f, 0f));
-                plazaWaypoints.Add(new Vector3(50f, 18f, 0f));
-                plazaWaypoints.Add(new Vector3(46f, 22f, 0f));
-                plazaWaypoints.Add(new Vector3(40f, 22f, 0f));
-                plazaWaypoints.Add(new Vector3(34f, 18f, 0f));
-                plazaWaypoints.Add(new Vector3(30f, 18f, 0f)); // Cierra el loop
+                plazaWaypoints.Add(new Vector3(27.5f, 21f, 0f));
+                plazaWaypoints.Add(new Vector3(40f, 21f, 0f));
+                plazaWaypoints.Add(new Vector3(49f, 30f, 0f));
+                plazaWaypoints.Add(new Vector3(49f, 38.5f, 0f));
+                plazaWaypoints.Add(new Vector3(70.5f, 38.5f, 0f));
+                plazaWaypoints.Add(new Vector3(70.5f, 21f, 0f));
+                plazaWaypoints.Add(new Vector3(58f, 21f, 0f));
+                plazaWaypoints.Add(new Vector3(49f, 12f, 0f));
+                plazaWaypoints.Add(new Vector3(27.5f, 12f, 0f));
+                plazaWaypoints.Add(new Vector3(27.5f, 21f, 0f)); // Cierra el loop
             }
             
             // Ruta plaza -> restaurante
             if (plazaToRestaurantPath.Count == 0)
             {
-                plazaToRestaurantPath.Add(new Vector3(40f, 22f, 0f));
-                plazaToRestaurantPath.Add(new Vector3(40f, 16f, 0f));
-                plazaToRestaurantPath.Add(new Vector3(40f, 10f, 0f));
-                plazaToRestaurantPath.Add(new Vector3(40f, 4f, 0f));
-                plazaToRestaurantPath.Add(new Vector3(40f, 0f, 0f)); // Entrada restaurante
+                plazaToRestaurantPath.Add(new Vector3(49f, 30f, 0f));
+                plazaToRestaurantPath.Add(new Vector3(40f, 21f, 0f));
+                plazaToRestaurantPath.Add(new Vector3(27.5f, 21f, 0f));
+                plazaToRestaurantPath.Add(new Vector3(19f, 14f, 0f));
+                plazaToRestaurantPath.Add(new Vector3(12f, 8f, 0f));
             }
             
-            // Puntos de banco en plaza
+            // Puntos de banco en plaza V2
             if (plazaBenchSpots.Count == 0)
             {
-                plazaBenchSpots.Add(new Vector3(36f, 18f, 0f));
-                plazaBenchSpots.Add(new Vector3(44f, 18f, 0f));
-                plazaBenchSpots.Add(new Vector3(40f, 10f, 0f));
-                plazaBenchSpots.Add(new Vector3(36f, 10f, 0f));
-                plazaBenchSpots.Add(new Vector3(44f, 10f, 0f));
+                plazaBenchSpots.Add(new Vector3(46.45f, 25.55f, 0f));
+                plazaBenchSpots.Add(new Vector3(51.55f, 25.55f, 0f));
+                plazaBenchSpots.Add(new Vector3(46.45f, 14.35f, 0f));
+                plazaBenchSpots.Add(new Vector3(51.55f, 14.35f, 0f));
+                plazaBenchSpots.Add(new Vector3(32.8f, 22.25f, 0f));
+                plazaBenchSpots.Add(new Vector3(63f, 23f, 0f));
             }
         }
         

@@ -22,3 +22,12 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 0101ce26996fdd648ade412dd4f0ad6c, type: 3}
   unlockLevel: 1
   description: 
+  sockets:
+  - id: hornilla_izq
+    kind: 1
+    localPos: {x: -0.42, y: 0.3}
+    sortingOffset: 1
+  - id: hornilla_der
+    kind: 1
+    localPos: {x: 0.42, y: 0.3}
+    sortingOffset: 1

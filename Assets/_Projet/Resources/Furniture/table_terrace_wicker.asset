@@ -13,20 +13,47 @@ MonoBehaviour:
   m_Name: table_terrace_wicker
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.FurnitureSO
   furnitureID: table_terrace_wicker
-  furnitureName: Mesa de Terraza Teca y Ratán
+  furnitureName: "Mesa de Terraza Teca y Rat\xE1n"
   category: 0
   shopIcon: {fileID: 21300000, guid: 547aa41f16ca1fd54cce9361d32ecb53, type: 3}
+  prefab: {fileID: 0}
+  useExplicitCraftStation: 0
+  craftStationType: 0
+  useExplicitCookingStation: 0
+  cookingStationType: 0
+  requiresWorkSurface: 0
+  workSurfaceSlots: 0
+  kitchenUtility: 
+  sockets:
+  - id: West
+    kind: 0
+    localPos: {x: -0.5, y: 0.25}
+    sortingOffset: 4
+  - id: East
+    kind: 0
+    localPos: {x: 0.5, y: 0.25}
+    sortingOffset: 4
+  - id: North
+    kind: 0
+    localPos: {x: 0, y: 0.375}
+    sortingOffset: 4
+  - id: South
+    kind: 0
+    localPos: {x: 0, y: 0.125}
+    sortingOffset: 4
+  allowedZones: 0100000006000000i
+  useKitchenModules: 1
+  kitchenModuleWidth: 0
+  kitchenModuleDepth: 1
+  sizeX: 2
+  sizeY: 2
+  maxDinersCapacity: 4
   spriteFront: {fileID: 21300000, guid: 547aa41f16ca1fd54cce9361d32ecb53, type: 3}
   spriteBack: {fileID: 21300000, guid: 55c03c9d37a802aff492affe6bec8e37, type: 3}
   spriteSideRight: {fileID: 21300000, guid: e1148648daccd38af4da786d7bae5d8b, type: 3}
   spriteSideLeft: {fileID: 0}
-  prefab: {fileID: 0}
-  allowedZones: 0100000006000000i
-  sizeX: 2
-  sizeY: 2
-  maxDinersCapacity: 4
-  cost: 85
-  sellPrice: 42
+  cost: 5530
+  sellPrice: 2765
   unlockLevel: 1
   comfortRating: 5
   description: "Mesa de terraza de 2x2 para hasta 4 comensales, con borde de rat\xE1n tejido y listones de teca natural."

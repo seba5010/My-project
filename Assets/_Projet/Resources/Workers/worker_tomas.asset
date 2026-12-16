@@ -21,4 +21,4 @@ MonoBehaviour:
   canCleanTables: 1
   canCollectDishes: 1
   unlockLevel: 1
-  hireCost: 100
+  hireCost: 2930

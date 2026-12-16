@@ -350,7 +350,7 @@ namespace VillaDelChef.UI
                 merchantLine = $"\n<color=#9FD8FF>{merchantName} · Relación +{aq.relationshipChange} · Historia {chapter}/3</color>";
             }
             descText.text = $"{aq.questData.description}{merchantLine}\n<color=#FFD700>Recompensa: +{Economy.ChileanCurrency.Format(aq.questData.rewardCoins)}  +{aq.questData.rewardXP} XP</color>";
-            UIFontHelper.ApplyCozyStyle(descText, 12, new Color(0.85f, 0.85f, 0.9f), true);
+            UIFontHelper.ApplyCozyStyle(descText, 14, new Color(0.85f, 0.85f, 0.9f), true);
             descText.alignment = TextAnchor.UpperLeft;
             descText.supportRichText = true;
             descText.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -380,7 +380,7 @@ namespace VillaDelChef.UI
             stText.text = aq.isCompleted
                 ? "HECHA"
                 : readyToClaim ? "COBRAR" : $"{aq.currentProgress}/{aq.questData.requiredAmount}";
-            UIFontHelper.ApplyCozyStyle(stText, 13, Color.white, true);
+            UIFontHelper.ApplyCozyStyle(stText, 14, Color.white, true);
             stText.alignment = TextAnchor.MiddleCenter;
             stText.raycastTarget = false;
 

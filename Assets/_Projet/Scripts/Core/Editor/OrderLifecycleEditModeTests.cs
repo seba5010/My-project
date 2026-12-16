@@ -86,19 +86,42 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void T3_Patience_UsesScaledDeltaClampsAtZeroAndTimesOutOnce()
         {
-            CustomerController customer = CreateCustomer("Customer_Patience");
-            customer.currentState = CustomerState.WaitingForFood;
-            customer.maxPatience = 10f;
-            customer.currentPatience = 10f;
+            // L4-12: desde L3-11 el desgaste de paciencia se multiplica por la franja horaria
+            // (DayPhaseSchedule.GetPatienceDecayMultiplier). Sin reloj, GetCurrentHour devuelve 12:00
+            // (almuerzo, x1.15). Este test valida delta escalado, tope en cero y timeout único, así que
+            // fija un reloj en 09:00 (franja neutra x1.0) para ser determinista.
+            PropertyInfo clockInstanceProp = typeof(VillaDelChef.Managers.WorldClockManager).GetProperty("Instance",
+                BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            var previousClock = VillaDelChef.Managers.WorldClockManager.Instance;
+            var clock = Track(new GameObject("OrderLifecycle_NeutralClock")).AddComponent<VillaDelChef.Managers.WorldClockManager>();
+            typeof(VillaDelChef.Managers.WorldClockManager)
+                .GetField("currentMinutesOfDay", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.SetValue(clock, 9 * 60);
+            clockInstanceProp?.SetValue(null, clock);
+            try
+            {
+                Assert.AreEqual(1f, VillaDelChef.Environment.DayPhaseSchedule.GetPatienceDecayMultiplier(
+                    VillaDelChef.Environment.DayPhaseSchedule.GetCurrentHour()), 0.0001f,
+                    "El reloj del test debe estar en una franja neutra.");
 
-            Assert.IsFalse(customer.AdvancePatience(0f));
-            Assert.AreEqual(10f, customer.currentPatience);
-            Assert.IsFalse(customer.AdvancePatience(3f));
-            Assert.AreEqual(7f, customer.currentPatience);
-            Assert.IsTrue(customer.AdvancePatience(20f));
-            Assert.AreEqual(0f, customer.currentPatience);
-            Assert.IsFalse(customer.AdvancePatience(1f));
-            Assert.AreEqual(0f, customer.currentPatience);
+                CustomerController customer = CreateCustomer("Customer_Patience");
+                customer.currentState = CustomerState.WaitingForFood;
+                customer.maxPatience = 10f;
+                customer.currentPatience = 10f;
+
+                Assert.IsFalse(customer.AdvancePatience(0f));
+                Assert.AreEqual(10f, customer.currentPatience);
+                Assert.IsFalse(customer.AdvancePatience(3f));
+                Assert.AreEqual(7f, customer.currentPatience);
+                Assert.IsTrue(customer.AdvancePatience(20f));
+                Assert.AreEqual(0f, customer.currentPatience);
+                Assert.IsFalse(customer.AdvancePatience(1f));
+                Assert.AreEqual(0f, customer.currentPatience);
+            }
+            finally
+            {
+                clockInstanceProp?.SetValue(null, previousClock);
+            }
         }
 
         [Test]

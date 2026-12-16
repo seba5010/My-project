@@ -69,6 +69,7 @@ namespace VillaDelChef.Restaurant
             {
                 if (recipe == null || recipe == original) continue;
                 if (recipe.outputIngredient != null) continue; // Solo platos finales, no ingredientes intermedios
+                if (recipe.hiddenInV1) continue; // Recetario V1: no proponer recetas ocultas
 
                 // 1. Mismo tipo de plato (RecipeCategory)
                 if (requireSameCategory && recipe.category != original.category) continue;

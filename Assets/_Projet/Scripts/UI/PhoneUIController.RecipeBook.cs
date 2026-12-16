@@ -59,7 +59,7 @@ namespace VillaDelChef.UI
             AddFullText(bannerTitle, "RECETARIO\nDEL VALLE\nSabores e historias", 21,
                 TextAnchor.MiddleCenter, GoldenTitle, true);
 
-            List<RecipeSO> all = GetDishMenuRecipes();
+            List<RecipeSO> all = RecipeManager.ExcludeHiddenInV1(GetDishMenuRecipes());
             int learned = all.Count(IsBookRecipeUnlocked);
             int secret = all.Count(r => !IsBookRecipeUnlocked(r) && IsBookSecret(r));
             AddInfoText($"{learned} conocidas  |  {secret} secretos pendientes  |  {Favorites().Count} favoritas", 50);

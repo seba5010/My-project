@@ -14,6 +14,9 @@ namespace VillaDelChef.UI
     public class MiracleHUDButton : MonoBehaviour
     {
         private const float RefreshInterval = 0.25f;
+        public const float DefaultAnchoredX = 16f;
+        public const float MobileAnchoredY = 230f;
+        public const float DesktopAnchoredY = 16f;
 
         [Header("Referencias")]
         public Image buttonImage;
@@ -43,6 +46,20 @@ namespace VillaDelChef.UI
                 button.onClick.RemoveListener(TryActivate);
                 button.onClick.AddListener(TryActivate);
             }
+            ApplyPlatformAnchorPosition(MobileTouchControlsUI.IsMobilePlatform());
+        }
+
+        /// <summary>
+        /// Posiciona el botón en la esquina inferior izquierda; en móvil sube a y=230 para no tapar el joystick (R28).
+        /// </summary>
+        public void ApplyPlatformAnchorPosition(bool isMobile)
+        {
+            var rt = transform as RectTransform;
+            if (rt == null) return;
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.zero;
+            rt.pivot = Vector2.zero;
+            rt.anchoredPosition = new Vector2(DefaultAnchoredX, isMobile ? MobileAnchoredY : DesktopAnchoredY);
         }
 
         private void OnEnable()

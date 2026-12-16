@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: npc_condimentos
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.NPCSO
   npcID: npc_condimentos
-  npcName: Don Amaro
+  npcName: Don Eliseo
   roleTitle: Mercader de Especias del Elqui
   characterReference: {fileID: 11400000, guid: c0f2ac47dc9d1c744aac5d986c5c4a2b, type: 2}
   portrait: {fileID: 21300000, guid: 5737d1ea82314204383c7ac316af227d, type: 3}

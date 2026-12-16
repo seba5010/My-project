@@ -25,8 +25,8 @@ MonoBehaviour:
   sizeX: 1
   sizeY: 1
   maxDinersCapacity: 0
-  cost: 95
-  sellPrice: 47
+  cost: 5530
+  sellPrice: 2765
   unlockLevel: 1
   comfortRating: 12
   description: "Puerta de roble macizo con clavos de forja, ventanita protegida con reja de hierro forjado negro y tirador de aldaba."

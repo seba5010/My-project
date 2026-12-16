@@ -17,8 +17,13 @@ MonoBehaviour:
   spriteSideRight: {fileID: -7456326116443639061, guid: 48e2d938226c584a84173533bc324582, type: 3}
   spriteSideLeft: {fileID: -435194307032639212, guid: 48e2d938226c584a84173533bc324582, type: 3}
   stationID: station_hervidor
-  stationName: Hervidor Eléctrico
+  stationName: "Hervidor El\xE9ctrico"
   stationType: 15
   icon: {fileID: -2750081651257562289, guid: 48e2d938226c584a84173533bc324582, type: 3}
   unlockLevel: 1
-  description: Estación de sobremesa para té y preparaciones con agua caliente.
+  description: "Estaci\xF3n de sobremesa para t\xE9 y preparaciones con agua caliente."
+  sockets:
+  - id: cubierta_1
+    kind: 0
+    localPos: {x: 0, y: 0.26}
+    sortingOffset: 1

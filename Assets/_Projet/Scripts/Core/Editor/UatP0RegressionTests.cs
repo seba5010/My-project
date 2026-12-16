@@ -883,15 +883,19 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void CustomerSpawn_IsPositionedOutsideOnEntranceWalkway_VDC_UAT_020()
         {
-            // VDC-UAT-020: Comensales nacen fuera del restaurante en el bulevar norte (16, 20)
+            // VDC-UAT-020 (actualizado por decisión del dueño R37 / R1B):
+            // Tras separar 02_Restaurant y 05_Vicuna, los clientes ya no spawnean en el bulevar
+            // urbano (16, 20), sino en la vereda/terraza frente a Entrance_DoubleDoors (16, 16)
+            // dentro del patio cerrado de 02_Restaurant.
+            var expectedEntrance = new Vector2Int(16, 16);
             var customerMgrObj = new GameObject("TestCustomerManager");
             var customerMgr = customerMgrObj.AddComponent<CustomerManager>();
             try
             {
-                Assert.AreEqual(new Vector2Int(16, 20), customerMgr.entranceGridPos,
-                    "entranceGridPos debe estar en el bulevar exterior norte (16, 20), no dentro del salon ni en (0, 15).");
-                Assert.AreEqual(new Vector2Int(16, 20), customerMgr.exitGridPos,
-                    "exitGridPos debe coincidir con el punto exterior de salida (16, 20).");
+                Assert.AreEqual(expectedEntrance, customerMgr.entranceGridPos,
+                    "Por R37, entranceGridPos debe estar frente a Entrance_DoubleDoors (16, 16) dentro del patio de 02_Restaurant.");
+                Assert.AreEqual(expectedEntrance, customerMgr.exitGridPos,
+                    "Por R37, exitGridPos debe coincidir con la puerta/vereda de salida interior (16, 16).");
 
                 var gridObj = new GameObject("TestGridManager");
                 var grid = gridObj.AddComponent<Building.GridManager>();
@@ -904,8 +908,8 @@ namespace VillaDelChef.EditorTests
 
                 try
                 {
-                    var path = Utilities.GridPathfinding.FindPath(new Vector2Int(16, 20), new Vector2Int(16, 15));
-                    Assert.IsNotNull(path, "Debe existir una ruta transitable desde el exterior (16, 20) al interior del comedor (16, 15).");
+                    var path = Utilities.GridPathfinding.FindPath(expectedEntrance, new Vector2Int(16, 15));
+                    Assert.IsNotNull(path, "Debe existir una ruta transitable desde la puerta/vereda del patio (16, 16) al interior del comedor (16, 15).");
                     Assert.Greater(path.Count, 0, "La ruta debe contener pasos hacia el interior del restaurante.");
                 }
                 finally
@@ -1172,19 +1176,19 @@ namespace VillaDelChef.EditorTests
             Assert.IsNotNull(industrialOven, "Horno industrial debe existir.");
 
             // Nivel 1 (Starter): Accesible con capital de trabajo inicial (250.000 CLP)
-            Assert.AreEqual(29000, chairs.cost, "Silla de madera debe costar $29.000 CLP.");
-            Assert.AreEqual(79000, tables.cost, "Mesa de madera debe costar $79.000 CLP.");
-            Assert.AreEqual(45000, plots.cost, "Sembradero debe costar $45.000 CLP.");
-            Assert.AreEqual(80000, mixer.cost, "Batidora debe costar $80.000 CLP.");
+            Assert.AreEqual(18900, chairs.cost, "Silla de madera debe costar $18.900 CLP.");
+            Assert.AreEqual(51400, tables.cost, "Mesa de madera debe costar $51.400 CLP.");
+            Assert.AreEqual(29300, plots.cost, "Sembradero debe costar $29.300 CLP.");
+            Assert.AreEqual(52100, mixer.cost, "Batidora debe costar $52.100 CLP.");
             Assert.Less(chairs.cost + tables.cost + mixer.cost, ChileEconomyPrices.InitialWorkingCapital,
                 "El paquete starter de mobiliario debe ser financiable con el capital inicial.");
 
             // Nivel 2 (Intermedio): Equipamiento profesional
-            Assert.AreEqual(480000, stove.cost, "Cocina a gas profesional debe costar $480.000 CLP.");
+            Assert.AreEqual(312400, stove.cost, "Cocina a gas profesional debe costar $312.400 CLP.");
             Assert.Greater(stove.cost, mixer.cost * 4, "La cocina profesional debe reflejar mayor inversión que la batidora.");
 
             // Nivel 3 (Avanzado): Alta gama industrial
-            Assert.AreEqual(1600000, industrialOven.cost, "Horno industrial debe costar $1.600.000 CLP.");
+            Assert.AreEqual(1171000, industrialOven.cost, "Horno industrial debe costar $1.171.000 CLP.");
             Assert.Greater(industrialOven.cost, stove.cost * 3, "El horno convector industrial debe ser un hito de alta gama.");
 
             // Liquidación justa (50% de valor de compra)

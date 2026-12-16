@@ -230,13 +230,13 @@ namespace VillaDelChef.Restaurant
             int serviceCount = 0;
 
             // Recetas tradicionales del valle (platos de olla, guisos)
-            string[] traditionalRecipes = { "rec_cazuela", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada", "rec_lentejas_longaniza", "rec_asado_parrillero", "rec_costillar_cerdo" };
+            string[] traditionalRecipes = { "rec_cazuela", "rec_cazuela_vacuno", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada", "rec_lentejas_longaniza", "rec_asado_parrillero", "rec_costillar_cerdo" };
             // Recetas rápidas (once, completos, sándwiches, empanadas)
             string[] fastRecipes = { "rec_completo_italiano", "rec_completo_clasico", "rec_churrasco_italiano", "rec_churrasco_clasico", "rec_empanada_pino", "rec_empanada_queso", "rec_sopaipillas", "rec_mote_huesillos", "rec_pan_amasado", "rec_hallulla", "rec_dobladitas", "rec_ave_palta" };
             // Recetas que usan ingredientes de huerta (cultivos)
-            string[] gardenIngredientRecipes = { "rec_pastel_choclo", "rec_porotos_granados", "rec_charquican", "rec_cazuela", "rec_carbonada", "rec_ensalada_chilena", "rec_pebre", "rec_chancho_piedra" };
+            string[] gardenIngredientRecipes = { "rec_pastel_choclo", "rec_porotos_granados", "rec_charquican", "rec_cazuela", "rec_cazuela_vacuno", "rec_carbonada", "rec_ensalada_chilena", "rec_pebre", "rec_chancho_piedra" };
             // Recetas regionales específicas del Valle del Elqui
-            string[] regionalRecipes = { "rec_pastel_choclo", "rec_cazuela", "rec_charquican", "rec_porotos_granados", "rec_carbonada", "rec_chupe_locos", "rec_pisco_sour_elqui", "rec_papaya_dulce" };
+            string[] regionalRecipes = { "rec_pastel_choclo", "rec_cazuela", "rec_cazuela_vacuno", "rec_charquican", "rec_porotos_granados", "rec_carbonada", "rec_chupe_locos", "rec_pisco_sour_elqui", "rec_papaya_dulce" };
 
             if (mastery != null)
             {

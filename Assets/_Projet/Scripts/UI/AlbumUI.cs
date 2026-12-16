@@ -139,12 +139,16 @@ namespace VillaDelChef.UI
 
         public void Show()
         {
+            if (!_isInitialized) Initialize();
             if (panelRoot != null) panelRoot.SetActive(true);
             RefreshUI();
             UpdateGridColumns();
 
             if (scrollRect != null)
                 scrollRect.verticalNormalizedPosition = 1f;
+
+            if (closeButton != null)
+                closeButton.transform.SetAsLastSibling();
         }
 
         public void Hide()
@@ -201,13 +205,18 @@ namespace VillaDelChef.UI
         {
             foreach (var item in _spawnedItems)
             {
-                if (item != null) Destroy(item);
+                if (item != null)
+                {
+                    if (Application.isPlaying) Destroy(item);
+                    else DestroyImmediate(item);
+                }
             }
             _spawnedItems.Clear();
 
             if (_captureButtonInstance != null)
             {
-                Destroy(_captureButtonInstance);
+                if (Application.isPlaying) Destroy(_captureButtonInstance);
+                else DestroyImmediate(_captureButtonInstance);
                 _captureButtonInstance = null;
             }
         }
@@ -840,6 +849,188 @@ namespace VillaDelChef.UI
             hintTxt.color = new Color(0.8f, 0.8f, 0.8f);
 
             return go;
+        }
+
+        /// <summary>
+        /// Devuelve una instancia existente de <see cref="AlbumUI"/> o construye de forma segura
+        /// una jerarquía funcional bajo el Canvas modal (VDC-PH-04).
+        /// </summary>
+        public static AlbumUI EnsureInstance()
+        {
+            AlbumUI existing = UnityEngine.Object.FindAnyObjectByType<AlbumUI>(FindObjectsInactive.Include);
+            if (existing != null)
+            {
+                existing.EnsureFallbackHierarchyIfMissing();
+                return existing;
+            }
+
+            Canvas canvas = UICanvasHelper.FindInterfaceCanvas();
+            if (canvas == null) return null;
+
+            GameObject host = new GameObject("AlbumUI_Auto", typeof(RectTransform));
+            host.transform.SetParent(canvas.transform, false);
+            RectTransform hostRt = host.GetComponent<RectTransform>();
+            hostRt.anchorMin = Vector2.zero;
+            hostRt.anchorMax = Vector2.one;
+            hostRt.offsetMin = Vector2.zero;
+            hostRt.offsetMax = Vector2.zero;
+
+            // Desactivamos el host antes de AddComponent para que Awake no loguee error por prefabs aún no cableados.
+            host.SetActive(false);
+            AlbumUI ui = host.AddComponent<AlbumUI>();
+            ui.EnsureFallbackHierarchyIfMissing();
+            host.SetActive(true);
+            return ui;
+        }
+
+        private void EnsureFallbackHierarchyIfMissing()
+        {
+            if (panelRoot == null)
+            {
+                panelRoot = new GameObject("AlbumPanelRoot", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
+                panelRoot.transform.SetParent(transform, false);
+                RectTransform rootRt = panelRoot.GetComponent<RectTransform>();
+                rootRt.anchorMin = Vector2.zero;
+                rootRt.anchorMax = Vector2.one;
+                rootRt.offsetMin = Vector2.zero;
+                rootRt.offsetMax = Vector2.zero;
+                Image dimmer = panelRoot.GetComponent<Image>();
+                dimmer.color = new Color(0.05f, 0.04f, 0.03f, 0.72f);
+                dimmer.raycastTarget = true;
+
+                // Tarjeta central del álbum
+                GameObject card = new GameObject("AlbumCard", typeof(RectTransform), typeof(Image));
+                card.transform.SetParent(panelRoot.transform, false);
+                RectTransform cardRt = card.GetComponent<RectTransform>();
+                cardRt.anchorMin = new Vector2(0.5f, 0.5f);
+                cardRt.anchorMax = new Vector2(0.5f, 0.5f);
+                cardRt.pivot = new Vector2(0.5f, 0.5f);
+                cardRt.sizeDelta = new Vector2(780f, 620f);
+                Image cardImg = card.GetComponent<Image>();
+                cardImg.color = new Color(0.97f, 0.94f, 0.88f, 0.98f);
+
+                // Cabecera
+                titleText = CreateStaticText(card.transform, "Title", "ÁLBUM DEL VALLE", 28, FontStyles.Bold);
+                titleText.color = new Color(0.24f, 0.14f, 0.08f, 1f);
+                RectTransform titleRt = titleText.rectTransform;
+                titleRt.anchorMin = new Vector2(0f, 1f);
+                titleRt.anchorMax = new Vector2(1f, 1f);
+                titleRt.pivot = new Vector2(0.5f, 1f);
+                titleRt.sizeDelta = new Vector2(-120f, 44f);
+                titleRt.anchoredPosition = new Vector2(0f, -14f);
+
+                countText = CreateStaticText(card.transform, "Count", "0 / 50 postales", 16, FontStyles.Normal);
+                countText.color = new Color(0.38f, 0.28f, 0.20f, 1f);
+                RectTransform countRt = countText.rectTransform;
+                countRt.anchorMin = new Vector2(0f, 1f);
+                countRt.anchorMax = new Vector2(1f, 1f);
+                countRt.pivot = new Vector2(0.5f, 1f);
+                countRt.sizeDelta = new Vector2(-40f, 26f);
+                countRt.anchoredPosition = new Vector2(0f, -56f);
+
+                // Viewport + ScrollRect con RectMask2D (R27)
+                GameObject scrollObj = new GameObject("AlbumScroll", typeof(RectTransform), typeof(ScrollRect), typeof(RectMask2D));
+                scrollObj.transform.SetParent(card.transform, false);
+                RectTransform scrollRt = scrollObj.GetComponent<RectTransform>();
+                scrollRt.anchorMin = Vector2.zero;
+                scrollRt.anchorMax = Vector2.one;
+                scrollRt.offsetMin = new Vector2(20f, 74f);
+                scrollRt.offsetMax = new Vector2(-20f, -90f);
+
+                GameObject contentObj = new GameObject("Content", typeof(RectTransform), typeof(GridLayoutGroup), typeof(ContentSizeFitter));
+                contentObj.transform.SetParent(scrollObj.transform, false);
+                RectTransform contentRt = contentObj.GetComponent<RectTransform>();
+                contentRt.anchorMin = new Vector2(0f, 1f);
+                contentRt.anchorMax = new Vector2(1f, 1f);
+                contentRt.pivot = new Vector2(0.5f, 1f);
+                contentRt.sizeDelta = new Vector2(0f, 0f);
+
+                ContentSizeFitter fitter = contentObj.GetComponent<ContentSizeFitter>();
+                fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+                gridLayout = contentObj.GetComponent<GridLayoutGroup>();
+                gridLayout.cellSize = new Vector2(cellSize, cellSize);
+                gridLayout.spacing = new Vector2(cellSpacing, cellSpacing);
+                gridLayout.childAlignment = TextAnchor.UpperCenter;
+                gridLayout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+                gridLayout.constraintCount = columns16x9;
+
+                scrollRect = scrollObj.GetComponent<ScrollRect>();
+                scrollRect.content = contentRt;
+                scrollRect.viewport = scrollRt;
+                scrollRect.horizontal = false;
+                scrollRect.vertical = true;
+
+                // Estado vacío
+                emptyStateText = CreateStaticText(card.transform, "EmptyState", "Álbum vacío.\nCaptura tu primera postal al lograr un hito.", 18, FontStyles.Normal);
+                emptyStateText.color = new Color(0.30f, 0.22f, 0.16f, 1f);
+                RectTransform emptyRt = emptyStateText.rectTransform;
+                emptyRt.anchorMin = Vector2.zero;
+                emptyRt.anchorMax = Vector2.one;
+                emptyRt.offsetMin = new Vector2(36f, 90f);
+                emptyRt.offsetMax = new Vector2(-36f, -100f);
+
+                // Botón Capturar Postal
+                GameObject capObj = new GameObject("CaptureButton", typeof(RectTransform), typeof(Image), typeof(Button));
+                capObj.transform.SetParent(card.transform, false);
+                RectTransform capRt = capObj.GetComponent<RectTransform>();
+                capRt.anchorMin = new Vector2(0.5f, 0f);
+                capRt.anchorMax = new Vector2(0.5f, 0f);
+                capRt.pivot = new Vector2(0.5f, 0f);
+                capRt.sizeDelta = new Vector2(260f, 46f);
+                capRt.anchoredPosition = new Vector2(0f, 16f);
+                Image capImg = capObj.GetComponent<Image>();
+                capImg.color = captureAvailableColor;
+                captureButton = capObj.GetComponent<Button>();
+                captureButton.targetGraphic = capImg;
+                TextMeshProUGUI capTxt = CreateStaticText(capObj.transform, "Label", "Capturar Postal", 16, FontStyles.Bold);
+                capTxt.rectTransform.anchorMin = Vector2.zero;
+                capTxt.rectTransform.anchorMax = Vector2.one;
+                capTxt.rectTransform.sizeDelta = Vector2.zero;
+
+                // Botón Cerrar ('✕') en la cúspide de la jerarquía (4.6.1)
+                GameObject closeObj = new GameObject("CloseButton", typeof(RectTransform), typeof(Image), typeof(Button));
+                closeObj.transform.SetParent(card.transform, false);
+                RectTransform closeRt = closeObj.GetComponent<RectTransform>();
+                closeRt.anchorMin = new Vector2(1f, 1f);
+                closeRt.anchorMax = new Vector2(1f, 1f);
+                closeRt.pivot = new Vector2(1f, 1f);
+                closeRt.sizeDelta = new Vector2(42f, 42f);
+                closeRt.anchoredPosition = new Vector2(-12f, -12f);
+                Image closeImg = closeObj.GetComponent<Image>();
+                closeImg.color = new Color(0.75f, 0.25f, 0.20f, 1f);
+                closeButton = closeObj.GetComponent<Button>();
+                closeButton.targetGraphic = closeImg;
+                TextMeshProUGUI closeTxt = CreateStaticText(closeObj.transform, "Label", "✕", 20, FontStyles.Bold);
+                closeTxt.rectTransform.anchorMin = Vector2.zero;
+                closeTxt.rectTransform.anchorMax = Vector2.one;
+                closeTxt.rectTransform.sizeDelta = Vector2.zero;
+                closeObj.transform.SetAsLastSibling();
+
+                // Oculto por defecto (4.6.1)
+                panelRoot.SetActive(false);
+            }
+
+            if (postalItemPrefab == null || captureButtonPrefab == null)
+            {
+                Transform templates = transform.Find("RuntimeTemplates");
+                if (templates == null)
+                {
+                    GameObject tplObj = new GameObject("RuntimeTemplates", typeof(RectTransform));
+                    tplObj.transform.SetParent(transform, false);
+                    tplObj.SetActive(false);
+                    templates = tplObj.transform;
+                }
+
+                if (postalItemPrefab == null)
+                {
+                    postalItemPrefab = CreatePostalItemPrefab(templates);
+                }
+                if (captureButtonPrefab == null)
+                {
+                    captureButtonPrefab = CreateCaptureButtonPrefab(templates);
+                }
+            }
         }
     }
 }

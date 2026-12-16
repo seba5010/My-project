@@ -33,7 +33,7 @@ MonoBehaviour:
   outputIngredient:
     fileID: 0
   outputAmount: 1
-  sellPrice: 90
+  sellPrice: 75
   experienceReward: 20
   unlockLevel: 1
   description: Elaboración nueva V3 a partir de variantes existentes. Tiempo y balance

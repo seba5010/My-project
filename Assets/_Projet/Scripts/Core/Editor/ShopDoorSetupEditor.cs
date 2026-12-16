@@ -274,7 +274,7 @@ namespace VillaDelChef.EditorTools
         {
             if (npcData == null || npcID != "npc_condimentos") return;
 
-            // Don Amaro es el comerciante canonico de especias y condimentos del Valle
+            // Don Eliseo es el comerciante canonico de especias y condimentos del Valle
             CharacterSO amaro = AssetDatabase.LoadAssetAtPath<CharacterSO>(
                 "Assets/_Projet/Resources/Characters/amaro.asset");
             if (amaro == null) return;
@@ -285,9 +285,9 @@ namespace VillaDelChef.EditorTools
                 npcData.characterReference = amaro;
                 changed = true;
             }
-            if (npcData.npcName != "Don Amaro")
+            if (npcData.npcName != "Don Eliseo")
             {
-                npcData.npcName = "Don Amaro";
+                npcData.npcName = "Don Eliseo";
                 changed = true;
             }
             Sprite amaroPortrait = amaro.portrait ?? amaro.normalPreview;

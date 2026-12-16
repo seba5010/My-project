@@ -17,10 +17,26 @@ MonoBehaviour:
   category: 2
   shopIcon: {fileID: 21300000, guid: 0101ce26996fdd648ade412dd4f0ad6c, type: 3}
   prefab: {fileID: 0}
+  useExplicitCraftStation: 0
+  craftStationType: 0
+  useExplicitCookingStation: 0
+  cookingStationType: 0
+  requiresWorkSurface: 0
+  workSurfaceSlots: 0
+  kitchenUtility: 
+  sockets:
+  - id: hornilla_izq
+    kind: 1
+    localPos: {x: -0.42, y: 0.3}
+    sortingOffset: 1
+  - id: hornilla_der
+    kind: 1
+    localPos: {x: 0.42, y: 0.3}
+    sortingOffset: 1
+  allowedZones: 00000000i
   useKitchenModules: 1
   kitchenModuleWidth: 2
   kitchenModuleDepth: 1
-  allowedZones: 00000000i
   sizeX: 2
   sizeY: 2
   maxDinersCapacity: 0
@@ -28,8 +44,8 @@ MonoBehaviour:
   spriteBack: {fileID: 21300000, guid: b689e8c80d43808c5b7923ec676779cc, type: 3}
   spriteSideRight: {fileID: 21300000, guid: f2204dfb1d89045c36b73771a3d9d31d, type: 3}
   spriteSideLeft: {fileID: 0}
-  cost: 200
-  sellPrice: 100
+  cost: 20170
+  sellPrice: 10085
   unlockLevel: 1
   comfortRating: 0
   description: "Parrilla de carb\xF3n y hierro fundido para carnes y hamburguesas."

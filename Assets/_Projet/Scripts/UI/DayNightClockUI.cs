@@ -57,6 +57,11 @@ namespace VillaDelChef.UI
             GameEvents.OnMealIntervalChanged -= HandleIntervalChanged;
         }
 
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
         private void Start()
         {
             UpdateDisplay();

@@ -28,7 +28,7 @@ MonoBehaviour:
   - ingredient: {fileID: 11400000, guid: ddbf5f470ee2445eb16ba3354d9b43dc, type: 2}
     amount: 1
   cookTimeSeconds: 24
-  sellPrice: 310
+  sellPrice: 550
   experienceReward: 62
   unlockLevel: 10
   requiredMasteryRecipeID:

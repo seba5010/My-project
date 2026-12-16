@@ -86,12 +86,14 @@ namespace VillaDelChef.Building
                 {
                     sr.sprite = dirSprite;
                     sr.flipX = flipX;
+                    GetComponent<VillaDelChef.Restaurant.FurnitureSocketHost>()?.ApplyRotation(rotation);
                     transform.rotation = Quaternion.identity;
                     return;
                 }
             }
 
             // Fallback para objetos sin sprites direccionales
+            GetComponent<VillaDelChef.Restaurant.FurnitureSocketHost>()?.ApplyRotation(rotation);
             transform.rotation = Quaternion.identity;
         }
 

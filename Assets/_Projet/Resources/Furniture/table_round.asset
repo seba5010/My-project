@@ -16,17 +16,44 @@ MonoBehaviour:
   furnitureName: Mesa Redonda a Cuadros
   category: 0
   shopIcon: {fileID: 21300000, guid: f0061211cbf57cd46a7c4881b0e457cb, type: 3}
+  prefab: {fileID: 0}
+  useExplicitCraftStation: 0
+  craftStationType: 0
+  useExplicitCookingStation: 0
+  cookingStationType: 0
+  requiresWorkSurface: 0
+  workSurfaceSlots: 0
+  kitchenUtility: 
+  sockets:
+  - id: West
+    kind: 0
+    localPos: {x: -0.5, y: 0.25}
+    sortingOffset: 4
+  - id: East
+    kind: 0
+    localPos: {x: 0.5, y: 0.25}
+    sortingOffset: 4
+  - id: North
+    kind: 0
+    localPos: {x: 0, y: 0.375}
+    sortingOffset: 4
+  - id: South
+    kind: 0
+    localPos: {x: 0, y: 0.125}
+    sortingOffset: 4
+  allowedZones: 0100000006000000i
+  useKitchenModules: 1
+  kitchenModuleWidth: 0
+  kitchenModuleDepth: 1
+  sizeX: 2
+  sizeY: 2
+  maxDinersCapacity: 4
   spriteFront: {fileID: 21300000, guid: f0061211cbf57cd46a7c4881b0e457cb, type: 3}
   spriteBack: {fileID: 21300000, guid: a255e099ae11217fe7491633a6af13b6, type: 3}
   spriteSideRight: {fileID: 21300000, guid: b822766e72364f74eb12c33c3277ac5e, type: 3}
   spriteSideLeft: {fileID: 0}
-  prefab: {fileID: 0}
-  allowedZones: 0100000006000000i
-  sizeX: 2
-  sizeY: 2
-  maxDinersCapacity: 4
-  cost: 95
-  sellPrice: 47
+  cost: 4490
+  sellPrice: 2245
   unlockLevel: 1
   comfortRating: 6
   description: "Mesa redonda bistr\xF3 de 2x2 para hasta 4 comensales, vestida con el cl\xE1sico mantel a cuadros rojos y blancos."

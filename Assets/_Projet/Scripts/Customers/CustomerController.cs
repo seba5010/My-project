@@ -2078,7 +2078,12 @@ namespace VillaDelChef.Customers
 
             if (personalDish != null)
             {
-                if (assignedTable == null || (!assignedTable.needsCleaning && assignedTable.tableState != TableState.Dirty))
+                if (hadEaten && assignedTable != null)
+                {
+                    // Flujo Sims: al terminar de comer la comida desaparece y queda el plato vacío/sucio en la mesa hasta limpieza.
+                    assignedTable.MarkSlotEaten(this);
+                }
+                else if (assignedTable == null || (!assignedTable.needsCleaning && assignedTable.tableState != TableState.Dirty))
                 {
                     Destroy(personalDish.gameObject);
                 }

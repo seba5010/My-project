@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,17 +6,23 @@ using VillaDelChef.Characters;
 using VillaDelChef.Managers;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
+using VillaDelChef.Workers;
 
 namespace VillaDelChef.UI
 {
     /// <summary>
-    /// Escenario 1.5 — Invitación del Primer Ayudante (Fase 7).
-    /// Se dispara cuando el jugador sirve 3 clientes. Permite invitar a un amigo (excluyendo al protagonista)
-    /// o posponerlo con [AHORA NO].
+    /// Escenario 1.5 — Invitación del Primer Ayudante (GDD §11 / Fase 7 / VDC-L4-11).
+    /// Se dispara cuando el jugador sirve 3 clientes. Muestra la silueta negra del candidato
+    /// (siempre un personaje Friend de Resources/Characters, nunca un dummy), un diálogo corto
+    /// con el desconocido, y opciones Aceptar o Rechazar.
     /// </summary>
     public class HelperIntroDialogUI : MonoBehaviour
     {
         public static HelperIntroDialogUI Instance { get; private set; }
+
+        public static readonly Color SilhouetteTintColor = Color.black;
+        public const string StrangerDialogTitle = "Un desconocido en la puerta";
+        public const string StrangerDialogBody = "«Buenas, chef. Vi que el local se llenó y me encanta la cocina.\n¿Te puedo dar una mano en el servicio?»";
 
         [Header("UI Panels")]
         [SerializeField] private GameObject modalRoot;
@@ -23,6 +30,7 @@ namespace VillaDelChef.UI
         [SerializeField] private GameObject selectionPanel;
 
         [Header("Invite Panel Elements")]
+        [SerializeField] private Image candidateSilhouetteImage;
         [SerializeField] private Text inviteTitleText;
         [SerializeField] private Text inviteBodyText;
         [SerializeField] private Button chooseHelperButton;
@@ -38,9 +46,17 @@ namespace VillaDelChef.UI
         [SerializeField] private Button confirmHelperBtn;
         [SerializeField] private Button cancelSelectionBtn;
 
+        private CharacterSO strangerCandidate;
         private CharacterSO selectedHelperCharacter;
         private CharacterOutfit selectedHelperOutfit = CharacterOutfit.ChefWhite;
         private List<CharacterSO> availableFriends = new List<CharacterSO>();
+        private bool buttonsHooked;
+
+        public CharacterSO CurrentStrangerCandidate => strangerCandidate;
+        public Image CandidateSilhouetteImage => candidateSilhouetteImage;
+        public Button AcceptButton => chooseHelperButton;
+        public Button RejectButton => notNowButton;
+        public bool IsModalVisible => modalRoot != null && modalRoot.activeSelf;
 
         private void Awake()
         {
@@ -48,7 +64,7 @@ namespace VillaDelChef.UI
             {
                 Instance = this;
             }
-            else
+            else if (Instance != this)
             {
                 Destroy(gameObject);
                 return;
@@ -59,12 +75,27 @@ namespace VillaDelChef.UI
 
         private void Start()
         {
+            HookButtons();
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
+        private void HookButtons()
+        {
+            if (buttonsHooked) return;
             if (chooseHelperButton != null) chooseHelperButton.onClick.AddListener(OnChooseHelperClicked);
             if (notNowButton != null) notNowButton.onClick.AddListener(OnNotNowClicked);
             if (blackOutfitBtn != null) blackOutfitBtn.onClick.AddListener(() => SetOutfit(CharacterOutfit.ChefBlack));
             if (whiteOutfitBtn != null) whiteOutfitBtn.onClick.AddListener(() => SetOutfit(CharacterOutfit.ChefWhite));
             if (confirmHelperBtn != null) confirmHelperBtn.onClick.AddListener(OnConfirmHelperClicked);
             if (cancelSelectionBtn != null) cancelSelectionBtn.onClick.AddListener(OnCancelSelectionClicked);
+            buttonsHooked = true;
         }
 
         public static void ShowIfAvailable()
@@ -82,15 +113,106 @@ namespace VillaDelChef.UI
 
         public void OpenInviteModal()
         {
+            OpenInviteModal(ResolveStrangerCandidate());
+        }
+
+        public void OpenInviteModal(CharacterSO candidateOverride)
+        {
+            HookButtons();
+            strangerCandidate = candidateOverride ?? ResolveStrangerCandidate();
+
             if (modalRoot != null) modalRoot.SetActive(true);
             if (invitePanel != null) invitePanel.SetActive(true);
             if (selectionPanel != null) selectionPanel.SetActive(false);
 
-            if (inviteTitleText != null) inviteTitleText.text = "¡El restaurante se está llenando!";
-            if (inviteBodyText != null)
+            ApplySilhouetteVisual(strangerCandidate);
+
+            if (inviteTitleText != null) inviteTitleText.text = StrangerDialogTitle;
+            if (inviteBodyText != null) inviteBodyText.text = StrangerDialogBody;
+            if (chooseHelperButton != null)
             {
-                inviteBodyText.text = "Has atendido a tus primeros clientes con éxito.\n¿Te gustaría invitar a un amigo para que te ayude en el servicio?";
+                chooseHelperButton.interactable = strangerCandidate != null;
             }
+        }
+
+        /// <summary>
+        /// Devuelve los personajes elegibles del pool oficial Resources/Characters (Friends),
+        /// excluyendo al protagonista y exigiendo al menos un uniforme de chef completo (AGENTS 4.5).
+        /// </summary>
+        public static List<CharacterSO> GetEligibleHelperFriends()
+        {
+            var eligible = new List<CharacterSO>();
+            var allCharacters = Resources.LoadAll<CharacterSO>("Characters");
+            if (allCharacters == null || allCharacters.Length == 0) return eligible;
+
+            string playerID = SaveManager.Instance != null && SaveManager.Instance.SaveData != null
+                ? SaveManager.Instance.SaveData.selectedPlayerCharacterID
+                : "";
+
+            foreach (var ch in allCharacters)
+            {
+                if (ch == null || string.IsNullOrEmpty(ch.characterID)) continue;
+                if (!string.IsNullOrEmpty(playerID) &&
+                    string.Equals(ch.characterID, playerID, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+                if (!ch.selectableAsHelper) continue;
+                if (!ch.HasCompleteOutfit(CharacterOutfit.ChefWhite) &&
+                    !ch.HasCompleteOutfit(CharacterOutfit.ChefBlack))
+                {
+                    continue;
+                }
+
+                eligible.Add(ch);
+            }
+
+            eligible.Sort((a, b) => string.Compare(a.characterID, b.characterID, StringComparison.OrdinalIgnoreCase));
+            return eligible;
+        }
+
+        /// <summary>
+        /// Selecciona un candidato Friend real de Resources/Characters que no esté visitando como comensal.
+        /// Nunca inventa un dummy procedimental (AGENTS 4.5).
+        /// </summary>
+        public static CharacterSO ResolveStrangerCandidate()
+        {
+            var eligible = GetEligibleHelperFriends();
+            foreach (var ch in eligible)
+            {
+                bool isVisiting = CustomerManager.Instance != null &&
+                                  CustomerManager.Instance.IsFriendCurrentlyCustomer(ch.characterID);
+                if (!isVisiting)
+                {
+                    return ch;
+                }
+            }
+            return null;
+        }
+
+        public static CharacterOutfit ResolveDefaultChefOutfit(CharacterSO character)
+        {
+            if (character != null)
+            {
+                if (character.HasCompleteOutfit(CharacterOutfit.ChefWhite)) return CharacterOutfit.ChefWhite;
+                if (character.HasCompleteOutfit(CharacterOutfit.ChefBlack)) return CharacterOutfit.ChefBlack;
+            }
+            return CharacterOutfit.ChefWhite;
+        }
+
+        private void ApplySilhouetteVisual(CharacterSO candidate)
+        {
+            if (candidateSilhouetteImage == null) return;
+
+            Sprite silhouetteSprite = candidate != null
+                ? (candidate.GetPreviewSprite(CharacterOutfit.Normal, allowCrossOutfitFallback: false) ?? candidate.portrait)
+                : null;
+
+            candidateSilhouetteImage.sprite = silhouetteSprite;
+            candidateSilhouetteImage.color = SilhouetteTintColor;
+            candidateSilhouetteImage.preserveAspect = true;
+            candidateSilhouetteImage.raycastTarget = false;
+            candidateSilhouetteImage.enabled = silhouetteSprite != null;
         }
 
         /// <summary>
@@ -104,7 +226,10 @@ namespace VillaDelChef.UI
             if (modalRoot != null) modalRoot.SetActive(false);
         }
 
-        private void OnChooseHelperClicked()
+        /// <summary>
+        /// Abre el panel de selección de amigos (cuando está cableado en la escena/prefab).
+        /// </summary>
+        public void OpenSelectionPanel()
         {
             if (invitePanel != null) invitePanel.SetActive(false);
             if (selectionPanel != null) selectionPanel.SetActive(true);
@@ -112,7 +237,63 @@ namespace VillaDelChef.UI
             LoadAvailableFriends();
         }
 
-        private void OnNotNowClicked()
+        /// <summary>
+        /// Acepta al desconocido (candidato Friend de Resources/Characters), guarda la contratación
+        /// e instancia el ayudante en la cocina sin popups sobre su cabeza.
+        /// </summary>
+        public bool AcceptStrangerOffer()
+        {
+            CharacterSO candidate = strangerCandidate ?? ResolveStrangerCandidate();
+            if (candidate == null || string.IsNullOrEmpty(candidate.characterID) || !candidate.selectableAsHelper)
+            {
+                Debug.LogWarning("[HelperIntroDialogUI] No hay ningún personaje Friend elegible en Resources/Characters para contratar como ayudante.");
+                return false;
+            }
+
+            string playerID = SaveManager.Instance != null && SaveManager.Instance.SaveData != null
+                ? SaveManager.Instance.SaveData.selectedPlayerCharacterID
+                : "";
+            if (!string.IsNullOrEmpty(playerID) &&
+                string.Equals(candidate.characterID, playerID, StringComparison.OrdinalIgnoreCase))
+            {
+                Debug.LogWarning($"[HelperIntroDialogUI] El candidato '{candidate.characterID}' es el protagonista y no puede ser contratado como ayudante.");
+                return false;
+            }
+
+            if (CustomerManager.Instance != null && CustomerManager.Instance.IsFriendCurrentlyCustomer(candidate.characterID))
+            {
+                Debug.LogWarning($"[HelperIntroDialogUI] Este amigo ({candidate.displayName}) está visitando el restaurante como comensal.");
+                return false;
+            }
+
+            CharacterOutfit outfit = ResolveDefaultChefOutfit(candidate);
+            if (!candidate.HasCompleteOutfit(outfit))
+            {
+                Debug.LogError($"[HelperIntroDialogUI] El candidato '{candidate.displayName}' no tiene uniforme de chef completo.");
+                return false;
+            }
+
+            if (SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
+            {
+                var data = SaveManager.Instance.SaveData;
+                data.selectedHelperCharacterID = candidate.characterID;
+                data.helperChefOutfit = outfit;
+                data.helperIntroTriggered = true;
+                data.helperSelectionSkipped = false;
+                SaveManager.Instance.SaveGame();
+            }
+
+            ApplyHelperToRestaurant(candidate, outfit);
+
+            if (modalRoot != null) modalRoot.SetActive(false);
+            Debug.Log($"[HelperIntroDialogUI] ¡Ayudante {candidate.displayName} contratado con uniforme {outfit}!");
+            return true;
+        }
+
+        /// <summary>
+        /// Rechaza la oferta del desconocido: marca el intro como pospuesto y NO instancia ningún NPC en cocina.
+        /// </summary>
+        public void RejectStrangerOffer()
         {
             if (SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
             {
@@ -122,7 +303,23 @@ namespace VillaDelChef.UI
             }
 
             if (modalRoot != null) modalRoot.SetActive(false);
-            Debug.Log("[HelperIntroDialogUI] Selección de ayudante pospuesta por el jugador.");
+            Debug.Log("[HelperIntroDialogUI] Oferta del primer ayudante rechazada por el jugador; no se instancia NPC en cocina.");
+        }
+
+        private void OnChooseHelperClicked()
+        {
+            if (selectionPanel != null && characterGridContainer != null)
+            {
+                OpenSelectionPanel();
+                return;
+            }
+
+            AcceptStrangerOffer();
+        }
+
+        private void OnNotNowClicked()
+        {
+            RejectStrangerOffer();
         }
 
         private void LoadAvailableFriends()
@@ -156,10 +353,12 @@ namespace VillaDelChef.UI
         {
             if (characterGridContainer == null) return;
 
-            // Limpiar tarjetas previas
-            foreach (Transform child in characterGridContainer)
+            // Limpiar tarjetas previas de forma segura tanto en PlayMode como en EditMode
+            for (int i = characterGridContainer.childCount - 1; i >= 0; i--)
             {
-                Destroy(child.gameObject);
+                var childGO = characterGridContainer.GetChild(i).gameObject;
+                if (Application.isPlaying) Destroy(childGO);
+                else DestroyImmediate(childGO);
             }
 
             foreach (var ch in availableFriends)
@@ -169,13 +368,16 @@ namespace VillaDelChef.UI
                 GameObject cardGO = null;
                 if (characterCardPrefab != null)
                 {
+                    cardGO = Instantiate(characterCardPrefab, characterGridContainer);
+                    cardGO.name = $"Card_{ch.characterID}";
                     var cardUI = cardGO.GetComponent<CharacterCardUI>();
                     if (cardUI == null) cardUI = cardGO.AddComponent<CharacterCardUI>();
                     bool bound = cardUI.Bind(ch, isVisiting, SelectCharacter);
                     if (!bound)
                     {
                         Debug.LogWarning($"[HelperIntroDialogUI] El prefab '{characterCardPrefab.name}' no tiene la estructura requerida. Creando tarjeta procedural de respaldo para '{ch.characterID}'.");
-                        Destroy(cardGO);
+                        if (Application.isPlaying) Destroy(cardGO);
+                        else DestroyImmediate(cardGO);
                         cardGO = CharacterCardUI.CreateProceduralCard(characterGridContainer, ch, isVisiting, SelectCharacter);
                     }
                 }
@@ -279,7 +481,7 @@ namespace VillaDelChef.UI
 
         public static void ApplyHelperToRestaurant(CharacterSO helperCharacter, CharacterOutfit outfit)
         {
-            if (helperCharacter == null) return;
+            if (helperCharacter == null || string.IsNullOrEmpty(helperCharacter.characterID)) return;
 
             // REGLA CRÍTICA FASE 7.0.2: Validar outfit solicitado antes de aplicar
             if (!helperCharacter.HasCompleteOutfit(outfit))
@@ -287,6 +489,9 @@ namespace VillaDelChef.UI
                 Debug.LogError($"[HelperIntroDialogUI] No se puede aplicar el ayudante '{helperCharacter.displayName}' con vestuario {outfit} porque no está completo.");
                 return;
             }
+
+            // Garantizar que no se activen popups sobre la cabeza del ayudante (UAT-008 / VDC-L4-11)
+            WorkerController.ShowHelperBubbles = false;
 
             if (WorkerManager.Instance != null)
             {
@@ -331,104 +536,107 @@ namespace VillaDelChef.UI
             Canvas canvas = UICanvasHelper.FindInterfaceCanvas();
             if (canvas == null) return;
 
-            GameObject root = new GameObject("HelperIntroModal_Fallback");
+            GameObject root = new GameObject("HelperIntroModal_Fallback", typeof(RectTransform));
             root.transform.SetParent(canvas.transform, false);
 
             var dialog = root.AddComponent<HelperIntroDialogUI>();
+            if (Instance == null) Instance = dialog;
             dialog.modalRoot = root;
+            dialog.invitePanel = root;
 
-            RectTransform rt = root.AddComponent<RectTransform>();
+            RectTransform rt = root.GetComponent<RectTransform>();
             rt.anchorMin = new Vector2(0.5f, 0.5f);
             rt.anchorMax = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = new Vector2(580, 360);
+            rt.sizeDelta = new Vector2(620f, 380f);
             rt.anchoredPosition = Vector2.zero;
 
             Image bg = root.AddComponent<Image>();
             bg.color = new Color(0.12f, 0.14f, 0.18f, 0.98f);
 
-            GameObject textGO = new GameObject("InviteText");
-            textGO.transform.SetParent(root.transform, false);
-            Text t = textGO.AddComponent<Text>();
-            t.text = "<b>¡El restaurante se está llenando!</b>\n\nHas atendido a tus primeros comensales.\n¿Te gustaría invitar a un amigo para que te ayude?";
-            UIFontHelper.ApplyCozyStyle(t, 18, Color.white, true);
-            t.alignment = TextAnchor.MiddleCenter;
-            RectTransform trt = textGO.GetComponent<RectTransform>();
-            trt.anchoredPosition = new Vector2(0f, 40f);
-            trt.sizeDelta = new Vector2(520, 160);
+            // Silueta negra del candidato (GDD §11)
+            GameObject silGO = new GameObject("CandidateSilhouette", typeof(RectTransform));
+            silGO.transform.SetParent(root.transform, false);
+            Image silImg = silGO.AddComponent<Image>();
+            silImg.color = SilhouetteTintColor;
+            silImg.preserveAspect = true;
+            silImg.raycastTarget = false;
+            silImg.enabled = false;
+            RectTransform silRT = silGO.GetComponent<RectTransform>();
+            silRT.anchorMin = new Vector2(0f, 0.5f);
+            silRT.anchorMax = new Vector2(0f, 0.5f);
+            silRT.pivot = new Vector2(0.5f, 0.5f);
+            silRT.anchoredPosition = new Vector2(95f, 20f);
+            silRT.sizeDelta = new Vector2(120f, 170f);
+            dialog.candidateSilhouetteImage = silImg;
 
-            // Elegir Ayudante Button
-            GameObject chooseGO = new GameObject("ChooseBtn");
-            chooseGO.transform.SetParent(root.transform, false);
-            Image cBg = chooseGO.AddComponent<Image>();
-            cBg.color = new Color(0.2f, 0.65f, 0.35f);
-            Button cBtn = chooseGO.AddComponent<Button>();
-            UIFontHelper.SetupButton(cBtn, 1.06f, 0.94f);
-            RectTransform cRT = chooseGO.GetComponent<RectTransform>();
-            cRT.anchoredPosition = new Vector2(120f, -100f);
-            cRT.sizeDelta = new Vector2(200, 50);
+            // Título del diálogo con el desconocido
+            GameObject titleGO = new GameObject("InviteTitle", typeof(RectTransform));
+            titleGO.transform.SetParent(root.transform, false);
+            Text titleTxt = titleGO.AddComponent<Text>();
+            UIFontHelper.ApplyCozyStyle(titleTxt, 20, new Color(1f, 0.90f, 0.62f), true);
+            titleTxt.alignment = TextAnchor.MiddleLeft;
+            titleTxt.raycastTarget = false;
+            RectTransform titleRT = titleGO.GetComponent<RectTransform>();
+            titleRT.anchoredPosition = new Vector2(75f, 110f);
+            titleRT.sizeDelta = new Vector2(400f, 44f);
+            dialog.inviteTitleText = titleTxt;
 
-            GameObject cTextGO = new GameObject("Label");
-            cTextGO.transform.SetParent(chooseGO.transform, false);
-            Text cTxt = cTextGO.AddComponent<Text>();
-            cTxt.text = "ELEGIR AMIGO";
-            UIFontHelper.ApplyCozyStyle(cTxt, 17, Color.white, true);
-            cTxt.alignment = TextAnchor.MiddleCenter;
-            cTxt.raycastTarget = false;
-            RectTransform ctxtRT = cTextGO.GetComponent<RectTransform>();
-            ctxtRT.sizeDelta = cRT.sizeDelta;
+            // Diálogo corto con el desconocido
+            GameObject bodyGO = new GameObject("InviteBody", typeof(RectTransform));
+            bodyGO.transform.SetParent(root.transform, false);
+            Text bodyTxt = bodyGO.AddComponent<Text>();
+            UIFontHelper.ApplyCozyStyle(bodyTxt, 16, Color.white, false);
+            bodyTxt.alignment = TextAnchor.UpperLeft;
+            bodyTxt.raycastTarget = false;
+            RectTransform bodyRT = bodyGO.GetComponent<RectTransform>();
+            bodyRT.anchoredPosition = new Vector2(75f, 10f);
+            bodyRT.sizeDelta = new Vector2(400f, 140f);
+            dialog.inviteBodyText = bodyTxt;
 
-            // Ahora No Button
-            GameObject skipGO = new GameObject("SkipBtn");
-            skipGO.transform.SetParent(root.transform, false);
-            Image sBg = skipGO.AddComponent<Image>();
-            sBg.color = new Color(0.45f, 0.48f, 0.52f);
-            Button sBtn = skipGO.AddComponent<Button>();
-            UIFontHelper.SetupButton(sBtn, 1.06f, 0.94f);
-            RectTransform sRT = skipGO.GetComponent<RectTransform>();
-            sRT.anchoredPosition = new Vector2(-120f, -100f);
-            sRT.sizeDelta = new Vector2(180, 50);
+            // Botón Aceptar
+            GameObject acceptGO = new GameObject("AcceptBtn", typeof(RectTransform));
+            acceptGO.transform.SetParent(root.transform, false);
+            Image aBg = acceptGO.AddComponent<Image>();
+            aBg.color = new Color(0.20f, 0.62f, 0.34f);
+            Button aBtn = acceptGO.AddComponent<Button>();
+            UIFontHelper.SetupButton(aBtn, 1.06f, 0.94f);
+            RectTransform aRT = acceptGO.GetComponent<RectTransform>();
+            aRT.anchoredPosition = new Vector2(130f, -125f);
+            aRT.sizeDelta = new Vector2(190f, 50f);
+            dialog.chooseHelperButton = aBtn;
 
-            GameObject sTextGO = new GameObject("Label");
-            sTextGO.transform.SetParent(skipGO.transform, false);
-            Text sTxt = sTextGO.AddComponent<Text>();
-            sTxt.text = "AHORA NO";
-            UIFontHelper.ApplyCozyStyle(sTxt, 17, Color.white, true);
-            sTxt.alignment = TextAnchor.MiddleCenter;
-            sTxt.raycastTarget = false;
-            RectTransform stxtRT = sTextGO.GetComponent<RectTransform>();
-            stxtRT.sizeDelta = sRT.sizeDelta;
+            GameObject aTextGO = new GameObject("Label", typeof(RectTransform));
+            aTextGO.transform.SetParent(acceptGO.transform, false);
+            Text aTxt = aTextGO.AddComponent<Text>();
+            aTxt.text = "ACEPTAR";
+            UIFontHelper.ApplyCozyStyle(aTxt, 17, Color.white, true);
+            aTxt.alignment = TextAnchor.MiddleCenter;
+            aTxt.raycastTarget = false;
+            aTextGO.GetComponent<RectTransform>().sizeDelta = aRT.sizeDelta;
 
-            cBtn.onClick.AddListener(() =>
-            {
-                Object.Destroy(root);
-                if (StaffMenuUI.Instance != null)
-                {
-                    StaffMenuUI.Instance.OpenHelperSelection();
-                }
-                else
-                {
-                    StaffMenuUI.CreateFallbackModal();
-                    if (StaffMenuUI.Instance != null)
-                    {
-                        StaffMenuUI.Instance.OpenHelperSelection();
-                    }
-                    else
-                    {
-                        Debug.LogError("[HelperIntroDialogUI] ERROR: No fue posible abrir el menú de selección de personal.");
-                    }
-                }
-            });
+            // Botón Rechazar
+            GameObject rejectGO = new GameObject("RejectBtn", typeof(RectTransform));
+            rejectGO.transform.SetParent(root.transform, false);
+            Image rBg = rejectGO.AddComponent<Image>();
+            rBg.color = new Color(0.45f, 0.48f, 0.52f);
+            Button rBtn = rejectGO.AddComponent<Button>();
+            UIFontHelper.SetupButton(rBtn, 1.06f, 0.94f);
+            RectTransform rRT = rejectGO.GetComponent<RectTransform>();
+            rRT.anchoredPosition = new Vector2(-130f, -125f);
+            rRT.sizeDelta = new Vector2(190f, 50f);
+            dialog.notNowButton = rBtn;
 
-            sBtn.onClick.AddListener(() =>
-            {
-                if (SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
-                {
-                    SaveManager.Instance.SaveData.helperIntroTriggered = true;
-                    SaveManager.Instance.SaveData.helperSelectionSkipped = true;
-                    SaveManager.Instance.SaveGame();
-                }
-                Object.Destroy(root);
-            });
+            GameObject rTextGO = new GameObject("Label", typeof(RectTransform));
+            rTextGO.transform.SetParent(rejectGO.transform, false);
+            Text rTxt = rTextGO.AddComponent<Text>();
+            rTxt.text = "RECHAZAR";
+            UIFontHelper.ApplyCozyStyle(rTxt, 17, Color.white, true);
+            rTxt.alignment = TextAnchor.MiddleCenter;
+            rTxt.raycastTarget = false;
+            rTextGO.GetComponent<RectTransform>().sizeDelta = rRT.sizeDelta;
+
+            dialog.HookButtons();
+            dialog.OpenInviteModal();
         }
     }
 }

@@ -35,6 +35,6 @@ MonoBehaviour:
   nextStage: {fileID: 11400000, guid: 3d51191f94b6a2f428adbc009f947f48, type: 2}
   previousStage: {fileID: 0}
   stageSprites: []
-  buyPrice: 32
-  sellPrice: 10
+  buyPrice: 70
+  sellPrice: 23
   unlockLevel: 4

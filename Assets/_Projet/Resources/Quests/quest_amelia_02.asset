@@ -32,7 +32,7 @@ MonoBehaviour:
   parentArcID: amelia
   requiredAttitude: 0
   requiresSpecificAttitude: 0
-  requiredLevel: 7
+  requiredLevel: 8
   prerequisiteQuestIDs:
   - quest_amelia_01
   category: 1

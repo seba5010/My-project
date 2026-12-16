@@ -263,7 +263,7 @@ namespace VillaDelChef.EditorTests
             counterSO.workSurfaceSlots = 2;
             counterSO.useKitchenModules = true;
             build.SelectFurnitureToBuild(counterSO);
-            build.UpdateHoverPosition(grid.GridToWorld(new Vector2Int(10, 4)));
+            build.UpdateHoverPosition(grid.GridToWorld(new Vector2Int(10, 5)));
             Assert.IsTrue(build.TryPlaceObject());
             KitchenWorkSurface counter = build.activeFurniture.Find(f => f.furnitureData == counterSO) as KitchenWorkSurface;
 
@@ -271,7 +271,7 @@ namespace VillaDelChef.EditorTests
             applianceSO.requiresWorkSurface = true;
             applianceSO.useKitchenModules = true;
             build.SelectFurnitureToBuild(applianceSO);
-            build.UpdateHoverPosition(grid.GridToWorld(new Vector2Int(10, 4)));
+            build.UpdateHoverPosition(grid.GridToWorld(new Vector2Int(10, 5)));
             Assert.IsTrue(build.TryPlaceObject());
 
             Assert.IsNotNull(counter);

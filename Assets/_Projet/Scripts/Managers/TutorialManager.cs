@@ -198,8 +198,8 @@ namespace VillaDelChef.Managers
             PlayerPrefs.Save();
             SaveProgress();
 
-            // Reward
-            EconomyManager.Instance?.AddCoins(50);
+            // Reward (CoinSource.Recompensa para no alimentar misiones EarnCoins, L2-03)
+            EconomyManager.Instance?.AddCoins(50, CoinSource.Recompensa);
             ProgressionManager.Instance?.AddExperience(25);
             AudioManager.Instance?.PlayLevelUp();
 

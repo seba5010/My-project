@@ -25,11 +25,21 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: 1dc050d55d313a341b34f6e9bbdf6301, type: 2}
     amount: 3
+  requiredToolIDs: []
   cookTimeSeconds: 18
-  sellPrice: 175
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 170
   experienceReward: 35
   unlockLevel: 1
+  hiddenInV1: 1
   requiredMasteryRecipeID: 
   requiredMasteryStars: 0
   requiredTotalMasteryStars: 0
+  discoveryMode: 0
+  minExperimentLevel: 0
+  experimentMethod: 0
+  requiredDiscoveryFragments: 3
   description: Pie de Manzana Horneado

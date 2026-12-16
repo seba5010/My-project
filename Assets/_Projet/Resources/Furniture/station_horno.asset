@@ -17,10 +17,22 @@ MonoBehaviour:
   category: 2
   shopIcon: {fileID: 21300000, guid: 8398aa373b52c63428c0b4b9ea080ac5, type: 3}
   prefab: {fileID: 0}
+  useExplicitCraftStation: 0
+  craftStationType: 0
+  useExplicitCookingStation: 0
+  cookingStationType: 0
+  requiresWorkSurface: 0
+  workSurfaceSlots: 0
+  kitchenUtility: 
+  sockets:
+  - id: hornilla_1
+    kind: 1
+    localPos: {x: 0, y: 0.3}
+    sortingOffset: 1
+  allowedZones: 00000000i
   useKitchenModules: 1
   kitchenModuleWidth: 2
   kitchenModuleDepth: 1
-  allowedZones: 00000000
   sizeX: 2
   sizeY: 2
   maxDinersCapacity: 0
@@ -28,8 +40,8 @@ MonoBehaviour:
   spriteBack: {fileID: 21300000, guid: a74cdbb5082405eb5d685278faefa800, type: 3}
   spriteSideRight: {fileID: 21300000, guid: 7574cb965af1613d601a2271cb1bac77, type: 3}
   spriteSideLeft: {fileID: 0}
-  cost: 250
-  sellPrice: 125
+  cost: 31890
+  sellPrice: 15945
   unlockLevel: 1
   comfortRating: 0
   description: Horno de barro y piedra refractaria para pizzas y reposteria tradicional.

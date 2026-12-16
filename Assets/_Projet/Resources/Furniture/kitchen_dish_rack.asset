@@ -3,33 +3,33 @@
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject:
-    fileID: 0
-  m_PrefabInstance:
-    fileID: 0
-  m_PrefabAsset:
-    fileID: 0
-  m_GameObject:
-    fileID: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6af216b743840d4f9c0b491c9ca90f5, type: 3}
   m_Name: kitchen_dish_rack
-  m_EditorClassIdentifier: ''
+  m_EditorClassIdentifier: 
   furnitureID: kitchen_dish_rack
   furnitureName: Escurridor
   category: 6
   shopIcon: {fileID: -3493304367723220395, guid: ae1a188083f859eeade9c5cca37343b8, type: 3}
-  prefab:
-    fileID: 0
+  prefab: {fileID: 0}
   useExplicitCraftStation: 0
   craftStationType: 0
   useExplicitCookingStation: 0
+  cookingStationType: 0
   requiresWorkSurface: 1
   workSurfaceSlots: 0
   kitchenUtility: dry
-  allowedZones:
-  - 0
+  sockets:
+  - id: escurridor
+    kind: 0
+    localPos: {x: 0, y: 0.26}
+    sortingOffset: 1
+  allowedZones: 00000000i
   useKitchenModules: 1
   kitchenModuleWidth: 1
   kitchenModuleDepth: 1
@@ -40,8 +40,8 @@ MonoBehaviour:
   spriteBack: {fileID: -1020655039924278284, guid: ae1a188083f859eeade9c5cca37343b8, type: 3}
   spriteSideRight: {fileID: -4992892758957428535, guid: ae1a188083f859eeade9c5cca37343b8, type: 3}
   spriteSideLeft: {fileID: 2816321000668840255, guid: ae1a188083f859eeade9c5cca37343b8, type: 3}
-  cost: 40
-  sellPrice: 0
+  cost: 2080
+  sellPrice: 1040
   unlockLevel: 1
   comfortRating: 0
   description: 'V4. Apoyo de cocina: dry'

@@ -73,13 +73,19 @@ namespace VillaDelChef.Economy
             System.Action<int, CoinSource> handlers = OnCoinsEarned;
             if (handlers == null) return;
 
-            // R34: un suscriptor roto no debe interrumpir el cobro ni la cadena de eventos.
+            // R34: un suscriptor roto o destruido no debe interrumpir el cobro ni la cadena de eventos.
             System.Delegate[] listeners = handlers.GetInvocationList();
             for (int i = 0; i < listeners.Length; i++)
             {
+                System.Delegate listener = listeners[i];
+                if (listener == null) continue;
                 try
                 {
-                    ((System.Action<int, CoinSource>)listeners[i])(amount, source);
+                    if (listener.Target is UnityEngine.Object unityObj && unityObj == null)
+                    {
+                        continue;
+                    }
+                    ((System.Action<int, CoinSource>)listener)(amount, source);
                 }
                 catch (System.Exception exception)
                 {

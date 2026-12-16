@@ -21,4 +21,9 @@ MonoBehaviour:
   stationType: 14
   icon: {fileID: 5473391295128986344, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
   unlockLevel: 1
-  description: Estación de sobremesa para panes tostados.
+  description: "Estaci\xF3n de sobremesa para panes tostados."
+  sockets:
+  - id: cubierta_1
+    kind: 0
+    localPos: {x: 0, y: 0.26}
+    sortingOffset: 1

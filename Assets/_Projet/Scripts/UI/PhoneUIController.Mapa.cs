@@ -70,7 +70,7 @@ namespace VillaDelChef.UI
             new StoreDirectoryEntry { shopID = "shop_bruno",       title = "Carnicería de Bruno",        merchant = "Bruno",     specialty = "Vacuno, Cerdo, Pollo, Vienesas",     worldPos = new Vector2(-12f, 21f), reqLevel = 1 },
             new StoreDirectoryEntry { shopID = "shop_elena",       title = "Verdulería de Elena",        merchant = "Elena",     specialty = "Frutillas, Limón, Papas, Lechuga",   worldPos = new Vector2(-6f,  21f), reqLevel = 1 },
             new StoreDirectoryEntry { shopID = "shop_tomas",       title = "Panadería de Tomás",         merchant = "Tomás",     specialty = "Harina, Queso, Leche, Pan",          worldPos = new Vector2(0f,   21f), reqLevel = 1 },
-            new StoreDirectoryEntry { shopID = "shop_condimentos", title = "Especias del Valle",         merchant = "Don Amaro", specialty = "Orégano, Comino, Ají, Sal de Mar",   worldPos = new Vector2(6f,   21f), reqLevel = 1 },
+            new StoreDirectoryEntry { shopID = "shop_condimentos", title = "Especias del Valle",         merchant = "Don Eliseo", specialty = "Orégano, Comino, Ají, Sal de Mar",   worldPos = new Vector2(6f,   21f), reqLevel = 1 },
             new StoreDirectoryEntry { shopID = "shop_amelia",      title = "Bazar de Amelia",            merchant = "Amelia",    specialty = "Cocinas, Hornos, Freidoras",         worldPos = new Vector2(12f,  21f), reqLevel = 3 },
             new StoreDirectoryEntry { shopID = "shop_sofia",       title = "Paisajismo de Sofía",        merchant = "Sofía",     specialty = "Parcelas de Cultivo y Decoración",   worldPos = new Vector2(18f,  21f), reqLevel = 2 }
         };

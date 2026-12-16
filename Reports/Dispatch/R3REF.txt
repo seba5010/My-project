@@ -1,0 +1,17 @@
+TAREA R3REF - Investigacion visual de los locales reales de Vicuna (SOLO investigacion; no tocar codigo, escenas ni assets del juego). Repo: D:\escritorio\juego creado\My project.
+
+LISTA: los 45 puntos de Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/ReferenciasWord/mapa_45_referencias_vicuna.png (leyenda al pie de la imagen) mas los proveedores del esquema esquema_restaurante_proveedores.png. Prioridad: los que dan a las 4 calles de la plaza (San Martin, Gabriela Mistral, Arturo Prat, Chacabuco) y la manzana frente a la plaza.
+
+BUSCAR (fuentes publicas, sin iniciar sesion en ninguna cuenta, sin scrapers masivos, sin saltar protecciones):
+- Google (imagenes y fichas de Google Maps/Street View visibles sin login), sitio web oficial del local, Facebook o Instagram publicos visibles sin login, TripAdvisor, notas de prensa local (El Dia, Diario El Observatodo, municipalidad).
+- Fuentes libres preferidas: Wikimedia Commons, Mapillary (CC BY-SA), Flickr con licencia CC.
+- Planos y registros publicos: Plan Regulador Comunal de Vicuna (Municipalidad / MINVU), Consejo de Monumentos Nacionales (Zona Tipica o Monumentos Historicos de Vicuna: Torre Bauer, Iglesia, etc.), expedientes o fichas patrimoniales, catastro SII si es publico, OpenStreetMap (huellas de edificios, numero de pisos).
+
+GUARDAR TODO EN: D:\escritorio\juego creado\My project\_Drop_Archive\ReferenciasLocales\ (carpeta ignorada por git; NO guardar fotos dentro de Assets ni Reports).
+- Una subcarpeta por local: NN_nombre (NN = numero de la leyenda). Dentro: las imagenes descargadas (max 5 por local, las que mejor muestran la fachada de frente) y fuentes.csv con columnas archivo, url, autor, licencia, fecha.
+- Planos: _Drop_Archive\ReferenciasLocales\_Planos\ con fuentes.csv igual.
+
+ENTREGABLE PRINCIPAL (este SI va en el repo): Assets/_Projet/Documentation/PlanLanzamiento/Arte/Plaza/FICHAS_FACHADAS_LOCALES.md con una ficha por local: numero, nombre, direccion, lado de la calle y esquina, ancho aproximado en metros, pisos, materiales (adobe, estuco, ladrillo, vidrio), colores principales con hex aproximado, techo, tipo de puerta y ventanas, letrero (texto, color, tipografia), toldos, detalles contemporaneos (aire acondicionado, cortina metalica, vitrina), estado de la evidencia (foto propia del local / solo Street View / sin imagen), y rutas a las imagenes locales. Ademas un resumen de planos encontrados y como afectan la trama de calles y manzanas.
+Codex usara las fichas para dibujar fachadas ORIGINALES en pixel art inspiradas en lo real; tu no dibujas ni generas PNG.
+
+REGLAS: no inventes datos; si no encuentras algo pon SIN_EVIDENCIA. Fotos de terceros solo como referencia interna. No ejecutar Unity. No modificar .cs, escenas ni PNG del juego. Prohibido commit, push, reset, checkout, clean y borrar archivos. Entrada R3REF en AI_SESSION_LOG.md.

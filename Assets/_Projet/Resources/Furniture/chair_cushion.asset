@@ -24,8 +24,8 @@ MonoBehaviour:
   allowedZones: 0100000006000000i
   sizeX: 1
   sizeY: 1
-  cost: 45
-  sellPrice: 22
+  cost: 3190
+  sellPrice: 1595
   unlockLevel: 1
   comfortRating: 5
   description: "Silla de caoba con acolchado de terciopelo rubí y ribete dorado."

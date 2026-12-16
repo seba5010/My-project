@@ -12,6 +12,8 @@ namespace VillaDelChef.UI.Music
     /// extrayendo en tiempo real el Autor, Título y Género musical,
     /// y provocando reacciones inmediatas en los personajes y comensales.
     /// No depende de APIs externas complejas como Spotify o YouTube Music.
+    /// Futuro: ver IDEA_MUSICA_REACCIONES_CLIENTES.md (esas integraciones siguen desactivadas
+    /// tras VDC_ENABLE_STREAMING_BRIDGES; este widget muestra solo Radio Elqui).
     /// </summary>
     public class InGameMusicJukeboxUI : MonoBehaviour
     {

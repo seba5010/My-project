@@ -66,6 +66,7 @@ namespace VillaDelChef.UI
         private void OnDestroy()
         {
             GameEvents.OnCoinsChanged -= HandleCoinsChanged;
+            GameEvents.OnMerchantRelationshipChanged -= HandleMerchantRelationshipChanged;
             if (_instance == this) _instance = null;
         }
 
@@ -80,6 +81,7 @@ namespace VillaDelChef.UI
             }
 
             GameEvents.OnCoinsChanged += HandleCoinsChanged;
+            GameEvents.OnMerchantRelationshipChanged += HandleMerchantRelationshipChanged;
         }
 
         private void HandleCoinsChanged(int coins)
@@ -88,6 +90,14 @@ namespace VillaDelChef.UI
             {
                 UpdateCatalogInteractability();
             }
+        }
+
+        private void HandleMerchantRelationshipChanged(string merchantID, int newLevel)
+        {
+            if (!IsOpen() || string.IsNullOrEmpty(currentMerchantID)) return;
+            if (!string.Equals(merchantID, currentMerchantID, System.StringComparison.OrdinalIgnoreCase)) return;
+            PopulateHeader();
+            PopulateCatalog();
         }
 
         public void EnsureLayoutIntegrity()
@@ -370,7 +380,7 @@ namespace VillaDelChef.UI
                 bRT.anchorMax = new Vector2(0f, 1f);
                 bRT.pivot = new Vector2(0f, 1f);
                 bRT.anchoredPosition = new Vector2(105f, -74f);
-                bRT.sizeDelta = new Vector2(420f, 22f);
+                bRT.sizeDelta = new Vector2(580f, 22f);
                 merchantBondText.alignment = TextAnchor.MiddleLeft;
                 merchantBondText.raycastTarget = false;
                 UIFontHelper.ApplyCozyStyle(merchantBondText, 13, new Color(1f, 0.72f, 0.82f), true);
@@ -559,6 +569,10 @@ namespace VillaDelChef.UI
                     greeting = DialogueManager.Instance.GetMerchantDialogue(currentMerchantID, greeting, relationship);
                 }
             }
+            else if (currentVendor != null)
+            {
+                relationship = currentVendor.GetActiveRelationshipLevel();
+            }
 
             if (currentVendor is ChefMatiasVendorController matias)
             {
@@ -568,14 +582,15 @@ namespace VillaDelChef.UI
 
             if (dialogueText != null) dialogueText.text = greeting;
 
-            // Vínculo narrativo: relación actual y capítulo de historia
+            // Vínculo narrativo y beneficio comercial (VDC-L3-04): relación, descuento y capítulo
             if (merchantBondText != null)
             {
                 if (!string.IsNullOrEmpty(currentMerchantID))
                 {
                     merchantBondText.gameObject.SetActive(true);
+                    int discountPercent = VendorController.CalculateRelationshipDiscountPercent(relationship);
                     string chapterLabel = chapter >= 3 ? "historia completa 💮" : $"capítulo {chapter}/3";
-                    merchantBondText.text = $"❤ Relación {relationship}/10  ·  📖 {chapterLabel}";
+                    merchantBondText.text = FormatRelationshipBenefitLine(relationship, discountPercent, chapterLabel);
                 }
                 else
                 {
@@ -609,6 +624,32 @@ namespace VillaDelChef.UI
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// VDC-L3-04: formatea la línea visible de relación y descuento en VendorUI.
+        /// </summary>
+        public static string FormatRelationshipBenefitLine(int relationshipLevel, int discountPercent, string chapterLabel = null)
+        {
+            int clampedLevel = Mathf.Max(0, relationshipLevel);
+            int clampedDiscount = Mathf.Clamp(discountPercent, 0, VendorController.MaxRelationshipDiscountPercent);
+            string baseLine = $"Relación: nivel {clampedLevel} - descuento {clampedDiscount}%";
+            return string.IsNullOrEmpty(chapterLabel) ? baseLine : $"{baseLine}  ·  📖 {chapterLabel}";
+        }
+
+        /// <summary>
+        /// VDC-L2-04: formatea el motivo de bloqueo de una misión de arco, asegurando el texto
+        /// "Disponible en nivel N" cuando QuestManager.CanAcceptArcQuest bloquea por nivel.
+        /// </summary>
+        public static string FormatArcLockReason(QuestSO quest, string reason, out bool isLevelLocked)
+        {
+            isLevelLocked = !string.IsNullOrEmpty(reason)
+                && reason.IndexOf("nivel", System.StringComparison.OrdinalIgnoreCase) >= 0;
+            if (isLevelLocked && quest != null && quest.requiredLevel > 1)
+            {
+                return $"Disponible en nivel {quest.requiredLevel}";
+            }
+            return string.IsNullOrEmpty(reason) ? "No disponible todavía." : reason;
         }
 
         public void PopulateCatalog()
@@ -687,6 +728,7 @@ namespace VillaDelChef.UI
 
             string detail;
             bool canAccept = false;
+            bool lockedByLevel = false;
             if (active != null)
             {
                 detail = $"{active.currentProgress}/{active.questData.requiredAmount} · Recompensa {ChileanCurrency.Format(active.questData.rewardCoins)} · Relación +{active.relationshipChange}";
@@ -698,14 +740,15 @@ namespace VillaDelChef.UI
             }
             else
             {
-                detail = reason;
+                detail = FormatArcLockReason(next, reason, out lockedByLevel);
             }
 
             GameObject detailObj = new GameObject("Detail", typeof(RectTransform), typeof(Text));
             detailObj.transform.SetParent(card.transform, false);
             Text detailT = detailObj.GetComponent<Text>();
             detailT.text = detail;
-            UIFontHelper.ApplyCozyStyle(detailT, 12, new Color(0.90f, 0.90f, 0.95f), true);
+            Color detailColor = lockedByLevel ? new Color(1f, 0.84f, 0.42f) : new Color(0.90f, 0.90f, 0.95f);
+            UIFontHelper.ApplyCozyStyle(detailT, 12, detailColor, true);
             RectTransform detailRt = detailObj.GetComponent<RectTransform>();
             detailRt.anchorMin = new Vector2(0f, 0f);
             detailRt.anchorMax = new Vector2(0f, 0f);
@@ -817,15 +860,17 @@ namespace VillaDelChef.UI
             bool isRecipe = !item.isInventoryItem && (Resources.Load<RecipeSO>($"Recipes/{item.itemID}") != null || (RecipeManager.Instance != null && RecipeManager.Instance.GetRecipeByID(item.itemID) != null));
             bool isRecipeOwned = isRecipe && RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(item.itemID);
 
+            int effectivePrice = currentVendor != null ? currentVendor.GetEffectiveUnitPrice(item) : item.buyPrice;
+
             if (nameTxt != null) nameTxt.text = item.displayName;
-            if (priceTxt != null) priceTxt.text = isRecipeOwned ? "✓ Aprendida" : purchasable ? ChileanCurrency.Format(item.buyPrice) : "No disponible";
+            if (priceTxt != null) priceTxt.text = isRecipeOwned ? "✓ Aprendida" : purchasable ? ChileanCurrency.Format(effectivePrice) : "No disponible";
 
             int stock = currentVendor.GetStock(item.itemID);
             if (stockTxt != null) stockTxt.text = isRecipeOwned ? "En tu recetario" : $"Stock: {stock}/{item.maxStock}";
 
             if (buyBtn != null)
             {
-                bool canAfford = EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(item.buyPrice);
+                bool canAfford = EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(effectivePrice);
                 bool hasStock = stock > 0;
                 buyBtn.interactable = !isRecipeOwned && purchasable && canAfford && hasStock;
 
@@ -863,7 +908,8 @@ namespace VillaDelChef.UI
                         // Refresh stock display
                         int updatedStock = currentVendor.GetStock(item.itemID);
                         if (stockTxt != null) stockTxt.text = $"Stock: {updatedStock}/{item.maxStock}";
-                        bool affordNow = EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(item.buyPrice);
+                        int currentEffectivePrice = currentVendor.GetEffectiveUnitPrice(item);
+                        bool affordNow = EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(currentEffectivePrice);
                         buyBtn.interactable = purchasable && affordNow && updatedStock > 0;
                         if (btnTxt != null)
                         {
@@ -907,9 +953,15 @@ namespace VillaDelChef.UI
                     bool isRecipeOwned = isRecipe && RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(item.itemID);
 
                     if (stockTxt != null) stockTxt.text = isRecipeOwned ? "En tu recetario" : $"Stock disponible: {stock}/{item.maxStock}";
+                    int effectivePrice = currentVendor.GetEffectiveUnitPrice(item);
+                    Text priceTxt = child.Find("Price")?.GetComponent<Text>();
+                    if (priceTxt != null)
+                    {
+                        priceTxt.text = isRecipeOwned ? "✓ Aprendida" : currentVendor.IsCatalogEntryPurchasable(item) ? ChileanCurrency.Format(effectivePrice) : "No disponible";
+                    }
                     if (buyBtn != null)
                     {
-                        bool canAfford = EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(item.buyPrice);
+                        bool canAfford = EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(effectivePrice);
                         buyBtn.interactable = !isRecipeOwned && currentVendor.IsCatalogEntryPurchasable(item) && canAfford && stock > 0;
                         if (btnTxt != null)
                         {

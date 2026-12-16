@@ -51,7 +51,17 @@ namespace VillaDelChef.Managers
         }
 
         private void HandleCropPlanted(object plot, CropSO crop) => SavePlotStates();
-        private void HandleCropHarvested(object plot, CropSO crop, int amount) => SavePlotStates();
+        private readonly HarvestBridge harvestBridge = new HarvestBridge();
+
+        private void HandleCropHarvested(object plot, CropSO crop, int amount)
+        {
+            SavePlotStates();
+            var recipes = RecipeManager.Instance;
+            var clock = WorldClockManager.Instance;
+            if (recipes == null || clock == null) return;
+            harvestBridge.TryNotify(crop, clock.DayOfPlaythrough, recipes.allRecipes,
+                recipes.IsRecipeUnlocked, message => VillaDelChef.UI.HUDController.NotifyPlayer(message));
+        }
         private void HandleCropFertilized(object plot) => SavePlotStates();
 
         private void OnDestroy()

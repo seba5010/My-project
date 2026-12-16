@@ -180,6 +180,15 @@ namespace VillaDelChef.UI
             }
 
             ApplyResponsiveLayout(topOffset);
+
+            // L4-12: en EditMode (y si el HUD instala el tracker antes de su OnEnable) no corren
+            // OnEnable/Start, y sin suscripción el toast de cobro (L2-08) nunca aparecía.
+            // SubscribeToEvents es idempotente; solo se engancha si el componente está activo
+            // para respetar el ciclo OnEnable/OnDisable.
+            if (enabled && gameObject.activeInHierarchy)
+            {
+                SubscribeToEvents();
+            }
         }
 
         private void BuildTrackerCard()
@@ -209,6 +218,10 @@ namespace VillaDelChef.UI
             cardButton.targetGraphic = bg;
             cardButton.onClick.AddListener(OnCardClicked);
             UIFontHelper.SetupButton(cardButton, 1.02f, 0.98f);
+            // L4-12: SetupButton fuerza raycastTarget = true en el targetGraphic; el fondo de la
+            // tarjeta debe quedar en false (R14/R27, regla 4.6.1) para no tapar el mundo ni el HUD.
+            // El toque se canaliza por el botón explícito "Ver".
+            bg.raycastTarget = false;
 
             // Borde ornamental de madera
             var borderGO = new GameObject("WoodBorder", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -637,6 +650,15 @@ namespace VillaDelChef.UI
 
         private static string ResolveTargetLabel(QuestSO quest)
         {
+            return ResolveQuestTargetLabel(quest);
+        }
+
+        /// <summary>
+        /// Resuelve el nombre legible del objetivo (receta o ingrediente) de una misión.
+        /// Compartido con el widget Próximo objetivo del teléfono (VDC-PH-03).
+        /// </summary>
+        public static string ResolveQuestTargetLabel(QuestSO quest)
+        {
             if (quest == null || string.IsNullOrEmpty(quest.targetID)) return "";
 
             switch (quest.questType)
@@ -663,11 +685,12 @@ namespace VillaDelChef.UI
         /// 1. Misión Historia Activa.
         /// 2. Primera misión Activa de cualquier categoría.
         /// 3. Primera misión ListaParaCobrar.
+        /// Método estático reutilizado por QuestHUDTrackerUI y PhoneUIController (VDC-PH-03).
         /// </summary>
-        private ActiveQuest GetPrimaryActiveQuest()
+        public static ActiveQuest SelectPrimaryActiveQuest(QuestManager manager = null)
         {
-            var manager = QuestManager.Instance;
-            if (manager == null || manager.activeQuests == null || manager.activeQuests.Count == 0)
+            QuestManager effectiveManager = manager != null ? manager : QuestManager.Instance;
+            if (effectiveManager == null || effectiveManager.activeQuests == null || effectiveManager.activeQuests.Count == 0)
             {
                 return null;
             }
@@ -675,12 +698,12 @@ namespace VillaDelChef.UI
             ActiveQuest firstActive = null;
             ActiveQuest firstReadyToClaim = null;
 
-            for (int i = 0; i < manager.activeQuests.Count; i++)
+            for (int i = 0; i < effectiveManager.activeQuests.Count; i++)
             {
-                var aq = manager.activeQuests[i];
+                var aq = effectiveManager.activeQuests[i];
                 if (aq == null || aq.questData == null || !aq.isAccepted || aq.isCompleted) continue;
 
-                bool readyToClaim = manager.IsReadyToClaim(aq);
+                bool readyToClaim = effectiveManager.IsReadyToClaim(aq);
                 if (!readyToClaim)
                 {
                     if (QuestManager.GetEffectiveCategory(aq.questData) == QuestCategory.Historia)
@@ -700,6 +723,11 @@ namespace VillaDelChef.UI
             }
 
             return firstActive ?? firstReadyToClaim;
+        }
+
+        private ActiveQuest GetPrimaryActiveQuest()
+        {
+            return SelectPrimaryActiveQuest(QuestManager.Instance);
         }
 
         private void HandleQuestsChanged()

@@ -1,0 +1,9 @@
+TAREA L6-06-DEV-B (Villa del Chef, Unity C#). Repo: d:\escritorio\juego creado\My project.
+Lee primero AGENTS.md y las ultimas 60 lineas de Assets/_Projet/Documentation/AI_SESSION_LOG.md.
+Objetivo unico: en Assets/_Projet/Scripts/Environment/StallVisualStateController.cs los campos openHour y closingHour ya no se usan (el horario lo decide DayPhaseSchedule). 
+1) Busca con grep todos los usos de openHour y closingHour en Assets/_Projet/Scripts.
+2) Si solo aparecen en la declaracion y en tests, marca los campos con [System.Obsolete("Usar DayPhaseSchedule")] y [HideInInspector]. NO los borres (escenas serializadas los referencian).
+3) Si algun test los usa, cambialo para usar DayPhaseSchedule.IsShopOpen.
+4) Compila: dotnet build Assembly-CSharp.csproj y dotnet build Assembly-CSharp-Editor.csproj. 0 errores obligatorio.
+PROHIBIDO: tocar otros archivos, borrar API publica, crear informes sueltos, git commit/push, tocar .png o .meta.
+Al final agrega una entrada al final de AI_SESSION_LOG.md con: agente DeepSeek, tarea, archivos tocados, resultado de compilacion.

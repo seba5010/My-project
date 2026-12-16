@@ -20,8 +20,8 @@ MonoBehaviour:
   allowedZones: []
   sizeX: 1
   sizeY: 1
-  cost: 140
-  sellPrice: 70
+  cost: 1170
+  sellPrice: 585
   unlockLevel: 2
   comfortRating: 15
   description: "Icono de interiorismo moderno. Grandes hojas recortadas en maceta minimalista de pizarra."

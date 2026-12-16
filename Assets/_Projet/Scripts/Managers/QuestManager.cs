@@ -72,8 +72,26 @@ namespace VillaDelChef.Managers
         /// </summary>
         public static event System.Action OnQuestsChanged;
 
+        /// <summary>
+        /// Evento estático disparado al completar las 3 misiones diarias del día y otorgar el bono de racha (VDC-L3-01).
+        /// Parámetros: (nuevaRacha, bonoDeOro).
+        /// </summary>
+        public static event System.Action<int, int> OnDailyStreakBonusAwarded;
+
         public const int MaxActiveHistoriaQuests = 1;
         public const int MaxActiveNonHistoriaQuests = 3;
+        public const int DailyQuestsPerDay = 3;
+        public const int DailyStreakBonusPerDay = 50;
+        public const int DailyStreakBonusCap = 500;
+
+        public int DailyStreak => SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null
+            ? Mathf.Max(0, SaveManager.Instance.CurrentSave.dailyStreak) : 0;
+
+        public int DailyQuestsDay => SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null
+            ? Mathf.Max(0, SaveManager.Instance.CurrentSave.dailyQuestsDay) : 0;
+
+        public bool DailyBonusClaimedToday => SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null
+            && SaveManager.Instance.CurrentSave.dailyBonusClaimedToday;
 
         [Header("Quest Database")]
         public List<QuestSO> allQuests = new List<QuestSO>();
@@ -146,18 +164,25 @@ namespace VillaDelChef.Managers
                 allQuests = new List<QuestSO>(Resources.LoadAll<QuestSO>("Quests"));
             }
             LoadQuests();
+            if (HasDailyQuestsInPool())
+            {
+                EnsureDailyQuestsForCurrentDay();
+            }
             LoadMerchantRelationshipsFromSave();
             InitializeMerchantRelationships();
             GameEvents.OnQuestProgressMade -= HandleQuestProgress;
             GameEvents.OnQuestProgressMade += HandleQuestProgress;
             GameEvents.OnLevelUp -= HandleLevelUp;
             GameEvents.OnLevelUp += HandleLevelUp;
+            GameEvents.OnNewDay -= HandleNewDay;
+            GameEvents.OnNewDay += HandleNewDay;
         }
 
         private void OnDestroy()
         {
             GameEvents.OnQuestProgressMade -= HandleQuestProgress;
             GameEvents.OnLevelUp -= HandleLevelUp;
+            GameEvents.OnNewDay -= HandleNewDay;
             if (Instance == this) Instance = null;
         }
 
@@ -683,6 +708,8 @@ namespace VillaDelChef.Managers
                 if (aq == null || aq.questData == null || !aq.isAccepted || aq.isCompleted) continue;
                 // Los arcos de comerciante se aceptan manualmente y no consumen cupo 1+3.
                 if (aq.questData.isPartOfArc) continue;
+                // VDC-L3-01: las misiones diarias gestionadas por el sorteo diario se cuentan aparte del tope 1+3.
+                if (IsManagedDailyQuest(aq.questData)) continue;
 
                 if (GetEffectiveCategory(aq.questData) == QuestCategory.Historia)
                 {
@@ -705,6 +732,8 @@ namespace VillaDelChef.Managers
             {
                 var qSO = allQuests[i];
                 if (qSO == null || qSO.isPartOfArc) continue;
+                // VDC-L3-01: las diarias gestionadas se activan únicamente por sorteo diario, no por la cola 1+3.
+                if (IsManagedDailyQuest(qSO)) continue;
 
                 string id = qSO.questID;
                 if (!string.IsNullOrEmpty(id))
@@ -898,6 +927,28 @@ namespace VillaDelChef.Managers
                     continue;
                 }
 
+                if (IsManagedDailyQuest(qSO))
+                {
+                    var currentSave = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+                    bool isTodayDaily = currentSave != null
+                        && currentSave.dailyQuestIDs != null
+                        && !string.IsNullOrEmpty(qSO.questID)
+                        && currentSave.dailyQuestIDs.Contains(qSO.questID);
+
+                    if (isTodayDaily)
+                    {
+                        var dailyAq = CreateActiveQuest(qSO, hasSave ? sData : null);
+                        if (currentSave.dailyCompletedQuestIDs != null
+                            && currentSave.dailyCompletedQuestIDs.Contains(qSO.questID))
+                        {
+                            dailyAq.isCompleted = true;
+                            dailyAq.currentProgress = Mathf.Max(dailyAq.currentProgress, Mathf.Max(1, qSO.requiredAmount));
+                        }
+                        activeQuests.Add(dailyAq);
+                    }
+                    continue;
+                }
+
                 if (hasSave)
                 {
                     bool readyFromSave = sData.currentProgress >= Mathf.Max(1, qSO.requiredAmount);
@@ -1025,6 +1076,8 @@ namespace VillaDelChef.Managers
             // Apply arc progress (Fase 4): recálculo idempotente del capítulo desde las
             // misiones de arco completadas. El capítulo equivale al número de misiones
             // cerradas (0-3) y no depende del orden histórico de guardado.
+            bool arcJustCompleted = false;
+            string completedArcMerchantKey = "";
             if (q.isPartOfArc && !string.IsNullOrEmpty(q.parentArcID))
             {
                 string arcKey = q.parentArcID.ToLowerInvariant();
@@ -1058,6 +1111,8 @@ namespace VillaDelChef.Managers
                     // Bono de cierre de arco: con las 3 misiones (+1 c/u), el comerciante
                     // cierra en relación 5 y desbloquea el saludo de nivel 5.
                     AddMerchantRelationship(arcKey, 2);
+                    arcJustCompleted = true;
+                    completedArcMerchantKey = arcKey;
                 }
 
                 GameEvents.TriggerCharacterStoryProgressed(arcKey, merchantStoryChapters[arcKey]);
@@ -1080,6 +1135,9 @@ namespace VillaDelChef.Managers
                 RecipeManager.Instance.UnlockRecipe(q.questData.unlockedRecipeReward.recipeID);
             }
 
+            // VDC-L3-01: actualizar progreso de encargos diarios y otorgar bono de racha al completar las 3.
+            TryAdvanceDailyStreak(q.questData);
+
             // Al cerrar la misión se puede liberar cupo o desbloquear dependientes en cola.
             FillAvailableQuestSlots(GetPlayerLevel());
 
@@ -1096,6 +1154,75 @@ namespace VillaDelChef.Managers
             if (!string.IsNullOrEmpty(q.merchantID))
             {
                 GameEvents.TriggerMerchantMissionCompleted(q.merchantID, q.questData.questID);
+            }
+
+            if (arcJustCompleted)
+            {
+                try
+                {
+                    NotifyArcCompletionReward(q.questData, completedArcMerchantKey);
+                }
+                catch (System.Exception ex)
+                {
+                    Debug.LogException(ex);
+                }
+            }
+        }
+
+        /// <summary>
+        /// VDC-L3-04: construye el mensaje de esquina al cerrar el arco de un comerciante
+        /// cuando la misión de cierre define una receta o ingrediente exclusivo.
+        /// </summary>
+        public static string BuildArcCompletionCornerMessage(QuestSO closingQuest, string merchantID)
+        {
+            if (closingQuest == null) return null;
+
+            string merchantName = !string.IsNullOrWhiteSpace(closingQuest.storySpeakerName)
+                ? closingQuest.storySpeakerName.Trim()
+                : (!string.IsNullOrWhiteSpace(merchantID)
+                    ? char.ToUpperInvariant(merchantID[0]) + merchantID.Substring(1)
+                    : "Comerciante");
+
+            if (closingQuest.unlockedRecipeReward != null)
+            {
+                string recipeName = !string.IsNullOrWhiteSpace(closingQuest.unlockedRecipeReward.recipeName)
+                    ? closingQuest.unlockedRecipeReward.recipeName.Trim()
+                    : closingQuest.unlockedRecipeReward.recipeID;
+                if (!string.IsNullOrWhiteSpace(recipeName))
+                {
+                    return $"¡Arco de {merchantName} completado! Receta exclusiva desbloqueada: {recipeName}.";
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(closingQuest.targetID))
+            {
+                IngredientSO ing = Resources.Load<IngredientSO>($"Ingredients/{closingQuest.targetID}")
+                                ?? Resources.Load<IngredientSO>(closingQuest.targetID);
+                if (ing != null)
+                {
+                    string ingName = !string.IsNullOrWhiteSpace(ing.ingredientName) ? ing.ingredientName.Trim() : ing.ingredientID;
+                    if (!string.IsNullOrWhiteSpace(ingName))
+                    {
+                        return $"¡Arco de {merchantName} completado! Ingrediente exclusivo disponible: {ingName}.";
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        private static void NotifyArcCompletionReward(QuestSO closingQuest, string merchantID)
+        {
+            string message = BuildArcCompletionCornerMessage(closingQuest, merchantID);
+            if (string.IsNullOrEmpty(message)) return;
+
+            if (!HUDController.NotifyPlayer(message, 6f) && HUDController.Instance == null)
+            {
+                HUDController hud = FindAnyObjectByType<HUDController>(FindObjectsInactive.Include);
+                if (hud != null)
+                {
+                    hud.ShowNotification(message, 6f);
+                }
             }
         }
 
@@ -1135,6 +1262,310 @@ namespace VillaDelChef.Managers
                     Debug.LogException(ex);
                 }
             }
+        }
+
+        private static void RaiseDailyStreakBonusAwarded(int streak, int bonusCoins)
+        {
+            var handlers = OnDailyStreakBonusAwarded;
+            if (handlers == null) return;
+
+            foreach (System.Delegate d in handlers.GetInvocationList())
+            {
+                if (d.Target is UnityEngine.Object unityObj && unityObj == null) continue;
+                try
+                {
+                    ((System.Action<int, int>)d).Invoke(streak, bonusCoins);
+                }
+                catch (System.Exception ex)
+                {
+                    Debug.LogException(ex);
+                }
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // Encargos diarios (VDC-L3-01): sorteo determinístico por día y nivel,
+        // conteo aparte del tope 1+3, racha consecutiva y bono de oro.
+        // ------------------------------------------------------------------
+
+        /// <summary>
+        /// Calcula el bono de oro por completar las 3 misiones diarias del día:
+        /// 50 * racha con tope máximo de 500.
+        /// </summary>
+        public static int CalculateDailyStreakBonus(int streak)
+        {
+            if (streak <= 0) return 0;
+            return Mathf.Min(DailyStreakBonusCap, streak * DailyStreakBonusPerDay);
+        }
+
+        /// <summary>
+        /// Calcula una semilla determinística a partir del día de juego (y un salt opcional).
+        /// </summary>
+        public static int ComputeDailySeed(int gameDay, int seedSalt = 0)
+        {
+            unchecked
+            {
+                int hash = 17;
+                hash = hash * 31 + Mathf.Max(1, gameDay) * 73856093;
+                hash = hash * 31 + seedSalt * 19349663;
+                hash ^= 0x517CC1B7;
+                return hash;
+            }
+        }
+
+        /// <summary>
+        /// Sortea de forma determinística hasta <paramref name="count"/> misiones de categoría
+        /// <see cref="QuestCategory.Diaria"/> elegibles para <paramref name="playerLevel"/> usando
+        /// la semilla indicada (Fisher-Yates sobre el pool ordenado por questID).
+        /// </summary>
+        public static List<QuestSO> SelectDailyQuests(IReadOnlyList<QuestSO> pool, int playerLevel, int seed, int count = DailyQuestsPerDay)
+        {
+            var result = new List<QuestSO>();
+            if (pool == null || count <= 0) return result;
+
+            int effectiveLevel = Mathf.Max(1, playerLevel);
+            var seenIDs = new HashSet<string>();
+            var eligible = new List<QuestSO>();
+
+            for (int i = 0; i < pool.Count; i++)
+            {
+                var qSO = pool[i];
+                if (qSO == null || string.IsNullOrEmpty(qSO.questID)) continue;
+                if (GetEffectiveCategory(qSO) != QuestCategory.Diaria) continue;
+                if (Mathf.Max(1, qSO.requiredLevel) > effectiveLevel) continue;
+                if (!seenIDs.Add(qSO.questID)) continue;
+                eligible.Add(qSO);
+            }
+
+            if (eligible.Count == 0) return result;
+
+            eligible.Sort((a, b) => string.CompareOrdinal(a.questID, b.questID));
+
+            var rng = new System.Random(seed);
+            for (int i = eligible.Count - 1; i > 0; i--)
+            {
+                int swapIdx = rng.Next(i + 1);
+                var tmp = eligible[i];
+                eligible[i] = eligible[swapIdx];
+                eligible[swapIdx] = tmp;
+            }
+
+            int take = Mathf.Min(count, eligible.Count);
+            for (int i = 0; i < take; i++)
+            {
+                result.Add(eligible[i]);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Devuelve los encargos diarios activos (o completados hoy) presentes en el diario.
+        /// </summary>
+        public List<ActiveQuest> GetActiveDailyQuests()
+        {
+            var result = new List<ActiveQuest>();
+            if (activeQuests == null) return result;
+
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            for (int i = 0; i < activeQuests.Count; i++)
+            {
+                var aq = activeQuests[i];
+                if (aq == null || aq.questData == null) continue;
+                if (GetEffectiveCategory(aq.questData) != QuestCategory.Diaria) continue;
+                if (save != null && save.dailyQuestIDs != null && save.dailyQuestIDs.Count > 0)
+                {
+                    if (!save.dailyQuestIDs.Contains(aq.questData.questID)) continue;
+                }
+                result.Add(aq);
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Garantiza que existan 3 encargos diarios sorteados para el día de juego actual.
+        /// </summary>
+        public IReadOnlyList<QuestSO> EnsureDailyQuestsForCurrentDay(int? seedOverride = null)
+        {
+            return EnsureDailyQuestsForDay(GetCurrentGameDay(), seedOverride);
+        }
+
+        /// <summary>
+        /// Garantiza los encargos diarios para <paramref name="gameDay"/>.
+        /// Si ya fueron sorteados para ese día, restaura los mismos sin re-sortear.
+        /// Si cambió el día, evalúa ruptura de racha, limpia las diarias previas y sortea 3 nuevas.
+        /// </summary>
+        public IReadOnlyList<QuestSO> EnsureDailyQuestsForDay(int gameDay, int? seedOverride = null)
+        {
+            int targetDay = Mathf.Max(1, gameDay);
+            if (activeQuests == null) activeQuests = new List<ActiveQuest>();
+
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (save != null)
+            {
+                if (save.dailyQuestIDs == null) save.dailyQuestIDs = new List<string>();
+                if (save.dailyCompletedQuestIDs == null) save.dailyCompletedQuestIDs = new List<string>();
+
+                // Mismo día ya sorteado: restaurar/asegurar presencia sin volver a sortear.
+                if (save.dailyQuestsDay == targetDay && save.dailyQuestIDs.Count > 0)
+                {
+                    var restored = new List<QuestSO>();
+                    bool addedAny = false;
+                    for (int i = 0; i < save.dailyQuestIDs.Count; i++)
+                    {
+                        string id = save.dailyQuestIDs[i];
+                        var qSO = FindQuestSO(id);
+                        if (qSO == null) continue;
+                        restored.Add(qSO);
+                        if (FindActiveQuest(id) == null)
+                        {
+                            var aq = CreateActiveQuest(qSO, null);
+                            if (save.dailyCompletedQuestIDs.Contains(id))
+                            {
+                                aq.isCompleted = true;
+                                aq.currentProgress = Mathf.Max(1, qSO.requiredAmount);
+                            }
+                            activeQuests.Add(aq);
+                            addedAny = true;
+                        }
+                    }
+
+                    if (addedAny)
+                    {
+                        SyncToSave();
+                        RaiseQuestsChanged();
+                    }
+                    return restored.AsReadOnly();
+                }
+
+                // Nuevo día: si se saltó un día sin completar las 3 diarias, la racha vuelve a 0.
+                if (save.dailyStreak > 0 && save.lastDailyStreakDay > 0 && targetDay > save.lastDailyStreakDay + 1)
+                {
+                    save.dailyStreak = 0;
+                }
+
+                save.dailyQuestIDs.Clear();
+                save.dailyCompletedQuestIDs.Clear();
+                save.dailyBonusClaimedToday = false;
+                save.dailyQuestsDay = targetDay;
+            }
+
+            // Remover las diarias del día anterior para que el nuevo día arranque limpio.
+            activeQuests.RemoveAll(aq => aq != null && aq.questData != null && GetEffectiveCategory(aq.questData) == QuestCategory.Diaria);
+
+            int seed = seedOverride ?? ComputeDailySeed(targetDay);
+            var selected = SelectDailyQuests(allQuests, GetPlayerLevel(), seed, DailyQuestsPerDay);
+
+            for (int i = 0; i < selected.Count; i++)
+            {
+                var qSO = selected[i];
+                if (save != null)
+                {
+                    save.dailyQuestIDs.Add(qSO.questID);
+                }
+                activeQuests.Add(CreateActiveQuest(qSO, null));
+            }
+
+            SyncToSave();
+            RaiseQuestsChanged();
+            return selected.AsReadOnly();
+        }
+
+        private void HandleNewDay(int newDay)
+        {
+            if (!HasDailyQuestsInPool()) return;
+            EnsureDailyQuestsForDay(newDay);
+        }
+
+        private bool HasDailyQuestsInPool()
+        {
+            if (allQuests == null) return false;
+            for (int i = 0; i < allQuests.Count; i++)
+            {
+                if (allQuests[i] != null && GetEffectiveCategory(allQuests[i]) == QuestCategory.Diaria)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private bool IsManagedDailyQuest(QuestSO qSO)
+        {
+            if (qSO == null || GetEffectiveCategory(qSO) != QuestCategory.Diaria) return false;
+
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (save != null && save.dailyQuestsDay > 0) return true;
+
+            return !string.IsNullOrEmpty(qSO.questID)
+                && qSO.questID.StartsWith("daily_", System.StringComparison.OrdinalIgnoreCase);
+        }
+
+        private int GetCurrentGameDay()
+        {
+            if (WorldClockManager.Instance != null && WorldClockManager.Instance.DayOfPlaythrough > 0)
+            {
+                return WorldClockManager.Instance.DayOfPlaythrough;
+            }
+
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (save != null)
+            {
+                if (save.gameDay > 0) return save.gameDay;
+                if (save.currentDay > 0) return save.currentDay;
+            }
+
+            return 1;
+        }
+
+        private void TryAdvanceDailyStreak(QuestSO completedQuest)
+        {
+            if (completedQuest == null || GetEffectiveCategory(completedQuest) != QuestCategory.Diaria) return;
+
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (save == null) return;
+
+            if (save.dailyQuestIDs == null || !save.dailyQuestIDs.Contains(completedQuest.questID)) return;
+            if (save.dailyCompletedQuestIDs == null) save.dailyCompletedQuestIDs = new List<string>();
+
+            if (!save.dailyCompletedQuestIDs.Contains(completedQuest.questID))
+            {
+                save.dailyCompletedQuestIDs.Add(completedQuest.questID);
+            }
+
+            if (save.dailyBonusClaimedToday) return;
+            if (save.dailyQuestIDs.Count < DailyQuestsPerDay) return;
+
+            for (int i = 0; i < save.dailyQuestIDs.Count; i++)
+            {
+                if (!save.dailyCompletedQuestIDs.Contains(save.dailyQuestIDs[i]))
+                {
+                    return;
+                }
+            }
+
+            // Se completaron las 3 diarias del día actual: actualizar racha y otorgar bono de oro.
+            int currentDailyDay = Mathf.Max(1, save.dailyQuestsDay);
+            if (save.lastDailyStreakDay == currentDailyDay - 1 && save.dailyStreak > 0)
+            {
+                save.dailyStreak += 1;
+            }
+            else
+            {
+                save.dailyStreak = 1;
+            }
+
+            save.lastDailyStreakDay = currentDailyDay;
+            save.dailyBonusClaimedToday = true;
+
+            int bonusCoins = CalculateDailyStreakBonus(save.dailyStreak);
+            if (bonusCoins > 0 && EconomyManager.Instance != null)
+            {
+                EconomyManager.Instance.AddCoins(bonusCoins, CoinSource.Recompensa);
+            }
+
+            Debug.Log($"[QuestManager] ¡3/3 encargos diarios completados (Día {currentDailyDay})! Racha: {save.dailyStreak} (+{bonusCoins} oro).");
+            RaiseDailyStreakBonusAwarded(save.dailyStreak, bonusCoins);
         }
 
         private void SyncToSave()

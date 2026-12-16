@@ -27,11 +27,21 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: 754df56ac51323a48a639ed44d8bcfad, type: 2}
     amount: 1
+  requiredToolIDs: []
   cookTimeSeconds: 10
-  sellPrice: 110
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 150
   experienceReward: 20
   unlockLevel: 1
+  hiddenInV1: 1
   requiredMasteryRecipeID: 
   requiredMasteryStars: 0
   requiredTotalMasteryStars: 0
+  discoveryMode: 0
+  minExperimentLevel: 0
+  experimentMethod: 0
+  requiredDiscoveryFragments: 3
   description: Hot Dog Americano

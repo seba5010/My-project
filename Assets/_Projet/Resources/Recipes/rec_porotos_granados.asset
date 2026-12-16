@@ -29,11 +29,21 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: b7bc3864c91348b5ab207460ba3f3ced, type: 2}
     amount: 1
+  requiredToolIDs: []
   cookTimeSeconds: 19
-  sellPrice: 250
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 420
   experienceReward: 50
-  unlockLevel: 8
+  unlockLevel: 9
+  hiddenInV1: 0
   requiredMasteryRecipeID: 
   requiredMasteryStars: 0
   requiredTotalMasteryStars: 0
+  discoveryMode: 0
+  minExperimentLevel: 0
+  experimentMethod: 0
+  requiredDiscoveryFragments: 3
   description: Plato veraniego de porotos frescos con mazamorra de choclo tierno y albahaca.

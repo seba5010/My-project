@@ -25,8 +25,8 @@ MonoBehaviour:
   sizeX: 1
   sizeY: 1
   maxDinersCapacity: 0
-  cost: 85
-  sellPrice: 42
+  cost: 4230
+  sellPrice: 2115
   unlockLevel: 1
   comfortRating: 10
   description: "Puerta de vaiven de madera noble de nogal con mirilla circular de laton dorado, placa de empuje y protector de zapatilla."

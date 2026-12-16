@@ -16,17 +16,44 @@ MonoBehaviour:
   furnitureName: Mesa de Gran Gala Mantel Blanco
   category: 0
   shopIcon: {fileID: 21300000, guid: 42a05751e44dde5b4e289b56bf5ec84e, type: 3}
+  prefab: {fileID: 0}
+  useExplicitCraftStation: 0
+  craftStationType: 0
+  useExplicitCookingStation: 0
+  cookingStationType: 0
+  requiresWorkSurface: 0
+  workSurfaceSlots: 0
+  kitchenUtility: 
+  sockets:
+  - id: West
+    kind: 0
+    localPos: {x: -0.5, y: 0.484375}
+    sortingOffset: 4
+  - id: East
+    kind: 0
+    localPos: {x: 0.5, y: 0.484375}
+    sortingOffset: 4
+  - id: North
+    kind: 0
+    localPos: {x: 0, y: 0.609375}
+    sortingOffset: 4
+  - id: South
+    kind: 0
+    localPos: {x: 0, y: 0.359375}
+    sortingOffset: 4
+  allowedZones: 0100000006000000i
+  useKitchenModules: 1
+  kitchenModuleWidth: 0
+  kitchenModuleDepth: 1
+  sizeX: 2
+  sizeY: 2
+  maxDinersCapacity: 4
   spriteFront: {fileID: 21300000, guid: 42a05751e44dde5b4e289b56bf5ec84e, type: 3}
   spriteBack: {fileID: 21300000, guid: abe2feb029bf72ca753978bff7b2577d, type: 3}
   spriteSideRight: {fileID: 21300000, guid: 26cff4a916cee05b5ba8d9bda4e4094f, type: 3}
   spriteSideLeft: {fileID: 0}
-  prefab: {fileID: 0}
-  allowedZones: 0100000006000000i
-  sizeX: 2
-  sizeY: 2
-  maxDinersCapacity: 4
-  cost: 130
-  sellPrice: 65
+  cost: 8710
+  sellPrice: 4355
   unlockLevel: 3
   comfortRating: 8
-  description: "Mesa de gran gala de 2x2 para hasta 4 comensales, con mantel blanco impecable y elegante corredor burdeo."
+  description: Mesa de gran gala de 2x2 para hasta 4 comensales, con mantel blanco impecable y elegante corredor burdeo.

@@ -78,21 +78,25 @@ namespace VillaDelChef.NPC
         {
             if (npcData == null) return;
 
+            if (characterRenderer == null) characterRenderer = GetComponentInChildren<SpriteRenderer>();
+            Sprite worldSprite = npcData.GetWorldSprite();
+            if (characterRenderer != null)
+            {
+                characterRenderer.sprite = worldSprite;
+                characterRenderer.enabled = worldSprite != null;
+            }
+
             if (npcData.GetAnimator() != null)
             {
                 Animator anim = GetComponent<Animator>();
                 if (anim == null) anim = gameObject.AddComponent<Animator>();
                 anim.runtimeAnimatorController = npcData.GetAnimator();
-                anim.enabled = true;
+                anim.enabled = worldSprite != null;
             }
             else
             {
                 Animator anim = GetComponent<Animator>();
                 if (anim != null) anim.enabled = false;
-                if (characterRenderer != null)
-                {
-                    characterRenderer.sprite = npcData.worldSprite ?? npcData.portrait;
-                }
             }
 
             CalibrateScale();

@@ -1,0 +1,5 @@
+Tarea D14 (Villa del Chef, Unity 6, repo D:\escritorio\juego creado\My project). Lee AGENTS.md y las ultimas entradas de Assets/_Projet/Documentation/AI_SESSION_LOG.md (incluida tu entrada D13).
+Tras tus arreglos D13 fallan 2 pruebas en Unity (Reports/L4_12/pass11/editmode.xml):
+- StoryRecipeCatalog40EditModeTests.Catalog_HasFortyUniqueStoryAndRecipeIds
+- StoryRecipeCatalog40EditModeTests.Catalog_RecipesResolveToExistingScriptableObjects
+Lee ese test y Assets/_Projet/Resources/Narrative/historias_40_datos.json. Probablemente al quitar la hamburguesa oculta o cambiar niveles dejaste ids repetidos o una receta que no existe en Resources/Recipes. Corrige los datos (no debilites el test): 40 historias con ids unicos, cada receta debe resolver a un RecipeSO existente y no oculto (hiddenInV1=false), con nivel coherente con su receta. Verifica tambien que tu nuevo CoherenceFixesEditModeTests siga cumpliendose. Si no tienes terminal, dilo y haz verificacion estatica cuidadosa contando ids. No toques .unity ni .png.

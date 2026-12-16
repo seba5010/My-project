@@ -1,0 +1,8 @@
+TAREA MIKE_TEST - PRUEBA DE ARTE PEDIDA EXPRESAMENTE POR EL DUENO. EXCEPCION AUTORIZADA: para ESTA tarea la REGLA DE ARTE del final (no dibujas ni generas PNG) NO aplica; el dueño quiere ver como te sale. Solo para esta tarea.
+Repo: D:\escritorio\juego creado\My project.
+ENTRADA: _Drop_Archive\personajes nuevos\mike\mike_rnormal.png (personaje Mike: gorra negra, bigote, barba, aro, tatuaje en antebrazo, reloj).
+REFERENCIA DE ESTILO de los uniformes ya aprobados: _Drop_Archive\personajes nuevos\gabriel\generado\gabriel_rnchef.png y jerry\generado\jerry_rnchef.png (miralos y copia el estilo del uniforme negro, misma calidad de pixel art).
+HACER: generar mike_rnchef.png = el MISMO Mike (misma cara, cuerpo, pose, proporciones, piel, gorra, aro, bigote, barba) vestido con uniforme de chef NEGRO como el de las referencias: chaqueta de chef negra cruzada con botones, pantalon de chef, zapatos de cocina. SIN gorro de chef (conserva su gorra). SIN telefono, mochila ni accesorios en manos. Sin logos de marcas. Fondo igual al original (gris plano) y mismo tamano de imagen que mike_rnormal.png.
+Usa tu herramienta de generacion de imagenes (edicion de imagen a partir del original) para que se vea como pixel art pintado, no como recorte o collage tipo photoshop. No dibujes con Pillow por formas geometricas.
+GUARDAR SOLO EN: _Drop_Archive\personajes nuevos\mike\prueba_antigravity\mike_rnchef.png (crea la carpeta). No tocar ningun otro archivo del juego ni de otros personajes. Si no tienes herramienta de generacion de imagenes, dilo claramente y no inventes un resultado.
+Prohibido commit, push, reset, checkout, clean y borrar archivos. No ejecutar Unity.

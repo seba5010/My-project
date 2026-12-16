@@ -24,8 +24,8 @@ MonoBehaviour:
   allowedZones: 0100000006000000i
   sizeX: 1
   sizeY: 1
-  cost: 35
-  sellPrice: 17
+  cost: 2930
+  sellPrice: 1465
   unlockLevel: 1
   comfortRating: 4
   description: "Silla ligera de mimbre y ratán tejido, ideal para terraza y exteriores."

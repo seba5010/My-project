@@ -25,8 +25,8 @@ MonoBehaviour:
   sizeX: 1
   sizeY: 1
   maxDinersCapacity: 0
-  cost: 50
-  sellPrice: 25
+  cost: 1560
+  sellPrice: 780
   unlockLevel: 1
   comfortRating: 10
   description: "Pared rustica de ladrillo a la vista con repisa de madera noble con frascos de especias, oregano y merken elquino."

@@ -33,14 +33,48 @@ namespace VillaDelChef.Cooking
         public SpriteRenderer dishRenderer;
         public FoodMotionAnimator motionAnimator;
         private const float ServingWorldSize = 0.55f;
+        private bool _hasCustomSurfaceFit;
+        private Vector2 _customSurfaceFitBox;
+
+        public void SetCustomSurfaceFit(Vector2 maxWorldSize)
+        {
+            if (maxWorldSize.x > 0f && maxWorldSize.y > 0f)
+            {
+                _hasCustomSurfaceFit = true;
+                _customSurfaceFitBox = maxWorldSize;
+                RefreshPresentationScale();
+            }
+        }
+
+        public void ClearCustomSurfaceFit()
+        {
+            _hasCustomSurfaceFit = false;
+            _customSurfaceFitBox = Vector2.zero;
+            RefreshPresentationScale();
+        }
 
         // Sprite import density varies by family. A serving retains its size on counters, trays and tables.
         public void RefreshPresentationScale()
         {
             if (dishRenderer == null || dishRenderer.sprite == null) return;
-            Vector3 localScale = ServingLocalScale(dishRenderer.sprite, transform.parent);
+            Vector3 localScale = _hasCustomSurfaceFit
+                ? FitLocalScale(dishRenderer.sprite, transform.parent, _customSurfaceFitBox)
+                : ServingLocalScale(dishRenderer.sprite, transform.parent);
             transform.localScale = localScale;
             motionAnimator?.SetBaseTransform(transform.localPosition, localScale);
+        }
+
+        public static Vector3 FitLocalScale(Sprite sprite, Transform parent, Vector2 maxWorldSize)
+        {
+            if (sprite == null) return Vector3.one;
+            Vector2 size = sprite.bounds.size;
+            if (size.x <= 0.0001f || size.y <= 0.0001f) return Vector3.one;
+            float scale = Mathf.Min(maxWorldSize.x / size.x, maxWorldSize.y / size.y);
+            Vector3 parentScale = parent != null ? parent.lossyScale : Vector3.one;
+            return new Vector3(
+                scale / Mathf.Max(0.001f, Mathf.Abs(parentScale.x)),
+                scale / Mathf.Max(0.001f, Mathf.Abs(parentScale.y)),
+                1f);
         }
 
         public static Vector3 ServingLocalScale(Sprite sprite, Transform parent, float worldSize = ServingWorldSize)

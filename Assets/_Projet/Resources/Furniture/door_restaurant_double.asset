@@ -25,8 +25,8 @@ MonoBehaviour:
   sizeX: 2
   sizeY: 1
   maxDinersCapacity: 0
-  cost: 120
-  sellPrice: 60
+  cost: 14970
+  sellPrice: 7485
   unlockLevel: 1
   comfortRating: 10
   description: "Puertas batientes dobles de madera noble y ventanales de cristal para la entrada principal del restaurante."
