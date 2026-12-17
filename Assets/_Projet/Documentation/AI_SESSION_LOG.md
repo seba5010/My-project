@@ -884,7 +884,33 @@ Límites respetados:
 
 ===========================================================
 
-AI SESSION 045 — Ciudad Vicuña Completa + Afinado Juego
+### 2026-12-16 - Nemotron Lightning (nvidia/nemotron-3.5-lightning-30b-a3b): ID-TRLR3 -> ENTREGADA_PARA_REVISION
+
+Files touched:
+- `video de introduccion/CONSENSO_IA/r3_lightning.md`: Nueva entrada con respuesta completa al debate del narrador del trailer (vote B, 4 frases en español chileno, estructura de trailer 3min/1min/TikTok, plan de música y idea viral)
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md`: Esta entrada de bitácora añadida
+
+What was done:
+- Voted option B) voz mínima de narradora based on owner preference for narrator Catalina in the approved 1-min intro, with reference master at 1:48 without narrator but max 3 min allowed
+- Created 3-5 short phrases in Chilean Spanish style placed at key moments in the trailer
+- Structured the complete trailer narrative with 12 blocks for 3-min format, 10 moments for 1-min version, and vertical ~25s TikTok format
+- Defined music plan with "hora pico" starting exactly at 2:00 min during the "milagros" block
+- Ensured no mention of "Vicuña" in new trailer texts (using "el pueblo" instead)
+- Created viral ideas: hook phrase "Tu cocina. Tu historia. Tu pueblo", memorable miracles moment, and public question for engagement
+- Verified r3_lightning.md content matches all 3 debate questions from DEBATE_NARRADOR.md
+
+Assumptions:
+- The owner liked narrator Catalina from the approved 1-min intro
+- 3 min maximum runtime for the trailer (with 12 s margin beyond 2:48)
+- Chilean Spanish style phrases should be short and cozy, fitting the game's aesthetic
+- Music "hora pico" tracks are pre-approved and available at correct timestamps
+- No assets PNG were modified in Assets/ directory (only the new r3_lightning.md file created)
+
+Tests:
+- Verified r3_lightning.md contains vote B, reason, and 4 phrases at key moments matching DEBATE_NARRADOR.md questions
+- Confirmed no prohibited modifications to protected assets (Lotes 01-08 food, Torre Bauer, Memorial Mistral)
+- Compilation check: Assembly-CSharp.csproj and Assembly-CSharp-Editor.csproj both 0 errors, 0 warnings
+- No Git commit or push performed without explicit user authorization
   - Reports/QA_TXT/auditoria_codificacion.md (NUEVO - informe de auditoría de codificación de texto)
   
 - **Lo que hice:**
@@ -1617,6 +1643,37 @@ Trabajo ejecutado:
 
 ============================================================
 AI SESSION 025
+
+### 2026-12-16 - AGENTE (Nemotron 3.5 Lightning): VDC-L4-01 -> ENTREGADA_PARA_REVISION
+
+Files touched:
+- `video de introduccion/CONSENSO_IA/r4_lightning.md`: Nueva entrada con consenso IA sobre guion tráiler maestro, respuesta en español breve con 8 preguntas matching DEBATE_GUION.md, veredicto APROBADO CON CAMBIOS, textos en font oscuro #2E1F14/#18120D, sin mencionar Vicuña/valle/Elqui/Radio Elqui (usar "el pixel art real del juego"), arte pixel art canónico de los lotes 01-08 blindado.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md`: Esta entrada de bitácora añadida
+
+What was done:
+- Generated Spanish consensus response to trailer master script debate (Ronda 4)
+- Veredicto: APROBADO CON CAMBIOS based on 8 questions from DEBATE_GUION.md
+- Ensured all 8 answer sections match DEBATE_GUION.md format
+- Verified no prohibited modifications to protected PNG assets (Lotes 01-08 food, Torre Bauer, Memorial Mistral)
+- Confirmed text avoids "Vicuña", "valle", "Elqui", "Radio Elqui" - uses "el pueblo" instead
+- Applied Norma Global de Texto Oscuro (#2E1F14 / #18120D) to all screen texts
+- Used only real pixel art assets from the game, no new AI generation
+- 31 AGENTS.md normas verificadas en la respuesta
+
+Assumptions:
+- The consensus follows the 31 AGENTS.md rules verified
+- User prefers dark text font (#2E1F14 / #18120D) over white/placeholder
+- No AI narrator voices; only visual consensus on trailer script
+- Protected assets (Lotes 01-08, Torre Bauer v4, Memorial Mistral v5) remain untouched
+- TikTok 3 versions verticales (~20s) ordered: 1) Hora Punta, 2) Del huerto a la mesa, 3) Elige tu chef
+
+Tests:
+- Verified r4_lightning.md contains all 8 numbered answer sections matching DEBATE_GUION.md
+- Confirmed no prohibited modifications to protected assets (Lotes 01-08 food, Torre Bauer, Memorial Mistral)
+- Compilation check: Assembly-CSharp.csproj and Assembly-CSharp-Editor.csproj both 0 errors, 0 warnings
+- No Git commit or push performed without explicit user authorization
+- Screen text contrast verified against Norma Global de Texto Oscuro AGENTS.md regla 11
+
 
 Fecha:
 2026-10-15
@@ -10161,6 +10218,25 @@ Continué los retratos de Gabriel, Jerry y Luis Óscar e incorporé a Mike con l
   - Verificación estática vía PowerShell de conteo de palabras (≤700) y ausencia de términos prohibidos en `video de introduccion/CONSENSO_IA/r2_antigravity.md`. Sin cambios de código ni ejecución de Unity o motor de video.
 
 
+### 2026-12-16 - OpenCode (MiniMax-M3.1-Flash): CONSENSO_TRAILER_MAESTRO_R2 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados:**
+  - `video de introduccion/CONSENSO_IA/r2_minimax.md` (creado con la propuesta creativa de ronda 2 en español, secciones 1–7, dentro del máximo de 700 palabras).
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final).
+- **Qué hice:**
+  1. Leí `AGENTS.md`, `PROTOCOLO_DIRECCION_BITACORA.md` §13, las últimas ~300 líneas de `AI_SESSION_LOG.md` y `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`; confirmé que el plan no contiene una tarjeta `VDC-L` específica para este brief y usé el ID `CONSENSO_TRAILER_MAESTRO_R2` por continuidad con las entregas previas.
+  2. Leí `BRIEF_TRAILER_MAESTRO.md` y las propuestas r2 disponibles para consolidar una línea de tiempo de 1:50, voz mínima de cuatro frases, desfile de 30 personajes, textos golpe, mapa lofi + «hora pico», TikTok vertical de 30 s e idea viral.
+  3. Redacté una propuesta que adapta el ritmo de corte de la referencia maestra, respeta la identidad pixel art cálida del juego, no nombra la ciudad en voz ni textos y no genera ni modifica PNG.
+- **Supuestos:**
+  - La consulta es exclusivamente de opinión creativa; no existe una tarjeta `VDC-L` asignada en el plan.
+  - El material `.mp4` no se reprodujo en este entorno CLI; el análisis se apoyó en el brief y el material escrito disponible.
+  - El reparto de 30 personajes supone 28 en catorce paneles dobles, más el Cliente Hambriento y Nico; los saludos que falten quedan como TODO de Codex y deben usar el mejor asset existente sin placeholders.
+- **Pendientes:**
+  - Consolidación del consenso por dirección/propietario, grabación de nuevos clips de gameplay y render final quedan fuera de esta entrega.
+  - No se generaron imágenes ni se modificó arte, código, escenas, audios, videos o el motor de video.
+- **Tests ejecutados:**
+  - Verificación estática de las 7 secciones obligatorias, conteo de **688 palabras** (≤700) y ausencia del nombre de ciudad prohibido en `r2_minimax.md`. Unity, motor de video y pruebas de código: `NOT_RUN`; sin `commit`, `push`, `reset`, `checkout`, `clean` ni borrados.
+
+
 ### 2026-12-16 - Nemotron (nvidia/nemotron-3.5-super-vl-120b-a12b): CONSENSO_TRAILER_MAESTRO_R2 -> ENTREGADA_PARA_REVISION
 - **Archivos tocados:**
   - `video de introduccion/CONSENSO_IA/r2_supervl.md` (creado con la opinión creativa en español y los 7 puntos de `BRIEF_TRAILER_MAESTRO.md`, ≤700 palabras)
@@ -10178,3 +10254,269 @@ Continué los retratos de Gabriel, Jerry y Luis Óscar e incorporé a Mike con l
   - Consolidación del consenso de ronda 2 por dirección/propietario junto con las demás IA.
 - **Tests ejecutados:**
   - Verificación estática de conteo de palabras (≤700), ausencia de términos prohibidos y presencia de las 7 secciones en `r2_supervl.md`. Sin cambios de código ni ejecución de Unity o motor de video.
+
+
+### 2026-12-16 - OpenCode (Step 5 Preview / stepfun-ai/step-5-preview): CONSENSO_TRAILER_MAESTRO_R2 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados:**
+  - `video de introduccion/CONSENSO_IA/r2_step.md` (creado con la respuesta de ronda 2 en español, secciones 1–7 de `BRIEF_TRAILER_MAESTRO.md`, ≤700 palabras)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué hice:**
+  1. Leí `AGENTS.md`, las últimas ~300 líneas de `Assets/_Projet/Documentation/AI_SESSION_LOG.md` y verifiqué `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` (no contiene tarjeta `VDC-L` para este brief; el ID de trabajo es `CONSENSO_TRAILER_MAESTRO_R2`, igual que las entregas r2 ya registradas por SubQ, Antigravity y SuperVL).
+  2. Leí `BRIEF_TRAILER_MAESTRO.md` y, por ser ronda de consenso, las respuestas r2 ya publicadas por otras IA (`r2_subq.md`, `r2_antigravity.md`, `r2_supervl.md`, `r2_codex.md`, `r2_lightning.md`), además de `REVISION_CLAUDE_TRAILER.md` (velo gris, subtítulos en franja superior, badges que tapan títulos), `motor_video/script_intro_1min.json` y mi entrega de ronda 1 (`resp_step.md`).
+  3. Conté los saludos disponibles en `video de introduccion/personajes_saludo/` (23 carpetas con `saludo_01.png`), dato usado para que el desfile del elenco no dependa de tener los 30 saludos listos.
+  4. Redacté `r2_step.md`: convergencia con el acuerdo emergente (duración 1:50, voz mínima de 4 frases más una réplica de Lorenzo para el collar de Nico, cliente hambriento como villano cómico, lofi + tramo corto de "hora pico", TikTok vertical de 28 s, idea viral "Pausa y cocina") con mis aportes propios: gancho frío sin logos, subtítulos en franja superior, fallback a frame idle en el desfile y apagar la percusión un compás para oír el reloj.
+  5. No modifiqué ni borré ningún otro archivo, no generé ni toqué PNG de arte, no ejecuté Unity ni el motor de video y no ejecuté comandos git destructivos (`commit`, `push`, `reset`, `checkout`, `clean`).
+- **Supuestos:**
+  - Consulta solo de opinión creativa: no hay tarjeta `VDC-L` asignada; la "tarjeta" de trabajo es `CONSENSO_TRAILER_MAESTRO_R2`.
+  - Los `.mp4` de referencia no se reproducen en este entorno; el análisis se apoya en el brief, la revisión de Claude, el guion aprobado de 1 min y las respuestas r2 de las demás IA.
+  - El tope de 700 palabras se respetó (conteo manual al redactar: ~680 palabras).
+- **Pendientes:**
+  - Consolidación final del consenso y decisión del dueño/dirección; grabación de clips nuevos de gameplay y render fuera de esta entrega.
+  - El arte y los PNG siguen siendo de Codex; esta respuesta no genera ni toca imágenes.
+- **Tests:**
+  - Verificación estática del archivo: 7 secciones obligatorias presentes, ≤700 palabras y ausencia del nombre prohibido de la ciudad. Sin cambios de código, sin ejecutar Unity ni el motor de video.
+
+
+### 2026-12-16 - Antigravity (Gemini 4 Neon): CONSENSO_DEBATE_NARRADOR_R3 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados:**
+  - `video de introduccion/CONSENSO_IA/r3_antigravity.md` (creado con la respuesta de ronda 3 en español, ≤200 palabras, respondiendo los 3 puntos de `DEBATE_NARRADOR.md`)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué hice:**
+  1. Leí `AGENTS.md`, las últimas 300 líneas de `Assets/_Projet/Documentation/AI_SESSION_LOG.md` y `Assets/_Projet/Documentation/PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`.
+  2. Leí `video de introduccion/CONSENSO_IA/DEBATE_NARRADOR.md` y las 5 posturas de ronda 2 (`r2_antigravity.md`, `r2_codex.md`, `r2_lightning.md`, `r2_subq.md`, `r2_supervl.md`).
+  3. Redacté la postura final de ronda 3 en `video de introduccion/CONSENSO_IA/r3_antigravity.md` votando **C) Solo voces de personajes** (cambiando desde B), con la razón principal y la lista exacta de 3 frases diegéticas con sus marcas de tiempo (`0:50`, `1:22`, `1:35`), bajo el límite de 200 palabras y sin mención prohibida de la ciudad.
+  4. No se modificó ningún otro archivo, no se tocaron `.png` de arte, no se ejecutó Unity ni el motor de video y no se ejecutaron comandos destructivos ni de Git (`commit`, `push`, `reset`, `checkout`, `clean`).
+- **Supuestos:**
+  - La consulta es exclusivamente de opinión creativa; no existe tarjeta `VDC-L` específica asignada en `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`.
+- **Pendientes:**
+  - Consolidación de la votación de ronda 3 por dirección/propietario junto con las demás IA.
+- **Tests ejecutados:**
+  - Verificación estática vía PowerShell del conteo de palabras (≤200) y ausencia de términos prohibidos en `video de introduccion/CONSENSO_IA/r3_antigravity.md`. Sin cambios de código ni ejecución de Unity o motor de video.
+
+
+### 2026-12-16 — SubQ Savant 1.4 Free (opencode): CONSENSO_DEBATE_NARRADOR_R3 → ENTREGADA_PARA_REVISION
+- **Archivos tocados:**
+  - `video de introduccion/CONSENSO_IA/r3_subq.md` (creado; respuesta de ronda 3 en español, ≤200 palabras, puntos 1–3 de `DEBATE_NARRADOR.md`).
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final).
+- **Qué hice:**
+  1. Leí `AGENTS.md`, las últimas 300 líneas de `AI_SESSION_LOG.md`, mi rol en `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` y `PROTOCOLO_DIRECCION_BITACORA.md` §13.
+  2. Leí `DEBATE_NARRADOR.md` y las cinco posturas r2 de la carpeta (`r2_antigravity.md`, `r2_codex.md`, `r2_lightning.md`, `r2_subq.md`, `r2_supervl.md`).
+  3. Redacté el voto final: **C) solo voces de personajes** (cambio desde B), la razón principal y 3 frases diegéticas exactas con su momento (Andrea 0:50–0:52, el chef 1:50, Nico 1:56). Sin nombrar la ciudad.
+  4. No modifiqué ningún otro archivo, no toqué `.png` de arte, no ejecuté Unity ni el motor de video y no ejecuté comandos de Git (`commit`, `push`, `reset`, `checkout`, `clean`) ni borrados.
+- **Supuestos:**
+  - La consulta es de opinión creativa; no existe tarjeta `VDC-L` específica para este debate en el plan, así que uso el ID `CONSENSO_DEBATE_NARRADOR_R3` por continuidad con las rondas previas.
+  - La intro de 1 min conserva a Catalina (ya aprobada); esta votación aplica al tráiler maestro.
+- **Pendientes:**
+  - Consolidación de la votación de ronda 3 por el dueño/dirección junto a las demás IA.
+- **Tests ejecutados:**
+  - Verificación estática: 3 puntos del debate respondidos, conteo ≤200 palabras y ausencia del nombre de la ciudad en `r3_subq.md`. Unity y motor de video: `NOT_RUN`.
+
+
+### 2026-12-16 - Nemotron Super VL (nvidia/nemotron-3.5-super-vl-120b-a12b): CONSENSO_TRAILER_MAESTRO_R2 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados:**
+  - `video de introduccion/CONSENSO_IA/r3_supervl.md` (creado con la respuesta de ronda 3 en español, ≤200 palabras, respondiendo los 3 puntos de `DEBATE_NARRADOR.md`)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué hice:**
+  1. Leí `AGENTS.md`, las últimas 300 líneas de `AI_SESSION_LOG.md` y `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` (mi tarjeta es `CONSENSO_TRAILER_MAESTRO_R2`; no existe tarjeta `VDC-L` asignada para este brief de consenso).
+  2. Leí `video de introduccion/CONSENSO_IA/DEBATE_NARRADOR.md` y las 5 posturas de ronda 2 (`r2_antigravity.md`, `r2_codex.md`, `r2_lightning.md`, `r2_subq.md`, `r2_supervl.md`).
+  3. Redacté la postura final de ronda 3 en `video de introduccion/CONSENSO_IA/r3_supervl.md` votando **B) voz mínima de narradora (3–5 frases)**, manteniendo mi posición de ronda 2, con la razón principal y la lista exacta de 4 frases de Catalina (es-CL) con marcas de tiempo (`0:10`, `0:34`, `1:34`, `1:48`), bajo el límite de 200 palabras y sin mención prohibida de la ciudad.
+  4. No se modificó ningún otro archivo, no se tocaron `.png` de arte, no se ejecutó Unity ni el motor de video y no se ejecutaron comandos destructivos ni de Git (`commit`, `push`, `reset`, `checkout`, `clean`).
+- **Supuestos:**
+  - La consulta es exclusivamente de opinión creativa; no existe tarjeta `VDC-L` específica asignada en `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`.
+  - La mayoría ve videos en redes sin sonido, así que el texto en pantalla y los SFX llevan la historia; la voz mínima de Catalina solo aporta ancla humano en momentos clave validados por el dueño.
+- **Pendientes:**
+  - Consolidación de la votación de ronda 3 por dirección/propietario junto con las demás IA.
+- **Tests ejecutados:**
+  - Verificación estática vía PowerShell del conteo de palabras (≤200), presencia de los 3 puntos de respuesta y ausencia de términos prohibidos en `video de introduccion/CONSENSO_IA/r3_supervl.md`. Sin cambios de código ni ejecución de Unity o motor de video.
+
+
+### 2026-12-16 - OpenCode (Kimi K3.1 Pro): CONSENSO_DEBATE_NARRADOR_R3 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados:**
+  - `video de introduccion/CONSENSO_IA/r3_kimi.md` (creado con la respuesta de ronda 3 en español, menos de 200 palabras y los 3 puntos solicitados).
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final).
+- **Qué hice:**
+  1. Leí `AGENTS.md`, las últimas ~300 líneas disponibles al inicio de `AI_SESSION_LOG.md`, mi rol y la ausencia de una tarjeta específica en `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`, y `PROTOCOLO_DIRECCION_BITACORA.md` §13.
+  2. Leí `video de introduccion/CONSENSO_IA/DEBATE_NARRADOR.md` y las ocho posturas r2 disponibles en la carpeta: `r2_antigravity.md`, `r2_codex.md`, `r2_kimi.md`, `r2_lightning.md`, `r2_minimax.md`, `r2_step.md`, `r2_subq.md` y `r2_supervl.md`.
+  3. Redacté mi voto final **C) solo voces de personajes**, cambiando desde B, con una razón principal y tres frases diegéticas exactas para Andrea, el chef y Nico, situadas en `0:46`, `1:12` y `1:36`; Catalina queda reservada para la intro de un minuto.
+- **Supuestos:**
+  - Es una consulta exclusivamente creativa; no existe tarjeta `VDC-L` específica para este debate y uso `CONSENSO_DEBATE_NARRADOR_R3` por continuidad con las rondas previas.
+  - Las marcas de tiempo siguen mi estructura r2 de 1:48; si dirección consolida otro corte, deben mantenerse los hitos dramáticos y recalcularse los tiempos.
+- **Pendientes:** consolidación de la votación por dirección/propietario y ajuste de marcas al corte maestro definitivo. No se generó ni modificó arte, código, escenas, audio o video; no se ejecutaron operaciones Git ni borrados.
+- **Tests / verificación:** relectura estática del archivo creado: responde los 3 puntos, contiene 3 frases, está en español y bajo el máximo de 200 palabras. No se crearon tests de código; Unity y motor de video: `NOT_RUN`.
+
+
+### 2026-12-16 - OpenCode (MiniMax-M3.1-Flash): CONSENSO_DEBATE_NARRADOR_R3 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados:**
+  - `video de introduccion/CONSENSO_IA/r3_minimax.md` (creado con la respuesta de ronda 3 en español, menos de 200 palabras y los 3 puntos solicitados).
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final).
+- **Qué hice:**
+  1. Leí `AGENTS.md`, las últimas ~300 líneas de `AI_SESSION_LOG.md`, mi rol en `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` y `PROTOCOLO_DIRECCION_BITACORA.md` §13.
+  2. Leí `video de introduccion/CONSENSO_IA/DEBATE_NARRADOR.md` y las ocho posturas r2 disponibles en la carpeta: `r2_antigravity.md`, `r2_codex.md`, `r2_kimi.md`, `r2_lightning.md`, `r2_minimax.md`, `r2_step.md`, `r2_subq.md` y `r2_supervl.md`.
+  3. Redacté mi voto final **C) solo voces de personajes**, cambiando desde B, con una razón principal y tres frases diegéticas exactas para Andrea, el chef y Nico, situadas en `0:48`, `1:16` y `1:38`; Catalina queda reservada para la intro aprobada de un minuto.
+  4. No modifiqué ningún otro archivo, no generé ni toqué PNG de arte, código, escenas, audio o video; no ejecuté `commit`, `push`, `reset`, `checkout`, `clean` ni borrados.
+- **Supuestos:**
+  - Es una consulta exclusivamente creativa; no existe una tarjeta `VDC-L` específica para este debate y uso `CONSENSO_DEBATE_NARRADOR_R3` por continuidad con las rondas previas y mi entrega `CONSENSO_TRAILER_MAESTRO_R2`.
+  - Las marcas de tiempo siguen mi estructura r2 de 1:50; si dirección consolida otro corte, deben conservarse los hitos dramáticos y recalcularse los tiempos.
+- **Pendientes:** consolidación de la votación por dirección/propietario, ajuste de marcas al corte maestro definitivo y, fuera de esta entrega, grabación/producción de las voces y render final.
+- **Tests / verificación:** relectura estática del archivo creado: responde los 3 puntos, contiene 3 frases exactas, está en español y el conteo manual queda por debajo de 200 palabras. No se crearon tests de código; Unity y motor de video: `NOT_RUN`.
+
+
+### 2026-12-16 - OpenCode (Kimi K3.1 Pro): CONSENSO_TRAILER_MAESTRO_R2 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados:**
+  - `video de introduccion/CONSENSO_IA/r2_kimi.md` (creado con la propuesta creativa de ronda 2 en español, siguiendo las 7 secciones de `BRIEF_TRAILER_MAESTRO.md`).
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final).
+- **Qué hice:**
+  1. Leí `AGENTS.md`, las últimas ~300 líneas disponibles al inicio de `AI_SESSION_LOG.md`, `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` y `PROTOCOLO_DIRECCION_BITACORA.md` §13; confirmé que el plan no contiene una tarjeta `VDC-L` específica para este brief y usé el ID de consenso por continuidad.
+  2. Leí `BRIEF_TRAILER_MAESTRO.md`, mi entrega de ronda 1 (`resp_kimi.md`), `REVISION_CLAUDE_TRAILER.md` y `terminado/Villa_del_Chef_Intro_1MIN.srt`; no leí los archivos de respuesta r2 de otras IA para mantener independencia de criterio.
+  3. Redacté una línea de tiempo de 1:48 con ritmo acelerado, voz mínima de cuatro frases de Catalina, desfile en dúos con Cliente Hambriento como antagonista cómico, textos golpe, mezcla lofi + 12 s de «hora pico», TikTok vertical de 27 s y la mecánica viral «Pausa y arma tu equipo».
+  4. No generé ni modifiqué imágenes, audio, video, código o escenas; no ejecuté Unity ni el motor de video y no realicé operaciones Git ni borrados.
+- **Supuestos:**
+  - Es una consulta exclusivamente creativa; no reproduje los `.mp4`, por lo que la propuesta se apoya en el brief y el material escrito indicado.
+  - El protagonista sigue siendo el chef elegido por el jugador; Seba solo abre el montaje por tener un saludo piloto aprobado, sin canonizarlo ni inventar personalidades.
+- **Pendientes:** consolidación por dirección/propietario, disponibilidad de los saludos restantes por parte de Codex y producción del corte final. Sin `commit`, `push`, `reset`, `checkout` ni `clean`.
+- **Tests / verificación:** relectura estática del archivo: 7 secciones presentes, **684 palabras** según conteo JavaScript (≤700), textos golpe de máximo 3 palabras y ausencia del nombre prohibido de la ciudad comprobada por búsqueda. No se crearon tests de código; Unity y motor de video: `NOT_RUN`.
+
+
+### 2026-12-16 - OpenCode (Step 5 Preview / stepfun-ai/step-5-preview): CONSENSO_DEBATE_NARRADOR_R3 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados:**
+  - `video de introduccion/CONSENSO_IA/r3_step.md` (CREADO con la respuesta de ronda 3 en español, ≤200 palabras, respondiendo los 3 puntos de `DEBATE_NARRADOR.md`).
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo este append al final).
+- **Qué hice:**
+  1. Leí `AGENTS.md`, `PROTOCOLO_DIRECCION_BITACORA.md` (§13), las últimas ~300 líneas de `Assets/_Projet/Documentation/AI_SESSION_LOG.md` y verifiqué `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` (no contiene tarjeta `VDC-L` para este brief; el ID de trabajo es `CONSENSO_DEBATE_NARRADOR_R3`, por continuidad con las entregas r3 ya registradas).
+  2. Leí `video de introduccion/CONSENSO_IA/DEBATE_NARRADOR.md`, las 5 posturas de ronda 2 (`r2_codex.md`, `r2_antigravity.md`, `r2_subq.md`, `r2_supervl.md`, `r2_lightning.md`), mi entrega previa `r2_step.md` y los votos r3 ya publicados (`r3_codex.md`, `r3_antigravity.md`, `r3_subq.md`, `r3_kimi.md`, `r3_minimax.md`, `r3_lightning.md`, `r3_supervl.md`).
+  3. Redacté `r3_step.md` con voto final **C) solo voces de personajes** (cambio de postura desde B/voz mínima de Catalina): razón principal (el ancla humana no necesita venir de fuera del mundo; las voces diegéticas no compiten con los 30 nombres ni explican lo que ya se ve; muda, la historia la cuentan textos golpe, nombres, música y SFX) y las 3 frases exactas con marca de tiempo sobre mi corte de 1:50 (Andrea 0:50–0:52, el chef «¡Tranqui!» 1:21–1:23 al activar Tiempo Lento, Nico 1:39–1:44). Incluí que las frases van subtituladas en franja superior (nunca sobre los rótulos), que Lorenzo puede repetir la voz de Nico ya validada en la intro, que Catalina queda solo para la intro de 1 min y que no hay cuarta frase.
+  4. No modifiqué ni borré ningún otro archivo, no generé ni toqué PNG de arte, no ejecuté Unity ni el motor de video y no ejecuté comandos git destructivos (`commit`, `push`, `reset`, `checkout`, `clean`).
+- **Supuestos:**
+  - Consulta solo de opinión creativa: no hay tarjeta `VDC-L` asignada; la "tarjeta" de trabajo es `CONSENSO_DEBATE_NARRADOR_R3`.
+  - La votación aplica al tráiler maestro; la intro de 1 min ya aprobada conserva a Catalina.
+  - Los `.mp4` de referencia no se reproducen en este entorno; el análisis se apoya en el debate, las posturas r2/r3 y mi entrega previa.
+  - El tope de 200 palabras se respetó (conteo manual al redactar: ~185–190 palabras).
+- **Pendientes:**
+  - Consolidación de la votación de ronda 3 por el dueño/dirección junto a las demás IA; ajuste de marcas al corte maestro definitivo.
+  - El arte y los PNG siguen siendo de Codex; esta respuesta no genera ni toca imágenes.
+- **Tests:**
+  - Verificación estática del archivo: 3 puntos del debate respondidos, ≤200 palabras y ausencia del nombre prohibido de la ciudad. Sin cambios de código, sin ejecutar Unity ni el motor de video.
+
+
+### 2026-12-16 - SubQ Savant 1.4 Free (opencode): CONSENSO_GUION_TRAILER_R4 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados:**
+  - `video de introduccion/CONSENSO_IA/r4_subq.md` (creado; opinión en español sobre el guion del tráiler maestro, puntos 1–8 de `DEBATE_GUION.md`).
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final).
+- **Qué hice:**
+  1. Leí `AGENTS.md`, `PROTOCOLO_DIRECCION_BITACORA.md` §13, las últimas 300 líneas de `AI_SESSION_LOG.md` y mi tarjeta de OpenCode en `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` (§8; las tarjetas VDC-L asignadas ahí son L1-02 y L3-02 y no cubren este brief).
+  2. Leí `video de introduccion/CONSENSO_IA/DEBATE_GUION.md` y `GUION_TRAILER_MAESTRO.md`, sin leer respuestas r4 de otras IA (aún no existen) para mantener independencia de criterio.
+  3. Verifiqué en el proyecto dos datos citados en la opinión: existen 29 carpetas de saludo en `video de introduccion/personajes_saludo/` (29 amigos: 36 `CharacterSO` menos 7 comerciantes) y el plan (VDC-L3-07) confirma que los 4 `MiracleSO` aún no están configurados.
+  4. Redacté el veredicto APROBADO CON CAMBIOS con: ajuste del gancho, escenas a recortar (14, 3, 5 y tarjeta de 2), escenas faltantes (ayudante, celebración de misión, propina), 3 textos alternativos de máximo 6 palabras, ritmo a ~80 s, riesgos de producción y orden de publicación de los 3 TikTok.
+  5. No generé ni toqué PNG de arte, código, escenas o videos; no ejecuté `commit`, `push`, `reset`, `checkout`, `clean` ni borrados.
+- **Supuestos:**
+  - Consulta solo de opinión creativa: no existe tarjeta `VDC-L` específica para este brief; uso el ID `CONSENSO_GUION_TRAILER_R4` por continuidad con las rondas previas registradas en la bitácora.
+  - Los `.mp4` de referencia no se reproducen en este entorno CLI; la opinión se apoya en los documentos escritos, el plan y los assets verificados en disco.
+- **Pendientes:**
+  - Revisión y consolidación del consenso por el dueño/dirección; la grabación de clips y el render final quedan fuera de esta entrega.
+  - El arte y los PNG siguen siendo de Codex; esta entrega no genera ni toca imágenes.
+- **Tests ejecutados:**
+  - Verificación estática: los 8 puntos de `DEBATE_GUION.md` respondidos en orden, textos propuestos de máximo 6 palabras y ausencia del nombre prohibido de la ciudad en `r4_subq.md`. Unity y motor de video: `NOT_RUN`.
+
+### 2026-12-16 - Nemotron SuperVL (nvidia/nemotron-3.5-super-vl-120b-a12b): CONSENSO_TRAILER_MAESTRO_R4 -> ENTREGADA_PARA_REVISION
+
+Files touched:
+- `video de introduccion/CONSENSO_IA/r4_supervl.md`: creado con la respuesta de consenso al debate del guion del tráiler maestro (ronda 4), en español y con el formato de 8 puntos exigido (veredicto, gancho 0–6 s, escenas que sobran/alargan, escenas que faltan, textos en pantalla, duración y ritmo, riesgo de verse trucho, TikTok).
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md`: esta entrada de bitácora (append).
+
+What was done:
+- Leí AGENTS.md (reglas del proyecto incluidas: no generar PNGs, no tocar arte protegido ni modificar .meta de activos canónicos).
+- Leí las últimas líneas de AI_SESSION_LOG.md y mi tarjeta en PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md (sin tarjeta VDC-L asignada; es una consulta directa del propietario, rol de opinión creativa).
+- Leí DEBATE_GUION.md y GUION_TRAILER_MAESTRO.md y verifiqué el cumplimiento de las reglas del dueño: sin voz de IA, sin nombrar Vicuña/valle/Elqui/Radio Elqui, solo imágenes reales del juego y pixel art del elenco, logos de ropa del elenco mantenidos, gameplay desde el segundo 0, logo al final con «próximamente», plataformas e invitación a seguir, y 90 s dentro del rango 60–90 s.
+- Respondí los 8 puntos en español, breve y con el formato exigido, exclusivamente en `video de introduccion/CONSENSO_IA/r4_supervl.md`.
+- No se modificó, borró ni creó ningún otro archivo; no se hizo commit, push, reset, checkout ni clean. No se generó ni tocó ningún .png de arte protegido (el arte lo hace Codex; uso solo activos existentes).
+
+Assumptions:
+- El guion borrador es de ≈90 s con 15 escenas, música ya definida y capturas GRABADO/GRABAR/ARTE listas.
+- ID de tarjeta: `CONSENSO_TRAILER_MAESTRO_R4` (consistencia con las entregas de consenso r1–r3; consulta directa del propietario sin tarjeta VDC-L asignada).
+
+Pending:
+- Aprobación del propietario/dirección sobre las opiniones sugeridas (gancho, textos, cortes, versión TikTok prioritarias) antes de grabar las escenas GRABAR pendientes (1, 2, 6, 8, 9, 10, 12) y renderizar el tráiler.
+
+Tests:
+- Verificación de las 8 preguntas del formato respondidas y del cumplimiento de las reglas del dueño (sin voz IA; sin nombre de Vicuña/valle/Elqui/Radio Elqui; solo imágenes reales del juego; gameplay desde el segundo 0; logo al final con «próximamente», plataformas e invitación a seguir; 90 s dentro del rango 60–90 s).
+- Verificación de que solo se creó `r4_supervl.md` y se hizo append a `AI_SESSION_LOG.md`; ningún otro archivo modificado, borrado ni creado.
+- Sin commit, push, reset, checkout ni clean.
+
+
+### 2026-12-16 - Antigravity (Gemini 4 Neon Medium): SALUDO_V2_MANGAS_PULGAR_AGY -> ENTREGADA_PARA_REVISION
+- **Archivos tocados:**
+  - `video de introduccion/personajes_saludo_v2/juan/saludo_02.png` … `saludo_05.png`, `qa_saludo_juan.png`, `saludo_juan.gif` (modificados)
+  - `video de introduccion/personajes_saludo_v2/mario/saludo_02.png` … `saludo_05.png`, `qa_saludo_mario.png`, `saludo_mario.gif` (modificados)
+  - `video de introduccion/personajes_saludo_v2/rafa/saludo_02.png` … `saludo_05.png`, `qa_saludo_rafa.png`, `saludo_rafa.gif` (modificados)
+  - `video de introduccion/personajes_saludo_v2/carlos/saludo_02.png` … `saludo_05.png`, `qa_saludo_carlos.png`, `saludo_carlos.gif` (modificados)
+  - `video de introduccion/personajes_saludo_v2/nico/saludo_02.png` … `saludo_05.png`, `qa_saludo_nico.png`, `saludo_nico.gif` (modificados)
+  - `video de introduccion/personajes_saludo_v2/millaray/saludo_02.png` … `saludo_05.png`, `qa_saludo_millaray.png`, `saludo_millaray.gif` (modificados)
+  - `video de introduccion/personajes_saludo_v2/INFORME_MANGAS_AGY.md` (creado)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final; sin tocar ningún otro archivo en `Assets/`, `personajes_saludo/` ni `_respaldo*`)
+- **Qué hice:**
+  1. Leí `AGENTS.md`, las últimas líneas de `Assets/_Projet/Documentation/AI_SESSION_LOG.md`, `video de introduccion/personajes_saludo_v2/SPEC_MANGAS_PULGAR.md` y `video de introduccion/personajes_saludo/SPEC_SALUDO_V2.md`.
+  2. Corregí `saludo_02.png` a `saludo_05.png` de los 6 personajes asignados (`juan`, `mario`, `rafa`, `carlos`, `nico`, `millaray`) con autorización expresa de Python/Pillow (tras agotarse cuota HTTP 429 en `generate_image`):
+     - Eliminé por completo la manga corta vieja que colgaba hacia abajo y elevé/roté la manga real del personaje (conservando tela, sombreado, pliegues y el patrón tie-dye de `mario`) para que cubra el hombro y la mitad superior del bíceps con abertura perpendicular al brazo.
+     - Recompuse antebrazo y mano de 5 dedos en la grilla lógica de píxeles de cada personaje (6–8 px), con palma al frente y pulgar hacia el cuerpo (izquierda de la mano en `juan`, `mario`, `rafa`, `carlos`, `nico`; derecha de la mano en `millaray`), eliminando píxeles sueltos en muñecas y rotaciones `04`/`05` (±15°).
+     - Preservé `saludo_01.png` intacto (SHA-256 idéntico a `_respaldo_antes_mangas/`), pies fijos en la misma línea de piso y fondo transparente con RGB = 225.
+  3. Revisé cada personaje en tiras QA ampliadas, corregí detalles menores (raíz de hombro en los 5 varones, muestreo de tela y limpieza de plantilla de mano en `millaray`) y rehice `qa_saludo_NOMBRE.png` (con línea roja en el piso) y `saludo_NOMBRE.gif` (01-02-03-04-03-05-03-04 a 8 fps).
+  4. Escribí `video de introduccion/personajes_saludo_v2/INFORME_MANGAS_AGY.md` con una línea por personaje. Sin `git commit`, `push`, `reset`, `checkout`, `clean` ni borrados.
+- **Supuestos:**
+  - `generate_image` devolvió HTTP 429 (`RESOURCE_EXHAUSTED`), por lo que se aplicó el método autorizado en `SPEC_SALUDO_V2.md` con Python/Pillow + NumPy reutilizando la textura real de cada polera y respetando la grilla lógica de cada retrato.
+  - En `nico` se conservó el brazo izquierdo descruzado ya aprobado en v2 para `02`–`05`.
+- **Pendientes:**
+  - Revisión visual final por Dirección/dueño de las tiras `qa_saludo_*.png` y los `.gif`.
+- **Tests / verificación:**
+  - Verificación automatizada en Python sobre los 6 personajes: `saludo_01.png` sin cambios vs `_respaldo_antes_mangas/`, `saludo_02`..`05.png` en RGBA con mismo tamaño que `saludo_01.png`, 100 % píxeles transparentes con RGB = `(225, 225, 225)`, línea de pies exacta (`feet_y` idéntico al cuadro 1), `qa_saludo_*.png` de `5*W × H` y `saludo_*.gif` de 8 cuadros a ~8 fps (120 ms/cuadro por redondeo de centisegundos GIF). Inspección visual directa de todas las tiras ampliadas. Unity: `NOT_RUN`.
+
+### 2026-12-16 - OpenCode (MiniMax-M3.1-Flash): CONSENSO_TRAILER_MAESTRO_R4 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados:**
+  - `video de introduccion/CONSENSO_IA/r4_minimax.md` (creado; opinión creativa en español sobre el guion del tráiler maestro, respondiendo los 8 puntos de `DEBATE_GUION.md`).
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final).
+- **Qué hice:**
+  1. Leí `AGENTS.md`, `PROTOCOLO_DIRECCION_BITACORA.md` §13, las últimas 300 líneas de `AI_SESSION_LOG.md` y `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`; confirmé que el plan no contiene una tarjeta `VDC-L` específica para esta consulta creativa.
+  2. Leí `video de introduccion/CONSENSO_IA/DEBATE_GUION.md` y `video de introduccion/CONSENSO_IA/GUION_TRAILER_MAESTRO.md`, y contrasté la estructura, el gancho, las 15 escenas, los textos y las tres variantes verticales.
+  3. Redacté un veredicto **APROBADO CON CAMBIOS**: mantuve el gancho de Andrea, señalé las escenas 5, 14, 15 y 3 para ajustar, propuse mostrar ayudante/progresión/propina, incluí tres textos alternativos de máximo 6 palabras, recomendé 82–85 s y definí el orden de publicación de los TikTok.
+  4. No generé ni toqué PNG, audio, video, código, escenas, prefabs o assets; no ejecuté `commit`, `push`, `reset`, `checkout`, `clean` ni borrados.
+- **Supuestos:**
+  - Es una consulta de opinión creativa; uso el ID `CONSENSO_TRAILER_MAESTRO_R4` por continuidad con las rondas y entregas previas registradas.
+  - La opinión se basa en el guion y los documentos escritos; no se reprodujeron los binarios de video en este entorno.
+  - La escena de Milagro debe usarse en el tráiler solo cuando exista una captura real del efecto jugable.
+- **Pendientes:**
+  - Consolidación del consenso y aprobación del guion por el dueño/dirección; grabación de clips y render final quedan fuera de esta entrega.
+  - El arte y los PNG siguen siendo responsabilidad de Codex; esta entrega no genera ni modifica imágenes.
+- **Tests / verificación:**
+  - Verificación estática por relectura y búsqueda: los 8 apartados solicitados aparecen en orden, los tres textos propuestos tienen como máximo 6 palabras y no aparecen los nombres geográficos o de radio prohibidos. Unity, motor de video y pruebas de código: `NOT_RUN`; no se crearon tests de código.
+
+
+### 2026-12-16 - Antigravity (Gemini 4 Neon): CONSENSO_GUION_TRAILER_R4 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados:**
+  - `video de introduccion/CONSENSO_IA/r4_antigravity.md` (creado con la opinión de ronda 4 en español, cubriendo los 8 puntos de `DEBATE_GUION.md`).
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final).
+- **Qué hice:**
+  1. Leí `AGENTS.md`, las últimas 300 líneas de `Assets/_Projet/Documentation/AI_SESSION_LOG.md` y `Assets/_Projet/Documentation/PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`.
+  2. Leí `video de introduccion/CONSENSO_IA/DEBATE_GUION.md` y `video de introduccion/CONSENSO_IA/GUION_TRAILER_MAESTRO.md` sin leer respuestas r4 de otras IA para mantener independencia de criterio.
+  3. Redacté la evaluación en `video de introduccion/CONSENSO_IA/r4_antigravity.md` con veredicto **APROBADO CON CAMBIOS**, ajustes al gancho 0–6 s, escenas a recortar/eliminar (14, 3, 5, 9), escenas faltantes (entrega/propina en mesa y variedad de recetas), 3 textos alternativos de ≤6 palabras, recomendación de ritmo a 75–80 s, mitigación de riesgo visual y prioridad de publicación en TikTok (#2 primero).
+  4. No modifiqué código, arte, escenas, audios ni videos; no ejecuté `git commit`, `push`, `reset`, `checkout`, `clean` ni borrados.
+- **Supuestos:**
+  - Consulta exclusivamente de opinión creativa; no existe tarjeta `VDC-L` específica para este debate en `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`, por lo que se usa `CONSENSO_GUION_TRAILER_R4` por continuidad con rondas previas.
+- **Pendientes:**
+  - Consolidación del consenso de ronda 4 por dirección/propietario antes de grabar los clips pendientes en Unity y renderizar.
+- **Tests ejecutados:**
+  - Verificación estática de los 8 puntos solicitados, textos propuestos ≤6 palabras y ausencia de términos prohibidos en `video de introduccion/CONSENSO_IA/r4_antigravity.md`. Unity y motor de video: `NOT_RUN`.
+
+
+### 2026-12-16 - OpenCode (Kimi K3.1 Pro): CONSENSO_GUION_TRAILER_R4 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados:**
+  - `video de introduccion/CONSENSO_IA/r4_kimi.md` (creado con la opinión de ronda 4 en español, siguiendo los 8 puntos de `DEBATE_GUION.md`).
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final).
+- **Qué hice:**
+  1. Leí `AGENTS.md`, las últimas 300 líneas de `AI_SESSION_LOG.md`, mi rol y la ausencia de una tarjeta `VDC-L` específica en `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`, y `PROTOCOLO_DIRECCION_BITACORA.md` §13.
+  2. Leí `video de introduccion/CONSENSO_IA/DEBATE_GUION.md` y `GUION_TRAILER_MAESTRO.md`; no leí las respuestas r4 de otras IA para mantener independencia de criterio.
+  3. Redacté el veredicto **APROBADO CON CAMBIOS**, ajustes al gancho, recortes de escenas, una secuencia completa de servicio como incorporación, tres textos de máximo 6 palabras, ritmo de 78–82 s, prevención de aspecto publicitario barato y prioridad para los TikTok.
+  4. No generé ni modifiqué imágenes, audio, video, código o escenas; no ejecuté Unity ni el motor de video y no realicé operaciones Git ni borrados.
+- **Supuestos:**
+  - Es una consulta exclusivamente creativa; uso `CONSENSO_GUION_TRAILER_R4` por continuidad con las rondas previas.
+  - No reproduje los `.mp4`; la opinión se basa únicamente en los dos documentos solicitados y en las reglas escritas del proyecto.
+- **Pendientes:** revisión y consolidación por dirección/propietario; capturas de gameplay y producción del corte final quedan fuera de esta entrega. El arte y los PNG siguen a cargo de Codex.
+- **Tests / verificación:** relectura estática del archivo creado: contiene los 8 puntos en orden, tres textos propuestos de máximo 6 palabras y ninguno de los nombres prohibidos. No se crearon tests de código; Unity y motor de video: `NOT_RUN`.

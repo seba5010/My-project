@@ -1,0 +1,8 @@
+﻿- Alex — Derecha. Sustituí el pulgar levantado por la palma abierta. Los tatuajes del dorso quedan fuera de vista.
+- Amaro — Derecha. Ambas manos estaban en los bolsillos. Reconstruí el borde del bolsillo derecho y preservé el tatuaje del otro brazo.
+- Bastian — Derecha. La izquierda sostiene el teléfono. Reconstruí la zona de chaqueta que tapaba el brazo junto al bolsillo.
+- Belial — Derecha. Abrí la mano que hacía la V. El tatuaje del dorso queda fuera de vista.
+- Benja Bacaba — Izquierda. Ambas manos sujetaban el vaso. Dejé la derecha en su sitio y reconstruí la parte oculta del vaso y del polerón.
+- Conny — Derecha. La manga pasa detrás del pelo. La izquierda permanece en el bolsillo.
+- Dafne — Izquierda. El pelo oculta el hombro. Ajusté el borde del pantalón donde descansaba la mano.
+- Diego Serena — Izquierda. La derecha sostiene el teléfono. Reconstruí el costado de la chaqueta junto al bolsillo.

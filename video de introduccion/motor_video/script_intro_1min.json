@@ -457,5 +457,6 @@
     "keep_acts": [
       "hora_pico_drop"
     ]
-  }
+  },
+  "no_voice": true
 }

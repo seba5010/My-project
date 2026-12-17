@@ -1,0 +1,3 @@
+﻿- erin — 5 PNG RGBA de 1024×1536, tira QA revisada y GIF a 8 fps. Saluda con la mano del bolsillo y conserva el teléfono.
+- jorge — 5 PNG RGBA de 1086×1448, tira QA revisada y GIF a 8 fps. Saluda con la mano del bolsillo y conserva el teléfono.
+- rafa — 5 PNG RGBA de 1086×1448, tira QA revisada y GIF a 8 fps. Saluda con el brazo libre y conserva el gesto de victoria.

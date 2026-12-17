@@ -1,0 +1,7 @@
+- diego_vallenar — Mano izquierda. Ambas manos ocupadas. Conservé el gesto junto a la cara y reconstruí el borde del bolsillo.
+- duvan — Mano derecha. Conservé el teléfono en la izquierda y reconstruí la zona del bolsillo.
+- maty_hermano — Mano izquierda libre. Conservé el teléfono y completé el pantalón que ocultaba la mano.
+- millaray — Mano derecha. Ambas manos ocupadas. Conservé la señal de victoria y completé la correa que sujetaba.
+- nikol — Mano izquierda. Conservé el vaso y completé la chaqueta junto al bolsillo.
+- sebas — Mano derecha libre. Redibujé el reloj en la muñeca levantada y completé el costado del pantalón.
+- tori — Mano izquierda. Ambas manos estaban en los bolsillos. Reconstruí el borde izquierdo y mantuve la derecha en su sitio.

@@ -442,6 +442,12 @@ def run(script_path: Path, work_dir: Path, hf_assets_dir: Path) -> dict:
 
     total_duration = round(cursor, 3)
 
+    # Claude: "no_voice" = sin voz de IA (decision del dueno). Se conserva el ritmo y los
+    # textos en pantalla que da la narracion, pero la voz no suena y la musica no baja.
+    if script.get("no_voice"):
+        voice_master = AudioSegment.silent(duration=int(total_duration * 1000) + 500)
+        voice_windows = []
+
     # Mix voiceover + 3-act soundtrack with ducking
     voice_mp3 = audio_out_dir / "voice_master.mp3"
     music_mp3 = audio_out_dir / "music_master.mp3"

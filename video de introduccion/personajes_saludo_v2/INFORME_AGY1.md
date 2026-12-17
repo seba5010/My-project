@@ -1,0 +1,9 @@
+# Informe Tanda AGY1 — Saludo v2
+
+- **seba**: mano derecha del personaje (izquierda en pantalla), teléfono intacto en mano izquierda; sin problemas (cuadros 02–03 generados con Nano Banana y compuestos en grilla 9px, 04–05 rotados ±13° en muñeca).
+- **nico**: mano izquierda del personaje (derecha en pantalla) descruzando el brazo; nota menor: en `saludo_02` la mano a media subida muestra 4 dedos visibles por límite de cuota al regenerar, mientras que `03–05` tienen los 5 dedos separados y nítidos.
+- **andres_arica**: mano derecha del personaje (izquierda en pantalla) sacándola del bolsillo, teléfono intacto en mano izquierda; sin problemas (manga de polerón crema y tirante de mochila preservados en grilla 5px).
+- **mauricio**: mano izquierda del personaje (derecha en pantalla) sacándola del bolsillo canguro, mano derecha intacta en el bolsillo; sin problemas (manga café con puño acanalado y tirante azul integrados sin separación en grilla 7px).
+- **camilo**: mano derecha del personaje (izquierda en pantalla, ya libre con reloj), mano izquierda intacta en el bolsillo; nota menor: `02` y `03` tienen altura similar porque la pose base ya estaba levantada en señal de paz, con apertura clara de palma y 5 dedos en `03–05`.
+- **dana**: mano derecha del personaje (izquierda en pantalla, originalmente colgando), mano izquierda intacta en la cintura y texto «Angel» intacto; nota menor: `02` quedó ligeramente más alto que pecho (a altura hombro) por cuota de generación, pero con manga de encaje floral negro fiel a la referencia en todos los cuadros.
+- **carlos**: mano izquierda del personaje (derecha en pantalla) sacándola del bolsillo, mano derecha intacta en la barbilla sin tocar la cara; `02` generado con Nano Banana y `03` compuesto en Python/Pillow (por cuota HTTP 429 en el último cuadro) reutilizando la manga azul de `02` y el antebrazo/mano de 5 dedos en la misma grilla 7px con paleta de piel igualada a Carlos.
