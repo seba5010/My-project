@@ -14,7 +14,25 @@ namespace VillaDelChef.UI
         {
             customer = target;
             EnsureVisual();
+            SyncSorting();
             Refresh();
+        }
+
+        public void SyncSorting()
+        {
+            if (countdownText == null) return;
+            MeshRenderer renderer = countdownText.GetComponent<MeshRenderer>();
+            if (renderer == null) return;
+            if (customer != null && customer.characterRenderer != null)
+            {
+                renderer.sortingLayerID = customer.characterRenderer.sortingLayerID;
+                int baseOrder = Mathf.Clamp(Mathf.Max(20, customer.characterRenderer.sortingOrder + 10), 20, 170);
+                renderer.sortingOrder = baseOrder + 4;
+            }
+            else
+            {
+                renderer.sortingOrder = 24;
+            }
         }
 
         public void Refresh()
@@ -47,7 +65,19 @@ namespace VillaDelChef.UI
             countdownText.anchor = TextAnchor.MiddleCenter;
             countdownText.color = new Color(0.22f, 0.12f, 0.08f);
             MeshRenderer renderer = textObject.GetComponent<MeshRenderer>();
-            renderer.sortingOrder = 24;
+            if (renderer != null)
+            {
+                if (customer != null && customer.characterRenderer != null)
+                {
+                    renderer.sortingLayerID = customer.characterRenderer.sortingLayerID;
+                    int baseOrder = Mathf.Clamp(Mathf.Max(20, customer.characterRenderer.sortingOrder + 10), 20, 170);
+                    renderer.sortingOrder = baseOrder + 4;
+                }
+                else
+                {
+                    renderer.sortingOrder = 24;
+                }
+            }
         }
     }
 }

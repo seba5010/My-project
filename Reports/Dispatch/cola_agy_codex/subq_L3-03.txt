@@ -1,0 +1,1 @@
+TAREA VDC-L3-03: cierre del día: al cerrar el restaurante, resumen con ingresos, clientes, propinas, estrellas, misiones avanzadas y mañana: siguiente objetivo o encargo. Panel anclado sin modal central que tape la cocina, cierre con X, toque exterior y ESC.

@@ -106,7 +106,14 @@ namespace VillaDelChef.UI.MainMenu
             if (targetCanvas == null)
             {
                 targetCanvas = GetComponentInParent<Canvas>();
-                if (targetCanvas == null) targetCanvas = FindAnyObjectByType<Canvas>();
+                if (targetCanvas == null)
+                {
+#if UNITY_2023_1_OR_NEWER
+                    targetCanvas = FindAnyObjectByType<Canvas>();
+#else
+                    targetCanvas = FindObjectOfType<Canvas>();
+#endif
+                }
             }
 
             if (menuPanel == null)
@@ -169,40 +176,40 @@ namespace VillaDelChef.UI.MainMenu
         private void LoadCozySprites()
         {
             // Intentar cargar desde Resources (generados en Assets/_Projet/Resources/UI/)
-            woodPanelSprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") ?? CreateWoodPanelSprite();
-            parchmentSprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice") ?? CreateParchmentSprite();
+            woodPanelSprite = (Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") is var spriteRef && spriteRef != null ? spriteRef : CreateWoodPanelSprite());
+            parchmentSprite = (Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice") is var spriteRef2 && spriteRef2 != null ? spriteRef2 : CreateParchmentSprite());
 
             // Botón primario: Miel caramelo dorado (Play/Continue)
-            btnPrimarySprite = Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice") ?? CreateButtonSprite(
+            btnPrimarySprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice") is var spriteRef3 && spriteRef3 != null ? spriteRef3 : CreateButtonSprite(
                 new Color(0.92f, 0.57f, 0.18f),
                 new Color(0.74f, 0.37f, 0.08f),
                 new Color(1.00f, 0.84f, 0.51f),
                 new Color(0.43f, 0.16f, 0.02f),
-                new Color(0.19f, 0.08f, 0.02f));
+                new Color(0.19f, 0.08f, 0.02f)));
 
             // Botón secundario: Madera de nogal cálida (Opciones/Créditos)
-            btnSecondarySprite = Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice") ?? CreateButtonSprite(
+            btnSecondarySprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice") is var spriteRef4 && spriteRef4 != null ? spriteRef4 : CreateButtonSprite(
                 new Color(0.41f, 0.27f, 0.16f),
                 new Color(0.31f, 0.19f, 0.10f),
                 new Color(0.59f, 0.41f, 0.27f),
                 new Color(0.16f, 0.09f, 0.04f),
-                new Color(0.14f, 0.07f, 0.03f));
+                new Color(0.14f, 0.07f, 0.03f)));
 
             // Botón peligro: Terracota tostado (Salir/Cancelar)
-            btnDangerSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") ?? CreateButtonSprite(
+            btnDangerSprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") is var spriteRef5 && spriteRef5 != null ? spriteRef5 : CreateButtonSprite(
                 new Color(0.70f, 0.24f, 0.20f),
                 new Color(0.53f, 0.15f, 0.11f),
                 new Color(0.88f, 0.45f, 0.39f),
                 new Color(0.29f, 0.07f, 0.05f),
-                new Color(0.18f, 0.05f, 0.04f));
+                new Color(0.18f, 0.05f, 0.04f)));
 
             // Botón éxito: Verde hierba de campo (Confirmar/Guardar)
-            btnSuccessSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice") ?? CreateButtonSprite(
+            btnSuccessSprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice") is var spriteRef6 && spriteRef6 != null ? spriteRef6 : CreateButtonSprite(
                 new Color(0.33f, 0.58f, 0.24f),
                 new Color(0.23f, 0.44f, 0.15f),
                 new Color(0.54f, 0.78f, 0.41f),
                 new Color(0.12f, 0.25f, 0.07f),
-                new Color(0.09f, 0.18f, 0.05f));
+                new Color(0.09f, 0.18f, 0.05f)));
         }
 
         private static Sprite CreateWoodPanelSprite()
@@ -699,7 +706,11 @@ namespace VillaDelChef.UI.MainMenu
                 }
 
                 // Sync with MainMenuVisualController if present
+#if UNITY_2023_1_OR_NEWER
                 var visualController = UnityEngine.Object.FindAnyObjectByType<MainMenuVisualController>();
+#else
+                var visualController = UnityEngine.Object.FindObjectOfType<MainMenuVisualController>();
+#endif
                 if (visualController != null)
                 {
                     var fieldRoot = typeof(MainMenuVisualController).GetField("startPromptRoot", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);

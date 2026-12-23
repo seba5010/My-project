@@ -34,6 +34,7 @@ namespace VillaDelChef.EditorTests
         [SetUp]
         public void SetUp()
         {
+            EditModeSceneTestUtil.EnsureAdditiveSceneCreationAllowed("VicunaCity2026");
             _testScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
             SceneManager.SetActiveScene(_testScene);
         }
@@ -319,13 +320,13 @@ namespace VillaDelChef.EditorTests
 
             (string label, Vector2Int target)[] destinations =
             {
-                ("Panadería Tomás",      new Vector2Int(43, -5)),
-                ("Carnicería Bruno",     new Vector2Int(48, -5)),
+                ("Panadería Tomás",      new Vector2Int(45, -5)),
+                ("Carnicería Bruno",     new Vector2Int(49, -5)),
                 ("Condimentos",          new Vector2Int(64, -5)),
                 ("Verdulería Elena",     new Vector2Int(69, -5)),
                 ("Pescadería Marina",    new Vector2Int(81, -5)),
-                ("Quesería Sofía",       new Vector2Int(16, 12)),
-                ("Bazar Amelia",         new Vector2Int(16, 18)),
+                ("Quesería Sofía",       new Vector2Int(23, 14)),
+                ("Bazar Amelia",         new Vector2Int(23, 20)),
                 ("Plaza Explanada Sur",  new Vector2Int(56,  8)),
                 ("Plaza Anillo Norte",   new Vector2Int(56, 45)),
                 ("Terminal de Buses",    new Vector2Int(78, -22))
@@ -578,6 +579,7 @@ namespace VillaDelChef.EditorTests
             int minY,
             int maxY)
         {
+            var blocked = BlockedCells(colliders, 0.35f);
             HashSet<Vector2Int> visited = new HashSet<Vector2Int>();
             Queue<Vector2Int> q = new Queue<Vector2Int>();
             visited.Add(start);
@@ -594,7 +596,7 @@ namespace VillaDelChef.EditorTests
                         continue;
                     if (visited.Contains(next))
                         continue;
-                    if (IsBlocked(new Vector2(next.x, next.y), 0.35f, colliders))
+                    if (blocked.Contains(next))
                         continue;
                     visited.Add(next);
                     q.Enqueue(next);
@@ -613,6 +615,7 @@ namespace VillaDelChef.EditorTests
             int minY,
             int maxY)
         {
+            var blocked = BlockedCells(colliders, 0.35f);
             HashSet<Vector2Int> visited = new HashSet<Vector2Int>();
             Queue<Vector2Int> q = new Queue<Vector2Int>();
             visited.Add(start);
@@ -636,7 +639,7 @@ namespace VillaDelChef.EditorTests
                         continue;
                     if (visited.Contains(next))
                         continue;
-                    if (IsBlocked(new Vector2(next.x, next.y), 0.35f, colliders))
+                    if (blocked.Contains(next))
                         continue;
                     visited.Add(next);
                     q.Enqueue(next);
@@ -646,18 +649,488 @@ namespace VillaDelChef.EditorTests
             return visited;
         }
 
-        private static bool IsBlocked(Vector2 pt, float radius, List<BoxCollider2D> colliders)
+        // Misma intersección estricta que el BFS original. Calcular una vez por caja,
+        // evitando consultar miles de Transform por cada paso.
+        private static HashSet<Vector2Int> BlockedCells(List<BoxCollider2D> colliders, float radius)
         {
-            for (int i = 0; i < colliders.Count; i++)
+            var cells = new HashSet<Vector2Int>();
+            foreach (var col in colliders)
             {
-                BoxCollider2D col = colliders[i];
                 Vector2 center = (Vector2)col.transform.position + Vector2.Scale(col.offset, col.transform.lossyScale);
                 Vector2 half = Vector2.Scale(col.size, col.transform.lossyScale) * 0.5f;
-                if (pt.x + radius > center.x - half.x && pt.x - radius < center.x + half.x &&
-                    pt.y + radius > center.y - half.y && pt.y - radius < center.y + half.y)
-                    return true;
+                for (int x = Mathf.FloorToInt(center.x - half.x - radius) + 1; x < center.x + half.x + radius; x++)
+                    for (int y = Mathf.FloorToInt(center.y - half.y - radius) + 1; y < center.y + half.y + radius; y++)
+                        cells.Add(new Vector2Int(x, y));
             }
-            return false;
+            return cells;
+        }
+
+        private static IEnumerable<(Vector2Int origin, HashSet<Vector3Int> cells)> CentralInteriors(
+            Tilemap roads, Tilemap walks, Tilemap water, Tilemap trails)
+        {
+            var core = new RectInt(-100, -95, 310, 289);
+            var land = new HashSet<Vector3Int>();
+            foreach (var p in core.allPositionsWithin)
+                if (!roads.HasTile((Vector3Int)p) && !walks.HasTile((Vector3Int)p)) land.Add((Vector3Int)p);
+            var dirs = new[] { Vector3Int.left, Vector3Int.right, Vector3Int.up, Vector3Int.down };
+            var queue = new Queue<Vector3Int>();
+            foreach (var origin in core.allPositionsWithin)
+            {
+                if (!land.Remove((Vector3Int)origin)) continue;
+                var block = new HashSet<Vector3Int>();
+                queue.Enqueue((Vector3Int)origin);
+                bool closed = true;
+                while (queue.Count > 0)
+                {
+                    var c = queue.Dequeue();
+                    block.Add(c);
+                    foreach (var dir in dirs)
+                    {
+                        var next = c + dir;
+                        if (!core.Contains((Vector2Int)next)) closed = false;
+                        else if (land.Remove(next)) queue.Enqueue(next);
+                    }
+                }
+                if (!closed || block.Count < 120) continue;
+                // Retirar tres capas del contorno real, incluso en esquinas irregulares.
+                for (int i = 0; i < 3; i++)
+                {
+                    var edge = new List<Vector3Int>();
+                    foreach (var c in block)
+                        foreach (var dir in dirs)
+                            if (!block.Contains(c + dir)) { edge.Add(c); break; }
+                    block.ExceptWith(edge);
+                }
+                var plaza = new RectInt(26, 2, 61, 51);
+                block.RemoveWhere(c => plaza.Contains((Vector2Int)c) || water.HasTile(c) || trails.HasTile(c));
+                if (block.Count > 0) yield return (origin, block);
+            }
+        }
+
+        [Test]
+        public void Manzanas5_CuatroPatiosConPircasPorCuadra()
+        {
+            var city = SeedMinimalCityObjects();
+            Tilemap Map(string name) => FindInScene("Tilemap_" + name).GetComponent<Tilemap>();
+            var walls = new[] { Map("PircaIzquierda"), Map("PircaDerecha"), Map("PircaFondo") };
+            var soil = Map("TierraPatios");
+            var yards = new HashSet<Vector3Int>();
+            foreach (var go in city.GetComponentsInChildren<Transform>(true))
+            {
+                if (go.name != "PatioPrivado") continue;
+                var center = Vector3Int.FloorToInt(go.position);
+                Assert.IsTrue(yards.Add(center), $"Patio duplicado en {center}");
+                Assert.IsTrue(soil.HasTile(center));
+                var boxes = go.GetComponents<BoxCollider2D>();
+                Assert.AreEqual(3, boxes.Length);
+                for (int i = 0; i < boxes.Length; i++)
+                {
+                    Assert.IsTrue(boxes[i].enabled && !boxes[i].isTrigger);
+                    var cell = Vector3Int.FloorToInt(go.position + (Vector3)boxes[i].offset);
+                    var sprite = walls[i].GetSprite(cell);
+                    Assert.IsTrue(sprite && sprite.name.StartsWith("pirca_baja_", StringComparison.Ordinal),
+                        $"División ausente en {cell}");
+                }
+                Assert.AreEqual(boxes[0].offset, -boxes[1].offset);
+                Assert.AreEqual(0f, Vector2.Dot(boxes[0].offset, boxes[2].offset));
+            }
+            int count = 0;
+            foreach (var (origin, block) in CentralInteriors(Map("Roads"), Map("Sidewalks"), Map("Water"), Map("Trails")))
+            {
+                int separated = 0;
+                foreach (var c in block) if (yards.Contains(c)) separated++;
+                Assert.GreaterOrEqual(separated, 4, $"Patios separados en {origin}");
+                count++;
+            }
+            Assert.GreaterOrEqual(count, 35);
+        }
+
+        [Test]
+        public void Manzanas5_PlazoletasAccesiblesDesdeSuVereda()
+        {
+            var city = SeedMinimalCityObjects();
+            var walks = FindInScene("Tilemap_Sidewalks").GetComponent<Tilemap>();
+            var paving = FindInScene("Tilemap_PavimentoPatios").GetComponent<Tilemap>();
+            var solids = new List<BoxCollider2D>();
+            foreach (var box in city.GetComponentsInChildren<BoxCollider2D>(true))
+                if (box.enabled && !box.isTrigger) solids.Add(box);
+            var blocked = BlockedCells(solids, .35f);
+            var squares = new HashSet<Vector2Int>();
+            foreach (var go in city.GetComponentsInChildren<Transform>(true))
+            {
+                if (!go.name.StartsWith("Plazoleta_", StringComparison.Ordinal)) continue;
+                var center = Vector2Int.FloorToInt(go.position);
+                Assert.IsTrue(squares.Add(center));
+                bool north = go.name == "Plazoleta_Norte";
+                var curb = center + Vector2Int.up * (north ? 5 : -5);
+                Assert.IsTrue(walks.HasTile((Vector3Int)curb), $"Falta vereda en {curb}");
+                Assert.IsFalse(blocked.Contains(curb), $"Acceso ocupado en {curb}");
+                var site = new RectInt(center.x - 4, center.y - 4, 9, 9);
+                foreach (var p in site.allPositionsWithin)
+                    Assert.AreEqual("adoquin", paving.GetSprite((Vector3Int)p)?.name, p.ToString());
+                // Restringir la búsqueda a la plaza y su lado de entrada.
+                var reached = RunBfs(curb, solids, site.x, site.xMax - 1,
+                    Mathf.Min(site.y, curb.y), Mathf.Max(site.yMax - 1, curb.y));
+                Assert.IsTrue(reached.Contains(center), $"Plazoleta inaccesible en {center}");
+            }
+            Assert.GreaterOrEqual(squares.Count, 3);
+        }
+
+        [Test]
+        public void Manzanas5_InteriorConTechosYCopasYTierraLimitada()
+        {
+            var city = SeedMinimalCityObjects();
+            Tilemap Map(string name) => FindInScene("Tilemap_" + name).GetComponent<Tilemap>();
+            var roads = Map("Roads");
+            var walks = Map("Sidewalks");
+            var water = Map("Water");
+            var trails = Map("Trails");
+            var paving = Map("PavimentoPatios");
+            var patios = Map("Patios");
+            var built = new HashSet<Vector3Int>();
+            var shade = new HashSet<Vector3Int>();
+            foreach (var box in city.GetComponentsInChildren<BoxCollider2D>(true))
+            {
+                if (!box.enabled || box.isTrigger) continue;
+                bool module = box.name.StartsWith("Interior_", StringComparison.Ordinal);
+                bool house = box.name.StartsWith("Manzana_", StringComparison.Ordinal) ||
+                             box.name.StartsWith("POI_", StringComparison.Ordinal);
+                if (!module && !house) continue;
+                Vector2 center = (Vector2)box.transform.position + box.offset;
+                var sprite = module ? patios.GetSprite(Vector3Int.FloorToInt(center)) : null;
+                bool covered = house || (sprite != null &&
+                    (sprite.name.StartsWith("tejado_manzana_", StringComparison.Ordinal) ||
+                     sprite.name == "decor_arbol_pimiento"));
+                var min = Vector2Int.RoundToInt(center - box.size * .5f);
+                foreach (var p in new RectInt(min, Vector2Int.RoundToInt(box.size)).allPositionsWithin)
+                {
+                    built.Add((Vector3Int)p);
+                    if (covered) shade.Add((Vector3Int)p);
+                }
+            }
+
+            int checkedBlocks = 0;
+            foreach (var (origin, block) in CentralInteriors(roads, walks, water, trails))
+            {
+                int area = 0, coveredCells = 0, bare = 0;
+                foreach (var c in block)
+                {
+                    area++;
+                    if (shade.Contains(c)) coveredCells++;
+                    if (!built.Contains(c) && !paving.HasTile(c)) bare++;
+                }
+                if (area == 0) continue;
+                Assert.GreaterOrEqual(coveredCells * 2, area, $"Techo o copa en {origin}: {coveredCells}/{area}");
+                Assert.LessOrEqual(bare * 5, area, $"Tierra en {origin}: {bare}/{area}");
+                checkedBlocks++;
+            }
+            Assert.GreaterOrEqual(checkedBlocks, 35);
+        }
+
+        [Test]
+        public void Manzanas3_TechosConcentradosEnPocosBloquesPorCuadra()
+        {
+            var city = SeedMinimalCityObjects();
+            var roads = FindInScene("Tilemap_Roads").GetComponent<Tilemap>();
+            var walks = FindInScene("Tilemap_Sidewalks").GetComponent<Tilemap>();
+            var core = new RectInt(-100, -95, 310, 289);
+            var land = new HashSet<Vector2Int>();
+            var roofs = new HashSet<Vector2Int>();
+            foreach (var p in core.allPositionsWithin)
+                if (!roads.HasTile((Vector3Int)p) && !walks.HasTile((Vector3Int)p)) land.Add(p);
+
+            // El Tilemap solo guarda el ancla. Las cajas contienen toda la huella.
+            foreach (var box in city.GetComponentsInChildren<BoxCollider2D>(true))
+            {
+                if (!box.enabled || box.isTrigger ||
+                    !box.name.StartsWith("Interior_tejado_manzana_", StringComparison.Ordinal)) continue;
+                var min = Vector2Int.RoundToInt((Vector2)box.transform.position + box.offset - box.size * .5f);
+                foreach (var p in new RectInt(min, Vector2Int.RoundToInt(box.size)).allPositionsWithin)
+                    roofs.Add(p);
+            }
+
+            var directions = new[] { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+            var queue = new Queue<Vector2Int>();
+            int Flood(Vector2Int start, HashSet<Vector2Int> remaining, Action<Vector2Int> visit)
+            {
+                remaining.Remove(start);
+                queue.Enqueue(start);
+                int area = 0;
+                while (queue.Count > 0)
+                {
+                    var p = queue.Dequeue();
+                    area++;
+                    visit?.Invoke(p);
+                    foreach (var dir in directions)
+                        if (remaining.Remove(p + dir)) queue.Enqueue(p + dir);
+                }
+                return area;
+            }
+
+            int checkedBlocks = 0;
+            var inner = new RectInt(core.x + 1, core.y + 1, core.width - 2, core.height - 2);
+            foreach (var start in core.allPositionsWithin)
+            {
+                if (!land.Contains(start)) continue;
+                bool closed = true;
+                var tiles = new List<Vector2Int>();
+                int area = Flood(start, land, p =>
+                {
+                    if (!inner.Contains(p)) closed = false;
+                    if (roofs.Contains(p)) tiles.Add(p);
+                });
+                if (!closed || area < 120 || tiles.Count < 100) continue;
+                var sizes = new List<int>();
+                foreach (var p in tiles)
+                    if (roofs.Contains(p)) sizes.Add(Flood(p, roofs, null));
+                sizes.Sort((a, b) => b.CompareTo(a));
+                // Cuatro costados y margen para reservas y talleres del Pueblito.
+                Assert.LessOrEqual(sizes.Count, 9, $"Techos dispersos en {start}");
+                int main = 0;
+                for (int i = 0; i < Mathf.Min(4, sizes.Count); i++) main += sizes[i];
+                Assert.GreaterOrEqual(main * 5, tiles.Count * 4, $"Techos pequeños en {start}");
+                checkedBlocks++;
+            }
+            Assert.GreaterOrEqual(checkedBlocks, 20);
+        }
+
+        [Test]
+        public void Manzanas2_CoberturaPorCuadraYAccesoDesdeGabrielaMistral()
+        {
+            var legacy = new GameObject("00_World_Boundaries");
+            SceneManager.MoveGameObjectToScene(legacy, _testScene);
+            var wall = new GameObject("WorldBounds_North");
+            wall.transform.SetParent(legacy.transform);
+            wall.transform.position = new Vector3(38, 60.5f);
+            wall.AddComponent<BoxCollider2D>().size = new Vector2(107, 2);
+            var city = SeedMinimalCityObjects();
+            Assert.IsFalse(wall.activeInHierarchy);
+            Tilemap Map(string name) => FindInScene("Tilemap_" + name).GetComponent<Tilemap>();
+            var roads = Map("Roads");
+            var walks = Map("Sidewalks");
+            var paving = Map("PavimentoPatios");
+            var patios = Map("Patios");
+            var water = Map("Water");
+            var trails = Map("Trails");
+            var core = new RectInt(-100, -95, 310, 289);
+            var remaining = new HashSet<Vector3Int>();
+            var covered = new HashSet<Vector3Int>();
+            var reserved = new HashSet<Vector3Int>();
+            var solids = new List<BoxCollider2D>();
+            var counters = new List<Vector2Int>();
+            var buildings = new HashSet<Vector3Int>();
+            int roofs = 0;
+            foreach (var box in city.GetComponentsInChildren<BoxCollider2D>(true))
+            {
+                if (!box.enabled || box.isTrigger) continue;
+                solids.Add(box);
+                bool module = box.name.StartsWith("Interior_", StringComparison.Ordinal);
+                if (!module && !box.name.StartsWith("Manzana_", StringComparison.Ordinal) &&
+                    !box.name.StartsWith("POI_", StringComparison.Ordinal)) continue;
+                Vector2 center = (Vector2)box.transform.position + box.offset;
+                var min = Vector2Int.RoundToInt(center - box.size * .5f);
+                if (module) Assert.IsTrue(patios.HasTile(Vector3Int.FloorToInt(center)), box.name);
+                if (box.name.StartsWith("Interior_tejado_manzana_", StringComparison.Ordinal)) roofs++;
+                if (box.name.StartsWith("Interior_puesto_", StringComparison.Ordinal))
+                    counters.Add(new Vector2Int(Mathf.RoundToInt(center.x), min.y - 1));
+                foreach (var p in new RectInt(min, Vector2Int.RoundToInt(box.size)).allPositionsWithin)
+                {
+                    var cell = (Vector3Int)p;
+                    buildings.Add(cell);
+                    if (!module) reserved.Add(cell);
+                    else
+                    {
+                        Assert.IsFalse(roads.HasTile(cell) || walks.HasTile(cell), box.name);
+                        Assert.IsTrue(covered.Add(cell), box.name);
+                    }
+                }
+            }
+            Assert.Greater(roofs, 100);
+            Assert.AreEqual(5, counters.Count);
+            var reachable = RunBfs(new Vector2Int(51, 56), solids, 36, 66, 56, 86);
+            foreach (var counter in counters) Assert.IsTrue(reachable.Contains(counter), counter.ToString());
+            for (int y = 57; y < 65; y++)
+                Assert.IsTrue(reachable.Contains(new Vector2Int(51, y)), "Zaguán bloqueado en " + y);
+
+            // MANZANAS4. Medir el solar completo, incluidas las fachadas y los patios.
+            // Una cuadra solo embaldosada tampoco debe pasar.
+            void CheckBlock(Vector2Int origin, int land, int bare, int occupied)
+            {
+                Assert.Greater(occupied, 0, $"Sin construcción en {origin}");
+                Assert.LessOrEqual(100 * bare, 35 * land, $"Tierra en {origin}: {bare}/{land}");
+            }
+            // Reconstruir las cuadras desde las capas finales, sin consultar el plan.
+            foreach (var p in core.allPositionsWithin)
+            {
+                var c = (Vector3Int)p;
+                if (roads.HasTile(c) || walks.HasTile(c))
+                {
+                    Assert.IsFalse(paving.HasTile(c) || patios.HasTile(c));
+                    continue;
+                }
+                remaining.Add(c);
+                if (paving.HasTile(c)) covered.Add(c);
+                if (water.HasTile(c) || trails.HasTile(c) || new RectInt(26, 2, 61, 51).Contains(p))
+                    reserved.Add(c);
+            }
+            var queue = new Queue<Vector3Int>();
+            var dirs = new[] { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right };
+            int blocks = 0;
+            foreach (var p in core.allPositionsWithin)
+            {
+                if (!remaining.Remove((Vector3Int)p)) continue;
+                queue.Enqueue((Vector3Int)p);
+                int total = 0, area = 0, built = 0;
+                int land = 0, bare = 0, occupied = 0;
+                bool closed = true;
+                while (queue.Count > 0)
+                {
+                    var c = queue.Dequeue();
+                    total++;
+                    if (!water.HasTile(c) && !trails.HasTile(c) && !new RectInt(26, 2, 61, 51).Contains((Vector2Int)c))
+                    {
+                        land++;
+                        if (buildings.Contains(c)) occupied++;
+                        else if (!paving.HasTile(c)) bare++;
+                    }
+                    if (!reserved.Contains(c))
+                    {
+                        area++;
+                        if (covered.Contains(c)) built++;
+                    }
+                    foreach (var dir in dirs)
+                    {
+                        var next = c + dir;
+                        if (!core.Contains((Vector2Int)next)) closed = false;
+                        else if (remaining.Remove(next)) queue.Enqueue(next);
+                    }
+                }
+                if (!closed || total < 120 || land == 0) continue;
+                CheckBlock(p, land, bare, occupied);
+                if (area == 0) continue;
+                Assert.GreaterOrEqual(4 * built, 3 * area, $"Manzana {p}: {built}/{area}");
+                blocks++;
+            }
+            Assert.GreaterOrEqual(blocks, 35);
+            // Las bandas de Baquedano siguen abiertas al este. Verificar cada una por separado.
+            foreach (var (south, north) in new[] { (-85, -45), (-41, -2), (2, 53), (57, 129), (132, 190) })
+            {
+                var strip = new RectInt(200, south, 10, north - south);
+                int land = 0, bare = 0, occupied = 0;
+                foreach (var p in strip.allPositionsWithin)
+                {
+                    var c = (Vector3Int)p;
+                    if (roads.HasTile(c) || walks.HasTile(c) || trails.HasTile(c) || water.HasTile(c)) continue;
+                    land++;
+                    if (buildings.Contains(c)) occupied++;
+                    else if (!paving.HasTile(c)) bare++;
+                }
+                CheckBlock(strip.min, land, bare, occupied);
+            }
+        }
+
+        [Test]
+        public void Afueras1_CoberturaYRespetoDeVias()
+        {
+            var city = SeedMinimalCityObjects();
+            var pb = PlazaCompositionBuilder.LoadVicunaTrama().meta.playable_bounds;
+            var core = new RectInt(-100, -95, 310, 289);
+            Tilemap Map(string id) => FindInScene("Tilemap_" + id).GetComponent<Tilemap>();
+            var roads = Map("Roads");
+            var walks = Map("Sidewalks");
+            var water = Map("Water");
+            var trails = Map("Trails");
+            bool Protected(Vector3Int p) => roads.HasTile(p) || walks.HasTile(p) ||
+                water.HasTile(p) || trails.HasTile(p);
+            var covered = new HashSet<Vector3Int>();
+            void Check(Vector3Int p)
+            {
+                if (core.Contains((Vector2Int)p) || Protected(p)) Assert.Fail("Invasión rural en " + p);
+            }
+            var fronts = Map("Manzanas");
+            int homes = 0;
+            foreach (var box in city.GetComponentsInChildren<BoxCollider2D>(true))
+            {
+                if (box.name != "Afueras_Solidos") continue;
+                var center = box.transform.TransformPoint(box.offset);
+                if (fronts.HasTile(Vector3Int.FloorToInt(center))) homes++;
+                var min = (Vector2)box.transform.position + box.offset - box.size * .5f;
+                foreach (var p in new RectInt(Vector2Int.RoundToInt(min), Vector2Int.RoundToInt(box.size)).allPositionsWithin)
+                    Check((Vector3Int)p);
+            }
+            Assert.Greater(homes, 100, "Faltan casas en las afueras");
+            var paths = Map("CaminosAgricolas");
+            foreach (var p in paths.cellBounds.allPositionsWithin)
+                if (paths.HasTile(p)) Check(p);
+            // Medir el rectángulo dibujado, sin acreditar caminos ni huecos entre plantas.
+            var fields = Map("Afueras");
+            foreach (var p in fields.cellBounds.allPositionsWithin)
+            {
+                var sprite = fields.GetSprite(p);
+                if (!sprite) continue;
+                var m = fields.GetTransformMatrix(p);
+                var corner = fields.GetCellCenterLocal(p) + m.MultiplyPoint3x4(-sprite.pivot / sprite.pixelsPerUnit);
+                var size = m.MultiplyVector(sprite.rect.size / sprite.pixelsPerUnit);
+                var rect = new RectInt(Vector2Int.RoundToInt(corner), Vector2Int.RoundToInt(size));
+                foreach (var cell in rect.allPositionsWithin)
+                {
+                    Check((Vector3Int)cell);
+                    covered.Add((Vector3Int)cell);
+                }
+            }
+            int total = 0, bare = 0;
+            for (int y = Mathf.CeilToInt(pb.min_y); y < Mathf.FloorToInt(pb.max_y); y++)
+            for (int x = Mathf.CeilToInt(pb.min_x); x < Mathf.FloorToInt(pb.max_x); x++)
+            {
+                var p = new Vector3Int(x, y, 0);
+                if (core.Contains((Vector2Int)p) || Protected(p)) continue;
+                total++;
+                if (!covered.Contains(p)) bare++;
+            }
+            Assert.Greater(total, 0);
+            Assert.Less(bare / (float)total, .65f, $"Tierra sin cobertura vegetal o rural {bare}/{total}");
+        }
+
+        [Test]
+        public void Manzanas1_FachadasSolidasFueraDeCalzadaYVereda()
+        {
+            var city = SeedMinimalCityObjects();
+            var roads = FindInScene("Tilemap_Roads").GetComponent<Tilemap>();
+            var walks = FindInScene("Tilemap_Sidewalks").GetComponent<Tilemap>();
+            var fronts = FindInScene("Tilemap_Manzanas").GetComponent<Tilemap>();
+            var occupied = new HashSet<Vector3Int>();
+            int count = 0;
+            var boxes = new List<BoxCollider2D>();
+            foreach (var candidate in city.GetComponentsInChildren<BoxCollider2D>(true))
+                if (candidate.name.StartsWith("Manzana_", StringComparison.Ordinal) ||
+                    candidate.name.StartsWith("POI_", StringComparison.Ordinal)) boxes.Add(candidate);
+            foreach (var name in PlazaCompositionBuilder.City2026StorefrontPositions.Keys)
+                boxes.Add(FindInScene(name).GetComponent<BoxCollider2D>());
+            boxes.Add(FindInScene("RestaurantFacade").GetComponent<BoxCollider2D>());
+            foreach (var box in boxes)
+            {
+                Assert.IsTrue(box.enabled && !box.isTrigger, box.name);
+                Vector2 center = (Vector2)box.transform.position + box.offset;
+                Vector2 min = center - box.size * 0.5f;
+                if (box.name.StartsWith("Manzana_", StringComparison.Ordinal))
+                {
+                    Assert.IsTrue(fronts.HasTile(Vector3Int.FloorToInt((Vector3)center)), box.name);
+                    count++;
+                }
+                for (int x = 0; x < box.size.x; x++)
+                    for (int y = 0; y < box.size.y; y++)
+                    {
+                        var cell = new Vector3Int(Mathf.RoundToInt(min.x) + x, Mathf.RoundToInt(min.y) + y, 0);
+                        Assert.IsFalse(roads.HasTile(cell) || walks.HasTile(cell), box.name);
+                        Assert.IsTrue(occupied.Add(cell), box.name);
+                    }
+            }
+            Assert.Greater(count, 100);
+            Assert.Greater(FindInScene("Tilemap_Patios").GetComponent<Tilemap>().GetUsedTilesCount(), 0);
+            // La hilera de Chacabuco admite un paso de una casilla entre locales.
+            for (int x = 26; x < 86; x++)
+                Assert.IsTrue(occupied.Contains(new Vector3Int(x, -7, 0)) ||
+                    occupied.Contains(new Vector3Int(x + 1, -7, 0)), "Hueco frente a Chacabuco en " + x);
         }
     }
 }

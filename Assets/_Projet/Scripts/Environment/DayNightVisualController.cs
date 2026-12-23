@@ -56,6 +56,12 @@ namespace VillaDelChef.Environment
         private float cachedTime = -1f;
         private bool hasCompletedInitialDiscovery;
         private bool visibilityDirty = false;
+        // Hallazgo 8: el fallback de Update solo se evalúa cada 0.5 s y recalcula
+        // los visuales únicamente cuando cambió la franja horaria.
+        private DayNightVisualState lastAppliedState;
+        private bool hasAppliedState;
+        private float fallbackVisualsElapsed;
+        private const float FallbackVisualsInterval = 0.5f;
         private static Material gameplayUnlitMaterial;
         public Material unlitSpriteMaterial
         {
@@ -63,7 +69,7 @@ namespace VillaDelChef.Environment
             {
                 if (gameplayUnlitMaterial == null)
                 {
-                    Shader shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+                    Shader shader = (Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") is var shaderRef && shaderRef != null ? shaderRef : Shader.Find("Sprites/Default"));
                     if (shader != null)
                     {
                         gameplayUnlitMaterial = new Material(shader)
@@ -144,7 +150,20 @@ namespace VillaDelChef.Environment
 
         private void Update()
         {
-            UpdateDayNightVisuals(false);
+            // Hallazgo 8: reevaluar la franja como máximo cada 0.5 s y recalcular
+            // los visuales solo si la franja horaria cambió. El detalle fino dentro
+            // de una franja (interpolación de cielo/tinte) lo sigue aportando
+            // HandleClockTick en cada tic del reloj.
+            fallbackVisualsElapsed += Time.unscaledDeltaTime;
+            if (fallbackVisualsElapsed >= FallbackVisualsInterval)
+            {
+                fallbackVisualsElapsed = 0f;
+                float hour = GetCurrentHour();
+                if (!hasAppliedState || GetVisualState(hour) != lastAppliedState)
+                {
+                    UpdateDayNightVisuals(false, hour);
+                }
+            }
 
             // Recupera personajes u objetos creados por pooling sin escanear la escena cada frame.
             if (visibilityDirty)
@@ -159,6 +178,13 @@ namespace VillaDelChef.Environment
                 }
                 ApplyGameplayVisibilityPolicy();
             }
+        }
+
+        private static float GetCurrentHour()
+        {
+            if (WorldClockManager.Instance != null)
+                return WorldClockManager.Instance.CurrentHour + WorldClockManager.Instance.CurrentMinute / 60f;
+            return 9f;
         }
 
         private void HandleFurniturePlaced(VillaDelChef.ScriptableObjects.FurnitureSO furniture, Vector2Int position)
@@ -268,10 +294,10 @@ namespace VillaDelChef.Environment
                 if (controller.spriteOpen == null)
                 {
                     string openName = spName.Replace("_closed_lit", "").Replace("_closed", "").Replace("_dawn", "").Replace("_sunset", "").Replace("_night", "");
-                    controller.spriteOpen = Resources.Load<Sprite>($"Exterior/Storefronts/{openName}")
-                                          ?? Resources.Load<Sprite>($"Exterior/{openName}")
-                                          ?? Resources.Load<Sprite>($"Decorations/{openName}")
-                                          ?? sr.sprite;
+                    controller.spriteOpen = (Resources.Load<Sprite>($"Exterior/Storefronts/{openName}") is var spriteRef && spriteRef != null ? spriteRef
+                                          : (Resources.Load<Sprite>($"Exterior/{openName}") is var spriteRef7 && spriteRef7 != null ? spriteRef7
+                                          : (Resources.Load<Sprite>($"Decorations/{openName}") is var spriteRef13 && spriteRef13 != null ? spriteRef13
+                                          : sr.sprite)));
                 }
 
                 string baseName = (controller.spriteOpen != null ? controller.spriteOpen.name : spName).ToLowerInvariant();
@@ -282,24 +308,24 @@ namespace VillaDelChef.Environment
                 string sunsetName = baseName + "_sunset";
                 string nightName = baseName + "_night";
 
-                controller.spriteDawn = Resources.Load<Sprite>($"Exterior/Storefronts/{dawnName}")
-                                     ?? Resources.Load<Sprite>($"Exterior/{dawnName}")
-                                     ?? Resources.Load<Sprite>($"Decorations/{dawnName}");
+                controller.spriteDawn = (Resources.Load<Sprite>($"Exterior/Storefronts/{dawnName}") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                                     : (Resources.Load<Sprite>($"Exterior/{dawnName}") is var spriteRef8 && spriteRef8 != null ? spriteRef8
+                                     : Resources.Load<Sprite>($"Decorations/{dawnName}")));
 
-                controller.spriteSunset = Resources.Load<Sprite>($"Exterior/Storefronts/{sunsetName}")
-                                       ?? Resources.Load<Sprite>($"Exterior/{sunsetName}")
-                                       ?? Resources.Load<Sprite>($"Decorations/{sunsetName}");
+                controller.spriteSunset = (Resources.Load<Sprite>($"Exterior/Storefronts/{sunsetName}") is var spriteRef3 && spriteRef3 != null ? spriteRef3
+                                       : (Resources.Load<Sprite>($"Exterior/{sunsetName}") is var spriteRef9 && spriteRef9 != null ? spriteRef9
+                                       : Resources.Load<Sprite>($"Decorations/{sunsetName}")));
 
-                controller.spriteNight = Resources.Load<Sprite>($"Exterior/Storefronts/{nightName}")
-                                      ?? Resources.Load<Sprite>($"Exterior/{nightName}")
-                                      ?? Resources.Load<Sprite>($"Decorations/{nightName}");
+                controller.spriteNight = (Resources.Load<Sprite>($"Exterior/Storefronts/{nightName}") is var spriteRef4 && spriteRef4 != null ? spriteRef4
+                                      : (Resources.Load<Sprite>($"Exterior/{nightName}") is var spriteRef10 && spriteRef10 != null ? spriteRef10
+                                      : Resources.Load<Sprite>($"Decorations/{nightName}")));
 
-                controller.spriteClosed = Resources.Load<Sprite>($"Exterior/Storefronts/{closedName}")
-                                       ?? Resources.Load<Sprite>($"Exterior/{closedName}")
-                                       ?? Resources.Load<Sprite>($"Decorations/{closedName}");
-                controller.spriteClosedLit = Resources.Load<Sprite>($"Exterior/Storefronts/{closedLitName}")
-                                          ?? controller.spriteNight
-                                          ?? controller.spriteClosed;
+                controller.spriteClosed = (Resources.Load<Sprite>($"Exterior/Storefronts/{closedName}") is var spriteRef5 && spriteRef5 != null ? spriteRef5
+                                       : (Resources.Load<Sprite>($"Exterior/{closedName}") is var spriteRef11 && spriteRef11 != null ? spriteRef11
+                                       : Resources.Load<Sprite>($"Decorations/{closedName}")));
+                controller.spriteClosedLit = (Resources.Load<Sprite>($"Exterior/Storefronts/{closedLitName}") is var spriteRef6 && spriteRef6 != null ? spriteRef6
+                                          : (controller.spriteNight != null ? controller.spriteNight
+                                          : controller.spriteClosed));
 
                 NPCController childNPC = sr.GetComponentInChildren<NPCController>();
                 GameObject vendor = childNPC != null ? childNPC.gameObject : null;
@@ -353,26 +379,26 @@ namespace VillaDelChef.Environment
                 controller.dayFacade = sr.sprite;
                 string baseName = spName.Replace("_night_lit", "").Replace("_night_unlit", "").Replace("_sunset", "").Replace("_dawn", "");
 
-                controller.dawnFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_dawn")
-                                     ?? Resources.Load<Sprite>($"Exterior/{baseName}_dawn")
-                                     ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_dawn")
-                                     ?? Resources.Load<Sprite>($"Construction/{baseName}_dawn")
-                                     ?? Resources.Load<Sprite>($"Decorations/{baseName}_dawn");
-                controller.sunsetFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_sunset")
-                                       ?? Resources.Load<Sprite>($"Exterior/{baseName}_sunset")
-                                       ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_sunset")
-                                       ?? Resources.Load<Sprite>($"Construction/{baseName}_sunset")
-                                       ?? Resources.Load<Sprite>($"Decorations/{baseName}_sunset");
-                controller.nightLitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_lit")
-                                         ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_lit")
-                                         ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_lit")
-                                         ?? Resources.Load<Sprite>($"Construction/{baseName}_night_lit")
-                                         ?? Resources.Load<Sprite>($"Decorations/{baseName}_night_lit");
-                controller.nightUnlitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_unlit")
-                                           ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_unlit")
-                                           ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_unlit")
-                                           ?? Resources.Load<Sprite>($"Construction/{baseName}_night_unlit")
-                                           ?? controller.dayFacade;
+                controller.dawnFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_dawn") is var spriteRef && spriteRef != null ? spriteRef
+                                     : (Resources.Load<Sprite>($"Exterior/{baseName}_dawn") is var spriteRef5 && spriteRef5 != null ? spriteRef5
+                                     : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_dawn") is var spriteRef9 && spriteRef9 != null ? spriteRef9
+                                     : (Resources.Load<Sprite>($"Construction/{baseName}_dawn") is var spriteRef13 && spriteRef13 != null ? spriteRef13
+                                     : Resources.Load<Sprite>($"Decorations/{baseName}_dawn")))));
+                controller.sunsetFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_sunset") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                                       : (Resources.Load<Sprite>($"Exterior/{baseName}_sunset") is var spriteRef6 && spriteRef6 != null ? spriteRef6
+                                       : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_sunset") is var spriteRef10 && spriteRef10 != null ? spriteRef10
+                                       : (Resources.Load<Sprite>($"Construction/{baseName}_sunset") is var spriteRef14 && spriteRef14 != null ? spriteRef14
+                                       : Resources.Load<Sprite>($"Decorations/{baseName}_sunset")))));
+                controller.nightLitFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_lit") is var spriteRef3 && spriteRef3 != null ? spriteRef3
+                                         : (Resources.Load<Sprite>($"Exterior/{baseName}_night_lit") is var spriteRef7 && spriteRef7 != null ? spriteRef7
+                                         : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_lit") is var spriteRef11 && spriteRef11 != null ? spriteRef11
+                                         : (Resources.Load<Sprite>($"Construction/{baseName}_night_lit") is var spriteRef15 && spriteRef15 != null ? spriteRef15
+                                         : Resources.Load<Sprite>($"Decorations/{baseName}_night_lit")))));
+                controller.nightUnlitFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_unlit") is var spriteRef4 && spriteRef4 != null ? spriteRef4
+                                           : (Resources.Load<Sprite>($"Exterior/{baseName}_night_unlit") is var spriteRef8 && spriteRef8 != null ? spriteRef8
+                                           : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_unlit") is var spriteRef12 && spriteRef12 != null ? spriteRef12
+                                           : (Resources.Load<Sprite>($"Construction/{baseName}_night_unlit") is var spriteRef16 && spriteRef16 != null ? spriteRef16
+                                           : controller.dayFacade))));
 
                 controller.UpdateFacadeState();
             }
@@ -419,22 +445,22 @@ namespace VillaDelChef.Environment
                     candleSR.sortingOrder = (tableSR != null ? tableSR.sortingOrder : 4) + 2;
 
                     TimedLightProp prop = candleGO.AddComponent<TimedLightProp>();
-                    prop.litSprite = Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit")
-                                  ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit");
-                    prop.unlitSprite = Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_unlit")
-                                    ?? Resources.Load<Sprite>("Decorations/prop_candle_table_unlit");
+                    prop.litSprite = (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit") is var spriteRef && spriteRef != null ? spriteRef
+                                  : Resources.Load<Sprite>("Decorations/prop_candle_table_lit"));
+                    prop.unlitSprite = (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_unlit") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                                    : Resources.Load<Sprite>("Decorations/prop_candle_table_unlit"));
 
                     // Secuencia de 4 frames de animación de fuego en pixel art para las velas
                     prop.litAnimationFrames = new Sprite[]
                     {
-                        Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_0")
-                            ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_0") ?? prop.litSprite,
-                        Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_1")
-                            ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_1"),
-                        Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_2")
-                            ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_2"),
-                        Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_3")
-                            ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_3")
+                        (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_0") is var spriteRef3 && spriteRef3 != null ? spriteRef3
+                            : (Resources.Load<Sprite>("Decorations/prop_candle_table_lit_0") is var spriteRef11 && spriteRef11 != null ? spriteRef11 : prop.litSprite)),
+                        (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_1") is var spriteRef4 && spriteRef4 != null ? spriteRef4
+                            : Resources.Load<Sprite>("Decorations/prop_candle_table_lit_1")),
+                        (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_2") is var spriteRef5 && spriteRef5 != null ? spriteRef5
+                            : Resources.Load<Sprite>("Decorations/prop_candle_table_lit_2")),
+                        (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_3") is var spriteRef6 && spriteRef6 != null ? spriteRef6
+                            : Resources.Load<Sprite>("Decorations/prop_candle_table_lit_3"))
                     };
                     prop.animationFps = 6.5f;
 
@@ -455,14 +481,14 @@ namespace VillaDelChef.Environment
                         {
                             existingProp.litAnimationFrames = new Sprite[]
                             {
-                                Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_0")
-                                    ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_0") ?? existingProp.litSprite,
-                                Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_1")
-                                    ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_1"),
-                                Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_2")
-                                    ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_2"),
-                                Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_3")
-                                    ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_3")
+                                (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_0") is var spriteRef7 && spriteRef7 != null ? spriteRef7
+                                    : (Resources.Load<Sprite>("Decorations/prop_candle_table_lit_0") is var spriteRef12 && spriteRef12 != null ? spriteRef12 : existingProp.litSprite)),
+                                (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_1") is var spriteRef8 && spriteRef8 != null ? spriteRef8
+                                    : Resources.Load<Sprite>("Decorations/prop_candle_table_lit_1")),
+                                (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_2") is var spriteRef9 && spriteRef9 != null ? spriteRef9
+                                    : Resources.Load<Sprite>("Decorations/prop_candle_table_lit_2")),
+                                (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_3") is var spriteRef10 && spriteRef10 != null ? spriteRef10
+                                    : Resources.Load<Sprite>("Decorations/prop_candle_table_lit_3"))
                             };
                             existingProp.animationFps = 6.5f;
                         }
@@ -476,35 +502,47 @@ namespace VillaDelChef.Environment
                 }
             }
 
-            // DIRECTIVA EXPRESA DE ARTE: Los objetos dentro de la cocina NUNCA deben ser opacados
+            // DIRECTIVA EXPRESA DE ARTE (R10): Los objetos dentro de la cocina NUNCA deben ser opacados
             // por luces o halos frontales (en cocción ni de noche).
-            // Limpiar cualquier Station_NightEmber residual para que los muebles de cocina queden
-            // 100% nítidos, legibles y sin manchas opacas que dañen la interfaz de la vista.
-            var stations = FindObjectsByType<VillaDelChef.Cooking.CookingStation>(FindObjectsInactive.Include);
-            foreach (var station in stations)
-            {
-                if (station == null) continue;
-                Transform emberTransform = station.transform.Find("Station_NightEmber");
-                if (emberTransform != null)
-                {
-                    if (Application.isPlaying) Destroy(emberTransform.gameObject);
-                    else DestroyImmediate(emberTransform.gameObject);
-                }
-            }
+            // Limpiar cualquier Station_NightEmber o LightHalo residual en estaciones, electrodomésticos y mesones
+            // para que los muebles de cocina queden 100% nítidos, legibles y sin manchas opacas.
+            foreach (var station in FindObjectsByType<VillaDelChef.Cooking.CookingStation>(FindObjectsInactive.Include))
+                CleanupKitchenStationResidualHalos(station);
+            foreach (var appliance in FindObjectsByType<VillaDelChef.Cooking.ApplianceWorkstation>(FindObjectsInactive.Include))
+                CleanupKitchenStationResidualHalos(appliance);
+            foreach (var crafting in FindObjectsByType<VillaDelChef.Crafting.CraftingStation>(FindObjectsInactive.Include))
+                CleanupKitchenStationResidualHalos(crafting);
+            foreach (var workSurface in FindObjectsByType<KitchenWorkSurface>(FindObjectsInactive.Include))
+                CleanupKitchenStationResidualHalos(workSurface);
+        }
+
+        private static void CleanupKitchenStationResidualHalos(Component station)
+        {
+            if (station == null) return;
+            CleanupResidualChild(station.transform, "Station_NightEmber");
+            CleanupResidualChild(station.transform, "LightHalo");
+        }
+
+        private static void CleanupResidualChild(Transform parent, string childName)
+        {
+            Transform child = parent.Find(childName);
+            if (child == null) return;
+            if (Application.isPlaying) Destroy(child.gameObject);
+            else DestroyImmediate(child.gameObject);
         }
 
         public void EnsureRestaurantAmbientLighting()
         {
             // Luz cálida decorativa en la entrada del restaurante
-            GameObject entrance = GameObject.Find("Entrance_DoubleDoors") ?? GameObject.Find("Entrance_Archway");
+            GameObject entrance = (GameObject.Find("Entrance_DoubleDoors") is var gameObjectRef && gameObjectRef != null ? gameObjectRef : GameObject.Find("Entrance_Archway"));
             if (entrance != null && entrance.transform.Find("Entrance_WarmLight") == null)
             {
                 GameObject lightGO = new GameObject("Entrance_WarmLight");
                 lightGO.transform.SetParent(entrance.transform, false);
                 lightGO.transform.localPosition = new Vector3(0f, 0.5f, 0f);
                 SpriteRenderer sr = lightGO.AddComponent<SpriteRenderer>();
-                sr.sprite = Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial")
-                         ?? Resources.Load<Sprite>("Decorations/light_halo_warm");
+                sr.sprite = (Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial") is var spriteRef && spriteRef != null ? spriteRef
+                         : Resources.Load<Sprite>("Decorations/light_halo_warm"));
                 sr.color = new Color(1f, 0.88f, 0.55f, 0.40f);
                 sr.sortingOrder = -35;
                 lightGO.transform.localScale = Vector3.one * 2.2f;
@@ -532,11 +570,7 @@ namespace VillaDelChef.Environment
 
         public void UpdateDayNightVisuals(bool force, float hourOverride = -1f)
         {
-            float hour = 9f;
-            if (hourOverride >= 0f)
-                hour = hourOverride;
-            else if (WorldClockManager.Instance != null)
-                hour = WorldClockManager.Instance.CurrentHour + WorldClockManager.Instance.CurrentMinute / 60f;
+            float hour = hourOverride >= 0f ? hourOverride : GetCurrentHour();
 
             if (!force && Mathf.Abs(hour - cachedTime) < 0.01f) return;
             cachedTime = hour;
@@ -553,10 +587,38 @@ namespace VillaDelChef.Environment
             }
 
             DayNightVisualState currentState = GetVisualState(hour);
-            OnVisualStateChanged?.Invoke(currentState, hour);
+            lastAppliedState = currentState;
+            hasAppliedState = true;
+            NotifyVisualStateChanged(currentState, hour);
 
             TriggerAmbientAudioEvents(hour, force);
             if (AmbientParticleManager.Instance != null) AmbientParticleManager.Instance.UpdateParticleState();
+        }
+
+        /// <summary>
+        /// R34: recorrer la lista de invocación para omitir suscriptores destruidos
+        /// (p. ej. un NightVariantController destruido al cambiar de escena) y aislar
+        /// excepciones por suscriptor, de modo que una referencia muerta no interrumpa
+        /// la notificación del resto.
+        /// </summary>
+        private static void NotifyVisualStateChanged(DayNightVisualState state, float hour)
+        {
+            System.Action<DayNightVisualState, float> evt = OnVisualStateChanged;
+            if (evt == null) return;
+            System.Delegate[] listeners = evt.GetInvocationList();
+            for (int i = 0; i < listeners.Length; i++)
+            {
+                if (!(listeners[i] is System.Action<DayNightVisualState, float> listener)) continue;
+                try
+                {
+                    if (listener.Target is UnityEngine.Object unityTarget && unityTarget == null) continue;
+                    listener(state, hour);
+                }
+                catch (System.Exception ex)
+                {
+                    Debug.LogWarning($"[DayNightVisualController] Excepcion aislada en suscriptor de OnVisualStateChanged: {ex.Message}");
+                }
+            }
         }
 
         public void EvaluatePalette(float hour, out Color sky, out Color backgroundTint)
@@ -654,7 +716,7 @@ namespace VillaDelChef.Environment
             if (renderer == null) return;
             if (gameplayUnlitMaterial == null)
             {
-                Shader shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+                Shader shader = (Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") is var shaderRef && shaderRef != null ? shaderRef : Shader.Find("Sprites/Default"));
                 if (shader == null) return;
                 gameplayUnlitMaterial = new Material(shader)
                 {
@@ -670,12 +732,12 @@ namespace VillaDelChef.Environment
         private void TriggerAmbientAudioEvents(float hour, bool force)
         {
             if (!force && Mathf.Abs(hour - lastAudioEventHour) < 0.5f) return;
-            if (Mathf.Abs(hour - 6f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("DawnChorus"); lastAudioEventHour = hour; }
-            else if (Mathf.Abs(hour - 8f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("DayStart"); lastAudioEventHour = hour; }
-            else if (Mathf.Abs(hour - 12f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("NoonBells"); lastAudioEventHour = hour; }
-            else if (Mathf.Abs(hour - 18f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("SunsetCall"); lastAudioEventHour = hour; }
-            else if (Mathf.Abs(hour - 20.5f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("NightFall"); lastAudioEventHour = hour; }
-            else if (Mathf.Abs(hour - 23.5f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("NightDeep"); lastAudioEventHour = hour; }
+            if (Mathf.Abs(hour - 6f) < 0.25f) { if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayAmbientEvent("DawnChorus"); lastAudioEventHour = hour; }
+            else if (Mathf.Abs(hour - 8f) < 0.25f) { if (AudioManager.Instance is var audioManagerRef2 && audioManagerRef2 != null) audioManagerRef2.PlayAmbientEvent("DayStart"); lastAudioEventHour = hour; }
+            else if (Mathf.Abs(hour - 12f) < 0.25f) { if (AudioManager.Instance is var audioManagerRef3 && audioManagerRef3 != null) audioManagerRef3.PlayAmbientEvent("NoonBells"); lastAudioEventHour = hour; }
+            else if (Mathf.Abs(hour - 18f) < 0.25f) { if (AudioManager.Instance is var audioManagerRef4 && audioManagerRef4 != null) audioManagerRef4.PlayAmbientEvent("SunsetCall"); lastAudioEventHour = hour; }
+            else if (Mathf.Abs(hour - 20.5f) < 0.25f) { if (AudioManager.Instance is var audioManagerRef5 && audioManagerRef5 != null) audioManagerRef5.PlayAmbientEvent("NightFall"); lastAudioEventHour = hour; }
+            else if (Mathf.Abs(hour - 23.5f) < 0.25f) { if (AudioManager.Instance is var audioManagerRef6 && audioManagerRef6 != null) audioManagerRef6.PlayAmbientEvent("NightDeep"); lastAudioEventHour = hour; }
         }
     }
 }

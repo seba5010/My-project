@@ -650,6 +650,33 @@ namespace VillaDelChef.Core.Editor.Tests
         }
 
         [Test]
+        public static void PhoneMessageUI_WithoutService_ShowsBothEmptyStateLines()
+        {
+            ResetSingleton(typeof(VillageMessageService), "Instance");
+            ResetSingleton(typeof(PhoneMessageUI), "Instance");
+            var root = new GameObject("PhoneMessageUI", typeof(RectTransform));
+            try
+            {
+                var rect = root.GetComponent<RectTransform>();
+                rect.sizeDelta = new Vector2(280, 420);
+                root.AddComponent<PhoneMessageUI>().OnTabSelected();
+                LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)rect.Find("MessageSplitView"));
+                var panel = rect.Find("MessageSplitView/MessageListPanel");
+                Assert.IsFalse(panel.Find("MessageScrollView").gameObject.activeSelf);
+                var empty = panel.Find("EmptyState");
+                Assert.IsTrue(empty.gameObject.activeInHierarchy);
+                foreach (var name in new[] { "EmptyStateTitle", "EmptyStateHint" })
+                {
+                    var label = empty.Find(name).GetComponent<Text>();
+                    Assert.IsNotEmpty(label.text);
+                    Assert.AreEqual(HorizontalWrapMode.Wrap, label.horizontalOverflow);
+                    Assert.GreaterOrEqual(label.rectTransform.rect.height + 1f, label.preferredHeight);
+                }
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [Test]
         public void PhoneMessageUI_Initializes_SelectsAndMarksMessageRead()
         {
             ResetSingleton(typeof(VillageMessageService), "Instance");
@@ -687,7 +714,8 @@ namespace VillaDelChef.Core.Editor.Tests
                 System.Reflection.BindingFlags.Static |
                 System.Reflection.BindingFlags.Public |
                 System.Reflection.BindingFlags.NonPublic);
-            property?.SetValue(null, null);
+            Assert.IsNotNull(property, $"{type.Name}.{propertyName} not found");
+            property.SetValue(null, null);
         }
 
         private static void InvokeLifecycle(object target, string methodName)

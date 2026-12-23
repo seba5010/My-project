@@ -1,0 +1,2 @@
+14:17 inicia AUDIT_ANDROID_PC intento 1
+14:23 termina AUDIT_ANDROID_PC (exit=0)

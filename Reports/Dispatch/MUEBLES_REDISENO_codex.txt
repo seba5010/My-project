@@ -1,0 +1,26 @@
+TAREA MUEBLES_REDISENO (Codex, TAREA CRITICA DE ARTE, esfuerzo medio). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raiz. Lee AGENTS.md (reglas 5, 6, 10, 13, seccion 4.7), tu informe Reports/L4_12/AGY/MUEBLES_UNIDOS_V2.md y Assets/_Projet/Scripts/Building/KitchenModuleJoin.cs si existe.
+
+PEDIDO EXPRESO DEL DUENO (autoriza la regla 5): "rediseña los muebles para que se vean compatibles unos con otros en temas de visual". Hoy los muebles de cocina parecen de packs distintos: perspectivas, grosores de contorno, paletas, luz y alturas que no calzan. Objetivo: que toda la cocina parezca dibujada por la misma mano, como un solo juego de muebles.
+
+PIEZAS (frente y _back cuando exista): stove_01, station_freidora, grill_01, station_horno_industrial, station_horno, station_fregadero, station_procesador, waste_bin, station_mesaamasado, kitchen_worktop, station_congelador, station_refrigerador, station_molino, station_microondas, especiero de pared (wall_shelf_spices), mesa de vajilla, DeliveryCounter (counter_delivery), carrito cart_service_wood_front. Ubica los PNG reales que usa el juego buscando en Assets/_Projet/Art/Furniture, Assets/_Projet/Art/Kitchen y Assets/_Projet/Resources (KitchenFurniturePresentation y los StationSO/FurnitureSO te dicen cuales).
+
+GUIA DE ESTILO UNICA (escribela primero en Reports/L4_12/AGY/GUIA_ESTILO_COCINA.md con valores concretos y respetala en todas):
+1. Misma perspectiva 3/4 frontal: misma profundidad de cara superior en pixeles para todos los muebles bajos.
+2. Misma altura y grosor de cubierta para todos los bajos (la de V2), mismo zocalo inferior, misma sombra de contacto.
+3. Mismo contorno: color oscuro calido (no negro puro) y 1 px, igual en todas.
+4. Luz unica arriba a la izquierda: brillo en borde superior izquierdo, sombra a la derecha y abajo.
+5. Paleta compartida por material: acero inoxidable 5-6 tonos, madera 5-6 tonos, ceramica/esmalte y acento de color comunes. Todas las piezas de acero usan los MISMOS tonos de acero; todas las de madera la MISMA madera.
+6. Misma densidad de pixel y escala (PPU y tamano de celda actuales; no cambies dimensiones de lienzo salvo que una pieza este fuera de escala, y si la cambias dilo).
+7. Calidad premium de la regla 6: remaches, juntas, perillas, rejillas, vetas, brillos especulares. Nada plano ni tipo placeholder.
+
+COMO REDISENAR: parte de cada PNG existente y repintalo para la guia (repaleta, contorno, luz, cubierta), conservando lo que hace reconocible y funcional a cada mueble (la olla del fogon, las canastas de la freidora, las puertas del refrigerador, el vidrio del horno, etc.). No uses plantillas genericas ni copies una pieza sobre otra. Si una pieza esta muy fuera de estilo puedes redibujarla mas a fondo, pero manteniendo su funcion y lectura.
+
+ENTREGA (sin tocar los originales):
+- Respaldo de cada original en Reports/L4_12/MUEBLES/respaldo_rediseno_1218/ con su ruta relativa.
+- Piezas nuevas en Assets/_Projet/Documentation/PlanLanzamiento/Arte/Candidatos/MueblesRediseno/{nombre}.png (y _back), mismas dimensiones que el original.
+- Regenera las variantes unidas (solo/izq/med/der) de V2 a partir de las piezas redisenadas en Candidatos/MueblesRediseno/Unidos/.
+- Lamina Candidatos/MueblesRediseno/lamina_antes_despues.png: arriba todas las piezas actuales en fila, abajo las redisenadas en fila, y una tercera fila con la pared sur y la pared norte armadas segun R15 con las versiones unidas. Fondo con el piso damero azul y blanco. Revisala tu mismo a 4x antes de entregar y corrige lo que no calce.
+- Informe Reports/L4_12/AGY/MUEBLES_REDISENO.md: guia, lista de piezas, que cambiaste en cada una, problemas pendientes.
+- NO integres a Art ni Resources: el director revisa la lamina y luego integra.
+
+PROHIBIDO: abrir o ejecutar Unity; git commit, push, reset, checkout, clean, stash, add; borrar archivos; instalar paquetes; tocar comida (Lotes 01-08), Gabriela Mistral, Torre Bauer, personajes; tocar ChileEconomyPrices.cs, TutorialManager.cs, LevelUpModalUI.cs, QuestManager.cs; editar .meta existentes.

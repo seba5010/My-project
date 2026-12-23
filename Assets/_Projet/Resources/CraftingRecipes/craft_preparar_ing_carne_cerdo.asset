@@ -18,8 +18,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ''
   craftID: craft_preparar_ing_carne_cerdo
   recipeName: Preparar Pulpa de Cerdo Trozada
-  description: Receta nueva V3; balance inicial revisable. Arte del resultado provisional
-    cuando no existe sprite propio.
+  description: Pulpa de cerdo trozada, lista para guisos, empanadas y chicharrones.
   requiredStation: 2
   icon: {fileID: 21300000, guid: 6eed11a1f4a24a58bbc724db68be168e, type: 3}
   craftTimeSeconds: 8

@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+[0mÔåÆ [0mRead Assembly-CSharp-Editor.csproj [90m[offset=1901, limit=800][0m
+> build ┬À subq-savant-1.4-free
+[0mÔ£▒ [0mGrep "legacy|Legacy|ID de receta|IDs de receta|receta inexistente" [90min 
+Assets/_Projet/Documentation/PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md ┬À 0 matches[0m
+> build ┬À subq-savant-1.4-free
+[0mÔåÉ [0mEdit Reports/L4_12/AGY/LEGACY_IDS.md
+Index: Reports/L4_12/AGY/LEGACY_IDS.md
+===================================================================
+--- Reports/L4_12/AGY/LEGACY_IDS.md
++++ Reports/L4_12/AGY/LEGACY_IDS.md
+@@ -63,8 +63,9 @@
+ 
+ ## 7. Supuestos
+ 
+ - "ID de receta" = literal completo `rec_*`/`prep_*` que puede resolverse con 
+`Resources.Load<RecipeSO>("Recipes/"+id)`; los nombres de sprite y prefijos din├ímicos no cuentan.
++- `LEGACY_IDS` no existe como tarjeta en `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`: la tarea llega por brief, con 
+origen en el pendiente de `VDC-L3-08`.
+ - Los IDs sint├®ticos de suites y runners de QA no son referencias de cat├ílogo y no se reemplazan.
+ - `rec_papaya_dulce` s├¡ tiene equivalente claro por nombre; los dem├ís no.
+ 
+ ## 8. Pendientes
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Reports/L4_12/AGY/LEGACY_IDS.md [90m[offset=60, limit=20][0m
+> build ┬À subq-savant-1.4-free
+Tarea LEGACY_IDS completada. Resumen:
+
+**IDs corregidos**
+- `Narrative/CustomRadioManager.cs:615` y `Restaurant/RestaurantIdentityEvaluator.cs:233`: `rec_lentejas_longaniza ÔåÆ rec_lentejas_con_longaniza` y `rec_costillar_cerdo ÔåÆ rec_costillar_de_cerdo` (los assets reales existen en `Resources/Recipes`).
+- `RestaurantIdentityEvaluator.cs:239`: `rec_papaya_dulce ÔåÆ rec_dulce_papaya_elqui` (equivalente por nombre: "Dulce de papaya del Elqui").
+- `Core/Editor/AssetDatabasePopulator.cs:1097`: target de la misi├│n de Marina `rec_salmon ÔåÆ rec_salmon_grill` (el asset ya generado `quest_marina_salmon.asset` usa ese ID).
+
+**Sin equivalente (documentados, sin cambiar)**: `rec_completo_clasico`, `rec_churrasco_clasico`, `rec_chancho_piedra`, `rec_chupe_locos`, `rec_pisco_sour_elqui` y las 4 variantes de receta del Cap├¡tulo 24 (`rec_ensalada_flores_elqui`, `rec_mote_huesillos_verano`, `rec_pastel_choclo_cosecha`, `rec_cazuela_pollo_invierno`). Los fixtures sint├®ticos de tests/QA (`rec_test`, `rec_a`, `rec_humita`, etc.) se documentaron como tales y no se tocaron.
+
+**Auditor├¡a**: grep de todos los literales `rec_*`/`prep_*` en `Scripts` y de `rec_*` en las 37 subcarpetas de `Resources`; todas las referencias de `Resources` resuelven contra los 119 `RecipeSO` existentes.
+
+**Prueba EditMode**: `Assets/_Projet/Scripts/Core/Editor/RecipeIdReferencesEditModeTests.cs` (registrada en `Assembly-CSharp-Editor.csproj`) con 3 pruebas: IDs de los dos archivos auditados resuelven (o est├ín en la lista documentada), la lista de no resueltos se autolimpia si aparece el asset, y los IDs legacy no reaparecen en ning├║n script. Resultado `NOT_RUN`: no se ejecut├│ Unity.
+
+**Entregables**: `Reports/L4_12/AGY/LEGACY_IDS.md` y la entrada correspondiente al final de `Assets/_Projet/Documentation/AI_SESSION_LOG.md`. Sin escenas, arte, `.meta`, `.asset`, `SaveData.cs` ni operaciones de Git.

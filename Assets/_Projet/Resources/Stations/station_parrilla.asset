@@ -15,7 +15,7 @@ MonoBehaviour:
   spriteFront: {fileID: 21300000, guid: 0101ce26996fdd648ade412dd4f0ad6c, type: 3}
   spriteBack: {fileID: 21300000, guid: b689e8c80d43808c5b7923ec676779cc, type: 3}
   spriteSideRight: {fileID: 21300000, guid: f2204dfb1d89045c36b73771a3d9d31d, type: 3}
-  spriteSideLeft: {fileID: 0}
+  spriteSideLeft: {fileID: 21300000, guid: dacfed29a5d648f7bc229cf56353be3d, type: 3}
   stationID: station_parrilla
   stationName: Parrilla de Hierro Industrial
   stationType: 1

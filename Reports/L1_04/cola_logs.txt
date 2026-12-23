@@ -1,0 +1,2 @@
+14:52 inicia AUDIT_LOGS_INGLES intento 1
+15:14 termina AUDIT_LOGS_INGLES (exit=0)

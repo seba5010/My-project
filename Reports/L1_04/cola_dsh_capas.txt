@@ -1,0 +1,4 @@
+12:29 inicia FIX_CAPAS_N intento 1
+12:36 429 en FIX_CAPAS_N, espero 600 s
+12:46 inicia FIX_CAPAS_N intento 2
+13:00 termina FIX_CAPAS_N (exit=0)

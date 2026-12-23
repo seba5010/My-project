@@ -292,6 +292,7 @@ namespace VillaDelChef.URBAN
                 }
             }
         }
+#endif
 
         private Color GetRoadKindColor(string kind)
         {
@@ -308,6 +309,5 @@ namespace VillaDelChef.URBAN
                     return new Color(0.4f, 0.65f, 0.85f, 0.5f); // Blue-grey / Residential
             }
         }
-#endif
     }
 }

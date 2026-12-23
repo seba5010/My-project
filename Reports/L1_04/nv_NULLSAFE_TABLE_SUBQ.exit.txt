@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
++- No se ejecut├│ Unity ni se compil├│ (regla del brief): la compilaci├│n y la corrida de tests quedan para la 
+direcci├│n.
++- `CustomerController.cs` ya estaba entregado en la pasada anterior; no se volvi├│ a tocar.
++
++Tests:
++- Ninguno nuevo. Sin compilaci├│n ni corrida de suites en esta sesi├│n (solo revisi├│n est├ítica y relectura completa 
+del archivo editado).
+
+> build ┬À subq-savant-1.4-free
+[0mÔ£▒ [0mGrep "NULLSAFE_CLIENTES" [90min Assets/_Projet/Documentation/AI_SESSION_LOG.md ┬À 1 match[0m
+[0mÔ£▒ [0mGrep "\?\.|\?\?" [90min Assets/_Projet/Scripts/Restaurant/Table.cs ┬À 8 matches[0m
+> build ┬À subq-savant-1.4-free
+[0mÔ£▒ [0mGrep "^### " [90min Assets/_Projet/Documentation/AI_SESSION_LOG.md ┬À 14 matches[0m
+> build ┬À subq-savant-1.4-free
+Tarea NULLSAFE_CLIENTES terminada.
+
+## Cambios en `Table.cs` (8 sitios)
+
+| L├¡nea actual | Antes | Despu├®s | Receptor |
+|---|---|---|---|
+| 1381-1382 (`MarkSlotEaten`) | `ExistingInstance?.MarkDirty()` | captura local + `if (x != null)` | `SaveManager` |
+| 1397 (`TransitionSlotToEmptyDirty`) | `socketHost?.ReleaseItem(...)` | `if (socketHost != null)` | `FurnitureSocketHost` |
+| 1505-1506 (`MarkDirty`) | `ExistingInstance?.MarkDirty()` | captura local + `if` | `SaveManager` |
+| 1532-1533 (`FinishCleaning`) | `ExistingInstance?.MarkDirty()` | captura local + `if` | `SaveManager` |
+| 1546, 1556, 1571 (`ClearAllPlacedDishes`) | `socketHost?.ReleaseItem/Release(...)` | `if (socketHost != null)` | `FurnitureSocketHost` |
+| 1795-1796 (`TryRestoreServingFromSaveManager`) | `ExistingInstance?.CurrentSave` | captura local + ternario expl├¡cito | `SaveManager` |
+
+## Conservados a prop├│sito (tipos C# puros)
+- L├¡nea 783: `Find(...)?.recipe` ÔåÆ `Find` devuelve `DinerOrderInfo`, clase C# pura (revisado: no es Unity Object).
+- L├¡nea 995: `matchingOrder?.customer` ÔåÆ `DinerOrderInfo`, clase C# pura.
+- L├¡neas 1616, 1642, 1643, 1645, 1677, 1678: `??` sobre `string`.
+
+## Ya resueltos antes (verificados, no rehechos)
+L├¡neas 104-110 (`FloatingTextManager`, `AudioManager`, `KitchenActor.DefaultActor`) y 1007-1011/1109-1113 (`dish.motionAnimator`) ya usaban guardas expl├¡citas.
+
+## Entregables
+- `Reports/L4_12/REST/CLIENTES_COMEDOR.md`: secci├│n 8 de seguimiento con el detalle l├¡nea a l├¡nea.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md`: entrada `NULLSAFE_CLIENTES -> ENTREGADA_PARA_REVISION` agregada al final (sin tocar entradas ajenas).
+
+Sin compilaci├│n ni ejecuci├│n de Unity (regla del brief). Rele├¡ el archivo completo tras las ediciones: llaves balanceadas, sin `#if` nuevos y sin nombres de variables repetidos en el mismo ├ímbito. No se tocaron escenas, arte, `.meta`, `SaveData.cs` ni se hizo ninguna operaci├│n git.

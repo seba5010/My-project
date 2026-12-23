@@ -1,0 +1,29 @@
+total=1237 pasan=1206 fallan=28 omitidas=3
+FALLA CriticalPath_KitchenStation_IsRejectedWhenLastAccessGapIsClosed | Expected: True
+FALLA VisibleDrawing_StaysInsideFootprint_ForKitchenModules | ComputeModuleSize debe limitar el ancho visible de un módulo 1x1 a su huella.
+FALLA Favorites_StayPinnedOnTop_InEveryBand | El favorito debe quedar fijo arriba en Madrugada
+FALLA RecommendedRecipe_GetsBandBoost | Expected: 6.0d +/- 0.0010000000474974513d
+FALLA MissionsMerchantCard_ShowsRelationshipCurrentAndNextBenefit | La ficha debe mostrar el nivel de relación del comerciante.
+FALLA CannotActivateAnotherMiracle_DuringFatigue | Expected: True
+FALLA EquipAndPoints_PersistInExistingSaveDataFields | Expected: True
+FALLA FeatUnlocks_AllFourCanonical_UsingOnlyRestaurantSaveData | milagro_enfoque_total debe desbloquearse sin salir del restaurante ni abrir la ciudad
+FALLA FullCycle_AvailableActiveFatigueCooldownAvailable | Expected: True
+FALLA HudButton_ShowsAvailableActiveFatigueAndCooldown_AndHidesNullIcon | Expected: True
+FALLA PlayerMoveMultiplier_AppliesServicioImpecable_AndFatiguePenalty | Expected: True
+FALLA TiempoLento_Canonical_SlowsPatience_WithoutTouchingTimeScale | Expected: True
+FALLA PhoneShopPricing_CalculateTotalMath | System.ArgumentException : Object of type 'System.Int32' cannot be converted to type 'VillaDelChef.ScriptableObjects.IngredientSO'.
+FALLA ApplyPlazaV2UrbanExpansion_UpdatesWorldBounds_NoAsphaltInPlaza_AndRelocatesLandmarks | SetUp : System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.
+FALLA BuildInScene_Applies075VisualScaleToYoungTreesWithoutScalingCollider | SetUp : System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.
+FALLA BuildInScene_CalledTwice_DoesNotDuplicateRoot | SetUp : System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.
+FALLA BuildInScene_DoesNotInstantiateProtectedRefRows | SetUp : System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.
+FALLA BuildInScene_MatchesSection9_CenterMemorialCircle_AndNorthwestPileta | SetUp : System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.
+FALLA BuildInScene_NonSueloChildrenStayInsidePlazaOrAlamedaFootprint | SetUp : System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.
+FALLA BuildInScene_PlacesEscenarioAtCanonicalPositionWithSortingOrder8 | SetUp : System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.
+FALLA ReadPlan_ReadsPlazaV2Rows | SetUp : System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.
+FALLA RestaurantScene_PV3_LandmarksVisible_ContinuousGroundCoverage_AndNoMagentaMaterials | SetUp : System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.
+FALLA PlazaV3_HasDiagonalsAndOvalRingsWalkable_NoCrossAxes_NoNorthwestPileta_AndTodoMarkersWithoutSprites | SetUp : System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.
+FALLA PlazaV3_HasNoCrossAxisLinesOrQuadrantBorderRenderers | SetUp : System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.
+FALLA PlazaV3_NoDecorativeSpriteRenderer_InsideOvalRingsOrDiagonalsWidth | SetUp : System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.
+FALLA SectorsV1_AndPlazaV3_HaveInteriorCollisions_GroundCoverage_NoMagenta_AndWalkableRoutes | SetUp : System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.
+FALLA FavoriteThenBandThenStableCatalogOrder | Expected is <VillaDelChef.ScriptableObjects.RecipeSO[4]>, actual is <System.Collections.Generic.List`1[VillaDelChef.ScriptableObjects.RecipeSO]> with 4 elements
+FALLA StoringTable_DetachesSurfaceObject_AndReturnsTableToWarehouse | Unhandled log message: '[Error] AlmacenVacioMsg: Destroy may not be called from edit mode! Use DestroyImmediate instead.

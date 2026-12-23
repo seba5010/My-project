@@ -38,12 +38,12 @@ namespace VillaDelChef.Phone
             message = string.Empty;
             if (Data == null)
             {
-                message = "La partida aun no termina de cargar. Intenta nuevamente.";
+                message = "La partida aún no termina de cargar. Intenta nuevamente.";
                 return false;
             }
             if (item == null || string.IsNullOrWhiteSpace(item.ingredientID) || quantity <= 0)
             {
-                message = "Cantidad no valida.";
+                message = "Cantidad no válida.";
                 return false;
             }
             List<PhoneCartLine> lines = GetLines();
@@ -77,14 +77,14 @@ namespace VillaDelChef.Phone
             message = string.Empty;
             if (Data == null)
             {
-                message = "La partida aun no termina de cargar. Intenta nuevamente.";
+                message = "La partida aún no termina de cargar. Intenta nuevamente.";
                 return false;
             }
             List<PhoneCartLine> lines = GetLines();
             PhoneCartLine line = lines.Find(l => l != null && l.itemID == itemID);
             if (line == null)
             {
-                message = "El producto ya no esta en el carrito.";
+                message = "El producto ya no está en el carrito.";
                 return false;
             }
             if (quantity <= 0) return Remove(itemID, out message);
@@ -130,14 +130,14 @@ namespace VillaDelChef.Phone
             List<PhoneCartLine> lines = GetLines();
             if (lines.Count == 0)
             {
-                reason = "El carrito esta vacio.";
+                reason = "El carrito está vacío.";
                 return false;
             }
             PhoneShopService shop = PhoneShopService.Instance;
             SaveData data = Data;
             if (shop == null || data == null)
             {
-                reason = "La tienda aun no esta disponible.";
+                reason = "La tienda aún no está disponible.";
                 return false;
             }
             IReadOnlyList<IngredientSO> catalog = shop.GetCatalog();
@@ -147,7 +147,7 @@ namespace VillaDelChef.Phone
                 IngredientSO item = catalog.FirstOrDefault(i => i != null && i.ingredientID == line.itemID);
                 if (item == null)
                 {
-                    reason = "Hay un producto que ya no esta en el catalogo.";
+                    reason = "Hay un producto que ya no está en el catálogo.";
                     return false;
                 }
                 if (data.level < item.unlockLevel)
@@ -155,10 +155,10 @@ namespace VillaDelChef.Phone
                     reason = "«" + item.ingredientName + "» se desbloquea en el nivel " + item.unlockLevel + ".";
                     return false;
                 }
-                int effectivePrice = PhoneShopPricing.GetEffectiveUnitPrice(item.buyPrice);
+                int effectivePrice = PhoneMerchantPricing.GetEffectiveUnitPrice(item);
                 if (!PhoneShopPricing.TryGetTotal(effectivePrice, line.quantity, mode, out int lineTotal))
                 {
-                    reason = "Cantidad no valida en «" + item.ingredientName + "».";
+                    reason = "Cantidad no válida en «" + item.ingredientName + "».";
                     return false;
                 }
                 // Un solo costo fijo de envío por carrito, no uno por producto.

@@ -268,7 +268,7 @@ namespace VillaDelChef.URBAN
         /// </summary>
         private void BuildBasePavement()
         {
-            Sprite cement = LoadSprite("Floor/floor_cement_vicuna") ?? LoadSprite("Floor/floor_vereda_vicuna");
+            Sprite cement = (LoadSprite("Floor/floor_cement_vicuna") is var spriteRef && spriteRef != null ? spriteRef : LoadSprite("Floor/floor_vereda_vicuna"));
             if (cement == null) return;
 
             Transform baseRoot = streetsRoot.Find("00_UrbanBase_Pavement");
@@ -296,8 +296,8 @@ namespace VillaDelChef.URBAN
         /// </summary>
         private void BuildPerimeterStreets()
         {
-            Sprite road = LoadSprite("Floor/road_asphalt_vicuna") ?? LoadSprite("Floor/road_asphalt") ?? LoadSprite("Floor/road_cobblestone_elqui");
-            Sprite vereda = LoadSprite("Floor/floor_cement_vicuna") ?? LoadSprite("Floor/floor_vereda_vicuna");
+            Sprite road = (LoadSprite("Floor/road_asphalt_vicuna") is var spriteRef && spriteRef != null ? spriteRef : (LoadSprite("Floor/road_asphalt") is var spriteRef3 && spriteRef3 != null ? spriteRef3 : LoadSprite("Floor/road_cobblestone_elqui")));
+            Sprite vereda = (LoadSprite("Floor/floor_cement_vicuna") is var spriteRef2 && spriteRef2 != null ? spriteRef2 : LoadSprite("Floor/floor_vereda_vicuna"));
             Sprite solera = LoadSprite("Floor/floor_solera_vicuna");
 
             // 1. Calle San Martín (Eje Oeste: X: 20 a 26, extendida de Y: -22 a 42)
@@ -381,7 +381,7 @@ namespace VillaDelChef.URBAN
         /// </summary>
         private void BuildEastMarketExpansionBulevar()
         {
-            Sprite cement = LoadSprite("Floor/floor_cement_vicuna") ?? LoadSprite("Floor/floor_vereda_vicuna");
+            Sprite cement = (LoadSprite("Floor/floor_cement_vicuna") is var spriteRef && spriteRef != null ? spriteRef : LoadSprite("Floor/floor_vereda_vicuna"));
             Sprite solera = LoadSprite("Floor/floor_solera_vicuna");
             if (cement == null) return;
 
@@ -416,8 +416,8 @@ namespace VillaDelChef.URBAN
         /// </summary>
         private void BuildUrbanGroundAndAdjacentBlocks()
         {
-            Sprite road = LoadSprite("Floor/road_asphalt_vicuna") ?? LoadSprite("Floor/road_cobblestone_elqui");
-            Sprite vereda = LoadSprite("Floor/floor_cement_vicuna") ?? LoadSprite("Floor/floor_vereda_vicuna");
+            Sprite road = (LoadSprite("Floor/road_asphalt_vicuna") is var spriteRef && spriteRef != null ? spriteRef : LoadSprite("Floor/road_cobblestone_elqui"));
+            Sprite vereda = (LoadSprite("Floor/floor_cement_vicuna") is var spriteRef2 && spriteRef2 != null ? spriteRef2 : LoadSprite("Floor/floor_vereda_vicuna"));
             Sprite piedra = LoadSprite("Floor/floor_cobblestone");
             if (piedra == null) piedra = road;
 

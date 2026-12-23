@@ -1,0 +1,12 @@
+TAREA FRAMES_ARTE (Codex, arte de personajes). Proyecto Unity 6 Villa del Chef en el directorio actual. Lee AGENTS.md regla 4 y Assets/_Projet/Documentation/SPRITESHEET_INGESTION_GUIDE.md, y Reports/L4_12/AGY/REV_PERSONAJES.md (filas de elena, mauricio, marina, sofia, amelia, bruno).
+Repara SOLO los defectos listados, conservando el arte original del personaje (no redibujes de cero, no cambies ropa ni cara; logos de la ropa se mantienen):
+1) elena, marina, sofia: corte horizontal de pelo/gorro en las filas de perfil 20-31; marina y sofia: fragmento de otra cabeza debajo de los zapatos (fila 16); suelas flotando sobre el piso. Recupera el pelo cortado desde la fuente original o la celda vecina sana; borra fragmentos ajenos.
+2) mauricio: coronilla recortada y plana (filas 28-39), suela suspendida (fila 13), apoyo elevado al servir (57-59).
+3) amelia: pies 4 px sobre la guia; baja el personaje para que la suela quede en la linea de piso de los demas (Y=121 en celda 128). Sombrero cortado filas 27-31.
+4) bruno: la escala cambia al caminar (la coronilla sube y baja 10 px); normaliza la altura de cada frame de caminata a la del idle sin deformar.
+Busca las hojas en Assets/_Projet/Generated/CharacterSprites/{nombre}/ y sus fuentes originales (Art/Characters, Reports/L4_12/FRAMES). Mantener tamano de hoja, grilla de celdas y transparencia identicos para que los .meta sigan validos.
+Por cada personaje genera la tira QA con linea roja de piso (Reports/L4_12/FRAMES/fix_1219/{nombre}/qa_strip_{nombre}.png) mostrando antes y despues. Informe Reports/L4_12/AGY/FRAMES_ARTE.md con que celdas cambiaste.
+IMPORTANTE: Unity esta corriendo pruebas ahora. NO escribas nada dentro de Assets/. Todo lo que produzcas va a Reports/L4_12/FRAMES/fix_1219/{personaje}/ con el mismo nombre de archivo que reemplazaria, y el Director lo integra despues de revisarlo.
+PROHIBIDO: git (commit, push, add, reset, checkout, clean, stash), borrar o mover archivos, instalar paquetes, ejecutar Unity, tocar comida protegida (Lotes 01-08), Gabriela Mistral, Torre Bauer.
+NOTA: tu corrida anterior se corto a la 01:43; revisa lo que ya quedo en Reports/L4_12/FRAMES/fix_1219/ y continua.
+- lucas: sus filas de caminata 20-23 (Walk_Left) y 28-31 (Walk_Right) de Assets/_Projet/Generated/CharacterSprites/lucas/movimientos_rnormal_reconstructed.png miran AMBAS a la derecha (verificado por el Director). Voltea horizontalmente las celdas 20-23 para que miren a la izquierda, en la copia de staging. tomas: NO tocar, esta bien. Los saltos de camilo, erin y rafa ya estan corregidos.

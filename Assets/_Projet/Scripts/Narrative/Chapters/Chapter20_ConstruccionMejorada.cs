@@ -51,7 +51,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 totalMueblesColocados = save.totalMueblesColocados >= 0 ? save.totalMueblesColocados : 0;
@@ -123,7 +123,7 @@ namespace VillaDelChef.Narrative
             }
 
             // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.totalMueblesColocados = totalMueblesColocados;
@@ -149,7 +149,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter20_ConstruccionMejorada] CH20 desbloqueado: 15 muebles colocados");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalMueblesColocados = totalMueblesColocados;
@@ -166,6 +166,22 @@ namespace VillaDelChef.Narrative
 
         /// <summary>
         /// Obtiene el progreso del capítulo (0-100).
-        ///
-}
+        /// </summary>
+        /// <returns>Progreso porcentual</returns>
+        public int GetProgress()
+        {
+            int currentPoints = 0;
+
+            // Muebles colocados (70% del progreso)
+            currentPoints += Mathf.RoundToInt(70f * totalMueblesColocados / 15f); // Max 70% a 15 muebles
+
+            // Historial (30% del progreso)
+            if (historialColocaciones != null)
+            {
+                currentPoints += Mathf.RoundToInt(30f * historialColocaciones.Count / 50f); // Max 30% a 50 colocaciones
+            }
+
+            return Mathf.Clamp(currentPoints, 0, 100);
+        }
+    }
 }

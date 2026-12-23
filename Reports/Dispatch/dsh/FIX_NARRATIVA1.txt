@@ -1,0 +1,7 @@
+TAREA FIX_NARRATIVA1 (agente dsh, corrección urgente). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raíz. Tu archivo Assets/_Projet/Scripts/Core/Editor/Narrativa1EditModeTests.cs NO COMPILA en Unity (pasada 40):
+- línea 35: CS0103 The name CreateInstance does not exist in the current context
+- línea 44: CS1061 StoryEpisodeService does not contain a definition for Start
+- línea 53: CS1061 StoryEpisodeService does not contain a definition for OnDestroy
+Lee Assets/_Projet/Scripts/Core/StoryEpisodeService.cs COMPLETO y comprueba qué tipo es (MonoBehaviour, ScriptableObject o clase normal) y qué métodos son públicos. Reescribe la prueba usando SOLO miembros públicos que existan (si es MonoBehaviour: new GameObject().AddComponent; si es ScriptableObject: ScriptableObject.CreateInstance; métodos privados de Unity como Start u OnDestroy no se llaman directo: usa los públicos o reflexión con BindingFlags.NonPublic verificando que el método exista). Antes de terminar, haz grep de CADA identificador que uses en la prueba para confirmar que existe con esa firma.
+Solo puedes editar Narrativa1EditModeTests.cs. Agrega al final de Reports/L4_12/AGY/NARRATIVA1.md una sección Corrección pasada 40.
+PROHIBIDO: editar otros archivos, git (commit, push, reset, checkout, clean, stash, add), borrar o mover archivos. No ejecutes Unity.

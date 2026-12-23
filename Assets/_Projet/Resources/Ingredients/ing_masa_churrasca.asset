@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_masa_churrasca
   ingredientName: Masa de churrasca
-  description: "Nuevo ingrediente/etapa Lote 05 de Villa del Chef. Se obtiene de compra o preparaci\xF3n f\xEDsica seg\xFAn categor\xEDa."
+  description: Masa de churrasca amasada a mano, lista para dorar a la plancha.
   category: 2
   icon: {fileID: 21300000, guid: 25cbca55565d4ad7bcb06629572eeed3, type: 3}
   leaveningType: 0

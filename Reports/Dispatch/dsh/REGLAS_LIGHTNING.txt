@@ -1,0 +1,5 @@
+REGLAS DEL DIRECTOR PARA NEMOTRON LIGHTNING (errores tuyos anteriores; leelas primero):
+1) 2026-12-18 rompiste la compilacion de todo el juego en PhoneUIController.RecipeBook.cs:273 metiendo un operador ternario con "out _" dentro de un string interpolado $"...{cond ? "a" : "b"}...". En C# los ":" cortan la interpolacion (CS8361). Calcula el valor en una variable antes y luego interpolala.
+2) Despues de cada edicion relee la linea completa que cambiaste y revisa comillas, llaves y parentesis balanceados.
+---
+- ERROR REPETIDO (2026-12-18, TutorialManager): usaste InventoryManager sin agregar 'using VillaDelChef.Inventory;'. Antes de usar una clase de otro namespace, haz grep de 'namespace' en su archivo y agrega el using.

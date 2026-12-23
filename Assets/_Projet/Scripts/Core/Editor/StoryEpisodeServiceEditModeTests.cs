@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using VillaDelChef.Core;
+using VillaDelChef.Customers;
 using VillaDelChef.Managers;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.StoryEpisodes;
@@ -612,6 +614,177 @@ namespace VillaDelChef.Core.Editor.Tests
             {
                 Assert.IsTrue(acts.Contains(a), $"Falta acto {a} en GetAvailableActs");
             }
+        }
+
+        // ==================== QC-05: cierre de episodios al salir el cliente ====================
+
+        [Test]
+        public void StoryService_16_CustomerLeft_ClosesOpenEpisodeAsFailed()
+        {
+            // Arrange
+            const string storyId = "vdc_story_test_qc05_open";
+            const string orderId = "vdc_story_test_qc05_order_open";
+
+            StoryEpisodeService service = CreateStoryService();
+            GameObject customerGo = CreateInactiveCustomer(orderId, out CustomerController customer);
+            try
+            {
+                var states = GetPrivateField<Dictionary<string, StoryEpisodeState>>(service, "_states");
+                var activeOrders = GetPrivateField<Dictionary<string, string>>(service, "_activeOrderToStory");
+                states[storyId] = new StoryEpisodeState
+                {
+                    story_id = storyId,
+                    version = 1,
+                    status = EpisodeStatus.Active,
+                    current_order_id = orderId
+                };
+                activeOrders[orderId] = storyId;
+
+                // Act - el cliente se retira sin haber sido servido
+                GameEvents.TriggerCustomerLeft(customer);
+
+                // Assert
+                Assert.IsTrue(states.TryGetValue(storyId, out StoryEpisodeState state));
+                Assert.AreEqual(EpisodeStatus.Failed, state.status,
+                    "La salida de un cliente con episodio abierto y sin servir debe cerrarlo como no completado");
+                Assert.IsNull(state.current_order_id, "El order_id del episodio cerrado debe quedar limpio");
+                Assert.IsFalse(activeOrders.ContainsKey(orderId),
+                    "El order_id cerrado no debe permanecer en el mapa de episodios activos");
+            }
+            finally
+            {
+                DestroyTestObjects(service, customerGo);
+            }
+        }
+
+        [Test]
+        public void StoryService_17_CustomerLeft_DoesNotTouchAlreadyCompletedEpisode()
+        {
+            // Arrange
+            const string storyId = "vdc_story_test_qc05_done";
+            const string orderId = "vdc_story_test_qc05_order_done";
+
+            StoryEpisodeService service = CreateStoryService();
+            GameObject customerGo = CreateInactiveCustomer(orderId, out CustomerController customer);
+            try
+            {
+                var states = GetPrivateField<Dictionary<string, StoryEpisodeState>>(service, "_states");
+                var activeOrders = GetPrivateField<Dictionary<string, string>>(service, "_activeOrderToStory");
+                states[storyId] = new StoryEpisodeState
+                {
+                    story_id = storyId,
+                    version = 1,
+                    status = EpisodeStatus.Completed,
+                    rewardClaimed = true
+                };
+                // Mapeo obsoleto a propósito: el guard por estado debe ignorarlo.
+                activeOrders[orderId] = storyId;
+
+                // Act
+                GameEvents.TriggerCustomerLeft(customer);
+
+                // Assert
+                Assert.AreEqual(EpisodeStatus.Completed, states[storyId].status,
+                    "Un episodio ya completado no debe degradarse a fallo al salir el cliente");
+                Assert.IsTrue(states[storyId].rewardClaimed,
+                    "La recompensa ya registrada debe conservarse intacta");
+                Assert.IsTrue(activeOrders.ContainsKey(orderId),
+                    "El handler no debe tocar el mapeo de un episodio ya completado");
+            }
+            finally
+            {
+                DestroyTestObjects(service, customerGo);
+            }
+        }
+
+        [Test]
+        public static void StoryService_18_Load_RestoresOnlyWaitingOrders_AndClosesOnce()
+        {
+            var service = CreateStoryService();
+            var go = CreateInactiveCustomer("waiting", out var customer);
+            int closures = 0;
+            void Count(string id, bool success) { if (id == "story") closures++; }
+            StoryEpisodeService.OnStoryEpisodeCompleted += Count;
+            try
+            {
+                var data = new SaveData();
+                data.storyEpisodes = new Dictionary<string, StoryEpisodeState>();
+                data.storyEpisodes["story"] = new StoryEpisodeState
+                    { story_id = "story", status = EpisodeStatus.Active, current_order_id = "waiting" };
+                data.storyEpisodes["lost"] = new StoryEpisodeState
+                    { story_id = "lost", status = EpisodeStatus.Active, current_order_id = "gone" };
+                data.waitingDiners = new List<WaitingDinerSaveEntry> { null, new WaitingDinerSaveEntry
+                    { episodeStoryID = "story", episodeOrderID = "waiting", patience = 10 } };
+
+                service.OnLoadGame(data);
+                Assert.AreEqual(EpisodeStatus.Failed, data.storyEpisodes["lost"].status);
+                Assert.IsNull(data.storyEpisodes["lost"].current_order_id);
+                Assert.IsFalse(service.TryGetStoryIdByOrderId("gone", out _));
+                Assert.IsTrue(service.TryGetStoryIdByOrderId("waiting", out var id));
+                Assert.AreEqual("story", id);
+                Assert.AreEqual(EpisodeStatus.Active, data.storyEpisodes["story"].status);
+                GameEvents.TriggerCustomerLeft(customer);
+                GameEvents.TriggerCustomerLeft(customer);
+                Assert.AreEqual(1, closures);
+                Assert.AreEqual(EpisodeStatus.Failed, data.storyEpisodes["story"].status);
+            }
+            finally
+            {
+                StoryEpisodeService.OnStoryEpisodeCompleted -= Count;
+                DestroyTestObjects(service, go);
+            }
+        }
+
+        private static StoryEpisodeService CreateStoryService()
+        {
+            var go = new GameObject("StoryEpisodeService_QC05_Test");
+            var service = go.AddComponent<StoryEpisodeService>();
+            InvokePrivate(service, "Awake");
+            InvokePrivate(service, "SubscribeToEvents");
+            return service;
+        }
+
+        private static GameObject CreateInactiveCustomer(string orderId, out CustomerController customer)
+        {
+            // Inactivo para no disparar Awake en EditMode: el test solo necesita
+            // el contrato de lectura CurrentEpisodeOrderId.
+            var go = new GameObject("Customer_QC05_Test");
+            go.SetActive(false);
+            customer = go.AddComponent<CustomerController>();
+            SetPrivateField(customer, "currentEpisodeOrderId", orderId);
+            return go;
+        }
+
+        private static void DestroyTestObjects(StoryEpisodeService service, GameObject customerGo)
+        {
+            if (customerGo != null) Object.DestroyImmediate(customerGo);
+            if (service != null)
+            {
+                InvokePrivate(service, "UnsubscribeFromEvents");
+                Object.DestroyImmediate(service.gameObject);
+            }
+        }
+
+        private static void InvokePrivate(object target, string methodName)
+        {
+            Assert.IsNotNull(target, $"InvokePrivate: target nulo para {methodName}");
+            MethodInfo method = target.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(method, $"Método privado no encontrado: {methodName}");
+            method.Invoke(target, null);
+        }
+
+        private static T GetPrivateField<T>(object target, string fieldName)
+        {
+            FieldInfo field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(field, $"Campo privado no encontrado: {fieldName}");
+            return (T)field.GetValue(target);
+        }
+
+        private static void SetPrivateField(object target, string fieldName, object value)
+        {
+            FieldInfo field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(field, $"Campo privado no encontrado: {fieldName}");
+            field.SetValue(target, value);
         }
 
         private string ToRoman(int number)

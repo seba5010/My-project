@@ -1,0 +1,834 @@
+fileFormatVersion: 2
+guid: bad0ea9478fd63248985baff604de45b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4946258538532187871
+    second: waste_bin_0
+  - first:
+      213: -3042517693654222396
+    second: waste_bin_1
+  - first:
+      213: 6977809532765202484
+    second: waste_bin_2
+  - first:
+      213: 8178470680619615953
+    second: waste_bin_3
+  - first:
+      213: -2402981589305679295
+    second: waste_bin_4
+  - first:
+      213: 6924253484631790266
+    second: waste_bin_5
+  - first:
+      213: -7041904568080174753
+    second: waste_bin_6
+  - first:
+      213: 4435292556390254162
+    second: waste_bin_7
+  - first:
+      213: -3824021722046048857
+    second: waste_bin_8
+  - first:
+      213: -2379515705051955557
+    second: waste_bin_9
+  - first:
+      213: 3091884229731471404
+    second: waste_bin_10
+  - first:
+      213: -3884387842600601438
+    second: waste_bin_11
+  - first:
+      213: -8602094565716363602
+    second: waste_bin_12
+  - first:
+      213: -2206491600937195536
+    second: waste_bin_13
+  - first:
+      213: -8726965185745698098
+    second: waste_bin_14
+  - first:
+      213: -5620332554663350846
+    second: waste_bin_15
+  - first:
+      213: -524737584279943535
+    second: waste_bin_16
+  - first:
+      213: 2386310854788899537
+    second: waste_bin_17
+  - first:
+      213: 3792259593380467495
+    second: waste_bin_18
+  - first:
+      213: 810706525655707680
+    second: waste_bin_19
+  - first:
+      213: -8319468186008605748
+    second: waste_bin_20
+  - first:
+      213: 6980087615144244894
+    second: waste_bin_21
+  - first:
+      213: -2188639676921542401
+    second: waste_bin_22
+  - first:
+      213: 1152881058934133797
+    second: waste_bin_23
+  - first:
+      213: 8187376832379317949
+    second: waste_bin_24
+  - first:
+      213: 1466468880682111649
+    second: waste_bin_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: waste_bin_0
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 23
+        width: 626
+        height: 536
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fde24743fe3a4a440800000000000000
+      internalID: 4946258538532187871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 686
+        width: 289
+        height: 431
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c936ee074ec6c5d0800000000000000
+      internalID: -3042517693654222396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_2
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 602
+        width: 44
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 438edceccc826d060800000000000000
+      internalID: 6977809532765202484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_3
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 566
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d6874ca0c3cf7170800000000000000
+      internalID: 8178470680619615953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_4
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 579
+        width: 78
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 142a1afd9f4e6aed0800000000000000
+      internalID: -2402981589305679295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_5
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 570
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab21d36abd3e71060800000000000000
+      internalID: 6924253484631790266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_6
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 216
+        width: 444
+        height: 901
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51716dda11264e90800000000000000
+      internalID: -7041904568080174753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_7
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 0
+        width: 492
+        height: 545
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2564392b4135d8d30800000000000000
+      internalID: 4435292556390254162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_8
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 618
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a5511c11885eeac0800000000000000
+      internalID: -3824021722046048857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_9
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 598
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9e3aeec2134afed0800000000000000
+      internalID: -2379515705051955557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_10
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 505
+        width: 32
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c20d6cf435498ea20800000000000000
+      internalID: 3091884229731471404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_11
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 497
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a8f1f766d1e71ac0800000000000000
+      internalID: -3884387842600601438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_12
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 65
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea6782e71983f9880800000000000000
+      internalID: -8602094565716363602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_13
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 71
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f761465497f061e0800000000000000
+      internalID: -2206491600937195536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_14
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 79
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec24d68a66793e680800000000000000
+      internalID: -8726965185745698098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_15
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 79
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd2abfb1519002b0800000000000000
+      internalID: -5620332554663350846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_16
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 53
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19682b082f1c7b8f0800000000000000
+      internalID: -524737584279943535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_17
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 25
+        width: 48
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d2e9574411ed1120800000000000000
+      internalID: 2386310854788899537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_18
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 31
+        width: 33
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72392870200d0a430800000000000000
+      internalID: 3792259593380467495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_19
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 47
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 020bcce2a45304b00800000000000000
+      internalID: 810706525655707680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_20
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 27
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb2bc463cf4b8c80800000000000000
+      internalID: -8319468186008605748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_21
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 45
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e96b6c134b04ed060800000000000000
+      internalID: 6980087615144244894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_22
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 31
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff804cb4fc360a1e0800000000000000
+      internalID: -2188639676921542401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_23
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 31
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5249b02073bdfff00800000000000000
+      internalID: 1152881058934133797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_24
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 29
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbe6b38b9d76f9170800000000000000
+      internalID: 8187376832379317949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waste_bin_25
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 31
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a2d8336da1f95410800000000000000
+      internalID: 1466468880682111649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      waste_bin_0: 4946258538532187871
+      waste_bin_1: -3042517693654222396
+      waste_bin_10: 3091884229731471404
+      waste_bin_11: -3884387842600601438
+      waste_bin_12: -8602094565716363602
+      waste_bin_13: -2206491600937195536
+      waste_bin_14: -8726965185745698098
+      waste_bin_15: -5620332554663350846
+      waste_bin_16: -524737584279943535
+      waste_bin_17: 2386310854788899537
+      waste_bin_18: 3792259593380467495
+      waste_bin_19: 810706525655707680
+      waste_bin_2: 6977809532765202484
+      waste_bin_20: -8319468186008605748
+      waste_bin_21: 6980087615144244894
+      waste_bin_22: -2188639676921542401
+      waste_bin_23: 1152881058934133797
+      waste_bin_24: 8187376832379317949
+      waste_bin_25: 1466468880682111649
+      waste_bin_3: 8178470680619615953
+      waste_bin_4: -2402981589305679295
+      waste_bin_5: 6924253484631790266
+      waste_bin_6: -7041904568080174753
+      waste_bin_7: 4435292556390254162
+      waste_bin_8: -3824021722046048857
+      waste_bin_9: -2379515705051955557
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

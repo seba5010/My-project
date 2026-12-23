@@ -1,0 +1,5 @@
+Proyecto Unity Villa del Chef (no ejecutes Unity). Revision de codigo SOLO LECTURA (puedes usar git diff/status solo lectura) de los cambios recientes hechos por otros agentes, buscando bugs reales que rompan jugabilidad o compilacion:
+- iceman: CustomerController.LeaveRestaurantRoutine (hadEaten), CustomerPartyController.NotifyMemberSeated y CharacterAffinityService.OnPartyFullySeated (Reports/L4_12/AGY/FIX_QC06_REVIEW.md).
+- subq: OrderBoardService.RestoreOrderFromTable y su llamada en CustomerController.ResumeWaiting (FIX_TABLERO_RESUME.md); comprueba que servir esa comanda emite OnOrderFinalized una sola vez y que no se duplica la tarjeta si luego llega OnCustomerOrdered.
+- iceman: TutorialTargetIndicator.RefreshPhoneTarget y PhoneUIController.PhoneTab (FIX_TUTORIAL_PUNTERO.md); que la flecha no quede pegada al pasar al paso 1 ni tape la pestana.
+Para cada hallazgo: archivo:linea, escenario concreto, severidad. Si no hay bugs, dilo. NO modifiques archivos. PROHIBIDO git commit/push/reset/checkout/clean/stash/add, borrar, instalar. Informe en espanol en Reports/L4_12/AGY/REVIEW_CAMBIOS_2.md.

@@ -1,0 +1,6 @@
+TAREA FIX_PASS41_B (agente opencode, PROGRAMAR). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raiz. Lee Reports/L4_12/AGY/FIX_PASS41.md.
+Revision del director: tu arreglo de las 20 historias deja duplicados. Al abrir Unity, los .meta invalidos de quest_hist_03, 05, 16 y 19 se regeneran, esos 4 assets cargan y quedan 24 quests con questID repetido.
+AUTORIZACION EXPRESA SOLO PARA ESTO: esos 4 .meta los creo ayer un agente, no son originales. Corrige la linea guid de Assets/_Projet/Resources/Quests/HistoriasRestaurante/quest_hist_03.asset.meta, 05, 16 y 19 con un GUID nuevo de 32 hex en minuscula, unico en todo Assets (verifica con grep). Pasa a esos 4 .asset cualquier cambio de contenido que hiciste en las copias _fix (por ejemplo rec_cazuela_pollo en 05). Luego borra SOLO estos 8 archivos que creaste hoy: quest_hist_03_fix.asset, quest_hist_05_fix.asset, quest_hist_16_fix.asset, quest_hist_19_fix.asset y sus .meta. Nada mas.
+Verifica al final: 20 .asset quest_hist_ en la carpeta, 20 questID distintos, todos los .meta con GUID de 32 hex, ninguna quest apunta a receta con hiddenInV1: 1.
+Agrega la seccion Correccion B al informe Reports/L4_12/AGY/FIX_PASS41.md. No ejecutes Unity.
+PROHIBIDO: git, borrar otros archivos, tocar otros .meta, escenas, arte, instalar paquetes, tocar construccion, afinidad, backend o milagros.

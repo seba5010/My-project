@@ -19,6 +19,9 @@ namespace VillaDelChef.UI
         private string musicImportName = "";
         private MusicPage musicPage = MusicPage.Buscar;
         private UnifiedMusicHub musicHub;
+        private DeviceNowPlayingService deviceMusic;
+        private bool showingDeviceAccess;
+        private Text deviceSongLabel;
         private bool musicHubSubscribed;
         private bool musicIsRendering;
         private string musicSearchText = "";
@@ -51,24 +54,33 @@ namespace VillaDelChef.UI
 
         private void EnsureMusicHub()
         {
-            musicHub = musicHub != null ? musicHub : (UnifiedMusicHub.Instance ?? GetComponent<UnifiedMusicHub>());
+            musicHub = musicHub != null ? musicHub : ((UnifiedMusicHub.Instance is var unifiedMusicHubRef && unifiedMusicHubRef != null ? unifiedMusicHubRef : GetComponent<UnifiedMusicHub>()));
             if (musicHub == null)
             {
                 CustomRadioManager.EnsurePersistentInstance();
-                musicHub = UnifiedMusicHub.Instance ?? gameObject.AddComponent<UnifiedMusicHub>();
+                musicHub = (UnifiedMusicHub.Instance is var unifiedMusicHubRef2 && unifiedMusicHubRef2 != null ? unifiedMusicHubRef2 : gameObject.AddComponent<UnifiedMusicHub>());
             }
             if (!musicHubSubscribed)
             {
                 musicHub.OnUpdated += HandleMusicHubUpdated;
+                UIFontHelper.OnTextScaleChanged -= HandleMusicTextScaleChanged;
+                UIFontHelper.OnTextScaleChanged += HandleMusicTextScaleChanged;
                 musicHubSubscribed = true;
             }
         }
 
         private void DisconnectMusicHub()
         {
+            if (deviceMusic != null) deviceMusic.Changed -= RefreshDeviceSong;
+            UIFontHelper.OnTextScaleChanged -= HandleMusicTextScaleChanged;
             if (musicHub != null && musicHubSubscribed)
                 musicHub.OnUpdated -= HandleMusicHubUpdated;
             musicHubSubscribed = false;
+        }
+
+        private void HandleMusicTextScaleChanged(float _)
+        {
+            HandleMusicHubUpdated();
         }
 
         private void HandleMusicHubUpdated()
@@ -90,11 +102,13 @@ namespace VillaDelChef.UI
                 {
                     RenderMusicSearch();
                     RenderMusicPlayer();
+                    RenderDeviceMusic();
                     RenderMusicSearchResults();
                 }
                 else
                 {
                     RenderMusicPlayer();
+                    RenderDeviceMusic();
                     if (musicPage == MusicPage.Cola)
                         RenderMusicQueue();
                     else if (musicPage == MusicPage.Listas)
@@ -144,13 +158,14 @@ namespace VillaDelChef.UI
             return row;
         }
 
-        private void MusicButton(Transform parent, string title, float width, UnityAction action, Color? color = null)
+        private void MusicButton(Transform parent, string title, float width, UnityAction action, Color? color = null, bool flexibleWidth = false)
         {
             var btn = NewUIObject("Music_" + title, parent).GetComponent<RectTransform>();
             var le = btn.gameObject.AddComponent<LayoutElement>();
             le.preferredWidth = width;
             le.minWidth = width;
-            float controlHeight = MusicControlHeight();
+            if (flexibleWidth) le.flexibleWidth = 1f;
+            float controlHeight = UIFontHelper.IsLargeTextEnabled() ? Mathf.Max(MusicControlHeight(), 58f) : MusicControlHeight();
             le.preferredHeight = controlHeight;
             le.minHeight = controlHeight;
             // Color plano deliberado: evita tintes claros de las pill sprites y texto invisible.
@@ -162,7 +177,9 @@ namespace VillaDelChef.UI
             button.targetGraphic = image;
             ApplyButtonColors(button);
             button.onClick.AddListener(action);
-            var label = AddFullText(btn, title, MusicReadableFont(20), TextAnchor.MiddleCenter, Color.white, true);
+            int baseFont = MusicReadableFont(20);
+            var label = AddFullText(btn, title, baseFont, TextAnchor.MiddleCenter, Color.white, true);
+            UIFontHelper.RegisterScaledText(label, Mathf.Max(15, baseFont), 15);
             label.resizeTextForBestFit = false;
             label.raycastTarget = false;
         }
@@ -172,11 +189,13 @@ namespace VillaDelChef.UI
             var btn = NewUIObject("MusicDisabled_" + title, parent).GetComponent<RectTransform>();
             var layout = btn.gameObject.AddComponent<LayoutElement>();
             layout.preferredWidth = layout.minWidth = width;
-            layout.preferredHeight = layout.minHeight = MusicControlHeight();
+            layout.preferredHeight = layout.minHeight = UIFontHelper.IsLargeTextEnabled() ? Mathf.Max(MusicControlHeight(), 58f) : MusicControlHeight();
             var image = btn.gameObject.AddComponent<Image>();
             image.sprite = null;
             image.color = new Color(0.45f, 0.49f, 0.50f, 1f);
-            var label = AddFullText(btn, title, MusicReadableFont(18), TextAnchor.MiddleCenter, Color.white, true);
+            int baseFont = MusicReadableFont(18);
+            var label = AddFullText(btn, title, baseFont, TextAnchor.MiddleCenter, Color.white, true);
+            UIFontHelper.RegisterScaledText(label, Mathf.Max(15, baseFont), 15);
             label.raycastTarget = false;
         }
 
@@ -199,7 +218,7 @@ namespace VillaDelChef.UI
             MusicHorizontal(buttons, 0, 6);
             MusicButton(buttons, "<<", 50, () => musicHub.Previous(), MusicSecondary);
             MusicButton(buttons, "-10s", 52, () => musicHub.SkipSeconds(-10f), MusicSecondary);
-            MusicButton(buttons, musicHub.IsPlaying ? "Pausar" : (musicHub.IsLoading ? "Cargando" : "Play"),
+            MusicButton(buttons, musicHub.IsPlaying ? "Pausar" : (musicHub.IsLoading ? "Cargando" : "Reproducir"),
                 86, () => musicHub.TogglePlayback(), MusicAccent);
             MusicButton(buttons, "+10s", 52, () => musicHub.SkipSeconds(10f), MusicSecondary);
             MusicButton(buttons, ">>", 50, () => musicHub.Next(), MusicSecondary);
@@ -211,6 +230,87 @@ namespace VillaDelChef.UI
                 304, () => musicHub.CycleRepeat(), musicHub.RepeatMode == 0 ? MusicSecondary : MusicAccent);
             AddLabel(hero, musicHub.Info, 18, TextAnchor.MiddleLeft,
                 new Color(0.82f, 0.98f, 0.90f), false, 38);
+        }
+
+        private void RenderDeviceMusic()
+        {
+            if (deviceMusic != null) deviceMusic.Changed -= RefreshDeviceSong;
+            deviceMusic = DeviceNowPlayingService.Instance;
+            if (deviceMusic == null) return;
+            deviceMusic.Changed += RefreshDeviceSong;
+            float height = MusicControlHeight();
+            float textScale = UIFontHelper.GetTextScale();
+            bool largeText = UIFontHelper.IsLargeTextEnabled();
+            float switchHeight = largeText ? Mathf.Max(height, 58f) : height;
+            float songHeight = Mathf.Ceil(60f * textScale);
+            float accessNoticeHeight = Mathf.Ceil(120f * textScale);
+            float accessBtnHeight = largeText ? Mathf.Max(height, 58f) : height;
+            float itunesNoteHeight = Mathf.Ceil(30f * textScale);
+            showingDeviceAccess = deviceMusic.NeedsAccess;
+            float cardMinHeight = songHeight + switchHeight * 2f + itunesNoteHeight +
+                (showingDeviceAccess ? accessNoticeHeight + accessBtnHeight + 18f : 0f) + 48f;
+            var card = AddCard("DeviceMusic", cardMinHeight, MusicInk);
+            var cardLe = card.GetComponent<LayoutElement>();
+            if (cardLe != null)
+            {
+                cardLe.minHeight = cardMinHeight;
+                cardLe.preferredHeight = -1f;
+            }
+            var fitter = card.gameObject.AddComponent<ContentSizeFitter>();
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            MusicVertical(card);
+            deviceSongLabel = AddLabel(card, "", 18, TextAnchor.MiddleLeft, Color.white, true, songHeight);
+            UIFontHelper.RegisterScaledText(deviceSongLabel, 18, 15);
+            deviceSongLabel.supportRichText = false;
+            RefreshDeviceSong();
+            void Switch(string caption, bool active, UnityAction action)
+            {
+                var row = MusicRow(card, caption, switchHeight);
+                MusicHorizontal(row, 0, 8);
+                var captionLabel = AddLabel(row, caption, 16, TextAnchor.MiddleLeft, Color.white, true, switchHeight);
+                UIFontHelper.RegisterScaledText(captionLabel, 16, 15);
+                var captionLe = captionLabel.GetComponent<LayoutElement>();
+                if (captionLe != null) captionLe.flexibleWidth = 1f;
+                MusicButton(row, active ? "Sí" : "No", 72f, action,
+                    active ? MusicAccent : MusicSecondary);
+            }
+            Switch("Detectar música del equipo", deviceMusic.Detect, () =>
+            {
+                deviceMusic.Configure(!deviceMusic.Detect, deviceMusic.Lookup);
+                HandleMusicHubUpdated();
+            });
+            if (showingDeviceAccess)
+            {
+                var noticeLabel = AddLabel(card, "Para detectar música, permite el acceso a notificaciones de Villa del Chef en Android. Solo consultamos título, artista y estado de reproducción.", 16,
+                    TextAnchor.MiddleLeft, Color.white, false, accessNoticeHeight);
+                UIFontHelper.RegisterScaledText(noticeLabel, 16, 15);
+                var accessRow = MusicRow(card, "NotificationAccess", accessBtnHeight);
+                MusicHorizontal(accessRow, 0);
+                MusicButton(accessRow, "Abrir ajustes de acceso", 240f,
+                    deviceMusic.OpenNotificationSettings, MusicAccent, true);
+            }
+            Switch("Buscar género en internet", deviceMusic.Lookup, () =>
+            {
+                deviceMusic.Configure(deviceMusic.Detect, !deviceMusic.Lookup);
+                HandleMusicHubUpdated();
+            });
+            var itunesNote = AddLabel(card, "La búsqueda envía título y artista a iTunes.", 15,
+                TextAnchor.MiddleLeft, Color.white, false, itunesNoteHeight);
+            UIFontHelper.RegisterScaledText(itunesNote, 15, 15);
+        }
+
+        private void RefreshDeviceSong()
+        {
+            if (deviceSongLabel == null || deviceMusic == null) return;
+            if (showingDeviceAccess != deviceMusic.NeedsAccess)
+            {
+                HandleMusicHubUpdated();
+                return;
+            }
+            var song = deviceMusic.Current;
+            deviceSongLabel.text = song == null ? "Música del equipo" :
+                "Escuchando: " + song.title + (song.artist.Length == 0 ? "" : " - " + song.artist) +
+                (song.genre == "Desconocido" ? "" : " (" + song.genre + ")");
         }
 
         private void RenderMusicSeekBar(RectTransform hero)
@@ -370,10 +470,11 @@ namespace VillaDelChef.UI
 
         private void RenderMusicPlaylists()
         {
-            RectTransform card = AddCard("RadioElquiNewList", 128, MusicSoft);
+            float controlHeight = MusicControlHeight();
+            RectTransform card = AddCard("RadioElquiNewList", 78f + controlHeight, MusicSoft);
             MusicVertical(card, 12, 7);
             AddLabel(card, "Crear una playlist", 17, TextAnchor.MiddleLeft, MusicInk, true, 28);
-            var row = MusicRow(card, "NewListRow", 50);
+            var row = MusicRow(card, "NewListRow", controlHeight + 4f);
             MusicHorizontal(row, 0, 6);
             MusicInput(row, "Nombre de playlist", musicPlaylistText, s => musicPlaylistText = s);
             MusicButton(row, "Crear", 70, () => { musicHub.CreatePlaylist(musicPlaylistText); musicPlaylistText = ""; });
@@ -382,14 +483,14 @@ namespace VillaDelChef.UI
             { musicImportOpen = !musicImportOpen; ShowMusic(); }, 44);
             if (musicImportOpen) RenderMusicImporter();
 
-            var names = AddCard("RadioElquiLists", Mathf.Max(86f, 50f + musicHub.Playlists.Count * 49f), CardBgLight);
+            var names = AddCard("RadioElquiLists", Mathf.Max(86f, 52f + musicHub.Playlists.Count * (controlHeight + 10f)), CardBgLight);
             MusicVertical(names, 10, 4);
             AddLabel(names, "Tus playlists guardadas", 17, TextAnchor.MiddleLeft, MusicInk, true, 28);
             for (int i = 0; i < musicHub.Playlists.Count; i++)
             {
                 int index = i;
                 var list = musicHub.Playlists[i];
-                var listRow = MusicRow(names, "ListRow", 42);
+                var listRow = MusicRow(names, "ListRow", controlHeight + 4f);
                 MusicHorizontal(listRow, 1, 4);
                 var text = AddLabel(listRow,
                     (index == musicHub.SelectedPlaylistIndex ? "● " : "○ ") + list.name + " (" + list.tracks.Count + ")",
@@ -408,12 +509,13 @@ namespace VillaDelChef.UI
 
         private void RenderMusicImporter()
         {
-            var card = AddCard("RadioElquiImport", 440, MusicSoft);
+            float controlHeight = MusicControlHeight();
+            var card = AddCard("RadioElquiImport", 340f + controlHeight * 2f, MusicSoft);
             MusicVertical(card, 12, 7);
             AddLabel(card, "Trae tus listas sin vincular cuentas", 17, TextAnchor.MiddleLeft, MusicInk, true, 29);
             AddLabel(card, "Exporta TXT/CSV desde una herramienta compatible. Sólo se importan títulos y artistas; no audio.",
                 15, TextAnchor.MiddleLeft, MutedText, false, 59);
-            var titleRow = MusicRow(card, "ImportName", 48);
+            var titleRow = MusicRow(card, "ImportName", controlHeight + 4f);
             MusicHorizontal(titleRow, 0, 5);
             MusicInput(titleRow, "Nombre de playlist...", musicImportName, s => musicImportName = s);
             var data = MusicRow(card, "ImportText", 117, Color.white);
@@ -425,7 +527,7 @@ namespace VillaDelChef.UI
             input.GetComponent<RectTransform>().anchorMax = Vector2.one;
             input.GetComponent<RectTransform>().offsetMin = new Vector2(6, 6);
             input.GetComponent<RectTransform>().offsetMax = new Vector2(-6, -6);
-            var actions = MusicRow(card, "ImportActions", 42);
+            var actions = MusicRow(card, "ImportActions", controlHeight + 4f);
             MusicHorizontal(actions, 0, 5);
             MusicButton(actions, musicImportArtistFirst ? "TXT: Artista - Tema" : "TXT: Tema - Artista", 186, () =>
             { musicImportArtistFirst = !musicImportArtistFirst; ShowMusic(); }, MusicSecondary);
@@ -551,7 +653,7 @@ namespace VillaDelChef.UI
                 {
                     if (MusicRightsPolicy.CanPlayNow(song))
                     {
-                        MusicButton(buttons, "Play", 62, () => musicHub.PlayNow(song));
+                        MusicButton(buttons, "Reproducir", 62, () => musicHub.PlayNow(song));
                         MusicButton(buttons, "Cola", 65, () => musicHub.AddToQueue(song), MusicSecondary);
                     }
                     else if (RadioElquiFederatedProviders.IsTrackHidden(song))

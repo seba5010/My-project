@@ -1,0 +1,2 @@
+09:44 inicia AUDIT_PLATOS_MISION intento 1
+09:49 termina AUDIT_PLATOS_MISION (exit=0)

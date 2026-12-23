@@ -54,6 +54,7 @@ namespace VillaDelChef.Narrative
         private int _messagesGeneratedToday = 0;
         private long _currentDayTracked = -1;
         private SaveManager _boundSaveManager;
+        private RestaurantOperatingManager _boundOperatingManager;
 
         // Plantillas de mensajes por tipo de remitente y condición
         private readonly Dictionary<string, List<string>> _merchantTemplates = new Dictionary<string, List<string>>();
@@ -188,18 +189,45 @@ namespace VillaDelChef.Narrative
 
         private void SubscribeToEvents()
         {
-            // Escuchar cierre de turno para generar mensajes
+            RebindOperatingManager();
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded -= HandleSceneLoaded;
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += HandleSceneLoaded;
+
+            // También escuchar cambio de día por si acaso
+            GameEvents.OnClockTick -= OnClockTickHandler;
+            GameEvents.OnClockTick += OnClockTickHandler;
+        }
+
+        private void HandleSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
+        {
+            RebindOperatingManager();
+        }
+
+        private void RebindOperatingManager()
+        {
+            if (_boundOperatingManager != null)
+            {
+                _boundOperatingManager.OnOperatingPhaseChanged -= OnOperatingPhaseChanged;
+                _boundOperatingManager = null;
+            }
+
             if (RestaurantOperatingManager.Instance != null)
             {
-                RestaurantOperatingManager.Instance.OnOperatingPhaseChanged += OnOperatingPhaseChanged;
+                _boundOperatingManager = RestaurantOperatingManager.Instance;
+                _boundOperatingManager.OnOperatingPhaseChanged -= OnOperatingPhaseChanged;
+                _boundOperatingManager.OnOperatingPhaseChanged += OnOperatingPhaseChanged;
             }
-            // También escuchar cambio de día por si acaso
-            GameEvents.OnClockTick += OnClockTickHandler;
         }
 
         private void UnsubscribeFromEvents()
         {
-            if (RestaurantOperatingManager.Instance != null)
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded -= HandleSceneLoaded;
+            if (_boundOperatingManager != null)
+            {
+                _boundOperatingManager.OnOperatingPhaseChanged -= OnOperatingPhaseChanged;
+                _boundOperatingManager = null;
+            }
+            else if (RestaurantOperatingManager.Instance != null)
             {
                 RestaurantOperatingManager.Instance.OnOperatingPhaseChanged -= OnOperatingPhaseChanged;
             }
@@ -251,7 +279,7 @@ namespace VillaDelChef.Narrative
                 _messages.RemoveAt(_messages.Count - 1);
             }
 
-            SaveManager.Instance?.MarkDirty();
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
             string preview = message.text ?? string.Empty;
             Debug.Log($"[VillageMessageService] Nuevo mensaje de {message.senderFictionalName}: {preview.Substring(0, Mathf.Min(40, preview.Length))}...");
         }
@@ -286,7 +314,7 @@ namespace VillaDelChef.Narrative
                     var msg = _messages[i];
                     msg.isRead = true;
                     _messages[i] = msg;
-                    SaveManager.Instance?.MarkDirty();
+                    if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
                     Debug.Log($"[VillageMessageService] Mensaje {messageId} marcado como leído.");
                     return;
                 }
@@ -302,7 +330,7 @@ namespace VillaDelChef.Narrative
             int removed = _messages.RemoveAll(m => m.messageId == messageId);
             if (removed > 0)
             {
-                SaveManager.Instance?.MarkDirty();
+                if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
                 Debug.Log($"[VillageMessageService] Mensaje {messageId} eliminado.");
             }
         }
@@ -322,7 +350,7 @@ namespace VillaDelChef.Narrative
                 msg.rewardClaimed = true;
                 msg.isRead = true;
                 _messages[i] = msg;
-                SaveManager.Instance?.MarkDirty();
+                if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
                 return true;
             }
 
@@ -389,7 +417,7 @@ namespace VillaDelChef.Narrative
             };
 
             // Clientes servidos hoy (desde CustomerManager o SaveData)
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 data.customersServed = save.customersServedTotal; // Total acumulado, no diario
@@ -464,10 +492,10 @@ namespace VillaDelChef.Narrative
             // 1. MAESTRÍA DE RECETA (Merchant)
             foreach (string recipeId in events.recipesMasteredToday)
             {
-                var recipe = RecipeManager.Instance?.GetRecipeByID(recipeId);
+                var recipe = (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(recipeId) : null);
                 if (recipe != null)
                 {
-                    int stars = RecipeMasteryManager.Instance?.GetStars(recipeId) ?? 0;
+                    int stars = (RecipeMasteryManager.Instance is var recipeMasteryManagerRef && recipeMasteryManagerRef != null ? recipeMasteryManagerRef.GetStars(recipeId) : 0);
                     if (stars > 0)
                     {
                         candidates.Add(new MessageCandidate
@@ -560,7 +588,7 @@ namespace VillaDelChef.Narrative
                 string dishName = "tu plato del día";
                 if (WorldClockManager.Instance != null && WorldClockManager.Instance.dailyMenuSpecials.Count > 0)
                 {
-                    var recipe = RecipeManager.Instance?.GetRecipeByID(WorldClockManager.Instance.dailyMenuSpecials[0]);
+                    var recipe = (RecipeManager.Instance is var recipeManagerRef2 && recipeManagerRef2 != null ? recipeManagerRef2.GetRecipeByID(WorldClockManager.Instance.dailyMenuSpecials[0]) : null);
                     if (recipe != null) dishName = recipe.recipeName;
                 }
 
@@ -615,8 +643,8 @@ namespace VillaDelChef.Narrative
             if (events.recipesMasteredToday.Count > 0)
             {
                 string recipeId = events.recipesMasteredToday[0];
-                var recipe = RecipeManager.Instance?.GetRecipeByID(recipeId);
-                int stars = RecipeMasteryManager.Instance?.GetStars(recipeId) ?? 0;
+                var recipe = (RecipeManager.Instance is var recipeManagerRef3 && recipeManagerRef3 != null ? recipeManagerRef3.GetRecipeByID(recipeId) : null);
+                int stars = (RecipeMasteryManager.Instance is var recipeMasteryManagerRef2 && recipeMasteryManagerRef2 != null ? recipeMasteryManagerRef2.GetStars(recipeId) : 0);
                 string friendName = events.helperName;
                 if (string.IsNullOrEmpty(friendName)) friendName = "Tu ayudante";
 
@@ -645,7 +673,7 @@ namespace VillaDelChef.Narrative
                 string dishName = "plato del día";
                 if (WorldClockManager.Instance != null && WorldClockManager.Instance.dailyMenuSpecials.Count > 0)
                 {
-                    var recipe = RecipeManager.Instance?.GetRecipeByID(WorldClockManager.Instance.dailyMenuSpecials[0]);
+                    var recipe = (RecipeManager.Instance is var recipeManagerRef4 && recipeManagerRef4 != null ? recipeManagerRef4.GetRecipeByID(WorldClockManager.Instance.dailyMenuSpecials[0]) : null);
                     if (recipe != null) dishName = recipe.recipeName;
                 }
 
@@ -780,7 +808,7 @@ namespace VillaDelChef.Narrative
         {
             if (SeasonManager.Instance == null) return null;
 
-            string season = SeasonManager.Instance.CurrentSeason?.seasonID ?? "";
+            string season = (SeasonManager.Instance.CurrentSeason is var seasonSORef && seasonSORef != null ? seasonSORef.seasonID : null) ?? "";
             return season switch
             {
                 "spring" => "espárragos y guisantes",

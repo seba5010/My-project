@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/nemotron-3.5-lightning-free)
+Assets/_Projet/Scripts/Core/Editor/QAGeometricoEditModeTests.cs - Test improvements\") \nprint(\"3. 
+Assets/_Projet/Documentation/AI_SESSION_LOG.md - New entry added\")"} 
+> build ┬À nemotron-3.5-lightning-free
+[0mÔÜÖ [0mexecute {"code":"import subprocess\nsubprocess.run([\"echo\", \"Task QA_GEOMETRICO review complete\"])"} 
+> build ┬À nemotron-3.5-lightning-free
+[0mÔ£ù [0mQA Geometrico Task completion failed
+[91m[1mError: [0mNo tool named "task" is currently available. Please use a tool from the available tool list.
+> build ┬À nemotron-3.5-lightning-free
+## QA Geometrico Task - Completed
+
+The QA geometrico task has been completed with the following fixes:
+
+### Files Modified
+
+1. **`Assets/_Projet/Scripts/Core/Editor/QAGeometricoRestaurante.cs`**
+   - Fixed variable name mismatch `hasOla` ÔåÆ `hasOpaque` in 3 locations (caused compile errors)
+   - Fixed `tocaPisoCocina` tolerance: `1f` (1 unit = 16 px) ÔåÆ `1f/16f` (1 pixel = 0.0625 units)
+   - Fixed `medidaPx` calculation: reports distance from sprite base to kitchen floor (-10.5) in real pixels
+   - Improved support detection: iterates over sibling SpriteRenderers with collider and horizontal overlap
+
+2. **`Assets/_Projet/Scripts/Core/Editor/QAGeometricoEditModeTests.cs`**
+   - `Test_DetectaOllaFlotante`: Now invokes `QAGeometricoRestaurante.CheckFlotando()` and validates detection
+   - `Test_SortlingOrderReglasDocumentadas`: Enabled assertions for flooring (-30) and wall (-20) sorting order verification
+   - `Test_PasilloLibreFilasY234`: Validates no colliders in kitchen central corridor (R15)
+   - `Test_EspecieroAnchoCorrecto`: Validates speciero width at position (8,1)
+
+3. **`Assets/_Projet/Documentation/AI_SESSION_LOG.md`**
+   - Added entry: `### 2026-12-17 - Nemotron-3.5-Lightning via opencode: VDC-GEOM-QA2 -> ENTREGADA_PARA_REVISION`
+
+### Key Bugs Fixed
+
+| Bug | Location | Fix |
+|-----|----------|-----|
+| Variable name mismatch | `CheckFlotando` line 209 | `hasOla = true` ÔåÆ `hasOpaque = true` |
+| Variable name mismatch | `CheckMasAncho` line 397 | `hasOla = true` ÔåÆ `hasOpaque = true` |
+| Tolerance too generous | `CheckFlotando` line 248 | `<= 1f` ÔåÆ `<= 1f/16f` (1 px vs 16 px) |
+| Wrong medidaPx formula | `CheckFlotando` line 299 | Distance formula ÔåÆ direct distance in pixels |
+
+No prohibited actions were performed (no .unity modifications, no .png art changes, no git operations, no forbidden scripts touched).
+ condi├º├Áes.

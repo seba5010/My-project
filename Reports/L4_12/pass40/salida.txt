@@ -1,0 +1,32 @@
+STEP 1 VillaDelChef.EditorTools.RestaurantSceneSetupEditor.RepairRestaurantSceneStations EXIT 0
+STEP 2 VillaDelChef.EditorTools.PlazaCompositionBuilder.BuildVicunaCity2026Batch EXIT 0
+TESTS EXIT 2
+total=1237 passed=1206 failed=28 skipped=3
+EXIT 0
+
+Name                                   Length
+----                                   ------
+01_torre_municipalidad_cerca.png       299485
+02_torre_municipalidad_contexto.png    908423
+03_cocina.png                          121502
+04_comedor_cocina.png                  141764
+05_tienda_interior.png                  92286
+06_plaza_completa.png                 1963081
+07_plaza_centro_memorial.png           592836
+08_mapa_general.png                   3378619
+09_ciudad_general.png                 2996203
+10_ciudad_fachada_restaurante.png      670769
+11_ciudad_barrios.png                 3336903
+12_entrada_comedor_norte.png            82245
+13_salas_expansion_bloqueadas.png      125428
+14_rincones_cocina.png                 123095
+15_comedor_fragmentos.png              151557
+16_cocina_runtime.png                  178264
+16_cocina_runtime_pass38.png           172601
+16_cocina_runtime_pass39.png           178130
+cocina_norte_dueno_2026-12-17.png       67397
+comedor_clientes_dueno_2026-12-17.png   69031
+comedor_collider_dueno_2026-12-17.png   59292
+menu_dueno_2026-12-17.png              619640
+
+

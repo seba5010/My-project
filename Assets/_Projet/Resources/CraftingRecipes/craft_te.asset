@@ -18,8 +18,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ''
   craftID: craft_te
   recipeName: Infusión de té
-  description: V4. Receta filtrada por aparato; recogida física y transporte según
-    salida.
+  description: Té suave y aromático, servido caliente para acompañar la tarde.
   requiredStation: 11
   icon: {fileID: 21300000, guid: 00494ee3b46e495c84a176da6900f8d6, type: 3}
   availableInRecipeBook: 1

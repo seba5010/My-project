@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace VillaDelChef.Cooking
@@ -5,6 +6,21 @@ namespace VillaDelChef.Cooking
     // Shared by runtime, restore and editor checks. Seconds are gameplay seconds.
     public static class CookingRules
     {
+        // Una lista reconstruida en esta sesión ya contiene el avance offline.
+        // La deserialización crea listas nuevas. No consumir el tiempo global:
+        // las otras estaciones y los otros sistemas también lo necesitan.
+        private static readonly ConditionalWeakTable<object, object> liveSnapshots =
+            new ConditionalWeakTable<object, object>();
+
+        internal static void MarkLiveSnapshot(object entries) => liveSnapshots.GetOrCreateValue(entries);
+
+        internal static long OfflineForSnapshot(object entries)
+        {
+            if (entries == null || liveSnapshots.TryGetValue(entries, out _)) return 0;
+            var manager = Save.SaveManager.Instance;
+            return manager != null ? manager.OfflineSecondsElapsed : 0;
+        }
+
         public static float GracePeriod(float cookSeconds, float configuredGrace)
             => configuredGrace > 0f ? configuredGrace : Mathf.Max(60f, cookSeconds * 2f);
 

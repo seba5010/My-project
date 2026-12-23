@@ -39,7 +39,7 @@ MonoBehaviour:
   spriteFront: {fileID: 21300000, guid: 7d47a2b6de305c642bc4f2a4b3bd6a7a, type: 3}
   spriteBack: {fileID: 21300000, guid: d7e05aff2457bee0a7f79f0d771f7bd7, type: 3}
   spriteSideRight: {fileID: 21300000, guid: 4e76d1ce42ed24ce92fdf9e98c4503f3, type: 3}
-  spriteSideLeft: {fileID: 0}
+  spriteSideLeft: {fileID: 21300000, guid: 1c99c1551f4a4b428216c9104c1945c7, type: 3}
   cost: 14640
   sellPrice: 7320
   unlockLevel: 1

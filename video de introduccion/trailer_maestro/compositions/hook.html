@@ -1,0 +1,64 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:0;width:1920px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:18px #3b2418;paint-order:stroke fill;text-shadow:0 12px 0 #24140b;line-height:1}
+.plate{position:absolute;left:0;top:64px;height:186px;padding:0 70px 0 96px;display:flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 44px 44px 0;color:#fff4dc;
+ font-size:80px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.plate.low{top:auto;bottom:70px}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:34px;
+ padding:22px 40px;font-size:58px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.shade{position:absolute;left:0;width:1920px}
+</style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080" data-duration="5.6"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <video id="hk-v" class="clip full" src="assets/clips/c_rush1.mp4" data-start="0" data-duration="4.0" data-media-start="0.0" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <div id="hk-title" class="big clip" data-start="0" data-duration="2.2" data-track-index="1" style="top:800px;font-size:200px;z-index:5">¡HORA PUNTA!</div>
+    <div id="hk-panel" class="clip abs" data-start="2.1" data-duration="1.9" data-track-index="1" style="left:780px;top:0;width:1140px;height:1080px;z-index:6">
+      <div class="abs" style="inset:0;background:#1f5c5a;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)"></div>
+      <div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(22% 0,25% 0,3% 100%,0 100%)"></div>
+      <img id="hk-a1" class="abs" src="assets/cast/andrea/s1.png" style="height:860px;left:560px;bottom:0px;opacity:1;">
+      <img id="hk-a2" class="abs" src="assets/cast/andrea/s2.png" style="height:860px;left:560px;bottom:0px;opacity:0;">
+      <img id="hk-a3" class="abs" src="assets/cast/andrea/s3.png" style="height:860px;left:560px;bottom:0px;opacity:0;">
+      <img id="hk-a4" class="abs" src="assets/cast/andrea/s4.png" style="height:860px;left:560px;bottom:0px;opacity:0;">
+      <img id="hk-a5" class="abs" src="assets/cast/andrea/s5.png" style="height:860px;left:560px;bottom:0px;opacity:0;">
+      <div id="hk-name" class="abs" style="left:250px;bottom:70px;color:#fff4dc;font-size:120px;-webkit-text-stroke:16px #3b2418;paint-order:stroke fill;text-shadow:0 10px 0 #24140b">ANDREA</div>
+    </div>
+    <div id="hk-bub" class="bubble clip" data-start="2.45" data-duration="1.55" data-track-index="2" style="left:470px;top:40px;z-index:7">«¡Oiga, chef! ¿Y mi pedido?»</div>
+    <div id="hk-black" class="clip abs" data-start="4.0" data-duration="1.6" data-track-index="0" style="inset:0;background:#000;z-index:9"></div>
+    <div id="hk-first" class="big clip" data-start="4.08" data-duration="1.52" data-track-index="1" style="top:480px;font-size:84px;-webkit-text-stroke:0;text-shadow:none;z-index:10">PRIMERO, LO PRIMERO…</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hk-title", {scale:2.3, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"expo.out"}, 0.12);
+    tl.fromTo("#hk-title", {y:0}, {y:10, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 0.42);
+    tl.to("#hk-title", {y:-70, opacity:0, duration:0.2, ease:"power2.in"}, 1.9);
+    tl.fromTo("#hk-panel", {x:1300}, {x:0, duration:0.38, ease:"expo.out"}, 2.1);
+    tl.set("#hk-a1", {opacity:0}, 2.22); tl.set("#hk-a2", {opacity:1}, 2.22);
+    tl.set("#hk-a2", {opacity:0}, 2.34); tl.set("#hk-a3", {opacity:1}, 2.34);
+    tl.set("#hk-a3", {opacity:0}, 2.46); tl.set("#hk-a4", {opacity:1}, 2.46);
+    tl.set("#hk-a4", {opacity:0}, 2.58); tl.set("#hk-a5", {opacity:1}, 2.58);
+    tl.set("#hk-a5", {opacity:0}, 2.70); tl.set("#hk-a1", {opacity:1}, 2.70);
+    tl.set("#hk-a1", {opacity:0}, 2.82); tl.set("#hk-a2", {opacity:1}, 2.82);
+    tl.set("#hk-a2", {opacity:0}, 2.94); tl.set("#hk-a3", {opacity:1}, 2.94);
+    tl.set("#hk-a3", {opacity:0}, 3.06); tl.set("#hk-a4", {opacity:1}, 3.06);
+    tl.set("#hk-a4", {opacity:0}, 3.18); tl.set("#hk-a5", {opacity:1}, 3.18);
+    tl.set("#hk-a5", {opacity:0}, 3.30); tl.set("#hk-a1", {opacity:1}, 3.30);
+    tl.set("#hk-a1", {opacity:0}, 3.42); tl.set("#hk-a2", {opacity:1}, 3.42);
+    tl.set("#hk-a2", {opacity:0}, 3.54); tl.set("#hk-a3", {opacity:1}, 3.54);
+    tl.set("#hk-a3", {opacity:0}, 3.66); tl.set("#hk-a4", {opacity:1}, 3.66);
+    tl.set("#hk-a4", {opacity:0}, 3.78); tl.set("#hk-a5", {opacity:1}, 3.78);
+    tl.set("#hk-a5", {opacity:0}, 3.90); tl.set("#hk-a1", {opacity:1}, 3.90);
+    tl.fromTo("#hk-name", {x:-60, opacity:0}, {x:0, opacity:1, duration:0.3, ease:"expo.out"}, 2.35);
+    tl.fromTo("#hk-bub", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.32, ease:"back.out(2.2)"}, 2.45);
+    tl.fromTo("#hk-first", {opacity:0, y:20}, {opacity:1, y:0, duration:0.35, ease:"power2.out"}, 4.08);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

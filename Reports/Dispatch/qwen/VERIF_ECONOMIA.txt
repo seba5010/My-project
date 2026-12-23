@@ -1,0 +1,5 @@
+TAREA VERIF_ECONOMIA (verificador de cálculo; NO propongas cambios de diseño). Responde SOLO con la tabla de errores y el veredicto.
+Documento de simulación económica:
+@Assets/_Projet/Documentation/PlanLanzamiento/ECONOMIA_SIMULACION_V1.md:1-47
+Recalcula UNA POR UNA todas las cifras derivadas del documento (ingresos por hora, totales, tiempos hasta cada expansión, porcentajes), haciendo cada operación por separado a partir de los datos que el mismo documento declara.
+Formato: tabla cifra | valor del documento | valor recalculado | ¿coincide? (incluye solo las que NO coinciden, o escribe Ninguna). Luego una línea: VEREDICTO OK o ERROR.

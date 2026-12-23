@@ -1,0 +1,6 @@
+TAREA AMARO_RIGHT (Codex, ARTE, esfuerzo bajo). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raiz. Lee AGENTS.md regla 4 y SPRITESHEET_INGESTION_GUIDE.md.
+Tras reenlazar los clips (FIX_RESTAURANTE2), el idle de Amaro quedo: Down 2,4, Up 2,7, Left 3,0 y Right 9,5 por ciento (empeoro). El dueno pide que cuando el personaje este quieto no se mueva.
+Corrige solo las celdas del clip Idle_Right de Amaro en Assets/_Projet/Generated/CharacterSprites/amaro/movimientos_rnormal_reconstructed.png, con el mismo metodo de FramesFix2 (alinear silueta y suela a la guia, sin redibujar al personaje, sin tapar logos). Objetivo: menos de 4 por ciento, como los otros tres idle. Mide con Reports/Dispatch/tools/medir_idle.py antes y despues.
+Guarda primero el candidato en Assets/_Projet/Documentation/PlanLanzamiento/Arte/Candidatos/FramesFix2/amaro/movimientos_rnormal_reconstructed_v2.png con su tira QA y antes/despues. Si la medicion cumple y la tira se ve bien, copia SOLO ese PNG sobre la hoja real (respaldo previo en Reports/L4_12/FRAMES/respaldo_amaro_right/), sin tocar el .meta.
+Informe en Reports/L4_12/FRAMES/AMARO_RIGHT.md. No ejecutes Unity.
+PROHIBIDO: git, borrar archivos, tocar .meta, otros personajes, codigo C#, escenas, instalar paquetes.

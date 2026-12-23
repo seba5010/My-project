@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
++
+ ### 2026-12-17 - subq-savant (SubQ Savant 1.4 Free): EXP_KITCHEN -> ENTREGADA_PARA_REVISION
+ 
+ Files touched:
+ - `Reports/L4_12/LANZ/EXP_KITCHEN.md` (NUEVO): informe con la determinación y la evidencia archivo:línea.
+
+> build · subq-savant-1.4-free
+[0m→ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[limit=60, offset=720][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=780][0m
+> build · subq-savant-1.4-free
+Verificación final de convenciones NUnit usadas en el proyecto para asegurar compatibilidad de la prueba nueva:
+[0m✱ [0mGrep "Assert\.AreEqual\([^,]+, [^,]+, 0\.00" [90min Assets/_Projet/Scripts/Core/Editor · 10 matches[0m
+[0m✱ [0mGrep "Assert\.IsNotEmpty\(" [90min Assets/_Projet/Scripts/Core/Editor · 10 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead Assembly-CSharp-Editor.csproj [90m[limit=6, offset=166][0m
+> build · subq-savant-1.4-free
+Listo. **VDC-L3-08 completada** (verificación previa + huecos reales, sin duplicar sistemas).
+
+## Qué existía (verificado, no dupliqué)
+- Franjas horarias: `MealTimeInterval` con 7 bandas y evento `OnMealIntervalChanged` (`WorldClockManager` / `GameEvents`).
+- Demanda real por franja: `RecipeManager.BandDemand` + `ChooseOrderRecipe`.
+- Favoritos: `RecipeMenuOrdering` en el panel de cocina (`PlayerPrefs`) y `SaveData.recipeBookFavorites` en el teléfono.
+- El panel de cocina ya ordenaba por franja **al abrirse**.
+
+## Qué completé
+1. `CookStationUI.cs`: el panel abierto **se reordena en vivo** al cruzar de franja (suscripción a `OnMealIntervalChanged`), conservando la receta seleccionada y refrescando carrusel y vista móvil.
+2. `RecipeMenuOrdering.cs`: lógica pura compartida y testeable (`PinFavorites`, `ResolveSelectionIndex`, `Order` nulo-seguro).
+3. `PhoneUIController.RecipeBook.cs`: botón de filtro **Favoritas** (el enum existía sin botón) y favoritos fijados arriba usando el campo existente, sin tocar `SaveData.cs`.
+4. `RecipeManager.cs`: corregido el bug `Contains("te")` (marcaba pastel/lentejas/mote/steak como desayuno/once) con coincidencia por **token exacto**.
+5. `WorldClockManager.cs`: tabla de recomendados extraída a `GetRecommendedRecipes(...)` y corregidos los 2 IDs inexistentes (`rec_lentejas_con_longaniza`, `rec_costillar_de_cerdo`).
+
+**Demanda real intacta**: favoritos es solo presentación; `ChooseOrderRecipe` nunca los lee (fijado por prueba en las 7 franjas).
+
+## Entregables
+- `Assets/_Projet/Scripts/Core/Editor/MenuFranjaEditModeTests.cs` (10 pruebas, registradas en el csproj).
+- `Reports/L4_12/AGY/VDC-L3-08.md` (informe con archivo:línea).
+- Entrada agregada al final de `AI_SESSION_LOG.md`.
+
+No compilé ni ejecuté Unity (regla del brief): la suite queda `NOT_RUN` para la revisión. No toqué archivos protegidos, escenas, arte, `.meta`, `SaveData.cs` ni hice operaciones de git.

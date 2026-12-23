@@ -1,0 +1,22 @@
+Eres redactor técnico del Documento Maestro de Diseño y Metodología de Villa del Chef (juego de restaurante pixel art en Unity, ambientado en Vicuña, Chile). El último capítulo existente es el 63. Redacta el Capítulo 64 en español formal y claro, con las NUEVAS FUNCIONALIDADES del juego desarrolladas entre el 15 y el 17 de diciembre de 2026.
+Reglas estrictas:
+- Usa SOLO información que aparece en las fuentes adjuntas. No inventes cifras, nombres, archivos ni funcionalidades. Si una tarjeta está POR_TOMAR, no la describas como hecha.
+- Distingue el estado: Implementada y aceptada / Entregada, pendiente de revisión / Pendiente.
+- Solo funcionalidades del juego (jugabilidad, misiones, economía, ciudad, interfaz, controles, día/noche, separación restaurante-ciudad). No hables de agentes de IA, herramientas, tráileres ni videos.
+- No menciones claves, correos ni rutas de usuario.
+Formato de salida (Markdown simple, nada más):
+# Capítulo 64: <título>
+## 1. <sección>
+párrafos y viñetas con "- "
+### subsección si hace falta
+Incluye al final una sección "Estado y pendientes" con una tabla Markdown: Funcionalidad | Estado | Referencia (ID de tarjeta).
+Extensión: entre 1200 y 2200 palabras.
+@Assets/_Projet/Documentation/PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md
+@Reports/L4_12/pass24/RESUMEN_CALLES2.md
+@Reports/L4_12/pass25/RESUMEN_MANZANAS1.md
+@Reports/L4_12/pass26/RESUMEN_MANZANAS2.md
+@Reports/L4_12/pass27/RESUMEN_MANZANAS3.md
+@Reports/L4_12/pass28/RESUMEN_AFUERAS1.md
+@Reports/L4_12/pass29/RESUMEN_MANZANAS4.md
+@Reports/L4_12/L4_08/RESUMEN_L4_08.md
+@Reports/L4_12/L6_04/RESUMEN_L6_04.md

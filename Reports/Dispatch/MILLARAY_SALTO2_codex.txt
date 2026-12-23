@@ -1,0 +1,8 @@
+TAREA MILLARAY_SALTO2 (Codex). Raiz D:\escritorio\juego creado\My project. NO ejecutes Unity.
+Segun tu informe Reports/L4_12/AGY/MILLARAY_SALTO.md, la celda fila 6 col 1 (L01) de la hoja extendida de millaray mira a la derecha. Corrigela asi:
+1) Copia la hoja extendida original de millaray (movimientos_extended_reconstructed.png bajo Assets/_Projet/Generated/CharacterSprites/millaray/Extended/) a Reports/L4_12/FRAMES/respaldo_millaray_1219/ antes de tocarla.
+2) Reemplaza SOLO la celda L01 (fila 6, columna 1, 128x128, contando filas desde arriba) por el espejo horizontal exacto de la celda R01 (fila 7, columna 1). Mismo pie en la misma altura; conserva alpha. No toques ningun otro pixel. Mantiene 512x2048 RGBA.
+3) Si existe la misma hoja copiada en Resources, aplica el mismo cambio alli y compara por hash que queden iguales.
+4) Regenera la lamina Reports/L4_12/FRAMES/millaray_salto_qa.png a 128 px y comprueba que L01 mira a la izquierda.
+No edites .meta, .asset ni .anim (las referencias ya son correctas). Agrega al informe MILLARAY_SALTO.md una seccion Correccion con el antes/despues.
+PROHIBIDO: git, borrar o mover archivos, instalar paquetes, tocar otros personajes, escenas o codigo.

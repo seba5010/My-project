@@ -1094,7 +1094,7 @@ namespace VillaDelChef.EditorTools
                 QuestType.CraftItems, "craft_flour", 3, 200, 45, FindSpriteByName("ing_flour") ?? FindSpriteByName("tools"), 6, "Tomás");
 
             CreateOrUpdateQuest("quest_marina_salmon", "Frescura del Mar", "Sirve 2 platos de salmón fresco a los visitantes del restaurante.",
-                QuestType.CookDishes, "rec_salmon", 2, 280, 60, FindSpriteByName("88_salmon") ?? FindSpriteByName("coins"), 8, "Marina");
+                QuestType.CookDishes, "rec_salmon_grill", 2, 280, 60, FindSpriteByName("88_salmon") ?? FindSpriteByName("coins"), 8, "Marina");
 
             CreateOrUpdateQuest("quest_amelia_kitchen", "Cocina a Toda Marcha", "Fríe 5 porciones de papas crujientes en la freidora profesional.",
                 QuestType.CookDishes, "rec_fries", 5, 220, 45, FindSpriteByName("44_frenchfries") ?? FindSpriteByName("tools"), 5, "Amelia");
@@ -1475,7 +1475,15 @@ namespace VillaDelChef.EditorTools
             Sprite backSprite = FindSpriteByName($"{id}_back");
             if (backSprite != null) so.spriteBack = backSprite;
             Sprite sideSprite = FindSpriteByName($"{id}_side") ?? FindSpriteByName($"{id}_sideRight");
-            if (sideSprite != null) so.spriteSideRight = sideSprite;
+            // Conservar las vistas de cocina serializadas (incluidos los atlas).
+            if (sideSprite != null && (!so.useKitchenModules || so.spriteSideRight == null))
+                so.spriteSideRight = sideSprite;
+            if (so.useKitchenModules && so.spriteSideRight != null && so.spriteSideLeft == null)
+            {
+                string right = AssetDatabase.GetAssetPath(so.spriteSideRight);
+                if (right.EndsWith("_side.png"))
+                    so.spriteSideLeft = AssetDatabase.LoadAssetAtPath<Sprite>(right.Replace("_side.png", "_side_left.png"));
+            }
             so.allowedZones = allowedZones ?? new List<ZoneType>();
             so.description = description;
             EditorUtility.SetDirty(so);

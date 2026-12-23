@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+nada nuevo.**
+ - `VendorController.CalculateRelationshipDiscountPercent` (5% por nivel, tope 20%) y `ApplyRelationshipDiscount` 
+(`VendorController.cs:72-87`), ya usados en compras de VendorUI.
+-- `VendorUI` mostraba relaci├│n, descuento y cap├¡tulo (`VendorUI.cs:632-638`) y `QuestManager.CompleteQuest` 
+desbloqueaba `unlockedRecipeReward` al cobrar (`QuestManager.cs:1187-1190`) con aviso de esquina del cierre de arco 
+(`QuestManager.cs:1230-1281`).
++- `VendorUI` mostraba relaci├│n, descuento y cap├¡tulo (`VendorUI.cs:635-641`) y `QuestManager.CompleteQuest` 
+desbloqueaba `unlockedRecipeReward` al cobrar (`QuestManager.cs:1197-1200`) con aviso de esquina del cierre de arco 
+(`QuestManager.cs:1240-1291`).
+ - La app Misiones del tel├®fono ya listaba ofertas de arco y misiones, pero **no mostraba la ficha de 
+relaci├│n/beneficios** y la tienda del tel├®fono **no aplicaba ning├║n descuento de comerciante**.
+ 
+ No se duplic├│ el sistema de relaci├│n ni el de arcos: se complet├│ la capa que faltaba.
+ 
+
+> build ┬À subq-savant-1.4-free
+Tarea **VDC-L3-04** entregada para revisi├│n. Resumen:
+
+**Lo que ya exist├¡a y no dupliqu├®**
+- Relaci├│n 0ÔÇô10 y cap├¡tulos de arco en `QuestManager`, persistidos en `SaveData.merchantRelationships` / `merchantStoryChapters`.
+- Descuento 5 % por nivel (tope 20 %) en `VendorController` y l├¡nea de v├¡nculo en `VendorUI`.
+- Entrega de `unlockedRecipeReward` al cobrar la misi├│n de cierre.
+
+**Lo que complet├®**
+- `MerchantBenefitsService` (nuevo): fuente ├║nica para relaci├│n, descuento actual/siguiente, cap├¡tulo, receta e ingrediente del cierre; resuelve producto ÔåÆ comerciante desde los `VendorSO` de `Resources/Vendors`.
+- `PhoneMerchantPricing` (nuevo): la tienda del tel├®fono, el carrito, la UI y el cobro real aplican el descuento del comerciante (Milagros ÔåÆ relaci├│n).
+- App Misiones: ficha por comerciante con relaci├│n, beneficio actual, siguiente y receta/ingrediente del arco.
+- `VendorUI` y `VendorController` leen la misma fuente de verdad.
+- `QuestManager.GetArcClosingQuest` (cambio m├¡nimo) para reutilizar el orden de arco existente.
+
+**Tests (EditMode, nuevos)** en `MerchantBenefitsEditModeTests.cs`:
+1. El descuento cambia el precio cobrado en la tienda del tel├®fono (125 ÔåÆ 113).
+2. La ficha de Misiones muestra `Relaci├│n 3/10`, `15%` y siguiente `20%`.
+3. La receta del cierre se entrega una sola vez (eventos y guardado verificados).
+
+**No ejecut├® Unity** (sin compilador por regla del encargo): `NOT_RUN`, pendiente para Claude.
+
+**Pendiente documentado**: no hay campo de ingrediente exclusivo; se muestra derivado de `QuestSO.targetID`, pero entregarlo o restringirlo requerir├¡a un campo nuevo y persistencia (descrito en el informe, no hecho por la prohibici├│n sobre `SaveData.cs`).
+
+Informe: `Reports/L4_12/AGY/VDC-L3-04.md` ┬À Bit├ícora actualizada en `AI_SESSION_LOG.md`.

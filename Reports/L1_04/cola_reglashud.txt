@@ -1,0 +1,2 @@
+15:44 inicia AUDIT_REGLAS_HUD intento 1
+15:51 termina AUDIT_REGLAS_HUD (exit=0)

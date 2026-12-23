@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/deepseek-v4.1-flash-free)
++  1. Revis├® `editmode.xml` (`(40,66) Expected True But was False`), el test 
+`Manzanas2_CoberturaPorCuadraYAccesoDesdeGabrielaMistral` (`BlockedCells` con radio 0.35 y `RunBfs`), 
+`Market()`/`OpenGate` del builder y los colliders del patio y vecinos MANZANAS3 en `05_Vicuna.unity` (solo lectura).
++  2. Confirm├® que el puesto de papayas est├í en `RectInt(37,67,6,5)` (mostrador `(40,66)`) y pisco en 
+`RectInt(59,68,6,5)` (mostrador `(62,67)`, `dy=4` vigente). Los techos y pircas MANZANAS3 al oeste del patio, 
+expandidos por el radio 0.35, bloquean la columna interior `x=36` en `y 66..75` y `y 77..81`; junto con el propio 
+puesto, las flores/l├ímpara frontales izquierdas y la fila `y=64` bloqueada por los techos del sur, dejan encerrado el 
+bolsillo del mostrador `(40,66)`.
++  3. Propuse (NO aplicado) subir el puesto de papayas una fila (`i == 3` de `dy 3` a `dy 4` en `Market()`, con 
+comentario actualizado), cambiando su rect├íngulo a `RectInt(37,68,6,5)` y su mostrador a `(40,67)`, sin tocar pisco, 
+m├│dulos, zagu├ín ni bordes del patio.
++- **Supuestos:**
++  - La simulaci├│n JS reimplementa `BlockedCells(..., 0.35f)` y `RunBfs` (x 36..66, y 56..86, inicio `(51,56)`) 
+modelando m├│dulos, jambas y vecinos observados, y sella el exterior de la manzana salvo la columna del zagu├ín 
+`x=51`; no reemplaza la corrida real de Unity.
++  - El test deriva los mostradores din├ímicamente, por lo que mover papayas a `dy=4` no requiere cambiar aserciones.
++- **Pendientes:**
++  - Aplicar el diff en `PlazaCompositionBuilder.VicunaCity2026.cs`, hornear `05_Vicuna.unity` y ejecutar la prueba 
+EditMode en la sesi├│n licenciada de Unity (no autorizado en esta tarea).
++- **Tests:**
++  - Sin ejecuci├│n de Unity ni tests nuevos (`NOT_RUN`). Simulaci├│n JS: reproduce el fallo base ├║nicamente en 
+`(40,66)` y con `dy=4` valida los 5 mostradores alcanzables (papayas `(40,67)` por ruta interior de 27 celdas), 
+zagu├ín `x=51, y 57..64` libre, sin solapes y dentro de `court`; robusto incluso bloqueando toda la columna `x=36` o 
+todo el borde oeste/east. Sin cambios en c├│digo, escenas ni arte.
+ 
+ ## AFUERAS1 ┬À Codex ┬À 2026-12-17
+ 
+ - Generaci├│n rural posterior al casco en BlockPlan.PopulateOutskirts con viviendas, pircas, pimientos, galpones, 
+hileras agr├¡colas y caminos de maicillo. Recursos existentes y cajas por sector. Market() intacto.
+
+> build ┬À deepseek-v4.1-flash-free
+Tarea **DS_PAPAYAS** entregada para revisi├│n.
+
+- Causa: los colliders de MANZANAS3 al oeste del patio invaden la columna interior `x=36` al aplicar el radio `0.35` de `BlockedCells`, cerrando el ├║nico acceso al bolsillo del mostrador de papayas `(40, 66)`. Pisco `(62, 67)` sigue operativo con `dy=4`.
+- Cambio propuesto (no aplicado): en `Market()`, mover solo el puesto de papayas una fila al norte (`dy 3 ÔåÆ 4`), pasando a `RectInt(37, 68, 6, 5)` con mostrador `(40, 67)`. No altera pisco, zagu├ín, m├│dulos ni bordes del patio.
+- Verificaci├│n: simulaci├│n JS de `BlockedCells` + `RunBfs` reproduce el fallo base solo en `(40, 66)`; con `dy=4` los 5 mostradores y el zagu├ín son alcanzables por ruta interior, incluso bloqueando toda la columna `x=36`.
+- Archivos tocados ├║nicamente:
+  - `Reports/L4_12/pass27/DS_PAPAYAS.md` (creado)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (entrada agregada al final)
+- Sin ejecuci├│n de Unity, sin cambios en c├│digo/escenas/arte, sin Git.

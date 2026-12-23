@@ -896,8 +896,8 @@ namespace VillaDelChef.EditorTools
 
             AssignSprite(FindInList(all, "Prop_SpiceShelf_Low"),
                 "Assets/_Projet/Art/Furniture/Kitchen/Shelves/wall_shelf_spices.png", 5);
-            AssignSprite(FindInList(all, "Prop_DishCounterBase"),
-                "Assets/_Projet/Art/Furniture/Kitchen/Counters/counter_kitchen_steel_cabinet.png", 2);
+            KitchenRunContinuity.InstallForModules(scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<GridObject>()).ToArray());
 
             GameObject cart = FindInList(all, "Prop_CartService");
             if (cart != null)
@@ -949,6 +949,15 @@ namespace VillaDelChef.EditorTools
             }
         }
 
+        // Frente unido de 64x44. Tabla en x=9..32, canto sombreado desde la fila 11.
+        // Los recortes _back tienen pivote inferior y 77/42 px transparentes bajo la base.
+        private const float ContainersX = 11f / KitchenModuleJoin.PixelsPerCell;
+        private const float MixerX = 26.5f / KitchenModuleJoin.PixelsPerCell;
+        private const float PropPixel = RestaurantSceneSetupEditor.BasicPackCountertopScale / 32f;
+        private const float ContainersMargin = 9f / KitchenModuleJoin.PixelsPerCell + 77f * PropPixel;
+        private const float MixerMargin = 10f / KitchenModuleJoin.PixelsPerCell + 42f * PropPixel;
+        private const float HalfWorktopHeight = 22f / KitchenModuleJoin.PixelsPerCell;
+
         private static readonly KitchenPropAnchorSpec[] CanonicalKitchenPropSpecs =
         {
             // Tabla + cuchillo -> station_mesaamasado (14, 5)
@@ -956,15 +965,15 @@ namespace VillaDelChef.EditorTools
             new KitchenPropAnchorSpec("Prop_Prep_ChefKnife", "CraftingStation_Mesa de Amasado", "station_mesaamasado", new Vector2(0.38f, 0f), 0.35f, 1),
 
             // Frascos mise-en-place + batidora -> kitchen_worktop (16, 5)
-            new KitchenPropAnchorSpec("Prop_Prep_IngredientContainers", "Station_Mesa de Preparacion", "kitchen_worktop", new Vector2(-0.42f, 0f), 0.35f, 1),
-            new KitchenPropAnchorSpec("Prop_Prep_StandMixer", "Station_Mesa de Preparacion", "kitchen_worktop", new Vector2(0.45f, 0.03f), 0.35f, 1),
+            new KitchenPropAnchorSpec("Prop_Prep_IngredientContainers", "Station_Mesa de Preparacion", "kitchen_worktop", new Vector2(ContainersX, 0f), ContainersMargin, 2),
+            new KitchenPropAnchorSpec("Prop_Prep_StandMixer", "Station_Mesa de Preparacion", "kitchen_worktop", new Vector2(MixerX, 0f), MixerMargin, 2),
 
             // Olla -> sobre la cocina a gas (stove_01) en la pared sur (y=1).
             // Prop_SpiceShelf_Low es su propio mueble de piso en la casilla (8,1) (R15) y se asienta por separado.
             new KitchenPropAnchorSpec("Prop_CookingPot", "Station_Cocina a Gas", "stove_01", new Vector2(-0.10f, 0f), 0.48f, 1),
 
             // Escurridor de platos -> sobre la mesa de vajilla en (19, 1)
-            new KitchenPropAnchorSpec("Prop_DishRack", "Prop_DishCounterBase", null, new Vector2(0f, 0f), 0.20f, 1),
+            new KitchenPropAnchorSpec("Prop_DishRack", "Prop_DishCounterBase", null, new Vector2(0f, 0f), KitchenRunContinuity.CounterSurfaceInset, 1),
         };
 
         /// <summary>
@@ -1007,7 +1016,11 @@ namespace VillaDelChef.EditorTools
                 anchor.ConfigureAndSnap(hostObj.transform, spec.LocalOffset, spec.TopMargin, spec.SortingOrderOffset);
 
                 SpriteRenderer propRenderer = prop.GetComponent<SpriteRenderer>();
-                if (propRenderer != null) EditorUtility.SetDirty(propRenderer);
+                if (propRenderer != null)
+                {
+                    if (KitchenFurniturePresentation.IsLegacyUtensil(prop.name)) propRenderer.enabled = false;
+                    EditorUtility.SetDirty(propRenderer);
+                }
                 EditorUtility.SetDirty(anchor);
                 EditorUtility.SetDirty(prop);
                 configured++;
@@ -1126,8 +1139,8 @@ namespace VillaDelChef.EditorTools
                 "kitchen_worktop",
                 new[]
                 {
-                    new FurnitureSocket("frascos", SocketKind.Cubierta, new Vector2(-0.42f, 0.35f), 1),
-                    new FurnitureSocket("batidora", SocketKind.Cubierta, new Vector2(0.45f, 0.38f), 1),
+                    new FurnitureSocket("frascos", SocketKind.Cubierta, new Vector2(ContainersX, HalfWorktopHeight - ContainersMargin), 2),
+                    new FurnitureSocket("batidora", SocketKind.Cubierta, new Vector2(MixerX, HalfWorktopHeight - MixerMargin), 2),
                     new FurnitureSocket("plato", SocketKind.Cubierta, new Vector2(0.00f, 0.32f), 1)
                 }),
             new KitchenSocketHostSpec(
@@ -1175,9 +1188,7 @@ namespace VillaDelChef.EditorTools
                 "station_horno_industrial",
                 new[] { new FurnitureSocket("hornilla_1", SocketKind.Hornilla, new Vector2(0.00f, 0.30f), 1) }),
             new KitchenSocketHostSpec(
-                "Station_Horno a la Piedra",
-                "station_horno",
-                new[] { new FurnitureSocket("hornilla_1", SocketKind.Hornilla, new Vector2(0.00f, 0.30f), 1) }),
+                "Station_MesonSur", "kitchen_worktop", Array.Empty<FurnitureSocket>()),
             new KitchenSocketHostSpec("Station_Fregadero Doble", "station_fregadero", Array.Empty<FurnitureSocket>()),
             new KitchenSocketHostSpec("Station_Refrigerador Alto", "station_refrigerador", Array.Empty<FurnitureSocket>()),
             new KitchenSocketHostSpec("Station_Microondas Gourmet", "station_microondas", Array.Empty<FurnitureSocket>()),
@@ -1287,7 +1298,11 @@ namespace VillaDelChef.EditorTools
                 if (host.AttachDecorativeProp(binding.SocketId, prop, applySorting: true))
                 {
                     SpriteRenderer propSr = prop.GetComponent<SpriteRenderer>();
-                    if (propSr != null) EditorUtility.SetDirty(propSr);
+                    if (propSr != null)
+                    {
+                        if (KitchenFurniturePresentation.IsLegacyUtensil(prop.name)) propSr.enabled = false;
+                        EditorUtility.SetDirty(propSr);
+                    }
                     EditorUtility.SetDirty(prop);
                     propsReparented++;
                 }
@@ -1304,6 +1319,13 @@ namespace VillaDelChef.EditorTools
         {
             GameObject byName = FindInList(all, hostName);
             if (byName != null) return byName;
+            // Los dos mesones comparten FurnitureSO. No trasladar la batidora al sur.
+            if (furnitureId == "kitchen_worktop")
+            {
+                var cell = KitchenLayoutPlan.PositionOf(furnitureId, hostName == "Station_MesonSur" ? 1 : 5);
+                return gridObjects.Find(o => o != null && o.gridPosition == cell &&
+                    o.furnitureData != null && o.furnitureData.furnitureID == furnitureId)?.gameObject;
+            }
 
             if (!string.IsNullOrEmpty(furnitureId))
             {

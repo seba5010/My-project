@@ -1,4 +1,4 @@
-﻿using NUnit.Framework;
+using NUnit.Framework;
 using UnityEngine;
 using VillaDelChef.Managers;
 using VillaDelChef.ScriptableObjects;
@@ -48,9 +48,9 @@ namespace VillaDelChef.EditorTests
                 RecipeMenuOrdering.Toggle("r3");
                 var favorites = RecipeMenuOrdering.LoadFavorites();
                 CollectionAssert.AreEqual(new[] {items[3], items[2], items[0], items[1]},
-                    RecipeMenuOrdering.Order(items, favorites, MealTimeInterval.Almuerzo));
+                    RecipeMenuOrdering.Order(items, favorites, MealTimeInterval.Almuerzo).ToArray());
                 CollectionAssert.AreEqual(new[] {items[3], items[0], items[1], items[2]},
-                    RecipeMenuOrdering.Order(items, favorites, MealTimeInterval.Once));
+                    RecipeMenuOrdering.Order(items, favorites, MealTimeInterval.Once).ToArray());
             }
             finally
             {

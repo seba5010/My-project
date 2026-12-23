@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+===================================================================
+--- Reports/L4_12/LANZ/REV_LANZ.md
++++ Reports/L4_12/LANZ/REV_LANZ.md
+@@ -173,5 +173,5 @@
+ 
+ - **Unity/EditMode: `NOT_RUN`** en esta sesi├│n (no se ejecut├│ Unity; lo corre Claude despu├®s). Los cambios son 
+est├íticos y verificables por inspecci├│n.
+ - **Compilaci├│n C#: `NOT_RUN`** (sin terminal en esta sesi├│n). Se revisaron firmas, usings y tipos: 
+`PhoneUIController.Missions.cs` sigue en `VillaDelChef.UI`; el test usa `UnityEngine.Object`, `Button` y tipos ya 
+importados; `SaveManager.ExistingInstance` es p├║blico en `VillaDelChef.Save`.
+ - **Sin cambios** en `SaveData.cs`, escenas `.unity`, arte, `.meta` existentes, alimentos Lotes 01-08, memorial de 
+Gabriela Mistral, Torre Bauer, `QASceneCaptureTool.cs` ni operaciones Git.
+-- Los 7 tests de LANZ m├ís los 7 de LANZ2 existentes m├ís el nuevo test de regresi├│n (8 en 
+`LanzSoloRestauranteEditModeTests`) quedan para la pr├│xima pasada.
++- Quedan para la pr├│xima pasada: `LanzSoloRestauranteEditModeTests` (de 7 a 8 tests con el nuevo caso de 
+regresi├│n), `Lanz2EditModeTests` (7) y el resto de la suite.
+
+> build ┬À subq-savant-1.4-free
+He revisado y corregido las entregas LANZ y LANZ2. Resumen:
+
+## Diagn├│stico del ├║nico fallo (pasadas 32/33)
+
+`ArcQuest_CanBeAcceptedFromPhoneMissions_WhenCityLocked` fallaba porque `QuestHUDTrackerUI.Instance` apuntaba a un tracker **ya destruido** (el "falso null" de Unity) y `PhoneUIController.Missions.cs` usaba `?.`, que solo detecta el null de C#, no el operador de Unity. El test que falla nunca crea un tracker: la referencia fantasma viene de contaminaci├│n est├ítica entre fixtures. Es **defecto de producci├│n** (patr├│n `?.` sobre `UnityEngine.Object`) desencadenado por falta de aislamiento del test; correg├¡ ambos.
+
+## Cambios aplicados
+
+- `PhoneUIController.Missions.cs:582-585, 696-699, 716-719`: las tres llamadas pasan a `if (QuestHUDTrackerUI.Instance != null)`.
+- `LanzSoloRestauranteEditModeTests.cs`: SetUp/TearDown limpian el singleton fantasma y a├¡slan `ExpansionManager`/`TutorialManager`; nuevo test de regresi├│n `ArcQuest_AcceptAfterTrackerDestroyed_DoesNotThrow` (`:257-287`), el fixture pasa de 7 a 8 tests.
+- `CityAccessConfig.cs:123`: `GetCurrentPlayerLevel` usa `SaveManager.ExistingInstance` para que una consulta de solo lectura no cree el manager ni cargue la partida.
+- Informe completo en `Reports/L4_12/LANZ/REV_LANZ.md` y entrada al final de `AI_SESSION_LOG.md`.
+
+## LANZ2
+
+La pasada 33 **no tiene `editmode.xml` archivado** (el `tests.log` termina abruptamente en la l├¡nea 59496). Recuper├® los resultados del XML que Unity persisti├│ fuera del repo (`TestResults.xml`): 1037 tests, 1033 pasan, 1 falla (la misma), 3 skipped; **`Lanz2EditModeTests` 7/7 PASS**.
+
+## Observaciones reportadas (sin cambio)
+
+Otros `?.` sobre objetos Unity (`AudioManager`, `SaveManager`, `FloatingTextManager`, `CustomerManager`, `QuestManager`, `ProgressionManager`, `EconomyManager`), el mensaje de Comerciantes que invita a la plaza con la ciudad bloqueada, el canal telef├│nico que ignora el tutorial y `GameObject.Find` sin objetos inactivos. No apliqu├® la propuesta de Nemotron sobre `Awake` (romper├¡a el singleton con duplicados vivos) ni la conclusi├│n err├│nea de Qwen de que los `?.` restantes eran correctos.
+
+No se ejecut├│ Unity (compilaci├│n/EditMode: `NOT_RUN`), no se toc├│ `QASceneCaptureTool.cs`, `SaveData.cs`, escenas, arte ni `.meta`, y no hubo operaciones Git.

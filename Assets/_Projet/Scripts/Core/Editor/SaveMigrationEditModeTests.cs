@@ -80,6 +80,107 @@ namespace VillaDelChef.EditorTests
             AssertRealFilesUntouched();
         }
 
+        [Test]
+        public void OutsideRestaurant_SavePreservesTablesAndSlots()
+        {
+            var data = CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 900);
+            data.tableServings.Add(new TableServingSaveEntry());
+            data.surfaceSlotHosts.Add(new SurfaceSlotHostSaveEntry());
+            manager.CurrentSave = data;
+            Assert.IsTrue(manager.SaveGame());
+            var saved = JsonUtility.FromJson<SaveData>(File.ReadAllText(savePath));
+            Assert.AreEqual(data.tableServings.Count, saved.tableServings.Count);
+            Assert.IsNotEmpty(saved.tableServings);
+            Assert.IsNotEmpty(saved.surfaceSlotHosts);
+        }
+
+        [Test]
+        public void LateAffinityService_HydratesFromJsonAndSavesChanges()
+        {
+            var data = new SaveData { saveVersion = SaveManager.CURRENT_SAVE_VERSION };
+            string key = CharacterAffinityService.NormalizePairKey("alex", "diego");
+            data.characterAffinityScores[key] = -32;
+            WriteSave(data);
+            manager.LoadOrCreateData();
+            var service = managerObject.AddComponent<CharacterAffinityService>();
+            typeof(CharacterAffinityService).GetMethod("BindSave", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(service, new object[] { manager });
+            Assert.AreEqual(-32, service.GetAffinity("diego", "alex"));
+            service.SetAffinity("alex", "diego", 47);
+            Assert.IsTrue(manager.SaveGame());
+            var saved = JsonUtility.FromJson<SaveData>(File.ReadAllText(savePath));
+            Assert.AreEqual(47, saved.characterAffinityScores[key]);
+
+            manager.CurrentSave = new SaveData();
+            Assert.IsTrue(manager.SaveGame());
+            Assert.IsEmpty(manager.CurrentSave.characterAffinityScores);
+            Assert.IsFalse(service.HasAffinity("alex", "diego"));
+        }
+
+        [Test]
+        public void VersionlessSave_MigratesAndRequiresConfirmationToReplace()
+        {
+            const string legacy = "{\"level\":4,\"experience\":37,\"coins\":987,\"economyPriceVersion\":1}";
+            File.WriteAllText(savePath, legacy);
+            manager.LoadOrCreateData();
+            Assert.IsTrue(manager.CanContinueGame());
+            Assert.IsTrue(manager.CurrentSave.prologueCompleted);
+            Assert.IsTrue(manager.CurrentSave.starterItemsGranted);
+            Assert.AreEqual(37, manager.CurrentSave.experience);
+            Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, manager.CurrentSave.saveVersion);
+            Assert.AreEqual(legacy, File.ReadAllText(backupPath));
+        }
+
+        [Test]
+        public void V2Migration_DoesNotCaptureSceneOrRotateBackupTwice()
+        {
+            var data = CreateRichSave(2, 800);
+            WriteSave(data);
+            string original = File.ReadAllText(savePath);
+            int captures = 0;
+            manager.OnSaveGame += _ => captures++;
+            manager.LoadOrCreateData();
+            Assert.AreEqual(0, captures);
+            Assert.AreEqual(original, File.ReadAllText(backupPath));
+            Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, manager.CurrentSave.saveVersion);
+        }
+
+        [Test]
+        public void Quit_KeepsManagerAvailableDuringFinalSync()
+        {
+            manager.CurrentSave = CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 700);
+            bool syncAvailable = false;
+            manager.OnSaveGame += _ => syncAvailable = SaveManager.Instance == manager;
+            var flag = typeof(SaveManager).GetField("_applicationQuitting", BindingFlags.Static | BindingFlags.NonPublic);
+            object previous = flag.GetValue(null);
+            try
+            {
+                typeof(SaveManager).GetMethod("FinishSession", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(manager, new object[] { false });
+                Assert.IsTrue(syncAvailable);
+                Assert.IsNull(SaveManager.ExistingInstance);
+            }
+            finally { flag.SetValue(null, previous); }
+        }
+
+        [TestCase(true, 0)]
+        [TestCase(false, 3)]
+        public void EmptyInventory_RespectsStarterGrant(bool granted, int expected)
+        {
+            manager.CurrentSave = new SaveData { starterItemsGranted = granted };
+            var inventory = managerObject.AddComponent<VillaDelChef.Inventory.InventoryManager>();
+            var item = ScriptableObject.CreateInstance<IngredientSO>();
+            try
+            {
+                item.ingredientID = "test_starter";
+                inventory.defaultStartingItems.Add(new IngredientRequirement { ingredient = item, amount = 3 });
+                typeof(VillaDelChef.Inventory.InventoryManager).GetMethod("LoadFromSaveOrDefaults",
+                    BindingFlags.Instance | BindingFlags.NonPublic).Invoke(inventory, null);
+                Assert.AreEqual(expected, inventory.GetItemCount(item.ingredientID));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(item); }
+        }
+
         // ------------------------------------------------------------------
         // T1 — Save de la versión actual: carga sin reescribir el archivo.
         // ------------------------------------------------------------------
@@ -600,6 +701,117 @@ namespace VillaDelChef.EditorTests
             Assert.IsTrue(persisted.usarCompresion);
         }
 
+        [Test]
+        public void QG09_InvalidTimestampsGrantNoOfflineProgress()
+        {
+            foreach (long timestamp in new[] { 0L, -1L, long.MinValue, long.MaxValue })
+            {
+                var data = CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 1234);
+                data.lastSaveTimestampSeconds = timestamp;
+                WriteSave(data);
+                manager.LoadOrCreateData();
+
+                Assert.AreEqual(1234, manager.CurrentSave.coins);
+                Assert.AreEqual(0L, manager.OfflineSecondsElapsed, $"timestamp = {timestamp}");
+            }
+        }
+
+        [Test]
+        public void QG09_PrimaryAndBackupCapOfflineProgressAtEightHours()
+        {
+            var data = CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 1234);
+            data.lastSaveTimestampSeconds = 1;
+            WriteSave(data, backupPath);
+            manager.LoadOrCreateData();
+            Assert.IsTrue(manager.RestoredFromBackup);
+            Assert.AreEqual(28800L, manager.OfflineSecondsElapsed);
+
+            WriteSave(data);
+            manager.LoadOrCreateData();
+            Assert.IsFalse(manager.RestoredFromBackup);
+            Assert.AreEqual(28800L, manager.OfflineSecondsElapsed);
+        }
+
+        [Test]
+        public void QG10_BothRoutesNormalizeNullCollectionsAndPreserveExistingData()
+        {
+            var direct = new SaveData();
+            var managed = new SaveData { saveVersion = SaveManager.CURRENT_SAVE_VERSION };
+            var collections = Array.FindAll(typeof(SaveData).GetFields(BindingFlags.Instance | BindingFlags.Public),
+                field => typeof(System.Collections.IList).IsAssignableFrom(field.FieldType)
+                      || typeof(System.Collections.IDictionary).IsAssignableFrom(field.FieldType));
+            foreach (var field in collections)
+            {
+                field.SetValue(direct, null);
+                field.SetValue(managed, null);
+            }
+
+            direct.NormalizeCollections();
+            var normalize = typeof(SaveManager).GetMethod("NormalizeCollections",
+                BindingFlags.NonPublic | BindingFlags.Instance);
+            Assert.IsNotNull(normalize);
+            normalize.Invoke(manager, new object[] { managed });
+
+            foreach (var field in collections)
+            {
+                Assert.IsNotNull(field.GetValue(direct), "SaveData." + field.Name);
+                Assert.IsNotNull(field.GetValue(managed), "SaveManager -> " + field.Name);
+            }
+
+            direct.recipeBookFavorites.Add("rec_test");
+            direct.completedObjectives.Add("CH01");
+            direct.ocupacionGrilla["A"] = true;
+            normalize.Invoke(manager, new object[] { direct });
+            CollectionAssert.AreEqual(new[] { "rec_test" }, direct.recipeBookFavorites);
+            CollectionAssert.AreEqual(new[] { "CH01" }, direct.completedObjectives);
+            Assert.IsTrue(direct.ocupacionGrilla["A"]);
+        }
+
+        [Test]
+        public void QG11_LegacyAndCurrentSavesMergeBothCampaignFields()
+        {
+            foreach (int version in new[] { 13, SaveManager.CURRENT_SAVE_VERSION })
+            {
+                foreach (string key in new[] { "campañaGlobalCompletada", "campanaGlobalCompletada" })
+                {
+                    string json = "{\"saveVersion\":" + version + ",\"economyPriceVersion\":1,\"" + key + "\":true}";
+                    File.WriteAllText(savePath, json, new System.Text.UTF8Encoding(false));
+                    manager.LoadOrCreateData();
+
+                    Assert.IsTrue(manager.CurrentSave.campañaGlobalCompletada, key);
+                    Assert.IsTrue(manager.CurrentSave.campanaGlobalCompletada, key);
+                    if (version == SaveManager.CURRENT_SAVE_VERSION)
+                        Assert.IsTrue(manager.SaveGame());
+
+                    SaveData persisted = ReadSave();
+                    Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, persisted.saveVersion);
+                    Assert.IsTrue(persisted.campañaGlobalCompletada, key);
+                    Assert.IsTrue(persisted.campanaGlobalCompletada, key);
+                }
+            }
+        }
+
+        [Test]
+        public void QG11_Chapter12PersistsCompletionUnderBothNames()
+        {
+            WriteSave(CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 1234));
+            manager.LoadOrCreateData();
+            var chapter = managerObject.AddComponent<VillaDelChef.Narrative.Chapter12_CampanaCompleta>();
+            chapter.Initialize();
+            Assert.IsFalse(chapter.IsCampañaGlobalCompletada());
+            manager.LoadOrCreateData();
+            chapter.campañaGlobalCompletada = true;
+            Assert.IsTrue(manager.SaveGame());
+
+            SaveData persisted = ReadSave();
+            Assert.IsTrue(persisted.campañaGlobalCompletada);
+            Assert.IsTrue(persisted.campanaGlobalCompletada);
+
+            chapter.campañaGlobalCompletada = false;
+            manager.LoadOrCreateData();
+            Assert.IsTrue(chapter.IsCampañaGlobalCompletada());
+        }
+
         // ------------------------------------------------------------------
         // Helpers
         // ------------------------------------------------------------------
@@ -843,7 +1055,12 @@ namespace VillaDelChef.EditorTests
                 suite.T15_LoadListenerFailure_DoesNotFallbackOrBlockOtherListeners,
                 suite.T16_SaveListenerFailure_DoesNotAbortSaveOrLeaveTempFile,
                 suite.T17_ChapterSentinels_JsonRoundTripPreservesLegitimateZeroAndFalseValues,
-                suite.T18_LegacyV15WithoutNullableChapterFields_MigratesCompressionDefault
+                suite.T18_LegacyV15WithoutNullableChapterFields_MigratesCompressionDefault,
+                suite.QG09_InvalidTimestampsGrantNoOfflineProgress,
+                suite.QG09_PrimaryAndBackupCapOfflineProgressAtEightHours,
+                suite.QG10_BothRoutesNormalizeNullCollectionsAndPreserveExistingData,
+                suite.QG11_LegacyAndCurrentSavesMergeBothCampaignFields,
+                suite.QG11_Chapter12PersistsCompletionUnderBothNames
             };
 
             for (int i = 0; i < tests.Length; i++)

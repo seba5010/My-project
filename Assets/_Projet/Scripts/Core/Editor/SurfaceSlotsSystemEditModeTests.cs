@@ -255,8 +255,22 @@ namespace VillaDelChef.EditorTools.Tests
             Assert.IsNotNull(restoredDish);
             Assert.AreEqual("ing_tomate_picado", restoredIng.GetComponent<SurfaceSlotItem>()?.itemID);
             Assert.IsNotNull(restoredDish.GetComponent<DishInstance>());
-            Assert.AreEqual(Vector3.zero, restoredIng.transform.localPosition);
-            Assert.AreEqual(Vector3.zero, restoredDish.transform.localPosition);
+            // PlaceInSlot alinea la BASE VISUAL del ocupante con el socket (apoyo, no pivote):
+            // X/Z quedan exactos en 0 y Y absorbe el delta de apoyo del sprite.
+            Assert.AreEqual(0f, restoredIng.transform.localPosition.x, 0.001f);
+            Assert.AreEqual(0f, restoredIng.transform.localPosition.z, 0.001f);
+            Assert.AreEqual(0f, restoredDish.transform.localPosition.x, 0.001f);
+            Assert.AreEqual(0f, restoredDish.transform.localPosition.z, 0.001f);
+
+            var restoredIngRenderer = restoredIng.GetComponent<SpriteRenderer>();
+            if (restoredIngRenderer != null && restoredIngRenderer.sprite != null)
+            {
+                Vector3 size = restoredIngRenderer.bounds.size;
+                Assert.That(Mathf.Max(size.x, size.y), Is.EqualTo(0.68f).Within(0.001f));
+                Assert.That(restoredIngRenderer.bounds.min.y,
+                    Is.EqualTo(host.GetSocket("frascos").position.y).Within(0.001f),
+                    "El ingrediente restaurado debe descansar sobre la cubierta del socket.");
+            }
             Assert.AreEqual(0, restoredIng.GetComponentsInChildren<Collider2D>(true).Length, "Objeto restaurado no debe tener Collider2D.");
             Assert.AreEqual(0, restoredDish.GetComponentsInChildren<Collider2D>(true).Length, "Plato restaurado no debe tener Collider2D.");
 

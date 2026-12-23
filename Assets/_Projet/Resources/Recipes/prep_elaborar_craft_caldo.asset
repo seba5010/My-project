@@ -37,5 +37,4 @@ MonoBehaviour:
   sellPrice: 0
   experienceReward: 14
   unlockLevel: 1
-  description: Elaboración nueva V3 a partir de variantes existentes. Tiempo y balance
-    iniciales; validar en Play Mode.
+  description: Caldo de campo concentrado, cocido a fuego lento con huesos y verduras.

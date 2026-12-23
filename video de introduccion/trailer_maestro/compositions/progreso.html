@@ -1,0 +1,32 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:0;width:1920px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:18px #3b2418;paint-order:stroke fill;text-shadow:0 12px 0 #24140b;line-height:1}
+.plate{position:absolute;left:0;top:64px;height:186px;padding:0 70px 0 96px;display:flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 44px 44px 0;color:#fff4dc;
+ font-size:80px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.plate.low{top:auto;bottom:70px}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:34px;
+ padding:22px 40px;font-size:58px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.shade{position:absolute;left:0;width:1920px}
+</style>
+  <div id="root" data-composition-id="progreso" data-width="1920" data-height="1080" data-duration="4.0"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="pg-bg" class="clip abs" data-start="0" data-duration="4.0" data-track-index="1" style="inset:0;background:#24140b"></div>
+    <video id="pg-v" class="clip full" src="assets/clips/c_maestria.mp4" data-start="0" data-duration="4.0" data-media-start="0" data-track-index="0" muted playsinline style="z-index:2;transform:scale(.8);transform-origin:50% 2%"></video>
+    <div id="pg-t" class="big clip" data-start="2.25" data-duration="1.75" data-track-index="1" style="top:905px;font-size:130px;color:#f2b33d;z-index:5">¡SUBE DE NIVEL!</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pg-t", {scale:2.3, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"expo.out"}, 2.25);
+    tl.fromTo("#pg-t", {y:0}, {y:10, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 2.55);
+
+    window.__timelines["progreso"] = tl;
+  </script>
+</template>

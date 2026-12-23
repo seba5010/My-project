@@ -1,0 +1,88 @@
+### VillaDelChef.EditorTests.QaAtrasAndroidEditModeTests.EscapeRouter_DialogOpen_BlocksLowerPrioritiesUntilDialogConsumes
+Un diálogo abierto debe bloquear paneles inferiores.
+  Expected: True
+  But was:  False
+at VillaDelChef.EditorTests.QaAtrasAndroidEditModeTests.EscapeRouter_DialogOpen_BlocksLowerPrioritiesUntilDialogConsumes () [0x0009a] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaAtrasAndroidEditModeTests.cs:72
+
+### VillaDelChef.EditorTests.QaAtrasAndroidEditModeTests.EscapeRouter_InventoryOpen_BlocksPauseAndWorldPriorities
+Con inventario abierto, la pausa no debe activarse.
+  Expected: True
+  But was:  False
+at VillaDelChef.EditorTests.QaAtrasAndroidEditModeTests.EscapeRouter_InventoryOpen_BlocksPauseAndWorldPriorities () [0x00096] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaAtrasAndroidEditModeTests.cs:98
+
+### VillaDelChef.EditorTests.QaCatalogoConstruirEditModeTests.CategoryTabs_RectMask2D_CloseButtonLastSibling_AndMobileLayouts
+UnityEngine.MissingReferenceException : The object of type 'UnityEngine.Transform' has been destroyed but you are still trying to access it.
+Your script should either check if it is null or you should not destroy the object.
+at UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) [0x00065] in <0e80f59860fa45278948cc6ebb8e9196>:0 
+  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x0000a] in <0e80f59860fa45278948cc6ebb8e9196>:0 
+  at UnityEngine.Transform.get_childCount () [0x00006] in <0e80f59860fa45278948cc6ebb8e9196>:0 
+  at VillaDelChef.EditorTests.QaCatalogoConstruirEditModeTests.CategoryTabs_RectMask2D_CloseButtonLastSibling_AndMobileLayouts () [0x001a1] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaCatalogoConstruirEditModeTests.cs:223 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0
+
+### VillaDelChef.EditorTests.QaCatalogoConstruirEditModeTests.SelectingFurnitureToPlace_CollapsesCatalogOverlay_SoPlacementZoneIsNotBlocked
+Al seleccionar un mueble, el viewport del catálogo debe ocultarse para no tapar la zona de colocación.
+  Expected: False
+  But was:  True
+at VillaDelChef.EditorTests.QaCatalogoConstruirEditModeTests.SelectingFurnitureToPlace_CollapsesCatalogOverlay_SoPlacementZoneIsNotBlocked () [0x000c5] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaCatalogoConstruirEditModeTests.cs:267
+
+### VillaDelChef.EditorTests.QaDialogosFlotantesEditModeTests.HelperIntroDialog_PresentationMin16Pt_TouchButtons_NoWhitePortrait_AndCloseCleansRaycasts
+No debe quedar raycastTarget activo al cerrar HelperIntroDialogUI.
+  Expected: False
+  But was:  True
+at VillaDelChef.EditorTests.QaDialogosFlotantesEditModeTests.HelperIntroDialog_PresentationMin16Pt_TouchButtons_NoWhitePortrait_AndCloseCleansRaycasts () [0x00210] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaDialogosFlotantesEditModeTests.cs:141
+
+### VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.MasteryCardsAndTooltip_Min14Pt_RectMask2D_AndNonOverlappingLayout(2400.0f,1080.0f)
+Titulo y detalle no deben solaparse verticalmente.
+  Expected: greater than or equal to 27.5f
+  But was:  -32.0f
+at VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.MasteryCardsAndTooltip_Min14Pt_RectMask2D_AndNonOverlappingLayout (System.Single width, System.Single height) [0x00212] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaMaestriaUiEditModeTests.cs:157
+
+### VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.MasteryCardsAndTooltip_Min14Pt_RectMask2D_AndNonOverlappingLayout(1280.0f,720.0f)
+Titulo y detalle no deben solaparse verticalmente.
+  Expected: greater than or equal to 27.5f
+  But was:  -32.0f
+at VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.MasteryCardsAndTooltip_Min14Pt_RectMask2D_AndNonOverlappingLayout (System.Single width, System.Single height) [0x00212] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaMaestriaUiEditModeTests.cs:157
+
+### VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.MasteryCardsAndTooltip_Min14Pt_RectMask2D_AndNonOverlappingLayout(1920.0f,1080.0f)
+Titulo y detalle no deben solaparse verticalmente.
+  Expected: greater than or equal to 27.5f
+  But was:  -32.0f
+at VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.MasteryCardsAndTooltip_Min14Pt_RectMask2D_AndNonOverlappingLayout (System.Single width, System.Single height) [0x00212] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaMaestriaUiEditModeTests.cs:157
+
+### VillaDelChef.EditorTests.QaTelLanzadorEditModeTests.MilagrosApp_ExplainsWhyUnavailable_AndPreventsDoubleTapOnEquip
+Expected: String containing "recarga"
+  But was:  "no disponible durante una partida chef vs chef."
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual, System.String message, System.Object[] args) [0x00008] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual) [0x00001] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at VillaDelChef.EditorTests.QaTelLanzadorEditModeTests.MilagrosApp_ExplainsWhyUnavailable_AndPreventsDoubleTapOnEquip () [0x00162] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTelLanzadorEditModeTests.cs:248
+
+### VillaDelChef.EditorTools.FixSceneLoadedEditModeTests.ShiftSummaryService_Destroy_ClearsSingletonInstance
+Expected: null
+  But was:  <null>
+at VillaDelChef.EditorTools.FixSceneLoadedEditModeTests.ShiftSummaryService_Destroy_ClearsSingletonInstance () [0x00059] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FixSceneLoadedEditModeTests.cs:31
+
+### VillaDelChef.EditorTools.QaTransicionesEditModeTests.MainMenuController_Start_ResetsTimeScale_MenuPaused_AndDoesNotDuplicateSaveManager
+No debe duplicar SaveManager cuando ya existe una instancia persistente.
+  Expected: 1
+  But was:  2
+at VillaDelChef.EditorTools.QaTransicionesEditModeTests.MainMenuController_Start_ResetsTimeScale_MenuPaused_AndDoesNotDuplicateSaveManager () [0x0014b] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTransicionesEditModeTests.cs:271
+
+### VillaDelChef.EditorTools.QaTransicionesEditModeTests.PauseMenuUI_SaveAndReturnToMenu_ResetsTimeScale_SavesAndHandlesMissingMenu
+PauseMenuUI.IsPaused debe quedar en false al salir de la pausa.
+  Expected: False
+  But was:  True
+at VillaDelChef.EditorTools.QaTransicionesEditModeTests.PauseMenuUI_SaveAndReturnToMenu_ResetsTimeScale_SavesAndHandlesMissingMenu () [0x0013a] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTransicionesEditModeTests.cs:238
+
+### VillaDelChef.EditorTools.Tests.QaPrologoUiEditModeTests.MissingSprites_DisableImagesWithoutWhitePlaceholder_AndKeepFlowUsable
+Unhandled log message: '[Error] [PrologueController] El personaje 'no_preview' no tiene preview Normal visible.'. Use UnityEngine.TestTools.LogAssert.Expect
+VillaDelChef.UI.PrologueController:UpdateCharacterDisplay () (at Assets/_Projet/Scripts/UI/PrologueController.cs:809)
+VillaDelChef.UI.PrologueController:ShowStep (int) (at Assets/_Projet/Scripts/UI/PrologueController.cs:575)
+VillaDelChef.EditorTools.Tests.QaPrologoUiEditModeTests:MissingSprites_DisableImagesWithoutWhitePlaceholder_AndKeepFlowUsable () (at Assets/_Projet/Scripts/Core/Editor/QaPrologoUiEditModeTests.cs:275)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()

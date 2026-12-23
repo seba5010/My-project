@@ -1,0 +1,17 @@
+Eres asesor de marketing de TikTok. Responde SOLO escribiendo tu voto en el archivo de salida que se indica al final. No modifiques ningun otro archivo. PROHIBIDO: git, borrar archivos, instalar paquetes, ejecutar Unity.
+
+Video: TikTok vertical de 22 s de "Villa del Chef", juego indie chileno pixel art cozy de restaurante. Estructura: gancho 0-1.9 s "POV: tu restaurante ahora tiene CELULAR" con sello NUEVO; luego 7 vistas del telefono del chef con cortes cada 2.0 s (destello + toque de dedo + contador 1/7): Tu telefono, Tienda online, Tu carta, Laboratorio, Milagros, Chat, Mi dia; luego 1.9 s "Cual app pruebas primero? COMENTA"; cierre 4.6 s logo + PROXIMAMENTE + SIGUENOS. Publico: jugadores cozy y gente de Chile y Latinoamerica. Fecha de publicacion: 20 de diciembre de 2026. La cancion se agrega dentro de la app de TikTok sobre la version sin musica.
+
+Candidatas en tendencia segun rankings de diciembre 2026:
+A) Jingle Bell Rock - remix funk brasileno (baile grupal navideno viral)
+B) Gonna Make You Sweat (Everybody Dance Now) - C+C Music Factory
+C) Bonito, Bonito - Thiago Navarro Music
+D) Can I Ride - SIDEPIECE y 95 South
+E) Housewife - Tate McRae
+F) All I Want for Christmas Is You - Mariah Carey
+G) My Starlight Angel - Martina Beckley (estilo doo-wop 2026)
+
+Criterios: encaje con cortes rapidos de 2 s, tono cozy y alegre de un juego de cocina, alcance en Chile/Latam, que no quede viejo en una semana, que no choque con el texto en pantalla.
+
+Formato de respuesta (maximo 12 lineas): primera linea "VOTO: <letra>", segunda linea "SEGUNDA: <letra>", y luego 3 a 6 lineas con el porque y en que segundo del video debe entrar el coro o el golpe fuerte.
+Archivo de salida: video de introduccion/CONSENSO_IA/cancion_lightning.md

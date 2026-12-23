@@ -1,0 +1,65 @@
+| alex | [movimientos_extended_reconstructed.png](alex/movimientos_extended_reconstructed.png) | 25, 26 | reflejo de perfil | LISTO |
+| alex | [movimientos_rbchef_reconstructed.png](alex/movimientos_rbchef_reconstructed.png) | 20, 21, 22, 23, 24, 25, 26, 27 | reflejo de la misma acción, reflejo sin insignia visible | LISTO |
+| amaro | [movimientos_extended_reconstructed.png](amaro/movimientos_extended_reconstructed.png) | 13 | reflejo de perfil | LISTO |
+| amelia | [movimientos_rnormal_reconstructed.png](amelia/movimientos_rnormal_reconstructed.png) | 27, 28, 29, 30, 31 | apoyo, copa del sombrero | LISTO |
+| andres_arica | [movimientos_extended_reconstructed.png](andres_arica/movimientos_extended_reconstructed.png) | 26 | reflejo de perfil | LISTO |
+| bruno | [movimientos_rnormal_reconstructed.png](bruno/movimientos_rnormal_reconstructed.png) | 29, 30, 31 | escala y apoyo | LISTO |
+| camilo | [movimientos_extended_reconstructed.png](camilo/movimientos_extended_reconstructed.png) | 24, 25, 27, 28, 29, 31 | intercambio de fases | LISTO |
+| conny | [movimientos_extended_reconstructed.png](conny/movimientos_extended_reconstructed.png) | 26 | reflejo de perfil | LISTO |
+| diego_serena | [movimientos_extended_reconstructed.png](diego_serena/movimientos_extended_reconstructed.png) | 26, 27, 28, 29, 59 | reflejo de perfil, salto derecho 25 | LISTO |
+| diego_vallenar | [movimientos_extended_reconstructed.png](diego_vallenar/movimientos_extended_reconstructed.png) | 24, 27, 28, 31 | intercambio de fases | LISTO |
+| duvan | [movimientos_rbchef_reconstructed.png](duvan/movimientos_rbchef_reconstructed.png) | 20, 21, 22, 23, 24, 25, 26, 27 | perfil y respiraci?n 1 px, reflejo de la misma acción | LISTO |
+| duvan | [movimientos_rnchef_reconstructed.png](duvan/movimientos_rnchef_reconstructed.png) | 24, 25, 26, 27 | perfil y respiraci?n 1 px | LISTO |
+| elena | [movimientos_rnormal_reconstructed.png](elena/movimientos_rnormal_reconstructed.png) | 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 60, 61, 62, 63 | coronilla de perfil y escala, coronilla frontal | REQUIERE_DECISION |
+| erin | [movimientos_extended_reconstructed.png](erin/movimientos_extended_reconstructed.png) | 24, 25, 27, 28, 29, 31 | intercambio de fases | LISTO |
+| jorge | [movimientos_extended_reconstructed.png](jorge/movimientos_extended_reconstructed.png) | 25, 26, 29, 30 | intercambio de fases | LISTO |
+| lucas | [movimientos_rnormal_reconstructed.png](lucas/movimientos_rnormal_reconstructed.png) | 20, 21, 22, 23, 28, 29, 30, 31, 36, 38, 39, 60, 61, 62, 63 | apoyo, coronilla frontal, intercambio de marchas | LISTO |
+| marina | [movimientos_rnormal_reconstructed.png](marina/movimientos_rnormal_reconstructed.png) | 11, 13, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 51, 52, 54, 55 | apoyo, coronilla de perfil y escala | LISTO |
+| mauricio | [movimientos_rnormal_reconstructed.png](mauricio/movimientos_rnormal_reconstructed.png) | 13, 28, 29, 30, 31, 36, 37, 38, 39, 57, 59 | apoyo, coronilla y escala, pelo y apoyo | LISTO |
+| mauricio | [movimientos_rbchef_reconstructed.png](mauricio/movimientos_rbchef_reconstructed.png) | 56 | plato 58 | LISTO |
+| mauricio | [movimientos_rnchef_reconstructed.png](mauricio/movimientos_rnchef_reconstructed.png) | 17, 19, 21, 23, 25, 27, 29, 31 | intercambio de fases | LISTO |
+| nico | [movimientos_rnormal_reconstructed.png](nico/movimientos_rnormal_reconstructed.png) | 22, 23 | escala y apoyo | LISTO |
+| nico | [movimientos_rbchef_reconstructed.png](nico/movimientos_rbchef_reconstructed.png) | 22, 23 | escala y apoyo | LISTO |
+| nico | [movimientos_rnchef_reconstructed.png](nico/movimientos_rnchef_reconstructed.png) | 22, 23 | escala y apoyo | LISTO |
+| rafa | [movimientos_extended_reconstructed.png](rafa/movimientos_extended_reconstructed.png) | 24, 25, 27, 28, 29, 31 | intercambio de fases | LISTO |
+| seba | [movimientos_extended_reconstructed.png](seba/movimientos_extended_reconstructed.png) | 11, 57, 58, 59 | gesto reflejado con gorra original 56, perfil izquierdo 8 | REQUIERE_DECISION |
+| seba | [movimientos_rbchef_reconstructed.png](seba/movimientos_rbchef_reconstructed.png) | 19, 23 | perfil anterior sin invertir gorra | LISTO |
+| seba | [movimientos_rnchef_reconstructed.png](seba/movimientos_rnchef_reconstructed.png) | 19, 23 | perfil anterior sin invertir gorra | LISTO |
+| sebas | [movimientos_rnormal_reconstructed.png](sebas/movimientos_rnormal_reconstructed.png) | 44, 46 | cocina derecha contigua | LISTO |
+| sebas | [movimientos_extended_reconstructed.png](sebas/movimientos_extended_reconstructed.png) | 20, 22, 23, 24, 26, 27, 28, 29, 30, 31, 57, 59 | espalda 21, vuelo ajustado, gesto 58, perfil 26 en ascenso, perfil de salto original, reflejo de perfil | REQUIERE_DECISION |
+| sebas | [movimientos_rbchef_reconstructed.png](sebas/movimientos_rbchef_reconstructed.png) | 44, 46 | cocina derecha contigua | LISTO |
+| sebas | [movimientos_rnchef_reconstructed.png](sebas/movimientos_rnchef_reconstructed.png) | 44, 46 | cocina derecha contigua | LISTO |
+| sofia | [movimientos_rnormal_reconstructed.png](sofia/movimientos_rnormal_reconstructed.png) | 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | corona y perfil limpio, coronilla de perfil y escala | LISTO |
+| tomas | [movimientos_rnormal_reconstructed.png](tomas/movimientos_rnormal_reconstructed.png) | 28, 29, 30, 31, 59 | apoyo, reflejo de la misma acción | LISTO |
+| tori | [movimientos_rnormal_reconstructed.png](tori/movimientos_rnormal_reconstructed.png) | 9, 10, 11 | escala y apoyo | LISTO |
+| tori | [movimientos_rbchef_reconstructed.png](tori/movimientos_rbchef_reconstructed.png) | 9, 10, 11 | escala y apoyo | LISTO |
+| tori | [movimientos_rnchef_reconstructed.png](tori/movimientos_rnchef_reconstructed.png) | 9, 10, 11 | escala y apoyo | LISTO |
+| zack | [movimientos_extended_reconstructed.png](zack/movimientos_extended_reconstructed.png) | 24, 25, 26, 27, 28, 29, 30, 31 | perfil de salto original, reflejo de perfil | REQUIERE_DECISION |
+| seba | [movimientos_rnchef_reconstructed.png](idle/seba/movimientos_rnchef_reconstructed.png) | 16, 17, 18, 19, 23 | Idle_Left, incluye base, respiración 1 px | LISTO |
+| seba | [movimientos_rbchef_reconstructed.png](idle/seba/movimientos_rbchef_reconstructed.png) | 16, 17, 18, 19, 23 | Idle_Left, incluye base, respiración 1 px | LISTO |
+| seba | [movimientos_rnormal_reconstructed.png](idle/seba/movimientos_rnormal_reconstructed.png) | 16, 17, 18, 19 | Idle_Left, respiración 1 px | LISTO |
+| sofia | [movimientos_rnormal_reconstructed.png](idle/sofia/movimientos_rnormal_reconstructed.png) | 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | Idle_Left, Idle_Right, incluye base, respiración 1 px | LISTO |
+| amelia | [movimientos_rnormal_reconstructed.png](idle/amelia/movimientos_rnormal_reconstructed.png) | 24, 25, 26, 27, 28, 29, 30, 31 | Idle_Right, incluye base, respiración 1 px | LISTO |
+| marina | [movimientos_rnormal_reconstructed.png](idle/marina/movimientos_rnormal_reconstructed.png) | 8, 9, 10, 11, 13, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 51, 52, 54, 55 | Idle_Up, incluye base, respiración 1 px | LISTO |
+| belial | [movimientos_rbchef_reconstructed.png](idle/belial/movimientos_rbchef_reconstructed.png) | 24, 25, 26, 27 | Idle_Right, respiración 1 px | LISTO |
+| mauricio | [movimientos_rnchef_reconstructed.png](idle/mauricio/movimientos_rnchef_reconstructed.png) | 16, 17, 18, 19, 21, 23, 24, 25, 26, 27, 29, 31 | Idle_Left, Idle_Right, incluye base, respiración 1 px | LISTO |
+| duvan | [movimientos_rbchef_reconstructed.png](idle/duvan/movimientos_rbchef_reconstructed.png) | 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27 | Idle_Left, incluye base, respiración 1 px | LISTO |
+| mauricio | [movimientos_rnormal_reconstructed.png](idle/mauricio/movimientos_rnormal_reconstructed.png) | 13, 16, 17, 18, 19, 24, 25, 26, 27, 28, 29, 30, 31, 36, 37, 38, 39, 57, 59 | Idle_Left, Idle_Right, incluye base, respiración 1 px | LISTO |
+| tori | [movimientos_rnchef_reconstructed.png](idle/tori/movimientos_rnchef_reconstructed.png) | 8, 9, 10, 11, 24, 25, 26, 27 | Idle_Right, Idle_Up, incluye base, respiración 1 px | LISTO |
+| tori | [movimientos_rbchef_reconstructed.png](idle/tori/movimientos_rbchef_reconstructed.png) | 8, 9, 10, 11, 24, 25, 26, 27 | Idle_Right, Idle_Up, incluye base, respiración 1 px | LISTO |
+| tori | [movimientos_rnormal_reconstructed.png](idle/tori/movimientos_rnormal_reconstructed.png) | 8, 9, 10, 11, 24, 25, 26, 27 | Idle_Right, Idle_Up, incluye base, respiración 1 px | LISTO |
+| amaro | [movimientos_rnormal.png](idle/amaro/movimientos_rnormal.png) | 1, 2, 3, 8, 9, 10, 11 | Idle_Down, Idle_Up, respiración 1 px | LISTO |
+| dana | [movimientos_rnormal_reconstructed.png](idle/dana/movimientos_rnormal_reconstructed.png) | 25, 26, 27 | Idle_Right, respiración 1 px | LISTO |
+| nico | [movimientos_rnchef_reconstructed.png](idle/nico/movimientos_rnchef_reconstructed.png) | 22, 23, 24, 25, 26, 27 | Idle_Right, incluye base, respiración 1 px | LISTO |
+| nico | [movimientos_rbchef_reconstructed.png](idle/nico/movimientos_rbchef_reconstructed.png) | 22, 23, 24, 25, 26, 27 | Idle_Right, incluye base, respiración 1 px | LISTO |
+| nico | [movimientos_rnormal_reconstructed.png](idle/nico/movimientos_rnormal_reconstructed.png) | 22, 23, 24, 25, 26, 27 | Idle_Right, incluye base, respiración 1 px | LISTO |
+| alex | [movimientos_rnchef_reconstructed.png](idle/alex/movimientos_rnchef_reconstructed.png) | 24, 25, 26, 27 | Idle_Right, respiración 1 px | LISTO |
+| erin | [movimientos_rnchef_reconstructed.png](idle/erin/movimientos_rnchef_reconstructed.png) | 8, 9, 10, 11 | Idle_Up, respiración 1 px | LISTO |
+| erin | [movimientos_rbchef_reconstructed.png](idle/erin/movimientos_rbchef_reconstructed.png) | 8, 9, 10, 11 | Idle_Up, respiración 1 px | LISTO |
+| erin | [movimientos_rnormal_reconstructed.png](idle/erin/movimientos_rnormal_reconstructed.png) | 8, 9, 10, 11 | Idle_Up, respiración 1 px | LISTO |
+| nikol | [movimientos_rnchef_reconstructed.png](idle/nikol/movimientos_rnchef_reconstructed.png) | 24, 25, 26, 27 | Idle_Right, respiración 1 px | LISTO |
+| nikol | [movimientos_rbchef_reconstructed.png](idle/nikol/movimientos_rbchef_reconstructed.png) | 24, 25, 26, 27 | Idle_Right, respiración 1 px | LISTO |
+| nikol | [movimientos_rnormal_reconstructed.png](idle/nikol/movimientos_rnormal_reconstructed.png) | 24, 25, 26, 27 | Idle_Right, respiración 1 px | LISTO |
+| sebas | [movimientos_rnchef_reconstructed.png](idle/sebas/movimientos_rnchef_reconstructed.png) | 24, 25, 26, 27, 44, 46 | Idle_Right, incluye base, respiración 1 px | LISTO |
+| sebas | [movimientos_rbchef_reconstructed.png](idle/sebas/movimientos_rbchef_reconstructed.png) | 24, 25, 26, 27, 44, 46 | Idle_Right, incluye base, respiración 1 px | LISTO |
+| sebas | [movimientos_rnormal_reconstructed.png](idle/sebas/movimientos_rnormal_reconstructed.png) | 24, 25, 26, 27, 44, 46 | Idle_Right, incluye base, respiración 1 px | LISTO |

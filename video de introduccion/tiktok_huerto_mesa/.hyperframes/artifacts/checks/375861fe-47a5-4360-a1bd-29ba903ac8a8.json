@@ -1,0 +1,1075 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 12 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\tiktok_huerto_mesa\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"hm-hu\"> is a timeline element that contains nested <div id=\"hm-ht\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#hm-hu",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\tiktok_huerto_mesa\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"hm-hu\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"hm-rg\"> is a timeline element that contains nested <div id=\"hm-rt\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#hm-rg",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\tiktok_huerto_mesa\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"hm-rg\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"hm-cl-wrap\"> is a timeline element that contains nested <img id=\"hm-cl-art\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#hm-cl-wrap",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\tiktok_huerto_mesa\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"hm-cl-wrap\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 15,
+    "infoCount": 4,
+    "findings": [
+      {
+        "selector": "#hm-ht",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 160.98,
+          "y": 211,
+          "width": 758.04,
+          "height": 135
+        },
+        "time": 1.111,
+        "rect": {
+          "left": 160.98,
+          "top": 211,
+          "right": 919.02,
+          "bottom": 346,
+          "width": 758.04,
+          "height": 135
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "DEL HUERTO…",
+        "message": "<div> \"DEL HUERTO…\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.111,
+        "lastSeen": 1.111,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.111
+        ]
+      },
+      {
+        "selector": "#hm-cp1",
+        "dataAttributes": {
+          "data-start": "3.25",
+          "data-duration": "1.95",
+          "data-track-index": "3"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 248,
+          "width": 402.73,
+          "height": 68
+        },
+        "time": 3.333,
+        "rect": {
+          "left": 0,
+          "top": 248,
+          "right": 402.73,
+          "bottom": 316,
+          "width": 402.73,
+          "height": 68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "…DIRECTO AL SARTÉN",
+        "message": "<div> \"…DIRECTO AL SARTÉN\" is outside the safe area: TikTok (left edge), Instagram Reels (left and top edges), YouTube Shorts (left and top edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.333,
+        "lastSeen": 3.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.333
+        ]
+      },
+      {
+        "selector": "#hm-cp2",
+        "dataAttributes": {
+          "data-start": "5.2",
+          "data-duration": "1.2",
+          "data-track-index": "3"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 54,
+          "y": 248,
+          "width": 539.34,
+          "height": 68
+        },
+        "time": 5.556,
+        "rect": {
+          "left": 54,
+          "top": 248,
+          "right": 593.34,
+          "bottom": 316,
+          "width": 539.34,
+          "height": 68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "HORNEA, FRÍE, ASA…",
+        "message": "<div> \"HORNEA, FRÍE, ASA…\" is outside the safe area: TikTok (left edge), Instagram Reels (left and top edges), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.556,
+        "lastSeen": 5.556,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.556
+        ]
+      },
+      {
+        "selector": "#hm-rt",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 130.72,
+          "y": 167,
+          "width": 818.56,
+          "height": 123
+        },
+        "time": 7.778,
+        "rect": {
+          "left": 130.72,
+          "top": 167,
+          "right": 949.28,
+          "bottom": 290,
+          "width": 818.56,
+          "height": 123
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "RECETAS DE ACÁ",
+        "message": "<div> \"RECETAS DE ACÁ\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.778,
+        "lastSeen": 10,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.778,
+          10
+        ]
+      },
+      {
+        "selector": "#hm-d0 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 118.28,
+          "y": 540,
+          "width": 193.42,
+          "height": 29
+        },
+        "time": 7.778,
+        "rect": {
+          "left": 118.28,
+          "top": 540,
+          "right": 311.7,
+          "bottom": 569,
+          "width": 193.42,
+          "height": 29
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Completo italiano",
+        "message": "<div> \"Completo italiano\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.778,
+        "lastSeen": 10,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.778,
+          10
+        ]
+      },
+      {
+        "selector": "#hm-d3 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 111.3,
+          "y": 850,
+          "width": 207.4,
+          "height": 34
+        },
+        "time": 7.778,
+        "rect": {
+          "left": 111.3,
+          "top": 850,
+          "right": 318.7,
+          "bottom": 884,
+          "width": 207.4,
+          "height": 34
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Pastel de choclo",
+        "message": "<div> \"Pastel de choclo\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.778,
+        "lastSeen": 10,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.778,
+          10
+        ]
+      },
+      {
+        "selector": "#hm-d5 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 734.27,
+          "y": 850,
+          "width": 201.46,
+          "height": 29
+        },
+        "time": 7.778,
+        "rect": {
+          "left": 734.27,
+          "top": 850,
+          "right": 935.73,
+          "bottom": 879,
+          "width": 201.46,
+          "height": 29
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Mote con huesillos",
+        "message": "<div> \"Mote con huesillos\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.778,
+        "lastSeen": 10,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.778,
+          10
+        ]
+      },
+      {
+        "selector": "#hm-d8 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 795.28,
+          "y": 1160,
+          "width": 79.44,
+          "height": 34
+        },
+        "time": 7.778,
+        "rect": {
+          "left": 795.28,
+          "top": 1160,
+          "right": 874.72,
+          "bottom": 1194,
+          "width": 79.44,
+          "height": 34
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Asado",
+        "message": "<div> \"Asado\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.778,
+        "lastSeen": 10,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.778,
+          10
+        ]
+      },
+      {
+        "selector": "#hm-d9 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 135.75,
+          "y": 1470,
+          "width": 158.48,
+          "height": 34
+        },
+        "time": 7.778,
+        "rect": {
+          "left": 135.75,
+          "top": 1470,
+          "right": 294.23,
+          "bottom": 1504,
+          "width": 158.48,
+          "height": 34
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Paila marina",
+        "message": "<div> \"Paila marina\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.778,
+        "lastSeen": 10,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.778,
+          10
+        ]
+      },
+      {
+        "selector": "#hm-d10 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 448.01,
+          "y": 1474.12,
+          "width": 153.96,
+          "height": 36.43
+        },
+        "time": 7.778,
+        "rect": {
+          "left": 448.01,
+          "top": 1474.12,
+          "right": 601.97,
+          "bottom": 1510.55,
+          "width": 153.96,
+          "height": 36.43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Charquicán",
+        "message": "<div> \"Charquicán\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.778,
+        "lastSeen": 10,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.778,
+          10
+        ]
+      },
+      {
+        "selector": "#hm-d11 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 748.58,
+          "y": 1475.7,
+          "width": 172.84,
+          "height": 37.38
+        },
+        "time": 7.778,
+        "rect": {
+          "left": 748.58,
+          "top": 1475.7,
+          "right": 921.42,
+          "bottom": 1513.08,
+          "width": 172.84,
+          "height": 37.38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Leche asada",
+        "message": "<div> \"Leche asada\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.778,
+        "lastSeen": 10,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.778,
+          10
+        ]
+      },
+      {
+        "selector": "#hm-svp",
+        "dataAttributes": {
+          "data-start": "11.45",
+          "data-duration": "3.95",
+          "data-track-index": "3"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 54,
+          "y": 248,
+          "width": 385.84,
+          "height": 68
+        },
+        "time": 12.222,
+        "rect": {
+          "left": 54,
+          "top": 248,
+          "right": 439.84,
+          "bottom": 316,
+          "width": 385.84,
+          "height": 68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SIRVE Y COBRA",
+        "message": "<div> \"SIRVE Y COBRA\" is outside the safe area: TikTok (left edge), Instagram Reels (left and top edges), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.222,
+        "lastSeen": 14.444,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12.222,
+          14.444
+        ]
+      },
+      {
+        "selector": "#hm-svb",
+        "dataAttributes": {
+          "data-start": "13.0",
+          "data-duration": "2.4",
+          "data-track-index": "7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 246,
+          "y": 1474,
+          "width": 364.53,
+          "height": 63
+        },
+        "time": 14.444,
+        "rect": {
+          "left": 246,
+          "top": 1474,
+          "right": 610.53,
+          "bottom": 1537,
+          "width": 364.53,
+          "height": 63
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡Y LA PROPINA!",
+        "message": "<div> \"¡Y LA PROPINA!\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.444,
+        "lastSeen": 14.444,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.444
+        ]
+      },
+      {
+        "selector": "#hm-cl-t1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 122.41,
+          "y": 951,
+          "width": 835.17,
+          "height": 130
+        },
+        "time": 16.667,
+        "rect": {
+          "left": 122.41,
+          "top": 951,
+          "right": 957.58,
+          "bottom": 1081,
+          "width": 835.17,
+          "height": 130
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PRÓXIMAMENTE",
+        "message": "<div> \"PRÓXIMAMENTE\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.667,
+        "lastSeen": 19.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          16.667,
+          18.889,
+          19.967
+        ]
+      },
+      {
+        "selector": "#hm-cl-follow",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 319.38,
+          "y": 1499,
+          "width": 281.23,
+          "height": 66
+        },
+        "time": 18.889,
+        "rect": {
+          "left": 319.38,
+          "top": 1499,
+          "right": 600.61,
+          "bottom": 1565,
+          "width": 281.23,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡SÍGUENOS!",
+        "message": "<div> \"¡SÍGUENOS!\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.889,
+        "lastSeen": 19.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          18.889,
+          19.967
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 19.967,
+        "selector": "#hm-cl-t1",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 122.41,
+          "top": 951,
+          "right": 957.58,
+          "bottom": 1081,
+          "width": 835.17,
+          "height": 130
+        },
+        "containerSelector": "#hm-cl-fade",
+        "text": "PRÓXIMAMENTE",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 15.4,
+          "end": 20
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 122.41,
+          "y": 951,
+          "width": 835.17,
+          "height": 130
+        },
+        "firstSeen": 19.967,
+        "lastSeen": 19.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.967
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 19.967,
+        "selector": "#hm-cl-t2",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 386.44,
+          "top": 1091,
+          "right": 693.55,
+          "bottom": 1149,
+          "width": 307.11,
+          "height": 58
+        },
+        "containerSelector": "#hm-cl-fade",
+        "text": "PC · CELULAR",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 15.4,
+          "end": 20
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 386.44,
+          "y": 1091,
+          "width": 307.11,
+          "height": 58
+        },
+        "firstSeen": 19.967,
+        "lastSeen": 19.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.967
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 19.967,
+        "selector": "#hm-cl-follow",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 319.38,
+          "top": 1499,
+          "right": 600.61,
+          "bottom": 1565,
+          "width": 281.23,
+          "height": 66
+        },
+        "containerSelector": "#hm-cl-fade",
+        "text": "¡SÍGUENOS!",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 15.4,
+          "end": 20
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 319.38,
+          "y": 1499,
+          "width": 281.23,
+          "height": 66
+        },
+        "firstSeen": 19.967,
+        "lastSeen": 19.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.967
+        ]
+      },
+      {
+        "code": "canvas_covered",
+        "severity": "info",
+        "time": 19.967,
+        "selector": "#hm-cl-wrap",
+        "message": "An opaque element covers the canvas above every other visible clip, so the frame shows only it.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "fixHint": "Move the full-frame element below the content (earlier in the DOM or a lower z-index / track), or mark a deliberate full-frame card with data-layout-allow-occlusion.",
+        "dataAttributes": {
+          "data-start": "15.40",
+          "data-duration": "4.60",
+          "data-track-index": "0"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 19.967,
+        "lastSeen": 19.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.967
+        ]
+      }
+    ],
+    "duration": 20,
+    "samples": [
+      1.111,
+      3.333,
+      5.556,
+      7.778,
+      10,
+      12.222,
+      14.444,
+      16.667,
+      18.889,
+      19.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 19,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.111,
+      5.556,
+      10,
+      14.444,
+      18.889
+    ],
+    "checked": 20,
+    "passed": 20
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"Completo italiano\" at 17 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Completo italiano",
+        "selector": "#hm-d0 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 147.41,
+          "y": 522.68,
+          "width": 135.17,
+          "height": 20.27
+        },
+        "time": 6.625,
+        "times": [
+          6.625,
+          7,
+          7.125
+        ],
+        "fontPx": 16.77,
+        "floorPx": 28,
+        "seconds": 4.875,
+        "elements": [
+          {
+            "selector": "#hm-d0 > div:nth-of-type(1)",
+            "text": "Completo italiano",
+            "fontPx": 16.77,
+            "time": 6.625,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#hm-d4 > div:nth-of-type(1)",
+            "text": "Sopaipillas pasadas",
+            "fontPx": 16.77,
+            "time": 7,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#hm-d5 > div:nth-of-type(1)",
+            "text": "Mote con huesillos",
+            "fontPx": 16.77,
+            "time": 7.125,
+            "seconds": 4.375
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Completo italiano\" (2 words) is on screen 0.13 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Completo italiano",
+        "selector": "#hm-d0 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 106.41,
+          "y": 547.06,
+          "width": 217.16,
+          "height": 32.549999999999955
+        },
+        "time": 6.672,
+        "words": 2,
+        "seconds": 0.133,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 6.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.625,
+            "opacity": 0.7,
+            "heightPx": 20
+          },
+          {
+            "time": 6.75,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 6.875,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 7,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 7.125,
+            "opacity": 1,
+            "heightPx": 29
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Sopaipillas pasadas\" (2 words) is on screen 0.13 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Sopaipillas pasadas",
+        "selector": "#hm-d4 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 404.74,
+          "y": 858.19,
+          "width": 240.51999999999998,
+          "height": 33.129999999999995
+        },
+        "time": 7.07,
+        "words": 2,
+        "seconds": 0.133,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 6.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7,
+            "opacity": 0.7,
+            "heightPx": 20
+          },
+          {
+            "time": 7.125,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 7.25,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 7.375,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 7.5,
+            "opacity": 1,
+            "heightPx": 29
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Mote con huesillos\" (3 words) is on screen 0.13 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Mote con huesillos",
+        "selector": "#hm-d5 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 721.91,
+          "y": 857.06,
+          "width": 226.17999999999995,
+          "height": 32.549999999999955
+        },
+        "time": 7.172,
+        "words": 3,
+        "seconds": 0.133,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 6.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.125,
+            "opacity": 0.7,
+            "heightPx": 20
+          },
+          {
+            "time": 7.25,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 7.375,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 7.5,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 7.625,
+            "opacity": 1,
+            "heightPx": 29
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.38 s (8.00–11.38 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 8,
+        "seconds": 3.375,
+        "floorSeconds": 3,
+        "until": 11.375
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 160
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

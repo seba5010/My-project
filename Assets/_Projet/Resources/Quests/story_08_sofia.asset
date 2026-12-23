@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
   questID: story_08_sofia
   title: "Lecci\xF3n de Sof\xEDa"
-  description: "Sof\xEDa, de Especias y Condimentos, tiene una lecci\xF3n sobre los pedidos."
+  description: "Acepta el encargo de Sof\xEDa desde Misiones del tel\xE9fono."
   questType: 11
   icon: {fileID: 0}
   targetID: quest_sofia_01
@@ -38,4 +38,4 @@ MonoBehaviour:
   category: 0
   chapter: 3
   sortOrder: 8
-  hintText: "Sof\xEDa, de Especias y Condimentos, tiene una lecci\xF3n sobre los pedidos."
+  hintText: "Acepta el encargo de Sof\xEDa desde Misiones del tel\xE9fono."

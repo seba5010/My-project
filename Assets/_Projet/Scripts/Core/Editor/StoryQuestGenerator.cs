@@ -62,13 +62,11 @@ namespace VillaDelChef.EditorTools
             public readonly int RequiredLevel;
             public readonly string[] PrerequisiteQuestIDs;
 
-            public MerchantArcSpec(string questID, int requiredLevel, string prerequisiteQuestID)
+            public MerchantArcSpec(string questID, int requiredLevel, params string[] prerequisiteQuestIDs)
             {
                 QuestID = questID;
                 RequiredLevel = requiredLevel;
-                PrerequisiteQuestIDs = string.IsNullOrEmpty(prerequisiteQuestID)
-                    ? Array.Empty<string>()
-                    : new[] { prerequisiteQuestID };
+                PrerequisiteQuestIDs = prerequisiteQuestIDs;
             }
         }
 
@@ -94,12 +92,12 @@ namespace VillaDelChef.EditorTools
 
             new StoryQuestSpec(
                 "story_03_elena",
-                "Visita a Elena",
+                "El encargo de Elena",
                 1, 3, 1,
                 new[] { "story_02_completo" },
                 QuestType.StartMerchantMission, "quest_elena_01", 1,
                 15000, 70,
-                "Visita a Elena en la Verdulería del bulevar norte y acepta su encargo."),
+                "Acepta el encargo de Elena desde Misiones del teléfono."),
 
             new StoryQuestSpec(
                 "story_04_huerta",
@@ -114,16 +112,16 @@ namespace VillaDelChef.EditorTools
                 "story_05_tomas",
                 "La hornada de Tomás",
                 2, 5, 2,
-                new[] { "quest_elena_01" },
+                new[] { "quest_elena_01", "story_04_huerta" },
                 QuestType.StartMerchantMission, "quest_tomas_01", 1,
                 18000, 80,
-                "Tomás, el panadero, necesita ayuda con su primera hornada."),
+                "Acepta el encargo de Tomás desde Misiones del teléfono."),
 
             new StoryQuestSpec(
                 "story_06_reputacion",
                 "De boca en boca",
                 2, 6, 3,
-                new[] { "story_05_tomas" },
+                new[] { "story_05_tomas", "story_04_huerta" },
                 QuestType.ServeCustomers, string.Empty, 15,
                 20000, 90,
                 "Haz que la villa hable de ti: atiende 15 clientes."),
@@ -135,7 +133,7 @@ namespace VillaDelChef.EditorTools
                 new[] { "story_06_reputacion" },
                 QuestType.StartMerchantMission, "quest_bruno_01", 1,
                 25000, 100,
-                "Bruno, de la Carnicería, quiere conocerte."),
+                "Acepta el encargo de Bruno desde Misiones del teléfono."),
 
             new StoryQuestSpec(
                 "story_08_sofia",
@@ -144,7 +142,7 @@ namespace VillaDelChef.EditorTools
                 new[] { "story_07_bruno" },
                 QuestType.StartMerchantMission, "quest_sofia_01", 1,
                 28000, 110,
-                "Sofía, de Especias y Condimentos, tiene una lección sobre los pedidos."),
+                "Acepta el encargo de Sofía desde Misiones del teléfono."),
 
             new StoryQuestSpec(
                 "story_09_ampliar",
@@ -162,7 +160,7 @@ namespace VillaDelChef.EditorTools
                 new[] { "story_09_ampliar" },
                 QuestType.StartMerchantMission, "quest_lucas_01", 1,
                 38000, 130,
-                "Lucas te propone ordenar el salón."),
+                "Acepta el encargo de Lucas desde Misiones del teléfono."),
 
             new StoryQuestSpec(
                 "story_11_maestria",
@@ -213,37 +211,37 @@ namespace VillaDelChef.EditorTools
         private static readonly MerchantArcSpec[] MerchantArcSpecs =
         {
             // Elena (entra con story_03_elena)
-            new MerchantArcSpec("quest_elena_01", 1, "story_03_elena"),
+            new MerchantArcSpec("quest_elena_01", 1, "story_02_completo"),
             new MerchantArcSpec("quest_elena_02", 2, "quest_elena_01"),
             new MerchantArcSpec("quest_elena_03", 2, "quest_elena_02"),
 
             // Tomás (entra con story_05_tomas)
-            new MerchantArcSpec("quest_tomas_01", 2, "story_05_tomas"),
+            new MerchantArcSpec("quest_tomas_01", 2, "quest_elena_01", "story_04_huerta"),
             new MerchantArcSpec("quest_tomas_02", 2, "quest_tomas_01"),
             new MerchantArcSpec("quest_tomas_03", 3, "quest_tomas_02"),
 
             // Bruno (entra con story_07_bruno)
-            new MerchantArcSpec("quest_bruno_01", 3, "story_07_bruno"),
+            new MerchantArcSpec("quest_bruno_01", 3, "story_06_reputacion"),
             new MerchantArcSpec("quest_bruno_02", 3, "quest_bruno_01"),
             new MerchantArcSpec("quest_bruno_03", 4, "quest_bruno_02"),
 
             // Sofía (entra con story_08_sofia)
-            new MerchantArcSpec("quest_sofia_01", 4, "story_08_sofia"),
+            new MerchantArcSpec("quest_sofia_01", 4, "story_07_bruno"),
             new MerchantArcSpec("quest_sofia_02", 4, "quest_sofia_01"),
             new MerchantArcSpec("quest_sofia_03", 5, "quest_sofia_02"),
 
             // Lucas (entra con story_10_lucas)
-            new MerchantArcSpec("quest_lucas_01", 5, "story_10_lucas"),
+            new MerchantArcSpec("quest_lucas_01", 5, "story_09_ampliar"),
             new MerchantArcSpec("quest_lucas_02", 5, "quest_lucas_01"),
             new MerchantArcSpec("quest_lucas_03", 6, "quest_lucas_02"),
 
             // Marina (entra con story_12_marina)
-            new MerchantArcSpec("quest_marina_01", 6, "story_12_marina"),
+            new MerchantArcSpec("quest_marina_01", 6, "story_11_maestria"),
             new MerchantArcSpec("quest_marina_02", 6, "quest_marina_01"),
             new MerchantArcSpec("quest_marina_03", 7, "quest_marina_02"),
 
             // Amelia (entra con story_13_amelia)
-            new MerchantArcSpec("quest_amelia_01", 7, "story_13_amelia"),
+            new MerchantArcSpec("quest_amelia_01", 7, "story_12_marina"),
             new MerchantArcSpec("quest_amelia_02", 8, "quest_amelia_01"),
             new MerchantArcSpec("quest_amelia_03", 8, "quest_amelia_02")
         };

@@ -1,0 +1,2 @@
+15:11 inicia REV_HISTORIA intento 1
+15:21 termina REV_HISTORIA (exit=0)

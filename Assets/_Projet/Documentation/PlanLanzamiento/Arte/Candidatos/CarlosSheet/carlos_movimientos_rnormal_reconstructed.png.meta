@@ -1,0 +1,1822 @@
+fileFormatVersion: 2
+guid: 460fd939333e4ba4990c28ccf18e7829
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5669730192635061226
+    second: carlos_movimientos_rnormal_reconstructed_0
+  - first:
+      213: -7847277930783156391
+    second: carlos_movimientos_rnormal_reconstructed_1
+  - first:
+      213: -4548963434474834267
+    second: carlos_movimientos_rnormal_reconstructed_2
+  - first:
+      213: 5710216363240211678
+    second: carlos_movimientos_rnormal_reconstructed_3
+  - first:
+      213: -6610788166841821086
+    second: carlos_movimientos_rnormal_reconstructed_4
+  - first:
+      213: 7386125415094823885
+    second: carlos_movimientos_rnormal_reconstructed_5
+  - first:
+      213: 5956843325937956557
+    second: carlos_movimientos_rnormal_reconstructed_6
+  - first:
+      213: 8408105899352468094
+    second: carlos_movimientos_rnormal_reconstructed_7
+  - first:
+      213: -5269459838280389675
+    second: carlos_movimientos_rnormal_reconstructed_8
+  - first:
+      213: -6596356481221704272
+    second: carlos_movimientos_rnormal_reconstructed_9
+  - first:
+      213: 7384601945287318389
+    second: carlos_movimientos_rnormal_reconstructed_10
+  - first:
+      213: 2095101454676594194
+    second: carlos_movimientos_rnormal_reconstructed_11
+  - first:
+      213: -170499244313242002
+    second: carlos_movimientos_rnormal_reconstructed_12
+  - first:
+      213: 2048881236478622788
+    second: carlos_movimientos_rnormal_reconstructed_13
+  - first:
+      213: -757409198650829547
+    second: carlos_movimientos_rnormal_reconstructed_14
+  - first:
+      213: 7474828443957048481
+    second: carlos_movimientos_rnormal_reconstructed_15
+  - first:
+      213: -7698680646664962896
+    second: carlos_movimientos_rnormal_reconstructed_16
+  - first:
+      213: 5875141716981118007
+    second: carlos_movimientos_rnormal_reconstructed_17
+  - first:
+      213: -5473652550236720831
+    second: carlos_movimientos_rnormal_reconstructed_18
+  - first:
+      213: -2176582217955088484
+    second: carlos_movimientos_rnormal_reconstructed_19
+  - first:
+      213: 4120099933648744504
+    second: carlos_movimientos_rnormal_reconstructed_20
+  - first:
+      213: 1185895276067671833
+    second: carlos_movimientos_rnormal_reconstructed_21
+  - first:
+      213: 3480355723649775581
+    second: carlos_movimientos_rnormal_reconstructed_22
+  - first:
+      213: -4034688494529931124
+    second: carlos_movimientos_rnormal_reconstructed_23
+  - first:
+      213: 5954247211044006146
+    second: carlos_movimientos_rnormal_reconstructed_24
+  - first:
+      213: 8214195695679514358
+    second: carlos_movimientos_rnormal_reconstructed_25
+  - first:
+      213: -1121570644019334515
+    second: carlos_movimientos_rnormal_reconstructed_26
+  - first:
+      213: -5060919604728539280
+    second: carlos_movimientos_rnormal_reconstructed_27
+  - first:
+      213: -6775901622969769846
+    second: carlos_movimientos_rnormal_reconstructed_28
+  - first:
+      213: 4983618529286595059
+    second: carlos_movimientos_rnormal_reconstructed_29
+  - first:
+      213: 373049258731343225
+    second: carlos_movimientos_rnormal_reconstructed_30
+  - first:
+      213: -2536791472238019840
+    second: carlos_movimientos_rnormal_reconstructed_31
+  - first:
+      213: 6098661859800482056
+    second: carlos_movimientos_rnormal_reconstructed_32
+  - first:
+      213: -1539443949184746266
+    second: carlos_movimientos_rnormal_reconstructed_33
+  - first:
+      213: 8591521503410918638
+    second: carlos_movimientos_rnormal_reconstructed_34
+  - first:
+      213: -1740056957254456507
+    second: carlos_movimientos_rnormal_reconstructed_35
+  - first:
+      213: 6094412261954984819
+    second: carlos_movimientos_rnormal_reconstructed_36
+  - first:
+      213: -8744663344088992979
+    second: carlos_movimientos_rnormal_reconstructed_37
+  - first:
+      213: 3642008816290257323
+    second: carlos_movimientos_rnormal_reconstructed_38
+  - first:
+      213: 8666268103764516092
+    second: carlos_movimientos_rnormal_reconstructed_39
+  - first:
+      213: -4648301355141077400
+    second: carlos_movimientos_rnormal_reconstructed_40
+  - first:
+      213: 8233767805342899470
+    second: carlos_movimientos_rnormal_reconstructed_41
+  - first:
+      213: -4902433515013820178
+    second: carlos_movimientos_rnormal_reconstructed_42
+  - first:
+      213: -7720598384715062601
+    second: carlos_movimientos_rnormal_reconstructed_43
+  - first:
+      213: -4947314946841153957
+    second: carlos_movimientos_rnormal_reconstructed_44
+  - first:
+      213: 1850177527541688046
+    second: carlos_movimientos_rnormal_reconstructed_45
+  - first:
+      213: -3864974884834531616
+    second: carlos_movimientos_rnormal_reconstructed_46
+  - first:
+      213: -1903785659411919408
+    second: carlos_movimientos_rnormal_reconstructed_47
+  - first:
+      213: -6357522958505978115
+    second: carlos_movimientos_rnormal_reconstructed_48
+  - first:
+      213: 183416830109797980
+    second: carlos_movimientos_rnormal_reconstructed_49
+  - first:
+      213: 4263008786936423772
+    second: carlos_movimientos_rnormal_reconstructed_50
+  - first:
+      213: 8732266355456325647
+    second: carlos_movimientos_rnormal_reconstructed_51
+  - first:
+      213: -7262281317303884005
+    second: carlos_movimientos_rnormal_reconstructed_52
+  - first:
+      213: 3784538800462854810
+    second: carlos_movimientos_rnormal_reconstructed_53
+  - first:
+      213: -9081710384001875511
+    second: carlos_movimientos_rnormal_reconstructed_54
+  - first:
+      213: 8106383768862598133
+    second: carlos_movimientos_rnormal_reconstructed_55
+  - first:
+      213: 2437140186296297991
+    second: carlos_movimientos_rnormal_reconstructed_56
+  - first:
+      213: 5203683054599774115
+    second: carlos_movimientos_rnormal_reconstructed_57
+  - first:
+      213: 5090686493476088904
+    second: carlos_movimientos_rnormal_reconstructed_58
+  - first:
+      213: -2571564949012308112
+    second: carlos_movimientos_rnormal_reconstructed_59
+  - first:
+      213: -3979633135051247027
+    second: carlos_movimientos_rnormal_reconstructed_60
+  - first:
+      213: -6959992503467018813
+    second: carlos_movimientos_rnormal_reconstructed_61
+  - first:
+      213: -550003243666606453
+    second: carlos_movimientos_rnormal_reconstructed_62
+  - first:
+      213: -1091397933800445853
+    second: carlos_movimientos_rnormal_reconstructed_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1925
+        width: 59
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae3e158129deeae40800000000000000
+      internalID: 5669730192635061226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_1
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 1925
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95758e17c4ed81390800000000000000
+      internalID: -7847277930783156391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_2
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1925
+        width: 59
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6f2e79bd5ded0c0800000000000000
+      internalID: -4548963434474834267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_3
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 1925
+        width: 58
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed44e814783ce3f40800000000000000
+      internalID: 5710216363240211678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_4
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1797
+        width: 59
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 268990e0033c144a0800000000000000
+      internalID: -6610788166841821086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_5
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 1797
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb26318ee9c08660800000000000000
+      internalID: 7386125415094823885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_6
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1797
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc63039b175faa250800000000000000
+      internalID: 5956843325937956557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_7
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1797
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7a25c474c79fa470800000000000000
+      internalID: 8408105899352468094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_8
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1669
+        width: 60
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5db2c15223e1fd6b0800000000000000
+      internalID: -5269459838280389675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_9
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 1669
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b54fe4bab80574a0800000000000000
+      internalID: -6596356481221704272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_10
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1669
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b528c08506b7660800000000000000
+      internalID: 7384601945287318389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_11
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 1669
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e07663cab431d10800000000000000
+      internalID: 2095101454676594194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_12
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1541
+        width: 59
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e669c3437d342adf0800000000000000
+      internalID: -170499244313242002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_13
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 1541
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44c754f01a61f6c10800000000000000
+      internalID: 2048881236478622788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_14
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1541
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 515ddc4c8542d75f0800000000000000
+      internalID: -757409198650829547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_15
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 1541
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4bb0fcddcebb760800000000000000
+      internalID: 7474828443957048481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_16
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1413
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc3c50cdbac82590800000000000000
+      internalID: -7698680646664962896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_17
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 1413
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 734fcb58342b88150800000000000000
+      internalID: 5875141716981118007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_18
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1413
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 141ba37910ea904b0800000000000000
+      internalID: -5473652550236720831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_19
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 1413
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c97ea5a310a3bc1e0800000000000000
+      internalID: -2176582217955088484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_20
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1285
+        width: 57
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8307e387f098d2930800000000000000
+      internalID: 4120099933648744504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_21
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 1285
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91fc3de6875257010800000000000000
+      internalID: 1185895276067671833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_22
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1285
+        width: 57
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd774284715bc4030800000000000000
+      internalID: 3480355723649775581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_23
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1285
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c881030e038e108c0800000000000000
+      internalID: -4034688494529931124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_24
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 1157
+        width: 62
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 209632f9a4cb1a250800000000000000
+      internalID: 5954247211044006146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_25
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 1157
+        width: 62
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f6258ce67faef170800000000000000
+      internalID: 8214195695679514358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_26
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1157
+        width: 60
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d82b8bc01716f60f0800000000000000
+      internalID: -1121570644019334515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_27
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1157
+        width: 60
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0775853fe6004c9b0800000000000000
+      internalID: -5060919604728539280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_28
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1029
+        width: 58
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a80e4e9cf5927f1a0800000000000000
+      internalID: -6775901622969769846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_29
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 1029
+        width: 61
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f1ae26e5ae592540800000000000000
+      internalID: 4983618529286595059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_30
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1029
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d876603565d2500800000000000000
+      internalID: 373049258731343225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_31
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1029
+        width: 61
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00b3304b8918bccd0800000000000000
+      internalID: -2536791472238019840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_32
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 901
+        width: 73
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80181ae36acc2a450800000000000000
+      internalID: 6098661859800482056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_33
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 901
+        width: 77
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ecf73172ebc2aae0800000000000000
+      internalID: -1539443949184746266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_34
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 901
+        width: 71
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee410fa99473b3770800000000000000
+      internalID: 8591521503410918638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_35
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 901
+        width: 68
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54ba6e5aa631ad7e0800000000000000
+      internalID: -1740056957254456507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_36
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 773
+        width: 73
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37b9c94a9a3b39450800000000000000
+      internalID: 6094412261954984819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_37
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 773
+        width: 69
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d23323f0507b4a680800000000000000
+      internalID: -8744663344088992979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_38
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 773
+        width: 73
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba952d3e8b30b8230800000000000000
+      internalID: 3642008816290257323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_39
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 773
+        width: 65
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfc9e2dace4c44870800000000000000
+      internalID: 8666268103764516092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_40
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 645
+        width: 63
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86669d59b8aed7fb0800000000000000
+      internalID: -4648301355141077400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_41
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 645
+        width: 64
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0dd280d138344270800000000000000
+      internalID: 8233767805342899470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_42
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 645
+        width: 62
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0b1aa31be07fbb0800000000000000
+      internalID: -4902433515013820178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_43
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 645
+        width: 63
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b2aa91bcacead490800000000000000
+      internalID: -7720598384715062601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_44
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 517
+        width: 68
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5e6d81944b975bb0800000000000000
+      internalID: -4947314946841153957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_45
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 517
+        width: 67
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee6688c98a62da910800000000000000
+      internalID: 1850177527541688046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_46
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 517
+        width: 68
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e6a1abd1d9dc5ac0800000000000000
+      internalID: -3864974884834531616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_47
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 517
+        width: 67
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dd054a87056495e0800000000000000
+      internalID: -1903785659411919408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_48
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 389
+        width: 54
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df65cd68d8a85c7a0800000000000000
+      internalID: -6357522958505978115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_49
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 389
+        width: 62
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5ec58c92a0ab8200800000000000000
+      internalID: 183416830109797980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_50
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 389
+        width: 58
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c55e6b3c7ef392b30800000000000000
+      internalID: 4263008786936423772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_51
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 389
+        width: 54
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f08b1191cfd3f2970800000000000000
+      internalID: 8732266355456325647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_52
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 261
+        width: 50
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b17652f7e91373b90800000000000000
+      internalID: -7262281317303884005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_53
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 261
+        width: 46
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9a7548dcf1658430800000000000000
+      internalID: 3784538800462854810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_54
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 261
+        width: 44
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c18790d58847f180800000000000000
+      internalID: -9081710384001875511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_55
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 261
+        width: 55
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f32c0c9619af7070800000000000000
+      internalID: 8106383768862598133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_56
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 133
+        width: 58
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a2500461672d120800000000000000
+      internalID: 2437140186296297991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_57
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 133
+        width: 77
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3af9329fa22373840800000000000000
+      internalID: 5203683054599774115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_58
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 133
+        width: 87
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84c658ae460c5a640800000000000000
+      internalID: 5090686493476088904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_59
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 133
+        width: 58
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f9649bd47ff4cd0800000000000000
+      internalID: -2571564949012308112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_60
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 5
+        width: 60
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4275e8afb085c8c0800000000000000
+      internalID: -3979633135051247027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_61
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 5
+        width: 90
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c5777791b3296f90800000000000000
+      internalID: -6959992503467018813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_62
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 5
+        width: 74
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8670f3c6fefd58f0800000000000000
+      internalID: -550003243666606453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carlos_movimientos_rnormal_reconstructed_63
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 5
+        width: 84
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 368aa379c539ad0f0800000000000000
+      internalID: -1091397933800445853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      carlos_movimientos_rnormal_reconstructed_0: 5669730192635061226
+      carlos_movimientos_rnormal_reconstructed_1: -7847277930783156391
+      carlos_movimientos_rnormal_reconstructed_10: 7384601945287318389
+      carlos_movimientos_rnormal_reconstructed_11: 2095101454676594194
+      carlos_movimientos_rnormal_reconstructed_12: -170499244313242002
+      carlos_movimientos_rnormal_reconstructed_13: 2048881236478622788
+      carlos_movimientos_rnormal_reconstructed_14: -757409198650829547
+      carlos_movimientos_rnormal_reconstructed_15: 7474828443957048481
+      carlos_movimientos_rnormal_reconstructed_16: -7698680646664962896
+      carlos_movimientos_rnormal_reconstructed_17: 5875141716981118007
+      carlos_movimientos_rnormal_reconstructed_18: -5473652550236720831
+      carlos_movimientos_rnormal_reconstructed_19: -2176582217955088484
+      carlos_movimientos_rnormal_reconstructed_2: -4548963434474834267
+      carlos_movimientos_rnormal_reconstructed_20: 4120099933648744504
+      carlos_movimientos_rnormal_reconstructed_21: 1185895276067671833
+      carlos_movimientos_rnormal_reconstructed_22: 3480355723649775581
+      carlos_movimientos_rnormal_reconstructed_23: -4034688494529931124
+      carlos_movimientos_rnormal_reconstructed_24: 5954247211044006146
+      carlos_movimientos_rnormal_reconstructed_25: 8214195695679514358
+      carlos_movimientos_rnormal_reconstructed_26: -1121570644019334515
+      carlos_movimientos_rnormal_reconstructed_27: -5060919604728539280
+      carlos_movimientos_rnormal_reconstructed_28: -6775901622969769846
+      carlos_movimientos_rnormal_reconstructed_29: 4983618529286595059
+      carlos_movimientos_rnormal_reconstructed_3: 5710216363240211678
+      carlos_movimientos_rnormal_reconstructed_30: 373049258731343225
+      carlos_movimientos_rnormal_reconstructed_31: -2536791472238019840
+      carlos_movimientos_rnormal_reconstructed_32: 6098661859800482056
+      carlos_movimientos_rnormal_reconstructed_33: -1539443949184746266
+      carlos_movimientos_rnormal_reconstructed_34: 8591521503410918638
+      carlos_movimientos_rnormal_reconstructed_35: -1740056957254456507
+      carlos_movimientos_rnormal_reconstructed_36: 6094412261954984819
+      carlos_movimientos_rnormal_reconstructed_37: -8744663344088992979
+      carlos_movimientos_rnormal_reconstructed_38: 3642008816290257323
+      carlos_movimientos_rnormal_reconstructed_39: 8666268103764516092
+      carlos_movimientos_rnormal_reconstructed_4: -6610788166841821086
+      carlos_movimientos_rnormal_reconstructed_40: -4648301355141077400
+      carlos_movimientos_rnormal_reconstructed_41: 8233767805342899470
+      carlos_movimientos_rnormal_reconstructed_42: -4902433515013820178
+      carlos_movimientos_rnormal_reconstructed_43: -7720598384715062601
+      carlos_movimientos_rnormal_reconstructed_44: -4947314946841153957
+      carlos_movimientos_rnormal_reconstructed_45: 1850177527541688046
+      carlos_movimientos_rnormal_reconstructed_46: -3864974884834531616
+      carlos_movimientos_rnormal_reconstructed_47: -1903785659411919408
+      carlos_movimientos_rnormal_reconstructed_48: -6357522958505978115
+      carlos_movimientos_rnormal_reconstructed_49: 183416830109797980
+      carlos_movimientos_rnormal_reconstructed_5: 7386125415094823885
+      carlos_movimientos_rnormal_reconstructed_50: 4263008786936423772
+      carlos_movimientos_rnormal_reconstructed_51: 8732266355456325647
+      carlos_movimientos_rnormal_reconstructed_52: -7262281317303884005
+      carlos_movimientos_rnormal_reconstructed_53: 3784538800462854810
+      carlos_movimientos_rnormal_reconstructed_54: -9081710384001875511
+      carlos_movimientos_rnormal_reconstructed_55: 8106383768862598133
+      carlos_movimientos_rnormal_reconstructed_56: 2437140186296297991
+      carlos_movimientos_rnormal_reconstructed_57: 5203683054599774115
+      carlos_movimientos_rnormal_reconstructed_58: 5090686493476088904
+      carlos_movimientos_rnormal_reconstructed_59: -2571564949012308112
+      carlos_movimientos_rnormal_reconstructed_6: 5956843325937956557
+      carlos_movimientos_rnormal_reconstructed_60: -3979633135051247027
+      carlos_movimientos_rnormal_reconstructed_61: -6959992503467018813
+      carlos_movimientos_rnormal_reconstructed_62: -550003243666606453
+      carlos_movimientos_rnormal_reconstructed_63: -1091397933800445853
+      carlos_movimientos_rnormal_reconstructed_7: 8408105899352468094
+      carlos_movimientos_rnormal_reconstructed_8: -5269459838280389675
+      carlos_movimientos_rnormal_reconstructed_9: -6596356481221704272
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

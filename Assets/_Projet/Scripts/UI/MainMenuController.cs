@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using VillaDelChef.Core;
 using VillaDelChef.Managers;
 
 namespace VillaDelChef.UI
@@ -31,6 +32,8 @@ namespace VillaDelChef.UI
         public Button closeOptionsButton;
         public Button fpsToggle30Button;
         public Button fpsToggle60Button;
+        [Tooltip("Selector de ventana/pantalla completa. Si falta, se crea en tiempo de ejecución dentro de optionsPanel.")]
+        public Button fullscreenToggleButton;
 
         [Header("Credits Panel")]
         public GameObject creditsPanel;
@@ -43,20 +46,38 @@ namespace VillaDelChef.UI
         public VillaDelChef.UI.MainMenu.MainMenuVisualController visualController;
 
         private bool sceneTransitionRunning;
+#if UNITY_EDITOR
+        private System.Action<string> transitionForTests = null;
+#endif
+        private GameObject sceneErrorModal;
         private static readonly Vector3[] panelCorners = new Vector3[4];
+        private Text fullscreenSelectorLabel;
 
         private void Start()
         {
+            Time.timeScale = 1f;
+            AudioManager.MenuPaused = false;
+            if (VillaDelChef.Phone.CustomRadioManager.Instance != null)
+            {
+                VillaDelChef.Phone.CustomRadioManager.Instance.StopRadio();
+            }
+            if (AudioManager.ExistingInstance != null)
+            {
+                AudioManager.ExistingInstance.EnsureMusicPlaying();
+            }
+            // Defensive: normal flow is 00_Boot -> 01_MainMenu, but if the menu scene is run directly
+            // SaveManager must exist so corrupt/empty saves fall back to a safe default (no Continue).
+            if (VillaDelChef.Save.SaveManager.Instance == null)
+            {
+                var smGO = new GameObject("SaveManager");
+                smGO.AddComponent<VillaDelChef.Save.SaveManager>();
+            }
+
 #if UNITY_2023_1_OR_NEWER
             if (visualController == null) visualController = FindAnyObjectByType<VillaDelChef.UI.MainMenu.MainMenuVisualController>();
 #else
             if (visualController == null) visualController = FindObjectOfType<VillaDelChef.UI.MainMenu.MainMenuVisualController>();
 #endif
-
-            if (multiplayerButton == null && playButton != null)
-            {
-                multiplayerButton = CreateFallbackMultiplayerButton();
-            }
 
             Button[] buttons = { playButton, continueButton, multiplayerButton, optionsButton, creditsButton, quitButton,
                 confirmNewGameBtn, cancelNewGameBtn, closeOptionsButton, closeCreditsButton,
@@ -76,14 +97,18 @@ namespace VillaDelChef.UI
                 bool canContinue = VillaDelChef.Save.SaveManager.Instance != null 
                     ? VillaDelChef.Save.SaveManager.Instance.CanContinueGame() 
                     : VillaDelChef.Save.SaveManager.HasSaveFile();
+                // Launch requirement: Continuar visible only when there is a valid save.
+                continueButton.gameObject.SetActive(canContinue);
                 continueButton.interactable = canContinue;
                 continueButton.onClick.AddListener(OnContinueClicked);
             }
 
             if (multiplayerButton != null)
             {
+                // Launch 1.0: multiplayer/Chef VS Chef is blocked (not a launch feature).
                 multiplayerButton.onClick.RemoveListener(OnMultiplayerClicked);
-                multiplayerButton.onClick.AddListener(OnMultiplayerClicked);
+                multiplayerButton.gameObject.SetActive(false);
+                multiplayerButton.interactable = false;
             }
             if (optionsButton != null) optionsButton.onClick.AddListener(OnOptionsClicked);
             if (closeOptionsButton != null) closeOptionsButton.onClick.AddListener(OnCloseOptionsClicked);
@@ -108,59 +133,147 @@ namespace VillaDelChef.UI
 
             if (musicVolumeSlider != null)
             {
-                if (VillaDelChef.Save.SaveManager.Instance?.CurrentSave != null)
+                if ((VillaDelChef.Save.SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null) != null)
                 {
                     musicVolumeSlider.value = VillaDelChef.Save.SaveManager.Instance.CurrentSave.musicVolume;
                 }
                 musicVolumeSlider.onValueChanged.AddListener(val =>
                 {
-                    AudioManager.Instance?.SetMusicVolume(val);
-                    if (VillaDelChef.Save.SaveManager.Instance?.CurrentSave != null)
-                    {
-                        VillaDelChef.Save.SaveManager.Instance.CurrentSave.musicVolume = val;
-                    }
+                    // A1/A6: el setter es la vía única (escribe SaveData.musicVolume y
+                    // marca el guardado sucio). Se elimina la clave legacy del teléfono
+                    // para que un PlayerPrefs antiguo no revierta este ajuste al reabrir.
+                    if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.SetMusicVolume(val);
+                    PlayerPrefs.DeleteKey(PhoneUIController.MusicVolumePrefsKey);
+                    PlayerPrefs.Save();
                 });
             }
             if (sfxVolumeSlider != null)
             {
-                if (VillaDelChef.Save.SaveManager.Instance?.CurrentSave != null)
+                if ((VillaDelChef.Save.SaveManager.Instance is var saveManagerRef3 && saveManagerRef3 != null ? saveManagerRef3.CurrentSave : null) != null)
                 {
                     sfxVolumeSlider.value = VillaDelChef.Save.SaveManager.Instance.CurrentSave.sfxVolume;
                 }
                 sfxVolumeSlider.onValueChanged.AddListener(val =>
                 {
-                    AudioManager.Instance?.SetSFXVolume(val);
-                    if (VillaDelChef.Save.SaveManager.Instance?.CurrentSave != null)
-                    {
-                        VillaDelChef.Save.SaveManager.Instance.CurrentSave.sfxVolume = val;
-                    }
+                    // A1/A6: ídem música.
+                    if (AudioManager.Instance is var audioManagerRef2 && audioManagerRef2 != null) audioManagerRef2.SetSFXVolume(val);
+                    PlayerPrefs.DeleteKey(PhoneUIController.SfxVolumePrefsKey);
+                    PlayerPrefs.Save();
                 });
             }
 
             if (fpsToggle30Button != null) fpsToggle30Button.onClick.AddListener(() =>
             {
-                AudioManager.Instance?.PlayButtonClick();
+                if (AudioManager.Instance is var audioManagerRef3 && audioManagerRef3 != null) audioManagerRef3.PlayButtonClick();
                 Application.targetFrameRate = 30;
-                if (VillaDelChef.Save.SaveManager.Instance?.CurrentSave != null)
+                if ((VillaDelChef.Save.SaveManager.Instance is var saveManagerRef5 && saveManagerRef5 != null ? saveManagerRef5.CurrentSave : null) != null)
                 {
                     VillaDelChef.Save.SaveManager.Instance.CurrentSave.targetFrameRate = 30;
                 }
             });
             if (fpsToggle60Button != null) fpsToggle60Button.onClick.AddListener(() =>
             {
-                AudioManager.Instance?.PlayButtonClick();
+                if (AudioManager.Instance is var audioManagerRef4 && audioManagerRef4 != null) audioManagerRef4.PlayButtonClick();
                 Application.targetFrameRate = 60;
-                if (VillaDelChef.Save.SaveManager.Instance?.CurrentSave != null)
+                if ((VillaDelChef.Save.SaveManager.Instance is var saveManagerRef6 && saveManagerRef6 != null ? saveManagerRef6.CurrentSave : null) != null)
                 {
                     VillaDelChef.Save.SaveManager.Instance.CurrentSave.targetFrameRate = 60;
                 }
             });
+
+            if (VillaDelChef.Save.SaveManager.Instance != null && VillaDelChef.Save.SaveManager.Instance.CurrentSave != null)
+            {
+                int savedFps = VillaDelChef.Save.SaveManager.Instance.CurrentSave.targetFrameRate;
+                if (savedFps == 30 || savedFps == 60)
+                {
+                    Application.targetFrameRate = savedFps;
+                }
+            }
+
+            ConfigureFullscreenSelector();
+        }
+
+        /// <summary>
+        /// Modo de ventana alterno: desde ventana se va a pantalla completa y desde cualquier
+        /// otro estado se vuelve a ventana (mismo comportamiento que PauseMenuUI).
+        /// </summary>
+        public static FullScreenMode NextFullscreenMode(FullScreenMode current)
+        {
+            return current == FullScreenMode.Windowed ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
+        }
+
+        /// <summary>
+        /// Garantiza el selector de ventana/pantalla completa en el panel de opciones y lo deja
+        /// cableado una sola vez. El botón puede venir de la escena o crearse aquí (UAT-007).
+        /// </summary>
+        private void ConfigureFullscreenSelector()
+        {
+            EnsureFullscreenSelector();
+            if (fullscreenToggleButton == null) return;
+            fullscreenToggleButton.onClick.RemoveListener(ToggleFullscreenMode);
+            fullscreenToggleButton.onClick.AddListener(ToggleFullscreenMode);
+            RefreshFullscreenSelectorLabel();
+        }
+
+        private void EnsureFullscreenSelector()
+        {
+            if (fullscreenToggleButton != null || optionsPanel == null) return;
+
+            GameObject btnGO = new GameObject("FullscreenBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+            btnGO.transform.SetParent(optionsPanel.transform, false);
+            RectTransform rt = btnGO.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(280f, 44f);
+            rt.anchoredPosition = new Vector2(0f, -135f);
+
+            Image img = btnGO.GetComponent<Image>();
+            img.color = new Color(0.42f, 0.33f, 0.22f, 1f);
+
+            Button btn = btnGO.GetComponent<Button>();
+            btn.targetGraphic = img;
+
+            GameObject labelGO = new GameObject("Label", typeof(RectTransform), typeof(Text));
+            labelGO.transform.SetParent(btnGO.transform, false);
+            RectTransform lrt = labelGO.GetComponent<RectTransform>();
+            lrt.anchorMin = Vector2.zero;
+            lrt.anchorMax = Vector2.one;
+            lrt.offsetMin = new Vector2(8f, 2f);
+            lrt.offsetMax = new Vector2(-8f, -2f);
+            Text label = labelGO.GetComponent<Text>();
+            UIFontHelper.ApplyCozyStyle(label, 18, Color.white, true);
+            label.alignment = TextAnchor.MiddleCenter;
+            label.raycastTarget = false;
+
+            fullscreenSelectorLabel = label;
+            fullscreenToggleButton = btn;
+        }
+
+        private void ToggleFullscreenMode()
+        {
+            if (AudioManager.Instance is var audioManagerRef5 && audioManagerRef5 != null) audioManagerRef5.PlayButtonClick();
+            Screen.fullScreenMode = NextFullscreenMode(Screen.fullScreenMode);
+            if (Screen.fullScreenMode == FullScreenMode.Windowed) Screen.SetResolution(1280, 720, false);
+            RefreshFullscreenSelectorLabel();
+        }
+
+        private void RefreshFullscreenSelectorLabel()
+        {
+            if (fullscreenSelectorLabel == null && fullscreenToggleButton != null)
+            {
+                fullscreenSelectorLabel = fullscreenToggleButton.GetComponentInChildren<Text>(true);
+            }
+            if (fullscreenSelectorLabel != null)
+            {
+                fullscreenSelectorLabel.text = Screen.fullScreenMode == FullScreenMode.Windowed ? "Pantalla completa" : "Modo ventana";
+            }
         }
 
         private void OnPlayClicked()
         {
             if (sceneTransitionRunning) return;
-            AudioManager.Instance?.PlayButtonClick();
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
             bool canContinue = VillaDelChef.Save.SaveManager.Instance != null
                 ? VillaDelChef.Save.SaveManager.Instance.CanContinueGame()
                 : VillaDelChef.Save.SaveManager.HasSaveFile();
@@ -171,6 +284,8 @@ namespace VillaDelChef.UI
                 if (confirmNewGamePanel != null)
                 {
                     confirmNewGamePanel.SetActive(true);
+                    // Gamepad/keyboard: focus the safe option (cancel) by default.
+                    SelectUiButton(cancelNewGameBtn, confirmNewGameBtn);
                 }
                 else
                 {
@@ -186,7 +301,7 @@ namespace VillaDelChef.UI
         private void OnContinueClicked()
         {
             if (sceneTransitionRunning || (continueButton != null && !continueButton.IsInteractable())) return;
-            AudioManager.Instance?.PlayButtonClick();
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
             string targetScene = VillaDelChef.Save.SaveManager.Instance != null 
                 ? VillaDelChef.Save.SaveManager.Instance.GetTargetGameplayScene() 
                 : restaurantSceneName;
@@ -196,19 +311,22 @@ namespace VillaDelChef.UI
 
         public void ConfirmNewGame()
         {
-            AudioManager.Instance?.PlayButtonClick();
+            if (sceneTransitionRunning) return;
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
             StartNewGameAndLoad();
         }
 
         public void CancelNewGame()
         {
-            AudioManager.Instance?.PlayButtonClick();
+            if (sceneTransitionRunning) return;
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
             if (confirmNewGamePanel != null) confirmNewGamePanel.SetActive(false);
+            SelectDefaultMainButton();
         }
 
         public void OnMultiplayerClicked()
         {
-            AudioManager.Instance?.PlayButtonClick();
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
             VillaDelChef.UI.Multiplayer.MultiplayerLobbyUI.ShowLobby();
         }
 
@@ -242,8 +360,8 @@ namespace VillaDelChef.UI
             rt.anchoredPosition = new Vector2(0f, 34f);
 
             Image img = btnGO.GetComponent<Image>();
-            img.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice")
-                      ?? Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice");
+            img.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice") is var spriteRef && spriteRef != null ? spriteRef
+                      : Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice"));
             if (img.sprite != null) img.type = Image.Type.Sliced;
             img.color = new Color(0.24f, 0.45f, 0.65f, 1f);
             Button btn = btnGO.GetComponent<Button>();
@@ -275,15 +393,19 @@ namespace VillaDelChef.UI
 
         private void StartNewGameAndLoad()
         {
-            if (sceneTransitionRunning || !CanLoadScene("03_Prologue")) return;
-            VillaDelChef.Save.SaveManager.Instance?.StartNewGame();
-            RequestScene("03_Prologue");
+            if (sceneTransitionRunning) return;
+            string targetScene = SceneAvailability.GetInitialGameplayScene();
+            if (!CanLoadScene(targetScene)) return;
+            if (VillaDelChef.Save.SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.StartNewGame();
+            RequestScene(targetScene);
         }
 
         private bool CanLoadScene(string sceneName)
         {
-            if (Application.CanStreamedLevelBeLoaded(sceneName)) return true;
+            if (SceneAvailability.CanLoad(sceneName)) return true;
             Debug.LogError($"[MainMenuController] Scene '{sceneName}' is unavailable. Check Build Settings before starting a game.", this);
+            if (confirmNewGamePanel != null) confirmNewGamePanel.SetActive(false);
+            ShowSceneLoadError(sceneName);
             return false;
         }
 
@@ -291,6 +413,14 @@ namespace VillaDelChef.UI
         {
             if (sceneTransitionRunning || !CanLoadScene(targetScene)) return;
             sceneTransitionRunning = true;
+            SetTransitionButtonsInteractable(false);
+#if UNITY_EDITOR
+            if (!Application.isPlaying && transitionForTests != null)
+            {
+                transitionForTests(targetScene);
+                return;
+            }
+#endif
             StartCoroutine(TransitionAndLoad(targetScene));
         }
 
@@ -307,11 +437,146 @@ namespace VillaDelChef.UI
             else
             {
                 sceneTransitionRunning = false;
+                SetTransitionButtonsInteractable(true);
                 if (visualController != null) yield return visualController.FadeFromBlackRoutine();
+                if (confirmNewGamePanel != null) confirmNewGamePanel.SetActive(false);
+                ShowSceneLoadError(targetScene);
             }
         }
 
+        private void SetTransitionButtonsInteractable(bool interactable)
+        {
+            if (playButton != null) playButton.interactable = interactable;
+            if (continueButton != null)
+            {
+                bool canContinue = interactable && (VillaDelChef.Save.SaveManager.Instance != null
+                    ? VillaDelChef.Save.SaveManager.Instance.CanContinueGame()
+                    : VillaDelChef.Save.SaveManager.HasSaveFile());
+                continueButton.interactable = canContinue;
+            }
+            if (optionsButton != null) optionsButton.interactable = interactable;
+            if (creditsButton != null) creditsButton.interactable = interactable;
+            if (quitButton != null) quitButton.interactable = interactable;
+            if (confirmNewGameBtn != null) confirmNewGameBtn.interactable = interactable;
+            if (cancelNewGameBtn != null) cancelNewGameBtn.interactable = interactable;
+        }
+
+        private void ShowSceneLoadError(string sceneName)
+        {
+            if (sceneErrorModal != null)
+            {
+                Destroy(sceneErrorModal);
+                sceneErrorModal = null;
+            }
+
+            Canvas canvas = GetComponentInParent<Canvas>();
+            if (canvas == null && visualController != null && visualController.menuButtonsPanel != null)
+                canvas = visualController.menuButtonsPanel.GetComponentInParent<Canvas>();
+            if (canvas == null)
+                canvas = FindAnyObjectByType<Canvas>();
+            if (canvas == null) return;
+
+            Transform modalParent = visualController != null && visualController.menuButtonsPanel != null
+                ? visualController.menuButtonsPanel.parent : canvas.transform;
+
+            GameObject modalGO = new GameObject("SceneErrorModal", typeof(RectTransform), typeof(Image));
+            modalGO.transform.SetParent(modalParent, false);
+            modalGO.transform.SetAsLastSibling();
+            sceneErrorModal = modalGO;
+
+            RectTransform rt = modalGO.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(620f, 280f);
+            rt.anchoredPosition = Vector2.zero;
+
+            Image bg = modalGO.GetComponent<Image>();
+            bg.color = UIDesignTheme.ColorParchment;
+
+            GameObject textGO = new GameObject("Message", typeof(RectTransform), typeof(Text));
+            textGO.transform.SetParent(modalGO.transform, false);
+            Text t = textGO.GetComponent<Text>();
+            t.text = $"No se pudo cargar la escena '{sceneName}'.\nVerifica Build Settings y vuelve al menú.";
+            UIFontHelper.ApplyCozyStyle(t, 20, UIDesignTheme.ColorTextDark, false);
+            t.alignment = TextAnchor.MiddleCenter;
+            RectTransform trt = textGO.GetComponent<RectTransform>();
+            trt.anchoredPosition = new Vector2(0f, 36f);
+            trt.sizeDelta = new Vector2(560f, 120f);
+
+            GameObject okGO = new GameObject("OkBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+            okGO.transform.SetParent(modalGO.transform, false);
+            Image okBg = okGO.GetComponent<Image>();
+            okBg.color = UIDesignTheme.ColorWoodBase;
+            Button okBtn = okGO.GetComponent<Button>();
+            UIFontHelper.SetupButton(okBtn, 1.06f, 0.94f);
+            RectTransform okRT = okGO.GetComponent<RectTransform>();
+            okRT.anchoredPosition = new Vector2(0f, -72f);
+            okRT.sizeDelta = new Vector2(180f, 52f);
+
+            GameObject okTextGO = new GameObject("Text", typeof(RectTransform), typeof(Text));
+            okTextGO.transform.SetParent(okGO.transform, false);
+            Text okT = okTextGO.GetComponent<Text>();
+            okT.text = "VOLVER";
+            UIFontHelper.ApplyCozyStyle(okT, 18, UIDesignTheme.ColorTextDark, true);
+            okT.alignment = TextAnchor.MiddleCenter;
+            StretchLabel(okT);
+
+            okBtn.onClick.AddListener(() =>
+            {
+                if (sceneErrorModal == modalGO) sceneErrorModal = null;
+                Destroy(modalGO);
+                SelectDefaultMainButton();
+            });
+            SelectUiButton(okBtn);
+        }
+
         private bool menuHiddenForModal;
+
+        private void Update()
+        {
+            // Android back button is mapped to Escape. Close modals first; at root exit on mobile.
+            if (EscapeRouter.TryConsume(EscapePriority.Dialog))
+                HandleBackPressed();
+        }
+
+        private void HandleBackPressed()
+        {
+            if (sceneTransitionRunning) return;
+
+            if (optionsPanel != null && optionsPanel.activeSelf)
+            {
+                OnCloseOptionsClicked();
+                return;
+            }
+            if (creditsPanel != null && creditsPanel.activeSelf)
+            {
+                OnCloseCreditsClicked();
+                return;
+            }
+            if (confirmNewGamePanel != null && confirmNewGamePanel.activeSelf)
+            {
+                CancelNewGame();
+                return;
+            }
+
+            // Android back at menu root: quit cleanly. PC keeps the explicit Salir button.
+            if (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer)
+                OnQuitClicked();
+        }
+
+        private void SelectUiButton(Button preferred, Button fallback = null)
+        {
+            var es = UnityEngine.EventSystems.EventSystem.current;
+            if (es == null) return;
+            Button target = (preferred != null && preferred.gameObject.activeInHierarchy && preferred.IsInteractable()) ? preferred : fallback;
+            if (target != null && target.gameObject.activeInHierarchy && target.IsInteractable())
+                es.SetSelectedGameObject(target.gameObject);
+        }
+
+        private void SelectDefaultMainButton()
+        {
+            SelectUiButton(continueButton, playButton);
+        }
 
         private void LateUpdate()
         {
@@ -323,6 +588,7 @@ namespace VillaDelChef.UI
                 bool modalOpen = (optionsPanel != null && optionsPanel.activeSelf) ||
                     (creditsPanel != null && creditsPanel.activeSelf) ||
                     (confirmNewGamePanel != null && confirmNewGamePanel.activeSelf);
+                bool restoreFocus = menuHiddenForModal && !modalOpen;
                 if (modalOpen)
                 {
                     visualController.menuButtonsCanvasGroup.alpha = 0;
@@ -337,6 +603,7 @@ namespace VillaDelChef.UI
                     visualController.menuButtonsCanvasGroup.alpha >= 0.99f;
                 visualController.menuButtonsCanvasGroup.interactable = interactive;
                 visualController.menuButtonsCanvasGroup.blocksRaycasts = interactive;
+                if (restoreFocus && interactive) SelectDefaultMainButton();
             }
         }
 
@@ -428,6 +695,7 @@ namespace VillaDelChef.UI
             StretchLabel(cfmT);
             cfmBtn.onClick.AddListener(() =>
             {
+                if (confirmNewGamePanel == modalGO) confirmNewGamePanel = null;
                 Destroy(modalGO);
                 StartNewGameAndLoad();
             });
@@ -449,7 +717,17 @@ namespace VillaDelChef.UI
             UIFontHelper.ApplyCozyStyle(cclT, 18, UIDesignTheme.ColorTextDark, true);
             cclT.alignment = TextAnchor.MiddleCenter;
             StretchLabel(cclT);
-            cclBtn.onClick.AddListener(() => Destroy(modalGO));
+            cclBtn.onClick.AddListener(() =>
+            {
+                if (confirmNewGamePanel == modalGO) confirmNewGamePanel = null;
+                Destroy(modalGO);
+                SelectDefaultMainButton();
+            });
+
+            // Gamepad/keyboard: focus safe action (cancel) when fallback confirm is shown.
+            cancelNewGameBtn = cclBtn;
+            confirmNewGameBtn = cfmBtn;
+            SelectUiButton(cclBtn, cfmBtn);
         }
 
         private static void StretchLabel(Text label)
@@ -478,35 +756,57 @@ namespace VillaDelChef.UI
 
         private void OnOptionsClicked()
         {
-            AudioManager.Instance?.PlayButtonClick();
+            if (sceneTransitionRunning) return;
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
             if (optionsPanel != null) optionsPanel.SetActive(true);
             if (creditsPanel != null) creditsPanel.SetActive(false);
             if (confirmNewGamePanel != null) confirmNewGamePanel.SetActive(false);
+            SelectUiButton(closeOptionsButton, fullscreenToggleButton);
         }
 
         private void OnCloseOptionsClicked()
         {
-            AudioManager.Instance?.PlayButtonClick();
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
+            PersistMenuSettings();
             if (optionsPanel != null) optionsPanel.SetActive(false);
+            SelectDefaultMainButton();
+        }
+
+        /// <summary>
+        /// Guarda los ajustes del menú al cerrar Opciones con la misma vía única que usa
+        /// PauseMenuUI (SaveManager.SaveGame), sin duplicar la lógica de guardado (UAT-007).
+        /// </summary>
+        private void PersistMenuSettings()
+        {
+            if (VillaDelChef.Save.SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.SaveGame();
         }
 
         private void OnCreditsClicked()
         {
-            AudioManager.Instance?.PlayButtonClick();
+            if (sceneTransitionRunning) return;
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
+            if (optionsPanel != null && optionsPanel.activeSelf) PersistMenuSettings();
             if (creditsPanel != null) creditsPanel.SetActive(true);
             if (optionsPanel != null) optionsPanel.SetActive(false);
             if (confirmNewGamePanel != null) confirmNewGamePanel.SetActive(false);
+            SelectUiButton(closeCreditsButton);
         }
 
         private void OnCloseCreditsClicked()
         {
-            AudioManager.Instance?.PlayButtonClick();
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
             if (creditsPanel != null) creditsPanel.SetActive(false);
+            SelectDefaultMainButton();
         }
 
         private void OnQuitClicked()
         {
-            AudioManager.Instance?.PlayButtonClick();
+            if (sceneTransitionRunning) return;
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
+            if (VillaDelChef.Save.SaveManager.Instance != null && VillaDelChef.Save.SaveManager.Instance.isSaveDirty)
+            {
+                VillaDelChef.Save.SaveManager.Instance.SaveGame();
+            }
             Application.Quit();
         }
     }

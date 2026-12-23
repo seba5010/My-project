@@ -37,5 +37,4 @@ MonoBehaviour:
   sellPrice: 0
   experienceReward: 25
   unlockLevel: 1
-  description: Elaboración nueva V3 a partir de variantes existentes. Tiempo y balance
-    iniciales; validar en Play Mode.
+  description: Pino tradicional de carne picada, cebolla y especias criollas.

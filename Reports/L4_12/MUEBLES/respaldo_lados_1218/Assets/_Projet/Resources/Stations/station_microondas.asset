@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a358db3ff9c50df408822d8558672e4c, type: 3}
+  m_Name: station_microondas
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.StationSO
+  spriteFront: {fileID: 21300000, guid: dc9bc0d777984c448cd64c8e1288987c, type: 3}
+  spriteBack: {fileID: 21300000, guid: e8d5152c12ecd455029242630f45f294, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: 42a78cfe910603f40c0e708126de6f20, type: 3}
+  spriteSideLeft: {fileID: 0}
+  stationID: station_microondas
+  stationName: Microondas Digital Profesional
+  stationType: 10
+  icon: {fileID: 21300000, guid: dc9bc0d777984c448cd64c8e1288987c, type: 3}
+  unlockLevel: 1
+  description: 
+  sockets:
+  - id: cubierta_1
+    kind: 0
+    localPos: {x: 0, y: 0.26}
+    sortingOffset: 1

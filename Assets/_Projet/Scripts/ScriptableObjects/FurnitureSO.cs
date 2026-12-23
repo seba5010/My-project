@@ -42,6 +42,14 @@ namespace VillaDelChef.ScriptableObjects
         [Tooltip("Puntos de apoyo opcionales sobre este mueble. Si está vacía, FurnitureSocketHost genera un socket automático 'Cubierta_Auto' usando K1.")]
         public List<FurnitureSocket> sockets = new List<FurnitureSocket>();
 
+        [Header("Superficie (punto de apoyo)")]
+        [Tooltip("Margen vertical restado a bounds.max.y para el socket automático 'Cubierta_Auto'. Si es < 0 se usa FurnitureSocketHost.autoTopMargin (0.22).")]
+        public float surfaceTopMargin = -1f;
+        [Tooltip("Desplazamiento de sortingOrder del socket automático sobre el mueble (se fuerza mínimo 1).")]
+        public int surfaceSortingOffset = 1;
+        [Tooltip("Altura del plano de apoyo de la mesa sobre el centro visual, en unidades de mundo de la vista 2x2. Si es <= 0 se usa la calibración por tipo de Table (0.25 madera / 0.484375 mantel blanco).")]
+        public float surfaceSupportHeight = -1f;
+
         [Header("Zonification")]
         [Tooltip("Zonas permitidas donde este mueble puede colocarse. Si está vacía, se permite en cualquier zona.")]
         public List<ZoneType> allowedZones = new List<ZoneType>();

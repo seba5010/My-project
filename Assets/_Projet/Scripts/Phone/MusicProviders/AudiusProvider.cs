@@ -78,7 +78,9 @@ namespace VillaDelChef.Phone.MusicProviders
                     RadioElquiFederatedProviders.HideFailedApi(Id, web.responseCode);
                     output.message = web.responseCode == 429
                         ? "Audius: límite temporal de consultas."
-                        : "Audius: no disponible (HTTP " + web.responseCode + ").";
+                        : (web.responseCode == 0
+                            ? "Audius: sin conexión o tiempo de espera agotado."
+                            : "Audius: no disponible (HTTP " + web.responseCode + ").");
                     Debug.LogWarning("[RadioElquiV5] Audius HTTP " + web.responseCode + ": " + web.error);
                     completed(output);
                     yield break;
@@ -110,7 +112,7 @@ namespace VillaDelChef.Phone.MusicProviders
                         title = string.IsNullOrWhiteSpace(item.title) ? "Sin título" : item.title,
                         artist = item.user != null && !string.IsNullOrWhiteSpace(item.user.name)
                             ? item.user.name : "Artista sin identificar",
-                        genre = string.IsNullOrWhiteSpace(item.genre) ? "Desconocido" : item.genre,
+                        genre = Economy.MusicTasteTipPolicy.CanonicalGenres(item.genre),
                         provider = Id,
                         sourceLabel = DisplayName,
                         creditUrl = AudiusCredit(item.permalink),

@@ -18,6 +18,43 @@ namespace VillaDelChef.Core.Editor
 {
     public sealed class CharacterAndRestaurantVisualRegressionTests
     {
+        [TestCase(-1, 180)]
+        [TestCase(2, 0)]
+        public void ChairFacing_RestoresDirectionalSpriteAfterLoad(int y, int expected)
+        {
+            var root = new GameObject("ChairFacingTest");
+            try
+            {
+                var table = root.AddComponent<Table>();
+                table.furnitureData = Resources.Load<FurnitureSO>("Furniture/table_wood");
+                Assert.IsNotNull(table.furnitureData);
+                table.gridPosition = Vector2Int.zero;
+                var seat = new GameObject("Seat");
+                seat.transform.SetParent(root.transform, false);
+                var renderer = seat.AddComponent<SpriteRenderer>();
+                var chair = seat.AddComponent<Chair>();
+                var wood = Resources.Load<FurnitureSO>("Furniture/chair_wood");
+                Assert.IsNotNull(wood);
+                Assert.IsNotNull(wood.spriteBack);
+                Assert.IsNotNull(wood.spriteFront);
+                Assert.AreNotSame(wood.spriteFront, wood.spriteBack);
+                chair.furnitureData = wood;
+                chair.gridPosition = new Vector2Int(0, y);
+                chair.attachedTable = table;
+                renderer.sprite = y < 0 ? wood.spriteFront : wood.spriteBack;
+                renderer.flipX = true;
+                chair.UpdateChairFacing(table);
+                Assert.AreEqual(expected, chair.rotationDegrees);
+                Assert.AreSame(y < 0 ? wood.spriteBack : wood.spriteFront, renderer.sprite);
+                Assert.IsFalse(renderer.flipX);
+                Assert.AreEqual(Quaternion.identity, seat.transform.rotation);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
         private const string CharacterAtlasPath = "Assets/_Projet/Art/Atlases/Atlas_Characters.spriteatlasv2";
         private const string RestaurantScenePath = "Assets/_Projet/Scenes/02_Restaurant.unity";
         private const string PrologueScenePath = "Assets/_Projet/Scenes/03_Prologue.unity";
@@ -32,6 +69,29 @@ namespace VillaDelChef.Core.Editor
         private const string StandMixerPath = "Assets/_Projet/Art/Kitchen/BasicPack/stand_mixer.png";
         private const string LiddedPotPath = "Assets/_Projet/Art/Kitchen/BasicPack/lidded_pot.png";
         private const string PantryShelfPath = "Assets/_Projet/Art/Furniture/Kitchen/Lote04/shelf_pantry_wood_front.png";
+
+        [TestCase("Down", 0)]
+        [TestCase("Up", 8)]
+        [TestCase("Left", 16)]
+        [TestCase("Right", 24)]
+        public void AmaroNormal_IdleUsesReconstructedFrames(string direction, int first)
+        {
+            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(
+                "Assets/_Projet/Art/Animations/Characters/amaro/Normal/Idle_" + direction + ".anim");
+            Assert.IsNotNull(clip);
+            var bindings = AnimationUtility.GetObjectReferenceCurveBindings(clip);
+            Assert.AreEqual(1, bindings.Length);
+            var frames = AnimationUtility.GetObjectReferenceCurve(clip, bindings[0]);
+            Assert.AreEqual(4, frames.Length);
+            for (int i = 0; i < frames.Length; i++)
+            {
+                var sprite = frames[i].value as Sprite;
+                Assert.IsNotNull(sprite);
+                Assert.AreEqual("Assets/_Projet/Generated/CharacterSprites/amaro/movimientos_rnormal_reconstructed.png",
+                    AssetDatabase.GetAssetPath(sprite));
+                Assert.AreEqual("movimientos_rnormal_reconstructed_" + (first + i).ToString("D2"), sprite.name);
+            }
+        }
 
         [Test]
         public void CharacterAtlas_IsIncludedSoCharactersRemainVisibleAtRuntime()
@@ -208,12 +268,13 @@ namespace VillaDelChef.Core.Editor
                 AssertGridObject(scene, "Station_Freidora Profesional", "station_freidora", new Vector2Int(11, 1));
                 AssertGridObject(scene, "Station_Parrilla de Hierro", "grill_01", new Vector2Int(12, 1));
                 AssertGridObject(scene, "Station_Horno Industrial", "station_horno_industrial", new Vector2Int(15, 1));
-                AssertGridObject(scene, "Station_Horno a la Piedra", "station_horno", new Vector2Int(17, 1));
+                Assert.That(AssertGridObject(scene, "Station_MesonSur", "kitchen_worktop", new Vector2Int(17, 1)), Is.TypeOf<KitchenWorkSurface>());
                 AssertGridObject(scene, "DeliveryCounter", "counter_delivery", new Vector2Int(20, 1));
 
                 AssertGridObject(scene, "Station_Fregadero Doble", "station_fregadero", new Vector2Int(9, 5));
                 AssertGridObject(scene, "CraftingStation_Procesador Culinario", "station_procesador", new Vector2Int(11, 5));
                 AssertGridObject(scene, "CraftingStation_Mesa de Amasado", "station_mesaamasado", new Vector2Int(14, 5));
+                AssertGridObject(scene, "Station_MesonAuxiliar", "kitchen_worktop_compact", new Vector2Int(14, 1));
                 GridObject worktop = AssertGridObject(scene, "Station_Mesa de Preparacion", "kitchen_worktop", new Vector2Int(16, 5));
                 Assert.That(worktop, Is.TypeOf<KitchenWorkSurface>(), "El mesón de preparación no puede seguir serializado como congelador.");
                 Assert.That(worktop.GetComponent<VillaDelChef.Preservation.ColdStorageStation>(), Is.Null);
@@ -284,19 +345,80 @@ namespace VillaDelChef.Core.Editor
             Scene scene = EditorSceneManager.OpenScene(RestaurantScenePath, OpenSceneMode.Additive);
             try
             {
-                var tables = Object.FindObjectsByType<Table>(FindObjectsInactive.Include);
-                foreach (var table in tables)
+                var tables = FindComponentsInScene<Table>(scene);
+                Assert.AreEqual(4, tables.Length);
+                Assert.AreEqual(16, FindComponentsInScene<Chair>(scene).Length);
+                foreach (var spec in DiningLayoutPlan.Tables)
                 {
-                    if (table.furnitureData != null)
+                    var table = FindInScene(scene, $"Table_{spec.origin.x}_{spec.origin.y}").GetComponent<Table>();
+                    Assert.AreEqual("table_wood", table.furnitureData.furnitureID);
+                    Assert.AreEqual(4, table.chairs.Count);
+                    foreach (var seat in DiningLayoutPlan.Chairs)
                     {
-                        Assert.That(table.furnitureData.furnitureID, Is.EqualTo("table_wood"),
-                            $"La mesa '{table.name}' tiene '{table.furnitureData.furnitureID}', pero debe ser 'table_wood' (mobiliario inicial humilde).");
+                        if (seat.tableId != spec.id) continue;
+                        var chair = FindInScene(scene, seat.id).GetComponent<Chair>();
+                        Assert.AreSame(table, chair.attachedTable);
+                        CollectionAssert.Contains(table.chairs, chair);
+                        Assert.AreEqual(seat.cell, chair.gridPosition);
+                        Assert.AreEqual("chair_wood", chair.furnitureData.furnitureID);
+                        Assert.AreEqual(DiningLayoutPlan.RotationDegreesFor(seat.side), chair.rotationDegrees);
+                        if (seat.side != DiningLayoutPlan.ChairSide.South && seat.side != DiningLayoutPlan.ChairSide.North) continue;
+                        bool south = seat.side == DiningLayoutPlan.ChairSide.South;
+                        var sr = chair.GetComponent<SpriteRenderer>();
+                        Assert.AreEqual(south ? "chair_wood_back" : "chair_wood", sr.sprite.name);
+                        float separation = chair.transform.position.y - table.transform.position.y;
+                        Assert.That(separation, Is.EqualTo(south ? -1.1875f : 1.0625f).Within(0.001f));
                     }
                 }
 
                 FurnitureSO tableWood = Resources.Load<FurnitureSO>("Furniture/table_wood");
                 Assert.That(tableWood, Is.Not.Null, "Furniture/table_wood debe existir en Resources/Furniture.");
                 Assert.That(tableWood.furnitureID, Is.EqualTo("table_wood"));
+            }
+            finally
+            {
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        [Test]
+        public void RestaurantScene_InteriorEntranceAndLockedRooms()
+        {
+            Scene scene = EditorSceneManager.OpenScene(RestaurantScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var hud = FindInScene(scene, "HUD").GetComponent<HUDController>();
+                Assert.IsNotNull(hud.openCloseButton);
+                Assert.AreEqual("tutorial_pointer_arrow", hud.tutorialPointer.name);
+                Assert.IsFalse(FindInScene(scene, "Entrance_Archway").activeSelf);
+                var doors = FindInScene(scene, "Entrance_DoubleDoors");
+                Assert.AreEqual("door_restaurant_double", doors.GetComponent<SpriteRenderer>().sprite.name);
+                Assert.IsTrue(doors.GetComponent<BoxCollider2D>().isTrigger);
+                var wall = FindInScene(scene, "Entrance_InteriorWall").GetComponent<SpriteRenderer>();
+                Assert.AreEqual(new Vector2(4, 2), wall.size);
+                Assert.AreSame(FindInScene(scene, "Wall_Top_Left").GetComponent<SpriteRenderer>().sprite, wall.sprite);
+                Assert.LessOrEqual(doors.GetComponent<SpriteRenderer>().bounds.max.y, 6f);
+                foreach (var pair in new[] { ("exp_market", "decor_planter_se"), ("exp_crops", "decor_painting_west") })
+                {
+                    var sign = FindInScene(scene, "ExpansionSign_" + pair.Item1).GetComponent<SpriteRenderer>();
+                    var decor = FindInScene(scene, pair.Item2).GetComponent<SpriteRenderer>();
+                    Assert.IsFalse(sign.bounds.Intersects(decor.bounds), pair.Item1);
+                }
+                foreach (var name in new[] { "Room_Terraza", "Room_Huerto" })
+                {
+                    var room = FindInScene(scene, name).GetComponent<RestaurantExpansionRoom>();
+                    CollectionAssert.Contains(room.hiddenWhileLocked, FindInScene(scene, name + "_Floor").GetComponent<SpriteRenderer>());
+                    if (name == "Room_Huerto")
+                    {
+                        var plots = FindComponentsInScene<VillaDelChef.Farming.CropPlot>(scene);
+                        Assert.AreEqual(6, plots.Length);
+                        foreach (var plot in plots) CollectionAssert.Contains(room.hiddenWhileLocked, plot.plotBaseRenderer);
+                    }
+                    foreach (var visual in room.hiddenWhileLocked) Assert.IsFalse(visual.enabled, visual.name);
+                    room.ApplyLockState(true, notifyCamera: false);
+                    foreach (var visual in room.hiddenWhileLocked) Assert.IsTrue(visual.enabled, visual.name);
+                    room.ApplyLockState(false, notifyCamera: false);
+                }
             }
             finally
             {
@@ -337,6 +459,88 @@ namespace VillaDelChef.Core.Editor
             Assert.That(gridObject.gridPosition, Is.EqualTo(gridPosition), name);
             Assert.That(go.transform.rotation, Is.EqualTo(Quaternion.identity), name);
             return gridObject;
+        }
+
+        [Test]
+        public void RestaurantScene_IntegratedUtensilsStayHiddenAfterRepair()
+        {
+            Scene scene = EditorSceneManager.OpenScene(RestaurantScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var names = new[] { "Prop_Prep_CuttingBoard", "Prop_Prep_ChefKnife", "Prop_CookingPot" };
+                foreach (string name in names)
+                {
+                    var renderer = FindInScene(scene, name).GetComponent<SpriteRenderer>();
+                    Assert.IsFalse(renderer.enabled, name);
+                    renderer.enabled = true; // Simular una escena antigua.
+                }
+                VillaDelChef.EditorTools.ScenePositioningAndTilemapRepairEditor.ConfigureCanonicalKitchenSurfaceAnchors(scene);
+                VillaDelChef.EditorTools.ScenePositioningAndTilemapRepairEditor.ConfigureCanonicalKitchenSockets(scene, out _);
+                foreach (string name in names)
+                    Assert.IsFalse(FindInScene(scene, name).GetComponent<SpriteRenderer>().enabled, name);
+                Assert.IsTrue(FindInScene(scene, "Prop_Prep_StandMixer").GetComponent<SpriteRenderer>().enabled);
+            }
+            finally
+            {
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        [Test]
+        public void RestaurantScene_PrepPropsSitOnJoinedSteelAfterLayoutRestore()
+        {
+            Scene scene = EditorSceneManager.OpenScene(RestaurantScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var build = FindComponentsInScene<BuildManager>(scene)[0];
+                var prep = FindInScene(scene, "Station_Mesa de Preparacion").GetComponent<KitchenWorkSurface>();
+                var dough = FindInScene(scene, "CraftingStation_Mesa de Amasado").GetComponent<GridObject>();
+                var south = FindInScene(scene, "Station_MesonSur").GetComponent<KitchenWorkSurface>();
+                var freezer = FindInScene(scene, "Station_Arcón Congelador").GetComponent<GridObject>();
+                build.activeFurniture = new List<GridObject> { south, dough, prep, freezer };
+                var pots = FindInScene(scene, "Prop_Prep_IngredientContainers").GetComponent<KitchenSurfaceAnchor>();
+                var mixer = FindInScene(scene, "Prop_Prep_StandMixer").GetComponent<KitchenSurfaceAnchor>();
+                // Simular la pérdida del anfitrión y el orden de un mesón recién creado.
+                pots.host = mixer.host = null;
+                prep.GetComponent<SpriteRenderer>().sortingOrder = 10;
+                build.EnsureAllCountertopSupports();
+                var steel = prep.transform.Find("KitchenVisual").GetComponent<SpriteRenderer>();
+                Assert.AreEqual("kitchen_worktop_der", steel.sprite.name);
+                float pixel = steel.bounds.size.x / 64f;
+                var wood = dough.transform.Find("KitchenVisual").GetComponent<SpriteRenderer>();
+                KitchenFurniturePresentation.Ensure(freezer);
+                var cold = KitchenFurniturePresentation.DrawingBounds(freezer.transform.Find("KitchenVisual").GetComponent<SpriteRenderer>());
+                Assert.AreEqual(wood.bounds.max.x, steel.bounds.min.x, 0.001f);
+                Assert.AreEqual(wood.bounds.max.y, steel.bounds.max.y, 0.001f);
+                Assert.AreEqual(cold.min.x, steel.bounds.max.x, pixel);
+                Assert.AreEqual(cold.max.y, steel.bounds.max.y, pixel);
+                var board = steel.transform.Find("TablaConCuchillo").GetComponent<SpriteRenderer>();
+                var lip = steel.transform.Find("CantoAcero").GetComponent<SpriteRenderer>();
+                Assert.Greater(board.sortingOrder, steel.sortingOrder);
+                Assert.AreEqual(steel.bounds.max.y - 12 * pixel, board.bounds.min.y, 0.001f);
+                Assert.AreEqual(board.bounds.min.y, lip.bounds.max.y, 0.001f);
+                float right = board.bounds.max.x;
+                foreach (var (anchor, leftPx, rightPx, footPx) in new[] { (pots, 87, 502, 77), (mixer, 157, 422, 42) })
+                {
+                    var sr = anchor.GetComponent<SpriteRenderer>();
+                    Assert.AreSame(prep.transform, anchor.host);
+                    Assert.IsTrue(sr.enabled && !sr.forceRenderingOff);
+                    Assert.AreEqual(steel.sortingLayerID, sr.sortingLayerID);
+                    Assert.Greater(sr.sortingOrder, steel.sortingOrder);
+                    Assert.That(sr.sprite.name, Does.EndWith("_back"));
+                    Vector3 Ink(int x) => sr.transform.TransformPoint(
+                        (new Vector2(x, footPx) - sr.sprite.pivot) / sr.sprite.pixelsPerUnit);
+                    Assert.Greater(Ink(leftPx).x, right);
+                    right = Ink(rightPx).x;
+                    Assert.Less(right, steel.bounds.max.x);
+                    Assert.That((steel.bounds.max.y - Ink(leftPx).y) / pixel, Is.InRange(8f, 11f));
+                }
+            }
+            finally
+            {
+                KitchenRunContinuity.Clear();
+                EditorSceneManager.CloseScene(scene, true);
+            }
         }
 
         private static void AssertSpritePath(GameObject go, string expectedPath)

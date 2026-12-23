@@ -40,34 +40,20 @@ namespace VillaDelChef.Characters
             }
 
             currentCharacter = character;
-            currentOutfit = outfit;
 
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (animator == null) animator = GetComponent<Animator>();
 
-            // 1. Asignar Sprite in-world / chibi (REGLA CRÍTICA: NUNCA asignar previews de busto/diálogo > 200px a un SpriteRenderer en el mundo)
-            Sprite inWorldSprite = null;
-            if (character.normalMovementSprites != null && character.normalMovementSprites.Length > 0)
+            var runtimeController = character.GetAnimator(outfit, allowCrossOutfitFallback, out var appliedOutfit);
+            currentOutfit = appliedOutfit;
+            // Limpiar el traje anterior antes de evaluar el animador.
+            if (spriteRenderer != null)
             {
-                inWorldSprite = character.normalMovementSprites[0];
-            }
-
-            if (inWorldSprite != null && spriteRenderer != null)
-            {
-                spriteRenderer.sprite = inWorldSprite;
+                spriteRenderer.sprite = appliedOutfit == CharacterOutfit.Normal ? character.GetIdleSprite(appliedOutfit) : null;
                 spriteRenderer.flipX = false;
-            }
-            else if (spriteRenderer != null)
-            {
-                // Si el sprite actual es una ilustración de preview gigante (> 200px), limpiarlo de inmediato
-                if (spriteRenderer.sprite != null && (spriteRenderer.sprite.rect.width > 200 || spriteRenderer.sprite.rect.height > 200))
-                {
-                    spriteRenderer.sprite = null;
-                }
             }
 
             // 2. Asignar Animator Controller emparejado exactamente
-            RuntimeAnimatorController runtimeController = character.GetAnimator(outfit, allowCrossOutfitFallback);
             if (runtimeController != null)
             {
                 if (animator == null) animator = GetComponent<Animator>();
@@ -81,7 +67,10 @@ namespace VillaDelChef.Characters
                     animator.Rebind();
                     animator.Update(0f);
                 }
-                catch { }
+                catch (System.Exception ex)
+                {
+                    Debug.LogWarning($"[CharacterAppearanceController] Fallo al reiniciar y evaluar el Animator de {character.characterID}: {ex.Message}");
+                }
             }
             else if (animator != null)
             {
@@ -89,13 +78,11 @@ namespace VillaDelChef.Characters
                 animator.enabled = false;
             }
 
-            // 3. Salvaguarda estricta contra sprites gigantes de preview/ilustraciones en el mundo (> 500px)
-            if (spriteRenderer != null && spriteRenderer.sprite != null &&
-                (spriteRenderer.sprite.rect.width > 500 || spriteRenderer.sprite.rect.height > 500))
+            // Si el Animator aún no proyectó un frame válido, usar el reposo del mismo traje, nunca un retrato.
+            if (spriteRenderer != null && (spriteRenderer.sprite == null ||
+                spriteRenderer.sprite.rect.width > 500 || spriteRenderer.sprite.rect.height > 500))
             {
-                spriteRenderer.sprite = (character.normalMovementSprites != null && character.normalMovementSprites.Length > 0)
-                    ? character.normalMovementSprites[0]
-                    : null;
+                spriteRenderer.sprite = character.GetIdleSprite(appliedOutfit);
             }
 
             CalibrateWorldScale();

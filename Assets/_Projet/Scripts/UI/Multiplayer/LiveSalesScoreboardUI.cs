@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using VillaDelChef.Economy;
 using VillaDelChef.Network;
 using VillaDelChef.Network.Modes;
 
@@ -56,8 +57,8 @@ namespace VillaDelChef.UI.Multiplayer
 
         public static LiveSalesScoreboardUI ShowScoreboard()
         {
-            LiveSalesScoreboardUI ui = Instance
-                ?? FindAnyObjectByType<LiveSalesScoreboardUI>(FindObjectsInactive.Include);
+            LiveSalesScoreboardUI ui = (Instance != null ? Instance
+                : FindAnyObjectByType<LiveSalesScoreboardUI>(FindObjectsInactive.Include));
             if (ui == null)
             {
                 Canvas canvas = UICanvasHelper.GetModalOverlayCanvas();
@@ -104,7 +105,7 @@ namespace VillaDelChef.UI.Multiplayer
                 if (canvas != null) transform.SetParent(canvas.transform, false);
             }
 
-            RectTransform hostRt = transform as RectTransform ?? gameObject.AddComponent<RectTransform>();
+            RectTransform hostRt = (transform as RectTransform is var rectTransformRef && rectTransformRef != null ? rectTransformRef : gameObject.AddComponent<RectTransform>());
             hostRt.anchorMin = Vector2.zero;
             hostRt.anchorMax = Vector2.one;
             hostRt.offsetMin = Vector2.zero;
@@ -122,8 +123,8 @@ namespace VillaDelChef.UI.Multiplayer
                 brt.sizeDelta = new Vector2(600f, 108f);
 
                 Image bg = banner.GetComponent<Image>();
-                bg.sprite = Resources.Load<Sprite>("UI/HUD/ui_topbar_wood_plaque")
-                         ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+                bg.sprite = (Resources.Load<Sprite>("UI/HUD/ui_topbar_wood_plaque") is var spriteRef && spriteRef != null ? spriteRef
+                         : Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice"));
                 if (bg.sprite != null) bg.type = Image.Type.Sliced;
                 bg.color = new Color(0.24f, 0.16f, 0.10f, 0.96f);
                 bg.raycastTarget = false;
@@ -199,11 +200,11 @@ namespace VillaDelChef.UI.Multiplayer
 
             if (localSalesText != null)
             {
-                localSalesText.text = $"${localCoins:N0}";
+                localSalesText.text = ChileanCurrency.Format(localCoins);
             }
             if (opponentSalesText != null)
             {
-                opponentSalesText.text = $"${oppCoins:N0}";
+                opponentSalesText.text = ChileanCurrency.Format(oppCoins);
             }
 
             float maxRef = Mathf.Max(1f, Mathf.Max(localCoins, oppCoins));
@@ -220,12 +221,12 @@ namespace VillaDelChef.UI.Multiplayer
             {
                 if (localCoins > oppCoins)
                 {
-                    leadStatusText.text = $"¡Vas liderando! (+${(localCoins - oppCoins):N0})";
+                    leadStatusText.text = $"¡Vas liderando! ({ChileanCurrency.FormatGain(localCoins - oppCoins)})";
                     leadStatusText.color = new Color(0.55f, 0.98f, 0.55f);
                 }
                 else if (oppCoins > localCoins)
                 {
-                    leadStatusText.text = $"Rival liderando (+${(oppCoins - localCoins):N0})";
+                    leadStatusText.text = $"Rival liderando ({ChileanCurrency.FormatGain(oppCoins - localCoins)})";
                     leadStatusText.color = new Color(1f, 0.55f, 0.55f);
                 }
                 else
@@ -260,7 +261,7 @@ namespace VillaDelChef.UI.Multiplayer
                 matchResultPanel.SetActive(true);
                 if (matchWinnerText != null)
                 {
-                    matchWinnerText.text = $"{summary}\nTú: ${_lastLocalCoins:N0}  vs  Rival: ${_lastOppCoins:N0}";
+                    matchWinnerText.text = $"{summary}\nTú: {ChileanCurrency.Format(_lastLocalCoins)}  vs  Rival: {ChileanCurrency.Format(_lastOppCoins)}";
                 }
             }
         }
@@ -309,8 +310,8 @@ namespace VillaDelChef.UI.Multiplayer
             rt.sizeDelta = new Vector2(182f, 84f);
 
             Image bg = card.GetComponent<Image>();
-            bg.sprite = Resources.Load<Sprite>("UI/HUD/ui_badge_pill_wood")
-                     ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            bg.sprite = (Resources.Load<Sprite>("UI/HUD/ui_badge_pill_wood") is var spriteRef && spriteRef != null ? spriteRef
+                     : Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice"));
             if (bg.sprite != null) bg.type = Image.Type.Sliced;
             bg.color = tint;
             bg.raycastTarget = false;

@@ -182,7 +182,7 @@ namespace VillaDelChef.UI.MainMenu
         {
             if (CanInteract && playClickSound)
             {
-                AudioManager.Instance?.PlayButtonClick();
+                if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
             }
         }
     }

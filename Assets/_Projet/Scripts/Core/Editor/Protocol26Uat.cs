@@ -786,7 +786,7 @@ namespace VillaDelChef.EditorTools
             int cost = coins - coinsAfter;
             yield return Capture(profile == "ui" ? "caso_18_telefono_compra_20x9.png" : "caso_18_telefono_compra.png");
 
-            bool hasExpectedCost = PhoneShopPricing.TryGetTotal(item.buyPrice, 1, PhoneDeliveryMode.Directo, out int expectedCost);
+            bool hasExpectedCost = PhoneShopPricing.TryGetTotal(PhoneMerchantPricing.GetEffectiveUnitPrice(item), 1, PhoneDeliveryMode.Directo, out int expectedCost);
             bool passed = ordered && hasExpectedCost && cost == expectedCost && inventoryAfter == inventoryBefore + 1 && !string.IsNullOrEmpty(frozenID);
             AddCase("3.4", "Tienda móvil y transacciones seguras", passed,
                 $"insumo={item.ingredientID} ({item.ingredientName}); orden={ordered}; mensaje='{message}'; oro={coins}->{coinsAfter} (delta={cost}, precio={item.buyPrice}, esperadoDirecto={expectedCost}); " +

@@ -1,0 +1,2 @@
+13:27 inicia AUDIT_ESTADO_NO_GUARDADO intento 1
+13:37 termina AUDIT_ESTADO_NO_GUARDADO (exit=0)

@@ -1,0 +1,5 @@
+Proyecto Unity Villa del Chef. Tu compilacion Roslyn anterior detecto unos diez errores en dos pruebas EditMode nuevas escritas por otros agentes:
+- Assets/_Projet/Scripts/Core/Editor/Qc07Qc04ServiceAndChairEditModeTests.cs (pruebas de QC-07 sillas y QC-04 ServiceRecoveryPresenter; informe Reports/L4_12/AGY/FIX_QC07_QC04.md)
+- Assets/_Projet/Scripts/Core/Editor/RuntimeLifecycleEditModeTests.cs (pruebas de Core/RuntimeLifecycle.cs)
+Corrige SOLO esos dos archivos para que compilen y prueben lo que dicen probar, usando los miembros reales que existen (verificalos en el codigo; si un miembro privado es necesario, usa reflexion). No cambies codigo de juego. Si una prueba no se puede escribir sin cambiar el juego, conviertela en una prueba mas simple pero valida y anotalo. Verifica con Roslyn que juego y editor compilan con 0 errores. Resume en 5 lineas en Reports/L4_12/AGY/FIX_TESTS_COMPILA.md.
+PROHIBIDO: git commit/push/reset/checkout/clean/stash/add; borrar archivos; instalar paquetes; ejecutar Unity; tocar arte.

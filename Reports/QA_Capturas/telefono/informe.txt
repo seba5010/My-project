@@ -1,0 +1,30 @@
+=== Reporte de Capturas de Aplicaciones del Telefono ===
+Fecha: 2026-12-21 11:02:43
+Modo: batchmode (sin ventana)
+AVISO: en batchmode sin dispositivo gráfico el render manual puede no producir imagen.
+Sesion en memoria (no se toca villadelchef_save.json).
+PASS 00_restaurante (1080x1920) -> Reports/QA_Capturas/telefono\00_restaurante.png
+PASS 01_ShowHome (1080x1920) -> Reports/QA_Capturas/telefono\01_ShowHome.png
+PASS 02_ShowShop (1080x1920) -> Reports/QA_Capturas/telefono\02_ShowShop.png
+PASS 02b_ShowShopSeleccion (1080x1920) -> Reports/QA_Capturas/telefono\02b_ShowShopSeleccion.png
+PASS 03_ShowCart (1080x1920) -> Reports/QA_Capturas/telefono\03_ShowCart.png
+PASS 04_ShowPaquetes (1080x1920) -> Reports/QA_Capturas/telefono\04_ShowPaquetes.png
+PASS 05_ShowMissions (1080x1920) -> Reports/QA_Capturas/telefono\05_ShowMissions.png
+PASS 06_ShowRecipeBook (1080x1920) -> Reports/QA_Capturas/telefono\06_ShowRecipeBook.png
+PASS 07_ShowRecipeBookExperiment (1080x1920) -> Reports/QA_Capturas/telefono\07_ShowRecipeBookExperiment.png
+PASS 08_ShowDishMenu (1080x1920) -> Reports/QA_Capturas/telefono\08_ShowDishMenu.png
+PASS 09_ShowMessages (1080x1920) -> Reports/QA_Capturas/telefono\09_ShowMessages.png
+PASS 10_ShowChat (1080x1920) -> Reports/QA_Capturas/telefono\10_ShowChat.png
+PASS 11_ShowProfile (1080x1920) -> Reports/QA_Capturas/telefono\11_ShowProfile.png
+PASS 12_ShowMiDia (1080x1920) -> Reports/QA_Capturas/telefono\12_ShowMiDia.png
+PASS 13_ShowPersonal (1080x1920) -> Reports/QA_Capturas/telefono\13_ShowPersonal.png
+PASS 14_ShowAlbum (1080x1920) -> Reports/QA_Capturas/telefono\14_ShowAlbum.png
+PASS 15_ShowMapa (1080x1920) -> Reports/QA_Capturas/telefono\15_ShowMapa.png
+PASS 16_ShowMilagros (1080x1920) -> Reports/QA_Capturas/telefono\16_ShowMilagros.png
+PASS 17_ShowAjustes (1080x1920) -> Reports/QA_Capturas/telefono\17_ShowAjustes.png
+
+--- RESUMEN ---
+Capturas OK: 19
+Capturas FAIL: 0
+Resolucion de captura: 1080x1920
+PASS captura completa

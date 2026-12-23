@@ -18,16 +18,6 @@ namespace VillaDelChef.EditorTools
         private const string OutputDirectory = "Builds/Windows/VillaDelChef";
         private const string ExecutableName = "VillaDelChef.exe";
 
-        private static readonly string[] RequiredScenes =
-        {
-            "Assets/_Projet/Scenes/00_Boot.unity",
-            "Assets/_Projet/Scenes/01_MainMenu.unity",
-            "Assets/_Projet/Scenes/02_Restaurant.unity",
-            "Assets/_Projet/Scenes/02_Restaurant_Plaza.unity",
-            "Assets/_Projet/Scenes/03_Prologue.unity",
-            "Assets/_Projet/Scenes/04_ShopInterior.unity"
-        };
-
         private const string ReleaseOutputDirectory = "Builds/Windows/VillaDelChef_Release";
 
         [MenuItem("Tools/Villa del Chef/Build/Windows x64 (Development)")]
@@ -59,12 +49,13 @@ namespace VillaDelChef.EditorTools
                 .Select(scene => scene.path)
                 .ToArray();
 
-            string missingScene = RequiredScenes.FirstOrDefault(
-                required => !enabledScenes.Contains(required));
-
-            if (missingScene != null)
+            try
             {
-                Debug.LogError($"[BuildWindows] Falta una escena obligatoria en Build Settings: {missingScene}");
+                enabledScenes = BuildSwitches.SelectScenes(enabledScenes, System.Environment.GetCommandLineArgs());
+            }
+            catch (ArgumentException error)
+            {
+                Debug.LogError($"[BuildWindows] {error.Message}");
                 Exit(exitAfterBuild, 1);
                 return;
             }
@@ -125,7 +116,7 @@ namespace VillaDelChef.EditorTools
         [MenuItem("Tools/Villa del Chef/Build/Add Plaza Scene to Build Settings")]
         public static void AddPlazaSceneToBuildSettings()
         {
-            const string plazaScene = "Assets/_Projet/Scenes/02_Restaurant_Plaza.unity";
+            const string plazaScene = BuildSwitches.Plaza;
             
             var scenes = EditorBuildSettings.scenes.ToList();
             if (!scenes.Any(s => s.path == plazaScene))

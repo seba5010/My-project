@@ -1,0 +1,2 @@
+12:12 inicia FIX_BACKEND_SEG intento 1
+12:35 termina FIX_BACKEND_SEG (exit=0)

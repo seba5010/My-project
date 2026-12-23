@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+ - `Reports/L4_12/AGY/VDC-L3-06.md` (NUEVO): informe de auditor├¡a narrativa de 6 sistemas con tabla por sistema, 
+citas archivo:l├¡nea, hallazgos principales, propuesta por sistema (mantener de fondo / desactivar en 1.0, sin borrar 
+nada), supuestos y pendientes.
+
+> build ┬À subq-savant-1.4-free
+[0mÔ£▒ [0mGlob "Assets/_Projet/Resources/UI/star.png" [90m0 matches[0m
+[0mÔ£▒ [0mGlob "Assets/_Projet/Resources/Construction/sign_expansion_*.png" [90m17 matches[0m
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Reports/L4_12/LANZ/EXP_KITCHEN.md [90m[offset=96, limit=80][0m
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=826, limit=60][0m
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=885, limit=25][0m
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/Editor/ExpKitchenEditModeTests.cs [90m[offset=280, limit=40][0m
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assembly-CSharp.csproj [90m[offset=99, limit=5][0m
+[0mÔåÆ [0mRead Assembly-CSharp-Editor.csproj [90m[offset=242, limit=5][0m
+> build ┬À subq-savant-1.4-free
+Listo. Resumen de la tarea **EXP_KITCHEN2**:
+
+## Cambios
+
+| Archivo | Cambio |
+|---|---|
+| `Assets/_Projet/Scripts/Building/ExpansionCatalogGate.cs` (nuevo) | Compuerta ├║nica del cat├ílogo: `KitchenExpansionSellable = false` (bandera ├║nica para reactivar), `IsSellable(id)` y motivo can├│nico. |
+| `Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs` | `SpawnInitialExpansionSigns()` omite `exp_kitchen` antes de crear su cartel runtime, con comentario del motivo y la bandera. |
+| `Assets/_Projet/Scripts/Managers/ExpansionManager.cs` | Cambio m├¡nimo en `CanUnlockExpansion`: rechaza expansiones no vendibles. `UnlockExpansion` ya pasa por ah├¡, as├¡ que es la ├║nica compuerta de compra. |
+| `Assets/_Projet/Scripts/Core/Editor/ExpKitchenEditModeTests.cs` (nuevo) | 3 pruebas EditMode. |
+| `Assembly-CSharp.csproj` / `Assembly-CSharp-Editor.csproj` | L├¡neas `<Compile Include>` de los archivos nuevos. |
+| `Reports/L4_12/LANZ/EXP_KITCHEN.md` | Secci├│n 7 con el cierre. |
+| `Assets/_Projet/Documentation/AI_SESSION_LOG.md` | Entrada `EXP_KITCHEN2 -> ENTREGADA_PARA_REVISION`. |
+
+## Rutas verificadas
+- ├Ünica compra en runtime: cartel ÔåÆ `ExpansionUI` ÔåÆ `UnlockExpansion` (ahora rechazada).
+- Tel├®fono y `BuildUI` no ofrecen expansiones; ├ülbum/Radio/fachada solo leen `GetAllExpansions()`.
+- Saves antiguos con `exp_kitchen` comprada cargan igual (`LoadFromSaveData` no pasa por la compuerta); no se borra el asset, el arte ni los `.meta`.
+
+## Pruebas
+`ExpKitchen_RuntimeSign_IsNotCreated`, `ExpKitchen_CannotBePurchased`, `ExpKitchen_AlreadyPurchasedSave_LoadsAndStaysUnlocked`. **`NOT_RUN`**: no ejecut├® Unity ni compil├® (regla del brief); archivos rele├¡dos completos, `#if` cerrado y llaves balanceadas.
+
+Pendiente residual documentado: `RestaurantSceneSetupEditor.SpawnEditorExpansionSigns` podr├¡a serializar el cartel al regenerar la escena (no se toc├│ por coordinaci├│n), pero la compra seguir├¡a bloqueada por `ExpansionManager`.

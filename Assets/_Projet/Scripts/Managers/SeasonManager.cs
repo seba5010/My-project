@@ -84,7 +84,7 @@ namespace VillaDelChef.Managers
         private void InitializeSeason()
         {
             // Cargar desde save
-            if (SaveManager.Instance?.CurrentSave != null)
+            if ((SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null) != null)
             {
                 var save = SaveManager.Instance.CurrentSave;
                 int dayOfPlaythrough = save.currentDay;
@@ -124,7 +124,7 @@ namespace VillaDelChef.Managers
             if (currentSeason == null) return;
 
             int cycleDays = TotalCycleDays;
-            int dayOfPlaythrough = SaveManager.Instance?.CurrentSave?.currentDay ?? 1;
+            int dayOfPlaythrough = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.currentDay : (int?)null) ?? 1;
             currentDayOfSeason = (dayOfPlaythrough - 1) % cycleDays + 1;
             
             if (currentSeason.IsDayInSeason(dayOfPlaythrough, cycleDays))
@@ -142,7 +142,7 @@ namespace VillaDelChef.Managers
         private void ChangeSeason()
         {
             int cycleDays = TotalCycleDays;
-            int dayOfPlaythrough = SaveManager.Instance?.CurrentSave?.currentDay ?? 1;
+            int dayOfPlaythrough = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.currentDay : (int?)null) ?? 1;
             
             foreach (var season in allSeasons)
             {
@@ -155,7 +155,7 @@ namespace VillaDelChef.Managers
                         currentDayOfSeason = 0;
                         seasonProgress = 0f;
                         
-                        Debug.Log($"[SeasonManager] Cambio de estación: {oldSeason?.seasonName} -> {currentSeason.seasonName}");
+                        Debug.Log($"[SeasonManager] Cambio de estación: {(oldSeason != null ? oldSeason.seasonName : null)} -> {currentSeason.seasonName}");
                         
                         // Aplicar efectos visuales
                         ApplySeasonVisuals();
@@ -171,15 +171,26 @@ namespace VillaDelChef.Managers
             }
         }
 
+        // Última combinación evaluada: Update() llama aquí cada frame y solo
+        // hay algo nuevo que calcular cuando cambia la estación, el día o la hora.
+        private SeasonSO _lastEvaluatedSeason;
+        private int _lastEvaluatedDay = int.MinValue;
+        private int _lastEvaluatedHour = int.MinValue;
+
         private void UpdateActiveEvents()
         {
             if (currentSeason == null) return;
 
-            int dayOfPlaythrough = SaveManager.Instance?.CurrentSave?.currentDay ?? 1;
-            int hour = WorldClockManager.Instance?.CurrentHour ?? 12;
+            int dayOfPlaythrough = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.currentDay : (int?)null) ?? 1;
+            int hour = (WorldClockManager.Instance is var worldClockManagerRef && worldClockManagerRef != null ? worldClockManagerRef.CurrentHour : 12);
+
+            if (currentSeason == _lastEvaluatedSeason && dayOfPlaythrough == _lastEvaluatedDay && hour == _lastEvaluatedHour) return;
+            _lastEvaluatedSeason = currentSeason;
+            _lastEvaluatedDay = dayOfPlaythrough;
+            _lastEvaluatedHour = hour;
 
             int cycleDays = TotalCycleDays;
-            var newActiveEvents = currentSeason.GetActiveEvents(dayOfPlaythrough, WorldClockManager.Instance?.CurrentHour ?? 12, cycleDays);
+            var newActiveEvents = currentSeason.GetActiveEvents(dayOfPlaythrough, hour, cycleDays);
             
             // Detectar nuevos eventos
             foreach (var evt in newActiveEvents)
@@ -221,7 +232,7 @@ namespace VillaDelChef.Managers
         public bool IsRewardClaimed(SeasonalEvent evt)
         {
             if (evt == null || string.IsNullOrEmpty(evt.eventID)) return false;
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save == null || save.claimedSeasonalEventRewards == null) return false;
             
             int dayOfPlaythrough = save.currentDay;
@@ -251,7 +262,7 @@ namespace VillaDelChef.Managers
                 return;
             }
 
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 if (save.claimedSeasonalEventRewards == null)
@@ -272,7 +283,7 @@ namespace VillaDelChef.Managers
                 GameEvents.TriggerExperienceGained(evt.xpReward);
 
             if (evt.reputationReward > 0)
-                EconomyManager.Instance?.ModifyReputation(evt.reputationReward);
+                { if (EconomyManager.Instance is var economyManagerRef && economyManagerRef != null) economyManagerRef.ModifyReputation(evt.reputationReward); }
 
             if (evt.ingredientRewards != null && InventoryManager.Instance != null)
             {
@@ -324,7 +335,7 @@ namespace VillaDelChef.Managers
 
         public void SaveSeasonData()
         {
-            if (SaveManager.Instance?.CurrentSave != null && currentSeason != null)
+            if ((SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null) != null && currentSeason != null)
             {
                 var save = SaveManager.Instance.CurrentSave;
                 save.currentSeason = currentSeason.seasonID;

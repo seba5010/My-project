@@ -34,42 +34,55 @@ namespace VillaDelChef.Environment
 
         private SpriteRenderer _spriteRenderer;
         private float _lastEvaluatedHour = -999f;
+        private DayPhase _lastEvaluatedPhase;
+        private bool _hasEvaluated;
 
         private void Awake()
         {
             _spriteRenderer = GetComponent<SpriteRenderer>();
-            if (daySprite == null && _spriteRenderer != null)
-            {
-                daySprite = _spriteRenderer.sprite;
-            }
 
             if (_spriteRenderer != null && _spriteRenderer.sprite != null)
             {
                 string spName = _spriteRenderer.sprite.name;
                 string baseName = spName.Replace("_dawn", "").Replace("_sunset", "").Replace("_night_lit", "").Replace("_night_unlit", "").Replace("_night", "");
+                if (daySprite == null)
+                {
+                    if (baseName != spName)
+                    {
+                        daySprite = (Resources.Load<Sprite>($"Construction/{baseName}") is var baseRef && baseRef != null ? baseRef
+                                   : (Resources.Load<Sprite>($"Decorations/{baseName}") is var baseRef2 && baseRef2 != null ? baseRef2
+                                   : Resources.Load<Sprite>($"Exterior/{baseName}")));
+                    }
+                    if (daySprite == null) daySprite = _spriteRenderer.sprite;
+                }
                 if (dawnSprite == null)
                 {
-                    dawnSprite = Resources.Load<Sprite>($"Construction/{baseName}_dawn")
-                              ?? Resources.Load<Sprite>($"Decorations/{baseName}_dawn")
-                              ?? Resources.Load<Sprite>($"Exterior/{baseName}_dawn");
+                    dawnSprite = (Resources.Load<Sprite>($"Construction/{baseName}_dawn") is var spriteRef && spriteRef != null ? spriteRef
+                              : (Resources.Load<Sprite>($"Decorations/{baseName}_dawn") is var spriteRef4 && spriteRef4 != null ? spriteRef4
+                              : Resources.Load<Sprite>($"Exterior/{baseName}_dawn")));
                 }
                 if (sunsetSprite == null)
                 {
-                    sunsetSprite = Resources.Load<Sprite>($"Construction/{baseName}_sunset")
-                                ?? Resources.Load<Sprite>($"Decorations/{baseName}_sunset")
-                                ?? Resources.Load<Sprite>($"Exterior/{baseName}_sunset");
+                    sunsetSprite = (Resources.Load<Sprite>($"Construction/{baseName}_sunset") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                                : (Resources.Load<Sprite>($"Decorations/{baseName}_sunset") is var spriteRef5 && spriteRef5 != null ? spriteRef5
+                                : Resources.Load<Sprite>($"Exterior/{baseName}_sunset")));
                 }
                 if (nightSprite == null)
                 {
-                    nightSprite = Resources.Load<Sprite>($"Construction/{baseName}_night")
-                               ?? Resources.Load<Sprite>($"Decorations/{baseName}_night")
-                               ?? Resources.Load<Sprite>($"Exterior/{baseName}_night");
+                    nightSprite = (Resources.Load<Sprite>($"Construction/{baseName}_night") is var spriteRef3 && spriteRef3 != null ? spriteRef3
+                               : (Resources.Load<Sprite>($"Decorations/{baseName}_night") is var spriteRef6 && spriteRef6 != null ? spriteRef6
+                               : Resources.Load<Sprite>($"Exterior/{baseName}_night")));
                 }
             }
         }
 
         private void OnEnable()
         {
+            // Al reactivar (pool/enable-toggle), forzar reevaluación aunque la fase/hora no cambien.
+            _hasEvaluated = false;
+            _lastEvaluatedHour = -999f;
+            _lastEvaluatedPhase = default;
+
             GameEvents.OnClockTick += HandleClockTick;
             DayNightVisualController.OnVisualStateChanged += HandleVisualStateChanged;
             UpdateVisuals();
@@ -77,6 +90,15 @@ namespace VillaDelChef.Environment
 
         private void OnDisable()
         {
+            GameEvents.OnClockTick -= HandleClockTick;
+            DayNightVisualController.OnVisualStateChanged -= HandleVisualStateChanged;
+        }
+
+        private void OnDestroy()
+        {
+            // Defensa adicional para cambios de escena: si OnDisable no llegara a
+            // ejecutarse antes de la destrucción, el evento estático no debe retener
+            // una referencia muerta a este controlador.
             GameEvents.OnClockTick -= HandleClockTick;
             DayNightVisualController.OnVisualStateChanged -= HandleVisualStateChanged;
         }
@@ -108,14 +130,19 @@ namespace VillaDelChef.Environment
 
         public void UpdateVisuals(float hour)
         {
+            // Un suscriptor estático puede invocar este método después de que el
+            // GameObject fuera destruido (cambio de escena o teardown de pruebas).
+            // La comparación usa el operador nulo de Unity, sin tocar la parte nativa.
+            if (this == null) return;
             if (_spriteRenderer == null) _spriteRenderer = GetComponent<SpriteRenderer>();
             if (_spriteRenderer == null) return;
 
             hour = Mathf.Repeat(hour, 24f);
-            if (Mathf.Abs(hour - _lastEvaluatedHour) < 0.02f) return;
-            _lastEvaluatedHour = hour;
-
             DayPhase phase = DayPhaseSchedule.GetPhase(hour);
+            if (_hasEvaluated && phase == _lastEvaluatedPhase && Mathf.Abs(hour - _lastEvaluatedHour) < 0.01f) return;
+            _hasEvaluated = true;
+            _lastEvaluatedHour = hour;
+            _lastEvaluatedPhase = phase;
 
             // Selección de sprite según la tabla canónica de fases
             Sprite targetSprite = daySprite;

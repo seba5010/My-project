@@ -23,7 +23,7 @@ AnimationClip:
     - time: 0
       value: {fileID: 8554011854183163121, guid: 3b591fb5b6a12a343a3ad677eb945a96, type: 3}
     - time: 0.1
-      value: {fileID: -3593415144054140793, guid: 3b591fb5b6a12a343a3ad677eb945a96, type: 3}
+      value: {fileID: 6516763599116513108, guid: 3b591fb5b6a12a343a3ad677eb945a96, type: 3}
     - time: 0.2
       value: {fileID: 6516763599116513108, guid: 3b591fb5b6a12a343a3ad677eb945a96, type: 3}
     - time: 0.3
@@ -52,7 +52,7 @@ AnimationClip:
       metaData: 0
     pptrCurveMapping:
     - {fileID: 8554011854183163121, guid: 3b591fb5b6a12a343a3ad677eb945a96, type: 3}
-    - {fileID: -3593415144054140793, guid: 3b591fb5b6a12a343a3ad677eb945a96, type: 3}
+    - {fileID: 6516763599116513108, guid: 3b591fb5b6a12a343a3ad677eb945a96, type: 3}
     - {fileID: 6516763599116513108, guid: 3b591fb5b6a12a343a3ad677eb945a96, type: 3}
     - {fileID: 8749850552697385176, guid: 3b591fb5b6a12a343a3ad677eb945a96, type: 3}
   m_AnimationClipSettings:

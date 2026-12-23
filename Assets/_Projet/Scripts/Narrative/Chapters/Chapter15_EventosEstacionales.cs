@@ -60,7 +60,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 estacionActual = save.estacionActual >= 0
@@ -70,12 +70,13 @@ namespace VillaDelChef.Narrative
                 historialEventos = save.historialEventos ?? new List<EventoEstacionalHistorial>();
                 ch15Unlocked = save.ch15Unlocked;
             }
-            else
-            {
-                SincronizarEstacionConFechaReal();
-            }
+
+            // Siempre sincroniza la estación real de Vicuña/Elqui y activa el evento
+            // de forma idempotente (sin duplicar recompensas/progreso al reabrir).
+            SincronizarEstacionConFechaReal();
 
             // Registrar eventos de cambio de tiempo
+            ChapterGameEvents.OnGameTimeChanged -= OnGameTimeChanged;
             ChapterGameEvents.OnGameTimeChanged += OnGameTimeChanged;
 
             Debug.Log($"[Chapter15_EventosEstacionales] Capítulo 15 inicializado. Estación: {estacionActual}");
@@ -149,7 +150,18 @@ namespace VillaDelChef.Narrative
         /// <param name="recompensaOro">Oro de recompensa</param>
         private void ActivarEvento(string eventoNombre, int recompensaOro)
         {
-            eventosEstacionalesActivados++;
+            if (historialEventos == null) historialEventos = new List<EventoEstacionalHistorial>();
+
+            // Idempotente por estación: reabrir la app no debe repetir recompensa/progreso.
+            for (int i = 0; i < historialEventos.Count; i++)
+            {
+                var existing = historialEventos[i];
+                if (existing != null && existing.estacion == estacionActual)
+                {
+                    eventosEstacionalesActivados = Mathf.Max(eventosEstacionalesActivados, CountDistinctSeasonEvents());
+                    return;
+                }
+            }
 
             var historial = new EventoEstacionalHistorial
             {
@@ -161,17 +173,19 @@ namespace VillaDelChef.Narrative
             };
 
             historialEventos.Add(historial);
+            eventosEstacionalesActivados = CountDistinctSeasonEvents();
 
             // Mantener historial limitado (últimos 20 eventos)
             if (historialEventos.Count > 20)
             {
                 historialEventos.RemoveAt(0);
+                eventosEstacionalesActivados = CountDistinctSeasonEvents();
             }
 
             Debug.Log($"[Chapter15_EventosEstacionales] Evento activado: {eventoNombre} ({estacionActual})");
 
             // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.estacionActual = (int)estacionActual;
@@ -179,6 +193,17 @@ namespace VillaDelChef.Narrative
                 save.historialEventos = historialEventos;
                 save.ch15Unlocked = ch15Unlocked;
             }
+        }
+
+        private int CountDistinctSeasonEvents()
+        {
+            var seen = new HashSet<EstaciónActual>();
+            for (int i = 0; i < historialEventos.Count; i++)
+            {
+                var evt = historialEventos[i];
+                if (evt != null) seen.Add(evt.estacion);
+            }
+            return seen.Count;
         }
 
         /// <summary>
@@ -193,7 +218,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter15_EventosEstacionales] CH15 desbloqueado: Eventos de las 4 estaciones activados");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.estacionActual = (int)estacionActual;
@@ -234,15 +259,21 @@ namespace VillaDelChef.Narrative
             int currentPoints = 0;
 
             // Eventos activados (50% del progreso)
-            currentPoints += Mathf.RoundToInt(50f * eventosEstacionalesActivados / totalEstacionesAño); // Max 50% a 4 estaciones
+            if (totalEstacionesAño > 0)
+            {
+                currentPoints += Mathf.RoundToInt(50f * eventosEstacionalesActivados / totalEstacionesAño); // Max 50% a 4 estaciones
+            }
 
             // Procentaje de eventos completados (30% del progreso)
             int eventosCompletados = 0;
-            foreach (var evento in historialEventos)
+            if (historialEventos != null)
             {
-                if (evento.completado) eventosCompletados++;
+                foreach (var evento in historialEventos)
+                {
+                    if (evento != null && evento.completado) eventosCompletados++;
+                }
             }
-            float porcentajeCompletados = historialEventos.Count > 0 ? (float)eventosCompletados / historialEventos.Count : 0f;
+            float porcentajeCompletados = historialEventos != null && historialEventos.Count > 0 ? (float)eventosCompletados / historialEventos.Count : 0f;
             currentPoints += Mathf.RoundToInt(30f * porcentajeCompletados); // Max 30% a 100% completados
 
             // Estación actual (20% del progreso)

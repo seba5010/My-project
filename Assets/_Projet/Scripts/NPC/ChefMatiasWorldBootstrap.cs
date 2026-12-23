@@ -45,9 +45,9 @@ namespace VillaDelChef.NPC
             stallObj.transform.SetParent(matiasRoot.transform, false);
             stallObj.transform.localPosition = new Vector3(0f, 0.5f, 0f);
             var stallSR = stallObj.AddComponent<SpriteRenderer>();
-            stallSR.sprite = Resources.Load<Sprite>("Exterior/sign_stall_wood")
-                          ?? Resources.Load<Sprite>("Furniture/sign_wood")
-                          ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            stallSR.sprite = (Resources.Load<Sprite>("Exterior/sign_stall_wood") is var spriteRef && spriteRef != null ? spriteRef
+                          : (Resources.Load<Sprite>("Furniture/sign_wood") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                          : Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")));
             stallSR.sortingOrder = 2;
             if (stallSR.sprite != null)
             {
@@ -62,8 +62,8 @@ namespace VillaDelChef.NPC
             }
 
             // 2. Sprite del Chef Matías
-            var charSO = Resources.Load<CharacterSO>("Characters/maty_hermano")
-                      ?? Resources.Load<CharacterSO>("Characters/seba");
+            var charSO = (Resources.Load<CharacterSO>("Characters/maty_hermano") is var characterSORef && characterSORef != null ? characterSORef
+                      : Resources.Load<CharacterSO>("Characters/seba"));
             var chefSR = matiasRoot.AddComponent<SpriteRenderer>();
             chefSR.sprite = charSO != null && charSO.normalPreview != null
                 ? charSO.normalPreview

@@ -18,7 +18,22 @@ namespace VillaDelChef.Economy
         /// <summary>Cualquier otro origen (cuenta para EarnCoins, comportamiento histórico).</summary>
         Otro,
         /// <summary>Devolución de dinero por una compra revertida (no cuenta para EarnCoins).</summary>
-        Reembolso
+        Reembolso,
+        /// <summary>Venta de un mueble o estación ya instalada (no cuenta como ingreso ganado para EarnCoins).</summary>
+        VentaMueble
+    }
+
+    /// <summary>
+    /// Origen de un gasto de monedas para auditoría y eventos de consumo (VDC-L6-04B).
+    /// </summary>
+    public enum CoinSpendSource
+    {
+        Otro = 0,
+        Compra = 1,
+        Construccion = 2,
+        Viaje = 3,
+        Siembra = 4,
+        Mejora = 5
     }
 
     public class EconomyManager : MonoBehaviour
@@ -44,6 +59,10 @@ namespace VillaDelChef.Economy
         [SerializeField] private long totalMusicTips = 0;
         [SerializeField] private long totalOtherBonuses = 0;
 
+        [Header("Contabilidad de Gastos (VDC-L6-04B)")]
+        [SerializeField] private CoinSpendSource lastSpendSource = CoinSpendSource.Otro;
+        [SerializeField] private int lastSpendAmount = 0;
+
         public int Coins => coins;
         public int Reputation => reputation;
 
@@ -55,6 +74,12 @@ namespace VillaDelChef.Economy
         public string FormattedCoins => ChileanCurrency.Format(coins);
         public string FormattedCoinsCompact => ChileanCurrency.FormatCompact(coins);
 
+        /// <summary>Origen del último gasto con origen registrado (VDC-L6-04B).</summary>
+        public CoinSpendSource LastSpendSource => lastSpendSource;
+
+        /// <summary>Monto del último gasto con origen registrado en CLP (VDC-L6-04B).</summary>
+        public int LastSpendAmount => lastSpendAmount;
+
         /// <summary>
         /// VDC-L3-03-DATA: monedas efectivamente acreditadas junto a su origen (Venta, Propina, ...).
         /// Se emite además de <see cref="GameEvents.OnCoinsChanged"/> (que solo transporta el saldo)
@@ -62,9 +87,13 @@ namespace VillaDelChef.Economy
         /// </summary>
         public static event System.Action<int, CoinSource> OnCoinsEarned;
 
-        // RecordServiceIncome ya desglosa venta/propina/bonos; evita que AddCoins emita un
-        // segundo evento con el total consolidado y origen Otro.
-        private bool suppressEarnedBroadcast;
+        /// <summary>
+        /// VDC-L6-04B: monedas efectivamente descontadas junto a su origen de gasto.
+        /// Se emite solo tras un consumo exitoso y se invoca de forma resiliente (R34).
+        /// </summary>
+        public static event System.Action<int, CoinSpendSource> OnCoinsSpent;
+
+        private SaveManager boundSaveManager;
 
         private static void RaiseCoinsEarned(int amount, CoinSource source)
         {
@@ -94,6 +123,34 @@ namespace VillaDelChef.Economy
             }
         }
 
+        private static void RaiseCoinsSpent(int amount, CoinSpendSource source)
+        {
+            if (amount <= 0) return;
+
+            System.Action<int, CoinSpendSource> handlers = OnCoinsSpent;
+            if (handlers == null) return;
+
+            // R34: un suscriptor roto o destruido no debe interrumpir el gasto ni la cadena de eventos.
+            System.Delegate[] listeners = handlers.GetInvocationList();
+            for (int i = 0; i < listeners.Length; i++)
+            {
+                System.Delegate listener = listeners[i];
+                if (listener == null) continue;
+                try
+                {
+                    if (listener.Target is UnityEngine.Object unityObj && unityObj == null)
+                    {
+                        continue;
+                    }
+                    ((System.Action<int, CoinSpendSource>)listener)(amount, source);
+                }
+                catch (System.Exception exception)
+                {
+                    Debug.LogException(exception);
+                }
+            }
+        }
+
         private void Awake()
         {
             // Usar el campo privado: el getter de Instance hace FindAnyObjectByType
@@ -110,18 +167,64 @@ namespace VillaDelChef.Economy
             }
         }
 
+        private void OnEnable()
+        {
+            if (_instance == this) BindSaveManager();
+        }
+
+        private void OnDisable()
+        {
+            UnbindSaveManager();
+        }
+
         private void OnDestroy()
         {
+            UnbindSaveManager();
             if (_instance == this) _instance = null;
         }
 
         private void Start()
         {
-            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            BindSaveManager();
+            LoadFromSaveData(SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null);
+        }
+
+        private void BindSaveManager()
+        {
+            SaveManager manager = SaveManager.ExistingInstance ?? SaveManager.Instance;
+            if (boundSaveManager == manager) return;
+            UnbindSaveManager();
+            boundSaveManager = manager;
+            if (boundSaveManager != null)
             {
-                coins = SaveManager.Instance.CurrentSave.coins;
-                reputation = SaveManager.Instance.CurrentSave.reputation;
+                boundSaveManager.OnLoadGame += HandleSaveLoaded;
             }
+        }
+
+        private void UnbindSaveManager()
+        {
+            if (boundSaveManager != null)
+            {
+                boundSaveManager.OnLoadGame -= HandleSaveLoaded;
+                boundSaveManager = null;
+            }
+        }
+
+        private void HandleSaveLoaded(SaveData save)
+        {
+            LoadFromSaveData(save);
+        }
+
+        private void LoadFromSaveData(SaveData save)
+        {
+            if (save != null)
+            {
+                coins = Mathf.Max(0, save.coins);
+                reputation = Mathf.Max(0, save.reputation);
+            }
+            ResetAccounting();
+            lastSpendSource = CoinSpendSource.Otro;
+            lastSpendAmount = 0;
             GameEvents.TriggerCoinsChanged(coins);
             GameEvents.TriggerReputationChanged(reputation);
         }
@@ -133,22 +236,29 @@ namespace VillaDelChef.Economy
 
         public void AddCoins(int amount, CoinSource source = CoinSource.Otro)
         {
+            CreditCoins(amount, source, broadcastEarned: true);
+        }
+
+        private void CreditCoins(int amount, CoinSource source, bool broadcastEarned)
+        {
             if (amount <= 0) return;
             // El CLP utiliza valores grandes: nunca desbordar int y crear saldo negativo.
             int previousCoins = coins;
             coins = amount > int.MaxValue - coins ? int.MaxValue : coins + amount;
             int credited = coins - previousCoins;
+            if (credited <= 0) return;
+
             if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
             {
                 SaveManager.Instance.CurrentSave.coins = coins;
             }
             GameEvents.TriggerCoinsChanged(coins);
-            if (!suppressEarnedBroadcast) RaiseCoinsEarned(credited, source);
+            if (broadcastEarned) RaiseCoinsEarned(credited, source);
 
-            // L2-03b: recompensas de misión y reembolsos no son ingresos ganados.
-            if (source != CoinSource.Recompensa && source != CoinSource.Reembolso)
+            // L2-03b: recompensas de misión, reembolsos y ventas de muebles no son ingresos ganados.
+            if (credited > 0 && source != CoinSource.Recompensa && source != CoinSource.Reembolso && source != CoinSource.VentaMueble)
             {
-                GameEvents.TriggerQuestProgressMade(ScriptableObjects.QuestType.EarnCoins, "", amount);
+                GameEvents.TriggerQuestProgressMade(ScriptableObjects.QuestType.EarnCoins, "", credited);
             }
         }
 
@@ -158,31 +268,21 @@ namespace VillaDelChef.Economy
         /// </summary>
         public void RecordServiceIncome(int dishSale, int regularTip, int musicTip, int otherBonuses, string source = "")
         {
-            dishSale = Mathf.Max(0, dishSale);
-            regularTip = Mathf.Max(0, regularTip);
-            musicTip = Mathf.Max(0, musicTip);
-            otherBonuses = Mathf.Max(0, otherBonuses);
+            // Asignar solo el crédito disponible en el orden del desglose, antes de emitir eventos.
+            int capacity = int.MaxValue - coins;
+            dishSale = Mathf.Clamp(dishSale, 0, capacity);
+            regularTip = Mathf.Clamp(regularTip, 0, capacity - dishSale);
+            musicTip = Mathf.Clamp(musicTip, 0, capacity - dishSale - regularTip);
+            otherBonuses = Mathf.Clamp(otherBonuses, 0, capacity - dishSale - regularTip - musicTip);
 
             totalDishSales += dishSale;
             totalRegularTips += regularTip;
             totalMusicTips += musicTip;
             totalOtherBonuses += otherBonuses;
 
-            // Prevenir desbordamiento al sumar componentes
-            long sum = (long)dishSale + regularTip + musicTip + otherBonuses;
-            int totalAmount = sum > int.MaxValue ? int.MaxValue : (int)sum;
-
-            // VDC-L3-03-DATA: desglose exacto del origen para los contadores del día.
-            // Se suprime el evento consolidado de AddCoins para no duplicar el ingreso.
-            suppressEarnedBroadcast = true;
-            try
-            {
-                AddCoins(totalAmount);
-            }
-            finally
-            {
-                suppressEarnedBroadcast = false;
-            }
+            // La suma cabe en int. Solo este abono se desglosa en lugar de emitir el total.
+            int totalAmount = dishSale + regularTip + musicTip + otherBonuses;
+            CreditCoins(totalAmount, CoinSource.Otro, broadcastEarned: false);
 
             RaiseCoinsEarned(dishSale, CoinSource.Venta);
             RaiseCoinsEarned(regularTip + musicTip, CoinSource.Propina);
@@ -215,6 +315,21 @@ namespace VillaDelChef.Economy
         }
 
         /// <summary>
+        /// Descuenta <paramref name="amount"/> CLP si hay saldo suficiente y registra el
+        /// <paramref name="source"/> del gasto para auditoría (VDC-L6-04B).
+        /// </summary>
+        public bool SpendCoins(int amount, CoinSpendSource source)
+        {
+            if (amount <= 0) return true;
+            if (!SpendCoins(amount)) return false;
+
+            lastSpendSource = source;
+            lastSpendAmount = amount;
+            RaiseCoinsSpent(amount, source);
+            return true;
+        }
+
+        /// <summary>
         /// Restaura un saldo capturado por una transacción o auditoría sin publicar
         /// progreso de misión. AddCoins no sirve para rollback porque EarnCoins puede
         /// completar misiones y alterar nuevamente el saldo durante la compensación.
@@ -229,9 +344,25 @@ namespace VillaDelChef.Economy
             GameEvents.TriggerCoinsChanged(coins);
         }
 
+        /// <summary>
+        /// Restaura la reputación y reinicia contadores contables en memoria (ej. al iniciar partida nueva).
+        /// </summary>
+        public void RestoreReputationSnapshot(int snapshotReputation)
+        {
+            reputation = Mathf.Max(0, snapshotReputation);
+            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            {
+                SaveManager.Instance.CurrentSave.reputation = reputation;
+            }
+            ResetAccounting();
+            lastSpendSource = CoinSpendSource.Otro;
+            lastSpendAmount = 0;
+            GameEvents.TriggerReputationChanged(reputation);
+        }
+
         public void AddExperience(int amount)
         {
-            Progression.ProgressionManager.Instance?.AddExperience(amount);
+            if (Progression.ProgressionManager.Instance is var progressionManagerRef && progressionManagerRef != null) progressionManagerRef.AddExperience(amount);
         }
 
         public void ModifyReputation(int delta)

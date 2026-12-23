@@ -1,0 +1,35 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:0;width:1920px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:18px #3b2418;paint-order:stroke fill;text-shadow:0 12px 0 #24140b;line-height:1}
+.plate{position:absolute;left:0;top:64px;height:186px;padding:0 70px 0 96px;display:flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 44px 44px 0;color:#fff4dc;
+ font-size:80px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.plate.low{top:auto;bottom:70px}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:34px;
+ padding:22px 40px;font-size:58px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.shade{position:absolute;left:0;width:1920px}
+</style>
+  <div id="root" data-composition-id="pueblo" data-width="1920" data-height="1080" data-duration="5.0"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <video id="pb-v1" class="clip full" src="assets/clips/c_street1.mp4" data-start="0" data-duration="2.4" data-media-start="0" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <video id="pb-v2" class="clip full" src="assets/clips/c_plaza.mp4" data-start="2.4" data-duration="2.6" data-media-start="0.4" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <div id="pb-shade" class="shade clip" data-start="0" data-duration="5" data-track-index="1" style="bottom:0;height:420px;background:linear-gradient(rgba(20,12,8,0),rgba(20,12,8,.7));z-index:2"></div>
+    <div id="pb-t1" class="big clip" data-start="0.25" data-duration="4.75" data-track-index="2" style="top:760px;left:-420px;font-size:150px;z-index:5">UN PUEBLO.</div>
+    <div id="pb-t2" class="big clip" data-start="2.5" data-duration="2.5" data-track-index="3" style="top:760px;left:420px;font-size:150px;color:#f2b33d;z-index:5">UN LOCAL.</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pb-t1", {y:60, opacity:0}, {y:0, opacity:1, duration:0.45, ease:"expo.out"}, 0.25);
+    tl.fromTo("#pb-t2", {y:60, opacity:0}, {y:0, opacity:1, duration:0.45, ease:"expo.out"}, 2.5);
+    tl.to("#pb-t1, #pb-t2", {opacity:0, duration:0.2}, 4.75);
+
+    window.__timelines["pueblo"] = tl;
+  </script>
+</template>

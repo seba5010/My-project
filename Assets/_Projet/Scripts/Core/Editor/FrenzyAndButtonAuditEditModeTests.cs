@@ -165,7 +165,8 @@ namespace VillaDelChef.Tests
             MethodInfo method = target.GetType().GetMethod(
                 methodName,
                 BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-            method?.Invoke(target, null);
+            Assert.IsNotNull(method, $"{target.GetType().Name}.{methodName} not found");
+            method.Invoke(target, null);
         }
     }
 }

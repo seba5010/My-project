@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.Networking;
 using VillaDelChef.Phone.MusicProviders;
@@ -88,6 +90,8 @@ namespace VillaDelChef.Phone
         public int SelectedPlaylistIndex => library.selectedPlaylist;
         public int RepeatMode => library.repeatMode;
         public bool IsSearching => searching;
+        public int PlaybackSequence { get; private set; }
+        public bool IsAudible => radio != null && radio.IsAudible;
         public bool IsPlaying => radio != null && radio.IsPlaying;
         public bool IsLoading => radio != null && radio.IsLoading;
 
@@ -137,6 +141,8 @@ namespace VillaDelChef.Phone
             localImport.OnImportCompleted += OnLocalImportCompleted;
             localImport.OnImportError += OnLocalImportError;
             ReadLibrary();
+            if (DeviceNowPlayingService.Supported(Application.platform) && DeviceNowPlayingService.Instance == null)
+                gameObject.AddComponent<DeviceNowPlayingService>();
         }
 
         private void OnEnable()
@@ -152,6 +158,8 @@ namespace VillaDelChef.Phone
                 radio.OnTrackChanged += OnTrackStarted;
                 radio.OnPlaybackError -= OnPlaybackError;
                 radio.OnPlaybackError += OnPlaybackError;
+                radio.OnStatusMessage -= OnRadioStatusMessage;
+                radio.OnStatusMessage += OnRadioStatusMessage;
             }
         }
 
@@ -162,7 +170,7 @@ namespace VillaDelChef.Phone
             if (searching || string.IsNullOrEmpty(query) || query.Length < 2) return;
 
             // Solo reintentar mientras la app de musica esta visible; evita trafico de fondo.
-            var phone = VillaDelChef.UI.PhoneUIController.Instance ?? GetComponent<VillaDelChef.UI.PhoneUIController>();
+            var phone = (VillaDelChef.UI.PhoneUIController.Instance is var phoneUIControllerRef && phoneUIControllerRef != null ? phoneUIControllerRef : GetComponent<VillaDelChef.UI.PhoneUIController>());
             if (phone != null && !phone.RadioElquiV5IsVisible) return;
             if (RadioElquiFederatedProviders.HasExpiredFailures()) SearchOnline(query);
         }
@@ -183,6 +191,7 @@ namespace VillaDelChef.Phone
                 radio.OnPlayStateChanged -= OnPlayStateChanged;
                 radio.OnTrackChanged -= OnTrackStarted;
                 radio.OnPlaybackError -= OnPlaybackError;
+                radio.OnStatusMessage -= OnRadioStatusMessage;
             }
             Persist();
         }
@@ -200,7 +209,7 @@ namespace VillaDelChef.Phone
 
         private void OnPlayStateChanged(bool playing)
         {
-            if (playing) info = "Reproduciendo musica";
+            if (playing) info = "Reproduciendo música";
             Notify();
         }
 
@@ -213,8 +222,16 @@ namespace VillaDelChef.Phone
             RadioElquiFederatedProviders.MarkTrackAvailable(track);
             if (library.history.Count >= 100) library.history.RemoveAt(0);
             library.history.Add(Clone(track));
-            OnGenreChanged?.Invoke(track.genre);
+            PlaybackSequence++;
+            NotifyGenreChanged(track.genre);
             Persist();
+            Notify();
+        }
+
+        private void OnRadioStatusMessage(string message)
+        {
+            if (string.IsNullOrEmpty(message)) return;
+            info = message;
             Notify();
         }
 
@@ -223,7 +240,7 @@ namespace VillaDelChef.Phone
             VillaMusicTrack failed = pendingPlaybackTrack ?? Current;
             pendingPlaybackTrack = null;
             started = false;
-            OnGenreChanged?.Invoke(null);
+            NotifyGenreChanged(null);
 
             if (failed != null)
             {
@@ -256,12 +273,56 @@ namespace VillaDelChef.Phone
             else
             {
                 FinishQueue();
-                info = "No hay mas canciones disponibles. Las pistas fallidas se reintentaran.";
+                info = "No hay más canciones disponibles. Las pistas fallidas se reintentarán.";
                 Notify();
             }
         }
 
-        private void Notify() { OnUpdated?.Invoke(); }
+        private void Notify()
+        {
+            SafeInvoke(OnUpdated, nameof(OnUpdated));
+        }
+
+        private void NotifyGenreChanged(string genre)
+        {
+            SafeInvoke(OnGenreChanged, genre, nameof(OnGenreChanged));
+        }
+
+        private static void SafeInvoke(Action evt, string name)
+        {
+            if (evt == null) return;
+            foreach (Delegate d in evt.GetInvocationList())
+            {
+                try
+                {
+                    if (d.Target is UnityEngine.Object unityObj && unityObj == null) continue;
+                    ((Action)d)();
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[UnifiedMusicHub] Excepcion aislada en suscriptor de {name}: {ex.Message}");
+                }
+            }
+        }
+
+        private static void SafeInvoke<T>(Action<T> evt, T arg, string name)
+        {
+            if (evt == null) return;
+            foreach (Delegate d in evt.GetInvocationList())
+            {
+                try
+                {
+                    if (d.Target is UnityEngine.Object unityObj && unityObj == null) continue;
+                    ((Action<T>)d)(arg);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[UnifiedMusicHub] Excepcion aislada en suscriptor de {name}: {ex.Message}");
+                }
+            }
+        }
+
+        private bool libraryReadFailed;
 
         private void ReadLibrary()
         {
@@ -272,12 +333,14 @@ namespace VillaDelChef.Phone
             }
             catch (Exception e)
             {
+                libraryReadFailed = true;
                 Debug.LogWarning("[RadioElqui] No se pudo leer biblioteca: " + e.Message);
             }
             if (library == null) library = new VillaMusicLibraryData();
             if (library.queue == null) library.queue = new List<VillaMusicTrack>();
             if (library.history == null) library.history = new List<VillaMusicTrack>();
             if (library.playlists == null) library.playlists = new List<VillaMusicPlaylist>();
+            library.playlists.RemoveAll(playlist => playlist == null);
             if (library.playlists.Count == 0) library.playlists.Add(new VillaMusicPlaylist { name = "Mis favoritas" });
             MigrateTracks(library.queue);
             MigrateTracks(library.history);
@@ -299,11 +362,19 @@ namespace VillaDelChef.Phone
 
         private void Persist()
         {
+            if (libraryReadFailed) return;
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(SavePath));
+                JObject root = JObject.Parse(JsonUtility.ToJson(library, true));
+                if (File.Exists(SavePath))
+                {
+                    JObject existing = JObject.Parse(File.ReadAllText(SavePath));
+                    if (existing["deviceMusic"] != null)
+                        root["deviceMusic"] = existing["deviceMusic"];
+                }
                 string temp = SavePath + ".tmp";
-                File.WriteAllText(temp, JsonUtility.ToJson(library, true));
+                File.WriteAllText(temp, root.ToString(Formatting.Indented));
                 if (!File.Exists(SavePath)) File.Move(temp, SavePath);
                 else
                 {
@@ -354,7 +425,7 @@ namespace VillaDelChef.Phone
             {
                 searching = false;
                 searchRoutine = null;
-                info = "El coordinador de busqueda no esta disponible.";
+                info = "El coordinador de búsqueda no está disponible.";
                 Notify();
                 yield break;
             }
@@ -405,20 +476,17 @@ namespace VillaDelChef.Phone
             if (searchCoordinator != null) searchCoordinator.Cancel();
             searching = false;
             results.Clear();
+            if (radio == null)
+            {
+                query = "";
+                info = "Biblioteca local no disponible.";
+                Notify();
+                return;
+            }
             radio.ScanTracks();
             foreach (var file in radio.GetTracks())
             {
-                results.Add(new VillaMusicTrack
-                {
-                    id = "local:" + file.filePath,
-                    provider = "local",
-                    sourceLabel = "Biblioteca local",
-                    localPath = file.filePath,
-                    title = LocalMusicImportService.DisplayTitle(file.filePath),
-                    artist = "Archivo personal",
-                    genre = "Desconocido",
-                    availability = File.Exists(file.filePath) ? MusicAvailability.LocalFile : MusicAvailability.Unavailable
-                });
+                results.Add(LocalMusicProvider.FromFile(file.filePath));
             }
             query = "";
             info = results.Count + " archivos locales";
@@ -441,7 +509,7 @@ namespace VillaDelChef.Phone
 
         private void OnLocalImportError(string message)
         {
-            info = "No se importo el archivo: " + message;
+            info = "No se importó el archivo: " + message;
             Notify();
         }
 
@@ -457,7 +525,7 @@ namespace VillaDelChef.Phone
                 return;
             }
             library.queue.Add(Clone(track));
-            info = "Anadida a la cola: " + track.title;
+            info = "Añadida a la cola: " + track.title;
             if (Current == null && !started) PlayIndex(0);
             else { Persist(); Notify(); }
         }
@@ -489,10 +557,12 @@ namespace VillaDelChef.Phone
             }
             if (RadioElquiFederatedProviders.IsTrackHidden(track))
             {
-                info = "Pista oculta temporalmente. Se reintentara automaticamente.";
+                info = "Pista oculta temporalmente. Se reintentará automáticamente.";
                 Notify();
                 return;
             }
+            if (track.provider == "local") LocalTrackMetadata.Apply(track);
+            else track.genre = Economy.MusicTasteTipPolicy.CanonicalGenres(track.genre);
             library.currentIndex = index;
             pendingPlaybackTrack = track;
             started = true;
@@ -518,8 +588,8 @@ namespace VillaDelChef.Phone
         private void FinishQueue()
         {
             started = false;
-            radio?.StopRadio();
-            OnGenreChanged?.Invoke(null);
+            if (radio != null) radio.StopRadio();
+            NotifyGenreChanged(null);
             info = "Cola finalizada";
             Persist();
             Notify();
@@ -576,9 +646,9 @@ namespace VillaDelChef.Phone
         public void StopPlayback()
         {
             started = false;
-            radio?.StopRadio();
-            OnGenreChanged?.Invoke(null);
-            info = "Reproduccion detenida";
+            if (radio != null) radio.StopRadio();
+            NotifyGenreChanged(null);
+            info = "Reproducción detenida";
             Notify();
         }
 
@@ -590,8 +660,8 @@ namespace VillaDelChef.Phone
             if (removingCurrent)
             {
                 started = false;
-                radio?.StopRadio();
-                OnGenreChanged?.Invoke(null);
+                if (radio != null) radio.StopRadio();
+                NotifyGenreChanged(null);
                 library.currentIndex = -1;
                 if (library.queue.Count > 0) PlayIndex(Mathf.Min(index, library.queue.Count - 1));
             }
@@ -602,10 +672,10 @@ namespace VillaDelChef.Phone
         public void ClearQueue()
         {
             started = false;
-            radio?.StopRadio();
+            if (radio != null) radio.StopRadio();
             library.queue.Clear();
             library.currentIndex = -1;
-            OnGenreChanged?.Invoke(null);
+            NotifyGenreChanged(null);
             info = "Cola vaciada";
             Persist(); Notify();
         }
@@ -624,7 +694,7 @@ namespace VillaDelChef.Phone
         {
             var parsed = PlaylistImportParser.Parse(text, artistFirstTxt);
             if (parsed.songs.Count == 0) { info = parsed.warning; Notify(); return 0; }
-            if (library.playlists.Count >= 30) { info = "Limite de 30 playlists."; Notify(); return 0; }
+            if (library.playlists.Count >= 30) { info = "Límite de 30 listas."; Notify(); return 0; }
             name = (name ?? "").Trim();
             if (string.IsNullOrEmpty(name)) name = "Playlist importada";
             name = name.Substring(0, Mathf.Min(name.Length, 48));
@@ -673,7 +743,7 @@ namespace VillaDelChef.Phone
                 }
                 if (best == null)
                 {
-                    info = "No hay CSV/TXT (maximo 256 KiB) en RadioElqui/Importaciones.";
+                    info = "No hay CSV/TXT (máximo 256 KiB) en RadioElqui/Importaciones.";
                     Notify(); return 0;
                 }
                 return ImportPlaylistText(string.IsNullOrWhiteSpace(name) ? Path.GetFileNameWithoutExtension(best) : name,
@@ -694,6 +764,13 @@ namespace VillaDelChef.Phone
         public void ResolveSelectedPlaylist()
         {
             if (resolvingImports || library.playlists.Count == 0) return;
+            if (!RadioElquiFederatedProviders.CanQueryApi("audius"))
+            {
+                info = "Audius: " + RadioElquiFederatedProviders.ApiStatusLabel("audius") +
+                       ". Revisa tu conexión e inténtalo luego.";
+                Notify();
+                return;
+            }
             importMatchRoutine = StartCoroutine(ResolveImports(library.playlists[library.selectedPlaylist]));
         }
 
@@ -705,7 +782,10 @@ namespace VillaDelChef.Phone
             info = "Buscando coincidencias exactas en Audius...";
             Notify();
             int checkedCount = 0;
-            foreach (VillaMusicTrack item in playlist.tracks)
+            int consecutiveFailures = 0;
+            string abortedReason = null;
+            var snapshot = new List<VillaMusicTrack>(playlist.tracks);
+            foreach (VillaMusicTrack item in snapshot)
             {
                 if (item == null || item.provider != "import") continue;
                 if (checkedCount++ >= 50) break;
@@ -717,8 +797,10 @@ namespace VillaDelChef.Phone
                     if (!string.IsNullOrEmpty(audiusApiKey)) request.SetRequestHeader("x-api-key", audiusApiKey);
                     yield return request.SendWebRequest();
                     importedChecked++;
-                    if (request.result == UnityWebRequest.Result.Success)
+                    if (request.result == UnityWebRequest.Result.Success && request.responseCode < 400)
                     {
+                        consecutiveFailures = 0;
+                        RadioElquiFederatedProviders.MarkApiSuccess("audius");
                         AudiusSearchResponse found = null;
                         try { found = JsonUtility.FromJson<AudiusSearchResponse>(request.downloadHandler.text); }
                         catch (Exception e) { Debug.LogWarning("[RadioElqui] JSON de coincidencias: " + e.Message); }
@@ -746,6 +828,20 @@ namespace VillaDelChef.Phone
                             }
                         }
                     }
+                    else
+                    {
+                        consecutiveFailures++;
+                        RadioElquiFederatedProviders.HideFailedApi("audius", request.responseCode);
+                        if (request.responseCode == 429 || consecutiveFailures >= 2)
+                        {
+                            abortedReason = request.responseCode == 429
+                                ? "Audius alcanzó el límite temporal de consultas."
+                                : (request.responseCode == 0
+                                    ? "Sin conexión o tiempo de espera agotado al consultar Audius."
+                                    : "Error de API Audius (HTTP " + request.responseCode + ").");
+                            break;
+                        }
+                    }
                 }
                 info = "Revisadas: " + importedChecked + " | Coincidencias: " + importedMatched;
                 Persist(); Notify();
@@ -753,8 +849,10 @@ namespace VillaDelChef.Phone
             }
             resolvingImports = false;
             importMatchRoutine = null;
-            info = "Listo: " + importedMatched + " coincidencias exactas de " + importedChecked +
-                   " revisadas. Las restantes siguen pendientes.";
+            info = !string.IsNullOrEmpty(abortedReason)
+                ? abortedReason + " Coincidencias encontradas: " + importedMatched + "."
+                : "Listo: " + importedMatched + " coincidencias exactas de " + importedChecked +
+                  " revisadas. Las restantes siguen pendientes.";
             Persist(); Notify();
         }
 
@@ -796,7 +894,7 @@ namespace VillaDelChef.Phone
         {
             var list = library.playlists[library.selectedPlaylist].tracks;
             if (list.Count == 0) return;
-            radio?.StopRadio();
+            if (radio != null) radio.StopRadio();
             library.queue.Clear();
             int pending = 0;
             foreach (var track in list)

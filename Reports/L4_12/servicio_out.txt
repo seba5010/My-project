@@ -1,0 +1,35 @@
+EXIT 2
+2026-12-19T16:00:05.2076777-03:00
+PASS Inicializaci형n escena 02_Restaurant activa
+PASS Fase 0: partida nueva en memoria sesi형n en memoria (no toca el guardado real)
+PASS Fase 0: partida nueva en memoria partida en memoria disponible
+PASS Esc1: llegada CustomerManager disponible
+PASS Esc1: llegada cliente activo en escena
+PASS Esc1: llegada cliente sentado con mesa
+PASS Esc1: comanda comanda tomada por el jugador
+PASS Esc1: comanda receta pedida registrada
+PASS Esc1: comanda receta del pedido de Esc1
+PASS Esc1: comanda cliente y receta vigentes
+PASS Esc1: comanda inventario disponible
+PASS Esc1: comanda receta v푿lida
+PASS Esc1: comanda estaci형n de cocina disponible para rec_pan_amasado
+PASS Esc1: comanda chef disponible
+PASS Esc1: preparaci형n cocci형n iniciada para rec_pan_amasado
+PASS Esc1: cocci형n plato listo en la estaci형n
+PASS Esc1: retiro al mostrador retiro del plato aceptado
+PASS Esc1: retiro al mostrador plato en el mostrador
+PASS Esc1: entrega cliente y mesa presentes
+PASS Esc1: entrega entrega solicitada a la mesa
+PASS Esc1: entrega el cliente recibi형 el plato
+PASS Esc1: pago servicio pagado marcado como satisfecho
+PASS Esc1: pago venta con CoinSource.Venta 900 == precio 900
+PASS Esc1: pago monedas acreditadas 1080 == desglose 1080
+PASS Esc1: pago DayStatsTracker suma la venta
+PASS Esc1: pago DayStatsTracker suma la propina
+PASS Esc1: pago DayStatsTracker cuenta 1 comensal
+FAIL Esc1: pago | System.InvalidOperationException: Esc1: pago la comanda del cliente se sirvi형 con su receta
+  at VillaDelChef.EditorTools.RestaurantPlayModeBatch.Check (System.Boolean condition, System.String detail) [0x00052] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RestaurantPlayModeBatch.cs:163 
+  at VillaDelChef.EditorTools.ServicioE2EPlayModeRunner+<ServeAndWaitPayment>d__45.MoveNext () [0x0038c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\ServicioE2EPlayModeRunner.cs:796 
+  at VillaDelChef.EditorTools.ServicioE2EPlayModeRunner+<RunNested>d__25.MoveNext () [0x00041] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\ServicioE2EPlayModeRunner.cs:134 
+  at VillaDelChef.EditorTools.RestaurantPlayModeBatch.Tick () [0x000b3] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RestaurantPlayModeBatch.cs:144 
+FAIL sesi형n incompleta o con errores

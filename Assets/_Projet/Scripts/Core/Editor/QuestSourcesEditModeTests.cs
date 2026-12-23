@@ -5,6 +5,7 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using VillaDelChef.Core;
+using VillaDelChef.Phone;
 using VillaDelChef.Managers;
 using VillaDelChef.Economy;
 using VillaDelChef.Progression;
@@ -92,15 +93,15 @@ namespace VillaDelChef.EditorTests
             mockSaveManager = null;
             progressionManager = null;
 
-            foreach (var sm in UnityEngine.Object.FindObjectsByType<SaveManager>(FindObjectsSortMode.None))
+            foreach (var sm in UnityEngine.Object.FindObjectsByType<SaveManager>())
             {
                 if (sm != null) UnityEngine.Object.DestroyImmediate(sm.gameObject);
             }
-            foreach (var pm in UnityEngine.Object.FindObjectsByType<ProgressionManager>(FindObjectsSortMode.None))
+            foreach (var pm in UnityEngine.Object.FindObjectsByType<ProgressionManager>())
             {
                 if (pm != null) UnityEngine.Object.DestroyImmediate(pm.gameObject);
             }
-            foreach (var qm in UnityEngine.Object.FindObjectsByType<QuestManager>(FindObjectsSortMode.None))
+            foreach (var qm in UnityEngine.Object.FindObjectsByType<QuestManager>())
             {
                 if (qm != null) UnityEngine.Object.DestroyImmediate(qm.gameObject);
             }
@@ -134,7 +135,8 @@ namespace VillaDelChef.EditorTests
         private static void InvokePrivate(object target, string method, params object[] args)
         {
             MethodInfo info = target.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic);
-            info?.Invoke(target, args);
+            Assert.IsNotNull(info, $"{target.GetType().Name}.{method} not found");
+            info.Invoke(target, args);
         }
 
         private static void SetPrivateField(object target, string fieldName, object value)
@@ -187,15 +189,46 @@ namespace VillaDelChef.EditorTests
             if (property != null && property.CanWrite) { property.SetValue(null, value); return; }
             var field = type.GetField(name, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
                         ?? type.GetField("<" + name + ">k__BackingField", BindingFlags.Static | BindingFlags.NonPublic);
-            field?.SetValue(null, value);
+            Assert.IsNotNull(field, $"{type.Name}.{name} not found");
+            field.SetValue(null, value);
         }
 
         // ============================================================
         // L2-03a: PhoneShopService emite CollectIngredients con ID base
         // ============================================================
 
-        // L2-03a (PhoneShopService emite CollectIngredients solo tras compra guardada) se valida
-        // en revisión de código: un test real requiere catálogo + inventario + guardado completos.
+        [TestCase(PhoneDeliveryMode.Directo, "ing_lettuce_congelada", "ing_lettuce")]
+        [TestCase(PhoneDeliveryMode.Paquete, "ing_vacuno_congelado", "ing_carne_vacuno")]
+        [TestCase(PhoneDeliveryMode.Paquete, "ing_papa_congelada", "ing_potato")]
+        [TestCase(PhoneDeliveryMode.Directo, "ing_apple", "ing_apple")]
+        public void Phone_OnlyDeliveredOrdersCount(PhoneDeliveryMode mode, string item, string expected)
+        {
+            var notify = typeof(PhoneShopService).GetMethod("NotifyDeliveredIngredients",
+                BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.IsNotNull(notify);
+            var order = new PhoneShopOrder { itemID = item, quantity = 3, deliveryMode = mode };
+            var events = new List<string>();
+            Action<QuestType, string, int> spy = (type, id, amount) =>
+            {
+                if (type == QuestType.CollectIngredients) events.Add(id + "/" + amount);
+            };
+            GameEvents.OnQuestProgressMade += spy;
+            try
+            {
+                if (mode == PhoneDeliveryMode.Paquete)
+                {
+                    notify.Invoke(null, new object[] { order });
+                    order.status = PhoneOrderStatus.ListoParaRetirar;
+                    notify.Invoke(null, new object[] { order });
+                    Assert.IsEmpty(events);
+                }
+                order.status = PhoneOrderStatus.Entregado;
+                notify.Invoke(null, new object[] { order });
+                CollectionAssert.AreEqual(new[] { expected + "/3" }, events);
+                Assert.AreEqual(item, order.itemID);
+            }
+            finally { GameEvents.OnQuestProgressMade -= spy; }
+        }
 
         // ============================================================
         // L2-03b: Mission rewards do not advance EarnCoins
@@ -208,21 +241,25 @@ namespace VillaDelChef.EditorTests
             var economy = go.AddComponent<EconomyManager>();
             SetSingleton(typeof(EconomyManager), "_instance", economy);
 
-            int earnEvents = 0;
-            Action<QuestType, string, int> spy = (t, id, n) => { if (t == QuestType.EarnCoins) earnEvents++; };
+            var earnEvents = new List<int>();
+            Action<QuestType, string, int> spy = (t, id, n) => { if (t == QuestType.EarnCoins) earnEvents.Add(n); };
             GameEvents.OnQuestProgressMade += spy;
             try
             {
                 int coinsBefore = economy.Coins;
                 economy.AddCoins(50, CoinSource.Recompensa);
                 Assert.AreEqual(coinsBefore + 50, economy.Coins, "El saldo debe aumentar independientemente del origen");
-                Assert.AreEqual(0, earnEvents, "Una recompensa de misión no debe avanzar EarnCoins");
+                Assert.IsEmpty(earnEvents, "Una recompensa de misión no debe avanzar EarnCoins");
 
                 economy.AddCoins(20, CoinSource.Reembolso);
-                Assert.AreEqual(0, earnEvents, "Un reembolso no debe avanzar EarnCoins");
+                Assert.IsEmpty(earnEvents, "Un reembolso no debe avanzar EarnCoins");
 
                 economy.AddCoins(10, CoinSource.Venta);
-                Assert.AreEqual(1, earnEvents, "Una venta sí debe avanzar EarnCoins");
+                economy.AddCoins(4, CoinSource.Propina);
+                int remaining = int.MaxValue - economy.Coins;
+                economy.AddCoins(int.MaxValue, CoinSource.Venta);
+                economy.AddCoins(1, CoinSource.Venta);
+                CollectionAssert.AreEqual(new[] { 10, 4, remaining }, earnEvents);
             }
             finally
             {
@@ -315,7 +352,7 @@ namespace VillaDelChef.EditorTests
             testQuest.parentArcID = "lucas";
 
             qm.allQuests = new List<QuestSO> { testQuest };
-            SetSingleton(typeof(QuestManager), "_instance", qm);
+            SetSingleton(typeof(QuestManager), "<Instance>k__BackingField", qm);
 
             int startEvents = 0;
             Action<QuestType, string, int> spy = (t, id, n) => { if (t == QuestType.StartMerchantMission && id == "test_arc_01") startEvents++; };

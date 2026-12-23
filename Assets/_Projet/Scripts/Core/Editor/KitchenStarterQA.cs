@@ -108,12 +108,16 @@ namespace VillaDelChef.EditorTools
             data.starterLayoutVersion = 0;
 
             PlacedFurnitureData moved = data.placedFurniture?.FirstOrDefault(e =>
-                e != null && e.furnitureID == "kitchen_worktop" && e.gridX == 8 && e.gridY == 4);
+                e != null && e.furnitureID == "kitchen_worktop" && e.gridX == 22 && e.gridY == 1);
             if (moved == null)
-                throw new InvalidDataException("Seed save does not contain the expected moved worktop at 8,4.");
-            moved.gridX = 10;
-            moved.gridY = 4;
+                throw new InvalidDataException("Seed save does not contain the expected moved worktop at 22,1.");
+            moved.gridX = 23;
+            moved.gridY = 5;
             moved.rotationDegrees = 90;
+            data.placedFurniture.Add(new PlacedFurnitureData
+            {
+                instanceID = "legacy-wood-oven", furnitureID = "station_horno", gridX = 17, gridY = 1
+            });
 
             File.WriteAllText(target, JsonUtility.ToJson(data, true));
         }
@@ -378,47 +382,17 @@ namespace VillaDelChef.EditorTools
 
             var active = ActiveFurniture();
             var starter = active.Where(IsStarterTopLevel).ToList();
-            Check(starter.Count == 12, "Starter layout has 12 top-level modules (equipment + 3 worktops + pass + 3 crafting stations)");
-            Check(active.OfType<WashStation>().Count() == 1, "Exactly one functional wash station");
-            Check(active.OfType<ColdStorageStation>().Count() == 1, "Exactly one functional refrigerator");
-            Check(active.OfType<CookingStation>().Count(s => s.stationType == StationType.Cocina) == 1, "Exactly one starter stove");
-            Check(active.OfType<CookingStation>().Count(s => s.stationType == StationType.Horno) == 1, "Exactly one starter oven");
-            Check(active.OfType<CookingStation>().Count(s => s.stationType == StationType.Parrilla) == 1, "Exactly one starter grill");
-            Check(active.OfType<CookingStation>().Count() == 3, "No duplicate or advanced CookingStation remains");
-            Check(active.OfType<KitchenWorkSurface>().Count() == 3, "Exactly three starter worktops");
-            Check(active.OfType<DeliveryCounter>().Count() == 1, "Exactly one delivery pass");
-            Check(active.OfType<CraftingStation>().Count(c => c.SurfaceHost != null) == 2, "Exactly two countertop appliances are mounted");
-            Check(active.OfType<CraftingStation>().Count(c => c.SurfaceHost == null) == 3, "Exactly three standalone kitchen crafting stations");
-            Check(active.OfType<CraftingStation>().Single(c => c.furnitureData != null && c.furnitureData.furnitureID == "station_molino").gridPosition == new Vector2Int(20, 1), "Molino is inside kitchen at (20, 1)");
-            Check(active.OfType<CraftingStation>().Single(c => c.furnitureData != null && c.furnitureData.furnitureID == "station_procesador").gridPosition == new Vector2Int(22, 1), "Procesador is inside kitchen at (22, 1)");
-            Check(active.OfType<CraftingStation>().Single(c => c.furnitureData != null && c.furnitureData.furnitureID == "station_mesaamasado").gridPosition == new Vector2Int(20, 4), "Mesa de Amasado is inside kitchen at (20, 4)");
-
-            Check(CellOf<WashStation>(active) == new Vector2Int(10, 1), "Sink is in its canonical starter cell");
-            Check(CellOf<ColdStorageStation>(active) == new Vector2Int(8, 1), "Refrigerator is in its canonical starter cell");
-            Check(SingleCooking(active, StationType.Cocina).gridPosition == new Vector2Int(12, 1), "Stove is in its canonical starter cell");
-            Check(SingleCooking(active, StationType.Horno).gridPosition == new Vector2Int(14, 1), "Oven is in its canonical starter cell");
-            Check(SingleCooking(active, StationType.Parrilla).gridPosition == new Vector2Int(16, 1), "Grill is in its canonical starter cell");
-            Check(active.OfType<DeliveryCounter>().Single().gridPosition == new Vector2Int(14, 6), "Pass is on the kitchen/dining boundary");
-
-            var worktops = active.OfType<KitchenWorkSurface>().Select(w => w.gridPosition).ToList();
-            Check(worktops.Contains(new Vector2Int(18, 1))
-                && worktops.Contains(new Vector2Int(13, 4))
-                && worktops.Contains(new Vector2Int(17, 4)),
-                "Three worktops define support, prep and reserve stations");
-
-            var prep = active.OfType<KitchenWorkSurface>().Single(w => w.gridPosition == new Vector2Int(13, 4));
-            var mounted = active.OfType<CraftingStation>().Where(c => c.SurfaceHost == prep).ToList();
-            Check(mounted.Count == 2, "Prep worktop holds exactly two appliances");
-            Check(mounted.Any(c => c.furnitureData != null && c.furnitureData.furnitureID == "station_batidora"), "Mixer is mounted, not floating");
-            Check(mounted.Any(c => c.furnitureData != null && c.furnitureData.furnitureID == "station_juguera"), "Juicer is mounted, not floating");
-            Check(mounted.All(c => c.transform.position.y > prep.transform.position.y - 0.8f), "Mounted appliances sit on the worktop surface");
-
-            string[] advancedKitchen = { "station_horno_industrial", "station_freidora", "station_microondas", "station_congelador" };
-            foreach (string id in advancedKitchen)
-            {
-                Check(!active.Any(o => o.furnitureData != null && o.furnitureData.furnitureID == id
-                    && grid.IsInsideKitchen(o.gridPosition)), "Advanced module absent from starter kitchen: " + id);
-            }
+            Check(starter.Count == KitchenLayoutPlan.Slots.Length, "One module per starter slot");
+            foreach (var slot in KitchenLayoutPlan.Slots)
+                Check(starter.Count(o => o.furnitureData.furnitureID == slot.id && o.gridPosition == slot.position) == 1,
+                    "Starter slot " + slot.id + "@" + slot.position);
+            Check(active.OfType<WashStation>().Count() == 1, "One sink");
+            Check(active.OfType<ColdStorageStation>().Count() == 2, "Refrigerator and freezer");
+            Check(active.OfType<DeliveryCounter>().Count() == 1, "One pass");
+            Check(active.OfType<KitchenWorkSurface>().Count() == 3, "Two worktops and compact support");
+            Check(SingleCooking(active, StationType.HornoIndustrial).gridPosition == new Vector2Int(15, 1), "Industrial oven");
+            Check(!active.OfType<CookingStation>().Any(s => s.stationType == StationType.Horno), "Wood oven locked");
+            Check(active.OfType<CraftingStation>().Count(c => c.SurfaceHost == null) == 3, "Three standalone crafting stations");
 
             foreach (var obj in starter)
             {
@@ -435,9 +409,9 @@ namespace VillaDelChef.EditorTools
             Check(grid.WorldToGrid(player.transform.position) == KitchenLayoutPlan.AisleProbe,
                 "Player starts in the free aisle, not inside a station");
 
-            Check(grid.IsWalkable(12, 3) && grid.IsWalkable(12, 4) && grid.IsWalkable(12, 5),
+            Check(grid.IsWalkable(12, 3) && grid.IsWalkable(12, 4) && grid.IsWalkable(12, 2),
                 "Central kitchen aisle is walkable");
-            Check(GridPathfinding.FindPath(new Vector2Int(12, 3), new Vector2Int(15, 5)) != null,
+            Check(GridPathfinding.FindPath(new Vector2Int(12, 3), new Vector2Int(13, 5)) != null,
                 "Kitchen aisle remains connected to the pass side");
             foreach (var obj in active.Where(o => o.SurfaceHost == null && IsKitchenFunctional(o)))
             {
@@ -465,29 +439,27 @@ namespace VillaDelChef.EditorTools
 
             var persisted = JsonUtility.FromJson<SaveData>(File.ReadAllText(savePath));
             Check(persisted != null && persisted.starterLayoutInitialized, "Persisted JSON contains starterLayoutInitialized");
-            Check(persisted.placedFurniture.Count(e => e.furnitureID == "kitchen_worktop") == 3, "Persisted JSON has three worktops");
-            Check(persisted.placedFurniture.Count(e => !string.IsNullOrEmpty(e.surfaceHostID)) == 2, "Persisted JSON preserves two mounting hosts");
-            Check(persisted.placedFurniture.Any(e => e.furnitureID == "station_batidora" && !string.IsNullOrEmpty(e.surfaceHostID)),
-                "Persisted mixer keeps its worktop support ID");
+            Check(persisted.placedFurniture.Count(e => e.furnitureID == "kitchen_worktop") == 2, "Two full-size worktops");
+            Check(!persisted.placedFurniture.Any(e => e.furnitureID == "station_horno"), "No starter wood oven");
 
             Capture("after_new_game");
             KitchenStarterQA.WriteLayoutSnapshot("newgame", savePath, build, grid);
 
             // Player freedom: move a free worktop through the real build-mode path.
-            var plain = active.OfType<KitchenWorkSurface>().First(w => w.gridPosition == new Vector2Int(17, 4));
+            var plain = active.OfType<KitchenWorkSurface>().First(w => w.gridPosition == new Vector2Int(17, 1));
             Check(!plain.HasMounted, "Reserve worktop has no mounted appliance");
             string movedID = plain.instanceID;
             build.StartMovingObject(plain);
             Check(build.MovingObject == plain, "Build mode accepts moving an existing worktop");
-            build.UpdateHoverPosition(grid.GridToWorld(new Vector2Int(8, 4)));
+            build.UpdateHoverPosition(grid.GridToWorld(new Vector2Int(22, 1)));
             Check(build.IsCurrentPosValid, "Moved worktop target is valid");
             Check(build.TryPlaceObject(), "Build mode places the moved worktop");
             yield return null;
 
             var moved = build.activeFurniture.OfType<KitchenWorkSurface>().FirstOrDefault(w => w.instanceID == movedID);
-            Check(moved != null && moved.gridPosition == new Vector2Int(8, 4), "Moved worktop keeps its identity at 8,4");
-            Check(grid.GetCell(8, 4).occupyingObject == moved, "Moved worktop owns its new cells");
-            Check(grid.GetCell(17, 4).occupyingObject == null, "Old worktop cells are released");
+            Check(moved != null && moved.gridPosition == new Vector2Int(22, 1), "Moved worktop keeps its identity at 22,1");
+            Check(grid.GetCell(22, 1).occupyingObject == moved, "Moved worktop owns its new cells");
+            Check(grid.GetCell(17, 1).occupyingObject == null, "Old worktop cells are released");
             Check(GridPathfinding.FindPath(KitchenLayoutPlan.AisleProbe, moved) != null, "Moved worktop remains reachable");
 
             // The player can customize surfaces and partitions after the starter layout.
@@ -501,7 +473,7 @@ namespace VillaDelChef.EditorTools
             Check(build.TryPlaceObject(), "Build mode places the custom floor");
             yield return null;
             build.SelectFurnitureToBuild(wallSO);
-            build.UpdateHoverPosition(grid.GridToWorld(new Vector2Int(22, 5)));
+            build.UpdateHoverPosition(grid.GridToWorld(new Vector2Int(8, 5)));
             Check(build.IsCurrentPosValid, "Build mode accepts an interior partition wall");
             Check(build.TryPlaceObject(), "Build mode places the interior partition wall");
             yield return null;
@@ -511,11 +483,11 @@ namespace VillaDelChef.EditorTools
             Check(saves.SaveGame(), "Game saves after the player modification");
             yield return null;
             var savedAfterMove = JsonUtility.FromJson<SaveData>(File.ReadAllText(savePath));
-            Check(savedAfterMove.placedFurniture.Any(e => e.instanceID == movedID && e.gridX == 8 && e.gridY == 4),
+            Check(savedAfterMove.placedFurniture.Any(e => e.instanceID == movedID && e.gridX == 22 && e.gridY == 1),
                 "Saved JSON records the player's moved worktop");
             Check(savedAfterMove.placedFurniture.Any(e => e.furnitureID == "floor_wood_oak" && e.gridX == 12 && e.gridY == 5),
                 "Saved JSON records the custom floor finish");
-            Check(savedAfterMove.placedFurniture.Any(e => e.furnitureID == "wall_kitchen_partition" && e.gridX == 22 && e.gridY == 5),
+            Check(savedAfterMove.placedFurniture.Any(e => e.furnitureID == "wall_kitchen_partition" && e.gridX == 8 && e.gridY == 5),
                 "Saved JSON records the custom partition wall");
 
             build.RestoreFromSave(savedAfterMove);
@@ -523,19 +495,17 @@ namespace VillaDelChef.EditorTools
             yield return null;
 
             var restored = build.activeFurniture.OfType<KitchenWorkSurface>().FirstOrDefault(w => w.instanceID == movedID);
-            Check(restored != null && restored.gridPosition == new Vector2Int(8, 4), "Continue restores the moved worktop at 8,4");
+            Check(restored != null && restored.gridPosition == new Vector2Int(22, 1), "Continue restores the moved worktop at 22,1");
             Check(build.activeFurniture.OfType<KitchenWorkSurface>().Count() == 3, "Continue does not duplicate worktops");
-            Check(build.activeFurniture.OfType<CookingStation>().Count() == 3, "Continue does not duplicate cooking stations");
+            Check(SingleCooking(ActiveFurniture(), StationType.HornoIndustrial) != null, "Continue keeps the industrial oven");
             Check(build.activeFurniture.OfType<DeliveryCounter>().Count() == 1 && DeliveryCounter.Instance != null,
                 "Continue reconstructs one functional delivery pass");
-            var restoredPrep = build.activeFurniture.OfType<KitchenWorkSurface>().FirstOrDefault(w => w.gridPosition == new Vector2Int(13, 4));
-            Check(restoredPrep != null, "Continue restores the prep worktop");
-            Check(build.activeFurniture.OfType<CraftingStation>().Count(c => c.SurfaceHost == restoredPrep) == 2,
-                "Continue restores both mounted appliances on the prep worktop");
+            Check(build.activeFurniture.OfType<KitchenWorkSurface>().Any(w => w.gridPosition == new Vector2Int(16, 5)),
+                "Continue restores the prep worktop");
             Check(build.activeFurniture.Any(o => o.furnitureData != null && o.furnitureData.furnitureID == "floor_wood_oak"
                 && o.gridPosition == new Vector2Int(12, 5)), "Continue restores the custom floor finish");
             Check(build.activeFurniture.Any(o => o.furnitureData != null && o.furnitureData.furnitureID == "wall_kitchen_partition"
-                && o.gridPosition == new Vector2Int(22, 5)), "Continue restores the custom partition wall");
+                && o.gridPosition == new Vector2Int(8, 5)), "Continue restores the custom partition wall");
             Check(build.activeFurniture.All(o => o == null || o.SurfaceHost != null || !IsKitchenFunctional(o) || grid.IsInsideKitchen(o.gridPosition)),
                 "Continue never teleports kitchen stations outside the restaurant");
 
@@ -546,27 +516,27 @@ namespace VillaDelChef.EditorTools
         private IEnumerator VerifyLegacy(SaveData save)
         {
             var active = ActiveFurniture();
-            var custom = active.OfType<KitchenWorkSurface>().FirstOrDefault(w => w.gridPosition == new Vector2Int(10, 4));
-            Check(custom != null, "Legacy save keeps its custom worktop at 10,4");
+            var custom = active.OfType<KitchenWorkSurface>().FirstOrDefault(w => w.gridPosition == new Vector2Int(23, 5));
+            Check(custom != null, "Legacy save keeps its custom worktop at 23,5");
             Check(custom.rotationDegrees == 90, "Legacy save keeps the custom worktop rotation");
-            Check(!active.OfType<KitchenWorkSurface>().Any(w => w.gridPosition == new Vector2Int(17, 4)),
+            Check(!active.OfType<KitchenWorkSurface>().Any(w => w.gridPosition == new Vector2Int(17, 1)),
                 "Legacy load never re-runs the starter organizer");
-            Check(active.OfType<CookingStation>().Count() == 3, "Legacy load keeps three cooking stations, no duplicates");
-            Check(active.OfType<WashStation>().Count() == 1 && active.OfType<ColdStorageStation>().Count() == 1,
+            Check(SingleCooking(active, StationType.Horno).gridPosition == new Vector2Int(17, 1), "Legacy wood oven remains in place");
+            Check(active.OfType<WashStation>().Count() == 1 && active.OfType<ColdStorageStation>().Count() == 2,
                 "Legacy load keeps the functional wash and cold stations");
             Check(active.OfType<DeliveryCounter>().Count() == 1 && DeliveryCounter.Instance != null,
                 "Legacy load keeps one functional delivery pass");
             Check(active.Any(o => o != null && o.furnitureData != null && o.furnitureData.furnitureID == "floor_wood_oak"
                 && o.gridPosition == new Vector2Int(12, 5)), "Legacy load keeps the custom floor finish");
             Check(active.Any(o => o != null && o.furnitureData != null && o.furnitureData.furnitureID == "wall_kitchen_partition"
-                && o.gridPosition == new Vector2Int(22, 5)), "Legacy load keeps the custom partition wall");
+                && o.gridPosition == new Vector2Int(8, 5)), "Legacy load keeps the custom partition wall");
             Check(save.starterLayoutInitialized, "Legacy save is marked initialized without reorganizing");
             Check(save.saveVersion == SaveManager.CURRENT_SAVE_VERSION, "Legacy save migrated to current version");
 
             var persisted = JsonUtility.FromJson<SaveData>(File.ReadAllText(savePath));
             Check(persisted.starterLayoutInitialized && persisted.saveVersion == SaveManager.CURRENT_SAVE_VERSION,
                 "Migrated legacy JSON persists the adoption flag");
-            Check(persisted.placedFurniture.Any(e => e.furnitureID == "kitchen_worktop" && e.gridX == 10 && e.gridY == 4),
+            Check(persisted.placedFurniture.Any(e => e.furnitureID == "kitchen_worktop" && e.gridX == 23 && e.gridY == 5),
                 "Migrated legacy JSON keeps the custom worktop position");
 
             string directory = Path.GetDirectoryName(savePath);
@@ -581,7 +551,7 @@ namespace VillaDelChef.EditorTools
                 Check(original != null && original.saveVersion == 14 && !original.starterLayoutInitialized,
                     "Pre-migration backup preserves the original legacy version and adoption state");
                 Check(original != null && original.placedFurniture.Any(e =>
-                        e.furnitureID == "kitchen_worktop" && e.gridX == 10 && e.gridY == 4 && e.rotationDegrees == 90),
+                        e.furnitureID == "kitchen_worktop" && e.gridX == 23 && e.gridY == 5 && e.rotationDegrees == 90),
                     "Pre-migration backup preserves the custom worktop layout");
             }
 
@@ -601,9 +571,7 @@ namespace VillaDelChef.EditorTools
         {
             if (obj == null || obj.SurfaceHost != null || obj.furnitureData == null) return false;
             string id = obj.furnitureData.furnitureID;
-            return id == "station_refrigerador" || id == "station_fregadero" || id == "stove_01"
-                || id == "station_horno" || id == "grill_01" || id == "kitchen_worktop" || id == "counter_delivery"
-                || id == "station_molino" || id == "station_procesador" || id == "station_mesaamasado";
+            return KitchenLayoutPlan.Slots.Any(slot => slot.id == id);
         }
 
         // Standalone kitchen crafting stations (molino, procesador, amasado) are functional

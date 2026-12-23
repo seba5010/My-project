@@ -95,23 +95,115 @@ namespace VillaDelChef.Restaurant
         public bool CanInteract => true;
         public void Interact()
         {
+            if (tableState == TableState.Cleaning)
+            {
+                // Respetar limpieza en curso del ayudante/jugador.
+                return;
+            }
+
             // Directiva expresa del usuario: al presionar a la mesa o cliente, el usuario está atendiéndolo.
             SetPlayerFocus(20f);
 
             if (tableState == TableState.Dirty || needsCleaning)
             {
                 FinishCleaning();
-                VillaDelChef.UI.FloatingTextManager.Instance?.Show("✨ ¡Mesa limpia!", transform.position + Vector3.up * 0.5f, Color.green);
-                VillaDelChef.Managers.AudioManager.Instance?.PlayCoin();
+                var cleaningFloatingText = VillaDelChef.UI.FloatingTextManager.Instance;
+                if (cleaningFloatingText != null)
+                {
+                    cleaningFloatingText.Show("✨ ¡Mesa limpia!", transform.position + Vector3.up * 0.5f, Color.green);
+                }
+                var cleaningAudioManager = VillaDelChef.Managers.AudioManager.Instance;
+                if (cleaningAudioManager != null) cleaningAudioManager.PlayCoin();
+                return;
             }
-            else if (HasPendingOrderToTake)
+
+            // Misma acción contextual que tocar al cliente sentado: en móvil el toque puede
+            // caer sobre la mesa en vez del cliente, así que delegamos al comensal correcto.
+            CustomerController target = GetInteractionTargetCustomer();
+            if (target != null)
             {
-                TakePendingOrderManual();
+                target.Interact();
+                return;
             }
-            else if (HasUnservedOrders())
+
+            if (HasUnservedOrders())
             {
-                KitchenActor.DefaultActor?.RequestServeTable(this);
+                KitchenActor defaultActor = KitchenActor.DefaultActor;
+                if (defaultActor != null) defaultActor.RequestServeTable(this);
             }
+        }
+
+        private CustomerController GetInteractionTargetCustomer()
+        {
+            CustomerController waitingOrder = null;
+            CustomerController waitingFoodMatch = null;
+            CustomerController waitingFoodReadyOnCounter = null;
+            CustomerController waitingFood = null;
+            CustomerController deciding = null;
+            CustomerController eating = null;
+
+            KitchenActor actor = KitchenActor.DefaultActor;
+            DishInstance carried = (actor != null && !actor.IsBusy) ? actor.CarriedDish : null;
+            string carriedRecipeId = (carried != null && carried.recipeData != null) ? carried.recipeData.recipeID : null;
+
+            void Consider(CustomerController c)
+            {
+                if (c == null || !c.isActiveAndEnabled) return;
+                if (c.assignedTable != this) return;
+                switch (c.currentState)
+                {
+                    case CustomerState.WaitingForOrderTaking:
+                        if (waitingOrder == null) waitingOrder = c;
+                        break;
+                    case CustomerState.WaitingForFood:
+                        if (!string.IsNullOrEmpty(carriedRecipeId) && c.orderedDish != null && c.orderedDish.recipeID == carriedRecipeId)
+                        {
+                            if (waitingFoodMatch == null) waitingFoodMatch = c;
+                        }
+                        else if (carried == null && c.orderedDish != null && DeliveryCounter.Instance != null)
+                        {
+                            DishInstance readyDish = DeliveryCounter.Instance.FindMatchingDish(c.orderedDish);
+                            if (readyDish != null && !readyDish.isReserved)
+                            {
+                                if (waitingFoodReadyOnCounter == null) waitingFoodReadyOnCounter = c;
+                                break;
+                            }
+                            if (waitingFood == null) waitingFood = c;
+                        }
+                        else if (waitingFood == null)
+                        {
+                            waitingFood = c;
+                        }
+                        break;
+                    case CustomerState.DecidingOrder:
+                        if (deciding == null) deciding = c;
+                        break;
+                    case CustomerState.Eating:
+                        if (eating == null) eating = c;
+                        break;
+                }
+            }
+
+            if (currentParty != null && currentParty.members != null)
+            {
+                for (int i = 0; i < currentParty.members.Count; i++)
+                {
+                    Consider(currentParty.members[i]);
+                }
+            }
+
+            Consider(currentCustomer);
+
+            if (pendingDinerOrders != null)
+            {
+                for (int i = 0; i < pendingDinerOrders.Count; i++)
+                {
+                    var order = pendingDinerOrders[i];
+                    if (order != null) Consider(order.customer);
+                }
+            }
+
+            return waitingFoodMatch ?? waitingOrder ?? waitingFoodReadyOnCounter ?? waitingFood ?? deciding ?? eating;
         }
 
         [Header("Chairs & Capacity")]
@@ -128,16 +220,18 @@ namespace VillaDelChef.Restaurant
         {
             get
             {
+                // La huella física fija el máximo real de asientos (AGENTS.md 4.6):
+                // 1x1 -> 2, 2x2 -> 4, 3x2 -> 6, 4x2 -> 8. El dato del SO puede pedir
+                // menos (mesa bistró con 1 silla), pero nunca más de lo que la mesa admite.
+                int w = Mathf.Max(1, CurrentSizeX);
+                int h = Mathf.Max(1, CurrentSizeY);
+                int footprintMax = (w <= 1 && h <= 1) ? 2 : Mathf.Max(2, w * h);
+
                 if (furnitureData != null && furnitureData.maxDinersCapacity > 0)
                 {
-                    return furnitureData.maxDinersCapacity;
+                    return Mathf.Min(furnitureData.maxDinersCapacity, footprintMax);
                 }
-                // Fallback automático derivado de dimensiones físicas en la grilla
-                int w = CurrentSizeX;
-                int h = CurrentSizeY;
-                if (w <= 1 && h <= 1) return 2;
-                // 2x2 -> 4; 3x2 -> 6; 4x2 -> 8 (una silla por casilla útil de superficie).
-                return Mathf.Max(2, w * h);
+                return footprintMax;
             }
         }
 
@@ -186,7 +280,9 @@ namespace VillaDelChef.Restaurant
             int w = CurrentSizeX;
             int h = CurrentSizeY;
             bool isSmall1x1 = (w <= 1 && h <= 1);
-            float baseH = UsesElquiIndividual() ? 0.484375f : 0.25f;
+            float baseH = (furnitureData != null && furnitureData.surfaceSupportHeight > 0f)
+                ? furnitureData.surfaceSupportHeight
+                : (UsesElquiIndividual() ? 0.484375f : 0.25f);
             pieceScale = isSmall1x1 ? 0.5f : 1.0f;
 
             float refW = isSmall1x1 ? 1.0f : Mathf.Max(2.0f, (float)w);
@@ -225,47 +321,57 @@ namespace VillaDelChef.Restaurant
             int h = CurrentSizeY;
             var defs = new List<FurnitureSocket>();
 
-            if (w <= 1 && h <= 1)
+            // El tablero de madera deja 52/64 del ancho para servir. En el centro
+            // se comparten dos filas, sin desplazar los anclajes de las sillas.
+            bool compact = w <= 2;
+            float halfSpan = (compact ? 0.49f * pieceScale : w == 3 ? 1.12f : 1.48f) * scaleX;
+            float lateralY = Mathf.Min(heightH, 0.22f * pieceScale * scaleY);
+            float rowCenter = Mathf.Min(heightH, (compact ? 0.195f : 0.32f) * pieceScale * scaleY);
+            float dy = (compact ? 0.18f : 0.34f) * pieceScale * scaleY;
+            defs.Add(new FurnitureSocket("West", SocketKind.Cubierta, new Vector2(-halfSpan, lateralY), 4));
+            defs.Add(new FurnitureSocket("East", SocketKind.Cubierta, new Vector2(halfSpan, lateralY), 4));
+            int columns = compact ? 1 : w == 3 ? 2 : 3;
+            for (int row = 0; row < 2; row++)
             {
-                float dy = 0.0625f * scaleY;
-                defs.Add(new FurnitureSocket("West", SocketKind.Cubierta, new Vector2(-0.25f * scaleX, heightH), 4));
-                defs.Add(new FurnitureSocket("East", SocketKind.Cubierta, new Vector2(+0.25f * scaleX, heightH), 4));
-                defs.Add(new FurnitureSocket("North", SocketKind.Cubierta, new Vector2(0f, heightH + dy), 4));
-                defs.Add(new FurnitureSocket("South", SocketKind.Cubierta, new Vector2(0f, heightH - dy), 4));
-            }
-            else if (w == 3)
-            {
-                float dy = 0.125f * scaleY;
-                defs.Add(new FurnitureSocket("West", SocketKind.Cubierta, new Vector2(-1.0f * scaleX, heightH), 4));
-                defs.Add(new FurnitureSocket("East", SocketKind.Cubierta, new Vector2(+1.0f * scaleX, heightH), 4));
-                defs.Add(new FurnitureSocket("N1", SocketKind.Cubierta, new Vector2(-0.25f * scaleX, heightH + dy), 4));
-                defs.Add(new FurnitureSocket("N2", SocketKind.Cubierta, new Vector2(+0.25f * scaleX, heightH + dy), 4));
-                defs.Add(new FurnitureSocket("S1", SocketKind.Cubierta, new Vector2(-0.25f * scaleX, heightH - dy), 4));
-                defs.Add(new FurnitureSocket("S2", SocketKind.Cubierta, new Vector2(+0.25f * scaleX, heightH - dy), 4));
-            }
-            else if (w >= 4)
-            {
-                float dy = 0.125f * scaleY;
-                defs.Add(new FurnitureSocket("West", SocketKind.Cubierta, new Vector2(-1.5f * scaleX, heightH), 4));
-                defs.Add(new FurnitureSocket("East", SocketKind.Cubierta, new Vector2(+1.5f * scaleX, heightH), 4));
-                defs.Add(new FurnitureSocket("N1", SocketKind.Cubierta, new Vector2(-0.5f * scaleX, heightH + dy), 4));
-                defs.Add(new FurnitureSocket("N2", SocketKind.Cubierta, new Vector2(0f, heightH + dy), 4));
-                defs.Add(new FurnitureSocket("N3", SocketKind.Cubierta, new Vector2(+0.5f * scaleX, heightH + dy), 4));
-                defs.Add(new FurnitureSocket("S1", SocketKind.Cubierta, new Vector2(-0.5f * scaleX, heightH - dy), 4));
-                defs.Add(new FurnitureSocket("S2", SocketKind.Cubierta, new Vector2(0f, heightH - dy), 4));
-                defs.Add(new FurnitureSocket("S3", SocketKind.Cubierta, new Vector2(+0.5f * scaleX, heightH - dy), 4));
-            }
-            else
-            {
-                // 2x2 standard dining table (table_wood, table_dining_white, etc.)
-                float dy = 0.125f * scaleY;
-                defs.Add(new FurnitureSocket("West", SocketKind.Cubierta, new Vector2(-0.5f * scaleX, heightH), 4));
-                defs.Add(new FurnitureSocket("East", SocketKind.Cubierta, new Vector2(+0.5f * scaleX, heightH), 4));
-                defs.Add(new FurnitureSocket("North", SocketKind.Cubierta, new Vector2(0f, heightH + dy), 4));
-                defs.Add(new FurnitureSocket("South", SocketKind.Cubierta, new Vector2(0f, heightH - dy), 4));
+                for (int col = 0; col < columns; col++)
+                {
+                    string id = row == 0 ? "North" : "South";
+                    if (!compact) id = (row == 0 ? "N" : "S") + (col + 1);
+                    float x = (col - (columns - 1) * 0.5f) * 0.65f * scaleX;
+                    float y = rowCenter + (row == 0 ? dy : -dy);
+                    defs.Add(new FurnitureSocket(id, SocketKind.Cubierta, new Vector2(x, y), 4));
+                }
             }
 
+            // Plaza central dedicada a objetos de superficie (microondas, plantas, frascos).
+            // FindSlotForCustomer y RebindChairsToSlots excluyen explícitamente el id "Center".
+            defs.Add(new FurnitureSocket("Center", SocketKind.Cubierta, new Vector2(0f, heightH), 6));
+
             return defs;
+        }
+
+        /// <summary>
+        /// Recalcula la geometría de los sockets de la mesa tras una rotación, manteniendo
+        /// los objetos ya apoyados (los sockets se reutilizan por id).
+        /// </summary>
+        public override void ApplyRotationVisuals(int rotation)
+        {
+            base.ApplyRotationVisuals(rotation);
+
+            FurnitureSocketHost socketHost = GetComponent<FurnitureSocketHost>();
+            if (socketHost == null) return;
+
+            // Si las plazas ya existen, recalcular también sus offsets locales y el vínculo
+            // con sillas tras la rotación. Si aún no, solo refrescar la geometría de sockets
+            // para no inicializar el servicio antes de tiempo durante Setup.
+            if (surfaceSlots != null && surfaceSlots.Count > 0)
+            {
+                SyncTableSocketsAndSlots();
+                return;
+            }
+
+            socketHost.sockets = BuildCanonicalTableSocketDefinitions(out _, out _, out _, out _, out _, out _, out _);
+            socketHost.EnsureSockets(allowPresentationRefresh: false);
         }
 
         public void SyncTableSocketsAndSlots()
@@ -346,11 +452,12 @@ namespace VillaDelChef.Restaurant
                 var sceneChairs = GetComponentsInChildren<Chair>();
                 foreach (var sc in sceneChairs)
                 {
-                    if (sc != null && !chairs.Contains(sc))
-                    {
-                        chairs.Add(sc);
-                        sc.attachedTable = this;
-                    }
+                    if (sc == null || sc.IsBeingDestroyed || chairs.Contains(sc)) continue;
+                    // Nunca robar una silla que ya pertenece a otra mesa (evita doble vínculo).
+                    if (sc.attachedTable != null && sc.attachedTable != this) continue;
+                    if (chairs.Count >= Capacity) break;
+                    chairs.Add(sc);
+                    sc.attachedTable = this;
                 }
             }
 
@@ -421,7 +528,7 @@ namespace VillaDelChef.Restaurant
             {
                 if (customer.assignedChair != null)
                 {
-                    var match = surfaceSlots.Find(s => s.boundChair == customer.assignedChair && !s.IsOccupied);
+                    var match = surfaceSlots.Find(s => s.boundChair == customer.assignedChair && !IsSlotTaken(s));
                     if (match != null) return match;
                 }
 
@@ -429,7 +536,7 @@ namespace VillaDelChef.Restaurant
                 float minDist = float.MaxValue;
                 foreach (var s in surfaceSlots)
                 {
-                    if (s.IsOccupied || s.slotId == "Center") continue;
+                    if (IsSlotTaken(s) || s.slotId == "Center") continue;
                     Vector3 worldSlotPos = transform.TransformPoint(s.localOffset);
                     float d = Vector3.Distance(worldSlotPos, customer.transform.position);
                     if (d < minDist)
@@ -441,8 +548,129 @@ namespace VillaDelChef.Restaurant
                 if (closest != null) return closest;
             }
 
-            var freeSlot = surfaceSlots.Find(s => !s.IsOccupied && s.slotId != "Center");
+            var freeSlot = surfaceSlots.Find(s => !IsSlotTaken(s) && s.slotId != "Center");
             return freeSlot;
+        }
+
+        /// <summary>
+        /// Una plaza de mesa está tomada si ya sirve un plato/vajilla o si su socket tiene
+        /// cualquier otro ocupante (microondas, planta, frascos) colocado por FurnitureSocketHost.
+        /// Sin esta comprobación el plato se colocaba encima del objeto y se solapaban.
+        /// </summary>
+        private bool IsSlotTaken(TableSurfaceSlot slot)
+        {
+            if (slot == null) return true;
+            if (slot.IsOccupied) return true;
+
+            FurnitureSocketHost socketHost = GetComponent<FurnitureSocketHost>();
+            return socketHost != null && socketHost.IsOccupied(slot.slotId);
+        }
+
+        // =========================================================================
+        // REGISTRO ESTÁTICO DE MESAS ACTIVAS (FIX_RENDIMIENTO_MESAS)
+        // La IA de ayudantes consulta este registro en lugar de ejecutar
+        // FindObjectsByType<Table>() cada 0.4 s. Se mantiene sincronizado al
+        // colocar, mover, vender, desactivar o descargar mesas porque sigue el
+        // ciclo de vida del componente (OnEnable/OnDisable/OnDestroy).
+        // =========================================================================
+
+        private static readonly List<Table> activeTables = new List<Table>();
+
+        /// <summary>
+        /// Solo en EditMode se busca en la escena si OnEnable no pobló el registro.
+        /// </summary>
+        public static IReadOnlyList<Table> ActiveTables
+        {
+            get
+            {
+                PruneActiveTables();
+                if (Application.isPlaying || activeTables.Count > 0) return activeTables;
+                return QuerySceneTablesFallback();
+            }
+        }
+
+        private static void RegisterActiveTable(Table table)
+        {
+            if (table == null) return;
+
+            for (int i = activeTables.Count - 1; i >= 0; i--)
+            {
+                Table existing = activeTables[i];
+                if (existing == null)
+                {
+                    activeTables.RemoveAt(i);
+                    continue;
+                }
+                if (existing == table) return; // sin duplicados
+            }
+
+            activeTables.Add(table);
+        }
+
+        private static void UnregisterActiveTable(Table table)
+        {
+            for (int i = activeTables.Count - 1; i >= 0; i--)
+            {
+                Table existing = activeTables[i];
+                if (existing == null || existing == table)
+                {
+                    activeTables.RemoveAt(i);
+                }
+            }
+        }
+
+        private static void PruneActiveTables()
+        {
+            for (int i = activeTables.Count - 1; i >= 0; i--)
+            {
+                Table table = activeTables[i];
+                if (table == null || !table.isActiveAndEnabled)
+                {
+                    activeTables.RemoveAt(i);
+                }
+            }
+        }
+
+        private static IReadOnlyList<Table> QuerySceneTablesFallback()
+        {
+#if UNITY_6000_0_OR_NEWER
+            Table[] sceneTables = FindObjectsByType<Table>();
+#elif UNITY_2023_1_OR_NEWER
+            Table[] sceneTables = FindObjectsByType<Table>(FindObjectsSortMode.None);
+#else
+            Table[] sceneTables = FindObjectsOfType<Table>();
+#endif
+            return sceneTables != null ? sceneTables : System.Array.Empty<Table>();
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetActiveTableRegistry()
+        {
+            activeTables.Clear();
+            UnityEngine.SceneManagement.SceneManager.sceneUnloaded -= HandleSceneUnloaded;
+            UnityEngine.SceneManagement.SceneManager.sceneUnloaded += HandleSceneUnloaded;
+        }
+
+        private static void HandleSceneUnloaded(UnityEngine.SceneManagement.Scene scene)
+        {
+            for (int i = activeTables.Count - 1; i >= 0; i--)
+            {
+                Table table = activeTables[i];
+                if (table == null || table.gameObject == null || table.gameObject.scene == scene)
+                {
+                    activeTables.RemoveAt(i);
+                }
+            }
+        }
+
+        private void OnEnable()
+        {
+            RegisterActiveTable(this);
+        }
+
+        private void OnDisable()
+        {
+            UnregisterActiveTable(this);
         }
 
         private void Start()
@@ -469,11 +697,52 @@ namespace VillaDelChef.Restaurant
             EnsureNumberDisplay();
         }
 
+        /// <summary>
+        /// Al rotar la huella de la mesa (3x2 ↔ 2x3) cambian las celdas perimetrales:
+        /// se re-escanean las sillas adyacentes y se re-orientan las ya vinculadas.
+        /// </summary>
+        public override void Rotate()
+        {
+            if (BlocksBuilding) return;
+            if (!TryRotate() || GridManager.Instance == null) return;
+            chairs.RemoveAll(c => c == null);
+            // El lado que se acorta puede dejar sillas fuera del nuevo perímetro.
+            for (int i = chairs.Count - 1; i >= 0; i--)
+            {
+                Chair chair = chairs[i];
+                if (chair == null) continue;
+                Vector2Int offset = chair.gridPosition - gridPosition;
+                if (offset.x >= -1 && offset.x <= CurrentSizeX &&
+                    offset.y >= -1 && offset.y <= CurrentSizeY) continue;
+                UnregisterChair(chair);
+                chair.AutoDetectAdjacentTable();
+            }
+            AutoDetectAdjacentChairs();
+        }
+
         public bool RegisterChair(Chair chair)
         {
             if (chair == null) return false;
-            if (chairs.Contains(chair)) return true;
-            if (chairs.Count >= Capacity) return false;
+            chairs.RemoveAll(c => c == null);
+            if (chairs.Contains(chair))
+            {
+                // Una silla ya serializada en la lista debe re-orientarse hacia la
+                // mesa: antes el early-return dejaba rotationDegrees en 0 (mirando
+                // al sur) y el comensal se sentaba de espaldas a la mesa.
+                chair.attachedTable = this;
+                chair.UpdateChairFacing(this);
+                return true;
+            }
+            if (chairs.Count >= Capacity)
+            {
+                // Mesa llena: no vincular, pero orientar hacia esta mesa si la silla
+                // está huérfana para evitar dejarla sin orientación válida.
+                if (chair.attachedTable == null)
+                {
+                    chair.UpdateChairFacing(this);
+                }
+                return false;
+            }
 
             chairs.Add(chair);
             chair.attachedTable = this;
@@ -489,8 +758,9 @@ namespace VillaDelChef.Restaurant
             {
                 chairs.Remove(chair);
                 if (chair.attachedTable == this) chair.attachedTable = null;
-                RebindChairsToSlots();
 
+                // Desparentar ANTES de re-vincular: RebindChairsToSlots adopta sillas hijas
+                // del transform y volvería a meter en la mesa la silla que se está retirando.
                 // NUNCA intentar reparentar si la silla o la mesa están siendo destruidas, o si la escena se está descargando
                 if (reparent && !chair.IsBeingDestroyed && !this.IsBeingDestroyed && chair.gameObject != null && chair.gameObject.scene.isLoaded)
                 {
@@ -498,6 +768,16 @@ namespace VillaDelChef.Restaurant
                     {
                         chair.transform.SetParent(transform.parent, true);
                     }
+                }
+
+                RebindChairsToSlots();
+
+                // Si se liberó capacidad, reintentar vincular sillas adyacentes huérfanas.
+                // Se excluye la silla recién desvinculada: sigue ocupando su celda hasta que
+                // BuildManager la registre fuera de la grilla y no debe re-adoptarse sola.
+                if (!IsBeingDestroyed && !chair.IsBeingDestroyed && chairs.Count < Capacity && GridManager.Instance != null)
+                {
+                    AutoDetectAdjacentChairs(chair);
                 }
             }
         }
@@ -528,14 +808,60 @@ namespace VillaDelChef.Restaurant
         }
 
         /// <summary>
+        /// Restaura exactamente las sillas originales de la mesa (por instancia), usado al cancelar
+        /// un movimiento. No reasocia por proximidad: preserva el vínculo original.
+        /// </summary>
+        public void RestoreChairLinks(System.Collections.Generic.IList<Chair> originalChairs)
+        {
+            UnlinkAllChairs(reparent: false);
+
+            if (originalChairs == null) return;
+
+            for (int i = 0; i < originalChairs.Count; i++)
+            {
+                Chair chair = originalChairs[i];
+                if (chair == null || chair.IsBeingDestroyed) continue;
+
+                if (chair.attachedTable != null && chair.attachedTable != this)
+                {
+                    chair.attachedTable.UnregisterChair(chair, reparent: false);
+                }
+
+                if (chairs.Contains(chair))
+                {
+                    chair.attachedTable = this;
+                    chair.UpdateChairFacing(this);
+                    continue;
+                }
+
+                if (chairs.Count >= Capacity) break;
+
+                chairs.Add(chair);
+                chair.attachedTable = this;
+                chair.UpdateChairFacing(this);
+            }
+
+            RebindChairsToSlots();
+        }
+
+        /// <summary>
         /// Escanea el perímetro contiguo a la mesa en el GridManager para vincular sillas adyacentes
         /// automáticamente hasta alcanzar la capacidad máxima (Capacity) de la mesa.
+        /// <paramref name="excludeChair"/> permite ignorar una silla concreta que se está
+        /// desvinculando (mover/vender/guardar): sin esta exclusión el re-escaneo la volvía a
+        /// adoptar en la misma operación y quedaba ligada a dos mesas.
         /// </summary>
-        public void AutoDetectAdjacentChairs()
+        public void AutoDetectAdjacentChairs(Chair excludeChair = null)
         {
             if (GridManager.Instance == null) return;
 
             chairs.RemoveAll(c => c == null);
+            // Las mesas precargadas pueden estar completas antes de escanear la grilla.
+            foreach (var seat in chairs)
+            {
+                seat.attachedTable = this;
+                seat.UpdateChairFacing(this);
+            }
 
             int startX = gridPosition.x;
             int startY = gridPosition.y;
@@ -551,15 +877,24 @@ namespace VillaDelChef.Restaurant
                     if (x >= startX && x < startX + width && y >= startY && y < startY + height)
                         continue;
 
-                    if (chairs.Count >= Capacity) return;
-
                     var cell = GridManager.Instance.GetCell(x, y);
-                    if (cell != null && cell.occupyingObject is Chair chair)
+                    if (cell == null || !(cell.occupyingObject is Chair chair)) continue;
+                    if (chair == excludeChair) continue;
+
+                    if (chairs.Count >= Capacity)
                     {
-                        if (chair.attachedTable == null || chair.attachedTable == this)
+                        // Mesa llena: pedir a la silla huérfana que reevalúe su mesa más cercana
+                        // (puede vincularse a otra mesa con capacidad u orientarse a la más cercana).
+                        if (chair.attachedTable == null)
                         {
-                            RegisterChair(chair);
+                            chair.AutoDetectAdjacentTable();
                         }
+                        continue;
+                    }
+
+                    if (chair.attachedTable == null || chair.attachedTable == this)
+                    {
+                        RegisterChair(chair);
                     }
                 }
             }
@@ -647,6 +982,12 @@ namespace VillaDelChef.Restaurant
             }
         }
 
+        public bool BlocksBuilding => tableState != TableState.Available || needsCleaning ||
+            isReserved || isCleaningReserved || isOrderTakingReserved || currentCustomer != null ||
+            currentParty != null || pendingDinerOrders.Count > 0 || servedDish != null ||
+            placedDishes.Exists(d => d != null) || surfaceSlots.Exists(slot => slot != null && slot.IsOccupied) ||
+            chairs.Exists(c => c != null && c.isOccupied);
+
         public bool HasAvailableChair()
         {
             if (isReserved || needsCleaning || isCleaningReserved || tableState != TableState.Available) return false;
@@ -712,12 +1053,17 @@ namespace VillaDelChef.Restaurant
         {
             if (currentParty == party)
             {
+                // Si la mesa ya prestó servicio (puestos servidos/comidos o vajilla puesta),
+                // no puede volver a Available con platos sucios aunque la reserva la cancele
+                // un tercero (p. ej. ServiceRecoveryPresenter): debe quedar sucia y limpiable.
+                bool hadService = HasServedTableState();
                 if (party != null && party.members != null)
                 {
                     pendingDinerOrders.RemoveAll(order => order.customer != null && party.members.Contains(order.customer));
                 }
                 currentParty = null;
                 isReserved = false;
+                isOrderTakingReserved = false;
                 foreach (var chair in chairs)
                 {
                     if (chair != null) chair.SetOccupied(false);
@@ -726,9 +1072,31 @@ namespace VillaDelChef.Restaurant
                 tableCoordinatedDish = null;
                 if (tableState != TableState.Dirty && tableState != TableState.Cleaning && !needsCleaning)
                 {
-                    tableState = pendingDinerOrders.Exists(order => !order.isServed) ? TableState.WaitingFood : TableState.Available;
+                    bool unservedOrdersRemain = pendingDinerOrders.Exists(order => !order.isServed);
+                    if (hadService && !unservedOrdersRemain)
+                    {
+                        MarkDirty();
+                    }
+                    else
+                    {
+                        tableState = unservedOrdersRemain ? TableState.WaitingFood : TableState.Available;
+                    }
                 }
             }
+        }
+
+        /// <summary>
+        /// Indica si la mesa ya prestó servicio (platos servidos/comidos, vajilla en
+        /// superficie o comandas entregadas), de modo que deba pasar por limpieza
+        /// antes de volver a usarse.
+        /// </summary>
+        private bool HasServedTableState()
+        {
+            if (servedDish != null) return true;
+            if (placedDishes != null && placedDishes.Exists(d => d != null)) return true;
+            if (surfaceSlots != null && surfaceSlots.Exists(s => s != null && s.IsOccupied)) return true;
+            if (pendingDinerOrders != null && pendingDinerOrders.Exists(o => o != null && o.isServed)) return true;
+            return false;
         }
 
         public void ReserveForCustomer(CustomerController customer)
@@ -745,6 +1113,8 @@ namespace VillaDelChef.Restaurant
         public void CancelCustomerReservation(CustomerController customer)
         {
             RemoveDinerOrder(customer);
+            if (currentCustomer != null && currentCustomer != customer) return;
+            isOrderTakingReserved = false;
             // REGLA CRÍTICA FASE 7.0.2: Si la mesa está sucia o en limpieza, NUNCA convertirla a Available accidentalmente
             if (tableState == TableState.Dirty || tableState == TableState.Cleaning || needsCleaning)
             {
@@ -755,20 +1125,17 @@ namespace VillaDelChef.Restaurant
                 return;
             }
 
-            if (currentCustomer == null || currentCustomer == customer)
-            {
-                currentCustomer = null;
-                isReserved = false;
-                tableState = TableState.Available;
-                currentOrder = null;
-                tableCoordinatedDish = null;
-                needsCleaning = false;
-                isCleaningReserved = false;
+            currentCustomer = null;
+            isReserved = false;
+            tableState = TableState.Available;
+            currentOrder = null;
+            tableCoordinatedDish = null;
+            needsCleaning = false;
+            isCleaningReserved = false;
 
-                foreach (var chair in chairs)
-                {
-                    if (chair != null) chair.SetOccupied(false);
-                }
+            foreach (var chair in chairs)
+            {
+                if (chair != null) chair.SetOccupied(false);
             }
         }
 
@@ -897,7 +1264,7 @@ namespace VillaDelChef.Restaurant
             return false;
         }
 
-        public void PlaceDish(DishInstance dish, Customers.CustomerController targetCustomer = null)
+        public bool PlaceDish(DishInstance dish, Customers.CustomerController targetCustomer = null)
         {
             DinerOrderInfo matchingOrder = null;
             if (dish != null && pendingDinerOrders != null && pendingDinerOrders.Count > 0)
@@ -921,7 +1288,7 @@ namespace VillaDelChef.Restaurant
                 if (matchingOrder == null)
                 {
                     Debug.LogWarning("[Table] El plato no coincide con ningun pedido pendiente; la mesa lo rechazo.");
-                    return;
+                    return false;
                 }
             }
 
@@ -946,7 +1313,11 @@ namespace VillaDelChef.Restaurant
                     Vector3 targetLocalPos = dishSpot != null ? dishSpot.localPosition : new Vector3(0f, 0.2f, 0f);
                     dish.transform.localPosition = targetLocalPos;
                     dish.RefreshPresentationScale();
-                    dish.motionAnimator?.RecalibrateOrigin(dish.transform.localPosition);
+                    var placedDishMotion = dish.motionAnimator;
+                    if (placedDishMotion != null)
+                    {
+                        placedDishMotion.RecalibrateOrigin(dish.transform.localPosition);
+                    }
                     dish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.OnTable);
                 }
 
@@ -960,7 +1331,8 @@ namespace VillaDelChef.Restaurant
                     FulfillDinerOrder(matchingOrder, dish);
                 }
 
-                Save.SaveManager.ExistingInstance?.MarkDirty();
+                var placeSaveManager = Save.SaveManager.ExistingInstance;
+                if (placeSaveManager != null) placeSaveManager.MarkDirty();
             }
 
             if (pendingDinerOrders != null && pendingDinerOrders.Count > 0)
@@ -980,6 +1352,13 @@ namespace VillaDelChef.Restaurant
             {
                 tableState = TableState.Eating;
             }
+            return true;
+        }
+
+        private float ServingSide(TableSurfaceSlot slot, float pieceScale, float scaleX, float scaleY)
+        {
+            bool sharedColumn = CurrentSizeX <= 2 && (slot.slotId == "North" || slot.slotId == "South");
+            return (sharedColumn ? 0.32f : 0.60f) * pieceScale * Mathf.Min(1f, Mathf.Min(scaleX, scaleY));
         }
 
         private void PlaceDishOnSlotInternal(DishInstance dish, TableSurfaceSlot slot)
@@ -993,7 +1372,7 @@ namespace VillaDelChef.Restaurant
             FurnitureSocketHost socketHost = GetComponent<FurnitureSocketHost>();
             Transform anchor = null;
             float dishOffsetY = 0.0140625f * pieceScale * scaleY;
-            int dishOrder = baseOrder + 4;
+            int dishOrder = Mathf.Max(baseOrder + 4, 9);
 
             if (socketHost != null)
             {
@@ -1002,7 +1381,7 @@ namespace VillaDelChef.Restaurant
                     slot.slotId,
                     dish.gameObject,
                     new Vector3(0f, dishOffsetY, 0f),
-                    sortingOrderOverride: dishOrder);
+                    sortingOrderOverride: dishOrder, alignToSupportPoint: false);
             }
 
             slot.placedDish = dish;
@@ -1041,9 +1420,13 @@ namespace VillaDelChef.Restaurant
                 }
             }
 
-            // Emplatado V1: ajustar caja visible <= 0.21 x 0.18125 (50% en 1x1), sin rebote 1.35
-            dish.SetCustomSurfaceFit(new Vector2(0.21f * pieceScale * scaleX, 0.18125f * pieceScale * scaleY));
-            dish.motionAnimator?.RecalibrateOrigin(dish.transform.localPosition);
+            float side = ServingSide(slot, pieceScale, scaleX, scaleY);
+            dish.SetCustomSurfaceFit(Vector2.one * side);
+            var slottedDishMotion = dish.motionAnimator;
+            if (slottedDishMotion != null)
+            {
+                slottedDishMotion.RecalibrateOrigin(dish.transform.localPosition);
+            }
             dish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.OnTable);
 
             EnsurePlaceSettingVisual(slot, anchor, baseOrder, hostSortLayerID, pieceScale, scaleX, scaleY, isEmptyDirty: false);
@@ -1183,8 +1566,9 @@ namespace VillaDelChef.Restaurant
 
             // En Emplatado_V1.md: d = -1 para West (O) y +1 para las demás sillas.
             float d = string.Equals(slot.slotId, "West", System.StringComparison.OrdinalIgnoreCase) ? -1f : 1f;
-            float sx = pieceScale * scaleX;
-            float sy = pieceScale * scaleY;
+            float side = ServingSide(slot, pieceScale, scaleX, scaleY);
+            float sx = side / 0.60f;
+            float sy = sx;
 
             Sprite individualSprite = UsesElquiIndividual()
                 ? LoadServingSprite(ref cachedIndividualElqui, "individual_elqui")
@@ -1203,30 +1587,30 @@ namespace VillaDelChef.Restaurant
             // TODO(Codex): Proveer sprite dedicado 'plato_sucio.png' para el estado EmptyDirty (actualmente reutiliza plato_loza).
             Color plateTint = isEmptyDirty ? new Color(0.92f, 0.88f, 0.82f, 1f) : Color.white;
 
-            // Capas exactas Emplatado_V1.md: individual (B+1) < cubiertos (B+2) < plato_loza (B+3) < comida (B+4) < vaso_agua (B+6)
+            // Capas exactas Emplatado_V1.md: individual (B+1) < cubiertos (B+2) < plato_loza (B+3) < comida (max(B+4, 9)) < vaso_agua (max(B+6, 10))
             ConfigureServingPiece(
                 settingT, "Individual", individualSprite,
                 Vector3.zero,
-                new Vector2(0.3125f * sx, 0.21875f * sy),
+                new Vector2(0.64f * sx, 0.48f * sy),
                 hostSortLayerID, baseOrder + 1, Color.white);
 
             ConfigureServingPiece(
                 settingT, "Cubiertos", cubiertosSprite,
-                new Vector3(-d * 0.196875f * sx, 0f, 0f),
+                new Vector3(-d * 0.28f * sx, 0f, 0f),
                 new Vector2(0.0625f * sx, 0.16875f * sy),
                 hostSortLayerID, baseOrder + 2, Color.white);
 
             ConfigureServingPiece(
                 settingT, "PlatoLoza", platoLozaSprite,
                 Vector3.zero,
-                new Vector2(0.25f * sx, 0.25f * sy),
+                Vector2.one * (side * 1.04f),
                 hostSortLayerID, baseOrder + 3, plateTint);
 
             ConfigureServingPiece(
                 settingT, "VasoAgua", vasoAguaSprite,
-                new Vector3(d * 0.20625f * sx, 0.015625f * sy, 0f),
+                new Vector3(d * 0.23f * sx, 0.21f * sy, 0f),
                 new Vector2(0.125f * sx, 0.15625f * sy),
-                hostSortLayerID, baseOrder + 6, Color.white);
+                hostSortLayerID, Mathf.Max(baseOrder + 6, 10), Color.white);
         }
 
         private void UpdatePaneraVisual(
@@ -1311,7 +1695,8 @@ namespace VillaDelChef.Restaurant
             if (targetSlot != null)
             {
                 TransitionSlotToEmptyDirty(targetSlot);
-                Save.SaveManager.ExistingInstance?.MarkDirty();
+                var eatenSaveManager = Save.SaveManager.ExistingInstance;
+                if (eatenSaveManager != null) eatenSaveManager.MarkDirty();
             }
         }
 
@@ -1326,7 +1711,7 @@ namespace VillaDelChef.Restaurant
                 if (servedDish == d) servedDish = null;
 
                 FurnitureSocketHost socketHost = GetComponent<FurnitureSocketHost>();
-                socketHost?.ReleaseItem(d.gameObject);
+                if (socketHost != null) socketHost.ReleaseItem(d.gameObject);
 
                 if (Application.isPlaying) Destroy(d.gameObject);
                 else DestroyImmediate(d.gameObject);
@@ -1396,6 +1781,7 @@ namespace VillaDelChef.Restaurant
             tableState = TableState.Dirty;
             needsCleaning = true;
             isCleaningReserved = false;
+            isOrderTakingReserved = false;
             currentCustomer = null;
 
             // Convertir cualquier plato aún servido en plato vacío/sucio persistente sobre la mesa
@@ -1434,7 +1820,8 @@ namespace VillaDelChef.Restaurant
                 if (chair != null) chair.SetOccupied(false);
             }
 
-            Save.SaveManager.ExistingInstance?.MarkDirty();
+            var dirtySaveManager = Save.SaveManager.ExistingInstance;
+            if (dirtySaveManager != null) dirtySaveManager.MarkDirty();
         }
 
         public void StartCleaning()
@@ -1454,13 +1841,17 @@ namespace VillaDelChef.Restaurant
 
             currentOrder = null;
             currentCustomer = null;
+            currentParty = null;
             tableCoordinatedDish = null;
             pendingDinerOrders.Clear();
+            isOrderTakingReserved = false;
             isReserved = false;
             isCleaningReserved = false;
             needsCleaning = false;
             tableState = TableState.Available;
-            Save.SaveManager.ExistingInstance?.MarkDirty();
+            ClearPlayerFocus();
+            var finishSaveManager = Save.SaveManager.ExistingInstance;
+            if (finishSaveManager != null) finishSaveManager.MarkDirty();
         }
 
         public void ClearAllPlacedDishes()
@@ -1473,7 +1864,7 @@ namespace VillaDelChef.Restaurant
                 {
                     if (d != null)
                     {
-                        socketHost?.ReleaseItem(d.gameObject);
+                        if (socketHost != null) socketHost.ReleaseItem(d.gameObject);
                         if (Application.isPlaying) Destroy(d.gameObject);
                         else DestroyImmediate(d.gameObject);
                     }
@@ -1483,7 +1874,7 @@ namespace VillaDelChef.Restaurant
 
             if (servedDish != null)
             {
-                socketHost?.ReleaseItem(servedDish.gameObject);
+                if (socketHost != null) socketHost.ReleaseItem(servedDish.gameObject);
                 if (Application.isPlaying) Destroy(servedDish.gameObject);
                 else DestroyImmediate(servedDish.gameObject);
             }
@@ -1494,7 +1885,12 @@ namespace VillaDelChef.Restaurant
                 foreach (var slot in surfaceSlots)
                 {
                     if (slot == null) continue;
-                    socketHost?.Release(slot.slotId);
+                    // Solo liberar plazas de servicio: la plaza central puede alojar un
+                    // aparato/prop ajeno a la vajilla y no debe desvincularse al limpiar.
+                    if (slot.placedDish != null || slot.servingState != TableSlotServingState.Empty)
+                    {
+                        if (socketHost != null) socketHost.Release(slot.slotId);
+                    }
                     slot.placedDish = null;
                     slot.servingState = TableSlotServingState.Empty;
                     slot.servedRecipeID = "";
@@ -1631,6 +2027,46 @@ namespace VillaDelChef.Restaurant
                 }
             }
 
+            // Al recargar/reiniciar la escena no existe un CustomerController vivo
+            // vinculado a esta mesa. Liberar reservas transitorias evita bloqueos.
+            isReserved = false;
+            isOrderTakingReserved = false;
+            isCleaningReserved = false;
+            currentCustomer = null;
+            currentParty = null;
+            pendingDinerOrders.Clear();
+            currentOrder = null;
+            tableCoordinatedDish = null;
+
+            // Platos "Served" sin comensal persistido: no se puede continuar ni cobrar
+            // tras recarga. Se convierten a sucio para liberar la mesa (el cobro perdido
+            // en ese punto requeriría persistir la sesión del cliente: fuera de alcance
+            // sin cambios en SaveData).
+            if (anyRestoredServed)
+            {
+                anyRestoredDirty = true;
+                if (surfaceSlots != null)
+                {
+                    for (int i = 0; i < surfaceSlots.Count; i++)
+                    {
+                        var slot = surfaceSlots[i];
+                        if (slot == null) continue;
+                        if (slot.servingState == TableSlotServingState.Served || slot.placedDish != null)
+                        {
+                            if (slot.placedDish != null)
+                            {
+                                if (Application.isPlaying) Destroy(slot.placedDish.gameObject);
+                                else DestroyImmediate(slot.placedDish.gameObject);
+                                slot.placedDish = null;
+                            }
+                            TransitionSlotToEmptyDirty(slot);
+                        }
+                    }
+                }
+                if (placedDishes != null) placedDishes.Clear();
+                servedDish = null;
+            }
+
             if (entry.isDirty || anyRestoredDirty)
             {
                 needsCleaning = true;
@@ -1644,11 +2080,6 @@ namespace VillaDelChef.Restaurant
                 {
                     CreateDefaultDirtyVisual();
                 }
-            }
-            else if (anyRestoredServed)
-            {
-                needsCleaning = false;
-                tableState = TableState.Eating;
             }
 
             hasRestoredServingFromSave = true;
@@ -1717,7 +2148,8 @@ namespace VillaDelChef.Restaurant
         private void TryRestoreServingFromSaveManager()
         {
             if (hasRestoredServingFromSave) return;
-            var save = Save.SaveManager.ExistingInstance?.CurrentSave;
+            var restoreSaveManager = Save.SaveManager.ExistingInstance;
+            var save = restoreSaveManager != null ? restoreSaveManager.CurrentSave : null;
             if (save == null || save.tableServings == null || save.tableServings.Count == 0) return;
 
             var match = FindMatchingServingEntry(save.tableServings, this);
@@ -1787,6 +2219,7 @@ namespace VillaDelChef.Restaurant
 
         protected override void OnDestroy()
         {
+            UnregisterActiveTable(this);
             IsBeingDestroyed = true;
             ClearAllPlacedDishes();
             UnlinkAllChairs(reparent: false);

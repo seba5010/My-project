@@ -1,0 +1,50 @@
+TAREA VERIF_VARIANTES_r1 (programa Python con Pillow; entrega un script completo).
+
+OBJETIVO
+Escribir `verificar_variantes.py`: una herramienta de línea de comandos, en Python 3 con la biblioteca Pillow (`PIL.Image`) y biblioteca estándar (sin numpy, sin paquetes extra), que valide las variantes horarias PNG de una carpeta.
+
+USO
+    python verificar_variantes.py <carpeta>
+- Recibe exactamente 1 argumento: la ruta de una carpeta.
+- Si faltan argumentos, sobran, o la ruta no es una carpeta existente: mensaje claro y salir con código 1.
+- Solo lee archivos; NUNCA modifica, crea ni borra nada.
+- Escanea únicamente los `.png` del nivel superior de la carpeta (no recursivo; extensión comparada sin distinguir mayúsculas).
+
+AGRUPACIÓN POR NOMBRE
+Cada archivo `<stem>.png` pertenece a un grupo:
+- Si `<stem>` termina en alguno de estos sufijos de variante, la base es `<stem>` sin el sufijo y la variante es el sufijo:
+  `_dawn`, `_sunset`, `_night_lit`, `_night_unlit`, `_night`, `_closed`, `_closed_lit`.
+- Si no termina en ninguno, el archivo es la BASE del grupo cuyo nombre es `<stem>` (variante "base").
+Ejemplos:
+- `facade_supermercado_acuenta.png` = base `facade_supermercado_acuenta`.
+- `facade_supermercado_acuenta_dawn.png` = variante `_dawn` de la base `facade_supermercado_acuenta`.
+- `facade_supermercado_acuenta_night_lit.png` = variante `_night_lit` de esa misma base.
+- `supermercados_v1_comparativa.png` = base sin variantes → se IGNORA completamente: no es error, no cuenta como fallo, no aparece como falla y NO hace fallar el exit code.
+- Un grupo que solo tiene archivos de variante y NO tiene PNG base es un ERROR (falta la base) y debe reportarse como falla.
+
+QUÉ SE VALIDA (para cada grupo que tenga base y al menos una variante)
+1. Misma dimensión (ancho y alto) entre la base y cada variante. Si difiere: reportar la discrepancia (ancho×alto base vs ancho×alto variante) como FALLA de esa variante; no intentar comparar píxeles de imágenes de distinto tamaño (evitar que `zip` recorte silenciosamente).
+2. Misma silueta: se considera silueta al conjunto de píxeles con canal alfa > 0 (estrictamente mayor que 0; NO comparar el valor exacto del alfa ni los colores RGB). Se compara la silueta de la variante contra la silueta de la base, píxel por píxel. Si hay píxeles de silueta distintos, reportar el número exacto de píxeles distintos como FALLA de esa variante.
+3. Convertir siempre a RGBA (`img.convert("RGBA")`) para leer el canal alfa con seguridad, aunque el PNG sea RGB, P, LA, etc.
+4. Si un PNG no se puede abrir o está corrupto, reportar el error como falla y continuar con los demás (no abortar con traceback).
+
+SALIDA
+- Imprimir una tabla de texto legible en consola (solo caracteres ASCII en la salida, sin bordes Unicode ni emojis, para evitar problemas de codificación en consola de Windows). Una fila por variante verificada, con al menos: base, variante, tamaño base, tamaño variante, resultado (OK / FALLA) y motivo o número de píxeles distintos. Por ejemplo:
+
+BASE                               VARIANTE       TAM BASE  TAM VAR   RESULTADO
+facade_supermercado_acuenta        _dawn          96x80     96x80     OK
+...                                ...            ...       ...       FALLA silueta distinta: 1 px
+
+- Al final, una línea de resumen con total de variantes verificadas, total de fallas y grupos ignorados (bases sin variantes), y una línea `RESULTADO: OK` o `RESULTADO: FALLA`.
+
+CÓDIGO DE SALIDA
+- Exit 0 si todas las variantes verificadas son válidas (aunque se hayan ignorado bases sin variantes o la carpeta no tenga grupos que verificar).
+- Exit 1 si existe al menos una falla: tamaño distinto, silueta distinta, variante sin base, PNG ilegible, o argumento/ruta inválidos.
+- El script debe ser ejecutable con `if __name__ == "__main__": sys.exit(main())`.
+
+CASOS DE PRUEBA CONOCIDOS (para tu diseño)
+- Carpeta positiva `_Drop_Archive/supermercados_v1/`: 4 bases (`facade_supermercado_acuenta`, `facade_supermercado_alquinta`, `facade_supermercado_rivera`, `facade_supermercado_unimarc`) × 4 variantes (`_dawn`, `_sunset`, `_night_lit`, `_night_unlit`) = 16 comparaciones OK, más `supermercados_v1_comparativa.png` ignorado. Debe salir exit 0.
+- Carpeta negativa de prueba: una base y una variante `_dawn` del mismo tamaño pero con 1 píxel de silueta distinto (alfa 0 vs >0) → FALLA, reporta 1 px, exit 1. Otra variante `_sunset` con distinto tamaño (p. ej. 33x32 vs 32x32) → FALLA por tamaño, exit 1.
+
+FORMATO DE RESPUESTA
+Responde en español, con una explicación de una frase y luego UN ÚNICO bloque de código ```python ... ``` con el script completo (no fragmentos, no pseudocódigo, sin código fuera del bloque).

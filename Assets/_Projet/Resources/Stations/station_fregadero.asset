@@ -15,7 +15,7 @@ MonoBehaviour:
   spriteFront: {fileID: 21300000, guid: 7c225309033b02b4bbf5d9c88f80144a, type: 3}
   spriteBack: {fileID: 21300000, guid: bee116d149108d073c6e83c48ae070be, type: 3}
   spriteSideRight: {fileID: 21300000, guid: 59e7e4b95f54bf056e3bfa433b670624, type: 3}
-  spriteSideLeft: {fileID: 0}
+  spriteSideLeft: {fileID: 21300000, guid: 3585633227d34083b540e0c2b9579265, type: 3}
   stationID: station_fregadero
   stationName: Fregadero Doble
   stationType: 8

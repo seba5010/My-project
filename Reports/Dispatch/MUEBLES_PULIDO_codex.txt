@@ -1,0 +1,21 @@
+TAREA MUEBLES_PULIDO (Codex, TAREA CRITICA DE ARTE, esfuerzo alto en calidad). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raiz. Lee AGENTS.md (reglas 5, 6 y 8 sobre calidad: el dueno NO acepta disenos simples, planos ni tipo placeholder), Reports/L4_12/AGY/GUIA_ESTILO_COCINA.md y Reports/L4_12/AGY/MUEBLES_REDISENO.md. Mira la hoja Reports/L4_12/COCINA/muebles_redisenados.png.
+
+ESTADO: tu rediseno ya esta integrado al juego (Art y Resources/Furniture/Unidos). La mesa de amasado la redibujo el director y el dueno la aprobo ("esta mejor"): esta integrada, usala como referencia de nivel de detalle y no la toques salvo sus variantes unidas. El director dejo BORRADORES de refrigerador y molino en Candidatos/MueblesRediseno/_borrador_director/ (con previews a 10x): evalualos; puedes usarlos como base y mejorarlos, o rehacerlos si los tuyos quedan mejor. Las tareas MUEBLES_FUSION y ANIM_COCCION ya cambiaron la olla y el congelador: respeta lo que hicieron.
+
+REVISION DEL DUENO sobre tu rediseno: "ahi unos que estan decentes y otros que los veo feo basicos; el de la mesa de amasado lo veo basico por ejemplo". Los decentes (no los empeores, solo retoca si hace falta coherencia): stove_01, station_horno_industrial, station_freidora, station_fregadero, station_procesador, station_microondas, waste_bin.
+
+MEJORAR A FONDO (en Candidatos/MueblesRediseno/, frente y _back, mismas dimensiones de lienzo):
+1. station_mesaamasado: YA RESUELTA por el director (no la redibujes). Debe verse como mesa de amasado artesanal: cubierta gruesa de madera noble con vetas, nudos y desgaste en cantos, harina espolvoreada, masa amasada sobre la tabla, rodillo de madera, cuchillo de chef sobre tabla de picar, patas torneadas o con travesanos y herrajes, repisa inferior con saco de harina con costuras y cuenco. Madera con 5-6 tonos y la luz de la guia.
+2. kitchen_worktop: meson de acero plano; agregar canto biselado con brillo, puertas con tiradores, junta y zocalo, y algo de mise-en-place encima (tabla, contenedores) solo si no rompe la union con los vecinos.
+3. station_congelador: color crema que no calza con el acero. Arcon de acero de la misma paleta, tapa con burlete, manilla, rejilla de ventilacion, panel de temperatura con escarcha leve.
+4. station_refrigerador: hoy muy simple. Puertas de acero con reflejos, manillas verticales, display digital, rejilla inferior, bisagras, sellos.
+5. station_molino: molino de grano con tolva de madera, piedra o mecanismo visible, manivela, saco y harina cayendo.
+6. counter_delivery y cart_service_wood_front: acercarlos a la guia (misma madera que la mesa de amasado, mismos contornos), con detalle de campana de servicio, platos, timbre.
+7. grill_01: hoy se lee confuso; parrilla de hierro con rejilla clara, brasas, carnes, chimenea o campana pequena, mantiene su funcion.
+8. Todas las _back: que no sean cajas planas; paneles con tornillos, rejillas, cables, etiquetas, mismas sombras.
+Regla: parte del PNG actual, conserva identidad y funcion; nada de plantillas genericas. Regenera las variantes unidas afectadas en Candidatos/MueblesRediseno/Unidos/.
+
+ENTREGA: hoja Candidatos/MueblesRediseno/lamina_pulido.png con cada pieza mejorada ANTES (tu rediseno) y DESPUES a 4x, mas las paredes sur y norte armadas sobre damero. Revisala tu mismo a 4x; si alguna sigue viendose basica, repitela antes de entregar. Informe Reports/L4_12/AGY/MUEBLES_PULIDO.md. Conserva copia de tu version anterior en Candidatos/MueblesRediseno/_v1/.
+Despues de revisar tu lamina, INTEGRA: copia cada pieza mejorada sobre el PNG real que usa el juego (mismas rutas que en tu informe MUEBLES_REDISENO.md / respaldo Reports/L4_12/MUEBLES/respaldo_rediseno_1218/) solo si tiene exactamente las mismas dimensiones, y las variantes unidas a Resources/Furniture/Unidos/. Respaldo previo de lo que reemplaces en Reports/L4_12/MUEBLES/respaldo_pulido_1218/. No toques .meta existentes.
+
+PROHIBIDO: abrir o ejecutar Unity; git commit, push, reset, checkout, clean, stash, add; borrar archivos; instalar paquetes; tocar comida (Lotes 01-08), Gabriela Mistral, Torre Bauer, personajes; tocar codigo; editar .meta existentes.

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.Core;
@@ -69,6 +68,11 @@ namespace VillaDelChef.UI
         private bool _workerSubscribed = false;
         private bool _showWorkersPanel = true;
 
+        // Refresco de tarjetas acotado: 4 veces por segundo alcanza para que la
+        // paciencia visible no se vea congelada sin reconstruir la UI cada frame.
+        private const float CardRefreshInterval = 0.25f;
+        private float _cardRefreshTimer;
+
         private void Awake()
         {
             if (Instance == null)
@@ -84,8 +88,16 @@ namespace VillaDelChef.UI
 
             if (panelRoot != null) panelRoot.SetActive(false);
             if (backdropRoot != null) backdropRoot.SetActive(false);
+            if (workersPanelRoot != null) workersPanelRoot.SetActive(false);
             if (panelCanvasGroup == null && panelRoot != null) panelCanvasGroup = panelRoot.GetComponent<CanvasGroup>();
             if (panelCanvasGroup == null && panelRoot != null) panelCanvasGroup = panelRoot.AddComponent<CanvasGroup>();
+            if (panelCanvasGroup != null)
+            {
+                panelCanvasGroup.alpha = 0f;
+                panelCanvasGroup.blocksRaycasts = false;
+                panelCanvasGroup.interactable = false;
+            }
+            SetCanvasRaycasterEnabled(false);
 
             SetupCloseButton();
         }
@@ -95,6 +107,7 @@ namespace VillaDelChef.UI
             // En la ruta programática, closeButton se asigna después de AddComponent,
             // por lo que Awake se ejecutó antes de que existiera la referencia.
             SetupCloseButton();
+            EnsureScrollMasks();
             SubscribeToService();
             ApplySafeArea();
             UnityEngine.SceneManagement.SceneManager.sceneLoaded -= HandleSceneLoaded;
@@ -115,6 +128,17 @@ namespace VillaDelChef.UI
                 }
                 if (panelRoot != null) panelRoot.SetActive(false);
                 if (backdropRoot != null) backdropRoot.SetActive(false);
+                if (workersPanelRoot != null) workersPanelRoot.SetActive(false);
+                SetCanvasRaycasterEnabled(false);
+            }
+        }
+
+        private void SetCanvasRaycasterEnabled(bool enabled)
+        {
+            var raycaster = GetComponent<GraphicRaycaster>();
+            if (raycaster != null)
+            {
+                raycaster.enabled = enabled;
             }
         }
 
@@ -143,16 +167,25 @@ namespace VillaDelChef.UI
             }
 
             // Cerrar con ESC
-            if (_isOpen && Input.GetKeyDown(KeyCode.Escape))
+            if (_isOpen && EscapeRouter.TryConsume(EscapePriority.Panel))
             {
                 Close();
             }
 
-            // Actualizar tarjetas cada frame para timers de paciencia
+            // Actualizar tarjetas de forma acotada (0.25 s) para los timers de paciencia
             if (_isOpen)
             {
-                RefreshAllCards();
-                RefreshAllWorkerCards();
+                _cardRefreshTimer -= Time.unscaledDeltaTime;
+                if (_cardRefreshTimer <= 0f)
+                {
+                    _cardRefreshTimer = CardRefreshInterval;
+                    RefreshAllCards();
+                    RefreshAllWorkerCards();
+                }
+            }
+            else
+            {
+                _cardRefreshTimer = 0f;
             }
         }
 
@@ -251,6 +284,27 @@ namespace VillaDelChef.UI
             }
         }
 
+        private void EnsureScrollMasks()
+        {
+            EnsureScrollMask(scrollRect, contentContainer);
+            if (workersContentContainer != null)
+            {
+                ScrollRect workersScroll = workersContentContainer.GetComponentInParent<ScrollRect>(true);
+                EnsureScrollMask(workersScroll, workersContentContainer);
+            }
+        }
+
+        private static void EnsureScrollMask(ScrollRect sr, RectTransform content)
+        {
+            RectTransform viewport = sr != null && sr.viewport != null
+                ? sr.viewport
+                : (content != null ? content.parent as RectTransform : null);
+            if (viewport != null && viewport.GetComponent<RectMask2D>() == null && viewport.GetComponent<Mask>() == null)
+            {
+                viewport.gameObject.AddComponent<RectMask2D>();
+            }
+        }
+
         public static Vector2 CalculateResponsivePanelSize(Vector2 availableSize)
         {
             const float margin = 24f;
@@ -265,16 +319,18 @@ namespace VillaDelChef.UI
         public void Open()
         {
             if (_isOpen) return;
-            ApplySafeArea();
-            
+
             _isOpen = true;
             _targetAlpha = 1f;
+            _cardRefreshTimer = 0f;
             
             if (backdropRoot != null)
             {
                 backdropRoot.SetActive(true);
                 backdropRoot.transform.SetAsLastSibling();
             }
+            ApplySafeArea();
+            SetCanvasRaycasterEnabled(true);
 
             if (panelRoot != null)
             {
@@ -301,9 +357,14 @@ namespace VillaDelChef.UI
             {
                 panelRoot.transform.SetAsLastSibling();
             }
+            if (closeButton != null)
+            {
+                closeButton.transform.SetAsLastSibling();
+            }
+            EnsureScrollMasks();
 
             // Accesibilidad: anunciar apertura
-            FloatingTextManager.Instance?.Show("Pizarra de Comandas", transform.position + Vector3.up, Color.white);
+            if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show("Pizarra de Comandas", transform.position + Vector3.up, Color.white);
         }
 
         /// <summary>
@@ -319,11 +380,17 @@ namespace VillaDelChef.UI
             if (backdropRoot != null)
                 backdropRoot.SetActive(false);
 
+            if (panelRoot != null)
+                panelRoot.SetActive(false);
+
             if (panelCanvasGroup != null)
             {
+                panelCanvasGroup.alpha = 0f;
                 panelCanvasGroup.blocksRaycasts = false;
                 panelCanvasGroup.interactable = false;
             }
+
+            SetCanvasRaycasterEnabled(false);
 
             // Ocultar panel de ayudantes también
             if (workersPanelRoot != null)
@@ -343,22 +410,31 @@ namespace VillaDelChef.UI
         {
             if (contentContainer == null || orderCardPrefab == null) return;
 
-            // Limpiar tarjetas existentes
+            // Limpiar tarjetas existentes inmediatamente para no dejar huérfanas en layout ni EditMode
             foreach (var card in _activeCards)
             {
-                if (card != null) Destroy(card.gameObject);
+                if (card != null)
+                {
+                    card.gameObject.SetActive(false);
+                    card.transform.SetParent(null, false);
+                    if (Application.isPlaying) Destroy(card.gameObject);
+                    else DestroyImmediate(card.gameObject);
+                }
             }
             _activeCards.Clear();
 
             // Obtener órdenes activas del servicio
-            var orders = OrderBoardService.Instance?.GetActiveOrders();
+            var orders = (OrderBoardService.Instance is var orderBoardServiceRef && orderBoardServiceRef != null ? orderBoardServiceRef.GetActiveOrders() : null);
             if (orders == null || orders.Count == 0)
             {
-                UpdateEmptyState(true);
+                if (ordersCountText != null) ordersCountText.text = "Sin comandas pendientes";
+                LayoutRebuilder.ForceRebuildLayoutImmediate(contentContainer);
+                if (closeButton != null) closeButton.transform.SetAsLastSibling();
                 return;
             }
 
-            UpdateEmptyState(false);
+            if (ordersCountText != null)
+                ordersCountText.text = $"{orders.Count} comandas activas";
 
             // Crear tarjeta por cada orden
             foreach (var order in orders)
@@ -374,11 +450,17 @@ namespace VillaDelChef.UI
             {
                 scrollRect.verticalNormalizedPosition = 1f;
             }
+
+            if (closeButton != null)
+            {
+                closeButton.transform.SetAsLastSibling();
+            }
         }
 
         private void CreateOrderCard(OrderBoardService.ActiveOrderInfo order)
         {
             GameObject cardGO = Instantiate(orderCardPrefab, contentContainer);
+            if (!cardGO.activeSelf) cardGO.SetActive(true);
             var cardUI = cardGO.GetComponent<OrderCardUI>();
             
             if (cardUI == null)
@@ -399,24 +481,6 @@ namespace VillaDelChef.UI
                     card.RefreshTimer();
                 }
             }
-
-            // Actualizar contador
-            if (ordersCountText != null)
-            {
-                int activeCount = _activeCards.Count(c => c != null && 
-                    (c.OrderInfo.state == OrderBoardService.OrderState.Pending || 
-                     c.OrderInfo.state == OrderBoardService.OrderState.Cooking || 
-                     c.OrderInfo.state == OrderBoardService.OrderState.Ready));
-                ordersCountText.text = $"{activeCount} comandas activas";
-            }
-        }
-
-        private void UpdateEmptyState(bool isEmpty)
-        {
-            if (ordersCountText != null)
-            {
-                ordersCountText.text = isEmpty ? "Sin comandas pendientes" : "";
-            }
         }
 
         /// <summary>
@@ -435,7 +499,7 @@ namespace VillaDelChef.UI
             }
 
             // Feedback visual
-            FloatingTextManager.Instance?.Show(table.name, table.transform.position + Vector3.up, Color.yellow);
+            if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show(table.name, table.transform.position + Vector3.up, Color.yellow);
             
             // Opcional: cerrar pizarra tras seleccionar mesa
             // Close();
@@ -494,18 +558,26 @@ namespace VillaDelChef.UI
         {
             if (workersContentContainer == null || workerCardPrefab == null) return;
 
-            // Limpiar tarjetas existentes
+            // Limpiar tarjetas existentes inmediatamente
             foreach (var card in _activeWorkerCards)
             {
-                if (card != null) Destroy(card.gameObject);
+                if (card != null)
+                {
+                    card.gameObject.SetActive(false);
+                    card.transform.SetParent(null, false);
+                    if (Application.isPlaying) Destroy(card.gameObject);
+                    else DestroyImmediate(card.gameObject);
+                }
             }
             _activeWorkerCards.Clear();
 
             // Obtener ayudantes activos del WorkerManager
-            var workers = WorkerManager.Instance?.activeWorkers;
+            var workers = (WorkerManager.Instance is var workerManagerRef && workerManagerRef != null ? workerManagerRef.activeWorkers : null);
             if (workers == null || workers.Count == 0)
             {
                 UpdateWorkersEmptyState(true);
+                LayoutRebuilder.ForceRebuildLayoutImmediate(workersContentContainer);
+                if (closeButton != null) closeButton.transform.SetAsLastSibling();
                 return;
             }
 
@@ -520,6 +592,7 @@ namespace VillaDelChef.UI
 
             // Forzar rebuild del layout
             LayoutRebuilder.ForceRebuildLayoutImmediate(workersContentContainer);
+            if (closeButton != null) closeButton.transform.SetAsLastSibling();
         }
 
         private void CreateWorkerCard(WorkerController worker)
@@ -550,7 +623,9 @@ namespace VillaDelChef.UI
             if (workersCountText != null)
             {
                 int activeCount = _activeWorkerCards.Count;
-                workersCountText.text = $"{activeCount} ayudante{(activeCount != 1 ? "s" : "")} activo{(activeCount != 1 ? "s" : "")}";
+                string countText = $"{activeCount} ayudante{(activeCount != 1 ? "s" : "")} activo{(activeCount != 1 ? "s" : "")}";
+                if (workersCountText.text != countText)
+                    workersCountText.text = countText;
             }
         }
 
@@ -567,19 +642,23 @@ namespace VillaDelChef.UI
         {
             worker.ApplyPolicy(newPolicy);
             // Guardar en SaveData
-            if (SaveManager.Instance?.CurrentSave != null && worker.workerData != null)
+            if ((SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null) != null && worker.workerData != null)
             {
-                SaveManager.Instance.CurrentSave.workerPolicies[worker.workerData.workerID] = newPolicy?.name ?? "Equilibrado";
+                SaveManager.Instance.CurrentSave.workerPolicies[worker.workerData.workerID] = (newPolicy != null ? newPolicy.name : null) ?? "Equilibrado";
                 SaveManager.Instance.MarkDirty();
             }
             RebuildWorkerList();
         }
 
+        private WorkerPolicySO[] _cachedPolicies;
+
         // Método llamado para obtener políticas disponibles
         public WorkerPolicySO[] GetAvailablePolicies()
         {
             // Buscar todas las WorkerPolicySO en Resources
-            return Resources.LoadAll<WorkerPolicySO>("Policies");
+            if (_cachedPolicies == null || _cachedPolicies.Length == 0)
+                _cachedPolicies = Resources.LoadAll<WorkerPolicySO>("Policies");
+            return _cachedPolicies;
         }
     }
 
@@ -604,6 +683,13 @@ public class WorkerCardUI : MonoBehaviour
 
     private WorkerController _worker;
     private OrderBoardUI _boardUI;
+    private string _lastNameText;
+    private bool _hasLastState;
+    private WorkerState _lastState;
+    private bool _hasLastBlockReason;
+    private BlockReason _lastBlockReason;
+    private string _lastReasonText;
+    private WorkerPolicySO _lastPolicy;
 
     public void Initialize(WorkerController worker, OrderBoardUI boardUI)
     {
@@ -667,7 +753,7 @@ public class WorkerCardUI : MonoBehaviour
                 rt.anchorMax = Vector2.one;
                 rt.offsetMin = Vector2.zero;
                 rt.offsetMax = Vector2.zero;
-                UIFontHelper.ApplyCozyStyle(btnText, 13, textColorNormal, true);
+                UIFontHelper.ApplyCozyStyle(btnText, 14, textColorNormal, true);
                 btnText.text = "Ver ayudante";
             }
             
@@ -685,7 +771,7 @@ public class WorkerCardUI : MonoBehaviour
             CameraController2D.Instance.FocusOn(_worker.transform.position);
             if (WorkerController.ShowHelperBubbles)
             {
-                FloatingTextManager.Instance?.Show($"{_worker.workerData?.workerName ?? "Ayudante"}", _worker.transform.position + Vector3.up, Color.cyan);
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"{(_worker.workerData != null ? _worker.workerData.workerName : null) ?? "Ayudante"}", _worker.transform.position + Vector3.up, Color.cyan);
             }
         }
     }
@@ -697,29 +783,46 @@ public class WorkerCardUI : MonoBehaviour
         // Nombre del ayudante
         if (workerNameText != null)
         {
-            string policyName = _worker.workerPolicy?.policyName ?? "Equilibrado";
-            workerNameText.alignment = TextAnchor.MiddleLeft;
-            workerNameText.text = $"{_worker.workerData?.workerName ?? "Ayudante"} [{policyName}]";
-            UIFontHelper.ApplyCozyStyle(workerNameText, 15, textColorNormal, true);
+            string policyName = (_worker.workerPolicy != null ? _worker.workerPolicy.policyName : null) ?? "Equilibrado";
+            string nameText = $"{(_worker.workerData != null ? _worker.workerData.workerName : null) ?? "Ayudante"} [{policyName}]";
+            if (_lastNameText != nameText)
+            {
+                _lastNameText = nameText;
+                workerNameText.alignment = TextAnchor.MiddleLeft;
+                workerNameText.text = nameText;
+                UIFontHelper.ApplyCozyStyle(workerNameText, 15, textColorNormal, true);
+            }
         }
 
         // Estado actual
         if (workerStateText != null)
         {
-            workerStateText.alignment = TextAnchor.MiddleLeft;
-            workerStateText.text = GetStateText(_worker.currentState);
-            UIFontHelper.ApplyCozyStyle(workerStateText, 13, textColorNormal, false);
+            if (!_hasLastState || _lastState != _worker.currentState)
+            {
+                _hasLastState = true;
+                _lastState = _worker.currentState;
+                workerStateText.alignment = TextAnchor.MiddleLeft;
+                workerStateText.text = GetStateText(_worker.currentState);
+                UIFontHelper.ApplyCozyStyle(workerStateText, 14, textColorNormal, false);
+            }
         }
 
         // Razón de bloqueo
         if (blockReasonText != null)
         {
+            BlockReason blockReason = _worker.currentBlockReason;
             string reasonText = _worker.GetBlockReasonText();
-            blockReasonText.alignment = TextAnchor.MiddleLeft;
-            blockReasonText.text = reasonText;
-            
-            Color reasonColor = _worker.currentBlockReason == BlockReason.None ? textColorNormal : textColorWarning;
-            UIFontHelper.ApplyCozyStyle(blockReasonText, 12, reasonColor, false);
+            if (!_hasLastBlockReason || _lastBlockReason != blockReason || _lastReasonText != reasonText)
+            {
+                _hasLastBlockReason = true;
+                _lastBlockReason = blockReason;
+                _lastReasonText = reasonText;
+                blockReasonText.alignment = TextAnchor.MiddleLeft;
+                blockReasonText.text = reasonText;
+
+                Color reasonColor = blockReason == BlockReason.None ? textColorNormal : textColorWarning;
+                UIFontHelper.ApplyCozyStyle(blockReasonText, 14, reasonColor, false);
+            }
         }
 
         // Indicador de color por razón de bloqueo
@@ -735,8 +838,9 @@ public class WorkerCardUI : MonoBehaviour
         }
 
         // Actualizar dropdown si cambió la política
-        if (policyDropdown != null && _worker.workerPolicy != null)
+        if (policyDropdown != null && _worker.workerPolicy != null && _lastPolicy != _worker.workerPolicy)
         {
+            _lastPolicy = _worker.workerPolicy;
             var policies = _boardUI.GetAvailablePolicies();
             for (int i = 0; i < policies.Length; i++)
             {

@@ -1,0 +1,2 @@
+09:29 inicia FIX_SAVE_ESCENA intento 1
+09:35 termina FIX_SAVE_ESCENA (exit=0)

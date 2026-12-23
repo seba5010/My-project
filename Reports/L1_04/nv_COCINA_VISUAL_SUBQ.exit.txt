@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
++- `KitchenContinuityEditModeTests.CounterSurface_IsHalfCellInFrontOfSteelTop`
++- `KitchenContinuityEditModeTests.DoorScale_FitsOneCellWideAndDoorHeight`
++- `KitchenContinuityEditModeTests.DishRack_SeatsOnDeclaredSocketPlane_OfItsBase`
++- `KitchenPlanGeometryTests.KitchenDoorSpriteFitsOneCellWideAndNormalDoorHeight`
++- Sin compilacion ni corrida en esta sesion (no hay Unity/terminal): queda para la revision de Claude.
++
+ ### 2026-12-17 - SubQ Savant 1.4 Free via opencode: VDC-L2-05 -> ENTREGADA_PARA_REVISION
+ 
+ Files touched:
+ - `Assets/_Projet/Documentation/PlanLanzamiento/MISIONES_COLUMNA_V1.md`: tabla de dise├▒o v1.1 (pase de datos) con 
+los 59 QuestSO, marcado de ciudad bloqueada, duplicados con evidencia y orden de comerciantes.
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[limit=80, offset=325][0m
+> build ┬À subq-savant-1.4-free
+He terminado la tarea. Resumen de lo entregado:
+
+## Cambios de c├│digo
+
+**1. Puerta gigante (`Door_Kitchen`)**
+- `door_kitchen_closed.png` es 32├ù64 px a PPU 16 ÔåÆ **2├ù4 celdas**. Ambas rutas la instanciaban a escala 1.
+- Nueva regla `KitchenModuleRules.ComputeDoorScale` en `KitchenFurniturePresentation.cs:69-80` (m├íx. 1 celda de ancho ├ù 2 de alto, proporci├│n conservada). Se aplica en `RestaurantSceneSetupEditor.cs:559` (reparaci├│n) y `:2094-2095` (generaci├│n). La puerta queda en 1├ù2 celdas centrada en el muro, sin invadir la fila 5.
+
+**2. Aparatos flotando (procesador, molino, microondas)**
+- Estaban sobre el **borde trasero** de la franja (pegados a la pared). A├▒ad├¡ `CounterSurfaceInset = 0.5` y `TryGetCounterSurface` en `KitchenRunContinuity.cs:26-30,82-98`; `KitchenFurniturePresentation.cs:258-269` apoya la base visible en el borde frontal. Pasan de -5,69 a **-6,19**, junto a la l├¡nea real de frascos/batidora del generador (-6,30/-6,27).
+
+**3. Escurridor de platos**
+- `SeatCountertopProp` (`RestaurantSceneSetupEditor.cs:675-700`) lo apoya sobre la altura declarada del `Socket_escurridor` del mueble base y configura el ancla con el margen que compensa el padding transparente del sprite (antes usaba `bounds.max.y` y aparec├¡a en el pasillo).
+
+**4. Papelera**
+- Subida a `sortingOrder = 6` (`RestaurantSceneSetupEditor.cs:650-652`) para quedar delante de la puerta (4). Su base queda dentro de la fila 5 y no se solapa con la puerta ya encogida.
+
+## Pruebas EditMode a├▒adidas/ajustadas
+En `KitchenContinuityEditModeTests.cs`: apoyo en superficie frontal de los 3 aparatos, separaci├│n superficie/borde trasero, escala de puerta (incluye sprite 4├ù8) y asiento del escurridor en el socket. En `RestaurantSceneSetupEditor.cs:112-124` se valida el sprite real de la puerta.
+
+## Documentaci├│n
+- `Reports/L4_12/COCINA/COCINA_VISUAL.md` con archivo:l├¡nea, supuestos y pendientes.
+- Entrada en `Assets/_Projet/Documentation/AI_SESSION_LOG.md`.
+
+No se ejecut├│ Unity, no se tocaron escenas, arte, PNG, `.meta` ni `SaveData.cs`, y no hubo operaciones Git. Quedan para Claude la regeneraci├│n con `RepairRestaurantSceneStations`, la captura y la revisi├│n visual.

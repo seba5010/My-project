@@ -1,0 +1,57 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:0;width:1920px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:18px #3b2418;paint-order:stroke fill;text-shadow:0 12px 0 #24140b;line-height:1}
+.plate{position:absolute;left:0;top:64px;height:186px;padding:0 70px 0 96px;display:flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 44px 44px 0;color:#fff4dc;
+ font-size:80px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.plate.low{top:auto;bottom:70px}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:34px;
+ padding:22px 40px;font-size:58px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.shade{position:absolute;left:0;width:1920px}
+</style>
+  <div id="root" data-composition-id="huerto" data-width="1920" data-height="1080" data-duration="6.0"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="hu-bg" class="clip abs" data-start="0" data-duration="2.7" data-track-index="0" style="inset:0;background:radial-gradient(circle at 50% 58%,#fff3d6,#e2bf82 80%)">
+      <div id="hu-t" class="big" style="top:70px;font-size:140px">DEL HUERTO…</div>
+      <img id="hu-i0" class="abs pix" src="assets/farm/tomate.png" style="left:846px;top:538px;width:228px;height:204px">
+      <img id="hu-i1" class="abs pix" src="assets/farm/ing_choclo.png" style="left:846px;top:528px;width:228px;height:224px">
+      <img id="hu-i2" class="abs pix" src="assets/farm/ing_palta.png" style="left:846px;top:536px;width:228px;height:208px">
+      <img id="hu-i3" class="abs pix" src="assets/farm/ing_cebolla.png" style="left:846px;top:536px;width:228px;height:208px">
+      <img id="hu-i4" class="abs pix" src="assets/farm/ing_papa_entera.png" style="left:858px;top:550px;width:204px;height:180px">
+      <img id="hu-i5" class="abs pix" src="assets/farm/ing_lettuce_cosechada.png" style="left:832px;top:524px;width:256px;height:232px">
+      <img id="hu-i6" class="abs pix" src="assets/farm/ing_porotos.png" style="left:846px;top:560px;width:228px;height:160px">
+    </div>
+    <video id="hu-v" class="clip full" src="assets/clips/c_cook.mp4" data-start="2.7" data-duration="3.3" data-media-start="0" data-playback-rate="0.68" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <div id="hu-p" class="plate clip" data-start="2.85" data-duration="3.15" data-track-index="2" style="z-index:6">…DIRECTO AL SARTÉN</div>
+
+    <div id="hu-wipe" class="clip abs" data-start="0" data-duration="0.5" data-track-index="9" style="left:-300px;top:0;width:2600px;height:1080px;z-index:60"><div class="abs" style="inset:0;background:#3b2418;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)"></div><div class="abs" style="inset:0;background:#1f5c5a;clip-path:polygon(12% 0,42% 0,30% 100%,0 100%)"></div><div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(41% 0,43% 0,31% 100%,29% 100%)"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hu-t", {y:-60, opacity:0}, {y:0, opacity:1, duration:0.4, ease:"expo.out"}, 0.1);
+    tl.fromTo("#hu-i0", {x:0, y:0, scale:0.2, rotation:-40, opacity:0}, {x:139, y:-281, scale:1, rotation:0, opacity:1, duration:0.55, ease:"back.out(1.6)"}, 0.3);
+    tl.to("#hu-i0", {x:0, y:0, scale:0.15, opacity:0, duration:0.4, ease:"power3.in"}, 2.05);
+    tl.fromTo("#hu-i1", {x:0, y:0, scale:0.2, rotation:-40, opacity:0}, {x:511, y:-119, scale:1, rotation:0, opacity:1, duration:0.55, ease:"back.out(1.6)"}, 0.37);
+    tl.to("#hu-i1", {x:0, y:0, scale:0.15, opacity:0, duration:0.4, ease:"power3.in"}, 2.07);
+    tl.fromTo("#hu-i2", {x:0, y:0, scale:0.2, rotation:-40, opacity:0}, {x:498, y:132, scale:1, rotation:0, opacity:1, duration:0.55, ease:"back.out(1.6)"}, 0.44);
+    tl.to("#hu-i2", {x:0, y:0, scale:0.15, opacity:0, duration:0.4, ease:"power3.in"}, 2.09);
+    tl.fromTo("#hu-i3", {x:0, y:0, scale:0.2, rotation:-40, opacity:0}, {x:111, y:284, scale:1, rotation:0, opacity:1, duration:0.55, ease:"back.out(1.6)"}, 0.51);
+    tl.to("#hu-i3", {x:0, y:0, scale:0.15, opacity:0, duration:0.4, ease:"power3.in"}, 2.11);
+    tl.fromTo("#hu-i4", {x:0, y:0, scale:0.2, rotation:-40, opacity:0}, {x:-360, y:222, scale:1, rotation:0, opacity:1, duration:0.55, ease:"back.out(1.6)"}, 0.58);
+    tl.to("#hu-i4", {x:0, y:0, scale:0.15, opacity:0, duration:0.4, ease:"power3.in"}, 2.13);
+    tl.fromTo("#hu-i5", {x:0, y:0, scale:0.2, rotation:-40, opacity:0}, {x:-560, y:-7, scale:1, rotation:0, opacity:1, duration:0.55, ease:"back.out(1.6)"}, 0.65);
+    tl.to("#hu-i5", {x:0, y:0, scale:0.15, opacity:0, duration:0.4, ease:"power3.in"}, 2.15);
+    tl.fromTo("#hu-i6", {x:0, y:0, scale:0.2, rotation:-40, opacity:0}, {x:-338, y:-231, scale:1, rotation:0, opacity:1, duration:0.55, ease:"back.out(1.6)"}, 0.72);
+    tl.to("#hu-i6", {x:0, y:0, scale:0.15, opacity:0, duration:0.4, ease:"power3.in"}, 2.17);
+    tl.fromTo("#hu-p", {x:-1300}, {x:0, duration:0.45, ease:"expo.out"}, 2.85);
+
+    tl.fromTo("#hu-wipe", {x:0}, {x:2700, duration:0.45, ease:"power3.in"}, 0.02);
+    window.__timelines["huerto"] = tl;
+  </script>
+</template>

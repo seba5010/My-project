@@ -18,10 +18,10 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 286a88dd6b5dd3f428e891c97f6d6b59, type: 3}
   targetZone: 6
   gridBounds:
-    x: 0
-    y: 7
-    width: 6
-    height: 9
+    x: 7
+    y: 18
+    width: 7
+    height: 6
   requiredRestaurantLevel: 2
   costGold: 35910
   requiredMasteryStars: 1

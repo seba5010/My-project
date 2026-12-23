@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VillaDelChef.Cooking;
 using VillaDelChef.Crafting;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
@@ -51,8 +52,23 @@ namespace VillaDelChef.Managers
         private void Start()
         {
             LoadFromSave();
-            StartCoroutine(CentralizedCraftingTickRoutine());
         }
+
+        private Coroutine ticker;
+
+        private void OnEnable()
+        {
+            if (_instance == this) ticker = StartCoroutine(CentralizedCraftingTickRoutine());
+        }
+
+        private void OnDisable()
+        {
+            if (ticker != null) StopCoroutine(ticker);
+            ticker = null;
+        }
+
+        internal static bool Drives(CraftingStation station) =>
+            _instance != null && _instance.ticker != null && _instance.activeStations.Contains(station);
 
         private System.Collections.IEnumerator CentralizedCraftingTickRoutine()
         {
@@ -60,6 +76,9 @@ namespace VillaDelChef.Managers
             while (true)
             {
                 yield return wait;
+                // H-05: mientras el juego esté en pausa (Time.timeScale = 0) la elaboración
+                // no avanza; se reanuda con el tiempo de juego.
+                if (Time.timeScale <= 0f) continue;
                 long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
                 for (int i = 0; i < activeStations.Count; i++)
                 {
@@ -139,6 +158,7 @@ namespace VillaDelChef.Managers
                 data.craftingStations = new List<CraftingStationSaveEntry>();
             }
             data.craftingStations.Clear();
+            CookingRules.MarkLiveSnapshot(data.craftingStations);
 
             for (int i = 0; i < activeStations.Count; i++)
             {
@@ -194,25 +214,25 @@ namespace VillaDelChef.Managers
             if (entry == null || string.IsNullOrEmpty(entry.currentCraftID)) return;
 
             var recipe = GetRecipeByID(entry.currentCraftID);
+            // Las preparaciones de la mesa se generan desde Recipes, fuera del catálogo de crafting.
+            if (recipe == null && station.stationType == CraftingStationType.MesaAmasado)
+            {
+                var prep = Resources.Load<RecipeSO>("Recipes/" + entry.currentCraftID);
+                if (ApplianceWorkstation.IsTablePreparation(prep) && prep.recipeID == entry.currentCraftID)
+                    recipe = ApplianceWorkstation.Ensure(station).PreparationCraft(prep);
+            }
             if (recipe == null || recipe.requiredStation != station.stationType) return;
 
             station.currentRecipe = recipe;
             station.totalCraftTime = entry.totalDuration>0?entry.totalDuration:recipe.craftTimeSeconds;
 
             long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            float remaining;
-            if (entry.craftFinishTimestampSeconds > 0)
-            {
-                remaining = (float)(entry.craftFinishTimestampSeconds - now);
-            }
-            else
-            {
-                long offlineSecs = SaveManager.Instance.OfflineSecondsElapsed;
-                remaining = entry.remainingTime - offlineSecs;
-            }
+            long offlineSecs = CookingRules.OfflineForSnapshot(list);
+            // El vencimiento UTC original incluye las pausas anteriores al guardado.
+            float remaining = entry.remainingTime - offlineSecs;
 
             station.savedGraceSeconds=entry.collectionGraceSeconds;
-            station.readyElapsed=entry.isReadyToCollect||entry.isBurnt?entry.readyElapsed+SaveManager.Instance.OfflineSecondsElapsed:Mathf.Max(0,-remaining);
+            station.readyElapsed=entry.isReadyToCollect||entry.isBurnt?entry.readyElapsed+offlineSecs:Mathf.Max(0,-remaining);
             if (entry.isBurnt||entry.isReadyToCollect || remaining <= 0f)
             {
                 station.currentState = entry.isBurnt||station.CanSpoil&&station.readyElapsed>=station.GraceSeconds?CraftingState.Burnt:CraftingState.ReadyToCollect;

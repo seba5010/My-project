@@ -51,7 +51,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save si existe
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 ch01ServicesServed = save.ch01ServicesServed >= 0 ? save.ch01ServicesServed : 0;
@@ -61,9 +61,18 @@ namespace VillaDelChef.Narrative
                 ch01State = save.ch01Completed
                     ? ChapterState.Completado
                     : ch01ServicesServed > 0 ? ChapterState.EnProgreso : ChapterState.Desbloqueado;
-                ch02State = save.ch02Unlocked
-                    ? (ch02RecipesCooked > 0 ? ChapterState.EnProgreso : ChapterState.Desbloqueado)
-                    : ChapterState.Bloqueado;
+
+                // Reanudar CH02 sin repetir desbloqueo: si ya estaba desbloqueado y cumplía
+                // el criterio canónico de primer plato, se restaura como completado.
+                bool ch02CompletedByLegacyCriteria = save.ch02Unlocked && save.ch01Completed && ch02RecipesCooked >= 1;
+                if (ch02CompletedByLegacyCriteria)
+                    ch02State = ChapterState.Completado;
+                else if (save.ch02Unlocked)
+                    ch02State = (ch02RecipesCooked > 0 || ch02ClientsServed > 0) ? ChapterState.EnProgreso : ChapterState.Desbloqueado;
+                else if (save.ch01Completed)
+                    ch02State = ChapterState.Desbloqueado;
+                else
+                    ch02State = ChapterState.Bloqueado;
             }
 
             // Registrar eventos para tracking
@@ -106,11 +115,22 @@ namespace VillaDelChef.Narrative
         /// <param name="recipe">Receta cocinada</param>
         private void OnRecipeCooked(VillaDelChef.ScriptableObjects.RecipeSO recipe)
         {
-            if (ch01State == ChapterState.Completado)
+            if (ch01State != ChapterState.Completado) return;
+
+            if (ch02State == ChapterState.Bloqueado)
+                UnlockCH02(false);
+
+            if (ch02State == ChapterState.Desbloqueado || ch02State == ChapterState.EnProgreso)
             {
                 ch02RecipesCooked++;
-                // CH02 ya fue desbloqueado al completar CH01.
-                // No se llama a CheckCH02Progress() aquí para evitar lógica redundante.
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
+                if (save != null)
+                {
+                    save.ch02RecipesCooked = ch02RecipesCooked;
+                    save.ch02ClientsServed = ch02ClientsServed;
+                    save.ch02Unlocked = true;
+                }
+                CheckCH02Progress();
             }
         }
 
@@ -127,7 +147,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter01_02_PrimerFuego] CH01 completado: Primer cliente servido");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.ch01Completed = true;
@@ -149,14 +169,27 @@ namespace VillaDelChef.Narrative
         /// </summary>
         private void CheckCH02Progress()
         {
+            if (ch01State != ChapterState.Completado) return;
+
+            // Reanudar/normalizar: si el estado viene de un save antiguo ya desbloqueado
+            // y con receta cocinada, no se reemite la recompensa de desbloqueo.
+            if (ch02State == ChapterState.Completado) return;
+
+            bool completedByLegacyCriteria = ch02RecipesCooked >= 1;
+            if (ch02State == ChapterState.Bloqueado && completedByLegacyCriteria)
+            {
+                ch02State = ChapterState.Completado;
+                return;
+            }
+
             // CH02: Cocinar primera receta
-            if (ch02RecipesCooked >= 1 && ch02State != ChapterState.Completado && ch01State == ChapterState.Completado)
+            if (completedByLegacyCriteria && (ch02State == ChapterState.Desbloqueado || ch02State == ChapterState.EnProgreso))
             {
                 ch02State = ChapterState.Completado;
                 Debug.Log("[Chapter01_02_PrimerFuego] CH02 completado: Primer fuego alcanzado");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.ch02Unlocked = true;
@@ -164,32 +197,37 @@ namespace VillaDelChef.Narrative
                     save.ch02ClientsServed = ch02ClientsServed;
                 }
 
-                // Disparar evento de desbloqueo
-                ChapterGameEvents.TriggerChapterUnlocked("CH02", "Primer Fuego");
-            }
-            else if (ch02RecipesCooked >= 1 && ch02State == ChapterState.Desbloqueado && ch01State == ChapterState.Completado)
-            {
-                ch02State = ChapterState.Completado;
-                Debug.Log("[Chapter01_02_PrimerFuego] CH02 completado desde Desbloqueado");
+                // Disparar evento de desbloqueo (mismo bus que CH03+)
+                ChapterUnlockedEvents.Trigger("CH02", "Primer Fuego");
             }
         }
 
         /// <summary>
         /// Desbloquea el capítulo 2.
         /// </summary>
-        private void UnlockCH02()
+        private void UnlockCH02(bool resetProgress = true)
         {
+            if (ch02State == ChapterState.Completado) return;
+
             ch02State = ChapterState.Desbloqueado;
-            ch02RecipesCooked = 0;
-            ch02ClientsServed = 0;
+            if (resetProgress)
+            {
+                ch02RecipesCooked = 0;
+                ch02ClientsServed = 0;
+            }
 
             Debug.Log("[Chapter01_02_PrimerFuego] CH02 desbloqueado automáticamente después de CH01");
 
             // Inicializar progreso CH02
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.ch02Unlocked = true;
+                if (resetProgress)
+                {
+                    save.ch02RecipesCooked = ch02RecipesCooked;
+                    save.ch02ClientsServed = ch02ClientsServed;
+                }
             }
         }
 

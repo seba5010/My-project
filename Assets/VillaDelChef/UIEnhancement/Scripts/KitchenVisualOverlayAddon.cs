@@ -22,6 +22,24 @@ namespace VillaDelChef.UIEnhancement
         private Text firstOrder;
         private Text secondOrder;
         private float refreshElapsed;
+        private List<OrderBoardService.ActiveOrderInfo> orders;
+
+        // Caché de presentación (hallazgos 1 y 6): Text.text solo se reasigna
+        // cuando el contenido realmente cambió, evitando reconstrucciones de
+        // layout y concatenaciones de string en cada refresco.
+        private bool lastBannerShown;
+        private bool lastSecondShown = true; // Build() crea secondOrder activo dentro del banner.
+        private int lastTitleCount = int.MinValue;
+        private int lastFirstTable = int.MinValue;
+        private int lastFirstSeconds = int.MinValue;
+        private int lastFirstUrgency = -1;
+        private Color lastFirstTint = new Color(-1f, -1f, -1f, -1f);
+        private int lastSecondTable = int.MinValue;
+        private int lastSecondSeconds = int.MinValue;
+        private string lastSecondState;
+        private Vector2 lastBannerSize = new Vector2(-1f, -1f);
+        private Vector2 lastBannerPos = new Vector2(-1f, -1f);
+        private float lastInnerWidth = -1f;
 
         public static void Install(GameObject liveView, RectTransform existingArtboard)
         {
@@ -38,7 +56,7 @@ namespace VillaDelChef.UIEnhancement
             if (addon == null) return; // Fallo seguro: el menú original sigue funcionando.
             if (station == StationType.None) station = StationThemeLookup.InferFromTitle(stationTitle);
             addon.Apply(station);
-            addon.RefreshOrders();
+            if (addon.orders == null) addon.RefreshOrders();
         }
 
         private void Build(RectTransform existingArtboard)
@@ -111,58 +129,139 @@ namespace VillaDelChef.UIEnhancement
             backdrop.color = new Color(1f, 1f, 1f, opacity);
         }
 
+        private void OnEnable()
+        {
+            OrderBoardService.OnOrdersChanged -= RefreshOrders;
+            OrderBoardService.OnOrdersChanged += RefreshOrders;
+            RefreshOrders();
+        }
+
+        private void OnDisable()
+        {
+            OrderBoardService.OnOrdersChanged -= RefreshOrders;
+            orders = null;
+        }
+
         private void Update()
         {
-            if (banner == null) return;
-            // Periodicidad SOLO de lectura visual. No mide paciencia ni tiempo de cocción.
+            if (banner == null || orders == null || orders.Count == 0) return;
+            // Solo la cuenta atrás y la orientación requieren lectura periódica.
             refreshElapsed += Time.unscaledDeltaTime;
             if (refreshElapsed < .15f) return;
             refreshElapsed = 0f;
-            RefreshOrders();
+            if (OrderBoardService.Instance == null || !OrderBoardService.TryRefreshPatience(orders))
+                RefreshOrders();
+            else
+                RenderOrders(orders);
         }
 
         private void RefreshOrders()
         {
             if (banner == null) return;
             var service = OrderBoardService.Instance;
-            if (service == null)
-            {
-                banner.gameObject.SetActive(false);
-                return;
-            }
-            List<OrderBoardService.ActiveOrderInfo> list = service.GetActiveOrders();
+            orders = service != null ? service.GetActiveOrders() : null;
+            RenderOrders(orders);
+        }
+
+        private void RenderOrders(List<OrderBoardService.ActiveOrderInfo> list)
+        {
             if (list == null || list.Count == 0)
             {
-                banner.gameObject.SetActive(false);
+                SetBannerVisible(false);
                 return;
             }
-            banner.gameObject.SetActive(true);
+            SetBannerVisible(true);
             bool portrait = Screen.height > Screen.width;
             // La cinta en móvil es compacta y nunca bloquea raycasts del recetario.
             float width = portrait ? Mathf.Min(312f, Mathf.Max(190f, Screen.safeArea.width - 24f)) : 314f;
-            banner.sizeDelta = new Vector2(width, portrait ? 67f : 83f);
-            banner.anchoredPosition = portrait ? new Vector2(12f, -83f) : new Vector2(12f, -12f);
-            titleText.text = "COMANDAS EN VIVO  ·  " + list.Count;
-            float remaining = list[0].patienceRemaining;
-            float ratio = list[0].PatienceRatio;
-            Color tint = ratio <= .10f ? new Color(.98f, .49f, .40f) : ratio <= .30f
-                ? new Color(1f, .77f, .37f) : new Color(.91f, .98f, .78f);
-            string urgency = ratio <= .10f ? "¡CRITICO!" : ratio <= .30f ? "URGENTE" : "";
+            Vector2 bannerSize = new Vector2(width, portrait ? 67f : 83f);
+            if (bannerSize != lastBannerSize)
+            {
+                lastBannerSize = bannerSize;
+                banner.sizeDelta = bannerSize;
+            }
+            Vector2 bannerPos = portrait ? new Vector2(12f, -83f) : new Vector2(12f, -12f);
+            if (bannerPos != lastBannerPos)
+            {
+                lastBannerPos = bannerPos;
+                banner.anchoredPosition = bannerPos;
+            }
+
+            int count = list.Count;
+            if (count != lastTitleCount)
+            {
+                lastTitleCount = count;
+                titleText.text = "COMANDAS EN VIVO  ·  " + count;
+            }
+
             var order = list[0];
-            firstOrder.text = "Mesa " + order.TableNumber + "  ·  " + CustomerPatienceCountdownUI.FormatSeconds(Mathf.Max(0f, remaining)) + "  " + urgency;
-            firstOrder.color = tint;
-            if (list.Count > 1 && !portrait)
+            float remaining = order.patienceRemaining;
+            float ratio = order.PatienceRatio;
+            int remainingSeconds = Mathf.FloorToInt(Mathf.Max(0f, remaining));
+            int urgencyTier = ratio <= .10f ? 2 : ratio <= .30f ? 1 : 0;
+            Color tint = urgencyTier == 2 ? new Color(.98f, .49f, .40f)
+                : urgencyTier == 1 ? new Color(1f, .77f, .37f)
+                : new Color(.91f, .98f, .78f);
+            int tableNumber = order.TableNumber;
+
+            // Solo se reconstruye la comanda principal si cambió mesa, segundo
+            // restante o nivel de urgencia (el contador baja una vez por segundo).
+            if (tableNumber != lastFirstTable || remainingSeconds != lastFirstSeconds || urgencyTier != lastFirstUrgency)
+            {
+                lastFirstTable = tableNumber;
+                lastFirstSeconds = remainingSeconds;
+                lastFirstUrgency = urgencyTier;
+                string urgency = urgencyTier == 2 ? "¡CRITICO!" : urgencyTier == 1 ? "URGENTE" : "";
+                firstOrder.text = "Mesa " + tableNumber + "  ·  " + CustomerPatienceCountdownUI.FormatSeconds(remainingSeconds) + "  " + urgency;
+            }
+            if (tint != lastFirstTint)
+            {
+                lastFirstTint = tint;
+                firstOrder.color = tint;
+            }
+
+            bool showSecond = count > 1 && !portrait;
+            if (showSecond)
             {
                 var other = list[1];
-                secondOrder.text = "Mesa " + other.TableNumber + "  ·  " + CustomerPatienceCountdownUI.FormatSeconds(Mathf.Max(0f, other.patienceRemaining)) + "  " + other.StateText;
-                secondOrder.color = new Color(.98f, .94f, .82f);
-                secondOrder.gameObject.SetActive(true);
+                int otherSeconds = Mathf.FloorToInt(Mathf.Max(0f, other.patienceRemaining));
+                int otherTable = other.TableNumber;
+                string otherState = other.StateText;
+                if (otherTable != lastSecondTable || otherSeconds != lastSecondSeconds || otherState != lastSecondState)
+                {
+                    lastSecondTable = otherTable;
+                    lastSecondSeconds = otherSeconds;
+                    lastSecondState = otherState;
+                    secondOrder.text = "Mesa " + otherTable + "  ·  " + CustomerPatienceCountdownUI.FormatSeconds(otherSeconds) + "  " + otherState;
+                    secondOrder.color = new Color(.98f, .94f, .82f);
+                }
+                if (!lastSecondShown)
+                {
+                    lastSecondShown = true;
+                    secondOrder.gameObject.SetActive(true);
+                }
             }
-            else secondOrder.gameObject.SetActive(false);
+            else if (lastSecondShown)
+            {
+                lastSecondShown = false;
+                secondOrder.gameObject.SetActive(false);
+            }
+
             float innerWidth = width - 24f;
-            titleText.rectTransform.sizeDelta = new Vector2(innerWidth, 24f);
-            firstOrder.rectTransform.sizeDelta = new Vector2(innerWidth, 21f);
-            secondOrder.rectTransform.sizeDelta = new Vector2(innerWidth, 21f);
+            if (!Mathf.Approximately(innerWidth, lastInnerWidth))
+            {
+                lastInnerWidth = innerWidth;
+                titleText.rectTransform.sizeDelta = new Vector2(innerWidth, 24f);
+                firstOrder.rectTransform.sizeDelta = new Vector2(innerWidth, 21f);
+                secondOrder.rectTransform.sizeDelta = new Vector2(innerWidth, 21f);
+            }
+        }
+
+        private void SetBannerVisible(bool visible)
+        {
+            if (lastBannerShown == visible) return;
+            lastBannerShown = visible;
+            banner.gameObject.SetActive(visible);
         }
     }
 }

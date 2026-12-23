@@ -385,7 +385,8 @@ namespace VillaDelChef.EditorTests
         private static void InvokePrivateMethod(object instance, string methodName)
         {
             MethodInfo method = instance.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic);
-            method?.Invoke(instance, null);
+            Assert.IsNotNull(method, $"{instance.GetType().Name}.{methodName} not found");
+            method.Invoke(instance, null);
         }
     }
 }

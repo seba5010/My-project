@@ -1,0 +1,10 @@
+TAREA SUPERMERCADOS (Codex, arte; pedido expreso del dueño 2026-12-17)
+El dueño notó que la ciudad no tiene los supermercados reales del pueblo. Según OpenStreetMap (consulta del 2026-12-17) existen:
+- Unimarc (supermercado de cadena), aprox. -30.03491, -70.71328 (ya figura en el plan como POI con fachada genérica sin letrero).
+- SuperBodega aCuenta (cadena de bajo costo), aprox. -30.03225, -70.71209.
+- Supermercado Alquinta, Chacabuco 402, aprox. -30.03474, -70.71208.
+- Supermercado Rivera, aprox. -30.03461, -70.7111.
+Hacer: dibujar 4 fachadas de supermercado nuevas, frontales, en el mismo estilo y escala que las fachadas existentes de la ciudad (mira Assets/_Projet/Art/Exterior/Facades/ y Art/Environment/SectoresV1/relleno_fachada_colonial_*: alzado frontal, base apoyada en la vereda, PPU 16). Cada una reconocible por su tipo de negocio: vitrina amplia, puerta de vidrio, carros o canastos, letrero legible con su nombre (UNIMARC, aCuenta, ALQUINTA, RIVERA). Unimarc y aCuenta son cadenas modernas en edificio colonial adaptado del casco (no un hipermercado gringo); Alquinta y Rivera son supermercados de barrio más modestos. Sin logos copiados exactos de las marcas: letrero con el nombre en tipografía pixel propia y colores aproximados (Unimarc rojo, aCuenta verde y amarillo).
+Calidad obligatoria (AGENTS.md reglas 6 y 27): nada plano ni geométrico; volumen, 4 a 6 tonos por material, luz arriba a la izquierda, sombra de contacto, supersampling 4x + Lanczos, PPU 16, Point, sin compresión. Ancho múltiplo de 16 px (4 a 6 tiles), alto 5 tiles como las fachadas comerciales (R21). Variantes horarias según R33: base (día), _dawn, _sunset, _night_lit, _night_unlit, sin alterar la geometría.
+Salida: candidatos en _Drop_Archive/supermercados_v1/ (PNG y una lámina comparativa junto a 3 fachadas existentes de la ciudad: supermercados_v1_comparativa.png). NO copiarlos a Art ni Resources: el dueño aprueba primero. Sin tocar código, escenas, ni otros PNG/.meta.
+No ejecutar Unity. Prohibido git commit, push, reset, checkout, clean y borrar archivos. Agrega tu entrada en Assets/_Projet/Documentation/AI_SESSION_LOG.md.

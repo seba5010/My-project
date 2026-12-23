@@ -1,0 +1,8 @@
+TAREA NULLSAFE (Codex, solo código). Proyecto Unity 6 Villa del Chef.
+Problema conocido: el operador ?. y ?? sobre objetos de Unity no detecta objetos destruidos y ya causó una MissingReferenceException en una prueba (QuestHUDTrackerUI). Reports/L4_12/LANZ/REV_LANZ.md lista otros casos: AudioManager, SaveManager, FloatingTextManager, CustomerManager, QuestManager, ProgressionManager, EconomyManager.
+1. Recorre Assets/_Projet/Scripts (runtime, no Editor) y reemplaza ?. y ?? aplicados a tipos derivados de UnityEngine.Object (MonoBehaviour, Component, GameObject, ScriptableObject, Sprite, etc.) por comparaciones explícitas, sin cambiar el comportamiento. No toques ?. sobre tipos C# puros (delegados, eventos, string, List, clases normales): GameEvents usa SafeInvoke y eso queda igual.
+2. Prioriza el flujo de la primera sesión en 02_Restaurant (managers, HUD, tutorial, teléfono, cocina, entrega, cobro).
+COORDINACIÓN: hay agentes editando en paralelo. NO toques: CustomerOrderBubble*, CustomerController, Chair, Table, KitchenFurniturePresentation, KitchenLayoutPlan, FurnitureSocketHost, KitchenSurfaceAnchor, KitchenRunContinuity, QAGeometrico*, CustomerManager. Lista en el informe los casos que queden en esos archivos.
+REGLA DE COMPILACIÓN: el dueño tiene Unity abierto; cada archivo guardado compila por sí solo. Trabaja por lotes pequeños y verifica con tu Roslyn aislado antes de pasar al siguiente lote.
+No ejecutes Unity. Informe Reports/L4_12/LANZ/NULLSAFE.md con la lista de archivo:línea cambiados y entrada corta en Assets/_Projet/Documentation/AI_SESSION_LOG.md.
+PROHIBIDO: escenas .unity a mano, arte, PNG, .meta existentes, SaveData.cs, commit, push, reset, checkout, clean, borrar archivos.

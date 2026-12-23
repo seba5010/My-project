@@ -1,0 +1,3 @@
+TAREA QA_VISUAL (agente con vision, SOLO REVISION). Proyecto Unity 6 Villa del Chef. Te adjunto capturas del restaurante tomadas en Unity (cocina en juego, comedor, entrada). Reglas del dueno: cocina de 16x6 con pasillo central libre de 3 filas, comedor inicial con 4 mesas de madera y sillas pegadas mirando a la mesa, nada flotando, nada tapado, exterior negro sin fondos vacios ni fachadas asomando, pixel art nitido sin halos que opaquen estaciones.
+Describe cada problema visual que veas: que es, en que captura, en que zona (arriba izquierda, centro, etc.), y por que esta mal. Clasifica GRAVE o MENOR. No inventes: si no estas seguro, marca DUDOSO.
+Responde en espanol, en una lista.

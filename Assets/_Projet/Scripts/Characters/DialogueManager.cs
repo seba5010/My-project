@@ -129,7 +129,7 @@ namespace VillaDelChef.Characters
 
             if (debugLogging)
             {
-                Debug.Log($"[DialogueManager] Personaje: {character.displayName} | Relación: {relationshipLevel} | Actitud: {PlayerController.Instance?.playerAttitude} | Diálogo: {dialogue}");
+                Debug.Log($"[DialogueManager] Personaje: {character.displayName} | Relación: {relationshipLevel} | Actitud: {(PlayerController.Instance is var playerControllerRef && playerControllerRef != null ? playerControllerRef.playerAttitude : (NarrativeAttitude?)null)} | Diálogo: {dialogue}");
             }
 
             return dialogue;

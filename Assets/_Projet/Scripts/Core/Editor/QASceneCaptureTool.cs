@@ -1,8 +1,11 @@
 #if UNITY_EDITOR
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using VillaDelChef.Building;
+using VillaDelChef.Discovery;
 
 namespace VillaDelChef.EditorTools
 {
@@ -25,6 +28,54 @@ namespace VillaDelChef.EditorTools
             Shot("03_cocina", new Vector3(0f, -8.5f, 0f), 4.5f);
             Shot("04_comedor_cocina", new Vector3(0f, -4f, 0f), 9f);
 
+            // QA_CAPTURAS: áreas del restaurante que 03/04 no encuadraban (nombres 12-15,
+            // las capturas existentes no cambian ni se renumeran).
+            // 12: Entrance_DoubleDoors en (0, 4.75) y la fila superior del comedor completa.
+            Shot("12_entrada_comedor_norte", new Vector3(0f, 3f, 0f), 4.5f);
+            // 13: las 4 salas de expansión alrededor del edificio, bloqueadas y con sus carteles
+            // (Huerto -8.5,-0.5 · Terraza -5.5,5 · Taller 8.5,1.25 · Mercado 8.5,-4.2).
+            Shot("13_salas_expansion_bloqueadas", new Vector3(0f, 0.5f, 0f), 8f);
+            // 14: cocina 16x6 completa, más cerca que 04 y con el centro más al norte que 03
+            // para ver esquinas y lo que queda detrás de los objetos altos.
+            Shot("14_rincones_cocina", new Vector3(0f, -7.8f, 0f), 4.8f);
+            // 15: comedor completo con los fragmentos de receta pastel_abue_02 (-7, 2.75)
+            // y pastel_abue_03 (7, -2). En modo edición no corre el RuntimeInitializeOnLoadMethod
+            // que los instala en partida; se fuerzan solo para esta captura y se retiran después.
+            Transform forcedDiscovery = InstallDiscoverySpotsForCapture();
+            try
+            {
+                Shot("15_comedor_fragmentos", new Vector3(0f, -0.5f, 0f), 5.5f);
+            }
+            finally
+            {
+                if (forcedDiscovery != null) Object.DestroyImmediate(forcedDiscovery.gameObject);
+            }
+
+            // 16: cocina con la presentación modular de runtime activada (lo que ve el dueño
+            // en Play). En edición no corren RestaurantBootstrap ni el instalador de la franja
+            // de mesones; se fuerzan aquí y se retiran después para no ensuciar la escena.
+            var forcedPresentations = new List<KitchenFurniturePresentation>();
+            try
+            {
+                // La franja se instala antes de forzar las presentaciones para que los
+                // aparatos de encimera vean el plano del mesón y no dupliquen su soporte.
+                KitchenRunContinuity.Install(force: true);
+                foreach (GridObject gridObject in Object.FindObjectsByType<GridObject>(FindObjectsInactive.Exclude))
+                {
+                    if (gridObject == null || gridObject.furnitureData == null) continue;
+                    if (gridObject.GetComponent<KitchenFurniturePresentation>() == null)
+                        forcedPresentations.Add(gridObject.gameObject.AddComponent<KitchenFurniturePresentation>());
+                    KitchenFurniturePresentation.Ensure(gridObject);
+                }
+                Shot("16_cocina_runtime", new Vector3(0f, -7.6f, 0f), 4.8f);
+            }
+            finally
+            {
+                KitchenRunContinuity.Clear();
+                foreach (KitchenFurniturePresentation presentation in forcedPresentations)
+                    if (presentation != null) Object.DestroyImmediate(presentation);
+            }
+
             // 2. Escena de ciudad de Vicuña (05_Vicuna.unity, R37 + R2)
             const string cityScenePath = "Assets/_Projet/Scenes/05_Vicuna.unity";
             if (File.Exists(cityScenePath))
@@ -42,7 +93,7 @@ namespace VillaDelChef.EditorTools
             Shot("07_plaza_centro_memorial", new Vector3(56f, 27f, 0f), 10f);
 
             // Activar todos los chunks temporalmente solo para las vistas panorámicas (solo lectura, no se guarda la escena)
-            var culler = Object.FindFirstObjectByType<VillaDelChef.URBAN.VicunaChunkCuller>();
+            var culler = Object.FindAnyObjectByType<VillaDelChef.URBAN.VicunaChunkCuller>();
             Shot("08_mapa_general", new Vector3(56f, 27f, 0f), 95f);
 
             if (File.Exists(cityScenePath))
@@ -71,9 +122,37 @@ namespace VillaDelChef.EditorTools
             Debug.Log("[QASceneCaptureTool] Capturas listas en " + Path.GetFullPath(OutDir));
         }
 
+        /// <summary>
+        /// QA_CAPTURAS: en modo edición no se ejecuta el RuntimeInitializeOnLoadMethod de
+        /// <see cref="RecipeDiscoveryWorldBootstrap"/>, así que los fragmentos pastel_abue_02/03
+        /// (que en partida se instalan cuando la ciudad está bloqueada) no existen en la escena.
+        /// Se instalan con la misma API pública del bootstrap en un contenedor temporal y se
+        /// retiran tras la captura; no se cambia la lógica del juego ni se guarda la escena.
+        /// </summary>
+        private static Transform InstallDiscoverySpotsForCapture()
+        {
+            List<RecipeDiscoveryWorldBootstrap.SpotSpec> specs =
+                RecipeDiscoveryWorldBootstrap.GetSpotSpecs("02_Restaurant", cityAccessible: false);
+            HashSet<string> existing = RecipeDiscoveryWorldBootstrap.CollectExistingFragmentIDs();
+            specs.RemoveAll(spec => existing.Contains(spec.fragmentID));
+            if (specs.Count == 0) return null;
+
+            var container = new GameObject("QA_Temp_RecipeDiscovery");
+            try
+            {
+                RecipeDiscoveryWorldBootstrap.InstallMissingSpots(container.transform, specs, existing);
+            }
+            catch
+            {
+                Object.DestroyImmediate(container);
+                throw;
+            }
+            return container.transform;
+        }
+
         private static Vector3 FindPos(string name, Vector3 fallback)
         {
-            foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))
                 if (t.name == name) return t.position;
             Debug.LogWarning("[QASceneCaptureTool] No se encontró " + name);
             return fallback;

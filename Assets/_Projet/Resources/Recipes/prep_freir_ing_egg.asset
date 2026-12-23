@@ -35,5 +35,4 @@ MonoBehaviour:
   sellPrice: 0
   experienceReward: 5
   unlockLevel: 1
-  description: Elaboración nueva V3 a partir de variantes existentes. Tiempo y balance
-    iniciales; validar en Play Mode.
+  description: Huevo frito a la sartén, con borde crocante y yema blanda.

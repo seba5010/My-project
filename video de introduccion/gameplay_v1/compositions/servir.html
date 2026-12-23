@@ -1,0 +1,63 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:40px;width:1000px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:14px #3b2418;paint-order:stroke fill;text-shadow:0 10px 0 #24140b;line-height:1.05}
+.plate{position:absolute;left:0;padding:20px 46px 20px 54px;display:inline-flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 36px 36px 0;color:#fff4dc;
+ font-size:56px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.38)}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:30px;
+ padding:16px 28px;font-size:40px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.frame-box{position:absolute;left:40px;width:1000px;height:780px;border:8px solid #f2b33d;border-radius:28px;
+ overflow:hidden;background:#0e0805;box-shadow:0 16px 0 rgba(0,0,0,.45)}
+</style>
+  <div id="root" data-composition-id="servir" data-width="1080" data-height="1920" data-duration="4.68"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="sv-bg" class="clip abs" data-start="0" data-duration="4.68" data-track-index="0" style="inset:0;background:radial-gradient(circle at 50% 45%,#285648,#140c08 82%)"></div>
+    <div id="sv-m-wrap" class="clip abs" data-start="0.00" data-duration="4.68" data-track-index="2" style="left:20px;top:200px;width:1040px;height:1150px;border:8px solid #f2b33d;border-radius:28px;z-index:4;overflow:hidden">
+      <img id="sv-m" class="abs pix" src="assets/fallbacks/g04_servir_cobrar.png" style="left:0;top:0;width:100%;height:100%;object-fit:cover">
+    </div>
+    <div id="sv-p1" class="plate clip" data-start="0.02" data-duration="2.32" data-track-index="3" style="top:118px;z-index:12">SIRVE</div>
+    <div id="sv-p2" class="plate clip" data-start="2.34" data-duration="2.34" data-track-index="3" style="top:118px;color:#f2b33d;z-index:12">COBRA</div>
+    <div id="sv-t1" class="big clip" data-start="0.39" data-duration="1.95" data-track-index="4" style="top:1415px;font-size:94px;color:#fff4dc;z-index:9">SIRVE AL INSTANTE</div>
+    <div id="sv-bub" class="bubble clip" data-start="2.34" data-duration="2.34" data-track-index="4" style="left:160px;top:1415px;width:760px;text-align:center;background:#f2b33d;font-size:66px;padding:24px 32px;z-index:9">¡Y LA PROPINA!</div>
+    <div id="sv-t2" class="big clip" data-start="2.73" data-duration="1.95" data-track-index="5" style="top:1575px;font-size:58px;color:#f2b33d;z-index:9">MESAS LLENAS, CAJA LLENA</div>
+    <img id="sv-c0" class="clip abs pix" src="assets/ui/ui_icon_coin_3d.png" data-start="1.56" data-duration="3.12" data-track-index="6" style="left:140px;top:1160px;width:136px;height:136px;z-index:11">
+    <img id="sv-c1" class="clip abs pix" src="assets/ui/ui_icon_coin_3d.png" data-start="1.80" data-duration="2.88" data-track-index="7" style="left:310px;top:1160px;width:136px;height:136px;z-index:11">
+    <img id="sv-c2" class="clip abs pix" src="assets/ui/ui_icon_coin_3d.png" data-start="2.04" data-duration="2.64" data-track-index="6" style="left:480px;top:1160px;width:136px;height:136px;z-index:11">
+    <img id="sv-c3" class="clip abs pix" src="assets/ui/ui_icon_coin_3d.png" data-start="2.28" data-duration="2.40" data-track-index="7" style="left:650px;top:1160px;width:136px;height:136px;z-index:11">
+    <img id="sv-c4" class="clip abs pix" src="assets/ui/ui_icon_coin_3d.png" data-start="2.52" data-duration="2.16" data-track-index="6" style="left:820px;top:1160px;width:136px;height:136px;z-index:11">
+
+    <div id="sv-fl-0" class="clip abs" data-start="0.00" data-duration="0.22" data-track-index="10" style="inset:0;z-index:80;pointer-events:none">
+      <div id="sv-fl-0-in" class="abs" style="inset:0;background:#ffffff"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sv-m", {scale:1.24}, {scale:1.02, duration:0.26, ease:"expo.out", transformOrigin:"50% 55%"}, 0.00);
+    tl.to("#sv-m", {scale:1.14, duration:4.42, ease:"none", transformOrigin:"50% 55%"}, 0.26);
+    tl.fromTo("#sv-p1", {x:-900, scale:0.9}, {x:0, scale:1, duration:0.38, ease:"back.out(1.5)"}, 0.02);
+    tl.to("#sv-p1", {x:-900, duration:0.22, ease:"power2.in"}, 2.12);
+    tl.fromTo("#sv-t1", {y:50, scale:0.78, opacity:0}, {y:0, scale:1, opacity:1, duration:0.38, ease:"back.out(2.2)"}, 0.39);
+    tl.fromTo("#sv-p2", {x:-900, scale:0.9}, {x:0, scale:1, duration:0.38, ease:"back.out(1.5)"}, 2.34);
+    tl.fromTo("#sv-bub", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.32, ease:"back.out(2.3)"}, 2.34);
+    tl.fromTo("#sv-t2", {y:40, scale:0.78, opacity:0}, {y:0, scale:1, opacity:1, duration:0.38, ease:"back.out(2.2)"}, 2.73);
+    tl.fromTo("#sv-c0", {y:120, scale:0.3, opacity:0}, {y:-260, scale:1.2, opacity:1, duration:0.39, ease:"back.out(2.2)"}, 1.56);
+    tl.to("#sv-c0", {y:-370, opacity:0, duration:0.26, ease:"power2.in"}, 2.41);
+    tl.fromTo("#sv-c1", {y:120, scale:0.3, opacity:0}, {y:-315, scale:1.2, opacity:1, duration:0.39, ease:"back.out(2.2)"}, 1.80);
+    tl.to("#sv-c1", {y:-425, opacity:0, duration:0.26, ease:"power2.in"}, 2.65);
+    tl.fromTo("#sv-c2", {y:120, scale:0.3, opacity:0}, {y:-260, scale:1.2, opacity:1, duration:0.39, ease:"back.out(2.2)"}, 2.04);
+    tl.to("#sv-c2", {y:-370, opacity:0, duration:0.26, ease:"power2.in"}, 2.89);
+    tl.fromTo("#sv-c3", {y:120, scale:0.3, opacity:0}, {y:-315, scale:1.2, opacity:1, duration:0.39, ease:"back.out(2.2)"}, 2.28);
+    tl.to("#sv-c3", {y:-425, opacity:0, duration:0.26, ease:"power2.in"}, 3.13);
+    tl.fromTo("#sv-c4", {y:120, scale:0.3, opacity:0}, {y:-260, scale:1.2, opacity:1, duration:0.39, ease:"back.out(2.2)"}, 2.52);
+    tl.to("#sv-c4", {y:-370, opacity:0, duration:0.26, ease:"power2.in"}, 3.37);
+
+    tl.fromTo("#sv-fl-0-in", {opacity:0.92}, {opacity:0, duration:0.20, ease:"power2.out"}, 0.00);
+    window.__timelines["servir"] = tl;
+  </script>
+</template>

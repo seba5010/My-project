@@ -24,6 +24,8 @@ namespace VillaDelChef.UI
     {
         public const string MusicVolumePrefsKey = "VDC_MusicVolume";
         public const string SfxVolumePrefsKey = "VDC_SfxVolume";
+        // Misma clave que CustomRadioManager (persistencia propia de Radio Elqui, R29).
+        public const string RadioVolumePrefsKey = "VDC_RadioVolume";
         public const string TextScalePrefsKey = UIFontHelper.TextScalePrefsKey;
 
         // =========================================================================
@@ -41,7 +43,7 @@ namespace VillaDelChef.UI
             int quests = DayStatsTracker.QuestsProgressed;
             int coins = EconomyManager.Instance != null
                 ? EconomyManager.Instance.Coins
-                : (SaveManager.Instance?.CurrentSave?.coins ?? 0);
+                : ((SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.coins : (int?)null) ?? 0);
 
             // Tarjeta 1: Estadísticas de hoy
             RectTransform todayCard = AddCard("MiDiaTodayCard", 216);
@@ -152,7 +154,7 @@ namespace VillaDelChef.UI
             if (activeWorker == null && helperSO == null)
             {
                 // Regla AGENTS 4.5: sin ayudante contratado no se muestra ni instancia ningún dummy.
-                RectTransform emptyCard = AddCard("PersonalNoHelperCard", 156);
+                RectTransform emptyCard = AddCard("PersonalNoHelperCard", 176);
                 VerticalLayoutGroup evlg = emptyCard.gameObject.AddComponent<VerticalLayoutGroup>();
                 evlg.childAlignment = TextAnchor.MiddleCenter;
                 evlg.childControlWidth = true;
@@ -172,12 +174,12 @@ namespace VillaDelChef.UI
                     TextAnchor.MiddleCenter,
                     MutedText,
                     false,
-                    92);
+                    112);
                 help.gameObject.name = "PersonalEmptyHelpText";
             }
             else
             {
-                CharacterOutfit outfit = SaveManager.Instance?.SaveData?.helperChefOutfit ?? CharacterOutfit.ChefWhite;
+                CharacterOutfit outfit = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.SaveData?.helperChefOutfit : (CharacterOutfit?)null) ?? CharacterOutfit.ChefWhite;
                 string helperName = ResolveHelperDisplayName(activeWorker, helperSO);
                 string helperStatus = FormatWorkerState(activeWorker);
                 Sprite portrait = ResolveHelperPortrait(helperSO, outfit);
@@ -283,7 +285,7 @@ namespace VillaDelChef.UI
                 }
             }
 
-            string helperID = SaveManager.Instance?.SaveData?.selectedHelperCharacterID;
+            string helperID = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.SaveData?.selectedHelperCharacterID : null);
             if (!string.IsNullOrWhiteSpace(helperID))
             {
                 string trimmed = helperID.Trim();
@@ -319,9 +321,9 @@ namespace VillaDelChef.UI
         private static Sprite ResolveHelperPortrait(CharacterSO helperSO, CharacterOutfit outfit)
         {
             if (helperSO == null) return null;
-            return helperSO.GetPreviewSprite(outfit, allowCrossOutfitFallback: false)
-                ?? helperSO.portrait
-                ?? helperSO.normalPreview;
+            return (helperSO.GetPreviewSprite(outfit, allowCrossOutfitFallback: false) is var spriteRef && spriteRef != null ? spriteRef
+                : (helperSO.portrait != null ? helperSO.portrait
+                : helperSO.normalPreview));
         }
 
         public static string FormatWorkerState(WorkerController worker)
@@ -391,8 +393,8 @@ namespace VillaDelChef.UI
             BeginScreen(View.Album, "ÁLBUM");
 
             // 1. Resumen de postales (AlbumService)
-            AlbumService albumService = AlbumService.Instance
-                ?? UnityEngine.Object.FindAnyObjectByType<AlbumService>(FindObjectsInactive.Include);
+            AlbumService albumService = (AlbumService.Instance is var albumServiceRef && albumServiceRef != null ? albumServiceRef
+                : UnityEngine.Object.FindAnyObjectByType<AlbumService>(FindObjectsInactive.Include));
 
             List<AlbumPostal> postals = albumService != null ? albumService.GetPostalsReverse() : new List<AlbumPostal>();
             bool canCapture = false;
@@ -422,8 +424,8 @@ namespace VillaDelChef.UI
             CreateButton("Abrir Álbum de Postales", EmeraldGreen, OpenAlbumUIFromPhone, 48);
 
             // 2. Resumen del Cuaderno de Cocina (NotebookService)
-            NotebookService notebook = NotebookService.Instance
-                ?? UnityEngine.Object.FindAnyObjectByType<NotebookService>(FindObjectsInactive.Include);
+            NotebookService notebook = (NotebookService.Instance is var notebookServiceRef && notebookServiceRef != null ? notebookServiceRef
+                : UnityEngine.Object.FindAnyObjectByType<NotebookService>(FindObjectsInactive.Include));
 
             RectTransform nbHeader = AddCard("AlbumNotebookHeader", 42, SageLight);
             if (notebook == null)
@@ -520,10 +522,11 @@ namespace VillaDelChef.UI
 
             float musicVol = GetSavedMusicVolume();
             float sfxVol = GetSavedSfxVolume();
+            float radioVol = GetSavedRadioVolume();
             bool isLargeText = UIFontHelper.IsLargeTextEnabled();
 
-            // 1. Audio (Música y Efectos)
-            RectTransform audioCard = AddCard("SettingsAudioCard", 196);
+            // 1. Audio (Música, Radio Elqui y Efectos)
+            RectTransform audioCard = AddCard("SettingsAudioCard", 272);
             VerticalLayoutGroup avlg = audioCard.gameObject.AddComponent<VerticalLayoutGroup>();
             avlg.childAlignment = TextAnchor.UpperCenter;
             avlg.childControlWidth = true;
@@ -544,6 +547,15 @@ namespace VillaDelChef.UI
             });
             musicSlider.SetValueWithoutNotify(musicVol);
 
+            Text radioLabel = AddLabel(audioCard, $"Radio: {Mathf.RoundToInt(radioVol * 100f)}%", 15, TextAnchor.MiddleLeft, DarkText, true, 24);
+            radioLabel.gameObject.name = "RadioVolumeLabel";
+            Slider radioSlider = CreateSettingsSlider(audioCard, "RadioVolumeSlider", radioVol, v =>
+            {
+                SetRadioVolumeSetting(v);
+                radioLabel.text = $"Radio: {Mathf.RoundToInt(Mathf.Clamp01(v) * 100f)}%";
+            });
+            radioSlider.SetValueWithoutNotify(radioVol);
+
             Text sfxLabel = AddLabel(audioCard, $"Efectos: {Mathf.RoundToInt(sfxVol * 100f)}%", 15, TextAnchor.MiddleLeft, DarkText, true, 24);
             sfxLabel.gameObject.name = "SfxVolumeLabel";
             Slider sfxSlider = CreateSettingsSlider(audioCard, "SfxVolumeSlider", sfxVol, v =>
@@ -554,7 +566,7 @@ namespace VillaDelChef.UI
             sfxSlider.SetValueWithoutNotify(sfxVol);
 
             // 2. Tamaño de texto (Normal / Grande, PlayerPrefs VDC_TextScale, R28.4)
-            RectTransform textCard = AddCard("SettingsTextScaleCard", 132);
+            RectTransform textCard = AddCard("SettingsTextScaleCard", isLargeText ? 168f : 148f);
             VerticalLayoutGroup tvlg = textCard.gameObject.AddComponent<VerticalLayoutGroup>();
             tvlg.childAlignment = TextAnchor.UpperCenter;
             tvlg.childControlWidth = true;
@@ -564,7 +576,10 @@ namespace VillaDelChef.UI
             tvlg.spacing = 8;
             tvlg.padding = new RectOffset(14, 14, 12, 12);
 
-            AddLabel(textCard, "LEGIBILIDAD · TAMAÑO DE TEXTO", 16, TextAnchor.MiddleLeft, GoldenTitle, true, 24);
+            Text titleLabel = AddLabel(textCard, "LEGIBILIDAD · TAMAÑO DE TEXTO", 16, TextAnchor.MiddleLeft, GoldenTitle, true, isLargeText ? 32f : 26f);
+            titleLabel.horizontalOverflow = HorizontalWrapMode.Wrap;
+            titleLabel.verticalOverflow = VerticalWrapMode.Overflow;
+
             Text scaleStatus = AddLabel(
                 textCard,
                 isLargeText ? "Tamaño actual: Grande (lectura ampliada)" : "Tamaño actual: Normal (estándar)",
@@ -572,10 +587,12 @@ namespace VillaDelChef.UI
                 TextAnchor.MiddleLeft,
                 MutedText,
                 false,
-                24);
+                isLargeText ? 44f : 28f);
             scaleStatus.gameObject.name = "TextScaleStatusLabel";
+            scaleStatus.horizontalOverflow = HorizontalWrapMode.Wrap;
+            scaleStatus.verticalOverflow = VerticalWrapMode.Overflow;
 
-            RectTransform btnRow = CreateAppsHorizontalRow(textCard, "TextScaleButtonsRow", 42, 10);
+            RectTransform btnRow = CreateAppsHorizontalRow(textCard, "TextScaleButtonsRow", isLargeText ? 46f : 42f, 10);
             CreateSettingsToggleButton(btnRow, "BtnTextScale_Normal", "Normal", !isLargeText, () =>
             {
                 SetTextScaleSetting(false);
@@ -594,6 +611,14 @@ namespace VillaDelChef.UI
 
         public static float GetSavedMusicVolume()
         {
+            // A1: SaveData.musicVolume es la única fuente de verdad. Si ya tiene un
+            // valor guardado por el jugador (distinto del defecto 1f), gana sobre
+            // cualquier PlayerPrefs antiguo del teléfono. PlayerPrefs queda solo
+            // como fallback legacy previo a la migración de AudioManager.Start.
+            float? savedVolume = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.musicVolume : (float?)null);
+            if (savedVolume.HasValue && !Mathf.Approximately(savedVolume.Value, 1f))
+                return Mathf.Clamp01(savedVolume.Value);
+
             if (PlayerPrefs.HasKey(MusicVolumePrefsKey))
                 return Mathf.Clamp01(PlayerPrefs.GetFloat(MusicVolumePrefsKey, 0.8f));
 
@@ -601,14 +626,19 @@ namespace VillaDelChef.UI
             if (audioMgr != null && audioMgr.musicSource != null)
                 return Mathf.Clamp01(audioMgr.musicSource.volume);
 
-            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
-                return Mathf.Clamp01(SaveManager.Instance.CurrentSave.musicVolume);
+            if (savedVolume.HasValue)
+                return Mathf.Clamp01(savedVolume.Value);
 
             return 0.8f;
         }
 
         public static float GetSavedSfxVolume()
         {
+            // A1: ídem GetSavedMusicVolume (SaveData.sfxVolume manda).
+            float? savedVolume = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.sfxVolume : (float?)null);
+            if (savedVolume.HasValue && !Mathf.Approximately(savedVolume.Value, 1f))
+                return Mathf.Clamp01(savedVolume.Value);
+
             if (PlayerPrefs.HasKey(SfxVolumePrefsKey))
                 return Mathf.Clamp01(PlayerPrefs.GetFloat(SfxVolumePrefsKey, 0.8f));
 
@@ -616,14 +646,16 @@ namespace VillaDelChef.UI
             if (audioMgr != null && audioMgr.sfxSource != null)
                 return Mathf.Clamp01(audioMgr.sfxSource.volume);
 
-            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
-                return Mathf.Clamp01(SaveManager.Instance.CurrentSave.sfxVolume);
+            if (savedVolume.HasValue)
+                return Mathf.Clamp01(savedVolume.Value);
 
             return 0.8f;
         }
 
         public static void SetMusicVolumeSetting(float volume)
         {
+            // A1: se mantiene la escritura en PlayerPrefs del teléfono (compatibilidad),
+            // pero la fuente de verdad pasa a ser SaveData vía AudioManager.SetMusicVolume.
             float clamped = Mathf.Clamp01(volume);
             PlayerPrefs.SetFloat(MusicVolumePrefsKey, clamped);
             PlayerPrefs.Save();
@@ -633,10 +665,17 @@ namespace VillaDelChef.UI
             {
                 audioMgr.SetMusicVolume(clamped);
             }
+            else if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null && saveManagerRef.CurrentSave != null)
+            {
+                // Sin AudioManager vivo: sincronizar SaveData directamente (A1/A6).
+                saveManagerRef.CurrentSave.musicVolume = clamped;
+                saveManagerRef.MarkDirty();
+            }
         }
 
         public static void SetSfxVolumeSetting(float volume)
         {
+            // A1: ídem SetMusicVolumeSetting.
             float clamped = Mathf.Clamp01(volume);
             PlayerPrefs.SetFloat(SfxVolumePrefsKey, clamped);
             PlayerPrefs.Save();
@@ -646,6 +685,40 @@ namespace VillaDelChef.UI
             {
                 audioMgr.SetSFXVolume(clamped);
             }
+            else if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null && saveManagerRef.CurrentSave != null)
+            {
+                saveManagerRef.CurrentSave.sfxVolume = clamped;
+                saveManagerRef.MarkDirty();
+            }
+        }
+
+        /// <summary>
+        /// Volumen de Radio Elqui. Reutiliza el volumen vivo de CustomRadioManager y su
+        /// persistencia en PlayerPrefs (VDC_RadioVolume); no toca SaveData (R29).
+        /// </summary>
+        public static float GetSavedRadioVolume()
+        {
+            VillaDelChef.Phone.CustomRadioManager radio = VillaDelChef.Phone.CustomRadioManager.Instance;
+            if (radio != null) return Mathf.Clamp01(radio.Volume);
+            return Mathf.Clamp01(PlayerPrefs.GetFloat(RadioVolumePrefsKey, 0.85f));
+        }
+
+        public static void SetRadioVolumeSetting(float volume)
+        {
+            float clamped = Mathf.Clamp01(volume);
+            VillaDelChef.Phone.CustomRadioManager radio = VillaDelChef.Phone.CustomRadioManager.Instance;
+            if (radio != null)
+            {
+                // SetVolume aplica a la fuente y persiste la clave propia de la radio.
+                radio.SetVolume(clamped);
+                return;
+            }
+
+            // Sin radio viva: conservar la preferencia para la próxima sesión, con la
+            // misma guarda que SetVolume para no contaminar los tests EditMode.
+            if (!Application.isPlaying) return;
+            PlayerPrefs.SetFloat(RadioVolumePrefsKey, clamped);
+            PlayerPrefs.Save();
         }
 
         public static void SetTextScaleSetting(bool large)
@@ -662,6 +735,7 @@ namespace VillaDelChef.UI
             le.flexibleWidth = 1f;
 
             Image touchBg = root.gameObject.AddComponent<Image>();
+            EnsureTouchHeight(touchBg, le.minHeight);
             touchBg.color = new Color(1f, 1f, 1f, 0.01f);
 
             RectTransform track = NewUIObject("Track", root).GetComponent<RectTransform>();
@@ -719,6 +793,7 @@ namespace VillaDelChef.UI
             le.preferredHeight = 40f;
 
             Image img = btnRt.gameObject.AddComponent<Image>();
+            EnsureTouchHeight(img, le.minHeight);
             Color bgColor = isActive ? EmeraldGreen : new Color(0.92f, 0.90f, 0.86f, 1f);
             ApplySprite(img, isActive ? pillActiveSprite : pillInactiveSprite, bgColor);
             img.type = Image.Type.Sliced;

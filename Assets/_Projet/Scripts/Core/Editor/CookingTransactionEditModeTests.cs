@@ -26,8 +26,12 @@ namespace VillaDelChef.EditorTests
         [SetUp]
         public void SetUp()
         {
-            typeof(InventoryManager).GetProperty("Instance", BindingFlags.Public | BindingFlags.Static)?.SetValue(null, null);
-            typeof(RecipeManager).GetProperty("Instance", BindingFlags.Public | BindingFlags.Static)?.SetValue(null, null);
+            PropertyInfo inventoryInstanceProp = typeof(InventoryManager).GetProperty("Instance", BindingFlags.Public | BindingFlags.Static);
+            Assert.IsNotNull(inventoryInstanceProp, "InventoryManager.Instance property not found");
+            inventoryInstanceProp.SetValue(null, null);
+            PropertyInfo recipeInstanceProp = typeof(RecipeManager).GetProperty("Instance", BindingFlags.Public | BindingFlags.Static);
+            Assert.IsNotNull(recipeInstanceProp, "RecipeManager.Instance property not found");
+            recipeInstanceProp.SetValue(null, null);
             inventory = Track(new GameObject("CookingTest_Inventory")).AddComponent<InventoryManager>();
             InvokeLifecycle(inventory, "Awake");
             recipes = Track(new GameObject("CookingTest_Recipes")).AddComponent<RecipeManager>();
@@ -62,8 +66,12 @@ namespace VillaDelChef.EditorTests
                 if (createdObject != null) Object.DestroyImmediate(createdObject);
             }
             createdObjects.Clear();
-            typeof(InventoryManager).GetProperty("Instance", BindingFlags.Public | BindingFlags.Static)?.SetValue(null, null);
-            typeof(RecipeManager).GetProperty("Instance", BindingFlags.Public | BindingFlags.Static)?.SetValue(null, null);
+            PropertyInfo inventoryInstanceProp = typeof(InventoryManager).GetProperty("Instance", BindingFlags.Public | BindingFlags.Static);
+            Assert.IsNotNull(inventoryInstanceProp, "InventoryManager.Instance property not found");
+            inventoryInstanceProp.SetValue(null, null);
+            PropertyInfo recipeInstanceProp = typeof(RecipeManager).GetProperty("Instance", BindingFlags.Public | BindingFlags.Static);
+            Assert.IsNotNull(recipeInstanceProp, "RecipeManager.Instance property not found");
+            recipeInstanceProp.SetValue(null, null);
         }
 
         [Test]

@@ -1,0 +1,13 @@
+TAREA VERIF_L4_08 (verificador de cálculo de saldo; NO reescribas código). Responde SOLO con la tabla y el veredicto.
+Código del servicio de compras del teléfono (arreglo nuevo de Codex):
+@Assets/_Projet/Scripts/Phone/PhoneShopService.cs:95-230
+@Assets/_Projet/Scripts/Phone/PhoneShopService.cs:280-365
+@Assets/_Projet/Scripts/Phone/PhoneShopService.cs:450-500
+Simula paso a paso el saldo de monedas en estos casos (saldo inicial 1000):
+1. Compra normal de 3 unidades a 40 cada una, el guardado funciona.
+2. Misma compra, el guardado FALLA.
+3. Envío exprés (recargo +25 por ciento sobre 120), el guardado funciona.
+4. Envío exprés, el guardado FALLA.
+5. Se llama dos veces seguidas a la compra mientras la primera no termina (reentrada).
+Para cada caso: saldo después del cobro, saldo final, si se emite progreso de misión (sí/no), si el reembolso se cuenta como ingreso (sí/no).
+Formato: tabla caso | saldo tras cobro | saldo final | progreso | reembolso como ingreso. Luego una línea: VEREDICTO OK o ERROR (indica línea exacta si hay error).

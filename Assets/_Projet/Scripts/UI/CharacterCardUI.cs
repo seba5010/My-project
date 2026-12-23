@@ -40,24 +40,26 @@ namespace VillaDelChef.UI
         /// - Hijo 'Name': Text del nombre
         /// - Hijo 'Status': Text del estado
         /// - Root o hijo 'Button': Componente Button
+        /// La búsqueda es jerárquica (R27): soporta elementos encapsulados en marcos
+        /// decorativos como 'IconFrame/Icon' y nunca depende de que el hijo sea directo.
         /// </summary>
         public bool TryAutoBindReferences()
         {
             if (previewImage == null)
             {
-                var iconChild = transform.Find("Icon");
+                var iconChild = FindChildRecursive(transform, "Icon");
                 if (iconChild != null) previewImage = iconChild.GetComponent<Image>();
             }
 
             if (nameText == null)
             {
-                var nameChild = transform.Find("Name");
+                var nameChild = FindChildRecursive(transform, "Name");
                 if (nameChild != null) nameText = nameChild.GetComponent<Text>();
             }
 
             if (statusText == null)
             {
-                var statusChild = transform.Find("Status");
+                var statusChild = FindChildRecursive(transform, "Status");
                 if (statusChild != null) statusText = statusChild.GetComponent<Text>();
             }
 
@@ -66,12 +68,28 @@ namespace VillaDelChef.UI
                 selectButton = GetComponent<Button>();
                 if (selectButton == null)
                 {
-                    var btnChild = transform.Find("Button");
+                    var btnChild = FindChildRecursive(transform, "Button");
                     if (btnChild != null) selectButton = btnChild.GetComponent<Button>();
                 }
             }
 
             return HasValidReferences;
+        }
+
+        private static Transform FindChildRecursive(Transform root, string childName)
+        {
+            if (root == null) return null;
+
+            Transform direct = root.Find(childName);
+            if (direct != null) return direct;
+
+            for (int i = 0; i < root.childCount; i++)
+            {
+                Transform found = FindChildRecursive(root.GetChild(i), childName);
+                if (found != null) return found;
+            }
+
+            return null;
         }
 
         /// <summary>
@@ -103,8 +121,8 @@ namespace VillaDelChef.UI
             }
 
             // REGLA CRÍTICA: Los comensales/amigos siempre se muestran en preview con ropa normal sin fallback a chef
-            previewImage.sprite = character.GetPreviewSprite(CharacterOutfit.Normal, allowCrossOutfitFallback: false)
-                ?? character.portrait;
+            previewImage.sprite = (character.GetPreviewSprite(CharacterOutfit.Normal, allowCrossOutfitFallback: false) is var spriteRef && spriteRef != null ? spriteRef
+                : character.portrait);
             previewImage.enabled = previewImage.sprite != null;
             previewImage.preserveAspect = true;
             previewImage.color = isUnavailable ? new Color(0.6f, 0.6f, 0.6f, 0.7f) : Color.white;
@@ -121,13 +139,14 @@ namespace VillaDelChef.UI
             UIFontHelper.ApplyCozyStyle(statusText, 10, new Color(1f, 0.75f, 0.25f), true);
             statusText.gameObject.SetActive(isUnavailable);
 
-            selectButton.interactable = !isUnavailable;
             selectButton.onClick.RemoveAllListeners();
             if (!isUnavailable && onSelected != null)
             {
                 selectButton.onClick.AddListener(() => onSelected(character));
             }
             UIFontHelper.SetupButton(selectButton, 1.08f, 0.94f);
+            // SetupButton fuerza interactable = true; la disponibilidad del comensal manda.
+            selectButton.interactable = !isUnavailable;
 
             IsConfigured = true;
             return true;

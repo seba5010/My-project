@@ -1,0 +1,2 @@
+14:35 inicia AUDIT_R27_PLACEHOLDERS intento 1
+14:45 termina AUDIT_R27_PLACEHOLDERS (exit=0)

@@ -234,8 +234,8 @@ namespace VillaDelChef.EditorTests
             Assert.IsFalse(tutorialManager.isTutorialActive);
             Assert.IsTrue(mockSaveManager.CurrentSave.tutorialCompleted,
                 "El guardado aislado debe persistir tutorialCompleted = true.");
-            Assert.AreEqual(coinsBeforeTutorialFinish + 50, economyManager.Coins,
-                "Completar el tutorial debe otorgar +50 monedas.");
+            Assert.AreEqual(coinsBeforeTutorialFinish + 15000, economyManager.Coins,
+                "Completar el tutorial debe otorgar +15.000 monedas.");
 
             // --- FASE 2: Verificar activación de story_01_abrir ---
             Assert.AreEqual(QuestState.Activa, questManager.GetQuestState("story_01_abrir"),
@@ -281,7 +281,7 @@ namespace VillaDelChef.EditorTests
                 for (int i = 0; i < requiredServices; i++)
                 {
                     GameEvents.TriggerCustomerServed(null, true);
-                    GameEvents.TriggerQuestProgressMade(QuestType.ServeCustomers, string.Empty, 1);
+                    GameEvents.TriggerQuestProgressMade(QuestType.ServeCustomers, string.Empty, 1, $"first_session_customer_{i}");
                     economyManager.AddExperience(dishXP);
                 }
 
@@ -363,8 +363,8 @@ namespace VillaDelChef.EditorTests
             int coinsBefore = economyManager.Coins;
             tutorialManager.SkipTutorial();
 
-            Assert.AreEqual(coinsBefore + 50, economyManager.Coins,
-                "La recompensa del tutorial (+50) debe acreditarse.");
+            Assert.AreEqual(coinsBefore + 15000, economyManager.Coins,
+                "La recompensa del tutorial (+15.000) debe acreditarse.");
             ActiveQuest activeEarn = questManager.activeQuests.Find(
                 q => q != null && q.questData != null && q.questData.questID == earnQuest.questID);
             Assert.IsNotNull(activeEarn);

@@ -1,0 +1,10 @@
+TAREA MANZANAS4 (Codex, programación del generador de ciudad). Repo: D:\escritorio\juego creado\My project. Todo en español.
+Contexto: lee AGENTS.md (R16-R25, R37, reglas 5-8 y patrimonio Gabriela Mistral v5 / Torre Bauer v4), Reports/L4_12/pass27/RESUMEN_MANZANAS3.md y Reports/L4_12/pass28/RESUMEN_AFUERAS1.md.
+Problema: en la captura Reports/QA_Capturas/11_ciudad_barrios.png (pasada 28) quedan vacías, solo tierra, las manzanas grandes de la fila norte del damero (sobre la fila de la plaza): tres rectángulos color tierra a la izquierda y derecha del bloque norte que sí está construido, y espacios de tierra dentro de la franja este. Además en 09_ciudad_general.png el patio del Pueblito Artesanal (sur de la plaza) sigue como pavimento gris liso.
+Objetivo:
+1. Identifica en PlazaCompositionBuilder.VicunaCity2026.cs por qué esas manzanas no reciben el relleno de MANZANAS1-3 (cobertura, filtro de bounds, exclusión) y extiende el mismo sistema de casonas con techos continuos L/U, patios de greda y huertos interiores para cubrirlas, reutilizando los sprites existentes (no crear arte nuevo).
+2. Al patio del Pueblito agrégale textura de piso peatonal y algunos elementos existentes (bancas, maceteros, faroles) sin bloquear el acceso desde Gabriela Mistral ni los mostradores de los puestos (el test Manzanas2 de BFS debe seguir pasando).
+3. Agrega o extiende tests EditMode en VicunaCity2026EditModeTests.cs: cobertura mínima de construcción por cada manzana del damero central (ninguna manzana con más de 35 por ciento de tierra sin construir).
+4. Compila con Roslyn externo, 0 errores. NO ejecutes Unity (Claude hace el bake, los tests y las capturas).
+Prohibido: tocar el memorial ni la Torre Bauer ni sus rutas; asfalto dentro de la plaza (R24); tocar .unity, arte o .meta existentes; tocar PlayerController.cs, CameraController2D.cs, PauseMenuUI.cs, BuildManager.cs, PhoneShopService.cs (en revisión). Prohibido commit, push, reset, checkout, clean, stash, borrar archivos.
+Entregables: Reports/L4_12/pass29/RESUMEN_MANZANAS4.md y entrada ### 2026-12-17 — Codex — MANZANAS4 — ENTREGADA_PARA_REVISION en AI_SESSION_LOG.md.

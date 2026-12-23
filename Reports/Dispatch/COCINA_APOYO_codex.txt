@@ -1,0 +1,11 @@
+TAREA COCINA_APOYO (Codex, solo código). Proyecto Unity 6 Villa del Chef.
+OJO: Claude está corriendo una pasada de Unity en batch ahora mismo. Cada archivo que guardes debe compilar por sí solo; nada a medias. Verifica con tu Roslyn aislado.
+1. MENÚ: Claude ya integró tus 5 hojas reparadas (sofia, elena, marina, mauricio, bruno en Assets/_Projet/Generated/CharacterSprites/*/movimientos_rnormal_reconstructed.png). Quita la exclusión temporal que pusiste en AmbientCharacterActor.cs:202-227 y AmbientCharacterSpawner.cs:179 y actualiza las pruebas (MainMenuAmbientDebugTests, AmbientCharacterSystemTest) para que esos 5 vuelvan a ser elegibles y se validen igual que los demás.
+2. COCINA: lee Reports/L4_12/COCINA/COCINA_CONTINUA.md (subq ya terminó; KitchenFurniturePresentation.cs, FurnitureSocketHost.cs y KitchenRunContinuity.cs están libres para ti). Pendientes que dejó:
+ a) microondas, procesador y molino deben quedar APOYADOS sobre una superficie real de mesón en la cocina generada (FurnitureSocketHost/KitchenSurfaceAnchor o el plano TryGetCounterTop de KitchenRunContinuity), sin flotar contra la pared ni encimarse. Hazlo en código y en el generador (RestaurantSceneSetupEditor.cs) respetando la zonificación R15 de AGENTS.md regla 13 (corredor y=2..4 libre, puerta (13,5) libre). No edites la escena .unity a mano: Claude corre el generador después.
+ b) Revisa que la franja continua de KitchenRunContinuity se dibuje DETRÁS de las estaciones y aparatos (sortingOrder), nunca encima, y que no tape interacciones ni colliders.
+ c) Reemplaza los 6 casos pendientes de ?. sobre objetos Unity en FurnitureSocketHost.cs y KitchenFurniturePresentation.cs (lista en Reports/L4_12/LANZ/NULLSAFE.md).
+ d) Agrega pruebas EditMode de a) y b).
+COORDINACIÓN: subq sigue editando CustomerController, CustomerOrderBubble*, Chair, Table y CustomerManager: NO los toques.
+No ejecutes Unity. Informe Reports/L4_12/COCINA/COCINA_APOYO.md con archivo:línea y entrada corta en Assets/_Projet/Documentation/AI_SESSION_LOG.md.
+PROHIBIDO: escenas .unity a mano, arte, PNG, .meta existentes, SaveData.cs, commit, push, reset, checkout, clean, borrar archivos.

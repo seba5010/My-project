@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f6fc367763c88409678cdcc8338cf9, type: 3}
+  m_Name: quest_hist_03
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
+  questID: quest_hist_03
+  title: Completo a la italiana
+  description: Experimenta hasta dar con el Completo Italiano que pide la villa.
+  questType: 16
+  icon: {fileID: 21300000, guid: 3e0184eb3aea4694acbe58d38dba831a, type: 3}
+  targetID: rec_completo_italiano
+  requiredAmount: 1
+  rewardCoins: 200
+  rewardXP: 40
+  rewardReputation: 3
+  storySpeakerName: el mentor
+  unlockedRecipeReward: {fileID: 0}
+  unlockedFurnitureReward: {fileID: 0}
+  merchantID: 
+  relationshipChange: 0
+  isPartOfArc: 1
+  parentArc: 1
+  parentArcID: historias_restaurante
+  requiredAttitude: 0
+  requiresSpecificAttitude: 0
+  requiredLevel: 1
+  prerequisiteQuestIDs: []
+  category: 0
+  chapter: 1
+  sortOrder: 3
+  hintText: Experimenta hasta dar con el Completo Italiano que pide la villa.

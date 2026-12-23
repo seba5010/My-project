@@ -85,7 +85,9 @@ namespace VillaDelChef.Network.Transport
             if (Instance == null)
             {
                 Instance = this;
-                DontDestroyOnLoad(gameObject);
+                // Puede crearse como hijo de MultiplayerManager (también persistente).
+                // DontDestroyOnLoad solo es válido sobre una raíz.
+                if (transform.parent == null) DontDestroyOnLoad(gameObject);
             }
             else if (Instance != this)
             {

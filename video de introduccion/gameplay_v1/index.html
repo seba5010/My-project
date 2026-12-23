@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { width: 100%; height: 100%; position: relative; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33.56" data-width="1080" data-height="1920">
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="3.53" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cocina" data-composition-id="cocina" data-composition-src="compositions/cocina.html" data-start="3.53" data-duration="7.02" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="servir" data-composition-id="servir" data-composition-src="compositions/servir.html" data-start="10.55" data-duration="4.68" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="platos" data-composition-id="platos" data-composition-src="compositions/platos.html" data-start="15.23" data-duration="5.46" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="telefono" data-composition-id="telefono" data-composition-src="compositions/telefono.html" data-start="20.69" data-duration="3.51" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="construccion" data-composition-id="construccion" data-composition-src="compositions/construccion.html" data-start="24.2" data-duration="3.51" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html" data-start="27.71" data-duration="5.85" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <audio id="mus" class="clip" src="assets/audio/hora_pico.mp3" data-timeline-role="music" data-start="0" data-duration="33.56" data-media-start="20" data-volume="0.45" data-fade-in="0.05" data-fade-out="1.2" data-track-index="1"></audio>
+      <audio id="sfx0" class="clip" src="assets/audio/impact.wav" data-start="0.02" data-duration="0.89" data-volume="0.8" data-track-index="3"></audio>
+      <audio id="sfx1" class="clip" src="assets/audio/touch_pop.wav" data-start="1.58" data-duration="0.07" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx2" class="clip" src="assets/audio/whoosh_a.wav" data-start="3.55" data-duration="0.34" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx3" class="clip" src="assets/audio/cooking_sizzle.wav" data-start="3.92" data-duration="1.99" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx4" class="clip" src="assets/audio/dish_ready.wav" data-start="6.26" data-duration="0.79" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx5" class="clip" src="assets/audio/impact.wav" data-start="7.04" data-duration="0.89" data-volume="0.6" data-track-index="4"></audio>
+      <audio id="sfx6" class="clip" src="assets/audio/whoosh_b.wav" data-start="10.57" data-duration="0.44" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx7" class="clip" src="assets/audio/coin_clink.wav" data-start="12.11" data-duration="0.34" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx8" class="clip" src="assets/audio/coin_clink.wav" data-start="12.35" data-duration="0.34" data-volume="0.55" data-track-index="4"></audio>
+      <audio id="sfx9" class="clip" src="assets/audio/coin_clink.wav" data-start="12.59" data-duration="0.34" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx10" class="clip" src="assets/audio/coin_clink.wav" data-start="12.83" data-duration="0.34" data-volume="0.55" data-track-index="4"></audio>
+      <audio id="sfx11" class="clip" src="assets/audio/coin_clink.wav" data-start="13.07" data-duration="0.34" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx12" class="clip" src="assets/audio/whoosh_a.wav" data-start="15.25" data-duration="0.34" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx13" class="clip" src="assets/audio/touch_pop.wav" data-start="15.68" data-duration="0.07" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx14" class="clip" src="assets/audio/touch_pop.wav" data-start="16.10" data-duration="0.07" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx15" class="clip" src="assets/audio/touch_pop.wav" data-start="16.52" data-duration="0.07" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx16" class="clip" src="assets/audio/whoosh_b.wav" data-start="20.71" data-duration="0.44" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx17" class="clip" src="assets/audio/touch_pop.wav" data-start="21.86" data-duration="0.07" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx18" class="clip" src="assets/audio/door_open.wav" data-start="24.22" data-duration="0.44" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx19" class="clip" src="assets/audio/touch_pop.wav" data-start="24.59" data-duration="0.07" data-volume="0.4" data-track-index="4"></audio>
+      <audio id="sfx20" class="clip" src="assets/audio/impact.wav" data-start="27.73" data-duration="0.89" data-volume="0.7" data-track-index="3"></audio>
+      <audio id="sfx21" class="clip" src="assets/audio/level_up.wav" data-start="29.27" data-duration="1.09" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx22" class="clip" src="assets/audio/coin_clink.wav" data-start="30.05" data-duration="0.34" data-volume="0.5" data-track-index="4"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

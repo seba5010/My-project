@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+Terraza `(-5.5,5)`, Taller `(8.5,1.25)` y Mercado `(8.5,-4.2)`; y que los sprites/clues de RecipeDiscovery existen en 
+`Resources`.
++- **Supuestos:**
++  - En la 14, ┬½m├ís cercano y alto┬╗ = centro m├ís al norte que la 03 y zoom menor que la 04, cubriendo la cocina 
+16x6 completa con margen.
++  - La 15 representa la ciudad bloqueada (modo por defecto de `CityAccessConfig`); con la ciudad abierta los 
+fragmentos viven en `05_Vicuna` y la toma solo muestra el comedor.
++  - No existe una lista batch separada de nombres: `CaptureOwnerShots` es el punto de entrada que ya invocan los 
+`unity_passNN.ps1`, as├¡ que genera las 12-15 sin cambios en esos scripts.
++- **Pendientes:**
++  - Claude compila y toma las capturas; falta la revisi├│n visual de los 4 PNG y ajustar encuadre si el due├▒o lo 
+pide.
++- **Tests:**
++  - `NOT_RUN`: sin Unity ni terminal en esta sesi├│n. Revisi├│n est├ítica de firmas y rutas; no se crearon tests 
+nuevos porque el cambio es una herramienta de captura de Editor.
++
+
+> build ┬À subq-savant-1.4-free
+[0mÔ£▒ [0mGrep "QA_Capturas|QASceneCapture" [90min Reports/Dispatch ┬À 0 matches[0m
+[0mÔ£▒ [0mGrep "12_entrada|13_salas|14_rincones|15_comedor" [90min . ┬À 4 matches[0m
+> build ┬À subq-savant-1.4-free
+Listo. Le├¡ `AGENTS.md`, las ├║ltimas 300 l├¡neas de `AI_SESSION_LOG.md`, el protocolo ┬º13 y el c├│digo de `QASceneCaptureTool.cs`, y agregu├® las 4 capturas nuevas de `02_Restaurant`.
+
+## Cambios
+
+**`Assets/_Projet/Scripts/Core/Editor/QASceneCaptureTool.cs`** (├║nico script tocado)
+- `QASceneCaptureTool.cs:33` ÔÇö `12_entrada_comedor_norte.png`: centro `(0, 3)`, ortho `4.5`. Entrada `Entrance_DoubleDoors` (en `(0, 4.75)`) y fila superior del comedor.
+- `QASceneCaptureTool.cs:36` ÔÇö `13_salas_expansion_bloqueadas.png`: centro `(0, 0.5)`, ortho `8`. Las 4 salas bloqueadas con carteles: Huerto `(-8.5, -0.5)`, Terraza `(-5.5, 5)`, Taller `(8.5, 1.25)`, Mercado `(8.5, -4.2)`.
+- `QASceneCaptureTool.cs:39` ÔÇö `14_rincones_cocina.png`: centro `(0, -7.8)`, ortho `4.8`. Cocina 16x6 completa, m├ís cerca que la 04 y m├ís al norte que la 03.
+- `QASceneCaptureTool.cs:43-51` ÔÇö `15_comedor_fragmentos.png`: centro `(0, -0.5)`, ortho `5.5`.
+- `QASceneCaptureTool.cs:106-125` ÔÇö helper `InstallDiscoverySpotsForCapture()`: en modo edici├│n no corre el `RuntimeInitializeOnLoadMethod` de `RecipeDiscoveryWorldBootstrap`, as├¡ que para la 15 instala `pastel_abue_02` `(-7, 2.75)` y `pastel_abue_03` `(7, -2)` con su API p├║blica (`GetSpotSpecs` con ciudad bloqueada, `CollectExistingFragmentIDs`, `InstallMissingSpots`) en un contenedor temporal que se destruye tras la toma. No se guarda la escena ni se cambia la l├│gica del juego.
+
+Las capturas 01ÔÇô11 existentes quedaron intactas y sin renumerar. No hizo falta tocar `unity_passNN.ps1`: `CaptureOwnerShots` es el ├║nico punto de entrada batch y ahora genera tambi├®n las 12ÔÇô15.
+
+## Informes
+- `Reports/L4_12/COCINA/QA_CAPTURAS.md` (nuevo, con archivo:l├¡nea).
+- Entrada agregada al final de `AI_SESSION_LOG.md`: `QA_CAPTURAS -> ENTREGADA_PARA_REVISION`.
+
+## Verificaci├│n
+Unity **NOT_RUN** en esta sesi├│n (no tengo terminal ni Unity; las capturas las toma Claude). Revisi├│n est├ítica de firmas y rutas: los sprites/clues de RecipeDiscovery existen en `Resources`, y las posiciones se leyeron de `02_Restaurant.unity`. Sin cambios en escenas, arte, `.meta` ni `SaveData.cs`; sin commit, push ni borrados.

@@ -1,0 +1,2 @@
+18:30 inicia FIX_ORTOGRAFIA intento 1
+18:38 termina FIX_ORTOGRAFIA (exit=0)

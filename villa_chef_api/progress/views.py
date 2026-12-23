@@ -1,0 +1,164 @@
+"""Endpoints públicos (solo GET) del ranking y progreso de Villa del Chef.
+
+Están expuestos bajo ``/api/v1/public/`` y no requieren autenticación:
+
+* ``GET /api/v1/public/leaderboard?board=level|reputation&period=week|all``
+* ``GET /api/v1/public/characters``
+* ``GET /api/v1/public/summary``
+
+Nunca se devuelven correos electrónicos; el alias visible es ``Chef-XXXX``
+derivado del ``id`` de usuario.
+"""
+
+from django.db.models import Count, Max, OuterRef, Subquery
+from django.utils import timezone
+from datetime import timedelta
+
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from .models import Progress
+
+MAX_TOP = 100
+
+
+def _alias(user_id):
+    return 'Chef-{:04d}'.format(user_id)
+
+
+def _latest_progress_qs():
+    """Último registro de progreso de cada usuario (estado actual)."""
+    latest = Progress.objects.filter(user=OuterRef('user')).order_by('-reached_at', '-id')
+    return Progress.objects.filter(id=Subquery(latest.values('id')[:1]))
+
+
+def _ordered_qs(board, period):
+    qs = _latest_progress_qs()
+    if period == 'week':
+        cutoff = timezone.now() - timedelta(days=7)
+        qs = qs.filter(reached_at__gte=cutoff)
+    if board == 'reputation':
+        qs = qs.order_by('-reputation', '-level', '-reached_at', 'id')
+    else:
+        board = 'level'
+        qs = qs.order_by('-level', '-reputation', '-reached_at', 'id')
+    return qs, board
+
+
+class LeaderboardView(APIView):
+    """GET /api/v1/public/leaderboard?board=level|reputation&period=week|all"""
+
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        board = request.query_params.get('board', 'level')
+        period = request.query_params.get('period', 'all')
+        if board not in ('level', 'reputation'):
+            board = 'level'
+        if period not in ('week', 'all'):
+            period = 'all'
+
+        qs, board = _ordered_qs(board, period)
+        top = qs[:MAX_TOP]
+        entries = []
+        for position, p in enumerate(top, start=1):
+            entries.append({
+                'position': position,
+                'alias': _alias(p.user_id),
+                'user_id': p.user_id,
+                'level': p.level,
+                'xp': p.xp,
+                'reputation': p.reputation,
+                'day': p.day,
+                'character_id': p.character_id,
+                'reached_at': p.reached_at,
+            })
+
+        own_position = None
+        own_entry = None
+        user_id_param = request.query_params.get('user_id')
+        if user_id_param is not None:
+            try:
+                uid = int(user_id_param)
+            except (TypeError, ValueError):
+                uid = None
+            if uid is not None:
+                positions = {}
+                for position, p in enumerate(qs, start=1):
+                    positions[p.user_id] = position
+                own_position = positions.get(uid)
+                p = Progress.objects.filter(user_id=uid).order_by('-reached_at', '-id').first()
+                if p is not None and own_position is not None:
+                    own_entry = {
+                        'position': own_position,
+                        'alias': _alias(p.user_id),
+                        'user_id': p.user_id,
+                        'level': p.level,
+                        'xp': p.xp,
+                        'reputation': p.reputation,
+                        'day': p.day,
+                        'character_id': p.character_id,
+                        'reached_at': p.reached_at,
+                    }
+
+        return Response({
+            'board': board,
+            'period': period,
+            'top': entries,
+            'own_position': own_position,
+            'own': own_entry,
+        })
+
+
+class CharactersView(APIView):
+    """GET /api/v1/public/characters — ranking de personajes más elegidos."""
+
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        qs = _latest_progress_qs()
+        total_users = qs.values('user').distinct().count()
+        rows = (
+            qs.exclude(character_id='')
+            .values('character_id')
+            .annotate(count=Count('user', distinct=True))
+            .order_by('-count', 'character_id')
+        )
+        entries = []
+        for row in rows:
+            percentage = round(row['count'] * 100.0 / total_users, 2) if total_users else 0.0
+            entries.append({
+                'character_id': row['character_id'],
+                'count': row['count'],
+                'percentage': percentage,
+            })
+        return Response({
+            'total_users': total_users,
+            'entries': entries,
+        })
+
+
+class SummaryView(APIView):
+    """GET /api/v1/public/summary — resumen global del progreso."""
+
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        qs = _latest_progress_qs()
+        total_players = qs.values('user').distinct().count()
+        agg = qs.aggregate(max_level=Max('level'), max_day=Max('day'))
+        top = (
+            qs.exclude(character_id='')
+            .values('character_id')
+            .annotate(count=Count('user', distinct=True))
+            .order_by('-count', 'character_id')
+            .first()
+        )
+        return Response({
+            'total_players': total_players,
+            'max_level': agg['max_level'] or 0,
+            'max_day': agg['max_day'] or 0,
+            'top_character_id': top['character_id'] if top else '',
+            'top_character_count': top['count'] if top else 0,
+        })

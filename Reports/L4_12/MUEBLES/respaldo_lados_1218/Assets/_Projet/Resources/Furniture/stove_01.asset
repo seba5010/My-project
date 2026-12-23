@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6af216b743840d4f9c0b491c9ca90f5, type: 3}
+  m_Name: stove_01
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.FurnitureSO
+  furnitureID: stove_01
+  furnitureName: Cocina a Gas
+  category: 2
+  shopIcon: {fileID: 21300000, guid: a9466e092fb6a0b499a4bdeb12f1efe3, type: 3}
+  prefab: {fileID: 0}
+  useExplicitCraftStation: 0
+  craftStationType: 0
+  useExplicitCookingStation: 0
+  cookingStationType: 0
+  requiresWorkSurface: 0
+  workSurfaceSlots: 0
+  kitchenUtility: 
+  sockets:
+  - id: hornilla_izq
+    kind: 1
+    localPos: {x: -0.45, y: 0.32}
+    sortingOffset: 1
+  - id: hornilla_der
+    kind: 1
+    localPos: {x: 0.45, y: 0.32}
+    sortingOffset: 1
+  allowedZones: 00000000i
+  useKitchenModules: 1
+  kitchenModuleWidth: 2
+  kitchenModuleDepth: 1
+  sizeX: 2
+  sizeY: 2
+  maxDinersCapacity: 4
+  spriteFront: {fileID: 0}
+  spriteBack: {fileID: 0}
+  spriteSideRight: {fileID: 0}
+  spriteSideLeft: {fileID: 0}
+  cost: 31240
+  sellPrice: 15620
+  unlockLevel: 1
+  comfortRating: 0
+  description: Cocina profesional a gas para hervir y saltear alimentos.

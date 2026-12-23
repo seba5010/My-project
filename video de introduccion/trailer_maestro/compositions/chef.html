@@ -1,0 +1,203 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:0;width:1920px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:18px #3b2418;paint-order:stroke fill;text-shadow:0 12px 0 #24140b;line-height:1}
+.plate{position:absolute;left:0;top:64px;height:186px;padding:0 70px 0 96px;display:flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 44px 44px 0;color:#fff4dc;
+ font-size:80px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.plate.low{top:auto;bottom:70px}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:34px;
+ padding:22px 40px;font-size:58px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.shade{position:absolute;left:0;width:1920px}
+</style>
+  <div id="root" data-composition-id="chef" data-width="1920" data-height="1080" data-duration="7.0"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <video id="ch-v" class="clip full" src="assets/clips/c_select.mp4" data-start="0" data-duration="2.6" data-media-start="0.3" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <div id="ch-shade" class="shade clip" data-start="0" data-duration="2.6" data-track-index="2" style="bottom:0;height:420px;background:linear-gradient(rgba(20,12,8,0),rgba(20,12,8,.9) 60%);z-index:3"></div>
+    <div id="ch-t" class="big clip" data-start="0.2" data-duration="2.4" data-track-index="1" style="top:850px;font-size:150px;z-index:5">ELIGE TU CHEF</div>
+    <div id="ch-p0" class="clip abs" data-start="2.6" data-duration="0.6" data-track-index="1" style="inset:0;z-index:4;background:#140c08">
+      <div id="ch-l0" class="abs" style="inset:0;clip-path:polygon(0 0,57% 0,43% 100%,0 100%)"><div class="abs" style="inset:0;background:#1f5c5a"></div>
+      <img id="ch0a1" class="abs" src="assets/cast/seba/s1.png" style="height:900px;left:150px;bottom:0px;opacity:1;">
+      <img id="ch0a2" class="abs" src="assets/cast/seba/s2.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <img id="ch0a3" class="abs" src="assets/cast/seba/s3.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <img id="ch0a4" class="abs" src="assets/cast/seba/s4.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <img id="ch0a5" class="abs" src="assets/cast/seba/s5.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <div class="abs" style="left:110px;bottom:60px;font-size:110px;color:#fff4dc;-webkit-text-stroke:14px #3b2418;paint-order:stroke fill">Seba</div></div>
+      <div id="ch-r0" class="abs" style="inset:0;clip-path:polygon(57% 0,100% 0,100% 100%,43% 100%)"><div class="abs" style="inset:0;background:#b8432f"></div>
+      <img id="ch0b1" class="abs" src="assets/cast/andrea/s1.png" style="height:900px;left:1080px;bottom:0px;opacity:1;">
+      <img id="ch0b2" class="abs" src="assets/cast/andrea/s2.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <img id="ch0b3" class="abs" src="assets/cast/andrea/s3.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <img id="ch0b4" class="abs" src="assets/cast/andrea/s4.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <img id="ch0b5" class="abs" src="assets/cast/andrea/s5.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <div class="abs" style="right:110px;bottom:60px;font-size:110px;color:#fff4dc;-webkit-text-stroke:14px #3b2418;paint-order:stroke fill">Andrea</div></div>
+      <div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(56.4% 0,57.6% 0,43.6% 100%,42.4% 100%)"></div>
+    </div>
+    <div id="ch-p1" class="clip abs" data-start="3.2" data-duration="0.6" data-track-index="1" style="inset:0;z-index:4;background:#140c08">
+      <div id="ch-l1" class="abs" style="inset:0;clip-path:polygon(0 0,57% 0,43% 100%,0 100%)"><div class="abs" style="inset:0;background:#d08a1e"></div>
+      <img id="ch1a1" class="abs" src="assets/cast/juan/s1.png" style="height:900px;left:150px;bottom:0px;opacity:1;">
+      <img id="ch1a2" class="abs" src="assets/cast/juan/s2.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <img id="ch1a3" class="abs" src="assets/cast/juan/s3.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <img id="ch1a4" class="abs" src="assets/cast/juan/s4.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <img id="ch1a5" class="abs" src="assets/cast/juan/s5.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <div class="abs" style="left:110px;bottom:60px;font-size:110px;color:#fff4dc;-webkit-text-stroke:14px #3b2418;paint-order:stroke fill">Juan</div></div>
+      <div id="ch-r1" class="abs" style="inset:0;clip-path:polygon(57% 0,100% 0,100% 100%,43% 100%)"><div class="abs" style="inset:0;background:#1f5c5a"></div>
+      <img id="ch1b1" class="abs" src="assets/cast/millaray/s1.png" style="height:900px;left:1080px;bottom:0px;opacity:1;">
+      <img id="ch1b2" class="abs" src="assets/cast/millaray/s2.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <img id="ch1b3" class="abs" src="assets/cast/millaray/s3.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <img id="ch1b4" class="abs" src="assets/cast/millaray/s4.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <img id="ch1b5" class="abs" src="assets/cast/millaray/s5.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <div class="abs" style="right:110px;bottom:60px;font-size:110px;color:#fff4dc;-webkit-text-stroke:14px #3b2418;paint-order:stroke fill">Millaray</div></div>
+      <div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(56.4% 0,57.6% 0,43.6% 100%,42.4% 100%)"></div>
+    </div>
+    <div id="ch-p2" class="clip abs" data-start="3.8" data-duration="0.6" data-track-index="1" style="inset:0;z-index:4;background:#140c08">
+      <div id="ch-l2" class="abs" style="inset:0;clip-path:polygon(0 0,57% 0,43% 100%,0 100%)"><div class="abs" style="inset:0;background:#b8432f"></div>
+      <img id="ch2a1" class="abs" src="assets/cast/nico/s1.png" style="height:900px;left:150px;bottom:0px;opacity:1;">
+      <img id="ch2a2" class="abs" src="assets/cast/nico/s2.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <img id="ch2a3" class="abs" src="assets/cast/nico/s3.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <img id="ch2a4" class="abs" src="assets/cast/nico/s4.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <img id="ch2a5" class="abs" src="assets/cast/nico/s5.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <div class="abs" style="left:110px;bottom:60px;font-size:110px;color:#fff4dc;-webkit-text-stroke:14px #3b2418;paint-order:stroke fill">Nico</div></div>
+      <div id="ch-r2" class="abs" style="inset:0;clip-path:polygon(57% 0,100% 0,100% 100%,43% 100%)"><div class="abs" style="inset:0;background:#5b3a8c"></div>
+      <img id="ch2b1" class="abs" src="assets/cast/dafne/s1.png" style="height:900px;left:1080px;bottom:0px;opacity:1;">
+      <img id="ch2b2" class="abs" src="assets/cast/dafne/s2.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <img id="ch2b3" class="abs" src="assets/cast/dafne/s3.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <img id="ch2b4" class="abs" src="assets/cast/dafne/s4.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <img id="ch2b5" class="abs" src="assets/cast/dafne/s5.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <div class="abs" style="right:110px;bottom:60px;font-size:110px;color:#fff4dc;-webkit-text-stroke:14px #3b2418;paint-order:stroke fill">Dafne</div></div>
+      <div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(56.4% 0,57.6% 0,43.6% 100%,42.4% 100%)"></div>
+    </div>
+    <div id="ch-p3" class="clip abs" data-start="4.4" data-duration="0.6" data-track-index="1" style="inset:0;z-index:4;background:#140c08">
+      <div id="ch-l3" class="abs" style="inset:0;clip-path:polygon(0 0,57% 0,43% 100%,0 100%)"><div class="abs" style="inset:0;background:#5b3a8c"></div>
+      <img id="ch3a1" class="abs" src="assets/cast/mario/s1.png" style="height:900px;left:150px;bottom:0px;opacity:1;">
+      <img id="ch3a2" class="abs" src="assets/cast/mario/s2.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <img id="ch3a3" class="abs" src="assets/cast/mario/s3.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <img id="ch3a4" class="abs" src="assets/cast/mario/s4.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <img id="ch3a5" class="abs" src="assets/cast/mario/s5.png" style="height:900px;left:150px;bottom:0px;opacity:0;">
+      <div class="abs" style="left:110px;bottom:60px;font-size:110px;color:#fff4dc;-webkit-text-stroke:14px #3b2418;paint-order:stroke fill">Mario</div></div>
+      <div id="ch-r3" class="abs" style="inset:0;clip-path:polygon(57% 0,100% 0,100% 100%,43% 100%)"><div class="abs" style="inset:0;background:#d08a1e"></div>
+      <img id="ch3b1" class="abs" src="assets/cast/conny/s1.png" style="height:900px;left:1080px;bottom:0px;opacity:1;">
+      <img id="ch3b2" class="abs" src="assets/cast/conny/s2.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <img id="ch3b3" class="abs" src="assets/cast/conny/s3.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <img id="ch3b4" class="abs" src="assets/cast/conny/s4.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <img id="ch3b5" class="abs" src="assets/cast/conny/s5.png" style="height:900px;left:1080px;bottom:0px;opacity:0;">
+      <div class="abs" style="right:110px;bottom:60px;font-size:110px;color:#fff4dc;-webkit-text-stroke:14px #3b2418;paint-order:stroke fill">Conny</div></div>
+      <div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(56.4% 0,57.6% 0,43.6% 100%,42.4% 100%)"></div>
+    </div>
+    <div id="ch-grid" class="clip abs" data-start="5.0" data-duration="2.0" data-track-index="1" style="inset:0;z-index:4;background:radial-gradient(circle at 50% 55%,#5a3622,#24140b 75%)">
+      <div id="ch-g-t" class="big" style="top:70px;font-size:120px">29 AMIGOS PARA ELEGIR</div>
+      <img id="ch-g0" class="abs pix" src="assets/chibi/alex_front.png" style="width:256px;height:256px;left:31px;top:185px">
+      <img id="ch-g1" class="abs pix" src="assets/chibi/amaro_front.png" style="width:256px;height:256px;left:209px;top:185px">
+      <img id="ch-g2" class="abs pix" src="assets/chibi/andrea_front.png" style="width:256px;height:256px;left:387px;top:185px">
+      <img id="ch-g3" class="abs pix" src="assets/chibi/andres_arica_front.png" style="width:256px;height:256px;left:565px;top:185px">
+      <img id="ch-g4" class="abs pix" src="assets/chibi/bastian_front.png" style="width:256px;height:256px;left:743px;top:185px">
+      <img id="ch-g5" class="abs pix" src="assets/chibi/belial_front.png" style="width:256px;height:256px;left:921px;top:185px">
+      <img id="ch-g6" class="abs pix" src="assets/chibi/benja_bacaba_front.png" style="width:256px;height:256px;left:1099px;top:185px">
+      <img id="ch-g7" class="abs pix" src="assets/chibi/camilo_front.png" style="width:256px;height:256px;left:1277px;top:185px">
+      <img id="ch-g8" class="abs pix" src="assets/chibi/carlos_front.png" style="width:256px;height:256px;left:1455px;top:185px">
+      <img id="ch-g9" class="abs pix" src="assets/chibi/conny_front.png" style="width:256px;height:256px;left:1633px;top:185px">
+      <img id="ch-g10" class="abs pix" src="assets/chibi/dafne_front.png" style="width:256px;height:256px;left:31px;top:440px">
+      <img id="ch-g11" class="abs pix" src="assets/chibi/dana_front.png" style="width:256px;height:256px;left:209px;top:440px">
+      <img id="ch-g12" class="abs pix" src="assets/chibi/diego_serena_front.png" style="width:256px;height:256px;left:387px;top:440px">
+      <img id="ch-g13" class="abs pix" src="assets/chibi/diego_vallenar_front.png" style="width:256px;height:256px;left:565px;top:440px">
+      <img id="ch-g14" class="abs pix" src="assets/chibi/duvan_front.png" style="width:256px;height:256px;left:743px;top:440px">
+      <img id="ch-g15" class="abs pix" src="assets/chibi/erin_front.png" style="width:256px;height:256px;left:921px;top:440px">
+      <img id="ch-g16" class="abs pix" src="assets/chibi/jorge_front.png" style="width:256px;height:256px;left:1099px;top:440px">
+      <img id="ch-g17" class="abs pix" src="assets/chibi/juan_front.png" style="width:256px;height:256px;left:1277px;top:440px">
+      <img id="ch-g18" class="abs pix" src="assets/chibi/mario_front.png" style="width:256px;height:256px;left:1455px;top:440px">
+      <img id="ch-g19" class="abs pix" src="assets/chibi/maty_hermano_front.png" style="width:256px;height:256px;left:1633px;top:440px">
+      <img id="ch-g20" class="abs pix" src="assets/chibi/mauricio_front.png" style="width:256px;height:256px;left:120px;top:695px">
+      <img id="ch-g21" class="abs pix" src="assets/chibi/millaray_front.png" style="width:256px;height:256px;left:298px;top:695px">
+      <img id="ch-g22" class="abs pix" src="assets/chibi/nico_front.png" style="width:256px;height:256px;left:476px;top:695px">
+      <img id="ch-g23" class="abs pix" src="assets/chibi/nikol_front.png" style="width:256px;height:256px;left:654px;top:695px">
+      <img id="ch-g24" class="abs pix" src="assets/chibi/rafa_front.png" style="width:256px;height:256px;left:832px;top:695px">
+      <img id="ch-g25" class="abs pix" src="assets/chibi/seba_front.png" style="width:256px;height:256px;left:1010px;top:695px">
+      <img id="ch-g26" class="abs pix" src="assets/chibi/sebas_front.png" style="width:256px;height:256px;left:1188px;top:695px">
+      <img id="ch-g27" class="abs pix" src="assets/chibi/tori_front.png" style="width:256px;height:256px;left:1366px;top:695px">
+      <img id="ch-g28" class="abs pix" src="assets/chibi/zack_front.png" style="width:256px;height:256px;left:1544px;top:695px">
+    </div>
+
+    <div id="ch-wipe" class="clip abs" data-start="0" data-duration="0.5" data-track-index="9" style="left:-300px;top:0;width:2600px;height:1080px;z-index:60"><div class="abs" style="inset:0;background:#3b2418;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)"></div><div class="abs" style="inset:0;background:#1f5c5a;clip-path:polygon(12% 0,42% 0,30% 100%,0 100%)"></div><div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(41% 0,43% 0,31% 100%,29% 100%)"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ch-t", {scale:1.6, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"expo.out"}, 0.2);
+    tl.fromTo("#ch-l0", {x:-500}, {x:0, duration:0.2, ease:"expo.out"}, 2.60);
+    tl.fromTo("#ch-r0", {x:500}, {x:0, duration:0.2, ease:"expo.out"}, 2.60);
+    tl.set("#ch0a1", {opacity:0}, 2.72); tl.set("#ch0a2", {opacity:1}, 2.72);
+    tl.set("#ch0a2", {opacity:0}, 2.84); tl.set("#ch0a3", {opacity:1}, 2.84);
+    tl.set("#ch0a3", {opacity:0}, 2.96); tl.set("#ch0a4", {opacity:1}, 2.96);
+    tl.set("#ch0a4", {opacity:0}, 3.08); tl.set("#ch0a5", {opacity:1}, 3.08);
+    tl.set("#ch0b1", {opacity:0}, 2.72); tl.set("#ch0b2", {opacity:1}, 2.72);
+    tl.set("#ch0b2", {opacity:0}, 2.84); tl.set("#ch0b3", {opacity:1}, 2.84);
+    tl.set("#ch0b3", {opacity:0}, 2.96); tl.set("#ch0b4", {opacity:1}, 2.96);
+    tl.set("#ch0b4", {opacity:0}, 3.08); tl.set("#ch0b5", {opacity:1}, 3.08);
+    tl.fromTo("#ch-l1", {x:-500}, {x:0, duration:0.2, ease:"expo.out"}, 3.20);
+    tl.fromTo("#ch-r1", {x:500}, {x:0, duration:0.2, ease:"expo.out"}, 3.20);
+    tl.set("#ch1a1", {opacity:0}, 3.32); tl.set("#ch1a2", {opacity:1}, 3.32);
+    tl.set("#ch1a2", {opacity:0}, 3.44); tl.set("#ch1a3", {opacity:1}, 3.44);
+    tl.set("#ch1a3", {opacity:0}, 3.56); tl.set("#ch1a4", {opacity:1}, 3.56);
+    tl.set("#ch1a4", {opacity:0}, 3.68); tl.set("#ch1a5", {opacity:1}, 3.68);
+    tl.set("#ch1b1", {opacity:0}, 3.32); tl.set("#ch1b2", {opacity:1}, 3.32);
+    tl.set("#ch1b2", {opacity:0}, 3.44); tl.set("#ch1b3", {opacity:1}, 3.44);
+    tl.set("#ch1b3", {opacity:0}, 3.56); tl.set("#ch1b4", {opacity:1}, 3.56);
+    tl.set("#ch1b4", {opacity:0}, 3.68); tl.set("#ch1b5", {opacity:1}, 3.68);
+    tl.fromTo("#ch-l2", {x:-500}, {x:0, duration:0.2, ease:"expo.out"}, 3.80);
+    tl.fromTo("#ch-r2", {x:500}, {x:0, duration:0.2, ease:"expo.out"}, 3.80);
+    tl.set("#ch2a1", {opacity:0}, 3.92); tl.set("#ch2a2", {opacity:1}, 3.92);
+    tl.set("#ch2a2", {opacity:0}, 4.04); tl.set("#ch2a3", {opacity:1}, 4.04);
+    tl.set("#ch2a3", {opacity:0}, 4.16); tl.set("#ch2a4", {opacity:1}, 4.16);
+    tl.set("#ch2a4", {opacity:0}, 4.28); tl.set("#ch2a5", {opacity:1}, 4.28);
+    tl.set("#ch2b1", {opacity:0}, 3.92); tl.set("#ch2b2", {opacity:1}, 3.92);
+    tl.set("#ch2b2", {opacity:0}, 4.04); tl.set("#ch2b3", {opacity:1}, 4.04);
+    tl.set("#ch2b3", {opacity:0}, 4.16); tl.set("#ch2b4", {opacity:1}, 4.16);
+    tl.set("#ch2b4", {opacity:0}, 4.28); tl.set("#ch2b5", {opacity:1}, 4.28);
+    tl.fromTo("#ch-l3", {x:-500}, {x:0, duration:0.2, ease:"expo.out"}, 4.40);
+    tl.fromTo("#ch-r3", {x:500}, {x:0, duration:0.2, ease:"expo.out"}, 4.40);
+    tl.set("#ch3a1", {opacity:0}, 4.52); tl.set("#ch3a2", {opacity:1}, 4.52);
+    tl.set("#ch3a2", {opacity:0}, 4.64); tl.set("#ch3a3", {opacity:1}, 4.64);
+    tl.set("#ch3a3", {opacity:0}, 4.76); tl.set("#ch3a4", {opacity:1}, 4.76);
+    tl.set("#ch3a4", {opacity:0}, 4.88); tl.set("#ch3a5", {opacity:1}, 4.88);
+    tl.set("#ch3b1", {opacity:0}, 4.52); tl.set("#ch3b2", {opacity:1}, 4.52);
+    tl.set("#ch3b2", {opacity:0}, 4.64); tl.set("#ch3b3", {opacity:1}, 4.64);
+    tl.set("#ch3b3", {opacity:0}, 4.76); tl.set("#ch3b4", {opacity:1}, 4.76);
+    tl.set("#ch3b4", {opacity:0}, 4.88); tl.set("#ch3b5", {opacity:1}, 4.88);
+    tl.fromTo("#ch-g0", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.1);
+    tl.fromTo("#ch-g1", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.125);
+    tl.fromTo("#ch-g2", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.15);
+    tl.fromTo("#ch-g3", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.175);
+    tl.fromTo("#ch-g4", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.2);
+    tl.fromTo("#ch-g5", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.225);
+    tl.fromTo("#ch-g6", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.25);
+    tl.fromTo("#ch-g7", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.275);
+    tl.fromTo("#ch-g8", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.3);
+    tl.fromTo("#ch-g9", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.325);
+    tl.fromTo("#ch-g10", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.35);
+    tl.fromTo("#ch-g11", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.375);
+    tl.fromTo("#ch-g12", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.4);
+    tl.fromTo("#ch-g13", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.425);
+    tl.fromTo("#ch-g14", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.45);
+    tl.fromTo("#ch-g15", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.475);
+    tl.fromTo("#ch-g16", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.5);
+    tl.fromTo("#ch-g17", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.525);
+    tl.fromTo("#ch-g18", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.55);
+    tl.fromTo("#ch-g19", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.575);
+    tl.fromTo("#ch-g20", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.6);
+    tl.fromTo("#ch-g21", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.625);
+    tl.fromTo("#ch-g22", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.65);
+    tl.fromTo("#ch-g23", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.675);
+    tl.fromTo("#ch-g24", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.7);
+    tl.fromTo("#ch-g25", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.725);
+    tl.fromTo("#ch-g26", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.75);
+    tl.fromTo("#ch-g27", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.775);
+    tl.fromTo("#ch-g28", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 5.8);
+    tl.fromTo("#ch-g-t", {y:-40, opacity:0}, {y:0, opacity:1, duration:0.35, ease:"expo.out"}, 5.0);
+
+    tl.fromTo("#ch-wipe", {x:0}, {x:2700, duration:0.45, ease:"power3.in"}, 0.02);
+    window.__timelines["chef"] = tl;
+  </script>
+</template>

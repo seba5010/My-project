@@ -192,7 +192,8 @@ namespace VillaDelChef.EditorTests
 
             var property = typeof(GridManager).GetProperty(
                 "Instance", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-            property?.SetValue(null, value);
+            Assert.IsNotNull(property, "GridManager.Instance not found");
+            property.SetValue(null, value);
         }
     }
 }

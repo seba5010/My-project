@@ -1,0 +1,8 @@
+Coloca aquí tus clips reales MP4 con estos nombres exactos y vuelve a correr construir_gameplay.py:
+  - g01_apertura.mp4
+  - g02_cocina.mp4
+  - g03_impacientes.mp4
+  - g04_servir_cobrar.mp4
+  - g05_telefono.mp4
+  - g06_resumen_dia.mp4
+  - g07_construccion.mp4

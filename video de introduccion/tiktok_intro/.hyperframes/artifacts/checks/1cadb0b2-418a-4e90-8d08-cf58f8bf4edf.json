@@ -1,0 +1,301 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"ti-top\"> is a timeline element that contains nested <div id=\"ti-title\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#ti-top",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\tiktok_intro\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"ti-top\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"ti-bottom\"> is a timeline element that contains nested <div id=\"ti-prox\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#ti-bottom",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\tiktok_intro\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"ti-bottom\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#ti-title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 44,
+          "y": 239,
+          "width": 992,
+          "height": 155
+        },
+        "time": 4.406,
+        "rect": {
+          "left": 44,
+          "top": 239,
+          "right": 1036,
+          "bottom": 394,
+          "width": 992,
+          "height": 155
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "VILLA DEL CHEF",
+        "message": "<div> \"VILLA DEL CHEF\" is outside the safe area: TikTok (left and top and right edges), Instagram Reels (left and top and right edges), YouTube Shorts (left and top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.406,
+        "lastSeen": 79.267,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          4.406,
+          13.217,
+          22.028,
+          30.839,
+          39.65,
+          48.461,
+          57.272,
+          66.083,
+          74.894,
+          79.267
+        ]
+      },
+      {
+        "selector": "#ti-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 182.47,
+          "y": 410,
+          "width": 715.06,
+          "height": 61
+        },
+        "time": 4.406,
+        "rect": {
+          "left": 182.47,
+          "top": 410,
+          "right": 897.53,
+          "bottom": 471,
+          "width": 715.06,
+          "height": 61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Un juego indie de cocina chilena",
+        "message": "<div> \"Un juego indie de cocina chilena\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.406,
+        "lastSeen": 79.267,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          4.406,
+          13.217,
+          22.028,
+          30.839,
+          39.65,
+          48.461,
+          57.272,
+          66.083,
+          74.894,
+          79.267
+        ]
+      },
+      {
+        "selector": "#ti-prox",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 166.7,
+          "y": 1290.66,
+          "width": 746.6,
+          "height": 117.67
+        },
+        "time": 4.406,
+        "rect": {
+          "left": 166.7,
+          "top": 1290.66,
+          "right": 913.3,
+          "bottom": 1408.33,
+          "width": 746.6,
+          "height": 117.67
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PRÓXIMAMENTE",
+        "message": "<div> \"PRÓXIMAMENTE\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.406,
+        "lastSeen": 79.267,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          4.406,
+          13.217,
+          22.028,
+          30.839,
+          39.65,
+          48.461,
+          57.272,
+          66.083,
+          74.894,
+          79.267
+        ]
+      },
+      {
+        "selector": "#ti-follow",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 256,
+          "y": 1460,
+          "width": 616.94,
+          "height": 53
+        },
+        "time": 4.406,
+        "rect": {
+          "left": 256,
+          "top": 1460,
+          "right": 872.94,
+          "bottom": 1513,
+          "width": 616.94,
+          "height": 53
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Síguenos para ver el desarrollo",
+        "message": "<div> \"Síguenos para ver el desarrollo\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.406,
+        "lastSeen": 79.267,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          4.406,
+          13.217,
+          22.028,
+          30.839,
+          39.65,
+          48.461,
+          57.272,
+          66.083,
+          74.894,
+          79.267
+        ]
+      }
+    ],
+    "duration": 79.3,
+    "samples": [
+      4.406,
+      13.217,
+      22.028,
+      30.839,
+      39.65,
+      48.461,
+      57.272,
+      66.083,
+      74.894,
+      79.267
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 4,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      4.406,
+      22.028,
+      39.65,
+      57.272,
+      74.894
+    ],
+    "checked": 20,
+    "passed": 20
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.132000000000005,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

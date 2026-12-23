@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+`SetUp/TearDown: Non-static method requires a target` por el fixture a medio editar durante la pasada.
++- Confirm├® que `DaySummaryUI.cs` ya cumple el contrato (fondo bloqueante, catcher solo visible, X al frente) y no lo 
+modifiqu├®.
++- Confirm├® que `DaySummaryUIEditModeTests` no es `static` y que `[SetUp]/[TearDown]` son m├®todos de instancia; el 
+test ahora verifica el contrato completo y no solo una foto parcial.
++
++Supuestos:
++- El fondo del panel debe seguir bloqueando el clic para que tocar dentro del modal no lo cierre; el cierre exterior 
+queda exclusivamente en el catcher.
++- La pasada 37 corri├│ contra una copia intermedia del archivo: la suite ten├¡a 6 pruebas y el mensaje del fallo no 
+coincide con el archivo actual (7 pruebas).
++
++Pendientes:
++- No se ejecut├│ Unity ni la suite EditMode en esta sesi├│n (tarea solo de c├│digo): compilaci├│n y corrida quedan 
+para la revisi├│n de Claude.
++
++Tests:
++- `DaySummaryUIEditModeTests.DaySummary_RaycastHygiene_CloseButtonLastSibling_AndMinFontSize14` (ajustado; sin 
+pruebas nuevas).
++- Resto de `DaySummaryUIEditModeTests` (7) sin cambios de contrato.
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=248, limit=50][0m
+[0mÔåÆ [0mRead Reports/L4_12/AGY/VDC-L3-03.md 
+> build ┬À subq-savant-1.4-free
+Listo. Resumen de lo entregado:
+
+**Diagn├│stico de la pasada 37**
+- El fallo de `DaySummary_RaycastHygiene...` era del test: prohib├¡a `raycastTarget` en el fondo `DaySummaryPanel`, cuando ese fondo es la superficie del modal y debe bloquear clics (AGENTS.md ┬º4.6.1).
+- Los 3 fallos `SetUp/TearDown: Non-static method requires a target` provienen de la copia intermedia que corri├│ la pasada: la clase actual no es `static` y `[SetUp]/[TearDown]` son m├®todos de instancia normales.
+
+**Cambios**
+- `Assets/_Projet/Scripts/Core/Editor/DaySummaryUIEditModeTests.cs`:
+  - El test de higiene ahora exige exactamente el contrato: fondo del panel con `raycastTarget = true`; textos, iconos y decoraciones en `false`; X interactiva y ├║ltimo hermano al mostrar y tras `RefreshContent()`; catcher exterior transparente, receptor y activo solo mientras el resumen se ve, desactiv├índose al cerrar.
+  - Nota documentada sobre `[SetUp]` para que nadie vuelva a declararlos `static`.
+- `Assets/_Projet/Scripts/UI/DaySummaryUI.cs`: sin cambios; ya cumpl├¡a (fondo bloqueante, catcher solo visible, X al frente).
+- `Reports/L4_12/AGY/VDC-L3-03.md`: secci├│n de seguimiento `DAYSUMMARY_FIX`.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md`: entrada `DAYSUMMARY_FIX -> ENTREGADA_PARA_REVISION`.
+
+**Verificaci├│n**: rele├¡ el archivo completo tras guardarlo (432 l├¡neas), `#if UNITY_EDITOR`/`#endif` cerrados y llaves balanceadas. No se ejecut├│ Unity: compilaci├│n y suite EditMode quedan como `NOT_RUN` para la revisi├│n de Claude.

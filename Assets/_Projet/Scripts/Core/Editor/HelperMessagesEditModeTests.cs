@@ -65,7 +65,8 @@ namespace VillaDelChef.EditorTests
         {
             var m = target.GetType().GetMethod("Awake",
                 System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
-            try { m?.Invoke(target, null); } catch (System.Reflection.TargetInvocationException) { }
+            Assert.IsNotNull(m, $"{target.GetType().Name}.Awake not found");
+            try { m.Invoke(target, null); } catch (System.Reflection.TargetInvocationException) { }
         }
 
         [Test]
@@ -129,8 +130,10 @@ namespace VillaDelChef.EditorTests
             Assert.IsNotNull(banner, "Debe crearse HUDNotificationBanner dentro de HUDNotificationCanvas.");
 
             RectTransform rect = banner.GetComponent<RectTransform>();
-            Assert.AreEqual(new Vector2(1f, 1f), rect.anchorMin, "El aviso debe anclarse a esquina superior derecha (R14).");
-            Assert.AreEqual(new Vector2(1f, 1f), rect.anchorMax, "El aviso debe anclarse a esquina superior derecha (R14).");
+            Assert.AreEqual(new Vector2(0.5f, 1f), rect.anchorMin,
+                "El aviso debe anclarse arriba al centro, en la zona libre bajo la barra superior (R14/R22).");
+            Assert.AreEqual(new Vector2(0.5f, 1f), rect.anchorMax,
+                "El aviso debe anclarse arriba al centro, en la zona libre bajo la barra superior (R14/R22).");
 
             Image bg = banner.GetComponent<Image>();
             Assert.IsNotNull(bg);

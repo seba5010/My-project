@@ -118,9 +118,8 @@ namespace VillaDelChef.NPC
         {
             string merchantID = GetCanonicalMerchantID();
             if (string.IsNullOrEmpty(merchantID)) return 0;
-            if (QuestManager.Instance != null)
-                return QuestManager.Instance.GetMerchantRelationship(merchantID);
-            return GetMerchantRelationship(merchantID);
+            // VDC-L3-04: misma fuente de verdad que VendorUI, el teléfono y Misiones.
+            return MerchantBenefitsService.GetRelationshipLevel(merchantID);
         }
 
         public int GetRelationshipDiscountPercent()
@@ -177,7 +176,7 @@ namespace VillaDelChef.NPC
 
                 isInitialized = true;
                 SaveToCurrentSave();
-                Save.SaveManager.Instance?.MarkDirty();
+                if (Save.SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
             }
         }
 
@@ -199,7 +198,7 @@ namespace VillaDelChef.NPC
                 }
                 nextRestockTimestampSeconds = now + vendorData.restockIntervalSeconds;
                 SaveToCurrentSave();
-                Save.SaveManager.Instance?.MarkDirty();
+                if (Save.SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
                 Debug.Log($"[VendorController] Puesto {vendorData.vendorID} ha sido reabastecido por completo.");
             }
         }
@@ -229,8 +228,8 @@ namespace VillaDelChef.NPC
             if (string.IsNullOrEmpty(itemID)) return null;
 
             // 1. Ruta directa por Resources
-            FurnitureSO furn = Resources.Load<FurnitureSO>($"Furniture/{itemID}") 
-                               ?? Resources.Load<FurnitureSO>(itemID);
+            FurnitureSO furn = (Resources.Load<FurnitureSO>($"Furniture/{itemID}") is var furnitureSORef && furnitureSORef != null ? furnitureSORef 
+                               : Resources.Load<FurnitureSO>(itemID));
             if (furn != null) return furn;
 
             // 2. Mapeo explícito para IDs de estaciones y mobiliario de vendedores (ej. Amelia)
@@ -279,10 +278,10 @@ namespace VillaDelChef.NPC
         /// </summary>
         public bool IsCatalogEntryPurchasable(VendorItemEntry item)
         {
-            if (item == null || item.buyPrice <= 0) return false;
+            if (item == null || item.buyPrice <= 0 || !VillaDelChef.Building.BuildManager.CanPurchaseFurniture(item.itemID)) return false;
             if (!item.isInventoryItem)
             {
-                var recipe = Resources.Load<RecipeSO>($"Recipes/{item.itemID}") ?? RecipeManager.Instance?.GetRecipeByID(item.itemID);
+                var recipe = (Resources.Load<RecipeSO>($"Recipes/{item.itemID}") is var recipeSORef && recipeSORef != null ? recipeSORef : (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(item.itemID) : null));
                 if (recipe != null && RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID))
                 {
                     return false; // Ya adquirida permanentemente
@@ -290,8 +289,8 @@ namespace VillaDelChef.NPC
                 return true;
             }
 
-            IngredientSO ingredient = Resources.Load<IngredientSO>($"Ingredients/{item.itemID}")
-                                      ?? Resources.Load<IngredientSO>(item.itemID);
+            IngredientSO ingredient = (Resources.Load<IngredientSO>($"Ingredients/{item.itemID}") is var ingredientSORef && ingredientSORef != null ? ingredientSORef
+                                      : Resources.Load<IngredientSO>(item.itemID));
             return ingredient == null || ingredient.IsPurchasable;
         }
 
@@ -343,8 +342,8 @@ namespace VillaDelChef.NPC
             if (!item.isInventoryItem)
             {
                 // Verificar si es una receta culinaria
-                recipeToDeliver = Resources.Load<RecipeSO>($"Recipes/{item.itemID}") 
-                               ?? RecipeManager.Instance?.GetRecipeByID(item.itemID);
+                recipeToDeliver = (Resources.Load<RecipeSO>($"Recipes/{item.itemID}") is var recipeSORef && recipeSORef != null ? recipeSORef 
+                               : (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(item.itemID) : null));
 
                 if (recipeToDeliver == null)
                 {
@@ -373,7 +372,7 @@ namespace VillaDelChef.NPC
             }
 
             // Deducción económica con verificación de éxito
-            bool spendOk = economy.SpendCoins(totalCost);
+            bool spendOk = economy.SpendCoins(totalCost, CoinSpendSource.Compra);
             if (!spendOk)
             {
                 Debug.LogWarning($"[VendorController] Falló la deducción de monedas para {item.displayName}. Transacción cancelada.");
@@ -388,7 +387,7 @@ namespace VillaDelChef.NPC
             {
                 if (InventoryManager.Instance != null)
                 {
-                    bool added = InventoryManager.Instance.AddItem(item.itemID, amount);
+                    bool added = InventoryManager.Instance.TryAddPurchase(item.itemID, amount);
                     if (!added)
                     {
                         economy.AddCoins(totalCost, CoinSource.Reembolso);
@@ -414,7 +413,7 @@ namespace VillaDelChef.NPC
                         RecipeManager.Instance.UnlockRecipe(recipeToDeliver.recipeID);
                     }
                     stockMap[item.itemID] = 0;
-                    UI.FloatingTextManager.Instance?.Show($"¡Receta Aprendida: {recipeToDeliver.recipeName}!", transform.position + Vector3.up * 1f, Color.yellow);
+                    if (UI.FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"¡Receta Aprendida: {recipeToDeliver.recipeName}!", transform.position + Vector3.up * 1f, Color.yellow);
                 }
                 else if (furnToDeliver != null)
                 {
@@ -433,7 +432,7 @@ namespace VillaDelChef.NPC
                         Building.BuildManager.Instance.SelectFurnitureToBuild(furnToDeliver);
                     }
 
-                    UI.FloatingTextManager.Instance?.Show($"Adquirido: {furnToDeliver.furnitureName}", transform.position + Vector3.up * 1f, Color.cyan);
+                    if (UI.FloatingTextManager.Instance is var floatingTextManagerRef2 && floatingTextManagerRef2 != null) floatingTextManagerRef2.Show($"Adquirido: {furnToDeliver.furnitureName}", transform.position + Vector3.up * 1f, Color.cyan);
                 }
                 else
                 {
@@ -446,7 +445,7 @@ namespace VillaDelChef.NPC
             }
 
             SaveToCurrentSave();
-            Save.SaveManager.Instance?.MarkDirty();
+            if (Save.SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
             GameEvents.TriggerQuestProgressMade(QuestType.CollectIngredients, item.itemID, amount);
             Debug.Log($"[VendorController] Comprado {amount}x {item.displayName} por {totalCost} monedas. Stock restante: {stockMap[item.itemID]}");
             return true;

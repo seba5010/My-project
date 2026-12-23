@@ -35,6 +35,7 @@ MonoBehaviour:
   requiredLevel: 3
   prerequisiteQuestIDs:
   - story_05_tomas
+  - story_04_huerta
   category: 0
   chapter: 2
   sortOrder: 6

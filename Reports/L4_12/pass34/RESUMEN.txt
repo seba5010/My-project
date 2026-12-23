@@ -1,0 +1,4 @@
+SIN_XML (no compiló o no corrió)
+Assets\_Projet\Scripts\Discovery\RecipeDiscoveryWorldBootstrap.cs(175,28): error CS0029: Cannot implicitly convert type 'UnityEngine.Transform' to 'UnityEngine.GameObject'
+Assets\_Projet\Scripts\Discovery\RecipeDiscoveryWorldBootstrap.cs(175,28): error CS0029: Cannot implicitly convert type 'UnityEngine.Transform' to 'UnityEngine.GameObject'
+Assets\_Projet\Scripts\Discovery\RecipeDiscoveryWorldBootstrap.cs(175,28): error CS0029: Cannot implicitly convert type 'UnityEngine.Transform' to 'UnityEngine.GameObject'

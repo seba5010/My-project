@@ -1,0 +1,28 @@
+objeto,ruta_jerarquica,posicion_x,posicion_y,posicion_z,regla,medida_px,gravedad
+Prop_CookingPot,Prop_CookingPot, -6.28, -10.16, 0, FLOTANDO, 48, ALTA - Base sprite no toca piso de cocina (-10.5)
+Station_Cocina a Gas,Station_Cocina a Gas, -6.0, -10.5, 0, , 0, —
+Station_Freidora Profesional,Station_Freidora Profesional, -4.5, -10.5, 0, , 0, —
+Station_Parrilla de Hierro,Station_Parrilla de Hierro, -3.0, -10.5, 0, , 0, —
+Station_Horno Industrial,Station_Horno Industrial, 0.0, -10.5, 0, , 0, —
+Station_Horno a la Piedra,Station_Horno a la Piedra, 2.0, -10.5, 0, , 0, —
+Prop_SpiceShelf_Low,Prop_SpiceShelf_Low, -7.45, -10.5, 0, , 0, —
+DeliveryCounter,DeliveryCounter, 5.0, -10.5, 0, , 0, —
+Prop_DishCounterBase,Prop_DishCounterBase, 3.5, -10.5, 0, , 0, —
+Prop_CartService,Prop_CartService, 6.5, -10.5, 0, , 24, — (escala 0.18)
+Worker_Tomas,Worker_Tomas, 1.5, -8.0, 0, PASILLO, 32, MEDIA - Collider en fila y=2 (worldY=-8.5 aprox)
+Floor_Kitchen,Floor_Kitchen, 0.0, -8.0, 0, PASILLO, 160, MEDIA - Suelo cocina en límite de pasillo
+Prop_Plant_Wash,Prop_Plant_Wash, -6.0, -6.35, 0, , 0, —
+Socket_batidora,Socket_batidora, -6.12, -6.12, 0, , 0, —
+Prop_Prep_StandMixer,Prop_Prep_StandMixer, -6.12, -6.12, 0, ENCIMADOS, 20, MEDIA - Solapamiento con vecinos sin obj-sobre-superficie
+Prop_Prep_CuttingBoard,Prop_Prep_CuttingBoard, -6.15, -6.15, 0, ENCIMADOS, 28, MEDIA - Solapamiento con vecinos sin obj-sobre-superficie
+Prop_Prep_ChefKnife,Prop_Prep_ChefKnife, -6.15, -6.15, 0, ENCIMADOS, 22, MEDIA - Solapamiento con vecinos sin obj-sobre-superficie
+Station_Mesa de Preparacion,Station_Mesa de Preparacion, 1.0, -6.5, 0, , 0, —
+Station_Arcón Congelador,Station_Arcón Congelador, 18.0, -6.5, 0, , 0, —
+Station_Refrigerador Alto,Station_Refrigerador Alto, 19.0, -6.5, 0, , 0, —
+Station_Molino de Grano,Station_Molino de Grano, 21.0, -6.5, 0, MAS_ANCHO, 64, MEDIA - Ancho visible > casilla grilla
+Station_Microondas Gourmet,Station_Microondas Gourmet, 22.0, -6.5, 0, MAS_ANCHO, 56, MEDIA - Ancho visible > casilla grilla
+Prop_WasteBin,Prop_WasteBin, 12.0, -6.5, 0, , 0, —
+Socket_escurridor,Socket_escurridor, 3.5, -10.22, 0, , 0, —
+BandejaDespacho,BandejaDespacho, 5.0, -10.36, 0, , 0, —
+Prop_Plant_Storage,Prop_Plant_Storage, 7.5, -6.35, 0, , 0, —
+Speciero bajo,Speciero bajo, 8.0, -10.5, 0, MAS_ANCHO, 20, MEDIA - Ancho visible > casilla 1x1

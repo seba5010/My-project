@@ -144,7 +144,7 @@ namespace VillaDelChef.Managers
             if (!CanTriggerFrenzy)
             {
                 Debug.LogWarning("[FrenzyManager] No se puede activar el Modo Frenesí: El restaurante debe estar ABIERTO.");
-                VillaDelChef.UI.FloatingTextManager.Instance?.Show("¡El restaurante debe estar ABIERTO para el Modo Frenesí!", Vector3.zero, new Color(1.0f, 0.85f, 0.25f));
+                if (VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show("¡El restaurante debe estar ABIERTO para el Modo Frenesí!", Vector3.zero, new Color(1.0f, 0.85f, 0.25f));
                 return;
             }
 
@@ -154,9 +154,11 @@ namespace VillaDelChef.Managers
             currentFervor = 0f;
             periodicTimer = 0f;
 
+#if UNITY_EDITOR
             Debug.Log($"<color=orange><b>[FrenzyManager] ¡MODO FRENESÍ ACTIVADO POR {duration}s! (x{goldMultiplier} Oro, x{cookingSpeedMultiplier} Cocina)</b></color>");
-            AudioManager.Instance?.PlayCoin();
-            AudioManager.Instance?.PlayLevelUp();
+#endif
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayCoin();
+            if (AudioManager.Instance is var audioManagerRef2 && audioManagerRef2 != null) audioManagerRef2.PlayLevelUp();
             GameEvents.TriggerFrenzyModeChanged(true, duration);
         }
 
@@ -166,7 +168,9 @@ namespace VillaDelChef.Managers
 
             isFrenzyActive = false;
             frenzyTimer = 0f;
+#if UNITY_EDITOR
             Debug.Log("[FrenzyManager] Modo Frenesí finalizado. Restaurante retorna a velocidad estándar.");
+#endif
             GameEvents.TriggerFrenzyModeChanged(false, 0f);
         }
     }

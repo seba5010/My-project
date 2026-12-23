@@ -82,7 +82,7 @@ namespace VillaDelChef.Progression
             new ReputationMilestone(2, ReputationMilestoneRewardKind.Furniture, "chair_cushion", "Furniture", "la Silla Acolchada Rubí"),
             new ReputationMilestone(3, ReputationMilestoneRewardKind.Recipe, "rec_curanto_en_olla", "Recipes", "la receta Curanto en Olla (Pulmay)"),
             new ReputationMilestone(4, ReputationMilestoneRewardKind.Furniture, "table_round_wood", "Furniture", "la Mesa Redonda de Caoba Noble"),
-            new ReputationMilestone(5, ReputationMilestoneRewardKind.Recipe, "rec_dulce_papaya_elqui", "Recipes", "la receta Dulce de papaya del Elqui")
+            new ReputationMilestone(5, ReputationMilestoneRewardKind.Recipe, "rec_dulce_papaya_elqui", "Recipes", "la receta Dulce de Papaya")
         };
 
         /// <summary>Estrellas observadas en el último evento de reputación (base de comparación).</summary>
@@ -137,7 +137,23 @@ namespace VillaDelChef.Progression
         {
             if (milestone == null) return string.Empty;
             string reward = string.IsNullOrWhiteSpace(milestone.rewardText) ? milestone.rewardID : milestone.rewardText;
-            return $"Hito: {milestone.stars} estrellas. Desbloqueaste {reward}.";
+            string stars = milestone.stars == 1 ? "1 estrella" : milestone.stars + " estrellas";
+            return $"Hito: {stars}. Desbloqueaste {reward}.";
+        }
+
+        /// <summary>
+        /// Resumen corto del próximo hito para la tarjeta del tracker de misiones (R14).
+        /// </summary>
+        public static string BuildTrackerHint()
+        {
+            int next = GetNextUnclaimedStars();
+            if (next <= 0) return "Reputación máxima: todos los hitos conquistados";
+
+            ReputationMilestone milestone = Find(next);
+            string reward = milestone != null && !string.IsNullOrWhiteSpace(milestone.rewardText)
+                ? milestone.rewardText
+                : "una recompensa";
+            return $"Hito {next}★: {reward}";
         }
 
         /// <summary>
@@ -269,6 +285,11 @@ namespace VillaDelChef.Progression
             }
 
             string message = BuildNotificationMessage(milestone);
+
+            // VDC-L3-05: el aviso viaja por el toast de esquina del tracker de misiones (R14).
+            QuestHUDTrackerUI tracker = QuestHUDTrackerUI.Instance;
+            if (tracker != null && tracker.ShowMilestoneToast(message)) return;
+
             if (!HUDController.NotifyPlayer(message, 6f) && HUDController.Instance == null)
             {
                 Debug.Log("[ReputationMilestones] " + message);

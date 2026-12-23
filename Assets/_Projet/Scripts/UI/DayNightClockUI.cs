@@ -211,8 +211,8 @@ namespace VillaDelChef.UI
             clockBadgeBg = GetComponent<Image>();
             if (clockBadgeBg == null) clockBadgeBg = gameObject.AddComponent<Image>();
 
-            Sprite badgeSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice")
-                              ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            Sprite badgeSprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice") is var spriteRef && spriteRef != null ? spriteRef
+                              : Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice"));
             if (badgeSprite != null)
             {
                 clockBadgeBg.sprite = badgeSprite;
@@ -247,7 +247,9 @@ namespace VillaDelChef.UI
             iRT.sizeDelta = new Vector2(28f, 28f);
 
             iconText.font = font;
-            iconText.fontSize = 18;
+            // R28.4: el ícono también debe respetar la escala VDC_TextScale y refrescarse en vivo.
+            iconText.fontSize = UIFontHelper.ScaleFontSize(18);
+            UIFontHelper.RegisterScaledText(iconText, 18);
             iconText.alignment = TextAnchor.MiddleCenter;
             iconText.color = Color.white;
             iconText.raycastTarget = false;
@@ -300,7 +302,8 @@ namespace VillaDelChef.UI
             dRT.sizeDelta = new Vector2(120f, 16f);
 
             dayText.text = "Día 1";
-            UIFontHelper.ApplyCozyStyle(dayText, 11, new Color(0.88f, 0.85f, 0.80f), true);
+            // R28.4: legibilidad mínima de 14 pt en móvil; el reloj es un widget del HUD.
+            UIFontHelper.ApplyCozyStyle(dayText, 14, new Color(0.88f, 0.85f, 0.80f), true);
             dayText.alignment = TextAnchor.MiddleLeft;
             dayText.horizontalOverflow = HorizontalWrapMode.Overflow;
             dayText.verticalOverflow = VerticalWrapMode.Overflow;

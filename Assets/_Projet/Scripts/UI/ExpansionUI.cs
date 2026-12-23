@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using VillaDelChef.Building;
 using VillaDelChef.Economy;
 using VillaDelChef.Managers;
 using VillaDelChef.Progression;
@@ -23,6 +24,10 @@ namespace VillaDelChef.UI
         public Text unlockButtonText;
 
         private ExpansionSO currentExpansion;
+        private int openedFrame;
+        private static ExpansionUI visibleExpansion;
+        internal static bool IsVisible => visibleExpansion != null && visibleExpansion.isActiveAndEnabled &&
+            (visibleExpansion.panelRoot == null || visibleExpansion.panelRoot.activeInHierarchy);
 
         private void Awake()
         {
@@ -34,11 +39,6 @@ namespace VillaDelChef.UI
                 closeButton.onClick.AddListener(Close);
             }
 
-            if (unlockButton != null)
-            {
-                unlockButton.onClick.RemoveListener(OnUnlockClicked);
-                unlockButton.onClick.AddListener(OnUnlockClicked);
-            }
         }
 
         public void EnsureLayoutIntegrity()
@@ -48,7 +48,7 @@ namespace VillaDelChef.UI
             // 1. Close Button top-right anchor
             if (closeButton == null)
             {
-                closeButton = root.Find("CloseBtn")?.GetComponent<Button>();
+                closeButton = (root.Find("CloseBtn") is var transformRef && transformRef != null ? transformRef.GetComponent<Button>() : null);
             }
 
             if (closeButton == null)
@@ -67,7 +67,7 @@ namespace VillaDelChef.UI
                     closeRt.anchorMin = new Vector2(1f, 1f);
                     closeRt.anchorMax = new Vector2(1f, 1f);
                     closeRt.pivot = new Vector2(1f, 1f);
-                    closeRt.sizeDelta = new Vector2(46f, 46f);
+                    closeRt.sizeDelta = new Vector2(48f, 48f);
                     closeRt.anchoredPosition = new Vector2(-14f, -14f);
                 }
 
@@ -76,8 +76,8 @@ namespace VillaDelChef.UI
                 {
                     if (img.sprite == null)
                     {
-                        img.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice")
-                                  ?? Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger");
+                        img.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") is var spriteRef && spriteRef != null ? spriteRef
+                                  : Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger"));
                     }
                     if (img.sprite != null) img.type = Image.Type.Sliced;
                     img.color = new Color(0.92f, 0.25f, 0.25f, 1f);
@@ -107,6 +107,7 @@ namespace VillaDelChef.UI
                     txt.alignment = TextAnchor.MiddleCenter;
                     txt.raycastTarget = false;
                 }
+                closeButton.transform.SetAsLastSibling();
             }
 
             // 2. Title top-center
@@ -126,21 +127,44 @@ namespace VillaDelChef.UI
         public void Open(ExpansionSO expansion)
         {
             if (expansion == null) return;
+            // A también interactúa con el cartel. No reiniciar la confirmación al enviar el botón.
+            if (currentExpansion == expansion && (panelRoot != null ? panelRoot : gameObject).activeInHierarchy) return;
+            if (ExpansionManager.Instance != null) ExpansionManager.Instance.CashConfirmation.Clear();
+            openedFrame = Time.frameCount;
             EnsureLayoutIntegrity();
             currentExpansion = expansion;
+            visibleExpansion = this;
 
             if (panelRoot != null) panelRoot.SetActive(true);
             else gameObject.SetActive(true);
 
             RefreshUI();
+            // El bootstrap asigna el botón después de Awake.
+            if (unlockButton != null)
+            {
+                unlockButton.onClick.RemoveListener(OnUnlockClicked);
+                unlockButton.onClick.AddListener(OnUnlockClicked);
+                if (unlockButton.interactable) unlockButton.Select();
+            }
+        }
+
+        private void Update()
+        {
+            bool open = panelRoot != null ? panelRoot.activeInHierarchy : gameObject.activeInHierarchy;
+            if (open && openedFrame != Time.frameCount && EscapeRouter.TryConsume(EscapePriority.Dialog))
+            {
+                Close();
+            }
         }
 
         public void Close()
         {
+            if (ExpansionManager.Instance != null) ExpansionManager.Instance.CashConfirmation.Clear();
             if (panelRoot != null) panelRoot.SetActive(false);
             else gameObject.SetActive(false);
 
             currentExpansion = null;
+            if (visibleExpansion == this) visibleExpansion = null;
         }
 
         private void RefreshUI()
@@ -153,10 +177,12 @@ namespace VillaDelChef.UI
                 UIFontHelper.ApplyCozyStyle(titleText, 22, new Color(1f, 0.90f, 0.40f), true);
             }
 
+            string warning = ExpansionManager.Instance != null ? ExpansionManager.Instance.CashConfirmation.Warning : null;
             if (descriptionText != null)
             {
-                descriptionText.text = currentExpansion.description;
-                UIFontHelper.ApplyCozyStyle(descriptionText, 14, new Color(0.88f, 0.90f, 0.94f), true);
+                descriptionText.text = warning ?? currentExpansion.description;
+                UIFontHelper.ApplyCozyStyle(descriptionText, 14,
+                    warning != null ? new Color(1f, 0.84f, 0.35f) : new Color(0.88f, 0.90f, 0.94f), true);
             }
 
             if (expansionIcon != null)
@@ -187,7 +213,7 @@ namespace VillaDelChef.UI
                     reqText += $"\n⭐ Maestría Culinaria: <color={starColor}>{currentExpansion.requiredMasteryStars}★</color> (Tienes {totalStars}★)";
                 }
                 levelRequirementText.text = reqText;
-                UIFontHelper.ApplyCozyStyle(levelRequirementText, 13, Color.white, true);
+                UIFontHelper.ApplyCozyStyle(levelRequirementText, 14, Color.white, true);
             }
 
             int currentCoins = (EconomyManager.Instance != null) ? EconomyManager.Instance.Coins : 0;
@@ -202,19 +228,25 @@ namespace VillaDelChef.UI
             if (xpRewardText != null)
             {
                 xpRewardText.text = $"+{currentExpansion.rewardXP} XP de Villa";
-                UIFontHelper.ApplyCozyStyle(xpRewardText, 13, new Color(0.7f, 0.9f, 1f), true);
+                UIFontHelper.ApplyCozyStyle(xpRewardText, 14, new Color(0.7f, 0.9f, 1f), true);
             }
 
-            bool canUnlock = levelMet && coinsMet && starsMet;
+            bool sellable = ExpansionCatalogGate.IsSellable(currentExpansion.expansionID);
+            bool canUnlock = sellable && levelMet && coinsMet && starsMet;
             if (unlockButton != null)
             {
-                unlockButton.interactable = canUnlock;
+                // SetupButton fuerza interactable = true: debe ejecutarse ANTES de aplicar el gate.
                 UIFontHelper.SetupButton(unlockButton, 1.06f, 0.94f);
+                unlockButton.interactable = canUnlock;
             }
 
             if (unlockButtonText != null)
             {
-                if (!levelMet)
+                if (!sellable)
+                {
+                    unlockButtonText.text = "🔒 Próximamente";
+                }
+                else if (!levelMet)
                 {
                     unlockButtonText.text = "🔒 Nivel Insuficiente";
                 }
@@ -228,7 +260,7 @@ namespace VillaDelChef.UI
                 }
                 else
                 {
-                    unlockButtonText.text = "✨ ¡Desbloquear Zona!";
+                    unlockButtonText.text = warning != null ? "Confirmar compra" : "✨ ¡Desbloquear Zona!";
                 }
                 UIFontHelper.ApplyCozyStyle(unlockButtonText, 16, Color.white, true);
                 unlockButtonText.raycastTarget = false;
@@ -237,6 +269,7 @@ namespace VillaDelChef.UI
 
         private void OnUnlockClicked()
         {
+            if (Time.frameCount == openedFrame) return;
             if (currentExpansion == null) return;
             if (ExpansionManager.Instance == null) return;
 

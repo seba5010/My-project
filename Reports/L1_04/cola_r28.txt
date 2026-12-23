@@ -1,0 +1,2 @@
+09:16 inicia AUDIT_R28_RED intento 1
+09:29 termina AUDIT_R28_RED (exit=0)

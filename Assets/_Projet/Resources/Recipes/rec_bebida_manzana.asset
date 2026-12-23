@@ -36,5 +36,4 @@ MonoBehaviour:
   sellPrice: 75
   experienceReward: 20
   unlockLevel: 1
-  description: Elaboración nueva V3 a partir de variantes existentes. Tiempo y balance
-    iniciales; validar en Play Mode.
+  description: Jugo de manzana fresca, dulce y refrescante, exprimido al momento.

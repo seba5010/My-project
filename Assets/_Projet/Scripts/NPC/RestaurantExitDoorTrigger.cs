@@ -1,4 +1,5 @@
 using UnityEngine;
+using VillaDelChef.Core;
 using VillaDelChef.Interaction;
 using VillaDelChef.Managers;
 using VillaDelChef.Save;
@@ -8,7 +9,9 @@ namespace VillaDelChef.NPC
 {
     /// <summary>
     /// Puerta de salida del restaurante (Entrance_DoubleDoors en 02_Restaurant) hacia 05_Vicuna.
-    /// Bloquea la salida mientras el tutorial no esté completado, mostrando aviso en español (R1 / R37).
+    /// Bloquea la salida mientras el tutorial no esté completado y, además, mientras
+    /// <see cref="CityAccessConfig"/> mantenga la ciudad cerrada (lanzamiento solo restaurante).
+    /// Muestra avisos en español (R1 / R37).
     /// </summary>
     [DisallowMultipleComponent]
     public class RestaurantExitDoorTrigger : MonoBehaviour, IInteractable
@@ -26,9 +29,16 @@ namespace VillaDelChef.NPC
         private float enabledAtTime;
         private float lastBlockedToastTime = -10f;
 
-        public string InteractionPrompt => IsExitAllowedByTutorial()
-            ? "Salir a Vicuña\n[Tocar]"
-            : TutorialBlockedMessage;
+        public string InteractionPrompt
+        {
+            get
+            {
+                if (!IsCityAccessAllowed(out string blockedReason))
+                    return blockedReason;
+
+                return "Salir a Vicuña\n[Tocar]";
+            }
+        }
 
         public bool CanInteract => !ShopTransitionManager.IsTransitioning;
 
@@ -58,6 +68,28 @@ namespace VillaDelChef.NPC
             return PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) == 1;
         }
 
+        /// <summary>
+        /// Evalúa el acceso completo a 05_Vicuna: primero el tutorial (comportamiento original)
+        /// y luego la configuración de lanzamiento <see cref="CityAccessConfig"/>.
+        /// Con la ciudad cerrada, <paramref name="blockedReason"/> lleva el aviso «Próximamente».
+        /// </summary>
+        public static bool IsCityAccessAllowed(out string blockedReason)
+        {
+            if (!IsExitAllowedByTutorial())
+            {
+                blockedReason = TutorialBlockedMessage;
+                return false;
+            }
+
+            if (!CityAccessConfig.IsCityAccessAllowed(out blockedReason))
+            {
+                return false;
+            }
+
+            blockedReason = string.Empty;
+            return true;
+        }
+
         public void Interact()
         {
             TryExitToVicuna(out _);
@@ -71,7 +103,8 @@ namespace VillaDelChef.NPC
         }
 
         /// <summary>
-        /// Intenta salir hacia 05_Vicuna. Si el tutorial sigue activo, bloquea la salida y muestra aviso.
+        /// Intenta salir hacia 05_Vicuna. Si el tutorial sigue activo o la ciudad está cerrada
+        /// por configuración, bloquea la salida y muestra el aviso correspondiente.
         /// </summary>
         public bool TryExitToVicuna(out string blockedReason)
         {
@@ -82,10 +115,17 @@ namespace VillaDelChef.NPC
                 return false;
             }
 
-            if (!IsExitAllowedByTutorial())
+            if (!IsCityAccessAllowed(out blockedReason))
             {
-                blockedReason = TutorialBlockedMessage;
-                ShowBlockedFeedback();
+                ShowBlockedFeedback(blockedReason);
+                return false;
+            }
+
+            // Comprobar antes de guardar y de retirar a los clientes del comedor.
+            if (!SceneAvailability.CanLoad(ShopTransitionManager.CitySceneName))
+            {
+                blockedReason = "Próximamente";
+                ShowBlockedFeedback(blockedReason);
                 return false;
             }
 
@@ -95,13 +135,13 @@ namespace VillaDelChef.NPC
 
             // D20: Guardar estado completo del restaurante (cocina, mesas, cultivos, reloj) antes de descargar 02_Restaurant
             // y devolver clientes activos al pool para evitar fantasmas en 05_Vicuna.
-            SaveManager.ExistingInstance?.SaveGame();
-            CustomerManager.Instance?.ReleaseAllActiveCustomersToPool();
+            var save = SaveManager.ExistingInstance; if (save != null) save.SaveGame();
+            var customer = CustomerManager.Instance; if (customer != null) customer.ReleaseAllActiveCustomersToPool();
 
             return ShopTransitionManager.ExitRestaurantToVicuna(targetCityPos);
         }
 
-        private void ShowBlockedFeedback()
+        private void ShowBlockedFeedback(string message)
         {
             if (Time.unscaledTime - lastBlockedToastTime < blockedToastCooldown) return;
             lastBlockedToastTime = Time.unscaledTime;
@@ -109,11 +149,15 @@ namespace VillaDelChef.NPC
             if (FloatingTextManager.Instance != null)
             {
                 FloatingTextManager.Instance.Show(
-                    TutorialBlockedMessage,
+                    message,
                     transform.position + Vector3.down * 0.8f,
                     new Color(1f, 0.85f, 0.35f));
             }
-            AudioManager.Instance?.PlayButtonClick();
+            else
+            {
+                ShopTransitionManager.ShowAccessWarning(message);
+            }
+            var audio = AudioManager.Instance; if (audio != null) audio.PlayButtonClick();
         }
     }
 }

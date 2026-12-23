@@ -98,7 +98,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter21_SistemaEconomia] CH21 desbloqueado: 50,000 CLP alcanzados");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.ch21Unlocked = true;
@@ -121,15 +121,15 @@ namespace VillaDelChef.Narrative
             if (economyManager != null)
             {
                 int meta = 50000; // 50,000 CLP
-                int currentPointsFromEconomy = Mathf.RoundToInt(50f * economyManager.Coins / meta); // Max 50% a meta
-                currentPoints += currentPointsFromEconomy;
+                int clampedCoins = Mathf.Max(0, economyManager.Coins);
+                currentPoints += Mathf.RoundToInt(50f * Mathf.Min(clampedCoins, meta) / meta); // Max 50% a meta
             }
 
             // Configuración y otros factores (30% del progreso)
-            currentPoints += Mathf.RoundToInt(30f * 100f / 100f); // Max 30%
+            currentPoints += economyManager != null ? 30 : 0;
 
             // Historial y factores adicionales (20% del progreso)
-            currentPoints += Mathf.RoundToInt(20f * 100f / 100f); // Max 20%
+            currentPoints += ch21Unlocked ? 20 : 0;
 
             return Mathf.Clamp(currentPoints, 0, 100);
         }

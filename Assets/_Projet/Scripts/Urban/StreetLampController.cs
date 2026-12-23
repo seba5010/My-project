@@ -139,10 +139,10 @@ namespace VillaDelChef.Environment
             {
                 if (!_glowVisualConfigured)
                 {
-                    glowRenderer.sprite = Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial")
-                                       ?? Resources.Load<Sprite>("Decorations/light_halo_warm")
-                                       ?? CreateSoftRadialHaloSprite(64);
-                    Shader unlit = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+                    glowRenderer.sprite = (Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial") is var spriteRef && spriteRef != null ? spriteRef
+                                       : (Resources.Load<Sprite>("Decorations/light_halo_warm") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                                       : CreateSoftRadialHaloSprite(64)));
+                    Shader unlit = (Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") is var shaderRef && shaderRef != null ? shaderRef : Shader.Find("Sprites/Default"));
                     if (unlit != null)
                     {
                         glowRenderer.sharedMaterial = new Material(unlit) { hideFlags = HideFlags.HideAndDontSave };
@@ -207,9 +207,9 @@ namespace VillaDelChef.Environment
 
                 if (!_groundPuddleVisualConfigured)
                 {
-                    puddleSR.sprite = Resources.Load<Sprite>("Decorations/fx_light_halo_soft_ellipse")
-                                   ?? Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial");
-                    Shader unlit = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+                    puddleSR.sprite = (Resources.Load<Sprite>("Decorations/fx_light_halo_soft_ellipse") is var spriteRef && spriteRef != null ? spriteRef
+                                   : Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial"));
+                    Shader unlit = (Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") is var shaderRef && shaderRef != null ? shaderRef : Shader.Find("Sprites/Default"));
                     if (unlit != null)
                     {
                         puddleSR.sharedMaterial = new Material(unlit) { hideFlags = HideFlags.HideAndDontSave };

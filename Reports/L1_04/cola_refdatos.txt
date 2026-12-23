@@ -1,0 +1,2 @@
+18:38 inicia AUDIT_REFERENCIAS_DATOS intento 1
+19:02 termina AUDIT_REFERENCIAS_DATOS (exit=0)

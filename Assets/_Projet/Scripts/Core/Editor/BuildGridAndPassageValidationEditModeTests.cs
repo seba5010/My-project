@@ -82,7 +82,9 @@ namespace VillaDelChef.EditorTests
             var economyGo = Track(new GameObject("L410_EconomyManager"));
             economy = economyGo.AddComponent<EconomyManager>();
             InvokeLifecycle(economy, "Awake");
-            typeof(EconomyManager).GetField("coins", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(economy, 50000);
+            FieldInfo coinsField = typeof(EconomyManager).GetField("coins", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(coinsField, "EconomyManager.coins field not found");
+            coinsField.SetValue(economy, 50000);
 
             var buildGo = Track(new GameObject("L410_BuildManager"));
             build = buildGo.AddComponent<BuildManager>();
@@ -116,6 +118,42 @@ namespace VillaDelChef.EditorTests
             SetStaticPropertyBacking(typeof(GridManager), "Instance", previousGridInstance);
             SetStaticPropertyBacking(typeof(BuildManager), "Instance", previousBuildInstance);
             SetStaticPropertyBacking(typeof(EconomyManager), "Instance", previousEconomyInstance);
+        }
+
+        [TestCase(19, 12)]
+        [TestCase(19, 9)]
+        [TestCase(11, 12)]
+        [TestCase(11, 9)]
+        public void ServiceRoute_AfterFurnitureRestore_CrossesOnlyTheKitchenDoor(int x, int y)
+        {
+            void Partition(int startX, int width, bool trigger)
+            {
+                var wall = Track(new GameObject("Wall_Kitchen_Partition_Test" + startX));
+                wall.transform.position = grid.GridToWorld(new Vector2Int(startX, 6), width, 1);
+                var box = wall.AddComponent<BoxCollider2D>();
+                box.size = new Vector2(width, 1);
+                box.isTrigger = trigger;
+            }
+            Partition(8, 5, false);
+            Partition(13, 1, true);
+            Partition(14, 10, false);
+            Physics2D.SyncTransforms();
+            InvokeLifecycle(grid, "Start");
+            // La restauración libera ocupaciones antiguas antes de registrar las nuevas.
+            grid.ClearOccupancyForObject(8, 6, 16, 1, null);
+            Assert.IsFalse(grid.IsWalkable(12, 6));
+            Assert.IsFalse(grid.IsWalkable(23, 6));
+            Assert.IsTrue(grid.IsWalkable(13, 6));
+            grid.SetOccupancy(9, 5, 3, 1, null);
+            grid.SetOccupancy(14, 5, 9, 1, null);
+            foreach (var table in DiningLayoutPlan.Tables)
+                grid.SetOccupancy(table.origin.x, table.origin.y, table.size.x, table.size.y, null);
+            foreach (var chair in DiningLayoutPlan.Chairs)
+                grid.SetOccupancy(chair.cell.x, chair.cell.y, 1, 1, null);
+            var path = VillaDelChef.Utilities.GridPathfinding.FindPath(
+                new Vector2Int(20, 2), new Vector2Int(x, y), 2, 2);
+            Assert.IsNotNull(path);
+            CollectionAssert.AreEqual(new[] { DiningLayoutPlan.KitchenDoorCell }, path.FindAll(p => p.y == 6));
         }
 
         [Test]
@@ -279,18 +317,23 @@ namespace VillaDelChef.EditorTests
 
         private static void InvokeLifecycle(MonoBehaviour mb, string method)
         {
-            var m = mb.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-            if (m != null) m.Invoke(mb, null);
+            MethodInfo m = mb.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+            Assert.IsNotNull(m, $"{mb.GetType().Name}.{method} method not found");
+            m.Invoke(mb, null);
         }
 
         private static T GetStaticField<T>(System.Type type, string fieldName) where T : class
         {
-            return type.GetField(fieldName, BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)?.GetValue(null) as T;
+            FieldInfo field = type.GetField(fieldName, BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
+            Assert.IsNotNull(field, $"{type.Name}.{fieldName} field not found");
+            return field.GetValue(null) as T;
         }
 
         private static void SetStaticField(System.Type type, string fieldName, object value)
         {
-            type.GetField(fieldName, BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)?.SetValue(null, value);
+            FieldInfo field = type.GetField(fieldName, BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
+            Assert.IsNotNull(field, $"{type.Name}.{fieldName} field not found");
+            field.SetValue(null, value);
         }
 
         private static void SetStaticPropertyBacking(System.Type type, string propertyName, object value)
@@ -302,7 +345,8 @@ namespace VillaDelChef.EditorTests
                 return;
             }
             PropertyInfo prop = type.GetProperty(propertyName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-            prop?.SetValue(null, value);
+            Assert.IsNotNull(prop, $"{type.Name}.{propertyName} property not found");
+            prop.SetValue(null, value);
         }
     }
 }

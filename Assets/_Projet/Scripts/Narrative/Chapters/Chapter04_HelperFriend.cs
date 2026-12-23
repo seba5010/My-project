@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Save;
+using VillaDelChef.ScriptableObjects;
+using VillaDelChef.UI;
 using VillaDelChef.Progression;
 using VillaDelChef.Managers;
 using VillaDelChef.Customers;
@@ -19,17 +21,14 @@ namespace VillaDelChef.Narrative
         [Tooltip("Referencia al contrato de campaña")]
         public CampaignContract campaignContract;
 
-        [Tooltip("Ayudante actual contratado")]
-        public GameObject currentHelper = null;
-
         [Tooltip("Progreso: Pedidos servidos por el ayudante")]
         public int helperOrdersServed = 0;
 
         [Tooltip("Progreso: Tiempo de servicio del ayudante (minutos)")]
         public float helperServiceTime = 0f;
 
-        [Tooltip("Estado: ¿Helper contratado?")]
-        public bool helperContracted = false;
+        public bool helperContracted => SaveManager.ExistingInstance != null &&
+                                        SaveManager.ExistingInstance.CurrentSave?.helperContracted == true;
 
         [Tooltip("Estado: ¿CH04 desbloqueado?")]
         public bool ch04Unlocked = false;
@@ -59,18 +58,18 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 helperOrdersServed = save.helperOrdersServed >= 0 ? save.helperOrdersServed : 0;
                 helperServiceTime = save.helperServiceTime >= 0f ? save.helperServiceTime : 0f;
-                helperContracted = save.helperContracted;
                 ch04Unlocked = save.ch04Unlocked;
-                helperHistory = save.helperHistory ?? new List<string>();
+                helperHistory = save.helperHistory ??= new List<string>();
                 currentHelperSkills = (HelperSkills)(save.helperSkillsIndex >= 0 ? save.helperSkillsIndex : 0);
             }
 
-            // Registrar eventos
+            // Reinicializar el mismo componente no debe duplicar las entregas.
+            Unsubscribe();
             ChapterGameEvents.OnMerchantHired += OnMerchantHired;
             ChapterGameEvents.OnOrderServed += OnOrderServed;
             ChapterGameEvents.OnGameMinuteChanged += OnGameMinuteChanged;
@@ -84,10 +83,12 @@ namespace VillaDelChef.Narrative
         /// <param name="merchant">Merchant contratado</param>
         private void OnMerchantHired(VillaDelChef.ScriptableObjects.CustomerSO merchant)
         {
-            if (merchant == null) return;
-
-            helperContracted = true;
-            helperHistory.Add(merchant.customerID);
+            if (merchant == null || SaveManager.ExistingInstance == null) return;
+            var save = SaveManager.ExistingInstance.CurrentSave;
+            var helper = save?.ResolveHelper();
+            if (helper == null || CharacterSO.ResolveByID(merchant.customerID) != helper) return;
+            helperHistory = save.helperHistory ??= new List<string>();
+            if (!helperHistory.Contains(helper.characterID)) helperHistory.Add(helper.characterID);
 
             // Actualizar habilidades basadas en el merchant
             UpdateHelperSkills(merchant);
@@ -95,14 +96,7 @@ namespace VillaDelChef.Narrative
             Debug.Log($"[Chapter04_HelperFriend] Ayudante contratado: {merchant.customerID}");
             Debug.Log($"[Chapter04_HelperFriend] Historial: {string.Join(", ", helperHistory)}");
 
-            // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
-            if (save != null)
-            {
-                save.helperContracted = true;
-                save.helperHistory = helperHistory;
-                save.helperSkillsIndex = (int)currentHelperSkills;
-            }
+            save.helperSkillsIndex = (int)currentHelperSkills;
 
             // Verificar condición de desbloqueo CH04
             CheckCH04Progress();
@@ -146,16 +140,11 @@ namespace VillaDelChef.Narrative
         /// <param name="wasHelper">¿Fue el ayudante quien sirvió?</param>
         private void OnOrderServed(VillaDelChef.ScriptableObjects.CustomerSO customer, bool wasHelper)
         {
-            if (wasHelper && currentHelper != null)
-            {
-                helperOrdersServed++;
-                helperServiceTime += Time.deltaTime / 60f; // Convertir a minutos
-
-                Debug.Log($"[Chapter04_HelperFriend] Pedido servido por ayudante. Total: {helperOrdersServed}");
-
-                // Verificar condición de desbloqueo
-                CheckCH04Progress();
-            }
+            if (!wasHelper || customer == null || !helperContracted) return;
+            var manager = SaveManager.ExistingInstance;
+            manager.CurrentSave.helperOrdersServed = ++helperOrdersServed;
+            manager.MarkDirty();
+            CheckCH04Progress();
         }
 
         /// <summary>
@@ -164,8 +153,11 @@ namespace VillaDelChef.Narrative
         /// <param name="minute">Número de minuto</param>
         private void OnGameMinuteChanged(int minute)
         {
-            helperServiceTime += 1f; // Sumar 1 minuto
-            CheckCH04Progress();
+            if (GetCurrentHelper() == null) return;
+            var manager = SaveManager.ExistingInstance;
+            helperServiceTime += 1f;
+            manager.CurrentSave.helperServiceTime = helperServiceTime;
+            manager.MarkDirty();
         }
 
         /// <summary>
@@ -180,7 +172,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter04_HelperFriend] CH04 desbloqueado: Ayudante sirve 10 pedidos");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.helperOrdersServed = helperOrdersServed;
@@ -198,26 +190,15 @@ namespace VillaDelChef.Narrative
         /// <summary>
         /// Contrata un nuevo ayudante.
         /// </summary>
-        /// <param name="merchantID">ID del merchant a contratar</param>
+        /// <param name="merchantID">ID o nombre de asset del Friend a contratar</param>
         /// <returns>True si el contrato fue exitoso</returns>
         public bool HireHelper(string merchantID)
         {
-            // En un proyecto completo, aquí se verificaría:
-            // - Que no haya otro helper contratado
-            // - Que el merchant esté disponible
-            // - Que el jugador tenga suficiente oro
+            var friend = CharacterSO.ResolveByID(merchantID);
+            if (friend == null || !HelperIntroDialogUI.TryHireHelper(friend, HelperIntroDialogUI.ResolveDefaultChefOutfit(friend)))
+                return false;
 
-            // Simulación para el capítulo:
-            helperContracted = true;
-            if (!helperHistory.Contains(merchantID))
-            {
-                helperHistory.Add(merchantID);
-            }
-
-            // Actualizar habilidades
-            // En producción, cargaría el merchant SO real
-            UpdateHelperSkills(null); // Placeholder
-
+            helperHistory = SaveManager.Instance.CurrentSave.helperHistory;
             CheckCH04Progress();
             return true;
         }
@@ -226,7 +207,14 @@ namespace VillaDelChef.Narrative
         /// Obtiene el ayudante actual.
         /// </summary>
         /// <returns>GameObject del helper o null</returns>
-        public GameObject GetCurrentHelper() => currentHelper;
+        public GameObject GetCurrentHelper()
+        {
+            var manager = WorkerManager.Instance;
+            var saves = SaveManager.ExistingInstance;
+            if (manager == null || saves == null) return null;
+            var worker = manager.GetActiveHelper(saves.CurrentSave);
+            return worker != null ? worker.gameObject : null;
+        }
 
         /// <summary>
         /// Verifica si el capítulo está desbloqueado.
@@ -257,7 +245,9 @@ namespace VillaDelChef.Narrative
         /// <summary>
         /// OnDestroy - unsubscribir eventos.
         /// </section>
-        private void OnDestroy()
+        private void OnDestroy() => Unsubscribe();
+
+        private void Unsubscribe()
         {
             ChapterGameEvents.OnMerchantHired -= OnMerchantHired;
             ChapterGameEvents.OnOrderServed -= OnOrderServed;

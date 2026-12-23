@@ -1,0 +1,2 @@
+15:34 inicia AUDIT_PRUEBAS_LENTAS intento 1
+15:44 termina AUDIT_PRUEBAS_LENTAS (exit=0)

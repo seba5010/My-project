@@ -36,7 +36,8 @@ namespace VillaDelChef.EditorTests
         [SetUp]
         public void SetUp()
         {
-            testScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            EditModeSceneTestUtil.EnsureAdditiveSceneCreationAllowed("PlazaCompositionBuilder");
+            testScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             SceneManager.SetActiveScene(testScene);
             rows = PlazaCompositionBuilder.ReadPlan(PlazaCompositionBuilder.CsvPath);
         }
@@ -44,8 +45,7 @@ namespace VillaDelChef.EditorTests
         [TearDown]
         public void TearDown()
         {
-            if (testScene.IsValid() && testScene.isLoaded)
-                EditorSceneManager.CloseScene(testScene, true);
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         }
 
         // a) El plano V2 grande tiene 161 filas válidas (159 instanciables + 2 REF_).
@@ -485,9 +485,17 @@ namespace VillaDelChef.EditorTests
                 GameObject hotel = FindByNameInList(allTransforms, "Hotel_Terral_and_Spa");
                 if (hotel != null)
                 {
-                    float hx = hotel.transform.position.x;
-                    Assert.IsFalse(hx >= 18f && hx <= 26f,
-                        "Hotel_Terral_and_Spa en " + hotel.transform.position + " invade Calle San Martín (X 18..26).");
+                    // CALLES2 (2026-12-17): eje de San Martín en X = 23.5 (vereda + calzada ~ X 22..25).
+                    // Se comprueban los bordes reales del sprite, no solo el pivote: una fachada
+                    // pegada a la línea de vereda (borde = 22) es válida.
+                    SpriteRenderer hotelSr = hotel.GetComponent<SpriteRenderer>();
+                    float minX = hotelSr != null ? hotelSr.bounds.min.x : hotel.transform.position.x;
+                    float maxX = hotelSr != null ? hotelSr.bounds.max.x : hotel.transform.position.x;
+                    const float sanMartinWest = 22f, sanMartinEast = 25f, tol = 0.05f;
+                    bool invades = maxX > sanMartinWest + tol && minX < sanMartinEast - tol;
+                    Assert.IsFalse(invades,
+                        "Hotel_Terral_and_Spa en " + hotel.transform.position + " (X " + minX + ".." + maxX +
+                        ") invade Calle San Martín (X 22..25).");
                 }
 
                 // 4. Grilla de muestreo cada 4u dentro de WorldBounds (fuera del restaurante R18)

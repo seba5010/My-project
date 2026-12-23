@@ -31,7 +31,7 @@ namespace VillaDelChef.Discovery
 
         private bool AlreadyCollected()
         {
-            var entries = SaveManager.Instance?.CurrentSave?.discoveredRecipeFragments;
+            var entries = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.discoveredRecipeFragments : null);
             if (entries == null) return false;
             var r = entries.Find(e => e != null && e.recipeID == recipeID);
             return r != null && r.collectedFragmentIDs != null && r.collectedFragmentIDs.Contains(fragmentID);

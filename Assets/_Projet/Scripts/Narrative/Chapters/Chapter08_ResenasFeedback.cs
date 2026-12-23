@@ -63,7 +63,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 totalReseñas = save.totalReseñas >= 0 ? save.totalReseñas : 0;
@@ -149,7 +149,7 @@ namespace VillaDelChef.Narrative
             var reseña = new ReseñaHistorial
             {
                 fecha = System.DateTime.Now.ToString("HH:mm"),
-                clienteID = customer?.customerID ?? "desconocido",
+                clienteID = (customer != null ? customer.customerID : null) ?? "desconocido",
                 calificacion = calificacion,
                 comentario = comentario,
                 mencionóMejoras = mencionóMejoras
@@ -224,7 +224,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter08_ResenasFeedback] CH08 desbloqueado: 20 reseñas con 70% positivas");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalReseñas = totalReseñas;
@@ -286,13 +286,17 @@ namespace VillaDelChef.Narrative
             int currentPoints = 0;
 
             // Total de reseñas (40% del progreso)
-            currentPoints += Mathf.RoundToInt(40f * totalReseñas / metaReseñas); // Max 40% a 20 reseñas
+            if (metaReseñas > 0)
+            {
+                currentPoints += Mathf.RoundToInt(40f * totalReseñas / metaReseñas); // Max 40% a 20 reseñas
+            }
 
             // Reseñas positivas (30% del progreso)
-            currentPoints += Mathf.RoundToInt(30f * GetPorcentajeReseñasPositivas() * 100f); // Max 30% a 100% positivas
+            currentPoints += Mathf.RoundToInt(30f * GetPorcentajeReseñasPositivas()); // Max 30% a 100% positivas
 
             // Calificación promedio (30% del progreso)
-            currentPoints += Mathf.RoundToInt(30f * calificacionPromedio / 5f); // Max 30% a 5 estrellas
+            if (totalReseñas > 0)
+                currentPoints += Mathf.RoundToInt(30f * calificacionPromedio / 5f); // Max 30% a 5 estrellas (sin reseñas no suma)
 
             return Mathf.Clamp(currentPoints, 0, 100);
         }

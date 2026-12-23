@@ -1,0 +1,10 @@
+TAREA MENU_PERSONAJES2 (Codex, solo código). Proyecto Unity 6 Villa del Chef.
+Reporte del dueño en Play sobre el menú principal (captura Reports/QA_Capturas/menu_dueno_2026-12-17.png): "frames mal cortados y posiciones de los monos mal hechas". Mira la captura.
+Un agente anterior hizo un arreglo superficial (informe Reports/L4_12/MENU/MENU_PERSONAJES.md): pivote bottom-center en AmbientCharacterActor, rutas movidas en AmbientCharacterSpawner y WaypointInObstacle (ahora en AmbientObstacleZone.cs). Revisa si de verdad resuelve lo de la captura.
+1. Diagnóstico con archivo:línea: por qué los personajes del menú se ven con frames cortados (rect de sprite, tamaño del Image/RectTransform, preserveAspect, recorte por máscara, hoja equivocada o celdas mal leídas) y por qué quedan mal ubicados (encima de botones o del título, flotando, escalas distintas entre ellos, pies fuera de la línea del suelo, orden de dibujo).
+2. Corrígelo en código: todos los personajes a la misma escala, pies sobre su línea de suelo, frames completos sin cortes, sin pasar por encima del panel de botones ni del logo, mirando en la dirección en que caminan sin reflejar logos de ropa (usa el sprite de la dirección correcta, nunca flipX sobre ropa con logos).
+3. Actualiza Assets/_Projet/Scripts/Core/Editor/MainMenuAmbientDebugTests.cs con aserciones reales de lo anterior.
+REGLA DE COMPILACIÓN: el dueño tiene Unity abierto y juega mientras trabajas; cada archivo guardado debe compilar por sí solo, cierra todo #if, nada a medias. Verifica con tu compilación Roslyn aislada como hiciste en PRIMERA_SESION.
+COORDINACIÓN: no toques CustomerOrderBubble*, CustomerController, Chair, Table, KitchenFurniturePresentation, KitchenLayoutPlan, FurnitureSocketHost, KitchenSurfaceAnchor, KitchenProp*, QAGeometrico*, CustomerManager, ni los archivos que cambiaste en PRIMERA_SESION salvo que sea imprescindible.
+No ejecutes Unity. Informe Reports/L4_12/MENU/MENU_PERSONAJES2.md con archivo:línea y entrada corta en Assets/_Projet/Documentation/AI_SESSION_LOG.md.
+PROHIBIDO: escenas .unity a mano, arte, PNG, .meta existentes, SaveData.cs, commit, push, reset, checkout, clean, borrar archivos.

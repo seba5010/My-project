@@ -36,9 +36,10 @@ namespace VillaDelChef.EditorTests
             qm.allQuests = new List<QuestSO>(Resources.LoadAll<QuestSO>("Quests"));
             // L2-05 agregó requiredLevel a los arcos: estos tests validan orden y actitud,
             // no el nivel, así que el jugador simulado tiene nivel alto.
-            typeof(QuestManager)
-                .GetField("cachedLevelFromEvent", BindingFlags.NonPublic | BindingFlags.Instance)
-                ?.SetValue(qm, 50);
+            var cachedLevelField = typeof(QuestManager)
+                .GetField("cachedLevelFromEvent", BindingFlags.NonPublic | BindingFlags.Instance);
+            Assert.IsNotNull(cachedLevelField, "QuestManager.cachedLevelFromEvent not found");
+            cachedLevelField.SetValue(qm, 50);
             return qm;
         }
 
@@ -50,6 +51,16 @@ namespace VillaDelChef.EditorTests
             if (QuestManager.GetEffectiveCategory(q) == QuestCategory.Diaria) return true;
             return !string.IsNullOrEmpty(q.questID)
                 && q.questID.StartsWith("daily_", System.StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static void MarkElenaPrerequisiteCompleted(QuestManager qm)
+        {
+            qm.activeQuests.Add(new ActiveQuest
+            {
+                questData = FindQuest(qm, "story_02_completo"),
+                isAccepted = true,
+                isCompleted = true
+            });
         }
 
         private static void DestroyQuestManager(QuestManager qm)
@@ -248,10 +259,12 @@ namespace VillaDelChef.EditorTests
                 Assert.IsTrue(reason.Contains("Primero completa"), $"Razón esperada de orden, recibida: {reason}");
                 Assert.IsFalse(qm.AcceptArcQuest(q03), "No debe aceptarse _03 fuera de orden");
 
+                Assert.IsFalse(qm.CanAcceptArcQuest(q01, out _));
+                MarkElenaPrerequisiteCompleted(qm);
                 // Aceptar _01 y completarla.
                 Assert.IsTrue(qm.AcceptArcQuest(q01), "Debe poder aceptarse _01");
                 Assert.IsTrue(qm.IsArcQuestAccepted("quest_elena_01"));
-                Assert.AreEqual(1, qm.activeQuests.Count, "El diario debe contener la misión aceptada");
+                Assert.AreEqual(2, qm.activeQuests.Count, "El diario debe contener la misión aceptada");
 
                 InvokeQuestProgress(qm, q01.questType, q01.targetID, q01.requiredAmount);
                 Assert.IsFalse(qm.IsQuestCompleted("quest_elena_01"), "_01 queda lista para reclamar");
@@ -292,6 +305,7 @@ namespace VillaDelChef.EditorTests
         public void QuestProgress_AdvancesRelationshipAndChapter_WithArcCompletionBonus()
         {
             var qm = CreateQuestManager();
+            MarkElenaPrerequisiteCompleted(qm);
             int relationshipEvents = 0;
             int storyEvents = 0;
             System.Action<string, int> onRelationship = (id, level) => { if (id == "elena") relationshipEvents++; };

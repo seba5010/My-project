@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+(`RunBatch`, `BuildReport`) y agregu├® la salida nueva a `Reports/L4_12/ECONOMIA/`.
+ - Para cada nivel 1ÔÇô20 calcula: ingreso por hora con 4 mesas iniciales ├ù 4 asientos (decisi├│n del due├▒o, 
+AGENTS.md 13.8), costo de ingredientes y margen, horas para cada expansi├│n y mueble (al desbloquear y acumuladas con 
+capital inicial de $250.000), y XP/h frente a la XP del siguiente nivel.
+-- Lee los datos reales: 82 recetas, 59 misiones, muebles de `Resources/Furniture`, expansiones de 
+`Resources/Expansions` (costo efectivo de `ChileEconomyPrices` v├¡a reflexi├│n al diccionario privado, con respaldo en 
+`costGold`) y la curva de `ProgressionManager.GetExperienceRequiredForLevel`.
++- Lee los datos reales: 82 recetas de plato, 59 misiones, muebles de `Resources/Furniture`, expansiones de 
+`Resources/Expansions` (costo efectivo de `ChileEconomyPrices` v├¡a reflexi├│n al diccionario privado, con respaldo en 
+`costGold`) y la curva de `ProgressionManager.GetExperienceRequiredForLevel`.
+ - Las propuestas son solo texto: ning├║n asset se modific├│.
+ 
+ Supuestos:
+ - Un cocinero, eficiencia 60 %, llegadas cada 13 s (`CustomerManager.cs:31-32`), comida de 6 s 
+(`CustomerController.cs:63`); sin ayudantes, propinas, sueldos, mermas ni reloj/frenes├¡.
+
+> build ┬À subq-savant-1.4-free
+Listo. Resumen de la entrega **VDC-L3-02**:
+
+## Archivos
+| Archivo | Qu├® es |
+|---|---|
+| `Assets/_Projet/Scripts/Core/Editor/EconomySimulator.cs` | Simulador de solo lectura: men├║ `Tools/Villa del Chef/QA/Simulador econ├│mico`, `RunEconomyBatch()` est├ítico **sin** `EditorApplication.Exit` (R30), CSV por nivel y RESUMEN con propuestas. Conserva ├¡ntegra la API p├║blica previa del mismo archivo. |
+| `Assets/_Projet/Scripts/Core/Editor/EconomySimulatorEditModeTests.cs` | 13 pruebas EditMode (2 heredadas + 11 nuevas) con datos sint├®ticos creados en la prueba, incluida verificaci├│n por IL de R30. |
+| `Reports/L4_12/ECONOMIA/simulacion_economia.csv` | Tabla nivel 1ÔÇô20 (previsualizaci├│n; el comando QA la regenera en Unity). |
+| `Reports/L4_12/ECONOMIA/RESUMEN.md` | Fuentes `archivo:l├¡nea`, hallazgos y propuesta de curva, expansiones y recompensas (previsualizaci├│n). |
+| `Reports/L4_12/AGY/VDC-L3-02.md` | Informe de la tarjeta. |
+| `Assets/_Projet/Documentation/AI_SESSION_LOG.md` | Entrada agregada al final (sin tocar entradas ajenas). |
+
+## Datos reales que lee
+`RecipeSO` (ingredientes, cocci├│n, precio, XP, nivel), `IngredientSO` (precio por porci├│n), `FurnitureSO` (costo/nivel/capacidad), `ExpansionSO` (costo efectivo de `ChileEconomyPrices` con respaldo en `costGold`), los 59 `QuestSO` y la curva de XP de `ProgressionManager`.
+
+## Hallazgos principales de la previsualizaci├│n
+- **XP/h es casi plana (1.844 ÔåÆ 2.274)** mientras la XP exigida crece ├ù92 (180 ÔåÆ 16.615): las horas por nivel pasan de 0,10 h a 7,31 h.
+- La meta 45ÔÇô60 min para la primera expansi├│n solo se cumple contando el capital inicial ($250.000 ÔåÆ `exp_crops` en ~42 min); `exp_crafting` ($220.300) ya es pagable al inicio.
+- Las misiones Diarias pagan $40.000 (tope ├ù40) o $2.200ÔÇô3.800 seg├║n un umbral arbitrario de oro 2.000: misma dificultad, hasta 18├ù de diferencia.
+- El cat├ílogo de muebles del nivel 1 ($5.457.000) equivale a ~37,5 h de ingreso.
+
+## Pendiente
+No se compil├│ ni ejecut├│ Unity (regla del brief): la suite EditMode y la regeneraci├│n definitiva del CSV/RESUMEN con el comando QA quedan para la direcci├│n.

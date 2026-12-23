@@ -1,0 +1,6 @@
+TAREA FIX_EXPK2 (agente dsh, corrección exacta). Proyecto Unity 6; tu directorio actual es la raíz. Assets/_Projet/Scripts/Core/Editor/ExpKitchenEditModeTests.cs sigue sin compilar: GetEntityId() devuelve UnityEngine.EntityId, no ulong ni int. Aplica EXACTAMENTE esto y nada más:
+1) Línea 108: cambia HashSet<int> signsBefore = CollectSignInstanceIds(); por HashSet<GameObject> signsBefore = CollectSignInstanceIds();
+2) Método CollectSignInstanceIds: tipo de retorno HashSet<GameObject>; var ids = new HashSet<GameObject>(); y dentro ids.Add(sign.gameObject);
+3) Método CollectSpawnedSigns: parámetro HashSet<GameObject> idsBefore; y la condición if (!idsBefore.Contains(sign.gameObject)).
+Después haz grep en el archivo de GetEntityId, GetInstanceID, HashSet<ulong> y HashSet<int>: no debe quedar ninguno. Relee el archivo completo. Solo edita ese archivo. No ejecutes Unity.
+PROHIBIDO: editar otros archivos, git, borrar o mover archivos.

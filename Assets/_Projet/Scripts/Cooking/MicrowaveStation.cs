@@ -31,12 +31,46 @@ namespace VillaDelChef.Cooking
         public bool isOperating = false;
         public float operationProgress = 0f;
 
+        private ApplianceWorkstation adapter;
+        private SpriteRenderer[] cachedRunningFXRenderers;
+        private GameObject cachedRunningFXOwner;
+        private bool? lastOperatingFXState;
+
         private void Awake()
         {
-            ApplianceWorkstation.Ensure(this);
+            adapter = ApplianceWorkstation.Ensure(this);
             if (stationRenderer == null)
             {
                 stationRenderer = GetComponent<SpriteRenderer>();
+            }
+            EnsureRunningFXBehindStation();
+        }
+
+        /// <summary>
+        /// R10: cualquier efecto luminoso opcional del microondas debe quedar detrás del mueble
+        /// y con alpha suave para no opacar la estación ni los alimentos.
+        /// </summary>
+        public void EnsureRunningFXBehindStation()
+        {
+            if (runningFX == null) return;
+            if (stationRenderer == null) stationRenderer = GetComponent<SpriteRenderer>();
+            if (stationRenderer == null) return;
+
+            int behindOrder = stationRenderer.sortingOrder - 1;
+            if (cachedRunningFXRenderers == null || cachedRunningFXOwner != runningFX)
+            {
+                cachedRunningFXOwner = runningFX;
+                cachedRunningFXRenderers = runningFX.GetComponentsInChildren<SpriteRenderer>(true);
+            }
+            for (int i = 0; i < cachedRunningFXRenderers.Length; i++)
+            {
+                var fxRenderer = cachedRunningFXRenderers[i];
+                if (fxRenderer == null) continue;
+                fxRenderer.sortingLayerID = stationRenderer.sortingLayerID;
+                if (fxRenderer.sortingOrder >= stationRenderer.sortingOrder)
+                    fxRenderer.sortingOrder = behindOrder;
+                if (fxRenderer.color.a > 0.45f)
+                    fxRenderer.color = new Color(fxRenderer.color.r, fxRenderer.color.g, fxRenderer.color.b, 0.35f);
             }
         }
 
@@ -48,10 +82,18 @@ namespace VillaDelChef.Cooking
         public void OnInteract()=>ApplianceWorkstation.Ensure(this).Interact();
         private void LateUpdate()
         {
-            var adapter=GetComponent<ApplianceWorkstation>();if(adapter==null)return;
+            if (adapter == null && !TryGetComponent(out adapter)) return;
             isOperating=adapter.State==StationState.Cooking;
             operationProgress=isOperating&&adapter.Duration>0?Mathf.Clamp01(adapter.Elapsed/adapter.Duration):0;
-            if(runningFX!=null)runningFX.SetActive(isOperating);
+            if (runningFX != null)
+            {
+                if (!lastOperatingFXState.HasValue || lastOperatingFXState.Value != isOperating)
+                {
+                    lastOperatingFXState = isOperating;
+                    if (isOperating) EnsureRunningFXBehindStation();
+                    if (runningFX.activeSelf != isOperating) runningFX.SetActive(isOperating);
+                }
+            }
         }
         private IEnumerator WaitForProcessing(ApplianceWorkstation adapter,string id,System.Action callback)
         {

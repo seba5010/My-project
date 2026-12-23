@@ -1,0 +1,6 @@
+TAREA FIX_UI_BLANCOS (agente opencode, PROGRAMAR con cuidado). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raiz. Lee Reports/L4_12/AGY/REV_UI_BLANCOS.md. Aplica SOLO estos dos arreglos:
+1) RestaurantHUDPresentation.cs, metodo NewIcon (cerca de la linea 467): despues de cargar el sprite, si es null deja image.enabled = false y registra un Debug.LogWarning con la ruta del recurso.
+2) CraftingUI.cs: el texto del nombre del item mide 200 px; subelo a 250 px como minimo sin que se solape con otros elementos (revisa los anchos vecinos y el contenedor).
+NO cambies PauseMenuUI.cs ni PhoneUIController.MusicUnified.cs: ahi el color de fondo sin sprite es intencional.
+Antes de usar cualquier miembro, grep de su declaracion. Relee cada linea editada. Deja todo compilable. No ejecutes Unity. Agrega al final de REV_UI_BLANCOS.md una seccion Aplicado con archivo:linea antes/despues.
+PROHIBIDO: git, borrar o mover archivos, instalar paquetes, editar escenas, .meta, arte, .asset; tocar SaveData.cs, SaveManager.cs, CustomerController.cs, CustomerManager.cs, WorkerController.cs, QuestManager.cs, RecipeManager.cs, GameEvents.cs.

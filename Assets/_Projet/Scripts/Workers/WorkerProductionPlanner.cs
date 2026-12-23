@@ -26,12 +26,14 @@ namespace VillaDelChef.Workers
         private const int MaxDepth = 3;
 
         private static IngredientSO[] cachedIngredients;
+        private static Dictionary<string, IngredientSO> cachedIngredientsById;
         private static List<CraftingRecipeSO> cachedCrafts;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             cachedIngredients = null;
+            cachedIngredientsById = null;
             cachedCrafts = null;
         }
 
@@ -98,7 +100,7 @@ namespace VillaDelChef.Workers
         {
             var preservation = PreservationManager.Instance;
             if (preservation == null) return false;
-            var ingredient = Resources.Load<IngredientSO>("Ingredients/" + ingredientId);
+            var ingredient = GetIngredientById(ingredientId);
             if (ingredient == null || ingredient.ingredientID != ingredientId) return false;
 
             bool hasUnfrozen = false, hasFrozen = false;
@@ -159,7 +161,7 @@ namespace VillaDelChef.Workers
                 if (washed != null && washed != ingredient && washed.ingredientID == ingredientId)
                 {
                     var wash = ConversionOperation("auto:wash:" + ingredient.ingredientID, ProductionAction.Wash,
-                        ApplianceOperationKind.Wash, ingredient, washed, 3f);
+                        ApplianceOperationKind.Wash, ingredient, washed, RecipePreparationTime.WashSeconds);
                     if (TryDispatchApplianceOperation(actor, wash,
                         a => a.Object != null && a.Object.GetComponent<WashStation>() != null)) return true;
                 }
@@ -168,7 +170,7 @@ namespace VillaDelChef.Workers
                 if (ingredient.preservationState == PreservationState.Congelado && thawed != null && thawed.ingredientID == ingredientId)
                 {
                     var defrost = ConversionOperation("auto:defrost:" + ingredient.ingredientID, ProductionAction.Defrost,
-                        ApplianceOperationKind.Defrost, ingredient, thawed, 8f);
+                        ApplianceOperationKind.Defrost, ingredient, thawed, RecipePreparationTime.DefrostSeconds);
                     if (TryDispatchApplianceOperation(actor, defrost, a => a.Object != null &&
                         (a.Object.GetComponent<MicrowaveStation>() != null || a.Object.GetComponent<ColdStorageStation>() != null && a.IsFreezer))) return true;
                 }
@@ -391,6 +393,36 @@ namespace VillaDelChef.Workers
                 cachedIngredients = Resources.LoadAll<IngredientSO>("Ingredients");
             }
             return cachedIngredients;
+        }
+
+        private static IngredientSO GetIngredientById(string ingredientId)
+        {
+            if (string.IsNullOrEmpty(ingredientId)) return null;
+            if (cachedIngredientsById == null)
+            {
+                cachedIngredientsById = new Dictionary<string, IngredientSO>(StringComparer.Ordinal);
+                var all = GetAllIngredients();
+                if (all != null)
+                {
+                    for (int i = 0; i < all.Length; i++)
+                    {
+                        var ingredient = all[i];
+                        if (ingredient != null && !string.IsNullOrEmpty(ingredient.ingredientID))
+                            cachedIngredientsById[ingredient.ingredientID] = ingredient;
+                    }
+                }
+            }
+
+            if (cachedIngredientsById.TryGetValue(ingredientId, out var cached) && cached != null)
+                return cached;
+
+            // Fallback puntual: cubre assets descargados o IDs no presentes en el cache.
+            var loaded = Resources.Load<IngredientSO>("Ingredients/" + ingredientId);
+            if (loaded != null && loaded.ingredientID == ingredientId)
+                cachedIngredientsById[ingredientId] = loaded;
+            else
+                cachedIngredientsById.Remove(ingredientId);
+            return loaded;
         }
     }
 }

@@ -1,0 +1,11 @@
+MANZANAS5 RONDA 2 (pedido directo del dueño, aplícalo sobre lo que acabas de hacer). Todo en español.
+Observación del dueño sobre la vista satelital (Reports/L4_12/pass30/vicuna_manzanas_zoom.png): donde hay árboles se intuye un patio, pero los patios están SEPARADOS por sectores: cada casa tiene su propio patio trasero, dividido del vecino. No es un gran espacio común.
+Aplica:
+1. Divide el interior de cada manzana en lotes: cada casa de la fachada tiene su patio trasero propio, del ancho de su lote, separado de los vecinos por muros medianeros o pircas (reutiliza sprites existentes de muro, pirca o cerco; no crees arte).
+2. Dentro de cada patio: sus árboles frutales y tierra o parrón; los techos de la casa avanzan hacia el fondo antes del patio. Variación entre lotes (no todos iguales): algunos más arbolados, otros con más techo.
+3. Los claustros (edificios grandes con patio central) siguen como patio cerrado propio.
+4. Mantén todos los tests (BFS Pueblito, conectividad de techos, cobertura) y agrega uno: cada manzana central tiene al menos 4 patios separados por divisiones.
+5. Roslyn 0 errores. NO ejecutes Unity. Mismas prohibiciones de la ronda 1.
+Actualiza Reports/L4_12/pass30/RESUMEN_MANZANAS5.md y la entrada de la bitácora.
+6. Investigación por sectores (Nemotron VL sobre satélite, Reports/L4_12/pass30/NV_SATELITE_SECTORES.md): en las 4 zonas los patios traseros están separados por lote. Proporción interior: norte 55 techo/25 árboles/20 tierra; sur 50/30/20; oeste junto a la plaza 40/45/15 con edificios grandes de patio central arbolado. Muchos techos reales son claros (beige, arena, gris), no todos rojos: mezcla los sprites de techo existentes tejado_manzana_ocre con tejado_manzana_arcilla (aprox. mitad y mitad, más ocre en el norte y sur, más arcilla junto a la plaza). No crees sprites nuevos.
+7. Pedido del dueño: algunas manzanas reales tienen MINI PLAZAS (plazoletas) dentro o en una esquina. Agrega 1 plazoleta pequeña cada 4 a 6 manzanas (no en todas), de 6x6 a 10x10 tiles, pública y caminable desde la vereda: piso peatonal (adoquín o maicillo, nunca asfalto), 2 o 3 árboles existentes (pimiento), 1 o 2 bancas y 1 farol, con sombra de contacto. Debe quedar conectada a la calle (no encerrada por patios privados). Test: existen al menos 3 plazoletas en el casco y cada una es alcanzable por BFS desde su vereda.

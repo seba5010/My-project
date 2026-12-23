@@ -135,19 +135,19 @@ namespace VillaDelChef.Network
             ActiveMode = mode;
 
             // Iniciar broadcast de beacon LAN
-            LanDiscoveryBeacon.Instance?.StartBroadcasting(roomName, mode.ToString(), port, 1, 2);
+            if (LanDiscoveryBeacon.Instance is var lanDiscoveryBeaconRef && lanDiscoveryBeaconRef != null) lanDiscoveryBeaconRef.StartBroadcasting(roomName, mode.ToString(), port, 1, 2);
 
             // Inicializar sub-controladores con delegados de envío
-            ChefVsChefController.Instance?.Initialize(SendPacket);
-            RecipeTradingController.Instance?.Initialize(SendPacket);
+            if (ChefVsChefController.Instance is var chefVsChefControllerRef && chefVsChefControllerRef != null) chefVsChefControllerRef.Initialize(SendPacket);
+            if (RecipeTradingController.Instance is var recipeTradingControllerRef && recipeTradingControllerRef != null) recipeTradingControllerRef.Initialize(SendPacket);
 
             if (mode == MultiplayerGameMode.ChefVsChef)
             {
-                ChefVsChefController.Instance?.ResetMatch();
+                if (ChefVsChefController.Instance is var chefVsChefControllerRef2 && chefVsChefControllerRef2 != null) chefVsChefControllerRef2.ResetMatch();
             }
             else if (mode == MultiplayerGameMode.RecipeTrading)
             {
-                RecipeTradingController.Instance?.StartTradeSession();
+                if (RecipeTradingController.Instance is var recipeTradingControllerRef2 && recipeTradingControllerRef2 != null) recipeTradingControllerRef2.StartTradeSession();
             }
 
             OnSessionStarted?.Invoke(Role, ActiveMode);
@@ -173,8 +173,8 @@ namespace VillaDelChef.Network
             Role = NetworkRole.Client;
             ActiveMode = mode;
 
-            ChefVsChefController.Instance?.Initialize(SendPacket);
-            RecipeTradingController.Instance?.Initialize(SendPacket);
+            if (ChefVsChefController.Instance is var chefVsChefControllerRef && chefVsChefControllerRef != null) chefVsChefControllerRef.Initialize(SendPacket);
+            if (RecipeTradingController.Instance is var recipeTradingControllerRef && recipeTradingControllerRef != null) recipeTradingControllerRef.Initialize(SendPacket);
 
             OnSessionStarted?.Invoke(Role, ActiveMode);
             Debug.Log($"[MultiplayerManager] Conectando a sesión P2P como CLIENTE ({mode}) en {hostIp}:{port}");
@@ -183,8 +183,8 @@ namespace VillaDelChef.Network
 
         public void DisconnectSession()
         {
-            LanDiscoveryBeacon.Instance?.StopBroadcasting();
-            LanDiscoveryBeacon.Instance?.StopListening();
+            if (LanDiscoveryBeacon.Instance is var lanDiscoveryBeaconRef && lanDiscoveryBeaconRef != null) lanDiscoveryBeaconRef.StopBroadcasting();
+            if (LanDiscoveryBeacon.Instance is var lanDiscoveryBeaconRef2 && lanDiscoveryBeaconRef2 != null) lanDiscoveryBeaconRef2.StopListening();
 
             if (_server != null)
             {
@@ -204,7 +204,7 @@ namespace VillaDelChef.Network
                 _spawnedRemoteChef = null;
             }
 
-            CoopKitchenFusionService.Instance?.RestoreSoloKitchen();
+            if (CoopKitchenFusionService.Instance is var coopKitchenFusionServiceRef && coopKitchenFusionServiceRef != null) coopKitchenFusionServiceRef.RestoreSoloKitchen();
 
             Role = NetworkRole.None;
             ActiveMode = MultiplayerGameMode.SinglePlayer;
@@ -305,7 +305,7 @@ namespace VillaDelChef.Network
                         SpawnOrUpdateRemoteChef(handshake.playerName, handshake.characterId, handshake.outfit);
                         if (ActiveMode == MultiplayerGameMode.ChefVsChef && Role == NetworkRole.Host)
                         {
-                            ChefVsChefController.Instance?.StartMatch();
+                            if (ChefVsChefController.Instance is var chefVsChefControllerRef && chefVsChefControllerRef != null) chefVsChefControllerRef.StartMatch();
                         }
                     }
                     break;
@@ -320,13 +320,13 @@ namespace VillaDelChef.Network
 
                 case NetworkPacketType.ChefVsChefScoreSync:
                     var cvcPayload = packet.GetPayload<ChefVsChefPayload>();
-                    ChefVsChefController.Instance?.ApplyOpponentScoreSync(cvcPayload);
+                    if (ChefVsChefController.Instance is var chefVsChefControllerRef2 && chefVsChefControllerRef2 != null) chefVsChefControllerRef2.ApplyOpponentScoreSync(cvcPayload);
                     break;
 
                 case NetworkPacketType.RecipeTradeOffer:
                 case NetworkPacketType.RecipeTradeConfirm:
                     var tradePayload = packet.GetPayload<RecipeTradePayload>();
-                    RecipeTradingController.Instance?.ApplyTradeOfferFromNetwork(tradePayload);
+                    if (RecipeTradingController.Instance is var recipeTradingControllerRef && recipeTradingControllerRef != null) recipeTradingControllerRef.ApplyTradeOfferFromNetwork(tradePayload);
                     break;
 
                 case NetworkPacketType.CoopKitchenLayoutSync:

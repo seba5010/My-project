@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -103,6 +103,42 @@ namespace VillaDelChef.EditorTools.Tests
         }
 
         [Test]
+        public void ServingSize_CompensatesParentScale_AndKeepsCarryCompact()
+        {
+            var dish = CreateTestDish("test_serving_size");
+            var parent = new GameObject("ScaledStation");
+            _created.Add(parent);
+            parent.transform.localScale = new Vector3(0.25f, 2f, 1f);
+            dish.transform.SetParent(parent.transform, false);
+            dish.RefreshPresentationScale();
+            Assert.That(dish.dishRenderer.bounds.size.x, Is.EqualTo(0.68f).Within(0.001f));
+            Assert.That(dish.dishRenderer.bounds.size.y, Is.EqualTo(0.68f).Within(0.001f));
+            dish.SetMotionState(FoodMotionState.Carried);
+            Assert.That(dish.dishRenderer.bounds.size.x, Is.EqualTo(0.55f).Within(0.001f));
+            dish.SetMotionState(FoodMotionState.IdleFloating);
+            Assert.That(dish.dishRenderer.bounds.size.x, Is.EqualTo(0.68f).Within(0.001f));
+        }
+
+        [Test]
+        public void Table_FourServingsStayInsideWoodTop()
+        {
+            var table = CreateTestTable("WoodTop", "table_wood", 2, 2);
+            var dishes = new List<Bounds>();
+            for (int i = 0; i < 4; i++)
+            {
+                var dish = CreateTestDish("test_serving_size");
+                table.PlaceDish(dish);
+                Bounds bounds = dish.dishRenderer.bounds;
+                Assert.That(bounds.min.x, Is.GreaterThanOrEqualTo(-0.8125f));
+                Assert.That(bounds.max.x, Is.LessThanOrEqualTo(0.8125f));
+                Assert.That(bounds.min.y, Is.GreaterThanOrEqualTo(-0.15625f));
+                Assert.That(bounds.max.y, Is.LessThanOrEqualTo(0.5625f));
+                foreach (Bounds other in dishes) Assert.IsFalse(other.Intersects(bounds));
+                dishes.Add(bounds);
+            }
+        }
+
+        [Test]
         public void Table_ServeSaveLoad_PersistsDishAndDirtyPlate_AndCleanRemovesEverything()
         {
             Table table = CreateTestTable("Table_Wood_Test", "table_wood", 2, 2, baseSortingOrder: 10);
@@ -138,11 +174,13 @@ namespace VillaDelChef.EditorTools.Tests
 
             TableSurfaceSlot restoredSlot = table.surfaceSlots.Find(s => s.slotId == occupiedSlot.slotId);
             Assert.IsNotNull(restoredSlot);
-            Assert.AreEqual(TableSlotServingState.Served, restoredSlot.servingState,
-                "Al recargar la partida, el plato servido debe seguir exactamente en su puesto.");
-            Assert.IsNotNull(restoredSlot.placedDish, "El DishInstance debe haberse reconstruido.");
+            // Contrato QA_RECARGA_SERVICIO: los clientes no se guardan, así que un plato servido
+            // sin comensal vivo se restaura como plato sucio limpiable para no bloquear la mesa.
+            Assert.AreEqual(TableSlotServingState.EmptyDirty, restoredSlot.servingState,
+                "Al recargar sin cliente vivo, el plato servido debe quedar sucio y limpiable.");
+            Assert.IsNull(restoredSlot.placedDish, "Sin comensal vivo no debe quedar comida huérfana.");
             Assert.IsTrue(restoredSlot.placeSettingVisual != null && restoredSlot.placeSettingVisual.activeSelf,
-                "El servicio de mesa debe restaurarse visible.");
+                "El servicio de mesa (plato sucio) debe restaurarse visible.");
 
             // Terminar de comer -> queda plato vacío/sucio persistente hasta limpieza
             table.MarkDirty();
@@ -206,6 +244,8 @@ namespace VillaDelChef.EditorTools.Tests
             // Servir en West -> comprobar orden de capas: individual < cubiertos < plato < comida < vaso
             DishInstance dishW = CreateTestDish("rec_completo_italiano");
             woodTable.PlaceDish(dishW);
+            Vector3 size = dishW.dishRenderer.bounds.size;
+            Assert.That(Mathf.Max(size.x, size.y), Is.EqualTo(0.60f).Within(0.001f));
 
             TableSurfaceSlot westSlot = woodTable.surfaceSlots.Find(s => s.slotId == "West");
             Assert.IsNotNull(westSlot.placeSettingVisual);
@@ -285,6 +325,9 @@ namespace VillaDelChef.EditorTools.Tests
             Assert.AreEqual(8, traySr.sortingOrder, "bandeja_despacho debe estar en sortingOrder 8.");
             Assert.AreEqual(9, underplateSr.sortingOrder, "plato_loza en bandeja debe estar en sortingOrder 9.");
             Assert.AreEqual(10, foodSr.sortingOrder, "La comida en DeliveryCounter debe permanecer en sortingOrder 10.");
+            Vector3 size = foodSr.bounds.size;
+            Assert.That(Mathf.Max(size.x, size.y), Is.EqualTo(0.46f).Within(0.001f));
+            Assert.That(foodSr.bounds.center.x, Is.EqualTo(underplateSr.bounds.center.x).Within(0.001f));
             Assert.AreEqual(0, visualsRoot.GetComponentsInChildren<Collider2D>(true).Length,
                 "Ningún objeto de bandeja debe tener Collider2D.");
         }
@@ -320,7 +363,10 @@ namespace VillaDelChef.EditorTools.Tests
             {
                 string fullPng = Path.Combine(projectRoot, item.relPath.Replace('/', Path.DirectorySeparatorChar));
                 string fullMeta = fullPng + ".meta";
-                string backupPng = Path.Combine(backupRoot, item.relPath.Replace('/', Path.DirectorySeparatorChar));
+                string backupRelPath = item.relPath.StartsWith("Resources/", StringComparison.Ordinal)
+                    ? "Resources_Referencia/" + item.relPath.Substring("Resources/".Length)
+                    : item.relPath;
+                string backupPng = Path.Combine(backupRoot, backupRelPath.Replace('/', Path.DirectorySeparatorChar));
 
                 Assert.IsTrue(File.Exists(fullPng), $"Falta PNG activo: {item.relPath}");
                 Assert.IsTrue(File.Exists(fullMeta), $"Falta .meta activo: {item.relPath}.meta");

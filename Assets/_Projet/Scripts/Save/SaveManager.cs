@@ -71,8 +71,11 @@ namespace VillaDelChef.Save
 #else
         public const int CURRENT_SAVE_VERSION = 16;
 #endif
-        private const string SAVE_FILE_NAME = "villadelchef_save.json";
+        public const string SAVE_FILE_NAME = "villadelchef_save.json";
         private static string saveFilePathOverride;
+        public static Func<string> PersistentDataPathProviderForTests;
+        public static Func<string, bool> EnsureDirectoryForTests;
+        public static bool ForceIgnoreBatchModeForTests;
         private string saveFilePath;
         private SaveData currentSaveData;
 
@@ -112,7 +115,7 @@ namespace VillaDelChef.Save
                 return saveFilePathOverride;
             }
 
-            if (Application.isBatchMode)
+            if (Application.isBatchMode && !ForceIgnoreBatchModeForTests)
             {
                 string cacheDir = !string.IsNullOrEmpty(Application.temporaryCachePath) ? Application.temporaryCachePath : Path.GetTempPath();
                 string batchDir = Path.Combine(cacheDir, "BatchmodeIsolation");
@@ -123,14 +126,80 @@ namespace VillaDelChef.Save
                 return Path.Combine(batchDir, SAVE_FILE_NAME);
             }
 
-            string persistDir = !string.IsNullOrEmpty(Application.persistentDataPath) ? Application.persistentDataPath : Path.GetTempPath();
+            string persistDir = PersistentDataPathProviderForTests != null
+                ? PersistentDataPathProviderForTests()
+                : Application.persistentDataPath;
+
+            if (!TryEnsurePersistentDirectory(persistDir))
+            {
+                return null;
+            }
+
             return Path.Combine(persistDir, SAVE_FILE_NAME);
+        }
+
+        private static bool TryEnsurePersistentDirectory(string persistDir)
+        {
+            if (string.IsNullOrWhiteSpace(persistDir))
+            {
+                Debug.LogError("[SaveManager] Application.persistentDataPath está vacío o no disponible; no se usará la ruta temporal para evitar pérdida de partida.");
+                return false;
+            }
+
+            Exception lastException = null;
+            for (int attempt = 0; attempt < 2; attempt++)
+            {
+                try
+                {
+                    if (EnsureDirectoryForTests != null)
+                    {
+                        if (EnsureDirectoryForTests(persistDir))
+                        {
+                            return true;
+                        }
+                    }
+                    else
+                    {
+                        if (!Directory.Exists(persistDir))
+                        {
+                            Directory.CreateDirectory(persistDir);
+                        }
+                        if (Directory.Exists(persistDir))
+                        {
+                            return true;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    lastException = ex;
+                }
+            }
+
+            string reason = lastException != null ? lastException.Message : "el directorio no existe tras el reintento";
+            Debug.LogError($"[SaveManager] No se pudo crear ni acceder al directorio persistente '{persistDir}' tras reintentar ({reason}). No se usará la ruta temporal ni se sobrescribirá el guardado existente.");
+            return false;
+        }
+
+        // SessionState sobrevive a la recarga de dominio anterior a Awake.
+        public static bool InMemoryFirstSession
+        {
+            get
+            {
+#if UNITY_EDITOR
+                return UnityEditor.SessionState.GetBool("VDC.FirstSession.Memory", false) ||
+                       UnityEditor.SessionState.GetBool("VDC.Service.Memory", false);
+#else
+                return false;
+#endif
+            }
         }
 
         public static bool HasSaveFile()
         {
+            if (InMemoryFirstSession) return false;
             string path = ResolveSaveFilePath();
-            return File.Exists(path);
+            return !string.IsNullOrEmpty(path) && File.Exists(path);
         }
 
         private void Awake()
@@ -278,7 +347,7 @@ namespace VillaDelChef.Save
             while (true)
             {
                 yield return new WaitForSeconds(autosaveIntervalSeconds);
-                if (isSaveDirty && currentSaveData != null && currentSaveData.hasStartedGame)
+                if (isSaveDirty && !LoadingSession && currentSaveData != null && currentSaveData.hasStartedGame)
                 {
                     bool ok = SaveGame();
                     if (ok)
@@ -290,32 +359,197 @@ namespace VillaDelChef.Save
         }
 
         private long kitchenPauseTimestamp;
+        private readonly AppInterruption interruption = new AppInterruption();
+        private bool loadingData;
+        private bool LoadingSession =>
+            loadingData || VillaDelChef.NPC.ShopTransitionManager.IsTransitioning ||
+            (UI.PrologueController.Instance != null && UI.PrologueController.Instance.IsEnteringRestaurant) ||
+            (Managers.CustomerManager.Instance != null && Managers.CustomerManager.Instance.IsRestoringWaitingDiners);
+
         private void OnApplicationPause(bool pauseStatus)
         {
-            if (Application.isBatchMode) return;
+            interruption.SetPause(pauseStatus);
             if (pauseStatus)
             {
+                if (Application.isBatchMode && !ForceIgnoreBatchModeForTests) return;
                 kitchenPauseTimestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-                SaveGame();
+                if (VillaDelChef.Building.BuildManager.Instance is var buildMgr && buildMgr != null && buildMgr.IsMovingExistingObject)
+                {
+                    buildMgr.CancelSelection();
+                }
+                SaveOnBackground();
             }
-            else if (kitchenPauseTimestamp > 0)
+            else
             {
-                float elapsed = Math.Max(0, DateTimeOffset.UtcNow.ToUnixTimeSeconds() - kitchenPauseTimestamp);
+                // Contrato unificado: la pausa de app congela tanto paciencia como cocción/electrodomésticos.
                 kitchenPauseTimestamp = 0;
-                foreach (var station in VillaDelChef.Cooking.CookingStation.allActiveStations)
-                    if (station != null) station.AdvanceSuspendedTime(elapsed);
             }
+        }
+
+        /// <summary>
+        /// Android puede matar el proceso en segundo plano sin entregar OnApplicationQuit.
+        /// La pérdida de foco (permisos, multi-ventana, notificaciones) no siempre viene
+        /// acompañada de OnApplicationPause, por eso también se guarda aquí.
+        /// </summary>
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            interruption.SetFocus(hasFocus);
+            if (hasFocus) return;
+            SaveOnBackground();
+        }
+
+        /// <summary>
+        /// Guardado de segundo plano (pausa / pérdida de foco). Nunca escribe durante el
+        /// cierre ni una partida que todavía no ha comenzado, para no reemplazar un save
+        /// existente con datos por defecto a medio inicializar.
+        /// </summary>
+        private void SaveOnBackground()
+        {
+            if (_applicationQuitting) return;
+            if (Application.isBatchMode && !ForceIgnoreBatchModeForTests) return;
+            SaveLifecycleSnapshot();
+        }
+
+        internal void SaveBeforeQuit()
+        {
+            interruption.SetPause(true);
+            SaveOnBackground();
+        }
+
+        // CurrentSave admite cambios directos sin MarkDirty. Solo serializar para
+        // comparar cuando el evento parece duplicado y ya hay una escritura.
+        private string lastSavedJson;
+        private bool MatchesLastSave() =>
+            lastSavedJson != null && lastSavedJson == JsonUtility.ToJson(currentSaveData, true);
+
+        private void SaveLifecycleSnapshot()
+        {
+            if (currentSaveData == null || !currentSaveData.hasStartedGame) return;
+            interruption.SaveOnce(Time.frameCount, LoadingSession, isSaveDirty, SaveGame, MatchesLastSave);
         }
 
         private void OnApplicationQuit()
         {
-            _applicationQuitting = true;
-            if (Application.isBatchMode) return;
-            SaveGame();
+            // A partir de aquí Unity empieza a desactivar/destruir la jerarquía:
+            // las rutinas de limpieza no deben reparentar transforms.
+            RuntimeLifecycle.MarkQuitting();
+            FinishSession(Application.isBatchMode);
+        }
+
+        private void FinishSession(bool batchMode)
+        {
+            try
+            {
+                if (!batchMode && !_applicationQuitting) SaveLifecycleSnapshot();
+            }
+            finally
+            {
+                _applicationQuitting = true;
+            }
+        }
+
+        // Los valores iniciales de SaveData también aparecen al leer {}. Comprobar
+        // por separado las estadísticas históricas permite aceptar incluso cero.
+        [Serializable]
+        private sealed class SaveStats
+        {
+            public int coins = int.MinValue;
+            public int level = int.MinValue;
+            public int experience = int.MinValue;
+            public int reputation = int.MinValue;
+            public int currentDay = int.MinValue;
+            public int gameDay = int.MinValue;
+            public int gameTimeMinutes = int.MinValue;
+        }
+
+        private static bool HasSavedStats(string json)
+        {
+            if (string.IsNullOrWhiteSpace(json)) throw new FormatException("Save vacío");
+            var stats = new SaveStats();
+            JsonUtility.FromJsonOverwrite(json, stats);
+            return stats.coins != int.MinValue || stats.level != int.MinValue ||
+                   stats.experience != int.MinValue || stats.reputation != int.MinValue ||
+                   stats.currentDay != int.MinValue || stats.gameDay != int.MinValue ||
+                   stats.gameTimeMinutes != int.MinValue;
+        }
+
+        // Algunas partidas parciales antiguas solo contienen progreso, sin estadísticas.
+        private static bool HasSavedProgress(SaveData data)
+        {
+            return data.campañaGlobalCompletada || data.campanaGlobalCompletada || data.campañaCompletada ||
+                   data.ch01Completed || data.completedObjectives?.Count > 0 ||
+                   data.tutorialCompleted || data.tutorialStep > 0 || data.prologueCompleted || data.prologueStep > 0 ||
+                   !string.IsNullOrWhiteSpace(data.playerName) || !string.IsNullOrWhiteSpace(data.selectedPlayerCharacterID) ||
+                   data.customersServedTotal > 0 || data.inventory?.Count > 0 || data.placedFurniture?.Count > 0 ||
+                   data.quests?.Count > 0 || data.cropPlots?.Count > 0 || data.vendors?.Count > 0 ||
+                   data.craftingStations?.Count > 0 || data.unlockedExpansions?.Count > 0 || data.unlockedRecipes?.Count > 0 ||
+                   data.activeCookingStations?.Count > 0 || data.deliveryCounterDishes?.Count > 0 || data.kitchenCarriedDishes?.Count > 0;
+        }
+
+        private static SaveData ReadSave(string json)
+        {
+            bool hasStats = HasSavedStats(json);
+            // Overwrite conserva el centinela cuando falta la clave, incluso si
+            // el constructor de una partida nueva inicializa otra version.
+            var data = new SaveData { saveVersion = -1 };
+            JsonUtility.FromJsonOverwrite(json, data);
+            if (!hasStats && !HasSavedProgress(data))
+                throw new FormatException("Save sin datos de juego");
+
+            if (data.saveVersion == -1)
+            {
+                data.saveVersion = 1;
+                // Ante la duda, exigir confirmacion antes de reemplazar el archivo.
+                data.hasStartedGame = true;
+            }
+            return data;
+        }
+
+        // El progreso sin conexión se limita a 8 horas por carga, también al restaurar un respaldo.
+        private const long MaxOfflineSeconds = 8 * 60 * 60;
+
+        private static long CalculateOfflineSeconds(long lastSaveTimestampSeconds)
+        {
+            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            if (lastSaveTimestampSeconds <= 0 || lastSaveTimestampSeconds >= now) return 0;
+            return Math.Min(now - lastSaveTimestampSeconds, MaxOfflineSeconds);
         }
 
         public void LoadOrCreateData()
         {
+            if (loadingData) return;
+            loadingData = true;
+            try { LoadOrCreateDataCore(); }
+            finally { loadingData = false; }
+        }
+
+        private void LoadOrCreateDataCore()
+        {
+            if (InMemoryFirstSession)
+            {
+#if UNITY_EDITOR
+                string snapshot = UnityEditor.SessionState.GetBool("VDC.Service.Memory", false)
+                    ? UnityEditor.SessionState.GetString("VDC.Service.Snapshot", "") : "";
+                if (currentSaveData == null && snapshot.Length != 0)
+                {
+                    currentSaveData = ReadSave(snapshot);
+                    MigrateSaveIfNeeded(currentSaveData);
+                    if (MigrateChileanEconomyIfNeeded(currentSaveData)) MarkDirty();
+                    ApplySessionLoadPolicy(currentSaveData);
+                    NotifyLoadGame(currentSaveData);
+                }
+#endif
+                if (currentSaveData == null) CreateDefaultSave();
+                return;
+            }
+            if (string.IsNullOrEmpty(saveFilePath)) saveFilePath = ResolveSaveFilePath();
+            if (string.IsNullOrEmpty(saveFilePath))
+            {
+                Debug.LogError("[SaveManager] No se pudo acceder al directorio persistente al cargar. Se mantendrán datos en memoria sin sobrescribir el guardado existente.");
+                RestoredFromBackup = false;
+                if (currentSaveData == null) CreateDefaultSave();
+                return;
+            }
             string backupPath = saveFilePath + ".bak";
 
             if (File.Exists(saveFilePath))
@@ -324,12 +558,11 @@ namespace VillaDelChef.Save
                 {
                     Debug.Log("[SaveManager][Trace] before JSON read");
                     string json = File.ReadAllText(saveFilePath);
-                    currentSaveData = JsonUtility.FromJson<SaveData>(json);
+                    currentSaveData = ReadSave(json);
                     Debug.Log("[SaveManager][Trace] after JSON deserialize");
                     
                     // Calculate offline time
-                    long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-                    OfflineSecondsElapsed = Math.Max(0, now - currentSaveData.lastSaveTimestampSeconds);
+                    OfflineSecondsElapsed = CalculateOfflineSeconds(currentSaveData.lastSaveTimestampSeconds);
                     RestoredFromBackup = false;
 
                     // Centralized migration for older saves (e.g. v1 -> v2 -> v3)
@@ -347,6 +580,7 @@ namespace VillaDelChef.Save
                 catch (Exception ex)
                 {
                     Debug.LogWarning($"[SaveManager] Error loading primary save data: {ex.Message}. Attempting backup restore.");
+                    TryPreserveCorruptSave(saveFilePath);
                 }
             }
 
@@ -356,9 +590,8 @@ namespace VillaDelChef.Save
                 try
                 {
                     string json = File.ReadAllText(backupPath);
-                    currentSaveData = JsonUtility.FromJson<SaveData>(json);
-                    long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-                    OfflineSecondsElapsed = Math.Max(0, now - currentSaveData.lastSaveTimestampSeconds);
+                    currentSaveData = ReadSave(json);
+                    OfflineSecondsElapsed = CalculateOfflineSeconds(currentSaveData.lastSaveTimestampSeconds);
                     RestoredFromBackup = true;
 
                     // Centralized migration for older saves (e.g. v1 -> v2 -> v3)
@@ -375,6 +608,7 @@ namespace VillaDelChef.Save
                 catch (Exception ex)
                 {
                     Debug.LogWarning($"[SaveManager] Error loading backup save data: {ex.Message}.");
+                    TryPreserveCorruptSave(backupPath);
                 }
             }
 
@@ -455,6 +689,7 @@ namespace VillaDelChef.Save
 
             // Normalizar listas nulas siempre, sin importar la versión indicada por el save
             NormalizeCollections(data);
+            data.SyncCampaignCompletion();
 
             if (data.saveVersion < 2)
             {
@@ -511,14 +746,12 @@ namespace VillaDelChef.Save
                 }
 
                 data.saveVersion = 3;
-                SaveGame();
                 Debug.Log($"[SaveManager] Migración a v3 completada. prologueCompleted={data.prologueCompleted}, playerName={data.playerName}");
             }
 
             if (data.saveVersion < CURRENT_SAVE_VERSION)
             {
                 Debug.Log($"[SaveManager] Migrando partida guardada de v{data.saveVersion} a v{CURRENT_SAVE_VERSION} (Fase 7: Cuaderno + Reseñas + Memoria)...");
-                NormalizeCollections(data);
 
                 // Migración v7 → v8: Inicializar storyEpisodes y storyServiceSchemaVersion
                 if (data.saveVersion < 8)
@@ -667,14 +900,9 @@ namespace VillaDelChef.Save
                         if (data.ch09PartiesHosted < 0) data.ch09PartiesHosted = 0;
                         if (data.ch10MasteredRecipes < 0) data.ch10MasteredRecipes = 0;
                         data.ch11ExpansionUnlocked = false;
-                        data.campanaGlobalCompletada = false;
                         if (data.capitulosDesbloqueados < 0) data.capitulosDesbloqueados = 0;
                         if (data.estrellasFinales < 0) data.estrellasFinales = 0;
                         if (data.puntuacionFinalTotal < 0) data.puntuacionFinalTotal = 0;
-
-                        if (data.finalesPosibles == null) data.finalesPosibles = new List<string>();
-                        if (data.completedObjectives == null) data.completedObjectives = new List<string>();
-                        if (data.activeMerchants == null) data.activeMerchants = new List<string>();
 
                         if (string.IsNullOrEmpty(data.campaignState)) data.campaignState = "NotStarted";
                         if (string.IsNullOrEmpty(data.savedChapter)) data.savedChapter = "CH01";
@@ -692,21 +920,6 @@ namespace VillaDelChef.Save
                 }
 #endif
 
-                // Migración v13 → v14: Campaña y Capítulos Narrativos (CH01-CH24, CampaignContract)
-                if (data.saveVersion < 14)
-                {
-                    try
-                    {
-                        // Colecciones narrativas: null en partidas viejas -> vacías
-                        data.NormalizeChapterCollections();
-                        Debug.Log("[SaveManager] Migración v13→v14 completada: estado de campaña y contadores de capítulos inicializados.");
-                    }
-                    catch (Exception ex)
-                    {
-                        Debug.LogError($"[SaveManager] Error en migración v13→v14: {ex.Message}");
-                    }
-                }
-
                 // Migración v14 → v15: política de cocina inicial.
                 // Cualquier partida que ya existía se marca como inicializada para que el
                 // organizador de arranque NUNCA reacomode un layout personalizado.
@@ -723,7 +936,6 @@ namespace VillaDelChef.Save
                 if (data.saveVersion < 16)
                 {
                     data.usarCompresion = true;
-                    data.NormalizeChapterCollections();
                     Debug.Log("[SaveManager] Migración v15→v16: campos narrativos convertidos a centinelas serializables.");
                 }
 
@@ -733,6 +945,103 @@ namespace VillaDelChef.Save
                 // with their current empty/idle state before the game scene is restored.
                 PersistMigratedData(data);
                 Debug.Log($"[SaveManager] Migración a v{CURRENT_SAVE_VERSION} completada con éxito.");
+            }
+        }
+
+        private void TryUpdateBackup()
+        {
+            if (RestoredFromBackup || !File.Exists(saveFilePath)) return;
+            try
+            {
+                // El principal pudo cambiar desde la carga. Validar antes de rotarlo
+                // sin reconstruir todas las colecciones en cada autoguardado.
+                using (var reader = new StreamReader(saveFilePath))
+                {
+                    string json = reader.ReadToEnd();
+                    if (!HasSavedStats(json)) ReadSave(json);
+
+                    // El respaldo se publica igual que el principal: una copia
+                    // interrumpida nunca debe dejar el .bak truncado encima del
+                    // respaldo anterior.
+                    string backupPath = saveFilePath + ".bak";
+                    string backupTempPath = backupPath + ".tmp";
+                    File.Copy(saveFilePath, backupTempPath, true);
+                    CommitTempSave(backupTempPath, backupPath);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[SaveManager] No se pudo actualizar el backup: {ex.Message}");
+            }
+        }
+
+        private static void TryPreserveCorruptSave(string sourcePath)
+        {
+            if (string.IsNullOrEmpty(sourcePath) || !File.Exists(sourcePath)) return;
+            try
+            {
+                string timestamp = DateTime.UtcNow.ToString("yyyyMMdd-HHmmss");
+                string corruptPath = sourcePath + ".corrupt-" + timestamp;
+                if (File.Exists(corruptPath))
+                {
+                    string suffix = Guid.NewGuid().ToString("N").Substring(0, 6);
+                    corruptPath = sourcePath + ".corrupt-" + timestamp + "-" + suffix;
+                }
+
+                File.Copy(sourcePath, corruptPath, false);
+                Debug.LogWarning($"[SaveManager] Copia forense del save rechazado: {corruptPath}");
+
+                TryPruneCorruptCopies(sourcePath, corruptPath);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[SaveManager] No se pudo preservar copia forense de '{sourcePath}': {ex.Message}");
+            }
+        }
+
+        private static void TryPruneCorruptCopies(string sourcePath, string freshPath)
+        {
+            try
+            {
+                string directory = Path.GetDirectoryName(sourcePath);
+                string fileName = Path.GetFileName(sourcePath);
+                if (string.IsNullOrEmpty(directory) || string.IsNullOrEmpty(fileName)) return;
+
+                string prefix = fileName + ".corrupt-";
+                string[] files = Directory.GetFiles(directory, prefix + "*");
+                if (files == null || files.Length <= 3) return;
+
+                string freshName = Path.GetFileName(freshPath);
+                List<string> matches = new List<string>();
+                for (int i = 0; i < files.Length; i++)
+                {
+                    string candidate = files[i];
+                    string candidateName = Path.GetFileName(candidate);
+                    if (candidateName == freshName) continue;
+                    if (!string.IsNullOrEmpty(candidateName) && candidateName.StartsWith(prefix, StringComparison.Ordinal))
+                    {
+                        matches.Add(candidate);
+                    }
+                }
+
+                // Reservar una de las tres plazas para la copia de este rechazo.
+                if (matches.Count <= 2) return;
+                matches.Sort(StringComparer.Ordinal);
+
+                int toDelete = matches.Count - 2;
+                for (int i = 0; i < toDelete; i++)
+                {
+                    string oldPath = matches[i];
+                    string oldName = Path.GetFileName(oldPath);
+                    if (!string.IsNullOrEmpty(oldName) && oldName.StartsWith(prefix, StringComparison.Ordinal))
+                    {
+                        File.Delete(oldPath);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[SaveManager] No se pudo limitar copias forenses de '{sourcePath}': {ex.Message}");
             }
         }
 
@@ -759,7 +1068,6 @@ namespace VillaDelChef.Save
 
             data.lastSaveTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             string tempPath = saveFilePath + ".tmp";
-            string backupPath = saveFilePath + ".bak";
 
             try
             {
@@ -771,37 +1079,8 @@ namespace VillaDelChef.Save
                 if (JsonUtility.FromJson<SaveData>(File.ReadAllText(tempPath)) == null)
                     throw new IOException("Fallo de validación de integridad en la migración persistida.");
 
-                if (!RestoredFromBackup && File.Exists(saveFilePath))
-                {
-                    try { File.Copy(saveFilePath, backupPath, true); }
-                    catch (Exception backupEx)
-                    {
-                        Debug.LogWarning($"[SaveManager] No se pudo actualizar el backup durante la migración: {backupEx.Message}");
-                    }
-                }
-
-                if (File.Exists(saveFilePath))
-                {
-                    try
-                    {
-                        File.Replace(tempPath, saveFilePath, null, true);
-                    }
-                    catch (PlatformNotSupportedException)
-                    {
-                        File.Copy(tempPath, saveFilePath, true);
-                        File.Delete(tempPath);
-                    }
-                    catch (Exception replaceEx)
-                    {
-                        Debug.LogWarning($"[SaveManager] File.Replace no soportado durante la migración: {replaceEx.Message}");
-                        File.Copy(tempPath, saveFilePath, true);
-                        File.Delete(tempPath);
-                    }
-                }
-                else
-                {
-                    File.Move(tempPath, saveFilePath);
-                }
+                TryUpdateBackup();
+                CommitTempSave(tempPath, saveFilePath);
 
                 if (File.Exists(tempPath))
                 {
@@ -817,63 +1096,70 @@ namespace VillaDelChef.Save
             }
         }
 
+        /// <summary>
+        /// Publica el archivo temporal sobre su destino. File.Replace es atómico cuando
+        /// la plataforma lo soporta; si no, se usa un renombrado en el mismo directorio
+        /// (también atómico) en lugar de File.Copy, que podría dejar el destino a medias
+        /// si el proceso muere durante la copia.
+        /// </summary>
+        private static void CommitTempSave(string tempPath, string targetPath)
+        {
+            if (File.Exists(targetPath))
+            {
+                try
+                {
+                    File.Replace(tempPath, targetPath, null, true);
+                    return;
+                }
+                catch (PlatformNotSupportedException)
+                {
+                    // Algunas plataformas móviles no implementan File.Replace.
+                }
+                catch (Exception replaceEx)
+                {
+                    Debug.LogWarning($"[SaveManager] File.Replace no soportado o con error sobre '{targetPath}': {replaceEx.Message}. Se reintenta con renombrado atómico.");
+                }
+
+                // Fallback seguro: mover el actual a .old, mover el nuevo a destino y
+                // luego borrar .old. Si el paso final falla, restaurar el .old para no
+                // perder el save anterior.
+                string oldPath = targetPath + ".old";
+                try
+                {
+                    if (File.Exists(oldPath)) File.Delete(oldPath);
+                }
+                catch { }
+
+                File.Move(targetPath, oldPath);
+                try
+                {
+                    File.Move(tempPath, targetPath);
+                }
+                catch
+                {
+                    try
+                    {
+                        if (!File.Exists(targetPath) && File.Exists(oldPath))
+                            File.Move(oldPath, targetPath);
+                    }
+                    catch { }
+                    throw;
+                }
+
+                try
+                {
+                    if (File.Exists(oldPath)) File.Delete(oldPath);
+                }
+                catch { }
+                return;
+            }
+
+            File.Move(tempPath, targetPath);
+        }
+
         private void NormalizeCollections(SaveData data)
         {
-            if (data == null) return;
-            if(data.kitchenToolsOwned==null)data.kitchenToolsOwned=new List<string>();
-            if(data.kitchenToolUses==null)data.kitchenToolUses=new List<InventoryItemEntry>();
-            if (data.placedFurniture == null) data.placedFurniture = new List<PlacedFurnitureData>();
-            if (data.pendingFurnitureToPlace == null) data.pendingFurnitureToPlace = new List<string>();
-            if (data.kitchenCarriedDishes == null) data.kitchenCarriedDishes = new List<ReadyDishSaveEntry>();
-            if (data.applianceJobs == null) data.applianceJobs = new List<ApplianceJobSaveEntry>();
-            if (data.recipeMastery == null) data.recipeMastery = new List<RecipeMasteryEntry>();
-            if (data.activeCookingStations == null) data.activeCookingStations = new List<CookingStationSaveEntry>();
-            if (data.deliveryCounterDishes == null) data.deliveryCounterDishes = new List<ReadyDishSaveEntry>();
-            if (data.tableServings == null) data.tableServings = new List<TableServingSaveEntry>();
-            if (data.surfaceSlotHosts == null) data.surfaceSlotHosts = new List<SurfaceSlotHostSaveEntry>();
-            if (data.inventory == null) data.inventory = new List<InventoryItemEntry>();
-            if (data.cropPlots == null) data.cropPlots = new List<CropPlotData>();
-            if (data.quests == null) data.quests = new List<QuestSaveData>();
-            if (data.dailyQuestIDs == null) data.dailyQuestIDs = new List<string>();
-            if (data.dailyCompletedQuestIDs == null) data.dailyCompletedQuestIDs = new List<string>();
-            if (data.dailyQuestsDay < 0) data.dailyQuestsDay = 0;
-            if (data.dailyStreak < 0) data.dailyStreak = 0;
-            if (data.lastDailyStreakDay < 0) data.lastDailyStreakDay = 0;
-            if (data.vendors == null) data.vendors = new List<VendorSaveData>();
-            if (data.craftingStations == null) data.craftingStations = new List<CraftingStationSaveEntry>();
-            if (data.unlockedExpansions == null) data.unlockedExpansions = new List<string>();
-            if (data.unlockedRecipes == null) data.unlockedRecipes = new List<string>();
-            if (data.phoneShopOrders == null) data.phoneShopOrders = new List<VillaDelChef.Phone.PhoneShopOrder>();
-            if (data.phoneChatMessages == null) data.phoneChatMessages = new List<VillaDelChef.Phone.PhoneChatMessage>();
-            if (data.phoneCartItems == null) data.phoneCartItems = new List<VillaDelChef.Phone.PhoneCartLine>();
-            if (data.coldStorageInventory == null) data.coldStorageInventory = new List<ColdStorageItemEntry>();
-            if (data.storedPreparedDishes == null) data.storedPreparedDishes = new List<StoredPreparedDishEntry>();
-            if (data.perishableTrackers == null) data.perishableTrackers = new List<PerishableTrackerEntry>();
-            if (data.dailyMenuSpecialRecipeIDs == null) data.dailyMenuSpecialRecipeIDs = new List<string>();
-            // NUEVO: Servicio Narrativo (Fase 6)
-            if (data.storyEpisodes == null) data.storyEpisodes = new Dictionary<string, VillaDelChef.StoryEpisodes.StoryEpisodeState>();
-            // NUEVO: Clientes Habituales (Fase 7)
-            if (data.regularCustomers == null) data.regularCustomers = new Dictionary<string, VillaDelChef.Customers.RegularCustomerProfile>();
-            // NUEVO: Especial del Chef y Mise en Place (Fase 7 - Mecánicas Complementarias)
-            if (data.chefSpecialState == null) data.chefSpecialState = new VillaDelChef.Restaurant.ChefSpecialState();
-            if (data.miseEnPlacePlan == null) data.miseEnPlacePlan = new VillaDelChef.Cooking.PrepPlan();
-            // NUEVO: Cuaderno Narrativo, Reseñas, Identidad (Fase 7 - Cuaderno + Reseñas + Memoria)
-            if (data.notebookPages == null) data.notebookPages = new Dictionary<string, NotebookPage>();
-            if (data.reviews == null) data.reviews = new List<Review>();
-            if (data.restaurantIdentity == null) data.restaurantIdentity = new IdentityProfile();
-            // NUEVO: Políticas de Ayudantes y Razones de Bloqueo (Fase 8)
-            if (data.workerPolicies == null) data.workerPolicies = new Dictionary<string, string>();
-            if (data.workerBlockReasons == null) data.workerBlockReasons = new Dictionary<string, int>();
-
-            // NUEVO: Radio Local y Álbum (v13)
-            if (data.radioHeadlines == null) data.radioHeadlines = new List<VillaDelChef.Narrative.RadioHeadline>();
-            if (data.radioNotifiedFlags == null) data.radioNotifiedFlags = new List<string>();
-            if (data.albumPostals == null) data.albumPostals = new List<VillaDelChef.Narrative.AlbumPostal>();
-            if (data.albumNotifiedFlags == null) data.albumNotifiedFlags = new List<string>();
-
-            // Diccionarios legacy
-            if (data.merchantRelationships == null) data.merchantRelationships = new Dictionary<string, int>();
-            if (data.merchantStoryChapters == null) data.merchantStoryChapters = new Dictionary<string, int>();
+            data?.NormalizeCollections();
         }
 
         /// <summary>
@@ -887,13 +1173,15 @@ namespace VillaDelChef.Save
                    string.Equals(sceneName, VillaDelChef.NPC.ShopTransitionManager.ShopInteriorSceneName, StringComparison.OrdinalIgnoreCase);
         }
 
-        public bool SaveGame()
+        public virtual bool SaveGame()
         {
             if (currentSaveData == null) return false;
             if (VillaDelChef.Network.Modes.ArenaVsRuntimeZone.IsArenaMatchActive) return false;
 
             string activeSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-            bool allowRestaurantSceneCapture = !IsNonRestaurantGameplayScene(activeSceneName);
+            var build = VillaDelChef.Building.BuildManager.Instance;
+            bool inRestaurant = string.Equals(activeSceneName,
+                VillaDelChef.NPC.ShopTransitionManager.RestaurantSceneName, StringComparison.OrdinalIgnoreCase);
 
             // F22: Sincronizar temporizadores de frescura y descomposición antes de serializar
             if (VillaDelChef.Managers.PreservationManager.Instance != null)
@@ -901,13 +1189,10 @@ namespace VillaDelChef.Save
                 VillaDelChef.Managers.PreservationManager.Instance.SyncToSave();
             }
 
-            if (allowRestaurantSceneCapture)
+            if (inRestaurant && build != null && build.FurnitureLayoutInitialized)
             {
                 // F04: Sincronizar mobiliario colocado en grilla
-                if (VillaDelChef.Building.BuildManager.Instance != null)
-                {
-                    VillaDelChef.Building.BuildManager.Instance.PopulateSaveData(currentSaveData);
-                }
+                build.PopulateSaveData(currentSaveData);
 
                 // F13: Sincronizar estaciones de cocina y mostrador de platos preparados
                 VillaDelChef.Cooking.CookingStation.PopulateAllStationsSaveData(currentSaveData);
@@ -916,45 +1201,65 @@ namespace VillaDelChef.Save
                     VillaDelChef.Restaurant.DeliveryCounter.Instance.PopulateSaveData(currentSaveData);
                 }
                 VillaDelChef.Restaurant.Table.PopulateAllTablesSaveData(currentSaveData);
+                var diners = VillaDelChef.Managers.CustomerManager.Instance;
+                if (diners != null) diners.PopulateWaitingDiners(currentSaveData);
                 VillaDelChef.Restaurant.FurnitureSocketHost.PopulateAllSurfaceSlotsSaveData(currentSaveData);
 
-                // Sincronizar subsistemas exclusivos del restaurante
-                if (VillaDelChef.Managers.FarmingManager.Instance != null)
-                {
-                    VillaDelChef.Managers.FarmingManager.Instance.PopulateSaveData(currentSaveData);
-                }
                 if (VillaDelChef.Managers.CraftingManager.Instance != null)
                 {
                     VillaDelChef.Managers.CraftingManager.Instance.PopulateSaveData(currentSaveData);
                 }
 
                 VillaDelChef.Cooking.ApplianceWorkstation.PopulateSaveData(currentSaveData);
+            }
+
+            // El huerto, las expansiones y lo que lleva el chef son independientes del plano.
+            if (inRestaurant)
+            {
+                if (VillaDelChef.Managers.FarmingManager.Instance != null)
+                    VillaDelChef.Managers.FarmingManager.Instance.PopulateSaveData(currentSaveData);
                 VillaDelChef.Cooking.KitchenActor.PopulateCarrySaveData(currentSaveData);
             }
 
-            if (VillaDelChef.Managers.ExpansionManager.Instance != null)
+            if (inRestaurant && VillaDelChef.Managers.ExpansionManager.Instance != null)
             {
                 VillaDelChef.Managers.ExpansionManager.Instance.PopulateSaveData(currentSaveData);
             }
 
             // El reloj es la fuente canónica del tiempo de juego. Sincronizarlo justo
             // antes de serializar evita que un guardado manual capture una hora vieja.
-            VillaDelChef.Managers.WorldClockManager.Instance?.SyncToSave();
+            if (VillaDelChef.Managers.WorldClockManager.Instance is var worldClockManagerRef && worldClockManagerRef != null) worldClockManagerRef.SyncToSave();
 
             // Disparar evento OnSaveGame para que otros sistemas serialicen sus datos
             NotifySaveGame(currentSaveData);
+            currentSaveData.SyncCampaignCompletion();
 
             currentSaveData.lastSaveTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            if (InMemoryFirstSession)
+            {
+                lastSavedJson = JsonUtility.ToJson(currentSaveData, true);
+                isSaveDirty = false;
+                interruption.RecordSave(Time.frameCount);
+                return true;
+            }
             if (string.IsNullOrEmpty(saveFilePath))
             {
                 saveFilePath = ResolveSaveFilePath();
             }
             if (string.IsNullOrEmpty(saveFilePath))
             {
-                saveFilePath = Path.Combine(Path.GetTempPath(), SAVE_FILE_NAME);
+                Debug.LogError("[SaveManager] No se pudo resolver el directorio persistente al guardar; no se usará la ruta temporal ni se sobrescribirá el guardado existente.");
+                return false;
+            }
+            if (string.IsNullOrEmpty(saveFilePathOverride) && (!Application.isBatchMode || ForceIgnoreBatchModeForTests))
+            {
+                string targetDir = Path.GetDirectoryName(saveFilePath);
+                if (!TryEnsurePersistentDirectory(targetDir))
+                {
+                    return false;
+                }
             }
             string tempPath = saveFilePath + ".tmp";
-            string backupPath = saveFilePath + ".bak";
 
             try
             {
@@ -970,65 +1275,27 @@ namespace VillaDelChef.Save
                 }
 
                 // 2. Actualizar backup previo si existe save principal válido
-                if (!RestoredFromBackup && File.Exists(saveFilePath))
-                {
-                    try
-                    {
-                        File.Copy(saveFilePath, backupPath, true);
-                    }
-                    catch (Exception bEx)
-                    {
-                        Debug.LogWarning($"[SaveManager] No se pudo actualizar el backup: {bEx.Message}");
-                    }
-                }
+                TryUpdateBackup();
 
                 // 3. Reemplazo seguro de archivo principal
-                bool replacedSuccessfully = false;
-                if (File.Exists(saveFilePath))
-                {
-                    try
-                    {
-                        File.Replace(tempPath, saveFilePath, null, true);
-                        replacedSuccessfully = true;
-                    }
-                    catch (PlatformNotSupportedException)
-                    {
-                        File.Copy(tempPath, saveFilePath, true);
-                        File.Delete(tempPath);
-                        replacedSuccessfully = true;
-                    }
-                    catch (Exception replaceEx)
-                    {
-                        Debug.LogWarning($"[SaveManager] File.Replace no soportado o con error: {replaceEx.Message}. Preservando backup y sobrescribiendo vía copia.");
-                        File.Copy(tempPath, saveFilePath, true);
-                        File.Delete(tempPath);
-                        replacedSuccessfully = true;
-                    }
-                }
-                else
-                {
-                    File.Move(tempPath, saveFilePath);
-                    replacedSuccessfully = true;
-                }
+                CommitTempSave(tempPath, saveFilePath);
 
                 if (File.Exists(tempPath))
                 {
                     try { File.Delete(tempPath); } catch { }
                 }
 
-                if (!replacedSuccessfully)
-                {
-                    throw new IOException("No se pudo completar el reemplazo del archivo de guardado.");
-                }
-
                 RestoredFromBackup = false;
+                lastSavedJson = json;
                 isSaveDirty = false;
+                interruption.RecordSave(Time.frameCount);
                 Debug.Log($"[SaveManager] Partida guardada con éxito en {saveFilePath}");
                 return true;
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[SaveManager] Failed to save game: {ex.Message}");
+                try { if (File.Exists(tempPath)) File.Delete(tempPath); } catch { }
                 return false;
             }
         }
@@ -1040,18 +1307,23 @@ namespace VillaDelChef.Save
 
         public string GetTargetGameplayScene()
         {
-            if (currentSaveData == null || !currentSaveData.hasStartedGame || !currentSaveData.prologueCompleted)
+            // Un guardado urbano antiguo puede carecer de la marca de prólogo completado.
+            bool started = currentSaveData != null && currentSaveData.hasStartedGame;
+            string scene = currentSaveData?.currentSceneName;
+            bool redirect = started && IsNonRestaurantGameplayScene(scene) &&
+                            !CityAccessConfig.IsCityAccessAllowed(out _);
+            VillaDelChef.NPC.ShopTransitionManager.PendingInteriorEntry = redirect;
+            if (redirect) return "02_Restaurant";
+
+            if (!started || !currentSaveData.prologueCompleted)
             {
-                return "03_Prologue";
+                return SceneAvailability.GetInitialGameplayScene();
             }
 
-            // R1 / R37: Saves antiguos sin currentSceneName arrancan siempre en el restaurante.
-            if (!string.IsNullOrEmpty(currentSaveData.currentSceneName) &&
-                string.Equals(currentSaveData.currentSceneName, "05_Vicuna", StringComparison.OrdinalIgnoreCase))
-            {
-                return "05_Vicuna";
-            }
+            if (string.Equals(scene, "05_Vicuna", StringComparison.OrdinalIgnoreCase) &&
+                SceneAvailability.CanLoad("05_Vicuna")) return "05_Vicuna";
 
+            // Las tiendas no se reanudan directamente, incluso con la ciudad abierta.
             return "02_Restaurant";
         }
 
@@ -1075,11 +1347,23 @@ namespace VillaDelChef.Save
         public void StartNewGame()
         {
             ClearNewGameTutorialPreferences();
+            VillaDelChef.NPC.ShopTransitionManager.ResetTransitionStateForTests();
             ResetSaveData();
+            // F12 (L4_12): ResetSaveData() devuelve musicVolume/sfxVolume al valor por defecto (1f).
+            // Sincronizar las fuentes persistentes de AudioManager para que no hereden el
+            // volumen de la partida anterior (los setters escriben el mismo valor ya reseteado).
+            if (currentSaveData != null)
+            {
+                VillaDelChef.Managers.AudioManager.ExistingInstance?.SetMusicVolume(currentSaveData.musicVolume);
+                VillaDelChef.Managers.AudioManager.ExistingInstance?.SetSFXVolume(currentSaveData.sfxVolume);
+            }
             // Una nueva partida debe actualizar tambien el manager que sobrevivio a la escena anterior.
             if (currentSaveData != null && VillaDelChef.Economy.EconomyManager.Instance != null)
+            {
                 VillaDelChef.Economy.EconomyManager.Instance.RestoreCoinsSnapshot(currentSaveData.coins);
-            if (VillaDelChef.Narrative.CampaignContractManager.Instance?.activeContract != null)
+                VillaDelChef.Economy.EconomyManager.Instance.RestoreReputationSnapshot(currentSaveData.reputation);
+            }
+            if ((VillaDelChef.Narrative.CampaignContractManager.Instance is var campaignContractManagerRef && campaignContractManagerRef != null ? campaignContractManagerRef.activeContract : null) != null)
             {
                 VillaDelChef.Narrative.CampaignContractManager.Instance.activeContract.ResetProgress();
             }
@@ -1112,13 +1396,34 @@ namespace VillaDelChef.Save
                 campaignObjectives = new List<ChapterObjectiveProgressSave>(),
                 lastSaveTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
             };
+            NormalizeCollections(currentSaveData);
             RestoredFromBackup = false;
             OfflineSecondsElapsed = 0;
+            if (VillaDelChef.Managers.PreservationManager.Instance != null)
+            {
+                VillaDelChef.Managers.PreservationManager.Instance.ResetForNewGame();
+            }
             SaveGame();
         }
 
         public void ResetSaveData()
         {
+            if (InMemoryFirstSession)
+            {
+                CreateDefaultSave();
+                return;
+            }
+            if (string.IsNullOrEmpty(saveFilePath))
+            {
+                saveFilePath = ResolveSaveFilePath();
+            }
+            if (string.IsNullOrEmpty(saveFilePath))
+            {
+                Debug.LogError("[SaveManager] No se pudo resolver el directorio persistente en ResetSaveData; no se borrará ni sobrescribirá ningún archivo existente.");
+                RestoredFromBackup = false;
+                CreateDefaultSave();
+                return;
+            }
             if (File.Exists(saveFilePath))
             {
                 File.Delete(saveFilePath);

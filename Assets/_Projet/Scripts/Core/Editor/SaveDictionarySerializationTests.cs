@@ -337,5 +337,24 @@ namespace VillaDelChef.Core.Tests
             Assert.AreEqual(120f, restored.restaurantIdentity.metrics["totalDishesServed"], 0.001f);
             Assert.AreEqual(4.2f, restored.restaurantIdentity.metrics["avgServiceTimeMinutes"], 0.001f);
         }
+
+        [Test]
+        public void SaveData_NormalizeCollections_InitializesServiceLists()
+        {
+            // Servicio en curso: un save viejo puede traer estas listas nulas y
+            // reventar al restaurar mesas, superficies o comensales en espera.
+            var legacy = new SaveData
+            {
+                waitingDiners = null,
+                tableServings = null,
+                surfaceSlotHosts = null
+            };
+
+            legacy.NormalizeCollections();
+
+            Assert.IsNotNull(legacy.waitingDiners, "waitingDiners debe quedar inicializado (comensales en espera).");
+            Assert.IsNotNull(legacy.tableServings, "tableServings debe quedar inicializado (mesas con servicio).");
+            Assert.IsNotNull(legacy.surfaceSlotHosts, "surfaceSlotHosts debe quedar inicializado (superficies).");
+        }
     }
 }

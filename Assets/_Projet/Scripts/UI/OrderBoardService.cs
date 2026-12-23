@@ -21,6 +21,9 @@ namespace VillaDelChef.UI
 
         // Estado interno de pedidos activos
         private readonly Dictionary<string, ActiveOrderInfo> _activeOrders = new Dictionary<string, ActiveOrderInfo>();
+        private readonly List<string> _keysToRemoveScratch = new List<string>();
+        private readonly List<OrderOutcome> _outcomesScratch = new List<OrderOutcome>();
+        private bool _isDispatchingOutcomes;
         private readonly object _lock = new object();
         private bool subscribed;
 
@@ -44,32 +47,39 @@ namespace VillaDelChef.UI
 
         private void OnDestroy()
         {
-            UnsubscribeFromEvents();
+            Shutdown();
             if (Instance == this) Instance = null;
         }
 
-        private void OnEnable()
+        private void OnEnable() => Initialize();
+        private void OnDisable() => Shutdown();
+
+        public void Initialize()
         {
             if (Instance == null) Instance = this;
-            if (Instance == this) SubscribeToEvents();
-        }
-
-        private void OnDisable()
-        {
-            UnsubscribeFromEvents();
-        }
-
-        private void SubscribeToEvents()
-        {
-            if (subscribed) return;
+            if (Instance != this || subscribed) return;
             GameEvents.OnCustomerOrdered += OnCustomerOrderedHandler;
             GameEvents.OnCustomerServed += OnCustomerServedHandler;
             GameEvents.OnCustomerLeft += OnCustomerLeftHandler;
             UnityEngine.SceneManagement.SceneManager.sceneLoaded += HandleSceneLoaded;
             subscribed = true;
+
+            // ResumeWaiting puede haber registrado la comanda antes de que existiera el servicio.
+            bool restored = false;
+            foreach (Table table in FindObjectsByType<Table>())
+            {
+                if (table.pendingDinerOrders == null) continue;
+                foreach (var order in table.pendingDinerOrders)
+                {
+                    if (order == null || order.isServed || order.customer == null || order.recipe == null) continue;
+                    RegisterOrUpdateOrder(order, table);
+                    restored = true;
+                }
+            }
+            if (restored) NotifyOrdersChanged();
         }
 
-        private void UnsubscribeFromEvents()
+        public void Shutdown()
         {
             if (!subscribed) return;
             GameEvents.OnCustomerOrdered -= OnCustomerOrderedHandler;
@@ -113,19 +123,20 @@ namespace VillaDelChef.UI
             int removed = 0;
             lock (_lock)
             {
-                var staleKeys = new List<string>();
+                _keysToRemoveScratch.Clear();
                 foreach (var kvp in _activeOrders)
                 {
                     ActiveOrderInfo info = kvp.Value;
                     if (info == null || info.table == null || info.customer == null)
                     {
-                        staleKeys.Add(kvp.Key);
+                        _keysToRemoveScratch.Add(kvp.Key);
                     }
                 }
-                for (int i = 0; i < staleKeys.Count; i++)
+                for (int i = 0; i < _keysToRemoveScratch.Count; i++)
                 {
-                    if (_activeOrders.Remove(staleKeys[i])) removed++;
+                    if (_activeOrders.Remove(_keysToRemoveScratch[i])) removed++;
                 }
+                _keysToRemoveScratch.Clear();
             }
             if (removed > 0) NotifyOrdersChanged();
             return removed;
@@ -183,16 +194,25 @@ namespace VillaDelChef.UI
         {
             if (customerObj is CustomerController customer)
             {
-                List<OrderOutcome> outcomes = new List<OrderOutcome>();
+                bool usingScratch = !_isDispatchingOutcomes;
+                List<OrderOutcome> outcomes = usingScratch ? _outcomesScratch : new List<OrderOutcome>();
+                if (usingScratch) outcomes.Clear();
+
                 lock (_lock)
                 {
-                    var keysToRemove = _activeOrders
-                        .Where(kvp => kvp.Value.customer == customer && kvp.Value.customerSessionId == customer.CustomerSessionId)
-                        .Select(kvp => kvp.Key)
-                        .ToList();
-
-                    foreach (var key in keysToRemove)
+                    _keysToRemoveScratch.Clear();
+                    foreach (var kvp in _activeOrders)
                     {
+                        ActiveOrderInfo info = kvp.Value;
+                        if (info != null && info.customer == customer && info.customerSessionId == customer.CustomerSessionId)
+                        {
+                            _keysToRemoveScratch.Add(kvp.Key);
+                        }
+                    }
+
+                    for (int i = 0; i < _keysToRemoveScratch.Count; i++)
+                    {
+                        string key = _keysToRemoveScratch[i];
                         ActiveOrderInfo orderInfo = _activeOrders[key];
                         if (orderInfo.state != OrderState.Delivered && orderInfo.state != OrderState.Cancelled)
                         {
@@ -202,8 +222,25 @@ namespace VillaDelChef.UI
                         }
                         _activeOrders.Remove(key);
                     }
+                    _keysToRemoveScratch.Clear();
                 }
-                foreach (OrderOutcome outcome in outcomes) NotifyOrderFinalized(outcome);
+
+                if (usingScratch) _isDispatchingOutcomes = true;
+                try
+                {
+                    for (int i = 0; i < outcomes.Count; i++)
+                    {
+                        NotifyOrderFinalized(outcomes[i]);
+                    }
+                }
+                finally
+                {
+                    if (usingScratch)
+                    {
+                        outcomes.Clear();
+                        _isDispatchingOutcomes = false;
+                    }
+                }
                 NotifyOrdersChanged();
             }
         }
@@ -212,24 +249,37 @@ namespace VillaDelChef.UI
 
         /// <summary>
         /// Obtiene la lista de órdenes activas ordenadas por urgencia (paciencia) > tiempo de espera.
+        /// Implementado con bucles explícitos (sin LINQ) para evitar allocations de
+        /// delegados/cierres por consulta (hallazgo 3). Devuelve una lista nueva,
+        /// por lo que los llamadores pueden retenerla sin compartir estado interno.
         /// </summary>
         public List<ActiveOrderInfo> GetActiveOrders()
         {
+            var active = new List<ActiveOrderInfo>();
             lock (_lock)
             {
-                foreach (var order in _activeOrders.Values)
+                foreach (ActiveOrderInfo order in _activeOrders.Values)
                 {
-                    RefreshProjection(order);
+                    if (order == null) continue;
+                    if (order.state == OrderState.Delivered || order.state == OrderState.Cancelled) continue;
+                    // El plato ya servido sale de cocina, pero el pago aún debe emitir el resultado.
+                    Table.DinerOrderInfo ticket = FindTicket(order);
+                    if (ticket == null || ticket.isServed) continue;
+                    active.Add(CreateProjection(order, ticket));
                 }
-
-                var orders = _activeOrders.Values
-                    .Where(o => o.state == OrderState.Pending || o.state == OrderState.Cooking || o.state == OrderState.Ready)
-                    .OrderBy(o => o.patienceRemaining) // Urgencia: menos paciencia = más urgente
-                    .ThenBy(o => o.orderTime)          // Luego por tiempo de espera (más antiguo primero)
-                    .ToList();
-
-                return orders;
             }
+            // Urgencia: menos paciencia = más antiguo primero; desempate determinista por orderId.
+            active.Sort(CompareByUrgency);
+            return active;
+        }
+
+        private static int CompareByUrgency(ActiveOrderInfo a, ActiveOrderInfo b)
+        {
+            int byPatience = a.patienceRemaining.CompareTo(b.patienceRemaining);
+            if (byPatience != 0) return byPatience;
+            int byOrderTime = a.orderTime.CompareTo(b.orderTime);
+            if (byOrderTime != 0) return byOrderTime;
+            return string.CompareOrdinal(a.orderId, b.orderId);
         }
 
         /// <summary>
@@ -241,21 +291,39 @@ namespace VillaDelChef.UI
             lock (_lock)
             {
                 bool found = _activeOrders.TryGetValue(key, out orderInfo);
-                if (found) RefreshProjection(orderInfo);
+                if (found) orderInfo = CreateProjection(orderInfo, FindTicket(orderInfo));
                 return found;
             }
         }
 
         /// <summary>
-        /// Fuerza actualización del estado de una orden (ej. cuando empieza a cocinarse).
+        /// Reconstruye la proyección del tablero para una comanda ya registrada en la mesa
+        /// (por ejemplo, al continuar una partida) sin volver a publicar OnCustomerOrdered
+        /// ni acreditar estadísticas o misiones. Devuelve true si la entrada quedó registrada.
+        /// </summary>
+        public bool RestoreOrderFromTable(Table table, CustomerController customer, RecipeSO recipe)
+        {
+            if (table == null || customer == null || recipe == null || table.pendingDinerOrders == null) return false;
+            Table.DinerOrderInfo dinerOrder = table.pendingDinerOrders.Find(order =>
+                order != null && order.customer == customer && order.recipe == recipe && !order.isServed);
+            if (dinerOrder == null) return false;
+            RegisterOrUpdateOrder(dinerOrder, table);
+            NotifyOrdersChanged();
+            return true;
+        }
+
+        /// <summary>
+        /// Actualiza la preparación. Solo los eventos de pago y salida cierran la comanda.
         /// </summary>
         public void UpdateOrderState(Table table, CustomerController customer, RecipeSO recipe, OrderState newState)
         {
+            if (newState == OrderState.Delivered || newState == OrderState.Cancelled) return;
             string key = GetOrderKey(table, customer, recipe);
             bool changed = false;
             lock (_lock)
             {
-                if (_activeOrders.TryGetValue(key, out var orderInfo))
+                if (_activeOrders.TryGetValue(key, out var orderInfo) &&
+                    orderInfo.state != OrderState.Delivered && orderInfo.state != OrderState.Cancelled)
                 {
                     orderInfo.state = newState;
                     orderInfo.lastUpdateTime = Time.time;
@@ -287,7 +355,7 @@ namespace VillaDelChef.UI
 
         private void RegisterOrUpdateOrder(Table.DinerOrderInfo dinerOrder, Table table)
         {
-            if (dinerOrder.customer == null || dinerOrder.recipe == null) return;
+            if (dinerOrder.isServed || dinerOrder.customer == null || dinerOrder.recipe == null) return;
 
             string key = GetOrderKey(table, dinerOrder.customer, dinerOrder.recipe);
             lock (_lock)
@@ -295,11 +363,11 @@ namespace VillaDelChef.UI
                 if (_activeOrders.TryGetValue(key, out var existing))
                 {
                     // Actualizar datos existentes
-                    existing.state = dinerOrder.isServed ? OrderState.Delivered : 
-                                     (dinerOrder.isDeliveryReserved ? OrderState.Cooking : OrderState.Pending);
+                    if (existing.state == OrderState.Delivered || existing.state == OrderState.Cancelled) return;
+                    existing.state = dinerOrder.isDeliveryReserved ? OrderState.Cooking : OrderState.Pending;
                     existing.lastUpdateTime = Time.time;
                     existing.patienceRemaining = dinerOrder.customer.currentPatience;
-                    existing.finishedDishSprite = dinerOrder.recipe.finishedDishSprite ?? dinerOrder.recipe.icon;
+                    existing.finishedDishSprite = (dinerOrder.recipe.finishedDishSprite is var spriteRef && spriteRef != null ? spriteRef : dinerOrder.recipe.icon);
                     existing.episodeOrderId = dinerOrder.episodeOrderId;
                 }
                 else
@@ -312,13 +380,12 @@ namespace VillaDelChef.UI
                         table = table,
                         customer = dinerOrder.customer,
                         recipe = dinerOrder.recipe,
-                        state = dinerOrder.isServed ? OrderState.Delivered : 
-                                (dinerOrder.isDeliveryReserved ? OrderState.Cooking : OrderState.Pending),
+                        state = dinerOrder.isDeliveryReserved ? OrderState.Cooking : OrderState.Pending,
                         orderTime = Time.time,
                         lastUpdateTime = Time.time,
                         patienceRemaining = dinerOrder.customer.currentPatience,
                         maxPatience = dinerOrder.customer.maxPatience,
-                        finishedDishSprite = dinerOrder.recipe.finishedDishSprite ?? dinerOrder.recipe.icon,
+                        finishedDishSprite = (dinerOrder.recipe.finishedDishSprite is var spriteRef2 && spriteRef2 != null ? spriteRef2 : dinerOrder.recipe.icon),
                         episodeOrderId = dinerOrder.episodeOrderId
                     };
                 }
@@ -327,32 +394,56 @@ namespace VillaDelChef.UI
 
         private static string GetOrderKey(Table table, CustomerController customer, RecipeSO recipe)
         {
-            return $"{customer?.CustomerSessionId ?? "sin_cliente"}_{recipe?.recipeID ?? "sin_receta"}";
+            return $"{(customer != null ? customer.CustomerSessionId : null) ?? "sin_cliente"}_{(recipe != null ? recipe.recipeID : null) ?? "sin_receta"}";
         }
 
-        private static void RefreshProjection(ActiveOrderInfo orderInfo)
+        private static Table.DinerOrderInfo FindTicket(ActiveOrderInfo info)
         {
-            if (orderInfo == null) return;
+            if (info.table == null || info.customer == null || info.customer.CustomerSessionId != info.customerSessionId)
+                return null;
+            var tickets = info.table.pendingDinerOrders;
+            if (tickets == null) return null;
+            foreach (var ticket in tickets)
+                if (ticket != null && ticket.customer == info.customer && ticket.recipe == info.recipe)
+                    return ticket;
+            return null;
+        }
+
+        // La paciencia cambia sin evento. Una reserva o entrega directa en la mesa
+        // también puede invalidar la copia de la UI antes del siguiente aviso.
+        internal static bool TryRefreshPatience(List<ActiveOrderInfo> orders)
+        {
+            bool reorder = false;
+            for (int i = 0; i < orders.Count; i++)
+            {
+                var order = orders[i];
+                var ticket = FindTicket(order);
+                if (ticket == null || ticket.isServed || ticket.isDeliveryReserved != (order.state == OrderState.Cooking))
+                    return false;
+                order.patienceRemaining = Mathf.Max(0f, order.customer.currentPatience);
+                order.maxPatience = Mathf.Max(0f, order.customer.maxPatience);
+                if (i > 0 && CompareByUrgency(orders[i - 1], order) > 0) reorder = true;
+            }
+            if (reorder) orders.Sort(CompareByUrgency);
+            return true;
+        }
+
+        private static ActiveOrderInfo CreateProjection(ActiveOrderInfo source, Table.DinerOrderInfo dinerOrder)
+        {
+            var orderInfo = source.Copy();
             if (orderInfo.customer != null)
             {
                 orderInfo.patienceRemaining = Mathf.Max(0f, orderInfo.customer.currentPatience);
                 orderInfo.maxPatience = Mathf.Max(0f, orderInfo.customer.maxPatience);
             }
 
-            if (orderInfo.state == OrderState.Delivered || orderInfo.state == OrderState.Cancelled) return;
-
-            Table.DinerOrderInfo dinerOrder = orderInfo.table?.pendingDinerOrders?.Find(order =>
-                order.customer == orderInfo.customer && order.recipe == orderInfo.recipe);
-            if (dinerOrder == null)
+            if (dinerOrder != null && !dinerOrder.isServed &&
+                orderInfo.state != OrderState.Delivered && orderInfo.state != OrderState.Cancelled)
             {
-                if (orderInfo.state == OrderState.Pending || orderInfo.state == OrderState.Cooking || orderInfo.state == OrderState.Ready)
-                    orderInfo.state = OrderState.Cancelled;
-                return;
+                if (dinerOrder.isDeliveryReserved) orderInfo.state = OrderState.Cooking;
+                else if (orderInfo.state != OrderState.Ready) orderInfo.state = OrderState.Pending;
             }
-
-            if (dinerOrder.isServed) orderInfo.state = OrderState.Delivered;
-            else if (dinerOrder.isDeliveryReserved) orderInfo.state = OrderState.Cooking;
-            else if (orderInfo.state != OrderState.Ready) orderInfo.state = OrderState.Pending;
+            return orderInfo;
         }
 
         private static OrderOutcome CreateOutcome(ActiveOrderInfo orderInfo, bool served)
@@ -367,11 +458,28 @@ namespace VillaDelChef.UI
             };
         }
 
+        // Caché del GetInvocationList() de OnOrdersChanged (hallazgo 7): el
+        // delegado multicast es inmutable, por lo que solo cambia de referencia
+        // al suscribirse/desuscribirse. Se reconstruye el array únicamente en
+        // ese caso. R34 exige seguir aislando try-catch por cada delegado.
+        private static Action lastCachedHandlers;
+        private static Delegate[] cachedHandlersList;
+
         private void NotifyOrdersChanged()
         {
             Action handlers = OnOrdersChanged;
-            if (handlers == null) return;
-            Delegate[] list = handlers.GetInvocationList();
+            if (handlers == null)
+            {
+                lastCachedHandlers = null;
+                cachedHandlersList = null;
+                return;
+            }
+            if (!ReferenceEquals(lastCachedHandlers, handlers))
+            {
+                lastCachedHandlers = handlers;
+                cachedHandlersList = handlers.GetInvocationList();
+            }
+            Delegate[] list = cachedHandlersList;
             for (int i = 0; i < list.Length; i++)
             {
                 Delegate d = list[i];
@@ -439,6 +547,8 @@ namespace VillaDelChef.UI
         [Serializable]
         public class ActiveOrderInfo
         {
+            internal ActiveOrderInfo Copy() => (ActiveOrderInfo)MemberwiseClone();
+
             public string orderId;
             public string customerSessionId;
             public Table table;
@@ -455,7 +565,7 @@ namespace VillaDelChef.UI
             // Propiedades computadas para UI
             public int TableNumber => table != null ? Mathf.Abs((table.gridPosition.x * 397) ^ table.gridPosition.y) : 0;
             public string CustomerName => customer != null ? 
-                (customer.characterAppearance?.displayName ?? customer.customerData?.customerTitle ?? "Comensal") : "Desconocido";
+                ((customer.characterAppearance != null ? customer.characterAppearance.displayName : null) ?? (customer.customerData != null ? customer.customerData.customerTitle : null) ?? "Comensal") : "Desconocido";
             public string RecipeName => recipe != null ? recipe.recipeName : "Plato desconocido";
             public string StateText => GetStateText(state);
             public string PatienceTimeText => FormatTime(patienceRemaining);

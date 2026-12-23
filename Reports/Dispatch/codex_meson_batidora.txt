@@ -1,0 +1,16 @@
+Proyecto Unity Villa del Chef (Unity 6). Arreglo visual reportado por el dueño en la cocina de 02_Restaurant.
+
+Captura real: Reports/L4_12/AGY/mesón_norte_batidora_dueno.png (recorte de Reports/QA_Capturas/telefono/00_restaurante.png, 1080x1920, PlayMode real). Pared norte de la cocina (y=5, worldY=-6.5): a la izquierda la mesa de amasado de madera (station_mesaamasado en 14,5) y a su derecha el mesón continuo de acero (kitchen_worktop en 16,5) con su utilería mise-en-place y batidora, luego el congelador.
+
+Defectos:
+1. La batidora (negra) y los dos potes/contenedores aparecen cortados por la mitad: solo asoman por encima del borde trasero del mesón, como hundidos detrás de la cubierta. Deben verse completos, apoyados sobre la cubierta del mesón (con su base sobre la superficie superior y por delante del borde trasero), con sortingOrder mayor que el mesón.
+2. La tabla de madera con cuchillo está dibujada sobre el frente del mesón (encima de las puertas metálicas) en vez de estar sobre la cubierta. Debe quedar sobre la superficie superior.
+3. Revisa si el mesón de acero queda recortado o desalineado respecto al congelador de la derecha y la mesa de amasado.
+
+Busca dónde se colocan esas piezas (KitchenFurniturePresentation, KitchenWorkSurface, KitchenLayoutPlan, RestaurantSceneSetupEditor, FurnitureSocketHost / surface slots, o los props hijos en la escena 02_Restaurant.unity) y corrige posiciones locales y sortingOrder para que la utilería quede SOBRE la cubierta. Regla del dueño: muebles unidos componiendo los PNG existentes, nunca rehacer arte; no modificar ningún PNG. Respeta R15 (zonas de cocina, pasillo y=2..4 libre) y R10 (sin halos frontales). Si hay un test de regresión visual que fija esas posiciones (CharacterAndRestaurantVisualRegressionTests u otros), actualízalo en paridad.
+
+Si el arreglo es en un generador de escena, aplícalo también al estado serializado de 02_Restaurant.unity o deja claro qué paso batch lo aplica (la pasada usa RepairRestaurantSceneStations).
+
+Escribe un informe corto en Reports/L4_12/AGY/MESON_BATIDORA.md: causa, archivos y líneas cambiadas.
+
+PROHIBIDO: git commit/push/reset/checkout/clean/stash/add; borrar archivos; instalar paquetes; ejecutar Unity (lo ejecuta Claude); editar PNG o arte protegido. Asegura que compila (C# válido).

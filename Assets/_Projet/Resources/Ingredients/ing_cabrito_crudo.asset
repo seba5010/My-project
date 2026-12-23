@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_cabrito_crudo
   ingredientName: Carne de cabrito cruda
-  description: "Nuevo ingrediente/etapa Lote 05 de Villa del Chef. Se obtiene de compra o preparaci\xF3n f\xEDsica seg\xFAn categor\xEDa."
+  description: Carne de cabrito fresca y tierna, lista para guisos y asados.
   category: 4
   icon: {fileID: 21300000, guid: f43fecc3073a4dc7b61cbf5d27199f61, type: 3}
   leaveningType: 0

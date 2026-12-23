@@ -1,0 +1,17 @@
+TAREA FIX_RESTAURANTE1 (Codex, PROGRAMAR). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raiz. Lee AGENTS.md (reglas 13, 15, 16, 31 y secciones 4.6 y 4.7), Reports/Dispatch/DECISION_COMEDOR_2026-12-17.txt y Reports/L4_12/AGY/QA_RESTAURANTE.md. Prioridad del dueno: restaurante jugable y ordenado.
+PARTE 1, TUTORIAL (hallazgos confirmados por el director en QA_RESTAURANTE.md):
+- B-01: la sesion siempre arranca con el restaurante CERRADO (SaveManager.ApplySessionLoadPolicy) y el paso 2 del tutorial exige un cliente que pague sin decir que hay que abrir. Corrige: que el tutorial indique abrir el restaurante (o lo abra al llegar a ese paso), apuntando la flecha al boton de estado.
+- C-01: la flecha del paso Servicio al Comensal apunta al DeliveryCounter; debe guiar al flujo real de servir (mesa o cliente que espera el plato). Verifica en el codigo como se sirve de verdad.
+- C-02: el paso 1 avanza con cualquier receta, incluidas preparaciones con outputIngredient que no producen plato. Que solo avance con recetas que producen plato servible.
+PARTE 2, COMEDOR (visto por el director en Reports/QA_Capturas/15_comedor_fragmentos.png y 12_entrada_comedor_norte.png):
+- Las sillas norte y sur de cada una de las 4 mesas quedan a una casilla de la mesa; deben quedar pegadas y enlazadas (AutoDetectAdjacentChairs).
+- Las sillas al sur de la mesa se ven de frente; deben verse de espaldas mirando a la mesa (Chair.UpdateChairFacing, seccion 4.7).
+- Entrance_DoubleDoors usa una pieza de fachada exterior: el techo de tejas sobresale sobre el negro y quedan huecos negros a los lados. Debe verse como puerta doble interior encajada en el muro, sin huecos. Usa arte existente; no dibujes arte nuevo.
+- Carteles de expansion: HUERTO tapa un cuadro y MERCADO tapa una buganvilia; mueve el cuadro o la planta (o el cartel) para que nada se tape.
+- Arriba a la izquierda se asoma una fachada con ventanas sobre el muro; el exterior debe ser negro (R37).
+- Solo si es simple: la sala del huerto bloqueada muestra sus 6 parcelas; que se vea sellada hasta comprarla (R37).
+PARTE 3: el test T9_CountertopWithMountedAppliance_BlocksSale falla (Expected True): un meson con aparato encima no debe poder venderse. Corrige la logica, no el test.
+Los cambios de escena se hacen en el generador o reparador (RestaurantSceneSetupEditor, RepairRestaurantSceneStations) con su test, no a mano en el .unity. Manten paridad escena-test (regla 18 de AGENTS.md).
+REGLAS DE CODIGO: != null explicito en objetos Unity; grep de cada miembro antes de usarlo; no inventes miembros; DestroyImmediate en editor; R34 en eventos estaticos.
+Informe en Reports/L4_12/AGY/FIX_RESTAURANTE1.md (archivos, causa, cambio y test de cada punto). Una linea al final de Assets/_Projet/Documentation/AI_SESSION_LOG.md. No ejecutes Unity: el director corre la pasada.
+PROHIBIDO: git (commit, push, reset, checkout, clean, stash, add), borrar o mover archivos, instalar paquetes, tocar comida (Lotes 01 a 08), Gabriela Mistral, Torre Bauer, la ciudad 05_Vicuna, afinidad (CharacterAffinityService y SaveData_CharacterAffinity) o QuestSO.

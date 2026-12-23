@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+ | **Prueba** | **S├¡** | `Assets/_Projet/Scripts/Core/Editor/BuildingTransactionsEditModeTests.cs:157-180` 
+(`T9_KitchenExpansion_ExpandsKitchenBoundsAndAllowsPlacement` carga `Expansions/exp_kitchen`) |
+ | **Econom├¡a / herramientas** | **S├¡** | `ChileEconomyPrices.cs:110-113` (precio 476 300) y `:229-233`; 
+`EconomySimulator.cs:81`; documentado en `PRECIOS_PROPUESTA_V1.md:278,326,350,492` |
+ | **Misiones** | **No** | Las ├║nicas misiones `UnlockExpansion` apuntan a `exp_crops` 
+(`Resources/Quests/quest_lucas_03.asset:20`) y `exp_terrace` (`quest_lucas_terrace.asset:20`, 
+`story_09_ampliar.asset:20`) |
+ | **Tel├®fono** | **No** | Sin coincidencias de "Expansion" en `Phone*.cs` ni en `Assets/_Projet/Scripts/Phone` |
+-| **UI** | **No dedicada** | `ExpansionUI` se abre solo desde un `ExpansionSign` 
+(`Assets/_Projet/Scripts/Building/ExpansionSign.cs:60-83`); no hay cat├ílogo de expansiones en HUD ni en el tel├®fono |
++| **UI** | **No dedicada** | `ExpansionUI` se abre solo desde un `ExpansionSign` 
+(`Assets/_Projet/Scripts/Building/ExpansionSign.cs:55-83`); no hay cat├ílogo de expansiones en HUD ni en el tel├®fono |
+ | **Save / ├ülbum / Radio** | **Gen├®rica**: si una partida tiene `exp_kitchen` desbloqueada, aparece por ID en 
+`unlockedExpansions` | `SaveData.cs:354-355`; `AlbumService.cs:505-511`; `CustomRadioManager.cs:593-599`; 
+`RestaurantFacadeStage.cs:65-83` |
+ 
+ ### 2.4 Documentaci├│n que la trata como viva
+ 
+
+> build ┬À subq-savant-1.4-free
+Tarea EXP_KITCHEN terminada. Informe en `Reports/L4_12/LANZ/EXP_KITCHEN.md` y entrada a├▒adida al final de `Assets/_Projet/Documentation/AI_SESSION_LOG.md`.
+
+## Veredicto
+
+**`exp_kitchen` no es legado inerte: est├í medio integrada y se usa.** Por eso, siguiendo la regla de la tarjeta ("si se usa, NO cambies nada"), **no modifiqu├® c├│digo, escena, arte, `.meta` ni `SaveData.cs`**, y no cre├® `ExpKitchenEditModeTests.cs` (esa rama era solo para "legado sin uso").
+
+### Evidencia principal (archivo:l├¡nea)
+- **No est├í serializada en la escena**: su GUID `d7f1945aÔÇª` solo aparece en `Resources/Expansions/exp_kitchen.asset.meta:2`. `02_Restaurant.unity` solo tiene 4 carteles (`:3289, :5720, :11325, :20491`) y 4 `RestaurantExpansionRoom` (`:6057, :18295, :20339, :21619`).
+- **Pero s├¡ se usa**:
+  - `ExpansionManager` carga todas las expansiones de `Resources` (`allExpansions: []` en escena `02_Restaurant.unity:13447` ÔåÆ `ExpansionManager.cs:46-53`), bloquea su zona (`:55-67`), la aplica al comprar/cargar (`:133-148`) y genera el piso de cocina (`:248-286`).
+  - `RestaurantBootstrap.cs:1252-1253 ÔåÆ 2479-2503` crea en runtime el cartel `ExpansionSign_exp_kitchen` en `(-8.5,-8.5)` (el arte `sign_expansion_kitchen.png` s├¡ existe en `Art/Construction` y `Resources/Construction`).
+  - `BuildingTransactionsEditModeTests.cs:157-180` (T9) la carga por ID.
+  - `ChileEconomyPrices.cs:110-113` y `EconomySimulator.cs:81` tambi├®n la referencian.
+- **No la usan**: ninguna misi├│n (solo `exp_crops`/`exp_terrace` en `Resources/Quests`), ni el tel├®fono, ni un cat├ílogo de UI dedicado.
+
+### ┬┐Puede un jugador quedar bloqueado?
+**No para progresar.** `isUnlocked` solo restringe colocaci├│n de muebles (`GridManager.cs:254-275`), no el caminar (`:328-332`); el ├írea bloqueada `x2..7,y1..6` est├í detr├ís del muro oeste, fuera de la cocina actual `x8..23` (`GridManager.cs:51,173-176`), y su solape con `exp_crops` se re-desbloquea al cargar/comprar esa expansi├│n. S├¡ hay un **riesgo blando**: comprarla gasta 47 630 CLP sin beneficio visible (no hay sala ni l├¡mites de c├ímara para ella).
+
+### Qu├® falta
+Cartel serializado en la escena (solo existe el de runtime), sala (`RestaurantExpansionRoom`, muros, c├ímara) y gancho de misi├│n/tel├®fono. **Arte del cartel: no falta.** Dej├® a direcci├│n la recomendaci├│n de integrarla formalmente u ocultarla conservando el asset. No ejecut├® Unity (`NOT_RUN`).

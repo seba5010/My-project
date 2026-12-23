@@ -17,11 +17,6 @@ namespace VillaDelChef.Core.Editor
             "nico", "nikol", "rafa", "seba", "sebas", "tori", "zack"
         };
 
-        private static readonly string[] StreetClothesOnlyIds =
-        {
-            "camilo", "seba", "sebas"
-        };
-
         [Test]
         public void AllFriends_AreSelectableAsPlayer()
         {
@@ -38,10 +33,13 @@ namespace VillaDelChef.Core.Editor
         [Test]
         public void CharactersWithoutChefAnimator_CanEnterUsingStreetClothes()
         {
-            foreach (string characterId in StreetClothesOnlyIds)
+            // Los 29 amigos ya tienen uniforme. Simular una ficha futura sin ropa de chef.
+            var character = Object.Instantiate(Resources.Load<CharacterSO>("Characters/camilo"));
+            try
             {
-                CharacterSO character = Resources.Load<CharacterSO>($"Characters/{characterId}");
-                Assert.That(character, Is.Not.Null, characterId);
+                string characterId = character.characterID;
+                character.blackChefAnimator = character.whiteChefAnimator = null;
+                character.blackChefPreview = character.whiteChefPreview = null;
                 Assert.That(PrologueController.UsesStreetClothesOnly(character), Is.True, characterId);
                 Assert.That(character.selectableAsHelper, Is.False, characterId);
                 Assert.That(
@@ -64,11 +62,19 @@ namespace VillaDelChef.Core.Editor
                     $"{characterId}: {reason}");
                 Assert.That(PrologueController.ResolveResumeStep(save, character), Is.EqualTo(5), characterId);
             }
+            finally
+            {
+                Object.DestroyImmediate(character);
+            }
         }
 
         [TestCase("alex")]
         [TestCase("nico")]
         [TestCase("millaray")]
+        [TestCase("camilo")]
+        [TestCase("seba")]
+        [TestCase("sebas")]
+        [TestCase("tori")]
         public void CharacterWithChefOutfit_KeepsStandardConfirmation(string characterId)
         {
             CharacterSO character = Resources.Load<CharacterSO>($"Characters/{characterId}");

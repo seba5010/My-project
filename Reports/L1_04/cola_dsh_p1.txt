@@ -1,0 +1,2 @@
+20:35 inicia AUDIT_ANDROID_P1 intento 1
+20:38 termina AUDIT_ANDROID_P1 (exit=0)

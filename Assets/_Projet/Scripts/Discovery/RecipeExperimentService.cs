@@ -183,7 +183,7 @@ namespace VillaDelChef.Discovery
             {
                 var inv = InventoryManager.Instance;
                 var recipes = RecipeManager.Instance;
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (inv == null || recipes == null || !recipes.IsInitialized || save == null)
                     return new ExperimentEvaluation(ExperimentOutcome.InventarioInsuficiente, null, "La cocina o la partida aún no están listas.");
                 var offered = selection == null ? null : new List<IngredientRequirement>(selection);
@@ -193,7 +193,7 @@ namespace VillaDelChef.Discovery
                 if (!inv.HasIngredients(offered))
                     return new ExperimentEvaluation(ExperimentOutcome.InventarioInsuficiente);
 
-                int level = ProgressionManager.Instance?.CurrentLevel ?? save.level;
+                int level = (ProgressionManager.Instance is var progressionManagerRef && progressionManagerRef != null ? progressionManagerRef.CurrentLevel : save.level);
                 var evaluated = RecipeExperimentEvaluator.Evaluate(offered, recipes.allRecipes, level, technique,
                     recipe => recipes.IsRecipeUnlocked(recipe.recipeID),
                     recipe => recipes.CanUnlockRecipe(recipe, out _));
@@ -223,7 +223,7 @@ namespace VillaDelChef.Discovery
                     else if (evaluated.outcome != ExperimentOutcome.YaConocida && record.firstFailureXPGranted == 0)
                     {
                         record.firstFailureXPGranted = 1;
-                        ProgressionManager.Instance?.AddExperience(2);
+                        if (ProgressionManager.Instance is var progressionManagerRef2 && progressionManagerRef2 != null) progressionManagerRef2.AddExperience(2);
                         evaluated.gainedXP = true;
                     }
                 }
@@ -236,7 +236,7 @@ namespace VillaDelChef.Discovery
                     inv.AddItem(failureID, 1);
 
                 SaveManager.Instance.MarkDirty();
-                OnExperimentResolved?.Invoke(evaluated);
+                VillaDelChef.Core.GameEvents.SafeInvokeAction(OnExperimentResolved, evaluated, nameof(OnExperimentResolved));
                 return evaluated;
             }
             finally { processing = false; }

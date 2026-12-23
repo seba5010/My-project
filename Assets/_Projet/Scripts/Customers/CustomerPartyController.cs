@@ -51,6 +51,29 @@ namespace VillaDelChef.Customers
         private bool isDisbanding;
         private readonly HashSet<CustomerController> servedMembers = new HashSet<CustomerController>();
         private readonly HashSet<CustomerController> seatedMembers = new HashSet<CustomerController>();
+        private readonly Dictionary<CustomerController, string> memberSessions = new Dictionary<CustomerController, string>();
+        private readonly HashSet<string> completedSessions = new HashSet<string>();
+        private readonly HashSet<string> eatenSessions = new HashSet<string>();
+
+        internal bool IsOriginalMember(CustomerController member)
+        {
+            if (member == null || !members.Contains(member)) return false;
+            // Los grupos ensamblados directamente pueden carecer de vínculo inverso.
+            if (member.partyController != this && (PartySessionId != null || member.partyController != null))
+                return false;
+            return memberSessions.TryGetValue(member, out string session)
+                ? member.CustomerSessionId == session
+                : PartySessionId == null;
+        }
+
+        internal void ReturnMemberToPool(CustomerController member)
+        {
+            if (!IsOriginalMember(member)) return;
+            NotifyMemberFinishedEating(member, member.HadEatenMeal);
+            // Mantener el índice de silla sin exponer la nueva visita a pedidos ni afinidad.
+            int index = members.IndexOf(member);
+            if (index >= 0) members[index] = null;
+        }
 
         /// <summary>Identidad efímera de esta partida; nunca un nombre de persona.</summary>
         public string PartySessionId { get; private set; }
@@ -59,24 +82,31 @@ namespace VillaDelChef.Customers
 
         public bool IsMemberSeated(CustomerController member)
         {
-            return member != null && seatedMembers.Contains(member);
+            return IsOriginalMember(member) && seatedMembers.Contains(member);
         }
 
         /// <summary>
         /// Llamar desde CustomerController cuando el miembro llegó físicamente a
         /// su silla. isSeated sólo se vuelve true cuando están todos sentados.
+        /// QC-06 (review fix 7): el bono de afinidad por sentarse se aplica una sola vez,
+        /// en la transición a "grupo completamente sentado", a TODAS las parejas del grupo.
         /// </summary>
         public void NotifyMemberSeated(CustomerController member)
         {
-            if (member == null || !members.Contains(member)) return;
+            if (!IsOriginalMember(member)) return;
             seatedMembers.Add(member);
+            bool wasSeated = isSeated;
             if (seatedMembers.Count >= members.Count) isSeated = true;
+
+            // Solo en la transición a totalmente sentado (una vez). Sin duplicar bono.
+            if (!wasSeated && isSeated)
+                VillaDelChef.Save.CharacterAffinityService.Instance?.OnPartyFullySeated(this);
         }
 
         public void Setup(PartyType type, List<CustomerController> partyMembers)
         {
             partyType = type;
-            members = partyMembers;
+            members = new List<CustomerController>(partyMembers);
             partyName = $"{type} ({members.Count} comensales)";
             isSeated = false;
             dishesServedCount = 0;
@@ -84,7 +114,9 @@ namespace VillaDelChef.Customers
             isDisbanding = false;
             servedMembers.Clear();
             seatedMembers.Clear();
-            finishedMembers.Clear();
+            memberSessions.Clear();
+            completedSessions.Clear();
+            eatenSessions.Clear();
             PartySessionId = Guid.NewGuid().ToString("N");
 
             foreach (var m in members)
@@ -94,11 +126,41 @@ namespace VillaDelChef.Customers
                     m.transform.SetParent(transform, true);
                     m.isPartyMember = true;
                     m.partyController = this;
+                    m.EnsureCustomerSessionId();
+                    memberSessions[m] = m.CustomerSessionId;
                 }
             }
 
+            InitializePartyAffinity();
+
             V8PartyConversationBridge.Attach(this);
             StartCoroutine(PartyLifecycleRoutine());
+        }
+
+        private void InitializePartyAffinity()
+        {
+            var affinity = VillaDelChef.Save.CharacterAffinityService.Instance;
+            if (affinity == null || members == null) return;
+
+            for (int i = 0; i < members.Count; i++)
+            {
+                var mA = members[i];
+                if (mA == null || mA.characterAppearance == null) continue;
+
+                for (int j = i + 1; j < members.Count; j++)
+                {
+                    var mB = members[j];
+                    if (mB == null || mB.characterAppearance == null) continue;
+
+                    if (!affinity.HasAffinity(mA.characterAppearance.characterID, mB.characterAppearance.characterID))
+                    {
+                        affinity.ComputeBaseAffinity(
+                            mA.characterAppearance, mA.customerData,
+                            mB.characterAppearance, mB.customerData,
+                            store: true);
+                    }
+                }
+            }
         }
 
         private IEnumerator PartyLifecycleRoutine()
@@ -114,9 +176,17 @@ namespace VillaDelChef.Customers
                 eligibleTable = FindTableForParty();
             }
 
+            if (isDisbanding || hasFinishedEating) yield break;
+
             if (eligibleTable == null)
             {
                 Debug.Log($"[CustomerParty] {partyName} no encontró mesa completa y se retira.");
+                DisbandPartyAndLeave();
+                yield break;
+            }
+
+            if (completedSessions.Count > 0 || members.Exists(m => !IsOriginalMember(m)))
+            {
                 DisbandPartyAndLeave();
                 yield break;
             }
@@ -180,7 +250,7 @@ namespace VillaDelChef.Customers
         {
             if (member != null)
             {
-                if (!members.Contains(member) || !servedMembers.Add(member)) return;
+                if (!IsOriginalMember(member) || !servedMembers.Add(member)) return;
                 dishesServedCount = servedMembers.Count;
             }
             else
@@ -197,57 +267,68 @@ namespace VillaDelChef.Customers
             }
         }
 
-        private readonly HashSet<CustomerController> finishedMembers = new HashSet<CustomerController>();
-
-        public void NotifyMemberFinishedEating(CustomerController member = null)
+        public void NotifyMemberFinishedEating(CustomerController member = null, bool hadEaten = true)
         {
+            if (hasFinishedEating || isDisbanding) return;
             if (member != null)
             {
-                finishedMembers.Add(member);
+                if (!IsOriginalMember(member)) return;
+                member.EnsureCustomerSessionId();
+                memberSessions[member] = member.CustomerSessionId;
+                completedSessions.Add(member.CustomerSessionId);
+                if (hadEaten && eatenSessions.Add(member.CustomerSessionId))
+                    VillaDelChef.Save.CharacterAffinityService.Instance?.OnMemberFinishedEating(member);
             }
 
-            bool allDone = true;
             foreach (var m in members)
             {
-                if (m != null && !finishedMembers.Contains(m) && m.currentState != CustomerState.Leaving)
-                {
-                    allDone = false;
-                    break;
-                }
+                if (IsOriginalMember(m) && !completedSessions.Contains(m.CustomerSessionId) &&
+                    m.currentState != CustomerState.Leaving) return;
             }
 
-            if (allDone && !hasFinishedEating && targetTable != null)
-            {
-                hasFinishedEating = true;
-                if (assignedChairs != null)
-                {
-                    foreach (var ch in assignedChairs)
-                    {
-                        if (ch != null) ch.SetOccupied(false);
-                    }
-                }
-                targetTable.CancelPartyReservation(this);
+            hasFinishedEating = true;
+            ReleaseReservation();
+            DetachDepartingMembers();
+            if (Application.isPlaying) Destroy(gameObject, 3f);
+        }
+
+        private void ReleaseReservation()
+        {
+            if (targetTable == null || targetTable.currentParty != this) return;
+            bool needsCleanup = dishesServedCount > 0 || eatenSessions.Count > 0 ||
+                targetTable.servedDish != null || targetTable.placedDishes.Exists(d => d != null) ||
+                targetTable.surfaceSlots.Exists(slot => slot != null && slot.IsOccupied);
+            targetTable.CancelPartyReservation(this);
+            if (needsCleanup && !targetTable.needsCleaning && targetTable.tableState != TableState.Cleaning)
                 targetTable.MarkDirty();
-                if (Application.isPlaying) Destroy(gameObject, 3f);
-            }
+        }
+
+        private void DetachDepartingMembers()
+        {
+            // Al salir de PlayMode la jerarquía se destruye: reparentar aquí
+            // dispara la aserción de Unity ('t.GetParent() == nullptr').
+            if (RuntimeLifecycle.IsQuitting) return;
+
+            // Cada cliente debe alcanzar la salida y publicar su propia despedida.
+            foreach (var member in members)
+                if (IsOriginalMember(member) && member.transform.parent == transform)
+                    member.transform.SetParent(null, true);
         }
 
         public void DisbandPartyAndLeave()
         {
             if (isDisbanding) return;
             isDisbanding = true;
+            DetachDepartingMembers();
 
-            if (targetTable != null)
-            {
-                targetTable.CancelPartyReservation(this);
-                targetTable = null;
-            }
+            ReleaseReservation();
+            targetTable = null;
             partyCoordinatedDish = null;
             assignedChairs.Clear();
 
             foreach (var m in members)
             {
-                if (m != null && m.currentState != CustomerState.Leaving)
+                if (IsOriginalMember(m) && m.partyController == this && m.currentState != CustomerState.Leaving)
                 {
                     m.LeaveRestaurant();
                 }

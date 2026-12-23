@@ -54,8 +54,37 @@ namespace VillaDelChef.UI
             Initialize();
         }
 
+        private static AlbumUI visibleAlbum;
+        private GameObject activeModal;
+        private sealed class TrackedTmpEntry
+        {
+            public WeakReference<TextMeshProUGUI> Target;
+            public int BaseSize;
+        }
+        private readonly List<TrackedTmpEntry> _trackedTmpTexts = new List<TrackedTmpEntry>();
+
+        internal static bool IsVisible => visibleAlbum != null && visibleAlbum.panelRoot != null &&
+                                          visibleAlbum.panelRoot.activeInHierarchy;
+
+        private void HandleBack(bool? pressed = null)
+        {
+            if (visibleAlbum != this || !IsVisible || !EscapeRouter.TryConsume(EscapePriority.Dialog, pressed)) return;
+            if (activeModal != null) CloseModal();
+            else Hide();
+        }
+
+        private void CloseModal()
+        {
+            if (activeModal == null) return;
+            activeModal.SetActive(false);
+            if (Application.isPlaying) Destroy(activeModal);
+            else DestroyImmediate(activeModal);
+            activeModal = null;
+        }
+
         private void Update()
         {
+            HandleBack();
             // Detectar cambio de aspect ratio (rotación, resize)
             float currentAspect = (float)Screen.width / Screen.height;
             if (Mathf.Abs(currentAspect - _lastAspectRatio) > 0.01f)
@@ -67,7 +96,60 @@ namespace VillaDelChef.UI
 
         private void OnEnable()
         {
+            UIFontHelper.OnTextScaleChanged -= HandleTextScaleChanged;
+            UIFontHelper.OnTextScaleChanged += HandleTextScaleChanged;
+            RefreshTmpTextScales();
             if (_isInitialized) RefreshUI();
+        }
+
+        private void OnDisable()
+        {
+            UIFontHelper.OnTextScaleChanged -= HandleTextScaleChanged;
+        }
+
+        private void HandleTextScaleChanged(float _)
+        {
+            RefreshTmpTextScales();
+        }
+
+        private void RegisterAndScaleTmp(TextMeshProUGUI tmp, int baseSize)
+        {
+            if (tmp == null || baseSize <= 0) return;
+            int clampedBase = Mathf.Max(14, baseSize);
+            tmp.fontSize = UIFontHelper.ScaleFontSize(clampedBase, 14);
+
+            for (int i = _trackedTmpTexts.Count - 1; i >= 0; i--)
+            {
+                if (!_trackedTmpTexts[i].Target.TryGetTarget(out TextMeshProUGUI existing) || existing == null)
+                {
+                    _trackedTmpTexts.RemoveAt(i);
+                    continue;
+                }
+                if (ReferenceEquals(existing, tmp))
+                {
+                    _trackedTmpTexts[i].BaseSize = clampedBase;
+                    return;
+                }
+            }
+
+            _trackedTmpTexts.Add(new TrackedTmpEntry
+            {
+                Target = new WeakReference<TextMeshProUGUI>(tmp),
+                BaseSize = clampedBase
+            });
+        }
+
+        private void RefreshTmpTextScales()
+        {
+            for (int i = _trackedTmpTexts.Count - 1; i >= 0; i--)
+            {
+                if (!_trackedTmpTexts[i].Target.TryGetTarget(out TextMeshProUGUI tmp) || tmp == null)
+                {
+                    _trackedTmpTexts.RemoveAt(i);
+                    continue;
+                }
+                tmp.fontSize = UIFontHelper.ScaleFontSize(_trackedTmpTexts[i].BaseSize, 14);
+            }
         }
 
         private void OnRectTransformDimensionsChange()
@@ -141,6 +223,7 @@ namespace VillaDelChef.UI
         {
             if (!_isInitialized) Initialize();
             if (panelRoot != null) panelRoot.SetActive(true);
+            visibleAlbum = this;
             RefreshUI();
             UpdateGridColumns();
 
@@ -153,6 +236,8 @@ namespace VillaDelChef.UI
 
         public void Hide()
         {
+            CloseModal();
+            if (visibleAlbum == this) visibleAlbum = null;
             if (panelRoot != null) panelRoot.SetActive(false);
         }
 
@@ -169,6 +254,7 @@ namespace VillaDelChef.UI
         /// </summary>
         public void RefreshUI()
         {
+            if (closeButton != null) closeButton.transform.SetAsLastSibling();
             if (AlbumService.Instance == null)
             {
                 Debug.LogWarning("[AlbumUI] AlbumService.Instance es null");
@@ -245,11 +331,11 @@ namespace VillaDelChef.UI
             _spawnedItems.Add(item);
 
             // Buscar componentes
-            var imgThumbnail = item.transform.Find("Image_Thumbnail")?.GetComponent<Image>();
-            var txtCaption = item.transform.Find("Text_Caption")?.GetComponent<TextMeshProUGUI>();
-            var txtDay = item.transform.Find("Text_Day")?.GetComponent<TextMeshProUGUI>();
-            var txtStyle = item.transform.Find("Text_Style")?.GetComponent<TextMeshProUGUI>();
-            var btnView = item.transform.Find("Button_View")?.GetComponent<Button>();
+            var imgThumbnail = (item.transform.Find("Image_Thumbnail") is var transformRef && transformRef != null ? transformRef.GetComponent<Image>() : null);
+            var txtCaption = (item.transform.Find("Text_Caption") is var transformRef2 && transformRef2 != null ? transformRef2.GetComponent<TextMeshProUGUI>() : null);
+            var txtDay = (item.transform.Find("Text_Day") is var transformRef3 && transformRef3 != null ? transformRef3.GetComponent<TextMeshProUGUI>() : null);
+            var txtStyle = (item.transform.Find("Text_Style") is var transformRef4 && transformRef4 != null ? transformRef4.GetComponent<TextMeshProUGUI>() : null);
+            var btnView = (item.transform.Find("Button_View") is var transformRef5 && transformRef5 != null ? transformRef5.GetComponent<Button>() : null);
             var bgImage = item.GetComponent<Image>();
 
             // Configurar miniatura (screenshot si existe, sino placeholder por identityStyle)
@@ -257,6 +343,7 @@ namespace VillaDelChef.UI
             {
                 if (!string.IsNullOrEmpty(postal.screenshotPath) && FileExists(postal.screenshotPath))
                 {
+                    imgThumbnail.enabled = imgThumbnail.sprite != null;
                     // Cargar texture desde archivo (async en producción, sync aquí para simplicidad)
                     StartCoroutine(LoadThumbnail(imgThumbnail, postal.screenshotPath));
                 }
@@ -265,6 +352,7 @@ namespace VillaDelChef.UI
                     // Placeholder basado en identityStyle
                     imgThumbnail.sprite = GetPlaceholderSprite(postal.identityStyle);
                     imgThumbnail.color = GetStyleColor(postal.identityStyle);
+                    imgThumbnail.enabled = imgThumbnail.sprite != null;
                 }
             }
 
@@ -272,17 +360,20 @@ namespace VillaDelChef.UI
             if (txtCaption != null)
             {
                 txtCaption.text = TruncateCaption(postal.caption, 2);
+                RegisterAndScaleTmp(txtCaption, 14);
             }
 
             if (txtDay != null)
             {
                 txtDay.text = $"Día {postal.dayCaptured}";
+                RegisterAndScaleTmp(txtDay, 14);
             }
 
             if (txtStyle != null)
             {
                 txtStyle.text = postal.identityStyle;
                 txtStyle.color = GetStyleColor(postal.identityStyle);
+                RegisterAndScaleTmp(txtStyle, 14);
             }
 
             // Botón ver (expandir)
@@ -305,6 +396,7 @@ namespace VillaDelChef.UI
             if (!FileExists(path))
             {
                 target.sprite = GetPlaceholderSprite("default");
+                target.enabled = target.sprite != null;
                 yield break;
             }
 
@@ -322,12 +414,17 @@ namespace VillaDelChef.UI
                         var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
                         target.sprite = sprite;
                         target.color = Color.white;
+                        target.enabled = true;
                     }
                 }
                 else
                 {
                     Debug.LogWarning($"[AlbumUI] Error cargando thumbnail: {uwr.error}");
-                    target.sprite = GetPlaceholderSprite("default");
+                    if (target != null)
+                    {
+                        target.sprite = GetPlaceholderSprite("default");
+                        target.enabled = target.sprite != null;
+                    }
                 }
             }
         }
@@ -352,7 +449,7 @@ namespace VillaDelChef.UI
             if (sprite != null) return sprite;
 
             // Fallback genérico
-            return Resources.Load<Sprite>("UI/Album/placeholder_default") ?? CreateDefaultPlaceholder();
+            return (Resources.Load<Sprite>("UI/Album/placeholder_default") is var spriteRef && spriteRef != null ? spriteRef : CreateDefaultPlaceholder());
         }
 
         private Sprite CreateDefaultPlaceholder()
@@ -469,7 +566,7 @@ namespace VillaDelChef.UI
             bool canCapture = AlbumService.Instance.CanCaptureToday(out string reason);
             if (!canCapture)
             {
-                FloatingTextManager.Instance?.Show(
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show(
                     reason,
                     Vector3.up * 1.5f,
                     new Color(0.9f, 0.4f, 0.2f)
@@ -485,6 +582,7 @@ namespace VillaDelChef.UI
         {
             // Crear modal simple de confirmación
             var modal = new GameObject("CaptureConfirmModal");
+            activeModal = modal;
             modal.transform.SetParent(panelRoot.transform, false);
             var modalRect = modal.AddComponent<RectTransform>();
             modalRect.anchorMin = Vector2.zero;
@@ -495,6 +593,7 @@ namespace VillaDelChef.UI
             var bg = modal.AddComponent<Image>();
             bg.color = new Color(0, 0, 0, 0.7f);
             bg.raycastTarget = true;
+            AddModalBackdropClose(modal, bg);
 
             var panel = new GameObject("Panel");
             panel.transform.SetParent(modal.transform, false);
@@ -506,6 +605,7 @@ namespace VillaDelChef.UI
             var panelImg = panel.AddComponent<Image>();
             panelImg.color = new Color(0.15f, 0.15f, 0.15f, 0.95f);
             panelImg.sprite = Resources.Load<Sprite>("UI/Sprites/panel_bg_9slice");
+            panelImg.raycastTarget = true;
 
             var layout = panel.AddComponent<VerticalLayoutGroup>();
             layout.padding = new RectOffset(24, 24, 24, 24);
@@ -516,10 +616,10 @@ namespace VillaDelChef.UI
             CreateModalText(panel.transform, "📸 Capturar Postal", 20, FontStyles.Bold);
 
             // Pregunta
-            CreateModalText(panel.transform, "¿Incluir screenshot de la casona actual?\n(Se guarda localmente en tu dispositivo)", 16);
+            CreateModalText(panel.transform, "¿Incluir captura de la casona actual?\n(Se guarda localmente en tu dispositivo)", 16);
 
-            // Toggle screenshot
-            var toggleGo = CreateToggle(panel.transform, "Incluir screenshot", true, out Toggle toggle);
+            // Toggle captura
+            var toggleGo = CreateToggle(panel.transform, "Incluir captura", true, out Toggle toggle);
 
             // Botones
             var buttonRow = new GameObject("ButtonRow");
@@ -529,16 +629,16 @@ namespace VillaDelChef.UI
             rowLayout.childAlignment = TextAnchor.MiddleCenter;
             rowLayout.childControlWidth = true;
 
-            CreateModalButton(buttonRow.transform, "Cancelar", () => Destroy(modal), new Color(0.6f, 0.3f, 0.3f));
+            CreateModalButton(buttonRow.transform, "Cancelar", CloseModal, new Color(0.6f, 0.3f, 0.3f));
             CreateModalButton(buttonRow.transform, "Capturar", () =>
             {
                 bool includeScreenshot = toggle.isOn;
                 var postal = AlbumService.Instance.CapturePostal(includeScreenshot);
-                Destroy(modal);
+                CloseModal();
 
                 if (postal.HasValue)
                 {
-                    FloatingTextManager.Instance?.Show(
+                    if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show(
                         $"📸 Postal capturada: Día {postal.Value.dayCaptured}",
                         Vector3.up * 1.5f,
                         new Color(0.3f, 0.9f, 0.4f)
@@ -546,6 +646,49 @@ namespace VillaDelChef.UI
                     RefreshUI();
                 }
             }, new Color(0.2f, 0.7f, 0.3f));
+
+            AddModalCloseButton(panel.transform);
+        }
+
+        private void AddModalBackdropClose(GameObject modal, Image bg)
+        {
+            if (modal == null || bg == null) return;
+            var bgBtn = modal.AddComponent<Button>();
+            bgBtn.transition = Selectable.Transition.None;
+            bgBtn.targetGraphic = bg;
+            bgBtn.onClick.AddListener(CloseModal);
+        }
+
+        private Button AddModalCloseButton(Transform panel)
+        {
+            var closeGo = new GameObject("Btn_CloseX", typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
+            closeGo.transform.SetParent(panel, false);
+
+            var layoutElem = closeGo.GetComponent<LayoutElement>();
+            layoutElem.ignoreLayout = true;
+
+            var rt = closeGo.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(1f, 1f);
+            rt.anchorMax = new Vector2(1f, 1f);
+            rt.pivot = new Vector2(1f, 1f);
+            rt.sizeDelta = new Vector2(48f, 48f);
+            rt.anchoredPosition = new Vector2(-8f, -8f);
+
+            var img = closeGo.GetComponent<Image>();
+            img.color = new Color(0.75f, 0.25f, 0.20f, 1f);
+            img.raycastTarget = true;
+
+            var btn = closeGo.GetComponent<Button>();
+            btn.targetGraphic = img;
+            btn.onClick.AddListener(CloseModal);
+
+            var tmp = CreateModalText(closeGo.transform, "✕", 20, FontStyles.Bold);
+            tmp.rectTransform.anchorMin = Vector2.zero;
+            tmp.rectTransform.anchorMax = Vector2.one;
+            tmp.rectTransform.sizeDelta = Vector2.zero;
+
+            closeGo.transform.SetAsLastSibling();
+            return btn;
         }
 
         private TextMeshProUGUI CreateModalText(Transform parent, string text, int fontSize, FontStyles style = FontStyles.Normal)
@@ -554,7 +697,7 @@ namespace VillaDelChef.UI
             go.transform.SetParent(parent, false);
             var tmp = go.AddComponent<TextMeshProUGUI>();
             tmp.text = text;
-            tmp.fontSize = fontSize;
+            RegisterAndScaleTmp(tmp, fontSize);
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.fontStyle = style;
             tmp.color = Color.white;
@@ -584,7 +727,7 @@ namespace VillaDelChef.UI
             labelGo.transform.SetParent(go.transform, false);
             var labelTmp = labelGo.AddComponent<TextMeshProUGUI>();
             labelTmp.text = label;
-            labelTmp.fontSize = 16;
+            RegisterAndScaleTmp(labelTmp, 16);
             labelTmp.color = Color.white;
             labelTmp.alignment = TextAlignmentOptions.MidlineLeft;
             labelTmp.raycastTarget = false;
@@ -626,7 +769,7 @@ namespace VillaDelChef.UI
 
         private void OnPostalViewClicked(string postalId)
         {
-            var postal = AlbumService.Instance?.GetPostal(postalId);
+            var postal = (AlbumService.Instance is var albumServiceRef && albumServiceRef != null ? albumServiceRef.GetPostal(postalId) : (Postal?)null);
             if (!postal.HasValue) return;
 
             // Mostrar modal con postal completa
@@ -636,6 +779,7 @@ namespace VillaDelChef.UI
         private void ShowPostalDetailModal(AlbumPostal postal)
         {
             var modal = new GameObject("PostalDetailModal");
+            activeModal = modal;
             modal.transform.SetParent(panelRoot.transform, false);
             var modalRect = modal.AddComponent<RectTransform>();
             modalRect.anchorMin = Vector2.zero;
@@ -646,6 +790,7 @@ namespace VillaDelChef.UI
             var bg = modal.AddComponent<Image>();
             bg.color = new Color(0, 0, 0, 0.8f);
             bg.raycastTarget = true;
+            AddModalBackdropClose(modal, bg);
 
             var panel = new GameObject("Panel");
             panel.transform.SetParent(modal.transform, false);
@@ -657,6 +802,7 @@ namespace VillaDelChef.UI
             var panelImg = panel.AddComponent<Image>();
             panelImg.color = new Color(0.1f, 0.1f, 0.1f, 0.95f);
             panelImg.sprite = Resources.Load<Sprite>("UI/Sprites/panel_bg_9slice");
+            panelImg.raycastTarget = true;
 
             var layout = panel.AddComponent<VerticalLayoutGroup>();
             layout.padding = new RectOffset(16, 16, 16, 16);
@@ -670,6 +816,7 @@ namespace VillaDelChef.UI
                 imgGo.transform.SetParent(panel.transform, false);
                 var img = imgGo.AddComponent<Image>();
                 img.color = Color.white;
+                img.enabled = false;
                 var imgLayout = imgGo.AddComponent<LayoutElement>();
                 imgLayout.minHeight = 300;
                 imgLayout.preferredHeight = 300;
@@ -683,6 +830,7 @@ namespace VillaDelChef.UI
                 var img = imgGo.AddComponent<Image>();
                 img.sprite = GetPlaceholderSprite(postal.identityStyle);
                 img.color = GetStyleColor(postal.identityStyle);
+                img.enabled = img.sprite != null;
                 var imgLayout = imgGo.AddComponent<LayoutElement>();
                 imgLayout.minHeight = 200;
                 imgLayout.preferredHeight = 200;
@@ -702,18 +850,20 @@ namespace VillaDelChef.UI
 
             CreateModalText(metaRow.transform, $"📅 Día {postal.dayCaptured}", 14, FontStyles.Italic);
             CreateModalText(metaRow.transform, $"🏷️ {postal.identityStyle}", 14, FontStyles.Italic);
-            CreateModalText(metaRow.transform, $"🔖 {postal.layoutHash}", 12, FontStyles.Italic);
+            CreateModalText(metaRow.transform, $"🔖 {postal.layoutHash}", 14, FontStyles.Italic);
 
             // Botón cerrar
-            CreateModalButton(panel.transform, "Cerrar", () => Destroy(modal), new Color(0.4f, 0.4f, 0.6f));
+            CreateModalButton(panel.transform, "Cerrar", CloseModal, new Color(0.4f, 0.4f, 0.6f));
 
             // Botón eliminar (opcional)
             CreateModalButton(panel.transform, "Eliminar", () =>
             {
-                AlbumService.Instance?.DeletePostal(postal.postalId);
-                Destroy(modal);
+                if (AlbumService.Instance is var albumServiceRef && albumServiceRef != null) albumServiceRef.DeletePostal(postal.postalId);
+                CloseModal();
                 RefreshUI();
             }, new Color(0.7f, 0.3f, 0.3f));
+
+            AddModalCloseButton(panel.transform);
         }
 
         private System.Collections.IEnumerator LoadFullImage(Image target, string path)
@@ -732,6 +882,18 @@ namespace VillaDelChef.UI
                     {
                         var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
                         target.sprite = sprite;
+                        target.enabled = true;
+                    }
+                    else if (target != null)
+                    {
+                        target.enabled = false;
+                    }
+                }
+                else
+                {
+                    if (target != null)
+                    {
+                        target.enabled = false;
                     }
                 }
             }
@@ -775,17 +937,17 @@ namespace VillaDelChef.UI
             imgLayout.preferredHeight = 160;
             imgLayout.flexibleWidth = 1;
 
-            // Caption
-            var txtCaption = CreateStaticText(imgGo.transform, "Text_Caption", "Caption de la postal...", 14);
+            // Descripción
+            var txtCaption = CreateStaticText(imgGo.transform, "Text_Caption", "Descripción de la postal...", 14);
             txtCaption.rectTransform.SetParent(item.transform, false);
             txtCaption.textWrappingMode = TextWrappingModes.Normal;
 
             // Día
-            var txtDay = CreateStaticText(item.transform, "Text_Day", "Día 1", 12, FontStyles.Italic);
+            var txtDay = CreateStaticText(item.transform, "Text_Day", "Día 1", 14, FontStyles.Italic);
             txtDay.color = new Color(0.7f, 0.7f, 0.7f);
 
             // Estilo
-            var txtStyle = CreateStaticText(item.transform, "Text_Style", "Mixto", 12, FontStyles.Bold);
+            var txtStyle = CreateStaticText(item.transform, "Text_Style", "Mixto", 14, FontStyles.Bold);
             txtStyle.color = new Color(0.5f, 0.8f, 0.9f);
 
             // Botón ver
@@ -796,7 +958,7 @@ namespace VillaDelChef.UI
             btnImg.color = new Color(0.2f, 0.5f, 0.8f, 0.7f);
             btnImg.sprite = Resources.Load<Sprite>("UI/Sprites/button_9slice");
             var btnLayout = btnGo.AddComponent<LayoutElement>();
-            btnLayout.minHeight = 32;
+            btnLayout.minHeight = 44;
             btnLayout.minWidth = 100;
 
             var btnTxt = CreateStaticText(btnGo.transform, "Text", "Ver", 14, FontStyles.Bold);
@@ -813,7 +975,7 @@ namespace VillaDelChef.UI
             go.transform.SetParent(parent, false);
             var tmp = go.AddComponent<TextMeshProUGUI>();
             tmp.text = text;
-            tmp.fontSize = fontSize;
+            tmp.fontSize = UIFontHelper.ScaleFontSize(Mathf.Max(14, fontSize), 14);
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.fontStyle = style;
             tmp.color = Color.white;
@@ -831,7 +993,7 @@ namespace VillaDelChef.UI
             if (parent != null) go.transform.SetParent(parent, false);
 
             var rect = go.AddComponent<RectTransform>();
-            rect.sizeDelta = new Vector2(280, 100);
+            rect.sizeDelta = new Vector2(280, 116);
 
             var btn = go.AddComponent<Button>();
             var img = go.AddComponent<Image>();
@@ -845,7 +1007,7 @@ namespace VillaDelChef.UI
 
             var iconTxt = CreateStaticText(go.transform, "Icon", "📸", 32);
             var labelTxt = CreateStaticText(go.transform, "Label", "Capturar Postal", 16, FontStyles.Bold);
-            var hintTxt = CreateStaticText(go.transform, "Hint", "Disponible tras lograr un hito", 12, FontStyles.Italic);
+            var hintTxt = CreateStaticText(go.transform, "Hint", "Disponible tras lograr un hito", 14, FontStyles.Italic);
             hintTxt.color = new Color(0.8f, 0.8f, 0.8f);
 
             return go;
@@ -897,6 +1059,10 @@ namespace VillaDelChef.UI
                 Image dimmer = panelRoot.GetComponent<Image>();
                 dimmer.color = new Color(0.05f, 0.04f, 0.03f, 0.72f);
                 dimmer.raycastTarget = true;
+                Button dimmerBtn = panelRoot.AddComponent<Button>();
+                dimmerBtn.transition = Selectable.Transition.None;
+                dimmerBtn.targetGraphic = dimmer;
+                dimmerBtn.onClick.AddListener(Hide);
 
                 // Tarjeta central del álbum
                 GameObject card = new GameObject("AlbumCard", typeof(RectTransform), typeof(Image));
@@ -908,9 +1074,11 @@ namespace VillaDelChef.UI
                 cardRt.sizeDelta = new Vector2(780f, 620f);
                 Image cardImg = card.GetComponent<Image>();
                 cardImg.color = new Color(0.97f, 0.94f, 0.88f, 0.98f);
+                cardImg.raycastTarget = true;
 
                 // Cabecera
                 titleText = CreateStaticText(card.transform, "Title", "ÁLBUM DEL VALLE", 28, FontStyles.Bold);
+                RegisterAndScaleTmp(titleText, 28);
                 titleText.color = new Color(0.24f, 0.14f, 0.08f, 1f);
                 RectTransform titleRt = titleText.rectTransform;
                 titleRt.anchorMin = new Vector2(0f, 1f);
@@ -920,6 +1088,7 @@ namespace VillaDelChef.UI
                 titleRt.anchoredPosition = new Vector2(0f, -14f);
 
                 countText = CreateStaticText(card.transform, "Count", "0 / 50 postales", 16, FontStyles.Normal);
+                RegisterAndScaleTmp(countText, 16);
                 countText.color = new Color(0.38f, 0.28f, 0.20f, 1f);
                 RectTransform countRt = countText.rectTransform;
                 countRt.anchorMin = new Vector2(0f, 1f);
@@ -963,6 +1132,7 @@ namespace VillaDelChef.UI
 
                 // Estado vacío
                 emptyStateText = CreateStaticText(card.transform, "EmptyState", "Álbum vacío.\nCaptura tu primera postal al lograr un hito.", 18, FontStyles.Normal);
+                RegisterAndScaleTmp(emptyStateText, 18);
                 emptyStateText.color = new Color(0.30f, 0.22f, 0.16f, 1f);
                 RectTransform emptyRt = emptyStateText.rectTransform;
                 emptyRt.anchorMin = Vector2.zero;
@@ -984,6 +1154,7 @@ namespace VillaDelChef.UI
                 captureButton = capObj.GetComponent<Button>();
                 captureButton.targetGraphic = capImg;
                 TextMeshProUGUI capTxt = CreateStaticText(capObj.transform, "Label", "Capturar Postal", 16, FontStyles.Bold);
+                RegisterAndScaleTmp(capTxt, 16);
                 capTxt.rectTransform.anchorMin = Vector2.zero;
                 capTxt.rectTransform.anchorMax = Vector2.one;
                 capTxt.rectTransform.sizeDelta = Vector2.zero;
@@ -995,13 +1166,14 @@ namespace VillaDelChef.UI
                 closeRt.anchorMin = new Vector2(1f, 1f);
                 closeRt.anchorMax = new Vector2(1f, 1f);
                 closeRt.pivot = new Vector2(1f, 1f);
-                closeRt.sizeDelta = new Vector2(42f, 42f);
+                closeRt.sizeDelta = new Vector2(48f, 48f);
                 closeRt.anchoredPosition = new Vector2(-12f, -12f);
                 Image closeImg = closeObj.GetComponent<Image>();
                 closeImg.color = new Color(0.75f, 0.25f, 0.20f, 1f);
                 closeButton = closeObj.GetComponent<Button>();
                 closeButton.targetGraphic = closeImg;
                 TextMeshProUGUI closeTxt = CreateStaticText(closeObj.transform, "Label", "✕", 20, FontStyles.Bold);
+                RegisterAndScaleTmp(closeTxt, 20);
                 closeTxt.rectTransform.anchorMin = Vector2.zero;
                 closeTxt.rectTransform.anchorMax = Vector2.one;
                 closeTxt.rectTransform.sizeDelta = Vector2.zero;

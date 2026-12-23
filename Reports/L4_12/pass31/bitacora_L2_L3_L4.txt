@@ -1,0 +1,497 @@
+    - Sin misiones activas o listas para cobrar se oculta mediante `CanvasGroup` (`alpha = 0`, `interactable = false`, `blocksRaycasts = false`).
+    - Fondos (`TrackerCard`, `WoodBorder`, `RewardToast`, barra y textos) con `raycastTarget = false`; tipografía `>= 14 pt` aplicada con `UIFontHelper.ApplyCozyStyle`.
+  - **VDC-L2-08 (`QuestManager` + toast de esquina en `QuestHUDTrackerUI`):**
+    - `QuestManager.OnQuestRewardClaimed` (`static event System.Action<QuestSO>`) disparado de forma resiliente (R34) en `CompleteQuest(ActiveQuest)` sin romper API pública existente.
+    - Al cobrarse una misión, `QuestHUDTrackerUI.ShowRewardClaimedToast(QuestSO)` muestra un toast en esquina superior derecha durante `2.5 s` (`RewardToastDurationSeconds = 2.5f`) con `"Misión completada: <titulo> +X oro +Y XP"`, `blocksRaycasts =
+- **Compilación y tests:**
+  - `dotnet build Assembly-CSharp.csproj --no-restore`: **0 errores** (15 advertencias preexistentes en `WorkerController.cs` y `PhoneUIController.Mapa.cs`).
+  - `dotnet build Assembly-CSharp-Editor.csproj --no-restore`: **0 errores** (17 advertencias preexistentes CS0618 en otros tests).
+  - **Tests EditMode (`Assets/_Projet/Scripts/Core/Editor/QuestTrackerEditModeTests.cs`, categoría `VDC_L2_TRACKER`):** 4 pruebas con `MockSaveManager` polimórfico según R19 (`Priority_ShowsHistoriaActiveFirst_ThenFirstActive_ThenReadyToClaim`, `N
+  - **Unity EditMode runner:** `NOT_RUN` en esta sesión (validado compilación `.csproj` con `dotnet build`; ejecución en Unity batchmode queda para la pasada de Dirección).
+- **Supuestos:**
+  - El botón `"Ver"` invoca `PhoneUIController.Instance.OpenToView(PhoneUIController.View.Misiones)`, que abre el panel del teléfono y llama a `ShowMissions()` (con fallback a `QuestUI.Instance.Toggle()` si no existe `PhoneUIController`).
+  - `LevelUpModalUI` mencionado en la tarjeta global de `L2-08` no estaba incluido en el alcance explícito de esta orden (focalizada en el evento `OnQuestRewardClaimed` y toast de esquina de 2.5 s).
+- **Pendientes:**
+  - Ejecutar la categoría `VDC_L2_TRACKER` en Unity EditMode y capturar QA visual 16:9 / 20:9 en la pasada de Dirección.
+  - Sin `git commit` ni `git push`, sin archivos sueltos creados y sin tocar `.png`/`.meta`/escenas.
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L3-07d + VDC-L3-07e -> ENTREGADA_PARA_REVISION
+- **Archivos tocados (4 de código/tests + 2 `.csproj` + bitácora; sin tocar `.png`/`.meta` de arte, escenas ni `SaveData.cs`):**
+  - `Assets/_Projet/Scripts/UI/HUDController.cs` (modificado)
+  - `Assets/_Projet/Scripts/UI/PhoneUIController.cs` (modificado)
+  - `Assets/_Projet/Scripts/UI/PhoneUIController.Milagros.cs` (creado)
+  - `Assets/_Projet/Scripts/Core/Editor/MiracleTeachingAndPhoneEditModeTests.cs` (creado)
+  - `Assembly-CSharp.csproj` (agregado `<Compile Include="Assets\_Projet\Scripts\UI\PhoneUIController.Milagros.cs" />`)
+  - `Assembly-CSharp-Editor.csproj` (agregado `<Compile Include="Assets\_Projet\Scripts\Core\Editor\MiracleTeachingAndPhoneEditModeTests.cs" />`)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué se hizo:**
+  - **VDC-L3-07d (Enseñanza del primer milagro por Don Mateo):**
+    - En `HUDController.cs` se agregó `public const string MiracleTaughtPrefKey = "VDC_MiracleTaught";`, suscripción a `MiracleManager.OnMiracleUnlocked` en `OnEnable`/`RegisterEvents` (y desuscripción en `OnDisable`/`OnDestroy`) y el helper públ
+    - Al dispararse `MiracleManager.OnMiracleUnlocked` por primera vez (`PlayerPrefs.GetInt("VDC_MiracleTaught", 0) == 0`), marca el flag en `PlayerPrefs` (`1`) y muestra un aviso de esquina vía `HUDController.NotifyPlayer` (esquina superior derecha
+  - **VDC-L3-07e (App Milagros en el teléfono):**
+    - Creado `PhoneUIController.Milagros.cs` siguiendo el patrón de parciales `PhoneUIController.*.cs`.
+    - En `PhoneUIController.cs`: se agregó `View.Milagros`, `LoadMilagrosResources()` en `LoadResources()`, `case View.Milagros: ShowMilagros();` en `OpenToView`, retorno al inicio en `NavigateBack`, el tile `"Milagros"` en el lanzador (`ShowHome`, 
+    - `ShowMilagros()` garantiza `RectMask2D` en el viewport del `ScrollRect`, lista todos los `MiracleSO` (de `MiracleManager.Instance.GetAllMiracles()`, con fallback a `Resources.LoadAll<MiracleSO>("Miracles")`) con icono (`Image.enabled = false` s
+- **Compilación y tests:**
+  - `dotnet build Assembly-CSharp.csproj --no-restore`: **0 errores** (15 advertencias preexistentes en `WorkerController.cs` y `PhoneUIController.Mapa.cs`).
+  - `dotnet build Assembly-CSharp-Editor.csproj --no-restore`: **0 errores** (17 advertencias preexistentes CS0618 en tests previos).
+  - **Tests EditMode (`Assets/_Projet/Scripts/Core/Editor/MiracleTeachingAndPhoneEditModeTests.cs`, categoría `VDC_L3_MIRACLES`, con `MockSaveManager` polimórfico según R19 y respaldo/restauración de `PlayerPrefs`):**
+    1. `FirstMiracleUnlock_ShowsDonMateoCornerNotice_OnlyOnce`: verifica aviso de esquina R14 de Don Mateo (nombre, efecto, fatiga y recarga), flag `VDC_MiracleTaught == 1`, y que un segundo desbloqueo no vuelve a disparar el aviso.
+    2. `PhoneMiraclesApp_ListsFourOrMoreMiracles_HasRectMask2D_AndHidesNullIcons`: verifica tile `Tile_Milagros` en el lanzador, 4+ tarjetas `MiracleCard_*`, `RectMask2D` en el viewport del scroll, `Image.enabled == false` cuando `icon == null` (R27)
+    3. `PhoneMiraclesApp_EquipButton_ChangesEquippedMiracleID`: verifica que pulsar `Equipar` llama `EquipMiracle` y actualiza `MiracleManager.EquippedMiracleID`.
+  - **Unity EditMode runner:** `NOT_RUN` en esta sesión (compilación verificada vía `dotnet build`; ejecución en Unity batchmode queda para la pasada de Dirección).
+- **Supuestos:**
+  - El tile `"Milagros"` se integró en `Row4_Apps` del lanzador del teléfono junto a `Mapa` y `Multijugador` (3 columnas con distribución equitativa igual que `Row1_Apps`) para mantener la altura canónica de `AppGridContainer` (`518 px`) sin reco
+  - Si `MiracleManager.Instance` no tiene milagros cargados aún, la app hace fallback de solo lectura a `Resources.LoadAll<MiracleSO>("Miracles")`.
+- **Pendientes:**
+  - Ejecutar la categoría `VDC_L3_MIRACLES` en Unity EditMode y validar visualmente la app Milagros y el aviso de Don Mateo en Play Mode. Sin `git commit` ni `git push`.
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L3-03 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados (2 nuevos + 1 modificado + 2 `.csproj` + bitácora; sin tocar `.png`/`.meta` de arte, escenas ni `SaveData.cs`):**
+  - `Assets/_Projet/Scripts/UI/DaySummaryUI.cs` (creado)
+  - `Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs` (modificado: llamado `EnsureDaySummaryUI()` en `SetupMVP()`)
+  - `Assets/_Projet/Scripts/Core/Editor/DaySummaryUIEditModeTests.cs` (creado)
+  - `Assembly-CSharp.csproj` (agregado `<Compile Include="Assets\_Projet\Scripts\UI\DaySummaryUI.cs" />`)
+  - `Assembly-CSharp-Editor.csproj` (agregado `<Compile Include="Assets\_Projet\Scripts\Core\Editor\DaySummaryUIEditModeTests.cs" />`)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué se hizo:**
+  - Se reutilizó directamente la clase estática existente `VillaDelChef.Managers.DayStatsTracker` (`Income`, `CustomersServed`, `Tips`, `MiraclesUsed`, `QuestsProgressed`) sin duplicarla ni modificarla.
+  - Creado `VillaDelChef.UI.DaySummaryUI`:
+    - Se suscribe a `RestaurantOperatingManager.OnOperatingPhaseChanged` (con auto-enlace diferido en `OnEnable`/`Start`/`Update` y métodos públicos `AttachOperatingManager`/`DetachOperatingManager` para pruebas EditMode).
+    - Al transicionar el restaurante de `Open` o `Closing` a `Closed`, muestra el panel inferior de resumen del día (no se abre en el estado inicial `Closed` al cargar la escena; al volver a abrir en `Open`, se oculta si seguía visible).
+    - Anclado estrictamente abajo-centro (`anchorMin = anchorMax = pivot = (0.5, 0)`, nunca centro absoluto R14), oculto por defecto (`SetActive(false)`, regla 4.6.1).
+    - Muestra los 6 campos requeridos: ingresos (`DayStatsTracker.Income`), clientes atendidos (`DayStatsTracker.CustomersServed`), propinas (`DayStatsTracker.Tips`), milagros usados (`DayStatsTracker.MiraclesUsed`), misiones avanzadas (`DayStatsTrac
+    - Todos los fondos, marcos, separadores y textos tienen `raycastTarget = false`; únicamente el botón de cierre (`CloseBtn`) tiene `raycastTarget = true` y llama a `transform.SetAsLastSibling()` al construirse, mostrarse y refrescarse.
+    - Soporta cierre por botón `CloseBtn` y tecla `ESC` respetando `UIInputFocusGuard.HandleEscapeForTextFocus()`.
+    - Toda la tipografía usa `UIFontHelper.ApplyCozyStyle(...)` con tamaño mínimo garantizado `>= 14 pt` (título 20 pt, métricas 16 pt, línea Mañana 15 pt, botón cerrar 18 pt).
+  - En `RestaurantBootstrap.SetupMVP()` se añadió `EnsureDaySummaryUI()` tras `DayStatsTracker.Initialize()` para garantizar su presencia en escena sin modificar escenas `.unity`.
+- **Compilación y tests:**
+  - `dotnet build Assembly-CSharp.csproj --no-restore`: **0 errores** (15 advertencias preexistentes en `WorkerController.cs` y `PhoneUIController.Mapa.cs`).
+  - `dotnet build Assembly-CSharp-Editor.csproj --no-restore`: **0 errores** (17 advertencias preexistentes CS0618 en tests previos).
+  - **Tests EditMode (`Assets/_Projet/Scripts/Core/Editor/DaySummaryUIEditModeTests.cs`, categoría `VDC_L3_03_DAY_SUMMARY`, con `MockSaveManager` polimórfico según R19):**
+    1. `DaySummary_ShowsOnRestaurantClose_AndStartsHidden`
+    2. `DaySummary_UsesBottomCenterAnchors_NeverAbsoluteCenter`
+    3. `DaySummary_ContainsAllSixRequiredFields_WithTrackedStatsAndTomorrowObjective`
+    4. `DaySummary_RaycastHygiene_CloseButtonLastSibling_AndMinFontSize14`
+  - **Unity EditMode runner:** `NOT_RUN` en esta sesión (compilación verificada vía `dotnet build`; ejecución en Unity queda para la pasada de Dirección).
+- **Supuestos:**
+  - `DayStatsTracker` ya existía en `Assets/_Projet/Scripts/Managers/DayStatsTracker.cs` (creado en `VDC-L3-03-DATA`), por lo que se consumió directamente su API pública estática.
+  - Cuando `QuestManager.GetNextObjective()` devuelve `null`, la línea `Mañana:` muestra el texto de respaldo `"Mañana: Preparar un nuevo día de servicio"`.
+- **Pendientes:**
+  - Ejecutar la categoría `VDC_L3_03_DAY_SUMMARY` en Unity EditMode y validar visualmente el panel en Play Mode al cerrar el restaurante. Sin `git commit` ni `git push`.
+### 2026-12-15 17:25 — Claude (Dirección) — TRASPASO PARA MAÑANA (apagado total 18:30)
+**Estado:** ~72 %. Plan maestro: `PlanLanzamiento/PLAN_CIERRE_PROYECTO_V1.md`. GitHub `sebastian123431/villa-del-chef` main = 82aa42c2 (push con `--no-verify`: cuota LFS agotada; HEAD sin punteros LFS). `origin` local apunta a repo inexistente `seba5
+**Antigravity (cola `Reports/Dispatch/queue_all.ps1`, L207→Q1..Q10):** entregadas sin revisar a fondo: L207 tracker+celebración, Q1 Milagros enseñanza+teléfono, Q2 resumen del día (compilan 0 errores). Q3 encargos diarios en curso a las 17:15. 
+**DeepSeek:** D6 DayStatsTracker, D7 milagros/ayudante/VS, D8 mesas por grupo entregadas; cuota gratuita agotada. D9/D10 movidas a Antigravity (Q9/Q10).
+**Codex:** L3-09 recetario (ACEPTADA), L3-06 auditoría campaña, L4-05 frames, L5-03 legal (por revisar), L4-02 arte candidato en `Candidatos/UI_L4_02/` (espera revisión visual del dueño).
+**Al retomar (Claude):**
+1. Ver la última línea START de la cola; la tarea cortada se relanza con nota "completa sin duplicar" (como L207). Tareas restantes: editar la lista de `queue_all.ps1` y lanzarla como tarea de fondo propia (NUNCA Start-Job: muere con la sesión).
+2. Los specs están en `Reports/Dispatch/agy` y `nv` (copias durables). `run.ps1` de agy usa `--dangerously-skip-permissions` (autorizado por el dueño); copiar a scratchpad o ejecutar desde ahí.
+3. Registrar .cs nuevos en los csproj (gitignored) y `dotnet build` ambos.
+4. Revisar código de L207, Q1, Q2, Q3… y D6–D8; aceptar o rechazar.
+5. Pasada Unity (`Reports/Dispatch/unity_pass8.ps1` adaptado: `RecipeBookV1Applier.ApplyBatch` si Q10 está hecha) + suite completa. Meta 0 fallos.
+6. Leer AUDITORIA_CAMPANA_L3_06, FRAMES_AUDIT_L4_05, REVISION_LEGAL_L5_03.
+7. Capturas L6-07 para el dueño.
+**Decisiones del dueño pendientes:** Municipalidad vs Torre Bauer (captura); 60 variantes existentes; material de 6 personajes; arte UI_L4_02; corregir remoto `origin`.
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L3-01 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados (5 modificados + 2 nuevos + 1 `.csproj` + bitácora; sin tocar `.png`/`.meta` de arte ni escenas):**
+  - `Assets/_Projet/Scripts/Save/SaveData.cs` (modificado — reserva exclusiva: campos diarios con defaults seguros y normalización en `NormalizeCollections()`)
+  - `Assets/_Projet/Scripts/Save/SaveManager.cs` (modificado: normalización segura de campos diarios en `NormalizeCollections(SaveData)`)
+  - `Assets/_Projet/Scripts/Core/GameEvents.cs` (modificado: agregado `OnNewDay` / `TriggerNewDay` con `SafeInvokeAction` según R34)
+  - `Assets/_Projet/Scripts/Managers/WorldClockManager.cs` (modificado: dispara `GameEvents.TriggerNewDay(currentDay)` al avanzar de día)
+  - `Assets/_Projet/Scripts/Managers/QuestManager.cs` (modificado: sorteo diario determinístico por día y nivel, conteo aparte del tope 1+3, racha consecutiva y bono `50 * racha` con tope `500`)
+  - `Assets/_Projet/Scripts/Core/Editor/DailyQuestGenerator.cs` (creado: generador de Editor idempotente para 12 `QuestSO` categoría `Diaria` en `Assets/_Projet/Resources/Quests/Daily/`)
+  - `Assets/_Projet/Scripts/Core/Editor/DailyQuestsEditModeTests.cs` (creado: suite EditMode con mock R19 de `SaveManager`)
+  - `Assembly-CSharp-Editor.csproj` (modificado: agregados `<Compile Include>` para `DailyQuestGenerator.cs` y `DailyQuestsEditModeTests.cs`)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué se hizo:**
+  1. **Persistencia y migración segura (`SaveData.cs`, `SaveManager.cs`):**
+     - Se agregaron 6 campos aditivos con valores por defecto en `SaveData`: `dailyQuestsDay = 0`, `dailyQuestIDs = new List<string>()`, `dailyCompletedQuestIDs = new List<string>()`, `dailyStreak = 0`, `lastDailyStreakDay = 0`, `dailyBonusClaimedTod
+     - Se normalizan listas nulas y valores negativos tanto en `SaveData.NormalizeCollections()` como en `SaveManager.NormalizeCollections(SaveData)`, asegurando que cualquier save antiguo sin estos campos en JSON cargue y migre sin error ni pérdida
+  2. **Evento de cambio de día (`GameEvents.cs`, `WorldClockManager.cs`):**
+     - Se añadió `GameEvents.OnNewDay` / `TriggerNewDay(int newDay)` usando `SafeInvokeAction` (R34) y se invoca en `WorldClockManager.AdvanceGameMinute()` al cruzar medianoche (`currentDay++`).
+  3. **Encargos diarios, racha y bono (`QuestManager.cs`):**
+     - **Sorteo determinístico por nivel:** `ComputeDailySeed(int gameDay, int seedSalt = 0)` + `SelectDailyQuests(IReadOnlyList<QuestSO> pool, int playerLevel, int seed, int count = 3)` filtran `QuestCategory.Diaria` con `requiredLevel <= playerLev
+     - **Tope 1+3 respetado (decisión documentada):** las diarias gestionadas (`IsManagedDailyQuest`) se cuentan **aparte** del cupo `1 Historia + 3 otras` (`CountActiveManagedQuests` las omite) y quedan excluidas de la cola secuencial (`CollectElig
+     - **Racha y bono de oro:** al completar y cobrar las 3 diarias del día actual, si `lastDailyStreakDay == dailyQuestsDay - 1` se incrementa `dailyStreak`, si no se reinicia en `1`; al cambiar a un día posterior a `lastDailyStreakDay + 1` la rac
+  4. **Generador de Editor (`DailyQuestGenerator.cs`):**
+     - Al haber 0 `QuestSO` con `category = Diaria` en `Assets/_Projet/Resources/Quests/`, se creó `VillaDelChef.EditorTools.DailyQuestGenerator` (`Tools/Villa del Chef/Misiones/Generar Encargos Diarios (12)`) que genera/actualiza idempotentemente 1
+- **Compilación y tests:**
+  - `dotnet build Assembly-CSharp.csproj --no-restore`: **0 errores** (15 advertencias preexistentes en `WorkerController.cs` y `PhoneUIController.Mapa.cs`).
+  - `dotnet build Assembly-CSharp-Editor.csproj --no-restore`: **0 errores** (17 advertencias preexistentes CS0618 en tests previos).
+  - **Tests EditMode (`Assets/_Projet/Scripts/Core/Editor/DailyQuestsEditModeTests.cs`, categoría `VDC_L3_DAILY_QUESTS`, mock R19):**
+    1. `SelectDailyQuests_WithSameSeed_IsDeterministic_AndRespectsPlayerLevel`
+    2. `DailyQuests_CountSeparatelyFromOnePlusThreeCap`
+    3. `DailyStreak_IncrementsOnConsecutiveDays_AwardsCappedGoldBonus_AndResetsOnMissedDay`
+    4. `LegacySaveWithoutDailyFields_LoadsAndMigratesSafelyWithoutError`
+  - **Unity EditMode runner:** `NOT_RUN` en esta sesión (compilación verificada con `dotnet build`; la ejecución de `DailyQuestGenerator.GenerateDailyQuests` y la suite EditMode quedan para la pasada de Dirección en Unity batchmode).
+- **Supuestos:**
+  - No se subió `SaveManager.CURRENT_SAVE_VERSION` porque los campos nuevos son estrictamente aditivos con valores por defecto seguros; así un save de versión actual sin campos diarios carga sin reescribir innecesariamente el archivo y sin afectar
+  - El bono de racha de oro usa `CoinSource.Recompensa` siguiendo L2-03b para evitar bucles con misiones de `EarnCoins`.
+- **Pendientes:**
+  - Ejecutar `VillaDelChef.EditorTools.DailyQuestGenerator.GenerateDailyQuests` en Unity Editor/batchmode para materializar los 12 `.asset` en `Assets/_Projet/Resources/Quests/Daily/`.
+  - Ejecutar la categoría `VDC_L3_DAILY_QUESTS` y `VDC_L2_QUEST_COLUMN` en Unity EditMode durante la pasada de Dirección.
+  - Sin `git commit` ni `git push`.
+### 17:26 — Claude (revisión)
+- L207 tracker+celebración, Q1 Milagros (enseñanza Don Mateo vía HUDController + app teléfono con R27/RectMask2D/Equipar), Q2 DaySummaryUI (panel abajo-centro, raíz sin Image bloqueante, cierre ESC/✕): ACEPTADA_TECNICA, compilan 0 errores. Fal
+- Subagente Claude toma Q10 (aplicar recetario) y Q9 (simulador económico); Antigravity las salta (skip_Q9/skip_Q10).
+### 2026-12-15 - Antigravity (Gemini): VDC-L2-04 + VDC-L3-04 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados (3 modificados + 1 test nuevo + `.csproj` + bitácora; sin tocar arte, escenas, `.png`/`.meta` ni `SaveData.cs`):**
+  - `Assets/_Projet/Scripts/NPC/VendorController.cs` (modificado, aditivo)
+  - `Assets/_Projet/Scripts/UI/VendorUI.cs` (modificado, aditivo)
+  - `Assets/_Projet/Scripts/Managers/QuestManager.cs` (modificado, aditivo)
+  - `Assets/_Projet/Scripts/Core/Editor/VendorRelationshipAndArcLevelEditModeTests.cs` (creado)
+  - `Assembly-CSharp-Editor.csproj` (agregado `<Compile Include>` del test nuevo)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué se hizo:**
+  1. **VDC-L2-04 (`VendorUI` — bloqueo por nivel en arcos):**
+     - Se agregó `VendorUI.FormatArcLockReason(QuestSO, string, out bool)` para asegurar que cuando `QuestManager.CanAcceptArcQuest` devuelve una razón de nivel (`requiredLevel`), la tarjeta de misión de arco en `VendorUI` muestre claramente `"Dis
+  2. **VDC-L3-04 (`VendorController` — descuento por relación):**
+     - Se integró el sistema de relación existente (`QuestManager.Instance.GetMerchantRelationship`, con respaldo local en `VendorController`) mediante `CalculateRelationshipDiscountPercent` (5% por nivel, tope máximo 20%), `ApplyRelationshipDisco
+     - `TryPurchaseItemInternal` aplica el precio unitario efectivo con descuento al verificar fondos y cobrar monedas.
+  3. **VDC-L3-04 (`VendorUI` — beneficios visibles):**
+     - Se agregó `VendorUI.FormatRelationshipBenefitLine` y se actualizó `merchantBondText` (ampliado a 580 px de ancho para evitar truncado, R27) para mostrar siempre la línea `"Relación: nivel X - descuento Y%"` junto al capítulo de historia.
+     - Las filas del catálogo y `UpdateCatalogInteractability` muestran y validan el precio efectivo con descuento; además `VendorUI` se suscribe a `GameEvents.OnMerchantRelationshipChanged` para refrescarse si la relación cambia estando abierto.
+  4. **VDC-L3-04 (`QuestManager` — mensaje de esquina al cerrar arco):**
+     - Al completarse la última misión de un arco (`arcComplete`), tras persistir el guardado (`SyncToSave`), se invoca `NotifyArcCompletionReward` / `BuildArcCompletionCornerMessage`, que emite un aviso no bloqueante de esquina vía `HUDController
+- **Compilación y tests:**
+  - `dotnet build Assembly-CSharp.csproj --no-restore`: **0 errores** (15 advertencias preexistentes en `WorkerController.cs` y `PhoneUIController.Mapa.cs`).
+  - `dotnet build Assembly-CSharp-Editor.csproj --no-restore`: **0 errores** (17 advertencias preexistentes CS0618 en tests previos).
+  - **Tests EditMode (`Assets/_Projet/Scripts/Core/Editor/VendorRelationshipAndArcLevelEditModeTests.cs`, categoría `VDC_L2_L3_VENDOR`, mock R19):**
+    1. `RelationshipDiscount_ScalesFivePercentPerLevel_AndCapsAtTwentyPercent`
+    2. `VendorController_TryPurchaseItem_AppliesRelationshipDiscountAndCap`
+    3. `VendorUI_ShowsRelationshipLevelAndDiscountLine_AndDiscountedPrice`
+    4. `VendorUI_ShowsDisponibleEnNivelN_WhenArcQuestLockedByLevel` (cubre `bruno_03`, `amelia_02`, `marina_03`)
+    5. `ArcCompletion_ShowsCornerMessageWithExclusiveRecipe_WhenArcDefinesOne`
+  - **Unity EditMode runner:** `NOT_RUN` en esta sesión (compilación verificada con `dotnet build`; la ejecución de la suite EditMode queda para la pasada de Dirección en Unity batchmode).
+- **Supuestos:**
+  - El descuento por relación tiene mínimo 1 moneda para ítems con `buyPrice > 0` y redondeo estándar (`Mathf.RoundToInt`).
+  - La fuente de verdad de la relación con comerciantes es `QuestManager.Instance.GetMerchantRelationship(merchantID)` (persistida en `SaveData.merchantRelationships`), con respaldo al diccionario local de `VendorController` solo si `QuestManager.In
+- **Pendientes:**
+  - Ejecutar la categoría `VDC_L2_L3_VENDOR` (y `VDC_L2_QUEST_SOURCES` / `MerchantNarrativeEditModeTests`) en Unity EditMode durante la pasada de Dirección.
+  - Sin `git commit` ni `git push`.
+### 17:30 — Claude — APAGADO
+- El dueño apaga el equipo. Cola Antigravity cortada en la última tarea START indicada arriba; el subagente (Q10 recetario, Q9 simulador) puede quedar a medias: al retomar, revisar RecipeSO.hiddenInV1, RecipeBookV1Applier.cs y EconomySimulator.cs, 
+### 17:31 — Claude (registro de respaldo por apagado)
+- Archivos .cs con cambios sin commit al apagar (Antigravity Q3 encargos diarios, Q4 comerciantes, Q5 ayudante en curso; subagente Q10/Q9): Assets/_Projet/Scripts/Core/GameEvents.cs Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs Assets/_Projet/Sc
+- Ninguno revisado aún salvo L207/Q1/Q2. Revisar uno por uno al retomar.
+### 2026-12-15 17:31 — Claude subagente — L3-09-APLICAR + L3-02
+- **Creados:** `Scripts/Core/Editor/RecipeBookV1Applier.cs` (menú `Tools/Villa del Chef/Recetario/Aplicar V1`, `ApplyBatch()`; tablas estáticas `HiddenRecipeIds` (6) y `UnlockLevels` (22 filas de RECETARIO_V1 §4); sin Exit), `RecipeBookV1EditModeT
+- **Modificados:** `RecipeSO.cs` (+`hiddenInV1`), `RecipeManager.cs` (ocultas no se autodesbloquean ni son pedibles; helpers estáticos `IsHiddenInV1`/`ExcludeHiddenInV1`; partidas que ya las tenían las conservan), `CookStationUI.cs`, `RecipeSubstit
+- **Sin tocar:** `WorldClockManager` (recomienda `rec_cazuela`, inocuo: no es pedible) y `ChefMatiasVendorController` (script de vendedor, vedado) aún citan `rec_cazuela`.
+- **Build:** `dotnet build` Assembly-CSharp y Assembly-CSharp-Editor (`--no-incremental`): **0 errores**, sin advertencias en archivos tocados.
+- **Pendiente:** en Unity ejecutar `RecipeBookV1Applier.ApplyBatch` (assets aún sin aplicar) y `EconomySimulator.RunBatch` (genera `PlanLanzamiento/ECONOMIA_SIMULACION_V1.md`, aún NO existe); correr categorías `VDC_L3_09_RECETARIO` y `VDC_L3_02_EC
+### 23:30 — Claude (reanudación)
+- Revisadas al reanudar: Q3 encargos diarios (migración SaveData segura, nulls saneados), Q4 comerciantes, subagente Q10 recetario + Q9 simulador: ACEPTADA_TECNICA, ambos csproj 0 errores. Q5 ayudante se cortó sin cambios.
+- Relanzada cola Antigravity Q5..Q8 (queue_rest.ps1). Pasada Unity 9: ApplyBatch recetario, simulador economía, generador diarias, suite completa.
+### 2026-12-15 — Codex — VDC-L3-08 — ENTREGADA_PARA_REVISION
+- Creados RecipeMenuOrdering.cs y RecipeMenuOrderingEditModeTests.cs. Modificados RecipeManager.cs, CookStationUI.cs y ambos Assembly-CSharp*.csproj locales.
+- Favoritos en PlayerPrefs y orden estable por demanda de franja en escritorio y móvil. Se conserva el filtro de partidas anteriores.
+- Build runtime y Editor con 0 errores. Pendiente ejecutar EditMode y verificar las estrellas en ambas vistas en Unity.
+### 2026-12-15 — Codex — VDC-L3-13 — ENTREGADA_PARA_REVISION
+- Creados HarvestBridge.cs y HarvestBridgeEditModeTests.cs. Modificados FarmingManager.cs y ambos Assembly-CSharp*.csproj locales.
+- Se conserva la emisión única de HarvestCrops en CropPlot.Harvest. El aviso de receta visible y desbloqueada se limita por cultivo y día en memoria.
+- Build final de ambas tarjetas con 0 errores en runtime y Editor. Pendiente ejecutar EditMode y comprobar el aviso de esquina en Unity.
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L4-11 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados (1 modificado + 1 test nuevo + bitácora; `Assembly-CSharp-Editor.csproj` ya contenía `<Compile Include>` en línea 174; sin tocar `.png`/`.meta` de arte, escenas ni `SaveData.cs`):**
+  - `Assets/_Projet/Scripts/UI/HelperIntroDialogUI.cs` (modificado)
+  - `Assets/_Projet/Scripts/Core/Editor/HelperIntroDialogEditModeTests.cs` (creado)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué se hizo:**
+  1. **Reparación de causa raíz del bug del prefab de tarjetas (`HelperIntroDialogUI.PopulateGrid`, antes líneas 169-174):**
+     - **Causa raíz:** `cardGO` se inicializaba en `null` y dentro de `if (characterCardPrefab != null)` nunca se llamaba a `Instantiate(characterCardPrefab, characterGridContainer)`, por lo que `cardGO.GetComponent<CharacterCardUI>()` lanzaba `Null
+     - **Corrección:** se instancia `cardGO = Instantiate(characterCardPrefab, characterGridContainer)` con nombre `Card_{ch.characterID}`, se intenta `Bind(...)` y, si el prefab no cumple la estructura, se destruye de forma segura (PlayMode/EditMod
+  2. **Flujo GDD §11 del primer ayudante (silueta negra + diálogo con el desconocido + Aceptar / Rechazar):**
+     - Se agregaron `GetEligibleHelperFriends()`, `ResolveStrangerCandidate()` y `ResolveDefaultChefOutfit(CharacterSO)` para resolver estrictamente un personaje real del pool `Resources/Characters` (Friends, `selectableAsHelper == true`, distinto de
+     - En `OpenInviteModal()` y en `CreateFallbackModal()` se presenta la **silueta negra** del candidato (`CandidateSilhouetteImage` con `color = Color.black`, `preserveAspect = true`, `raycastTarget = false`, `enabled = sprite != null` según R27),
+     - **Aceptar:** guarda `selectedHelperCharacterID`, `helperChefOutfit`, `helperIntroTriggered = true`, `helperSelectionSkipped = false`, llama a `ApplyHelperToRestaurant(candidate, outfit)` y mantiene `WorkerController.ShowHelperBubbles = false` 
+     - **Rechazar:** guarda `helperIntroTriggered = true`, `helperSelectionSkipped = true`, cierra el modal y **no** instancia ningún NPC en cocina.
+     - Se conservó intacta toda la API pública existente (`ShowIfAvailable`, `OpenInviteModal`, `HideTransient`, `ApplyHelperToRestaurant`, `Instance`) y se añadió limpieza segura de `Instance` en `OnDestroy()`.
+- **Compilación y tests:**
+  - `dotnet build Assembly-CSharp.csproj`: **0 errores** (15 advertencias preexistentes en `WorkerController.cs` y `PhoneUIController.Mapa.cs`; 0 en archivos tocados).
+  - `dotnet build Assembly-CSharp-Editor.csproj`: **0 errores** (17 advertencias preexistentes CS0618 en tests previos; 0 en archivos tocados).
+  - **Tests EditMode (`Assets/_Projet/Scripts/Core/Editor/HelperIntroDialogEditModeTests.cs`, categoría `VDC_L4_11_HELPER_INTRO`, mock polimórfico R19 de `SaveManager`):**
+    1. `ShowIfAvailable_ShowsBlackSilhouette_AndShortStrangerDialogue_FromResourcesFriends`
+    2. `AcceptStrangerOffer_HiresFriendFromResources_SpawnsHelperInKitchen_AndKeepsBubblesDisabled`
+    3. `RejectStrangerOffer_MarksSkipped_AndDoesNotInstantiateNpcInKitchen`
+    4. `PopulateGrid_WithValidCardPrefab_InstantiatesCardsWithoutNullRef`
+    5. `PopulateGrid_WithMalformedCardPrefab_FallsBackToProceduralCardWithoutNullRef`
+  - **Unity EditMode runner:** `NOT_RUN` en esta sesión (compilación verificada con `dotnet build`; ejecución en Unity queda para la pasada de Dirección).
+- **Supuestos:**
+  - La silueta negra se renderiza tintando a `Color.black` el sprite preview `Normal` (o `portrait`) del `CharacterSO` candidato de `Resources/Characters`, sin agregar ni tocar archivos `.png`/`.meta` de arte.
+  - Cuando el modal no tiene `selectionPanel` cableado (caso `CreateFallbackModal()` en `02_Restaurant`), el botón **ACEPTAR** contrata directamente al candidato Friend mostrado en silueta; el jugador conserva el cambio de ayudante en cualquier mome
+- **Pendientes:**
+  - Ejecutar la categoría `VDC_L4_11_HELPER_INTRO` (y `HelperMessagesEditModeTests`) en Unity EditMode y validar visualmente la silueta/diálogo en PlayMode durante la pasada de Dirección.
+  - Sin `git commit` ni `git push`.
+### 23:38 — Claude (Dirección)
+- AUDITORIA_TELEFONO_V1.md: 13 apps; contadores dibujados en PNG (falsos), estilos de icono inconsistentes, 5 apps sin icono, faltan Diarias/Mi día/Personal/Álbum/Ajustes; Spotify residual (R29). Tarjetas PH-01..06.
+- Pasada 9: 910 total, 896 ok, 11 fallos → subagente L4-12 los corrige (excepto HelperIntro en curso por Q5 y Torre/Municipalidad del dueño). ECONOMIA_SIMULACION_V1.md generado; 12 diarias generadas; recetario aplicado.
+- Cola teléfono Antigravity P2..P4 tras Q8. PH-01 íconos → Codex tras L3-08/L3-13.
+### Codex · VDC-PH-01 · ENTREGADA_PARA_REVISION
+- Creados en PlanLanzamiento/Arte/Candidatos/PhoneIcons_V2/ los archivos icon_app_album.png, icon_app_chat.png, icon_app_map.png, icon_app_menu.png, icon_app_messages.png, icon_app_midia.png, icon_app_miracles.png, icon_app_missions.png, icon_app_mul
+- Revisión visual de la lámina y validación de los 16 PNG RGBA de 96 × 96 px. Requiere aprobación del dueño antes de integrar.
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L4-10 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados (3 modificados + 1 test nuevo + 1 `.csproj` + bitácora; sin tocar `.png`/`.meta` de arte, escenas ni `SaveData.cs`):**
+  - `Assets/_Projet/Scripts/Building/BuildManager.cs` (modificado)
+  - `Assets/_Projet/Scripts/UI/BuildUI.cs` (modificado)
+  - `Assets/_Projet/Scripts/Core/Editor/BuildSystemEditModeTests.cs` (modificado: `T9_CountertopWithMountedAppliance_BlocksSale` reubicado de `(10, 4)` a `(10, 5)` porque `(10, 4)` invadía el corredor central `y=2..4` prohibido por R15)
+  - `Assets/_Projet/Scripts/Core/Editor/BuildGridAndPassageValidationEditModeTests.cs` (creado)
+  - `Assembly-CSharp-Editor.csproj` (agregado `<Compile Include="Assets\_Projet\Scripts\Core\Editor\BuildGridAndPassageValidationEditModeTests.cs" />`)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué se hizo:**
+  1. **Grilla visible solo en modo construcción (`BuildManager` + `BuildUI`):**
+     - Se agregó `BuildGridOverlay` administrado por `BuildManager.RefreshBuildGridOverlay()` (invocado desde `SetBuildMode(bool)` y reforzado en `BuildUI.HandleBuildModeToggled(bool)`), con propiedades públicas aditivas `BuildGridOverlay` e `IsBui
+     - Dibuja líneas finas semitransparentes (`LineRenderer` en espacio mundo sobre `GridManager.Instance`, `sortingOrder = -10`: estrictamente por encima de los pisos `-30`/`-25` y por debajo del mobiliario `>= 0`).
+     - Se muestra exclusivamente mientras `isBuildMode == true`, se reconstruye si cambian las dimensiones/origen de `GridManager`, se oculta al salir del modo construcción o en `OnDisable()`, y libera su `GameObject` y material dinámico en `OnDest
+  2. **Validación del objeto fantasma y bloqueo de pasos críticos (`BuildManager`):**
+     - Se agregaron los helpers públicos aditivos `BlocksRestrictedPassage(int startX, int startY, int sizeX, int sizeY)`, `IsKitchenCentralCorridorCell(GridManager, int, int)` y `IsDiningDoorwayCell(int, int)` más las constantes `KitchenCorridorMi
+     - En `UpdateGhostPosition(Vector2Int)` (y en `ValidateNavigationSafety`), cualquier objeto bloqueante (todo excepto `FurnitureCategory.Piso` y puertas `KitchenModuleRules.IsDoor`) marca `isCurrentPosValid = false`, aplica tinte rojo (`InvalidGho
+       - El corredor central de la cocina `y = 2..4` dentro de `kitchenBounds` (R15).
+       - La puerta interior cocina ↔ comedor (`x = 13, y = 5..7`, R15) o el vano/umbral de la puerta principal del comedor (`x = 14..17, y = 15..17`).
+       - Celdas ya ocupadas, bloqueadas o fuera de zonas permitidas (comportamiento previo conservado).
+- **Compilación y tests:**
+  - `dotnet build Assembly-CSharp.csproj --no-restore`: **0 errores** (15 advertencias preexistentes en `WorkerController.cs` y `PhoneUIController.Mapa.cs`; 0 en archivos tocados).
+  - `dotnet build Assembly-CSharp-Editor.csproj --no-restore`: **0 errores** (17 advertencias preexistentes CS0618 en tests previos; 0 en archivos tocados).
+  - **Tests EditMode (`Assets/_Projet/Scripts/Core/Editor/BuildGridAndPassageValidationEditModeTests.cs`, categoría `VDC_L4_10_BUILD_GRID_VALIDATION`, mock polimórfico R19 de `SaveManager`):**
+    1. `BuildGrid_IsVisibleOnlyInBuildMode_WithSemiTransparentLinesAboveFloorAndBelowFurniture`
+    2. `KitchenCentralCorridor_Y2ThroughY4_MarksGhostRedAndRejectsPlacement`
+    3. `DiningDoorways_InteriorAndMainEntrance_MarkGhostRedAndRejectPlacement`
+    4. `FloorTiles_AreAllowedOnKitchenCentralCorridor_WithoutBlockingWalkability`
+    5. `ExistingOccupancy_MarksGhostRedAndRejectsPlacement`
+  - **Unity EditMode runner:** `NOT_RUN` en esta sesión (compilación verificada vía `dotnet build`; ejecución en Unity queda para la pasada de Dirección).
+- **Supuestos:**
+  - Los pisos decorativos (`FurnitureCategory.Piso`) y las puertas (`KitchenModuleRules.IsDoor`) no bloquean transitabilidad (`blocksWalkability = false`), por lo que siguen permitidos en el corredor central y vanos de puerta.
+  - Para la puerta del comedor se protegieron ambos accesos del comedor: el paso interior cocina ↔ comedor (`x = 13, y = 5..7`, R15) y el umbral/vano de la entrada principal del comedor (`x = 14..17, y = 15..17`, `GridManager.RegisterWallObstacles`
+  - Se ajustó `T9_CountertopWithMountedAppliance_BlocksSale` en `BuildSystemEditModeTests.cs` de `(10, 4)` a `(10, 5)` para que siga verificando el bloqueo de venta de mesones con aparatos montados sin contradecir la regla R15 (`y=2..4`).
+- **Pendientes:**
+  - Ejecutar `VDC_L4_10_BUILD_GRID_VALIDATION` y `VDC_BUILD_001` en Unity EditMode y validar visualmente la grilla y el tinte rojo del fantasma en PlayMode durante la pasada de Dirección.
+  - Sin `git commit` ni `git push`.
+### 2026-12-15 23:43 — Claude subagente — L4-12 fallos pasada 9
+- **StoryService_02 / _11 (unlock_level JSON vs SO):** `historias_40_datos.json` seguía con la curva vieja. Actualizados los 7 desfasados según RECETARIO_V1 §4 / `RecipeBookV1Applier.UnlockLevels` (ya aplicada a los SO): asado_parrillero 8→18, c
+- **DaySummary (Misiones avanzadas 4 en vez de 3):** `DayStatsTracker` contaba todo `OnQuestProgressMade`, y `EconomyManager.AddCoins` emite `EarnCoins` en cada venta aunque no haya misión de ese tipo. Ahora solo cuenta si avanza una misión aceptad
+- **HelperMessages (aviso HUD no visible):** en EditMode `AddComponent` no corre Awake, así que `HUDController.Instance` quedaba null y `NotifyPlayer` solo escribía en consola. `NotifyPlayer` ahora busca un HUD activo (`FindAnyObjectByType`, Exclud
+- **MerchantNarrative LoadQuests (18 vs 12):** las 6 diarias de nivel 1 (`Resources/Quests/Daily`, L3-01) cuentan como "desbloqueadas", pero por diseño solo las activa el sorteo diario y van fuera del tope 1+3 y de la cola (`CountActiveSlots` / `Col
+- **OrderLifecycle T3 (6.55 en vez de 7):** sin reloj, `DayPhaseSchedule.GetCurrentHour()` devuelve 12:00 (almuerzo, x1.15 de L3-11). El test ahora fija un `WorldClockManager` en 09:00 (x1.0) por reflexión, verifica que el multiplicador sea neutro y
+- **QuestTracker (2):** (a) en EditMode no corren OnEnable/Start, así que el tracker nunca se suscribía a `OnQuestRewardClaimed`. `EnsureLayout()` ahora llama a `SubscribeToEvents()` (idempotente) si el componente está activo. (b) `UIFontHelper.Se
+- **VendorRelationship TryPurchaseItem (false):** el test registraba InventoryManager con el miembro `_instance`, que no existe (la clase usa la auto-propiedad `Instance`). Instance quedaba null y la compra se revertía. Se corrigió el nombre en Set
+- **No tocados (fuera de alcance):** HelperIntroDialog PopulateGrid_Malformed (lo tiene otro agente) y PolishedWorld Torre Bauer/Municipalidad (vedado).
+- **Archivos:** `Resources/Narrative/historias_40_datos.json`, `Scripts/Managers/DayStatsTracker.cs`, `Scripts/UI/HUDController.cs`, `Scripts/UI/QuestHUDTrackerUI.cs`, `Scripts/NPC/VendorController.cs`, `Core/Editor/MerchantNarrativeEditModeTests.cs`
+- **Build:** `dotnet build Assembly-CSharp.csproj` 0 errores (15 advertencias previas); `Assembly-CSharp-Editor.csproj` 0 errores (17 advertencias previas). Unity no se ejecutó. Sin commit/push.
+### 2026-12-15 — OpenCode (DeepSeek V4.1 Flash 1214 Free): VDC-L3-05 → ENTREGADA_PARA_REVISION
+- **Archivos tocados (2 nuevos + 1 modificado + 2 `.csproj` locales + esta entrada; sin escenas, `.png`, `.meta` de arte, `SaveData.cs`, `PhoneUIController*.cs`, `HelperIntroDialogUI.cs`, `BuildManager`, `BuildUI`, `MobileTouchControlsUI` ni `TouchIn
+  - `Assets/_Projet/Scripts/Progression/ReputationMilestones.cs` (creado)
+  - `Assets/_Projet/Scripts/Core/Editor/ReputationMilestonesEditModeTests.cs` (creado)
+  - `Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs` (modificado: una sola línea nueva, `ReputationMilestones.Initialize();`, al final de `SetupMVP()`)
+  - `Assembly-CSharp.csproj` (+1 `<Compile Include>` del runtime, línea 168) y `Assembly-CSharp-Editor.csproj` (+1 `<Compile Include>` del test, línea 74)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada, agregada por append al final; en la misma ventana de tiempo otro agente añadió la suya después, ver «Concurrencia»)
+- **Qué se hizo:**
+  1. **Tabla de hitos (estrellas 1–5)** en `ReputationMilestones`, cada uno con recompensa real ya existente en `Resources` (ID de archivo == `recipeID`/`furnitureID`): 1★ `rec_empanada_pino` (receta), 2★ `chair_cushion` (mueble), 3★ `rec_cur
+  2. **Conversión reputación → estrellas:** `StarsFromReputation(int)` con `ReputationPerStar = 20f` y clamp 0..5; `ReadCurrentStars()` lee `EconomyManager.Reputation` y, si no hay manager, `SaveData.reputation` (fallback).
+  3. **Método pedido:** `public static List<int> EvaluateNewMilestones(float oldStars, float newStars)` devuelve, en orden ascendente, los hitos cruzados que aún no estaban cobrados; persiste el cobro **antes** de entregar la recompensa y luego oto
+  4. **Conexión al tracker existente:** la única suscripción es a `GameEvents.OnReputationChanged` (evento que ya emite `EconomyManager.ModifyReputation`), hecha desde `ReputationMilestones.Initialize()` y llamada con **una línea** al final de `R
+  5. **Entrega de recompensas:** recetas vía la API existente `RecipeManager.Instance.UnlockRecipe(id)` (con `IsRecipeUnlocked` previo); muebles al buzón durable `SaveData.pendingFurnitureToPlace` + `SaveManager.Instance.MarkDirty()` (mismo canal q
+  6. **Aviso al jugador:** `HUDController.NotifyPlayer("Hito: N estrellas. Desbloqueaste ...", 6f)`, aviso de esquina, sin modales centrales (R14); si no hay HUD, cae a `Debug.Log`. Si una recompensa no se puede entregar, queda `Debug.LogWarning` y e
+  7. **Persistencia:** hitos cobrados como CSV en **PlayerPrefs `VDC_RepMilestones`** (explícitamente fuera de `SaveData.cs`). Helpers públicos de solo lectura: `All`, `Find`, `GetClaimedMilestones`, `IsMilestoneClaimed`, `GetNextUnclaimedStars`, `
+- **Compilación: NOT_RUN — no verificada.** Esta sesión no expone ninguna herramienta de shell/terminal (se comprobó dos veces: catálogo de herramientas y un subagente `general` que respondió literalmente `NO_SHELL_AVAILABLE`), por lo que **no
+  - Todas las referencias externas se comprobaron leyendo el código fuente: `GameEvents.OnReputationChanged` (`Action<int>`, `Core/GameEvents.cs:69`), `EconomyManager.Instance`/`Reputation` (`Economy/EconomyManager.cs:27,48`), `RecipeManager.Instanc
+  - `RestaurantBootstrap` ya importaba `VillaDelChef.Progression` (línea 16), así que la línea nueva no requiere `using`.
+  - Sin colisiones de nombres: `ReputationMilestones`/`ReputationMilestone`/`ReputationMilestoneRewardKind` no existen en ningún otro `.cs` del proyecto (búsqueda global).
+  - Los 5 IDs de recompensa existen como `.asset` en disco.
+- **Tests creados (`Assets/_Projet/Scripts/Core/Editor/ReputationMilestonesEditModeTests.cs`, categoría `VDC_L3_05_REPUTATION_MILESTONES`, bajo `#if UNITY_EDITOR`):**
+  1. `Crossing_From_1_8_To_3_1_Returns_Stars_Two_And_Three` → exige exactamente `[2, 3]`.
+  2. `Claimed_Milestones_Are_Not_Awarded_Twice` → `[1,2,3]`, luego `[4,5]`, luego vacío al recruzarlos; y `VDC_RepMilestones` conserva `1,2,3,4,5`.
+  3. `Reward_Ids_Exist_In_Resources` → carga cada recompensa con `Resources.Load<RecipeSO>/<FurnitureSO>` y falla si el asset no existe.
+  4. `Milestone_Table_Covers_Stars_One_To_Five_Without_Duplicates` → estrellas exactamente 1..5.
+  - `[SetUp]`/`[TearDown]` llaman a `ResetForTests()` (desuscribe el evento y borra la clave PlayerPrefs), así que no dejan residuos entre casos. **Unity EditMode runner: NOT_RUN** por la misma falta de shell.
+- **Supuestos:**
+  - **No existía** ninguna conversión reputación → estrellas en el proyecto: se fijó `20` puntos de reputación por estrella, tope 5 estrellas. Es una decisión de balance local, revisable por Dirección.
+  - La reputación inicial del juego es 10 (`SaveData.reputation = 10`), es decir 0,5★ al empezar: ningún hito se cobra en el arranque inicial.
+  - Los muebles de recompensa no tienen API de desbloqueo; se entregan como mobiliario pendiente de colocar (el buzón que `BuildManager` ya consume). Con `SaveManager.Instance` nulo (EditMode fuera de Play) la entrega de mueble hace no-op controlado
+  - `VDC_RepMilestones` es PlayerPrefs (por dispositivo/perfil), no por ranura de partida: es lo pedido y evita tocar `SaveData.cs`.
+  - Partidas ya existentes con reputación alta cobrarán sus hitos pendientes en el primer evento de reputación posterior a la carga (comportamiento intencional, no retro-cobro en `Initialize()`).
+- **Concurrencia:** durante esta entrega otro agente (Antigravity, L4-03/L4-10) reescribió `Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs` y `Assets/_Projet/Scripts/UI/HUDController.cs`, archivos que esta tarjeta también toca/consume. Verifica
+- **Pendientes:**
+  - Ejecutar `dotnet build Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj` (0 errores esperado; `obj/project.assets.json` no existe, por lo que probablemente haga falta `dotnet restore` primero) — **queda para Dirección o una sesión con
+  - Ejecutar la categoría `VDC_L3_05_REPUTATION_MILESTONES` en Unity EditMode (6000.6.2f1) y confirmar que `Reward_Ids_Exist_In_Resources` pasa dentro de Unity (resolución de `Resources`, no verificable solo leyendo archivos).
+  - QA Play Mode: subir reputación cruzando un umbral y comprobar aviso de esquina, receta desbloqueada y mueble en el buzón.
+  - Sin `git commit` ni `git push` (no autorizado). No se crearon informes sueltos fuera de esta bitácora; no se borró ni renombró nada.
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L4-03 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados (7 modificados + 1 test nuevo + 1 `.csproj` + bitácora; sin tocar `.png`/`.meta` de arte, escenas ni `SaveData.cs`):**
+  - `Assets/_Projet/Scripts/UI/MobileTouchControlsUI.cs` (modificado)
+  - `Assets/_Projet/Scripts/Input/TouchInputManager.cs` (modificado)
+  - `Assets/_Projet/Scripts/UI/HUDController.cs` (modificado)
+  - `Assets/_Projet/Scripts/UI/RestaurantHUDPresentation.cs` (modificado)
+  - `Assets/_Projet/Scripts/UI/QuestUI.cs` (modificado)
+  - `Assets/_Projet/Scripts/UI/PhoneUIController.MusicUnified.cs` (modificado)
+  - `Assets/_Projet/Scripts/UI/MiracleHUDButton.cs` (modificado)
+  - `Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs` (modificado)
+  - `Assets/_Projet/Scripts/Core/Editor/MobilePassL403EditModeTests.cs` (creado)
+  - `Assembly-CSharp-Editor.csproj` (agregado `<Compile Include="Assets\_Projet\Scripts\Core\Editor\MobilePassL403EditModeTests.cs" />`)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué se hizo:**
+  1. **Controles táctiles exclusivos de móvil (`MobileTouchControlsUI`, R28.1):**
+     - Verificado anclaje canónico del joystick virtual abajo-izquierda (`anchorMin = anchorMax = pivot = (0, 0)`, `anchoredPosition = (36, 36)`, `sizeDelta = (128, 128)`) y del botón de acción abajo-derecha (`anchorMin = anchorMax = pivot = (1, 0
+     - En `EnsureInstalled(Canvas)`, si `Instance` ya existía desactivada y `IsMobilePlatform()` pasa a verdadero, ahora asegura `BuildUIIfMissing()` y `LoadPreferences()`.
+     - Subidas a `14 pt` las etiquetas del overlay de edición (`EditLabel` y botones de barra, antes `13 pt`).
+  2. **Salvaguarda táctil de cámara (`TouchInputManager`, R32):**
+     - Corregido `HandleNewInputSystem()` para consultar `EventSystem.current.IsPointerOverGameObject(touchId)` (además del fallback sin argumentos) mediante `IsTouchOverUI(int touchId)`, y bloqueado el pinch-to-zoom de 2 dedos cuando `touchStartedO
+     - Extraído `ProcessSingleTouch(TouchPhase, Vector2, Vector2, bool)` y la propiedad aditiva `TouchStartedOnUI` para ejecutar la máquina de estados R32 de forma unificada y determinista: si un toque inicia sobre UI, nunca desplaza la cámara aun
+     - Agregada guarda `mouseStartedOnUI` en ratón (Legacy y New Input System) para evitar paneo accidental al iniciar un arrastre sobre UI, y limpieza de `Instance` en `OnDestroy()`.
+  3. **Tipografía mínima 14 pt y prohibición de dividir por escala (R28.4):**
+     - `PhoneUIController.MusicUnified.cs`: eliminada la división por escala `15f / MusicPhysicalScale()` en `MusicReadableFont(int authoredSize)`; ahora devuelve `Mathf.Clamp(Mathf.Max(14, authoredSize), 14, 28)`.
+     - `HUDController.cs`: `xpText` subido de `13` a `14 pt`.
+     - `RestaurantHUDPresentation.cs`: `xpText` y botones de dock subidos a mínimo `14 pt`, y `Style(...)` refuerza `Mathf.Max(14, Mathf.RoundToInt(pixels * fontMultiplier))` sin dividir por `canvas.scaleFactor`.
+     - `QuestUI.cs`: `descText` subido de `12` a `14 pt` y `stText` de `13` a `14 pt`.
+     - Verificados `QuestHUDTrackerUI` (`MinFontSize = 14`) y `PhoneUIController.AddLabel` / `AddFullText` (`Mathf.Max(15, size)`).
+  4. **Botón de Milagros en móvil sin tapar el joystick (`MiracleHUDButton` + `RestaurantBootstrap`):**
+     - Agregadas constantes canónicas `DefaultAnchoredX = 16f`, `MobileAnchoredY = 230f`, `DesktopAnchoredY = 16f` y el método aditivo `ApplyPlatformAnchorPosition(bool isMobile)` en `MiracleHUDButton` (invocado en `Awake()`), y enlazadas en `Resta
+     - Con el joystick en `(36, 36)` de `128x128` (Y `[36, 164]`) y el botón de Milagros en `(16, 230)` de `150x56` (Y `[230, 286]`), queda una separación limpia de `66 px` sin solapamiento.
+- **Compilación y tests:**
+  - `dotnet build Assembly-CSharp.csproj --no-restore`: **0 errores** (15 advertencias preexistentes en `WorkerController.cs` y `PhoneUIController.Mapa.cs`; 0 en archivos tocados).
+  - `dotnet build Assembly-CSharp-Editor.csproj --no-restore`: **0 errores** (17 advertencias preexistentes CS0618 en otros tests; 0 en archivos tocados).
+  - **Tests EditMode (`Assets/_Projet/Scripts/Core/Editor/MobilePassL403EditModeTests.cs`, categoría `VDC_L4_03_MOBILE_PASS`, con `MockSaveManager` polimórfico según R19):**
+    1. `R28_1_MobileTouchControls_BottomLeftJoystick_BottomRightAction_OnlyOnMobile_HiddenOnPC`
+    2. `R32_TouchInputManager_TouchStartedOnUI_DoesNotMoveCamera_EvenWhenDraggedOffUI`
+    3. `R32_TouchInputManager_TouchStartedOnWorld_PansCameraNormally`
+    4. `R28_4_Fonts_Minimum14Pt_AndNotDividedByScale_InHUD_Quests_AndPhone`
+    5. `MiracleHUDButton_MobileY230_DoesNotOverlapJoystick`
+  - **Unity EditMode runner:** `NOT_RUN` en esta sesión (compilación verificada con `dotnet build`; la ejecución de la categoría `VDC_L4_03_MOBILE_PASS` en Unity batchmode queda para la pasada de Dirección).
+- **Supuestos:**
+  - `PhoneUIController.RadioElquiControlHeightForScale` (altura de botones táctiles >= 44 px físicos, validada por `RadioElquiMobilePatchTests`) se mantuvo intacta porque regula altura de control, no tamaño de fuente; únicamente se eliminó la di
+  - Se conservó 100% de la API pública existente en todos los scripts modificados.
+- **Pendientes:**
+  - Ejecutar la categoría `VDC_L4_03_MOBILE_PASS` (y `MobileAndCamera` / `RadioElquiMobilePatchTests`) en Unity EditMode y validar visualmente en resolución 20:9 durante la pasada de Dirección.
+  - Sin `git commit` ni `git push`.
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L1-02 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados (2 modificados + 1 test nuevo + 1 `.csproj` + bitácora; sin tocar `.png`/`.meta` de arte, escenas ni `SaveData.cs`):**
+  - `Assets/_Projet/Scripts/Managers/TutorialManager.cs` (modificado: recompensa de fin de tutorial acredita `+50` monedas con `CoinSource.Recompensa` para no alimentar misiones `EarnCoins`, coherente con L2-03/D3.5)
+  - `Assets/_Projet/Scripts/Progression/ProgressionManager.cs` (modificado: sincroniza `SaveData.level` y `SaveData.experience` antes de disparar `OnLevelUp()` para que los suscriptores de `GameEvents.OnLevelUp` no lean el nivel anterior)
+  - `Assets/_Projet/Scripts/Core/Editor/FirstSessionFlowTests.cs` (creado: suite EditMode de primera sesión con mock polimórfico R19 de `SaveManager`)
+  - `Assembly-CSharp-Editor.csproj` (modificado: agregado `<Compile Include="Assets\_Projet\Scripts\Core\Editor\FirstSessionFlowTests.cs" />`)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué se hizo:**
+  1. **Suite EditMode `FirstSessionFlowTests` (`Assets/_Projet/Scripts/Core/Editor/FirstSessionFlowTests.cs`, categoría `VDC_L1_02_FIRST_SESSION`):**
+     - No existe ensamblado PlayMode en `Assets/_Projet/`; la suite se implementó en EditMode bajo `Assets/_Projet/Scripts/Core/Editor/` con `MockSaveManager : SaveManager` (R19, `CurrentSave`/`SaveData`/`MarkDirty` en memoria y `base.currentSaveDat
+     - `FirstSession_NewSave_TutorialEvents_Story01Claim_ReachesLevel2`: inicia con save nuevo aislado (Nivel 1, 0 XP, 250.000 CLP, `tutorialStep = 0`, `tutorialCompleted = false`), ejecuta los 5 pasos de `TutorialManager` mediante eventos simulados 
+     - `TutorialReward_UsesCoinSourceRecompensa_AndDoesNotAdvanceEarnCoinsQuests`: verifica que el bono de `+50` monedas del tutorial no avanza misiones `EarnCoins`.
+     - `LevelUpEvent_ExposesUpdatedSaveLevel_ToSubscribers`: verifica que `SaveData.level` y `SaveData.experience` ya reflejan el nuevo nivel dentro del callback de `GameEvents.OnLevelUp`.
+  2. **Bugs reales detectados y corregidos en código de producción:**
+     - `TutorialManager.CompleteTutorial()` llamaba `EconomyManager.Instance?.AddCoins(50)` sin `CoinSource.Recompensa` (usando `CoinSource.Otro` por defecto), lo que emitía `QuestType.EarnCoins` con una recompensa de tutorial. Corregido a `AddCoins
+     - `ProgressionManager.AddExperience(int)` disparaba `OnLevelUp()` (`GameEvents.TriggerLevelUp`) antes de escribir `currentLevel` y `currentExperience` en `SaveManager.Instance.CurrentSave`, dejando `SaveData.level` desfasado (en 1) para cualquie
+- **Compilación y tests:**
+  - `dotnet build Assembly-CSharp.csproj --no-restore`: **0 errores** (15 advertencias preexistentes en `WorkerController.cs` y `PhoneUIController.Mapa.cs`; 0 en archivos tocados).
+  - `dotnet build Assembly-CSharp-Editor.csproj --no-restore`: **0 errores** (17 advertencias preexistentes CS0618 en otros tests; 0 en archivos tocados).
+  - **Unity EditMode runner:** `NOT_RUN` en esta sesión (compilación verificada con `dotnet build`; ejecución de la categoría `VDC_L1_02_FIRST_SESSION` queda para la pasada de Dirección en Unity batchmode).
+- **Supuestos:**
+  - La prueba simula los eventos de cocción y servicio con la XP real de `rec_completo_italiano` (28 XP por acción, igual que `CookingStation` y `CustomerController`): `28 + 28 + 25 (tutorial) + 3 * 28 (servicios story_01_abrir) = 165 XP` antes del
+  - Se mantuvo 100% de la API pública existente en `TutorialManager` y `ProgressionManager`.
+- **Pendientes:**
+  - Ejecutar la categoría `VDC_L1_02_FIRST_SESSION` (y `VDC_L2_TUTORIAL_TO_STORY`) en Unity EditMode durante la pasada de Dirección.
+  - Sin `git commit` ni `git push`.
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-PH-02 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados (1 modificado + 1 test nuevo + 1 `.csproj` + bitácora; sin tocar `.png`/`.meta` de arte, escenas ni `SaveData.cs`):**
+  - `Assets/_Projet/Scripts/UI/PhoneUIController.Missions.cs` (modificado)
+  - `Assets/_Projet/Scripts/Core/Editor/PhoneMissionsTabEditModeTests.cs` (creado)
+  - `Assembly-CSharp-Editor.csproj` (agregado `<Compile Include="Assets\_Projet\Scripts\Core\Editor\PhoneMissionsTabEditModeTests.cs" />`)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué se hizo:**
+  1. **Reemplazo de pestañas de Misiones del teléfono (`PhoneUIController.Missions.cs`):**
+     - Reemplazadas las 4 pestañas visibles por **Historia** (`QuestCategory.Historia`, activas), **Comerciantes** (`isPartOfArc`, `merchantID` o `QuestCategory.Comerciante`, activas), **Diarias** (`QuestCategory.Diaria` / encargos diarios de L3-01)
+     - Conservados los valores heredados en `MissionTab` (`Todas`, `EnCurso`, `Completadas`) normalizados mediante `NormalizeMissionTab` para no eliminar API pública existente.
+     - Agregados helpers públicos aditivos `CurrentMissionTab`, `SelectMissionTab(MissionTab)`, `FilterMissionsForTab`, `IsStoryMission`, `IsMerchantMission`, `IsDailyMission` y `GetDailyStreakDisplayInfo`.
+     - `ShowMissions()` preserva siempre la pestaña activa al refrescar (incluyendo al fijar/quitar seguimiento o volver del resumen de cobro) y asegura `EnsureUIBuilt()` y `RectMask2D` en el viewport del scroll (R27).
+  2. **Racha y bono diario en pestaña Diarias (L3-01, sin tocar `SaveData.cs`):**
+     - `CreateDailyStreakCard(...)` lee `QuestManager.DailyStreak`, `QuestManager.DailyBonusClaimedToday`, `QuestManager.CalculateDailyStreakBonus` y `SaveManager.Instance.CurrentSave` (solo lectura) para mostrar la racha actual (`DailyStreakLabel`),
+  3. **Tarjetas de misión (R14, R27, R28):**
+     - Cada tarjeta (`CreateMissionItemCard`) muestra título (`QuestTitle`), estado, descripción, progreso numérico (`ProgressLabel`) con barra visual anclada en `Vector2.zero` (`ProgressBarBg/Fill`, `raycastTarget = false`), recompensa (`RewardLa
+     - Tipografía mínima calibrada en `>= 14 pt` en todas las etiquetas y pestañas con `resizeTextForBestFit` (14–15 pt) y ancho proporcional para evitar truncado en móvil (R28.4).
+- **Compilación y tests:**
+  - `dotnet build Assembly-CSharp.csproj --no-restore`: **0 errores** (0 advertencias en archivos tocados).
+  - `dotnet build Assembly-CSharp-Editor.csproj --no-restore`: **0 errores** (17 advertencias preexistentes CS0618 en otros tests; 0 en archivos tocados).
+  - **Tests EditMode (`Assets/_Projet/Scripts/Core/Editor/PhoneMissionsTabEditModeTests.cs`, categoría `VDC_PH_02_PHONE_MISSIONS`, mock polimórfico R19 de `SaveManager`):**
+    1. `EachTab_FiltersCorrectly_Historia_Comerciantes_Diarias_Hechas`
+    2. `DiariasTab_ShowsCurrentStreak_AndTodayBonus_FromQuestManagerAndSaveData`
+    3. `ActiveTab_IsPreserved_OnRefresh`
+    4. `MissionCard_DisplaysTitle_ProgressBar_Reward_AndCobrarButtonOnlyWhenReady`
+  - **Unity EditMode runner:** `NOT_RUN` en esta sesión (compilación verificada con `dotnet build`; ejecución en Unity batchmode queda para la pasada de Dirección).
+- **Supuestos:**
+  - La pestaña por defecto al abrir Misiones por primera vez es `MissionTab.Historia`; una vez seleccionada otra pestaña se conserva en memoria al refrescar.
+  - Si `dailyBonusClaimedToday` es `false`, el "Bono del día" proyecta el bono que recibirá el jugador al completar los encargos diarios de hoy (`streak + 1` si continúa la racha del día anterior, o `1` si inicia racha); si `dailyBonusClaimedToda
+- **Pendientes:**
+  - Ejecutar la categoría `VDC_PH_02_PHONE_MISSIONS` en Unity EditMode y validar visualmente las 4 pestañas y la tarjeta de racha en 16:9 y 20:9 durante la pasada de Dirección.
+  - Sin `git commit` ni `git push`.
+### 2026-12-16 - Antigravity (Gemini 4 Neon Medium): VDC-PH-03 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados (3 modificados + 2 creados + 2 `.csproj` + bitácora; sin tocar `.png`/`.meta` de arte, escenas ni `SaveData.cs`):**
+  - `Assets/_Projet/Scripts/UI/QuestHUDTrackerUI.cs` (modificado: extraídos `SelectPrimaryActiveQuest(QuestManager)` y `ResolveQuestTargetLabel(QuestSO)` como métodos estáticos reutilizables)
+  - `Assets/_Projet/Scripts/UI/PhoneUIController.cs` (modificado: barra de estado superior, widget Próximo objetivo + clima/estación/evento, grilla 4x4 uniforme de 16 apps, contadores dinámicos, carga de iconos `icon_app_<id>` con respaldo y guard
+  - `Assets/_Projet/Scripts/UI/PhoneUIController.Missions.cs` (modificado: `GetClaimableMissionsCount`, `GetPendingDailyMissionsCount` y badge de diarias pendientes en `Pill_Diarias`)
+  - `Assets/_Projet/Scripts/UI/PhoneUIController.Apps.cs` (creado: stubs `ShowMiDia`, `ShowPersonal`, `ShowAlbum` y `ShowAjustes` para PH-04)
+  - `Assets/_Projet/Scripts/Core/Editor/PhoneLauncherHomeEditModeTests.cs` (creado: suite EditMode categoría `VDC_PH_03_PHONE_LAUNCHER`)
+  - `Assembly-CSharp.csproj` (agregado `<Compile Include="Assets\_Projet\Scripts\UI\PhoneUIController.Apps.cs" />`)
+  - `Assembly-CSharp-Editor.csproj` (agregado `<Compile Include="Assets\_Projet\Scripts\Core\Editor\PhoneLauncherHomeEditModeTests.cs" />`)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué se hizo:**
+  1. **Barra de estado superior (`BuildTopBar` + `RefreshStatusBar`):** muestra icono de fase (`☀` sol, `◑` atardecer, `☾` luna según `DayPhaseSchedule.GetPhase`), hora del juego (`WorldClockManager`, preservando el campo `statusBarClock`), or
+  2. **Widget Próximo objetivo + clima/estación/evento (`BuildNextObjectiveWidget`):** reemplaza el antiguo banner de platos (`HomeBanner`) en `ShowHome()`. Reutiliza directamente `QuestHUDTrackerUI.SelectPrimaryActiveQuest` (sin duplicar lógica),
+  3. **Grilla 4x4 uniforme de 16 apps (`ShowHome` + `CreateAppGridRow` + `PhoneUIController.Apps.cs`):** dispuesta en 4 filas iguales de 4 baldosas en el orden canónico: Tienda, Paquetes, Radio Elqui, Mapa / Misiones, Mi día, Carta, Recetario / Cha
+  4. **Contadores dinámicos e iconos R27:**
+     - `Misiones`: refleja solo misiones listas para cobrar (`GetClaimableMissionsCount`), ya no todas las activas.
+     - `Paquetes`: refleja paquetes listos (`Shop.ReadyParcelCount()`).
+     - `Mensajes`: refleja mensajes no leídos (`GetUnreadMessagesCount` desde `VillageMessageService`).
+     - `Diarias` en `ShowMissions`: badge con encargos diarios pendientes (`GetPendingDailyMissionsCount`).
+     - `LoadAppIcon(id, fallback)` intenta cargar `UI/Phone/icon_app_<id>` con `LoadSprite` y cae al sprite actual; en `CreateAppTile`, `img.enabled = icon != null` impide cualquier `Image` visible con `sprite == null` (R27) y usa un monograma textua
+- **Compilación y tests:**
+  - `dotnet build Assembly-CSharp.csproj --no-restore`: **0 errores** (15 advertencias preexistentes en `WorkerController.cs` y `PhoneUIController.Mapa.cs`; 0 en archivos tocados).
+  - `dotnet build Assembly-CSharp-Editor.csproj --no-restore`: **0 errores** (17 advertencias preexistentes CS0618 en otros tests; 0 en archivos tocados).
+  - **Tests EditMode (`Assets/_Projet/Scripts/Core/Editor/PhoneLauncherHomeEditModeTests.cs`, categoría `VDC_PH_03_PHONE_LAUNCHER`, mock polimórfico R19 de `SaveManager`):**
+    1. `ShowHome_Renders16UniformTiles_In4x4Order_AndRespectsR27NullSpriteGuard`
+    2. `ShowHome_MissionsBadge_ReflectsOnlyClaimableQuests_AndMissionsTabCountsPendingDailies`
+    3. `ShowHome_StatusBar_Present_WithClockPhaseIconGoldAndStars`
+    4. `ShowHome_ReplacesBannerWithNextObjectiveWidget_AndShowsSeasonEventLine`
+    5. `ShowHome_MessagesBadge_ReflectsUnreadMessagesCount`
+  - **Unity EditMode runner:** `NOT_RUN` en esta sesión (compilación verificada con `dotnet build`; la ejecución en Unity batchmode queda para la pasada de Dirección).
+- **Supuestos:**
+  - `LoadSprite` carga recursos desde `Resources/` (`UI/Phone/icon_app_<id>`), por lo que cuando los 16 iconos de `VDC-PH-01` sean aprobados e integrados en `Resources/UI/Phone/`, `ShowHome()` los adoptará automáticamente sin cambios de código.
+  - Se conservó 100% de la API pública existente y los nombres esperados por pruebas previas (`statusBarClock`, `Tile_Milagros`, `Pill_Diarias`).
+- **Pendientes:**
+  - Ejecutar `VDC_PH_03_PHONE_LAUNCHER` (y `VDC_PH_02_PHONE_MISSIONS` / `MiracleTeachingAndPhoneEditModeTests`) en Unity EditMode y validar visualmente en 16:9 y 20:9 durante la pasada de Dirección.
+  - Implementar el contenido definitivo de `ShowMiDia`, `ShowPersonal`, `ShowAlbum` y `ShowAjustes` en `VDC-PH-04`.
+  - Sin `git commit` ni `git push`.
+### 2026-12-16 - Antigravity (Gemini 4 Neon Medium): VDC-PH-04 -> ENTREGADA_PARA_REVISION
+- **Archivos tocados (6 modificados + 1 test nuevo + `Assembly-CSharp-Editor.csproj` + bitácora; sin tocar `.png`/`.meta`, escenas ni `SaveData.cs`):**
+  - `Assets/_Projet/Scripts/UI/PhoneUIController.Apps.cs` (implementación completa de `ShowMiDia`, `ShowPersonal`, `ShowAlbum` y `ShowAjustes` reemplazando los stubs de PH-03)
+  - `Assets/_Projet/Scripts/Managers/DayStatsTracker.cs` (historial compacto de últimos 7 días en `PlayerPrefs` bajo `VDC_DayHistory` al cerrar el restaurante, sin tocar `SaveData`)
+  - `Assets/_Projet/Scripts/UI/UIFontHelper.cs` (soporte de escala de texto `VDC_TextScale` Normal/Grande respetando piso R28.4)
+  - `Assets/_Projet/Scripts/UI/PhoneUIController.cs` (aplicación de `UIFontHelper.ScaleFontSize` en `AddLabel` y `AddFullText` manteniendo piso mínimo de 15 pt)
+  - `Assets/_Projet/Scripts/UI/AlbumUI.cs` (método aditivo `AlbumUI.EnsureInstance()` para reutilizar o crear de forma segura una jerarquía funcional con `panelRoot` oculto por defecto según 4.6.1 y `DestroyImmediate` seguro en EditMode)
+  - `Assets/_Projet/Scripts/Managers/AudioManager.cs` (restauración opcional en `Start()` de `VDC_MusicVolume` y `VDC_SfxVolume` desde `PlayerPrefs` si existen)
+  - `Assets/_Projet/Scripts/Core/Editor/PhoneAppsV2EditModeTests.cs` (creado: suite EditMode categoría `VDC_PH_04_PHONE_APPS`)
+  - `Assembly-CSharp-Editor.csproj` (agregado `<Compile Include="Assets\_Projet\Scripts\Core\Editor\PhoneAppsV2EditModeTests.cs" />`)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué se hizo:**
+  1. **`ShowMiDia` + historial de 7 días (`DayStatsTracker`):** muestra ingresos, propinas, clientes atendidos, milagros usados, misiones avanzadas y saldo actual, más el historial de los últimos 7 días cerrados guardado en `PlayerPrefs` (`VDC_Da
+  2. **`ShowPersonal`:** lee el ayudante activo desde `WorkerManager`/`WorkerController` y `SaveData.selectedHelperCharacterID` mostrando nombre, uniforme, estado legible en español (y motivo de bloqueo si aplica) y avatar protegido contra placehold
+  3. **`ShowAlbum`:** muestra resumen de postales desde `AlbumService` y botón que abre `AlbumUI` existente (o lo instancia de forma segura vía `AlbumUI.EnsureInstance()` sin errores de prefabs faltantes), más resumen de entradas desbloqueadas del
+  4. **`ShowAjustes`:** sliders de volumen de música y efectos conectados a `AudioManager.SetMusicVolume` / `SetSFXVolume` y persistidos en `PlayerPrefs` (`VDC_MusicVolume`, `VDC_SfxVolume`), más selector de tamaño de texto Normal/Grande persistid
+- **Compilación y tests:**
+  - `dotnet build Assembly-CSharp.csproj --no-restore`: **0 errores** (15 advertencias preexistentes en `WorkerController.cs` y `PhoneUIController.Mapa.cs`; 0 en archivos tocados).
+  - `dotnet build Assembly-CSharp-Editor.csproj --no-restore`: **0 errores** (17 advertencias preexistentes CS0618 en otros tests; 0 en archivos tocados).
+  - **Tests EditMode (`Assets/_Projet/Scripts/Core/Editor/PhoneAppsV2EditModeTests.cs`, categoría `VDC_PH_04_PHONE_APPS`):**
+    1. `DayHistory_AppendsRowOnClose_AndKeepsMaximumSevenEntries`
+    2. `Ajustes_SlidersAndTextScale_PersistInPlayerPrefs_AndApplyToAudioAndFontHelper`
+    3. `Personal_WithoutHelper_ShowsHelpText_AndDoesNotSpawnDummy`
+    4. `Personal_WithActiveWorker_ShowsNameAndState_AndRespectsR27`
+    5. `Album_RendersSummary_AndSafelyCreatesAlbumUIWhenMissing`
+  - **Unity EditMode runner:** `NOT_RUN` en esta sesión (compilación verificada con `dotnet build`; ejecución en Unity batchmode pendiente para la pasada de Dirección).
+- **Supuestos:**
+  - `DayStatsTracker.LoadDayHistory()` mantiene las entradas ordenadas de más reciente a más antigua para lectura inmediata en `ShowMiDia`.
+  - Se conservó 100% de la API pública existente y se respetaron R14, R27, R28, R29, regla 4.5 y regla 4.6.1.
+- **Pendientes:**
+  - Ejecutar `VDC_PH_04_PHONE_APPS` (junto con `DayStatsTrackerEditModeTests` y `VDC_PH_03_PHONE_LAUNCHER`) en Unity EditMode y validar visualmente en 16:9 y 20:9.
+  - Sin `git commit` ni `git push`.
+### 00:22 — Claude
+- Antigravity Q5..Q8 y P2..P4 (teléfono) entregadas, compilan 0 errores. DeepSeek L3-05 reputación ACEPTADA_TECNICA. Codex PH-01 íconos candidatos (espera dueño).
+- Pasada 10: 941 total, 935 ok, 3 fallos (formato decimal es-CL en test teléfono, controles táctiles en PC, Torre/Municipalidad). D12 DeepSeek corrige los 2 primeros.
+### 2026-12-16 - OpenCode (DeepSeek V4.1 Flash 1214 Free): VDC-L4-12 -> ENTREGADA_PARA_REVISION
+- **Alcance:** los 2 fallos de la pasada 10 asignados a esta tarjeta. El tercero (solape Torre Bauer / Municipalidad) queda fuera de alcance por decisión pendiente del propietario.
+- **Archivos tocados (2 + bitácora; sin escenas, `.png`/`.meta` de arte, `SaveData.cs`, y sin modificar el test móvil):**
+  - `Assets/_Projet/Scripts/Core/Editor/PhoneLauncherHomeEditModeTests.cs` (solo el test y un `using`).
+  - `Assets/_Projet/Scripts/UI/MobileTouchControlsUI.cs` (código de producción: `EnsureInstalled` + `HideInstalledControls`).

@@ -111,12 +111,12 @@ namespace VillaDelChef.Narrative.V8
             if (portrait != null) return portrait;
 
             // 2. Avatares circulares dedicados para chat y teléfono en Resources
-            Sprite phoneAvatar = Resources.Load<Sprite>("UI/Phone/Avatars/" + normalized)
-                              ?? Resources.Load<Sprite>("UI/Phone/avatar_" + normalized);
+            Sprite phoneAvatar = (Resources.Load<Sprite>("UI/Phone/Avatars/" + normalized) is var spriteRef && spriteRef != null ? spriteRef
+                              : Resources.Load<Sprite>("UI/Phone/avatar_" + normalized));
             if (phoneAvatar != null) return phoneAvatar;
 
             // 3. Retrato oficial del NPCSO (portrait circular enmarcado de alta fidelidad)
-            NPCSO npc = Resources.Load<NPCSO>("NPC/npc_" + normalized) ?? Resources.Load<NPCSO>("NPC/" + normalized);
+            NPCSO npc = (Resources.Load<NPCSO>("NPC/npc_" + normalized) is var nPCSORef && nPCSORef != null ? nPCSORef : Resources.Load<NPCSO>("NPC/" + normalized));
             if (npc != null)
             {
                 if (npc.portrait != null) return npc.portrait;

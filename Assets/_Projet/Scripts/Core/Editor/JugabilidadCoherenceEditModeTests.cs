@@ -4,6 +4,10 @@ using NUnit.Framework;
 using UnityEngine;
 using VillaDelChef.Managers;
 using VillaDelChef.Save;
+using VillaDelChef.ScriptableObjects;
+using VillaDelChef.Restaurant;
+using VillaDelChef.Cooking;
+using VillaDelChef.Customers;
 
 namespace VillaDelChef.Core.Editor
 {
@@ -13,6 +17,69 @@ namespace VillaDelChef.Core.Editor
     /// </summary>
     public class JugabilidadCoherenceEditModeTests
     {
+        [Test]
+        public void Tutorial_OnlyDishRecipesCountForFirstCook()
+        {
+            var recipe = ScriptableObject.CreateInstance<RecipeSO>();
+            var ingredient = ScriptableObject.CreateInstance<IngredientSO>();
+            try
+            {
+                Assert.IsFalse(TutorialManager.ProducesDish(null));
+                Assert.IsTrue(TutorialManager.ProducesDish(recipe));
+                recipe.outputIngredient = ingredient;
+                Assert.IsFalse(TutorialManager.ProducesDish(recipe));
+            }
+            finally
+            {
+                Object.DestroyImmediate(recipe);
+                Object.DestroyImmediate(ingredient);
+            }
+        }
+
+        [Test]
+        public void Tutorial_ServiceRequiresMatchingFreeDishAndWaitingDiner()
+        {
+            var recipe = ScriptableObject.CreateInstance<RecipeSO>();
+            var other = ScriptableObject.CreateInstance<RecipeSO>();
+            var tableObject = new GameObject("Table_Test");
+            var counterObject = new GameObject("Counter_Test");
+            var customerObject = new GameObject("Customer_Test");
+            var dishObject = new GameObject("Dish_Test");
+            try
+            {
+                recipe.recipeID = "order";
+                other.recipeID = "other";
+                var table = tableObject.AddComponent<Table>();
+                var counter = counterObject.AddComponent<DeliveryCounter>();
+                var customer = customerObject.AddComponent<CustomerController>();
+                customer.assignedTable = table;
+                customer.currentState = CustomerState.WaitingForFood;
+                customer.orderedDish = recipe;
+                var order = new Table.DinerOrderInfo { customer = customer, recipe = recipe };
+                table.pendingDinerOrders.Add(order);
+                var dish = dishObject.AddComponent<DishInstance>();
+                dish.recipeData = other;
+                counter.readyDishes.Add(dish);
+                Assert.IsFalse(KitchenActor.TryFindReadyOrder(table, counter, out _, out _));
+                dish.recipeData = recipe;
+                Assert.IsTrue(KitchenActor.TryFindReadyOrder(table, counter, out var match, out var ready));
+                Assert.AreSame(order, match);
+                Assert.AreSame(dish, ready);
+                Assert.IsFalse(order.isDeliveryReserved);
+                dish.isReserved = true;
+                Assert.IsFalse(KitchenActor.TryFindReadyOrder(table, counter, out _, out _));
+            }
+            finally
+            {
+                Object.DestroyImmediate(customerObject);
+                Object.DestroyImmediate(tableObject);
+                Object.DestroyImmediate(counterObject);
+                Object.DestroyImmediate(dishObject);
+                Object.DestroyImmediate(recipe);
+                Object.DestroyImmediate(other);
+            }
+        }
+
         private static readonly string[] TutorialKeys =
         {
             "VillaDelChef_TutorialCompleted",

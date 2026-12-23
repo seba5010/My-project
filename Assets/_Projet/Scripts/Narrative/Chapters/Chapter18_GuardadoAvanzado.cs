@@ -49,7 +49,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 totalPartidasGuardadas = save.totalPartidasGuardadas >= 0 ? save.totalPartidasGuardadas : 0;
@@ -106,7 +106,7 @@ namespace VillaDelChef.Narrative
             GuardarEnSistemaReal(nombreRanura);
 
             // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.totalPartidasGuardadas = totalPartidasGuardadas;
@@ -157,7 +157,7 @@ namespace VillaDelChef.Narrative
             CargarDelSistemaReal(nombreRanura);
 
             // Actualizar historial
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.ch18Unlocked = ch18Unlocked;
@@ -182,7 +182,7 @@ namespace VillaDelChef.Narrative
         /// </summary>
         public bool MigrarVersionGuardadoSiEsNecesario()
         {
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save == null) return false;
 
             int versionActual = save.saveVersion;
@@ -207,7 +207,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter18_GuardadoAvanzado] CH18 desbloqueado: 5 partidas guardadas");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalPartidasGuardadas = totalPartidasGuardadas;

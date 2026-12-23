@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VillaDelChef.Core;
 using VillaDelChef.Managers;
 using VillaDelChef.Progression;
 using VillaDelChef.Save;
@@ -31,7 +32,7 @@ namespace VillaDelChef.Discovery
 
         public bool AlreadyCollected()
         {
-            var entries = SaveManager.Instance?.CurrentSave?.discoveredRecipeFragments;
+            var entries = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.discoveredRecipeFragments : null);
             if (entries == null || string.IsNullOrEmpty(recipeID) || string.IsNullOrEmpty(fragmentID)) return false;
             var entry = entries.Find(e => e != null && e.recipeID == recipeID);
             return entry != null && entry.collectedFragmentIDs != null && entry.collectedFragmentIDs.Contains(fragmentID);
@@ -40,14 +41,16 @@ namespace VillaDelChef.Discovery
         public bool MeetsRequirements(out string reason)
         {
             int level = ProgressionManager.Instance != null ? ProgressionManager.Instance.CurrentLevel
-                : (SaveManager.Instance?.CurrentSave?.level ?? 1);
+                : ((SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.level : (int?)null) ?? 1);
             QuestManager quests = QuestManager.Instance;
             WorldClockManager clock = WorldClockManager.Instance;
+            bool cityAccessible = CityAccessConfig.IsCityAccessAllowed(out _);
             return SecretRecipeGate.CanCollect(requiredLevel, completedQuestID, merchantID,
                 minimumRelationship, useGameTime, openingHour, closingHour,
                 level, quests != null && (string.IsNullOrEmpty(completedQuestID) || quests.IsQuestCompleted(completedQuestID)),
                 quests != null ? quests.GetMerchantRelationship(merchantID) : 0,
-                clock != null ? clock.CurrentHour : -1, out reason);
+                clock != null ? clock.CurrentHour : -1,
+                cityAccessible, out reason);
         }
     }
 
@@ -58,8 +61,23 @@ namespace VillaDelChef.Discovery
             int minRelationship, bool useTime, int startHour, int endHour,
             int level, bool questCompleted, int relationship, int hour, out string reason)
         {
+            return CanCollect(minLevel, questID, merchantID, minRelationship, useTime, startHour, endHour,
+                level, questCompleted, relationship, hour, true, out reason);
+        }
+
+        /// <summary>
+        /// R9: con la ciudad bloqueada (CityAccessConfig) las pistas reubicadas en el
+        /// restaurante no pueden depender de misiones, amistad ni horarios de Vicuña.
+        /// El nivel mínimo sigue siendo obligatorio.
+        /// </summary>
+        public static bool CanCollect(int minLevel, string questID, string merchantID,
+            int minRelationship, bool useTime, int startHour, int endHour,
+            int level, bool questCompleted, int relationship, int hour,
+            bool cityAccessible, out string reason)
+        {
             reason = "";
             if (level < Mathf.Max(0, minLevel)) { reason = "Necesitas nivel " + minLevel + "."; return false; }
+            if (!cityAccessible) return true;
             if (!string.IsNullOrEmpty(questID) && !questCompleted) { reason = "Completa la misión previa para leer esta hoja."; return false; }
             if (!string.IsNullOrEmpty(merchantID) && minRelationship > relationship)
             { reason = "Conoce mejor a este comerciante (amistad " + minRelationship + ")."; return false; }

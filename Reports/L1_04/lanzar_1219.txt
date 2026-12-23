@@ -1,0 +1,1176 @@
+inicio 13:48
+frames fin 13:50
+ice fin 13:51
+e2e fin 13:54
+subq fin 13:55
+marcha fin 14:02
+codex frames inicia 14:08
+ice misiones fin 14:08
+subq terraza fin 14:09
+deepseek e2e fin 14:09
+deepseek fin 14:09
+codex frames fin 14:12
+codex uniformes inicia 14:13
+codex uniformes fin 14:16
+codex saltos_asset inicia 14:16
+light fin 14:17
+todos fin 14:17
+codex saltos_asset fin 14:18
+codex luis inicia 14:18
+saltos_cuadros inicia con subq-savant-1.4-free 14:19
+light textos fin 14:24
+ice revdeepseek fin 14:27
+saltos_cuadros fin 14:28
+codex luis fin 14:34
+luis copiado a drop 14:34
+nemotron eco fin 14:35
+pass51 fin 15:04
+lanzando E2E/recetas/misiones 15:04
+light recetas fin 15:11
+lanzando rev recetas3/ui blancos 15:13
+lanzando codex millaray 15:14
+codex millaray fin 15:15
+lanzando codex millaray2 15:16
+codex millaray2 fin 15:17
+light uiblancos fin 15:18
+lanzando light fixui 15:18
+light fixui fin 15:19
+ice revrecetas fin 15:20
+lanzando light fixui2 / ice sillas 15:20
+light fixui2 fin 15:21
+ice sillas fin 15:25
+flint misiones fin 15:41
+lanzando ice misiones 15:41
+subq e2e fin 15:45
+lanzando codex mesas 15:45
+codex mesas fin 15:47
+ice misiones fin 15:49
+lanzando light choclo 15:49
+light choclo fin 15:53
+pass52 inicia 15:53
+pass52 fin 15:59
+servicio inicia 15:59
+servicio fin 16:01
+lanzando subq e2epago / light choclo2 16:01
+light choclo2 fin 16:05
+subq e2epago fin 16:09
+servicio2 en espera de Unity libre 16:09
+daemon log inicia 16:09 -> Reports/L4_12/JUEGO_DUENO/editor_20261219_1609.log
+lanzando codex legibilidad / subq tutorial 16:15
+lanzando ice tienda 16:15
+lanzando light captura telefono 16:17
+servicio2 fin 16:19
+ice tienda fin 16:24
+lanzando ice tienda nivel 16:24
+codex legibilidad fin 16:27
+light captura fin 16:29
+lanzando codex runner captura 16:30
+codex runner captura fin 16:31
+lanzando subq runner captura 16:31
+subq tutorial fin 16:35
+lanzando subq grupo 16:35
+ice tienda nivel fin 16:37
+lanzando subq captura_B / subq grupo_B / codex legibilidad 19:33
+subq captura_B fin 19:37
+subq grupo_B fin 19:44
+codex legibilidad2 fin 19:44
+pass53 inicia 19:44
+lanzando codex chef tres 19:44
+codex chef tres fin 19:55
+pass53 fin 20:06
+captura telefono inicia 20:06
+captura telefono fin 20:07
+servicio3 inicia 20:07
+lanzando subq captura RT 20:08
+servicio3 fin 20:13
+lanzando ice capa ayudante 20:13
+lanzando light tests53 20:13
+lanzando codex carga servicio 20:13
+light tests53 fin 20:15
+ice capa ayudante fin 20:17
+subq captura RT fin 20:18
+captura2 telefono inicia 20:18
+codex carga servicio fin 20:24
+lanzando codex tienda rediseno 20:26
+codex tienda rediseno fin 20:33
+pass54 inicia 20:34
+pass54 fin 20:39
+captura3 telefono inicia 20:39
+captura3 telefono fin 20:41
+servicio4 inicia 20:41
+servicio4 fin 20:45
+lanzando light test capa 20:45
+captura4 telefono intento 1 inicia 20:46
+lanzando subq e2e parent 20:46
+light test capa fin 20:47
+captura4 telefono intento 2 inicia 21:00
+captura4 telefono fin 21:03
+consenso lightning fin 21:44
+consenso codex fin 21:44
+consenso iceman fin 21:44
+subq e2e parent fin 21:59
+pass55 inicia 22:00
+lanzando codex meson 22:00
+pass55 fin 22:07
+servicio5 inicia 22:07
+codex meson fin 22:12
+servicio5 fin 22:14
+lanzando iceman esc6 22:15
+captura5 inicia 22:15
+captura5 fin 22:17
+pass56 inicia 22:18
+pass56 fin 22:22
+iceman esc6 fin 22:24
+pass57 inicia 22:24
+pass57 fin 22:29
+servicio6 inicia 22:29
+servicio6 fin 22:32
+servicio7 inicia 22:33
+servicio7 fin 22:39
+lanzando iceman esc6b 22:40
+iceman esc6b fin 22:43
+servicio8 inicia 22:44
+servicio8 fin 22:51
+lanzando lote 1220 (codex qg, iceman qc07, subq qc05) 19:40
+codex qg fin 19:45
+lanzando kimi_afinidad 19:46
+lanzando step_obsoletos 19:46
+lanzando lightning_tests 19:46
+lanzando minimax_legibilidad 19:46
+lanzando dsh modulos 19:46
+kimi_afinidad fin 19:46 exit=0
+step_obsoletos fin 19:46 exit=0
+minimax_legibilidad fin 19:46 exit=0
+lanzando kimi_afinidad 19:46
+lanzando step_obsoletos 19:46
+lanzando minimax_legibilidad 19:46
+kimi_afinidad fin 19:46 exit=0
+step_obsoletos fin 19:46 exit=0
+minimax_legibilidad fin 19:46 exit=0
+iceman qc07 fin 19:49
+subq qc05 fin 19:50
+lote 1220 fin 19:50
+lanzando kimi_afinidad 19:50
+lanzando step_obsoletos 19:50
+lanzando minimax_legibilidad 19:50
+kimi_afinidad fin 19:50 exit=0
+step_obsoletos fin 19:50 exit=0
+minimax_legibilidad fin 19:50 exit=0
+pass58 inicia 19:51
+lanzando iceman_afinidad 19:53
+lanzando subq_obsoletos 19:53
+lanzando supervl_legibilidad 19:53
+supervl_legibilidad fin 19:53 exit=0
+lanzando codex legibilidad 19:54
+subq_obsoletos fin 19:55 exit=0
+codex legibilidad fin 19:55
+lanzando subq_captura_tienda 19:55
+lanzando codex fix legibilidad 19:55
+codex fix legibilidad fin 19:58
+lanzando codex fix tests 19:58
+iceman_afinidad fin 19:59 exit=0
+subq_captura_tienda fin 19:59 exit=0
+lanzando iceman_esc3 19:59
+lanzando subq_paciencia 19:59
+codex fix tests fin 20:01
+lanzando codex rev qc05 20:02
+codex rev qc05 fin 20:05
+iceman_esc3 fin 20:05 exit=0
+lanzando codex android 20:06
+lanzando iceman_warn 20:06
+subq_paciencia fin 20:06 exit=0
+lanzando subq_recetas 20:06
+iceman_warn fin 20:08 exit=0
+lanzando iceman_testpac 20:08
+codex android fin 20:08
+lanzando codex resdup 20:09
+pass58 fin 20:10
+servicio9 inicia 20:10
+iceman_testpac fin 20:11 exit=0
+lanzando iceman_qc06test 20:11
+iceman_qc06test fin 20:13 exit=0
+lanzando iceman_tutorial 20:13
+codex resdup fin 20:13
+lanzando codex fix58 20:13
+codex fix58 fin 20:15
+lanzando codex resplan 20:15
+codex resplan fin 20:18
+iceman_tutorial fin 20:19 exit=0
+lanzando iceman_tutofix 20:20
+servicio9 fin 20:20
+lanzando codex resaplicar 20:20
+codex resaplicar fin 20:22
+lanzando codex resextra 20:22
+codex resextra fin 20:24
+lanzando codex review 20:24
+iceman_tutofix fin 20:28 exit=0
+lanzando iceman_resunicos 20:28
+iceman_resunicos fin 20:30 exit=0
+codex review fin 20:30
+lanzando codex fixrev1 20:30
+lanzando iceman_qc06rev 20:30
+subq_recetas fin 20:32 exit=0
+dsh modulos fin 20:35
+pass59 inicia 20:35
+lanzando dsh p1 20:35
+iceman_qc06rev fin 20:36 exit=0
+lanzando subq_tablero 20:36
+codex fixrev1 fin 20:36
+lanzando codex buildmanager 20:36
+lanzando iceman_revsave 20:36
+dsh p1 fin 20:38
+subq_tablero fin 20:40 exit=0
+lanzando subq_radio 20:40
+iceman_revsave fin 20:43 exit=0
+lanzando iceman_corrupt 20:43
+codex buildmanager fin 20:43
+lanzando codex review2 20:44
+subq_radio fin 20:44 exit=0
+lanzando subq_requiere 20:45
+pass59 fin 20:46
+servicio10 inicia 20:46
+iceman_corrupt fin 20:47 exit=0
+codex review2 fin 20:47
+lanzando codex fixrev2 20:48
+lanzando iceman_rev2 20:48
+subq_requiere fin 20:51 exit=0
+lanzando subq_tienda 20:51
+codex fixrev2 fin 20:52
+lanzando codex review3 20:52
+codex review3 fin 20:53
+lanzando codex fixrev3 20:54
+codex fixrev3 fin 20:55
+lanzando codex counter 20:56
+iceman_rev2 fin 20:56 exit=0
+servicio10 fin 20:56
+lanzando iceman_findia 20:56
+captura6 inicia 20:56
+codex counter fin 21:00
+lanzando codex ayudante 21:01
+iceman_findia fin 21:01 exit=0
+codex ayudante fin 21:02
+lanzando iceman_fixdia 21:02
+subq_tienda fin 21:08 exit=0
+lanzando subq_ayudante 21:09
+lanzando dsh tienda 21:09
+iceman_fixdia fin 21:10 exit=0
+captura6 fin 21:11
+pass60 inicia 21:11
+dsh tienda fin 21:12
+lanzando iceman_dia2 09:54
+lanzando subq_ayudante 09:54
+lanzando codex review4 09:54
+pass60b inicia 09:54
+codex review4 fin 09:58
+lanzando codex fixrev4 09:58
+iceman_dia2 fin 10:02 exit=0
+lanzando iceman_rev4 10:02
+codex fixrev4 fin 10:04
+lanzando codex findia 10:04
+iceman_rev4 fin 10:06 exit=0
+lanzando iceman_lateupd 10:06
+codex findia fin 10:06
+pass60b abortada (compilo a mitad de edicion) 10:07
+iceman_lateupd fin 10:10 exit=0
+lanzando codex review5 10:10
+pass61 inicia 10:11
+codex review5 fin 10:14
+lanzando iceman_ayuid 10:15
+lanzando codex fixrev5 10:15
+pass61 fin 10:18
+servicio11 inicia 10:18
+codex fixrev5 fin 10:19
+iceman_ayuid fin 10:19 exit=0
+lanzando codex ayudante2 10:21
+lanzando iceman_dummy 10:21
+subq_ayudante fin 10:22 exit=0
+lanzando subq_ayurut 10:22
+servicio11 fin 10:23
+captura7 inicia 10:24
+iceman_dummy fin 10:27 exit=0
+lanzando iceman_construir 10:27
+codex ayudante2 fin 10:27
+lanzando codex rutinas 10:36
+lanzando iceman_construir 10:36
+lanzando subq_cocina 10:36
+lanzando deepseek_misiones 10:38
+lanzando lightning_hud 10:38
+lanzando dsh economia 10:38
+iceman_construir fin 10:41 exit=0
+lanzando iceman_inventario 10:41
+codex rutinas fin 10:44
+lanzando codex review6 10:45
+congelado inicia (solo lectura) 10:45
+pass62 inicia 10:45
+lightning_hud fin 10:46 exit=0
+iceman_inventario fin 10:46 exit=0
+codex review6 fin 10:47
+lanzando lightning_clientes 10:50
+lanzando iceman_telefono 10:50
+codex review6b fin 10:51
+pass62 fin 10:53
+servicio12 inicia 10:54
+lightning_clientes fin 10:55 exit=0
+iceman_telefono fin 10:56 exit=0
+lanzando iceman_guardado 10:56
+deepseek_misiones fin 11:00 exit=0
+servicio12 fin 11:01
+captura8 inicia 11:02
+captura8 fin 11:03
+congelado fin 11:03
+lanzando iceman_fixconstruir 11:03
+lanzando codex fixrev6 11:04
+lanzando deepseek_inventario 11:04
+iceman_guardado fin 11:04 exit=0
+deepseek_inventario fin 11:07 exit=0
+lanzando deepseek_progresion 11:07
+codex fixrev6 fin 11:10
+lanzando codex fixmisiones 11:10
+iceman_fixconstruir fin 11:16 exit=0
+pass63 inicia 11:16
+pass63 cancelado (temprano) 11:17
+lanzando iceman_construir2 11:17
+codex fixmisiones fin 11:20
+lanzando codex review7 11:20
+iceman_construir2 fin 11:23 exit=0
+lanzando iceman_movil 11:24
+codex review7 fin 11:24
+subq_cocina fin 11:25 exit=0
+lanzando iceman_construir3 11:26
+lanzando subq_telefono 11:26
+subq_telefono fin 11:28 exit=0
+iceman_construir3 fin 11:30 exit=0
+iceman_movil fin 11:30 exit=0
+pass63 inicia (c) 11:30
+lanzando iceman_review7 11:31
+deepseek_progresion fin 11:36 exit=0
+pass63 fin 11:37
+lanzando subq_cocina2 11:37
+lanzando deepseek_cocina 11:37
+lanzando dsh backend 11:37
+lanzando iceman_construir4 11:37
+lanzando dsh backend_core 11:39
+iceman_review7 fin 11:39 exit=0
+lanzando backend_saves 11:41
+lanzando backend_telemetry 11:41
+lanzando backend_progress 11:41
+lanzando muse_audio 11:43
+iceman_construir4 fin 11:45 exit=0
+lanzando iceman_menores7 11:45
+muse_audio fin 11:45 exit=0
+lanzando muse_fixaudio 11:46
+backend_telemetry fin 11:47 exit=0
+lanzando hy4_fixtelemetry 11:47
+iceman_menores7 fin 11:48 exit=0
+dsh backend_core fin 11:48
+lanzando iceman_fixmovil 11:48
+muse_fixaudio fin 11:48 exit=0
+lanzando dsh segbackend 11:48
+lanzando muse_iconos 11:48
+hy4_fixtelemetry fin 11:48 exit=0
+deepseek_cocina fin 11:51 exit=0
+muse_iconos fin 11:51 exit=0
+backend_saves fin 11:51 exit=0
+iceman_fixmovil fin 11:53 exit=0
+lanzando iceman_cocina 11:53
+lanzando dsh web 11:54
+subq_cocina2 fin 11:56 exit=0
+lanzando subq_escenas 11:56
+dsh segbackend fin 11:57
+iceman_cocina fin 12:04 exit=0
+congelado2 inicia (solo lectura) 12:05
+lanzando iceman_clientes2 12:05
+pass64 inicia 12:05
+pass64 fin 12:07
+servicio13 inicia 12:07
+dsh economia fin 12:08
+iceman_clientes2 fin 12:10 exit=0
+dsh web fin 12:12
+lanzando dsh fixseg 12:12
+servicio13 fin 12:16
+congelado2 fin 12:16
+congelado3 inicia (solo lectura) 12:17
+pass65 inicia 12:17
+lanzando dsh pagina 12:17
+pass65 fin 12:23
+congelado3 fin 12:23
+congelado4 inicia (solo lectura) 12:23
+pass66 inicia 12:23
+pass66 fin 12:29
+congelado4 fin 12:29
+lanzando codex hoy2 12:29
+subq_escenas fin 12:30 exit=0
+lanzando subq_iconos 12:30
+dsh pagina fin 12:32
+dsh fixseg fin 12:35
+codex hoy2 fin 12:40
+lanzando codex review8 12:40
+congelado5 inicia (solo lectura) 12:40
+pass67 inicia 12:40
+pass67 fin 12:47
+congelado5 fin 12:47
+congelado6 inicia (solo lectura) 12:48
+pass68 inicia 12:48
+codex review8 fin 12:49
+subq_iconos fin 12:51 exit=0
+lanzando subq_tutorial 12:51
+pass68 fin 12:53
+congelado6 fin 12:53
+lanzando codex hoy3 12:54
+lanzando iceman_entrega 12:54
+lanzando mimo_telefono2 12:54
+mimo_telefono2 fin 12:54 exit=0
+lanzando hy4_telefono2 12:54
+hy4_telefono2 fin 12:54 exit=0
+iceman_entrega fin 13:03 exit=0
+codex hoy3 fin 13:04
+subq_tutorial fin 13:32 exit=0
+lanzando codex tutorial 14:26
+codex tutorial fin 14:36
+lanzando codex decisiones 14:36
+codex decisiones fin 14:42
+congelado7 inicia (solo lectura) 14:42
+lanzando codex revision 14:42
+pass69 inicia 14:42
+codex revision fin 14:45
+pass69 fin 14:48
+congelado7 fin 14:48
+pass70 inicia 15:31
+pass70 fin 15:36
+lanzando dsh web4 15:38
+dsh web4 fin 15:59
+lanzando dsh web5 16:01
+lanzando codex revision3 16:02
+pass71 inicia 16:13
+pass71 fin 16:14
+pass72 inicia 16:14
+codex revision3 fin 16:17
+lanzando codex audit_economia 16:17
+pass72 fin 16:20
+codex audit_economia fin 16:27
+lanzando codex fix_economia 16:27
+dsh web5 fin 16:29
+codex fix_economia fin 16:32
+pass73 inicia 16:32
+pass73 fin 16:34
+pass74 inicia 16:34
+pass74 fin 16:35
+pass75 inicia 16:35
+pass75 fin 16:41
+lanzando codex informe_economia 02:31
+lanzando agy_arte1 02:31
+codex informe_economia fin 02:32
+lanzando iceman_hud 02:38
+lanzando subq_android 02:38
+lanzando flint_doc 02:38
+flint_doc fin 02:38 exit=0
+lanzando codex audit_cocina_ui 02:39
+lanzando flint_doc 02:39
+codex audit_cocina_ui fin 02:43
+iceman_hud fin 02:43 exit=0
+flint_doc fin 02:45 exit=0
+lanzando codex fix_ui 02:48
+subq_android fin 02:49 exit=0
+lanzando subq_prologo 02:51
+lanzando iceman_rutas 02:52
+lanzando deepseek_recetas 02:52
+lanzando hy4_audio 02:52
+lanzando mimo_textos 02:52
+lanzando muse_misiones 02:52
+lanzando nemo_rend 02:52
+lanzando pickle_ui 02:52
+lanzando flint_doc2 02:52
+pickle_ui fin 02:56 exit=0
+iceman_rutas fin 02:56 exit=0
+muse_misiones fin 02:56 exit=0
+nemo_rend fin 02:57 exit=0
+hy4_audio fin 02:58 exit=0
+codex fix_ui fin 03:00
+lanzando codex fix_android 03:00
+agy_arte1 fin 03:01
+subq_prologo fin 03:01 exit=0
+lanzando agy_arte2 03:01
+codex fix_android fin 03:04
+pass77 inicia 03:04
+flint_doc2 fin 03:08 exit=0
+mimo_textos fin 03:10 exit=0
+pass77 fin 03:11
+deepseek_recetas fin 03:12 exit=0
+agy_arte2 fin 03:33
+lanzando codex fix_d20 08:24
+lanzando agy_prologo 08:25
+codex fix_d20 fin 08:27
+lanzando dsh_rutas 08:27
+lanzando oc_audio 08:27
+lanzando oc_rend 08:27
+lanzando oc_iconos 08:28
+lanzando oc_textos 08:28
+lanzando codex fix_misiones 08:29
+agy_prologo fin 08:30
+lanzando agy_arte3 08:30
+lanzando oc_recetas 08:30
+lanzando oc_docsimple 08:30
+oc_docsimple fin 08:30 exit=0
+lanzando oc_revprologo 08:31
+oc_textos fin 08:31 exit=0
+oc_audio fin 08:31 exit=0
+oc_iconos fin 08:31 exit=0
+lanzando oc_audio2 08:31
+lanzando oc_iconos2 08:32
+lanzando oc_textos2 08:32
+oc_iconos2 fin 08:35 exit=0
+lanzando oc_tutflujo 08:35
+oc_textos2 fin 08:38 exit=0
+lanzando oc_textos3 08:38
+codex fix_misiones fin 08:38
+lanzando codex fix_misiones2 08:39
+dsh_rutas fin 08:39
+lanzando dsh_rutas2 08:39
+oc_textos3 fin 08:39 exit=0
+oc_rend fin 08:40 exit=0
+oc_recetas fin 08:40 exit=0
+lanzando oc_buildui 08:40
+oc_audio2 fin 08:40 exit=0
+lanzando oc_recetas2 08:40
+lanzando oc_audio3 08:40
+codex fix_misiones2 fin 08:40
+lanzando codex fix_papa 08:41
+oc_audio3 fin 08:41 exit=0
+dsh_rutas2 fin 08:43
+oc_revprologo fin 08:44 exit=0
+lanzando oc_prologo2 08:44
+oc_prologo2 fin 08:44 exit=0
+oc_tutflujo fin 08:44 exit=0
+lanzando dsh_tutflujo 08:45
+oc_buildui fin 08:46 exit=0
+oc_recetas2 fin 08:47 exit=0
+codex fix_papa fin 08:47
+lanzando codex fix_prologo2 08:47
+codex fix_prologo2 fin 08:54
+lanzando codex tareas_chicas 08:54
+codex tareas_chicas fin 08:56
+lanzando codex fix_pass78 09:00
+dsh_tutflujo fin 09:03
+lanzando dsh_build 09:03
+codex fix_pass78 fin 09:03
+lanzando codex rev_rutas 09:05
+codex rev_rutas fin 09:07
+lanzando codex fix_rutas2 09:09
+dsh_build fin 09:15
+lanzando dsh_r28red 09:16
+codex fix_rutas2 fin 09:17
+lanzando codex pendientes 09:17
+codex pendientes fin 09:24
+dsh_r28red fin 09:29
+lanzando dsh_saveescena 09:29
+dsh_saveescena fin 09:35
+lanzando dsh_platos 09:35
+dsh_platos fin 09:37
+lanzando dsh_platos 09:44
+dsh_platos fin 09:49
+lanzando agy_arte5 10:31
+agy_arte5 fin 10:41
+lanzando agy_arte6 10:41
+agy_arte6 fin 10:46
+lanzando agy_dana 10:49
+lanzando codex fix_platos 10:50
+lanzando oc_rend2 10:51
+lanzando oc_hud2 10:52
+lanzando oc_audio4 10:52
+lanzando oc_mesas 10:52
+lanzando dsh_pedibles 10:52
+dsh_pedibles fin 10:52
+lanzando dsh_pedibles 10:52
+codex fix_platos fin 10:54
+oc_mesas fin 10:54 exit=0
+lanzando codex fix_r27 10:54
+oc_audio4 fin 10:54 exit=0
+lanzando oc_fixmesas 10:55
+oc_hud2 fin 10:55 exit=0
+lanzando oc_fichas 10:55
+codex fix_r27 fin 10:59
+oc_fichas fin 10:59 exit=0
+lanzando codex fix_charso 11:00
+lanzando oc_revplatos 11:00
+oc_fixmesas fin 11:00 exit=0
+lanzando oc_revr27 11:01
+codex fix_charso fin 11:02
+lanzando codex fix_charso2 11:02
+agy_dana fin 11:04
+lanzando agy_dserena 11:04
+oc_revplatos fin 11:05 exit=0
+lanzando oc_revaudio 11:05
+codex fix_charso2 fin 11:07
+lanzando codex fix_platos2 11:07
+codex fix_platos2 fin 11:10
+agy_dserena fin 11:11
+oc_revaudio fin 11:11 exit=0
+lanzando agy_duvan 11:11
+lanzando codex fix_audio5 11:12
+lanzando oc_revcharso 11:12
+codex fix_audio5 fin 11:18
+oc_revcharso fin 11:18 exit=0
+lanzando codex fix_outfit 11:19
+lanzando oc_revaudio2 11:19
+codex fix_outfit fin 11:20
+lanzando codex pendientes 11:20
+agy_duvan fin 11:22
+lanzando agy_duvan2 11:22
+oc_revr27 fin 11:24 exit=0
+lanzando oc_r27b 11:24
+oc_revaudio2 fin 11:27 exit=0
+lanzando oc_revplatos2 11:27
+oc_r27b fin 11:27 exit=0
+codex pendientes fin 11:28
+agy_duvan2 fin 11:28
+lanzando codex fix_b27 11:28
+lanzando oc_preserv 11:28
+lanzando agy_prologo_negro 11:30
+oc_preserv fin 11:31 exit=0
+lanzando oc_pulido1 11:31
+oc_revplatos2 fin 11:32 exit=0
+lanzando oc_revpreserv 11:33
+agy_prologo_negro fin 11:33
+codex fix_b27 fin 11:33
+lanzando agy_pulido_c2 11:33
+lanzando codex fix_platos3 11:33
+codex fix_platos3 fin 11:36
+lanzando codex fix_paciencia 11:36
+agy_pulido_c2 fin 11:37
+lanzando agy_rev_codex_b27 11:37
+oc_revpreserv fin 11:39 exit=0
+lanzando oc_preserv2 11:40
+agy_rev_codex_b27 fin 11:40
+oc_rend2 fin 11:40 exit=0
+lanzando agy_clientes_rend 11:41
+oc_pulido1 fin 11:41 exit=0
+lanzando oc_r27c 11:42
+codex fix_paciencia fin 11:44
+lanzando codex rev_save 11:45
+codex rev_save fin 11:46
+agy_clientes_rend fin 11:46
+lanzando agy_icono_app 11:46
+oc_r27c fin 11:48 exit=0
+lanzando oc_revclientes 11:49
+oc_preserv2 fin 11:49 exit=0
+agy_icono_app fin 11:50
+lanzando agy_iconos_recetas 11:51
+agy_iconos_recetas fin 11:54
+lanzando agy_iconos_recetas2 11:55
+agy_iconos_recetas2 fin 11:57
+lanzando agy_fichas_idle 11:58
+lanzando oc_pass83 11:58
+agy_fichas_idle fin 12:01
+lanzando oc_textosalc 12:02
+lanzando oc_econ 12:02
+lanzando agy_qa_primera 12:02
+oc_textosalc fin 12:02 exit=0
+lanzando oc_textosalc2 12:02
+oc_textosalc2 fin 12:02 exit=0
+oc_pass83 fin 12:05 exit=0
+lanzando oc_textosalc3 12:06
+dsh_pedibles fin 12:06
+agy_qa_primera fin 12:07
+lanzando agy_primera_sesion 12:07
+lanzando dsh_revpul 12:08
+oc_econ fin 12:09 exit=0
+agy_primera_sesion fin 12:11
+oc_textosalc3 fin 12:11 exit=0
+lanzando oc_mapa 12:12
+lanzando agy_fix_pass84 12:13
+agy_fix_pass84 fin 12:14
+dsh_revpul fin 12:15
+oc_revclientes fin 12:15 exit=0
+lanzando oc_clicache 12:16
+oc_mapa fin 12:18 exit=0
+lanzando oc_revprimera 12:18
+oc_revprimera fin 12:26 exit=0
+lanzando oc_reccache 12:26
+oc_clicache fin 12:27 exit=0
+lanzando oc_docpend 12:28
+oc_reccache fin 12:31 exit=0
+oc_docpend fin 12:33 exit=0
+lanzando oc_pass86 12:39
+oc_pass86 fin 12:42 exit=0
+lanzando tutorial 14:03
+lanzando rend 14:03
+lanzando dsh_revsave3 14:03
+lanzando agy_qa_ui_r27 14:03
+lanzando codex rev_loop 14:05
+codex rev_loop fin 14:05
+lanzando codex rev_loop 14:06
+codex rev_loop fin 14:06
+agy_qa_ui_r27 fin 14:06
+lanzando codex rev_loop 14:07
+lanzando agy_qa_hud_movil 14:08
+tutorial fin 14:10 exit=0
+lanzando prologo 14:11
+agy_qa_hud_movil fin 14:12
+lanzando agy_qa_pausa 14:13
+rend fin 14:14 exit=0
+lanzando rendui 14:14
+codex rev_loop fin 14:17
+dsh_revsave3 fin 14:17
+lanzando codex fix_loop2 14:17
+lanzando dsh_andpc 14:17
+rendui fin 14:18 exit=0
+lanzando rendmesas 14:19
+prologo fin 14:19 exit=0
+lanzando menuboot 14:20
+codex fix_loop2 fin 14:23
+lanzando codex rev_cruzado 14:23
+dsh_andpc fin 14:23
+lanzando dsh_orto 14:24
+rendmesas fin 14:28 exit=0
+lanzando audio 14:28
+menuboot fin 14:29 exit=0
+lanzando ciudadbloq 14:29
+ciudadbloq fin 14:29 exit=0
+lanzando ciudadbloq 14:29
+ciudadbloq fin 14:29 exit=0
+codex rev_cruzado fin 14:30
+lanzando codex ciudadbloq 14:30
+codex ciudadbloq fin 14:35
+lanzando codex rend_cocina 14:36
+lanzando agy_qa_pausa 14:36
+agy_qa_pausa fin 14:38
+audio fin 14:38 exit=0
+lanzando ayudante 14:39
+lanzando agy_rev_expansiones 14:39
+ayudante fin 14:39 exit=0
+lanzando ayudante 14:39
+ayudante fin 14:39 exit=0
+agy_rev_expansiones fin 14:42
+lanzando agy_rev_huerto 14:43
+codex rend_cocina fin 14:45
+lanzando codex ayudante 14:45
+agy_rev_huerto fin 14:46
+dsh_orto fin 14:46
+lanzando dsh_fixorto 14:47
+lanzando agy_fix_huerto2 14:47
+agy_fix_huerto2 fin 14:49
+lanzando agy_rev_cruzado_codex 14:50
+PAUSA dueÃ±o 14:50: detenidos codex ayudante, dsh fixorto, agy rev_cruzado_codex (posibles cambios parciales)
+lanzando codex ayudante 18:30
+lanzando dsh_fixorto 18:30
+lanzando agy_rev_cruzado_codex 18:30
+lanzando economia 18:30
+lanzando mesas 18:31
+agy_rev_cruzado_codex fin 18:33
+lanzando agy_rev_turno_dia 18:34
+agy_rev_turno_dia fin 18:37
+lanzando agy_rev_grupos 18:38
+dsh_fixorto fin 18:38
+lanzando dsh_refdatos 18:38
+economia fin 18:39 exit=0
+codex ayudante fin 18:39
+lanzando misiones 18:40
+lanzando codex layout_r15 18:40
+codex layout_r15 fin 18:40
+agy_rev_grupos fin 18:42
+lanzando agy_rev_luz_cocina 18:43
+agy_rev_luz_cocina fin 18:47
+lanzando agy_qa_tienda_tel 18:47
+misiones fin 18:48 exit=0
+lanzando arcos 18:49
+agy_qa_tienda_tel fin 18:50
+lanzando agy_qa_tactil 18:50
+mesas fin 18:52 exit=0
+lanzando codex layout_r15 18:53
+agy_qa_tactil fin 18:54
+arcos fin 18:54 exit=0
+lanzando cruzagy 18:54
+lanzando agy_fix_camara_constr 18:54
+agy_fix_camara_constr fin 18:57
+lanzando agy_doc_prueba 18:58
+agy_doc_prueba fin 18:59
+codex layout_r15 fin 18:59
+lanzando codex rev_cruzado2 19:00
+dsh_refdatos fin 19:02
+lanzando agy_fix_pass90a 19:04
+lanzando pass90b 19:04
+agy_fix_pass90a fin 19:07
+pass90b fin 19:11 exit=0
+lanzando agy_rev_cocinar 19:12
+lanzando maestria 19:12
+codex rev_cruzado2 fin 19:12
+lanzando codex fix_tel_reentrada 19:13
+cruzagy fin 19:15 exit=0
+lanzando guardado 19:16
+agy_rev_cocinar fin 19:16
+codex fix_tel_reentrada fin 19:17
+lanzando codex smoke_dia 19:17
+lanzando agy_rev_contratar 19:17
+maestria fin 19:19 exit=0
+lanzando experimentar 19:20
+agy_rev_contratar fin 19:20
+lanzando agy_qa_personal 19:21
+agy_qa_personal fin 19:24
+lanzando agy_qa_radio 19:25
+codex smoke_dia fin 19:25
+lanzando codex build_switches 19:26
+experimentar fin 19:26 exit=0
+lanzando capitulos 19:27
+lanzando dsh_fragiles 19:27
+agy_qa_radio fin 19:28
+lanzando agy_qa_tutorial_ui 19:29
+codex build_switches fin 19:29
+lanzando codex rev_cruzado3 19:30
+agy_qa_tutorial_ui fin 19:31
+lanzando agy_qa_comandas 19:34
+agy_qa_comandas fin 19:37
+capitulos fin 19:38 exit=0
+lanzando eventos 19:38
+lanzando agy_qa_inventario_ui 19:38
+guardado fin 19:40 exit=0
+lanzando wiring 19:41
+codex rev_cruzado3 fin 19:41
+agy_qa_inventario_ui fin 19:42
+lanzando agy_qa_prologo_ui 19:43
+agy_qa_prologo_ui fin 19:45
+lanzando agy_qa_maestria_ui 19:46
+agy_qa_maestria_ui fin 19:49
+lanzando agy_qa_burbujas 19:50
+eventos fin 19:50 exit=0
+lanzando eventos2 19:51
+dsh_fragiles fin 19:54
+agy_qa_burbujas fin 19:54
+lanzando dsh_fixfragiles 19:54
+lanzando agy_qa_gamepad 19:55
+eventos2 fin 19:59 exit=0
+agy_qa_gamepad fin 19:59
+lanzando sceneloaded 20:00
+lanzando agy_qa_transiciones 20:00
+agy_qa_transiciones fin 20:03
+wiring fin 20:03 exit=0
+sceneloaded fin 20:04 exit=0
+lanzando agy_qa_tel_misiones 20:05
+lanzando ch06radio 20:05
+agy_qa_tel_misiones fin 20:09
+lanzando agy_qa_tel_lanzador 20:09
+agy_qa_tel_lanzador fin 20:13
+lanzando agy_qa_dialogos 20:14
+ch06radio fin 20:15 exit=0
+lanzando dinero 20:16
+agy_qa_dialogos fin 20:17
+lanzando agy_qa_catalogo 20:17
+lanzando pass97b 20:19
+agy_qa_catalogo fin 20:21
+lanzando agy_fix_pass97a 20:22
+dsh_fixfragiles fin 20:24
+dinero fin 20:25 exit=0
+lanzando dsh_pass97c 20:25
+lanzando cruzagy2 20:25
+agy_fix_pass97a fin 20:26
+lanzando agy_rev_primera2 20:27
+pass97b fin 20:29 exit=0
+lanzando fragiles2 20:29
+agy_rev_primera2 fin 20:30
+lanzando agy_fix_primera2 20:31
+agy_fix_primera2 fin 20:33
+fragiles2 fin 20:34 exit=0
+lanzando agy_qa_atras 20:34
+lanzando reflexion 20:35
+agy_qa_atras fin 20:38
+lanzando agy_qa_texto_grande 20:39
+reflexion fin 20:42 exit=0
+agy_qa_texto_grande fin 20:42
+lanzando instance 20:43
+lanzando agy_audit_update 20:43
+cruzagy2 fin 20:45 exit=0
+lanzando textogrande 20:46
+instance fin 20:47 exit=0
+agy_audit_update fin 20:47
+lanzando agy_fix_update_a 20:48
+lanzando updateb 20:48
+agy_fix_update_a fin 20:51
+dsh_pass97c fin 20:52
+dsh_pass97c detenido por Claude 20:52
+lanzando agy_fix_pass97c 20:52
+textogrande fin 20:52 exit=0
+lanzando dsh_ingles 20:52
+lanzando staffrefl 20:53
+agy_fix_pass97c fin 20:56
+lanzando agy_fix_texto_resto 20:57
+updateb fin 20:57 exit=0
+lanzando cruzsubq 20:58
+agy_fix_texto_resto fin 20:59
+lanzando agy_fix_obs 21:00
+dsh_ingles fin 21:01
+lanzando dsh_logs 21:01
+agy_fix_obs fin 21:02
+lanzando agy_doc_prueba2 21:03
+staffrefl fin 21:04 exit=0
+agy_doc_prueba2 fin 21:04
+cruzsubq fin 21:04 exit=0
+lanzando agy_fix_pass98a 21:04
+lanzando pass98b 21:04
+lanzando cruzrend 21:05
+agy_fix_pass98a fin 21:08
+lanzando agy_audit_android 21:08
+agy_audit_android fin 21:10
+lanzando agy_fix_ch14 21:10
+pass98b fin 21:10 exit=0
+dsh_logs fin 21:12
+agy_fix_ch14 fin 21:13
+lanzando logs 21:13
+cruzrend fin 21:14 exit=0
+lanzando cruzch14 21:16
+lanzando dsh_catch 21:16
+lanzando agy_expansiones 21:16
+logs fin 21:17 exit=0
+lanzando grupos 21:17
+agy_expansiones fin 21:20
+lanzando agy_cierre_dia 21:21
+cruzch14 fin 21:22 exit=0
+lanzando ordercard 21:22
+PAUSA del dueño 21:24: Claude detuvo grupos, ordercard, dsh_catch y agy_cierre_dia
+reanuda 12:42: pass100
+lanzando dsh_catch 12:42
+lanzando grupos 12:50
+lanzando agy_fix_qa_exp 12:50
+lanzando ordercard 12:50
+dsh_catch fin 12:51
+lanzando dsh_tactiles 12:52
+agy_fix_qa_exp fin 12:52
+lanzando agy_cierre_dia 12:52
+agy_cierre_dia fin 12:55
+ordercard fin 12:55 exit=0
+lanzando agy_estaciones 12:56
+lanzando ayudante 12:56
+dsh_tactiles fin 13:00
+lanzando dsh_suscrip 13:00
+agy_estaciones fin 13:02
+lanzando agy_botones 13:02
+ayudante fin 13:05 exit=0
+lanzando huerto 13:06
+agy_botones fin 13:06
+lanzando agy_menu 13:07
+agy_menu fin 13:10
+lanzando agy_mesas 13:11
+agy_mesas fin 13:15
+lanzando agy_progresion 13:15
+grupos fin 13:17 exit=0
+lanzando gruposll 13:18
+huerto fin 13:18 exit=0
+lanzando revmusica 13:19
+agy_progresion fin 13:19
+pass101 lanzado 13:19
+lanzando agy_doc3 13:19
+agy_doc3 fin 13:21
+lanzando agy_cargas 13:22
+agy_cargas fin 13:25
+revmusica fin 13:26 exit=0
+dsh_suscrip fin 13:26
+lanzando dsh_estado 13:27
+gruposll fin 13:28 exit=0
+lanzando agy_pass101a 13:28
+lanzando pass101c 13:28
+lanzando cargas 13:29
+agy_pass101a fin 13:30
+lanzando agy_recetas 13:31
+pass101c fin 13:31 exit=0
+lanzando revmesas 13:32
+agy_recetas fin 13:35
+lanzando agy_tienda 13:35
+dsh_estado fin 13:37
+lanzando dsh_textos 13:37
+cargas fin 13:37 exit=0
+pass102 lanzado 13:38
+agy_tienda fin 13:38
+lanzando pool 13:38
+lanzando agy_guiaandroid 13:39
+agy_guiaandroid fin 13:40
+revmesas fin 13:40 exit=0
+lanzando agy_privacidad 13:40
+lanzando revcargas 13:41
+agy_privacidad fin 13:43
+revcargas fin 13:45 exit=0
+lanzando cargaspend 13:46
+lanzando agy_pass102a 13:47
+pool fin 13:48 exit=0
+lanzando sinciudad 13:48
+agy_pass102a fin 13:48
+lanzando agy_radio 13:49
+cargaspend fin 13:52 exit=0
+agy_radio fin 13:52
+lanzando revpool 13:52
+pass103 lanzado 13:53
+lanzando agy_pantallas 13:53
+dsh_textos fin 13:55
+lanzando dsh_refs 13:56
+agy_pantallas fin 13:56
+lanzando agy_fixpantallas 13:57
+agy_fixpantallas fin 14:01
+lanzando agy_ingformato 14:02
+agy_ingformato fin 14:03
+revpool fin 14:03 exit=0
+lanzando revpant 14:04
+lanzando agy_tutorialhoy 14:04
+agy_tutorialhoy fin 14:07
+lanzando agy_primerdia 14:08
+sinciudad fin 14:09 exit=0
+pass104 lanzado 14:10
+lanzando rendimiento 14:12
+revpant fin 14:13 exit=0
+agy_primerdia fin 14:13
+lanzando agy_construccion 14:14
+lanzando revcodex 14:14
+agy_construccion fin 14:18
+lanzando agy_arranque 14:19
+revcodex fin 14:19 exit=0
+lanzando revconst 14:20
+lanzando pass105 14:20
+dsh_refs fin 14:21
+agy_arranque fin 14:23
+rendimiento fin 14:24 exit=0
+lanzando pass106 14:24
+lanzando agy_revguardado 14:25
+lanzando rendui 14:25
+revconst fin 14:25 exit=0
+lanzando pedidos 14:26
+agy_revguardado fin 14:30
+lanzando agy_videogp 14:31
+rendui fin 14:32 exit=0
+lanzando textos 14:33
+lanzando dsh_r27 14:35
+pedidos fin 14:36 exit=0
+lanzando mostrador 14:37
+agy_videogp fin 14:39
+lanzando agy_videogp2 14:39
+agy_videogp2 fin 14:45
+dsh_r27 fin 14:45
+textos fin 14:49 exit=0
+mostrador fin 14:51 exit=0
+lanzando r27fix 14:52
+lanzando contratacion 14:52
+lanzando dsh_logs 14:52
+lanzando agy_hudrel 14:52
+r27fix fin 14:55 exit=0
+lanzando misiones 14:56
+agy_hudrel fin 14:56
+lanzando agy_tuttactil 14:57
+lanzando pass107 14:59
+agy_tuttactil fin 15:00
+lanzando agy_despensa 15:01
+agy_despensa fin 15:04
+lanzando agy_noche 15:05
+misiones fin 15:06 exit=0
+lanzando fix107m 15:07
+agy_noche fin 15:09
+lanzando agy_fix107c 15:09
+contratacion fin 15:11 exit=0
+lanzando revnoche 15:11
+dsh_logs fin 15:14
+fix107m fin 15:14 exit=0
+lanzando dsh_cocinar15 15:14
+lanzando sonidos 15:15
+agy_fix107c fin 15:15
+lanzando agy_dedupe 15:15
+agy_dedupe fin 15:18
+lanzando pass108 15:19
+lanzando agy_evolucion 15:19
+sonidos fin 15:22 exit=0
+lanzando revdedupe 15:23
+revnoche fin 15:25 exit=0
+lanzando fix108n 15:26
+revdedupe fin 15:26 exit=0
+lanzando emisores 15:26
+agy_evolucion fin 15:28
+emisores fin 15:29 exit=0
+lanzando agy_evolucion2 15:29
+dsh_cocinar15 fin 15:30
+fix108n fin 15:33 exit=0
+lanzando pass109 15:34
+lanzando dsh_lentas 15:34
+lanzando fix109n 15:39
+fix109n fin 15:43 exit=0
+dsh_lentas fin 15:44
+lanzando dsh_reglashud 15:44
+dsh_reglashud fin 15:51
+lanzando pass110 16:14
+lanzando r34inv 16:14
+lanzando revfix109 16:14
+agy_evolucion2 fin 16:17
+lanzando pass111 16:18
+revfix109 fin 16:18 exit=0
+lanzando nochestale 16:22
+lanzando agy_recetario 16:22
+lanzando dsh_savesviejos 16:22
+r34inv fin 16:23 exit=0
+lanzando r34mil 16:23
+nochestale fin 16:25 exit=0
+lanzando decisiones 16:26
+r34mil fin 16:26 exit=0
+agy_recetario fin 16:27
+lanzando elenco 16:27
+lanzando agy_pausa_ajustes 16:29
+decisiones fin 16:30 exit=0
+lanzando agy_pausa_ajustes 16:30
+lanzando recarga 16:31
+agy_pausa_ajustes fin 16:34
+lanzando agy_tienda_tel 16:35
+lanzando agy_tienda_tel 16:35
+agy_tienda_tel fin 16:35
+lanzando agy_tienda_tel 16:35
+dsh_savesviejos fin 16:38
+agy_tienda_tel fin 16:38
+lanzando dsh_rutasres 16:38
+lanzando agy_comandas 16:39
+recarga fin 16:42 exit=0
+agy_comandas fin 16:43
+lanzando revcomandas 16:44
+lanzando agy_revrecarga 16:44
+agy_revrecarga fin 16:46
+lanzando agy_resumendia 16:47
+elenco fin 16:49 exit=0
+revcomandas fin 16:50 exit=0
+lanzando ayudante 16:50
+lanzando scrollcom 16:50
+agy_resumendia fin 16:52
+lanzando agy_revelenco 16:53
+scrollcom fin 16:54 exit=0
+lanzando revresumen 16:54
+agy_revelenco fin 16:55
+lanzando agy_logov2 16:58
+revresumen fin 16:59 exit=0
+lanzando primeros10 17:00
+agy_logov2 fin 17:00
+lanzando agy_logov3 17:02
+agy_logov3 fin 17:04
+primeros10 fin 17:05 exit=0
+lanzando agy_tutpaso0 17:05
+lanzando toquemesa 17:05
+agy_tutpaso0 fin 17:09
+lanzando agy_auditut 17:10
+ayudante fin 17:10 exit=0
+lanzando revtut 17:11
+toquemesa fin 17:11 exit=0
+lanzando pass112 17:12
+lanzando textosmovil 17:12
+agy_auditut fin 17:12
+lanzando agy_revtoque 17:13
+agy_revtoque fin 17:16
+textosmovil fin 17:16 exit=0
+lanzando toquegrupos 17:17
+lanzando agy_tutguia 17:17
+pass112: 10 fallas, 9 corregidas en pruebas por Claude + texto Paquetes en TutorialManager:43 (verificar tras agy_tutguia)
+dsh_rutasres fin 17:20
+lanzando dsh_pruebasem 17:20
+agy_tutguia fin 17:21
+lanzando agy_cocinar 17:22
+agy_cocinar fin 17:25
+lanzando agy_expansiones 17:25
+revtut fin 17:26 exit=0
+lanzando textosfix 17:26
+textosfix fin 17:26 exit=0
+toquegrupos fin 17:26 exit=0
+lanzando textoskimi 17:27
+textoskimi fin 17:27 exit=0
+lanzando agy_logov4 17:28
+lanzando textosiceman 17:28
+textosiceman fin 17:28 exit=0
+agy_expansiones fin 17:28
+lanzando pass113 17:28
+agy_logov4 fin 17:35
+lanzando agy_textosagy 17:35

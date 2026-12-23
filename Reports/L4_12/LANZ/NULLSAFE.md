@@ -1,0 +1,239 @@
+﻿# NULLSAFE · Villa del Chef · 17 de diciembre de 2026
+
+Roslyn identificó 1.069 usos de `?.` y `??` cuyo receptor deriva de `UnityEngine.Object` en 360 scripts de ejecución. Se corrigieron 1.018 en 167 archivos. Los 51 restantes están en archivos reservados. No se modificaron GameEvents, SaveData ni scripts de Editor.
+
+Las guardas usan la comparación de Unity con null. Los getters y las llamadas se capturan para evaluarlos una sola vez. Las alternativas de carga se evalúan solo cuando falla la opción anterior. Se conservaron los operadores de delegados, eventos y otros receptores C#.
+
+## Verificación
+
+Se usaron las referencias y símbolos de Assembly-CSharp de Unity 6000.6.2f1, incorporando KitchenRunContinuity.cs desde disco porque faltaba en la lista de Bee. Roslyn comprobó los diagnósticos de cada archivo en lotes de hasta seis antes de escribir. La compilación aislada inicial y la final desde disco dieron cero errores en 374 fuentes. El segundo recorrido semántico dio cero casos fuera de las exclusiones. No se ejecutó Unity ni se probó la sesión en Play Mode.
+
+## Pendientes por coordinación
+
+CustomerController contiene 31 casos, Table 14, FurnitureSocketHost 5 y KitchenFurniturePresentation 1. No se detectaron casos en los demás archivos reservados. La llamada a CustomerManager en RestaurantExitDoorTrigger ya tenía una guarda explícita al iniciar esta revisión.
+
+Cada entrada indica el receptor y el operador pendiente.
+
+- `Assets/_Projet/Scripts/Building/KitchenFurniturePresentation.cs:246` — `GetComponent<VillaDelChef.Restaurant.FurnitureSocketHost>()` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:217` — `FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:250` — `FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:271` — `FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:271` — `orderedDish` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:363` — `patienceCountdownUI` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:413` — `UI.FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:459` — `Resources.Load<Sprite>("UI/HUD/bubble_thought_customer")` `??`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:1046` — `GetComponent<Characters.CharacterAppearanceController>()` `??`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:1051` — `GetComponent<Characters.CharacterExtendedAnimationPlayer>()` `??`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:1270` — `RecipeManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:1385` — `FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:1386` — `FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:1492` — `FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:1501` — `FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:1526` — `FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:1543` — `FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:1625` — `FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:1626` — `FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:1739` — `V8ConversationCoordinator.GetExistingInstance()` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:1899` — `RecipeManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:2174` — `dish.motionAnimator` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:2225` — `FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:2225` — `orderedDish` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:2232` — `FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:2232` — `orderedDish` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:2240` — `FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:2240` — `orderedDish` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:2243` — `VillaDelChef.Managers.AudioManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:2256` — `extendedAnimationPlayer` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:2342` — `extendedAnimationPlayer` `?.`
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs:2397` — `extendedAnimationPlayer` `?.`
+- `Assets/_Projet/Scripts/Restaurant/FurnitureSocketHost.cs:292` — `slot.SocketTransform.Find("Prop_CookingPot")` `?.`
+- `Assets/_Projet/Scripts/Restaurant/FurnitureSocketHost.cs:293` — `transform.Find("KitchenVisual")` `?.`
+- `Assets/_Projet/Scripts/Restaurant/FurnitureSocketHost.cs:484` — `SaveManager.ExistingInstance` `?.`
+- `Assets/_Projet/Scripts/Restaurant/FurnitureSocketHost.cs:623` — `SaveManager.ExistingInstance` `?.`
+- `Assets/_Projet/Scripts/Restaurant/FurnitureSocketHost.cs:655` — `SaveManager.ExistingInstance` `?.`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs:104` — `VillaDelChef.UI.FloatingTextManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs:105` — `VillaDelChef.Managers.AudioManager.Instance` `?.`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs:113` — `KitchenActor.DefaultActor` `?.`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs:993` — `dish.motionAnimator` `?.`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs:1007` — `Save.SaveManager.ExistingInstance` `?.`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs:1090` — `dish.motionAnimator` `?.`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs:1358` — `Save.SaveManager.ExistingInstance` `?.`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs:1373` — `socketHost` `?.`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs:1481` — `Save.SaveManager.ExistingInstance` `?.`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs:1507` — `Save.SaveManager.ExistingInstance` `?.`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs:1520` — `socketHost` `?.`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs:1530` — `socketHost` `?.`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs:1545` — `socketHost` `?.`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs:1769` — `Save.SaveManager.ExistingInstance` `?.`
+
+## Cambios por archivo y línea
+
+Las líneas corresponden al inicio de las expresiones en la copia revisada. Entre paréntesis figura el total de operadores corregidos, incluidos los que comparten línea.
+
+- `Assets/_Projet/Scripts/Building/BuildManager.cs:283, 429, 435, 456, 457, 464, 472, 477, 578, 604, 663, 667, 684, 685, 692, 700, 705, 725, 737, 742, 751, 758, 763, 778, 787, 804, 805, 1088, 1112, 1116, 1276, 1293, 1294, 1460, 1465, 1467, 1529, 1801` (38)
+- `Assets/_Projet/Scripts/Building/GridObject.cs:105, 112` (2)
+- `Assets/_Projet/Scripts/Building/KitchenUtilityStation.cs:13, 14, 18, 21` (5)
+- `Assets/_Projet/Scripts/Building/KitchenWorkSurface.cs:14, 24` (2)
+- `Assets/_Projet/Scripts/Characters/DialogueManager.cs:132` (1)
+- `Assets/_Projet/Scripts/Characters/PlayerController.cs:202` (1)
+- `Assets/_Projet/Scripts/Cooking/ApplianceWorkstation.cs:50, 60, 71, 77, 81, 83, 84, 90, 103, 144, 187, 189, 204, 208, 212, 215, 233, 245, 259` (19)
+- `Assets/_Projet/Scripts/Cooking/CookingStation.cs:29, 74, 111, 112, 123, 149, 164, 176, 234, 237, 239, 250, 271, 315, 318, 319, 324, 338, 360, 367, 388, 411` (23)
+- `Assets/_Projet/Scripts/Cooking/DishInstance.cs:64, 160, 165, 170, 192, 206, 236, 247, 256` (9)
+- `Assets/_Projet/Scripts/Cooking/KitchenActor.cs:84, 92, 148, 163, 168, 352, 458, 459, 462, 468, 476, 477, 533, 540, 577` (15)
+- `Assets/_Projet/Scripts/Cooking/KitchenEquipment.cs:34, 53, 57` (3)
+- `Assets/_Projet/Scripts/Cooking/MiseEnPlacePlanner.cs:284, 439, 545, 809, 810` (5)
+- `Assets/_Projet/Scripts/Cooking/ProductionContracts.cs:90` (3)
+- `Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs:187, 690, 691, 733, 792, 855, 1099, 1100, 1465, 1486, 1508, 1536, 1537, 1736, 1741, 1752, 1753, 1758, 1848, 1862, 1875, 1888, 1901, 1928, 1939, 1940, 2022, 2231, 2271, 2384, 2385, 2463` (35)
+- `Assets/_Projet/Scripts/Crafting/CraftingStation.cs:84, 183, 200, 201, 239, 242, 246, 256, 257, 264, 265` (11)
+- `Assets/_Projet/Scripts/Customers/CustomerOrderDialoguePresenter.cs:153` (1)
+- `Assets/_Projet/Scripts/Customers/RegularCustomerService.cs:147, 167, 187, 207, 217, 270, 551, 552` (8)
+- `Assets/_Projet/Scripts/Discovery/RecipeDiscoveryService.cs:45, 46, 69` (3)
+- `Assets/_Projet/Scripts/Discovery/RecipeExperimentService.cs:186, 196, 226` (3)
+- `Assets/_Projet/Scripts/Discovery/RecipeExperimentUI.cs:222, 230, 456` (4)
+- `Assets/_Projet/Scripts/Discovery/RecipeFragmentInteractable.cs:34` (1)
+- `Assets/_Projet/Scripts/Discovery/SecretRecipeCache.cs:82, 93` (2)
+- `Assets/_Projet/Scripts/Discovery/SecretRecipeClueSO.cs:34, 43` (2)
+- `Assets/_Projet/Scripts/Economy/EconomyManager.cs:306` (1)
+- `Assets/_Projet/Scripts/Economy/MerchantStall.cs:45` (1)
+- `Assets/_Projet/Scripts/Environment/DayNightVisualController.cs:66, 271, 272, 273, 285, 286, 289, 290, 293, 294, 297, 298, 300, 301, 356, 357, 358, 359, 361, 362, 363, 364, 366, 367, 368, 369, 371, 372, 373, 374, 422, 424, 430, 431, 432, 434, 436, 458, 459, 460, 462, 464, 499, 506, 657, 673, 674, 675, 676, 677, 678` (51)
+- `Assets/_Projet/Scripts/Environment/NightVariantController.cs:52, 53, 58, 59, 64, 65` (6)
+- `Assets/_Projet/Scripts/Environment/TimedLightProp.cs:197, 201` (2)
+- `Assets/_Projet/Scripts/Farming/CropPlot.cs:121, 127, 137, 176, 246` (5)
+- `Assets/_Projet/Scripts/Input/CameraController2D.cs:38, 252, 253` (3)
+- `Assets/_Projet/Scripts/Input/TouchInputManager.cs:143, 209, 275, 339, 385, 472, 534, 600, 713, 714, 722` (11)
+- `Assets/_Projet/Scripts/Managers/AudioManager.cs:288` (5)
+- `Assets/_Projet/Scripts/Managers/ContextualTutorialManager.cs:119` (1)
+- `Assets/_Projet/Scripts/Managers/ExpansionManager.cs:172, 257, 258` (3)
+- `Assets/_Projet/Scripts/Managers/FrenzyManager.cs:147, 158, 159` (3)
+- `Assets/_Projet/Scripts/Managers/MiracleManager.cs:226, 466, 476` (3)
+- `Assets/_Projet/Scripts/Managers/PreservationManager.cs:144, 204, 221, 232, 244, 246, 259, 276, 278, 303, 312, 349, 377, 386, 393, 394, 540, 567, 606, 619, 626, 629, 630, 641, 654, 662, 667, 668, 670` (29)
+- `Assets/_Projet/Scripts/Managers/QuestManager.cs:1226` (1)
+- `Assets/_Projet/Scripts/Managers/RecipeManager.cs:98, 152, 166, 200, 256, 291, 454` (7)
+- `Assets/_Projet/Scripts/Managers/RecipeMasteryManager.cs:329, 336` (2)
+- `Assets/_Projet/Scripts/Managers/SeasonManager.cs:87, 127, 145, 158, 178, 179, 182, 224, 254, 275, 327` (11)
+- `Assets/_Projet/Scripts/Managers/WorkerManager.cs:145, 147` (2)
+- `Assets/_Projet/Scripts/MiracleQuest/NicoMiracleFragmentWorldGate.cs:59, 70, 88` (3)
+- `Assets/_Projet/Scripts/Narrative/AlbumService.cs:92, 202, 246, 276, 286, 382, 403, 447, 479, 480, 533, 534, 574, 579, 581, 589, 604, 632` (20)
+- `Assets/_Projet/Scripts/Narrative/CampaignContract.cs:320, 515, 590, 624, 647, 656` (6)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter01_02_PrimerFuego.cs:54, 130, 159, 189` (4)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter03_IngredienteFaltante.cs:50, 179, 243` (3)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter04_HelperFriend.cs:62, 99, 183` (3)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter05_MemoriaServicios.cs:62, 126, 127, 142, 198, 236` (6)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter06_ModoFrenesi.cs:57, 154` (2)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter07_ReputacionResenas.cs:55, 111, 133, 167` (4)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter08_ResenasFeedback.cs:66, 152, 227` (3)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter09_InventoryIngredientes.cs:53, 115, 144, 222` (4)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter10_SistemaPedidos.cs:61, 174, 197` (3)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter11_ProgresionFinal.cs:57, 120, 174, 195` (4)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter12_CampanaCompleta.cs:51, 148` (2)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter13_SistemaMisiones.cs:47, 88, 110` (3)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter14_LogrosTrofeos.cs:80, 304, 334` (3)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter15_EventosEstacionales.cs:63, 174, 196` (3)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter16_MiniJuegosOpcionales.cs:77, 169, 215, 238` (4)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter17_PersonalizacionDecoracion.cs:59, 133, 159` (3)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter18_GuardadoAvanzado.cs:52, 109, 160, 185, 210` (5)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter19_TutorialOnboarding.cs:70, 178, 225` (3)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter20_ConstruccionMejorada.cs:54, 126, 152` (3)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter21_SistemaEconomia.cs:101` (1)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter22_SistemaClientesAvanzado.cs:56, 119, 163` (3)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter23_AudioCompleto.cs:58, 130, 173, 197` (4)
+- `Assets/_Projet/Scripts/Narrative/Chapters/Chapter24_RecetasCompleto.cs:55, 119, 171, 190` (4)
+- `Assets/_Projet/Scripts/Narrative/CustomerMomentService.cs:147` (1)
+- `Assets/_Projet/Scripts/Narrative/CustomRadioManager.cs:155, 225, 325, 423, 466, 483, 568, 569, 703, 714` (10)
+- `Assets/_Projet/Scripts/Narrative/NotebookService.cs:154, 216, 249, 253, 278, 281, 295, 358` (8)
+- `Assets/_Projet/Scripts/Narrative/StoryProgressTracker.cs:210` (1)
+- `Assets/_Projet/Scripts/Narrative/StoryResumeDirector.cs:69` (1)
+- `Assets/_Projet/Scripts/Narrative/V8/V8RuntimeSupport.cs:114, 119` (2)
+- `Assets/_Projet/Scripts/Narrative/VillageMessageService.cs:254, 289, 305, 325, 392, 467, 470, 563, 618, 619, 648, 783` (12)
+- `Assets/_Projet/Scripts/Network/Modes/ArenaVsRuntimeZone.cs:70, 125, 172, 201, 226` (5)
+- `Assets/_Projet/Scripts/Network/Modes/CoopKitchenFusionService.cs:53` (1)
+- `Assets/_Projet/Scripts/Network/MultiplayerManager.cs:138, 141, 142, 146, 150, 176, 177, 186, 187, 207, 308, 323, 329` (13)
+- `Assets/_Projet/Scripts/NPC/ChefMatiasVendorController.cs:105, 122` (3)
+- `Assets/_Projet/Scripts/NPC/ChefMatiasWorldBootstrap.cs:48, 49, 65` (3)
+- `Assets/_Projet/Scripts/NPC/NPCController.cs:152` (1)
+- `Assets/_Projet/Scripts/NPC/ShopInteriorController.cs:461, 515, 516, 544, 559, 699, 804, 842, 855, 974, 975, 1168, 1286, 1427, 1428, 1604, 1618, 1619` (18)
+- `Assets/_Projet/Scripts/NPC/VendorBuilding.cs:73, 80, 81, 148, 416` (6)
+- `Assets/_Projet/Scripts/NPC/VendorController.cs:180, 202, 232, 285, 293, 346, 347, 417, 436, 449` (11)
+- `Assets/_Projet/Scripts/NPC/VendorScheduleController.cs:211, 232, 280, 305, 328, 364` (6)
+- `Assets/_Projet/Scripts/Phone/PhoneShopService.cs:79` (1)
+- `Assets/_Projet/Scripts/Phone/UnifiedMusicHub.cs:165, 521, 579, 593, 605, 799` (6)
+- `Assets/_Projet/Scripts/Restaurant/ChefSpecialService.cs:109, 147, 179, 200, 220, 255, 306, 307, 358, 400, 401` (11)
+- `Assets/_Projet/Scripts/Restaurant/DeliveryCounter.cs:24, 36, 210, 241, 262, 361, 582` (7)
+- `Assets/_Projet/Scripts/Restaurant/DoorController.cs:54, 62, 66, 149` (4)
+- `Assets/_Projet/Scripts/Restaurant/RecipeSubstitutionService.cs:56, 172` (2)
+- `Assets/_Projet/Scripts/Restaurant/RestaurantExpansionRoom.cs:69` (1)
+- `Assets/_Projet/Scripts/Restaurant/RestaurantFacadeStage.cs:129, 130` (2)
+- `Assets/_Projet/Scripts/Restaurant/RestaurantIdentityEvaluator.cs:157, 199, 218, 252, 333, 334, 335, 336` (8)
+- `Assets/_Projet/Scripts/Restaurant/ReviewService.cs:102, 263, 278, 290, 305, 404, 443` (8)
+- `Assets/_Projet/Scripts/Restaurant/TableNumberDisplay.cs:107` (1)
+- `Assets/_Projet/Scripts/Save/SaveManager.cs:961, 1106` (2)
+- `Assets/_Projet/Scripts/StoryEpisodes/StoryEpisodeService.cs:157, 249, 263, 273, 305, 453, 605, 638, 649, 676, 869` (13)
+- `Assets/_Projet/Scripts/UI/AlbumUI.cs:248, 249, 250, 251, 252, 355, 472, 541, 629, 713` (10)
+- `Assets/_Projet/Scripts/UI/BuildUI.cs:75, 236, 241, 378, 381, 462, 475, 488` (8)
+- `Assets/_Projet/Scripts/UI/CharacterCardUI.cs:106` (1)
+- `Assets/_Projet/Scripts/UI/CookStationUI.cs:73, 77, 207, 350, 354, 490` (6)
+- `Assets/_Projet/Scripts/UI/CraftingUI.cs:151, 179` (2)
+- `Assets/_Projet/Scripts/UI/CropSelectionUI.cs:202, 271, 318, 434, 442, 450, 451` (7)
+- `Assets/_Projet/Scripts/UI/DayNightClockUI.cs:214` (1)
+- `Assets/_Projet/Scripts/UI/ExpansionUI.cs:51, 79` (2)
+- `Assets/_Projet/Scripts/UI/FrenzyUI.cs:416` (1)
+- `Assets/_Projet/Scripts/UI/HelperIntroDialogUI.cs:122, 208, 246` (3)
+- `Assets/_Projet/Scripts/UI/HUDController.cs:97, 153, 210, 672, 696, 705, 781, 806` (8)
+- `Assets/_Projet/Scripts/UI/InventoryUI.cs:89, 117, 366, 456, 457` (5)
+- `Assets/_Projet/Scripts/UI/KitchenEquipmentView.cs:53, 54, 60` (3)
+- `Assets/_Projet/Scripts/UI/KitchenStationView.cs:73, 114, 160, 165, 174` (5)
+- `Assets/_Projet/Scripts/UI/LevelUpModalUI.cs:67, 68` (2)
+- `Assets/_Projet/Scripts/UI/MainMenu/AmbientCharacterActor.cs:94, 229` (2)
+- `Assets/_Projet/Scripts/UI/MainMenu/AmbientSpriteAnimator.cs:162` (1)
+- `Assets/_Projet/Scripts/UI/MainMenu/JuicyButton.cs:185` (1)
+- `Assets/_Projet/Scripts/UI/MainMenu/MainMenuJuiceController.cs:172, 173, 176, 184, 192, 200` (6)
+- `Assets/_Projet/Scripts/UI/MainMenuController.cs:111, 117, 118, 126, 132, 133, 142, 144, 151, 153, 163, 189, 199, 205, 211, 245, 279, 481, 489, 495, 503, 509` (22)
+- `Assets/_Projet/Scripts/UI/MarketUI.cs:94, 122, 465, 489` (4)
+- `Assets/_Projet/Scripts/UI/MicrowaveUI.cs:154, 253, 287, 340` (4)
+- `Assets/_Projet/Scripts/UI/MiracleHUDButton.cs:162` (1)
+- `Assets/_Projet/Scripts/UI/Multiplayer/CoopSessionHUD.cs:52, 83, 122, 191, 192` (5)
+- `Assets/_Projet/Scripts/UI/Multiplayer/LiveSalesScoreboardUI.cs:59, 107, 125, 312` (4)
+- `Assets/_Projet/Scripts/UI/Multiplayer/MultiplayerLobbyUI.cs:633, 694, 716` (3)
+- `Assets/_Projet/Scripts/UI/Multiplayer/RecipeTradingUI.cs:58, 90, 337` (3)
+- `Assets/_Projet/Scripts/UI/Music/InGameMusicJukeboxUI.cs:55, 56, 57` (3)
+- `Assets/_Projet/Scripts/UI/NarrativeBubbleUI.cs:109, 118, 358` (3)
+- `Assets/_Projet/Scripts/UI/NPCConversationDialogueUI.cs:126, 141, 157, 215, 222, 229, 430, 431` (8)
+- `Assets/_Projet/Scripts/UI/OrderBoardInitializer.cs:156, 157, 158` (3)
+- `Assets/_Projet/Scripts/UI/OrderBoardService.cs:302, 321, 330, 344, 458` (7)
+- `Assets/_Projet/Scripts/UI/OrderBoardUI.cs:306, 354, 438, 505, 570, 572, 688, 700, 702` (10)
+- `Assets/_Projet/Scripts/UI/OrderCardUI.cs:77` (1)
+- `Assets/_Projet/Scripts/UI/PauseMenuUI.cs:182, 184, 683, 706` (4)
+- `Assets/_Projet/Scripts/UI/PhoneMessageUI.cs:774, 807, 826` (3)
+- `Assets/_Projet/Scripts/UI/PhoneUIController.Apps.cs:44, 180, 286, 322, 323, 394, 425` (7)
+- `Assets/_Projet/Scripts/UI/PhoneUIController.BookMockup.cs:45, 94, 130` (3)
+- `Assets/_Projet/Scripts/UI/PhoneUIController.cs:379, 405, 406, 408, 409, 410, 411, 412, 413, 423, 432, 444, 449, 595, 719, 1241, 1242, 1244, 1329, 1437, 1491, 2151, 2362, 2651, 2657, 2663, 2756, 2908, 2911, 2913, 2938, 3061, 3062, 3063, 3064` (35)
+- `Assets/_Projet/Scripts/UI/PhoneUIController.Mapa.cs:95, 115, 392, 542` (4)
+- `Assets/_Projet/Scripts/UI/PhoneUIController.Milagros.cs:24, 235` (2)
+- `Assets/_Projet/Scripts/UI/PhoneUIController.Missions.cs:670` (1)
+- `Assets/_Projet/Scripts/UI/PhoneUIController.MusicUnified.cs:54, 58` (2)
+- `Assets/_Projet/Scripts/UI/PhoneUIController.RecipeBook.cs:119, 167, 174, 192, 200, 232` (7)
+- `Assets/_Projet/Scripts/UI/PreservationUI.cs:151, 183, 207, 209, 212, 253, 281, 309` (8)
+- `Assets/_Projet/Scripts/UI/QuestHUDTrackerUI.cs:209, 235, 403, 417, 588, 624, 633` (7)
+- `Assets/_Projet/Scripts/UI/QuestUI.cs:129, 157, 393, 394, 395` (5)
+- `Assets/_Projet/Scripts/UI/RadioUI.cs:163, 164, 165, 166, 223, 237` (6)
+- `Assets/_Projet/Scripts/UI/RecipeMasteryUI.cs:208, 212` (2)
+- `Assets/_Projet/Scripts/UI/RestaurantHUDPresentation.cs:49, 239` (2)
+- `Assets/_Projet/Scripts/UI/ServiceRecoveryOptionUI.cs:55, 133` (2)
+- `Assets/_Projet/Scripts/UI/ServiceRecoveryPresenter.cs:85, 253, 263, 280, 407, 448, 485, 503` (8)
+- `Assets/_Projet/Scripts/UI/StaffMenuUI.cs:167, 178, 179, 220, 241, 263, 296, 297, 313, 379, 380, 404, 422, 426` (14)
+- `Assets/_Projet/Scripts/UI/StoryCampaignUI.cs:119, 640, 783, 1020, 1083, 1084, 1195, 1231, 1232` (13)
+- `Assets/_Projet/Scripts/UI/StoryDetailUI.cs:64, 215, 276, 277` (6)
+- `Assets/_Projet/Scripts/UI/TableOrderNotesUI.cs:110, 116, 353, 354, 403` (5)
+- `Assets/_Projet/Scripts/UI/TutorialTargetIndicator.cs:210, 216` (2)
+- `Assets/_Projet/Scripts/UI/TutorialUI.cs:45, 118, 153, 189, 257, 313, 342, 388` (8)
+- `Assets/_Projet/Scripts/UI/UIFontHelper.cs:78, 189` (2)
+- `Assets/_Projet/Scripts/UI/VendorUI.cs:113, 126, 158, 210, 219, 244, 268, 308, 317, 341, 449, 580, 707, 772, 823, 826, 827, 828, 829, 841, 842, 947, 948, 957, 1007, 1021, 1037, 1122` (28)
+- `Assets/_Projet/Scripts/Urban/FastTravelStop.cs:129, 214` (2)
+- `Assets/_Projet/Scripts/Urban/MoteCartVendor.cs:54, 123` (2)
+- `Assets/_Projet/Scripts/Urban/PlazaGabrielaMistralManager.cs:162` (1)
+- `Assets/_Projet/Scripts/Urban/StallVisualStateController.cs:77, 78, 83, 84, 89, 90, 95, 96, 101, 102` (10)
+- `Assets/_Projet/Scripts/Urban/StreetLampController.cs:142, 143, 145, 210, 212` (5)
+- `Assets/_Projet/Scripts/Urban/VicunaCityWorldManager.cs:271, 299, 300, 384, 419, 420` (7)
+- `Assets/_Projet/Scripts/Urban/VicunaPedestrianSpawner.cs:199, 382, 541, 543, 544` (5)
+- `Assets/_Projet/Scripts/Urban/WindowLightController.cs:51, 52, 53, 54, 59, 60, 61, 62, 67, 68, 69, 70, 75, 76, 77, 78` (16)
+- `Assets/_Projet/Scripts/Workers/WorkerController.cs:112, 117, 135, 402, 425, 426, 464, 492, 580, 582, 658, 693` (12)

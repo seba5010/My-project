@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+ ### 2026-12-17 - subq-savant (SubQ Savant 1.4 Free): VDC-L3-02 -> ENTREGADA_PARA_REVISION
+ 
+ Files touched:
+ - `Assets/_Projet/Scripts/Core/Editor/EconomySimulator.cs`: simulador de solo lectura extendido (se conserv├│ toda la 
+API p├║blica previa): men├║ `Tools/Villa del Chef/QA/Simulador econ├│mico`, `RunEconomyBatch()` est├ítico sin 
+`EditorApplication.Exit` (R30), CSV por nivel, RESUMEN con propuesta de curva y de recompensas, lectura de `QuestSO` y 
+de la curva de XP de `ProgressionManager`, mobiliario inicial de 4 mesas y proyecciones acumuladas de compra.
+
+> build ┬À subq-savant-1.4-free
+[0mÔ£▒ [0mGrep "private void RegisterWallObstacles" [90min Assets/_Projet/Scripts/Building/GridManager.cs ┬À 0 
+matches[0m
+> build ┬À subq-savant-1.4-free
+[0mÔ£▒ [0mGrep "RegisterWallObstacles" [90min Assets/_Projet/Scripts/Building/GridManager.cs ┬À 2 matches[0m
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Building/GridManager.cs [90m[limit=50, offset=168][0m
+> build ┬À subq-savant-1.4-free
+[0mÔ£▒ [0mGrep "Assert\.IsNull\(microwave\.transform\.parent\)" [90min 
+Assets/_Projet/Scripts/Core/Editor/SuperficiesEditModeTests.cs ┬À 0 matches[0m
+[0mÔ£▒ [0mGrep "DetachAllOccupants" [90min Assets ┬À 3 matches[0m
+> build ┬À subq-savant-1.4-free
+He terminado la correcci├│n. Resumen de lo entregado:
+
+## Diagn├│stico
+La prueba reescrita en `FIX_P37` ┬ºC3 destru├¡a el `FurnitureSocketHost` a mano. En la ruta real del juego (`BuildManager`), vender/almacenar/mover un mueble destru├¡a la jerarqu├¡a completa y el `OnDestroy` del padre ya no pod├¡a rescatar al hijo; adem├ís la operaci├│n estaba **bloqueada** con "Retira primero los objetos de la mesa".
+
+## Correcciones
+- **`FurnitureSocketHost.cs`**: nuevo `DetachAllOccupants(bool markAwaiting)` que desvincula los ocupantes (salta platos, que son responsabilidad de `Table`/`DeliveryCounter`) sin destruirlos.
+- **`GridObject.cs`**: `ClearSocketSurface` marca `AwaitingSurface` con `IsCounterAppliance` (incluye procesador/molino/frascos), no solo `IsCountertop`.
+- **`BuildManager.cs`**: `StartMovingObject`, `SellObject` y `StoreObject` desvinculan los objetos apoyados (helper `DetachSocketOccupantsBeforeRemoval`) **despu├®s de las guardas y antes** de mover/destruir/almacenar. El mueble almacenado vuelve a `pendingFurnitureToPlace`; los aparatos quedan vivos en `AwaitingSurface` (recogibles en modo construcci├│n o re-montados al cargar).
+- **`SuperficiesEditModeTests.cs`**: `RemovingTable_DetachesSurfaceObject` ahora usa `SellObject` real; a├▒ad├¡ `StoringTable_...` y `MovingTable_DetachesSurfaceObject_BeforeRelocating` (mueve la mesa con `StartMovingObject` + `TryPlaceObject` sobre una grilla de prueba).
+
+## Archivos
+- `Assets/_Projet/Scripts/Restaurant/FurnitureSocketHost.cs`
+- `Assets/_Projet/Scripts/Building/GridObject.cs`
+- `Assets/_Projet/Scripts/Building/BuildManager.cs`
+- `Assets/_Projet/Scripts/Core/Editor/SuperficiesEditModeTests.cs`
+- `Reports/L4_12/AGY/RETIRAR_MESA.md` (nuevo)
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (entrada al final)
+
+**Unity/compilaci├│n no ejecutados** (regla del brief y sin terminal): verifiqu├® est├íticamente releyendo los archivos, firmas usadas, `#if` y balance de llaves. Queda pendiente la corrida EditMode completa en la revisi├│n.

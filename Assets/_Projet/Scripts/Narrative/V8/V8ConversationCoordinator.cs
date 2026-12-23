@@ -81,6 +81,7 @@ namespace VillaDelChef.Narrative.V8
         private bool _activeCompleted;
         private int _requestSequence;
         private int _ambientDay = -1;
+        private VicunaPedestrianSpawner _cachedPedestrianSpawner;
 
         public bool IsBusy => _active != null || _queue.Count > 0;
         public int PendingCount => _queue.Count + (_active != null ? 1 : 0);
@@ -802,9 +803,18 @@ namespace VillaDelChef.Narrative.V8
                 yield return new WaitForSecondsRealtime(UnityEngine.Random.Range(18f, 28f));
                 if (!Application.isPlaying) yield break;
                 if (V8GameplayState.IsBlocked || IsBusy) continue;
-                if (UnityEngine.Object.FindAnyObjectByType<VicunaPedestrianSpawner>() == null) continue;
+                if (GetPedestrianSpawner() == null) continue;
                 TryStartAmbientConversation();
             }
+        }
+
+        private VicunaPedestrianSpawner GetPedestrianSpawner()
+        {
+            // La búsqueda en escena se hacía en cada vuelta del bucle ambiental.
+            // Se cachea y, si el objeto fue destruido, == null fuerza a buscarlo de nuevo.
+            if (_cachedPedestrianSpawner == null)
+                _cachedPedestrianSpawner = UnityEngine.Object.FindAnyObjectByType<VicunaPedestrianSpawner>();
+            return _cachedPedestrianSpawner;
         }
 
         private void TryStartAmbientConversation()

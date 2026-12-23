@@ -1,7 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using VillaDelChef.Core;
 using VillaDelChef.Save;
+using VillaDelChef.UI;
 
 namespace VillaDelChef.NPC
 {
@@ -41,7 +43,8 @@ namespace VillaDelChef.NPC
         private static string _currentShopID = "shop_elena";
         private static string _currentShopName = "Verdulería de Elena";
         private static string _currentNPCID = "npc_elena";
-        private static string _returnSceneName = CitySceneName;
+        // Tras reiniciar, leer la escena guardada junto a las coordenadas de PlayerPrefs.
+        private static string _returnSceneName;
         private static Vector3 _returnPosition = new Vector3(0f, 19f, 0f);
         private static bool _hasReturnPosition = false;
         private static Vector3 _lastCityPosition = DefaultCityRestaurantSpawn;
@@ -150,6 +153,7 @@ namespace VillaDelChef.NPC
         }
 
         public static bool IsTransitioning { get; private set; }
+        internal static bool PendingInteriorEntry { get; set; }
 
         static ShopTransitionManager()
         {
@@ -279,11 +283,28 @@ namespace VillaDelChef.NPC
         /// </summary>
         public static bool ConsumePendingSpawnPosition(string activeSceneName, out Vector3 spawnPos)
         {
+            // Continuar con la ciudad cerrada prevalece sobre un retorno urbano de otra sesión.
+            if (PendingInteriorEntry && string.Equals(activeSceneName, RestaurantSceneName, StringComparison.OrdinalIgnoreCase))
+            {
+                PendingInteriorEntry = false;
+                if (HasReturnPosition) HasReturnPosition = false;
+                spawnPos = DefaultRestaurantInteriorSpawn;
+                return true;
+            }
+
             if (HasReturnPosition)
             {
-                spawnPos = ReturnPosition;
+                string destination = ReturnSceneName;
+                if (string.Equals(destination, activeSceneName, StringComparison.OrdinalIgnoreCase) ||
+                    SceneAvailability.CanLoad(destination))
+                {
+                    spawnPos = ReturnPosition;
+                    HasReturnPosition = false;
+                    return true;
+                }
+
+                // Retorno heredado de una build con escenas que ya no están disponibles.
                 HasReturnPosition = false;
-                return true;
             }
 
             if (string.Equals(activeSceneName, CitySceneName, StringComparison.OrdinalIgnoreCase) &&
@@ -297,9 +318,51 @@ namespace VillaDelChef.NPC
             return false;
         }
 
+        private static bool CanEnterUrbanScene(string sceneName, Vector3? warningPosition = null)
+        {
+            bool available = SceneAvailability.CanLoad(sceneName);
+            if (CityAccessConfig.IsCityAccessAllowed(out string reason))
+            {
+                if (available) return true;
+                reason = "Próximamente";
+            }
+
+            ShowAccessWarning(reason, warningPosition);
+            return false;
+        }
+
+        private static GameObject accessWarning;
+
+        internal static void ShowAccessWarning(string message, Vector3? position = null)
+        {
+            if (!Application.isPlaying) return;
+            // ShopInteriorController suspende los demás canvas, incluido el de textos flotantes.
+            if (position.HasValue && FloatingTextManager.Instance != null)
+            {
+                FloatingTextManager.Instance.ShowWarning(message, position.Value);
+                return;
+            }
+
+            if (accessWarning != null) return;
+            accessWarning = new GameObject("CityAccessWarning", typeof(Canvas));
+            var canvas = accessWarning.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 32000;
+            var label = new GameObject("Message", typeof(UnityEngine.UI.Text)).GetComponent<UnityEngine.UI.Text>();
+            label.transform.SetParent(accessWarning.transform, false);
+            label.rectTransform.anchorMin = new Vector2(0.05f, 0.60f);
+            label.rectTransform.anchorMax = new Vector2(0.95f, 0.85f);
+            label.rectTransform.sizeDelta = Vector2.zero;
+            label.alignment = TextAnchor.MiddleCenter;
+            label.text = message;
+            UIFontHelper.ApplyCozyStyle(label, 20, Color.white, true);
+            UnityEngine.Object.Destroy(accessWarning, 2f);
+        }
+
         public static bool EnterShop(string shopId, string shopName, string npcId, Vector3 exteriorPlayerPos)
         {
             if (IsTransitioning) return false;
+            if (!CanEnterUrbanScene(ShopInteriorSceneName, exteriorPlayerPos + Vector3.up)) return false;
             string activeName = SceneManager.GetActiveScene().name;
             if (string.Equals(activeName, ShopInteriorSceneName, StringComparison.OrdinalIgnoreCase))
             {
@@ -342,6 +405,9 @@ namespace VillaDelChef.NPC
                 targetScene = CitySceneName;
             }
 
+            if (!string.Equals(targetScene, RestaurantSceneName, StringComparison.OrdinalIgnoreCase) &&
+                !CanEnterUrbanScene(targetScene)) return false;
+
             if (string.Equals(SceneManager.GetActiveScene().name, targetScene, StringComparison.OrdinalIgnoreCase))
             {
                 return false;
@@ -367,7 +433,7 @@ namespace VillaDelChef.NPC
         /// </summary>
         public static bool ExitRestaurantToVicuna(Vector3? citySpawnOverride = null)
         {
-            if (IsTransitioning) return false;
+            if (IsTransitioning || !CanEnterUrbanScene(CitySceneName)) return false;
             if (string.Equals(SceneManager.GetActiveScene().name, CitySceneName, StringComparison.OrdinalIgnoreCase))
             {
                 return false;
@@ -421,10 +487,11 @@ namespace VillaDelChef.NPC
         /// </summary>
         public static void ResetTransitionStateForTests()
         {
+            PendingInteriorEntry = false;
             IsTransitioning = false;
             _hasReturnPosition = false;
             _hasCityPosition = false;
-            _returnSceneName = CitySceneName;
+            _returnSceneName = null;
             _returnPosition = new Vector3(0f, 19f, 0f);
             _lastCityPosition = DefaultCityRestaurantSpawn;
             PlayerPrefs.DeleteKey(PrefHasReturn);

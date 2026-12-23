@@ -29,28 +29,34 @@ namespace VillaDelChef.Core
             }
         }
 
-        private static void SafeInvokeAction(Action evt, string name)
+        internal static void SafeInvokeAction(Action evt, string name)
         {
             if (evt == null) return;
             SafeInvoke(evt, name, d => ((Action)d)());
         }
 
-        private static void SafeInvokeAction<T>(Action<T> evt, T arg, string name)
+        internal static void SafeInvokeAction<T>(Action<T> evt, T arg, string name)
         {
             if (evt == null) return;
             SafeInvoke(evt, name, d => ((Action<T>)d)(arg));
         }
 
-        private static void SafeInvokeAction<T1, T2>(Action<T1, T2> evt, T1 a1, T2 a2, string name)
+        internal static void SafeInvokeAction<T1, T2>(Action<T1, T2> evt, T1 a1, T2 a2, string name)
         {
             if (evt == null) return;
             SafeInvoke(evt, name, d => ((Action<T1, T2>)d)(a1, a2));
         }
 
-        private static void SafeInvokeAction<T1, T2, T3>(Action<T1, T2, T3> evt, T1 a1, T2 a2, T3 a3, string name)
+        internal static void SafeInvokeAction<T1, T2, T3>(Action<T1, T2, T3> evt, T1 a1, T2 a2, T3 a3, string name)
         {
             if (evt == null) return;
             SafeInvoke(evt, name, d => ((Action<T1, T2, T3>)d)(a1, a2, a3));
+        }
+
+        internal static void SafeInvokeAction<T1, T2, T3, T4>(Action<T1, T2, T3, T4> evt, T1 a1, T2 a2, T3 a3, T4 a4, string name)
+        {
+            if (evt == null) return;
+            SafeInvoke(evt, name, d => ((Action<T1, T2, T3, T4>)d)(a1, a2, a3, a4));
         }
 
         // Economy & Progression
@@ -73,12 +79,32 @@ namespace VillaDelChef.Core
         public static event Action<string, int> OnInventoryUpdated;
         public static void TriggerInventoryUpdated(string itemID, int count) => SafeInvokeAction(OnInventoryUpdated, itemID, count, nameof(OnInventoryUpdated));
 
+        // El pedido conserva el ID solicitado, incluso si viaja congelado o sigue en camino.
+        public static event Action<string, int> OnPhoneShopPurchased;
+        public static void TriggerPhoneShopPurchased(string itemID, int quantity) => SafeInvokeAction(OnPhoneShopPurchased, itemID, quantity, nameof(OnPhoneShopPurchased));
+
+        // ID real en inventario tras guardar la entrega directa o el retiro del buzón.
+        public static event Action<string, int> OnPhoneShopDelivered;
+        public static void TriggerPhoneShopDelivered(string itemID, int quantity) => SafeInvokeAction(OnPhoneShopDelivered, itemID, quantity, nameof(OnPhoneShopDelivered));
+
+        // Phone Shop (FIX_TEST_TUTORIAL: el paquete solo llega al inventario al reclamarlo en el buzón)
+        public static event Action<string, int> OnPhoneShopParcelClaimed;
+        public static void TriggerPhoneShopParcelClaimed(string itemID, int quantity) => SafeInvokeAction(OnPhoneShopParcelClaimed, itemID, quantity, nameof(OnPhoneShopParcelClaimed));
+
         // Cooking & Kitchen
         public static event Action<object, RecipeSO> OnCookingStarted;
         public static void TriggerCookingStarted(object station, RecipeSO recipe) => SafeInvokeAction(OnCookingStarted, station, recipe, nameof(OnCookingStarted));
 
         public static event Action<object> OnDishReady;
         public static void TriggerDishReady(object dishInstance) => SafeInvokeAction(OnDishReady, dishInstance, nameof(OnDishReady));
+
+        public static event Action<object> OnDishBurnt;
+        public static void TriggerDishBurnt(object station) => SafeInvokeAction(OnDishBurnt, station, nameof(OnDishBurnt));
+
+        // La entrega se acepta antes de comer y pagar. El autor puede irse durante la comida.
+        public static event Action<CustomerSO, Workers.WorkerController> OnDishAccepted;
+        public static void TriggerDishAccepted(CustomerSO customer, Workers.WorkerController server)
+            => SafeInvokeAction(OnDishAccepted, customer, server, nameof(OnDishAccepted));
 
         public static event Action<object, object> OnDishDelivered;
         public static void TriggerDishDelivered(object dishInstance, object table) => SafeInvokeAction(OnDishDelivered, dishInstance, table, nameof(OnDishDelivered));
@@ -131,7 +157,16 @@ namespace VillaDelChef.Core
         public static void TriggerQuestCompleted(QuestSO quest) => SafeInvokeAction(OnQuestCompleted, quest, nameof(OnQuestCompleted));
 
         public static event Action<QuestType, string, int> OnQuestProgressMade;
-        public static void TriggerQuestProgressMade(QuestType type, string targetID, int amount) => SafeInvokeAction(OnQuestProgressMade, type, targetID, amount, nameof(OnQuestProgressMade));
+        public static event Action<QuestType, string, int, string> OnQuestProgressMadeWithOrigin;
+
+        public static void TriggerQuestProgressMade(QuestType type, string targetID, int amount)
+            => TriggerQuestProgressMade(type, targetID, amount, null);
+
+        public static void TriggerQuestProgressMade(QuestType type, string targetID, int amount, string originID)
+        {
+            SafeInvokeAction(OnQuestProgressMadeWithOrigin, type, targetID, amount, originID, nameof(OnQuestProgressMadeWithOrigin));
+            SafeInvokeAction(OnQuestProgressMade, type, targetID, amount, nameof(OnQuestProgressMade));
+        }
 
         public static event Action<QuestSO> OnQuestReadyToClaim;
         public static void TriggerQuestReadyToClaim(QuestSO quest) => SafeInvokeAction(OnQuestReadyToClaim, quest, nameof(OnQuestReadyToClaim));

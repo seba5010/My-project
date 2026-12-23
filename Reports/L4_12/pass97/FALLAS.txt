@@ -1,0 +1,260 @@
+### VillaDelChef.EditorTests.FixCh06RadioEditModeTests.RadioManagers_StaticInstances_AreIndependentPerType
+System.Reflection.TargetException : Non-static method requires a target.
+TearDown : System.Reflection.TargetException : Non-static method requires a target.
+at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00019] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at NUnit.Framework.Internal.Reflect.InvokeMethod (System.Reflection.MethodInfo method, System.Object fixture, System.Object[] args) [0x00053] in <8b63e8ac0a4746599ed207982825ae6c>:0 
+--TearDown
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00019] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at NUnit.Framework.Internal.Reflect.InvokeMethod (System.Reflection.MethodInfo method, System.Object fixture, System.Object[] args) [0x00053] in <8b63e8ac0a4746599ed207982825ae6c>:0
+
+### VillaDelChef.EditorTests.MobileAndCameraQualityEditModeTests.T03_CameraController_RelativeZoom_AppliesZoomSpeedAndClamps
+Zoom relativo debe aplicar factor zoomSpeed.
+  Expected: 6.7000000178813934d +/- 0.0099999997764825821d
+  But was:  7.5d
+at VillaDelChef.EditorTests.MobileAndCameraQualityEditModeTests.T03_CameraController_RelativeZoom_AppliesZoomSpeedAndClamps () [0x00066] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MobileAndCameraQualityEditModeTests.cs:116
+
+### VillaDelChef.EditorTests.MobileAndCameraQualityEditModeTests.T04_CameraController_Pan_UncouplesTracking_AndClampsWithinWorldBounds
+Pan debe desacoplar el seguimiento automático para exploración libre.
+  Expected: False
+  But was:  True
+at VillaDelChef.EditorTests.MobileAndCameraQualityEditModeTests.T04_CameraController_Pan_UncouplesTracking_AndClampsWithinWorldBounds () [0x0009b] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MobileAndCameraQualityEditModeTests.cs:149
+
+### VillaDelChef.EditorTests.MobileLayoutEditModeTests.TouchStartedOnWorld_At20x9_PansCamera
+Arrastrar desde el mundo debe activar el paneo.
+  Expected: False
+  But was:  True
+at VillaDelChef.EditorTests.MobileLayoutEditModeTests.TouchStartedOnWorld_At20x9_PansCamera () [0x0006d] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MobileLayoutEditModeTests.cs:347
+
+### VillaDelChef.EditorTests.MobilePassL403EditModeTests.R32_TouchInputManager_TouchStartedOnWorld_PansCameraNormally
+Arrastrar desde el mundo debe activar paneo de cámara.
+  Expected: False
+  But was:  True
+at VillaDelChef.EditorTests.MobilePassL403EditModeTests.R32_TouchInputManager_TouchStartedOnWorld_PansCameraNormally () [0x00102] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MobilePassL403EditModeTests.cs:197
+
+### VillaDelChef.EditorTests.QaBurbujasClientesEditModeTests.T4_OrderBubble_HidesOnDisableAndDoesNotDuplicateOnEnsure
+La burbuja debe ocultarse al desactivar/ir el cliente.
+  Expected: False
+  But was:  True
+at VillaDelChef.EditorTests.QaBurbujasClientesEditModeTests.T4_OrderBubble_HidesOnDisableAndDoesNotDuplicateOnEnsure () [0x000a9] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaBurbujasClientesEditModeTests.cs:118
+
+### VillaDelChef.EditorTests.QaComandasEditModeTests.T1_OrderBoardProgrammatic_DefaultsClosed_HasRectMask2D_AndMin14PtFonts(2400.0f,1080.0f)
+System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: OrderBoardCanvas. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaComandasEditModeTests.InvokeStaticPrivate (System.Type type, System.String methodName, System.Object[] args) [0x0001f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaComandasEditModeTests.cs:256 
+  at VillaDelChef.EditorTests.QaComandasEditModeTests.T1_OrderBoardProgrammatic_DefaultsClosed_HasRectMask2D_AndMin14PtFonts (System.Single width, System.Single height) [0x00000] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaComandasEditModeTests.cs:55 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlag
+
+### VillaDelChef.EditorTests.QaComandasEditModeTests.T1_OrderBoardProgrammatic_DefaultsClosed_HasRectMask2D_AndMin14PtFonts(1280.0f,720.0f)
+System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: OrderBoardCanvas. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaComandasEditModeTests.InvokeStaticPrivate (System.Type type, System.String methodName, System.Object[] args) [0x0001f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaComandasEditModeTests.cs:256 
+  at VillaDelChef.EditorTests.QaComandasEditModeTests.T1_OrderBoardProgrammatic_DefaultsClosed_HasRectMask2D_AndMin14PtFonts (System.Single width, System.Single height) [0x00000] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaComandasEditModeTests.cs:55 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlag
+
+### VillaDelChef.EditorTests.QaComandasEditModeTests.T1_OrderBoardProgrammatic_DefaultsClosed_HasRectMask2D_AndMin14PtFonts(1920.0f,1080.0f)
+System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: OrderBoardCanvas. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaComandasEditModeTests.InvokeStaticPrivate (System.Type type, System.String methodName, System.Object[] args) [0x0001f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaComandasEditModeTests.cs:256 
+  at VillaDelChef.EditorTests.QaComandasEditModeTests.T1_OrderBoardProgrammatic_DefaultsClosed_HasRectMask2D_AndMin14PtFonts (System.Single width, System.Single height) [0x00000] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaComandasEditModeTests.cs:55 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlag
+
+### VillaDelChef.EditorTests.QaComandasEditModeTests.T2_OrderBoard_CloseButtonSetAsLastSiblingAfterRefresh_AndCardsRemovedWithoutOrphans
+System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: OrderBoardCanvas. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaComandasEditModeTests.InvokeStaticPrivate (System.Type type, System.String methodName, System.Object[] args) [0x0001f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaComandasEditModeTests.cs:256 
+  at VillaDelChef.EditorTests.QaComandasEditModeTests.T2_OrderBoard_CloseButtonSetAsLastSiblingAfterRefresh_AndCardsRemovedWithoutOrphans () [0x00000] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaComandasEditModeTests.cs:93 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflect
+
+### VillaDelChef.EditorTests.QaGamepadEditModeTests.HUDController_HandleGamepadModalInput_SelectsInitialButtonInOpenModal
+Expected: <InvFirstBtn_HUD (UnityEngine.GameObject)>
+  But was:  null
+
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+at VillaDelChef.EditorTests.QaGamepadEditModeTests.HUDController_HandleGamepadModalInput_SelectsInitialButtonInOpenModal () [0x000a6] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaGamepadEditModeTests.cs:229
+
+--TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaGamepadEditModeTests.SetStaticMember (System.Type type, System.String memberName, System.Object value) [0x00013] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaGamepadEditModeTests.cs:267 
+  at VillaDelChef.EditorTests.QaGamepadEditModeTests.TearDown () [0x00020] in D:\escritorio\juego creado\My projec
+
+### VillaDelChef.EditorTests.QaGamepadEditModeTests.PauseMenuUI_PauseAndResume_SetsInitialSelectionAndBlocksWorld
+Expected: False
+  But was:  True
+
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+at VillaDelChef.EditorTests.QaGamepadEditModeTests.PauseMenuUI_PauseAndResume_SetsInitialSelectionAndBlocksWorld () [0x00059] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaGamepadEditModeTests.cs:98
+
+--TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaGamepadEditModeTests.SetStaticMember (System.Type type, System.String memberName, System.Object value) [0x00013] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaGamepadEditModeTests.cs:267 
+  at VillaDelChef.EditorTests.QaGamepadEditModeTests.TearDown () [0x00020] in D:\escritorio\juego creado\My project\Assets\
+
+### VillaDelChef.EditorTests.QaGamepadEditModeTests.PhoneUIController_TogglePhone_OpensAndCloses_AndBlocksWorldWhenOpen
+System.ArgumentException : Set Method not found for 'Instance'
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaGamepadEditModeTests.SetStaticMember (System.Type type, System.String memberName, System.Object value) [0x00013] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaGamepadEditModeTests.cs:267 
+  at VillaDelChef.EditorTests.QaGamepadEditModeTests.PhoneUIController_TogglePhone_OpensAndCloses_AndBlocksWorldWhenOpen () [0x00016] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaGamepadEditModeTests.cs:195 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,
+
+### VillaDelChef.EditorTests.QaGamepadEditModeTests.PlayerController_OnDisable_ResetsMovementInput_NoStuckWalkOnDisconnect
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+--TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaGamepadEditModeTests.SetStaticMember (System.Type type, System.String memberName, System.Object value) [0x00013] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaGamepadEditModeTests.cs:267 
+  at VillaDelChef.EditorTests.QaGamepadEditModeTests.TearDown () [0x00020] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaGamepadEditModeTests.cs:37 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflect
+
+### VillaDelChef.EditorTests.QaGamepadEditModeTests.StickDeadzone_EliminatesDriftAndRescalesActiveRange
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+--TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaGamepadEditModeTests.SetStaticMember (System.Type type, System.String memberName, System.Object value) [0x00013] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaGamepadEditModeTests.cs:267 
+  at VillaDelChef.EditorTests.QaGamepadEditModeTests.TearDown () [0x00020] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaGamepadEditModeTests.cs:37 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflect
+
+### VillaDelChef.EditorTests.QaGamepadEditModeTests.UIInputFocusGuard_BlocksWorldAndSelectsInitialButton_ForRestaurantModals
+Expected: <InvFirstBtn (UnityEngine.GameObject)>
+  But was:  null
+
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+at VillaDelChef.EditorTests.QaGamepadEditModeTests.UIInputFocusGuard_BlocksWorldAndSelectsInitialButton_ForRestaurantModals () [0x0009c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaGamepadEditModeTests.cs:137
+
+--TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaGamepadEditModeTests.SetStaticMember (System.Type type, System.String memberName, System.Object value) [0x00013] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaGamepadEditModeTests.cs:267 
+  at VillaDelChef.EditorTests.QaGamepadEditModeTests.TearDown () [0x00020] in D:\escritorio\juego creado\My pro
+
+### VillaDelChef.EditorTests.QaInventarioUiEditModeTests.InventoryAndBuild_DoNotOpenOverTutorialOrPhone
+Expected: True
+  But was:  False
+at VillaDelChef.EditorTests.QaInventarioUiEditModeTests.InventoryAndBuild_DoNotOpenOverTutorialOrPhone () [0x000d9] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaInventarioUiEditModeTests.cs:255
+
+### VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.MasteryCardsAndTooltip_Min14Pt_RectMask2D_AndNonOverlappingLayout(2400.0f,1080.0f)
+Ancho de titulo debe ser >= 250 px.
+  Expected: greater than or equal to 250.0f
+  But was:  -96.0f
+at VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.MasteryCardsAndTooltip_Min14Pt_RectMask2D_AndNonOverlappingLayout (System.Single width, System.Single height) [0x001b1] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaMaestriaUiEditModeTests.cs:149
+
+### VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.MasteryCardsAndTooltip_Min14Pt_RectMask2D_AndNonOverlappingLayout(1280.0f,720.0f)
+Ancho de titulo debe ser >= 250 px.
+  Expected: greater than or equal to 250.0f
+  But was:  -96.0f
+at VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.MasteryCardsAndTooltip_Min14Pt_RectMask2D_AndNonOverlappingLayout (System.Single width, System.Single height) [0x001b1] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaMaestriaUiEditModeTests.cs:149
+
+### VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.MasteryCardsAndTooltip_Min14Pt_RectMask2D_AndNonOverlappingLayout(1920.0f,1080.0f)
+Ancho de titulo debe ser >= 250 px.
+  Expected: greater than or equal to 250.0f
+  But was:  -96.0f
+at VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.MasteryCardsAndTooltip_Min14Pt_RectMask2D_AndNonOverlappingLayout (System.Single width, System.Single height) [0x001b1] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaMaestriaUiEditModeTests.cs:149
+
+### VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.MasteryUI_BlocksOpeningWhenTutorialIsActive
+Debe detectar tutorial activo.
+  Expected: True
+  But was:  False
+at VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.MasteryUI_BlocksOpeningWhenTutorialIsActive () [0x00078] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaMaestriaUiEditModeTests.cs:219
+
+### VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.RecipeLockTooltip_HidesOnDisable_SoItNeverSticksAfterClosingPanel
+Tooltip debe ocultarse en OnDisable para no quedar pegado al cerrar el panel.
+  Expected: False
+  But was:  True
+at VillaDelChef.EditorTests.QaMaestriaUiEditModeTests.RecipeLockTooltip_HidesOnDisable_SoItNeverSticksAfterClosingPanel () [0x0008e] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaMaestriaUiEditModeTests.cs:256
+
+### VillaDelChef.EditorTests.QaTactilEditModeTests.CameraController2D_AllowsConstructionPanAndZoom_BlocksOpenPhone
+Expected: False
+  But was:  True
+at VillaDelChef.EditorTests.QaTactilEditModeTests.CameraController2D_AllowsConstructionPanAndZoom_BlocksOpenPhone () [0x000a7] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTactilEditModeTests.cs:98
+
+### VillaDelChef.EditorTests.QaTactilEditModeTests.MobileTouchControlsUI_AllowsConstructionJoystick_ResetsWithPhone
+Expected: not equal to (0.00, 0.00)
+  But was:  (0.00, 0.00)
+at VillaDelChef.EditorTests.QaTactilEditModeTests.MobileTouchControlsUI_AllowsConstructionJoystick_ResetsWithPhone () [0x000d7] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTactilEditModeTests.cs:168
+
+### VillaDelChef.EditorTests.QaTactilEditModeTests.UIInputFocusGuard_AllowsBuilding_BlocksOpenPhone
+Expected: False
+  But was:  True
+at VillaDelChef.EditorTests.QaTactilEditModeTests.UIInputFocusGuard_AllowsBuilding_BlocksOpenPhone () [0x00000] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTactilEditModeTests.cs:53
+
+### VillaDelChef.EditorTests.QaTelLanzadorEditModeTests.MilagrosApp_ExplainsWhyUnavailable_AndPreventsDoubleTapOnEquip
+Expected: String containing "recarga"
+  But was:  "no disponible durante una partida chef vs chef."
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual, System.String message, System.Object[] args) [0x00008] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual) [0x00001] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at VillaDelChef.EditorTests.QaTelLanzadorEditModeTests.MilagrosApp_ExplainsWhyUnavailable_AndPreventsDoubleTapOnEquip () [0x00162] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTelLanzadorEditModeTests.cs:236
+
+### VillaDelChef.EditorTests.QaTutorialUiEditModeTests.PanelRelocates_WhenOverlappingUITarget
+El panel del tutorial debe reubicarse para no tapar el botón objetivo.
+  Expected: False
+  But was:  True
+at VillaDelChef.EditorTests.QaTutorialUiEditModeTests.PanelRelocates_WhenOverlappingUITarget () [0x0017d] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTutorialUiEditModeTests.cs:135
+
+### VillaDelChef.EditorTests.RevMesasSillasEditModeTests.T13_BuildTouch_PanCancelAndUIKeepSelection_DragAndTapPlaceOnce
+Expected: False
+  But was:  True
+at VillaDelChef.EditorTests.RevMesasSillasEditModeTests.T13_BuildTouch_PanCancelAndUIKeepSelection_DragAndTapPlaceOnce () [0x0018a] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Building\Editor\RevMesasSillasEditModeTests.cs:503
+
+### VillaDelChef.EditorTests.SaveManagerLifecycleEditModeTests.CorruptPrimary_RestoresBackup_WithoutDeletingFiles
+Expected: 888
+  But was:  250000
+at VillaDelChef.EditorTests.SaveManagerLifecycleEditModeTests.CorruptPrimary_RestoresBackup_WithoutDeletingFiles () [0x0005a] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Save\Editor\SaveManagerLifecycleEditModeTests.cs:187
+
+### VillaDelChef.EditorTests.SmokeDiaEditModeTests.DosClientesPaganYElCierreMuestraLasVentas
+Expected: True
+  But was:  False
+at VillaDelChef.EditorTests.SmokeDiaEditModeTests.DosClientesPaganYElCierreMuestraLasVentas () [0x000cb] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\SmokeDiaEditModeTests.cs:114
+
+### VillaDelChef.EditorTools.FixSceneLoadedEditModeTests.ShiftSummaryService_Destroy_ClearsSingletonInstance
+Expected: same as <VDC_ShiftSummarySceneLoaded_Test (VillaDelChef.Restaurant.ShiftSummaryService)>
+  But was:  null
+at VillaDelChef.EditorTools.FixSceneLoadedEditModeTests.ShiftSummaryService_Destroy_ClearsSingletonInstance () [0x00017] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FixSceneLoadedEditModeTests.cs:22
+
+### VillaDelChef.EditorTools.QaTransicionesEditModeTests.MainMenuController_RequestScene_LocksButtonsAndPreventsDoubleLoad
+sceneTransitionRunning debe quedar activo durante la carga.
+  Expected: True
+  But was:  False
+at VillaDelChef.EditorTools.QaTransicionesEditModeTests.MainMenuController_RequestScene_LocksButtonsAndPreventsDoubleLoad () [0x00151] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTransicionesEditModeTests.cs:149
+
+### VillaDelChef.EditorTools.QaTransicionesEditModeTests.MainMenuController_Start_ResetsTimeScale_MenuPaused_AndDoesNotDuplicateSaveManager
+No debe duplicar SaveManager cuando ya existe una instancia persistente.
+  Expected: 1
+  But was:  2
+at VillaDelChef.EditorTools.QaTransicionesEditModeTests.MainMenuController_Start_ResetsTimeScale_MenuPaused_AndDoesNotDuplicateSaveManager () [0x000e0] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTransicionesEditModeTests.cs:245
+
+### VillaDelChef.EditorTools.QaTransicionesEditModeTests.PauseMenuUI_SaveAndReturnToMenu_ResetsTimeScale_SavesAndHandlesMissingMenu
+SaveAndReturnToMenu debe guardar la partida antes de intentar volver al menú.
+  Expected: True
+  But was:  False
+at VillaDelChef.EditorTools.QaTransicionesEditModeTests.PauseMenuUI_SaveAndReturnToMenu_ResetsTimeScale_SavesAndHandlesMissingMenu () [0x00129] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTransicionesEditModeTests.cs:217
+
+### VillaDelChef.EditorTools.Tests.QaPrologoUiEditModeTests.MissingSprites_DisableImagesWithoutWhitePlaceholder_AndKeepFlowUsable
+Expected: True
+  But was:  False
+at VillaDelChef.EditorTools.Tests.QaPrologoUiEditModeTests.MissingSprites_DisableImagesWithoutWhitePlaceholder_AndKeepFlowUsable () [0x000ad] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaPrologoUiEditModeTests.cs:278

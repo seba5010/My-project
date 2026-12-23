@@ -1,0 +1,41 @@
+﻿EXIT 0 (model nvidia/stepfun-ai/step-5-preview)
+2,5 s, mosaico de la escena 5), escenas que faltan (ayudante aut├│nomo, pizarra de comandas, cobro con propina), 3 
+textos de reemplazo de m├íximo 6 palabras, ritmo aconsejado de ~80 s, el riesgo "trucho" principal (salto entre 
+captura real y paneles ARTE, fachadas con arte pendiente y destello del Milagro que debe ir detr├ís del mueble por 
+regla 10) y el orden de publicaci├│n en TikTok (1. huertoÔåÆmesa, 2. hora punta cuando exista la captura real del 
+Milagro, 3. elige tu chef).
++  5. No modifiqu├® ni borr├® ning├║n otro archivo, no gener├® ni toqu├® PNG de arte, no ejecut├® Unity ni el motor de 
+video y no ejecut├® comandos git destructivos (`commit`, `push`, `reset`, `checkout`, `clean`).
++- **Supuestos:**
++  - Consulta solo de opini├│n creativa: no hay tarjeta `VDC-L` asignada; la "tarjeta" de trabajo es 
+`CONSENSO_GUION_TRAILER_R4`.
++  - Los `.mp4` de referencia no se reproducen en este entorno; la opini├│n se apoya en los dos documentos del debate 
+y en verificaciones de disco.
++  - El conteo de 30 carpetas de saludo en v2 puede incluir personajes que no forman parte de los 29 amigos jugables; 
+el desfile debe confirmar la lista final contra los `CharacterSO` (regla 4.5 del elenco social).
++- **Pendientes:**
++  - Consolidaci├│n del consenso de ronda 4 por el due├▒o/direcci├│n antes de grabar los clips `GRABAR` pendientes y 
+renderizar el tr├íiler.
++  - El arte y los PNG siguen siendo de Codex; esta respuesta no genera ni toca im├ígenes.
++- **Tests:**
++  - Verificaci├│n est├ítica del archivo: los 8 puntos de `DEBATE_GUION.md` respondidos en orden, los 3 textos 
+propuestos con m├íximo 6 palabras y ausencia de "Vicu├▒a", "Elqui" y "Radio Elqui". Sin cambios de c├│digo, sin 
+ejecutar Unity ni el motor de video.
+
+> build ┬À stepfun-ai/step-5-preview
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=10509][0m
+> build ┬À stepfun-ai/step-5-preview
+Listo. Resumen de lo ejecutado:
+
+**Cumplimiento del protocolo de bit├ícora (┬º13)**
+- Le├¡ `AGENTS.md`, las ├║ltimas ~300 l├¡neas de `Assets/_Projet/Documentation/AI_SESSION_LOG.md` y verifiqu├® mi tarjeta en `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`: no existe tarjeta `VDC-L` para este brief, por lo que us├® el ID `CONSENSO_GUION_TRAILER_R4` (continuidad con las rondas previas).
+
+**Consulta respondida** (solo opini├│n, en espa├▒ol, formato de 8 puntos)
+- Le├¡ `DEBATE_GUION.md` y `GUION_TRAILER_MAESTRO.md` **sin leer las respuestas r4 de las dem├ís IA** (independencia de criterio).
+- Verifiqu├® en disco dos datos que el guion usa: 30 carpetas de saludo en `personajes_saludo_v2/` y la existencia real de los 4 `MiracleSO` en `Resources/Miracles/` (para no afirmar err├│neamente que la escena 12 no es grabable).
+- Escribo mi veredicto **APROBADO CON CAMBIOS** en `video de introduccion/CONSENSO_IA/r4_step.md`: gancho validado con 2 micro-ajustes, escenas a recortar (3ÔåÆ5 s, 9ÔåÆ3 s, 14ÔåÆ2,5 s), escenas que faltan (ayudante aut├│nomo, pizarra de comandas, cobro con propina), 3 textos de reemplazo de Ôëñ6 palabras, ritmo aconsejado ~80 s, el riesgo "trucho" principal (salto entre captura real y paneles ARTE; fachadas con arte pendiente; destello del Milagro detr├ís del mueble por regla 10) y el orden de TikTok (1. huertoÔåÆmesa, 2. hora punta cuando exista la captura del Milagro, 3. elige tu chef).
+
+**Bit├ícora**
+- Agregu├® al final de `AI_SESSION_LOG.md` mi entrada `### 2026-12-16 - OpenCode (Step 5 Preview / stepfun-ai/step-5-preview): CONSENSO_GUION_TRAILER_R4 -> ENTREGADA_PARA_REVISION` con archivos tocados, qu├® hice, supuestos, pendientes y tests. Solo append; no edit├® ni borr├® entradas ajenas.
+
+**L├¡mites respetados:** ├║nico archivo creado `r4_step.md` + el append de bit├ícora; sin commit/push/reset/checkout/clean, sin tocar PNG de arte, sin Unity ni motor de video, sin informes sueltos.

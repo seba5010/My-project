@@ -1,0 +1,7 @@
+TAREA REV_LANZ2_EVENTOS (solo revisión; no escribes archivos). Revisa el cambio LANZ2 del tutorial: el paso 0 (cosechar) ahora también avanza al comprar por teléfono si el huerto exp_crops no está desbloqueado.
+Revisa: 1) que el nuevo evento OnPhoneShopPurchased en GameEvents use SafeInvokeAction (regla R34: GetInvocationList, omitir objetos destruidos, try-catch por suscriptor); 2) que TutorialManager se suscriba y desuscriba simétricamente (sin doble suscripción ni fugas); 3) que el evento se emita solo después de una compra confirmada en PhoneShopService (no si la compra falla o se revierte); 4) cualquier bug lógico en ShouldAdvanceAfterPhonePurchase. Cita líneas reales de lo adjunto. Si algo no se ve en lo adjunto, dilo; no inventes. Máximo 400 palabras, en español.
+@Assets/_Projet/Scripts/Core/GameEvents.cs:20-80
+@Assets/_Projet/Scripts/Managers/TutorialManager.cs:35-165
+@Assets/_Projet/Scripts/Managers/TutorialManager.cs:200-220
+@Assets/_Projet/Scripts/Phone/PhoneShopService.cs:170-200
+@Assets/_Projet/Scripts/Phone/PhoneShopService.cs:320-350

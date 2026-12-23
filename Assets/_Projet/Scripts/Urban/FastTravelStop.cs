@@ -59,7 +59,7 @@ namespace VillaDelChef.URBAN
                     return TutorialLockedMessage;
 
                 int baseFare = ChileEconomyPrices.GetFastTravelFareClp(isMiradorStop);
-                return displayName + "\nMicro / Colectivo ($" + baseFare + " CLP)\n[Tocar]";
+                return displayName + "\nMicro / Colectivo (" + ChileanCurrency.Format(baseFare) + " CLP)\n[Tocar]";
             }
         }
 
@@ -126,7 +126,7 @@ namespace VillaDelChef.URBAN
             if (!IsUnlockedByTutorial())
             {
                 ShowFeedback(TutorialLockedMessage, new Color(1f, 0.85f, 0.35f));
-                AudioManager.Instance?.PlayButtonClick();
+                if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
                 return;
             }
 
@@ -178,7 +178,7 @@ namespace VillaDelChef.URBAN
             EconomyManager economy = economyOverride != null ? economyOverride : EconomyManager.Instance;
             if (economy != null && !economy.SpendCoins(fare))
             {
-                failureReason = "Necesitas $" + fare + " CLP para viajar en micro.";
+                failureReason = "Necesitas " + ChileanCurrency.Format(fare) + " CLP para viajar en micro.";
                 ShowFeedback(failureReason, new Color(1f, 0.55f, 0.4f));
                 return false;
             }
@@ -211,8 +211,8 @@ namespace VillaDelChef.URBAN
                 save.exteriorPosZ = 0f;
             }
 
-            AudioManager.Instance?.PlayCoin();
-            ShowFeedback("Llegaste a " + destination.displayName + " (-$" + fare + " CLP)", new Color(0.55f, 0.95f, 0.65f));
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayCoin();
+            ShowFeedback("Llegaste a " + destination.displayName + " (-" + ChileanCurrency.Format(fare) + " CLP)", new Color(0.55f, 0.95f, 0.65f));
             SafeInvokeCompleted(this, destination, fare);
             return true;
         }

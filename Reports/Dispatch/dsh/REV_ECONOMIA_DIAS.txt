@@ -1,0 +1,10 @@
+REGLAS DEL DIRECTOR PARA NEMOTRON (lee primero; son errores tuyos anteriores):
+1) Dos veces terminaste pensando sin escribir ningun archivo y se perdio todo. ESCRIBE TEMPRANO: en tus primeros 5 pasos crea el informe con lo que sepas y luego lo completas.
+2) Una vez propusiste intercambiar clips de caminata que ya estaban bien. Verifica con evidencia real (abre el archivo, calcula) antes de afirmar.
+3) Trabaja en pasos chicos. El limite de NVIDIA te corta seguido. Ruta con espacios: usa comillas.
+4) SOLO LECTURA: no edites ningun archivo del proyecto; solo escribes tu informe y scripts en Reports/L4_12/ECONOMIA/.
+---
+TAREA REV_ECONOMIA_DIAS (Nemotron, con shell y python). Proyecto Unity 6 Villa del Chef en el directorio actual. Lanzamiento solo restaurante, comedor inicial de 4 mesas de madera. Lee Reports/L4_12/AGY/FIX_PASS47.md y ECONOMIA_CATEGORIAS.md, Assets/_Projet/Scripts/Economy/ChileEconomyPrices.cs y el simulador Assets/_Projet/Scripts/Core/Editor/EconomySimulator.cs.
+Con python simula los primeros 7 dias de juego de un jugador normal: dinero inicial, bono de tutorial, ventas por dia (clientes por dia segun CustomerManager, precio de los platos del menu inicial segun las recetas y ChileEconomyPrices), costo de ingredientes comprados por telefono, recompensas de misiones diarias y bono por nivel. Responde: cuantos dias tarda en poder comprar la primera mesa extra (table_wood 36000) y la primera estacion nueva; si en algun dia el jugador puede quedar sin dinero para comprar ingredientes (bloqueo); si alguna receta del menu inicial da perdida (costo de ingredientes mayor que su precio).
+Escribe el script en Reports/L4_12/ECONOMIA/sim_7dias.py y el informe Reports/L4_12/AGY/REV_ECONOMIA_DIAS.md con la tabla dia por dia, cada supuesto con archivo:linea, y recomendaciones concretas de numeros si algo esta desbalanceado.
+PROHIBIDO: git, borrar o mover archivos, instalar paquetes, ejecutar Unity, editar codigo o assets.

@@ -53,6 +53,8 @@ namespace VillaDelChef.Save
         public bool isBurnt;
         public float readyElapsed;
         public float collectionGraceSeconds;
+        // Opcional. Las partidas anteriores solo guardaban el temporizador de la estación.
+        public ReadyDishSaveEntry readyDish;
         public long startTimestampSeconds;
         public long finishTimestampSeconds;
     }
@@ -61,11 +63,17 @@ namespace VillaDelChef.Save
     public class ReadyDishSaveEntry
     {
         public string recipeID;
+        public List<string> linkedQuestIDs;
         public string appliedDressingID;
         public float dressingTipBonus;
         public float heatLevel = 1.0f;
         public int slotIndex;
         public bool kitchenMasteryCredited;
+        // Campos térmicos opcionales: los saves viejos no los traen y quedan en
+        // Legacy/0, que el mostrador migra sin incrementar reheatCount.
+        public PreparedDishState preservationState = PreparedDishState.Legacy;
+        public long stateChangedTimestampSeconds;
+        public int reheatCount;
     }
 
     [Serializable]
@@ -79,6 +87,15 @@ namespace VillaDelChef.Save
     }
 
     [Serializable]
+    public class WaitingDinerSaveEntry
+    {
+        public int tableX, tableY, chairX, chairY;
+        public string characterID, customerID, recipeID, episodeOrderID, episodeStoryID;
+        public float patience, maxPatience, musicSeconds;
+        public bool manualBonus, worker;
+    }
+
+    [System.Serializable]
     public class TableServingSaveEntry
     {
         public string tableInstanceID = "";
@@ -192,6 +209,10 @@ namespace VillaDelChef.Save
         public int amount;
         public bool isFrozen; // true = ultracongelado (freezer), false = refrigerado
         public long storedTimestampSeconds;
+        // Antigüedad acumulada del perecedero al guardarlo en frío (segundos). Permite
+        // restaurarla al retirar el lote aunque el contador ambiental compartido se haya
+        // reseteado por caducidad de otra unidad del mismo id. Opcional: 0 en saves viejos.
+        public float freshnessTimerSeconds;
     }
 
     public enum PreparedDishState
@@ -228,7 +249,9 @@ namespace VillaDelChef.Save
         public int gridX,gridY,kind,action,amount;
         public string family,operationID,name,inputID,outputID,recipeID;
         public float totalSeconds;
-        public long finishUtc;
+        public float remainingSeconds;
+        public bool hasRemainingSeconds;
+        public long finishUtc; // Compatibilidad con partidas anteriores.
         public bool isReady;
         public StoredPreparedDishEntry preparedDish;
     }
@@ -324,6 +347,7 @@ namespace VillaDelChef.Save
         public List<CookingStationSaveEntry> activeCookingStations = new List<CookingStationSaveEntry>();
         public List<ReadyDishSaveEntry> deliveryCounterDishes = new List<ReadyDishSaveEntry>();
         public List<ReadyDishSaveEntry> kitchenCarriedDishes = new List<ReadyDishSaveEntry>();
+        public List<WaitingDinerSaveEntry> waitingDiners = new List<WaitingDinerSaveEntry>();
         public List<TableServingSaveEntry> tableServings = new List<TableServingSaveEntry>();
         public List<SurfaceSlotHostSaveEntry> surfaceSlotHosts = new List<SurfaceSlotHostSaveEntry>();
         public List<RecipeMasteryEntry> recipeMastery = new List<RecipeMasteryEntry>();
@@ -515,8 +539,8 @@ namespace VillaDelChef.Save
         public List<string> albumNotifiedFlags = new List<string>();
 
         /// <summary>
-        /// Normaliza todas las colecciones nulas a vacÃ­as y objetos nulos a defaults.
-        /// Llamar tras deserializaciÃ³n y antes de usar cualquier dato.
+        /// Inicializa las colecciones y los objetos nulos después de deserializar,
+        /// sin reemplazar los datos de la partida.
         /// </summary>
         public void NormalizeCollections()
         {
@@ -529,6 +553,10 @@ namespace VillaDelChef.Save
             if (recipeMastery == null) recipeMastery = new List<RecipeMasteryEntry>();
             if (activeCookingStations == null) activeCookingStations = new List<CookingStationSaveEntry>();
             if (deliveryCounterDishes == null) deliveryCounterDishes = new List<ReadyDishSaveEntry>();
+            // Servicio en curso (mesas, superficies y comensales en espera).
+            if (waitingDiners == null) waitingDiners = new List<WaitingDinerSaveEntry>();
+            if (tableServings == null) tableServings = new List<TableServingSaveEntry>();
+            if (surfaceSlotHosts == null) surfaceSlotHosts = new List<SurfaceSlotHostSaveEntry>();
             if (inventory == null) inventory = new List<InventoryItemEntry>();
             if (cropPlots == null) cropPlots = new List<CropPlotData>();
             if (quests == null) quests = new List<QuestSaveData>();
@@ -542,6 +570,12 @@ namespace VillaDelChef.Save
             if (craftingStations == null) craftingStations = new List<CraftingStationSaveEntry>();
             if (unlockedExpansions == null) unlockedExpansions = new List<string>();
             if (unlockedRecipes == null) unlockedRecipes = new List<string>();
+            if (unlockedMiracles == null) unlockedMiracles = new List<string>();
+            if (recipeBookFavorites == null) recipeBookFavorites = new List<string>();
+            experimentRecords ??= new();
+            discoveredRecipeFragments ??= new();
+            nicoCollectedMiracleFragmentIds ??= new();
+            v8SocialMemory ??= new();
             if (phoneShopOrders == null) phoneShopOrders = new List<VillaDelChef.Phone.PhoneShopOrder>();
             if (phoneChatMessages == null) phoneChatMessages = new List<VillaDelChef.Phone.PhoneChatMessage>();
             if (phoneCartItems == null) phoneCartItems = new List<VillaDelChef.Phone.PhoneCartLine>();
@@ -550,6 +584,7 @@ namespace VillaDelChef.Save
             if (perishableTrackers == null) perishableTrackers = new List<PerishableTrackerEntry>();
             if (dailyMenuSpecialRecipeIDs == null) dailyMenuSpecialRecipeIDs = new List<string>();
             if (campaignObjectives == null) campaignObjectives = new List<ChapterObjectiveProgressSave>();
+            NormalizeChapterCollections();
             
             // Diccionarios
             if (merchantRelationships == null) merchantRelationships = new Dictionary<string, int>();
@@ -559,6 +594,7 @@ namespace VillaDelChef.Save
             if (notebookPages == null) notebookPages = new Dictionary<string, NotebookPage>();
             if (workerPolicies == null) workerPolicies = new Dictionary<string, string>();
             if (workerBlockReasons == null) workerBlockReasons = new Dictionary<string, int>();
+            if (characterAffinityScores == null) characterAffinityScores = new Dictionary<string, int>();
 
             // Objetos
             if (chefSpecialState == null) chefSpecialState = new VillaDelChef.Restaurant.ChefSpecialState();

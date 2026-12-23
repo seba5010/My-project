@@ -77,6 +77,9 @@ namespace VillaDelChef.Building
             if (Instance == this) Instance = null;
         }
 
+        // Los colliders de la escena ya están activos antes de reconstruir los muebles.
+        private void Start() => KitchenPartitionGridSync.RegisterStaticPartition(this);
+
         public void InitializeGrid()
         {
             cells = new GridCell[gridWidth, gridHeight];
@@ -282,9 +285,19 @@ namespace VillaDelChef.Building
                 {
                     if (IsInsideGrid(x, y))
                     {
-                        cells[x, y].occupyingObject = obj;
-                        if (!cells[x, y].isStaticObstacle)
-                            cells[x, y].isWalkable = !blocksWalkability;
+                        GridCell cell = cells[x, y];
+                        // Una casilla pertenece a un único mueble: nunca se encima otro objeto.
+                        // Los aparatos de encimera comparten la casilla lógica del mueble anfitrión
+                        // mediante SurfaceHost/SocketSurfaceHost, no ocupándola directamente.
+                        if (cell.occupyingObject != null && cell.occupyingObject != obj)
+                        {
+                            string rejectedName = obj != null ? obj.name : "null";
+                            Debug.LogWarning($"[GridManager] Celda ({x},{y}) ya ocupada por '{cell.occupyingObject.name}'; se ignora '{rejectedName}' para evitar solapamiento.");
+                            continue;
+                        }
+                        cell.occupyingObject = obj;
+                        if (!cell.isStaticObstacle)
+                            cell.isWalkable = !blocksWalkability;
                     }
                 }
             }

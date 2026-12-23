@@ -321,7 +321,8 @@ namespace VillaDelChef.Core.Editor
 
                 // Preferir hoja derivada normalizada si existe
                 string derivedMovPath = $"Assets/_Projet/Generated/CharacterSprites/{characterID}/movimientos_rnormal_normalized.png";
-                string effectiveNormalMovPath = File.Exists(derivedMovPath) ? derivedMovPath : normalMovPath;
+                string effectiveNormalMovPath = ResolveNormalSheet(characterID,
+                    File.Exists(derivedMovPath) ? derivedMovPath : normalMovPath);
 
                 string derivedBlackChefMovPath = $"Assets/_Projet/Generated/CharacterSprites/{characterID}/movimientos_rnchef_normalized.png";
                 string effectiveBlackChefMovPath = File.Exists(derivedBlackChefMovPath) ? derivedBlackChefMovPath : blackChefMovPath;
@@ -428,8 +429,17 @@ namespace VillaDelChef.Core.Editor
             Debug.Log($"<color=green><b>[CharacterPipeline] Base de datos completada: {createdOrUpdatedCount} CharacterSO sincronizados con éxito.</b></color>");
         }
 
+        // La prueba de idempotencia pasa la ruta original al regenerar un solo vestuario.
+        private static string ResolveNormalSheet(string characterID, string source)
+        {
+            if (characterID != "amaro") return source;
+            const string reconstructed = "Assets/_Projet/Generated/CharacterSprites/amaro/movimientos_rnormal_reconstructed.png";
+            return File.Exists(reconstructed) ? reconstructed : source;
+        }
+
         public static RuntimeAnimatorController BuildOutfitAnimator(string characterID, string outfitName, string spritesheetPath, string animDir, CharacterSO charSO = null)
         {
+            if (outfitName == "Normal") spritesheetPath = ResolveNormalSheet(characterID, spritesheetPath);
             if (string.IsNullOrEmpty(spritesheetPath))
             {
                 if (outfitName == "Normal")

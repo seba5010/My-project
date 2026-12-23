@@ -1,0 +1,8 @@
+TAREA FRAMES_AUDIT (Codex, ARTE y QA de personajes). Repo: D:\escritorio\juego creado\My project. Todo en español.
+Contexto: el dueño lanzará primero el restaurante y quiere que los frames de TODOS los personajes estén sin defectos. Lee AGENTS.md regla 4 completa y Assets/_Projet/Documentation/SPRITESHEET_INGESTION_GUIDE.md.
+1. Para cada personaje en Assets/_Projet/Generated/CharacterSprites/*/ revisa sus hojas activas (rnormal, chef, Extended): genera la tira QA en Temp/QA_V2/{nombre}/qa_strip_{nombre}.png con línea roja del piso, según la guía.
+2. Detecta automáticamente y luego confirma mirando: frames vacíos o casi vacíos, saltos de altura de cabeza entre frames consecutivos de una misma animación (más de 2 px), pies que no tocan la línea del piso, frames de otro personaje o de otra dirección mezclados, cortes en los bordes de celda, píxeles sueltos lejos del cuerpo, cambios bruscos de color de ropa entre frames. Anomalías ya conocidas a confirmar: Nico frame 9 y Mario frame 14.
+3. Informe Reports/L4_12/FRAMES/AUDITORIA_FRAMES.md: tabla personaje | hoja | frame (fila, columna) | defecto | gravedad, más una lámina PNG por personaje con defectos marcados en rojo en Reports/L4_12/FRAMES/.
+4. NO corrijas ninguna hoja todavía (el dueño decide). Si un arreglo es obvio, deja un candidato corregido SOLO en Assets/_Projet/Documentation/PlanLanzamiento/Arte/Candidatos/FramesFix/{nombre}/ con su comparativa antes y después.
+Prohibido: sobrescribir hojas o .meta existentes, tocar comida Lotes 01-08, memorial y Torre Bauer, .cs y .unity. NO ejecutes Unity. Prohibido commit, push, reset, checkout, clean, stash, borrar archivos.
+Entrada en AI_SESSION_LOG.md: ### 2026-12-17 — Codex — FRAMES_AUDIT — ENTREGADA_PARA_REVISION.

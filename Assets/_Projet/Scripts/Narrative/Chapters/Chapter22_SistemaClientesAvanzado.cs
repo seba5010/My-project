@@ -53,7 +53,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 totalClientesAtendidos = save.totalClientesAtendidos >= 0 ? save.totalClientesAtendidos : 0;
@@ -116,7 +116,7 @@ namespace VillaDelChef.Narrative
             }
 
             // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.totalClientesAtendidos = totalClientesAtendidos;
@@ -160,7 +160,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter22_SistemaClientesAvanzado] CH22 desbloqueado: 100 clientes atendidos");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalClientesAtendidos = totalClientesAtendidos;
@@ -183,18 +183,30 @@ namespace VillaDelChef.Narrative
             int currentPoints = 0;
 
             // Clientes atendidos (60% del progreso)
-            currentPoints += Mathf.RoundToInt(60f * totalClientesAtendidos / clientesMeta); // Max 60% a meta
+            if (clientesMeta > 0)
+            {
+                currentPoints += Mathf.RoundToInt(60f * totalClientesAtendidos / clientesMeta); // Max 60% a meta
+            }
 
             // Distribución por personalidad (25% del progreso)
-            int totalPersonajes = 0;
-            foreach (var kvp in clientesPorPersonalidad)
+            if (totalClientesAtendidos > 0)
             {
-                totalPersonajes += kvp.Value;
+                int totalPersonajes = 0;
+                if (clientesPorPersonalidad != null)
+                {
+                    foreach (var kvp in clientesPorPersonalidad)
+                    {
+                        totalPersonajes += kvp.Value;
+                    }
+                }
+                currentPoints += Mathf.RoundToInt(25f * totalPersonajes / totalClientesAtendidos); // Max 25% a distribución
             }
-            currentPoints += Mathf.RoundToInt(25f * totalPersonajes / totalClientesAtendidos); // Max 25% a distribución
 
             // Historial (15% del progreso)
-            currentPoints += Mathf.RoundToInt(15f * historialClientes.Count / 100f); // Max 15% a 100 clientes
+            if (historialClientes != null)
+            {
+                currentPoints += Mathf.RoundToInt(15f * historialClientes.Count / 100f); // Max 15% a 100 clientes
+            }
 
             return Mathf.Clamp(currentPoints, 0, 100);
         }

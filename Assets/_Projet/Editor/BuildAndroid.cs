@@ -2,9 +2,9 @@ using System;
 using System.IO;
 using System.Linq;
 using UnityEditor;
-using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
+using AndroidSettings = UnityEditor.PlayerSettings.Android;
 
 namespace VillaDelChef.EditorTools
 {
@@ -16,17 +16,9 @@ namespace VillaDelChef.EditorTools
     public static class BuildAndroid
     {
         private const string OutputDirectory = "Builds/Android";
-        private const string PackageName = "VillaDelChef_1.0.0.apk";
+        private const string PackageName = "VillaDelChef_1.0.0";
 
-        public static readonly string[] RequiredScenes =
-        {
-            "Assets/_Projet/Scenes/00_Boot.unity",
-            "Assets/_Projet/Scenes/01_MainMenu.unity",
-            "Assets/_Projet/Scenes/02_Restaurant.unity",
-            "Assets/_Projet/Scenes/03_Prologue.unity",
-            "Assets/_Projet/Scenes/02_Restaurant_Plaza.unity",
-            "Assets/_Projet/Scenes/04_ShopInterior.unity"
-        };
+        public static string[] RequiredScenes => BuildSwitches.RequiredScenes(BuildSwitches.DefaultScope);
 
         [MenuItem("Tools/Villa del Chef/Build/Android APK (Release 1.0)")]
         public static void BuildFromMenu()
@@ -57,28 +49,32 @@ namespace VillaDelChef.EditorTools
                 .Select(scene => scene.path)
                 .ToArray();
 
-            string missingScene = RequiredScenes.FirstOrDefault(
-                required => !enabledScenes.Contains(required));
-
-            if (missingScene != null)
+            var args = System.Environment.GetCommandLineArgs();
+            bool aab = BuildSwitches.UseAab(args);
+            AndroidSdkVersions targetSdk;
+            try
             {
-                Debug.LogError($"[BuildAndroid] Falta una escena obligatoria en Build Settings: {missingScene}");
+                enabledScenes = BuildSwitches.SelectScenes(enabledScenes, args);
+                targetSdk = (AndroidSdkVersions)BuildSwitches.TargetSdk(args);
+            }
+            catch (ArgumentException error)
+            {
+                Debug.LogError($"[BuildAndroid] {error.Message}");
                 Exit(exitAfterBuild, 1);
                 return;
             }
 
             string projectRoot = Directory.GetParent(Application.dataPath).FullName;
             string outputDir = Path.Combine(projectRoot, OutputDirectory);
-            string apkPath = Path.Combine(outputDir, isDevelopment ? "VillaDelChef_1.0.0_Dev.apk" : PackageName);
+            string fileName = PackageName + (isDevelopment ? "_Dev" : "") + (aab ? ".aab" : ".apk");
+            string packagePath = Path.Combine(outputDir, fileName);
 
             Directory.CreateDirectory(outputDir);
 
             // Configurar target de Android y settings de empaquetado
-            EditorUserBuildSettings.buildAppBundle = false; // Generar APK directamente para pruebas físicas
             EditorUserBuildSettings.androidBuildSystem = AndroidBuildSystem.Gradle;
-            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64;
-            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
-            PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
+            AndroidSettings.targetArchitectures = AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64;
+            AndroidSettings.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
 
             var buildOptions = BuildOptions.None;
             if (isDevelopment)
@@ -89,16 +85,36 @@ namespace VillaDelChef.EditorTools
             var options = new BuildPlayerOptions
             {
                 scenes = enabledScenes,
-                locationPathName = apkPath,
+                locationPathName = packagePath,
                 target = BuildTarget.Android,
                 targetGroup = BuildTargetGroup.Android,
                 options = buildOptions
             };
 
-            Debug.Log($"[BuildAndroid] Iniciando compilación Android (Dev={isDevelopment}) en: {apkPath}");
+            Debug.Log($"[BuildAndroid] Iniciando compilación Android (Dev={isDevelopment}) en: {packagePath}");
             Debug.Log($"[BuildAndroid] Escenas ({enabledScenes.Length}): {string.Join(", ", enabledScenes)}");
 
-            BuildReport report = BuildPipeline.BuildPlayer(options);
+            var previousBundle = EditorUserBuildSettings.buildAppBundle;
+            var previousSdk = AndroidSettings.targetSdkVersion;
+            BuildReport report;
+            try
+            {
+                EditorUserBuildSettings.buildAppBundle = aab;
+                AndroidSettings.targetSdkVersion = targetSdk;
+                report = BuildWithOptionalSigning(options);
+            }
+            finally
+            {
+                if (aab) EditorUserBuildSettings.buildAppBundle = previousBundle;
+                if (targetSdk != AndroidSdkVersions.AndroidApiLevelAuto)
+                    AndroidSettings.targetSdkVersion = previousSdk;
+            }
+
+            if (report == null)
+            {
+                Exit(exitAfterBuild, 1);
+                return;
+            }
             BuildSummary summary = report.summary;
 
             Debug.Log(
@@ -107,15 +123,55 @@ namespace VillaDelChef.EditorTools
                 $"Tamaño: {summary.totalSize / (1024f * 1024f):F1} MB | " +
                 $"Duración: {summary.totalTime}");
 
-            if (summary.result == BuildResult.Succeeded && File.Exists(apkPath))
+            if (summary.result == BuildResult.Succeeded && File.Exists(packagePath))
             {
-                Debug.Log($"[BuildAndroid] BUILD OK: {apkPath}");
+                Debug.Log($"[BuildAndroid] BUILD OK: {packagePath}");
                 Exit(exitAfterBuild, 0);
             }
             else
             {
                 Debug.LogError($"[BuildAndroid] BUILD FAILED: {summary.result}");
                 Exit(exitAfterBuild, 1);
+            }
+        }
+
+        private static BuildReport BuildWithOptionalSigning(BuildPlayerOptions options)
+        {
+            string path = System.Environment.GetEnvironmentVariable("VDC_KEYSTORE_PATH");
+            string alias = System.Environment.GetEnvironmentVariable("VDC_KEY_ALIAS");
+            if (string.IsNullOrEmpty(path) && string.IsNullOrEmpty(alias))
+                return BuildPipeline.BuildPlayer(options);
+
+            string storePassword = System.Environment.GetEnvironmentVariable("VDC_KEYSTORE_PASSWORD");
+            string keyPassword = System.Environment.GetEnvironmentVariable("VDC_KEY_PASSWORD");
+            if (!File.Exists(path) || string.IsNullOrWhiteSpace(alias) ||
+                string.IsNullOrEmpty(storePassword) || string.IsNullOrEmpty(keyPassword))
+            {
+                Debug.LogError("[BuildAndroid] Firma incompleta. Revisa el keystore y las variables VDC de firma.");
+                return null;
+            }
+
+            bool previousCustom = AndroidSettings.useCustomKeystore;
+            string previousPath = AndroidSettings.keystoreName;
+            string previousAlias = AndroidSettings.keyaliasName;
+            string previousStorePassword = AndroidSettings.keystorePass;
+            string previousKeyPassword = AndroidSettings.keyaliasPass;
+            try
+            {
+                AndroidSettings.useCustomKeystore = true;
+                AndroidSettings.keystoreName = path;
+                AndroidSettings.keyaliasName = alias;
+                AndroidSettings.keystorePass = storePassword;
+                AndroidSettings.keyaliasPass = keyPassword;
+                return BuildPipeline.BuildPlayer(options);
+            }
+            finally
+            {
+                AndroidSettings.keystoreName = previousPath;
+                AndroidSettings.keyaliasName = previousAlias;
+                AndroidSettings.keystorePass = previousStorePassword;
+                AndroidSettings.keyaliasPass = previousKeyPassword;
+                AndroidSettings.useCustomKeystore = previousCustom;
             }
         }
 

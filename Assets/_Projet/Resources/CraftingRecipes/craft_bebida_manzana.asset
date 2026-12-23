@@ -18,8 +18,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ''
   craftID: craft_bebida_manzana
   recipeName: Jugo de Manzana
-  description: Receta nueva V3; balance inicial revisable. Arte del resultado provisional
-    cuando no existe sprite propio.
+  description: Jugo de manzana fresca, dulce y refrescante, exprimido al momento.
   requiredStation: 8
   icon: {fileID: 21300000, guid: 053b1536ade995e4e8e797bb20f4c25e, type: 3}
   craftTimeSeconds: 6

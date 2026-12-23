@@ -1,0 +1,3 @@
+Script PhoneAppsCaptureRunner.cs creado exitosamente
+Ruta: Assets/_Projet/Scripts/Core/Editor/PhoneAppsCaptureRunner.cs
+Informe: Reports/L4_12/AGY/CAPTURA_TELEFONO.md

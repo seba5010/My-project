@@ -64,16 +64,17 @@ namespace VillaDelChef.Restaurant
 
         public static int GetUnlockedExpansionCount()
         {
+            int saveCount = 0;
             if (SaveManager.Instance != null &&
                 SaveManager.Instance.CurrentSave != null &&
                 SaveManager.Instance.CurrentSave.unlockedExpansions != null)
             {
-                return SaveManager.Instance.CurrentSave.unlockedExpansions.Count;
+                saveCount = SaveManager.Instance.CurrentSave.unlockedExpansions.Count;
             }
 
+            int runtimeCount = 0;
             if (ExpansionManager.Instance != null)
             {
-                int count = 0;
                 var all = ExpansionManager.Instance.GetAllExpansions();
                 if (all != null)
                 {
@@ -81,14 +82,16 @@ namespace VillaDelChef.Restaurant
                     {
                         if (all[i] != null && ExpansionManager.Instance.IsExpansionUnlocked(all[i].expansionID))
                         {
-                            count++;
+                            runtimeCount++;
                         }
                     }
                 }
-                return count;
             }
 
-            return 0;
+            // El SaveData sólo se sincroniza al guardar: justo después de una compra el estado
+            // vivo de ExpansionManager va un paso adelante. Como las expansiones nunca se
+            // revierten, el máximo de ambas fuentes es siempre el recuento real.
+            return Mathf.Max(saveCount, runtimeCount);
         }
 
         public void RefreshVisual()
@@ -126,9 +129,9 @@ namespace VillaDelChef.Restaurant
         {
             if (fallbackSprite != null) return fallbackSprite;
 
-            Sprite loaded = Resources.Load<Sprite>($"Decorations/{FallbackSpriteName}")
-                         ?? Resources.Load<Sprite>($"Exterior/Facades/{FallbackSpriteName}")
-                         ?? Resources.Load<Sprite>(FallbackSpriteName);
+            Sprite loaded = (Resources.Load<Sprite>($"Decorations/{FallbackSpriteName}") is var spriteRef && spriteRef != null ? spriteRef
+                         : (Resources.Load<Sprite>($"Exterior/Facades/{FallbackSpriteName}") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                         : Resources.Load<Sprite>(FallbackSpriteName)));
 #if UNITY_EDITOR
             if (loaded == null)
             {

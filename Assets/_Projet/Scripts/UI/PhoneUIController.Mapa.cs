@@ -13,6 +13,8 @@ namespace VillaDelChef.UI
 {
     public partial class PhoneUIController
     {
+        private static readonly Color MapActionOchre = new Color(0.62f, 0.35f, 0.08f);
+
         [Serializable]
         private class PhoneCityMapJson
         {
@@ -84,6 +86,15 @@ namespace VillaDelChef.UI
         public int MapRenderedPoiCount { get; private set; }
         public int MapRenderedRoadSegmentCount { get; private set; }
 
+        private sealed class CityGateTabVisibility : MonoBehaviour
+        {
+            private void OnEnable()
+            {
+                if (!VillaDelChef.Core.CityAccessConfig.IsCityAccessAllowed(out _))
+                    gameObject.SetActive(false);
+            }
+        }
+
         private void BuildQuickMapTab()
         {
             if (phoneCanvas == null || mapTab != null) return;
@@ -92,8 +103,8 @@ namespace VillaDelChef.UI
             AnchorBottomRight(mapTab, 114f, 40f, new Vector2(isMobile ? -140f : -24f, isMobile ? 102f : 94f));
 
             Image tabImg = mapTab.gameObject.AddComponent<Image>();
-            tabImg.sprite = LoadSprite("UI/HUD/ui_badge_pill_wood")
-                         ?? LoadSprite("UI/Buttons/ui_button_secondary_9slice");
+            tabImg.sprite = (LoadSprite("UI/HUD/ui_badge_pill_wood") is var spriteRef && spriteRef != null ? spriteRef
+                         : LoadSprite("UI/Buttons/ui_button_secondary_9slice"));
             if (tabImg.sprite != null) tabImg.type = Image.Type.Sliced;
             tabImg.color = new Color(0.95f, 0.90f, 0.78f, 0.96f);
 
@@ -112,8 +123,8 @@ namespace VillaDelChef.UI
             hlg.childControlWidth = false;
             hlg.childControlHeight = false;
 
-            Sprite icon = LoadSprite("Urban/Vicuna2026/Marcadores/marcador_espacio_publico")
-                       ?? LoadSprite("UI/Icons/ui_icon_star_3d");
+            Sprite icon = (LoadSprite("Urban/Vicuna2026/Marcadores/marcador_espacio_publico") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                       : LoadSprite("UI/Icons/ui_icon_star_3d"));
             if (icon != null)
             {
                 RectTransform iRt = NewUIObject("MapIcon", mapTab).GetComponent<RectTransform>();
@@ -135,11 +146,33 @@ namespace VillaDelChef.UI
             txt.color = new Color(0.22f, 0.14f, 0.08f, 1f);
             txt.raycastTarget = false;
 
-            mapTab.gameObject.SetActive(!IsBuildModeBlocked);
+            // En lanzamiento la ciudad no existe: ocultar acceso al mapa (gated igual que otros flujos de ciudad).
+            // La pestaña también se auto-oculta si código externo intenta reactivarla mientras la ciudad siga bloqueada.
+            mapTab.gameObject.AddComponent<CityGateTabVisibility>();
+            mapTab.gameObject.SetActive(!IsBuildModeBlocked && VillaDelChef.Core.CityAccessConfig.IsCityAccessAllowed(out _));
         }
 
         public void ShowMapa()
         {
+            if (!VillaDelChef.Core.CityAccessConfig.IsCityAccessAllowed(out _))
+            {
+                // Lanzamiento: ciudad no disponible. Mensaje neutro si se llega a abrir por cualquier ruta.
+                MapRenderedPoiCount = 0;
+                MapRenderedRoadSegmentCount = 0;
+                BeginScreen(View.Mapa, "MAPA");
+                RectTransform lockedCard = AddCard("MapLockedCard", 96, ScreenCreamColor);
+                VerticalLayoutGroup lockedLayout = lockedCard.gameObject.AddComponent<VerticalLayoutGroup>();
+                lockedLayout.padding = new RectOffset(16, 16, 16, 16);
+                lockedLayout.childControlWidth = true;
+                lockedLayout.childControlHeight = true;
+                lockedLayout.childForceExpandWidth = true;
+                lockedLayout.childForceExpandHeight = false;
+                Text lockedMsg = AddLabel(lockedCard, "El mapa de la ciudad estará disponible próximamente.", 15, TextAnchor.MiddleCenter, DarkText, false, 56);
+                lockedMsg.horizontalOverflow = HorizontalWrapMode.Wrap;
+                lockedMsg.verticalOverflow = VerticalWrapMode.Overflow;
+                return;
+            }
+
             BeginScreen(View.Mapa, "MAPA DE VICUÑA 2026");
             EnsureCityMapLoaded();
 
@@ -155,7 +188,7 @@ namespace VillaDelChef.UI
 
             int totalPois = _cachedCityMap != null && _cachedCityMap.pois != null ? _cachedCityMap.pois.Count : 0;
             int totalRoads = _cachedCityMap != null && _cachedCityMap.roads != null ? _cachedCityMap.roads.Count : 0;
-            AddLabel(infoCard, $"Vicuña OSM: {totalRoads} calles  |  {totalPois} POIs verificados", 15, TextAnchor.MiddleLeft, DarkText, true, 22);
+            AddLabel(infoCard, $"Calles: {totalRoads}  |  Puntos de interés: {totalPois}", 15, TextAnchor.MiddleLeft, DarkText, true, 22);
             Text detailLbl = AddLabel(infoCard, _selectedPoiSummary, 13, TextAnchor.UpperLeft, MutedText, false, 34);
             detailLbl.horizontalOverflow = HorizontalWrapMode.Wrap;
 
@@ -265,7 +298,7 @@ namespace VillaDelChef.UI
             CreateMapZoomStrip(mapCard);
 
             // 4. Directorio interactivo de los 7 puestos del bulevar comercial
-            AddLabel(screenContent != null ? screenContent : mapCard, "DIRECTORIO DE TIENDAS Y NAVEGACIÓN (Y = 21)", 14, TextAnchor.MiddleLeft, DarkText, true, 24);
+            AddLabel(screenContent != null ? screenContent : mapCard, "DIRECTORIO DE TIENDAS Y NAVEGACIÓN", 14, TextAnchor.MiddleLeft, DarkText, true, 24);
             foreach (StoreDirectoryEntry store in VicunaStoreDirectory)
             {
                 AddStoreDirectoryRow(store, playerWorld, detailLbl);
@@ -359,9 +392,10 @@ namespace VillaDelChef.UI
                 bool active = string.Equals(_activeMapCategoryFilter, catId, StringComparison.OrdinalIgnoreCase);
                 RectTransform bRt = NewUIObject("Filter_" + catId, row).GetComponent<RectTransform>();
                 Image img = bRt.gameObject.AddComponent<Image>();
+                EnsureTouchHeight(img, row.GetComponent<LayoutElement>().minHeight - hlg.padding.vertical);
                 img.sprite = LoadSprite("UI/Buttons/ui_button_secondary_9slice");
                 if (img.sprite != null) img.type = Image.Type.Sliced;
-                img.color = active ? new Color(0.84f, 0.58f, 0.20f) : new Color(0.45f, 0.34f, 0.26f);
+                img.color = active ? MapActionOchre : new Color(0.45f, 0.34f, 0.26f);
 
                 Button btn = bRt.gameObject.AddComponent<Button>();
                 btn.targetGraphic = img;
@@ -389,7 +423,7 @@ namespace VillaDelChef.UI
 
             Image img = pinGo.GetComponent<Image>();
             string markerName = $"Urban/Vicuna2026/Marcadores/marcador_{poi.category}";
-            Sprite sp = LoadSprite(markerName) ?? LoadSprite("Urban/Vicuna2026/Marcadores/marcador_otros");
+            Sprite sp = (LoadSprite(markerName) is var spriteRef && spriteRef != null ? spriteRef : LoadSprite("Urban/Vicuna2026/Marcadores/marcador_otros"));
             if (sp != null)
             {
                 img.sprite = sp;
@@ -504,9 +538,10 @@ namespace VillaDelChef.UI
             ble.minHeight = ble.preferredHeight = 36f;
 
             Image bImg = btnCol.gameObject.AddComponent<Image>();
+            EnsureTouchHeight(bImg, ble.minHeight);
             bImg.sprite = LoadSprite("UI/Buttons/ui_button_primary_9slice");
             if (bImg.sprite != null) bImg.type = Image.Type.Sliced;
-            bImg.color = guided ? new Color(0.22f, 0.56f, 0.28f) : new Color(0.75f, 0.45f, 0.16f);
+            bImg.color = guided ? new Color(0.22f, 0.56f, 0.28f) : MapActionOchre;
 
             Button btn = btnCol.gameObject.AddComponent<Button>();
             btn.targetGraphic = bImg;
@@ -539,7 +574,7 @@ namespace VillaDelChef.UI
             }
             if (target != null)
             {
-                FloatingTextManager.Instance?.Show($"Destino: {store.title}", target.transform.position + Vector3.up * 2.2f,
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"Destino: {store.title}", target.transform.position + Vector3.up * 2.2f,
                     new Color(1f, 0.92f, 0.45f));
             }
             ShowMapa();

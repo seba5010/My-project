@@ -196,7 +196,7 @@ namespace VillaDelChef.URBAN
             
             SpriteRenderer sr = ped.AddComponent<SpriteRenderer>();
             sr.sortingOrder = 20;
-            Shader unlitShader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+            Shader unlitShader = (Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") is var shaderRef && shaderRef != null ? shaderRef : Shader.Find("Sprites/Default"));
             if (unlitShader != null) sr.sharedMaterial = new Material(unlitShader);
             
             List<CharacterSO> candidates = GetUnreservedCharacters();
@@ -379,7 +379,7 @@ namespace VillaDelChef.URBAN
             _sr = GetComponent<SpriteRenderer>();
             if (_sr == null) _sr = gameObject.AddComponent<SpriteRenderer>();
             _sr.sortingOrder = 20;
-            Shader unlitShader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+            Shader unlitShader = (Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") is var shaderRef && shaderRef != null ? shaderRef : Shader.Find("Sprites/Default"));
             if (unlitShader != null) _sr.sharedMaterial = new Material(unlitShader);
         }
         
@@ -538,10 +538,10 @@ namespace VillaDelChef.URBAN
                 string phrase = PedestrianMusicDialogueCatalog.GetReactionDialogue(Character);
                 int tip = MusicTasteTipPolicy.CalculatePedestrianBonus(charId);
 
-                EconomyManager.Instance?.RecordServiceIncome(0, 0, tip, 0, charId);
+                if (EconomyManager.Instance is var economyManagerRef && economyManagerRef != null) economyManagerRef.RecordServiceIncome(0, 0, tip, 0, charId);
 
-                FloatingTextManager.Instance?.Show(phrase, transform.position + Vector3.up * 1.8f, new Color(0.165f, 0.086f, 0.039f));
-                FloatingTextManager.Instance?.ShowSuccess("♫ ¡Le gustó la música! +" + ChileanCurrency.Format(tip), transform.position + Vector3.up * 2.3f);
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show(phrase, transform.position + Vector3.up * 1.8f, new Color(0.165f, 0.086f, 0.039f));
+                if (FloatingTextManager.Instance is var floatingTextManagerRef2 && floatingTextManagerRef2 != null) floatingTextManagerRef2.ShowSuccess("♫ ¡Le gustó la música! +" + ChileanCurrency.Format(tip), transform.position + Vector3.up * 2.3f);
             }
         }
         

@@ -82,6 +82,52 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void PreselectedCouple_GetsTwoCustomerTypes()
+        {
+            var manager = CreateOpenCustomerManager();
+            var type = Track(ScriptableObject.CreateInstance<CustomerSO>());
+            manager.availableCustomerTypes = new List<CustomerSO> { type };
+            var friends = new List<CharacterSO> { Track(ScriptableObject.CreateInstance<CharacterSO>()),
+                Track(ScriptableObject.CreateInstance<CharacterSO>()) };
+            var select = typeof(CustomerManager).GetMethod("SelectPartyTypes", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(select);
+            var types = (List<CustomerSO>)select.Invoke(manager, new object[] { friends });
+            CollectionAssert.AreEqual(new[] { type, type }, types);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void PartyExit_DetachesWalkingMembers(bool disband)
+        {
+            var party = CreateParty(2);
+            party.targetTable = CreateTable(2);
+            party.targetTable.currentParty = party;
+            foreach (var member in party.members)
+            {
+                member.transform.SetParent(party.transform, true);
+                member.currentState = CustomerState.Leaving;
+            }
+            if (disband) party.DisbandPartyAndLeave();
+            else party.NotifyMemberFinishedEating(party.members[0]);
+            foreach (var member in party.members) Assert.IsNull(member.transform.parent);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void PartyAbandonment_RequiresCleaningOnlyAfterService(bool served)
+        {
+            var party = CreateParty(2);
+            var table = CreateTable(2);
+            party.targetTable = table;
+            table.currentParty = party;
+            foreach (var member in party.members) member.currentState = CustomerState.Leaving;
+            if (served) party.NotifyMemberServed(party.members[0]);
+            party.DisbandPartyAndLeave();
+            Assert.AreEqual(served, table.needsCleaning);
+            Assert.AreEqual(served ? TableState.Dirty : TableState.Available, table.tableState);
+        }
+
+        [Test]
         public void GroupOfTwo_ChoosesCapacityTwoBeforeCapacityFour()
         {
             Table capacityFour = CreateTable(4);

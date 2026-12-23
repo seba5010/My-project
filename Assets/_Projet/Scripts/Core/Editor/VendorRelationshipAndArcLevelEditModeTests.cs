@@ -301,15 +301,28 @@ namespace VillaDelChef.EditorTests
             closingQuest.unlockedRecipeReward = recipe;
             closingQuest.requiredAmount = 1;
 
-            questManager.allQuests = new List<QuestSO> { closingQuest };
+            var newOffer = CreateArcQuest("quest_bruno_01", "Nuevo pedido", "bruno", requiredLevel: 1);
+            questManager.allQuests = new List<QuestSO> { closingQuest, newOffer };
             SetPlayerLevel(5);
 
+            Assert.IsTrue(questManager.CheckArcOffer(newOffer, out _, out _));
             Assert.IsTrue(questManager.AcceptArcQuest(closingQuest));
             var aq = questManager.GetActiveArcQuest("elena");
             Assert.IsNotNull(aq);
             aq.currentProgress = closingQuest.requiredAmount;
 
+            // Simular una partida con el encargo ya aceptado y las ofertas bloqueadas.
+            using var scope = new EditModeStaticScope(typeof(TutorialManager));
+            var tutorial = TrackObject(new GameObject("TestTutorial")).AddComponent<TutorialManager>();
+            SetSingleton(typeof(TutorialManager), "_instance", tutorial);
+            tutorial.isTutorialActive = true;
+            mockSaveManager.CurrentSave.tutorialCompleted = false;
+            mockSaveManager.CurrentSave.tutorialStep = 0;
+            Assert.IsFalse(questManager.CheckArcOffer(newOffer, out string reason, out _));
+            StringAssert.Contains("tutorial", reason);
+
             questManager.CompleteQuest(closingQuest);
+            Assert.IsTrue(aq.isCompleted);
 
             Assert.IsFalse(string.IsNullOrEmpty(hud.LastNotificationMessage),
                 "Debe emitirse un mensaje de esquina en HUDController al cerrar el arco con receta exclusiva");
@@ -425,6 +438,8 @@ namespace VillaDelChef.EditorTests
         private static SaveData CreateCleanSave(int level, int coins)
         {
             var data = new SaveData();
+            // Los puestos de Vicuña son accesibles después del tutorial.
+            data.tutorialCompleted = true;
             data.level = level;
             data.coins = coins;
             data.NormalizeCollections();
@@ -468,7 +483,8 @@ namespace VillaDelChef.EditorTests
         private static void InvokePrivate(object target, string methodName)
         {
             var method = target.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-            method?.Invoke(target, null);
+            Assert.IsNotNull(method, $"{target.GetType().Name}.{methodName} not found");
+            method.Invoke(target, null);
         }
     }
 }

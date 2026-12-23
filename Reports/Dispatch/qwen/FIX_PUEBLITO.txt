@@ -1,0 +1,8 @@
+TAREA FIX_PUEBLITO.
+Un test falla: el mostrador del puesto en la celda (62, 66) no es alcanzable caminando desde el zaguan (51, 56). El test toma cada puesto (objeto Interior_puesto_*) y su celda de mostrador = (centro.x redondeado, borde inferior del puesto - 1), y hace un BFS en grilla entera con limites x 36..66, y 56..86. Cada BoxCollider2D solido bloquea las celdas enteras dentro de su caja agrandada 0.35 por lado (asi una caja de ancho 2 bloquea 3 columnas).
+Datos: x = 52 e y = 64 dentro de Market (gate.xMax - 1 y gate.yMax + 2). El patio court va de x 37 a 66 e y 64 a 85.
+Codigo del generador del Pueblito Artesanal:
+@Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilder.VicunaCity2026.cs:2091-2129
+Codigo del test (recorrido):
+@Assets/_Projet/Scripts/Core/Editor/VicunaCity2026EditModeTests.cs:573-610
+Pide: identifica que modulo encierra el mostrador (62,66) (y si el mostrador del otro puesto bajo, en x 41, tiene el mismo problema), y propone el cambio minimo de posicion de ese modulo dentro de Market para abrir el paso, sin eliminar modulos, sin salir del patio (x 37..66) y sin bloquear el zaguan (columna 51-52, filas 57..64). Da el diff exacto.

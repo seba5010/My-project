@@ -1,0 +1,2 @@
+11:39 inicia BACKEND_CORE intento 1
+11:48 termina BACKEND_CORE (exit=0)

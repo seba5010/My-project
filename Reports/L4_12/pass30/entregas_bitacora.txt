@@ -1,0 +1,63 @@
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L1-02 -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L2-05 -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L2-06 -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L2-07 + VDC-L2-08 -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L3-01 -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L3-03 -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L3-07d + VDC-L3-07e -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L4-03 -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L4-07 -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L4-10 -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L4-11 -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-PH-02 -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - Antigravity (Gemini): VDC-L2-04 + VDC-L3-04 -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - DeepSeek (DeepSeek V4.1 Flash 1214 Free): VDC-L3-03-DATA -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - DeepSeek (DeepSeek V4.1 Flash 1214 Free): VDC-L3-07b -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - DeepSeek (DeepSeek V4.1 Flash 1214 Free): VDC-L4-09 -> ENTREGADA_PARA_REVISION
+### 2026-12-15 - DeepSeek (DeepSeek V4.1 Flash 1214 Free): VDC-L6-06-DEV-A -> ENTREGADA_PARA_REVISION
+### 2026-12-15 · Claude Code (dirección) · BASELINE, REVISIÓN L2-01/02, L1-04, L6-01 Y MANDO DELEGADO
+### 2026-12-15 · Claude Code (dirección) · CUOTA DE ANTIGRAVITY AGOTADA; DIRECCIÓN EJECUTA VDC-L4-12; ARTE APROBADO
+### 2026-12-15 — Codex — VDC-L3-08 — ENTREGADA_PARA_REVISION
+### 2026-12-15 — Codex — VDC-L3-13 — ENTREGADA_PARA_REVISION
+### 2026-12-15 — Codex: VDC-L6-03-ART → ENTREGADA_PARA_REVISION
+### 2026-12-15 — Codex: VDC-L6-06-ART fase 2 (corrección) → ENTREGADA_PARA_REVISION
+### 2026-12-15 — Codex: VDC-L6-06-ART fase 2 → ENTREGADA_PARA_REVISION
+### 2026-12-15 — DeepSeek (DeepSeek V4.1 Flash 1214 Free): L6-06-DEV-B → ENTREGADA_PARA_REVISION
+### 2026-12-15 — DeepSeek (DeepSeek V4.1 Flash 1214 Free): VDC-L3-07i → ENTREGADA_PARA_REVISION
+### 2026-12-15 — DeepSeek (DeepSeek V4.1 Flash 1214 Free): VDC-L3-11 → ENTREGADA_PARA_REVISION
+### 2026-12-15 — DeepSeek (DeepSeek V4.1 Flash 1214 Free): VDC-L6-03-DEV → ENTREGADA_PARA_REVISION
+### 2026-12-15 — OpenCode (DeepSeek V4.1 Flash 1214 Free): VDC-L3-05 → ENTREGADA_PARA_REVISION
+### 2026-12-16 - AGENTE (Nemotron 3.5 Lightning): VDC-L4-01 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon Medium): VDC-K1 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon Medium): VDC-K3 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon Medium): VDC-K4 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon Medium): VDC-K5 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon Medium): VDC-PH-03 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon Medium): VDC-PH-04 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon): CALLES1 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon): CONSENSO_TRAILER_MAESTRO_R2 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon): CORR1 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon): R1 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon): R1B -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon): R1C -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon): R2 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon): R2B -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Antigravity (Gemini 4 Neon): VDC-K2 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Nemotron (nvidia/nemotron-3.5-super-vl-120b-a12b): CONSENSO_TRAILER_MAESTRO_R2 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - Nemotron Super VL (nvidia/nemotron-3.5-super-vl-120b-a12b): CONSENSO_TRAILER_MAESTRO_R2 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - OpenCode (DeepSeek V4.1 Flash 1214 Free): VDC-COH-01 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - OpenCode (DeepSeek V4.1 Flash 1214 Free): VDC-L4-12 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - OpenCode (Kimi K3.1 Pro): CONSENSO_TRAILER_MAESTRO_R2 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - OpenCode (MiniMax-M3.1-Flash): CONSENSO_TRAILER_MAESTRO_R2 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - OpenCode (Step 5 Preview / stepfun-ai/step-5-preview): CONSENSO_TRAILER_MAESTRO_R2 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 - SubQ Savant 1.4 Free (opencode): CONSENSO_TRAILER_MAESTRO_R2 -> ENTREGADA_PARA_REVISION
+### 2026-12-16 — Codex | VDC-PH-01 | ENTREGADA_PARA_REVISION
+### 2026-12-16 — Codex · VDC-PLAZA-V2
+### 2026-12-16 — Codex — CALLES2 bloqueada por Unity Hub (198)
+### 2026-12-17 — Claude (supervisión): CALLES2 + MANZANAS1 verificados
+### 2026-12-17 — Codex — CALLES2, verificación final de pass24
+### 2026-12-17 — Codex — MANZANAS1, pasada 25
+### 2026-12-17 — Codex — MANZANAS4 — ENTREGADA_PARA_REVISION
+### 2026-12-17 — Codex — VDC-L4-08 — ENTREGADA_PARA_REVISION
+### 2026-12-17 — Codex — VDC-L6-04A — ENTREGADA_PARA_REVISION
+### 2026-12-17 — Codex — VDC-L6-06C — ENTREGADA_PARA_REVISION

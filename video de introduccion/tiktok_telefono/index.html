@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#140c08}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:40px;width:1000px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:14px #3b2418;paint-order:stroke fill;text-shadow:0 10px 0 #24140b;line-height:1.05}
+.plate{position:absolute;left:0;padding:22px 48px 22px 54px;display:inline-flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 36px 36px 0;color:#fff4dc;
+ font-size:56px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.38)}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:30px;
+ padding:18px 30px;font-size:42px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.frame-box{position:absolute;left:40px;width:1000px;height:760px;border:8px solid #f2b33d;border-radius:28px;
+ overflow:hidden;background:#0e0805;box-shadow:0 16px 0 rgba(0,0,0,.45)}
+.clip-in{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="tiktok_telefono" data-start="0" data-duration="22.40"
+         data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="bg" class="clip abs" data-start="0" data-duration="17.80" data-track-index="0" style="inset:0">
+        <img class="abs" src="assets/tel/fondo.png" style="inset:0;width:1080px;height:1920px">
+      </div>
+      <div id="hk" class="clip abs" data-start="0" data-duration="1.90" data-track-index="2" style="inset:0;overflow:hidden;z-index:3">
+        <img id="hk-img" class="abs pix" src="assets/tel/restaurante.png" style="left:0;top:0;width:1080px;height:1920px">
+        <div id="hk-ring" class="abs" style="left:838px;top:1822px;width:220px;height:90px;border:8px solid #f2b33d;border-radius:50px;opacity:0"></div>
+      </div>
+      <div id="hk-t1" class="big clip" data-start="0" data-duration="1.90" data-track-index="3" style="top:200px;font-size:96px;z-index:8">POV: tu restaurante<br>ahora tiene</div>
+      <div id="hk-t2" class="big clip" data-start="0" data-duration="1.90" data-track-index="4" style="top:420px;font-size:170px;color:#f2b33d;z-index:8">CELULAR</div>
+      <div id="hk-new" class="bubble clip" data-start="0.35" data-duration="1.55" data-track-index="5" style="left:380px;top:70px;background:#d2322d;color:#fff4dc;border-color:#3b2418;font-size:44px;z-index:9;transform:rotate(8deg)">¡NUEVO!</div>
+      <div id="v0" class="clip abs" data-start="1.90" data-duration="2.00" data-track-index="2" style="inset:0;z-index:4">
+        <div id="v0-ph" class="abs" style="left:230px;top:470px;width:620px;height:1271px;border-radius:46px;overflow:hidden;border:10px solid #3b2418;box-shadow:0 0 0 6px #f2b33d,0 26px 0 rgba(0,0,0,.45);background:#faf6ec">
+          <img class="abs" src="assets/tel/01_ShowHome.png" style="left:0;top:0;width:100%;height:100%">
+        </div>
+        <div id="v0-t" class="big" style="top:150px;font-size:112px">TU TELÉFONO</div>
+        <div id="v0-s" class="big" style="top:300px;font-size:54px;color:#f2b33d;-webkit-text-stroke:9px #3b2418">todas tus apps en un toque</div>
+        <div id="v0-tap" class="abs" style="left:309px;top:870px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid #fff4dc;box-shadow:0 0 0 6px rgba(59,36,24,.55);opacity:0"></div>
+        <div id="v0-n" class="plate" style="top:1790px;left:auto;right:auto;font-size:44px;padding:12px 30px 12px 34px">1/7</div>
+        <div id="v0-fl" class="abs" style="inset:0;background:#fff;opacity:0"></div>
+      </div>
+      <div id="v1" class="clip abs" data-start="3.90" data-duration="2.00" data-track-index="2" style="inset:0;z-index:4">
+        <div id="v1-ph" class="abs" style="left:230px;top:470px;width:620px;height:1271px;border-radius:46px;overflow:hidden;border:10px solid #3b2418;box-shadow:0 0 0 6px #f2b33d,0 26px 0 rgba(0,0,0,.45);background:#faf6ec">
+          <img class="abs" src="assets/tel/02_ShowShop.png" style="left:0;top:0;width:100%;height:100%">
+        </div>
+        <div id="v1-t" class="big" style="top:150px;font-size:112px">TIENDA ONLINE</div>
+        <div id="v1-s" class="big" style="top:300px;font-size:54px;color:#f2b33d;-webkit-text-stroke:9px #3b2418">compra insumos sin salir</div>
+        <div id="v1-tap" class="abs" style="left:373px;top:1210px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid #fff4dc;box-shadow:0 0 0 6px rgba(59,36,24,.55);opacity:0"></div>
+        <div id="v1-n" class="plate" style="top:1790px;left:auto;right:auto;font-size:44px;padding:12px 30px 12px 34px">2/7</div>
+        <div id="v1-fl" class="abs" style="inset:0;background:#fff;opacity:0"></div>
+      </div>
+      <div id="v2" class="clip abs" data-start="5.90" data-duration="2.00" data-track-index="2" style="inset:0;z-index:4">
+        <div id="v2-ph" class="abs" style="left:230px;top:470px;width:620px;height:1271px;border-radius:46px;overflow:hidden;border:10px solid #3b2418;box-shadow:0 0 0 6px #f2b33d,0 26px 0 rgba(0,0,0,.45);background:#faf6ec">
+          <img class="abs" src="assets/tel/08_ShowDishMenu.png" style="left:0;top:0;width:100%;height:100%">
+        </div>
+        <div id="v2-t" class="big" style="top:150px;font-size:112px">TU CARTA</div>
+        <div id="v2-s" class="big" style="top:300px;font-size:54px;color:#f2b33d;-webkit-text-stroke:9px #3b2418">+70 platos por desbloquear</div>
+        <div id="v2-tap" class="abs" style="left:510px;top:965px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid #fff4dc;box-shadow:0 0 0 6px rgba(59,36,24,.55);opacity:0"></div>
+        <div id="v2-n" class="plate" style="top:1790px;left:auto;right:auto;font-size:44px;padding:12px 30px 12px 34px">3/7</div>
+        <div id="v2-fl" class="abs" style="inset:0;background:#fff;opacity:0"></div>
+      </div>
+      <div id="v3" class="clip abs" data-start="7.90" data-duration="2.00" data-track-index="2" style="inset:0;z-index:4">
+        <div id="v3-ph" class="abs" style="left:230px;top:470px;width:620px;height:1271px;border-radius:46px;overflow:hidden;border:10px solid #3b2418;box-shadow:0 0 0 6px #f2b33d,0 26px 0 rgba(0,0,0,.45);background:#faf6ec">
+          <img class="abs" src="assets/tel/07_ShowRecipeBookExperiment.png" style="left:0;top:0;width:100%;height:100%">
+        </div>
+        <div id="v3-t" class="big" style="top:150px;font-size:112px">LABORATORIO</div>
+        <div id="v3-s" class="big" style="top:300px;font-size:54px;color:#f2b33d;-webkit-text-stroke:9px #3b2418">mezcla y descubre recetas</div>
+        <div id="v3-tap" class="abs" style="left:281px;top:1071px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid #fff4dc;box-shadow:0 0 0 6px rgba(59,36,24,.55);opacity:0"></div>
+        <div id="v3-n" class="plate" style="top:1790px;left:auto;right:auto;font-size:44px;padding:12px 30px 12px 34px">4/7</div>
+        <div id="v3-fl" class="abs" style="inset:0;background:#fff;opacity:0"></div>
+      </div>
+      <div id="v4" class="clip abs" data-start="9.90" data-duration="2.00" data-track-index="2" style="inset:0;z-index:4">
+        <div id="v4-ph" class="abs" style="left:230px;top:470px;width:620px;height:1271px;border-radius:46px;overflow:hidden;border:10px solid #3b2418;box-shadow:0 0 0 6px #f2b33d,0 26px 0 rgba(0,0,0,.45);background:#faf6ec">
+          <img class="abs" src="assets/tel/16_ShowMilagros.png" style="left:0;top:0;width:100%;height:100%">
+        </div>
+        <div id="v4-t" class="big" style="top:150px;font-size:112px">MILAGROS</div>
+        <div id="v4-s" class="big" style="top:300px;font-size:54px;color:#f2b33d;-webkit-text-stroke:9px #3b2418">poderes para la hora punta</div>
+        <div id="v4-tap" class="abs" style="left:315px;top:809px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid #fff4dc;box-shadow:0 0 0 6px rgba(59,36,24,.55);opacity:0"></div>
+        <div id="v4-n" class="plate" style="top:1790px;left:auto;right:auto;font-size:44px;padding:12px 30px 12px 34px">5/7</div>
+        <div id="v4-fl" class="abs" style="inset:0;background:#fff;opacity:0"></div>
+      </div>
+      <div id="v5" class="clip abs" data-start="11.90" data-duration="2.00" data-track-index="2" style="inset:0;z-index:4">
+        <div id="v5-ph" class="abs" style="left:230px;top:470px;width:620px;height:1271px;border-radius:46px;overflow:hidden;border:10px solid #3b2418;box-shadow:0 0 0 6px #f2b33d,0 26px 0 rgba(0,0,0,.45);background:#faf6ec">
+          <img class="abs" src="assets/tel/10_ShowChat.png" style="left:0;top:0;width:100%;height:100%">
+        </div>
+        <div id="v5-t" class="big" style="top:150px;font-size:112px">CHAT</div>
+        <div id="v5-s" class="big" style="top:300px;font-size:54px;color:#f2b33d;-webkit-text-stroke:9px #3b2418">tus amigos te escriben</div>
+        <div id="v5-tap" class="abs" style="left:321px;top:1094px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid #fff4dc;box-shadow:0 0 0 6px rgba(59,36,24,.55);opacity:0"></div>
+        <div id="v5-n" class="plate" style="top:1790px;left:auto;right:auto;font-size:44px;padding:12px 30px 12px 34px">6/7</div>
+        <div id="v5-fl" class="abs" style="inset:0;background:#fff;opacity:0"></div>
+      </div>
+      <div id="v6" class="clip abs" data-start="13.90" data-duration="2.00" data-track-index="2" style="inset:0;z-index:4">
+        <div id="v6-ph" class="abs" style="left:230px;top:470px;width:620px;height:1271px;border-radius:46px;overflow:hidden;border:10px solid #3b2418;box-shadow:0 0 0 6px #f2b33d,0 26px 0 rgba(0,0,0,.45);background:#faf6ec">
+          <img class="abs" src="assets/tel/12_ShowMiDia.png" style="left:0;top:0;width:100%;height:100%">
+        </div>
+        <div id="v6-t" class="big" style="top:150px;font-size:112px">MI DÍA</div>
+        <div id="v6-s" class="big" style="top:300px;font-size:54px;color:#f2b33d;-webkit-text-stroke:9px #3b2418">mira cuánto ganaste</div>
+        <div id="v6-tap" class="abs" style="left:676px;top:761px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid #fff4dc;box-shadow:0 0 0 6px rgba(59,36,24,.55);opacity:0"></div>
+        <div id="v6-n" class="plate" style="top:1790px;left:auto;right:auto;font-size:44px;padding:12px 30px 12px 34px">7/7</div>
+        <div id="v6-fl" class="abs" style="inset:0;background:#fff;opacity:0"></div>
+      </div>
+      <div id="bt" class="clip abs" data-start="15.90" data-duration="1.90" data-track-index="2" style="inset:0;z-index:4">
+        <div id="bt-q" class="big" style="top:230px;font-size:104px">¿CUÁL APP<br>PRUEBAS<br>PRIMERO?</div>
+        <img id="bt-i0" class="abs" src="assets/tel/01_ShowHome.png" style="left:120px;top:690px;width:200px;height:410px;border-radius:22px;border:6px solid #3b2418;box-shadow:0 0 0 4px #f2b33d">
+        <img id="bt-i1" class="abs" src="assets/tel/02_ShowShop.png" style="left:430px;top:690px;width:200px;height:410px;border-radius:22px;border:6px solid #3b2418;box-shadow:0 0 0 4px #f2b33d">
+        <img id="bt-i2" class="abs" src="assets/tel/08_ShowDishMenu.png" style="left:740px;top:690px;width:200px;height:410px;border-radius:22px;border:6px solid #3b2418;box-shadow:0 0 0 4px #f2b33d">
+        <img id="bt-i3" class="abs" src="assets/tel/07_ShowRecipeBookExperiment.png" style="left:120px;top:1130px;width:200px;height:410px;border-radius:22px;border:6px solid #3b2418;box-shadow:0 0 0 4px #f2b33d">
+        <img id="bt-i4" class="abs" src="assets/tel/16_ShowMilagros.png" style="left:430px;top:1130px;width:200px;height:410px;border-radius:22px;border:6px solid #3b2418;box-shadow:0 0 0 4px #f2b33d">
+        <img id="bt-i5" class="abs" src="assets/tel/10_ShowChat.png" style="left:740px;top:1130px;width:200px;height:410px;border-radius:22px;border:6px solid #3b2418;box-shadow:0 0 0 4px #f2b33d">
+        <div id="bt-c" class="bubble" style="left:300px;top:1570px;width:480px;text-align:center;background:#f2b33d;font-size:48px">COMENTA</div>
+      </div>
+      <div id="cl-wrap" class="clip abs" data-start="17.80" data-duration="4.60" data-track-index="0" style="inset:0;background:radial-gradient(circle at 50% 35%,#4a2c1b,#140c08 82%);overflow:hidden">
+        <img id="cl-art" class="abs" src="assets/art/keyart.png" style="left:-210px;top:110px;width:1500px;height:845px;border-radius:24px">
+        <div class="abs" style="left:0;top:730px;width:1080px;height:1190px;background:linear-gradient(rgba(20,12,8,0) 0%,rgba(20,12,8,.98) 14%,#140c08 22%)"></div>
+        <div id="cl-t1" class="big" style="top:960px;font-size:108px;color:#f2b33d">PRÓXIMAMENTE</div>
+        <div id="cl-t2" class="big" style="top:1095px;font-size:48px;-webkit-text-stroke:8px #3b2418">PC · CELULAR</div>
+        <img id="cl-c0" class="abs pix" src="assets/chibi/nico_cheer.png" style="left:60px;top:1185px;width:230px;height:230px">
+        <img id="cl-c1" class="abs pix" src="assets/chibi/andrea_cheer.png" style="left:235px;top:1203px;width:230px;height:230px">
+        <img id="cl-c2" class="abs pix" src="assets/chibi/seba_cheer.png" style="left:410px;top:1185px;width:230px;height:230px">
+        <img id="cl-c3" class="abs pix" src="assets/chibi/millaray_cheer.png" style="left:585px;top:1203px;width:230px;height:230px">
+        <img id="cl-c4" class="abs pix" src="assets/chibi/mario_cheer.png" style="left:760px;top:1185px;width:230px;height:230px">
+        <div id="cl-follow" class="bubble" style="left:210px;top:1475px;width:500px;text-align:center;background:#f2b33d;font-size:54px">¡SÍGUENOS!</div>
+        <div id="cl-fade" class="abs" style="inset:0;background:#000;opacity:0"></div>
+      </div>
+
+      <audio id="mus" class="clip" src="assets/audio/hora_pico.mp3" data-start="0" data-duration="22.40" data-media-start="20" data-volume="0.5" data-fade-in="0.05" data-fade-out="1.4" data-track-index="1"></audio>
+      <audio id="sfx0" class="clip" src="assets/audio/impact.wav" data-start="0.00" data-duration="0.89" data-volume="0.7" data-track-index="3"></audio>
+      <audio id="sfx1" class="clip" src="assets/audio/touch_pop.wav" data-start="1.05" data-duration="0.07" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx2" class="clip" src="assets/audio/whoosh_b.wav" data-start="1.45" data-duration="0.44" data-volume="0.5" data-track-index="3"></audio>
+      <audio id="sfx3" class="clip" src="assets/audio/whoosh_a.wav" data-start="1.90" data-duration="0.34" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx4" class="clip" src="assets/audio/touch_pop.wav" data-start="2.85" data-duration="0.07" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx5" class="clip" src="assets/audio/whoosh_a.wav" data-start="3.90" data-duration="0.34" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx6" class="clip" src="assets/audio/coin_clink.wav" data-start="4.80" data-duration="0.34" data-volume="0.5" data-track-index="3"></audio>
+      <audio id="sfx7" class="clip" src="assets/audio/touch_pop.wav" data-start="4.85" data-duration="0.07" data-volume="0.45" data-track-index="4"></audio>
+      <audio id="sfx8" class="clip" src="assets/audio/whoosh_a.wav" data-start="5.90" data-duration="0.34" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx9" class="clip" src="assets/audio/touch_pop.wav" data-start="6.85" data-duration="0.07" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx10" class="clip" src="assets/audio/whoosh_a.wav" data-start="7.90" data-duration="0.34" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx11" class="clip" src="assets/audio/touch_pop.wav" data-start="8.85" data-duration="0.07" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx12" class="clip" src="assets/audio/whoosh_a.wav" data-start="9.90" data-duration="0.34" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx13" class="clip" src="assets/audio/level_up.wav" data-start="10.70" data-duration="1.09" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx14" class="clip" src="assets/audio/touch_pop.wav" data-start="10.85" data-duration="0.07" data-volume="0.45" data-track-index="4"></audio>
+      <audio id="sfx15" class="clip" src="assets/audio/whoosh_a.wav" data-start="11.90" data-duration="0.34" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx16" class="clip" src="assets/audio/touch_pop.wav" data-start="12.85" data-duration="0.07" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx17" class="clip" src="assets/audio/whoosh_a.wav" data-start="13.90" data-duration="0.34" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx18" class="clip" src="assets/audio/touch_pop.wav" data-start="14.85" data-duration="0.07" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx19" class="clip" src="assets/audio/touch_pop.wav" data-start="16.15" data-duration="0.07" data-volume="0.3" data-track-index="3"></audio>
+      <audio id="sfx20" class="clip" src="assets/audio/touch_pop.wav" data-start="16.22" data-duration="0.07" data-volume="0.3" data-track-index="3"></audio>
+      <audio id="sfx21" class="clip" src="assets/audio/touch_pop.wav" data-start="16.29" data-duration="0.07" data-volume="0.3" data-track-index="3"></audio>
+      <audio id="sfx22" class="clip" src="assets/audio/touch_pop.wav" data-start="16.36" data-duration="0.07" data-volume="0.3" data-track-index="3"></audio>
+      <audio id="sfx23" class="clip" src="assets/audio/touch_pop.wav" data-start="16.43" data-duration="0.07" data-volume="0.3" data-track-index="3"></audio>
+      <audio id="sfx24" class="clip" src="assets/audio/touch_pop.wav" data-start="16.50" data-duration="0.07" data-volume="0.3" data-track-index="3"></audio>
+      <audio id="sfx25" class="clip" src="assets/audio/impact.wav" data-start="18.15" data-duration="0.89" data-volume="0.7" data-track-index="3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hk-t2", {scale:1}, {scale:1.12, duration:0.09, yoyo:true, repeat:3, ease:"sine.inOut"}, 0.05);
+      tl.to(["#hk-t1", "#hk-t2", "#hk-new"], {y:-60, opacity:0, duration:0.18, ease:"power2.in"}, 1.65);
+      tl.fromTo("#hk-new", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"back.out(2.1)"}, 0.35);
+      tl.fromTo("#hk-img", {scale:1}, {scale:1.1, duration:1.2, ease:"sine.inOut", transformOrigin:"88% 96%"}, 0.0);
+      tl.fromTo("#hk-ring", {opacity:0, scale:1.3}, {opacity:1, scale:1, duration:0.2, ease:"back.out(2)"}, 0.75);
+      tl.to("#hk-ring", {scale:0.9, duration:0.1, yoyo:true, repeat:1, ease:"sine.inOut"}, 1.05);
+      tl.to("#hk-img", {scale:2.6, opacity:0, duration:0.45, ease:"expo.in", transformOrigin:"88% 96%"}, 1.40);
+      tl.to("#hk-ring", {opacity:0, duration:0.2}, 1.40);
+      tl.fromTo("#v0-ph", {x:900, rotation:6}, {x:0, rotation:0, duration:0.42, ease:"expo.out"}, 1.90);
+      tl.fromTo("#v0-ph", {scale:1}, {scale:1.035, duration:1.40, ease:"none"}, 2.32);
+      tl.to("#v0-ph", {x:-900, rotation:-6, duration:0.3, ease:"power3.in"}, 3.60);
+      tl.fromTo("#v0-t", {scale:2.1, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"expo.out"}, 1.98);
+      tl.fromTo("#v0-t", {y:0}, {y:8, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 2.26);
+      tl.fromTo("#v0-s", {y:26, opacity:0}, {y:0, opacity:1, duration:0.3, ease:"expo.out"}, 2.22);
+      tl.to(["#v0-t", "#v0-s"], {y:-40, opacity:0, duration:0.2, ease:"power2.in"}, 3.65);
+      tl.fromTo("#v0-fl", {opacity:0.75}, {opacity:0, duration:0.16, ease:"none"}, 1.90);
+      tl.fromTo("#v0-tap", {scale:1.6, opacity:0}, {scale:1, opacity:1, duration:0.18, ease:"expo.out"}, 2.65);
+      tl.to("#v0-tap", {scale:0.8, duration:0.1, yoyo:true, repeat:1, ease:"sine.inOut"}, 2.85);
+      tl.to("#v0-tap", {scale:2.2, opacity:0, duration:0.35, ease:"power2.out"}, 3.10);
+      tl.fromTo("#v0-n", {x:-200}, {x:0, duration:0.3, ease:"expo.out"}, 2.00);
+      tl.fromTo("#v1-ph", {x:900, rotation:6}, {x:0, rotation:0, duration:0.42, ease:"expo.out"}, 3.90);
+      tl.fromTo("#v1-ph", {scale:1}, {scale:1.035, duration:1.40, ease:"none"}, 4.32);
+      tl.to("#v1-ph", {x:-900, rotation:-6, duration:0.3, ease:"power3.in"}, 5.60);
+      tl.fromTo("#v1-t", {scale:2.1, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"expo.out"}, 3.98);
+      tl.fromTo("#v1-t", {y:0}, {y:8, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 4.26);
+      tl.fromTo("#v1-s", {y:26, opacity:0}, {y:0, opacity:1, duration:0.3, ease:"expo.out"}, 4.22);
+      tl.to(["#v1-t", "#v1-s"], {y:-40, opacity:0, duration:0.2, ease:"power2.in"}, 5.65);
+      tl.fromTo("#v1-fl", {opacity:0.75}, {opacity:0, duration:0.16, ease:"none"}, 3.90);
+      tl.fromTo("#v1-tap", {scale:1.6, opacity:0}, {scale:1, opacity:1, duration:0.18, ease:"expo.out"}, 4.65);
+      tl.to("#v1-tap", {scale:0.8, duration:0.1, yoyo:true, repeat:1, ease:"sine.inOut"}, 4.85);
+      tl.to("#v1-tap", {scale:2.2, opacity:0, duration:0.35, ease:"power2.out"}, 5.10);
+      tl.fromTo("#v1-n", {x:-200}, {x:0, duration:0.3, ease:"expo.out"}, 4.00);
+      tl.fromTo("#v2-ph", {x:900, rotation:6}, {x:0, rotation:0, duration:0.42, ease:"expo.out"}, 5.90);
+      tl.fromTo("#v2-ph", {scale:1}, {scale:1.035, duration:1.40, ease:"none"}, 6.32);
+      tl.to("#v2-ph", {x:-900, rotation:-6, duration:0.3, ease:"power3.in"}, 7.60);
+      tl.fromTo("#v2-t", {scale:2.1, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"expo.out"}, 5.98);
+      tl.fromTo("#v2-t", {y:0}, {y:8, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 6.26);
+      tl.fromTo("#v2-s", {y:26, opacity:0}, {y:0, opacity:1, duration:0.3, ease:"expo.out"}, 6.22);
+      tl.to(["#v2-t", "#v2-s"], {y:-40, opacity:0, duration:0.2, ease:"power2.in"}, 7.65);
+      tl.fromTo("#v2-fl", {opacity:0.75}, {opacity:0, duration:0.16, ease:"none"}, 5.90);
+      tl.fromTo("#v2-tap", {scale:1.6, opacity:0}, {scale:1, opacity:1, duration:0.18, ease:"expo.out"}, 6.65);
+      tl.to("#v2-tap", {scale:0.8, duration:0.1, yoyo:true, repeat:1, ease:"sine.inOut"}, 6.85);
+      tl.to("#v2-tap", {scale:2.2, opacity:0, duration:0.35, ease:"power2.out"}, 7.10);
+      tl.fromTo("#v2-n", {x:-200}, {x:0, duration:0.3, ease:"expo.out"}, 6.00);
+      tl.fromTo("#v3-ph", {x:900, rotation:6}, {x:0, rotation:0, duration:0.42, ease:"expo.out"}, 7.90);
+      tl.fromTo("#v3-ph", {scale:1}, {scale:1.035, duration:1.40, ease:"none"}, 8.32);
+      tl.to("#v3-ph", {x:-900, rotation:-6, duration:0.3, ease:"power3.in"}, 9.60);
+      tl.fromTo("#v3-t", {scale:2.1, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"expo.out"}, 7.98);
+      tl.fromTo("#v3-t", {y:0}, {y:8, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 8.26);
+      tl.fromTo("#v3-s", {y:26, opacity:0}, {y:0, opacity:1, duration:0.3, ease:"expo.out"}, 8.22);
+      tl.to(["#v3-t", "#v3-s"], {y:-40, opacity:0, duration:0.2, ease:"power2.in"}, 9.65);
+      tl.fromTo("#v3-fl", {opacity:0.75}, {opacity:0, duration:0.16, ease:"none"}, 7.90);
+      tl.fromTo("#v3-tap", {scale:1.6, opacity:0}, {scale:1, opacity:1, duration:0.18, ease:"expo.out"}, 8.65);
+      tl.to("#v3-tap", {scale:0.8, duration:0.1, yoyo:true, repeat:1, ease:"sine.inOut"}, 8.85);
+      tl.to("#v3-tap", {scale:2.2, opacity:0, duration:0.35, ease:"power2.out"}, 9.10);
+      tl.fromTo("#v3-n", {x:-200}, {x:0, duration:0.3, ease:"expo.out"}, 8.00);
+      tl.fromTo("#v4-ph", {x:900, rotation:6}, {x:0, rotation:0, duration:0.42, ease:"expo.out"}, 9.90);
+      tl.fromTo("#v4-ph", {scale:1}, {scale:1.035, duration:1.40, ease:"none"}, 10.32);
+      tl.to("#v4-ph", {x:-900, rotation:-6, duration:0.3, ease:"power3.in"}, 11.60);
+      tl.fromTo("#v4-t", {scale:2.1, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"expo.out"}, 9.98);
+      tl.fromTo("#v4-t", {y:0}, {y:8, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 10.26);
+      tl.fromTo("#v4-s", {y:26, opacity:0}, {y:0, opacity:1, duration:0.3, ease:"expo.out"}, 10.22);
+      tl.to(["#v4-t", "#v4-s"], {y:-40, opacity:0, duration:0.2, ease:"power2.in"}, 11.65);
+      tl.fromTo("#v4-fl", {opacity:0.75}, {opacity:0, duration:0.16, ease:"none"}, 9.90);
+      tl.fromTo("#v4-tap", {scale:1.6, opacity:0}, {scale:1, opacity:1, duration:0.18, ease:"expo.out"}, 10.65);
+      tl.to("#v4-tap", {scale:0.8, duration:0.1, yoyo:true, repeat:1, ease:"sine.inOut"}, 10.85);
+      tl.to("#v4-tap", {scale:2.2, opacity:0, duration:0.35, ease:"power2.out"}, 11.10);
+      tl.fromTo("#v4-n", {x:-200}, {x:0, duration:0.3, ease:"expo.out"}, 10.00);
+      tl.fromTo("#v5-ph", {x:900, rotation:6}, {x:0, rotation:0, duration:0.42, ease:"expo.out"}, 11.90);
+      tl.fromTo("#v5-ph", {scale:1}, {scale:1.035, duration:1.40, ease:"none"}, 12.32);
+      tl.to("#v5-ph", {x:-900, rotation:-6, duration:0.3, ease:"power3.in"}, 13.60);
+      tl.fromTo("#v5-t", {scale:2.1, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"expo.out"}, 11.98);
+      tl.fromTo("#v5-t", {y:0}, {y:8, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 12.26);
+      tl.fromTo("#v5-s", {y:26, opacity:0}, {y:0, opacity:1, duration:0.3, ease:"expo.out"}, 12.22);
+      tl.to(["#v5-t", "#v5-s"], {y:-40, opacity:0, duration:0.2, ease:"power2.in"}, 13.65);
+      tl.fromTo("#v5-fl", {opacity:0.75}, {opacity:0, duration:0.16, ease:"none"}, 11.90);
+      tl.fromTo("#v5-tap", {scale:1.6, opacity:0}, {scale:1, opacity:1, duration:0.18, ease:"expo.out"}, 12.65);
+      tl.to("#v5-tap", {scale:0.8, duration:0.1, yoyo:true, repeat:1, ease:"sine.inOut"}, 12.85);
+      tl.to("#v5-tap", {scale:2.2, opacity:0, duration:0.35, ease:"power2.out"}, 13.10);
+      tl.fromTo("#v5-n", {x:-200}, {x:0, duration:0.3, ease:"expo.out"}, 12.00);
+      tl.fromTo("#v6-ph", {x:900, rotation:6}, {x:0, rotation:0, duration:0.42, ease:"expo.out"}, 13.90);
+      tl.fromTo("#v6-ph", {scale:1}, {scale:1.035, duration:1.40, ease:"none"}, 14.32);
+      tl.to("#v6-ph", {x:-900, rotation:-6, duration:0.3, ease:"power3.in"}, 15.60);
+      tl.fromTo("#v6-t", {scale:2.1, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"expo.out"}, 13.98);
+      tl.fromTo("#v6-t", {y:0}, {y:8, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 14.26);
+      tl.fromTo("#v6-s", {y:26, opacity:0}, {y:0, opacity:1, duration:0.3, ease:"expo.out"}, 14.22);
+      tl.to(["#v6-t", "#v6-s"], {y:-40, opacity:0, duration:0.2, ease:"power2.in"}, 15.65);
+      tl.fromTo("#v6-fl", {opacity:0.75}, {opacity:0, duration:0.16, ease:"none"}, 13.90);
+      tl.fromTo("#v6-tap", {scale:1.6, opacity:0}, {scale:1, opacity:1, duration:0.18, ease:"expo.out"}, 14.65);
+      tl.to("#v6-tap", {scale:0.8, duration:0.1, yoyo:true, repeat:1, ease:"sine.inOut"}, 14.85);
+      tl.to("#v6-tap", {scale:2.2, opacity:0, duration:0.35, ease:"power2.out"}, 15.10);
+      tl.fromTo("#v6-n", {x:-200}, {x:0, duration:0.3, ease:"expo.out"}, 14.00);
+      tl.fromTo("#bt-q", {scale:2.1, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"expo.out"}, 15.95);
+      tl.fromTo("#bt-q", {y:0}, {y:8, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 16.23);
+      tl.fromTo("#bt-i0", {scale:0, rotation:8}, {scale:1, rotation:0, duration:0.3, ease:"back.out(1.8)"}, 16.15);
+      tl.fromTo("#bt-i1", {scale:0, rotation:-8}, {scale:1, rotation:0, duration:0.3, ease:"back.out(1.8)"}, 16.22);
+      tl.fromTo("#bt-i2", {scale:0, rotation:8}, {scale:1, rotation:0, duration:0.3, ease:"back.out(1.8)"}, 16.29);
+      tl.fromTo("#bt-i3", {scale:0, rotation:-8}, {scale:1, rotation:0, duration:0.3, ease:"back.out(1.8)"}, 16.36);
+      tl.fromTo("#bt-i4", {scale:0, rotation:8}, {scale:1, rotation:0, duration:0.3, ease:"back.out(1.8)"}, 16.43);
+      tl.fromTo("#bt-i5", {scale:0, rotation:-8}, {scale:1, rotation:0, duration:0.3, ease:"back.out(1.8)"}, 16.50);
+      tl.fromTo("#bt-c", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"back.out(2.1)"}, 16.70);
+      tl.fromTo("#cl-art", {scale:1.0}, {scale:1.06, duration:4.60, ease:"none", transformOrigin:"50% 25%"}, 17.80);
+      tl.fromTo("#cl-t1", {scale:2.1, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"expo.out"}, 18.15);
+      tl.fromTo("#cl-t1", {y:0}, {y:8, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 18.43);
+      tl.fromTo("#cl-t2", {y:24, opacity:0}, {y:0, opacity:1, duration:0.3, ease:"expo.out"}, 18.55);
+      tl.fromTo("#cl-c0", {y:220, opacity:0}, {y:0, opacity:1, duration:0.38, ease:"back.out(1.6)"}, 18.35);
+      tl.fromTo("#cl-c1", {y:220, opacity:0}, {y:0, opacity:1, duration:0.38, ease:"back.out(1.6)"}, 18.43);
+      tl.fromTo("#cl-c2", {y:220, opacity:0}, {y:0, opacity:1, duration:0.38, ease:"back.out(1.6)"}, 18.51);
+      tl.fromTo("#cl-c3", {y:220, opacity:0}, {y:0, opacity:1, duration:0.38, ease:"back.out(1.6)"}, 18.59);
+      tl.fromTo("#cl-c4", {y:220, opacity:0}, {y:0, opacity:1, duration:0.38, ease:"back.out(1.6)"}, 18.67);
+      tl.fromTo("#cl-follow", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"back.out(2.1)"}, 19.25);
+      tl.fromTo("#cl-fade", {opacity:0}, {opacity:1, duration:0.45, ease:"none"}, 21.95);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["tiktok_telefono"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

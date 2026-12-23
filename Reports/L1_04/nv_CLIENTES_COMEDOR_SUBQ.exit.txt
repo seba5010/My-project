@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+ | Nube **vac├¡a** | En `DecidingOrder` se ocultaba el ├¡cono y la barra, y el texto de receta era 
+min├║sculo/ilegible; en pedidos sin `finishedDishSprite`/`icon` tampoco hab├¡a reemplazo. | 
+`CustomerController.cs:1027-1028` (previo), `649-654` |
+
+> build ┬À subq-savant-1.4-free
+He terminado la correcci├│n completa. Resumen de la entrega:
+
+## Qu├® se corrigi├│
+
+**1. Burbuja de pedido** (`CustomerController.cs`)
+- **Causa del ├¡cono afuera:** el ├¡cono viv├¡a en `y = 2.10` local y los textos en `2.80/3.45`, mientras la nube med├¡a apenas unas unidades de alto. Adem├ís la nube ten├¡a escala mundial fija `0.48`, ~3├ù el ancho del personaje.
+- **Ahora:** la nube mide `ancho del personaje ├ù 1.05` (clamp 0.55ÔÇô1.0 u), el ├¡cono queda centrado dentro de sus bounds al 42 % de su dimensi├│n menor, y la barra de paciencia cuelga pegada del borde inferior sin taparla.
+- **Nube vac├¡a:** si no hay ├¡cono, el nombre del plato se muestra dentro de la nube; el texto ya es legible.
+- **Collider:** se elimin├│ el `CircleCollider2D` que llevaba `OrderBubbleRoot`.
+
+**2/5. Clientes sentados** (`CustomerController.cs`, `Table.cs`, `Chair.cs`)
+- **Causa de estar parados sobre la silla:** el frame final de `Sit` era reemplazado de inmediato por bucles `Talk`/`Eat` de pie; adem├ís `CharacterAppearanceController` recalibraba la escala con la celda Extended 128├ù128 y encog├¡a al comensal.
+- **Ahora:** se congela el ├║ltimo frame de `Sit` mientras espera, come y paga; la calibraci├│n de escala se suspende mientras est├í sentado; la silla vuelve a orientarse hacia la mesa; y los miembros de grupo sentados quedan `Kinematic` + collider trigger (antes eran una colisi├│n est├ítica invisible que bloqueaba al jugador).
+- Profundidad: detr├ís de la mesa en silla norte, delante en silla sur, seg├║n la regla pedida.
+
+**4. Colliders del comedor**
+- Inventario completo de los **62 Collider2D** serializados de `02_Restaurant.unity` (32 dentro de la huella interior) y de los creados en runtime, con posici├│n, tama├▒o, trigger y veredicto, en el informe.
+- Corregidos los bloqueos reales: burbujas/etiquetas sin collider, sillas no bloqueantes, comensales sentados no bloqueantes.
+- Pendiente fuera de alcance documentado: colliders s├│lidos por defecto de decoraciones/objetos de socket en `BuildManager` (otra instancia lo edita).
+
+## Archivos
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs`
+- `Assets/_Projet/Scripts/Restaurant/Chair.cs`
+- `Assets/_Projet/Scripts/Restaurant/Table.cs`
+- `Assets/_Projet/Scripts/Core/Editor/CustomerOrderBubbleTests.cs`
+- `Assets/_Projet/Scripts/Core/Editor/CustomerOrderBubbleVisualQA.cs`
+- `Reports/L4_12/REST/CLIENTES_COMEDOR.md`
+- Entrada en `Assets/_Projet/Documentation/AI_SESSION_LOG.md`
+
+## Tests EditMode agregados
+`OrderBubble_IconStaysInsideCloudBounds`, `OrderBubble_PatienceBarHangsBelowCloudWithoutCoveringIt`, `OrderBubble_NameTextIsLegibleInWorldSpace`, `Chair_CollidersNeverBlockThePlayer`, `SeatedCustomer_UsesSitFrames_AndDoesNotRecalibrateToExtendedCell`, `SeatedCustomer_SortingOrder_IsBehindNorthChair_AndInFrontOfSouthChair`, m├ís los existentes actualizados (nube proporcional, ├¡cono proporcional, anclaje a silla).
+
+## Pendiente
+- **No ejecut├® Unity** (regla del brief): compilaci├│n y suite EditMode quedan para la direcci├│n.
+- **Arte (Codex):** faltan variantes sentadas de `Eat` (filas 8ÔÇô11) y `Talk` (filas 12ÔÇô15) de la hoja Extended para los 29 personajes; hoy se usa el frame fijo de `Sit`.

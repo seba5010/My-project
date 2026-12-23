@@ -1,0 +1,1575 @@
+{
+    "experimentRecords": [],
+    "discoveredRecipeFragments": [],
+    "nicoCollectedMiracleFragmentIds": [],
+    "nicoThreeCrystalsCollarGranted": false,
+    "v8SocialMemory": [],
+    "saveVersion": 16,
+    "kitchenToolsOwned": [
+        "baking_set",
+        "chef_knife",
+        "colander",
+        "cutting_board",
+        "frying_pan",
+        "grater_peeler",
+        "hand_whisk",
+        "kitchen_scale",
+        "ladle",
+        "lidded_pot",
+        "measuring_set",
+        "mixing_bowls",
+        "rolling_pin",
+        "spatula_spoon",
+        "tongs"
+    ],
+    "kitchenToolUses": [
+        {
+            "itemID": "kitchen_scale",
+            "amount": 1
+        }
+    ],
+    "kitchenWasteCount": 0,
+    "coins": 264176,
+    "economyPriceVersion": 1,
+    "experience": 25,
+    "level": 1,
+    "reputation": 0,
+    "currentDay": 1,
+    "dayTimeSeconds": 712.5,
+    "gameTimeMinutes": 855,
+    "gameDay": 1,
+    "worldClockInitialized": true,
+    "dailyMenuSpecialRecipeIDs": [
+        "rec_pan_amasado",
+        "rec_hallulla"
+    ],
+    "hasStartedGame": true,
+    "starterItemsGranted": true,
+    "playerName": "seba",
+    "selectedPlayerCharacterID": "mario",
+    "selectedChefOutfit": 1,
+    "playerCharacterLocked": true,
+    "prologueCompleted": true,
+    "prologueStep": 5,
+    "selectedHelperCharacterID": "jorge",
+    "helperChefOutfit": 1,
+    "helperIntroTriggered": true,
+    "helperSelectionSkipped": false,
+    "customersServedTotal": 0,
+    "restaurantOpen": true,
+    "merchantRelationships": [
+        {
+            "key": "elena",
+            "value": 0
+        },
+        {
+            "key": "bruno",
+            "value": 0
+        },
+        {
+            "key": "tomas",
+            "value": 0
+        },
+        {
+            "key": "marina",
+            "value": 0
+        },
+        {
+            "key": "amelia",
+            "value": 0
+        },
+        {
+            "key": "lucas",
+            "value": 0
+        },
+        {
+            "key": "sofia",
+            "value": 0
+        }
+    ],
+    "merchantStoryChapters": [
+        {
+            "key": "elena",
+            "value": 0
+        },
+        {
+            "key": "bruno",
+            "value": 0
+        },
+        {
+            "key": "tomas",
+            "value": 0
+        },
+        {
+            "key": "marina",
+            "value": 0
+        },
+        {
+            "key": "amelia",
+            "value": 0
+        },
+        {
+            "key": "lucas",
+            "value": 0
+        },
+        {
+            "key": "sofia",
+            "value": 0
+        }
+    ],
+    "playerAttitude": 0,
+    "inventory": [
+        {
+            "itemID": "ing_meat",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_bread",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_cheese",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_strawberry",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_potato",
+            "amount": 3
+        },
+        {
+            "itemID": "ing_aji_color",
+            "amount": 25
+        },
+        {
+            "itemID": "ing_cafe_molido",
+            "amount": 15
+        },
+        {
+            "itemID": "ing_azucar",
+            "amount": 10
+        }
+    ],
+    "phoneShopOrders": [
+        {
+            "orderID": "0cde485e841f47aea46ba198671f66df",
+            "itemID": "ing_aji_color",
+            "itemName": "Ají de Color",
+            "quantity": 5,
+            "totalPaid": 32,
+            "orderedAtUtc": 1797707646,
+            "availableAtUtc": 1797707646,
+            "deliveryMode": 1,
+            "status": 2
+        },
+        {
+            "orderID": "f12ea6836d8741c4be755561fcdf1339",
+            "itemID": "ing_cafe_molido",
+            "itemName": "Café molido",
+            "quantity": 5,
+            "totalPaid": 188,
+            "orderedAtUtc": 1797707681,
+            "availableAtUtc": 1797707681,
+            "deliveryMode": 1,
+            "status": 2
+        },
+        {
+            "orderID": "05d944091b7144bf8958eeda16b30e1e",
+            "itemID": "ing_cafe_molido",
+            "itemName": "Café molido",
+            "quantity": 5,
+            "totalPaid": 188,
+            "orderedAtUtc": 1797707682,
+            "availableAtUtc": 1797707682,
+            "deliveryMode": 1,
+            "status": 2
+        },
+        {
+            "orderID": "8c805140e0dd447abe896055cd6b54a0",
+            "itemID": "ing_cafe_molido",
+            "itemName": "Café molido",
+            "quantity": 5,
+            "totalPaid": 188,
+            "orderedAtUtc": 1797707682,
+            "availableAtUtc": 1797707682,
+            "deliveryMode": 1,
+            "status": 2
+        },
+        {
+            "orderID": "b323caf069d24ceaa1d1639b7fbdf2cc",
+            "itemID": "ing_azucar",
+            "itemName": "Azúcar Blanca",
+            "quantity": 5,
+            "totalPaid": 50,
+            "orderedAtUtc": 1797707690,
+            "availableAtUtc": 1797707690,
+            "deliveryMode": 1,
+            "status": 2
+        },
+        {
+            "orderID": "fe85ba2da94c4deb9c8bc07cd09723c2",
+            "itemID": "ing_azucar",
+            "itemName": "Azúcar Blanca",
+            "quantity": 5,
+            "totalPaid": 50,
+            "orderedAtUtc": 1797707691,
+            "availableAtUtc": 1797707691,
+            "deliveryMode": 1,
+            "status": 2
+        },
+        {
+            "orderID": "c1a2514f34c54d9d929977f26c0876ee",
+            "itemID": "ing_aji_color",
+            "itemName": "Ají de Color",
+            "quantity": 5,
+            "totalPaid": 32,
+            "orderedAtUtc": 1797707692,
+            "availableAtUtc": 1797707692,
+            "deliveryMode": 1,
+            "status": 2
+        },
+        {
+            "orderID": "225713251e57438192949eacb6a78fb3",
+            "itemID": "ing_aji_color",
+            "itemName": "Ají de Color",
+            "quantity": 5,
+            "totalPaid": 32,
+            "orderedAtUtc": 1797707693,
+            "availableAtUtc": 1797707693,
+            "deliveryMode": 1,
+            "status": 2
+        },
+        {
+            "orderID": "843bf1548f3e46d689d2313be3502bff",
+            "itemID": "ing_aji_color",
+            "itemName": "Ají de Color",
+            "quantity": 5,
+            "totalPaid": 32,
+            "orderedAtUtc": 1797707699,
+            "availableAtUtc": 1797707699,
+            "deliveryMode": 1,
+            "status": 2
+        },
+        {
+            "orderID": "66825e3ee3e54c17ba571aa961177b01",
+            "itemID": "ing_aji_color",
+            "itemName": "Ají de Color",
+            "quantity": 5,
+            "totalPaid": 32,
+            "orderedAtUtc": 1797707700,
+            "availableAtUtc": 1797707700,
+            "deliveryMode": 1,
+            "status": 2
+        }
+    ],
+    "phoneChatMessages": [],
+    "phoneCartItems": [],
+    "coldStorageInventory": [],
+    "storedPreparedDishes": [],
+    "perishableTrackers": [
+        {
+            "itemID": "ing_meat",
+            "freshnessTimerSeconds": 260.7379150390625,
+            "lastUpdateTimestampSeconds": 1797707723
+        },
+        {
+            "itemID": "ing_strawberry",
+            "freshnessTimerSeconds": 260.7379150390625,
+            "lastUpdateTimestampSeconds": 1797707723
+        },
+        {
+            "itemID": "ing_potato",
+            "freshnessTimerSeconds": 260.7379150390625,
+            "lastUpdateTimestampSeconds": 1797707723
+        },
+        {
+            "itemID": "ing_aji_color",
+            "freshnessTimerSeconds": 75.24884033203125,
+            "lastUpdateTimestampSeconds": 1797707723
+        },
+        {
+            "itemID": "ing_azucar",
+            "freshnessTimerSeconds": 30.193988800048828,
+            "lastUpdateTimestampSeconds": 1797707723
+        }
+    ],
+    "unlockedRecipes": [
+        "prep_asar_ing_carne_cerdo",
+        "prep_asar_ing_carne_pollo",
+        "prep_asar_ing_carne_vacuno",
+        "prep_asar_ing_cebolla",
+        "prep_asar_ing_choclo",
+        "prep_asar_ing_choclo_lavado",
+        "prep_asar_ing_meat",
+        "prep_asar_ing_potato",
+        "prep_asar_ing_salmon",
+        "prep_asar_ing_vienesa",
+        "prep_cocer_ing_carne_cerdo",
+        "prep_cocer_ing_carne_pollo",
+        "prep_cocer_ing_carne_vacuno",
+        "prep_cocer_ing_choclo",
+        "prep_cocer_ing_choclo_lavado",
+        "prep_cocer_ing_egg",
+        "prep_cocer_ing_meat",
+        "prep_cocer_ing_potato",
+        "prep_cocer_ing_salmon",
+        "prep_cocer_ing_vienesa",
+        "prep_elaborar_craft_caldo",
+        "prep_elaborar_craft_pino",
+        "prep_freir_ing_carne_cerdo",
+        "prep_freir_ing_carne_pollo",
+        "prep_freir_ing_carne_vacuno",
+        "prep_freir_ing_cebolla",
+        "prep_freir_ing_egg",
+        "prep_freir_ing_meat",
+        "prep_freir_ing_potato",
+        "prep_freir_ing_salmon",
+        "prep_freir_ing_vienesa",
+        "rec_bebida_frutilla",
+        "rec_bebida_mandarina",
+        "rec_bebida_manzana",
+        "rec_cafe",
+        "rec_completo_italiano",
+        "rec_ensalada_chilena",
+        "rec_fries",
+        "rec_hallulla",
+        "rec_lemon_pie",
+        "rec_pan_amasado",
+        "rec_pizza",
+        "rec_queque_chocolate",
+        "rec_ramen",
+        "rec_steak",
+        "rec_strawberry_cake",
+        "rec_sushi",
+        "rec_tacos",
+        "rec_te",
+        "rec_tostadas",
+        "rec_waffle"
+    ],
+    "hasSavedFurnitureLayout": true,
+    "starterLayoutInitialized": true,
+    "starterLayoutVersion": 1,
+    "placedFurniture": [
+        {
+            "furnitureID": "grill_01",
+            "gridX": 12,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "f1871211f12a4ac2b5cfbd665ab2fca5",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "stove_01",
+            "gridX": 9,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "06fba24c700d417ea649ff9ed3305af6",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_refrigerador",
+            "gridX": 19,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "2cd129b19991452eb44110a4f96ee698",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_fregadero",
+            "gridX": 9,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "8252e5bc7546401db3b89fe606702d62",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "counter_delivery",
+            "gridX": 20,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "8a22e091a328442d9922dbe23379f074",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "table_wood",
+            "gridX": 11,
+            "gridY": 12,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "b6cf60c424c1455da6beb0e307f9a670",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 10,
+            "gridY": 12,
+            "rotationDegrees": 90,
+            "isDirty": false,
+            "instanceID": "671ef53da4744d08985173f2ba7082c8",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 10,
+            "gridY": 13,
+            "rotationDegrees": 90,
+            "isDirty": false,
+            "instanceID": "9a80df174cf04fb8aa38efa4bc74955a",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 11,
+            "gridY": 14,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "5212dbc4d80f4bbab08a25810775d5d4",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 12,
+            "gridY": 14,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "94a62cbbc2654775bb1b838f11d47f95",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "table_wood",
+            "gridX": 19,
+            "gridY": 12,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "5cd170b5e91d4ef6bdb4838e9af45576",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 21,
+            "gridY": 12,
+            "rotationDegrees": 270,
+            "isDirty": false,
+            "instanceID": "69167d9c1ba34986b83d7e74da80f214",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 21,
+            "gridY": 13,
+            "rotationDegrees": 270,
+            "isDirty": false,
+            "instanceID": "9d7c77647fff49a7a7c41a216a748457",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 19,
+            "gridY": 14,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "b5f70a53a16643f4ad1b42e9d68fd212",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 20,
+            "gridY": 14,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "ca0839c217f44eafbd19b47c1fe13a1b",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "table_wood",
+            "gridX": 11,
+            "gridY": 9,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "caf64170a7704433ba2e5b2bb983a27b",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 10,
+            "gridY": 9,
+            "rotationDegrees": 90,
+            "isDirty": false,
+            "instanceID": "f03448be08dd4128b1c0ae2d937ee855",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 10,
+            "gridY": 10,
+            "rotationDegrees": 90,
+            "isDirty": false,
+            "instanceID": "c2e04096a40c4242ac5fdb630e2a393c",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 11,
+            "gridY": 8,
+            "rotationDegrees": 180,
+            "isDirty": false,
+            "instanceID": "b898a8bd0f0c4e51b33bb372def55d74",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 12,
+            "gridY": 8,
+            "rotationDegrees": 180,
+            "isDirty": false,
+            "instanceID": "840153e6d8ce4df28c7adc1045e7b64d",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "table_wood",
+            "gridX": 19,
+            "gridY": 9,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "fc36376707044546826807264ff0ea23",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 21,
+            "gridY": 9,
+            "rotationDegrees": 270,
+            "isDirty": false,
+            "instanceID": "88a41ffc45484007a4d5b728b1f092ff",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 21,
+            "gridY": 10,
+            "rotationDegrees": 270,
+            "isDirty": false,
+            "instanceID": "29c9ff5860a14e14baac3b20c7df6f57",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 19,
+            "gridY": 8,
+            "rotationDegrees": 180,
+            "isDirty": false,
+            "instanceID": "fa5e6452acf74ccd90e9adde6421b956",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 20,
+            "gridY": 8,
+            "rotationDegrees": 180,
+            "isDirty": false,
+            "instanceID": "bd6c09f2b5754d9ca331e96f28557515",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 13,
+            "gridY": 17,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "1b356aa8e7a94dfd9febb99c25bf40f7",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 8,
+            "gridY": 17,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "5ef61eb90ba3476385aa9e526173a63b",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 0,
+            "gridY": 0,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "02e01912b25942b180e4662ed2aaa48b",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 0,
+            "gridY": 0,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "cf32bc42a0c841e9ac822da378e4c9fc",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 18,
+            "gridY": 17,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "1243a70afd2f4664823d4a0ab1369d57",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 0,
+            "gridY": 0,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "9d87866da7a04ebab7895228f7432267",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_molino",
+            "gridX": 21,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "70538524498d4bc6bdffcc7aebfdb62f",
+            "surfaceHostID": "r15_1x1_462fc14879c941d197becd64f8dd8d56",
+            "surfaceSlot": 0
+        },
+        {
+            "furnitureID": "station_procesador",
+            "gridX": 11,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "19718529d4124028960726e2b3713791",
+            "surfaceHostID": "r15_1x1_a7b02e17835541279ec32472859550d0",
+            "surfaceSlot": 0
+        },
+        {
+            "furnitureID": "station_mesaamasado",
+            "gridX": 14,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "6ebcee36a0524d69b3cd83415fee36d9",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "plant_potted",
+            "gridX": 8,
+            "gridY": 15,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "59e9417754aa43fea384b38d9f4c03ff",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "plant_potted",
+            "gridX": 8,
+            "gridY": 7,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "aa7dadfa4e31495f96212dbade1f0ecb",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "plant_potted",
+            "gridX": 22,
+            "gridY": 7,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "a0507c3943e64866a7a77069488a70e5",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "plant_potted",
+            "gridX": 23,
+            "gridY": 15,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "8429fe755fcb4961989a90e6e6e3f3b0",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_freidora",
+            "gridX": 11,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "733366c88f6048188cd2787f8ced8af9",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "kitchen_worktop_compact",
+            "gridX": 14,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "bea718bdbb244680aad0b145160e899e",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_horno_industrial",
+            "gridX": 15,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "61807685ec5e43f8b230e593cacca749",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "kitchen_worktop",
+            "gridX": 17,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "57ad09f6cf994b25b3c81e2e574b73b5",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "kitchen_worktop",
+            "gridX": 16,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "d5841704bf2747929cd4345cb6d98962",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_congelador",
+            "gridX": 18,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "4030355b81234ffe8087148b2ce17b16",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_microondas",
+            "gridX": 22,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "b3fb5e50047c4e14872815bd6ad9cb0c",
+            "surfaceHostID": "r15_1x1_185ab6060a724ac1ab922e33d824ad83",
+            "surfaceSlot": 0
+        },
+        {
+            "furnitureID": "kitchen_worktop",
+            "gridX": 21,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "r15_1x1_462fc14879c941d197becd64f8dd8d56",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "kitchen_worktop",
+            "gridX": 11,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "r15_1x1_a7b02e17835541279ec32472859550d0",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "kitchen_worktop",
+            "gridX": 22,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "r15_1x1_185ab6060a724ac1ab922e33d824ad83",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        }
+    ],
+    "pendingFurnitureToPlace": [],
+    "activeCookingStations": [],
+    "deliveryCounterDishes": [],
+    "kitchenCarriedDishes": [],
+    "waitingDiners": [
+        {
+            "tableX": 11,
+            "tableY": 12,
+            "chairX": 10,
+            "chairY": 12,
+            "characterID": "bastian",
+            "customerID": "cust_impatient",
+            "recipeID": "rec_strawberry_cake",
+            "episodeOrderID": "",
+            "episodeStoryID": "",
+            "patience": 37.13083267211914,
+            "maxPatience": 73.0,
+            "musicSeconds": 0.0,
+            "manualBonus": false,
+            "worker": false
+        },
+        {
+            "tableX": 19,
+            "tableY": 12,
+            "chairX": 21,
+            "chairY": 12,
+            "characterID": "millaray",
+            "customerID": "cust_normal",
+            "recipeID": "rec_steak",
+            "episodeOrderID": "",
+            "episodeStoryID": "",
+            "patience": 46.124412536621094,
+            "maxPatience": 60.0,
+            "musicSeconds": 0.0,
+            "manualBonus": false,
+            "worker": false
+        },
+        {
+            "tableX": 11,
+            "tableY": 9,
+            "chairX": 10,
+            "chairY": 9,
+            "characterID": "diego_serena",
+            "customerID": "cust_normal",
+            "recipeID": "rec_fries",
+            "episodeOrderID": "",
+            "episodeStoryID": "",
+            "patience": 58.03603744506836,
+            "maxPatience": 60.0,
+            "musicSeconds": 0.0,
+            "manualBonus": false,
+            "worker": false
+        }
+    ],
+    "tableServings": [],
+    "surfaceSlotHosts": [],
+    "recipeMastery": [],
+    "cropPlots": [
+        {
+            "plotIndex": 0,
+            "gridX": 0,
+            "gridY": 0,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        },
+        {
+            "plotIndex": 1,
+            "gridX": 0,
+            "gridY": 0,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        },
+        {
+            "plotIndex": 2,
+            "gridX": 0,
+            "gridY": 0,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        },
+        {
+            "plotIndex": 3,
+            "gridX": 13,
+            "gridY": 17,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        },
+        {
+            "plotIndex": 4,
+            "gridX": 8,
+            "gridY": 17,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        },
+        {
+            "plotIndex": 5,
+            "gridX": 18,
+            "gridY": 17,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        }
+    ],
+    "quests": [
+        {
+            "questID": "daily_01_serve_3",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "daily_02_earn_5000",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "daily_03_cook_completo",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_amelia_kitchen",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_bake_pizzas",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_bruno_grill",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "story_01_abrir",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        }
+    ],
+    "pinnedQuestID": "",
+    "dailyQuestsDay": 1,
+    "dailyQuestIDs": [
+        "daily_02_earn_5000",
+        "daily_03_cook_completo",
+        "daily_01_serve_3"
+    ],
+    "dailyCompletedQuestIDs": [],
+    "dailyStreak": 0,
+    "lastDailyStreakDay": 0,
+    "dailyBonusClaimedToday": false,
+    "vendors": [],
+    "applianceJobs": [],
+    "craftingStations": [
+        {
+            "instanceID": "6ebcee36a0524d69b3cd83415fee36d9",
+            "stationID": "craft_station_0",
+            "stationType": "MesaAmasado",
+            "totalDuration": 0.0,
+            "gridX": 14,
+            "gridY": 5,
+            "currentCraftID": "",
+            "remainingTime": 0.0,
+            "isReadyToCollect": false,
+            "isBurnt": false,
+            "readyElapsed": 0.0,
+            "collectionGraceSeconds": 60.0,
+            "craftFinishTimestampSeconds": 0,
+            "craftStartTimestampSeconds": 0
+        },
+        {
+            "instanceID": "70538524498d4bc6bdffcc7aebfdb62f",
+            "stationID": "craft_station_1",
+            "stationType": "Molino",
+            "totalDuration": 8.0,
+            "gridX": 21,
+            "gridY": 5,
+            "currentCraftID": "craft_flour",
+            "remainingTime": 0.0,
+            "isReadyToCollect": true,
+            "isBurnt": false,
+            "readyElapsed": 0.0,
+            "collectionGraceSeconds": 60.0,
+            "craftFinishTimestampSeconds": 1797707587,
+            "craftStartTimestampSeconds": 1797707579
+        },
+        {
+            "instanceID": "19718529d4124028960726e2b3713791",
+            "stationID": "craft_station_2",
+            "stationType": "Procesador",
+            "totalDuration": 0.0,
+            "gridX": 11,
+            "gridY": 5,
+            "currentCraftID": "",
+            "remainingTime": 0.0,
+            "isReadyToCollect": false,
+            "isBurnt": false,
+            "readyElapsed": 0.0,
+            "collectionGraceSeconds": 60.0,
+            "craftFinishTimestampSeconds": 0,
+            "craftStartTimestampSeconds": 0
+        }
+    ],
+    "unlockedExpansions": [],
+    "currentSeason": "",
+    "seasonProgress": 0.0,
+    "dayOfSeason": 0,
+    "claimedSeasonalEventRewards": [],
+    "currentSceneName": "",
+    "hasExteriorPosition": false,
+    "exteriorPosX": 0.0,
+    "exteriorPosY": 0.0,
+    "exteriorPosZ": 0.0,
+    "tutorialCompleted": true,
+    "tutorialStep": 5,
+    "lastSaveTimestampSeconds": 1797707723,
+    "targetFrameRate": 60,
+    "musicVolume": 1.0,
+    "sfxVolume": 1.0,
+    "storyEpisodes": [],
+    "storyServiceSchemaVersion": 1,
+    "campaignState": "NotStarted",
+    "campaignObjectives": [
+        {
+            "chapterID": "CH01",
+            "objectiveID": "OBJ_01",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH01",
+            "objectiveID": "OBJ_02",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH02",
+            "objectiveID": "OBJ_03",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH02",
+            "objectiveID": "OBJ_04",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH03",
+            "objectiveID": "OBJ_05",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH03",
+            "objectiveID": "OBJ_06",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH04",
+            "objectiveID": "OBJ_07",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH04",
+            "objectiveID": "OBJ_08",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH05",
+            "objectiveID": "OBJ_09",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH05",
+            "objectiveID": "OBJ_10",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH06",
+            "objectiveID": "OBJ_11",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH06",
+            "objectiveID": "OBJ_12",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH07",
+            "objectiveID": "OBJ_13",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH07",
+            "objectiveID": "OBJ_14",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH08",
+            "objectiveID": "OBJ_15",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH08",
+            "objectiveID": "OBJ_16",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH09",
+            "objectiveID": "OBJ_17",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH09",
+            "objectiveID": "OBJ_18",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH10",
+            "objectiveID": "OBJ_19",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH10",
+            "objectiveID": "OBJ_20",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH11",
+            "objectiveID": "OBJ_21",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH11",
+            "objectiveID": "OBJ_22",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH12",
+            "objectiveID": "OBJ_23",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH12",
+            "objectiveID": "OBJ_24",
+            "current": 0,
+            "isCompleted": false
+        }
+    ],
+    "unlockedMiracles": [
+        "milagro_enfoque_total"
+    ],
+    "miraclePoints": 0,
+    "equippedMiracleID": "milagro_enfoque_total",
+    "regularCustomers": [],
+    "chefSpecialState": {
+        "selectedRecipeId": "",
+        "selectionDay": 0,
+        "autoHighlightedRecipeIds": []
+    },
+    "miseEnPlacePlan": {
+        "planGeneratedDay": 0,
+        "shiftStartMinutes": 540,
+        "shiftEndMinutes": 1380,
+        "targetRecipeIds": [],
+        "preparableStages": [],
+        "requiredIngredients": [],
+        "missingIngredients": [],
+        "assignedWorkerId": ""
+    },
+    "notebookPages": [],
+    "reviews": [],
+    "villageMessages": [],
+    "restaurantIdentity": {
+        "dominantStyle": 4,
+        "title": "Casona Gastronómica de Vicuña",
+        "unlockedDecorIds": [],
+        "serializedMetrics": []
+    },
+    "workerPolicies": [],
+    "workerBlockReasons": [],
+    "communityShiftCountDay": 0,
+    "communityShiftServedToday": 0,
+    "communityShiftCompletedDay": 0,
+    "radioHeadlines": [],
+    "radioNotifiedFlags": [],
+    "albumPostals": [],
+    "albumNotifiedFlags": [],
+    "calificacionesCliente": [
+        4,
+        4,
+        4,
+        4
+    ],
+    "calificacionPromedio": -1.0,
+    "campañaCompletada": false,
+    "campañaGlobalCompletada": false,
+    "capitulosDesbloqueados": -1,
+    "categoriasDecoracion": [],
+    "ch01CoinsEarned": -1,
+    "ch01Completed": true,
+    "ch01ServicesServed": 1,
+    "ch02ClientsServed": -1,
+    "ch02RecipesCooked": -1,
+    "ch02Unlocked": true,
+    "ch03Unlocked": false,
+    "ch04Unlocked": false,
+    "ch05Unlocked": false,
+    "ch06Unlocked": true,
+    "ch07Unlocked": false,
+    "ch08Unlocked": false,
+    "ch09Unlocked": true,
+    "ch10Unlocked": false,
+    "ch11Unlocked": false,
+    "ch12Unlocked": false,
+    "ch13Unlocked": false,
+    "ch14Unlocked": false,
+    "ch15Unlocked": false,
+    "ch16Unlocked": false,
+    "ch17Unlocked": false,
+    "ch18Unlocked": false,
+    "ch19Unlocked": false,
+    "ch20Unlocked": false,
+    "ch21Unlocked": false,
+    "ch22Unlocked": false,
+    "ch23Unlocked": false,
+    "ch24Unlocked": false,
+    "clientesUnicosAtendidos": 0,
+    "definicionesLogros": [],
+    "estacionActual": -1,
+    "estrellasFinales": -1,
+    "eventosEstacionalesActivados": -1,
+    "experienciaActual": -1,
+    "experienciaSiguienteNivel": -1,
+    "finalesPosibles": [],
+    "frenzyActivations": 1,
+    "frenzyHistory": [
+        {
+            "fechaActivacion": "16:15:10",
+            "duracionMinutos": 0.0,
+            "oroGanado": 0,
+            "pedidosServidosDuranteFrenzy": 0,
+            "exitosa": false
+        }
+    ],
+    "goldDuringFrenzy": 0,
+    "helperContracted": false,
+    "helperHistory": [],
+    "helperOrdersServed": -1,
+    "helperServiceTime": -1.0,
+    "helperSkillsIndex": -1,
+    "historialClientes": [],
+    "historialColocaciones": [],
+    "historialElementos": [],
+    "historialEventos": [],
+    "historialGuardados": [],
+    "historialPedidos": [
+        {
+            "fechaHora": "16:12:53",
+            "clienteID": "cust_impatient",
+            "recetaID": "rec_ramen",
+            "tiempoEspera": 0,
+            "completadoExitoso": false,
+            "propinaRecibida": 0
+        },
+        {
+            "fechaHora": "16:13:32",
+            "clienteID": "cust_normal",
+            "recetaID": "rec_queque_chocolate",
+            "tiempoEspera": 0,
+            "completadoExitoso": false,
+            "propinaRecibida": 0
+        },
+        {
+            "fechaHora": "16:13:48",
+            "clienteID": "cust_impatient",
+            "recetaID": "rec_waffle",
+            "tiempoEspera": 0,
+            "completadoExitoso": false,
+            "propinaRecibida": 0
+        },
+        {
+            "fechaHora": "16:13:59",
+            "clienteID": "cust_impatient",
+            "recetaID": "rec_steak",
+            "tiempoEspera": 14,
+            "completadoExitoso": false,
+            "propinaRecibida": 0
+        },
+        {
+            "fechaHora": "16:14:51",
+            "clienteID": "cust_impatient",
+            "recetaID": "rec_strawberry_cake",
+            "tiempoEspera": 0,
+            "completadoExitoso": false,
+            "propinaRecibida": 0
+        },
+        {
+            "fechaHora": "16:15:10",
+            "clienteID": "cust_normal",
+            "recetaID": "rec_steak",
+            "tiempoEspera": 0,
+            "completadoExitoso": false,
+            "propinaRecibida": 0
+        },
+        {
+            "fechaHora": "16:15:21",
+            "clienteID": "cust_normal",
+            "recetaID": "rec_fries",
+            "tiempoEspera": 0,
+            "completadoExitoso": false,
+            "propinaRecibida": 0
+        }
+    ],
+    "historialRecetas": [],
+    "historialReproduccion": [],
+    "historialReseñas": [],
+    "historialServicios": [
+        {
+            "fecha": "19/12/2026",
+            "recetaID": "rec_ramen",
+            "clienteID": "cust_impatient",
+            "monedasGanadas": 90,
+            "satisfaccionCliente": 3,
+            "fueFrenzy": false
+        },
+        {
+            "fecha": "19/12/2026",
+            "recetaID": "rec_queque_chocolate",
+            "clienteID": "cust_normal",
+            "monedasGanadas": 60,
+            "satisfaccionCliente": 3,
+            "fueFrenzy": false
+        },
+        {
+            "fecha": "19/12/2026",
+            "recetaID": "rec_waffle",
+            "clienteID": "cust_impatient",
+            "monedasGanadas": 90,
+            "satisfaccionCliente": 3,
+            "fueFrenzy": false
+        },
+        {
+            "fecha": "19/12/2026",
+            "recetaID": "rec_steak",
+            "clienteID": "cust_impatient",
+            "monedasGanadas": 70,
+            "satisfaccionCliente": 3,
+            "fueFrenzy": false
+        }
+    ],
+    "historialTutoriales": [],
+    "hitosDesbloqueados": [],
+    "ingredientesCriticos": [
+        "bread"
+    ],
+    "ingredientsInStock": -1,
+    "ingredientStockLevels": 0,
+    "listaMisiones": [],
+    "miniJuegosDisponibles": [],
+    "nivelActual": -1,
+    "ordersCompletedWithIngredients": -1,
+    "pasosTutorialActual": [],
+    "pedidosEnColaActual": 3,
+    "progresoGeneral": -1.0,
+    "puntuacionFinalTotal": -1,
+    "recetasMaestria5Estrellas": 0,
+    "reputacionEstrellas": 1,
+    "reputacionPuntos": 16,
+    "reseñasNegativas": -1,
+    "reseñasNeutrales": -1,
+    "reseñasPositivas": -1,
+    "stockTotalAcumulado": 73,
+    "suppliersVisited": -1,
+    "tiempoMaximoEspera": 30.0,
+    "tiposPersonalidad": [],
+    "totalClientesAtendidos": -1,
+    "totalClientesServidos": 4,
+    "totalColocacionesFallidas": -1,
+    "totalElementosDecoracion": -1,
+    "totalFrenzyDurationMinutes": 0.0,
+    "totalIngredientesDiferentes": 8,
+    "totalLogrosDesbloqueados": -1,
+    "totalMiniJuegosGanados": -1,
+    "totalMiniJuegosJugados": -1,
+    "totalMisionesActivas": -1,
+    "totalMisionesCompletadas": -1,
+    "totalMueblesColocados": -1,
+    "totalNivelesCompletados": -1,
+    "totalPartidasGuardadas": -1,
+    "totalPedidosProcesados": 6,
+    "totalPistasMusica": -1,
+    "totalPlatosCampaña": -1,
+    "totalPlatosServidos": 4,
+    "totalPropinas": 1390,
+    "totalRecetasDesbloqueadas": -1,
+    "totalReseñas": -1,
+    "totalSFX": -1,
+    "totalTutorialesCompletados": -1,
+    "tutorialActualIndex": -1,
+    "ultimaRanuraUsada": -1,
+    "ultimoDiaRegistro": 19,
+    "usarCompresion": false,
+    "versio": 0,
+    "volumenMusica": -1.0,
+    "volumenSFX": -1.0,
+    "completedObjectives": [],
+    "activeMerchants": [],
+    "campanaGlobalCompletada": false,
+    "recipeBookFavorites": [],
+    "serializedMerchantRelationships": [
+        {
+            "key": "elena",
+            "value": 0
+        },
+        {
+            "key": "bruno",
+            "value": 0
+        },
+        {
+            "key": "tomas",
+            "value": 0
+        },
+        {
+            "key": "marina",
+            "value": 0
+        },
+        {
+            "key": "amelia",
+            "value": 0
+        },
+        {
+            "key": "lucas",
+            "value": 0
+        },
+        {
+            "key": "sofia",
+            "value": 0
+        }
+    ],
+    "serializedMerchantStoryChapters": [
+        {
+            "key": "elena",
+            "value": 0
+        },
+        {
+            "key": "bruno",
+            "value": 0
+        },
+        {
+            "key": "tomas",
+            "value": 0
+        },
+        {
+            "key": "marina",
+            "value": 0
+        },
+        {
+            "key": "amelia",
+            "value": 0
+        },
+        {
+            "key": "lucas",
+            "value": 0
+        },
+        {
+            "key": "sofia",
+            "value": 0
+        }
+    ],
+    "serializedStoryEpisodes": [],
+    "serializedRegularCustomers": [],
+    "serializedNotebookPages": [],
+    "serializedWorkerPolicies": [],
+    "serializedWorkerBlockReasons": [],
+    "serializedCharacterAffinityScores": [],
+    "serializedClientesPorPersonalidad": [],
+    "serializedElementosPorCategoria": [],
+    "serializedIngredientStockDictionary": [],
+    "serializedOcupacionGrilla": [],
+    "serializedRecetasMetaPorCategoria": [],
+    "serializedRecetasPorCategoria": []
+}

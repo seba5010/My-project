@@ -18,6 +18,9 @@ namespace VillaDelChef.UI
         private UnifiedMusicHub hub;
         private bool dragging;
         private int lastCommittedFrame = -1;
+        private int lastElapsedSecond = int.MinValue;
+        private int lastDurationSecond = int.MinValue;
+        private bool lastReady;
 
         public void Initialize(Slider progressSlider, Text elapsedLabel, Text totalLabel, UnifiedMusicHub musicHub)
         {
@@ -25,6 +28,9 @@ namespace VillaDelChef.UI
             elapsed = elapsedLabel;
             durationLabel = totalLabel;
             hub = musicHub;
+            // Las etiquetas nuevas necesitan su primer valor incluso en el mismo segundo.
+            lastElapsedSecond = lastDurationSecond = int.MinValue;
+            dragging = false;
             Refresh();
         }
 
@@ -32,18 +38,33 @@ namespace VillaDelChef.UI
 
         private void Refresh()
         {
-            if (progress == null || hub == null) return;
-            float total = hub.PlaybackDuration;
-            float position = hub.PlaybackPosition;
-            bool ready = hub.CanSeek && total > 0.1f;
+            if (progress == null) return;
+            if (hub == null)
+            {
+                dragging = false;
+                hub = UnifiedMusicHub.Instance;
+            }
+            float total = hub != null ? hub.PlaybackDuration : 0f;
+            float position = hub != null ? hub.PlaybackPosition : 0f;
+            bool ready = hub != null && hub.CanSeek && total > 0.1f;
             progress.interactable = ready;
             if (!dragging)
                 progress.SetValueWithoutNotify(ready ? Mathf.Clamp01(position / total) : 0f);
-            if (elapsed != null)
-                elapsed.text = ready ? FormatTime(dragging ? progress.value * total : position) : "0:00";
-            if (durationLabel != null)
-                durationLabel.text = total > 0.1f && !float.IsNaN(total) && !float.IsInfinity(total)
-                    ? FormatTime(total) : "--:--";
+
+            // Solo se reescriben las etiquetas cuando cambia el segundo mostrado
+            // (o el estado de disponibilidad): FormatTime asigna strings nuevas.
+            float shown = dragging ? progress.value * total : position;
+            int elapsedSecond = ready ? Mathf.FloorToInt(shown) : -1;
+            if (elapsed != null && (elapsedSecond != lastElapsedSecond || ready != lastReady))
+                elapsed.text = ready ? FormatTime(shown) : "0:00";
+            lastElapsedSecond = elapsedSecond;
+            lastReady = ready;
+
+            bool hasDuration = total > 0.1f && !float.IsNaN(total) && !float.IsInfinity(total);
+            int durationSecond = hasDuration ? Mathf.FloorToInt(total) : -1;
+            if (durationLabel != null && durationSecond != lastDurationSecond)
+                durationLabel.text = hasDuration ? FormatTime(total) : "--:--";
+            lastDurationSecond = durationSecond;
         }
 
         public void OnPointerDown(PointerEventData eventData) { dragging = true; }

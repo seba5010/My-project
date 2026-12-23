@@ -17,6 +17,10 @@ namespace VillaDelChef.Phone
     /// </summary>
     public sealed class CustomRadioManager : MonoBehaviour
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private static bool warnedPlaybackPosition;
+#endif
+
         public static CustomRadioManager Instance { get; private set; }
 
         public sealed class LocalTrack
@@ -36,17 +40,25 @@ namespace VillaDelChef.Phone
         private bool unifiedPlayback;
         private bool isLoading;
         private bool isPaused;
+        private bool menuPaused;
+        private bool appSuspended;
+        private bool resumeTrackAfterPause;
         private bool endedNotified;
         private bool startedClip;
         private bool pausedBgmByRadio;
         private string unifiedTitle;
         private AudioClip loadedClip;
         private string musicDirectoryPath;
+        private const string RadioVolumePrefsKey = "VDC_RadioVolume";
         private float radioVolume = 0.85f;
         private int playbackGeneration;
 
+        public bool IsAudible => unifiedPlayback && IsPlaying && !radioSource.mute && radioSource.volume > 0f
+            && AudioListener.volume > 0f && !AudioListener.pause;
         public bool IsPlaying => radioSource != null && radioSource.isPlaying;
         public bool IsLoading => isLoading;
+        // Pause puede cambiar isPlaying. La pista conserva el canal hasta Stop o fin.
+        internal bool BlocksGameMusic => startedClip || isLoading || pausedBgmByRadio || IsPlaying;
         public int TrackCount => playlist.Count;
         public int CurrentIndex => currentTrackIndex;
         public float Volume => radioVolume;
@@ -72,7 +84,17 @@ namespace VillaDelChef.Phone
                     float seconds = (float)radioSource.timeSamples / Mathf.Max(1, radioSource.clip.frequency);
                     return Mathf.Clamp(seconds, 0f, PlaybackDuration);
                 }
-                catch (Exception) { return 0f; }
+                catch (System.Exception)
+                {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                    if (!warnedPlaybackPosition)
+                    {
+                        warnedPlaybackPosition = true;
+                        Debug.LogWarning("[CustomRadioManager] No se pudo leer la posicion de la radio desde timeSamples. Se devuelve 0 s.");
+                    }
+#endif
+                    return 0f;
+                }
             }
         }
 
@@ -115,6 +137,8 @@ namespace VillaDelChef.Phone
         public event Action<int> OnLibraryRescanned;
         public event Action OnUnifiedTrackEnded;
         public event Action<string> OnPlaybackError;
+        /// <summary>Aviso informativo para la UI de Radio (por ejemplo, la ruta de la carpeta local).</summary>
+        public event Action<string> OnStatusMessage;
 
         public const string PersistentHostName = "RadioElqui_Persistent";
 
@@ -159,8 +183,15 @@ namespace VillaDelChef.Phone
 
         private void Awake()
         {
-            if (Instance != null && Instance != this) { Destroy(this); return; }
+            if (Instance != null && Instance != this)
+            {
+                if (Application.isPlaying) Destroy(this);
+                else DestroyImmediate(this);
+                return;
+            }
             Instance = this;
+            menuPaused = AudioManager.MenuPaused;
+            appSuspended = AudioManager.BackgroundSuspended;
             if (Application.isPlaying && transform.parent == null && gameObject.name == PersistentHostName)
             {
                 DontDestroyOnLoad(gameObject);
@@ -174,6 +205,10 @@ namespace VillaDelChef.Phone
             radioSource.mute = false;
             radioSource.ignoreListenerPause = true;
             radioSource.priority = 0;
+            // F3 (L4_12): restaurar el volumen de la radio. Solo en ejecución real para que
+            // los tests EditMode sigan partiendo del valor por defecto 0.85.
+            if (Application.isPlaying)
+                radioVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(RadioVolumePrefsKey, radioVolume));
             radioSource.volume = radioVolume;
 
             InitDirectory();
@@ -188,29 +223,94 @@ namespace VillaDelChef.Phone
                 try { activeWebRequest.Abort(); } catch {}
                 activeWebRequest = null;
             }
+            if (Instance == this)
+            {
+                if (radioSource != null) { radioSource.Stop(); radioSource.clip = null; }
+                if (loadedClip != null) { Destroy(loadedClip); loadedClip = null; }
+                Instance = null;
+            }
             ResumeGameBGM();
-            if (Instance == this) Instance = null;
+        }
+
+        private static void SafeInvoke(Action evt, string name)
+        {
+            if (evt == null) return;
+            foreach (Delegate d in evt.GetInvocationList())
+            {
+                try { if (d.Target is UnityEngine.Object unityObj && unityObj == null) continue; ((Action)d)(); }
+                catch (Exception ex) { Debug.LogWarning($"[CustomRadioManager] Excepcion aislada en suscriptor de {name}: {ex.Message}"); }
+            }
+        }
+
+        private static void SafeInvoke<T>(Action<T> evt, T arg, string name)
+        {
+            if (evt == null) return;
+            foreach (Delegate d in evt.GetInvocationList())
+            {
+                try { if (d.Target is UnityEngine.Object unityObj && unityObj == null) continue; ((Action<T>)d)(arg); }
+                catch (Exception ex) { Debug.LogWarning($"[CustomRadioManager] Excepcion aislada en suscriptor de {name}: {ex.Message}"); }
+            }
+        }
+
+        // La pausa manual del reproductor y la del menú tienen propietarios distintos.
+        internal void SetMenuPaused(bool paused)
+        {
+            if (menuPaused == paused) return;
+            menuPaused = paused;
+            if (!appSuspended) ApplyPlaybackPause(paused);
+        }
+
+        // F1: la app en segundo plano pausa la radio, que es inmune a AudioListener.pause
+        // (ignoreListenerPause = true). El flag es independiente de la pausa del menú
+        // para que ambas puedan coexistir sin pisarse.
+        internal void SetAppSuspended(bool suspended)
+        {
+            if (appSuspended == suspended) return;
+            appSuspended = suspended;
+            if (!menuPaused) ApplyPlaybackPause(suspended);
+        }
+
+        // Solo la primera pausa detiene la pista y solo la última salida la libera.
+        private void ApplyPlaybackPause(bool paused)
+        {
+            if (paused)
+            {
+                resumeTrackAfterPause = !isPaused && (startedClip || IsPlaying);
+                if (resumeTrackAfterPause && radioSource != null) radioSource.Pause();
+                return;
+            }
+            bool resume = resumeTrackAfterPause;
+            resumeTrackAfterPause = false;
+            if (isLoading)
+            {
+                // Si falla la descarga, devolver la música que pausó el menú o la app.
+                pausedBgmByRadio = true;
+                return;
+            }
+            if (resume && !isPaused && radioSource != null && radioSource.clip != null)
+                radioSource.UnPause();
+            else if (!startedClip) ResumeGameBGM();
         }
 
         private void Update()
         {
+            if (menuPaused || appSuspended) return;
             if (radioSource == null || radioSource.clip == null || isLoading || isPaused || endedNotified || !startedClip || radioSource.isPlaying)
                 return;
             startedClip = false;
             endedNotified = true;
-            if (unifiedPlayback) OnUnifiedTrackEnded?.Invoke();
+            if (unifiedPlayback) SafeInvoke(OnUnifiedTrackEnded, nameof(OnUnifiedTrackEnded));
             else NextTrack();
         }
 
         private void InitDirectory()
         {
+            musicDirectoryPath = null;
             try
             {
-                musicDirectoryPath = Path.Combine(Application.persistentDataPath, "RadioLocal");
-                if (!Directory.Exists(musicDirectoryPath))
-                {
-                    Directory.CreateDirectory(musicDirectoryPath);
-                }
+                string folder = Path.Combine(Application.persistentDataPath, "RadioLocal");
+                Directory.CreateDirectory(folder);
+                musicDirectoryPath = folder;
 
                 string readme = Path.Combine(musicDirectoryPath, "LEEME_COMO_AGREGAR_MUSICA.txt");
                 if (!File.Exists(readme))
@@ -221,16 +321,16 @@ namespace VillaDelChef.Phone
                         "=======================================================\n\n" +
                         "¡Bienvenido a la radio local de Villa del Chef!\n\n" +
                         "Puedes agregar tus canciones favoritas directamente en esta carpeta\n" +
-                        "para escucharlas dentro de tu restaurante sin necesitar conexion a internet ni servidores.\n\n" +
+                        "para escucharlas dentro de tu restaurante sin necesitar conexión a internet ni servidores.\n\n" +
                         "FORMATOS SOPORTADOS:\n" +
                         "- .mp3 (Audio MPEG)\n" +
                         "- .wav (Audio Waveform)\n" +
                         "- .ogg (Audio Ogg Vorbis)\n\n" +
                         "INSTRUCCIONES:\n" +
-                        "1. Copia o arrastra tus archivos de musica (.mp3, .wav, .ogg) a esta carpeta.\n" +
+                        "1. Copia o arrastra tus archivos de música (.mp3, .wav, .ogg) a esta carpeta.\n" +
                         "2. En el juego, abre el Telefono -> MUSICA -> RADIO PERSONALIZADA.\n" +
                         "3. Toca el boton 'REESCANEAR CARPETA'.\n" +
-                        "4. ¡Selecciona cualquier pista o presiona PLAY para escuchar tu musica!\n\n" +
+                        "4. ¡Selecciona cualquier pista o presiona Reproducir para escuchar tu música!\n\n" +
                         "Ubicacion actual:\n" + musicDirectoryPath + "\n" +
                         "=======================================================\n"
                     );
@@ -252,7 +352,19 @@ namespace VillaDelChef.Phone
             {
                 if (Directory.Exists(musicDirectoryPath))
                 {
-                    string[] files = Directory.GetFiles(musicDirectoryPath, "*.*", SearchOption.TopDirectoryOnly);
+                    var files = new List<string>(Directory.GetFiles(musicDirectoryPath));
+                    // Solo un nivel de carpetas de género, sin seguir enlaces.
+                    foreach (string folder in Directory.GetDirectories(musicDirectoryPath))
+                    {
+                        if (Economy.MusicTasteTipPolicy.NormalizeGenre(Path.GetFileName(folder)).Length == 0) continue;
+                        try
+                        {
+                            if ((File.GetAttributes(folder) & FileAttributes.ReparsePoint) == 0)
+                                files.AddRange(Directory.GetFiles(folder));
+                        }
+                        catch (IOException) { }
+                        catch (UnauthorizedAccessException) { }
+                    }
                     foreach (string file in files)
                     {
                         string ext = Path.GetExtension(file).ToLowerInvariant();
@@ -280,7 +392,7 @@ namespace VillaDelChef.Phone
             finally
             {
                 isScanning = false;
-                OnLibraryRescanned?.Invoke(playlist.Count);
+                SafeInvoke(OnLibraryRescanned, playlist.Count, nameof(OnLibraryRescanned));
             }
         }
 
@@ -303,12 +415,12 @@ namespace VillaDelChef.Phone
             if (music == null) return;
             if (!MusicRightsPolicy.CanPlay(music))
             {
-                OnPlaybackError?.Invoke("La fuente no autoriza audio reproducible para esta pista");
+                SafeInvoke(OnPlaybackError, "La fuente no autoriza audio reproducible para esta pista", nameof(OnPlaybackError));
                 return;
             }
             if (RadioElquiFederatedProviders.IsTrackHidden(music))
             {
-                OnPlaybackError?.Invoke("La pista esta oculta temporalmente por un fallo anterior");
+                SafeInvoke(OnPlaybackError, "La pista está oculta temporalmente por un fallo anterior", nameof(OnPlaybackError));
                 return;
             }
 
@@ -326,7 +438,7 @@ namespace VillaDelChef.Phone
             {
                 if (!RadioElquiFederatedProviders.HasValidStream(music))
                 {
-                    OnPlaybackError?.Invoke("La fuente remota no tiene un audio HTTPS autorizado");
+                    SafeInvoke(OnPlaybackError, "La fuente remota no tiene un audio HTTPS autorizado", nameof(OnPlaybackError));
                     return;
                 }
                 string mime = RadioElquiFederatedProviders.GetSupportedAudioType(music.mediaType, music.streamUrl);
@@ -346,7 +458,7 @@ namespace VillaDelChef.Phone
             }
             if (type == AudioType.UNKNOWN)
             {
-                OnPlaybackError?.Invoke("Formato de audio no compatible");
+                SafeInvoke(OnPlaybackError, "Formato de audio no compatible", nameof(OnPlaybackError));
                 return;
             }
             unifiedPlayback = true;
@@ -372,6 +484,7 @@ namespace VillaDelChef.Phone
             if (activeLoadRoutine != null) StopCoroutine(activeLoadRoutine);
             activeWebRequest = null;
             radioSource.Stop();
+            resumeTrackAfterPause = false;
             radioSource.clip = null;
             if (loadedClip != null) { Destroy(loadedClip); loadedClip = null; }
             isLoading = true;
@@ -397,7 +510,7 @@ namespace VillaDelChef.Phone
             {
                 isLoading = false;
                 ResumeGameBGM();
-                OnPlaybackError?.Invoke("Archivo musical no encontrado");
+                SafeInvoke(OnPlaybackError, "Archivo musical no encontrado", nameof(OnPlaybackError));
                 yield break;
             }
 
@@ -448,7 +561,7 @@ namespace VillaDelChef.Phone
                             contentType.StartsWith("text/", StringComparison.OrdinalIgnoreCase))
                             loadError = "La respuesta no es un archivo de audio";
                         else if (payload == null || payload.Length <= 0)
-                            loadError = "El archivo de audio llego vacio";
+                            loadError = "El archivo de audio llegó vacío";
                         else if (!RadioElquiFederatedProviders.HasAudioSignature(payload, AudioMime(track.audioType)))
                             loadError = "La respuesta no tiene una firma de audio compatible";
                         else
@@ -497,46 +610,69 @@ namespace VillaDelChef.Phone
             }
             else
             {
-                using (UnityWebRequest uwr = UnityWebRequestMultimedia.GetAudioClip(url, track.audioType))
+                long fileLength = 0;
+                try { fileLength = new FileInfo(track.filePath).Length; }
+                catch (Exception) { fileLength = 0; }
+                if (fileLength <= 0)
                 {
-                    activeWebRequest = uwr;
-                    if (uwr.downloadHandler is DownloadHandlerAudioClip audioHandler)
-                        audioHandler.streamAudio = true;
-                    uwr.timeout = 30;
-                    yield return uwr.SendWebRequest();
-                    if (generation != playbackGeneration)
+                    loadError = "El archivo de audio está vacío o corrupto";
+                }
+                else
+                {
+                    using (UnityWebRequest uwr = UnityWebRequestMultimedia.GetAudioClip(url, track.audioType))
                     {
-                        activeWebRequest = null;
-                        yield break;
+                        activeWebRequest = uwr;
+                        if (uwr.downloadHandler is DownloadHandlerAudioClip audioHandler)
+                            audioHandler.streamAudio = true;
+                        uwr.timeout = 30;
+                        yield return uwr.SendWebRequest();
+                        if (generation != playbackGeneration)
+                        {
+                            activeWebRequest = null;
+                            yield break;
+                        }
+                        if (uwr.result == UnityWebRequest.Result.Success)
+                        {
+                            try { clip = DownloadHandlerAudioClip.GetContent(uwr); }
+                            catch (Exception ex) { loadError = ex.Message; }
+                            if (clip != null && (clip.samples <= 0 || clip.length <= 0f))
+                            {
+                                Destroy(clip);
+                                clip = null;
+                                loadError = "Archivo de audio corrupto o no decodificable";
+                            }
+                        }
+                        else
+                            loadError = uwr.error;
                     }
-                    if (uwr.result == UnityWebRequest.Result.Success)
-                        clip = DownloadHandlerAudioClip.GetContent(uwr);
-                    else
-                        loadError = uwr.error;
                 }
             }
 
             activeWebRequest = null;
+            // Una descarga puede terminar con el menú abierto. Diferir también el
+            // manejo de errores, que podría reactivar la música de fondo.
+            loadedClip = clip;
+            while (menuPaused || appSuspended) yield return null;
             isLoading = false;
             if (clip != null)
             {
                 clip.name = track.title;
-                loadedClip = clip;
                 radioSource.clip = clip;
                 radioSource.time = 0;
-                radioSource.volume = Mathf.Max(0.05f, radioVolume);
+                // F4 (L4_12): sin suelo artificial 0.05; el volumen configurado manda (0 = silencio).
+                radioSource.volume = radioVolume;
                 radioSource.Play();
                 startedClip = radioSource.isPlaying;
                 if (startedClip)
                 {
                     PauseGameBGM();
-                    OnTrackChanged?.Invoke(track.title);
-                    OnPlayStateChanged?.Invoke(true);
+                    SafeInvoke(OnTrackChanged, track.title, nameof(OnTrackChanged));
+                    SafeInvoke(OnPlayStateChanged, true, nameof(OnPlayStateChanged));
                 }
                 else
                 {
                     ResumeGameBGM();
-                    OnPlaybackError?.Invoke("El dispositivo no pudo iniciar la salida de audio");
+                    SafeInvoke(OnPlaybackError, "El dispositivo no pudo iniciar la salida de audio", nameof(OnPlaybackError));
                 }
             }
             else
@@ -544,9 +680,9 @@ namespace VillaDelChef.Phone
                 if (!string.IsNullOrEmpty(loadError))
                     Debug.LogWarning("[RadioElqui] No se pudo cargar: " + track.title + " | " + loadError);
                 ResumeGameBGM();
-                OnPlaybackError?.Invoke(string.IsNullOrEmpty(loadError)
+                SafeInvoke(OnPlaybackError, string.IsNullOrEmpty(loadError)
                     ? "Audio devuelto no es compatible con Unity"
-                    : "Pista no disponible o formato no compatible");
+                    : "Pista no disponible o formato no compatible", nameof(OnPlaybackError));
             }
             activeLoadRoutine = null;
         }
@@ -576,19 +712,19 @@ namespace VillaDelChef.Phone
 
         public void TogglePlayPause()
         {
-            if (radioSource == null || isLoading) return;
+            if (menuPaused || appSuspended || radioSource == null || isLoading) return;
             if (radioSource.isPlaying)
             {
                 isPaused = true;
                 radioSource.Pause();
-                OnPlayStateChanged?.Invoke(false);
+                SafeInvoke(OnPlayStateChanged, false, nameof(OnPlayStateChanged));
             }
             else if (radioSource.clip != null)
             {
                 isPaused = false;
                 radioSource.UnPause();
                 PauseGameBGM();
-                OnPlayStateChanged?.Invoke(true);
+                SafeInvoke(OnPlayStateChanged, true, nameof(OnPlayStateChanged));
             }
             else if (playlist.Count > 0 && !unifiedPlayback)
                 PlayTrack(currentTrackIndex >= 0 ? currentTrackIndex : 0);
@@ -611,6 +747,7 @@ namespace VillaDelChef.Phone
 
         public void StopRadio()
         {
+            resumeTrackAfterPause = false;
             playbackGeneration++;
             if (activeWebRequest != null && !activeWebRequest.isDone)
             {
@@ -626,20 +763,49 @@ namespace VillaDelChef.Phone
             if (radioSource != null) { radioSource.Stop(); radioSource.clip = null; }
             if (loadedClip != null) { Destroy(loadedClip); loadedClip = null; }
             ResumeGameBGM();
-            OnPlayStateChanged?.Invoke(false);
+            SafeInvoke(OnPlayStateChanged, false, nameof(OnPlayStateChanged));
         }
 
         public void SetVolume(float vol)
         {
             radioVolume = Mathf.Clamp01(vol);
             if (radioSource != null) radioSource.volume = radioVolume;
+            // F3 (L4_12): persistir el volumen de Radio Elqui sin tocar SaveData (R29).
+            // Solo en ejecución real para no contaminar los tests EditMode con PlayerPrefs.
+            if (Application.isPlaying)
+            {
+                PlayerPrefs.SetFloat(RadioVolumePrefsKey, radioVolume);
+                PlayerPrefs.Save();
+            }
         }
 
+        /// <summary>
+        /// En PC abre la carpeta local en el explorador. En Android/iOS una URL file:// no abre nada,
+        /// asi que se informa la ruta por la UI de Radio para que el jugador copie sus canciones alli.
+        /// </summary>
         public void OpenMusicFolder()
         {
-            if (!string.IsNullOrEmpty(musicDirectoryPath) && Directory.Exists(musicDirectoryPath))
+            if (string.IsNullOrEmpty(musicDirectoryPath)) InitDirectory();
+            string folder = musicDirectoryPath;
+            if (string.IsNullOrEmpty(folder))
             {
-                Application.OpenURL("file://" + musicDirectoryPath.Replace('\\', '/'));
+                SafeInvoke(OnStatusMessage, "La carpeta de música no está disponible en este dispositivo.", nameof(OnStatusMessage));
+                return;
+            }
+
+            if (Application.isMobilePlatform)
+            {
+                SafeInvoke(OnStatusMessage, "Copia tus canciones (.mp3/.wav/.ogg) en: " + folder, nameof(OnStatusMessage));
+                return;
+            }
+
+            if (Directory.Exists(folder))
+            {
+                Application.OpenURL("file://" + folder.Replace('\\', '/'));
+            }
+            else
+            {
+                SafeInvoke(OnStatusMessage, "La carpeta de música aún no existe: " + folder, nameof(OnStatusMessage));
             }
         }
 
@@ -655,11 +821,12 @@ namespace VillaDelChef.Phone
 
         private void ResumeGameBGM()
         {
-            if (!pausedBgmByRadio) return;
+            // Si la cola se cancela durante la pausa, devolver el BGM al cerrar el menú.
+            // F1: tampoco debe sonar mientras la app está en segundo plano.
+            if (!pausedBgmByRadio || menuPaused || appSuspended) return;
             pausedBgmByRadio = false;
-            AudioManager audio = AudioManager.Instance;
-            if (audio != null && audio.musicSource != null && !audio.musicSource.isPlaying)
-                audio.musicSource.UnPause();
+            AudioManager audio = AudioManager.ExistingInstance;
+            if (audio != null) audio.ResumeMusic();
         }
     }
 }

@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
++++ Reports/L4_12/LANZ/LANZ_SOLO_RESTAURANTE.md
+@@ -48,9 +48,9 @@
+ | `static CityAccessConfig Instance` | `CityAccessConfig.cs:55` |
+ | `bool IsCityAccessible(out string blockedReason)` | `CityAccessConfig.cs:86` |
+ | `static bool IsCityAccessAllowed(out string blockedReason)` | `CityAccessConfig.cs:108` |
+ | `static int GetCurrentPlayerLevel()` | `CityAccessConfig.cs:117` |
+-| `SetOverrideForTests` / `ClearOverrideForTests` / `InvalidateCache` | `CityAccessConfig.cs:136-154` |
++| `SetOverrideForTests` / `ClearOverrideForTests` / `InvalidateCache` | `CityAccessConfig.cs:136-151` |
+ 
+ `GetCurrentPlayerLevel()` usa el m├íximo entre `SaveData.level` y `ProgressionManager.CurrentLevel` (mismo criterio 
+que `QuestManager.GetPlayerLevel`, por orden de carga no garantizado).
+ 
+ ### 2.2 Puerta del restaurante
+
+> build ┬À subq-savant-1.4-free
+Verifico el cierre de la bit├ícora y el estado final de los archivos.
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[limit=40, offset=10748][0m
+> build ┬À subq-savant-1.4-free
+He completado la tarea `LANZ_SOLO_RESTAURANTE`. Resumen de lo entregado:
+
+## Archivos
+| Tipo | Archivo |
+|---|---|
+| Nuevo | `Assets/_Projet/Scripts/Core/CityAccessConfig.cs` |
+| Editado | `Assets/_Projet/Scripts/NPC/RestaurantExitDoorTrigger.cs` |
+| Editado | `Assets/_Projet/Scripts/Managers/QuestManager.cs` |
+| Editado | `Assets/_Projet/Scripts/UI/PhoneUIController.Missions.cs` |
+| Nuevo | `Assets/_Projet/Scripts/Core/Editor/LanzSoloRestauranteEditModeTests.cs` |
+| Nuevo | `Reports/L4_12/LANZ/LANZ_SOLO_RESTAURANTE.md` |
+| Append | `Assets/_Projet/Documentation/AI_SESSION_LOG.md` |
+
+## Qu├® qued├│ implementado
+1. **Acceso a la ciudad configurable sin tocar `SaveData.cs`**: `CityAccessConfig` (ScriptableObject) con modos **Bloqueada / PorNivel / Abierta**, nivel m├¡nimo y texto. Por defecto **Bloqueada** con ┬½La ciudad abre pronto. ┬íSigue haciendo crecer tu restaurante!┬╗, incluso sin asset. `RestaurantExitDoorTrigger` la consulta despu├®s del bloqueo por tutorial, conservando `IsExitAllowedByTutorial()`, `TutorialBlockedMessage` y los textos actuales.
+2. **Arcos de comerciantes por tel├®fono**: con la ciudad bloqueada, la pesta├▒a **Comerciantes** de la app Misiones muestra ofertas `QuestOffer_<id>` con bot├│n Aceptar que reutiliza `QuestManager.CanAcceptArcQuest`/`AcceptArcQuest` (mismas reglas que `VendorUI`). La entrega ya exist├¡a v├¡a el bot├│n **Cobrar**. Con la ciudad abierta no se muestran ofertas.
+3. **Huerto**: el sorteo diario (`EnsureDailyQuestsForDay`) excluye `daily_05`/`daily_09` mientras `exp_crops` no est├® desbloqueado. `story_04_huerta` qued├│ intacta. La sobrecarga nueva de `SelectDailyQuests` no altera la existente.
+4. **7 tests EditMode** nuevos: puerta bloqueada aun con tutorial completo, `PorNivel` abre al alcanzar el nivel, modo Abierta conserva el gate del tutorial, arco aceptado desde el tel├®fono, sin ofertas con ciudad abierta, sin diarias de cosecha sin huerto (40 semillas) y verificaci├│n de integraci├│n del sorteo diario.
+
+**Otros caminos**: la puerta es la ├║nica entrada desde el restaurante; `FastTravelStop` es intra-ciudad y su gate tutorial delega en `IsExitAllowedByTutorial()` (sin cambios, para no romper sus tests ni atrapar a quien ya estuviera en la ciudad). `PauseMenuUI` solo ofrece el retorno.
+
+**Sin** tocar `SaveData.cs`, escenas `.unity`, arte, `.meta` existentes ni archivos prohibidos; sin operaciones Git ni borrados. **Compilaci├│n y EditMode: `NOT_RUN`** en esta sesi├│n (sin terminal/Unity), quedan para la revisi├│n de Codex.

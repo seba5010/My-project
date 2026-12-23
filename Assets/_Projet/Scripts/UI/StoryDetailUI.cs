@@ -61,7 +61,7 @@ namespace VillaDelChef.UI
             }
 
             if (panelRoot != null) panelRoot.SetActive(false);
-            if (panelCanvasGroup == null) panelCanvasGroup = panelRoot?.GetComponent<CanvasGroup>();
+            if (panelCanvasGroup == null) panelCanvasGroup = (panelRoot != null ? panelRoot.GetComponent<CanvasGroup>() : null);
             if (panelCanvasGroup == null && panelRoot != null) panelCanvasGroup = panelRoot.AddComponent<CanvasGroup>();
 
             SetupCloseButton();
@@ -94,7 +94,7 @@ namespace VillaDelChef.UI
             }
 
             // Cerrar con ESC
-            if (_isOpen && Input.GetKeyDown(KeyCode.Escape))
+            if (_isOpen && EscapeRouter.TryConsume(EscapePriority.Dialog))
             {
                 Close();
             }
@@ -212,7 +212,7 @@ namespace VillaDelChef.UI
             // Receta
             if (recipeText != null && def.recipe != null)
             {
-                var recipeSO = RecipeManager.Instance?.GetRecipeByID(def.recipe.recipe_id);
+                var recipeSO = (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(def.recipe.recipe_id) : null);
                 string recipeName = recipeSO != null ? recipeSO.recipeName : def.recipe.recipe_name;
                 recipeText.text = $"🍽 {recipeName} (Nivel {def.recipe.unlock_level}+)";
                 UIFontHelper.ApplyCozyStyle(recipeText, 16, UIDesignTheme.ColorTextDark, false);
@@ -273,8 +273,8 @@ namespace VillaDelChef.UI
             // Arte del plato
             if (dishArtImage != null && def.recipe != null)
             {
-                var recipeSO = RecipeManager.Instance?.GetRecipeByID(def.recipe.recipe_id);
-                Sprite sprite = recipeSO?.finishedDishSprite ?? recipeSO?.icon;
+                var recipeSO = (RecipeManager.Instance is var recipeManagerRef2 && recipeManagerRef2 != null ? recipeManagerRef2.GetRecipeByID(def.recipe.recipe_id) : null);
+                Sprite sprite = ((recipeSO != null ? recipeSO.finishedDishSprite : null) is var spriteRef && spriteRef != null ? spriteRef : (recipeSO != null ? recipeSO.icon : null));
                 if (sprite != null)
                 {
                     dishArtImage.sprite = sprite;

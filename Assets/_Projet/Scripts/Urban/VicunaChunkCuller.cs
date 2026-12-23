@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VillaDelChef.Environment;
+using VillaDelChef.Managers;
 
 namespace VillaDelChef.URBAN
 {
@@ -90,8 +92,26 @@ namespace VillaDelChef.URBAN
                 UpdateCulling(new Vector2(cam.transform.position.x, cam.transform.position.y));
         }
 
+        [HideInInspector] public GameObject[] frontageLayers;
+        private int _frontagePhase = -1;
+
+        private void UpdateFrontages()
+        {
+            if (frontageLayers == null || frontageLayers.Length != 4) return;
+            var clock = WorldClockManager.Instance;
+            float hour = clock == null ? 12f : clock.CurrentHour + clock.CurrentMinute / 60f;
+            var phase = DayPhaseSchedule.GetPhase(hour);
+            int next = phase == DayPhase.Dawn ? 1 : phase == DayPhase.Sunset ? 2 :
+                phase == DayPhase.Night || phase == DayPhase.DeepNight ? 3 : 0;
+            if (next == _frontagePhase) return;
+            for (int i = 0; i < frontageLayers.Length; i++)
+                frontageLayers[i].SetActive(i == next);
+            _frontagePhase = next;
+        }
+
         private void LateUpdate()
         {
+            UpdateFrontages();
             if (Time.unscaledTime < _nextUpdateTime)
                 return;
 

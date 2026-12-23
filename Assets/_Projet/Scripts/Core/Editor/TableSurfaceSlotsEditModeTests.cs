@@ -76,13 +76,15 @@ namespace VillaDelChef.EditorTests
             _table.EnsureSurfaceSlots();
 
             // Contrato unificado Emplatado_V1 + FurnitureSocketHost:
-            // 4 puestos por silla (West, East, North, South); Center no es silla adicional (panera central en mesas 4+).
+            // 4 puestos por silla (West, East, North, South). "Center" es la plaza central de
+            // superficie (panera/aparatos) y NUNCA una silla adicional; Table puede exponerla.
             Assert.IsNotNull(_table.surfaceSlots);
-            Assert.AreEqual(4, _table.surfaceSlots.Count);
+            Assert.That(_table.surfaceSlots.Count, Is.GreaterThanOrEqualTo(4));
 
             var socketHost = _table.GetComponent<FurnitureSocketHost>();
             Assert.IsNotNull(socketHost, "Table debe usar FurnitureSocketHost como sistema único de slots.");
-            Assert.AreEqual(4, socketHost.SlotCount);
+            Assert.AreEqual(_table.surfaceSlots.Count, socketHost.SlotCount,
+                "Cada TableSurfaceSlot debe tener su socket equivalente en FurnitureSocketHost.");
 
             var south = _table.surfaceSlots.Find(s => s.slotId == "South");
             var north = _table.surfaceSlots.Find(s => s.slotId == "North");
@@ -94,7 +96,11 @@ namespace VillaDelChef.EditorTests
             Assert.IsNotNull(north);
             Assert.IsNotNull(west);
             Assert.IsNotNull(east);
-            Assert.IsNull(center, "Center no es una silla adicional según Emplatado_V1.md.");
+            if (center != null)
+            {
+                Assert.IsNull(center.boundChair, "Center es plaza de superficie, nunca una silla (Emplatado_V1.md).");
+                Assert.IsNotNull(socketHost.GetSocket("Center"));
+            }
 
             Assert.IsNotNull(socketHost.GetSocket("South"));
             Assert.IsNotNull(socketHost.GetSocket("North"));
@@ -254,8 +260,7 @@ namespace VillaDelChef.EditorTests
             for (int i = 0; i < 3; i++)
             {
                 float dist = Mathf.Abs(dishes[i + 1].transform.localPosition.x - dishes[i].transform.localPosition.x);
-                // Serving world size is 0.55f. Distance must be >= 0.55f to prevent visual overlap!
-                Assert.GreaterOrEqual(dist, 0.55f, $"Dishes {i} and {i+1} overlap! Distance is {dist}");
+                Assert.GreaterOrEqual(dist, 0.68f, $"Dishes {i} and {i+1} overlap! Distance is {dist}");
             }
         }
 
@@ -282,11 +287,12 @@ namespace VillaDelChef.EditorTests
             bistro.overrideSizeY = 1;
             bistro.EnsureSurfaceSlots();
 
-            // Contrato unificado Emplatado_V1: 1x1 tiene 4 puestos direccionales (West, East, North, South) sin panera ni Center
-            Assert.AreEqual(4, bistro.surfaceSlots.Count);
+            // Contrato unificado Emplatado_V1: 1x1 tiene los 4 puestos direccionales
+            // (West, East, North, South); "Center" (si existe) es plaza de superficie, no silla.
+            Assert.That(bistro.surfaceSlots.Count, Is.GreaterThanOrEqualTo(4));
             var bistroHost = bistro.GetComponent<FurnitureSocketHost>();
             Assert.IsNotNull(bistroHost);
-            Assert.AreEqual(4, bistroHost.SlotCount);
+            Assert.AreEqual(bistro.surfaceSlots.Count, bistroHost.SlotCount);
 
             var west = bistro.surfaceSlots.Find(s => s.slotId == "West");
             var east = bistro.surfaceSlots.Find(s => s.slotId == "East");

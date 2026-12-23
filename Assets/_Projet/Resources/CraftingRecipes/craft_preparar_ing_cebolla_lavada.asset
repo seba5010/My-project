@@ -18,8 +18,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ''
   craftID: craft_preparar_ing_cebolla_lavada
   recipeName: Preparar Cebolla Criolla Picada
-  description: Receta nueva V3; balance inicial revisable. Arte del resultado provisional
-    cuando no existe sprite propio.
+  description: Cebolla criolla picada, fresca y lista para el pino y los sofritos.
   requiredStation: 2
   icon: {fileID: 21300000, guid: 6459c806d7cc7c97d2b3aaa452a4b24b, type: 3}
   craftTimeSeconds: 4

@@ -1,0 +1,6 @@
+TAREA REV_L6_04B (Codex, revisión y compilación). Repo: D:\escritorio\juego creado\My project. Todo en español.
+DeepSeek entregó sin poder compilar (no tiene terminal): Assets/_Projet/Scripts/Urban/BenchSitPoint.cs, Assets/_Projet/Scripts/Urban/MoteCartVendor.cs, cambios aditivos en Assets/_Projet/Scripts/Economy/EconomyManager.cs y Assets/_Projet/Scripts/Core/Editor/L6_04B_InteraccionesPlazaEditModeTests.cs. Informe: Reports/L4_12/L6_04/RESUMEN_L6_04B.md.
+1. Compila ambos ensamblados con Roslyn externo. Corrige solo errores de compilación y bugs claros en ESOS 4 archivos (firmas mal usadas, nulls, el cambio de EconomyManager no debe alterar el comportamiento de SpendCoins existente ni sus llamadores).
+2. Revisa los 3 tests: que de verdad prueben lo que dicen y no dependan de escena ni de recursos inexistentes en batch.
+3. NO ejecutes Unity. No toques otros archivos. Prohibido commit, push, reset, checkout, clean, stash, borrar archivos.
+Entregable: Reports/L4_12/L6_04/REV_L6_04B.md (errores encontrados, correcciones con archivo:línea, resultado Roslyn) y entrada ### 2026-12-17 — Codex — REV_L6_04B en AI_SESSION_LOG.md.

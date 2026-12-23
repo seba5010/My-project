@@ -39,6 +39,7 @@ namespace VillaDelChef.Environment
 
         private SpriteRenderer _propRenderer;
         private bool _isLit;
+        private bool _hasAppliedLitState;
         private float _seedOffset;
         private Color _baseHaloColor;
         private bool _haloVisualConfigured;
@@ -135,6 +136,42 @@ namespace VillaDelChef.Environment
 
         public void SetLit(bool lit)
         {
+            if (_hasAppliedLitState && _isLit == lit)
+            {
+                if (haloChild == null) EnsureHalo();
+                if (haloChild != null && haloChild.activeSelf != lit)
+                {
+                    haloChild.SetActive(lit);
+                }
+                // AddComponent en runtime ejecuta OnEnable ANTES de que
+                // DayNightVisualController asigne litAnimationFrames/unlitSprite/lightColor.
+                // Completar esa configuración pendiente sin reiniciar la animación de llama.
+                if (_propRenderer == null) _propRenderer = GetComponent<SpriteRenderer>();
+                if (_propRenderer != null && _propRenderer.sprite == null)
+                {
+                    if (lit)
+                    {
+                        if (litAnimationFrames != null && litAnimationFrames.Length > 0 && litAnimationFrames[0] != null)
+                            _propRenderer.sprite = litAnimationFrames[0];
+                        else if (litSprite != null)
+                            _propRenderer.sprite = litSprite;
+                    }
+                    else if (unlitSprite != null)
+                    {
+                        _propRenderer.sprite = unlitSprite;
+                    }
+                }
+                // El tinte base puede asignarse después de la primera evaluación;
+                // sincronizarlo una sola vez sin pisar el micro-parpadeo de Update.
+                if (haloRenderer != null && _baseHaloColor != lightColor)
+                {
+                    _baseHaloColor = lightColor;
+                    haloRenderer.color = lightColor;
+                }
+                return;
+            }
+
+            _hasAppliedLitState = true;
             _isLit = lit;
             if (_propRenderer == null) _propRenderer = GetComponent<SpriteRenderer>();
             if (_propRenderer != null)
@@ -194,11 +231,11 @@ namespace VillaDelChef.Environment
             {
                 if (haloRenderer.sprite == null)
                 {
-                    haloRenderer.sprite = Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial")
-                                       ?? Resources.Load<Sprite>("Decorations/light_halo_warm");
+                    haloRenderer.sprite = (Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial") is var spriteRef && spriteRef != null ? spriteRef
+                                       : Resources.Load<Sprite>("Decorations/light_halo_warm"));
                 }
 
-                Shader unlit = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+                Shader unlit = (Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") is var shaderRef && shaderRef != null ? shaderRef : Shader.Find("Sprites/Default"));
                 if (unlit != null)
                 {
                     haloRenderer.sharedMaterial = new Material(unlit) { hideFlags = HideFlags.HideAndDontSave };
@@ -208,6 +245,9 @@ namespace VillaDelChef.Environment
 
             // El tinte base se sincroniza siempre; DiscoverRestaurantNightProps asigna
             // lightColor después de AddComponent y el halo debe respetar ese alpha.
+            // Halo POR DELANTE del prop emisor (velas, faroles, ampolletas, puestos de feria).
+            // R10 solo prohíbe halos frontales en estaciones de cocina, cuyo FX se gestiona
+            // aparte en CookingStation.EnsureCookingFX con sortingOrder = estación - 1.
             haloRenderer.sortingOrder = (_propRenderer != null) ? _propRenderer.sortingOrder + 1 : 10;
             haloRenderer.color = lightColor;
             _baseHaloColor = lightColor;

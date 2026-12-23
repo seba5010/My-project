@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using VillaDelChef.Core;
 using VillaDelChef.Inventory;
 using VillaDelChef.Managers;
+using VillaDelChef.Restaurant;
 using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.UI
@@ -20,7 +21,6 @@ namespace VillaDelChef.UI
         public static PreservationUI Instance { get; private set; }
 
         private GameObject panelRoot;
-        private CanvasGroup canvasGroup;
         private Text titleText;
         private Text subtitleText;
         private Transform contentContainer;
@@ -148,7 +148,7 @@ namespace VillaDelChef.UI
                             $"En inventario: {count} un.",
                             $"💧 Lavar (+15% Higiene)",
                             new Color(0.2f, 0.6f, 0.9f),
-                            () => PreservationManager.Instance?.WashIngredient(rawID, 1)
+                            () => { if (PreservationManager.Instance is var preservationManagerRef && preservationManagerRef != null) preservationManagerRef.WashIngredient(rawID, 1); }
                         );
                     }
                 }
@@ -158,6 +158,15 @@ namespace VillaDelChef.UI
             {
                 CreateEmptyMessage("No tienes verduras sin lavar en tu inventario.\n¡Cosecha en la huerta o compra a Elena!");
             }
+        }
+
+        private static string StorageRestriction(VillaDelChef.Cooking.DishInstance dish)
+        {
+            if (dish == null || dish.recipeData == null) return "Plato no disponible.";
+            if (dish.CanBeStored()) return null;
+            return dish.reheatCount >= PreservationManager.MaxReheatCount
+                ? "Este plato ya fue recalentado. No se puede refrigerar otra vez."
+                : "El estado del plato impide refrigerarlo.";
         }
 
         private void PopulateColdStorageTab()
@@ -170,17 +179,24 @@ namespace VillaDelChef.UI
             {
                 foreach (var dish in VillaDelChef.Restaurant.DeliveryCounter.Instance.readyDishes)
                 {
-                    if (dish == null || dish.recipeData == null) continue;
+                    if (dish == null || dish.isReserved || dish.recipeData == null) continue;
                     var localDish = dish;
+                    string restriction = StorageRestriction(localDish);
+                    if (PreservationManager.Instance == null) restriction = "Refrigeración no disponible.";
                     string dressingText = localDish.appliedDressing != null ? $" + {localDish.appliedDressing.ingredientName}" : "";
                     foundAny = true;
                     CreateActionCard(
                         localDish.dishRenderer != null ? localDish.dishRenderer.sprite : localDish.recipeData.icon,
                         $"🍽️ {localDish.recipeData.recipeName}{dressingText}",
-                        "Sobrante en Mostrador. ¡Guárdalo en el refrigerador para no perderlo!",
+                        restriction ?? "Sobrante en mostrador. Guárdalo en el refrigerador.",
                         "❄️ Refrigerar Plato",
                         new Color(0.18f, 0.65f, 0.85f),
-                        () => PreservationManager.Instance?.StorePreparedDish(localDish, false)
+                        restriction != null ? null : (System.Action)(() =>
+                        {
+                            if (DeliveryCounter.TryStoreCounterDish(localDish)) return;
+                            var feedback = FloatingTextManager.Instance;
+                            if (feedback != null) feedback.ShowWarning(StorageRestriction(localDish) ?? "No se pudo refrigerar el plato.", Vector3.up);
+                        })
                     );
                 }
             }
@@ -204,12 +220,12 @@ namespace VillaDelChef.UI
                         state == VillaDelChef.Save.PreparedDishState.Thawing ? "En proceso" :
                         state == VillaDelChef.Save.PreparedDishState.Expired ? "Descartar" : "♨️ Recalentar";
                     System.Action onClick = state == VillaDelChef.Save.PreparedDishState.Frozen
-                        ? (System.Action)(() => PreservationManager.Instance?.BeginThawPreparedDish(entry))
+                        ? (System.Action)(() => { if (PreservationManager.Instance is var preservationManagerRef2 && preservationManagerRef2 != null) preservationManagerRef2.BeginThawPreparedDish(entry); })
                         : state == VillaDelChef.Save.PreparedDishState.Expired
-                        ? (System.Action)(() => PreservationManager.Instance?.DiscardExpiredPreparedDishes())
+                        ? (System.Action)(() => { if (PreservationManager.Instance is var preservationManagerRef3 && preservationManagerRef3 != null) preservationManagerRef3.DiscardExpiredPreparedDishes(); })
                         : state == VillaDelChef.Save.PreparedDishState.Chilled &&
                           PreservationManager.CanReheatPreparedDish(entry, System.DateTimeOffset.UtcNow.ToUnixTimeSeconds())
-                        ? (System.Action)(() => PreservationManager.Instance?.ReheatStoredDish(entry))
+                        ? (System.Action)(() => { DeliveryCounter.TryReheatToCounter(entry); })
                         : null;
                     CreateActionCard(
                         rec.finishedDishSprite != null ? rec.finishedDishSprite : rec.icon,
@@ -250,7 +266,7 @@ namespace VillaDelChef.UI
                             $"Fresco a temp. ambiente: {count} un.",
                             $"❄️ Congelar (100% Preservación)",
                             new Color(0.1f, 0.65f, 0.85f),
-                            () => PreservationManager.Instance?.FreezeIngredient(id, 1)
+                            () => { if (PreservationManager.Instance is var preservationManagerRef5 && preservationManagerRef5 != null) preservationManagerRef5.FreezeIngredient(id, 1); }
                         );
                     }
                 }
@@ -278,7 +294,7 @@ namespace VillaDelChef.UI
                             $"Congelado: {count} un. (Cero deterioro)",
                             $"🔥 Descongelar para Cocinar",
                             new Color(0.9f, 0.45f, 0.2f),
-                            () => PreservationManager.Instance?.ThawIngredient(fId, 1)
+                            () => { if (PreservationManager.Instance is var preservationManagerRef6 && preservationManagerRef6 != null) preservationManagerRef6.ThawIngredient(fId, 1); }
                         );
                     }
                 }
@@ -306,7 +322,7 @@ namespace VillaDelChef.UI
                 $"Desechos orgánicos acumulados: {spoiledCount} un.\n(Requiere 3x desechos para 1 saco de abono)",
                 spoiledCount >= 3 ? "🌱 Compostar (+1 Abono)" : "Faltan Desechos",
                 spoiledCount >= 3 ? new Color(0.2f, 0.7f, 0.3f) : Color.gray,
-                () => PreservationManager.Instance?.RecycleSpoiledFoodToFertilizer(3)
+                () => { if (PreservationManager.Instance is var preservationManagerRef && preservationManagerRef != null) preservationManagerRef.RecycleSpoiledFoodToFertilizer(3); }
             );
 
             CreateActionCard(

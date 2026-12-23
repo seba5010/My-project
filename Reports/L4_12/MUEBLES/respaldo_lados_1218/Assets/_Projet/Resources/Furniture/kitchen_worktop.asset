@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6af216b743840d4f9c0b491c9ca90f5, type: 3}
+  m_Name: kitchen_worktop
+  m_EditorClassIdentifier: 
+  furnitureID: kitchen_worktop
+  furnitureName: "Mes\xF3n de trabajo"
+  category: 6
+  shopIcon: {fileID: 21300000, guid: 1adafe62c8f777e216ef102641fab827, type: 3}
+  prefab: {fileID: 0}
+  useExplicitCraftStation: 0
+  craftStationType: 0
+  useExplicitCookingStation: 1
+  cookingStationType: 5
+  requiresWorkSurface: 0
+  workSurfaceSlots: 2
+  kitchenUtility: 
+  sockets:
+  - id: frascos
+    kind: 0
+    localPos: {x: -0.55, y: 0.22}
+    sortingOffset: 1
+  - id: batidora
+    kind: 0
+    localPos: {x: 0, y: 0.22}
+    sortingOffset: 1
+  - id: plato
+    kind: 0
+    localPos: {x: 0.55, y: 0.22}
+    sortingOffset: 1
+  allowedZones: 00000000i
+  useKitchenModules: 1
+  kitchenModuleWidth: 2
+  kitchenModuleDepth: 1
+  sizeX: 2
+  sizeY: 1
+  maxDinersCapacity: 0
+  spriteFront: {fileID: 21300000, guid: 1adafe62c8f777e216ef102641fab827, type: 3}
+  spriteBack: {fileID: 21300000, guid: 950904f342fa82b7712921b3326421e7, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: bbc0e0d750f701af8ca568dc0edcf594, type: 3}
+  spriteSideLeft: {fileID: 0}
+  cost: 8130
+  sellPrice: 4065
+  unlockLevel: 1
+  comfortRating: 0
+  description: "V4. Mueble de apoyo de cocina. El mes\xF3n ofrece dos plazas para aparatos peque\xF1os."

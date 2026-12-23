@@ -1,0 +1,7 @@
+CONTINUACION de la tarea AFINIDAD_ROMANCE (lee Reports/Dispatch/dsh/AFINIDAD_ROMANCE.txt completo: mismas reglas y prohibiciones). La sesion anterior se corto por limite de cuota a mitad de trabajo. Ya existen, a medio hacer: Assets/_Projet/Scripts/Save/CharacterAffinityService.cs, Assets/_Projet/Scripts/Save/SaveData_CharacterAffinity.cs y cambios en Assets/_Projet/Scripts/Save/SaveData.cs.
+1) Revisa esos archivos linea por linea. ERROR CONOCIDO: CharacterAffinityService.cs:330 llama t.GetCustomersAtTable() que NO existe; busca en Assets/_Projet/Scripts/Restaurant/Table.cs y CustomerPartyController.cs como se obtienen realmente los clientes de una mesa y corrigelo.
+2) Haz grep de CADA miembro externo que use el servicio y corrige todo lo que no exista. Faltan los using necesarios (VillaDelChef.Cooking, VillaDelChef.Restaurant y el namespace real de V8IdentityResolver): verificalos.
+3) Completa lo que falte de la tarea original: integracion con RestaurantBootstrap, preferencia de grupo de 2 en CustomerManager, burbujas y aviso de telefono, persistencia null-safe y los tests Assets/_Projet/Scripts/Core/Editor/CharacterAffinityEditModeTests.cs.
+4) Escribe el informe Reports/L4_12/AGY/AFINIDAD_ROMANCE.md con la lista de grep.
+Debe compilar: no dejes nada a medias. No ejecutes Unity.
+5) Al terminar y verificar que compila, quita la primera linea #if VDC_AFINIDAD_WIP y el #endif final que el director agrego a CharacterAffinityService.cs para desactivarlo mientras estaba a medias.

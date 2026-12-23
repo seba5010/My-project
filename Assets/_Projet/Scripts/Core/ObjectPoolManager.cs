@@ -176,8 +176,14 @@ namespace VillaDelChef.Core
 
             instance.SetActive(false);
 
-            Transform container = GetOrCreateContainer(poolKey);
-            instance.transform.SetParent(container);
+            // Durante la salida de PlayMode el contenedor persistente también se
+            // está destruyendo; mover el objeto a esa jerarquía dispara la
+            // aserción de Unity ('t.GetParent() == nullptr').
+            if (!RuntimeLifecycle.IsQuitting)
+            {
+                Transform container = GetOrCreateContainer(poolKey);
+                instance.transform.SetParent(container);
+            }
 
             Queue<GameObject> queue = GetOrCreateQueue(poolKey);
             queue.Enqueue(instance);
@@ -215,7 +221,10 @@ namespace VillaDelChef.Core
             if (!poolContainers.TryGetValue(poolKey, out Transform container) || container == null)
             {
                 GameObject containerObj = new GameObject($"-- Pool [{poolKey}] --");
-                containerObj.transform.SetParent(transform);
+                // Durante la salida de PlayMode el manager se está destruyendo:
+                // no se reemparenta el contenedor nuevo a su jerarquía.
+                if (!RuntimeLifecycle.IsQuitting)
+                    containerObj.transform.SetParent(transform);
                 container = containerObj.transform;
                 poolContainers[poolKey] = container;
             }

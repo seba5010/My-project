@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: story_03_elena
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
   questID: story_03_elena
-  title: Visita a Elena
-  description: "Visita a Elena en la Verduler\xEDa del bulevar norte y acepta su encargo."
+  title: El encargo de Elena
+  description: "Acepta el encargo de Elena desde Misiones del tel\xE9fono."
   questType: 11
   icon: {fileID: 0}
   targetID: quest_elena_01
@@ -38,4 +38,4 @@ MonoBehaviour:
   category: 0
   chapter: 1
   sortOrder: 3
-  hintText: "Visita a Elena en la Verduler\xEDa del bulevar norte y acepta su encargo."
+  hintText: "Acepta el encargo de Elena desde Misiones del tel\xE9fono."

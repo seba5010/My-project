@@ -187,8 +187,8 @@ namespace VillaDelChef.EditorTests
 
             StringAssert.Contains("4 días", streakTxt.text);
             StringAssert.Contains("1/3", streakTxt.text);
-            // Al completar 3/3 en día 5 continuando racha de día 4 -> racha 5 -> bono 5 * 50 = 250
-            StringAssert.Contains("250", bonusTxt.text);
+            // Al completar 3/3 en día 5 continuando racha de día 4 -> racha 5 -> bono 5 * 2000 = 10.000
+            StringAssert.Contains("10.000", bonusTxt.text);
 
             // Caso bono ya cobrado hoy
             save.CurrentSave.dailyBonusClaimedToday = true;
@@ -197,7 +197,7 @@ namespace VillaDelChef.EditorTests
             streakCard = FindDescendant(screenContent, "DailyStreakCard");
             bonusTxt = FindDescendant(streakCard, "DailyBonusLabel")?.GetComponent<Text>();
             Assert.IsNotNull(bonusTxt);
-            StringAssert.Contains("200", bonusTxt.text);
+            StringAssert.Contains("8.000", bonusTxt.text);
             StringAssert.Contains("Cobrado", bonusTxt.text);
         }
 
@@ -312,7 +312,8 @@ namespace VillaDelChef.EditorTests
         private static void InvokePrivateMethod(object target, string methodName)
         {
             MethodInfo method = target.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-            method?.Invoke(target, null);
+            Assert.IsNotNull(method, $"{target.GetType().Name}.{methodName} not found");
+            method.Invoke(target, null);
         }
     }
 }

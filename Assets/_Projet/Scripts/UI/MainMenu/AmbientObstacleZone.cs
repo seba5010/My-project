@@ -73,5 +73,14 @@ namespace VillaDelChef.UI.MainMenu
         {
             return CCW(a, c, d) != CCW(b, c, d) && CCW(a, b, c) != CCW(a, b, d);
         }
+    
+
+        /// <summary>
+        /// Verifica si un punto (waypoint) dado está dentro de los límites de esta zona de obstáculo.
+        /// </summary>
+        public bool WaypointInObstacle(Vector2 wpPos)
+        {
+            return bounds.Contains(wpPos);
+        }
     }
 }

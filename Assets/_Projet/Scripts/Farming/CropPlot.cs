@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using VillaDelChef.Building;
 using VillaDelChef.Core;
+using VillaDelChef.Economy;
 using VillaDelChef.Interaction;
 using VillaDelChef.Inventory;
 using VillaDelChef.ScriptableObjects;
@@ -20,9 +21,30 @@ namespace VillaDelChef.Farming
 
     public class CropPlot : GridObject, IInteractable
     {
-        public string InteractionPrompt => currentState == PlotState.ReadyToHarvest ? "Cosechar" : (currentState == PlotState.Empty ? "Sembrar" : "Cultivando");
-        public bool CanInteract => true;
+        public string InteractionPrompt => !IsHuertoUnlocked() ? "Huerto bloqueado" : (currentState == PlotState.ReadyToHarvest ? "Cosechar" : (currentState == PlotState.Empty ? "Sembrar" : "Cultivando"));
+        public bool CanInteract => IsHuertoUnlocked();
         public void Interact() => OnInteract();
+
+        private const string HuertoExpansionId = "exp_crops";
+
+        private static bool IsHuertoUnlocked()
+        {
+            var expManager = ExpansionManager.Instance;
+            if (expManager != null)
+            {
+                return expManager.IsExpansionUnlocked(HuertoExpansionId);
+            }
+
+            var saveManager = SaveManager.ExistingInstance;
+            var save = saveManager != null ? saveManager.CurrentSave : null;
+            if (save != null)
+            {
+                return save.unlockedExpansions != null && save.unlockedExpansions.Contains(HuertoExpansionId);
+            }
+
+            // Sin gestores activos (ej. pruebas unitarias aisladas), permitir uso directo de la parcela.
+            return true;
+        }
 
         [Header("Plot Identification")]
         public int plotIndex = 0;
@@ -38,6 +60,7 @@ namespace VillaDelChef.Farming
         public SpriteRenderer plantRenderer;
         public SpriteRenderer plotBaseRenderer;
         public GameObject readyVFX;
+        private int harvestSequence;
 
         private void Start()
         {
@@ -100,7 +123,7 @@ namespace VillaDelChef.Farming
         {
             if (currentState == PlotState.Growing && plantedCrop != null)
             {
-                long elapsed = currentNow - plantTimestampSeconds;
+                long elapsed = Math.Max(0L, currentNow - plantTimestampSeconds);
                 float effectiveGrowth = isFertilized ? (elapsed * fertilizerMultiplier) : elapsed;
                 if (effectiveGrowth >= plantedCrop.totalGrowthTimeSeconds)
                 {
@@ -116,15 +139,26 @@ namespace VillaDelChef.Farming
 
         public bool ApplyFertilizer()
         {
+            if (!IsHuertoUnlocked()) return false;
+
+            if (currentState != PlotState.Growing || plantedCrop == null)
+            {
+                if (VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef0 && floatingTextManagerRef0 != null)
+                {
+                    floatingTextManagerRef0.Show("Solo puedes fertilizar un cultivo en crecimiento", transform.position, Color.yellow);
+                }
+                return false;
+            }
+
             if (isFertilized)
             {
-                VillaDelChef.UI.FloatingTextManager.Instance?.Show("Esta parcela ya tiene fertilizante orgánico aplicado", transform.position, Color.yellow);
+                if (VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show("Esta parcela ya tiene fertilizante orgánico aplicado", transform.position, Color.yellow);
                 return false;
             }
 
             if (InventoryManager.Instance == null || InventoryManager.Instance.GetItemCount("ing_fertilizante_organico") <= 0)
             {
-                VillaDelChef.UI.FloatingTextManager.Instance?.Show("No tienes fertilizante orgánico en el inventario", transform.position, Color.red);
+                if (VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef2 && floatingTextManagerRef2 != null) floatingTextManagerRef2.Show("No tienes fertilizante orgánico en el inventario", transform.position, Color.red);
                 return false;
             }
 
@@ -134,7 +168,7 @@ namespace VillaDelChef.Farming
                 GameEvents.TriggerCropFertilized(this);
                 if (SaveManager.Instance != null) SaveManager.Instance.MarkDirty();
                 WorldObjectJuice.PlayTouchFeedback(transform, playSound: false, punchAmount: 0.10f);
-                VillaDelChef.UI.FloatingTextManager.Instance?.Show("🌱 ¡Parcela Fertilizada con Compost! (+50% velocidad)", transform.position + Vector3.up * 0.5f, new Color(0.3f, 1f, 0.4f));
+                if (VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef3 && floatingTextManagerRef3 != null) floatingTextManagerRef3.Show("🌱 ¡Parcela Fertilizada con Compost! (+50% velocidad)", transform.position + Vector3.up * 0.5f, new Color(0.3f, 1f, 0.4f));
                 UpdateVisuals();
                 return true;
             }
@@ -143,11 +177,25 @@ namespace VillaDelChef.Farming
 
         public void OnInteract()
         {
+            if (!IsHuertoUnlocked())
+            {
+                if (VillaDelChef.UI.FloatingTextManager.Instance is var lockedFt && lockedFt != null)
+                {
+                    lockedFt.Show("Desbloquea el Huerto primero", transform.position + Vector3.up * 0.5f, Color.yellow);
+                }
+                return;
+            }
+
             switch (currentState)
             {
                 case PlotState.Empty:
-                    // Abrir menú modal para que el jugador elija qué cultivo sembrar
-                    if (VillaDelChef.UI.CropSelectionUI.Instance != null)
+                    // Abrir menú modal para que el jugador elija qué cultivo sembrar.
+                    // En EditMode no auto-creamos CropSelectionModal_Auto si no existe ninguno en escena,
+                    // preservando la ruta de respaldo cuando CropSelectionUI no está presente.
+                    bool hasSelectionUI = Application.isPlaying
+                        ? VillaDelChef.UI.CropSelectionUI.Instance != null
+                        : UnityEngine.Object.FindAnyObjectByType<VillaDelChef.UI.CropSelectionUI>(FindObjectsInactive.Include) != null;
+                    if (hasSelectionUI && VillaDelChef.UI.CropSelectionUI.Instance != null)
                     {
                         VillaDelChef.UI.CropSelectionUI.Instance.OpenForPlot(this);
                     }
@@ -168,12 +216,12 @@ namespace VillaDelChef.Farming
                     }
                     else
                     {
-                        long elapsed = DateTimeOffset.UtcNow.ToUnixTimeSeconds() - plantTimestampSeconds;
+                        long elapsed = Math.Max(0L, DateTimeOffset.UtcNow.ToUnixTimeSeconds() - plantTimestampSeconds);
                         float effectiveElapsed = isFertilized ? (elapsed * fertilizerMultiplier) : elapsed;
                         long remaining = (long)Mathf.Max(0, (plantedCrop.totalGrowthTimeSeconds - effectiveElapsed) / (isFertilized ? fertilizerMultiplier : 1f));
                         string fertLabel = isFertilized ? " (🌱 Fertilizado)" : "";
                         Debug.Log($"[CropPlot] {plantedCrop.cropName} growing... ({remaining}s remaining){fertLabel}");
-                        VillaDelChef.UI.FloatingTextManager.Instance?.Show($"{plantedCrop.cropName}: {remaining}s restantes{fertLabel}", transform.position + Vector3.up * 0.5f, Color.white);
+                        if (VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"{plantedCrop.cropName}: {remaining}s restantes{fertLabel}", transform.position + Vector3.up * 0.5f, Color.white);
                     }
                     break;
 
@@ -185,12 +233,31 @@ namespace VillaDelChef.Farming
 
         public bool Plant(CropSO crop)
         {
-            if (currentState != PlotState.Empty || crop == null) return false;
+            if (!IsHuertoUnlocked() || currentState != PlotState.Empty || crop == null) return false;
+
+            if (crop.seedCost > 0 && EconomyManager.Instance != null)
+            {
+                if (!EconomyManager.Instance.HasCoins(crop.seedCost))
+                {
+                    if (VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null)
+                    {
+                        floatingTextManagerRef.Show($"Saldo insuficiente ({ChileanCurrency.Format(crop.seedCost)})", transform.position + Vector3.up * 0.5f, Color.red);
+                    }
+                    return false;
+                }
+                if (!EconomyManager.Instance.SpendCoins(crop.seedCost, CoinSpendSource.Siembra))
+                {
+                    return false;
+                }
+            }
 
             plantedCrop = crop;
             plantTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            isFertilized = false;
             currentState = PlotState.Growing;
 
+            // F7 (L4_12): Plant() es la única fuente del SFX de siembra. CropSelectionUI
+            // ya no llama a PlayHarvest(); aquí suena un solo touch_pop (con el punch visual).
             WorldObjectJuice.PlayTouchFeedback(transform, playSound: true, punchAmount: 0.12f);
             UpdateVisuals();
             GameEvents.TriggerCropPlanted(this, crop);
@@ -200,50 +267,70 @@ namespace VillaDelChef.Farming
         public void RestoreState(CropSO crop, long timestamp, bool fertilized = false)
         {
             plantedCrop = crop;
-            plantTimestampSeconds = timestamp;
-            isFertilized = fertilized;
             if (crop != null)
             {
-                long elapsed = DateTimeOffset.UtcNow.ToUnixTimeSeconds() - timestamp;
+                plantTimestampSeconds = timestamp;
+                isFertilized = fertilized;
+                long elapsed = Math.Max(0L, DateTimeOffset.UtcNow.ToUnixTimeSeconds() - timestamp);
                 float effectiveGrowth = isFertilized ? (elapsed * fertilizerMultiplier) : elapsed;
                 currentState = (effectiveGrowth >= crop.totalGrowthTimeSeconds) ? PlotState.ReadyToHarvest : PlotState.Growing;
             }
             else
             {
+                plantTimestampSeconds = 0;
+                isFertilized = false;
                 currentState = PlotState.Empty;
             }
             UpdateVisuals();
         }
 
+        private bool harvestInProgress;
+
         public void Harvest()
         {
-            if (currentState != PlotState.ReadyToHarvest || plantedCrop == null) return;
+            if (harvestInProgress || !IsHuertoUnlocked() || currentState != PlotState.ReadyToHarvest || plantedCrop == null) return;
 
-            // F10: Guardar datos en variables locales y vaciar la parcela PRIMERO,
-            // antes de que cualquier evento síncrono pueda capturar o persistir el estado.
             CropSO crop = plantedCrop;
             int amount = crop.harvestAmount;
             IngredientSO ingredient = crop.harvestIngredient;
             string cropId = crop.cropID;
             string cropName = crop.cropName;
 
+            // AddItem emite OnInventoryUpdated de forma síncrona con la parcela aún lista.
+            harvestInProgress = true;
+            try
+            {
+                InventoryManager inventory = InventoryManager.Instance;
+                // Evitar que la saturación del contador acepte solo parte del lote.
+                if (inventory == null || ingredient == null || amount <= 0 ||
+                    inventory.GetItemCount(ingredient.ingredientID) > int.MaxValue - amount ||
+                    !inventory.AddItem(ingredient.ingredientID, amount, out _))
+                {
+                    const string message = "No se pudo recoger la cosecha. Vuelve a intentarlo.";
+                    var feedback = VillaDelChef.UI.FloatingTextManager.Instance;
+                    if (feedback != null) feedback.Show(message, transform.position, Color.yellow);
+                    else Debug.LogWarning(message, this);
+                    return;
+                }
+            }
+            finally
+            {
+                harvestInProgress = false;
+            }
+
             plantedCrop = null;
             plantTimestampSeconds = 0;
             isFertilized = false;
             currentState = PlotState.Empty;
             UpdateVisuals();
-            WorldObjectJuice.PlayTouchFeedback(transform, playSound: true, punchAmount: 0.18f);
-
-            // Agregar ingredientes recolectados al inventario
-            if (InventoryManager.Instance != null && ingredient != null)
-            {
-                InventoryManager.Instance.AddItem(ingredient.ingredientID, amount);
-            }
+            // F6: sin el touch_pop, porque TriggerCropHarvested hace que AudioManager
+            // reproduzca harvestSFX sobre el mismo sfxSource (sonaban los dos a la vez).
+            WorldObjectJuice.PlayTouchFeedback(transform, playSound: false, punchAmount: 0.18f);
 
             GameEvents.TriggerCropHarvested(this, crop, amount);
-            GameEvents.TriggerQuestProgressMade(QuestType.HarvestCrops, cropId, amount);
+            GameEvents.TriggerQuestProgressMade(QuestType.HarvestCrops, cropId, amount, $"crop:{GetEntityId()}:{++harvestSequence}");
 
-            VillaDelChef.UI.FloatingTextManager.Instance?.ShowSuccess($"+{amount} {cropName}", transform.position + Vector3.up * 0.5f);
+            if (VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.ShowSuccess($"+{amount} {cropName}", transform.position + Vector3.up * 0.5f);
         }
 
         private void UpdateVisuals()
@@ -261,11 +348,13 @@ namespace VillaDelChef.Farming
                 return;
             }
 
-            long elapsed = DateTimeOffset.UtcNow.ToUnixTimeSeconds() - plantTimestampSeconds;
+            long elapsed = Math.Max(0L, DateTimeOffset.UtcNow.ToUnixTimeSeconds() - plantTimestampSeconds);
             float effectiveElapsed = isFertilized ? (elapsed * fertilizerMultiplier) : elapsed;
-            float progress = Mathf.Clamp01(effectiveElapsed / plantedCrop.totalGrowthTimeSeconds);
+            float progress = (currentState == PlotState.ReadyToHarvest || plantedCrop.totalGrowthTimeSeconds <= 0f)
+                ? 1f
+                : Mathf.Clamp01(effectiveElapsed / plantedCrop.totalGrowthTimeSeconds);
 
-            if (progress >= 1f)
+            if (currentState == PlotState.ReadyToHarvest || progress >= 1f)
             {
                 plantRenderer.sprite = plantedCrop.readyStageSprite;
                 if (readyVFX != null) readyVFX.SetActive(true);

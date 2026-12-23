@@ -53,7 +53,7 @@ namespace VillaDelChef.Restaurant
         {
             if (original == null) return new List<RecipeSO>();
 
-            var inv = inventory ?? InventoryManager.Instance;
+            var inv = (inventory != null ? inventory : InventoryManager.Instance);
             if (inv == null) return new List<RecipeSO>();
 
             var recipeManager = RecipeManager.Instance;
@@ -169,7 +169,7 @@ namespace VillaDelChef.Restaurant
             {
                 return Progression.ProgressionManager.Instance.CurrentLevel;
             }
-            if (SaveManager.Instance?.CurrentSave != null)
+            if ((SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null) != null)
             {
                 return SaveManager.Instance.CurrentSave.level;
             }

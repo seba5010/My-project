@@ -1,0 +1,40 @@
+(node:12888) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[codex] Starting Codex task thread.
+[codex] Thread ready (01a28f82-eab0-71a0-bc72-e9b30cdf8fb8).
+[codex] Turn started (01a28f82-fe33-7492-9c52-9129716561d3).
+[codex] Assistant message captured: Voy a revisar la guía de ingesta y las referencias actuales de Millaray. Luego compararé las ...
+[codex] Running command: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content Report...
+[codex] Command completed: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content Report... (exit 0)
+[codex] Running command: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files Assets/...
+[codex] Command completed: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files Assets/... (exit 0)
+[codex] Running command: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@' from pathlib im...
+[codex] Command completed: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@' from pathlib im... (exit 0)
+[codex] Assistant message captured: Confirmé que L01 mira a la derecha. R01 también mira a la derecha, así que intercambiarlas ma...
+[codex] Running command: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@' from pathlib im...
+[codex] Command failed: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@' from pathlib im... (exit 1)
+[codex] Running command: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content Assets...
+[codex] Command completed: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content Assets... (exit 0)
+[codex] Running command: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@' from pathlib im...
+[codex] Command completed: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@' from pathlib im... (exit 0)
+[codex] Applying 1 file change(s).
+[codex] File changes completed.
+[codex] Assistant message captured: **MILLARAY_SALTO — revisión completada.** | Pose | jump_left | jump_right | |---|---|---| | 0...
+[codex] Turn completion inferred after the main thread finished and subagent work drained.
+**MILLARAY_SALTO — revisión completada.**
+
+| Pose | jump_left | jump_right |
+|---|---|---|
+| 00 | Izquierda ✅ | Derecha ✅ |
+| 01 | Derecha ❌ | Derecha ✅ |
+| 02 | Casi frontal | Frontal |
+| 03 | Izquierda ✅ | Derecha ✅ |
+
+Confirmé que **L01 está invertida**, pero R01 también mira a la derecha. Aplicar el intercambio de Camilo mantendría el error.
+
+Conservé los archivos originales sin modificaciones. La corrección requiere una pose de ascenso hacia la izquierda que falta en ambas filas.
+
+- [Lámina QA a 128 px](Reports/L4_12/FRAMES/millaray_salto_qa.png)
+- [Informe completo](Reports/L4_12/AGY/MILLARAY_SALTO.md)
+
+Verifiqué las referencias del `.asset` y ambos `.anim`. No ejecuté Unity ni Git.

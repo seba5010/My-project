@@ -104,8 +104,8 @@ namespace VillaDelChef.Restaurant
 
             // Cargar sprite específico por número (1..8)
             string spriteName = isLit ? $"prop_table_marker_{num}_lit" : $"prop_table_marker_{num}";
-            Sprite markerSprite = Resources.Load<Sprite>($"Furniture/Decorations/{spriteName}")
-                                  ?? Resources.Load<Sprite>($"Decorations/{spriteName}");
+            Sprite markerSprite = (Resources.Load<Sprite>($"Furniture/Decorations/{spriteName}") is var spriteRef && spriteRef != null ? spriteRef
+                                  : Resources.Load<Sprite>($"Decorations/{spriteName}"));
 
             // Si no está en Resources directamente, buscar en assets cargados o usar fallback genérico
             if (markerSprite == null)

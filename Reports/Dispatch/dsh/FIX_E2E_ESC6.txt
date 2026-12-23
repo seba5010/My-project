@@ -1,0 +1,11 @@
+Proyecto Unity Villa del Chef. Tarea: diagnosticar y arreglar el fallo del escenario 6 de la prueba de servicio real.
+
+Ultima corrida (Reports/L4_12/LANZ/servicio_e2e_playmode.txt): escenarios 1 a 5 pasan completos. Escenario 6 "tres clientes simultaneos" (Assets/_Projet/Scripts/Core/Editor/ServicioE2EPlayModeRunner.cs lineas ~585-626): se sientan 3 clientes en mesas distintas, se toman las 3 comandas, y luego se cocina y sirve uno por uno. Clientes 1 y 2 se sirven y pagan bien. Cliente 3: su plato rec_ramen se cocina y queda en el mostrador, pero al entrar a ServeAndWaitPayment (linea ~796) falla "cliente y mesa presentes": customer o customer.assignedTable ya es null. El runner fija maxPatience/currentPatience = 600 al sentarse y despues de tomar la comanda. Log de Unity: Reports/L4_12/LANZ/servicio_e2e_unity.log.
+
+Averigua por que el cliente 3 pierde su mesa o desaparece mientras espera: por ejemplo si el juego recalcula la paciencia al pasar a esperar comida (CustomerController, CustomerSO, estados), si algun timeout de espera lo hace irse, si el pago o la limpieza de los clientes 1 o 2 libera/limpia mesas ajenas (Table, CustomerManager, WorkerController limpieza, ReleaseReservations, CancelCustomerReservation), o si el ayudante o el auto-servicio le entrega/quita algo. Revisa tambien cambios recientes: Core/RuntimeLifecycle.cs y los usos de RuntimeLifecycle.IsQuitting (no deben activarse durante el juego normal).
+
+Si es un bug real del juego (un cliente que espera su plato pierde la mesa o se va sin motivo), arreglalo en el codigo del juego con el cambio minimo. Si es un supuesto de la prueba, arregla la prueba sin ocultar fallos reales. En ambos casos agrega al runner un diagnostico que, si vuelve a fallar, escriba el estado del cliente 3 (estado, paciencia, mesa, si sigue vivo) en el informe.
+
+Informe corto en Reports/L4_12/AGY/FIX_E2E_ESC6.md con la causa (archivo y linea) y el cambio.
+
+PROHIBIDO: git commit/push/reset/checkout/clean/stash/add; borrar archivos; instalar paquetes; ejecutar Unity; tocar arte. Debe compilar (C# valido).

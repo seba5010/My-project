@@ -1,0 +1,63 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:40px;width:1000px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:14px #3b2418;paint-order:stroke fill;text-shadow:0 10px 0 #24140b;line-height:1.05}
+.plate{position:absolute;left:0;padding:20px 46px 20px 54px;display:inline-flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 36px 36px 0;color:#fff4dc;
+ font-size:56px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.38)}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:30px;
+ padding:16px 28px;font-size:40px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.frame-box{position:absolute;left:40px;width:1000px;height:780px;border:8px solid #f2b33d;border-radius:28px;
+ overflow:hidden;background:#0e0805;box-shadow:0 16px 0 rgba(0,0,0,.45)}
+</style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920" data-duration="5.85"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="cl-bg" class="clip abs" data-start="0" data-duration="5.85" data-track-index="0" style="inset:0;background:radial-gradient(circle at 50% 35%,#4a2c1b,#140c08 82%);overflow:hidden">
+      <img id="cl-art" class="abs" src="assets/art/keyart.png" style="left:-210px;top:120px;width:1500px;height:845px;border-radius:24px">
+      <div class="abs" style="left:0;top:730px;width:1080px;height:1190px;background:linear-gradient(rgba(20,12,8,0) 0%,rgba(20,12,8,.98) 14%,#140c08 22%)"></div>
+      <div id="cl-q" class="big" style="top:900px;font-size:96px;color:#fff4dc">¿AGUANTAS EL DÍA?</div>
+      <div id="cl-t1" class="big" style="top:1035px;font-size:96px;color:#f2b33d">PRÓXIMAMENTE</div>
+      <div id="cl-t2" class="big" style="top:1150px;font-size:48px;-webkit-text-stroke:8px #3b2418">PC Y CELULAR</div>
+      <img id="cl-c0" class="abs pix" src="assets/chibi/nico_cheer.png" style="left:60px;top:1230px;width:225px;height:225px">
+      <img id="cl-c1" class="abs pix" src="assets/chibi/andrea_cheer.png" style="left:235px;top:1246px;width:225px;height:225px">
+      <img id="cl-c2" class="abs pix" src="assets/chibi/seba_cheer.png" style="left:410px;top:1230px;width:225px;height:225px">
+      <img id="cl-c3" class="abs pix" src="assets/chibi/millaray_cheer.png" style="left:585px;top:1246px;width:225px;height:225px">
+      <img id="cl-c4" class="abs pix" src="assets/chibi/mario_cheer.png" style="left:760px;top:1230px;width:225px;height:225px">
+      <div id="cl-follow" class="bubble" style="left:210px;top:1485px;width:500px;text-align:center;background:#f2b33d;font-size:50px">¡SÍGUENOS!</div>
+      <div id="cl-fade" class="abs" style="inset:0;background:#000;opacity:0"></div>
+    </div>
+
+    <div id="cl-wipe" class="clip abs" data-start="0" data-duration="0.42" data-track-index="9" style="left:-200px;top:0;width:1500px;height:1920px;z-index:60">
+      <div class="abs" style="inset:0;background:#3b2418;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)"></div>
+      <div class="abs" style="inset:0;background:#1f5c5a;clip-path:polygon(14% 0,44% 0,30% 100%,0 100%)"></div>
+      <div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(43% 0,45% 0,31% 100%,29% 100%)"></div>
+    </div>
+    <div id="cl-fl-0" class="clip abs" data-start="0.00" data-duration="0.22" data-track-index="10" style="inset:0;z-index:80;pointer-events:none">
+      <div id="cl-fl-0-in" class="abs" style="inset:0;background:#ffffff"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cl-art", {scale:1.14}, {scale:1.0, duration:0.32, ease:"expo.out", transformOrigin:"50% 25%"}, 0);
+    tl.to("#cl-art", {scale:1.06, duration:5.53, ease:"none", transformOrigin:"50% 25%"}, 0.32);
+    tl.fromTo("#cl-q", {scale:2.0, y:-28, opacity:0}, {scale:1, y:0, opacity:1, duration:0.34, ease:"back.out(2.2)"}, 0.02);
+    tl.fromTo("#cl-t1", {scale:2.0, y:-28, opacity:0}, {scale:1, y:0, opacity:1, duration:0.34, ease:"back.out(2.2)"}, 1.56);
+    tl.fromTo("#cl-t2", {y:35, scale:0.78, opacity:0}, {y:0, scale:1, opacity:1, duration:0.38, ease:"back.out(2.2)"}, 1.95);
+    tl.fromTo("#cl-c0", {y:220, opacity:0}, {y:0, opacity:1, duration:0.36, ease:"back.out(1.6)"}, 0.78);
+    tl.fromTo("#cl-c1", {y:220, opacity:0}, {y:0, opacity:1, duration:0.36, ease:"back.out(1.6)"}, 0.86);
+    tl.fromTo("#cl-c2", {y:220, opacity:0}, {y:0, opacity:1, duration:0.36, ease:"back.out(1.6)"}, 0.94);
+    tl.fromTo("#cl-c3", {y:220, opacity:0}, {y:0, opacity:1, duration:0.36, ease:"back.out(1.6)"}, 1.02);
+    tl.fromTo("#cl-c4", {y:220, opacity:0}, {y:0, opacity:1, duration:0.36, ease:"back.out(1.6)"}, 1.10);
+    tl.fromTo("#cl-follow", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.32, ease:"back.out(2.3)"}, 2.34);
+    tl.fromTo("#cl-fade", {opacity:0}, {opacity:1, duration:0.55, ease:"none"}, 5.30);
+
+    tl.fromTo("#cl-wipe", {x:0}, {x:1600, duration:0.4, ease:"power3.in"}, 0.02);
+    tl.fromTo("#cl-fl-0-in", {opacity:0.92}, {opacity:0, duration:0.20, ease:"power2.out"}, 0.00);
+    window.__timelines["cierre"] = tl;
+  </script>
+</template>

@@ -28,8 +28,11 @@ namespace VillaDelChef.UI
         public float fadeInDuration = 0.15f;
         public float fadeOutDuration = 0.2f;
         public float maxWidth = 4.5f;               // Ancho máximo en unidades de mundo
+        public float maxHeight = 2.6f;              // Alto máximo para no tapar la cocina
         public float lineSpacing = 1.15f;
         public int baseFontSize = 28;
+        public const float MaxBubbleTextScale = 1.20f;
+        public const int MaxWorldFontSize = 36;
         public Color textColor = new Color(0.12f, 0.08f, 0.04f, 1f);
         public Color backgroundColor = new Color(0.98f, 0.95f, 0.88f, 0.95f); // Pergamino
         public Color borderColor = new Color(0.35f, 0.22f, 0.12f, 1f);        // Madera
@@ -52,6 +55,8 @@ namespace VillaDelChef.UI
                 Instance = this;
                 if (Application.isPlaying) DontDestroyOnLoad(gameObject);
                 InitializePool();
+                UIFontHelper.OnTextScaleChanged -= HandleTextScaleChanged;
+                UIFontHelper.OnTextScaleChanged += HandleTextScaleChanged;
             }
             else if (Instance != this)
             {
@@ -61,6 +66,10 @@ namespace VillaDelChef.UI
 
         private void OnDestroy()
         {
+            if (Instance == this)
+            {
+                UIFontHelper.OnTextScaleChanged -= HandleTextScaleChanged;
+            }
             StopAllCoroutines();
             _messageQueue.Clear();
             _activeBubbles.Clear();
@@ -106,8 +115,8 @@ namespace VillaDelChef.UI
             
             // Background con 9-slice
             var bg = bubbleGO.AddComponent<SpriteRenderer>();
-            bg.sprite = Resources.Load<Sprite>("UI/HUD/bubble_thought_customer") 
-                       ?? Resources.Load<Sprite>("UI/Phone/ui_chat_bubble_in_9slice");
+            bg.sprite = (Resources.Load<Sprite>("UI/HUD/bubble_thought_customer") is var spriteRef && spriteRef != null ? spriteRef 
+                       : Resources.Load<Sprite>("UI/Phone/ui_chat_bubble_in_9slice"));
             bg.color = backgroundColor;
             bg.sortingOrder = 30;
 
@@ -115,8 +124,8 @@ namespace VillaDelChef.UI
             GameObject textGO = new GameObject("NarrativeText");
             textGO.transform.SetParent(bubbleGO.transform, false);
             var textMesh = textGO.AddComponent<TextMesh>();
-            textMesh.font = spanishFont ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            textMesh.fontSize = baseFontSize;
+            textMesh.font = (spanishFont != null ? spanishFont : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"));
+            textMesh.fontSize = GetScaledWorldFontSize();
             textMesh.characterSize = 0.055f;
             textMesh.fontStyle = FontStyle.Normal;
             textMesh.alignment = TextAlignment.Center;
@@ -148,6 +157,18 @@ namespace VillaDelChef.UI
         public void ShowNarrativeDialogue(CustomerController customer, string dialogueText, float duration = -1f, DialogueMoment moment = DialogueMoment.Introduction)
         {
             if (customer == null || string.IsNullOrEmpty(dialogueText)) return;
+
+            foreach (var queued in _messageQueue)
+            {
+                if (queued.customer == customer && string.Equals(queued.text, dialogueText, StringComparison.Ordinal))
+                    return;
+            }
+            foreach (var active in _activeBubbles)
+            {
+                if (active.customer == customer && active.gameObject != null && active.gameObject.activeSelf &&
+                    string.Equals(active.text, dialogueText, StringComparison.Ordinal))
+                    return;
+            }
 
             float finalDuration = duration > 0 ? duration : CalculateDuration(dialogueText);
             
@@ -213,6 +234,11 @@ namespace VillaDelChef.UI
 
         private IEnumerator DisplayMessage(NarrativeMessage message)
         {
+            if (!message.useWorldPosition && (message.customer == null || !message.customer.gameObject.activeInHierarchy))
+            {
+                yield break;
+            }
+
             GameObject bubbleGO = GetPooledBubble();
             if (bubbleGO == null) yield break;
 
@@ -220,30 +246,20 @@ namespace VillaDelChef.UI
             var textMesh = bubbleGO.GetComponentInChildren<TextMesh>();
             if (textMesh != null)
             {
-                textMesh.text = message.text;
+                textMesh.fontSize = GetScaledWorldFontSize();
+                textMesh.text = WrapTextForBubble(message.text, 34);
                 AutoSizeBubble(bubbleGO, textMesh);
             }
 
             // Configurar icono según momento
             SetupIconForMoment(bubbleGO, message.moment);
+            SyncBubbleSorting(bubbleGO, message.customer);
 
             // Posicionar
-            Vector3 targetPosition;
-            if (message.useWorldPosition)
-            {
-                targetPosition = message.worldPosition;
-            }
-            else if (message.customer != null)
-            {
-                targetPosition = message.customer.transform.position + offsetFromCustomer;
-            }
-            else
-            {
-                targetPosition = Vector3.zero;
-            }
+            Vector3 targetPosition = ResolveBubbleTargetPosition(message);
 
             // Ajustar posición vertical para evitar overlap con burbujas activas
-            targetPosition.y += _activeBubbles.Count * verticalSpacing;
+            targetPosition.y += _activeBubbles.Count * Mathf.Max(verticalSpacing, 1.05f);
 
             bubbleGO.transform.position = targetPosition;
             bubbleGO.transform.rotation = Quaternion.identity;
@@ -255,6 +271,7 @@ namespace VillaDelChef.UI
             {
                 gameObject = bubbleGO,
                 customer = message.customer,
+                text = message.text,
                 startTime = Time.time,
                 duration = message.duration,
                 targetPosition = targetPosition
@@ -282,17 +299,23 @@ namespace VillaDelChef.UI
                 SetBubbleAlpha(bubbleGO, 1f);
             }
 
-            // Esperar duración
+            // Esperar duración (abortar si el cliente se fue o volvió al pool)
             float timer = 0f;
             while (timer < message.duration)
             {
+                if (!message.useWorldPosition && (message.customer == null || !message.customer.gameObject.activeInHierarchy))
+                {
+                    break;
+                }
+
                 timer += Time.unscaledDeltaTime;
                 
                 // Seguir al cliente si se movió
                 if (!message.useWorldPosition && message.customer != null)
                 {
-                    Vector3 newPos = message.customer.transform.position + offsetFromCustomer;
-                    newPos.y += _activeBubbles.IndexOf(activeBubble) * verticalSpacing;
+                    Vector3 newPos = ResolveBubbleTargetPosition(message);
+                    int activeIdx = _activeBubbles.IndexOf(activeBubble);
+                    if (activeIdx > 0) newPos.y += activeIdx * Mathf.Max(verticalSpacing, 1.05f);
                     bubbleGO.transform.position = Vector3.Lerp(bubbleGO.transform.position, newPos, Time.unscaledDeltaTime * 5f);
                 }
                 
@@ -327,35 +350,131 @@ namespace VillaDelChef.UI
             RepositionActiveBubbles();
         }
 
+        private Vector3 ResolveBubbleTargetPosition(NarrativeMessage message)
+        {
+            if (message.useWorldPosition) return message.worldPosition;
+            if (message.customer == null) return Vector3.zero;
+
+            Vector3 pos = message.customer.transform.position + offsetFromCustomer;
+            if (message.customer.orderBubble != null && message.customer.orderBubble.activeInHierarchy)
+            {
+                pos.y = Mathf.Max(pos.y, message.customer.orderBubble.transform.position.y + 1.05f);
+            }
+            return pos;
+        }
+
+        private void SyncBubbleSorting(GameObject bubbleGO, CustomerController customer)
+        {
+            if (bubbleGO == null) return;
+            int baseOrder = 30;
+            int layerId = 0;
+            bool hasLayer = false;
+            if (customer != null && customer.characterRenderer != null)
+            {
+                baseOrder = Mathf.Clamp(Mathf.Max(30, customer.characterRenderer.sortingOrder + 18), 30, 175);
+                layerId = customer.characterRenderer.sortingLayerID;
+                hasLayer = true;
+            }
+
+            var bg = bubbleGO.GetComponent<SpriteRenderer>();
+            if (bg != null)
+            {
+                if (hasLayer) bg.sortingLayerID = layerId;
+                bg.sortingOrder = baseOrder;
+            }
+            var textMesh = bubbleGO.GetComponentInChildren<TextMesh>(true);
+            if (textMesh != null)
+            {
+                var mr = textMesh.GetComponent<MeshRenderer>();
+                if (mr != null)
+                {
+                    if (hasLayer) mr.sortingLayerID = layerId;
+                    mr.sortingOrder = baseOrder + 1;
+                }
+            }
+            Transform iconT = bubbleGO.transform.Find("NarrativeIcon");
+            if (iconT != null)
+            {
+                var iconSr = iconT.GetComponent<SpriteRenderer>();
+                if (iconSr != null)
+                {
+                    if (hasLayer) iconSr.sortingLayerID = layerId;
+                    iconSr.sortingOrder = baseOrder + 2;
+                }
+            }
+        }
+
+        private static string WrapTextForBubble(string text, int maxCharsPerLine)
+        {
+            if (string.IsNullOrEmpty(text) || text.Length <= maxCharsPerLine || text.Contains("\n"))
+                return text;
+
+            string[] words = text.Split(' ');
+            var sb = new System.Text.StringBuilder(text.Length + 8);
+            int lineLen = 0;
+            for (int i = 0; i < words.Length; i++)
+            {
+                string word = words[i];
+                if (lineLen > 0 && lineLen + 1 + word.Length > maxCharsPerLine)
+                {
+                    sb.Append('\n');
+                    lineLen = 0;
+                }
+                else if (lineLen > 0)
+                {
+                    sb.Append(' ');
+                    lineLen++;
+                }
+                sb.Append(word);
+                lineLen += word.Length;
+            }
+            return sb.ToString();
+        }
+
         private void AutoSizeBubble(GameObject bubbleGO, TextMesh textMesh)
         {
             if (textMesh == null) return;
 
-            float textWidth = textMesh.GetComponent<Renderer>().bounds.size.x;
-            float textHeight = textMesh.GetComponent<Renderer>().bounds.size.y;
+            bubbleGO.transform.localScale = Vector3.one;
+            textMesh.transform.localScale = Vector3.one;
+
+            var textRenderer = textMesh.GetComponent<Renderer>();
+            float textWidth = textRenderer != null ? textRenderer.bounds.size.x : 1.5f;
+            float textHeight = textRenderer != null ? textRenderer.bounds.size.y : 0.6f;
 
             // Limitar ancho máximo
-            float clampedWidth = Mathf.Min(textWidth, maxWidth);
+            float clampedWidth = Mathf.Min(Mathf.Max(textWidth, 0.8f), maxWidth);
             
-            // Escalar burbuja background
+            // Escalar burbuja background compensando el tamaño real del sprite y preservando escala de hijos
+            float sx = 1f;
+            float sy = 1f;
             var bgRenderer = bubbleGO.GetComponent<SpriteRenderer>();
-            if (bgRenderer != null && bgRenderer.sprite != null)
+            if (bgRenderer != null)
             {
-                float padding = 0.6f;
-                float bubbleWidth = clampedWidth + padding;
-                float bubbleHeight = textHeight + padding;
-                
-                bgRenderer.transform.localScale = new Vector3(bubbleWidth, bubbleHeight, 1f);
+                bgRenderer.enabled = bgRenderer.sprite != null;
+                if (bgRenderer.sprite != null)
+                {
+                    float padding = 0.6f;
+                    float bubbleWidth = clampedWidth + padding;
+                    float clampedHeight = Mathf.Min(Mathf.Max(textHeight, 0.45f), maxHeight);
+                    float bubbleHeight = clampedHeight + padding;
+                    float spriteW = Mathf.Max(0.1f, bgRenderer.sprite.bounds.size.x);
+                    float spriteH = Mathf.Max(0.1f, bgRenderer.sprite.bounds.size.y);
+                    sx = bubbleWidth / spriteW;
+                    sy = bubbleHeight / spriteH;
+                    bgRenderer.transform.localScale = new Vector3(sx, sy, 1f);
+                }
             }
 
-            // Centrar texto
+            // Centrar texto sin distorsión no-uniforme
             var textTransform = textMesh.transform;
+            textTransform.localScale = new Vector3(1f / Mathf.Max(0.01f, sx), 1f / Mathf.Max(0.01f, sy), 1f);
             textTransform.localPosition = new Vector3(0f, 0f, -0.1f);
         }
 
         private void SetupIconForMoment(GameObject bubbleGO, DialogueMoment moment)
         {
-            var iconRenderer = bubbleGO.transform.Find("NarrativeIcon")?.GetComponent<SpriteRenderer>();
+            var iconRenderer = (bubbleGO.transform.Find("NarrativeIcon") is var transformRef && transformRef != null ? transformRef.GetComponent<SpriteRenderer>() : null);
             if (iconRenderer == null) return;
 
             // Iconos según momento narrativo
@@ -393,8 +512,10 @@ namespace VillaDelChef.UI
                 iconRenderer.sprite = iconSprite;
                 iconRenderer.color = iconColor;
                 iconRenderer.enabled = true;
-                iconRenderer.transform.localPosition = new Vector3(0f, 0.9f, -0.2f);
-                iconRenderer.transform.localScale = Vector3.one * 0.5f;
+                float parentScaleX = Mathf.Max(0.01f, Mathf.Abs(bubbleGO.transform.localScale.x));
+                float parentScaleY = Mathf.Max(0.01f, Mathf.Abs(bubbleGO.transform.localScale.y));
+                iconRenderer.transform.localPosition = new Vector3(0f, 0.9f / parentScaleY, -0.2f);
+                iconRenderer.transform.localScale = new Vector3(0.5f / parentScaleX, 0.5f / parentScaleY, 1f);
             }
             else
             {
@@ -430,6 +551,7 @@ namespace VillaDelChef.UI
             bubbleGO.SetActive(false);
             bubbleGO.transform.SetParent(transform);
             bubbleGO.transform.localPosition = Vector3.zero;
+            bubbleGO.transform.localScale = Vector3.one;
             
             var canvasGroup = bubbleGO.GetComponent<CanvasGroup>();
             if (canvasGroup != null) canvasGroup.alpha = 0f;
@@ -491,6 +613,34 @@ namespace VillaDelChef.UI
             _isProcessingQueue = false;
         }
 
+        /// <summary>
+        /// Calcula el tamaño de fuente en mundo aplicando <c>VDC_TextScale</c> con tope
+        /// para evitar que la burbuja tape la cocina o mesas adyacentes.
+        /// </summary>
+        public int GetScaledWorldFontSize()
+        {
+            int minBase = Mathf.Max(1, baseFontSize);
+            float cappedScale = Mathf.Min(UIFontHelper.GetTextScale(), MaxBubbleTextScale);
+            int scaled = Mathf.RoundToInt(minBase * cappedScale);
+            return Mathf.Clamp(scaled, minBase, Mathf.Max(minBase, MaxWorldFontSize));
+        }
+
+        private void HandleTextScaleChanged(float _)
+        {
+            int scaledSize = GetScaledWorldFontSize();
+            for (int i = 0; i < _activeBubbles.Count; i++)
+            {
+                GameObject bubbleGO = _activeBubbles[i].gameObject;
+                if (bubbleGO == null) continue;
+                TextMesh textMesh = bubbleGO.GetComponentInChildren<TextMesh>(true);
+                if (textMesh != null)
+                {
+                    textMesh.fontSize = scaledSize;
+                    AutoSizeBubble(bubbleGO, textMesh);
+                }
+            }
+        }
+
         public int PendingMessageCount => _messageQueue.Count;
         public int ActiveBubbleCount => _activeBubbles.Count;
         public int PooledBubbleCount => _pool.Count;
@@ -512,6 +662,7 @@ namespace VillaDelChef.UI
         {
             public GameObject gameObject;
             public CustomerController customer;
+            public string text;
             public float startTime;
             public float duration;
             public Vector3 targetPosition;

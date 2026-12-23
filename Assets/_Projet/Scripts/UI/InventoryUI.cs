@@ -39,6 +39,9 @@ namespace VillaDelChef.UI
 
         public InventoryTab currentTab = InventoryTab.Ingredientes;
         private Transform tabsContainer;
+        private GameObject backdropRoot;
+        private Image backdropImage;
+        private bool ownsBackdrop;
 
         private void Awake()
         {
@@ -65,10 +68,47 @@ namespace VillaDelChef.UI
             GameEvents.OnInventoryUpdated += HandleInventoryUpdated;
         }
 
+        private void OnDisable()
+        {
+            SetBackdropActive(false);
+        }
+
         private void OnDestroy()
         {
             GameEvents.OnInventoryUpdated -= HandleInventoryUpdated;
+            if (ownsBackdrop && backdropRoot != null)
+            {
+                if (Application.isPlaying) Destroy(backdropRoot);
+                else DestroyImmediate(backdropRoot);
+                backdropRoot = null;
+                backdropImage = null;
+            }
             if (_instance == this) _instance = null;
+        }
+
+        private void Update()
+        {
+            if (IsOpen() && EscapeRouter.TryConsume(EscapePriority.Panel, IsEscapePressed()))
+            {
+                Close();
+            }
+        }
+
+        private static bool IsEscapePressed()
+        {
+#if ENABLE_INPUT_SYSTEM
+            if (UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame == true) return true;
+#endif
+            return Input.GetKeyDown(KeyCode.Escape);
+        }
+
+        public static bool IsBlockedByPhoneOrTutorial()
+        {
+            if (PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput) return true;
+            TutorialUI tut = TutorialUI.Instance;
+            if (tut == null || !tut.isActiveAndEnabled) return false;
+            GameObject tutRoot = tut.panelRoot != null ? tut.panelRoot : tut.gameObject;
+            return tutRoot != null && tutRoot.activeInHierarchy;
         }
 
         private void HandleInventoryUpdated(string id, int count)
@@ -86,7 +126,7 @@ namespace VillaDelChef.UI
             // 1. Close Button top-right anchor
             if (closeButton == null)
             {
-                closeButton = root.Find("CloseBtn")?.GetComponent<Button>();
+                closeButton = (root.Find("CloseBtn") is var transformRef && transformRef != null ? transformRef.GetComponent<Button>() : null);
             }
 
             if (closeButton == null)
@@ -114,8 +154,8 @@ namespace VillaDelChef.UI
                 {
                     if (img.sprite == null)
                     {
-                        img.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice")
-                                  ?? Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger");
+                        img.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") is var spriteRef && spriteRef != null ? spriteRef
+                                  : Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger"));
                     }
                     if (img.sprite != null) img.type = Image.Type.Sliced;
                     img.color = new Color(0.92f, 0.25f, 0.25f, 1f);
@@ -177,6 +217,7 @@ namespace VillaDelChef.UI
                 emRt.pivot = new Vector2(0.5f, 0.5f);
                 emRt.anchoredPosition = Vector2.zero;
                 emptyMessageText.alignment = TextAnchor.MiddleCenter;
+                emptyMessageText.raycastTarget = false;
                 UIFontHelper.ApplyCozyStyle(emptyMessageText, 16, new Color(0.85f, 0.85f, 0.85f, 0.9f), true);
             }
 
@@ -200,8 +241,55 @@ namespace VillaDelChef.UI
             // 6. Ensure ScrollRect, Viewport, and ContentSizeFitter
             if (itemsContainer != null)
             {
-                UIScrollHelper.EnsureScrollRectSetup(itemsContainer, isGrid: true, columns: 4);
+                ProductCardLayout.ConfigureGrid(itemsContainer, ProductCardLayout.InventorySize);
             }
+
+            EnsureBackdrop(root);
+            SetBackdropActive(IsOpen());
+
+            if (closeButton != null)
+            {
+                closeButton.transform.SetAsLastSibling();
+            }
+        }
+
+        private void EnsureBackdrop(Transform root)
+        {
+            if (root == null || root.parent == null) return;
+            if (backdropRoot == null)
+            {
+                Transform existing = root.parent.Find("Inventory_Backdrop");
+                if (existing != null)
+                {
+                    backdropRoot = existing.gameObject;
+                    backdropImage = backdropRoot.GetComponent<Image>();
+                }
+                else
+                {
+                    backdropRoot = new GameObject("Inventory_Backdrop", typeof(RectTransform), typeof(Image), typeof(Button));
+                    backdropRoot.transform.SetParent(root.parent, false);
+                    RectTransform brt = backdropRoot.GetComponent<RectTransform>();
+                    brt.anchorMin = Vector2.zero;
+                    brt.anchorMax = Vector2.one;
+                    brt.offsetMin = Vector2.zero;
+                    brt.offsetMax = Vector2.zero;
+
+                    backdropImage = backdropRoot.GetComponent<Image>();
+                    backdropImage.color = new Color(0f, 0f, 0f, 0.45f);
+                    backdropImage.raycastTarget = false;
+
+                    Button btn = backdropRoot.GetComponent<Button>();
+                    btn.transition = Selectable.Transition.None;
+                    btn.onClick.AddListener(Close);
+                    ownsBackdrop = true;
+                }
+            }
+        }
+
+        private void SetBackdropActive(bool active)
+        {
+            if (backdropImage != null) backdropImage.raycastTarget = active;
+            if (backdropRoot != null) backdropRoot.SetActive(active);
         }
 
         private void SetupInventoryTabs(Transform root)
@@ -259,7 +347,7 @@ namespace VillaDelChef.UI
             Text t = textGO.AddComponent<Text>();
             t.text = label;
             Color textColor = (tab == currentTab) ? new Color(0.12f, 0.08f, 0.02f) : Color.white;
-            UIFontHelper.ApplyCozyStyle(t, 13, textColor, true);
+            UIFontHelper.ApplyCozyStyle(t, 14, textColor, true);
             t.alignment = TextAnchor.MiddleCenter;
             t.raycastTarget = false;
 
@@ -294,14 +382,24 @@ namespace VillaDelChef.UI
 
         public void Open()
         {
+            if (!IsOpen() && IsBlockedByPhoneOrTutorial()) return;
             EnsureLayoutIntegrity();
             gameObject.SetActive(true);
             if (panelRoot != null) panelRoot.SetActive(true);
+            SetBackdropActive(true);
+            Transform root = panelRoot != null ? panelRoot.transform : transform;
+            if (backdropRoot != null && root.parent != null)
+            {
+                backdropRoot.transform.SetAsLastSibling();
+                root.SetAsLastSibling();
+            }
+            if (closeButton != null) closeButton.transform.SetAsLastSibling();
             RefreshInventory();
         }
 
         public void Close()
         {
+            SetBackdropActive(false);
             if (panelRoot != null) panelRoot.SetActive(false);
             else gameObject.SetActive(false);
         }
@@ -316,9 +414,15 @@ namespace VillaDelChef.UI
         {
             if (itemsContainer == null) return;
 
-            foreach (Transform child in itemsContainer)
+            // P4: la destrucción de Unity es diferida; desactivar primero evita que el LayoutGroup
+            // cuente las celdas viejas durante un frame (y en EditMode se destruyen al instante).
+            var staleCards = new List<GameObject>();
+            foreach (Transform child in itemsContainer) staleCards.Add(child.gameObject);
+            foreach (var staleCard in staleCards)
             {
-                Destroy(child.gameObject);
+                staleCard.SetActive(false);
+                if (Application.isPlaying) Destroy(staleCard);
+                else DestroyImmediate(staleCard);
             }
 
             int populatedCount = 0;
@@ -363,8 +467,8 @@ namespace VillaDelChef.UI
 
                     foreach (var kvp in counts)
                     {
-                        FurnitureSO furn = Resources.Load<FurnitureSO>($"Furniture/{kvp.Key}")
-                                         ?? Resources.Load<FurnitureSO>(kvp.Key);
+                        FurnitureSO furn = (Resources.Load<FurnitureSO>($"Furniture/{kvp.Key}") is var furnitureSORef && furnitureSORef != null ? furnitureSORef
+                                         : Resources.Load<FurnitureSO>(kvp.Key));
                         if (furn != null)
                         {
                             CreateFurnitureCard(furn, kvp.Value);
@@ -381,6 +485,7 @@ namespace VillaDelChef.UI
             }
 
             RefreshInventoryTabVisuals();
+            if (closeButton != null) closeButton.transform.SetAsLastSibling();
         }
 
         private void CreateFurnitureCard(FurnitureSO furn, int count)
@@ -389,7 +494,7 @@ namespace VillaDelChef.UI
             cardGO.transform.SetParent(itemsContainer, false);
 
             RectTransform rt = cardGO.AddComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(145, 160);
+            rt.sizeDelta = ProductCardLayout.InventorySize;
 
             Image bg = cardGO.AddComponent<Image>();
             bg.color = new Color(0.18f, 0.22f, 0.20f, 0.95f);
@@ -399,40 +504,39 @@ namespace VillaDelChef.UI
             iconGO.transform.SetParent(cardGO.transform, false);
             RectTransform iconRT = iconGO.AddComponent<RectTransform>();
             iconRT.sizeDelta = new Vector2(58, 58);
-            iconRT.anchoredPosition = new Vector2(0f, 34f);
+            iconRT.anchoredPosition = new Vector2(0f, 58f);
             Image iconImg = iconGO.AddComponent<Image>();
-            if (furn.shopIcon != null) iconImg.sprite = furn.shopIcon;
+            Sprite icon = furn.shopIcon != null ? furn.shopIcon : furn.spriteFront;
+            iconImg.sprite = icon;
+            iconImg.enabled = icon != null; // R27: nunca placeholder blanco
             iconImg.preserveAspect = true;
+            iconImg.raycastTarget = false;
 
             // Name
-            GameObject nameGO = new GameObject("Name");
+            GameObject nameGO = new GameObject("Name", typeof(RectTransform));
             nameGO.transform.SetParent(cardGO.transform, false);
-            RectTransform nameRT = nameGO.AddComponent<RectTransform>();
-            nameRT.sizeDelta = new Vector2(135, 24);
-            nameRT.anchoredPosition = new Vector2(0f, -8f);
             Text nameText = nameGO.AddComponent<Text>();
             nameText.text = furn.furnitureName;
-            UIFontHelper.ApplyCozyStyle(nameText, 11, Color.white, true);
-            nameText.alignment = TextAnchor.MiddleCenter;
-            nameText.raycastTarget = false;
+            UIFontHelper.ApplyCozyStyle(nameText, 14, Color.white, true);
+            ProductCardLayout.ConfigureName(nameText, 1f);
 
             // Count badge
             GameObject badgeGO = new GameObject("CountBadge");
             badgeGO.transform.SetParent(cardGO.transform, false);
             RectTransform badgeRT = badgeGO.AddComponent<RectTransform>();
-            badgeRT.sizeDelta = new Vector2(130, 20);
-            badgeRT.anchoredPosition = new Vector2(0f, -32f);
+            badgeRT.sizeDelta = new Vector2(260, 24);
+            badgeRT.anchoredPosition = new Vector2(0f, -38f);
             Text countText = badgeGO.AddComponent<Text>();
             countText.text = $"x{count} en almacén";
-            UIFontHelper.ApplyCozyStyle(countText, 12, new Color(0.35f, 0.95f, 0.55f), true);
+            UIFontHelper.ApplyCozyStyle(countText, 14, new Color(0.35f, 0.95f, 0.55f), true);
             countText.alignment = TextAnchor.MiddleCenter;
 
             // Button Colocar
             GameObject btnGO = new GameObject("Btn_Colocar");
             btnGO.transform.SetParent(cardGO.transform, false);
             RectTransform btnRT = btnGO.AddComponent<RectTransform>();
-            btnRT.sizeDelta = new Vector2(115, 24);
-            btnRT.anchoredPosition = new Vector2(0f, -58f);
+            btnRT.sizeDelta = new Vector2(140, 28);
+            btnRT.anchoredPosition = new Vector2(0f, -69f);
             Image btnImg = btnGO.AddComponent<Image>();
             btnImg.color = new Color(0.85f, 0.65f, 0.20f, 0.95f);
             Button btn = btnGO.AddComponent<Button>();
@@ -447,14 +551,14 @@ namespace VillaDelChef.UI
             btrt.offsetMax = Vector2.zero;
             Text btnTxt = btnTxtGO.AddComponent<Text>();
             btnTxt.text = "🔨 COLOCAR";
-            UIFontHelper.ApplyCozyStyle(btnTxt, 11, new Color(0.12f, 0.08f, 0.02f), true);
+            UIFontHelper.ApplyCozyStyle(btnTxt, 14, new Color(0.12f, 0.08f, 0.02f), true);
             btnTxt.alignment = TextAnchor.MiddleCenter;
 
             btn.onClick.AddListener(() =>
             {
                 Close();
-                BuildManager.Instance?.SetBuildMode(true);
-                BuildManager.Instance?.SelectFurnitureToBuild(furn);
+                if (BuildManager.Instance is var buildManagerRef && buildManagerRef != null) buildManagerRef.SetBuildMode(true);
+                if (BuildManager.Instance is var buildManagerRef2 && buildManagerRef2 != null) buildManagerRef2.SelectFurnitureToBuild(furn);
             });
         }
 
@@ -464,7 +568,7 @@ namespace VillaDelChef.UI
             cardGO.transform.SetParent(itemsContainer, false);
 
             RectTransform rt = cardGO.AddComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(140, 150);
+            rt.sizeDelta = ProductCardLayout.InventorySize;
 
             Image bg = cardGO.AddComponent<Image>();
             bg.color = new Color(0.18f, 0.20f, 0.25f, 0.95f);
@@ -474,28 +578,33 @@ namespace VillaDelChef.UI
             iconGO.transform.SetParent(cardGO.transform, false);
             RectTransform iconRT = iconGO.AddComponent<RectTransform>();
             iconRT.sizeDelta = new Vector2(64, 64);
-            iconRT.anchoredPosition = new Vector2(0f, 25f);
+            iconRT.anchoredPosition = new Vector2(0f, 58f);
             Image iconImg = iconGO.AddComponent<Image>();
-            if (ing.icon != null) iconImg.sprite = ing.icon;
+            Sprite icon = ing.icon;
+            if (icon == null && !string.IsNullOrEmpty(ing.ingredientID))
+            {
+                IngredientSO canonical = Resources.Load<IngredientSO>("Ingredients/" + ing.ingredientID);
+                if (canonical != null) icon = canonical.icon;
+            }
+            iconImg.sprite = icon;
+            iconImg.enabled = icon != null; // R27: nunca placeholder blanco
+            iconImg.preserveAspect = true;
+            iconImg.raycastTarget = false;
 
             // Name
-            GameObject nameGO = new GameObject("Name");
+            GameObject nameGO = new GameObject("Name", typeof(RectTransform));
             nameGO.transform.SetParent(cardGO.transform, false);
-            RectTransform nameRT = nameGO.AddComponent<RectTransform>();
-            nameRT.sizeDelta = new Vector2(130, 30);
-            nameRT.anchoredPosition = new Vector2(0f, -25f);
             Text nameText = nameGO.AddComponent<Text>();
             nameText.text = ing.ingredientName;
             UIFontHelper.ApplyCozyStyle(nameText, 15, Color.white, true);
-            nameText.alignment = TextAnchor.MiddleCenter;
-            nameText.raycastTarget = false;
+            ProductCardLayout.ConfigureName(nameText, 1f);
 
             // Count badge
             GameObject badgeGO = new GameObject("CountBadge");
             badgeGO.transform.SetParent(cardGO.transform, false);
             RectTransform badgeRT = badgeGO.AddComponent<RectTransform>();
-            badgeRT.sizeDelta = new Vector2(120, 25);
-            badgeRT.anchoredPosition = new Vector2(0f, -55f);
+            badgeRT.sizeDelta = new Vector2(260, 32);
+            badgeRT.anchoredPosition = new Vector2(0f, -54f);
             Text countText = badgeGO.AddComponent<Text>();
             countText.text = $"x{count}";
             UIFontHelper.ApplyCozyStyle(countText, 18, new Color(1f, 0.88f, 0.25f), true);

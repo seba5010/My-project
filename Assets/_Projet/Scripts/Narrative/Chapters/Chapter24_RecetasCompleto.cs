@@ -52,7 +52,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 totalRecetasDesbloqueadas = save.totalRecetasDesbloqueadas >= 0 ? save.totalRecetasDesbloqueadas : 0;
@@ -116,7 +116,7 @@ namespace VillaDelChef.Narrative
             }
 
             // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.totalRecetasDesbloqueadas = totalRecetasDesbloqueadas;
@@ -168,7 +168,7 @@ namespace VillaDelChef.Narrative
             }
 
             // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.historialRecetas = historialRecetas;
@@ -187,7 +187,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter24_RecetasCompleto] CH24 desbloqueado: 108 recetas completadas");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalRecetasDesbloqueadas = totalRecetasDesbloqueadas;
@@ -210,19 +210,28 @@ namespace VillaDelChef.Narrative
         {
             int currentPoints = 0;
 
-            // Recetas desbloqueadas (50% del progreso)
-            currentPoints += Mathf.RoundToInt(50f * totalRecetasDesbloqueadas / recetasMetaTotal); // Max 50% a meta
-
-            // Distribución por categoría (30% del progreso)
-            int totalRecetasCategoria = 0;
-            foreach (var kvp in recetasPorCategoria)
+            if (recetasMetaTotal > 0)
             {
-                totalRecetasCategoria += kvp.Value;
-            }
-            currentPoints += Mathf.RoundToInt(30f * totalRecetasCategoria / recetasMetaTotal); // Max 30% a distribución
+                // Recetas desbloqueadas (50% del progreso)
+                currentPoints += Mathf.RoundToInt(50f * totalRecetasDesbloqueadas / recetasMetaTotal); // Max 50% a meta
 
-            // Configuración (20% del progreso)
-            currentPoints += Mathf.RoundToInt(20f * historialRecetas.Count / recetasMetaTotal); // Max 20% a 108 recetas
+                // Distribución por categoría (30% del progreso)
+                int totalRecetasCategoria = 0;
+                if (recetasPorCategoria != null)
+                {
+                    foreach (var kvp in recetasPorCategoria)
+                    {
+                        totalRecetasCategoria += kvp.Value;
+                    }
+                }
+                currentPoints += Mathf.RoundToInt(30f * totalRecetasCategoria / recetasMetaTotal); // Max 30% a distribución
+
+                // Configuración (20% del progreso)
+                if (historialRecetas != null)
+                {
+                    currentPoints += Mathf.RoundToInt(20f * historialRecetas.Count / recetasMetaTotal); // Max 20% a 108 recetas
+                }
+            }
 
             return Mathf.Clamp(currentPoints, 0, 100);
         }

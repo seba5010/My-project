@@ -88,6 +88,9 @@ namespace VillaDelChef.Core
             if (!inCity)
             {
                 CreateDefaultDataAndObjects();
+                // COCINA_FUNCIONES: instala por código las mini funciones de los props
+                // decorativos de cocina (especiero, plantas, papelera y carrito).
+                KitchenPropFunctionsInstaller.InstallAll();
             }
             EnsurePlayerAvatarAndHelper();
             if (!inCity)
@@ -181,7 +184,7 @@ namespace VillaDelChef.Core
                 // 1. Asegurar targetGraphic y raycastTarget
                 if (b.targetGraphic == null)
                 {
-                    b.targetGraphic = b.GetComponent<Graphic>() ?? b.GetComponentInChildren<Graphic>(true);
+                    b.targetGraphic = (b.GetComponent<Graphic>() is var graphicRef && graphicRef != null ? graphicRef : b.GetComponentInChildren<Graphic>(true));
                 }
                 if (b.targetGraphic != null)
                 {
@@ -258,6 +261,12 @@ namespace VillaDelChef.Core
             }
 
             // Servicios Narrativos y Memoria (VDC-ATR-011, VDC-ATR-012, VDC-ATR-013)
+            if (FindAnyObjectByType<VillaDelChef.StoryEpisodes.StoryEpisodeService>(FindObjectsInactive.Include) == null)
+            {
+                var episodesGO = new GameObject("StoryEpisodeService");
+                episodesGO.AddComponent<VillaDelChef.StoryEpisodes.StoryEpisodeService>();
+                DontDestroyOnLoad(episodesGO);
+            }
             if (FindAnyObjectByType<VillaDelChef.Narrative.NotebookService>() == null)
             {
                 var nbGO = new GameObject("NotebookService");
@@ -306,76 +315,77 @@ namespace VillaDelChef.Core
 
         private void EnsureCoreManagers()
         {
-            if (FindAnyObjectByType<SaveManager>() == null)
+            if (SaveManager.ExistingInstance == null && FindAnyObjectByType<SaveManager>() == null)
             {
-                // Verificar que no haya un SaveManager DontDestroyOnLoad ya existente
-                SaveManager existingSave = FindAnyObjectByType<SaveManager>();
-                if (existingSave == null || !existingSave.gameObject.hideFlags.HasFlag(HideFlags.DontSaveInBuild))
-                {
-                    new GameObject("SaveManager").AddComponent<SaveManager>();
-                }
-                // Si existe un SaveManager DontDestroyOnLoad, no crear otro
+                new GameObject("SaveManager").AddComponent<SaveManager>();
             }
-            if (FindAnyObjectByType<ObjectPoolManager>() == null)
+            // AFINIDAD_ROMANCE: asegurar el servicio de afinidad de personajes (singleton persistente).
+            if (FindAnyObjectByType<CharacterAffinityService>() == null)
+            {
+                var afObj = new GameObject("CharacterAffinityService");
+                afObj.AddComponent<CharacterAffinityService>();
+                DontDestroyOnLoad(afObj);
+            }
+            if (ObjectPoolManager.Instance == null && FindAnyObjectByType<ObjectPoolManager>() == null)
             {
                 new GameObject("ObjectPoolManager").AddComponent<ObjectPoolManager>();
             }
-            if (FindAnyObjectByType<VillaDelChef.UI.FloatingTextManager>() == null)
+            if (VillaDelChef.UI.FloatingTextManager.Instance == null && FindAnyObjectByType<VillaDelChef.UI.FloatingTextManager>() == null)
             {
                 new GameObject("FloatingTextManager").AddComponent<VillaDelChef.UI.FloatingTextManager>();
             }
             bool inCity = IsCityScene();
-            if (!inCity && FindAnyObjectByType<GridManager>() == null)
+            if (!inCity && GridManager.Instance == null && FindAnyObjectByType<GridManager>() == null)
             {
                 var gmObj = new GameObject("GridManager");
                 gmObj.AddComponent<GridManager>();
             }
-            if (!inCity && FindAnyObjectByType<BuildManager>() == null)
+            if (!inCity && BuildManager.Instance == null && FindAnyObjectByType<BuildManager>() == null)
             {
                 var bmObj = new GameObject("BuildManager");
                 bmObj.AddComponent<BuildManager>();
             }
-            if (FindAnyObjectByType<EconomyManager>() == null)
+            if (EconomyManager.Instance == null && FindAnyObjectByType<EconomyManager>() == null)
             {
                 var emObj = new GameObject("EconomyManager");
                 emObj.AddComponent<EconomyManager>();
             }
-            if (FindAnyObjectByType<ProgressionManager>() == null)
+            if (ProgressionManager.Instance == null && FindAnyObjectByType<ProgressionManager>() == null)
             {
                 var pmObj = new GameObject("ProgressionManager");
                 pmObj.AddComponent<ProgressionManager>();
             }
-            if (FindAnyObjectByType<InventoryManager>() == null)
+            if (InventoryManager.Instance == null && FindAnyObjectByType<InventoryManager>() == null)
             {
                 var imObj = new GameObject("InventoryManager");
                 imObj.AddComponent<InventoryManager>();
             }
-            if (FindAnyObjectByType<RecipeManager>() == null)
+            if (RecipeManager.Instance == null && FindAnyObjectByType<RecipeManager>() == null)
             {
                 var rmObj = new GameObject("RecipeManager");
                 rmObj.AddComponent<RecipeManager>();
             }
-            if (FindAnyObjectByType<RecipeMasteryManager>() == null)
+            if (RecipeMasteryManager.Instance == null && FindAnyObjectByType<RecipeMasteryManager>() == null)
             {
                 var rmmObj = new GameObject("RecipeMasteryManager");
                 rmmObj.AddComponent<RecipeMasteryManager>();
             }
-            if (!inCity && FindAnyObjectByType<FarmingManager>() == null)
+            if (!inCity && FarmingManager.Instance == null && FindAnyObjectByType<FarmingManager>() == null)
             {
                 var fmObj = new GameObject("FarmingManager");
                 fmObj.AddComponent<FarmingManager>();
             }
-            if (!inCity && FindAnyObjectByType<CustomerManager>() == null)
+            if (!inCity && CustomerManager.Instance == null && FindAnyObjectByType<CustomerManager>() == null)
             {
                 var cmObj = new GameObject("CustomerManager");
                 cmObj.AddComponent<CustomerManager>();
             }
-            if (!inCity && FindAnyObjectByType<WorkerManager>() == null)
+            if (!inCity && WorkerManager.Instance == null && FindAnyObjectByType<WorkerManager>() == null)
             {
                 var wmObj = new GameObject("WorkerManager");
                 wmObj.AddComponent<WorkerManager>();
             }
-            if (FindAnyObjectByType<QuestManager>() == null)
+            if (QuestManager.Instance == null && FindAnyObjectByType<QuestManager>() == null)
             {
                 var qmObj = new GameObject("QuestManager");
                 qmObj.AddComponent<QuestManager>();
@@ -384,12 +394,12 @@ namespace VillaDelChef.Core
             {
                 new GameObject("EventSystem", typeof(UnityEngine.EventSystems.EventSystem), typeof(UnityEngine.EventSystems.StandaloneInputModule));
             }
-            if (FindAnyObjectByType<TouchInputManager>() == null)
+            if (TouchInputManager.Instance == null && FindAnyObjectByType<TouchInputManager>() == null)
             {
                 var timObj = new GameObject("TouchInputManager");
                 timObj.AddComponent<TouchInputManager>();
             }
-            if (FindAnyObjectByType<TutorialManager>() == null)
+            if (TutorialManager.Instance == null && FindAnyObjectByType<TutorialManager>() == null)
             {
                 var tmObj = new GameObject("TutorialManager");
                 tmObj.AddComponent<TutorialManager>();
@@ -444,7 +454,7 @@ namespace VillaDelChef.Core
                 mainCam.gameObject.AddComponent<CameraController2D>();
             }
 
-            if (!inCity && FindAnyObjectByType<CraftingManager>() == null)
+            if (!inCity && CraftingManager.Instance == null && FindAnyObjectByType<CraftingManager>() == null)
             {
                 var cmObj = new GameObject("CraftingManager");
                 cmObj.AddComponent<CraftingManager>();
@@ -458,23 +468,26 @@ namespace VillaDelChef.Core
                 cityManager.build45POIMap = false;
             }
 
-            if (FindAnyObjectByType<ExpansionManager>() == null)
+            if (ExpansionManager.Instance == null && FindAnyObjectByType<ExpansionManager>() == null)
             {
                 var expObj = new GameObject("ExpansionManager");
                 expObj.AddComponent<ExpansionManager>();
             }
 
-            if (FindAnyObjectByType<RestaurantOperatingManager>() == null)
+            if (RestaurantOperatingManager.Instance == null && FindAnyObjectByType<RestaurantOperatingManager>() == null)
             {
                 var romObj = new GameObject("RestaurantOperatingManager");
                 romObj.AddComponent<RestaurantOperatingManager>();
             }
 
-            if (FindAnyObjectByType<VillaDelChef.Restaurant.ShiftSummaryService>() == null)
+            // El gestor puede crearse en Start, después de sceneLoaded.
+            var summaryService = ShiftSummaryService.Instance;
+            if (summaryService == null)
             {
                 var summaryObj = new GameObject("ShiftSummaryService");
-                summaryObj.AddComponent<VillaDelChef.Restaurant.ShiftSummaryService>();
+                summaryObj.AddComponent<ShiftSummaryService>();
             }
+            else summaryService.AttachOperatingManager();
 
             if (FindAnyObjectByType<VillaDelChef.Environment.DayNightVisualController>() == null)
             {
@@ -684,8 +697,8 @@ namespace VillaDelChef.Core
                     cookGO.transform.SetParent(canvas.transform, false);
                 }
             }
-            VillaDelChef.UI.CookStationUI.Instance?.EnsureLayoutIntegrity();
-            VillaDelChef.UI.CookStationUI.Instance?.Close();
+            if (VillaDelChef.UI.CookStationUI.Instance is var cookStationUIRef && cookStationUIRef != null) cookStationUIRef.EnsureLayoutIntegrity();
+            if (VillaDelChef.UI.CookStationUI.Instance is var cookStationUIRef2 && cookStationUIRef2 != null) cookStationUIRef2.Close();
         }
 
         private void EnsureDayNightClockUI()
@@ -727,7 +740,7 @@ namespace VillaDelChef.Core
                 playerOutfit = save.selectedChefOutfit;
             }
 
-            GameObject playerObj = GameObject.Find("PlayerAvatar") ?? GameObject.Find("PlayerAvatar_Chef") ?? GameObject.FindWithTag("Player");
+            GameObject playerObj = (GameObject.Find("PlayerAvatar") is var gameObjectRef && gameObjectRef != null ? gameObjectRef : (GameObject.Find("PlayerAvatar_Chef") is var gameObjectRef3 && gameObjectRef3 != null ? gameObjectRef3 : GameObject.FindWithTag("Player")));
             if (playerObj == null)
             {
                 playerObj = new GameObject("PlayerAvatar_Chef");
@@ -786,7 +799,7 @@ namespace VillaDelChef.Core
                 var allChars = Resources.LoadAll<CharacterSO>("Characters");
                 if (allChars != null && allChars.Length > 0)
                 {
-                    charSO = System.Array.Find(allChars, c => c != null && c.selectableAsPlayer) ?? allChars[0];
+                    charSO = (System.Array.Find(allChars, c => c != null && c.selectableAsPlayer) is var characterSORef && characterSORef != null ? characterSORef : allChars[0]);
                     if (charSO != null && SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
                     {
                         SaveManager.Instance.SaveData.selectedPlayerCharacterID = charSO.characterID;
@@ -835,46 +848,53 @@ namespace VillaDelChef.Core
             // 2. Ayudante / Helper si ya fue desbloqueado (solo dentro del restaurante, nunca en la ciudad)
             if (inCity) return;
 
-            if (SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
-            {
-                var save = SaveManager.Instance.SaveData;
-                if (!string.IsNullOrEmpty(save.selectedHelperCharacterID))
-                {
-                    CharacterSO helperSO = Resources.Load<CharacterSO>($"Characters/{save.selectedHelperCharacterID}");
-                    if (helperSO != null)
-                    {
-                        UI.HelperIntroDialogUI.ApplyHelperToRestaurant(helperSO, save.helperChefOutfit);
-                        Debug.Log($"[RestaurantBootstrap] Ayudante {helperSO.displayName} restaurado con uniforme {save.helperChefOutfit}.");
-                    }
-                }
-            }
+            if (WorkerManager.Instance != null && SaveManager.Instance != null)
+                WorkerManager.Instance.ReconcileHelper(SaveManager.Instance.CurrentSave);
 
-            var workerObj = GameObject.Find("Worker_Tomas") ?? GameObject.Find("Worker_Helper");
-            if (workerObj != null)
+            // H10: El dummy Worker_Tomas (mono) no debe convivir con el ayudante real.
+            // GameObject.Find no encuentra objetos inactivos, por eso se busca incluyendo inactivos.
+            // Regla 4.5: nunca instanciar dummy dentro del restaurante; si no hay ayudante contratado
+            // no debe quedar ningún NPC/dummy activo en cocina. No se tocan assets ni la escena.
+            DisableRestaurantSceneDummyWorkers();
+        }
+
+        /// <summary>
+        /// Desactiva dummies/legacy de escena (Worker_Tomas / Worker_Helper) en 02_Restaurant.
+        /// Regla 4.5: nunca instanciar un dummy dentro del restaurante; si no hay ayudante contratado
+        /// no debe quedar ningún NPC en cocina. El ayudante real lo gestiona WorkerManager/ApplyHelperToRestaurant.
+        /// </summary>
+        public static void DisableRestaurantSceneDummyWorkers()
+        {
+            DisableSceneWorkerByNameIfDummy("Worker_Tomas");
+            DisableSceneWorkerByNameIfDummy("Worker_Helper");
+        }
+
+        internal static void DisableSceneWorkerByNameIfDummy(string objectName)
+        {
+            if (string.IsNullOrEmpty(objectName)) return;
+
+            Transform[] allTransforms = Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            for (int i = 0; i < allTransforms.Length; i++)
             {
-                bool hasHiredHelper = SaveManager.Instance != null && SaveManager.Instance.SaveData != null &&
-                                      !string.IsNullOrEmpty(SaveManager.Instance.SaveData.selectedHelperCharacterID);
-                if (!hasHiredHelper)
+                Transform t = allTransforms[i];
+                if (t == null || t.name != objectName) continue;
+
+                GameObject go = t.gameObject;
+                if (go == null) continue;
+
+                // No tocar el worker real gestionado por WorkerManager.
+                WorkerController wc = go.GetComponent<WorkerController>();
+                if (wc != null && WorkerManager.Instance != null && WorkerManager.Instance.activeWorkers != null
+                    && WorkerManager.Instance.activeWorkers.Contains(wc))
                 {
-                    // No hay ayudante contratado por el jugador: desactivar para no mostrar dummy/mono no solicitado en el restaurante
-                    workerObj.SetActive(false);
+                    continue;
                 }
-                else
+
+                // Dummy/legacy de escena: desactivar para no convivir con el ayudante real (regla 4.5).
+                if (go.activeSelf)
                 {
-                    workerObj.SetActive(true);
-                    if (workerObj.transform.position.y < -11.0f || workerObj.transform.position.y > 15.0f || Mathf.Abs(workerObj.transform.position.y - (-6.2f)) < 0.2f || workerObj.transform.position.x < -8.0f)
-                    {
-                        workerObj.transform.position = new Vector3(0.5f, -8.0f, 0f); // Grid (16, 4) en cocina
-                        var wc = workerObj.GetComponent<Workers.WorkerController>();
-                        if (wc != null && Building.GridManager.Instance != null)
-                        {
-                            wc.idleGridPos = new Vector2Int(16, 4);
-                        }
-                    }
-                    if (WorkerManager.Instance != null)
-                    {
-                        WorkerManager.Instance.initialWorkerGrid = new Vector2Int(16, 4);
-                    }
+                    go.SetActive(false);
+                    Debug.Log($"[RestaurantBootstrap] Dummy de escena '{objectName}' desactivado en restaurante (regla 4.5).");
                 }
             }
         }
@@ -1086,6 +1106,9 @@ namespace VillaDelChef.Core
                             InventoryManager.Instance.AddItem("ing_cheese", 5);
                             InventoryManager.Instance.AddItem("ing_strawberry", 5);
                             InventoryManager.Instance.AddItem("ing_potato", 5);
+                            // Ingredientes exactos para 2 platos de rec_ensalada_chilena (nivel 1, Cocina a Gas) en Paso 1 del tutorial.
+                            InventoryManager.Instance.AddItem("ing_tomate_picado", 4);
+                            InventoryManager.Instance.AddItem("ing_cebolla_picada", 2);
                         }
                         SaveManager.Instance.CurrentSave.starterItemsGranted = true;
                         SaveManager.Instance.SaveGame();
@@ -1093,8 +1116,8 @@ namespace VillaDelChef.Core
                     }
                 }
 
-                initialPlotCrop1 = Resources.Load<CropSO>("Crops/crop_strawberry") ?? (FarmingManager.Instance != null && FarmingManager.Instance.allCrops.Count > 0 ? FarmingManager.Instance.allCrops[0] : null);
-                initialPlotCrop2 = Resources.Load<CropSO>("Crops/crop_tomate") ?? (FarmingManager.Instance != null && FarmingManager.Instance.allCrops.Count > 1 ? FarmingManager.Instance.allCrops[1] : initialPlotCrop1);
+                initialPlotCrop1 = (Resources.Load<CropSO>("Crops/crop_strawberry") is var cropSORef && cropSORef != null ? cropSORef : (FarmingManager.Instance != null && FarmingManager.Instance.allCrops.Count > 0 ? FarmingManager.Instance.allCrops[0] : null));
+                initialPlotCrop2 = (Resources.Load<CropSO>("Crops/crop_tomate") is var cropSORef2 && cropSORef2 != null ? cropSORef2 : (FarmingManager.Instance != null && FarmingManager.Instance.allCrops.Count > 1 ? FarmingManager.Instance.allCrops[1] : initialPlotCrop1));
             }
 
             var workerSO = ScriptableObject.CreateInstance<WorkerSO>();
@@ -1285,7 +1308,11 @@ namespace VillaDelChef.Core
         /// Normaliza objetos serializados por versiones antiguas antes de registrarlos.
         /// Es idempotente y evita que una escena ya creada conserve el trazado defectuoso.
         /// </summary>
-        private void RepairCanonicalSceneLayoutAtRuntime()
+        private void RepairCanonicalSceneLayoutAtRuntime(
+            out VendorBuilding[] cachedVendors,
+            out CropPlot[] cachedPlots,
+            out ExpansionSign[] cachedSigns,
+            out Transform[] cachedTransforms)
         {
             var marketLayout = new Dictionary<string, (Vector2Int grid, Vector3 world)>(System.StringComparer.OrdinalIgnoreCase)
             {
@@ -1298,7 +1325,8 @@ namespace VillaDelChef.Core
                 { "shop_amelia",      (new Vector2Int(21, 20), new Vector3(4.59f, 15.87f, 0f)) }
             };
 
-            foreach (VendorBuilding vendor in FindObjectsByType<VendorBuilding>(FindObjectsInactive.Include))
+            cachedVendors = FindObjectsByType<VendorBuilding>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (VendorBuilding vendor in cachedVendors)
             {
                 if (vendor == null || string.IsNullOrWhiteSpace(vendor.shopID) ||
                     !marketLayout.TryGetValue(vendor.shopID, out var target)) continue;
@@ -1307,7 +1335,8 @@ namespace VillaDelChef.Core
                 vendor.transform.position = target.world;
             }
 
-            CropPlot[] plots = FindObjectsByType<CropPlot>(FindObjectsInactive.Include)
+            cachedPlots = FindObjectsByType<CropPlot>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            CropPlot[] plots = cachedPlots
                 .Where(plot => plot != null)
                 .OrderBy(plot => plot.transform.position.x)
                 .Take(3)
@@ -1325,13 +1354,15 @@ namespace VillaDelChef.Core
                 plots[i].UpdateWorldPosition();
             }
 
-            foreach (ExpansionSign sign in FindObjectsByType<ExpansionSign>(FindObjectsInactive.Include))
+            cachedSigns = FindObjectsByType<ExpansionSign>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (ExpansionSign sign in cachedSigns)
             {
                 if (sign == null || sign.expansionData == null || sign.expansionData.expansionID != "exp_crops") continue;
                 sign.transform.position = new Vector3(-13f, 7.5f, sign.transform.position.z);
             }
 
-            foreach (Transform roadTile in FindObjectsByType<Transform>(FindObjectsInactive.Include))
+            cachedTransforms = FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (Transform roadTile in cachedTransforms)
             {
                 if (roadTile == null) continue;
                 bool horizontalRoad = roadTile.name == "GabrielaMistral_Road" ||
@@ -1353,12 +1384,16 @@ namespace VillaDelChef.Core
 
         private void RegisterExistingSceneObjects()
         {
+            VendorBuilding[] cachedVendors = null;
+            CropPlot[] cachedPlots = null;
+            ExpansionSign[] cachedSigns = null;
+            Transform[] cachedTransforms = null;
             if (!respectAuthoredWorldLayout)
             {
-                RepairCanonicalSceneLayoutAtRuntime();
+                RepairCanonicalSceneLayoutAtRuntime(out cachedVendors, out cachedPlots, out cachedSigns, out cachedTransforms);
             }
             // 1. Cooking Stations (incluye MicrowaveStation y Mesa de Preparación)
-            var stations = FindObjectsByType<CookingStation>();
+            var stations = FindObjectsByType<CookingStation>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             foreach (var st in stations)
             {
                 if (st != null)
@@ -1459,7 +1494,7 @@ namespace VillaDelChef.Core
                         var sr = t.GetComponent<SpriteRenderer>();
                         if (sr != null)
                         {
-                            sr.sprite = tableSO.spriteFront ?? tableSO.shopIcon;
+                            sr.sprite = (tableSO.spriteFront != null ? tableSO.spriteFront : tableSO.shopIcon);
                         }
                     }
 
@@ -1477,13 +1512,9 @@ namespace VillaDelChef.Core
                             if (chairSO != null && (c.furnitureData == null || c.furnitureData.furnitureID == "chair_cushion"))
                             {
                                 c.furnitureData = chairSO;
-                                var csr = c.GetComponent<SpriteRenderer>();
-                                if (csr != null)
-                                {
-                                    csr.sprite = chairSO.spriteFront ?? chairSO.shopIcon;
-                                }
                             }
                             c.attachedTable = t;
+                            c.UpdateChairFacing(t);
                             c.RegisterWithGrid();
                             if (!t.chairs.Contains(c)) t.chairs.Add(c);
                             if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(c))
@@ -1502,7 +1533,7 @@ namespace VillaDelChef.Core
                 var bb = new GameObject("Blackboard_ChefSpecial");
                 bb.transform.position = new Vector3(14f, 6.2f, 0f);
                 var sr = bb.AddComponent<SpriteRenderer>();
-                sr.sprite = Resources.Load<Sprite>("Exterior/sign_stall_wood") ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+                sr.sprite = (Resources.Load<Sprite>("Exterior/sign_stall_wood") is var spriteRef3 && spriteRef3 != null ? spriteRef3 : Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice"));
                 sr.sortingOrder = 5;
                 var col = bb.AddComponent<BoxCollider2D>();
                 col.isTrigger = true;
@@ -1530,9 +1561,9 @@ namespace VillaDelChef.Core
                 iconObj.transform.localPosition = new Vector3(-0.50f, -0.05f, -0.05f);
                 iconObj.transform.localScale = new Vector3(0.65f, 0.65f, 1f);
                 var iconSr = iconObj.AddComponent<SpriteRenderer>();
-                iconSr.sprite = Resources.Load<Sprite>("Food/PreparedDishes/rec_pie_manzana") 
-                             ?? Resources.Load<Sprite>("Food/PreparedDishes/rec_completo_italiano")
-                             ?? Resources.Load<Sprite>("Food/rec_pie_manzana");
+                iconSr.sprite = (Resources.Load<Sprite>("Food/PreparedDishes/rec_pie_manzana") is var spriteRef4 && spriteRef4 != null ? spriteRef4 
+                             : (Resources.Load<Sprite>("Food/PreparedDishes/rec_completo_italiano") is var spriteRef5 && spriteRef5 != null ? spriteRef5
+                             : Resources.Load<Sprite>("Food/rec_pie_manzana")));
                 Sprite fallbackSpecialIcon = iconSr.sprite;
                 iconSr.sortingOrder = 8;
 
@@ -1583,29 +1614,53 @@ namespace VillaDelChef.Core
             }
 
             // 4. Crop Plots
-            var plots = FindObjectsByType<CropPlot>();
-            foreach (var p in plots)
+            if (cachedPlots != null)
             {
-                if (p != null)
+                foreach (var p in cachedPlots)
                 {
-                    p.RegisterWithGrid();
-                    if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(p))
+                    if (p != null && p.gameObject.activeInHierarchy)
                     {
-                        BuildManager.Instance.activeFurniture.Add(p);
+                        p.RegisterWithGrid();
+                        if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(p))
+                        {
+                            BuildManager.Instance.activeFurniture.Add(p);
+                        }
+                        if (FarmingManager.Instance != null)
+                        {
+                            FarmingManager.Instance.RegisterPlot(p);
+                        }
                     }
-                    if (FarmingManager.Instance != null)
+                }
+            }
+            else
+            {
+                var plots = FindObjectsByType<CropPlot>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                foreach (var p in plots)
+                {
+                    if (p != null)
                     {
-                        FarmingManager.Instance.RegisterPlot(p);
+                        p.RegisterWithGrid();
+                        if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(p))
+                        {
+                            BuildManager.Instance.activeFurniture.Add(p);
+                        }
+                        if (FarmingManager.Instance != null)
+                        {
+                            FarmingManager.Instance.RegisterPlot(p);
+                        }
                     }
                 }
             }
 
             // 5. Crafting Stations
-            var craftingStations = FindObjectsByType<CraftingStation>();
+            var craftingStations = FindObjectsByType<CraftingStation>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             foreach (var cs in craftingStations)
             {
                 if (cs != null)
                 {
+                    if (cs.furnitureData != null && (cs.furnitureData.furnitureID == "station_molino" ||
+                        cs.furnitureData.furnitureID == "station_mesaamasado" || cs.furnitureData.furnitureID == "station_procesador"))
+                        KitchenFurniturePresentation.Ensure(cs);
                     cs.RegisterWithGrid();
                     if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(cs))
                     {
@@ -1619,7 +1674,7 @@ namespace VillaDelChef.Core
             }
 
             // 6. Vendor Buildings (Puestos Comerciales del Boulevard Exterior)
-            var vendorBuildings = FindObjectsByType<VendorBuilding>(FindObjectsInactive.Include);
+            var vendorBuildings = cachedVendors ?? FindObjectsByType<VendorBuilding>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             var activeVendorsByShop = new Dictionary<string, VendorBuilding>(System.StringComparer.OrdinalIgnoreCase);
 
             // Primera pasada: los puestos con NPC son la fuente de verdad funcional.
@@ -1714,10 +1769,11 @@ namespace VillaDelChef.Core
             }
 
             // Inicialización de StreetLampController en todos los faroles coloniales
-            var allLamps = FindObjectsByType<Transform>(FindObjectsInactive.Exclude);
+            var allLamps = cachedTransforms ?? FindObjectsByType<Transform>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             foreach (var lamp in allLamps)
             {
-                if (lamp != null && lamp.name.StartsWith("Town_StreetLamp", System.StringComparison.OrdinalIgnoreCase))
+                if (lamp != null && lamp.gameObject.activeInHierarchy &&
+                    lamp.name.StartsWith("Town_StreetLamp", System.StringComparison.OrdinalIgnoreCase))
                 {
                     if (lamp.GetComponent<StreetLampController>() == null)
                     {
@@ -1727,12 +1783,12 @@ namespace VillaDelChef.Core
             }
 
             // Asegurar hitos patrimoniales de Vicuña (Memorial Gabriela Mistral y Pueblito de Artesanos)
-            var existingMemorial = GameObject.Find("Town_Monument_MemorialMistral")
-                ?? GameObject.Find("Memorial_Plaza_Reviewed_Override");
+            var existingMemorial = (GameObject.Find("Town_Monument_MemorialMistral") is var gameObjectRef && gameObjectRef != null ? gameObjectRef
+                : GameObject.Find("Memorial_Plaza_Reviewed_Override"));
             if (existingMemorial == null && !respectAuthoredWorldLayout)
             {
                 var memorialGO = new GameObject("Town_Monument_MemorialMistral");
-                var townRootObj = GameObject.Find("[Town_Vicuna_World]") ?? GameObject.Find("Town") ?? GameObject.Find("Town_Plaza_GabrielaMistral");
+                var townRootObj = (GameObject.Find("[Town_Vicuna_World]") is var gameObjectRef2 && gameObjectRef2 != null ? gameObjectRef2 : (GameObject.Find("Town") is var gameObjectRef5 && gameObjectRef5 != null ? gameObjectRef5 : GameObject.Find("Town_Plaza_GabrielaMistral")));
                 if (townRootObj != null) memorialGO.transform.SetParent(townRootObj.transform);
                 memorialGO.transform.position = new Vector3(22.5f, 3.5f, 0f);
                 var mSR = memorialGO.AddComponent<SpriteRenderer>();
@@ -1743,13 +1799,13 @@ namespace VillaDelChef.Core
                 mCol.offset = new Vector2(0f, -0.5f);
             }
 
-            var existingPueblito = GameObject.Find("Town_Building_PueblitoArtesanal")
-                ?? GameObject.Find("Landmark_Pueblito_de_los_Artesanos")
-                ?? GameObject.Find("Facade_PueblitoArtesanos_Center");
+            var existingPueblito = (GameObject.Find("Town_Building_PueblitoArtesanal") is var gameObjectRef3 && gameObjectRef3 != null ? gameObjectRef3
+                : (GameObject.Find("Landmark_Pueblito_de_los_Artesanos") is var gameObjectRef6 && gameObjectRef6 != null ? gameObjectRef6
+                : GameObject.Find("Facade_PueblitoArtesanos_Center")));
             if (existingPueblito == null && !respectAuthoredWorldLayout)
             {
                 var pueblitoGO = new GameObject("Town_Building_PueblitoArtesanal");
-                var townRootObj = GameObject.Find("[Town_Vicuna_World]") ?? GameObject.Find("Town") ?? GameObject.Find("Town_Plaza_GabrielaMistral");
+                var townRootObj = (GameObject.Find("[Town_Vicuna_World]") is var gameObjectRef4 && gameObjectRef4 != null ? gameObjectRef4 : (GameObject.Find("Town") is var gameObjectRef7 && gameObjectRef7 != null ? gameObjectRef7 : GameObject.Find("Town_Plaza_GabrielaMistral")));
                 if (townRootObj != null) pueblitoGO.transform.SetParent(townRootObj.transform);
                 pueblitoGO.transform.position = new Vector3(18.5f, 18.0f, 0f);
                 var pSR = pueblitoGO.AddComponent<SpriteRenderer>();
@@ -1782,12 +1838,25 @@ namespace VillaDelChef.Core
             }
 
             // 7. Expansion Signs
-            var expansionSigns = FindObjectsByType<ExpansionSign>();
-            foreach (var es in expansionSigns)
+            if (cachedSigns != null)
             {
-                if (es != null && ExpansionManager.Instance != null)
+                foreach (var es in cachedSigns)
                 {
-                    ExpansionManager.Instance.RegisterSign(es);
+                    if (es != null && es.gameObject.activeInHierarchy && ExpansionManager.Instance != null)
+                    {
+                        ExpansionManager.Instance.RegisterSign(es);
+                    }
+                }
+            }
+            else
+            {
+                var expansionSigns = FindObjectsByType<ExpansionSign>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                foreach (var es in expansionSigns)
+                {
+                    if (es != null && ExpansionManager.Instance != null)
+                    {
+                        ExpansionManager.Instance.RegisterSign(es);
+                    }
                 }
             }
 
@@ -1839,7 +1908,7 @@ namespace VillaDelChef.Core
             station.stationType = type;
             station.Setup(so, gridPos);
 
-            BuildManager.Instance?.activeFurniture.Add(station);
+            if (BuildManager.Instance is var buildManagerRef && buildManagerRef != null) buildManagerRef.activeFurniture.Add(station);
         }
 
         private void SpawnDeliveryCounter(FurnitureSO so, Vector2Int gridPos, Sprite sprite)
@@ -1853,7 +1922,7 @@ namespace VillaDelChef.Core
             DeliveryCounter counter = go.AddComponent<DeliveryCounter>();
             counter.Setup(so, gridPos);
 
-            BuildManager.Instance?.activeFurniture.Add(counter);
+            if (BuildManager.Instance is var buildManagerRef && buildManagerRef != null) buildManagerRef.activeFurniture.Add(counter);
         }
 
         private void SpawnTableWithChairs(FurnitureSO tableSO, FurnitureSO chairSO, Vector2Int gridPos, Sprite tableSprite, Sprite chairSprite)
@@ -1866,7 +1935,7 @@ namespace VillaDelChef.Core
 
             Table table = tableGO.AddComponent<Table>();
             table.Setup(tableSO, gridPos);
-            BuildManager.Instance?.activeFurniture.Add(table);
+            if (BuildManager.Instance is var buildManagerRef && buildManagerRef != null) buildManagerRef.activeFurniture.Add(table);
 
             // Left chair
             Vector2Int leftChairPos = new Vector2Int(gridPos.x - 1, gridPos.y);
@@ -1879,7 +1948,7 @@ namespace VillaDelChef.Core
             chair1.attachedTable = table;
             chair1.Setup(chairSO, leftChairPos);
             table.chairs.Add(chair1);
-            BuildManager.Instance?.activeFurniture.Add(chair1);
+            if (BuildManager.Instance is var buildManagerRef2 && buildManagerRef2 != null) buildManagerRef2.activeFurniture.Add(chair1);
 
             // Right chair
             Vector2Int rightChairPos = new Vector2Int(gridPos.x + tableSO.sizeX, gridPos.y);
@@ -1892,7 +1961,7 @@ namespace VillaDelChef.Core
             chair2.attachedTable = table;
             chair2.Setup(chairSO, rightChairPos);
             table.chairs.Add(chair2);
-            BuildManager.Instance?.activeFurniture.Add(chair2);
+            if (BuildManager.Instance is var buildManagerRef3 && buildManagerRef3 != null) buildManagerRef3.activeFurniture.Add(chair2);
         }
 
         private void SpawnCropPlot(FurnitureSO so, Vector2Int gridPos, Sprite sprite, CropSO initialCrop)
@@ -1919,19 +1988,19 @@ namespace VillaDelChef.Core
             {
                 // G09: Si el tutorial está pendiente o es una partida inicial, el cultivo se inicializa
                 // ya maduro (ReadyToHarvest) para que el jugador pueda cosechar inmediatamente sin espera confusa.
-                bool tutorialPending = (SaveManager.Instance?.CurrentSave == null || !SaveManager.Instance.CurrentSave.tutorialCompleted);
+                bool tutorialPending = ((SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null) == null || !SaveManager.Instance.CurrentSave.tutorialCompleted);
                 if (tutorialPending)
                 {
                     plot.RestoreState(initialCrop, System.DateTimeOffset.UtcNow.ToUnixTimeSeconds() - (long)initialCrop.totalGrowthTimeSeconds - 10);
                 }
                 else
                 {
-                    plot.Plant(initialCrop);
+                    plot.RestoreState(initialCrop, System.DateTimeOffset.UtcNow.ToUnixTimeSeconds());
                 }
             }
 
-            BuildManager.Instance?.activeFurniture.Add(plot);
-            FarmingManager.Instance?.RegisterPlot(plot);
+            if (BuildManager.Instance is var buildManagerRef && buildManagerRef != null) buildManagerRef.activeFurniture.Add(plot);
+            if (FarmingManager.Instance is var farmingManagerRef && farmingManagerRef != null) farmingManagerRef.RegisterPlot(plot);
         }
 
         private Sprite GetOrFallbackSprite(string subpath, Sprite fallback)
@@ -2013,7 +2082,7 @@ namespace VillaDelChef.Core
         {
             if (_sharedUnlitMat == null)
             {
-                Shader unlit = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+                Shader unlit = (Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") is var shaderRef && shaderRef != null ? shaderRef : Shader.Find("Sprites/Default"));
                 if (unlit != null)
                 {
                     _sharedUnlitMat = new Material(unlit) { name = "VillaDelChef_GameplayUnlit_Bootstrap", hideFlags = HideFlags.HideAndDontSave };
@@ -2038,7 +2107,7 @@ namespace VillaDelChef.Core
             kSR.sprite = checkerSprite;
             kSR.drawMode = SpriteDrawMode.Tiled;
             kSR.size = new Vector2(16f, 6f);
-            kSR.sortingOrder = -50;
+            kSR.sortingOrder = -30;
             if (unlitMat != null) kSR.sharedMaterial = unlitMat;
 
             // Dining Floor (grid x: 8..23, y: 7..15 -> width: 16, height: 9)
@@ -2052,7 +2121,7 @@ namespace VillaDelChef.Core
             dSR.sprite = woodSprite;
             dSR.drawMode = SpriteDrawMode.Tiled;
             dSR.size = new Vector2(16f, 9f);
-            dSR.sortingOrder = -50;
+            dSR.sortingOrder = -30;
             if (unlitMat != null) dSR.sharedMaterial = unlitMat;
 
             // Exterior Ground / Patio covering the playable area (Vicuña Elqui cobblestone)
@@ -2083,7 +2152,7 @@ namespace VillaDelChef.Core
                 lWSR.sprite = wallSprite;
                 lWSR.drawMode = SpriteDrawMode.Tiled;
                 lWSR.size = new Vector2(1f, 15f);
-                lWSR.sortingOrder = -40;
+                lWSR.sortingOrder = -20;
                 if (unlitMat != null) lWSR.sharedMaterial = unlitMat;
                 var lCol = leftWall.AddComponent<BoxCollider2D>();
                 lCol.size = new Vector2(0.92f, 14.92f);
@@ -2097,7 +2166,7 @@ namespace VillaDelChef.Core
                 rWSR.sprite = wallSprite;
                 rWSR.drawMode = SpriteDrawMode.Tiled;
                 rWSR.size = new Vector2(1f, 15f);
-                rWSR.sortingOrder = -40;
+                rWSR.sortingOrder = -20;
                 if (unlitMat != null) rWSR.sharedMaterial = unlitMat;
                 var rCol = rightWall.AddComponent<BoxCollider2D>();
                 rCol.size = new Vector2(0.92f, 14.92f);
@@ -2111,7 +2180,7 @@ namespace VillaDelChef.Core
                 bWSR.sprite = wallSprite;
                 bWSR.drawMode = SpriteDrawMode.Tiled;
                 bWSR.size = new Vector2(18f, 1f);
-                bWSR.sortingOrder = -40;
+                bWSR.sortingOrder = -20;
                 if (unlitMat != null) bWSR.sharedMaterial = unlitMat;
                 var bCol = bottomWall.AddComponent<BoxCollider2D>();
                 bCol.size = new Vector2(17.92f, 0.92f);
@@ -2125,7 +2194,7 @@ namespace VillaDelChef.Core
                 tWLSR.sprite = wallSprite;
                 tWLSR.drawMode = SpriteDrawMode.Tiled;
                 tWLSR.size = new Vector2(7f, 1f);
-                tWLSR.sortingOrder = -40;
+                tWLSR.sortingOrder = -20;
                 if (unlitMat != null) tWLSR.sharedMaterial = unlitMat;
                 var tlCol = topWallL.AddComponent<BoxCollider2D>();
                 tlCol.size = new Vector2(6.92f, 0.92f);
@@ -2138,7 +2207,7 @@ namespace VillaDelChef.Core
                 tWRSR.sprite = wallSprite;
                 tWRSR.drawMode = SpriteDrawMode.Tiled;
                 tWRSR.size = new Vector2(7f, 1f);
-                tWRSR.sortingOrder = -40;
+                tWRSR.sortingOrder = -20;
                 if (unlitMat != null) tWRSR.sharedMaterial = unlitMat;
                 var trCol = topWallR.AddComponent<BoxCollider2D>();
                 trCol.size = new Vector2(6.92f, 0.92f);
@@ -2222,8 +2291,8 @@ namespace VillaDelChef.Core
             signGO.transform.localScale = Vector3.one;
 
             SpriteRenderer signSR = signGO.AddComponent<SpriteRenderer>();
-            signSR.sprite = Resources.Load<Sprite>("Exterior/sign_stall_wood")
-                         ?? Resources.Load<Sprite>("Exterior/sign_wooden_rustic");
+            signSR.sprite = (Resources.Load<Sprite>("Exterior/sign_stall_wood") is var spriteRef && spriteRef != null ? spriteRef
+                         : Resources.Load<Sprite>("Exterior/sign_wooden_rustic"));
             signSR.sortingOrder = 20;
 
             GameObject textGO = new GameObject("SignText");
@@ -2262,7 +2331,7 @@ namespace VillaDelChef.Core
 
                 SpriteRenderer npcSR = npcGO.AddComponent<SpriteRenderer>();
                 npcSR.sortingOrder = 7;
-                npcSR.sprite = elenaData.worldSprite ?? elenaData.portrait;
+                npcSR.sprite = (elenaData.worldSprite != null ? elenaData.worldSprite : elenaData.portrait);
 
                 BoxCollider2D npcCol = npcGO.AddComponent<BoxCollider2D>();
                 npcCol.size = new Vector2(1f, 1.4f);
@@ -2375,8 +2444,8 @@ namespace VillaDelChef.Core
             indicatorGO.SetActive(false);
             station.readyIndicator = indSR;
 
-            BuildManager.Instance?.activeFurniture.Add(station);
-            CraftingManager.Instance?.RegisterStation(station);
+            if (BuildManager.Instance is var buildManagerRef && buildManagerRef != null) buildManagerRef.activeFurniture.Add(station);
+            if (CraftingManager.Instance is var craftingManagerRef && craftingManagerRef != null) craftingManagerRef.RegisterStation(station);
         }
 
         private void EnsureCraftingUI()
@@ -2454,7 +2523,8 @@ namespace VillaDelChef.Core
 
         private void EnsureTutorialUI()
         {
-            if (PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) == 1) return;
+            var save = (SaveManager.ExistingInstance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
+            if (save?.tutorialCompleted ?? (PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) == 1)) return;
 
             if (TutorialUI.Instance == null)
             {
@@ -2476,6 +2546,13 @@ namespace VillaDelChef.Core
             foreach (var exp in expansions)
             {
                 if (exp == null) continue;
+
+                // EXP_KITCHEN2: exp_kitchen no se vende hasta que exista su sala interior:
+                // hoy el jugador pagaría 47 630 de oro sin ver ningún beneficio. Se conserva
+                // el asset y las partidas antiguas que ya la tienen comprada siguen cargando.
+                // Reactivar la venta con ExpansionCatalogGate.KitchenExpansionSellable = true.
+                if (!ExpansionCatalogGate.IsSellable(exp.expansionID)) continue;
+
                 if (ExpansionManager.Instance != null && ExpansionManager.Instance.IsExpansionUnlocked(exp.expansionID))
                 {
                     continue;

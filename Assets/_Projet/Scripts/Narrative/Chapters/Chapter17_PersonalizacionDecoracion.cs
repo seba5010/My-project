@@ -56,7 +56,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 totalElementosDecoracion = save.totalElementosDecoracion >= 0 ? save.totalElementosDecoracion : 0;
@@ -130,7 +130,7 @@ namespace VillaDelChef.Narrative
             }
 
             // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.totalElementosDecoracion = totalElementosDecoracion;
@@ -156,7 +156,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter17_PersonalizacionDecoracion] CH17 desbloqueado: 25 elementos de decoración colocados");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalElementosDecoracion = totalElementosDecoracion;
@@ -179,19 +179,28 @@ namespace VillaDelChef.Narrative
         {
             int currentPoints = 0;
 
-            // Elementos colocados (60% del progreso)
-            currentPoints += Mathf.RoundToInt(60f * totalElementosDecoracion / totalElementosMeta); // Max 60% a 25 elementos
-
-            // Distribución por categorías (25% del progreso)
-            int totalCategorias = 0;
-            foreach (var kvp in elementosPorCategoria)
+            if (totalElementosMeta > 0)
             {
-                totalCategorias += kvp.Value;
+                // Elementos colocados (60% del progreso)
+                currentPoints += Mathf.RoundToInt(60f * totalElementosDecoracion / totalElementosMeta); // Max 60% a 25 elementos
+
+                // Distribución por categorías (25% del progreso)
+                int totalCategorias = 0;
+                if (elementosPorCategoria != null)
+                {
+                    foreach (var kvp in elementosPorCategoria)
+                    {
+                        totalCategorias += kvp.Value;
+                    }
+                }
+                currentPoints += Mathf.RoundToInt(25f * totalCategorias / totalElementosMeta); // Max 25% a distribución
             }
-            currentPoints += Mathf.RoundToInt(25f * totalCategorias / totalElementosMeta); // Max 25% a distribución
 
             // Historial (15% del progreso)
-            currentPoints += Mathf.RoundToInt(15f * historialElementos.Count / 50f); // Max 15% a 50 elementos
+            if (historialElementos != null)
+            {
+                currentPoints += Mathf.RoundToInt(15f * historialElementos.Count / 50f); // Max 15% a 50 elementos
+            }
 
             return Mathf.Clamp(currentPoints, 0, 100);
         }

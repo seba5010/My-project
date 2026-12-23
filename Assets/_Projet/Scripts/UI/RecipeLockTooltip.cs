@@ -19,6 +19,7 @@ namespace VillaDelChef.UI
         {
             EnsureBuilt();
             if (label != null) label.text = message;
+            ResizeBubbleToFitText();
         }
 
         private void Awake()
@@ -30,6 +31,11 @@ namespace VillaDelChef.UI
         {
             if (bubble != null && bubble.activeSelf && hideAt > 0f && Time.unscaledTime >= hideAt)
                 Hide();
+        }
+
+        private void OnDisable()
+        {
+            Hide();
         }
 
         public void OnPointerEnter(PointerEventData eventData) => Show();
@@ -45,9 +51,23 @@ namespace VillaDelChef.UI
         {
             EnsureBuilt();
             if (bubble == null) return;
+            ResizeBubbleToFitText();
             hideAt = 0f;
             bubble.SetActive(true);
             bubble.transform.SetAsLastSibling();
+        }
+
+        /// <summary>
+        /// Ajusta el alto de la burbuja al texto real (preferredHeight) para que
+        /// VDC_TextScale no recorte el mensaje dentro del tamaño fijo de 76 px.
+        /// </summary>
+        private void ResizeBubbleToFitText()
+        {
+            if (bubble == null || label == null) return;
+            RectTransform bubbleRect = bubble.GetComponent<RectTransform>();
+            if (bubbleRect == null) return;
+            float neededHeight = Mathf.Max(76f, label.preferredHeight + 12f);
+            bubbleRect.sizeDelta = new Vector2(210f, neededHeight);
         }
 
         private void Hide()
@@ -65,7 +85,7 @@ namespace VillaDelChef.UI
             RectTransform rect = bubble.GetComponent<RectTransform>();
             rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
             rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(166f, 60f);
+            rect.sizeDelta = new Vector2(210f, 76f);
             rect.anchoredPosition = new Vector2(0f, -7f);
 
             Image background = bubble.GetComponent<Image>();
@@ -85,13 +105,14 @@ namespace VillaDelChef.UI
             textRect.offsetMax = new Vector2(-9f, -6f);
             label = textObject.GetComponent<Text>();
             label.font = UIFontHelper.GetCozyFont();
-            label.fontSize = 13;
+            label.fontSize = UIFontHelper.ScaleFontSize(14, 14);
+            UIFontHelper.RegisterScaledText(label, 14, 14);
             label.fontStyle = FontStyle.Bold;
             label.alignment = TextAnchor.MiddleCenter;
             label.color = new Color(1f, 0.93f, 0.75f, 1f);
             label.raycastTarget = false;
             label.horizontalOverflow = HorizontalWrapMode.Wrap;
-            label.verticalOverflow = VerticalWrapMode.Truncate;
+            label.verticalOverflow = VerticalWrapMode.Overflow;
             label.text = "Receta bloqueada";
             bubble.SetActive(false);
         }

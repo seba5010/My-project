@@ -102,7 +102,7 @@ namespace VillaDelChef.NPC
             foreach (var id in itemIDs)
             {
                 // Buscar si es receta o ingrediente
-                var recipe = Resources.Load<RecipeSO>($"Recipes/{id}") ?? RecipeManager.Instance?.GetRecipeByID(id);
+                var recipe = (Resources.Load<RecipeSO>($"Recipes/{id}") is var recipeSORef && recipeSORef != null ? recipeSORef : (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(id) : null));
                 if (recipe != null)
                 {
                     bool isLearned = RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID);
@@ -119,7 +119,7 @@ namespace VillaDelChef.NPC
                     continue;
                 }
 
-                var ing = Resources.Load<IngredientSO>($"Ingredients/{id}") ?? Resources.Load<IngredientSO>(id);
+                var ing = (Resources.Load<IngredientSO>($"Ingredients/{id}") is var ingredientSORef && ingredientSORef != null ? ingredientSORef : Resources.Load<IngredientSO>(id));
                 if (ing != null)
                 {
                     vendorData.catalog.Add(new VendorItemEntry

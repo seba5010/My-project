@@ -21,7 +21,7 @@ MonoBehaviour:
   craftStationType: 0
   useExplicitCookingStation: 0
   cookingStationType: 0
-  requiresWorkSurface: 0
+  requiresWorkSurface: 1
   workSurfaceSlots: 0
   kitchenUtility: 
   sockets:
@@ -39,7 +39,7 @@ MonoBehaviour:
   spriteFront: {fileID: 21300000, guid: 41a189f72b25484897f2824df94ce101, type: 3}
   spriteBack: {fileID: 21300000, guid: 78b290a83c364959a8e3935ea05df202, type: 3}
   spriteSideRight: {fileID: 21300000, guid: 99c301b94d474a6ab9f4a46fb16e0303, type: 3}
-  spriteSideLeft: {fileID: 0}
+  spriteSideLeft: {fileID: 21300000, guid: c0530594192f4293a05214d95386ea4f, type: 3}
   cost: 9150
   sellPrice: 4575
   unlockLevel: 3

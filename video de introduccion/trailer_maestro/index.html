@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { width: 100%; height: 100%; position: relative; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="79.3" data-width="1920" data-height="1080">
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="5.6" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="pueblo" data-composition-id="pueblo" data-composition-src="compositions/pueblo.html" data-start="5.6" data-duration="5.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="chef" data-composition-id="chef" data-composition-src="compositions/chef.html" data-start="10.6" data-duration="7.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="build" data-composition-id="build" data-composition-src="compositions/build.html" data-start="17.6" data-duration="7.8" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="huerto" data-composition-id="huerto" data-composition-src="compositions/huerto.html" data-start="25.4" data-duration="6.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="cocina" data-composition-id="cocina" data-composition-src="compositions/cocina.html" data-start="31.4" data-duration="8.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="serve" data-composition-id="serve" data-composition-src="compositions/serve.html" data-start="39.4" data-duration="3.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="progreso" data-composition-id="progreso" data-composition-src="compositions/progreso.html" data-start="42.9" data-duration="4.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="phone" data-composition-id="phone" data-composition-src="compositions/phone.html" data-start="46.9" data-duration="4.4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="rush" data-composition-id="rush" data-composition-src="compositions/rush.html" data-start="51.3" data-duration="8.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="milagro" data-composition-id="milagro" data-composition-src="compositions/milagro.html" data-start="59.3" data-duration="4.4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="noche" data-composition-id="noche" data-composition-src="compositions/noche.html" data-start="63.7" data-duration="7.6" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="final" data-composition-id="final" data-composition-src="compositions/final.html" data-start="71.3" data-duration="8.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="mus1" class="clip" src="assets/audio/hora_pico.mp3" data-start="0.00" data-duration="5.80" data-media-start="20" data-volume="0.32" data-fade-in="0" data-fade-out="0.4" data-track-index="1"></audio>
+      <audio id="mus2" class="clip" src="assets/audio/sonido_de_fondo_de_dia.mp3" data-start="5.60" data-duration="45.90" data-media-start="12" data-volume="0.69" data-fade-in="0.15" data-fade-out="0.6" data-track-index="2"></audio>
+      <audio id="mus3" class="clip" src="assets/audio/hora_pico.mp3" data-start="51.30" data-duration="12.60" data-media-start="20" data-volume="0.32" data-fade-in="0" data-fade-out="0.8" data-track-index="1"></audio>
+      <audio id="mus4" class="clip" src="assets/audio/sonido_de_fondo_de_noche.mp3" data-start="63.70" data-duration="15.60" data-media-start="27" data-volume="0.65" data-fade-in="0.6" data-fade-out="2.5" data-track-index="2"></audio>
+      <audio id="sfx0" class="clip" src="assets/audio/impact.wav" data-start="0.15" data-duration="0.89" data-volume="0.85" data-track-index="3"></audio>
+      <audio id="sfx1" class="clip" src="assets/audio/whoosh_a.wav" data-start="2.12" data-duration="0.34" data-volume="0.5" data-track-index="3"></audio>
+      <audio id="sfx2" class="clip" src="assets/audio/whoosh_b.wav" data-start="5.60" data-duration="0.44" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx3" class="clip" src="assets/audio/whoosh_a.wav" data-start="13.20" data-duration="0.34" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx4" class="clip" src="assets/audio/touch_pop.wav" data-start="15.70" data-duration="0.07" data-volume="0.5" data-track-index="3"></audio>
+      <audio id="sfx5" class="clip" src="assets/audio/whoosh_b.wav" data-start="17.75" data-duration="0.44" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx6" class="clip" src="assets/audio/touch_pop.wav" data-start="18.62" data-duration="0.07" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx7" class="clip" src="assets/audio/touch_pop.wav" data-start="18.90" data-duration="0.07" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx8" class="clip" src="assets/audio/touch_pop.wav" data-start="19.18" data-duration="0.07" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx9" class="clip" src="assets/audio/touch_pop.wav" data-start="19.46" data-duration="0.07" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx10" class="clip" src="assets/audio/touch_pop.wav" data-start="19.74" data-duration="0.07" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx11" class="clip" src="assets/audio/touch_pop.wav" data-start="20.02" data-duration="0.07" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx12" class="clip" src="assets/audio/door_open.wav" data-start="22.40" data-duration="0.44" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx13" class="clip" src="assets/audio/impact.wav" data-start="23.80" data-duration="0.89" data-volume="0.5" data-track-index="3"></audio>
+      <audio id="sfx14" class="clip" src="assets/audio/crop_harvest.wav" data-start="25.75" data-duration="0.27" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx15" class="clip" src="assets/audio/whoosh_a.wav" data-start="27.45" data-duration="0.34" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx16" class="clip" src="assets/audio/cooking_sizzle.wav" data-start="28.12" data-duration="1.99" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx17" class="clip" src="assets/audio/whoosh_b.wav" data-start="31.55" data-duration="0.44" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx18" class="clip" src="assets/audio/dish_ready.wav" data-start="33.80" data-duration="0.79" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx19" class="clip" src="assets/audio/touch_pop.wav" data-start="35.70" data-duration="0.07" data-volume="0.5" data-track-index="3"></audio>
+      <audio id="sfx20" class="clip" src="assets/audio/coin_clink.wav" data-start="40.45" data-duration="0.34" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx21" class="clip" src="assets/audio/coin_clink.wav" data-start="40.70" data-duration="0.34" data-volume="0.5" data-track-index="4"></audio>
+      <audio id="sfx22" class="clip" src="assets/audio/coin_clink.wav" data-start="40.95" data-duration="0.34" data-volume="0.5" data-track-index="3"></audio>
+      <audio id="sfx23" class="clip" src="assets/audio/level_up.wav" data-start="45.12" data-duration="1.09" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx24" class="clip" src="assets/audio/whoosh_a.wav" data-start="46.95" data-duration="0.34" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx25" class="clip" src="assets/audio/touch_pop.wav" data-start="47.70" data-duration="0.07" data-volume="0.5" data-track-index="3"></audio>
+      <audio id="sfx26" class="clip" src="assets/audio/impact.wav" data-start="51.37" data-duration="0.89" data-volume="0.8" data-track-index="3"></audio>
+      <audio id="sfx27" class="clip" src="assets/audio/impact.wav" data-start="56.62" data-duration="0.89" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx28" class="clip" src="assets/audio/whoosh_b.wav" data-start="60.90" data-duration="0.44" data-volume="0.5" data-track-index="3"></audio>
+      <audio id="sfx29" class="clip" src="assets/audio/level_up.wav" data-start="61.02" data-duration="1.09" data-volume="0.45" data-track-index="4"></audio>
+      <audio id="sfx30" class="clip" src="assets/audio/dish_ready.wav" data-start="62.32" data-duration="0.79" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx31" class="clip" src="assets/audio/whoosh_a.wav" data-start="63.70" data-duration="0.34" data-volume="0.3" data-track-index="3"></audio>
+      <audio id="sfx32" class="clip" src="assets/audio/impact.wav" data-start="69.30" data-duration="0.89" data-volume="0.35" data-track-index="3"></audio>
+      <audio id="sfx33" class="clip" src="assets/audio/impact.wav" data-start="73.92" data-duration="0.89" data-volume="0.7" data-track-index="3"></audio>
+      <audio id="sfx34" class="clip" src="assets/audio/coin_clink.wav" data-start="75.92" data-duration="0.34" data-volume="0.5" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

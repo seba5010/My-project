@@ -37,6 +37,7 @@ namespace VillaDelChef.EditorTests
         public void SetUp()
         {
             ShopTransitionManager.ResetTransitionStateForTests();
+            EditModeSceneTestUtil.EnsureAdditiveSceneCreationAllowed("SceneSplitR1");
             previousScenePath = EditorSceneManager.GetActiveScene().path;
 
             // Abrir primero una escena guardada en modo Single para evitar
@@ -272,8 +273,23 @@ namespace VillaDelChef.EditorTests
                 legacy.hasExteriorPosition = true;
                 legacy.exteriorPosX = 12.5f;
                 legacy.exteriorPosY = 18.0f;
-                Assert.AreEqual("05_Vicuna", sm.GetTargetGameplayScene(),
-                    "Un save guardado en 05_Vicuna debe retomar en 05_Vicuna.");
+                var config = ScriptableObject.CreateInstance<VillaDelChef.Core.CityAccessConfig>();
+                try
+                {
+                    VillaDelChef.Core.CityAccessConfig.SetOverrideForTests(config);
+                    config.mode = VillaDelChef.Core.CityAccessMode.Bloqueada;
+                    Assert.AreEqual("02_Restaurant", sm.GetTargetGameplayScene());
+                    Assert.IsTrue(legacy.hasExteriorPosition);
+                    Assert.AreEqual(12.5f, legacy.exteriorPosX);
+                    Assert.AreEqual(18f, legacy.exteriorPosY);
+                    config.mode = VillaDelChef.Core.CityAccessMode.Abierta;
+                    Assert.AreEqual("05_Vicuna", sm.GetTargetGameplayScene());
+                }
+                finally
+                {
+                    VillaDelChef.Core.CityAccessConfig.ClearOverrideForTests();
+                    Object.DestroyImmediate(config);
+                }
             }
             finally
             {
@@ -558,7 +574,8 @@ namespace VillaDelChef.EditorTests
             {
                 var field = typeof(SaveManager).GetField("currentSaveData",
                     System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
-                field?.SetValue(this, data);
+                Assert.IsNotNull(field, "SaveManager.currentSaveData not found");
+                field.SetValue(this, data);
             }
         }
 

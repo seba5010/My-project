@@ -52,7 +52,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 reputacionEstrellas = save.reputacionEstrellas >= 0 ? save.reputacionEstrellas : 1;
@@ -108,7 +108,7 @@ namespace VillaDelChef.Narrative
             }
 
             // Propina basada en satisfacción
-            int propina = Mathf.RoundToInt(recipe?.sellPrice ?? 50 * factorPropina * satisfaccion);
+            int propina = Mathf.RoundToInt((recipe != null ? recipe.sellPrice : (int?)null) ?? 50 * factorPropina * satisfaccion);
             totalPropinas += propina;
 
             // Actualizar puntos de reputación
@@ -130,7 +130,7 @@ namespace VillaDelChef.Narrative
             }
 
             // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.reputacionEstrellas = reputacionEstrellas;
@@ -164,7 +164,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter07_ReputacionResenas] CH07 desbloqueado: 3★ reputación alcanzada");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.reputacionEstrellas = reputacionEstrellas;

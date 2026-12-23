@@ -1,9 +1,12 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Building;
 using VillaDelChef.Core;
 using VillaDelChef.Economy;
+using VillaDelChef.PlayerInput;
 using VillaDelChef.Progression;
+using VillaDelChef.Restaurant;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
 
@@ -16,8 +19,8 @@ namespace VillaDelChef.Managers
         [Header("Expansions Data")]
         [SerializeField] private List<ExpansionSO> allExpansions = new List<ExpansionSO>();
 
-        private HashSet<string> unlockedIDs = new HashSet<string>();
-        private Dictionary<string, ExpansionSign> activeSigns = new Dictionary<string, ExpansionSign>();
+        private HashSet<string> unlockedIDs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private Dictionary<string, ExpansionSign> activeSigns = new Dictionary<string, ExpansionSign>(StringComparer.OrdinalIgnoreCase);
 
         private void Awake()
         {
@@ -71,9 +74,9 @@ namespace VillaDelChef.Managers
             if (sign == null || sign.expansionData == null) return;
             string id = sign.expansionData.expansionID;
 
-            if (!activeSigns.ContainsKey(id))
+            if (!activeSigns.TryGetValue(id, out ExpansionSign existing) || existing == null)
             {
-                activeSigns.Add(id, sign);
+                activeSigns[id] = sign;
             }
 
             // If already unlocked, hide or disable sign
@@ -100,6 +103,15 @@ namespace VillaDelChef.Managers
             if (unlockedIDs.Contains(exp.expansionID))
             {
                 reason = "Esta zona ya está desbloqueada.";
+                return false;
+            }
+
+            // EXP_KITCHEN2: compuerta común de toda compra (cartel, UI o llamada directa).
+            // exp_kitchen no se vende hasta que exista su sala interior. La carga de
+            // partidas antiguas usa ApplyExpansion y no pasa por aquí.
+            if (!ExpansionCatalogGate.IsSellable(exp.expansionID))
+            {
+                reason = ExpansionCatalogGate.NotSellableReason;
                 return false;
             }
 
@@ -165,13 +177,19 @@ namespace VillaDelChef.Managers
             }
         }
 
+        internal readonly OperatingCashConfirmation CashConfirmation = new OperatingCashConfirmation();
+
         public bool UnlockExpansion(ExpansionSO exp)
         {
             if (!CanUnlockExpansion(exp, out string reason))
             {
-                Debug.LogWarning($"[ExpansionManager] No se puede desbloquear '{exp?.displayName}': {reason}");
+                CashConfirmation.Clear();
+                Debug.LogWarning($"[ExpansionManager] No se puede desbloquear '{(exp != null ? exp.displayName : null)}': {reason}");
                 return false;
             }
+
+            if (exp.costGold > 0 && EconomyManager.Instance != null &&
+                !CashConfirmation.CanProceed(exp, exp.costGold, EconomyManager.Instance.Coins)) return false;
 
             // Debitar antes de conceder expansión, XP o evento de compra.
             // La validación previa no sustituye confirmar el resultado del cobro.
@@ -223,15 +241,41 @@ namespace VillaDelChef.Managers
             unlockedIDs.Clear();
             foreach (var id in data.unlockedExpansions)
             {
-                ExpansionSO exp = allExpansions.Find(e => e != null && e.expansionID == id);
+                ExpansionSO exp = allExpansions.Find(e => e != null && string.Equals(e.expansionID, id, StringComparison.OrdinalIgnoreCase));
                 if (exp != null)
                 {
                     ApplyExpansion(exp, isPurchase: false);
                 }
-                else
+                else if (!string.IsNullOrEmpty(id))
                 {
                     unlockedIDs.Add(id);
                 }
+            }
+
+            SyncSceneRoomsAndCamera();
+        }
+
+        private void SyncSceneRoomsAndCamera()
+        {
+            var rooms = FindObjectsByType<RestaurantExpansionRoom>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            for (int i = 0; i < rooms.Length; i++)
+            {
+                RestaurantExpansionRoom room = rooms[i];
+                if (room == null || string.IsNullOrEmpty(room.expansionID)) continue;
+                room.ApplyLockState(IsExpansionUnlocked(room.expansionID), notifyCamera: false);
+            }
+
+            var roomControllers = FindObjectsByType<ExpansionRoomController>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            for (int i = 0; i < roomControllers.Length; i++)
+            {
+                ExpansionRoomController ctrl = roomControllers[i];
+                if (ctrl == null || string.IsNullOrEmpty(ctrl.expansionId)) continue;
+                ctrl.ApplyLockState(IsExpansionUnlocked(ctrl.expansionId), notifyCamera: false);
+            }
+
+            if (CameraController2D.Instance != null && CameraController2D.Instance.dynamicRoomBounds)
+            {
+                CameraController2D.Instance.RefreshInteriorRoomBounds();
             }
         }
 
@@ -254,9 +298,9 @@ namespace VillaDelChef.Managers
             GameObject structureRoot = GameObject.Find("--- RESTAURANT STRUCTURE & FLOORS ---");
             if (structureRoot == null) structureRoot = new GameObject("--- RESTAURANT STRUCTURE & FLOORS ---");
 
-            Sprite checkerSprite = Resources.Load<Sprite>("Floor/floor_kitchen_checker")
-                                ?? Resources.Load<Sprite>("Environment/Tiles/floor_kitchen_checker")
-                                ?? Resources.Load<Sprite>("Art/Environment/Tiles/floor_kitchen_checker");
+            Sprite checkerSprite = (Resources.Load<Sprite>("Floor/floor_kitchen_checker") is var spriteRef && spriteRef != null ? spriteRef
+                                : (Resources.Load<Sprite>("Environment/Tiles/floor_kitchen_checker") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                                : Resources.Load<Sprite>("Art/Environment/Tiles/floor_kitchen_checker")));
 
             Vector3 center = GridManager.Instance != null
                 ? GridManager.Instance.GridToWorld(new Vector2Int(exp.gridBounds.xMin, exp.gridBounds.yMin), exp.gridBounds.width, exp.gridBounds.height)
@@ -273,7 +317,7 @@ namespace VillaDelChef.Managers
             sr.sortingOrder = -50;
 
             // Remove or disable any interior wall object between the original kitchen and the expansion
-            var allRenderers = Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Exclude);
+            var allRenderers = UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Exclude);
             foreach (var r in allRenderers)
             {
                 if (r == null || r.gameObject == null) continue;

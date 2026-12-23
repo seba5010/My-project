@@ -50,7 +50,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 totalIngredientesDiferentes = save.totalIngredientesDiferentes >= 0 ? save.totalIngredientesDiferentes : 0;
@@ -112,7 +112,7 @@ namespace VillaDelChef.Narrative
             }
             else
             {
-                var saveItems = SaveManager.Instance?.CurrentSave?.inventory;
+                var saveItems = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.inventory : null);
                 if (saveItems != null)
                 {
                     foreach (var item in saveItems)
@@ -141,7 +141,7 @@ namespace VillaDelChef.Narrative
 
         private void SyncProgressToSave()
         {
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save == null) return;
             save.totalIngredientesDiferentes = totalIngredientesDiferentes;
             save.stockTotalAcumulado = stockTotalAcumulado;
@@ -219,7 +219,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter09_InventoryIngredientes] CH09 desbloqueado: 5 ingredientes diferentes en stock");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalIngredientesDiferentes = totalIngredientesDiferentes;

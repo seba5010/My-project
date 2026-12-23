@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: rec_dulce_papaya_elqui
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_dulce_papaya_elqui
-  recipeName: Dulce de papaya del Elqui
+  recipeName: Dulce de Papaya
   icon: {fileID: 21300000, guid: 50f3c8b759a2400183669eb7994bc592, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: 50f3c8b759a2400183669eb7994bc592, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: 50f3c8b759a2400183669eb7994bc592, type: 3}
@@ -41,4 +41,4 @@ MonoBehaviour:
   minExperimentLevel: 5
   experimentMethod: 3
   requiredDiscoveryFragments: 3
-  description: "Postre de papaya en alm\xEDbar y lim\xF3n. Receta de experimentaci\xF3n por nivel."
+  description: Postre de papaya en almíbar con un toque de limón, dulce y fresco.

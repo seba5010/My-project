@@ -144,7 +144,7 @@ namespace VillaDelChef.Narrative
             }
 
             string customerSessionId = GetCustomerSessionId(context);
-            string archetypeKey = customer?.archetype.ToString() ?? "Normal";
+            string archetypeKey = (customer != null ? customer.archetype.ToString() : null) ?? "Normal";
             string recipeTagsKey = GetRecipeTagsKey(recipe);
             string timeOfDayKey = GetTimeOfDayKey(context);
             string storyTagsKey = GetStoryTagsKey(context);

@@ -28,6 +28,9 @@ namespace VillaDelChef.Restaurant
 
         private void Awake()
         {
+            // La escena original guarda estos tres props fuera del ?rbol de su estaci?n.
+            if (KitchenFurniturePresentation.IsLegacyUtensil(name) && TryGetComponent<SpriteRenderer>(out var prop))
+                prop.forceRenderingOff = true;
             if (IsManagedBySocketHost()) return;
             SnapToHost(allowPresentationRefresh: true);
         }

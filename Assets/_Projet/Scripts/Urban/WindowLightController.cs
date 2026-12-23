@@ -34,6 +34,8 @@ namespace VillaDelChef.URBAN
 
         private SpriteRenderer _renderer;
         private float _lastEvaluatedHour = -999f;
+        private DayPhase _lastEvaluatedPhase;
+        private bool _hasEvaluated;
 
         private void Awake()
         {
@@ -48,35 +50,35 @@ namespace VillaDelChef.URBAN
                 string baseName = _renderer.sprite.name.Replace("_night_lit", "").Replace("_night_unlit", "").Replace("_sunset", "").Replace("_dawn", "");
                 if (dawnFacade == null)
                 {
-                    dawnFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_dawn")
-                              ?? Resources.Load<Sprite>($"Exterior/{baseName}_dawn")
-                              ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_dawn")
-                              ?? Resources.Load<Sprite>($"Construction/{baseName}_dawn")
-                              ?? Resources.Load<Sprite>($"Decorations/{baseName}_dawn");
+                    dawnFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_dawn") is var spriteRef && spriteRef != null ? spriteRef
+                              : (Resources.Load<Sprite>($"Exterior/{baseName}_dawn") is var spriteRef5 && spriteRef5 != null ? spriteRef5
+                              : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_dawn") is var spriteRef9 && spriteRef9 != null ? spriteRef9
+                              : (Resources.Load<Sprite>($"Construction/{baseName}_dawn") is var spriteRef13 && spriteRef13 != null ? spriteRef13
+                              : Resources.Load<Sprite>($"Decorations/{baseName}_dawn")))));
                 }
                 if (sunsetFacade == null)
                 {
-                    sunsetFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_sunset")
-                                ?? Resources.Load<Sprite>($"Exterior/{baseName}_sunset")
-                                ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_sunset")
-                                ?? Resources.Load<Sprite>($"Construction/{baseName}_sunset")
-                                ?? Resources.Load<Sprite>($"Decorations/{baseName}_sunset");
+                    sunsetFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_sunset") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                                : (Resources.Load<Sprite>($"Exterior/{baseName}_sunset") is var spriteRef6 && spriteRef6 != null ? spriteRef6
+                                : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_sunset") is var spriteRef10 && spriteRef10 != null ? spriteRef10
+                                : (Resources.Load<Sprite>($"Construction/{baseName}_sunset") is var spriteRef14 && spriteRef14 != null ? spriteRef14
+                                : Resources.Load<Sprite>($"Decorations/{baseName}_sunset")))));
                 }
                 if (nightLitFacade == null)
                 {
-                    nightLitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_lit")
-                                  ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_lit")
-                                  ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_lit")
-                                  ?? Resources.Load<Sprite>($"Construction/{baseName}_night_lit")
-                                  ?? Resources.Load<Sprite>($"Decorations/{baseName}_night_lit");
+                    nightLitFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_lit") is var spriteRef3 && spriteRef3 != null ? spriteRef3
+                                  : (Resources.Load<Sprite>($"Exterior/{baseName}_night_lit") is var spriteRef7 && spriteRef7 != null ? spriteRef7
+                                  : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_lit") is var spriteRef11 && spriteRef11 != null ? spriteRef11
+                                  : (Resources.Load<Sprite>($"Construction/{baseName}_night_lit") is var spriteRef15 && spriteRef15 != null ? spriteRef15
+                                  : Resources.Load<Sprite>($"Decorations/{baseName}_night_lit")))));
                 }
                 if (nightUnlitFacade == null)
                 {
-                    nightUnlitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_unlit")
-                                    ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_unlit")
-                                    ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_unlit")
-                                    ?? Resources.Load<Sprite>($"Construction/{baseName}_night_unlit")
-                                    ?? dayFacade;
+                    nightUnlitFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_unlit") is var spriteRef4 && spriteRef4 != null ? spriteRef4
+                                    : (Resources.Load<Sprite>($"Exterior/{baseName}_night_unlit") is var spriteRef8 && spriteRef8 != null ? spriteRef8
+                                    : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_unlit") is var spriteRef12 && spriteRef12 != null ? spriteRef12
+                                    : (Resources.Load<Sprite>($"Construction/{baseName}_night_unlit") is var spriteRef16 && spriteRef16 != null ? spriteRef16
+                                    : dayFacade))));
                 }
             }
 
@@ -84,6 +86,11 @@ namespace VillaDelChef.URBAN
 
         private void OnEnable()
         {
+            // Al reactivar, forzar reevaluación aunque la fase/hora no cambien.
+            _hasEvaluated = false;
+            _lastEvaluatedHour = -999f;
+            _lastEvaluatedPhase = default;
+
             GameEvents.OnClockTick += HandleClockTick;
             DayNightVisualController.OnVisualStateChanged += HandleVisualStateChanged;
             UpdateFacadeState();
@@ -126,11 +133,14 @@ namespace VillaDelChef.URBAN
             if (_renderer == null) return;
 
             hour = Mathf.Repeat(hour, 24f);
-            if (Mathf.Abs(hour - _lastEvaluatedHour) < 0.02f) return;
+            DayPhase phase = DayPhaseSchedule.GetPhase(hour);
+            if (_hasEvaluated && phase == _lastEvaluatedPhase && Mathf.Abs(hour - _lastEvaluatedHour) < 0.01f) return;
+            _hasEvaluated = true;
             _lastEvaluatedHour = hour;
+            _lastEvaluatedPhase = phase;
 
             Sprite target;
-            switch (DayPhaseSchedule.GetPhase(hour))
+            switch (phase)
             {
                 case DayPhase.Dawn:
                     target = dawnFacade != null ? dawnFacade : dayFacade;

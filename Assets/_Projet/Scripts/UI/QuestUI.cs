@@ -126,7 +126,7 @@ namespace VillaDelChef.UI
             // 1. Close Button top-right anchor
             if (closeButton == null)
             {
-                closeButton = root.Find("CloseBtn")?.GetComponent<Button>();
+                closeButton = (root.Find("CloseBtn") is var transformRef && transformRef != null ? transformRef.GetComponent<Button>() : null);
             }
 
             if (closeButton == null)
@@ -154,8 +154,8 @@ namespace VillaDelChef.UI
                 {
                     if (img.sprite == null)
                     {
-                        img.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice")
-                                  ?? Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger");
+                        img.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") is var spriteRef && spriteRef != null ? spriteRef
+                                  : Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger"));
                     }
                     if (img.sprite != null) img.type = Image.Type.Sliced;
                     img.color = new Color(0.92f, 0.25f, 0.25f, 1f);
@@ -243,6 +243,14 @@ namespace VillaDelChef.UI
             }
         }
 
+        private void Update()
+        {
+            if (IsOpen() && EscapeRouter.TryConsume(EscapePriority.Panel))
+            {
+                Close();
+            }
+        }
+
         public bool IsOpen()
         {
             // Panel hijo: el estado real lo dicta panelRoot, no el contenedor.
@@ -317,7 +325,14 @@ namespace VillaDelChef.UI
             iconRT.sizeDelta = new Vector2(48, 48);
             iconRT.anchoredPosition = new Vector2(-155f, 0f);
             Image iconImg = iconGO.AddComponent<Image>();
-            if (aq.questData.icon != null) iconImg.sprite = aq.questData.icon;
+            Sprite icon = aq.questData.icon;
+            if (icon == null && aq.questData.questType == QuestType.CollectIngredients && !string.IsNullOrEmpty(aq.questData.targetID))
+            {
+                IngredientSO canonical = Resources.Load<IngredientSO>("Ingredients/" + aq.questData.targetID);
+                if (canonical != null) icon = canonical.icon;
+            }
+            iconImg.sprite = icon;
+            iconImg.enabled = icon != null; // R27: nunca placeholder blanco
 
             // Title
             GameObject titleGO = new GameObject("Title");
@@ -349,7 +364,7 @@ namespace VillaDelChef.UI
                 int chapter = QuestManager.Instance.GetMerchantStoryChapter(aq.questData.parentArcID);
                 merchantLine = $"\n<color=#9FD8FF>{merchantName} · Relación +{aq.relationshipChange} · Historia {chapter}/3</color>";
             }
-            descText.text = $"{aq.questData.description}{merchantLine}\n<color=#FFD700>Recompensa: +{Economy.ChileanCurrency.Format(aq.questData.rewardCoins)}  +{aq.questData.rewardXP} XP</color>";
+            descText.text = $"{QuestManager.GetObjectiveText(aq.questData)}{merchantLine}\n<color=#FFD700>Recompensa: +{Economy.ChileanCurrency.Format(aq.questData.rewardCoins)}  +{aq.questData.rewardXP} XP</color>";
             UIFontHelper.ApplyCozyStyle(descText, 14, new Color(0.85f, 0.85f, 0.9f), true);
             descText.alignment = TextAnchor.UpperLeft;
             descText.supportRichText = true;
@@ -390,9 +405,7 @@ namespace VillaDelChef.UI
                 claimButton.targetGraphic = bg;
                 claimButton.onClick.AddListener(() =>
                 {
-                    QuestManager.Instance?.CompleteQuest(aq);
-                    AudioManager.Instance?.PlayCoin();
-                    FloatingTextManager.Instance?.ShowGold(aq.questData.rewardCoins, Vector3.zero);
+                    if (QuestManager.Instance is var questManagerRef && questManagerRef != null) questManagerRef.CompleteQuest(aq);
                     RefreshQuests();
                 });
                 UIFontHelper.SetupButton(claimButton, 1.02f, 0.97f);

@@ -1,0 +1,2 @@
+19:27 inicia AUDIT_PRUEBAS_FRAGILES intento 1
+19:54 termina AUDIT_PRUEBAS_FRAGILES (exit=0)

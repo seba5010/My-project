@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using VillaDelChef.Core;
 using VillaDelChef.Managers;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI.MainMenu;
@@ -73,9 +74,67 @@ namespace VillaDelChef.UI
             }
 
             EnsureCanvasIntegrity();
+            SubscribeEvents();
         }
 
-        public bool IsOpen => (panelRoot != null && panelRoot.activeSelf) || gameObject.activeSelf;
+        private void OnDestroy()
+        {
+            UnsubscribeEvents();
+            if (_instance == this) _instance = null;
+        }
+
+        private void OnDisable()
+        {
+            SetBackdropActive(false);
+        }
+
+        private void SubscribeEvents()
+        {
+            UnsubscribeEvents();
+            GameEvents.OnRecipeMasteryUpgraded += HandleMasteryUpgraded;
+            GameEvents.OnCustomerServed += HandleCustomerServed;
+            GameEvents.OnDishReady += HandleDishReady;
+            GameEvents.OnLevelUp += HandleLevelUp;
+        }
+
+        private void UnsubscribeEvents()
+        {
+            GameEvents.OnRecipeMasteryUpgraded -= HandleMasteryUpgraded;
+            GameEvents.OnCustomerServed -= HandleCustomerServed;
+            GameEvents.OnDishReady -= HandleDishReady;
+            GameEvents.OnLevelUp -= HandleLevelUp;
+        }
+
+        private void HandleMasteryUpgraded(string recipeID, int newStars)
+        {
+            if (IsOpen) RefreshUI();
+        }
+
+        private void HandleCustomerServed(object customer, bool satisfied)
+        {
+            if (IsOpen) RefreshUI();
+        }
+
+        private void HandleDishReady(object dishInstance)
+        {
+            if (IsOpen) RefreshUI();
+        }
+
+        private void HandleLevelUp(int newLevel)
+        {
+            if (IsOpen) RefreshUI();
+        }
+
+        public bool IsOpen => panelRoot != null ? panelRoot.activeInHierarchy : gameObject.activeInHierarchy;
+
+        public static bool IsBlockedByPhoneOrTutorial()
+        {
+            if (PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput) return true;
+            TutorialUI tut = TutorialUI.Instance;
+            if (tut == null || !tut.isActiveAndEnabled) return false;
+            GameObject tutRoot = tut.panelRoot != null ? tut.panelRoot : tut.gameObject;
+            return tutRoot != null && tutRoot.activeInHierarchy;
+        }
 
         private void Start()
         {
@@ -86,6 +145,26 @@ namespace VillaDelChef.UI
             {
                 closeButton.onClick.RemoveListener(Close);
                 closeButton.onClick.AddListener(Close);
+                closeButton.transform.SetAsLastSibling();
+            }
+
+            if (backdrop == null)
+            {
+                Transform root = panelRoot != null ? panelRoot.transform : transform;
+                Transform bd = root.Find("Backdrop");
+                if (bd == null && root.parent != null) bd = root.parent.Find("Backdrop");
+                if (bd != null) backdrop = bd.gameObject;
+            }
+            if (backdrop != null)
+            {
+                Button bdBtn = backdrop.GetComponent<Button>();
+                if (bdBtn != null)
+                {
+                    bdBtn.transition = Selectable.Transition.None;
+                    bdBtn.onClick.RemoveListener(Close);
+                    bdBtn.onClick.AddListener(Close);
+                }
+                SetBackdropActive(IsOpen);
             }
             Close();
         }
@@ -93,17 +172,39 @@ namespace VillaDelChef.UI
         private void Update()
         {
             if (!IsOpen) return;
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (EscapeRouter.TryConsume(EscapePriority.Panel, IsEscapePressed()))
             {
                 Close();
             }
         }
 
+        private static bool IsEscapePressed()
+        {
+#if ENABLE_INPUT_SYSTEM
+            if (UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame == true) return true;
+#endif
+            return Input.GetKeyDown(KeyCode.Escape);
+        }
+
+        private Canvas layoutCanvas;
+        private Transform layoutRoot, layoutParent;
+
         private void LateUpdate()
         {
             if (!IsOpen) return;
-            EnsureCanvasIntegrity();
-            AdaptToScreen(false);
+            Transform root = panelRoot != null ? panelRoot.transform : transform;
+            if (layoutCanvas == null || root != layoutRoot || root.parent != layoutParent ||
+                layoutCanvas.renderMode != RenderMode.ScreenSpaceOverlay || !root.IsChildOf(layoutCanvas.transform))
+                EnsureCanvasIntegrity();
+            float currentScale = layoutCanvas != null && layoutCanvas.rootCanvas != null
+                ? Mathf.Max(0.01f, layoutCanvas.rootCanvas.scaleFactor)
+                : 1f;
+            if (layoutCanvas == null || Screen.safeArea != _lastSafeArea ||
+                Screen.width != _lastScreenSize.x || Screen.height != _lastScreenSize.y ||
+                !Mathf.Approximately(currentScale, _lastScaleFactor))
+            {
+                AdaptToScreen(false);
+            }
         }
 
         /// <summary>
@@ -115,6 +216,9 @@ namespace VillaDelChef.UI
             Transform root = panelRoot != null ? panelRoot.transform : transform;
 
             // Si el GameObject raíz tiene un Canvas propio que rompe el escalado de overlay, removerlo
+            layoutRoot = root;
+            layoutParent = root.parent;
+            layoutCanvas = null;
             Canvas ownCanvas = root.GetComponent<Canvas>();
             if (ownCanvas != null && !ownCanvas.isRootCanvas)
             {
@@ -158,8 +262,10 @@ namespace VillaDelChef.UI
 
             if (windowTransform == null) return;
 
-            Canvas canvas = windowTransform.GetComponentInParent<Canvas>();
-            if (canvas == null || UICanvasHelper.IsWorldSpace(canvas)) return;
+            if (force || layoutCanvas == null || !windowTransform.IsChildOf(layoutCanvas.transform))
+                layoutCanvas = windowTransform.GetComponentInParent<Canvas>();
+            Canvas canvas = layoutCanvas;
+            if (canvas == null) return;
 
             float scaleFactor = canvas.rootCanvas != null ? Mathf.Max(0.01f, canvas.rootCanvas.scaleFactor) : 1f;
             Rect safe = Screen.safeArea;
@@ -170,6 +276,7 @@ namespace VillaDelChef.UI
                 return;
             }
 
+            if (UICanvasHelper.IsWorldSpace(canvas)) return;
             _lastSafeArea = safe;
             _lastScreenSize = currentScreen;
             _lastScaleFactor = scaleFactor;
@@ -205,17 +312,36 @@ namespace VillaDelChef.UI
 
             if (closeButton == null && windowTransform != null)
             {
-                closeButton = windowTransform.Find("CloseBtn")?.GetComponent<Button>();
+                closeButton = (windowTransform.Find("CloseBtn") is var transformRef && transformRef != null ? transformRef.GetComponent<Button>() : null);
             }
             if (closeButton == null)
             {
-                closeButton = root.Find("CloseBtn")?.GetComponent<Button>();
+                closeButton = (root.Find("CloseBtn") is var transformRef2 && transformRef2 != null ? transformRef2.GetComponent<Button>() : null);
             }
 
             if (closeButton != null)
             {
                 closeButton.onClick.RemoveListener(Close);
                 closeButton.onClick.AddListener(Close);
+                closeButton.transform.SetAsLastSibling();
+            }
+
+            if (backdrop == null)
+            {
+                Transform bd = root.Find("Backdrop");
+                if (bd == null && root.parent != null) bd = root.parent.Find("Backdrop");
+                if (bd != null) backdrop = bd.gameObject;
+            }
+            if (backdrop != null)
+            {
+                Button bdBtn = backdrop.GetComponent<Button>();
+                if (bdBtn != null)
+                {
+                    bdBtn.transition = Selectable.Transition.None;
+                    bdBtn.onClick.RemoveListener(Close);
+                    bdBtn.onClick.AddListener(Close);
+                }
+                SetBackdropActive(IsOpen);
             }
 
             // Quitar botón «Experimentar» de Maestría según directiva del usuario.
@@ -261,22 +387,35 @@ namespace VillaDelChef.UI
             }
         }
 
+        private void SetBackdropActive(bool active)
+        {
+            if (backdrop == null) return;
+            Image bdImg = backdrop.GetComponent<Image>();
+            if (bdImg != null) bdImg.raycastTarget = active;
+            backdrop.SetActive(active);
+        }
+
         public void Open()
         {
+            if (IsBlockedByPhoneOrTutorial()) return;
+
             EnsureCanvasIntegrity();
             EnsureLayoutIntegrity();
 
             if (panelRoot != null) panelRoot.SetActive(true);
             else gameObject.SetActive(true);
 
+            SetBackdropActive(true);
             AdaptToScreen(true);
             UpdateTabVisuals();
             RefreshUI();
             ScrollToTop();
+            if (closeButton != null) closeButton.transform.SetAsLastSibling();
         }
 
         public void Close()
         {
+            SetBackdropActive(false);
             if (panelRoot != null) panelRoot.SetActive(false);
             else gameObject.SetActive(false);
         }
@@ -398,6 +537,8 @@ namespace VillaDelChef.UI
                     }
                 }
             }
+
+            if (closeButton != null) closeButton.transform.SetAsLastSibling();
         }
 
         private void CreateEmptyStateCard(string message)
@@ -423,6 +564,36 @@ namespace VillaDelChef.UI
             txt.raycastTarget = false;
         }
 
+        private static Sprite ResolveRecipeIcon(RecipeSO recipe)
+        {
+            if (recipe == null) return null;
+            Sprite icon = recipe.icon != null ? recipe.icon : recipe.finishedDishSprite;
+            if (icon == null && recipe.outputIngredient != null)
+            {
+                if (recipe.outputIngredient.icon != null)
+                {
+                    icon = recipe.outputIngredient.icon;
+                }
+                else if (!string.IsNullOrEmpty(recipe.outputIngredient.ingredientID))
+                {
+                    IngredientSO canonical = Resources.Load<IngredientSO>("Ingredients/" + recipe.outputIngredient.ingredientID);
+                    if (canonical != null) icon = canonical.icon;
+                }
+            }
+            if (icon == null && !string.IsNullOrEmpty(recipe.recipeID))
+            {
+                icon = Resources.Load<Sprite>("Food/InUse/PreparedDishes/" + recipe.recipeID)
+                    ?? Resources.Load<Sprite>("Food/InUse/PreparedDishes/" + recipe.recipeID + "_dish")
+                    ?? Resources.Load<Sprite>("Food/InUse/" + recipe.recipeID);
+                if (icon == null)
+                {
+                    IngredientSO ing = Resources.Load<IngredientSO>("Ingredients/" + recipe.recipeID);
+                    if (ing != null) icon = ing.icon;
+                }
+            }
+            return icon;
+        }
+
         private void CreateRecipeMasteryCard(RecipeSO recipe, bool isUnlocked)
         {
             int stars = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetStars(recipe.recipeID) : 0;
@@ -433,7 +604,7 @@ namespace VillaDelChef.UI
             card.transform.SetParent(listContainer, false);
 
             RectTransform rt = card.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(0, 94);
+            rt.sizeDelta = new Vector2(0, 132);
 
             Image bg = card.GetComponent<Image>();
             // Estado 3: Platillo dominado (5★) vs Estado 2: En progreso (1-4★) vs Estado 1: Aprendido sin estrellas (0★)
@@ -451,20 +622,21 @@ namespace VillaDelChef.UI
             iconRt.anchoredPosition = new Vector2(14f, 0f);
             iconRt.sizeDelta = new Vector2(56, 56);
             Image img = iconGO.GetComponent<Image>();
-            if (recipe.icon != null) img.sprite = recipe.icon;
+            img.sprite = ResolveRecipeIcon(recipe);
+            img.enabled = img.sprite != null; // R27: nunca placeholder blanco
             img.preserveAspect = true;
             img.color = isUnlocked ? Color.white : new Color(0.4f, 0.4f, 0.4f, 0.8f);
 
             string dishName = !string.IsNullOrEmpty(recipe.recipeName) ? recipe.recipeName : recipe.recipeID;
 
-            // Fila 1: Título y Estrellas (fila superior estirable)
+            // Fila 1: Título y Estrellas (fila superior sin solapamiento)
             GameObject titleGO = new GameObject("Title", typeof(RectTransform), typeof(Text));
             titleGO.transform.SetParent(card.transform, false);
             RectTransform titleRt = titleGO.GetComponent<RectTransform>();
-            titleRt.anchorMin = new Vector2(0f, 0.5f);
+            titleRt.anchorMin = new Vector2(0f, 1f);
             titleRt.anchorMax = new Vector2(1f, 1f);
             titleRt.pivot = new Vector2(0f, 1f);
-            titleRt.offsetMin = new Vector2(82f, 18f);
+            titleRt.offsetMin = new Vector2(82f, -42f);
             titleRt.offsetMax = new Vector2(-14f, -8f);
 
             Text titleText = titleGO.GetComponent<Text>();
@@ -482,10 +654,10 @@ namespace VillaDelChef.UI
             detailGO.transform.SetParent(card.transform, false);
             RectTransform detailRt = detailGO.GetComponent<RectTransform>();
             detailRt.anchorMin = new Vector2(0f, 0f);
-            detailRt.anchorMax = new Vector2(1f, 0.5f);
-            detailRt.pivot = new Vector2(0f, 0f);
+            detailRt.anchorMax = new Vector2(1f, 1f);
+            detailRt.pivot = new Vector2(0f, 0.5f);
             detailRt.offsetMin = new Vector2(82f, 16f);
-            detailRt.offsetMax = new Vector2(-14f, 18f);
+            detailRt.offsetMax = new Vector2(-14f, -42f);
 
             Text detailText = detailGO.GetComponent<Text>();
             int kitchenBatches = RecipeManager.Instance != null ? RecipeManager.Instance.GetCompletedBatches(recipe.recipeID) : 0;
@@ -498,7 +670,7 @@ namespace VillaDelChef.UI
 
             string rankTitle = RecipeMasteryManager.GetRankTitle(stars);
             detailText.text = $"{progressInfo}  <color=#A0AAB8>| Estación: <color=#FFDD44>{techStarStr}</color> ({kitchenBatches} tandas)</color>\nBono Activo: <color=#FFDD44>{rankTitle}</color>";
-            UIFontHelper.ApplyCozyStyle(detailText, 12, new Color(0.85f, 0.88f, 0.92f), true);
+            UIFontHelper.ApplyCozyStyle(detailText, 14, new Color(0.85f, 0.88f, 0.92f), true);
             detailText.alignment = TextAnchor.MiddleLeft;
             detailText.supportRichText = true;
             detailText.raycastTarget = false;
@@ -540,7 +712,7 @@ namespace VillaDelChef.UI
             card.transform.SetParent(listContainer, false);
 
             RectTransform rt = card.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(0, 84);
+            rt.sizeDelta = new Vector2(0, 116);
 
             Image bg = card.GetComponent<Image>();
             bg.color = new Color(0.14f, 0.13f, 0.17f, 0.92f);
@@ -555,7 +727,8 @@ namespace VillaDelChef.UI
             iconRt.anchoredPosition = new Vector2(14f, 0f);
             iconRt.sizeDelta = new Vector2(48, 48);
             Image img = iconGO.GetComponent<Image>();
-            if (recipe.icon != null) img.sprite = recipe.icon;
+            img.sprite = ResolveRecipeIcon(recipe);
+            img.enabled = img.sprite != null; // R27: nunca placeholder blanco
             img.preserveAspect = true;
             img.color = new Color(0.35f, 0.35f, 0.40f, 0.65f);
 
@@ -569,7 +742,7 @@ namespace VillaDelChef.UI
             GameObject titleGO = new GameObject("Title", typeof(RectTransform), typeof(Text));
             titleGO.transform.SetParent(card.transform, false);
             RectTransform titleRt = titleGO.GetComponent<RectTransform>();
-            titleRt.anchorMin = new Vector2(0f, 0.5f);
+            titleRt.anchorMin = new Vector2(0f, 0.55f);
             titleRt.anchorMax = new Vector2(1f, 1f);
             titleRt.pivot = new Vector2(0f, 1f);
             titleRt.offsetMin = new Vector2(82f, 0f);
@@ -585,30 +758,46 @@ namespace VillaDelChef.UI
             clueGO.transform.SetParent(card.transform, false);
             RectTransform clueRt = clueGO.GetComponent<RectTransform>();
             clueRt.anchorMin = new Vector2(0f, 0f);
-            clueRt.anchorMax = new Vector2(1f, 0.5f);
+            clueRt.anchorMax = new Vector2(1f, 0.55f);
             clueRt.pivot = new Vector2(0f, 0f);
             clueRt.offsetMin = new Vector2(82f, 6f);
             clueRt.offsetMax = new Vector2(-14f, 0f);
 
             Text clueText = clueGO.GetComponent<Text>();
-            string hint = "Se desbloquea explorando la villa y conversando con los habitantes.";
+            string stationLabel = FormatStationName(recipe.requiredStation);
+            string hint = $"⭐ Requiere Nivel {Mathf.Max(1, recipe.unlockLevel)} · Estación: {stationLabel}.";
             if (recipe.discoveryMode == RecipeDiscoveryMode.Experimentacion)
             {
-                hint = $"🧪 Se descubre experimentando en {recipe.requiredStation} (Técnica: {recipe.experimentMethod}).";
+                hint = $"🧪 Se descubre experimentando en {stationLabel} (Técnica: {recipe.experimentMethod}).";
             }
             else if (recipe.discoveryMode == RecipeDiscoveryMode.Fragmentos || recipe.discoveryMode == RecipeDiscoveryMode.ExperimentoOFragmentos)
             {
-                hint = $"📜 Requiere encontrar {recipe.requiredDiscoveryFragments} fragmentos de recetas ocultos en el valle.";
+                hint = $"📜 Requiere encontrar {recipe.requiredDiscoveryFragments} fragmentos de recetas ocultos en el restaurante.";
+            }
+            else if (RecipeManager.Instance != null && !RecipeManager.Instance.CanUnlockRecipe(recipe, out string lockReason) && !string.IsNullOrWhiteSpace(lockReason))
+            {
+                hint = $"🔒 {lockReason} · Estación: {stationLabel}";
             }
             else if (recipe.unlockLevel > 1)
             {
-                hint = $"⭐ Requiere alcanzar el Nivel {recipe.unlockLevel} de restaurante.";
+                hint = $"⭐ Requiere alcanzar el Nivel {recipe.unlockLevel} de restaurante · Estación: {stationLabel}.";
             }
 
             clueText.text = $"<i>{hint}</i>";
-            UIFontHelper.ApplyCozyStyle(clueText, 12, new Color(0.80f, 0.78f, 0.72f), true);
+            UIFontHelper.ApplyCozyStyle(clueText, 14, new Color(0.80f, 0.78f, 0.72f), true);
             clueText.alignment = TextAnchor.MiddleLeft;
             clueText.raycastTarget = false;
+        }
+
+        private static string FormatStationName(StationType station)
+        {
+            switch (station)
+            {
+                case StationType.MesaPreparacion: return "Mesa de preparación";
+                case StationType.MesaEntrega: return "Mesa de entrega";
+                case StationType.HornoIndustrial: return "Horno industrial";
+                default: return station.ToString();
+            }
         }
 
         /// <summary>
@@ -617,6 +806,8 @@ namespace VillaDelChef.UI
         /// </summary>
         public static RecipeMasteryUI CreateFallbackModal()
         {
+            if (IsBlockedByPhoneOrTutorial()) return null;
+
             if (Instance != null)
             {
                 Instance.EnsureCanvasIntegrity();
@@ -700,11 +891,11 @@ namespace VillaDelChef.UI
             sRt.anchorMin = new Vector2(0f, 1f);
             sRt.anchorMax = new Vector2(1f, 1f);
             sRt.pivot = new Vector2(0.5f, 1f);
-            sRt.sizeDelta = new Vector2(0, 24f);
+            sRt.sizeDelta = new Vector2(-24f, 36f);
             sRt.anchoredPosition = new Vector2(0, -50f);
             Text sText = summaryGO.GetComponent<Text>();
             sText.text = "";
-            UIFontHelper.ApplyCozyStyle(sText, 13, new Color(0.90f, 0.92f, 0.95f), true);
+            UIFontHelper.ApplyCozyStyle(sText, 14, new Color(0.90f, 0.92f, 0.95f), true);
             sText.alignment = TextAnchor.MiddleCenter;
             sText.supportRichText = true;
             ui.totalStarsText = sText;
@@ -745,7 +936,7 @@ namespace VillaDelChef.UI
             tabRt.anchorMax = new Vector2(1f, 1f);
             tabRt.pivot = new Vector2(0.5f, 1f);
             tabRt.sizeDelta = new Vector2(-40f, 34f);
-            tabRt.anchoredPosition = new Vector2(0, -78f);
+            tabRt.anchoredPosition = new Vector2(0, -88f);
 
             // Tab 1: Platos Dominados
             GameObject b1GO = new GameObject("TabLearned", typeof(RectTransform), typeof(Image), typeof(Button));
@@ -808,7 +999,7 @@ namespace VillaDelChef.UI
             scRt.anchorMin = Vector2.zero;
             scRt.anchorMax = Vector2.one;
             scRt.offsetMin = new Vector2(20f, 20f);
-            scRt.offsetMax = new Vector2(-20f, -120f);
+            scRt.offsetMax = new Vector2(-20f, -130f);
 
             ScrollRect sr = scrollGO.GetComponent<ScrollRect>();
             sr.horizontal = false;
@@ -854,6 +1045,7 @@ namespace VillaDelChef.UI
             ui.RefreshUI();
             ui.AdaptToScreen(true);
             ui.ScrollToTop();
+            if (ui.closeButton != null) ui.closeButton.transform.SetAsLastSibling();
             return ui;
         }
     }

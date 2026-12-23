@@ -92,12 +92,14 @@ namespace VillaDelChef.EditorTests
             // fija un reloj en 09:00 (franja neutra x1.0) para ser determinista.
             PropertyInfo clockInstanceProp = typeof(VillaDelChef.Managers.WorldClockManager).GetProperty("Instance",
                 BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            Assert.IsNotNull(clockInstanceProp, "WorldClockManager.Instance not found");
             var previousClock = VillaDelChef.Managers.WorldClockManager.Instance;
             var clock = Track(new GameObject("OrderLifecycle_NeutralClock")).AddComponent<VillaDelChef.Managers.WorldClockManager>();
-            typeof(VillaDelChef.Managers.WorldClockManager)
-                .GetField("currentMinutesOfDay", BindingFlags.Instance | BindingFlags.NonPublic)
-                ?.SetValue(clock, 9 * 60);
-            clockInstanceProp?.SetValue(null, clock);
+            FieldInfo clockMinutesField = typeof(VillaDelChef.Managers.WorldClockManager)
+                .GetField("currentMinutesOfDay", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(clockMinutesField, "WorldClockManager.currentMinutesOfDay not found");
+            clockMinutesField.SetValue(clock, 9 * 60);
+            clockInstanceProp.SetValue(null, clock);
             try
             {
                 Assert.AreEqual(1f, VillaDelChef.Environment.DayPhaseSchedule.GetPatienceDecayMultiplier(
@@ -120,7 +122,7 @@ namespace VillaDelChef.EditorTests
             }
             finally
             {
-                clockInstanceProp?.SetValue(null, previousClock);
+                clockInstanceProp.SetValue(null, previousClock);
             }
         }
 

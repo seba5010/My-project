@@ -1,0 +1,92 @@
+﻿Art/Environment/street_lamp_vicuna|:162|Sprite lampSprite = (Resources.Load<Sprite>("Art/Environment/street_lamp_vicuna") is var spriteRef && spriteRe
+Art/Environment/Tiles/floor_kitchen_checker|:303|: Resources.Load<Sprite>("Art/Environment/Tiles/floor_kitchen_checker")));
+Audio/SFX/radio_static|:237|return (Resources.Load<AudioClip>("Audio/SFX/radio_static") is var audioClipRef && audioClipRef != null ? audi
+CampaignContract|:544|activeContract = Resources.Load<CampaignContract>("CampaignContract");
+CampaignContract|:86|campaignContract = Resources.Load<CampaignContract>("CampaignContract");
+Characters/Player/chef_mentor_portrait|:378|Sprite chefSprite = (Resources.Load<Sprite>("UI/chef_mentor_portrait") is var spriteRef3 && spriteRef3 != null
+Characters/Player/chef_mentor_portrait|:775|if (s == null) s = Resources.Load<Sprite>("Characters/Player/chef_mentor_portrait");
+Decorations/decor_caja_madera|:540|?? Resources.Load<Sprite>("Decorations/decor_caja_madera")
+Environment/Tiles/floor_cement_vicuna|:422|?? Resources.Load<Sprite>("Environment/Tiles/floor_cement_vicuna");
+Environment/Tiles/floor_kitchen_checker|:302|: (Resources.Load<Sprite>("Environment/Tiles/floor_kitchen_checker") is var spriteRef2 && spriteRef2 != null ?
+Exterior/shop_market_stall|:226|stallSprite = Resources.Load<Sprite>("Exterior/shop_market_stall");
+Exterior/sign_wooden_rustic|:2295|: Resources.Load<Sprite>("Exterior/sign_wooden_rustic"));
+Exterior/sign_wooden_rustic|:417|: Resources.Load<Sprite>("Exterior/sign_wooden_rustic"));
+Food/PreparedDishes/rec_completo_italiano|:1565|: (Resources.Load<Sprite>("Food/PreparedDishes/rec_completo_italiano") is var spriteRef5 && spriteRef5 != null
+Food/PreparedDishes/rec_pie_manzana|:1564|iconSr.sprite = (Resources.Load<Sprite>("Food/PreparedDishes/rec_pie_manzana") is var spriteRef4 && spriteRef4
+Food/rec_pie_manzana|:1566|: Resources.Load<Sprite>("Food/rec_pie_manzana")));
+Furniture/Decorations/prop_candle_table_lit|:448|prop.litSprite = (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit") is var spriteRef && sp
+Furniture/Decorations/prop_candle_table_lit_0|:456|(Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_0") is var spriteRef3 && spriteRef3 != nu
+Furniture/Decorations/prop_candle_table_lit_0|:484|(Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_0") is var spriteRef7 && spriteRef7 != nu
+Furniture/Decorations/prop_candle_table_lit_1|:458|(Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_1") is var spriteRef4 && spriteRef4 != nu
+Furniture/Decorations/prop_candle_table_lit_1|:486|(Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_1") is var spriteRef8 && spriteRef8 != nu
+Furniture/Decorations/prop_candle_table_lit_2|:460|(Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_2") is var spriteRef5 && spriteRef5 != nu
+Furniture/Decorations/prop_candle_table_lit_2|:488|(Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_2") is var spriteRef9 && spriteRef9 != nu
+Furniture/Decorations/prop_candle_table_lit_3|:462|(Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_3") is var spriteRef6 && spriteRef6 != nu
+Furniture/Decorations/prop_candle_table_lit_3|:490|(Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_3") is var spriteRef10 && spriteRef10 != 
+Furniture/Decorations/prop_candle_table_unlit|:450|prop.unlitSprite = (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_unlit") is var spriteRef2 
+Furniture/sign_wood|:395|?? Resources.Load<Sprite>("Furniture/sign_wood")
+Furniture/sign_wood|:49|: (Resources.Load<Sprite>("Furniture/sign_wood") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+Furniture/sign_wood|:541|?? Resources.Load<Sprite>("Furniture/sign_wood");
+Music/cozy_restaurant_bgm|:260|backgroundMusic = Resources.Load<AudioClip>("Music/cozy_restaurant_bgm");
+NPC/npc_|:119|NPCSO npc = (Resources.Load<NPCSO>("NPC/npc_" + normalized) is var nPCSORef && nPCSORef != null ? nPCSORef : R
+Quests/quest_|:652|questManager.allQuests.Add(Resources.Load<QuestSO>("Quests/quest_" + id));
+Recipes/prep_|:79|var prep = Resources.Load<RecipeSO>("Recipes/prep_" + method + "_ing_potato");
+SFX/dawn_chorus|:249|if (dawnChorusClip == null) dawnChorusClip = Resources.Load<AudioClip>("SFX/dawn_chorus");
+SFX/day_start|:250|if (dayStartClip == null) dayStartClip = Resources.Load<AudioClip>("SFX/day_start");
+SFX/night_deep|:254|if (nightDeepClip == null) nightDeepClip = Resources.Load<AudioClip>("SFX/night_deep");
+SFX/night_fall|:253|if (nightFallClip == null) nightFallClip = Resources.Load<AudioClip>("SFX/night_fall");
+SFX/noon_bells|:251|if (noonBellsClip == null) noonBellsClip = Resources.Load<AudioClip>("SFX/noon_bells");
+SFX/sunset_call|:252|if (sunsetCallClip == null) sunsetCallClip = Resources.Load<AudioClip>("SFX/sunset_call");
+street_lamp_vicuna|:163|: Resources.Load<Sprite>("street_lamp_vicuna"));
+UI/Album/placeholder_default|:452|return (Resources.Load<Sprite>("UI/Album/placeholder_default") is var spriteRef && spriteRef != null ? spriteR
+UI/Buttons/ui_btn_kitchen_primary|:251|(Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice") is var spriteRef5 && spriteRef5 != null ? sprit
+UI/Buttons/ui_btn_kitchen_wood|:1046|ifImg.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_wood") is var spriteRef3 && spriteRef3 != nu
+UI/Buttons/ui_btn_kitchen_wood|:181|frameImg.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_wood") is var spriteRef3 && spriteRef3 !=
+UI/Buttons/ui_btn_kitchen_wood|:210|fImg.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_wood") is var spriteRef3 && spriteRef3 != nul
+UI/Buttons/ui_button_wood_9slice|:369|viewImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_wood_9slice");
+UI/Icons/icon_story_cooking|:493|iconSprite = Resources.Load<Sprite>("UI/Icons/icon_story_cooking");
+UI/Icons/icon_story_failure|:501|iconSprite = Resources.Load<Sprite>("UI/Icons/icon_story_failure");
+UI/Icons/icon_story_intro|:487|iconSprite = Resources.Load<Sprite>("UI/Icons/icon_story_intro");
+UI/Icons/icon_story_recovery|:505|iconSprite = Resources.Load<Sprite>("UI/Icons/icon_story_recovery");
+UI/Icons/icon_story_success|:497|iconSprite = Resources.Load<Sprite>("UI/Icons/icon_story_success");
+UI/Icons/ui_circle_white|:502|var circleSprite = Resources.Load<Sprite>("UI/Icons/ui_circle_white");
+UI/Orders/ui_comanda_paper_slip|:144|paperSlipSprite = (Resources.Load<Sprite>("UI/Orders/ui_comanda_paper_slip") is var spriteRef2 && spriteRef2 !
+UI/Orders/ui_comanda_wood_clip|:138|woodClipSprite = (Resources.Load<Sprite>("UI/Orders/ui_comanda_wood_clip") is var spriteRef && spriteRef != nu
+UI/Panels/ui_panel_kitchen_menu|:265|: Resources.Load<Sprite>("UI/Panels/ui_panel_kitchen_menu"));
+UI/Panels/ui_panel_parchment|:267|: Resources.Load<Sprite>("UI/Panels/ui_panel_parchment"));
+UI/Phone/avatar_|:115|: Resources.Load<Sprite>("UI/Phone/avatar_" + normalized));
+UI/Phone/avatar_|:3013|: Resources.Load<Sprite>("UI/Phone/avatar_" + norm));
+UI/Phone/avatar_|:460|: Resources.Load<Sprite>("UI/Phone/avatar_" + norm));
+UI/Sprites/button_9slice|:1001|img.sprite = Resources.Load<Sprite>("UI/Sprites/button_9slice");
+UI/Sprites/button_9slice|:339|img.sprite = Resources.Load<Sprite>("UI/Sprites/button_9slice");
+UI/Sprites/button_9slice|:756|img.sprite = Resources.Load<Sprite>("UI/Sprites/button_9slice");
+UI/Sprites/button_9slice|:959|btnImg.sprite = Resources.Load<Sprite>("UI/Sprites/button_9slice");
+UI/Sprites/panel_bg_9slice|:270|bg.sprite = Resources.Load<Sprite>("UI/Sprites/panel_bg_9slice");
+UI/Sprites/panel_bg_9slice|:607|panelImg.sprite = Resources.Load<Sprite>("UI/Sprites/panel_bg_9slice");
+UI/Sprites/panel_bg_9slice|:804|panelImg.sprite = Resources.Load<Sprite>("UI/Sprites/panel_bg_9slice");
+UI/Sprites/panel_bg_9slice|:920|bg.sprite = Resources.Load<Sprite>("UI/Sprites/panel_bg_9slice");
+UI/Sprites/placeholder_default|:934|img.sprite = Resources.Load<Sprite>("UI/Sprites/placeholder_default");
+UI/Sprites/toggle_bg|:717|bg.sprite = Resources.Load<Sprite>("UI/Sprites/toggle_bg");
+UI/Sprites/toggle_check|:723|checkImg.sprite = Resources.Load<Sprite>("UI/Sprites/toggle_check");
+UI/tutorial_pointer_arrow|:63|? hud.tutorialPointer : Resources.Load<Sprite>("UI/tutorial_pointer_arrow");
+UI/ui_button_primary_9slice|:440|Sprite btnPrimarySprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice") is var spriteRef4 && 
+UI/ui_button_secondary_9slice|:522|Sprite btnSecSprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice") is var spriteRef5 && sp
+UI/ui_parchment_9slice|:1312|if (parchment == null) parchment = Resources.Load<Sprite>("UI/ui_parchment_9slice");
+UI/ui_parchment_9slice|:344|Sprite parchSprite = (Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice") is var spriteRef2 && spriteRef2 
+UI/ui_wood_panel_9slice|:309|Sprite woodSprite = (Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") is var spriteRef && spriteRef !=
+ui_comanda_paper_slip|:145|: Resources.Load<Sprite>("ui_comanda_paper_slip"));
+ui_comanda_wood_clip|:139|: Resources.Load<Sprite>("ui_comanda_wood_clip"));
+VillaDelChef/UIEnhancement/Backgrounds/bg_|:112|var bg = Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Backgrounds/bg_" + k + "_scene");
+VillaDelChef/UIEnhancement/Icons/icon_|:114|var icon = Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Icons/icon_" + k);
+VillaDelChef/UIEnhancement/Panels/button_green_9slice|:1132|: Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/button_green_9slice"));
+VillaDelChef/UIEnhancement/Panels/button_green_9slice|:244|(Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice") is var spriteRef4 && spriteRef4 != null ? sprit
+VillaDelChef/UIEnhancement/Panels/frame_wood_9slice|:1017|: Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice"));
+VillaDelChef/UIEnhancement/Panels/frame_wood_9slice|:114|: Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice"));
+VillaDelChef/UIEnhancement/Panels/frame_wood_9slice|:148|: Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice"));
+VillaDelChef/UIEnhancement/Panels/frame_wood_9slice|:239|: Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice"));
+VillaDelChef/UIEnhancement/Panels/frame_wood_9slice|:428|: Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice"));
+VillaDelChef/UIEnhancement/Panels/frame_wood_9slice|:717|: Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice"));
+VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice|:1031|: Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice"));
+VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice|:166|: Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice"));
+VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice|:213|: Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice"));
+VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice|:413|: Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice"));

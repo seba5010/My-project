@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using VillaDelChef.Economy;
 using VillaDelChef.Managers;
 using VillaDelChef.Network;
 using VillaDelChef.Network.Modes;
@@ -55,7 +56,7 @@ namespace VillaDelChef.UI.Multiplayer
 
         public static RecipeTradingUI ShowTradingModal()
         {
-            RecipeTradingUI ui = Instance ?? FindAnyObjectByType<RecipeTradingUI>(FindObjectsInactive.Include);
+            RecipeTradingUI ui = (Instance != null ? Instance : FindAnyObjectByType<RecipeTradingUI>(FindObjectsInactive.Include));
             if (ui == null)
             {
                 Canvas canvas = UICanvasHelper.GetModalOverlayCanvas();
@@ -87,7 +88,7 @@ namespace VillaDelChef.UI.Multiplayer
                 if (canvas != null) transform.SetParent(canvas.transform, false);
             }
 
-            RectTransform hostRt = transform as RectTransform ?? gameObject.AddComponent<RectTransform>();
+            RectTransform hostRt = (transform as RectTransform is var rectTransformRef && rectTransformRef != null ? rectTransformRef : gameObject.AddComponent<RectTransform>());
             hostRt.anchorMin = Vector2.zero;
             hostRt.anchorMax = Vector2.one;
             hostRt.offsetMin = Vector2.zero;
@@ -201,7 +202,7 @@ namespace VillaDelChef.UI.Multiplayer
                 string capturedId = recipe.recipeID;
                 string capturedName = string.IsNullOrEmpty(recipe.recipeName) ? recipe.recipeID : recipe.recipeName;
                 Button rowBtn = CreateButton(recipesListContainer, $"Offer_{capturedId}",
-                    $"{capturedName}  (${recipe.sellPrice:N0})", new Vector2(0.5f, 0.5f), Vector2.zero,
+                    $"{capturedName}  ({ChileanCurrency.Format(recipe.sellPrice)})", new Vector2(0.5f, 0.5f), Vector2.zero,
                     new Vector2(590f, 38f), new Color(0.32f, 0.24f, 0.17f), () => OnOfferRecipeClicked(capturedId));
                 LayoutElement le = rowBtn.gameObject.AddComponent<LayoutElement>();
                 le.preferredHeight = 38f;
@@ -334,8 +335,8 @@ namespace VillaDelChef.UI.Multiplayer
             rt.sizeDelta = new Vector2(280f, 84f);
 
             Image bg = card.GetComponent<Image>();
-            bg.sprite = Resources.Load<Sprite>("UI/HUD/ui_badge_pill_wood")
-                     ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            bg.sprite = (Resources.Load<Sprite>("UI/HUD/ui_badge_pill_wood") is var spriteRef && spriteRef != null ? spriteRef
+                     : Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice"));
             if (bg.sprite != null) bg.type = Image.Type.Sliced;
             bg.color = tint;
             bg.raycastTarget = false;

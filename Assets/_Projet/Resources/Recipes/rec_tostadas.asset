@@ -38,5 +38,4 @@ MonoBehaviour:
   sellPrice: 25
   experienceReward: 10
   unlockLevel: 1
-  description: V4. Se prepara en su aparato y el chef lo lleva al mesón. Icono de
-    alimento provisional reutilizado.
+  description: Pan tostado dorado y crujiente, perfecto con mantequilla o palta.

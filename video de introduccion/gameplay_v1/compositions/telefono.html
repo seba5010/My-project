@@ -1,0 +1,50 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:40px;width:1000px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:14px #3b2418;paint-order:stroke fill;text-shadow:0 10px 0 #24140b;line-height:1.05}
+.plate{position:absolute;left:0;padding:20px 46px 20px 54px;display:inline-flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 36px 36px 0;color:#fff4dc;
+ font-size:56px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.38)}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:30px;
+ padding:16px 28px;font-size:40px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.frame-box{position:absolute;left:40px;width:1000px;height:780px;border:8px solid #f2b33d;border-radius:28px;
+ overflow:hidden;background:#0e0805;box-shadow:0 16px 0 rgba(0,0,0,.45)}
+</style>
+  <div id="root" data-composition-id="telefono" data-width="1080" data-height="1920" data-duration="3.51"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="ph-bg" class="clip abs" data-start="0" data-duration="3.51" data-track-index="0" style="inset:0">
+      <img class="abs" src="assets/fallbacks/bg_cocina_blur.png" style="left:0;top:0;width:1080px;height:1920px;object-fit:cover">
+    </div>
+    <div id="ph-t1" class="big clip" data-start="0.02" data-duration="3.49" data-track-index="1" style="top:115px;font-size:108px;z-index:8">TU TELÉFONO</div>
+    <div id="ph-t2" class="big clip" data-start="0.39" data-duration="3.12" data-track-index="4" style="top:240px;font-size:52px;color:#f2b33d;z-index:8">APPS, TIENDA Y RESUMEN</div>
+    <div id="ph-m1-wrap" class="clip abs" data-start="0.00" data-duration="3.51" data-track-index="2" style="left:26px;top:350px;width:500px;height:1025px;border:8px solid #3b2418;border-radius:36px;box-shadow:0 0 0 5px #f2b33d,0 18px 0 rgba(0,0,0,.45);z-index:5;overflow:hidden">
+      <img id="ph-m1" class="abs " src="assets/fallbacks/g05_telefono.png" style="left:0;top:0;width:100%;height:100%;object-fit:cover">
+    </div>
+    <div id="ph-m2-wrap" class="clip abs" data-start="0.39" data-duration="3.12" data-track-index="3" style="left:554px;top:410px;width:500px;height:1025px;border:8px solid #3b2418;border-radius:36px;box-shadow:0 0 0 5px #f2b33d,0 18px 0 rgba(0,0,0,.45);z-index:5;overflow:hidden">
+      <img id="ph-m2" class="abs " src="assets/fallbacks/g06_resumen_dia.png" style="left:0;top:0;width:100%;height:100%;object-fit:cover">
+    </div>
+    <div id="ph-b" class="bubble clip" data-start="1.17" data-duration="2.34" data-track-index="5" style="left:140px;top:1505px;width:800px;text-align:center;background:#fffaf0;font-size:50px;padding:20px 28px;z-index:9">MIRA CUÁNTO GANASTE</div>
+
+    <div id="ph-fl-0" class="clip abs" data-start="0.00" data-duration="0.22" data-track-index="10" style="inset:0;z-index:80;pointer-events:none">
+      <div id="ph-fl-0-in" class="abs" style="inset:0;background:#ffffff"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ph-t1", {scale:2.0, y:-28, opacity:0}, {scale:1, y:0, opacity:1, duration:0.34, ease:"back.out(2.2)"}, 0.02);
+    tl.fromTo("#ph-t2", {y:35, scale:0.78, opacity:0}, {y:0, scale:1, opacity:1, duration:0.38, ease:"back.out(2.2)"}, 0.39);
+    tl.fromTo("#ph-m1", {scale:1.0}, {scale:1.05, duration:3.51, ease:"none", transformOrigin:"50% 50%"}, 0.00);
+    tl.fromTo("#ph-m2", {scale:1.0}, {scale:1.05, duration:3.12, ease:"none", transformOrigin:"50% 50%"}, 0.39);
+    tl.fromTo("#ph-m1-wrap", {y:460, opacity:0}, {y:0, opacity:1, duration:0.40, ease:"back.out(1.4)"}, 0.02);
+    tl.fromTo("#ph-m2-wrap", {y:460, opacity:0}, {y:0, opacity:1, duration:0.40, ease:"back.out(1.4)"}, 0.39);
+    tl.fromTo("#ph-b", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.32, ease:"back.out(2.3)"}, 1.17);
+
+    tl.fromTo("#ph-fl-0-in", {opacity:0.92}, {opacity:0, duration:0.20, ease:"power2.out"}, 0.00);
+    window.__timelines["telefono"] = tl;
+  </script>
+</template>

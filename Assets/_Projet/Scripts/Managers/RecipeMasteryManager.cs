@@ -51,6 +51,8 @@ namespace VillaDelChef.Managers
         private Dictionary<string, RecipeMasteryRecord> records = new Dictionary<string, RecipeMasteryRecord>();
         // Token defensivo para evitar duplicación de acreditación por comensal/pedido
         private HashSet<string> processedTransactionTokens = new HashSet<string>();
+        private SaveManager boundSaveManager;
+        private SaveData loadedSave;
 
         private void Awake()
         {
@@ -67,12 +69,43 @@ namespace VillaDelChef.Managers
 
         private void OnDestroy()
         {
+            UnbindSaveManager();
             if (_instance == this) _instance = null;
         }
 
         private void Start()
         {
             LoadFromSave();
+            BindSaveManager();
+        }
+
+        private static SaveManager ResolveSaveManager()
+        {
+            SaveManager manager = SaveManager.ExistingInstance;
+            if (manager == null) manager = SaveManager.Instance;
+            return manager;
+        }
+
+        private void BindSaveManager()
+        {
+            UnbindSaveManager();
+            boundSaveManager = ResolveSaveManager();
+            if (boundSaveManager != null) boundSaveManager.OnLoadGame += HandleSaveLoaded;
+        }
+
+        private void UnbindSaveManager()
+        {
+            if (boundSaveManager != null) boundSaveManager.OnLoadGame -= HandleSaveLoaded;
+            boundSaveManager = null;
+        }
+
+        // QG-13: al cargar una partida se rehidratan las estrellas y se reevalúan las
+        // recetas dependientes de maestría una vez que los datos ya están disponibles.
+        private void HandleSaveLoaded(SaveData save)
+        {
+            // El catálogo aún podría pertenecer a la partida anterior.
+            // RecipeManager reconstruye los desbloqueos en su propio callback.
+            HydrateRecords(save);
         }
 
         public void LoadFromSave()
@@ -85,19 +118,35 @@ namespace VillaDelChef.Managers
         /// se colapsan conservadoramente usando el mayor progreso observado; sumarlas
         /// otorgaría estrellas o recompensas que el jugador no obtuvo realmente.
         /// </summary>
-        public void LoadFromSaveData(SaveData save)
+        internal void HydrateRecords(SaveData save)
         {
             records.Clear();
             processedTransactionTokens.Clear();
+            ReadRecords(save, records);
+            loadedSave = save;
+        }
 
+        public void LoadFromSaveData(SaveData save)
+        {
+            HydrateRecords(save);
+            // QG-13: las estrellas ya están hidratadas; recetas que dependen de maestría
+            // pueden desbloquearse aunque RecipeManager.Start haya corrido antes.
+            // La carga no anuncia recetas ya conocidas: solo sincroniza desbloqueos.
+            RecipeManager recipeManager = RecipeManager.Instance;
+            if (recipeManager != null) recipeManager.EvaluateMasteryUnlocks(false);
+        }
+
+        private static void ReadRecords(SaveData save, Dictionary<string, RecipeMasteryRecord> records)
+        {
             if (save != null && save.recipeMastery != null)
             {
                 foreach (var entry in save.recipeMastery)
                 {
                     if (entry == null || string.IsNullOrEmpty(entry.recipeID)) continue;
 
-                    int servings = Mathf.Max(0,
-                        entry.successfulServings > 0 ? entry.successfulServings : entry.preparationCount);
+                    // Solo las filas antiguas sin lotes usaban preparaciones como servicios.
+                    int servings = Mathf.Max(0, entry.successfulServings > 0 || entry.completedBatches > 0
+                        ? entry.successfulServings : entry.preparationCount);
                     if (records.TryGetValue(entry.recipeID, out RecipeMasteryRecord existing))
                     {
                         existing.successfulServings = Mathf.Max(existing.successfulServings, servings);
@@ -113,6 +162,16 @@ namespace VillaDelChef.Managers
                     };
                 }
             }
+        }
+
+        internal static int TotalStarsForSave(SaveData save)
+        {
+            // Misiones puede cargar antes que maestría, incluso al cambiar de partida.
+            if (_instance != null && ReferenceEquals(_instance.loadedSave, save))
+                return _instance.GetTotalMasteryStars();
+            var snapshot = new Dictionary<string, RecipeMasteryRecord>();
+            ReadRecords(save, snapshot);
+            return SumStars(snapshot);
         }
 
         /// <summary>
@@ -176,7 +235,9 @@ namespace VillaDelChef.Managers
         /// Retorna la suma total de estrellas acumuladas en todas las recetas conocidas.
         /// Este valor es PERMANENTE y se utiliza como requisito para expansiones territoriales.
         /// </summary>
-        public int GetTotalMasteryStars()
+        public int GetTotalMasteryStars() => SumStars(records);
+
+        private static int SumStars(Dictionary<string, RecipeMasteryRecord> records)
         {
             int total = 0;
             foreach (var kvp in records)
@@ -326,14 +387,14 @@ namespace VillaDelChef.Managers
             }
 
             // Notificación visual flotante
-            VillaDelChef.UI.FloatingTextManager.Instance?.Show(
+            if (VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show(
                 $"⭐ ¡Dominio {starVisual}!\n{rankTitle}",
                 Vector3.up * 1.5f,
                 new Color(0.38f, 0.20f, 0.06f)
             );
 
             // Re-evaluar recetas dependientes que pudieran haberse desbloqueado por esta maestría
-            RecipeManager.Instance?.EvaluateMasteryUnlocks();
+            if (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null) recipeManagerRef.EvaluateMasteryUnlocks();
         }
 
         public static string GetRankTitle(int stars)
@@ -353,21 +414,35 @@ namespace VillaDelChef.Managers
         {
             if (data == null) return;
             if (data.recipeMastery == null) data.recipeMastery = new List<RecipeMasteryEntry>();
-            data.recipeMastery.Clear();
+            // RecipeManager actualiza los lotes directamente, incluso después de hidratar
+            // y para recetas que todavía no tienen ningún servicio.
+            var entries = new Dictionary<string, RecipeMasteryEntry>();
+            foreach (var row in data.recipeMastery)
+            {
+                if (row == null || string.IsNullOrEmpty(row.recipeID)) continue;
+                if (!entries.TryGetValue(row.recipeID, out var existing))
+                    entries.Add(row.recipeID, row);
+                else
+                {
+                    existing.completedBatches = Mathf.Max(existing.completedBatches, row.completedBatches);
+                    existing.preparationCount = Mathf.Max(existing.preparationCount, row.preparationCount);
+                }
+            }
 
             foreach (var kvp in records)
             {
                 if (kvp.Value != null)
                 {
-                    data.recipeMastery.Add(new RecipeMasteryEntry
-                    {
-                        recipeID = kvp.Value.recipeID,
-                        successfulServings = kvp.Value.successfulServings,
-                        preparationCount = kvp.Value.successfulServings, // compatibilidad v4
-                        masteryStars = kvp.Value.masteryStars
-                    });
+                    if (!entries.TryGetValue(kvp.Key, out var row))
+                        entries[kvp.Key] = row = new RecipeMasteryEntry { recipeID = kvp.Key };
+                    row.successfulServings = kvp.Value.successfulServings;
+                    if (row.completedBatches == 0)
+                        row.preparationCount = row.successfulServings; // compatibilidad v4
+                    row.masteryStars = kvp.Value.masteryStars;
                 }
             }
+            data.recipeMastery.Clear();
+            data.recipeMastery.AddRange(entries.Values);
         }
 
         private void SyncToSave()

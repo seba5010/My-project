@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.UI.MainMenu;
@@ -17,6 +19,23 @@ namespace VillaDelChef.UI
 
         private static Font cachedCozyFont;
         private static Font cachedModernFont;
+
+        private sealed class TrackedTextEntry
+        {
+            public WeakReference<Text> Target;
+            public int BaseSize;
+            public int MinSize;
+        }
+
+        private static readonly List<TrackedTextEntry> trackedTexts = new List<TrackedTextEntry>();
+
+        /// <summary>
+        /// Se dispara cada vez que cambia la escala tipográfica global (<c>VDC_TextScale</c>).
+        /// </summary>
+        public static event Action<float> OnTextScaleChanged;
+
+        private static void PublishTextScaleChanged(float clamped) =>
+            VillaDelChef.Core.GameEvents.SafeInvokeAction(OnTextScaleChanged, clamped, nameof(OnTextScaleChanged));
 
         /// <summary>
         /// Devuelve el multiplicador de tamaño de texto persistido en <c>PlayerPrefs</c> (VDC-PH-04).
@@ -41,11 +60,73 @@ namespace VillaDelChef.UI
                 : Mathf.Clamp(scale, NormalTextScale, MaxTextScale);
             PlayerPrefs.SetFloat(TextScalePrefsKey, clamped);
             PlayerPrefs.Save();
+            RefreshTrackedTexts();
+            PublishTextScaleChanged(clamped);
         }
 
         public static void SetLargeTextEnabled(bool large)
         {
             SetTextScale(large ? LargeTextScale : NormalTextScale);
+        }
+
+        /// <summary>
+        /// Registra un componente <see cref="Text"/> con su tamaño base para reescalarlo en vivo
+        /// cuando cambie la preferencia <c>VDC_TextScale</c>, sin acumular multiplicadores.
+        /// </summary>
+        public static void RegisterScaledText(Text text, int baseSize, int minSize = 14)
+        {
+            if (text == null || baseSize <= 0) return;
+
+            for (int i = trackedTexts.Count - 1; i >= 0; i--)
+            {
+                if (!trackedTexts[i].Target.TryGetTarget(out Text existing) || existing == null)
+                {
+                    trackedTexts.RemoveAt(i);
+                    continue;
+                }
+
+                if (ReferenceEquals(existing, text))
+                {
+                    trackedTexts[i].BaseSize = baseSize;
+                    trackedTexts[i].MinSize = minSize;
+                    return;
+                }
+            }
+
+            trackedTexts.Add(new TrackedTextEntry
+            {
+                Target = new WeakReference<Text>(text),
+                BaseSize = baseSize,
+                MinSize = minSize
+            });
+        }
+
+        /// <summary>
+        /// Reaplica la escala actual de <c>VDC_TextScale</c> sobre todos los textos vivos registrados.
+        /// </summary>
+        public static int RefreshTrackedTexts()
+        {
+            int updated = 0;
+            for (int i = trackedTexts.Count - 1; i >= 0; i--)
+            {
+                if (!trackedTexts[i].Target.TryGetTarget(out Text text) || text == null)
+                {
+                    trackedTexts.RemoveAt(i);
+                    continue;
+                }
+
+                int targetSize = ScaleFontSize(trackedTexts[i].BaseSize, trackedTexts[i].MinSize);
+                text.fontSize = targetSize;
+                if (text.resizeTextForBestFit)
+                {
+                    // Seguir la escala en ambos sentidos: subir cuando la preferencia crece
+                    // y bajar al volver a Normal, evitando que el máximo quede inflado.
+                    text.resizeTextMaxSize = Mathf.Max(targetSize, text.resizeTextMinSize);
+                }
+                updated++;
+            }
+
+            return updated;
         }
 
         /// <summary>
@@ -75,7 +156,7 @@ namespace VillaDelChef.UI
 
             if (cachedCozyFont == null)
             {
-                cachedCozyFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+                cachedCozyFont = (Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") is var fontRef && fontRef != null ? fontRef : Resources.GetBuiltinResource<Font>("Arial.ttf"));
             }
 
             return cachedCozyFont;
@@ -106,7 +187,11 @@ namespace VillaDelChef.UI
             if (text == null) return;
 
             text.font = GetCozyFont();
-            if (fontSize > 0) text.fontSize = ScaleFontSize(fontSize);
+            if (fontSize > 0)
+            {
+                text.fontSize = ScaleFontSize(fontSize);
+                RegisterScaledText(text, fontSize);
+            }
             if (color.HasValue) text.color = color.Value;
             text.fontStyle = FontStyle.Normal;
             text.raycastTarget = false;
@@ -132,7 +217,11 @@ namespace VillaDelChef.UI
             if (text == null) return;
 
             text.font = GetModernFont();
-            if (fontSize > 0) text.fontSize = ScaleFontSize(fontSize);
+            if (fontSize > 0)
+            {
+                text.fontSize = ScaleFontSize(fontSize);
+                RegisterScaledText(text, fontSize);
+            }
             if (color.HasValue) text.color = color.Value;
             text.fontStyle = FontStyle.Normal;
             text.raycastTarget = false;
@@ -186,7 +275,7 @@ namespace VillaDelChef.UI
             // Asegurar que el botón tenga asignado su targetGraphic y sea el único receptor de raycasts
             if (button.targetGraphic == null)
             {
-                button.targetGraphic = button.GetComponent<Graphic>() ?? button.GetComponentInChildren<Graphic>(true);
+                button.targetGraphic = (button.GetComponent<Graphic>() is var graphicRef && graphicRef != null ? graphicRef : button.GetComponentInChildren<Graphic>(true));
             }
             if (button.targetGraphic != null)
             {
@@ -264,7 +353,7 @@ namespace VillaDelChef.UI
             // DontDestroyOnLoad solo existe en Play Mode; en EditMode (tests, herramientas) lanza excepción.
             if (Application.isPlaying)
             {
-                Object.DontDestroyOnLoad(go);
+                UnityEngine.Object.DontDestroyOnLoad(go);
             }
             return _modalOverlayCanvas;
         }

@@ -89,7 +89,7 @@ namespace VillaDelChef.Narrative
 
         private void HydrateFromSave()
         {
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save == null) return;
 
             // Migración v12 → v13: inicializar albumPostals si no existe
@@ -199,7 +199,7 @@ namespace VillaDelChef.Narrative
             }
 
             _lastCaptureDay = currentDay;
-            SaveManager.Instance?.MarkDirty();
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
 
             Debug.Log($"[AlbumService] 📸 Postal capturada: {postal.postalId} - \"{caption}\"");
             return postal;
@@ -243,7 +243,7 @@ namespace VillaDelChef.Narrative
             int removed = _postals.RemoveAll(p => p.postalId == postalId);
             if (removed > 0)
             {
-                SaveManager.Instance?.MarkDirty();
+                if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
                 Debug.Log($"[AlbumService] Postal {postalId} eliminada.");
                 return true;
             }
@@ -273,7 +273,7 @@ namespace VillaDelChef.Narrative
             _postals.Insert(0, postal);
             while (_postals.Count > MAX_POSTALS) _postals.RemoveAt(_postals.Count - 1);
             _lastCaptureDay = currentDay;
-            SaveManager.Instance?.MarkDirty();
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
 
             return postal;
         }
@@ -283,7 +283,7 @@ namespace VillaDelChef.Narrative
         private bool HasQualifyingMilestoneToday()
         {
             long currentDay = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : 1;
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             var mastery = RecipeMasteryManager.Instance;
             var identity = RestaurantIdentityEvaluator.Instance;
             var expansionMgr = ExpansionManager.Instance;
@@ -379,7 +379,7 @@ namespace VillaDelChef.Narrative
         private string GenerateLayoutHash()
         {
             // Hash del estado actual de la grilla (mobiliario colocado)
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
 
             var hashData = new System.Text.StringBuilder();
 
@@ -400,7 +400,7 @@ namespace VillaDelChef.Narrative
             }
 
             // Añadir nivel y día
-            hashData.Append($"|lvl:{save?.level ?? 1}|day:{WorldClockManager.Instance?.DayOfPlaythrough ?? 1}");
+            hashData.Append($"|lvl:{save?.level ?? 1}|day:{(WorldClockManager.Instance is var worldClockManagerRef && worldClockManagerRef != null ? worldClockManagerRef.DayOfPlaythrough : 1)}");
 
             // Hash simple pero determinístico
             return ComputeSimpleHash(hashData.ToString());
@@ -444,7 +444,7 @@ namespace VillaDelChef.Narrative
         private string GenerateCaptionForToday()
         {
             long currentDay = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : 1;
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             var mastery = RecipeMasteryManager.Instance;
             var identity = RestaurantIdentityEvaluator.Instance;
             var expansionMgr = ExpansionManager.Instance;
@@ -476,8 +476,8 @@ namespace VillaDelChef.Narrative
                         bool alreadyNotified = save.albumNotifiedFlags != null && save.albumNotifiedFlags.Contains(flagKey);
                         if (!alreadyNotified)
                         {
-                            var recipeSO = RecipeManager.Instance?.GetRecipeByID(rec.recipeID);
-                            string name = recipeSO?.recipeName ?? rec.recipeID;
+                            var recipeSO = (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(rec.recipeID) : null);
+                            string name = (recipeSO != null ? recipeSO.recipeName : null) ?? rec.recipeID;
                             captions.Add($"Día {currentDay}: {name} alcanzó 5★. Cuarenta servicios perfeccionando el sazón del Elqui.");
                         }
                     }
@@ -530,8 +530,8 @@ namespace VillaDelChef.Narrative
                         bool alreadyNotified = save.albumNotifiedFlags != null && save.albumNotifiedFlags.Contains(flagKey);
                         if (!alreadyNotified)
                         {
-                            var recipeSO = RecipeManager.Instance?.GetRecipeByID(id);
-                            string name = recipeSO?.recipeName ?? id;
+                            var recipeSO = (RecipeManager.Instance is var recipeManagerRef2 && recipeManagerRef2 != null ? recipeManagerRef2.GetRecipeByID(id) : null);
+                            string name = (recipeSO != null ? recipeSO.recipeName : null) ?? id;
                             captions.Add($"Día {currentDay}: Primer {name} servido. La tradición del valle en nuestra mesa.");
                         }
                     }
@@ -571,14 +571,14 @@ namespace VillaDelChef.Narrative
                     // Marcar todos los flags correspondientes al caption elegido
                     if (chosen.Contains("nivel"))
                     {
-                        int lvl = progression?.CurrentLevel ?? 1;
+                        int lvl = (progression != null ? progression.CurrentLevel : 1);
                         save.albumNotifiedFlags.Add($"album_notified_level_{lvl}");
                     }
                     else if (chosen.Contains("5★") || chosen.Contains("estrellas"))
                     {
-                        foreach (var rec in mastery?.GetAllRecords() ?? new List<RecipeMasteryManager.RecipeMasteryRecord>())
+                        foreach (var rec in (mastery != null ? mastery.GetAllRecords() : null) ?? new List<RecipeMasteryManager.RecipeMasteryRecord>())
                         {
-                            if (rec.masteryStars >= 5 && chosen.Contains(RecipeManager.Instance?.GetRecipeByID(rec.recipeID)?.recipeName ?? ""))
+                            if (rec.masteryStars >= 5 && chosen.Contains((RecipeManager.Instance is var recipeManagerRef3 && recipeManagerRef3 != null ? (recipeManagerRef3.GetRecipeByID(rec.recipeID) is var recipeSORef3 && recipeSORef3 != null ? recipeSORef3.recipeName : null) : null) ?? ""))
                             {
                                 save.albumNotifiedFlags.Add($"album_notified_mastery5_{rec.recipeID}");
                             }
@@ -586,7 +586,7 @@ namespace VillaDelChef.Narrative
                     }
                     else if (chosen.Contains("Identidad"))
                     {
-                        var idStyle = identity?.GetDominantStyle() ?? RestaurantStyle.Mixto;
+                        var idStyle = (identity != null ? identity.GetDominantStyle() : RestaurantStyle.Mixto);
                         save.albumNotifiedFlags.Add($"album_notified_identity_{idStyle}");
                     }
                     else if (chosen.Contains("Expansión") || chosen.Contains("expansión"))
@@ -601,7 +601,7 @@ namespace VillaDelChef.Narrative
                         string[] traditionalRecipes = { "rec_cazuela", "rec_cazuela_vacuno", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada" };
                         foreach (string id in traditionalRecipes)
                         {
-                            if (chosen.Contains(RecipeManager.Instance?.GetRecipeByID(id)?.recipeName ?? ""))
+                            if (chosen.Contains((RecipeManager.Instance is var recipeManagerRef4 && recipeManagerRef4 != null ? (recipeManagerRef4.GetRecipeByID(id) is var recipeSORef4 && recipeSORef4 != null ? recipeSORef4.recipeName : null) : null) ?? ""))
                                 save.albumNotifiedFlags.Add($"album_notified_traditional_{id}");
                         }
                     }
@@ -629,7 +629,7 @@ namespace VillaDelChef.Narrative
         private string GeneratePostalTypeSuffix()
         {
             // Determinar tipo basado en hito del día para ID legible
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             var mastery = RecipeMasteryManager.Instance;
             var identity = RestaurantIdentityEvaluator.Instance;
             var expansionMgr = ExpansionManager.Instance;

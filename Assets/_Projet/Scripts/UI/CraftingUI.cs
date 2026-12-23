@@ -113,6 +113,12 @@ namespace VillaDelChef.UI
 
         private void Update()
         {
+            if (IsOpen() && EscapeRouter.TryConsume(EscapePriority.Panel))
+            {
+                Close();
+                return;
+            }
+
             if (IsOpen() && currentStation != null)
             {
                 if (currentStation.currentState == CraftingState.Crafting)
@@ -148,7 +154,7 @@ namespace VillaDelChef.UI
             // 1. Close Button top-right anchor
             if (closeButton == null)
             {
-                closeButton = root.Find("CloseBtn")?.GetComponent<Button>();
+                closeButton = (root.Find("CloseBtn") is var transformRef && transformRef != null ? transformRef.GetComponent<Button>() : null);
             }
 
             if (closeButton == null)
@@ -167,7 +173,7 @@ namespace VillaDelChef.UI
                     closeRt.anchorMin = new Vector2(1f, 1f);
                     closeRt.anchorMax = new Vector2(1f, 1f);
                     closeRt.pivot = new Vector2(1f, 1f);
-                    closeRt.sizeDelta = new Vector2(46f, 46f);
+                    closeRt.sizeDelta = new Vector2(48f, 48f);
                     closeRt.anchoredPosition = new Vector2(-14f, -14f);
                 }
 
@@ -176,8 +182,8 @@ namespace VillaDelChef.UI
                 {
                     if (img.sprite == null)
                     {
-                        img.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice")
-                                  ?? Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger");
+                        img.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") is var spriteRef && spriteRef != null ? spriteRef
+                                  : Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger"));
                     }
                     if (img.sprite != null) img.type = Image.Type.Sliced;
                     img.color = new Color(0.92f, 0.25f, 0.25f, 1f);
@@ -207,6 +213,7 @@ namespace VillaDelChef.UI
                     txt.alignment = TextAnchor.MiddleCenter;
                     txt.raycastTarget = false;
                 }
+                closeButton.transform.SetAsLastSibling();
             }
 
             // 2. Title top-center
@@ -228,10 +235,10 @@ namespace VillaDelChef.UI
                 stRt.anchorMin = new Vector2(0.5f, 1f);
                 stRt.anchorMax = new Vector2(0.5f, 1f);
                 stRt.pivot = new Vector2(0.5f, 1f);
-                stRt.sizeDelta = new Vector2(600f, 26f);
+                stRt.sizeDelta = new Vector2(600f, 30f);
                 stRt.anchoredPosition = new Vector2(0f, -60f);
                 subtitleText.alignment = TextAnchor.MiddleCenter;
-                UIFontHelper.ApplyCozyStyle(subtitleText, 13, new Color(0.85f, 0.88f, 0.92f), true);
+                UIFontHelper.ApplyCozyStyle(subtitleText, 14, new Color(0.85f, 0.88f, 0.92f), true);
             }
         }
 
@@ -267,9 +274,10 @@ namespace VillaDelChef.UI
                 var recipe = currentStation.currentRecipe;
                 if (recipe != null)
                 {
-                    if (activeProductIcon != null && recipe.icon != null)
+                    if (activeProductIcon != null)
                     {
                         activeProductIcon.sprite = recipe.icon;
+                        activeProductIcon.enabled = recipe.icon != null;
                     }
                     if (activeProductNameText != null)
                     {
@@ -366,6 +374,7 @@ namespace VillaDelChef.UI
 
             Image iconImg = iconObj.GetComponent<Image>();
             if (recipe.icon != null) iconImg.sprite = recipe.icon;
+            iconImg.enabled = recipe.icon != null;
 
             // Name & Output Amount
             GameObject nameObj = new GameObject("Name", typeof(RectTransform), typeof(Text));
@@ -377,8 +386,8 @@ namespace VillaDelChef.UI
             RectTransform nameRt = nameObj.GetComponent<RectTransform>();
             nameRt.anchorMin = new Vector2(0, 0.5f);
             nameRt.anchorMax = new Vector2(0, 0.5f);
-            nameRt.sizeDelta = new Vector2(200, 26);
-            nameRt.anchoredPosition = new Vector2(175, 14);
+            nameRt.sizeDelta = new Vector2(250, 26);
+            nameRt.anchoredPosition = new Vector2(200, 14);
 
             // Requirements line (e.g. "Trigo x2")
             string reqText = "";
@@ -399,26 +408,26 @@ namespace VillaDelChef.UI
             Text reqT = reqObj.GetComponent<Text>();
             reqT.text = reqText;
             Color reqCol = hasAll ? new Color(0.4f, 0.95f, 0.45f) : new Color(0.95f, 0.45f, 0.45f);
-            UIFontHelper.ApplyCozyStyle(reqT, 12, reqCol, true);
+            UIFontHelper.ApplyCozyStyle(reqT, 14, reqCol, true);
             reqT.raycastTarget = false;
             RectTransform reqRt = reqObj.GetComponent<RectTransform>();
             reqRt.anchorMin = new Vector2(0, 0.5f);
             reqRt.anchorMax = new Vector2(0, 0.5f);
-            reqRt.sizeDelta = new Vector2(250, 22);
-            reqRt.anchoredPosition = new Vector2(200, -14);
+            reqRt.sizeDelta = new Vector2(250, 26);
+            reqRt.anchoredPosition = new Vector2(200, -15);
 
             // Time text
             GameObject timeObj = new GameObject("Time", typeof(RectTransform), typeof(Text));
             timeObj.transform.SetParent(card.transform, false);
             Text timeT = timeObj.GetComponent<Text>();
             timeT.text = $"⏱ {recipe.craftTimeSeconds}s";
-            UIFontHelper.ApplyCozyStyle(timeT, 13, new Color(0.7f, 0.85f, 1f), true);
+            UIFontHelper.ApplyCozyStyle(timeT, 14, new Color(0.7f, 0.85f, 1f), true);
             timeT.raycastTarget = false;
             RectTransform timeRt = timeObj.GetComponent<RectTransform>();
             timeRt.anchorMin = new Vector2(1, 0.5f);
             timeRt.anchorMax = new Vector2(1, 0.5f);
-            timeRt.sizeDelta = new Vector2(70, 24);
-            timeRt.anchoredPosition = new Vector2(-120, 0);
+            timeRt.sizeDelta = new Vector2(70, 28);
+            timeRt.anchoredPosition = new Vector2(-135, 0);
 
             // Produce Button
             GameObject btnObj = new GameObject("ProduceBtn", typeof(RectTransform), typeof(Image), typeof(Button));
@@ -426,7 +435,7 @@ namespace VillaDelChef.UI
             RectTransform btnRt = btnObj.GetComponent<RectTransform>();
             btnRt.anchorMin = new Vector2(1, 0.5f);
             btnRt.anchorMax = new Vector2(1, 0.5f);
-            btnRt.sizeDelta = new Vector2(85, 42);
+            btnRt.sizeDelta = new Vector2(85, 48);
             btnRt.anchoredPosition = new Vector2(-52, 0);
 
             Image btnImg = btnObj.GetComponent<Image>();

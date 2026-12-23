@@ -152,7 +152,7 @@ namespace VillaDelChef.Narrative
 
         private void HydrateFromSave()
         {
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save == null) return;
 
             // Migración v12 → v13: inicializar radioHeadlines si no existe
@@ -222,7 +222,7 @@ namespace VillaDelChef.Narrative
             // 2. MAESTRÍA 5 ESTRELLAS ALCANZADA
             foreach (string recipeId in shiftEvents.recipesMastered5StarsToday)
             {
-                var recipe = RecipeManager.Instance?.GetRecipeByID(recipeId);
+                var recipe = (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(recipeId) : null);
                 if (recipe != null)
                 {
                     candidates.Add(new HeadlineCandidate
@@ -322,7 +322,7 @@ namespace VillaDelChef.Narrative
             // 8. RECETA TRADICIONAL SERVIDA POR PRIMERA VEZ
             foreach (string recipeId in shiftEvents.firstTraditionalRecipeServed)
             {
-                var recipe = RecipeManager.Instance?.GetRecipeByID(recipeId);
+                var recipe = (RecipeManager.Instance is var recipeManagerRef2 && recipeManagerRef2 != null ? recipeManagerRef2.GetRecipeByID(recipeId) : null);
                 if (recipe != null)
                 {
                     candidates.Add(new HeadlineCandidate
@@ -420,7 +420,7 @@ namespace VillaDelChef.Narrative
                     var h = _headlines[i];
                     h.isHeard = true;
                     _headlines[i] = h;
-                    SaveManager.Instance?.MarkDirty();
+                    if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
                     Debug.Log($"[CustomRadioManager] Titular {headlineId} marcado como escuchado.");
                     return;
                 }
@@ -463,7 +463,7 @@ namespace VillaDelChef.Narrative
                 day = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : 1,
             };
 
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             var mastery = RecipeMasteryManager.Instance;
             var identity = RestaurantIdentityEvaluator.Instance;
             var questMgr = QuestManager.Instance;
@@ -480,7 +480,7 @@ namespace VillaDelChef.Narrative
                 var records = mastery.GetAllRecords();
                 foreach (var rec in records)
                 {
-                    var recipeSO = RecipeManager.Instance?.GetRecipeByID(rec.recipeID);
+                    var recipeSO = (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(rec.recipeID) : null);
                     if (recipeSO != null && recipeSO.requiredStation == StationType.Horno)
                     {
                         if (rec.successfulServings > 0)
@@ -565,8 +565,8 @@ namespace VillaDelChef.Narrative
                             if (rec.successfulServings > maxServings)
                             {
                                 maxServings = rec.successfulServings;
-                                var recipeSO = RecipeManager.Instance?.GetRecipeByID(rec.recipeID);
-                                data.firstDishName = recipeSO?.recipeName ?? rec.recipeID;
+                                var recipeSO = (RecipeManager.Instance is var recipeManagerRef2 && recipeManagerRef2 != null ? recipeManagerRef2.GetRecipeByID(rec.recipeID) : null);
+                                data.firstDishName = (recipeSO != null ? recipeSO.recipeName : null) ?? rec.recipeID;
                             }
                         }
                     }
@@ -612,7 +612,7 @@ namespace VillaDelChef.Narrative
             data.firstTraditionalRecipeServed = new List<string>();
             if (mastery != null)
             {
-                string[] traditionalRecipes = { "rec_cazuela", "rec_cazuela_vacuno", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada", "rec_lentejas_longaniza", "rec_asado_parrillero", "rec_costillar_cerdo" };
+                string[] traditionalRecipes = { "rec_cazuela", "rec_cazuela_vacuno", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada", "rec_lentejas_con_longaniza", "rec_asado_parrillero", "rec_costillar_de_cerdo" };
                 foreach (string id in traditionalRecipes)
                 {
                     var rec = mastery.GetAllRecords().Find(r => r.recipeID == id);
@@ -700,7 +700,7 @@ namespace VillaDelChef.Narrative
             }
 
             // Marcar flags como notificados para no repetir
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 if (save.radioNotifiedFlags == null) save.radioNotifiedFlags = new List<string>();
@@ -711,7 +711,7 @@ namespace VillaDelChef.Narrative
                 }
             }
 
-            SaveManager.Instance?.MarkDirty();
+            if (SaveManager.Instance is var saveManagerRef2 && saveManagerRef2 != null) saveManagerRef2.MarkDirty();
             Debug.Log($"[CustomRadioManager] Nuevo titular: {headline.text.Substring(0, Math.Min(50, headline.text.Length))}...");
         }
 

@@ -1,0 +1,850 @@
+{
+  "version": 1,
+  "historyId": "08a3d193-203e-4c70-ac98-500e3e2b8a0a",
+  "currentRevision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+  "pendingChanges": false,
+  "files": {
+    "assets/audio/coin_clink.wav": {
+      "hash": "6ce881cfb1eb851296f2e7d57979ae01a8caa2b9310f926b6b7be6da96a6d612",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\6c\\6ce881cfb1eb851296f2e7d57979ae01a8caa2b9310f926b6b7be6da96a6d612"
+    },
+    "assets/audio/cooking_sizzle.wav": {
+      "hash": "b269da58dec40d85d73fb71f7844eb5e1424c0818105ea53e496455156efc578",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\b2\\b269da58dec40d85d73fb71f7844eb5e1424c0818105ea53e496455156efc578"
+    },
+    "assets/audio/dish_ready.wav": {
+      "hash": "1c06407774bc11eeb89d01bede5a9ce811fdd7d9a07291d5723350b841a3153a",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\1c\\1c06407774bc11eeb89d01bede5a9ce811fdd7d9a07291d5723350b841a3153a"
+    },
+    "assets/audio/door_open.wav": {
+      "hash": "eca6d6c1ef93c6496746de64b2f66d4bcb3378aafc330f9a0e5d1128742f63c2",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\ec\\eca6d6c1ef93c6496746de64b2f66d4bcb3378aafc330f9a0e5d1128742f63c2"
+    },
+    "assets/audio/impact.wav": {
+      "hash": "5395633f15a975f6ddf1b62a7e5f8bbd4b048bdd4473591c1f1cc460e39f3be7",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\53\\5395633f15a975f6ddf1b62a7e5f8bbd4b048bdd4473591c1f1cc460e39f3be7"
+    },
+    "assets/audio/level_up.wav": {
+      "hash": "6f2ddbfdf3890c0d31687eef55944977210cdccc358e81c03b61350df621c41b",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\6f\\6f2ddbfdf3890c0d31687eef55944977210cdccc358e81c03b61350df621c41b"
+    },
+    "assets/audio/touch_pop.wav": {
+      "hash": "c6528a3bc68c0531f200852985ccef2a1cc9a32369fd0e3c9b40cdba95f8d57e",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\c6\\c6528a3bc68c0531f200852985ccef2a1cc9a32369fd0e3c9b40cdba95f8d57e"
+    },
+    "assets/audio/whoosh_a.wav": {
+      "hash": "a678d1b0ad9a6606f91c809bddef1dcef39ae66148cfd5e1f36e06dd3e14b3a7",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\a6\\a678d1b0ad9a6606f91c809bddef1dcef39ae66148cfd5e1f36e06dd3e14b3a7"
+    },
+    "assets/audio/whoosh_b.wav": {
+      "hash": "ad9d13a85f895375cd3639885fe9f697dcf7775b0013df37f0be36e797e7b7f5",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\ad\\ad9d13a85f895375cd3639885fe9f697dcf7775b0013df37f0be36e797e7b7f5"
+    },
+    "assets/chibi/andrea_cheer.png": {
+      "hash": "8269bf1369ee9e6493e83ad020e5e3fc35254657275850027c5013d6cc73c92d",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\82\\8269bf1369ee9e6493e83ad020e5e3fc35254657275850027c5013d6cc73c92d"
+    },
+    "assets/chibi/andrea_front.png": {
+      "hash": "e2250ad7f0f5c75a19bf802deb2939ef478c2d8688cdce64f82c4e9c8e64be15",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\e2\\e2250ad7f0f5c75a19bf802deb2939ef478c2d8688cdce64f82c4e9c8e64be15"
+    },
+    "assets/chibi/chef_plate.png": {
+      "hash": "cdc179f0324e77038501b3177347ba80f357b86fb009ec1075941ed8333833b8",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\cd\\cdc179f0324e77038501b3177347ba80f357b86fb009ec1075941ed8333833b8"
+    },
+    "assets/chibi/mario_cheer.png": {
+      "hash": "383f1c44fb74b7ef8f4022bca8e5e29ca7c928bb9bd0ee65fa3a1ee77727466c",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\38\\383f1c44fb74b7ef8f4022bca8e5e29ca7c928bb9bd0ee65fa3a1ee77727466c"
+    },
+    "assets/chibi/millaray_cheer.png": {
+      "hash": "8c8926c7fe638774e28feb36c8118df4ba95642f45562943c3f35eb523deff23",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\8c\\8c8926c7fe638774e28feb36c8118df4ba95642f45562943c3f35eb523deff23"
+    },
+    "assets/chibi/nico_cheer.png": {
+      "hash": "828db75ab4fa803ff71050f471d2dc0db03349766ecfddd4733888d0f6c686a2",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\82\\828db75ab4fa803ff71050f471d2dc0db03349766ecfddd4733888d0f6c686a2"
+    },
+    "assets/chibi/seba_cheer.png": {
+      "hash": "c68e23236dbea3dd2ca97b31ba60b79943beaeafa2ea88d662b72bf74cced674",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\c6\\c68e23236dbea3dd2ca97b31ba60b79943beaeafa2ea88d662b72bf74cced674"
+    },
+    "assets/clips/LEEME_CLIPS.txt": {
+      "hash": "da1d5d8b8084067b01b90f6bac272aa3963e1e275783f273b7bb977efa799dbe",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\da\\da1d5d8b8084067b01b90f6bac272aa3963e1e275783f273b7bb977efa799dbe"
+    },
+    "assets/fallbacks/bg_cocina_blur.png": {
+      "hash": "eeb8580670c7dc609d2c5cb7791b4e5881a8db851c91709ee0c8e97d73a10e24",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\ee\\eeb8580670c7dc609d2c5cb7791b4e5881a8db851c91709ee0c8e97d73a10e24"
+    },
+    "assets/fallbacks/g01_apertura.png": {
+      "hash": "757f1fa601c449e531fe5439c2b5411a911bda33e2c116763003225e36a2f582",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\75\\757f1fa601c449e531fe5439c2b5411a911bda33e2c116763003225e36a2f582"
+    },
+    "assets/fallbacks/g02_cocina.png": {
+      "hash": "629bfb7d80ecd2d356491576ad3d76ded3a36f8d28f05977a528f61654da9c1f",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\62\\629bfb7d80ecd2d356491576ad3d76ded3a36f8d28f05977a528f61654da9c1f"
+    },
+    "assets/fallbacks/g03_impacientes.png": {
+      "hash": "e92f83ae670cdbc46ac4e46686e77cd4634af95f43e5175225ab267e49c7aa57",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\e9\\e92f83ae670cdbc46ac4e46686e77cd4634af95f43e5175225ab267e49c7aa57"
+    },
+    "assets/fallbacks/g04_servir_cobrar.png": {
+      "hash": "3e16953a7480bf03dcb8f847ebff2e8db2a43aa9f09ddddd13b793217854d0d1",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\3e\\3e16953a7480bf03dcb8f847ebff2e8db2a43aa9f09ddddd13b793217854d0d1"
+    },
+    "assets/fallbacks/g05_telefono.png": {
+      "hash": "20d187acb67437a1e6dc47ba777799e9bbcc81e2e37ee57e478f651a010d0c94",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\20\\20d187acb67437a1e6dc47ba777799e9bbcc81e2e37ee57e478f651a010d0c94"
+    },
+    "assets/fallbacks/g06_resumen_dia.png": {
+      "hash": "3ab3d578acc90a2f361a9410e874af20a59104bef8f47472b04b09feeb510526",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\3a\\3ab3d578acc90a2f361a9410e874af20a59104bef8f47472b04b09feeb510526"
+    },
+    "assets/fallbacks/g07_construccion.png": {
+      "hash": "88d6b6f82dbecdd1abb41f46cdefc3c597b530acdc6b82e3be810d3d6c525886",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\88\\88d6b6f82dbecdd1abb41f46cdefc3c597b530acdc6b82e3be810d3d6c525886"
+    },
+    "assets/fonts/Fredoka-Bold.ttf": {
+      "hash": "2ba02e68b152868aef9ba28e24b3648c7d457fe6f25c761f2c2c53fb61a73fc8",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\2b\\2ba02e68b152868aef9ba28e24b3648c7d457fe6f25c761f2c2c53fb61a73fc8"
+    },
+    "assets/food/rec_cazuela.png": {
+      "hash": "c9c05b573289d66b77de87499c50c7e805b5829fd1459d2d073b6f214d92294f",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\c9\\c9c05b573289d66b77de87499c50c7e805b5829fd1459d2d073b6f214d92294f"
+    },
+    "assets/food/rec_charquican.png": {
+      "hash": "8b041dded88f83b5425393cf9eac2163389aa911b603b8f4132f2f21a520c8a2",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\8b\\8b041dded88f83b5425393cf9eac2163389aa911b603b8f4132f2f21a520c8a2"
+    },
+    "assets/food/rec_completo_italiano.png": {
+      "hash": "96b53fe8a8abad961ea22bd75599bf9404d97cb875a81e05838091e205361622",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\96\\96b53fe8a8abad961ea22bd75599bf9404d97cb875a81e05838091e205361622"
+    },
+    "assets/food/rec_empanada_pino.png": {
+      "hash": "3448023d40616523548dc2ad860d6a4414b43fc58bb01a0a69c6b77a70cff8d4",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\34\\3448023d40616523548dc2ad860d6a4414b43fc58bb01a0a69c6b77a70cff8d4"
+    },
+    "assets/food/rec_humitas.png": {
+      "hash": "110b9410a92bcf7eecafcaa8730b790a573d17628139a9c4336e074efe432466",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\11\\110b9410a92bcf7eecafcaa8730b790a573d17628139a9c4336e074efe432466"
+    },
+    "assets/food/rec_mote_huesillos.png": {
+      "hash": "1d2ad16160f81314472628a09a79e2f707548178c918d2198ee8faf6444a9f69",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\1d\\1d2ad16160f81314472628a09a79e2f707548178c918d2198ee8faf6444a9f69"
+    },
+    "assets/food/rec_pan_amasado.png": {
+      "hash": "8d28f7459ed8401083b02dc3db958ae3d8a8ee2d55be7ff75b36bb856815484e",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\8d\\8d28f7459ed8401083b02dc3db958ae3d8a8ee2d55be7ff75b36bb856815484e"
+    },
+    "assets/food/rec_pastel_choclo.png": {
+      "hash": "341c2fd8ca9e6300e029456fb179d40c531c61269d7b048b7200f2a05f757767",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\34\\341c2fd8ca9e6300e029456fb179d40c531c61269d7b048b7200f2a05f757767"
+    },
+    "assets/food/rec_sopaipillas_pasadas.png": {
+      "hash": "8559316ff9fa578ca754e7470a809f61c978ba5dfe50a374da3f592a4503995d",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\85\\8559316ff9fa578ca754e7470a809f61c978ba5dfe50a374da3f592a4503995d"
+    },
+    "assets/ui/exp_crafting.png": {
+      "hash": "a48d622bc87d152e24b110b7e05139643c31f10792184726b914665adba0eaa0",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\a4\\a48d622bc87d152e24b110b7e05139643c31f10792184726b914665adba0eaa0"
+    },
+    "assets/ui/exp_crops.png": {
+      "hash": "a988ff69c714e9b42900b536e5a2351bf2c566d1dbdf0afa882ce95cfb5cbe31",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\a9\\a988ff69c714e9b42900b536e5a2351bf2c566d1dbdf0afa882ce95cfb5cbe31"
+    },
+    "assets/ui/exp_market.png": {
+      "hash": "d4f36b127c44164a8fab48031453f2d2b68831639852c78e155a94ff3f9646c0",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\d4\\d4f36b127c44164a8fab48031453f2d2b68831639852c78e155a94ff3f9646c0"
+    },
+    "assets/ui/exp_terrace.png": {
+      "hash": "651e1a9b1f10714b2758d779cfc43244a4646890470a022bb3c5f5dba2649317",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\65\\651e1a9b1f10714b2758d779cfc43244a4646890470a022bb3c5f5dba2649317"
+    },
+    "assets/ui/ui_icon_coin_3d.png": {
+      "hash": "803fef84db2cb963896c35a512f5f835a021426f45ad6a05e47b621c764cdfad",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\80\\803fef84db2cb963896c35a512f5f835a021426f45ad6a05e47b621c764cdfad"
+    },
+    "assets/ui/ui_icon_heart_3d.png": {
+      "hash": "9792f52f08541c6e13458b35a9d6ffc4b8331ba73a8df5d702ec1e8eff1da795",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\97\\9792f52f08541c6e13458b35a9d6ffc4b8331ba73a8df5d702ec1e8eff1da795"
+    },
+    "compositions/cierre.html": {
+      "hash": "a2aca782012caa3143cc8b77249a861fd825da5bc673a5662e1fb783c2c574d6",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\a2\\a2aca782012caa3143cc8b77249a861fd825da5bc673a5662e1fb783c2c574d6"
+    },
+    "compositions/cocina.html": {
+      "hash": "2a64f04f9468d0c3597b77b67ddf80130165b09125003d7a29c385c9882f0afc",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\2a\\2a64f04f9468d0c3597b77b67ddf80130165b09125003d7a29c385c9882f0afc"
+    },
+    "compositions/construccion.html": {
+      "hash": "547519a89b6fb9d689aca4f8b3cba8faeaf3819c3e2dbb8705b917adb62ebb83",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\54\\547519a89b6fb9d689aca4f8b3cba8faeaf3819c3e2dbb8705b917adb62ebb83"
+    },
+    "compositions/hook.html": {
+      "hash": "ac8a9c5347a2e649068b8972c34e0431d3e80c7bc352ce4c70ee6ff2fd09a5c5",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\ac\\ac8a9c5347a2e649068b8972c34e0431d3e80c7bc352ce4c70ee6ff2fd09a5c5"
+    },
+    "compositions/platos.html": {
+      "hash": "8969ef53933713a1f6620bc3a654081bab996907b95bc6c1206ec4582a19e2b2",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\89\\8969ef53933713a1f6620bc3a654081bab996907b95bc6c1206ec4582a19e2b2"
+    },
+    "compositions/servir.html": {
+      "hash": "4aa17bb5d372d5f71c1ef7429bbc128fb0b4d1fee5b60b4e89ecc718efa1879c",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\4a\\4aa17bb5d372d5f71c1ef7429bbc128fb0b4d1fee5b60b4e89ecc718efa1879c"
+    },
+    "compositions/telefono.html": {
+      "hash": "349f0d58a74c8ac6d7d936f39b1b9524da6eb491e6d184446a638fc92a6bf38f",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\34\\349f0d58a74c8ac6d7d936f39b1b9524da6eb491e6d184446a638fc92a6bf38f"
+    },
+    "construir_gameplay.py": {
+      "hash": "eb8c379c3988653bdaaf4f5ab089c05a14c0e222468b39a3d255b1575bf6b6c6",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\eb\\eb8c379c3988653bdaaf4f5ab089c05a14c0e222468b39a3d255b1575bf6b6c6"
+    },
+    "hyperframes.json": {
+      "hash": "61b3eea3fcd0116e0a72196181c949bacac07636354e485f0c1737b07847e243",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\61\\61b3eea3fcd0116e0a72196181c949bacac07636354e485f0c1737b07847e243"
+    },
+    "index.html": {
+      "hash": "97010fc49a5ec703b59c57184656273a31bc1202f102d39002ea630f65baa4a4",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\97\\97010fc49a5ec703b59c57184656273a31bc1202f102d39002ea630f65baa4a4"
+    },
+    "assets/art/keyart.png": {
+      "hash": "950235942cc1a74de57793f1f79d059da110de3b52c5c22927fc501a39b477be",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\95\\950235942cc1a74de57793f1f79d059da110de3b52c5c22927fc501a39b477be"
+    },
+    "assets/audio/hora_pico.mp3": {
+      "hash": "65274892e3bdf84fb2585a41961651f302283870e2c02632f065c662db64cb86",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\65\\65274892e3bdf84fb2585a41961651f302283870e2c02632f065c662db64cb86"
+    }
+  },
+  "revisions": {
+    "ea56d51a-7d7f-4a62-94eb-46bb907d7000": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798047327671,
+      "endedAt": 1798047328231,
+      "files": {
+        "compositions/construccion.html": {
+          "before": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\92\\92daca5c328555dee526a95db4f1a37c1bb0ee33eca8561397d770ed9d8fc005",
+          "after": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\7a\\7a7050bb74225a494a1ad65c476e79d11d2111954a4b5f01c65ee2ad92da10ef"
+        },
+        "compositions/platos.html": {
+          "before": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\77\\7768fb0d8955f23ec960fa311e611919e1c920a212f725359812a605567904ad",
+          "after": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\fe\\fead03b2c857f4585015bf40a5b98dd49c53176066484abc1b8fa9a9f2e0f20f"
+        },
+        "construir_gameplay.py": {
+          "before": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\35\\3546f9438945084471cd7979f3f6f175d6177ede2b83f5f2b1790583dd9cf4cb",
+          "after": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\55\\55c78a0ceae8314570456cdee8a2284832d0cbba0c9ac788eaf1b38581d2ad38"
+        }
+      }
+    },
+    "11e5ceee-f499-40dc-b678-332a9f592ebe": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798047429566,
+      "endedAt": 1798047429649,
+      "files": {
+        "compositions/platos.html": {
+          "before": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\fe\\fead03b2c857f4585015bf40a5b98dd49c53176066484abc1b8fa9a9f2e0f20f",
+          "after": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\5d\\5de66acdc8cd7bd1de552594702c88dccc9db340a4652164c6b058b109278cdc"
+        },
+        "construir_gameplay.py": {
+          "before": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\55\\55c78a0ceae8314570456cdee8a2284832d0cbba0c9ac788eaf1b38581d2ad38",
+          "after": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\21\\21ea84c59daa70e6327d6253cd9ac4ef6653a6c75badc3c707ad58a272f093a7"
+        }
+      }
+    },
+    "17e7fa40-6f5a-4c9d-ada0-84687fb59fac": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798047729213,
+      "endedAt": 1798047731242,
+      "files": {
+        "compositions/cierre.html": {
+          "before": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\ba\\ba5832dc11303b6e9e720ae200bc43f888dc0f0e395714ec610467a660473598",
+          "after": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\a2\\a2aca782012caa3143cc8b77249a861fd825da5bc673a5662e1fb783c2c574d6"
+        },
+        "compositions/cocina.html": {
+          "before": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\97\\972a597e3a29e15a3634df5ed3f70d92fea79cbcb750eacf3c2a0784de32a081",
+          "after": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\2a\\2a64f04f9468d0c3597b77b67ddf80130165b09125003d7a29c385c9882f0afc"
+        },
+        "compositions/construccion.html": {
+          "before": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\7a\\7a7050bb74225a494a1ad65c476e79d11d2111954a4b5f01c65ee2ad92da10ef",
+          "after": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\54\\547519a89b6fb9d689aca4f8b3cba8faeaf3819c3e2dbb8705b917adb62ebb83"
+        },
+        "compositions/hook.html": {
+          "before": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\31\\31003b8476ab941d51eb3175e479bf4d432fab05ee55492ed432a450a7b93904",
+          "after": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\ac\\ac8a9c5347a2e649068b8972c34e0431d3e80c7bc352ce4c70ee6ff2fd09a5c5"
+        },
+        "compositions/platos.html": {
+          "before": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\5d\\5de66acdc8cd7bd1de552594702c88dccc9db340a4652164c6b058b109278cdc",
+          "after": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\89\\8969ef53933713a1f6620bc3a654081bab996907b95bc6c1206ec4582a19e2b2"
+        },
+        "compositions/servir.html": {
+          "before": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\e1\\e1e8ba8a6a41dcfa226671a3e8f8b926f28344569f9a4b58401cc1684dff177c",
+          "after": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\4a\\4aa17bb5d372d5f71c1ef7429bbc128fb0b4d1fee5b60b4e89ecc718efa1879c"
+        },
+        "compositions/telefono.html": {
+          "before": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\7c\\7cad8b8b6b43bccfd138c05dd76efd72f1f6a9529660c5c142f742b2d6b86cbe",
+          "after": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\34\\349f0d58a74c8ac6d7d936f39b1b9524da6eb491e6d184446a638fc92a6bf38f"
+        },
+        "construir_gameplay.py": {
+          "before": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\21\\21ea84c59daa70e6327d6253cd9ac4ef6653a6c75badc3c707ad58a272f093a7",
+          "after": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\eb\\eb8c379c3988653bdaaf4f5ab089c05a14c0e222468b39a3d255b1575bf6b6c6"
+        },
+        "index.html": {
+          "before": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\bd\\bd1552a068fc2dc89faf95352ec00ae17275b8497427a31b2738dead4dc3c69f",
+          "after": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\08a3d193-203e-4c70-ac98-500e3e2b8a0a\\blobs\\97\\97010fc49a5ec703b59c57184656273a31bc1202f102d39002ea630f65baa4a4"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+      "id": "8826cfcc-8198-424d-95c2-97eaa37edd35"
+    },
+    "revisions": {
+      "ea56d51a-7d7f-4a62-94eb-46bb907d7000": [
+        {
+          "id": "c33cb36c-ada8-47dc-ad6e-84c19a27634a",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798047347407,
+          "contentHash": "42c2a2c00545c74a049367df1465b7002b4b8f1e75024e58da063ed31b921dd7",
+          "revision": "ea56d51a-7d7f-4a62-94eb-46bb907d7000",
+          "inputFingerprint": "ecb8509c46145e03c0c63c13f5ef58e65c804e497e622d5884b55064ab859e05",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "631c3b9b-cf99-4613-95d4-2fbac4913825"
+        }
+      ],
+      "17e7fa40-6f5a-4c9d-ada0-84687fb59fac": [
+        {
+          "id": "8826cfcc-8198-424d-95c2-97eaa37edd35",
+          "scope": "project",
+          "report": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\.hyperframes\\artifacts\\checks\\8826cfcc-8198-424d-95c2-97eaa37edd35.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798047744330,
+          "contentHash": "2e3c38bbb21b1500d9d22d0864b6d0a6ba24769a8f3e31f54585a38634be66eb",
+          "revision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+          "inputFingerprint": "61d3ce1300cd44ff9ce9f08f2fde48f307292b76c9b9037a6b5de1e778f34edd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "48c13e23-8b67-4d49-a3e7-ccebb719eab0",
+        "scope": "project",
+        "report": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\.hyperframes\\artifacts\\checks\\48c13e23-8b67-4d49-a3e7-ccebb719eab0.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "faces": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1798047263707,
+        "contentHash": "36e5252014eb9796ab3eb7ede8841a83dc764e611b391b41dd2e8820d8d27209",
+        "revision": null,
+        "inputFingerprint": "298b48cdd031c72e9f521285fcfc2a89f6d249088c2f8c1d30bd7c0ddbf4b863",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+      "id": "f7502b9e-7ae9-461f-99de-25eaa1738e5b-9"
+    },
+    "revisions": {
+      "ea56d51a-7d7f-4a62-94eb-46bb907d7000": [
+        {
+          "scope": "full",
+          "id": "0314e0b2-21f9-4578-8de1-d8495b5581c6-0",
+          "time": 1.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047358246,
+          "contentHash": "4e19db6bf6445b1780b6fdad83b4f41ee0abbe27187ad1643fa3b930299b3b24",
+          "revision": "ea56d51a-7d7f-4a62-94eb-46bb907d7000",
+          "inputFingerprint": "ecb8509c46145e03c0c63c13f5ef58e65c804e497e622d5884b55064ab859e05",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "631c3b9b-cf99-4613-95d4-2fbac4913825"
+        },
+        {
+          "scope": "full",
+          "id": "0314e0b2-21f9-4578-8de1-d8495b5581c6-1",
+          "time": 5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047358246,
+          "contentHash": "243eb0e3d2a441486bbf529530207076d60e8bdaf85035c234991ad20f8896b0",
+          "revision": "ea56d51a-7d7f-4a62-94eb-46bb907d7000",
+          "inputFingerprint": "ecb8509c46145e03c0c63c13f5ef58e65c804e497e622d5884b55064ab859e05",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "631c3b9b-cf99-4613-95d4-2fbac4913825"
+        },
+        {
+          "scope": "full",
+          "id": "0314e0b2-21f9-4578-8de1-d8495b5581c6-2",
+          "time": 8.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047358246,
+          "contentHash": "dbe93ab71424cbee04a92f3ccbbd727366c7a61c69b404bf084f4a68a419e3bf",
+          "revision": "ea56d51a-7d7f-4a62-94eb-46bb907d7000",
+          "inputFingerprint": "ecb8509c46145e03c0c63c13f5ef58e65c804e497e622d5884b55064ab859e05",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "631c3b9b-cf99-4613-95d4-2fbac4913825"
+        },
+        {
+          "scope": "full",
+          "id": "0314e0b2-21f9-4578-8de1-d8495b5581c6-3",
+          "time": 12.8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047358247,
+          "contentHash": "d76c84486a23ad051ff02d20f5fd4841bbb57f75036a6dea5da71fe44f2efd8d",
+          "revision": "ea56d51a-7d7f-4a62-94eb-46bb907d7000",
+          "inputFingerprint": "ecb8509c46145e03c0c63c13f5ef58e65c804e497e622d5884b55064ab859e05",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "631c3b9b-cf99-4613-95d4-2fbac4913825"
+        },
+        {
+          "scope": "full",
+          "id": "0314e0b2-21f9-4578-8de1-d8495b5581c6-4",
+          "time": 17.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047358247,
+          "contentHash": "bf9e83d89a5f7785176422cf0cc2ea2508d96689d0193908af252c398673367c",
+          "revision": "ea56d51a-7d7f-4a62-94eb-46bb907d7000",
+          "inputFingerprint": "ecb8509c46145e03c0c63c13f5ef58e65c804e497e622d5884b55064ab859e05",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "631c3b9b-cf99-4613-95d4-2fbac4913825"
+        },
+        {
+          "scope": "full",
+          "id": "0314e0b2-21f9-4578-8de1-d8495b5581c6-5",
+          "time": 22.2,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047358248,
+          "contentHash": "6d966ad38d06c09a2655689356599ac0d69208cc4155ac8bd79fbf8a635d9dd4",
+          "revision": "ea56d51a-7d7f-4a62-94eb-46bb907d7000",
+          "inputFingerprint": "ecb8509c46145e03c0c63c13f5ef58e65c804e497e622d5884b55064ab859e05",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "631c3b9b-cf99-4613-95d4-2fbac4913825"
+        },
+        {
+          "scope": "full",
+          "id": "0314e0b2-21f9-4578-8de1-d8495b5581c6-6",
+          "time": 25.8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047358248,
+          "contentHash": "4f2981dbb15544a99ca51caa722ba5fedc006b6cc01e4727c9e4183bac385ba4",
+          "revision": "ea56d51a-7d7f-4a62-94eb-46bb907d7000",
+          "inputFingerprint": "ecb8509c46145e03c0c63c13f5ef58e65c804e497e622d5884b55064ab859e05",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "631c3b9b-cf99-4613-95d4-2fbac4913825"
+        },
+        {
+          "scope": "full",
+          "id": "0314e0b2-21f9-4578-8de1-d8495b5581c6-7",
+          "time": 30,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047358249,
+          "contentHash": "f7c80a8316c2dff14add9e3965612d6c3b28f580fcc110599e4150ee3fc514ac",
+          "revision": "ea56d51a-7d7f-4a62-94eb-46bb907d7000",
+          "inputFingerprint": "ecb8509c46145e03c0c63c13f5ef58e65c804e497e622d5884b55064ab859e05",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "631c3b9b-cf99-4613-95d4-2fbac4913825"
+        },
+        {
+          "scope": "full",
+          "id": "0314e0b2-21f9-4578-8de1-d8495b5581c6-8",
+          "time": 33.25,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047358250,
+          "contentHash": "a16e3876f4490243c5bc975f621c0998639205ac1b147bc9470b875591401f2e",
+          "revision": "ea56d51a-7d7f-4a62-94eb-46bb907d7000",
+          "inputFingerprint": "ecb8509c46145e03c0c63c13f5ef58e65c804e497e622d5884b55064ab859e05",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "631c3b9b-cf99-4613-95d4-2fbac4913825"
+        }
+      ],
+      "17e7fa40-6f5a-4c9d-ada0-84687fb59fac": [
+        {
+          "scope": "full",
+          "id": "f7502b9e-7ae9-461f-99de-25eaa1738e5b-0",
+          "image": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\.hyperframes\\artifacts\\snapshots\\c4b3fd85-b710-46cd-a4a3-5f9d72ab3867\\frame-00-at-1.8s.png",
+          "time": 1.8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047760508,
+          "contentHash": "bd6e085a2e75694876ac22271ae2511288867d63672e28a707b12d5469fa1337",
+          "revision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+          "inputFingerprint": "61d3ce1300cd44ff9ce9f08f2fde48f307292b76c9b9037a6b5de1e778f34edd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "f7502b9e-7ae9-461f-99de-25eaa1738e5b-1",
+          "image": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\.hyperframes\\artifacts\\snapshots\\c4b3fd85-b710-46cd-a4a3-5f9d72ab3867\\frame-01-at-5.2s.png",
+          "time": 5.2,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047760508,
+          "contentHash": "36373050a6aee293ab6a8c9e3e4e8129bd5d6b8f8eeb06c4dee2d3609acb998e",
+          "revision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+          "inputFingerprint": "61d3ce1300cd44ff9ce9f08f2fde48f307292b76c9b9037a6b5de1e778f34edd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "f7502b9e-7ae9-461f-99de-25eaa1738e5b-2",
+          "image": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\.hyperframes\\artifacts\\snapshots\\c4b3fd85-b710-46cd-a4a3-5f9d72ab3867\\frame-02-at-8.6s.png",
+          "time": 8.6,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047760509,
+          "contentHash": "ee96e6ed7e9213c107f20579150d4f50d64da4b2a51811e8177c1fe3b1c6fb7a",
+          "revision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+          "inputFingerprint": "61d3ce1300cd44ff9ce9f08f2fde48f307292b76c9b9037a6b5de1e778f34edd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "f7502b9e-7ae9-461f-99de-25eaa1738e5b-3",
+          "image": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\.hyperframes\\artifacts\\snapshots\\c4b3fd85-b710-46cd-a4a3-5f9d72ab3867\\frame-03-at-11.8s.png",
+          "time": 11.8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047760509,
+          "contentHash": "12e13e9b6e0bd6646a9ce22509d7e357e8f65bcd26bc8d3c0391a879e6d39cbb",
+          "revision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+          "inputFingerprint": "61d3ce1300cd44ff9ce9f08f2fde48f307292b76c9b9037a6b5de1e778f34edd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "f7502b9e-7ae9-461f-99de-25eaa1738e5b-4",
+          "image": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\.hyperframes\\artifacts\\snapshots\\c4b3fd85-b710-46cd-a4a3-5f9d72ab3867\\frame-04-at-13.6s.png",
+          "time": 13.6,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047760509,
+          "contentHash": "874c532edb56fb2230a4e50bb1aa57d40ab0cee83308a7cbb922740d9224d7d5",
+          "revision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+          "inputFingerprint": "61d3ce1300cd44ff9ce9f08f2fde48f307292b76c9b9037a6b5de1e778f34edd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "f7502b9e-7ae9-461f-99de-25eaa1738e5b-5",
+          "image": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\.hyperframes\\artifacts\\snapshots\\c4b3fd85-b710-46cd-a4a3-5f9d72ab3867\\frame-05-at-18s.png",
+          "time": 18,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047760509,
+          "contentHash": "90f68f3f9af2f3ccfead3a6155177177b6676f61526b1b17963225a7c066ad37",
+          "revision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+          "inputFingerprint": "61d3ce1300cd44ff9ce9f08f2fde48f307292b76c9b9037a6b5de1e778f34edd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "f7502b9e-7ae9-461f-99de-25eaa1738e5b-6",
+          "image": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\.hyperframes\\artifacts\\snapshots\\c4b3fd85-b710-46cd-a4a3-5f9d72ab3867\\frame-06-at-22.4s.png",
+          "time": 22.4,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047760510,
+          "contentHash": "0b1216a64b63935e6dbef3406082dc0b07e6582382a0112f27f5e9b9f4f21bc4",
+          "revision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+          "inputFingerprint": "61d3ce1300cd44ff9ce9f08f2fde48f307292b76c9b9037a6b5de1e778f34edd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "f7502b9e-7ae9-461f-99de-25eaa1738e5b-7",
+          "image": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\.hyperframes\\artifacts\\snapshots\\c4b3fd85-b710-46cd-a4a3-5f9d72ab3867\\frame-07-at-26s.png",
+          "time": 26,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047760510,
+          "contentHash": "d87844e19b6ba7dd955238a542d282d153f542cc8ac36ceaa3d1492490b11d57",
+          "revision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+          "inputFingerprint": "61d3ce1300cd44ff9ce9f08f2fde48f307292b76c9b9037a6b5de1e778f34edd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "f7502b9e-7ae9-461f-99de-25eaa1738e5b-8",
+          "image": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\.hyperframes\\artifacts\\snapshots\\c4b3fd85-b710-46cd-a4a3-5f9d72ab3867\\frame-08-at-30.5s.png",
+          "time": 30.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047760510,
+          "contentHash": "23071df18191fed278df8774535a627f814142c466107bbf39dcb3cb5b7c28a1",
+          "revision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+          "inputFingerprint": "61d3ce1300cd44ff9ce9f08f2fde48f307292b76c9b9037a6b5de1e778f34edd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "f7502b9e-7ae9-461f-99de-25eaa1738e5b-9",
+          "image": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\.hyperframes\\artifacts\\snapshots\\c4b3fd85-b710-46cd-a4a3-5f9d72ab3867\\frame-09-at-33.31s.png",
+          "time": 33.31,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798047760511,
+          "contentHash": "2e4958d5324500827f68269b82c90024dc6c7c75f1a8b6e6d34cd0d5a1315e54",
+          "revision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+          "inputFingerprint": "61d3ce1300cd44ff9ce9f08f2fde48f307292b76c9b9037a6b5de1e778f34edd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "212d4e19-745d-495a-b58c-9f9e1ee429a6",
+      "completedAt": 1798047873996,
+      "output": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\renders\\borrador_v2.mp4",
+      "status": "completed",
+      "revision": "17e7fa40-6f5a-4c9d-ada0-84687fb59fac"
+    },
+    "retainedRevisions": [
+      "17e7fa40-6f5a-4c9d-ada0-84687fb59fac",
+      "11e5ceee-f499-40dc-b678-332a9f592ebe"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

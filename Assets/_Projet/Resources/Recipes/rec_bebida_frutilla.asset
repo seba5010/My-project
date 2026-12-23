@@ -38,5 +38,4 @@ MonoBehaviour:
   sellPrice: 130
   experienceReward: 20
   unlockLevel: 1
-  description: Elaboración nueva V3 a partir de variantes existentes. Tiempo y balance
-    iniciales; validar en Play Mode.
+  description: Licuado de frutillas maduras, dulce y refrescante, hecho al momento.

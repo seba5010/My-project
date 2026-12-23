@@ -42,8 +42,8 @@ namespace VillaDelChef.Discovery
         {
             if (string.IsNullOrEmpty(recipeID) || string.IsNullOrEmpty(fragmentID)) return false;
             var manager = RecipeManager.Instance;
-            var save = SaveManager.Instance?.CurrentSave;
-            var recipe = manager?.GetRecipeByID(recipeID);
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
+            var recipe = (manager != null ? manager.GetRecipeByID(recipeID) : null);
             if (recipe == null || save == null ||
                 (recipe.discoveryMode != RecipeDiscoveryMode.Fragmentos && recipe.discoveryMode != RecipeDiscoveryMode.ExperimentoOFragmentos))
                 return false;
@@ -66,7 +66,7 @@ namespace VillaDelChef.Discovery
 
         private void CheckPendingUnlocks(int _)
         {
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             var manager = RecipeManager.Instance;
             if (save?.discoveredRecipeFragments == null || manager == null) return;
             foreach (var record in save.discoveredRecipeFragments)

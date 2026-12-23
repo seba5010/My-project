@@ -18,8 +18,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ''
   craftID: craft_tostadas
   recipeName: Tostadas
-  description: V4. Receta filtrada por aparato; recogida física y transporte según
-    salida.
+  description: Pan tostado dorado y crujiente, perfecto con mantequilla o palta.
   requiredStation: 9
   icon: {fileID: 21300000, guid: 13772b4429730af4ab63c10011d9fdaa, type: 3}
   availableInRecipeBook: 1

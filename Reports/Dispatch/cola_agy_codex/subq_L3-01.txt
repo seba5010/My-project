@@ -1,0 +1,1 @@
+TAREA VDC-L3-01: encargos diarios: 3 misiones Diaria sorteadas cada día de juego desde un pool por nivel (con semilla determinista por día), racha y bono al completar las 3, persistido con migración null-safe. Excluye encargos que requieran ciudad o huerto bloqueados.

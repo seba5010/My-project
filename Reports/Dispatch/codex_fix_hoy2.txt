@@ -1,0 +1,12 @@
+Proyecto Unity Villa del Chef (carpeta actual). Lee AGENTS.md. Trabajo de correccion en dos partes, en orden. NO ejecutes Unity (lo ejecuta Claude). NO hagas git commit/push/reset/checkout/clean/stash/add, no borres archivos, no instales paquetes, no toques arte (PNG). Nunca edites el QuestSO original: si hay que cambiar misiones, haz la correccion por codigo o por datos nuevos sin sobrescribir el original. Responde en espanol.
+
+PARTE A - Misiones (informe: Reports/L4_12/AGY/AUDIT_PROGRESION.md, verificalo en el codigo antes de actuar; hay informes de otros agentes con falsos positivos):
+1. Las 11 misiones secundarias antiguas ocupan los 3 cupos secundarios desde el nivel 1 y dos requieren exp_crops: haz que no bloqueen el cupo (por ejemplo, elegibilidad por nivel o por expansion comprada) sin romper QuestManager ni las pruebas existentes.
+2. Textos que no coinciden con la receta real (ej. hamburguesas vs rec_completo_italiano): corrige solo el texto mostrado si se puede por codigo/datos sin tocar el QuestSO original; si no se puede, documentalo.
+3. quest_lucas_02 pide un meson que ya esta colocado: que cuente como cumplido o se ajuste sin deadlock.
+4. Recompensas de receta redundantes: solo documentar.
+
+PARTE B - Cocina (informe: Reports/L4_12/AGY/AUDIT_COCINA.md). Ya corregidos: H-01,02,03,05,06,07,16,17,18. Pendientes a tratar: H-04 (tiempo offline se reaplica en cada recarga), H-10 (TakeSpecificDish ignora isReserved), H-11, H-12 (recalentar sin DeliveryCounter deja el plato huerfano), H-13, H-14, H-15, H-19, H-20, H-21, H-22. NO tocar H-08/H-09 ni PreservationManager.cs (otro agente lo edita), ni SaveData/CustomerManager/EconomyManager/ClockManager. Verifica cada hallazgo en el codigo; si es falso positivo o de baja severidad, dilo y no lo cambies.
+
+Para cada cambio: agrega o actualiza pruebas EditMode en Assets/_Projet/Scripts/Core/Editor/ (publicos o reflexion con BindingFlags.Public|NonPublic; las clases del Editor no tienen InternalsVisibleTo; los singletons con auto-property usan <Instance>k__BackingField o _instance). Agrega todos los using necesarios. Compila mentalmente con cuidado: un error de compilacion bloquea toda la suite. Si puedes, compila con Roslyn como hiciste antes.
+Entrega: Reports/L4_12/AGY/FIX_HOY2.md con lo cambiado, archivos, pruebas nuevas y lo descartado con motivo. No toques Assets/_Projet/Scenes.

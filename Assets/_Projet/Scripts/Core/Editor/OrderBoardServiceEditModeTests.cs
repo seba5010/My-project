@@ -1,9 +1,9 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using VillaDelChef.Cooking;
 using VillaDelChef.Core;
 using VillaDelChef.Customers;
 using VillaDelChef.Restaurant;
@@ -25,7 +25,7 @@ namespace VillaDelChef.EditorTests
         public void SetUp()
         {
             service = Track(new GameObject("OrderBoardService_Test")).AddComponent<OrderBoardService>();
-            InvokeLifecycle(service, "OnEnable");
+            service.Initialize();
             table = Track(new GameObject("OrderBoard_Table")).AddComponent<Table>();
             recipe = Track(ScriptableObject.CreateInstance<RecipeSO>());
             recipe.recipeID = "rec_order_board";
@@ -35,7 +35,7 @@ namespace VillaDelChef.EditorTests
         [TearDown]
         public void TearDown()
         {
-            if (service != null) InvokeLifecycle(service, "OnDisable");
+            if (service != null) service.Shutdown();
             foreach (Object createdObject in createdObjects.AsEnumerable().Reverse())
             {
                 if (createdObject != null) Object.DestroyImmediate(createdObject);
@@ -164,7 +164,7 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
-        public void T8_Projection_DerivesCookingAndDeliveredStatesFromTableOrder()
+        public void T8_Projection_ShowsReservationAndHidesServedTicketUntilPayment()
         {
             CustomerController customer = CreateWaitingCustomer("Board_Customer_State", recipe, 40f);
             table.RegisterDinerOrder(customer, recipe);
@@ -172,12 +172,14 @@ namespace VillaDelChef.EditorTests
             Table.DinerOrderInfo source = table.pendingDinerOrders[0];
 
             source.isDeliveryReserved = true;
-            Assert.AreEqual(OrderBoardService.OrderState.Cooking, service.GetActiveOrders()[0].state);
+            var cooking = service.GetActiveOrders()[0];
+            Assert.AreEqual(OrderBoardService.OrderState.Cooking, cooking.state);
 
             source.isServed = true;
             Assert.AreEqual(0, service.GetActiveOrders().Count);
+            Assert.AreEqual(OrderBoardService.OrderState.Cooking, cooking.state);
             Assert.IsTrue(service.TryGetOrder(table, customer, recipe, out OrderBoardService.ActiveOrderInfo projection));
-            Assert.AreEqual(OrderBoardService.OrderState.Delivered, projection.state);
+            Assert.AreEqual(OrderBoardService.OrderState.Pending, projection.state);
         }
 
         [Test]
@@ -190,14 +192,121 @@ namespace VillaDelChef.EditorTests
             OrderBoardService.OnOrdersChanged += listener;
             try
             {
-                InvokeLifecycle(service, "OnEnable");
-                InvokeLifecycle(service, "OnEnable");
+                service.Initialize();
+                service.Initialize();
                 GameEvents.TriggerCustomerOrdered(customer);
                 Assert.AreEqual(1, notifications);
             }
             finally
             {
                 OrderBoardService.OnOrdersChanged -= listener;
+            }
+        }
+
+        [Test]
+        public void T10_RestoredWaitingDiner_RebuildsBoardEntryWithoutRepublishingOrderEvent()
+        {
+            CustomerController customer = CreateWaitingCustomer("Board_Customer_Resume", recipe, 42f);
+            table.RegisterDinerOrder(customer, recipe);
+
+            int orderedEvents = 0;
+            int finalizedEvents = 0;
+            OrderBoardService.OrderOutcome lastOutcome = null;
+            System.Action<object> orderedListener = _ => orderedEvents++;
+            System.Action<OrderBoardService.OrderOutcome> finalizedListener = outcome =>
+            {
+                finalizedEvents++;
+                lastOutcome = outcome;
+            };
+            GameEvents.OnCustomerOrdered += orderedListener;
+            OrderBoardService.OnOrderFinalized += finalizedListener;
+            try
+            {
+                Assert.IsFalse(service.RestoreOrderFromTable(null, customer, recipe));
+                Assert.IsFalse(service.RestoreOrderFromTable(table, customer, null));
+
+                bool restored = service.RestoreOrderFromTable(table, customer, recipe);
+
+                Assert.IsTrue(restored);
+                Assert.AreEqual(0, orderedEvents);
+                List<OrderBoardService.ActiveOrderInfo> active = service.GetActiveOrders();
+                Assert.AreEqual(1, active.Count);
+                Assert.AreEqual(customer.CustomerSessionId, active[0].customerSessionId);
+                Assert.AreEqual($"{customer.CustomerSessionId}_{recipe.recipeID}", active[0].orderId);
+
+                GameEvents.TriggerCustomerServed(customer, true);
+
+                Assert.AreEqual(1, finalizedEvents);
+                Assert.IsNotNull(lastOutcome);
+                Assert.IsTrue(lastOutcome.served);
+                Assert.AreEqual($"{customer.CustomerSessionId}_{recipe.recipeID}", lastOutcome.outcomeId);
+                Assert.AreEqual(0, service.GetActiveOrders().Count);
+            }
+            finally
+            {
+                GameEvents.OnCustomerOrdered -= orderedListener;
+                OrderBoardService.OnOrderFinalized -= finalizedListener;
+            }
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void T11_ReceiveDish_QueriesBeforePayment_FinalizesExactlyOnce(bool restored)
+        {
+            var customer = CreateWaitingCustomer("Board_Delivery", recipe, 42f);
+            table.RegisterDinerOrder(customer, recipe);
+            if (restored) Assert.IsTrue(service.RestoreOrderFromTable(table, customer, recipe));
+            else GameEvents.TriggerCustomerOrdered(customer);
+
+            var dish = Track(new GameObject("Board_Dish")).AddComponent<DishInstance>();
+            dish.recipeData = recipe;
+            var outcomes = new List<OrderBoardService.OrderOutcome>();
+            OrderBoardService.OnOrderFinalized += outcomes.Add;
+            try
+            {
+                string orderId = service.GetActiveOrders().Single().orderId;
+                Assert.IsTrue(customer.ReceiveDish(dish));
+                Assert.AreEqual(CustomerState.Eating, customer.currentState);
+                Assert.IsTrue(table.pendingDinerOrders.Single().isServed);
+                Assert.AreSame(dish, table.pendingDinerOrders.Single().deliveredDish);
+                Assert.IsEmpty(service.GetActiveOrders());
+                Assert.IsEmpty(service.GetActiveOrders());
+                Assert.IsEmpty(outcomes);
+
+                GameEvents.TriggerCustomerServed(customer, true);
+                Assert.AreEqual(1, outcomes.Count);
+                Assert.IsTrue(outcomes[0].served);
+                Assert.AreEqual(orderId, outcomes[0].outcomeId);
+                GameEvents.TriggerCustomerServed(customer, true);
+                GameEvents.TriggerCustomerLeft(customer);
+                Assert.AreEqual(1, outcomes.Count);
+                Assert.IsEmpty(service.GetActiveOrders());
+            }
+            finally
+            {
+                OrderBoardService.OnOrderFinalized -= outcomes.Add;
+            }
+        }
+
+        [Test]
+        public void T12_LateInitialization_RecoversPendingOrdersWithoutRepublishing()
+        {
+            service.Shutdown();
+            var customer = CreateWaitingCustomer("Board_EarlyResume", recipe, 40f);
+            table.RegisterDinerOrder(customer, recipe);
+            int orderedEvents = 0;
+            System.Action<object> listener = _ => orderedEvents++;
+            GameEvents.OnCustomerOrdered += listener;
+            try
+            {
+                service.Initialize();
+                service.Initialize();
+                Assert.AreSame(customer, service.GetActiveOrders().Single().customer);
+                Assert.AreEqual(0, orderedEvents);
+            }
+            finally
+            {
+                GameEvents.OnCustomerOrdered -= listener;
             }
         }
 
@@ -217,13 +326,6 @@ namespace VillaDelChef.EditorTests
         {
             createdObjects.Add(createdObject);
             return createdObject;
-        }
-
-        private static void InvokeLifecycle(object target, string methodName)
-        {
-            MethodInfo method = target.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic);
-            Assert.IsNotNull(method, $"No se encontró {methodName}.");
-            method.Invoke(target, null);
         }
     }
 }

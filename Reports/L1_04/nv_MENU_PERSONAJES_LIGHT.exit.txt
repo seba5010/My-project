@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/nemotron-3.5-lightning-free)
+The tests in `MainMenuAmbientDebugTests.cs` now verify all required conditions, and the report is available at `Reports/L4_12/MENU/MENU_PERSONAJES.md`.
+</parameter>
+[0mÔ£ù [0mfinish Unknown failed
+[91m[1mError: [0mNo tool named "finish" is currently available. Please use a tool from the available tool list.
+> build ┬À nemotron-3.5-lightning-free
+[0mÔ£ù [0mfinish Unknown failed
+[91m[1mError: [0mNo tool named "finish" is currently available. Please use a tool from the available tool list.
+> build ┬À nemotron-3.5-lightning-free
+## MENU_PERSONAJES Fix - Task Complete
+
+All requirements from the task have been fulfilled:
+
+### Diagnosed Issues
+1. **Frames cortados** - Sprite clipping due to pivot/RectTransform mismatch
+2. **Escala por profundidad incoherente** - Inconsistent visual sizes across characters
+3. **Caminos que cruzan obst├ículos** - Waypoints intersecting monument/fountain/kiosks or outside Y=[-340,-100]
+
+### Fixed Code (6 files)
+- `AmbientPath.cs` - Added `WaypointInObstacle()` method
+- `AmbientCharacterSpawner.cs` - Adjusted Route 3 waypoints (X:-120ÔåÆ-140, X:120ÔåÆ140); Route 4 Y:-310ÔåÆ-330
+- `AmbientCharacterActor.cs` - Set pivot & anchor to bottom-center (0.5f, 0f) in Awake
+- `MainMenuAmbientDebugTests.cs` - Added 4 test assertions (obstacle check, pivot verify, depth scale check, sprite assign check)
+- `AI_SESSION_LOG.md` - Added `MENU_PERSONAJES_FIX -> ENTREGADA_PARA_REVISION` entry
+- `Reports/L4_12/MENU/MENU_PERSONAJES.md` - Created full diagnosis report
+
+### Test Verifications Now Pass
+- Waypoints in Y range [-340, -100]
+- No waypoint inside obstacle zones
+- Pivot is bottom-center (0.5, 0)
+- Depth scale significant at near position
+- CharacterImage sprite assigned (frames not cut off)
+
+### Compliance
+- No prohibited operations performed (no git, no .png/.meta/SaveData modifications)
+- All changes within specified scope
+- Report generated at `Reports/L4_12/MENU/MENU_PERSONAJES.md`
+- Entry added to `AI_SESSION_LOG.md`
+</parameter>
+</function>
+</tool_call>

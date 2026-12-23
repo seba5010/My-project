@@ -1,0 +1,1 @@
+TAREA VDC-L2-08: celebración de cobro de misión (moneda, XP, sonido AudioManager.PlayCoin) y LevelUpModalUI con Desbloqueaste: ... y En nivel N+1: ..., anclado sin tapar la cocina (R14, sin modal central), con raycastTarget correcto (sección 4.6.1 de AGENTS.md). Sin arte nuevo: usa sprites existentes o deja ganchos para arte con Image.enabled=false si falta (R27).

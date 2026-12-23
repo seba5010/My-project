@@ -183,6 +183,7 @@ namespace VillaDelChef.Core.Editor
             // 6. Los 4 productos colocables de Amelia se resuelven
             Assert(VendorController.ResolvePlaceableFurniture("station_cocina") != null, "R01_Amelia_Cocina_Resolved");
             Assert(VendorController.ResolvePlaceableFurniture("station_parrilla") != null, "R01_Amelia_Parrilla_Resolved");
+            Assert(!BuildManager.CanPurchaseFurniture("station_horno", false), "R01_Horno_Requiere_Huerto");
             Assert(VendorController.ResolvePlaceableFurniture("station_horno") != null, "R01_Amelia_Horno_Resolved");
             Assert(VendorController.ResolvePlaceableFurniture("station_freidora") != null, "R01_Amelia_Freidora_Resolved");
 
@@ -532,6 +533,15 @@ namespace VillaDelChef.Core.Editor
                 .Where(item => item.gameObject.scene == scene).ToArray();
             Assert(coldStations.Length > 0 && coldStations.All(item => item.stationData != null),
                 "R08_ColdStorageSceneComponentsConfigured", "El congelador comprable se verifica en R03; la escena inicial puede omitirlo.");
+
+            var south = GameObject.Find("Station_MesonSur")?.GetComponent<KitchenWorkSurface>();
+            Assert(south != null && south.gridPosition == new Vector2Int(17, 1) &&
+                south.furnitureData.furnitureID == "kitchen_worktop", "R08_MesonSur");
+            var cooking = UnityEngine.Object.FindObjectsByType<CookingStation>(FindObjectsInactive.Include)
+                .Where(item => item.gameObject.scene == scene).ToArray();
+            Assert(cooking.All(item => item.stationType != StationType.Horno) &&
+                cooking.Any(item => item.stationType == StationType.HornoIndustrial &&
+                    item.gridPosition == new Vector2Int(15, 1)), "R08_SoloHornoIndustrial");
 
             var freidora = GameObject.Find("Station_Freidora Profesional");
             Assert(freidora != null && freidora.GetComponent<CookingStation>() != null && freidora.GetComponent<CookingStation>().stationType == StationType.Freidora, "R08_FreidoraInScene");

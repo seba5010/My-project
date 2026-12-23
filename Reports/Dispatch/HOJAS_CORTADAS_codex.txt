@@ -1,0 +1,11 @@
+TAREA HOJAS_CORTADAS (Codex, arte autorizado por el dueño). Proyecto Unity 6 Villa del Chef.
+El dueño pidió reparar las hojas de personaje con cortes: Sofía, Elena, Marina, Mauricio y Bruno. Tu diagnóstico de MENU_PERSONAJES2 (Reports/L4_12/MENU/MENU_PERSONAJES2.md) encontró en Assets/_Projet/Generated/CharacterSprites/{sofia,elena,marina,mauricio,bruno}/movimientos_rnormal_reconstructed.png cabezas cortadas (Sofía, Elena, Marina, Mauricio) y pies cortados (Bruno) en los laterales 16..31: la silueta termina en una línea horizontal dentro de la celda. Revisa también sus otras hojas (rbchef, rnchef, extended) por el mismo defecto.
+Reglas (AGENTS.md regla 4 y Assets/_Projet/Documentation/SPRITESHEET_INGESTION_GUIDE.md):
+- Reconstruye la parte cortada desde la fuente original del personaje en Assets/_Projet/Art/Characters/Friends/ o desde los frames sanos del mismo personaje (misma dirección o dirección opuesta), nunca inventando una cabeza nueva ni simplificando. Misma paleta, mismo pixel art, misma altura de cabeza que los frames sanos.
+- Geometría intacta: celdas 128x128, pies sobre la misma línea de suelo, pivote BottomCenter. No cambies el orden ni la cantidad de frames.
+- Logos de ropa: nunca los reflejes ni los borres. Si para reparar un perfil necesitas reflejar, restaura el logo con su orientación original. Si no se puede, márcalo REQUIERE_DECISION.
+- Considera los 5 casos REQUIERE_DECISION de Reports/L4_12/FRAMES/FRAMES_FIX.md para Bruno y Elena y resuélvelos si coinciden.
+Entrega: NO sobrescribas las hojas originales. Escribe candidatos en Assets/_Projet/Documentation/PlanLanzamiento/Arte/Candidatos/HojasCortadas/{personaje}/ con la hoja reparada y una tira QA antes/después con línea roja de suelo (como en FramesFix). Mide con Reports/Dispatch/tools/medir_idle.py que los idle sigan sanos. Claude revisa visualmente e integra.
+Otro trabajo tuyo (NULLSAFE) corre en paralelo: no toques código C#.
+Informe Reports/L4_12/FRAMES/HOJAS_CORTADAS.md con cada celda reparada y entrada corta en Assets/_Projet/Documentation/AI_SESSION_LOG.md. No ejecutes Unity.
+PROHIBIDO: modificar hojas originales, .meta, escenas, código C#, arte protegido (Lotes de comida, memorial Mistral, Torre Bauer), commit, push, reset, checkout, clean, borrar archivos.

@@ -57,7 +57,11 @@ namespace VillaDelChef.Building
             get
             {
                 if (isPurchased) return false;
-                if (ExpansionManager.Instance != null && expansionData != null)
+                if (expansionData == null) return true;
+                // Compuerta única del catálogo: no abrir la UI de compra de expansiones
+                // que todavía no están a la venta (ej. exp_kitchen sin sala interior).
+                if (!ExpansionCatalogGate.IsSellable(expansionData.expansionID)) return false;
+                if (ExpansionManager.Instance != null)
                 {
                     return !ExpansionManager.Instance.IsExpansionUnlocked(expansionData.expansionID);
                 }
@@ -87,6 +91,12 @@ namespace VillaDelChef.Building
         public void OnExpansionPurchased()
         {
             isPurchased = true;
+
+            if (!gameObject.activeInHierarchy)
+            {
+                gameObject.SetActive(false);
+                return;
+            }
 
             if (purchaseParticles != null)
             {

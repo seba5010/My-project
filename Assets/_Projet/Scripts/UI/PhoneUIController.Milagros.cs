@@ -21,8 +21,8 @@ namespace VillaDelChef.UI
         {
             if (iconMilagros != null) return;
 
-            MiracleSO sample = Resources.Load<MiracleSO>("Miracles/milagro_enfoque_total")
-                            ?? Resources.Load<MiracleSO>("Miracles/milagro_manos_rapidas");
+            MiracleSO sample = (Resources.Load<MiracleSO>("Miracles/milagro_enfoque_total") is var miracleSORef && miracleSORef != null ? miracleSORef
+                            : Resources.Load<MiracleSO>("Miracles/milagro_manos_rapidas"));
             if (sample != null && sample.icon != null)
             {
                 iconMilagros = sample.icon;
@@ -133,7 +133,7 @@ namespace VillaDelChef.UI
 
             bool isUnlocked = mgr != null && mgr.IsUnlocked(miracle.miracleID);
             bool isEquipped = isUnlocked && mgr != null && mgr.EquippedMiracleID == miracle.miracleID;
-            float cardHeight = isUnlocked ? 198f : 216f;
+            float cardHeight = isUnlocked ? 256f : 238f;
 
             RectTransform card = AddCard("MiracleCard_" + miracle.miracleID, cardHeight, ScreenCreamColor);
             VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -190,23 +190,32 @@ namespace VillaDelChef.UI
                 : isUnlocked
                     ? "<color=#2E7D32>Desbloqueado</color>"
                     : "<color=#8D4B16>Bloqueado</color>";
-            AddLabel(titleCol, statusText, 14, TextAnchor.MiddleLeft, DarkText, true, 20);
+            AddLabel(titleCol, statusText, 14, TextAnchor.MiddleLeft, DarkText, true, 24);
 
             // Descripción
             string desc = string.IsNullOrWhiteSpace(miracle.description)
                 ? "Habilidad especial del chef durante el servicio."
                 : miracle.description;
-            AddLabel(card, desc, 14, TextAnchor.UpperLeft, DarkText, false, 40);
+            AddLabel(card, desc, 14, TextAnchor.UpperLeft, DarkText, false, 44);
 
             // Duración / Recarga / Fatiga
             string statsLine = $"Duración: {Mathf.RoundToInt(miracle.duration)} s · Recarga: {Mathf.RoundToInt(miracle.cooldown)} s · Fatiga: {Mathf.RoundToInt(miracle.fatigueDuration)} s";
-            AddLabel(card, statsLine, 14, TextAnchor.MiddleLeft, MutedText, false, 20);
+            AddLabel(card, statsLine, 14, TextAnchor.MiddleLeft, MutedText, false, 36);
 
-            // Progreso de hazaña si está bloqueado (usando MiracleManager.GetFeatProgress)
+            // Progreso de hazaña si está bloqueado, o explicación de disponibilidad si está desbloqueado
             if (!isUnlocked)
             {
-                string featLine = FormatMiracleFeatProgress(miracle, save);
-                AddLabel(card, featLine, 14, TextAnchor.MiddleLeft, GoldenTitle, true, 20);
+                string featLine = mgr == null
+                    ? "Gestor de milagros no disponible en esta escena."
+                    : FormatMiracleFeatProgress(miracle, save);
+                Text featLabel = AddLabel(card, featLine, 14, TextAnchor.MiddleLeft, GoldenTitle, true, 34);
+                featLabel.gameObject.name = "MiracleAvailabilityReason";
+            }
+            else
+            {
+                string reasonText = BuildMiracleAvailabilityReason(miracle, mgr, isEquipped, out Color reasonColor);
+                Text reasonLabel = AddLabel(card, reasonText, 14, TextAnchor.MiddleLeft, reasonColor, true, 38);
+                reasonLabel.gameObject.name = "MiracleAvailabilityReason";
             }
 
             // Botón Equipar
@@ -214,6 +223,7 @@ namespace VillaDelChef.UI
             LayoutElement btnLe = btnObj.gameObject.AddComponent<LayoutElement>();
             btnLe.minHeight = btnLe.preferredHeight = 38;
             Image btnImg = btnObj.gameObject.AddComponent<Image>();
+            EnsureTouchHeight(btnImg, btnLe.minHeight);
             ApplySprite(btnImg, pillActiveSprite, isEquipped ? SageLight : (isUnlocked ? EmeraldGreen : new Color(0.76f, 0.73f, 0.69f, 1f)));
             Button btn = btnObj.gameObject.AddComponent<Button>();
             btn.targetGraphic = btnImg;
@@ -228,16 +238,71 @@ namespace VillaDelChef.UI
             {
                 string targetId = miracle.miracleID;
                 string targetName = displayName;
+                bool equipTriggered = false;
                 btn.onClick.AddListener(() =>
                 {
+                    if (equipTriggered) return;
+                    equipTriggered = true;
+                    btn.interactable = false;
+
                     if (MiracleManager.Instance != null && MiracleManager.Instance.EquipMiracle(targetId))
                     {
-                        AudioManager.Instance?.PlayButtonClick();
+                        if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
                         SetStatus($"Milagro equipado: {targetName}");
                         ShowMilagros();
                     }
+                    else
+                    {
+                        equipTriggered = false;
+                        btn.interactable = true;
+                    }
                 });
             }
+        }
+
+        private static string BuildMiracleAvailabilityReason(MiracleSO miracle, MiracleManager mgr, bool isEquipped, out Color textColor)
+        {
+            if (MiracleManager.IsChefVsChefMatchActive())
+            {
+                textColor = new Color(0.55f, 0.24f, 0.12f, 1f);
+                return "No disponible durante una partida Chef VS Chef.";
+            }
+
+            if (mgr != null && mgr.IsMiracleActive)
+            {
+                MiracleSO active = mgr.GetActiveMiracle();
+                if (active != null && active.miracleID == miracle.miracleID)
+                {
+                    textColor = EmeraldGreen;
+                    return $"Activo ahora ({Mathf.CeilToInt(mgr.GetActiveMiracleTimeRemaining())} s restantes).";
+                }
+                string activeName = active != null && !string.IsNullOrWhiteSpace(active.miracleName) ? active.miracleName : "otro milagro";
+                textColor = new Color(0.55f, 0.24f, 0.12f, 1f);
+                return $"No se puede usar: ya está activo {activeName}.";
+            }
+
+            if (mgr != null && mgr.IsInFatigue)
+            {
+                textColor = new Color(0.55f, 0.24f, 0.12f, 1f);
+                return $"No se puede usar: chef en fatiga ({Mathf.CeilToInt(mgr.GetFatigueRemaining())} s).";
+            }
+
+            if (mgr != null && mgr.IsOnCooldown(miracle.miracleID))
+            {
+                textColor = new Color(0.55f, 0.24f, 0.12f, 1f);
+                return $"No se puede usar: en recarga ({Mathf.CeilToInt(mgr.GetCooldownRemaining(miracle.miracleID))} s).";
+            }
+
+            if (RestaurantOperatingManager.Instance != null && !RestaurantOperatingManager.Instance.IsOpen)
+            {
+                textColor = new Color(0.55f, 0.24f, 0.12f, 1f);
+                return "No se puede usar con el restaurante cerrado.";
+            }
+
+            textColor = isEquipped ? EmeraldGreen : MutedText;
+            return isEquipped
+                ? "Listo para activar desde el botón de Milagro en el HUD."
+                : "Desbloqueado. Pulsa Equipar para usarlo desde el HUD.";
         }
 
         private static string FormatMiracleFeatProgress(MiracleSO miracle, SaveData save)

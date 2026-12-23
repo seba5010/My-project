@@ -32,6 +32,11 @@ namespace VillaDelChef.UI
 
         private CanvasGroup canvasGroup;
         private float nextRefresh;
+        private string _lastDisplayMode;
+        private string _lastSelectedId;
+        private int _lastDisplaySecond = int.MinValue;
+        private Sprite _lastIconSprite;
+        private bool _lastIconVisible;
 
         private void Awake()
         {
@@ -94,10 +99,15 @@ namespace VillaDelChef.UI
             if (mgr == null) return null;
             MiracleSO equipped = mgr.GetEquippedMiracle();
             if (equipped != null) return equipped;
-            foreach (string id in mgr.GetUnlockedMiracles())
+
+            var unlocked = mgr.GetUnlockedMiracles();
+            var all = mgr.GetAllMiracles();
+            for (int i = 0; i < unlocked.Count; i++)
             {
-                foreach (var m in mgr.GetAllMiracles())
+                string id = unlocked[i];
+                for (int j = 0; j < all.Count; j++)
                 {
+                    MiracleSO m = all[j];
                     if (m != null && m.miracleID == id) return m;
                 }
             }
@@ -110,30 +120,78 @@ namespace VillaDelChef.UI
             MiracleSO selected = ResolveSelectedMiracle(mgr);
             bool visible = selected != null;
             SetVisible(visible);
-            if (!visible) return;
-
-            if (iconImage != null)
+            if (!visible)
             {
-                iconImage.sprite = selected.icon;
-                iconImage.enabled = selected.icon != null; // R27: nunca cuadros blancos
+                _lastDisplayMode = "hidden";
+                _lastSelectedId = null;
+                _lastDisplaySecond = int.MinValue;
+                _lastIconSprite = null;
+                _lastIconVisible = false;
+                return;
             }
 
+            string selectedId = selected.miracleID;
+            Sprite icon = selected.icon;
+            bool iconVisible = icon != null;
+
+            string mode;
+            int second = int.MinValue;
             if (mgr.IsMiracleActive)
             {
-                MiracleSO active = mgr.GetActiveMiracle();
-                Apply(colorActive, $"{active.miracleName}\n{Mathf.CeilToInt(mgr.GetActiveMiracleTimeRemaining())}s", false);
+                mode = "active";
+                second = Mathf.CeilToInt(mgr.GetActiveMiracleTimeRemaining());
             }
             else if (mgr.IsInFatigue)
             {
-                Apply(colorFatigue, $"Fatiga\n{Mathf.CeilToInt(mgr.GetFatigueRemaining())}s", false);
+                mode = "fatigue";
+                second = Mathf.CeilToInt(mgr.GetFatigueRemaining());
             }
-            else if (mgr.IsOnCooldown(selected.miracleID))
+            else if (mgr.IsOnCooldown(selectedId))
             {
-                Apply(colorCooldown, $"Recarga\n{Mathf.CeilToInt(mgr.GetCooldownRemaining(selected.miracleID))}s", false);
+                mode = "cooldown";
+                second = Mathf.CeilToInt(mgr.GetCooldownRemaining(selectedId));
             }
             else
             {
-                Apply(colorAvailable, selected.miracleName, true);
+                mode = "available";
+            }
+
+            bool same = mode == _lastDisplayMode
+                && selectedId == _lastSelectedId
+                && second == _lastDisplaySecond
+                && icon == _lastIconSprite
+                && iconVisible == _lastIconVisible;
+            if (same) return;
+
+            _lastDisplayMode = mode;
+            _lastSelectedId = selectedId;
+            _lastDisplaySecond = second;
+            _lastIconSprite = icon;
+            _lastIconVisible = iconVisible;
+
+            if (iconImage != null)
+            {
+                iconImage.sprite = icon;
+                iconImage.enabled = iconVisible; // R27: nunca cuadros blancos
+            }
+
+            switch (mode)
+            {
+                case "active":
+                {
+                    MiracleSO active = mgr.GetActiveMiracle();
+                    Apply(colorActive, $"{active.miracleName}\n{second}s", false);
+                    break;
+                }
+                case "fatigue":
+                    Apply(colorFatigue, $"Fatiga\n{second}s", false);
+                    break;
+                case "cooldown":
+                    Apply(colorCooldown, $"Recarga\n{second}s", false);
+                    break;
+                default:
+                    Apply(colorAvailable, selected.miracleName, true);
+                    break;
             }
         }
 
@@ -159,7 +217,7 @@ namespace VillaDelChef.UI
             if (selected == null) return;
             if (mgr.TryActivateMiracle(selected.miracleID))
             {
-                AudioManager.Instance?.PlayLevelUp();
+                if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayLevelUp();
             }
             RefreshStateFromManager();
         }

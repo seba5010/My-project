@@ -1,0 +1,4 @@
+11:39 inicia ECONOMIA_PRECIOS intento 1
+12:08 429 en ECONOMIA_PRECIOS, espero 600 s
+12:18 inicia ECONOMIA_PRECIOS intento 2
+12:29 termina ECONOMIA_PRECIOS (exit=1)

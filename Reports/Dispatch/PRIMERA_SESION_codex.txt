@@ -1,0 +1,14 @@
+TAREA PRIMERA_SESION (Codex, solo código). Proyecto Unity 6 Villa del Chef. Lanzamiento solo restaurante: la ciudad 05_Vicuna está bloqueada (CityAccessConfig default Bloqueada).
+
+Objetivo: asegurar que la PRIMERA SESIÓN de un jugador nuevo en 02_Restaurant funcione de punta a punta sin errores ni bloqueos.
+
+1. Crea Assets/_Projet/Scripts/Core/Editor/FirstSessionSoloRestaurantePlayModeRunner.cs siguiendo el patrón de RealE2EKitchenFlowPlayModeRunner.cs (MenuItem en Tools/Villa del Chef/QA, método estático RunFromBatch, EnterPlaymode, sin EditorApplication.Exit salvo en modo batch como hace ese runner). Escenario: save nuevo en memoria (sin tocar el save real), cargar 02_Restaurant, recorrer el tutorial con la ciudad bloqueada (paso 0 se completa con compra en la tienda del teléfono vía OnPhoneShopPurchased), cocinar un plato, entregarlo a un cliente, cobrar, reclamar la recompensa de la misión inicial, intentar salir por Entrance_DoubleDoors y comprobar el aviso de ciudad bloqueada. Registrar cada paso con PASS/FAIL en Reports/L4_12/LANZ/primera_sesion_playmode.txt y fallar si aparece cualquier excepción en el log (Application.logMessageReceived).
+2. Lee el código del flujo (TutorialManager, QuestManager, PhoneShopService, PhoneUIController.Missions, RestaurantExitDoorTrigger, CityAccessConfig, RecipeDiscoveryWorldBootstrap, CookingStation, DeliveryCounter, EconomyManager) y corrige los bugs reales que encuentres en ese flujo, con archivo:línea.
+3. Limpia los avisos CS0618 de FindObjectsSortMode en RecipeDiscoveryWorldBootstrap.cs, WorkerController.cs (cerca de la línea 1272) y KitchenPropFunctionsInstaller.cs (cerca de la línea 105), usando la API vigente de Unity 6 sin cambiar el comportamiento.
+
+COORDINACIÓN: otros agentes están editando en paralelo. NO toques: CustomerOrderBubble*, CustomerController, Chair, Table, KitchenFurniturePresentation, KitchenLayoutPlan, FurnitureSocketHost, KitchenSurfaceAnchor, QAGeometrico*, CustomerManager. Si un bug está en esos archivos, solo descríbelo en el informe.
+
+REGLA DE COMPILACIÓN: el dueño tiene Unity abierto y juega mientras trabajas. Cada archivo que guardes debe compilar por sí solo: cierra todo #if con #endif, no dejes archivos a medias, no uses APIs inexistentes. Los scripts de Editor van dentro de #if UNITY_EDITOR si están fuera de una carpeta Editor.
+
+No ejecutes Unity (Claude lo compila y corre el runner). Informe en Reports/L4_12/LANZ/PRIMERA_SESION.md con archivo:línea de cada cambio y cómo lanzar el runner; agrega una entrada corta en Assets/_Projet/Documentation/AI_SESSION_LOG.md.
+PROHIBIDO: escenas .unity a mano, arte, PNG, .meta existentes, SaveData.cs, commit, push, reset, checkout, clean, borrar archivos.

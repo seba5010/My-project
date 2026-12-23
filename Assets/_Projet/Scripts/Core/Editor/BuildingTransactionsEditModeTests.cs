@@ -88,12 +88,13 @@ namespace VillaDelChef.EditorTests
         {
             GridObject item = CreatePlacedObject("BuildingTest_Owner", furniture, new Vector2Int(2, 7));
             GridObject other = Track(new GameObject("BuildingTest_Other")).AddComponent<GridObject>();
-            grid.SetOccupancy(3, 7, 1, 1, other, true);
+            // 'other' se coloca en una casilla libre contigua: dos muebles nunca comparten celda.
+            grid.SetOccupancy(4, 7, 1, 1, other, true);
 
             grid.ClearOccupancyForObject(2, 7, 2, 1, item);
 
             Assert.IsNull(grid.GetCell(2, 7).occupyingObject);
-            Assert.AreSame(other, grid.GetCell(3, 7).occupyingObject);
+            Assert.AreSame(other, grid.GetCell(4, 7).occupyingObject);
         }
 
         [Test]

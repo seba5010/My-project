@@ -1,0 +1,62 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:0;width:1920px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:18px #3b2418;paint-order:stroke fill;text-shadow:0 12px 0 #24140b;line-height:1}
+.plate{position:absolute;left:0;top:64px;height:186px;padding:0 70px 0 96px;display:flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 44px 44px 0;color:#fff4dc;
+ font-size:80px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.plate.low{top:auto;bottom:70px}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:34px;
+ padding:22px 40px;font-size:58px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.shade{position:absolute;left:0;width:1920px}
+</style>
+  <div id="root" data-composition-id="build" data-width="1920" data-height="1080" data-duration="7.8"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <video id="bd-v" class="clip full" src="assets/clips/c_empty.mp4" data-start="0" data-duration="4.8" data-media-start="0" data-playback-rate="0.45" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <div id="bd-shade" class="shade clip" data-start="0" data-duration="4.8" data-track-index="1" style="bottom:0;height:600px;background:linear-gradient(rgba(20,12,8,0),rgba(20,12,8,.88) 70%);z-index:2"></div>
+    <div id="bd-p1" class="plate clip" data-start="0.15" data-duration="2.6" data-track-index="2" style="z-index:6">TU RESTAURANTE,</div>
+    <div id="bd-p2" class="plate clip" data-start="2.6" data-duration="2.2" data-track-index="3" style="z-index:6;color:#f2b33d">TUS REGLAS.</div>
+    <img id="bd-f0" class="clip abs pix" src="assets/furn/plant_monstera.png" data-start="0.9" data-duration="3.90" data-track-index="4" style="left:80px;top:796px;width:162px;height:234px;z-index:4">
+    <img id="bd-f1" class="clip abs pix" src="assets/furn/chair_cushion_red_front.png" data-start="1.18" data-duration="3.62" data-track-index="5" style="left:333px;top:715px;width:186px;height:315px;z-index:4">
+    <img id="bd-f2" class="clip abs pix" src="assets/furn/table_round_cloth_front.png" data-start="1.46" data-duration="3.34" data-track-index="4" style="left:609px;top:724px;width:327px;height:306px;z-index:4">
+    <img id="bd-f3" class="clip abs pix" src="assets/furn/table_wood_cloth_front.png" data-start="1.74" data-duration="3.06" data-track-index="5" style="left:1027px;top:700px;width:270px;height:330px;z-index:4">
+    <img id="bd-f4" class="clip abs pix" src="assets/furn/chair_wood_cloth_front.png" data-start="2.02" data-duration="2.78" data-track-index="4" style="left:1387px;top:715px;width:212px;height:315px;z-index:4">
+    <img id="bd-f5" class="clip abs pix" src="assets/furn/plant_girasoles.png" data-start="2.3" data-duration="2.50" data-track-index="5" style="left:1690px;top:760px;width:150px;height:270px;z-index:4">
+    <div id="bd-ex" class="clip abs" data-start="4.8" data-duration="3.0" data-track-index="1" style="inset:0;z-index:8;background:radial-gradient(circle at 50% 60%,#4a2c1b,#1c110b 75%)">
+      <div id="bd-ex-t" class="big" style="top:120px;font-size:120px">¿TE QUEDA CHICO?</div>
+      <div id="bd-ex-t2" class="big" style="top:870px;font-size:120px;color:#f2b33d">¡AMPLÍALO!</div>
+      <div id="bd-c0" class="abs" style="left:150px;top:330px;width:360px;height:440px;background:#f6e7c8;border:8px solid #3b2418;border-radius:30px;box-shadow:0 12px 0 rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px"><img class="pix" src="assets/ui/exp_crops.png" style="width:192px;height:192px"><div style="font-size:60px;color:#3b2418">HUERTO</div></div>
+      <div id="bd-c1" class="abs" style="left:570px;top:330px;width:360px;height:440px;background:#f6e7c8;border:8px solid #3b2418;border-radius:30px;box-shadow:0 12px 0 rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px"><img class="pix" src="assets/ui/exp_terrace.png" style="width:192px;height:192px"><div style="font-size:60px;color:#3b2418">TERRAZA</div></div>
+      <div id="bd-c2" class="abs" style="left:990px;top:330px;width:360px;height:440px;background:#f6e7c8;border:8px solid #3b2418;border-radius:30px;box-shadow:0 12px 0 rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px"><img class="pix" src="assets/ui/exp_crafting.png" style="width:192px;height:192px"><div style="font-size:60px;color:#3b2418">TALLER</div></div>
+      <div id="bd-c3" class="abs" style="left:1410px;top:330px;width:360px;height:440px;background:#f6e7c8;border:8px solid #3b2418;border-radius:30px;box-shadow:0 12px 0 rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px"><img class="pix" src="assets/ui/exp_market.png" style="width:192px;height:192px"><div style="font-size:60px;color:#3b2418">MERCADO</div></div>
+    </div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bd-p1", {x:-1300}, {x:0, duration:0.45, ease:"expo.out"}, 0.15);
+    tl.to("#bd-p1", {x:-1300, duration:0.24, ease:"power2.in"}, 2.45);
+    tl.fromTo("#bd-p2", {x:-1300}, {x:0, duration:0.45, ease:"expo.out"}, 2.6);
+    tl.fromTo("#bd-f0", {y:-900}, {y:0, duration:0.42, ease:"bounce.out"}, 0.9);
+    tl.fromTo("#bd-f1", {y:-900}, {y:0, duration:0.42, ease:"bounce.out"}, 1.18);
+    tl.fromTo("#bd-f2", {y:-900}, {y:0, duration:0.42, ease:"bounce.out"}, 1.46);
+    tl.fromTo("#bd-f3", {y:-900}, {y:0, duration:0.42, ease:"bounce.out"}, 1.74);
+    tl.fromTo("#bd-f4", {y:-900}, {y:0, duration:0.42, ease:"bounce.out"}, 2.02);
+    tl.fromTo("#bd-f5", {y:-900}, {y:0, duration:0.42, ease:"bounce.out"}, 2.3);
+    tl.fromTo("#bd-c0", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.34, ease:"back.out(2.2)"}, 5.15);
+    tl.fromTo("#bd-c1", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.34, ease:"back.out(2.2)"}, 5.35);
+    tl.fromTo("#bd-c2", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.34, ease:"back.out(2.2)"}, 5.55);
+    tl.fromTo("#bd-c3", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.34, ease:"back.out(2.2)"}, 5.75);
+    tl.fromTo("#bd-ex", {opacity:0}, {opacity:1, duration:0.2}, 4.8);
+    tl.fromTo("#bd-ex-t", {y:-50, opacity:0}, {y:0, opacity:1, duration:0.35, ease:"expo.out"}, 4.85);
+    tl.fromTo("#bd-ex-t2", {scale:2.3, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"expo.out"}, 6.15);
+    tl.fromTo("#bd-ex-t2", {y:0}, {y:10, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 6.45);
+
+    window.__timelines["build"] = tl;
+  </script>
+</template>

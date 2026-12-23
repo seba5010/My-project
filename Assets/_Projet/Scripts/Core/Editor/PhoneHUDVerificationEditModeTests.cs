@@ -34,13 +34,15 @@ namespace VillaDelChef.Tests.Editor
 
                 // When HUDController starts, PhoneUIController should be ensured and phoneTab should exist
                 var startMethod = typeof(HUDController).GetMethod("Start", NonPublicFlags);
-                startMethod?.Invoke(hud, null);
+                Assert.IsNotNull(startMethod, "HUDController.Start not found");
+                startMethod.Invoke(hud, null);
 
                 var phone = PhoneUIController.Instance ?? Object.FindAnyObjectByType<PhoneUIController>();
                 Assert.IsNotNull(phone, "PhoneUIController should exist when HUDController starts.");
 
                 var phoneTabField = typeof(PhoneUIController).GetField("phoneTab", NonPublicFlags);
-                var phoneTab = phoneTabField?.GetValue(phone) as RectTransform;
+                Assert.IsNotNull(phoneTabField, "PhoneUIController.phoneTab not found");
+                var phoneTab = phoneTabField.GetValue(phone) as RectTransform;
                 Assert.IsNotNull(phoneTab, "phoneTab should exist in PhoneUIController.");
                 Assert.IsTrue(phoneTab.gameObject.activeSelf, "phoneTab should be active.");
 
@@ -69,12 +71,14 @@ namespace VillaDelChef.Tests.Editor
 
             // In EditMode, invoke Start on HUDController to trigger its real runtime initialization path
             var startMethod = typeof(HUDController).GetMethod("Start", NonPublicFlags);
-            startMethod?.Invoke(hud, null);
+            Assert.IsNotNull(startMethod, "HUDController.Start not found");
+            startMethod.Invoke(hud, null);
 
             var phone = PhoneUIController.Instance ?? Object.FindAnyObjectByType<PhoneUIController>();
             Assert.IsNotNull(phone, "PhoneUIController must be initialized by HUDController.Start() in 02_Restaurant.");
             var phoneTabField = typeof(PhoneUIController).GetField("phoneTab", NonPublicFlags);
-            var phoneTab = phoneTabField?.GetValue(phone) as RectTransform;
+            Assert.IsNotNull(phoneTabField, "PhoneUIController.phoneTab not found");
+            var phoneTab = phoneTabField.GetValue(phone) as RectTransform;
             Assert.IsNotNull(phoneTab, "phoneTab should exist in 02_Restaurant.");
             Assert.IsTrue(phoneTab.gameObject.activeSelf, "phoneTab should be active.");
         }
@@ -90,12 +94,14 @@ namespace VillaDelChef.Tests.Editor
 
             // In EditMode, invoke Start on HUDController to trigger its real runtime initialization path
             var startMethod = typeof(HUDController).GetMethod("Start", NonPublicFlags);
-            startMethod?.Invoke(hud, null);
+            Assert.IsNotNull(startMethod, "HUDController.Start not found");
+            startMethod.Invoke(hud, null);
 
             var phone = PhoneUIController.Instance ?? Object.FindAnyObjectByType<PhoneUIController>();
             Assert.IsNotNull(phone, "PhoneUIController must be initialized by HUDController.Start() in 02_Restaurant_Plaza.");
             var phoneTabField = typeof(PhoneUIController).GetField("phoneTab", NonPublicFlags);
-            var phoneTab = phoneTabField?.GetValue(phone) as RectTransform;
+            Assert.IsNotNull(phoneTabField, "PhoneUIController.phoneTab not found");
+            var phoneTab = phoneTabField.GetValue(phone) as RectTransform;
             Assert.IsNotNull(phoneTab, "phoneTab should exist in 02_Restaurant_Plaza.");
             Assert.IsTrue(phoneTab.gameObject.activeSelf, "phoneTab should be active.");
         }
@@ -111,12 +117,14 @@ namespace VillaDelChef.Tests.Editor
 
             // In EditMode, invoke Start on HUDController to trigger its real runtime initialization path
             var startMethod = typeof(HUDController).GetMethod("Start", NonPublicFlags);
-            startMethod?.Invoke(hud, null);
+            Assert.IsNotNull(startMethod, "HUDController.Start not found");
+            startMethod.Invoke(hud, null);
 
             var phone = PhoneUIController.Instance ?? Object.FindAnyObjectByType<PhoneUIController>();
             Assert.IsNotNull(phone, "PhoneUIController must be initialized by HUDController.Start() in 02_Restaurant_Vicuna2026_Prototype.");
             var phoneTabField = typeof(PhoneUIController).GetField("phoneTab", NonPublicFlags);
-            var phoneTab = phoneTabField?.GetValue(phone) as RectTransform;
+            Assert.IsNotNull(phoneTabField, "PhoneUIController.phoneTab not found");
+            var phoneTab = phoneTabField.GetValue(phone) as RectTransform;
             Assert.IsNotNull(phoneTab, "phoneTab should exist in 02_Restaurant_Vicuna2026_Prototype.");
             Assert.IsTrue(phoneTab.gameObject.activeSelf, "phoneTab should be active.");
         }
@@ -133,7 +141,8 @@ namespace VillaDelChef.Tests.Editor
                 phone.EnsureUIBuilt();
 
                 var phoneTabField = typeof(PhoneUIController).GetField("phoneTab", NonPublicFlags);
-                var phoneTab = phoneTabField?.GetValue(phone) as RectTransform;
+                Assert.IsNotNull(phoneTabField, "PhoneUIController.phoneTab not found");
+                var phoneTab = phoneTabField.GetValue(phone) as RectTransform;
                 Assert.IsNotNull(phoneTab, "phoneTab should exist.");
 
                 var btn = phoneTab.GetComponent<Button>();
@@ -171,10 +180,12 @@ namespace VillaDelChef.Tests.Editor
 
                 // In EditMode, invoke OnEnable via reflection to subscribe to GameEvents
                 var onEnable = typeof(PhoneUIController).GetMethod("OnEnable", NonPublicFlags);
-                onEnable?.Invoke(phone, null);
+                Assert.IsNotNull(onEnable, "PhoneUIController.OnEnable not found");
+                onEnable.Invoke(phone, null);
 
                 var phoneTabField = typeof(PhoneUIController).GetField("phoneTab", NonPublicFlags);
-                var phoneTab = phoneTabField?.GetValue(phone) as RectTransform;
+                Assert.IsNotNull(phoneTabField, "PhoneUIController.phoneTab not found");
+                var phoneTab = phoneTabField.GetValue(phone) as RectTransform;
                 Assert.IsNotNull(phoneTab, "phoneTab should exist.");
                 Assert.IsTrue(phoneTab.gameObject.activeSelf, "phoneTab should initially be active.");
 
@@ -187,7 +198,8 @@ namespace VillaDelChef.Tests.Editor
                 Assert.IsTrue(phoneTab.gameObject.activeSelf, "phoneTab should be restored when build mode is exited.");
 
                 var onDisable = typeof(PhoneUIController).GetMethod("OnDisable", NonPublicFlags);
-                onDisable?.Invoke(phone, null);
+                Assert.IsNotNull(onDisable, "PhoneUIController.OnDisable not found");
+                onDisable.Invoke(phone, null);
             }
             finally
             {
@@ -235,7 +247,8 @@ namespace VillaDelChef.Tests.Editor
                 phone.EnsureUIBuilt();
 
                 var phoneTabField = typeof(PhoneUIController).GetField("phoneTab", NonPublicFlags);
-                var phoneTab = phoneTabField?.GetValue(phone) as RectTransform;
+                Assert.IsNotNull(phoneTabField, "PhoneUIController.phoneTab not found");
+                var phoneTab = phoneTabField.GetValue(phone) as RectTransform;
                 Assert.IsNotNull(phoneTab, "phoneTab should exist.");
 
                 // Verify anchor is bottom-right
@@ -282,14 +295,17 @@ namespace VillaDelChef.Tests.Editor
                 phone.EnsureUIBuilt();
 
                 var onEnable = typeof(PhoneUIController).GetMethod("OnEnable", NonPublicFlags);
-                onEnable?.Invoke(phone, null);
+                Assert.IsNotNull(onEnable, "PhoneUIController.OnEnable not found");
+                onEnable.Invoke(phone, null);
 
                 var phoneTabField = typeof(PhoneUIController).GetField("phoneTab", NonPublicFlags);
-                var phoneTab = phoneTabField?.GetValue(phone) as RectTransform;
+                Assert.IsNotNull(phoneTabField, "PhoneUIController.phoneTab not found");
+                var phoneTab = phoneTabField.GetValue(phone) as RectTransform;
                 Assert.IsNotNull(phoneTab, "phoneTab must exist.");
 
                 var panelField = typeof(PhoneUIController).GetField("panel", NonPublicFlags);
-                var panel = panelField?.GetValue(phone) as RectTransform;
+                Assert.IsNotNull(panelField, "PhoneUIController.panel not found");
+                var panel = panelField.GetValue(phone) as RectTransform;
                 Assert.IsNotNull(panel, "panel must exist.");
 
                 var openedField = typeof(PhoneUIController).GetField("opened", NonPublicFlags);
@@ -316,7 +332,8 @@ namespace VillaDelChef.Tests.Editor
                 Assert.IsFalse(panel.gameObject.activeSelf, "Panel must stay inactive after build mode exit.");
 
                 var onDisable = typeof(PhoneUIController).GetMethod("OnDisable", NonPublicFlags);
-                onDisable?.Invoke(phone, null);
+                Assert.IsNotNull(onDisable, "PhoneUIController.OnDisable not found");
+                onDisable.Invoke(phone, null);
             }
             finally
             {
@@ -338,7 +355,8 @@ namespace VillaDelChef.Tests.Editor
                 phone.EnsureUIBuilt();
 
                 var phoneTabField = typeof(PhoneUIController).GetField("phoneTab", NonPublicFlags);
-                var phoneTab = phoneTabField?.GetValue(phone) as RectTransform;
+                Assert.IsNotNull(phoneTabField, "PhoneUIController.phoneTab not found");
+                var phoneTab = phoneTabField.GetValue(phone) as RectTransform;
                 Assert.IsNotNull(phoneTab, "phoneTab must exist.");
 
                 var safeAreaMethod = typeof(PhoneUIController).GetMethod("ApplySafeArea", NonPublicFlags);
@@ -392,7 +410,8 @@ namespace VillaDelChef.Tests.Editor
                 phone.EnsureUIBuilt();
 
                 var phoneTabField = typeof(PhoneUIController).GetField("phoneTab", NonPublicFlags);
-                var phoneTab = phoneTabField?.GetValue(phone) as RectTransform;
+                Assert.IsNotNull(phoneTabField, "PhoneUIController.phoneTab not found");
+                var phoneTab = phoneTabField.GetValue(phone) as RectTransform;
                 Assert.IsNotNull(phoneTab, "phoneTab must exist.");
 
                 var tabJuice = phoneTab.GetComponent<VillaDelChef.UI.MainMenu.JuicyButton>();
@@ -428,7 +447,8 @@ namespace VillaDelChef.Tests.Editor
                 phone.EnsureUIBuilt();
 
                 var phoneTabField = typeof(PhoneUIController).GetField("phoneTab", NonPublicFlags);
-                var phoneTab = phoneTabField?.GetValue(phone) as RectTransform;
+                Assert.IsNotNull(phoneTabField, "PhoneUIController.phoneTab not found");
+                var phoneTab = phoneTabField.GetValue(phone) as RectTransform;
                 Assert.IsNotNull(phoneTab, "phoneTab must exist.");
 
                 var tabJuice = phoneTab.GetComponent<VillaDelChef.UI.MainMenu.JuicyButton>();
@@ -515,7 +535,8 @@ namespace VillaDelChef.Tests.Editor
             {
                 // Clear active static reference
                 var activeField = typeof(PhoneUIController).GetField("active", NonPublicFlags | System.Reflection.BindingFlags.Static);
-                activeField?.SetValue(null, null);
+                Assert.IsNotNull(activeField, "PhoneUIController.active not found");
+                activeField.SetValue(null, null);
 
                 var phoneGO = new GameObject("VillaPhone_Inactive");
                 phoneGO.transform.SetParent(testRoot.transform, false);
@@ -551,7 +572,8 @@ namespace VillaDelChef.Tests.Editor
                 var phone = phoneGO.AddComponent<PhoneUIController>();
 
                 var findCanvasMethod = typeof(PhoneUIController).GetMethod("FindOrCreatePhoneCanvas", NonPublicFlags);
-                var canvas = findCanvasMethod?.Invoke(phone, null) as Canvas;
+                Assert.IsNotNull(findCanvasMethod, "PhoneUIController.FindOrCreatePhoneCanvas not found");
+                var canvas = findCanvasMethod.Invoke(phone, null) as Canvas;
 
                 Assert.IsNotNull(canvas, "FindOrCreatePhoneCanvas must return a valid canvas.");
                 Assert.AreSame(existingCanvasGO, canvas.gameObject, "FindOrCreatePhoneCanvas must reuse the existing inactive canvas.");
@@ -586,7 +608,8 @@ namespace VillaDelChef.Tests.Editor
 
                 // Intentionally clear panel field to simulate unbuilt / destroyed state
                 var panelField = typeof(PhoneUIController).GetField("panel", NonPublicFlags);
-                panelField?.SetValue(phone, null);
+                Assert.IsNotNull(panelField, "PhoneUIController.panel not found");
+                panelField.SetValue(phone, null);
 
                 // TogglePhone should auto-recover via EnsureUIBuilt without throwing NullReferenceException
                 Assert.DoesNotThrow(() => phone.TogglePhone(), "TogglePhone should self-heal unbuilt panel.");
@@ -595,7 +618,8 @@ namespace VillaDelChef.Tests.Editor
                 Assert.IsTrue((bool)openedField.GetValue(phone), "Phone should be opened after TogglePhone.");
 
                 var phoneTabField = typeof(PhoneUIController).GetField("phoneTab", NonPublicFlags);
-                var phoneTab = phoneTabField?.GetValue(phone) as RectTransform;
+                Assert.IsNotNull(phoneTabField, "PhoneUIController.phoneTab not found");
+                var phoneTab = phoneTabField.GetValue(phone) as RectTransform;
                 Assert.IsNotNull(phoneTab, "phoneTab should be created during auto-recovery.");
             }
             finally
@@ -618,7 +642,8 @@ namespace VillaDelChef.Tests.Editor
 
                 // Intentionally clear panel field to simulate unbuilt / destroyed state
                 var panelField = typeof(PhoneUIController).GetField("panel", NonPublicFlags);
-                panelField?.SetValue(phone, null);
+                Assert.IsNotNull(panelField, "PhoneUIController.panel not found");
+                panelField.SetValue(phone, null);
 
                 // OpenToView should auto-recover via EnsureUIBuilt without throwing NullReferenceException
                 Assert.DoesNotThrow(() => phone.OpenToView(PhoneUIController.View.Misiones), "OpenToView should self-heal unbuilt panel.");
@@ -652,7 +677,8 @@ namespace VillaDelChef.Tests.Editor
                 var phone = phoneGO.AddComponent<PhoneUIController>();
 
                 var findCanvasMethod = typeof(PhoneUIController).GetMethod("FindOrCreatePhoneCanvas", NonPublicFlags);
-                var canvas = findCanvasMethod?.Invoke(phone, null) as Canvas;
+                Assert.IsNotNull(findCanvasMethod, "PhoneUIController.FindOrCreatePhoneCanvas not found");
+                var canvas = findCanvasMethod.Invoke(phone, null) as Canvas;
 
                 Assert.IsNotNull(canvas, "FindOrCreatePhoneCanvas must return valid canvas.");
                 Assert.IsNotNull(canvas.GetComponent<CanvasScaler>(), "CanvasScaler must be added if missing on reused canvas.");

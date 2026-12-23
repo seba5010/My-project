@@ -49,7 +49,7 @@ namespace VillaDelChef.UI.Multiplayer
 
         public static CoopSessionHUD ShowHUD()
         {
-            CoopSessionHUD ui = Instance ?? FindAnyObjectByType<CoopSessionHUD>(FindObjectsInactive.Include);
+            CoopSessionHUD ui = (Instance != null ? Instance : FindAnyObjectByType<CoopSessionHUD>(FindObjectsInactive.Include));
             if (ui == null)
             {
                 Canvas canvas = UICanvasHelper.GetModalOverlayCanvas();
@@ -80,7 +80,7 @@ namespace VillaDelChef.UI.Multiplayer
                 if (canvas != null) transform.SetParent(canvas.transform, false);
             }
 
-            RectTransform hostRt = transform as RectTransform ?? gameObject.AddComponent<RectTransform>();
+            RectTransform hostRt = (transform as RectTransform is var rectTransformRef && rectTransformRef != null ? rectTransformRef : gameObject.AddComponent<RectTransform>());
             hostRt.anchorMin = Vector2.zero;
             hostRt.anchorMax = Vector2.one;
             hostRt.offsetMin = Vector2.zero;
@@ -119,8 +119,8 @@ namespace VillaDelChef.UI.Multiplayer
             brt.sizeDelta = new Vector2(200f, 30f);
 
             Image bImg = btnGo.GetComponent<Image>();
-            bImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice")
-                       ?? Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice");
+            bImg.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") is var spriteRef && spriteRef != null ? spriteRef
+                       : Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice"));
             if (bImg.sprite != null) bImg.type = Image.Type.Sliced;
             bImg.color = new Color(0.75f, 0.25f, 0.22f, 1f);
 
@@ -149,7 +149,7 @@ namespace VillaDelChef.UI.Multiplayer
                 }
                 else if (mgr != null && mgr.IsConnected)
                 {
-                    guestStatusText.text = $"Rol: {mgr.Role} | Esperando sincronización";
+                    guestStatusText.text = $"Rol: {(mgr.Role == NetworkRole.Host ? "Anfitrión" : "Cliente")} | Esperando sincronización";
                 }
                 else
                 {
@@ -188,8 +188,8 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void OnDisconnectClicked()
         {
-            CoopKitchenFusionService.Instance?.RestoreSoloKitchen();
-            MultiplayerManager.Instance?.DisconnectSession();
+            if (CoopKitchenFusionService.Instance is var coopKitchenFusionServiceRef && coopKitchenFusionServiceRef != null) coopKitchenFusionServiceRef.RestoreSoloKitchen();
+            if (MultiplayerManager.Instance is var multiplayerManagerRef && multiplayerManagerRef != null) multiplayerManagerRef.DisconnectSession();
             Hide();
         }
 

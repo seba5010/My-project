@@ -67,8 +67,8 @@ namespace VillaDelChef.Network.Modes
             BuildMirroredArenaWorld();
             TeleportPlayerAndCameraToArena();
 
-            ChefVsChefController vs = ChefVsChefController.Instance
-                ?? FindAnyObjectByType<ChefVsChefController>(FindObjectsInactive.Include);
+            ChefVsChefController vs = (ChefVsChefController.Instance is var chefVsChefControllerRef && chefVsChefControllerRef != null ? chefVsChefControllerRef
+                : FindAnyObjectByType<ChefVsChefController>(FindObjectsInactive.Include));
             if (vs == null)
             {
                 GameObject ctrlGo = new GameObject("ChefVsChefController");
@@ -122,8 +122,8 @@ namespace VillaDelChef.Network.Modes
             _arenaRoot.transform.position = ArenaWorldOrigin;
 
             // Suelo aislado 14x14 para toda la arena simétrica
-            Sprite floorSprite = Resources.Load<Sprite>("Floor/floor_kitchen_checker")
-                              ?? Resources.Load<Sprite>("Floor/floor_cement_vicuna");
+            Sprite floorSprite = (Resources.Load<Sprite>("Floor/floor_kitchen_checker") is var spriteRef && spriteRef != null ? spriteRef
+                              : Resources.Load<Sprite>("Floor/floor_cement_vicuna"));
             if (floorSprite != null)
             {
                 GameObject floor = new GameObject("Arena_Floor", typeof(SpriteRenderer));
@@ -169,7 +169,7 @@ namespace VillaDelChef.Network.Modes
 
                 FurnitureSO fso = Resources.Load<FurnitureSO>($"Furniture/{slot.stationId}");
                 SpriteRenderer sr = go.GetComponent<SpriteRenderer>();
-                sr.sprite = fso != null ? (fso.spriteFront ?? fso.shopIcon) : null;
+                sr.sprite = fso != null ? ((fso.spriteFront != null ? fso.spriteFront : fso.shopIcon)) : null;
                 sr.sortingOrder = 5;
                 if (sr.sprite != null)
                 {
@@ -198,7 +198,7 @@ namespace VillaDelChef.Network.Modes
                 player.transform.position = ArenaWorldOrigin + new Vector3(3f, 6f, 0f);
             }
 
-            CameraController2D cam = CameraController2D.Instance ?? FindAnyObjectByType<CameraController2D>();
+            CameraController2D cam = (CameraController2D.Instance is var cameraController2DRef && cameraController2DRef != null ? cameraController2DRef : FindAnyObjectByType<CameraController2D>());
             if (cam != null)
             {
                 _savedCamMin = cam.minBounds;
@@ -223,7 +223,7 @@ namespace VillaDelChef.Network.Modes
                 _hasSavedPlayerPos = false;
             }
 
-            CameraController2D cam = CameraController2D.Instance ?? FindAnyObjectByType<CameraController2D>();
+            CameraController2D cam = (CameraController2D.Instance is var cameraController2DRef && cameraController2DRef != null ? cameraController2DRef : FindAnyObjectByType<CameraController2D>());
             if (cam != null && _hasSavedCamBounds)
             {
                 cam.useCustomBounds = _savedCamCustomBounds;

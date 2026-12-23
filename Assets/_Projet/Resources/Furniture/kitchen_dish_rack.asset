@@ -38,8 +38,8 @@ MonoBehaviour:
   maxDinersCapacity: 0
   spriteFront: {fileID: -3493304367723220395, guid: ae1a188083f859eeade9c5cca37343b8, type: 3}
   spriteBack: {fileID: -1020655039924278284, guid: ae1a188083f859eeade9c5cca37343b8, type: 3}
-  spriteSideRight: {fileID: -4992892758957428535, guid: ae1a188083f859eeade9c5cca37343b8, type: 3}
-  spriteSideLeft: {fileID: 2816321000668840255, guid: ae1a188083f859eeade9c5cca37343b8, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: ff253e0c566248a8879b0dca33fa1532, type: 3}
+  spriteSideLeft: {fileID: 0}
   cost: 2080
   sellPrice: 1040
   unlockLevel: 1

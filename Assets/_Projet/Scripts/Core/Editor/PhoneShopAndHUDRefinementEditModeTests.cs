@@ -62,7 +62,8 @@ namespace VillaDelChef.EditorTests
             // 1. Verify HUDController.Start deactivates market and quest buttons
             var startMethod = typeof(HUDController).GetMethod("Start",
                 System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            startMethod?.Invoke(hud, null);
+            Assert.IsNotNull(startMethod, "HUDController.Start not found");
+            startMethod.Invoke(hud, null);
             Assert.IsFalse(marketBtn.gameObject.activeSelf, "Market button must be deactivated in HUDController.Start().");
             Assert.IsFalse(questBtn.gameObject.activeSelf, "Quest button must be deactivated in HUDController.Start().");
 
@@ -91,7 +92,7 @@ namespace VillaDelChef.EditorTests
             Assert.IsFalse(questBtn.gameObject.activeSelf, "Quest button must remain deactivated in mobile layout.");
             Assert.AreSame(actionDock, buildBtn.transform.parent, "Build button must live in the action dock.");
             Assert.AreSame(actionDock, invBtn.transform.parent, "Inventory button must live in the action dock.");
-            Assert.AreNotEqual(actionDock, questBtn.transform.parent, "Quest button must not live in the action dock.");
+            Assert.AreNotSame(actionDock, questBtn.transform.parent, "Quest button must not live in the action dock.");
 
             float buildX = ((RectTransform)buildBtn.transform).anchoredPosition.x;
             float inventoryX = ((RectTransform)invBtn.transform).anchoredPosition.x;
@@ -111,8 +112,8 @@ namespace VillaDelChef.EditorTests
 
             var notes = hudGo.GetComponentInChildren<TableOrderNotesUI>(true);
             Assert.IsNotNull(notes, "El HUD debe instalar el widget de comandas.");
-            Assert.AreEqual(148f, -notes.rootRect.anchoredPosition.y, 0.01f,
-                "El widget de comandas debe quedar debajo de la barra superior móvil.");
+            Assert.AreEqual(148f + QuestHUDTrackerUI.CardHeight + 8f, -notes.rootRect.anchoredPosition.y, 0.01f,
+                "El widget de comandas debe apilarse debajo de la tarjeta de misión, no encima de ella.");
 
             // Pantalla angosta: el dock debe encogerse y seguir libre de la pestaña.
             layoutMethod.Invoke(presentation, new object[] { 480f, 800f });
@@ -168,17 +169,56 @@ namespace VillaDelChef.EditorTests
             }
         }
 
+        [TestCase(0, 3, 3)]
+        [TestCase(2, 3, 5)]
+        public void PhoneShopStock_CountsBaseAndFrozenDeliveryOnce(int fresh, int frozen, int expected)
+        {
+            testRoot.AddComponent<PhoneShopService>();
+            var phone = testRoot.AddComponent<PhoneUIController>();
+            var potato = Resources.Load<IngredientSO>("Ingredients/ing_potato");
+            var salt = Resources.Load<IngredientSO>("Ingredients/ing_sal_mar");
+            Assert.IsNotNull(potato);
+            Assert.IsNotNull(salt);
+            var counts = new Dictionary<string, int>
+            {
+                ["ing_potato"] = fresh,
+                ["ing_papa_congelada"] = frozen,
+                ["ing_sal_mar"] = 7
+            };
+
+            Assert.AreEqual(expected, phone.GetProductStock(potato, id => counts[id], out bool cold));
+            Assert.IsTrue(cold);
+            Assert.AreEqual(7, phone.GetProductStock(salt, id => counts[id], out cold));
+            Assert.IsFalse(cold);
+        }
+
+        [TestCase("ing_cebolla", IngredientCategory.Comprable, PhoneUIController.ShopCategory.Verduras, true)]
+        [TestCase("ing_cebolla_picada", IngredientCategory.Procesado, PhoneUIController.ShopCategory.Verduras, false)]
+        [TestCase("ing_salmon", IngredientCategory.Carnico, PhoneUIController.ShopCategory.Condimentos, false)]
+        [TestCase("ing_salmon", IngredientCategory.Carnico, PhoneUIController.ShopCategory.Carnes, true)]
+        [TestCase("ing_sal", IngredientCategory.Comprable, PhoneUIController.ShopCategory.Condimentos, true)]
+        [TestCase("ing_sal_mar", IngredientCategory.Comprable, PhoneUIController.ShopCategory.Condimentos, true)]
+        [TestCase("ing_salsa_tomate", IngredientCategory.Comprable, PhoneUIController.ShopCategory.Condimentos, true)]
+        [TestCase("ing_pimienta", IngredientCategory.Comprable, PhoneUIController.ShopCategory.Condimentos, true)]
+        public void PhoneShopCategories_MatchesIngredientId(string id, IngredientCategory category,
+            PhoneUIController.ShopCategory filter, bool expected)
+        {
+            var item = ScriptableObject.CreateInstance<IngredientSO>();
+            try
+            {
+                item.ingredientID = id;
+                item.category = category;
+                Assert.AreEqual(expected, PhoneUIController.MatchesCategory(item, filter));
+            }
+            finally
+            {
+                Object.DestroyImmediate(item);
+            }
+        }
+
         [Test]
         public void PhoneShopCategories_SemanticAccuracy()
         {
-            var phoneGo = new GameObject("PhoneUI_Test");
-            phoneGo.transform.SetParent(testRoot.transform);
-            var phone = phoneGo.AddComponent<PhoneUIController>();
-
-            var matchesMethod = typeof(PhoneUIController).GetMethod("MatchesCategory",
-                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            Assert.IsNotNull(matchesMethod, "MatchesCategory method must exist on PhoneUIController.");
-
             // Mock ingredients of various domains
             var tomato = ScriptableObject.CreateInstance<IngredientSO>();
             tomato.ingredientID = "ing_tomate";
@@ -208,21 +248,21 @@ namespace VillaDelChef.EditorTests
             choppedOnion.preparationStage = PreparationStage.PeladoCortado;
 
             // Tomato
-            Assert.IsTrue((bool)matchesMethod.Invoke(phone, new object[] { tomato, PhoneUIController.ShopCategory.Verduras }));
-            Assert.IsFalse((bool)matchesMethod.Invoke(phone, new object[] { tomato, PhoneUIController.ShopCategory.Carnes }));
+            Assert.IsTrue(PhoneUIController.MatchesCategory(tomato, PhoneUIController.ShopCategory.Verduras));
+            Assert.IsFalse(PhoneUIController.MatchesCategory(tomato, PhoneUIController.ShopCategory.Carnes));
 
             // Beef
-            Assert.IsTrue((bool)matchesMethod.Invoke(phone, new object[] { beef, PhoneUIController.ShopCategory.Carnes }));
-            Assert.IsFalse((bool)matchesMethod.Invoke(phone, new object[] { beef, PhoneUIController.ShopCategory.Verduras }));
+            Assert.IsTrue(PhoneUIController.MatchesCategory(beef, PhoneUIController.ShopCategory.Carnes));
+            Assert.IsFalse(PhoneUIController.MatchesCategory(beef, PhoneUIController.ShopCategory.Verduras));
 
             // Flour
-            Assert.IsTrue((bool)matchesMethod.Invoke(phone, new object[] { flour, PhoneUIController.ShopCategory.Despensa }));
+            Assert.IsTrue(PhoneUIController.MatchesCategory(flour, PhoneUIController.ShopCategory.Despensa));
 
             // Mayo
-            Assert.IsTrue((bool)matchesMethod.Invoke(phone, new object[] { mayo, PhoneUIController.ShopCategory.Condimentos }));
+            Assert.IsTrue(PhoneUIController.MatchesCategory(mayo, PhoneUIController.ShopCategory.Condimentos));
 
             // Chopped onion
-            Assert.IsTrue((bool)matchesMethod.Invoke(phone, new object[] { choppedOnion, PhoneUIController.ShopCategory.Procesados }));
+            Assert.IsTrue(PhoneUIController.MatchesCategory(choppedOnion, PhoneUIController.ShopCategory.Procesados));
 
             Object.DestroyImmediate(tomato);
             Object.DestroyImmediate(beef);
@@ -243,12 +283,16 @@ namespace VillaDelChef.EditorTests
             Assert.IsNotNull(calcMethod, "CalculateTotal method must exist.");
 
             // Direct: 10 * 2 = 20 + 25% = 25
-            int totalDirect = (int)calcMethod.Invoke(phone, new object[] { 10, 2, PhoneDeliveryMode.Directo });
+            var item = ScriptableObject.CreateInstance<IngredientSO>();
+            item.buyPrice = 10;
+            int totalDirect = (int)calcMethod.Invoke(phone, new object[] { item, 2, PhoneDeliveryMode.Directo });
             Assert.AreEqual(25, totalDirect);
 
             // Parcel: 10 * 2 = 20 + 1500 CLP = 1520
-            int totalParcel = (int)calcMethod.Invoke(phone, new object[] { 10, 2, PhoneDeliveryMode.Paquete });
+            int totalParcel = (int)calcMethod.Invoke(phone, new object[] { item, 2, PhoneDeliveryMode.Paquete });
             Assert.AreEqual(1520, totalParcel);
+
+            Object.DestroyImmediate(item);
         }
 
         [Test]

@@ -23,14 +23,26 @@ namespace VillaDelChef.EditorTests
         private EconomyManager economy;
         private InventoryManager inventory;
         private SaveManagerMock saveManagerMock;
+        private object previousEconomyManagerInstance;
+        private object previousInventoryManagerInstance;
 
         [SetUp]
         public void SetUp()
         {
+            FieldInfo economyInstanceField = typeof(EconomyManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.IsNotNull(economyInstanceField, "EconomyManager._instance field not found");
+            previousEconomyManagerInstance = economyInstanceField.GetValue(null);
+
+            FieldInfo inventoryInstanceField = typeof(InventoryManager).GetField("<Instance>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.IsNotNull(inventoryInstanceField, "InventoryManager.<Instance>k__BackingField field not found");
+            previousInventoryManagerInstance = inventoryInstanceField.GetValue(null);
+
             // Create EconomyManager
             economy = Track(new GameObject("VendorTest_Economy")).AddComponent<EconomyManager>();
             InvokeLifecycle(economy, "Awake");
-            typeof(EconomyManager).GetField("coins", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(economy, 10000);
+            FieldInfo coinsField = typeof(EconomyManager).GetField("coins", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(coinsField, "EconomyManager.coins field not found");
+            coinsField.SetValue(economy, 10000);
 
             // Create InventoryManager
             inventory = Track(new GameObject("VendorTest_Inventory")).AddComponent<InventoryManager>();
@@ -54,9 +66,17 @@ namespace VillaDelChef.EditorTests
             createdObjects.Clear();
 
             // Clean up static instances
-            typeof(SaveManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic)?.SetValue(null, null);
-            typeof(EconomyManager).GetField("instance", BindingFlags.Static | BindingFlags.NonPublic)?.SetValue(null, null);
-            typeof(InventoryManager).GetField("instance", BindingFlags.Static | BindingFlags.NonPublic)?.SetValue(null, null);
+            FieldInfo saveInstanceField = typeof(SaveManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.IsNotNull(saveInstanceField, "SaveManager._instance field not found");
+            saveInstanceField.SetValue(null, null);
+
+            FieldInfo economyInstanceField = typeof(EconomyManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.IsNotNull(economyInstanceField, "EconomyManager._instance field not found");
+            economyInstanceField.SetValue(null, previousEconomyManagerInstance);
+
+            FieldInfo inventoryInstanceField = typeof(InventoryManager).GetField("<Instance>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.IsNotNull(inventoryInstanceField, "InventoryManager.<Instance>k__BackingField field not found");
+            inventoryInstanceField.SetValue(null, previousInventoryManagerInstance);
         }
 
         private T Track<T>(T obj) where T : UObject
@@ -67,8 +87,9 @@ namespace VillaDelChef.EditorTests
 
         private void InvokeLifecycle(MonoBehaviour mb, string method)
         {
-            var m = mb.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-            if (m != null) m.Invoke(mb, null);
+            MethodInfo m = mb.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+            Assert.IsNotNull(m, $"{mb.GetType().Name}.{method} method not found");
+            m.Invoke(mb, null);
         }
 
         private void SetVendorSO(string resourcePath)
@@ -343,9 +364,12 @@ namespace VillaDelChef.EditorTests
         public void Initialize(SaveData data)
         {
             mockSaveData = data;
-            typeof(SaveManager).GetField("currentSaveData", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(this, data);
-            var instanceField = typeof(SaveManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic);
-            instanceField?.SetValue(null, this);
+            FieldInfo currentSaveDataField = typeof(SaveManager).GetField("currentSaveData", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(currentSaveDataField, "SaveManager.currentSaveData field not found");
+            currentSaveDataField.SetValue(this, data);
+            FieldInfo instanceField = typeof(SaveManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.IsNotNull(instanceField, "SaveManager._instance field not found");
+            instanceField.SetValue(null, this);
         }
 
         public override SaveData CurrentSave => mockSaveData;

@@ -55,7 +55,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 totalPistasMusica = save.totalPistasMusica >= 0 ? save.totalPistasMusica : 0;
@@ -127,7 +127,7 @@ namespace VillaDelChef.Narrative
             }
 
             // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.totalPistasMusica = totalPistasMusica;
@@ -170,7 +170,7 @@ namespace VillaDelChef.Narrative
             }
 
             // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.totalSFX = totalSFX;
@@ -194,7 +194,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter23_AudioCompleto] CH23 desbloqueado: Audio completo");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalPistasMusica = totalPistasMusica;
@@ -219,13 +219,20 @@ namespace VillaDelChef.Narrative
             int currentPoints = 0;
 
             // Pistas de música (50% del progreso)
-            currentPoints += Mathf.RoundToInt(50f * totalPistasMusica / pistasMusicaMeta); // Max 50% a meta
+            if (pistasMusicaMeta > 0)
+            {
+                currentPoints += Mathf.RoundToInt(50f * totalPistasMusica / pistasMusicaMeta); // Max 50% a meta
+            }
 
             // Efectos de sonido (30% del progreso)
-            currentPoints += Mathf.RoundToInt(30f * totalSFX / sfxMeta); // Max 30% a meta
+            if (sfxMeta > 0)
+            {
+                currentPoints += Mathf.RoundToInt(30f * totalSFX / sfxMeta); // Max 30% a meta
+            }
 
             // Configuración de volumen (20% del progreso)
-            currentPoints += Mathf.RoundToInt(20f * (volumenMusica + volumenSFX) / 2f * 100f / 1f); // Max 20% a volumen 1.0
+            float volumenPromedio = Mathf.Clamp01((volumenMusica + volumenSFX) / 2f);
+            currentPoints += Mathf.RoundToInt(20f * volumenPromedio); // Max 20% a volumen 1.0
 
             return Mathf.Clamp(currentPoints, 0, 100);
         }

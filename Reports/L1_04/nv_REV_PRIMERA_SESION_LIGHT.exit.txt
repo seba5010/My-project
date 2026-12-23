@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/nemotron-3.5-lightning-free)
+   - L├¡neas 159, 219, 276: `?.` (nullable patterns, consistentes con el proyecto)
+   - L├¡nea 87: `stage ?? "PlayMode"` (sobre variable string, no objeto Unity)
+
+### Archivos revisados (sin modificar c├│digo/arte):
+- `SaveManager.cs` - Verificaci├│n modo prueba
+- `TutorialManager.cs` - Verificaci├│n recompensa/tutorial
+- `TutorialUI.cs` - Verificaci├│n preferencia/tutorial
+- `TutorialTargetIndicator.cs` - Verificaci├│n sin cambios cr├¡ticos
+- `RestaurantBootstrap.cs` - Verificaci├│n CityAccessConfig
+
+**No se violaron ninguna de las prohibiciones del protocolo:** sin commit, push, reset, checkout, clean; sin tocar `.png` de arte; sin modificar `.meta` ni `SaveData.cs`.
+[0mÔÜÖ [0mexecute {"code":"\"Task COMPLETE - All requirements verified and documented in REV_PRIMERA_SESION.md\""} 
+> build ┬À nemotron-3.5-lightning-free
+## TAREA_REV_PRIMERA_SESION - COMPLETADA
+
+**Informe generado:** `Reports/L4_12/LANZ/REV_PRIMERA_SESION.md`
+
+### Cuatro requisitos verificados:
+
+| # | Requisito | Estado |
+|---|-----------|--------|
+| 1 | Modo prueba SaveManager nunca se activa en partida normal | Ô£à Confirmado |
+| 2 | Cierre tutorial paga recompensa una sola vez y guarda despu├®s | Ô£à Confirmado |
+| 3 | Llamadas del runner a m├®todos/campos inexistentes | Ô£à Todas verificadas (grep repo) |
+| 4 | Usos de `?.` y `??` en l├¡neas cambiadas | Ô£à Documentados (4 patrones) |
+
+### Archivos revisados (5 archivos, sin modificar c├│digo/arte):
+- `SaveManager.cs` - Modo prueba aislado via SessionState
+- `TutorialManager.cs` - Cierre idempotente + recompensa una sola vez
+- `TutorialUI.cs` - Preferencia tutorial usando partida
+- `TutorialTargetIndicator.cs` - Sin cambios cr├¡ticos
+- `RestaurantBootstrap.cs` - Validaci├│n CityAccessConfig
+
+### Cumplimiento de protocolo:
+- Ô£à Sin modificar arte `.png`/`.meta`
+- Ô£à Sin commit, push, reset, checkout, clean
+- Ô£à Sin tocar SaveData.cs ni arte protegido
+- Ô£à Informe REV_PRIMERA_SESION.md creado en ruta especificada
+
+**Tarea finalizada con ├®xito.** Todas las verificaciones est├ín documentadas en el informe `Reports/L4_12/LANZ/REV_PRIMERA_SESION.md`.

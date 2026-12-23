@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VillaDelChef.Economy;
 using VillaDelChef.Save;
 using VillaDelChef.Progression;
 using VillaDelChef.Managers;
@@ -38,6 +39,11 @@ namespace VillaDelChef.Narrative
         [Tooltip("Historial de activaciones de frenesí")]
         public List<FrenzyHistorial> frenzyHistory = new List<FrenzyHistorial>();
 
+        // Último saldo total de oro observado. Sirve de línea base para contar solo
+        // los aumentos reales ocurridos mientras el frenesí está activo.
+        private int _lastObservedGold;
+        private bool _hasGoldBaseline;
+
         [Serializable]
         public class FrenzyHistorial
         {
@@ -54,7 +60,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 frenzyActivations = save.frenzyActivations >= 0 ? save.frenzyActivations : 0;
@@ -64,8 +70,15 @@ namespace VillaDelChef.Narrative
                 frenzyHistory = save.frenzyHistory ?? new List<FrenzyHistorial>();
             }
 
-            // Registrar eventos
+            // Línea base del oro: el saldo actual al inicializar no es una ganancia.
+            // Si no se conoce el saldo, el primer evento de oro solo fija la base.
+            _hasGoldBaseline = TryReadCurrentGold(save, out _lastObservedGold);
+
+            // Registrar eventos (restar antes de sumar evita suscripciones duplicadas
+            // si Initialize se vuelve a ejecutar sobre la misma instancia).
+            ChapterGameEvents.OnFrenzyModeChanged -= OnFrenzyModeChanged;
             ChapterGameEvents.OnFrenzyModeChanged += OnFrenzyModeChanged;
+            ChapterGameEvents.OnGoldChanged -= OnGoldChanged;
             ChapterGameEvents.OnGoldChanged += OnGoldChanged;
 
             Debug.Log("[Chapter06_ModoFrenesi] Capítulo 6 inicializado");
@@ -82,6 +95,14 @@ namespace VillaDelChef.Narrative
 
             if (isActive)
             {
+                // Al activar, fijar la base en el saldo actual: el oro acumulado antes
+                // del frenesí no debe contarse como ganancia del frenesí.
+                if (TryReadCurrentGold(null, out int currentGold))
+                {
+                    _lastObservedGold = currentGold;
+                    _hasGoldBaseline = true;
+                }
+
                 // Activación del frenesí
                 frenzyActivations++;
                 FrenzyHistorial hist = new FrenzyHistorial
@@ -120,23 +141,59 @@ namespace VillaDelChef.Narrative
 
         /// <summary>
         /// Evento cuando cambia el oro.
+        /// Solo acumula aumentos reales del saldo mientras el frenesí está activo.
         /// </summary>
         /// <param name="newGold">Nuevo total de oro</param>
         private void OnGoldChanged(int newGold)
         {
-            if (isFrenzyActive)
+            if (!_hasGoldBaseline)
             {
-                // Oro ganado durante frenesí es el doble (x2 según FrenzyManager)
-                int oroFrenzyGanado = newGold - (int)(goldDuringFrenzy / 2f); // Aproximado
-                if (frenzyHistory.Count > 0)
+                // Primer saldo conocido: es la línea base, no una ganancia.
+                _lastObservedGold = newGold;
+                _hasGoldBaseline = true;
+            }
+            else if (isFrenzyActive)
+            {
+                int oroGanado = newGold - _lastObservedGold;
+                if (oroGanado > 0)
                 {
-                    var lastHist = frenzyHistory[frenzyHistory.Count - 1];
-                    lastHist.oroGanado += oroFrenzyGanado;
+                    goldDuringFrenzy += oroGanado;
+                    if (frenzyHistory.Count > 0)
+                    {
+                        var lastHist = frenzyHistory[frenzyHistory.Count - 1];
+                        lastHist.oroGanado += oroGanado;
+                    }
                 }
-                goldDuringFrenzy = newGold;
+                _lastObservedGold = newGold;
+            }
+            else
+            {
+                // Mantener la base al día aunque el frenesí esté inactivo.
+                _lastObservedGold = newGold;
             }
 
             CheckCH06Progress();
+        }
+
+        /// <summary>
+        /// Lee el saldo actual de oro (economía en ejecución o partida guardada).
+        /// Devuelve false si no hay una fuente confiable todavía.
+        /// </summary>
+        private static bool TryReadCurrentGold(SaveData save, out int gold)
+        {
+            var economy = EconomyManager.Instance;
+            if (economy != null)
+            {
+                gold = economy.Coins;
+                return true;
+            }
+            if (save != null)
+            {
+                gold = Mathf.Max(0, save.coins);
+                return true;
+            }
+            gold = 0;
+            return false;
         }
 
         /// <summary>
@@ -151,7 +208,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter06_ModoFrenesi] CH06 desbloqueado: Modo frenesí activado por primera vez");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.frenzyActivations = frenzyActivations;

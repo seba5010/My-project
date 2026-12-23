@@ -34,7 +34,8 @@ MonoBehaviour:
   requiresSpecificAttitude: 0
   requiredLevel: 2
   prerequisiteQuestIDs:
-  - story_05_tomas
+  - quest_elena_01
+  - story_04_huerta
   category: 1
   chapter: 0
   sortOrder: 0

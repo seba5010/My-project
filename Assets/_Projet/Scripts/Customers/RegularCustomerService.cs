@@ -144,7 +144,7 @@ namespace VillaDelChef.Customers
         {
             _profiles.Clear();
 
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null && save.regularCustomers != null)
             {
                 foreach (var kvp in save.regularCustomers)
@@ -164,7 +164,7 @@ namespace VillaDelChef.Customers
         public RegularCustomerProfile GetOrCreateProfile(CustomerController customer)
         {
             if (customer == null || customer.characterAppearance == null) return null;
-            return GetOrCreateProfile(customer.characterAppearance.characterID, customer.customerData?.archetype ?? CustomerArchetype.Normal);
+            return GetOrCreateProfile(customer.characterAppearance.characterID, (customer.customerData != null ? customer.customerData.archetype : CustomerArchetype.Normal));
         }
 
         /// <summary>
@@ -184,7 +184,7 @@ namespace VillaDelChef.Customers
                     baseArchetype = archetype
                 };
                 _profiles[fictionalId] = profile;
-                SaveManager.Instance?.MarkDirty();
+                if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
             }
             return profile;
         }
@@ -204,7 +204,7 @@ namespace VillaDelChef.Customers
                 if (!satisfied) satisfactionRatio = 0f;
 
                 long gameDay = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : 1;
-                string recipeId = customer.orderedDish?.recipeID;
+                string recipeId = (customer.orderedDish != null ? customer.orderedDish.recipeID : null);
 
                 profile.RecordVisit(satisfactionRatio, gameDay, recipeId);
 
@@ -214,7 +214,7 @@ namespace VillaDelChef.Customers
                     // La variante se desbloqueará la próxima vez que se pida vía GetDialogueVariant
                 }
 
-                SaveManager.Instance?.MarkDirty();
+                if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
             }
         }
 
@@ -267,7 +267,7 @@ namespace VillaDelChef.Customers
             
             // Marcar como usada
             profile?.MarkDialogueVariantUsed(chosen);
-            SaveManager.Instance?.MarkDirty();
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
 
             return chosen;
         }
@@ -548,8 +548,8 @@ namespace VillaDelChef.Customers
         /// </summary>
         public void ForceSave()
         {
-            SaveManager.Instance?.MarkDirty();
-            SaveManager.Instance?.SaveGame();
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
+            if (SaveManager.Instance is var saveManagerRef2 && saveManagerRef2 != null) saveManagerRef2.SaveGame();
         }
     }
 }

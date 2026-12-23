@@ -16,6 +16,8 @@ namespace VillaDelChef.Inventory
         public List<IngredientRequirement> defaultStartingItems = new List<IngredientRequirement>();
 
         private Dictionary<string, int> inventory = new Dictionary<string, int>();
+        private SaveManager subscribedSaveManager;
+        private bool hydratedFromSave;
 
         private void Awake()
         {
@@ -29,25 +31,74 @@ namespace VillaDelChef.Inventory
             }
         }
 
+        private void OnEnable()
+        {
+            SubscribeToSaveManager();
+            // PreservationManager puede leer el inventario antes de nuestro Start.
+            // Si la partida llega después, OnLoadGame sigue siendo la fuente.
+            var save = subscribedSaveManager != null ? subscribedSaveManager.CurrentSave : null;
+            if (!hydratedFromSave && save?.inventory != null &&
+                (save.inventory.Count > 0 || save.starterItemsGranted))
+                LoadFromSaveOrDefaults();
+        }
+
+        private void OnDisable()
+        {
+            UnsubscribeFromSaveManager();
+        }
+
         private void OnDestroy()
         {
+            UnsubscribeFromSaveManager();
             if (Instance == this) Instance = null;
         }
 
         private void Start()
+        {
+            if (subscribedSaveManager == null) SubscribeToSaveManager();
+            if (!hydratedFromSave) LoadFromSaveOrDefaults();
+        }
+
+        private void SubscribeToSaveManager()
+        {
+            SaveManager saveManager = SaveManager.Instance;
+            if (saveManager == null || saveManager == subscribedSaveManager) return;
+            UnsubscribeFromSaveManager();
+            subscribedSaveManager = saveManager;
+            subscribedSaveManager.OnLoadGame += HandleSaveGameLoaded;
+        }
+
+        private void UnsubscribeFromSaveManager()
+        {
+            if (subscribedSaveManager != null)
+            {
+                subscribedSaveManager.OnLoadGame -= HandleSaveGameLoaded;
+            }
+            subscribedSaveManager = null;
+        }
+
+        private void HandleSaveGameLoaded(SaveData data)
         {
             LoadFromSaveOrDefaults();
         }
 
         private void LoadFromSaveOrDefaults()
         {
+            hydratedFromSave = true;
             inventory.Clear();
-            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null && SaveManager.Instance.CurrentSave.inventory.Count > 0)
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (save != null && save.inventory != null && (save.inventory.Count > 0 || save.starterItemsGranted))
             {
-                foreach (var entry in SaveManager.Instance.CurrentSave.inventory)
+                foreach (var entry in save.inventory)
                 {
-                    inventory[entry.itemID] = entry.amount;
-                    GameEvents.TriggerInventoryUpdated(entry.itemID, entry.amount);
+                    if (entry == null) continue;
+                    MergeIntoCanonicalInventory(inventory, entry.itemID, entry.amount);
+                }
+
+                SyncToSave();
+                foreach (var pair in inventory)
+                {
+                    GameEvents.TriggerInventoryUpdated(pair.Key, pair.Value);
                 }
             }
             else
@@ -65,7 +116,6 @@ namespace VillaDelChef.Inventory
 
         public int GetItemCount(string itemID)
         {
-            if (inventory.TryGetValue(itemID, out int count)) return count;
             return GetItemCountNormalized(itemID);
         }
 
@@ -119,9 +169,9 @@ namespace VillaDelChef.Inventory
             int total = 0;
             foreach (var pair in inventory)
             {
-                if (NormalizeItemID(pair.Key) == requested && pair.Value > 0)
+                if (pair.Value > 0 && NormalizeItemID(pair.Key) == requested)
                 {
-                    total += pair.Value;
+                    total = SaturatingAdd(total, pair.Value);
                 }
             }
             return total;
@@ -132,21 +182,63 @@ namespace VillaDelChef.Inventory
             return inventory;
         }
 
+        // Una compra debe entrar completa antes de publicar cambios de inventario.
+        public bool TryAddPurchase(string itemID, int amount)
+        {
+            if (amount <= 0 || string.IsNullOrWhiteSpace(itemID)) return false;
+            if (GetItemCountNormalized(itemID) > int.MaxValue - amount) return false;
+            return AddItem(itemID, amount, out int added) && added == amount;
+        }
+
         public bool AddItem(string itemID, int amount)
         {
-            if (string.IsNullOrEmpty(itemID) || amount <= 0) return false;
+            if (string.IsNullOrWhiteSpace(itemID) || amount <= 0) return false;
+            if (string.IsNullOrEmpty(NormalizeItemID(itemID))) return false;
 
-            string key = FindExistingNormalizedKey(itemID) ?? itemID;
-            inventory[key] = inventory.TryGetValue(key, out int current) ? current + amount : amount;
+            string key = FindExistingNormalizedKey(itemID) ?? itemID.Trim();
+            int current = inventory.TryGetValue(key, out int existing) ? existing : 0;
+            int total = SaturatingAdd(current, amount);
+            int addedAmount = total - current;
+            inventory[key] = total;
 
+            // Solo notificar/persistir cuando hay un cambio real (evita eventos espurios en saturacion).
+            if (addedAmount > 0)
+            {
+                SyncToSave();
+                GameEvents.TriggerInventoryUpdated(key, total);
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Añade unidades al inventario y reporta cuántas realmente entraron (out addedAmount).
+        /// Usa SaturatingAdd: si el espacio se satura, addedAmount sera menor que amount.
+        /// Rechaza (false) cuando el item es invalido, amount <= 0, o no entra ninguna unidad por saturacion.
+        /// No cambia la firma ni el comportamiento de AddItem(string, int).
+        /// </summary>
+        public bool AddItem(string itemID, int amount, out int addedAmount)
+        {
+            addedAmount = 0;
+            if (string.IsNullOrWhiteSpace(itemID) || amount <= 0) return false;
+            if (string.IsNullOrEmpty(NormalizeItemID(itemID))) return false;
+            string key = FindExistingNormalizedKey(itemID) ?? itemID.Trim();
+            if (string.IsNullOrEmpty(key)) return false;
+
+            int current = inventory.TryGetValue(key, out int existing) ? existing : 0;
+            int total = SaturatingAdd(current, amount);
+            addedAmount = total - current;
+            if (addedAmount <= 0) return false;
+
+            inventory[key] = total;
             SyncToSave();
-            GameEvents.TriggerInventoryUpdated(key, inventory[key]);
+            GameEvents.TriggerInventoryUpdated(key, total);
             return true;
         }
 
         public bool RemoveItem(string itemID, int amount)
         {
-            if (string.IsNullOrEmpty(itemID) || amount <= 0) return true;
+            if (amount <= 0) return true;
+            if (string.IsNullOrWhiteSpace(itemID)) return false;
             if (GetItemCountNormalized(itemID) < amount) return false;
 
             var changed = new HashSet<string>();
@@ -233,14 +325,61 @@ namespace VillaDelChef.Inventory
             }
         }
 
+        private static int SaturatingAdd(int current, int amount)
+        {
+            if (amount <= 0) return current > 0 ? current : 0;
+            if (current <= 0) return amount;
+            return current > int.MaxValue - amount ? int.MaxValue : current + amount;
+        }
+
+        private static void MergeIntoCanonicalInventory(Dictionary<string, int> target, string itemID, int amount)
+        {
+            if (target == null || string.IsNullOrWhiteSpace(itemID) || amount <= 0) return;
+            string normalized = NormalizeItemID(itemID);
+            if (string.IsNullOrEmpty(normalized)) return;
+
+            string matchingKey = null;
+            foreach (string key in target.Keys)
+            {
+                if (NormalizeItemID(key) == normalized)
+                {
+                    matchingKey = key;
+                    break;
+                }
+            }
+
+            if (matchingKey != null)
+            {
+                target[matchingKey] = SaturatingAdd(target[matchingKey], amount);
+            }
+            else
+            {
+                target[itemID.Trim()] = amount;
+            }
+        }
+
         private void SyncToSave()
         {
             if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
             {
-                SaveManager.Instance.CurrentSave.inventory.Clear();
+                var canonical = new Dictionary<string, int>();
                 foreach (var pair in inventory)
                 {
-                    SaveManager.Instance.CurrentSave.inventory.Add(new InventoryItemEntry
+                    MergeIntoCanonicalInventory(canonical, pair.Key, pair.Value);
+                }
+
+                inventory.Clear();
+                foreach (var pair in canonical)
+                {
+                    inventory[pair.Key] = pair.Value;
+                }
+
+                var save = SaveManager.Instance.CurrentSave;
+                save.inventory ??= new List<InventoryItemEntry>();
+                save.inventory.Clear();
+                foreach (var pair in inventory)
+                {
+                    save.inventory.Add(new InventoryItemEntry
                     {
                         itemID = pair.Key,
                         amount = pair.Value

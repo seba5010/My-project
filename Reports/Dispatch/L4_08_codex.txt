@@ -1,0 +1,16 @@
+TAREA VDC-L4-08 (Codex, programación). Repo: D:\escritorio\juego creado\My project (Unity 6, C#). Responde y documenta en español.
+
+Contexto: lee AGENTS.md, la tarjeta VDC-L4-08 en Assets/_Projet/Documentation/PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md y las filas UAT de Assets/_Projet/Documentation/PlanLanzamiento/TRAZABILIDAD_WORD_V1.md. Revisa también las últimas 200 líneas de Assets/_Projet/Documentation/AI_SESSION_LOG.md para no repetir trabajo ya entregado.
+
+Objetivo: Lote A de la Auditoría v2 (pérdida de dinero, bloqueos y controles): UAT-003, 007, 016, 017, 018, 021, 030, 032, 037, 043, 049.
+1. Para cada UAT, verifica en el código actual si sigue abierto (cita archivo:línea). Si ya está resuelto, márcalo CERRADO con evidencia y no lo toques.
+2. Para los que sigan abiertos y se puedan corregir en código: corrige la causa con el cambio mínimo y agrega un test EditMode por ítem (en una carpeta Editor existente de Scripts, archivo nuevo L4_08_LoteAEditModeTests.cs). Si un ítem necesita PlayMode o decisión del dueño, déjalo REQUIERE_PLAYMODE o REQUIERE_DECISION, sin tocarlo.
+3. Compila con Roslyn externo como siempre para confirmar 0 errores. NO ejecutes Unity (tu usuario sandbox no tiene licencia; Claude corre los tests).
+
+Archivos PROHIBIDOS (otro proceso los usa ahora): PlazaCompositionBuilder*.cs, VicunaCity2026EditModeTests.cs, PlazaCompositionBuilderEditModeTests.cs, cualquier .unity, SaveData.cs (si un fix lo necesita, márcalo REQUIERE_DECISION). No tocar arte ni .meta existentes. Respeta R10, R14, R27, R28, R32, R34.
+
+Prohibido: commit, push, reset, checkout, clean, stash, borrar archivos.
+
+Entregables:
+- Reports/L4_12/L4_08/RESUMEN_L4_08.md: tabla UAT | estado (CERRADO/CORREGIDO/REQUIERE_PLAYMODE/REQUIERE_DECISION) | evidencia archivo:línea | test.
+- Entrada en AI_SESSION_LOG.md: ### 2026-12-17 — Codex — VDC-L4-08 — ENTREGADA_PARA_REVISION, con archivos tocados.

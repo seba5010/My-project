@@ -1,0 +1,10 @@
+REGLAS DEL DIRECTOR PARA NEMOTRON (lee primero; son errores tuyos anteriores):
+1) Una vez quitaste un guard #if con codigo roto y rompiste la compilacion de todo el juego. Nunca quites guards ni dejes codigo a medias.
+2) ANTES de usar cualquier miembro de otra clase haz grep de su declaracion (public ... nombre) en el archivo de esa clase. Si no aparece, no existe: no lo inventes.
+3) Trabaja en pasos chicos y deja cada archivo compilable al terminar cada paso. El limite de NVIDIA te corta seguido.
+4) Un intento tuyo termino con exit 127 sin cambios: si un comando de shell falla, revisa la ruta (el proyecto tiene espacios: usa comillas) y sigue.
+5) Esta tarea es SOLO LECTURA: no edites ningun archivo salvo tu informe.
+---
+TAREA REV_HISTORIA (SOLO LECTURA). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raiz. Lee Reports/L4_12/HISTORIA/Villa_del_Chef_GDD_Actualizado.txt y Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.txt (los documentos del dueno: la historia y el diseno son la fuente de verdad), AGENTS.md y las decisiones recientes (Reports/Dispatch/DECISION_COMEDOR_2026-12-17.txt, horno a lena se desbloquea con el Huerto, cocina modular).
+El dueno pide que el restaurante sea BONITO y DE ACUERDO A LA HISTORIA. Revisa si el restaurante actual (escena 02_Restaurant, su generador RestaurantSceneSetupEditor, KitchenLayoutPlan, tutorial TutorialManager, textos de dialogos y misiones del restaurante en Resources/Quests/HistoriasRestaurante y Resources/Dialogues) cuenta la historia del prologo y primeros capitulos: local modesto pero funcional, primeros pasos, ayudante, primeros clientes, tono chileno cercano. Lista: 1) que de la historia ya se ve o se juega, 2) que falta o contradice la historia (con cita del documento y archivo:linea del juego), 3) ideas concretas para que se vea mas bonito y acogedor sin romper reglas de AGENTS (decoracion humilde, detalles de cocina chilena, objetos personales del protagonista), ordenadas por impacto.
+Entrega SOLO Reports/L4_12/AGY/REV_HISTORIA.md. No ejecutes Unity. PROHIBIDO git y editar otros archivos.

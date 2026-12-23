@@ -36,6 +36,8 @@ namespace VillaDelChef.Restaurant
         public GameObject lockedInteriorOverlay;
         [Tooltip("Mobiliario interior coherente de la habitación, activo al desbloquearla.")]
         public GameObject unlockedInteriorGroup;
+        // Mantener activos los colisionadores y el registro de cultivos durante el bloqueo.
+        public SpriteRenderer[] hiddenWhileLocked = new SpriteRenderer[0];
 
         [SerializeField] private bool isUnlocked;
 
@@ -63,12 +65,19 @@ namespace VillaDelChef.Restaurant
         private bool IsPurchasedInRuntime()
         {
             if (string.IsNullOrEmpty(expansionID)) return isUnlocked;
-            if (ExpansionManager.Instance != null && ExpansionManager.Instance.IsExpansionUnlocked(expansionID))
+
+            var expManager = ExpansionManager.Instance;
+            if (expManager != null && expManager.IsExpansionUnlocked(expansionID))
                 return true;
 
-            var save = Save.SaveManager.ExistingInstance?.CurrentSave;
+            var saveManagerRef = Save.SaveManager.ExistingInstance;
+            var save = saveManagerRef != null ? saveManagerRef.CurrentSave : null;
             if (save != null && save.unlockedExpansions != null && save.unlockedExpansions.Contains(expansionID))
                 return true;
+
+            // Si existen gestores en runtime, ellos son la fuente de verdad (evita puerta abierta sin comprar).
+            if (expManager != null || save != null)
+                return false;
 
             return isUnlocked;
         }
@@ -87,6 +96,8 @@ namespace VillaDelChef.Restaurant
         public void ApplyLockState(bool unlocked, bool notifyCamera = true)
         {
             isUnlocked = unlocked;
+            foreach (var visual in hiddenWhileLocked)
+                if (visual != null) visual.enabled = unlocked;
 
             if (lockedDoorBlocker != null)
                 lockedDoorBlocker.SetActive(!unlocked);

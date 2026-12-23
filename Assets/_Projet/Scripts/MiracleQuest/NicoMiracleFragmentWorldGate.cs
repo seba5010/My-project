@@ -56,7 +56,7 @@ namespace VillaDelChef.MiracleQuest
         public bool HasAcceptedActiveQuest()
         {
             // FAIL CLOSED: no managers, no level, not accepted => no hidden object exists in gameplay.
-            if (SaveManager.Instance?.CurrentSave == null || QuestManager.Instance == null) return false;
+            if ((SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null) == null || QuestManager.Instance == null) return false;
             if (ProgressionManager.Instance == null || ProgressionManager.Instance.CurrentLevel < minimumPlayerLevel)
                 return false;
             foreach (ActiveQuest activeQuest in QuestManager.Instance.activeQuests)
@@ -67,7 +67,7 @@ namespace VillaDelChef.MiracleQuest
 
         public bool IsCollected(string fragmentID)
         {
-            var data = SaveManager.Instance?.CurrentSave;
+            var data = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             return data != null && data.nicoCollectedMiracleFragmentIds != null &&
                    data.nicoCollectedMiracleFragmentIds.Contains(fragmentID);
         }
@@ -85,7 +85,7 @@ namespace VillaDelChef.MiracleQuest
             if (pickup == null || !pickups.Contains(pickup) || !HasAcceptedActiveQuest()) return false;
             string id = pickup.FragmentID;
             if (id != "nico_frag_rojo" && id != "nico_frag_verde" && id != "nico_frag_azul") return false;
-            SaveData data = SaveManager.Instance?.CurrentSave;
+            SaveData data = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (data == null) return false;
             if (data.nicoCollectedMiracleFragmentIds == null)
                 data.nicoCollectedMiracleFragmentIds = new List<string>();

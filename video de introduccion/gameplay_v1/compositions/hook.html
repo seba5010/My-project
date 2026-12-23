@@ -1,0 +1,51 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:40px;width:1000px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:14px #3b2418;paint-order:stroke fill;text-shadow:0 10px 0 #24140b;line-height:1.05}
+.plate{position:absolute;left:0;padding:20px 46px 20px 54px;display:inline-flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 36px 36px 0;color:#fff4dc;
+ font-size:56px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.38)}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:30px;
+ padding:16px 28px;font-size:40px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.frame-box{position:absolute;left:40px;width:1000px;height:780px;border:8px solid #f2b33d;border-radius:28px;
+ overflow:hidden;background:#0e0805;box-shadow:0 16px 0 rgba(0,0,0,.45)}
+</style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-duration="3.53"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="hk-cam" class="abs" style="inset:0">
+    <div id="hk-bg" class="clip abs" data-start="0" data-duration="3.53" data-track-index="0" style="inset:0;background:radial-gradient(circle at 50% 45%,#4b2218,#140c08 82%)"></div>
+    <div id="hk-stress" class="clip abs" data-start="0" data-duration="3.53" data-track-index="1" style="inset:0;z-index:12;pointer-events:none;box-shadow:inset 0 0 160px rgba(210,36,24,0.85)"></div>
+    <div id="hk-m-wrap" class="clip abs" data-start="0.00" data-duration="3.53" data-track-index="2" style="left:20px;top:210px;width:1040px;height:1150px;border:8px solid #e0533c;border-radius:28px;z-index:4;overflow:hidden">
+      <img id="hk-m" class="abs pix" src="assets/fallbacks/g01_apertura.png" style="left:0;top:0;width:100%;height:100%;object-fit:cover">
+    </div>
+    <div id="hk-t1" class="big clip" data-start="0.02" data-duration="3.51" data-track-index="3" style="top:96px;font-size:132px;z-index:14">¡HORA PUNTA!</div>
+    <div id="hk-sub" class="big clip" data-start="0.41" data-duration="3.12" data-track-index="4" style="top:1388px;font-size:82px;color:#f2b33d;z-index:10">EL LOCAL SE LLENA</div>
+    <img id="hk-an" class="clip abs pix" src="assets/chibi/andrea_front.png" data-start="1.19" data-duration="2.34" data-track-index="5" style="left:45px;top:1485px;width:270px;height:270px;z-index:11">
+    <div id="hk-bub" class="bubble clip" data-start="1.58" data-duration="1.95" data-track-index="6" style="left:325px;top:1545px;font-size:46px;z-index:11">«¡Chef, mi pedido!»</div>
+    </div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hk-stress", {opacity:0.25}, {opacity:0.9, duration:0.39, yoyo:true, repeat:8, ease:"sine.inOut"}, 0.02);
+    tl.to("#hk-cam", {x:-16, y:12, rotation:-1.4, duration:0.05, ease:"none"}, 0.02);
+    tl.to("#hk-cam", {x:18, y:-10, rotation:1.3, duration:0.05, ease:"none"}, 0.07);
+    tl.to("#hk-cam", {x:-12, y:-14, rotation:-1.0, duration:0.05, ease:"none"}, 0.12);
+    tl.to("#hk-cam", {x:10, y:8, rotation:0.8, duration:0.05, ease:"none"}, 0.17);
+    tl.to("#hk-cam", {x:-6, y:-5, rotation:-0.4, duration:0.05, ease:"none"}, 0.22);
+    tl.to("#hk-cam", {x:0, y:0, rotation:0, duration:0.08, ease:"power2.out"}, 0.27);
+    tl.fromTo("#hk-m", {scale:1.24}, {scale:1.02, duration:0.26, ease:"expo.out", transformOrigin:"50% 55%"}, 0.00);
+    tl.to("#hk-m", {scale:1.14, duration:3.27, ease:"none", transformOrigin:"50% 55%"}, 0.26);
+    tl.fromTo("#hk-t1", {scale:2.0, y:-28, opacity:0}, {scale:1, y:0, opacity:1, duration:0.34, ease:"back.out(2.2)"}, 0.02);
+    tl.fromTo("#hk-sub", {y:55, scale:0.78, opacity:0}, {y:0, scale:1, opacity:1, duration:0.38, ease:"back.out(2.2)"}, 0.41);
+    tl.fromTo("#hk-an", {x:-240, opacity:0}, {x:0, opacity:1, duration:0.34, ease:"back.out(1.7)"}, 1.19);
+    tl.fromTo("#hk-bub", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.32, ease:"back.out(2.3)"}, 1.58);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

@@ -52,8 +52,8 @@ namespace VillaDelChef.UI
             // Icono
             if (iconImage != null && !string.IsNullOrEmpty(_option.iconName))
             {
-                var sprite = Resources.Load<Sprite>($"UI/Icons/{_option.iconName}")
-                    ?? Resources.Load<Sprite>($"UI/Phone/{_option.iconName}");
+                var sprite = (Resources.Load<Sprite>($"UI/Icons/{_option.iconName}") is var spriteRef && spriteRef != null ? spriteRef
+                    : Resources.Load<Sprite>($"UI/Phone/{_option.iconName}"));
                 if (sprite != null)
                 {
                     iconImage.sprite = sprite;
@@ -81,7 +81,7 @@ namespace VillaDelChef.UI
             if (descriptionText != null)
             {
                 descriptionText.text = _option.description;
-                UIFontHelper.ApplyCozyStyle(descriptionText, 13, _option.isAvailable ? textColorAvailable : textColorUnavailable, false);
+                UIFontHelper.ApplyCozyStyle(descriptionText, 14, _option.isAvailable ? textColorAvailable : textColorUnavailable, false);
             }
 
             // Checkmark inicialmente oculto
@@ -130,7 +130,7 @@ namespace VillaDelChef.UI
         {
             if (!_option.isAvailable) return;
 
-            _presenter?.OnOptionSelected(_optionIndex);
+            if (_presenter != null) _presenter.OnOptionSelected(_optionIndex);
         }
 
         private void UpdateAvailabilityVisual()
@@ -168,7 +168,7 @@ namespace VillaDelChef.UI
 
             if (descriptionText != null)
             {
-                UIFontHelper.ApplyCozyStyle(descriptionText, 13, _option.isAvailable ? textColorAvailable : textColorUnavailable, false);
+                UIFontHelper.ApplyCozyStyle(descriptionText, 14, _option.isAvailable ? textColorAvailable : textColorUnavailable, false);
             }
         }
 

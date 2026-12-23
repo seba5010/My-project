@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
++- Sillas tratadas como obst├ículo en el BFS aunque en juego sean triggers: el plano es m├ís estricto.
++- `DeliveryCounter` en (20,1) seg├║n R15; el tramo de cocina hasta la puerta (13,7) lo valida el plano de cocina.
++
++Pendientes:
++- Integraci├│n en el generador y arte de cuadros/pizarra/SO de buganvilia: a cargo de Codex (no edit├® 
+`RestaurantSceneSetupEditor.cs`).
++- Decisi├│n del due├▒o sobre la contradicci├│n AGENTS.md ┬º4.6 (4 mesas humildes) vs regla 13.8 (5 mesas blancas): 
+documentada en el informe.
++
++Tests:
++- `DiningLayoutPlanEditModeTests`: 20 pruebas nuevas (posiciones can├│nicas, mobiliario humilde, 4 sillas por mesa, 
+l├¡mites del comedor, separaci├│n entre mesas, sillas lejos de muros/adyacentes a su mesa/orientaci├│n, puertas y 
+entrada libres, eje de servicio x = 13, BFS entradaÔåÆmesas y cocinaÔåÆmesas, solapes, ids ├║nicos, decoraci├│n de 
+piso/muro, bounds vs GridManager y mapa ASCII).
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=276][0m
+> build ┬À subq-savant-1.4-free
+Tarea completada. Resumen de lo entregado:
+
+## Archivos
+| Archivo | Estado |
+|---|---|
+| `Assets/_Projet/Scripts/Building/DiningLayoutPlan.cs` | **Nuevo** ÔÇö plano can├│nico del comedor (datos puros, sin tocar escena) |
+| `Assets/_Projet/Scripts/Core/Editor/DiningLayoutPlanEditModeTests.cs` | **Nuevo** ÔÇö 20 pruebas EditMode (`VDC_L4_12_DINING_LAYOUT`) |
+| `Reports/L4_12/REST/ORDEN_COMEDOR.md` | **Nuevo** ÔÇö informe con plano en texto y diagn├│stico |
+| `Assets/_Projet/Documentation/AI_SESSION_LOG.md` | Entrada agregada al final (sin tocar entradas ajenas) |
+
+## El plano (comedor x 8..23, y 7..15)
+- **5 mesas `table_wood` 2x2** en las posiciones can├│nicas de la regla 13.8: (10,8), (18,8), (14,11), (10,13), (18,13).
+- **20 sillas `chair_wood`** (4 por mesa, capacidad 4), en pares enfrentados este-oeste y, en la isla central, norte-sur. Ninguna silla contra muro, todas mirando a su mesa, y cada mesa conserva lados libres para servir.
+- **Eje de servicio x = 13 completamente libre** (puerta de cocina Ôåö entrada), fila de entrada (14..17, 15) despejada y umbral (16,15) libre, coherente con `BuildManager.IsDiningDoorwayCell` y `CustomerManager`.
+- **8 decoraciones**: pizarra de men├║ + 3 cuadros en muros (no ocupan piso) y 4 buganvilias esquineras.
+- Pasillo de al menos 1 casilla desde la entrada a cada mesa y desde la puerta de cocina a cada mesa, verificado con BFS de 4 vecinos en las pruebas.
+
+## Contradicci├│n documentada para decisi├│n del due├▒o
+AGENTS.md ┬º4.6 dice **4 mesas humildes de madera**; la regla 13.8 dice **5 mesas blancas**. El plano usa 5 mesas humildes (posiciones de 13.8 + mobiliario de 4.6) y el cambio a mantel blanco queda en una sola constante (`StarterTableFurnitureId`).
+
+## Pendientes
+Codex debe integrar el plano en `RestaurantSceneSetupEditor.cs` (no lo toqu├®) y crear el arte/SO de cuadros, pizarra y buganvilia (`requiresArt`/fallback ya marcados). **No se ejecut├│ Unity**; archivos rele├¡dos completos, llaves balanceadas, `#if` cerrado con `#endif`.

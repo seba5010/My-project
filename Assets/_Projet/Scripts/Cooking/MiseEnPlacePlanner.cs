@@ -281,7 +281,7 @@ namespace VillaDelChef.Cooking
                 if (seenIds.Contains(r.recipeID)) continue;
                 if (!recipes.IsRecipeOrderable(r)) continue;
                 
-                int stars = masteryMgr?.GetStars(r.recipeID) ?? 0;
+                int stars = (masteryMgr != null ? masteryMgr.GetStars(r.recipeID) : 0);
                 if (stars < 3) // Promocionar recetas con poca maestría
                 {
                     result.Add(r);
@@ -436,7 +436,7 @@ namespace VillaDelChef.Cooking
             int priority = 0;
             
             // Baja maestría = mayor prioridad (para subir maestría)
-            int stars = mastery?.GetStars(recipe.recipeID) ?? 0;
+            int stars = (mastery != null ? mastery.GetStars(recipe.recipeID) : 0);
             priority += (5 - stars) * 10; // 50, 40, 30, 20, 10, 0
 
             // Receta especial del día = boost
@@ -542,7 +542,7 @@ namespace VillaDelChef.Cooking
             }
 
             _planExecuting = true;
-            _currentPlan.assignedWorkerId = worker.workerData?.workerID ?? "unknown";
+            _currentPlan.assignedWorkerId = (worker.workerData != null ? worker.workerData.workerID : null) ?? "unknown";
             OnPlanExecutionStarted?.Invoke();
 
             // Iniciar corutina de ejecución secuencial
@@ -806,8 +806,8 @@ namespace VillaDelChef.Cooking
         /// </summary>
         public void ForceSave()
         {
-            SaveManager.Instance?.MarkDirty();
-            SaveManager.Instance?.SaveGame();
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
+            if (SaveManager.Instance is var saveManagerRef2 && saveManagerRef2 != null) saveManagerRef2.SaveGame();
         }
     }
 }

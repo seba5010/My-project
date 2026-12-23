@@ -16,6 +16,7 @@ namespace VillaDelChef.UI
 
         public void Setup(string text, Color color)
         {
+            duration = Mathf.Clamp(duration, 0.4f, 1.2f);
             if (textComponent == null) textComponent = GetComponentInChildren<Text>();
             if (textComponent != null)
             {
@@ -45,12 +46,33 @@ namespace VillaDelChef.UI
             {
                 textComponent.text = "";
             }
+            if (FloatingTextManager.Instance != null)
+            {
+                FloatingTextManager.Instance.NotifyReturned(this);
+            }
+        }
+
+        public void DespawnNow()
+        {
+            if (isFromPool && ObjectPoolManager.Instance != null)
+            {
+                ObjectPoolManager.Instance.Despawn("FloatingText", gameObject);
+            }
+            else if (FloatingTextManager.Instance != null)
+            {
+                FloatingTextManager.Instance.ReturnToLocalPool(this);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
         }
 
         private void Update()
         {
-            transform.position += Vector3.up * moveSpeed * Time.deltaTime;
-            timer += Time.deltaTime;
+            float dt = Time.unscaledDeltaTime;
+            transform.position += Vector3.up * moveSpeed * dt;
+            timer += dt;
 
             if (textComponent != null)
             {
@@ -61,14 +83,7 @@ namespace VillaDelChef.UI
 
             if (timer >= duration)
             {
-                if (isFromPool && ObjectPoolManager.Instance != null)
-                {
-                    ObjectPoolManager.Instance.Despawn("FloatingText", gameObject);
-                }
-                else
-                {
-                    Destroy(gameObject);
-                }
+                DespawnNow();
             }
         }
     }

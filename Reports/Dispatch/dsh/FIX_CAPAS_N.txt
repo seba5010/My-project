@@ -1,0 +1,11 @@
+REGLAS DEL DIRECTOR PARA NEMOTRON (lee primero; son errores tuyos anteriores):
+1) Una vez quitaste un guard #if con codigo roto y rompiste la compilacion de todo el juego. Nunca quites guards ni dejes codigo a medias.
+2) ANTES de usar cualquier miembro de otra clase haz grep de su declaracion (public ... nombre) en el archivo de esa clase. Si no aparece, no existe: no lo inventes.
+3) Trabaja en pasos chicos y deja cada archivo compilable al terminar cada paso. El limite de NVIDIA te corta seguido.
+4) Un intento tuyo termino con exit 127 sin cambios: si un comando de shell falla, revisa la ruta (el proyecto tiene espacios: usa comillas) y sigue.
+5) No toques archivos que otros agentes estan editando (lista PROHIBIDO abajo).
+---
+TAREA FIX_CAPAS (agente opencode, PROGRAMAR con cuidado). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raiz. Lee AGENTS.md y el informe Reports/L4_12/AGY/QA_CAPAS.md (de otro agente: VERIFICA cada hallazgo en el codigo antes de tocar; si es falso, dilo y no lo toques).
+Corrige los hallazgos GRAVES confirmados y los MENORES pequenos y seguros. Capas de dibujo (sortingOrder) de jugador, muebles, comida y clientes; respeta R10, R16 y R18 de AGENTS.
+Por cada correccion una prueba EditMode en Assets/_Projet/Scripts/Core/Editor/CapasFixEditModeTests.cs. Antes de usar cualquier miembro de otra clase, grep de su declaracion; si no existe, no lo inventes. Deja todo compilable en cada paso. No ejecutes Unity. Informe Reports/L4_12/AGY/FIX_CAPAS.md con archivo:linea de cada cambio y lo que dejaste sin tocar.
+PROHIBIDO: git, borrar o mover archivos, instalar paquetes, editar .meta, escenas (.unity), arte; tocar ChileEconomyPrices.cs, TutorialManager.cs, LevelUpModalUI.cs, QuestManager.cs, EconomyManager.cs, BuildManager.cs, KitchenModuleJoin.cs, KitchenFurniturePresentation.cs, KitchenRunContinuity.cs, KitchenLayoutPlan.cs, SaveManager.cs, SaveData*.cs, CookStationUI.cs, PhoneUIController*.cs, RecipeManager.cs (otros agentes trabajan ahi). Si un arreglo necesita uno de esos archivos, solo documentalo.

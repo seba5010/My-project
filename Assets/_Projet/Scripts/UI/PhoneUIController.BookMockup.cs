@@ -42,7 +42,7 @@ namespace VillaDelChef.UI
             if (mockupShelf == "Secretas") return recipes.Where(IsBookSecret);
             if (mockupShelf == "Experimentaciones")
             {
-                var tries = SaveManager.Instance?.CurrentSave?.experimentRecords;
+                var tries = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.experimentRecords : null);
                 HashSet<string> tried = tries == null ? new HashSet<string>() :
                     new HashSet<string>(tries.Where(x => x != null).Select(x => x.recipeID));
                 return recipes.Where(r => tried.Contains(r.recipeID));
@@ -91,7 +91,7 @@ namespace VillaDelChef.UI
             if (shelf == "Secretas") return recipes.Where(IsBookSecret);
             if (shelf == "Experimentaciones")
             {
-                var records = SaveManager.Instance?.CurrentSave?.experimentRecords;
+                var records = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.experimentRecords : null);
                 var ids = records == null ? new HashSet<string>() :
                     new HashSet<string>(records.Where(x => x != null).Select(x => x.recipeID));
                 return recipes.Where(r => ids.Contains(r.recipeID));
@@ -127,7 +127,7 @@ namespace VillaDelChef.UI
             var artLayout = art.gameObject.AddComponent<LayoutElement>();
             artLayout.preferredHeight=100;
             Image sprite = art.gameObject.AddComponent<Image>();
-            ApplySprite(sprite,recipe.finishedDishSprite ?? recipe.icon,Color.white);
+            ApplyIconSprite(sprite, recipe.finishedDishSprite != null ? recipe.finishedDishSprite : recipe.icon);
             sprite.preserveAspect=true; sprite.raycastTarget=false;
             AddLabel(left,BookStars(recipe.recipeID),15,TextAnchor.MiddleCenter,WarmAmber,true,28);
             AddLabel(right,"INGREDIENTES",16,TextAnchor.MiddleCenter,DarkText,true,28);

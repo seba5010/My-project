@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
+using VillaDelChef.Economy;
 using VillaDelChef.Managers;
+using VillaDelChef.Progression;
+using VillaDelChef.Restaurant;
 using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.UI
@@ -9,7 +12,9 @@ namespace VillaDelChef.UI
     /// VDC-L3-03: Panel inferior de resumen del día al cerrar el restaurante.
     /// Anclado abajo-centro (nunca modal central, R14), con fondos no bloqueantes
     /// (<c>raycastTarget = false</c>), botón de cierre al frente (<c>SetAsLastSibling</c>),
-    /// cierre con ESC y tipografía mínima de 14 pt vía <see cref="UIFontHelper"/>.
+    /// cierre con X, toque exterior y ESC, y tipografía mínima de 14 pt vía <see cref="UIFontHelper"/>.
+    /// Muestra ingresos, clientes atendidos, propinas, estrellas del restaurante,
+    /// misiones avanzadas, milagros usados y el objetivo de mañana.
     /// </summary>
     public class DaySummaryUI : MonoBehaviour
     {
@@ -21,29 +26,47 @@ namespace VillaDelChef.UI
         [Header("Layout")]
         [SerializeField] private RectTransform panelRect;
         [SerializeField] private Button closeButton;
+        [SerializeField] private Button outsideCloseButton;
 
         [Header("Fields")]
         [SerializeField] private Text titleText;
         [SerializeField] private Text incomeText;
         [SerializeField] private Text customersServedText;
         [SerializeField] private Text tipsText;
+        [SerializeField] private Text purchaseExpensesText;
+        [SerializeField] private Text angryCustomersText;
         [SerializeField] private Text miraclesUsedText;
+        [SerializeField] private Text servedOrdersText;
+        [SerializeField] private Text averageWaitText;
+        [SerializeField] private Text starsText;
         [SerializeField] private Text questsProgressedText;
         [SerializeField] private Text tomorrowObjectiveText;
 
+        private RectTransform bodyRect;
         private RestaurantOperatingManager boundOperatingManager;
         private RestaurantOperatingState lastObservedState = RestaurantOperatingState.Closed;
+        private ShiftSummary latestShiftSummary;
+        private bool subscribedToShiftSummary;
         private bool hasObservedState;
+        private bool openedInCurrentService;
+        private int lastShownDay = -1;
         private bool uiBuilt;
+        private float operatingManagerRetry;
 
-        public bool IsVisible => panelRect != null && panelRect.gameObject.activeSelf;
+        public bool IsVisible => panelRect != null && panelRect.gameObject.activeInHierarchy;
         public RectTransform PanelRect => panelRect;
         public Button CloseButton => closeButton;
+        public Button OutsideCloseButton => outsideCloseButton;
         public Text TitleText => titleText;
         public Text IncomeText => incomeText;
         public Text CustomersServedText => customersServedText;
         public Text TipsText => tipsText;
+        public Text PurchaseExpensesText => purchaseExpensesText;
+        public Text AngryCustomersText => angryCustomersText;
         public Text MiraclesUsedText => miraclesUsedText;
+        public Text ServedOrdersText => servedOrdersText;
+        public Text AverageWaitText => averageWaitText;
+        public Text StarsText => starsText;
         public Text QuestsProgressedText => questsProgressedText;
         public Text TomorrowObjectiveText => tomorrowObjectiveText;
 
@@ -65,6 +88,7 @@ namespace VillaDelChef.UI
         private void OnEnable()
         {
             EnsureUI();
+            SubscribeToShiftSummary();
             TryAutoBindOperatingManager();
         }
 
@@ -78,27 +102,46 @@ namespace VillaDelChef.UI
         {
             if (boundOperatingManager == null)
             {
-                TryAutoBindOperatingManager();
+                // Reintento cada 1 s: el escaneo de escena es caro y no debe repetirse
+                // en cada frame mientras el manager no exista.
+                operatingManagerRetry -= Time.unscaledDeltaTime;
+                if (operatingManagerRetry <= 0f)
+                {
+                    operatingManagerRetry = 1f;
+                    TryAutoBindOperatingManager();
+                }
             }
 
             if (!IsVisible) return;
 
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (EscapeRouter.TryConsume(EscapePriority.Dialog))
             {
-                if (!UIInputFocusGuard.HandleEscapeForTextFocus())
-                {
-                    Hide();
-                }
+                Hide();
+            }
+        }
+
+        /// <summary>
+        /// Procesa ESC sobre el resumen visible: primero libera el foco de un campo de texto;
+        /// si no lo hay, cierra el panel. Público para poder probarlo en EditMode.
+        /// </summary>
+        public void HandleEscapePressed()
+        {
+            if (!UIInputFocusGuard.HandleEscapeForTextFocus())
+            {
+                EscapeRouter.ConsumeEscape();
+                Hide();
             }
         }
 
         private void OnDisable()
         {
+            UnsubscribeFromShiftSummary();
             DetachOperatingManager();
         }
 
         private void OnDestroy()
         {
+            UnsubscribeFromShiftSummary();
             DetachOperatingManager();
             if (Instance == this)
             {
@@ -112,6 +155,7 @@ namespace VillaDelChef.UI
         /// </summary>
         public void EnsureUI()
         {
+            SubscribeToShiftSummary();
             if (uiBuilt && panelRect != null && closeButton != null) return;
 
             Canvas targetCanvas = GetComponentInParent<Canvas>();
@@ -135,6 +179,29 @@ namespace VillaDelChef.UI
             selfRect.offsetMin = Vector2.zero;
             selfRect.offsetMax = Vector2.zero;
 
+            // Catcher transparente de pantalla completa para cerrar con un toque exterior.
+            // Va como primer hermano (detrás del panel) y solo está activo mientras el resumen se ve.
+            GameObject outsideGo = new GameObject("OutsideCloseCatcher", typeof(RectTransform), typeof(Image), typeof(Button));
+            outsideGo.transform.SetParent(transform, false);
+            RectTransform outsideRt = outsideGo.GetComponent<RectTransform>();
+            outsideRt.anchorMin = Vector2.zero;
+            outsideRt.anchorMax = Vector2.one;
+            outsideRt.pivot = new Vector2(0.5f, 0.5f);
+            outsideRt.offsetMin = Vector2.zero;
+            outsideRt.offsetMax = Vector2.zero;
+
+            Image outsideImg = outsideGo.GetComponent<Image>();
+            outsideImg.color = new Color(0f, 0f, 0f, 0f);
+            outsideImg.raycastTarget = true;
+
+            outsideCloseButton = outsideGo.GetComponent<Button>();
+            outsideCloseButton.transition = Selectable.Transition.None;
+            outsideCloseButton.targetGraphic = outsideImg;
+            outsideCloseButton.onClick.RemoveListener(Hide);
+            outsideCloseButton.onClick.AddListener(Hide);
+            outsideGo.transform.SetSiblingIndex(0);
+            outsideGo.SetActive(false);
+
             // Contenedor raíz del panel inferior (anclado abajo-centro, R14: nunca centro absoluto)
             GameObject panelGo = new GameObject("DaySummaryPanel", typeof(RectTransform), typeof(Image));
             panelGo.transform.SetParent(transform, false);
@@ -142,12 +209,14 @@ namespace VillaDelChef.UI
             panelRect.anchorMin = new Vector2(0.5f, 0f);
             panelRect.anchorMax = new Vector2(0.5f, 0f);
             panelRect.pivot = new Vector2(0.5f, 0f);
-            panelRect.sizeDelta = new Vector2(720f, 250f);
+            panelRect.sizeDelta = new Vector2(720f, 290f);
             panelRect.anchoredPosition = new Vector2(0f, 20f);
 
             Image outerBorder = panelGo.GetComponent<Image>();
             outerBorder.color = UIDesignTheme.ColorWoodDark;
-            outerBorder.raycastTarget = false;
+            // El fondo del panel sí recibe raycast: un clic sobre el panel no debe
+            // atravesarlo hasta el catcher exterior y cerrarlo.
+            outerBorder.raycastTarget = true;
 
             // Marco madera interior
             GameObject frameGo = CreateBox("Frame", panelRect, UIDesignTheme.ColorWoodBase,
@@ -180,10 +249,10 @@ namespace VillaDelChef.UI
             titleRt.offsetMin = new Vector2(18f, 0f);
             titleRt.offsetMax = new Vector2(-64f, 0f);
 
-            // Contenedor de métricas (2 columnas x 3 filas compactas)
+            // Contenedor de métricas (2 columnas x 5 filas en landscape/desktop, 1 columna x 10 filas en móvil vertical)
             GameObject bodyGo = new GameObject("Body", typeof(RectTransform));
             bodyGo.transform.SetParent(parchmentRect, false);
-            RectTransform bodyRect = bodyGo.GetComponent<RectTransform>();
+            bodyRect = bodyGo.GetComponent<RectTransform>();
             bodyRect.anchorMin = new Vector2(0f, 0f);
             bodyRect.anchorMax = new Vector2(1f, 1f);
             bodyRect.offsetMin = new Vector2(18f, 54f);
@@ -192,8 +261,13 @@ namespace VillaDelChef.UI
             incomeText = CreateStatText("IncomeText", bodyRect, 0, 0);
             customersServedText = CreateStatText("CustomersServedText", bodyRect, 1, 0);
             tipsText = CreateStatText("TipsText", bodyRect, 0, 1);
-            miraclesUsedText = CreateStatText("MiraclesUsedText", bodyRect, 1, 1);
-            questsProgressedText = CreateStatText("QuestsProgressedText", bodyRect, 0, 2, spanFullWidth: true);
+            purchaseExpensesText = CreateStatText("PurchaseExpensesText", bodyRect, 1, 1);
+            angryCustomersText = CreateStatText("AngryCustomersText", bodyRect, 0, 2);
+            miraclesUsedText = CreateStatText("MiraclesUsedText", bodyRect, 1, 2);
+            servedOrdersText = CreateStatText("ServedOrdersText", bodyRect, 0, 3);
+            averageWaitText = CreateStatText("AverageWaitText", bodyRect, 1, 3);
+            questsProgressedText = CreateStatText("QuestsProgressedText", bodyRect, 0, 4);
+            starsText = CreateStatText("StarsText", bodyRect, 1, 4);
 
             // Separador sutil antes de la línea "Mañana:"
             GameObject dividerGo = new GameObject("TomorrowDivider", typeof(RectTransform), typeof(Image));
@@ -215,10 +289,11 @@ namespace VillaDelChef.UI
             tomorrowRt.anchorMin = new Vector2(0f, 0f);
             tomorrowRt.anchorMax = new Vector2(1f, 0f);
             tomorrowRt.pivot = new Vector2(0.5f, 0f);
-            tomorrowRt.sizeDelta = new Vector2(-36f, 36f);
+            tomorrowRt.sizeDelta = new Vector2(-36f, 48f);
             tomorrowRt.anchoredPosition = new Vector2(0f, 8f);
             tomorrowObjectiveText.horizontalOverflow = HorizontalWrapMode.Wrap;
-            tomorrowObjectiveText.verticalOverflow = VerticalWrapMode.Truncate;
+            // R28.4: 48 px de alto + Overflow para que Texto Grande no corte la 2ª línea.
+            tomorrowObjectiveText.verticalOverflow = VerticalWrapMode.Overflow;
 
             // Botón cerrar (hijo directo de panelRect y siempre último hermano con SetAsLastSibling)
             GameObject closeGo = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
@@ -227,7 +302,7 @@ namespace VillaDelChef.UI
             closeRt.anchorMin = new Vector2(1f, 1f);
             closeRt.anchorMax = new Vector2(1f, 1f);
             closeRt.pivot = new Vector2(1f, 1f);
-            closeRt.sizeDelta = new Vector2(44f, 44f);
+            closeRt.sizeDelta = new Vector2(48f, 48f);
             closeRt.anchoredPosition = new Vector2(-10f, -10f);
 
             Image closeBg = closeGo.GetComponent<Image>();
@@ -265,6 +340,7 @@ namespace VillaDelChef.UI
             boundOperatingManager = manager;
             lastObservedState = boundOperatingManager.State;
             hasObservedState = true;
+            openedInCurrentService = lastObservedState == RestaurantOperatingState.Open;
             boundOperatingManager.OnOperatingPhaseChanged += HandleOperatingPhaseChanged;
         }
 
@@ -277,6 +353,7 @@ namespace VillaDelChef.UI
                 boundOperatingManager = null;
             }
             hasObservedState = false;
+            openedInCurrentService = false;
         }
 
         /// <summary>Muestra el panel inferior actualizado con los contadores actuales del día.</summary>
@@ -285,8 +362,17 @@ namespace VillaDelChef.UI
             EnsureUI();
             RefreshContent();
 
+            if (outsideCloseButton != null)
+            {
+                outsideCloseButton.gameObject.SetActive(true);
+            }
+
             if (panelRect != null)
             {
+                RectTransform parentRect = panelRect.parent as RectTransform;
+                float availableWidth = parentRect != null && parentRect.rect.width > 0f ? parentRect.rect.width : 720f;
+                float availableHeight = parentRect != null && parentRect.rect.height > 0f ? parentRect.rect.height : 720f;
+                ApplyResponsiveLayout(availableWidth, availableHeight);
                 panelRect.gameObject.SetActive(true);
             }
 
@@ -296,38 +382,120 @@ namespace VillaDelChef.UI
             }
         }
 
-        /// <summary>Oculta el panel de resumen del día.</summary>
+        private void ApplyResponsiveLayout(float availableWidth, float availableHeight)
+        {
+            if (panelRect == null) return;
+
+            float panelWidth = Mathf.Max(280f, Mathf.Min(720f, availableWidth - 32f));
+            bool singleColumn = panelWidth < 560f;
+            bool narrowOrMobile = Application.isMobilePlatform || availableWidth < 1100f;
+            bool shortLandscape = availableHeight > 0f && availableHeight < 540f;
+
+            float bottomY = (narrowOrMobile && !shortLandscape) ? 116f : 16f;
+            if (!narrowOrMobile) bottomY = 20f;
+
+            float desiredHeight = singleColumn ? 430f : 320f;
+            float maxHeight = availableHeight > 0f ? Mathf.Max(220f, availableHeight - bottomY - 16f) : desiredHeight;
+            float panelHeight = Mathf.Min(desiredHeight, maxHeight);
+
+            panelRect.anchoredPosition = new Vector2(0f, bottomY);
+            panelRect.sizeDelta = new Vector2(panelWidth, panelHeight);
+
+            Text[] orderedStats =
+            {
+                incomeText,
+                customersServedText,
+                tipsText,
+                purchaseExpensesText,
+                angryCustomersText,
+                miraclesUsedText,
+                servedOrdersText,
+                averageWaitText,
+                questsProgressedText,
+                starsText
+            };
+
+            int totalRows = singleColumn ? orderedStats.Length : (orderedStats.Length + 1) / 2;
+            float rowHeight = 1f / Mathf.Max(1, totalRows);
+
+            for (int i = 0; i < orderedStats.Length; i++)
+            {
+                Text stat = orderedStats[i];
+                if (stat == null) continue;
+
+                int col = singleColumn ? 0 : (i % 2);
+                int row = singleColumn ? i : (i / 2);
+
+                RectTransform rt = stat.rectTransform;
+                float xMin = singleColumn ? 0f : (col == 0 ? 0f : 0.52f);
+                float xMax = singleColumn ? 1f : (col == 0 ? 0.48f : 1f);
+                float yMax = 1f - (row * rowHeight);
+                float yMin = yMax - rowHeight;
+
+                rt.anchorMin = new Vector2(xMin, yMin);
+                rt.anchorMax = new Vector2(xMax, yMax);
+                rt.offsetMin = Vector2.zero;
+                rt.offsetMax = Vector2.zero;
+            }
+        }
+
+        /// <summary>Oculta el panel de resumen del día y su catcher de toque exterior.</summary>
         public void Hide()
         {
             if (panelRect != null)
             {
                 panelRect.gameObject.SetActive(false);
             }
+
+            if (outsideCloseButton != null)
+            {
+                outsideCloseButton.gameObject.SetActive(false);
+            }
         }
 
-        /// <summary>Actualiza los 6 campos visibles desde <see cref="DayStatsTracker"/> y <see cref="QuestManager"/>.</summary>
+        /// <summary>Actualiza los campos visibles desde <see cref="DayStatsTracker"/> y <see cref="QuestManager"/>.</summary>
         public void RefreshContent()
         {
             EnsureUI();
 
-            int income = DayStatsTracker.Income;
-            int customersServed = DayStatsTracker.CustomersServed;
-            int tips = DayStatsTracker.Tips;
-            int miraclesUsed = DayStatsTracker.MiraclesUsed;
-            int questsProgressed = DayStatsTracker.QuestsProgressed;
+            int income = Mathf.Max(0, DayStatsTracker.Income);
+            int customersServed = Mathf.Max(0, DayStatsTracker.CustomersServed);
+            int tips = Mathf.Max(0, DayStatsTracker.Tips);
+            int purchaseExpenses = Mathf.Max(0, DayStatsTracker.PurchaseExpenses);
+            int angryCustomers = Mathf.Max(0, DayStatsTracker.AngryCustomers);
+            int miraclesUsed = Mathf.Max(0, DayStatsTracker.MiraclesUsed);
+            int questsProgressed = Mathf.Max(0, DayStatsTracker.QuestsProgressed);
+            ShiftSummary shiftSummary = ResolveShiftSummary();
+            int servedOrders = shiftSummary != null ? shiftSummary.servedOrders : 0;
+            float averageWaitSeconds = shiftSummary != null ? shiftSummary.averageWaitSeconds : 0f;
             string nextObjective = ResolveTomorrowObjective();
 
             if (incomeText != null)
-                incomeText.text = $"Ingresos: ${income}";
+                incomeText.text = $"Ingresos: {ChileanCurrency.Format(income)}";
 
             if (customersServedText != null)
                 customersServedText.text = $"Clientes atendidos: {customersServed}";
 
             if (tipsText != null)
-                tipsText.text = $"Propinas: ${tips}";
+                tipsText.text = $"Propinas: {ChileanCurrency.Format(tips)}";
+
+            if (purchaseExpensesText != null)
+                purchaseExpensesText.text = $"Gastos de compras: {ChileanCurrency.Format(purchaseExpenses)}";
+
+            if (angryCustomersText != null)
+                angryCustomersText.text = $"Se fueron enojados: {angryCustomers}";
 
             if (miraclesUsedText != null)
                 miraclesUsedText.text = $"Milagros usados: {miraclesUsed}";
+
+            if (servedOrdersText != null)
+                servedOrdersText.text = FormatServedOrders(servedOrders);
+
+            if (averageWaitText != null)
+                averageWaitText.text = FormatAverageWait(averageWaitSeconds);
+
+            if (starsText != null)
+                starsText.text = FormatStars(ReputationMilestones.ReadCurrentStars());
 
             if (questsProgressedText != null)
                 questsProgressedText.text = $"Misiones avanzadas: {questsProgressed}";
@@ -339,6 +507,44 @@ namespace VillaDelChef.UI
             {
                 closeButton.transform.SetAsLastSibling();
             }
+        }
+
+        /// <summary>
+        /// Formatea el total de pedidos atendidos del turno para el resumen del día.
+        /// </summary>
+        public static string FormatServedOrders(int servedOrders)
+        {
+            return $"Pedidos atendidos: {Mathf.Max(0, servedOrders)}";
+        }
+
+        /// <summary>
+        /// Formatea la espera promedio del turno en segundos o minutos/segundos sin desbordes.
+        /// </summary>
+        public static string FormatAverageWait(float averageWaitSeconds)
+        {
+            if (float.IsNaN(averageWaitSeconds) || float.IsInfinity(averageWaitSeconds) || averageWaitSeconds <= 0f)
+            {
+                return "Espera promedio: 0 s";
+            }
+
+            int totalSeconds = Mathf.RoundToInt(averageWaitSeconds);
+            if (totalSeconds < 60)
+            {
+                return $"Espera promedio: {totalSeconds} s";
+            }
+
+            int minutes = totalSeconds / 60;
+            int seconds = totalSeconds % 60;
+            return $"Espera promedio: {minutes}m {seconds:00}s";
+        }
+
+        /// <summary>
+        /// Formatea las estrellas del restaurante (reputación, 0 a 5) para el resumen del día.
+        /// </summary>
+        public static string FormatStars(float stars)
+        {
+            float clamped = Mathf.Clamp(stars, 0f, ReputationMilestones.MaxStars);
+            return $"Estrellas: {clamped:0.#}/{ReputationMilestones.MaxStars}";
         }
 
         /// <summary>Resuelve el texto del próximo objetivo desde <see cref="QuestManager"/>.</summary>
@@ -383,14 +589,65 @@ namespace VillaDelChef.UI
             lastObservedState = nextState;
             hasObservedState = true;
 
-            if (nextState == RestaurantOperatingState.Closed && wasActiveService)
+            if (nextState == RestaurantOperatingState.Closed && wasActiveService && openedInCurrentService)
             {
+                openedInCurrentService = false;
+                if (WorldClockManager.Instance != null)
+                {
+                    int currentDay = Mathf.Max(1, (int)WorldClockManager.Instance.DayOfPlaythrough);
+                    if (lastShownDay == currentDay)
+                    {
+                        return;
+                    }
+                    lastShownDay = currentDay;
+                }
                 Show();
             }
-            else if (nextState == RestaurantOperatingState.Open && IsVisible)
+            else if (nextState == RestaurantOperatingState.Open)
             {
-                Hide();
+                openedInCurrentService = true;
+                latestShiftSummary = null;
+                if (IsVisible)
+                {
+                    Hide();
+                }
             }
+        }
+
+        private void SubscribeToShiftSummary()
+        {
+            if (subscribedToShiftSummary) return;
+            ShiftSummaryService.OnSummaryReady += HandleShiftSummaryReady;
+            subscribedToShiftSummary = true;
+        }
+
+        private void UnsubscribeFromShiftSummary()
+        {
+            if (!subscribedToShiftSummary) return;
+            ShiftSummaryService.OnSummaryReady -= HandleShiftSummaryReady;
+            subscribedToShiftSummary = false;
+        }
+
+        private void HandleShiftSummaryReady(ShiftSummary summary)
+        {
+            latestShiftSummary = summary;
+            if (IsVisible)
+            {
+                RefreshContent();
+            }
+        }
+
+        private ShiftSummary ResolveShiftSummary()
+        {
+            if (ShiftSummaryService.Instance != null)
+            {
+                ShiftSummary snapshot = ShiftSummaryService.Instance.GetCurrentSummarySnapshot();
+                if (snapshot != null)
+                {
+                    return snapshot;
+                }
+            }
+            return latestShiftSummary;
         }
 
         private static GameObject CreateBox(string name, RectTransform parent, Color color, Vector2 offsetMin, Vector2 offsetMax)
@@ -416,7 +673,7 @@ namespace VillaDelChef.UI
 
             float xMin = spanFullWidth ? 0f : (column == 0 ? 0f : 0.52f);
             float xMax = spanFullWidth ? 1f : (column == 0 ? 0.48f : 1f);
-            float rowHeight = 1f / 3f;
+            float rowHeight = 1f / 5f;
             float yMax = 1f - (row * rowHeight);
             float yMin = yMax - rowHeight;
 
@@ -424,6 +681,9 @@ namespace VillaDelChef.UI
             rt.anchorMax = new Vector2(xMax, yMax);
             rt.offsetMin = Vector2.zero;
             rt.offsetMax = Vector2.zero;
+            txt.horizontalOverflow = HorizontalWrapMode.Wrap;
+            // R28.4: con Texto Grande las métricas pueden superar la fila; no truncar.
+            txt.verticalOverflow = VerticalWrapMode.Overflow;
             return txt;
         }
 

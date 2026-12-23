@@ -4,7 +4,10 @@ using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using VillaDelChef.Cooking;
 using VillaDelChef.Core;
+using VillaDelChef.Discovery;
+using VillaDelChef.Economy;
 using VillaDelChef.Managers;
 using VillaDelChef.Progression;
 using VillaDelChef.Save;
@@ -45,6 +48,7 @@ namespace VillaDelChef.EditorTests
             }
         }
 
+        private EditModeStaticScope scope;
         private GameObject saveObject;
         private GameObject progressionObject;
         private GameObject questObject;
@@ -56,66 +60,61 @@ namespace VillaDelChef.EditorTests
         [SetUp]
         public void SetUp()
         {
-            TearDown();
+            scope = new EditModeStaticScope(typeof(SaveManager), typeof(ProgressionManager), typeof(QuestManager),
+                typeof(EconomyManager), typeof(RecipeManager), typeof(TutorialManager),
+                typeof(ExpansionManager), typeof(MiracleManager), typeof(WorldClockManager));
+            scope.IsolateEvents(typeof(QuestManager));
+            scope.IsolateEvents(typeof(EconomyManager));
 
             // Mock de SaveManager en memoria (R19) sin tocar disco.
             saveObject = new GameObject("L2_MockSaveManager");
             mockSaveManager = saveObject.AddComponent<MockSaveManager>();
             mockSaveManager.CurrentSave = CreateCleanSave(level: 1);
-            SetSingleton(typeof(SaveManager), "_instance", mockSaveManager);
+            EditModeStaticScope.InstanceField(typeof(SaveManager)).SetValue(null, mockSaveManager);
 
             progressionObject = new GameObject("L2_ProgressionManager");
             progressionManager = progressionObject.AddComponent<ProgressionManager>();
-            SetSingleton(typeof(ProgressionManager), "Instance", progressionManager);
+            EditModeStaticScope.InstanceField(typeof(ProgressionManager)).SetValue(null, progressionManager);
             SetPlayerLevel(1);
 
             questObject = new GameObject("L2_QuestManager");
+            // Estos getters buscan gestores de la escena si se deja el campo en null.
+            EditModeStaticScope.InstanceField(typeof(EconomyManager)).SetValue(null, questObject.AddComponent<EconomyManager>());
+            EditModeStaticScope.InstanceField(typeof(RecipeManager)).SetValue(null, questObject.AddComponent<RecipeManager>());
+            var tutorial = questObject.AddComponent<TutorialManager>();
+            tutorial.isTutorialActive = false;
+            EditModeStaticScope.InstanceField(typeof(TutorialManager)).SetValue(null, tutorial);
             questManager = questObject.AddComponent<QuestManager>();
-            SetSingleton(typeof(QuestManager), "Instance", questManager);
+            EditModeStaticScope.InstanceField(typeof(QuestManager)).SetValue(null, questManager);
         }
 
         [TearDown]
         public void TearDown()
         {
-            // Desuscribir explícitamente eventos estáticos aunque EditMode no invoque OnDestroy.
-            if (questManager != null)
+            using (scope)
             {
-                InvokePrivate(questManager, "OnDestroy");
-                questManager = null;
-            }
-
-            DestroyImmediateSafe(ref questObject);
-            DestroyImmediateSafe(ref progressionObject);
-            DestroyImmediateSafe(ref saveObject);
-            mockSaveManager = null;
-            progressionManager = null;
-
-            for (int i = 0; i < createdQuests.Count; i++)
-            {
-                if (createdQuests[i] != null)
+                // Desuscribir explícitamente eventos estáticos aunque EditMode no invoque OnDestroy.
+                if (questManager != null)
                 {
-                    UnityEngine.Object.DestroyImmediate(createdQuests[i]);
+                    InvokePrivate(questManager, "OnDestroy");
+                    questManager = null;
                 }
-            }
-            createdQuests.Clear();
 
-            foreach (var sm in UnityEngine.Object.FindObjectsByType<SaveManager>(FindObjectsSortMode.None))
-            {
-                if (sm != null) UnityEngine.Object.DestroyImmediate(sm.gameObject);
-            }
-            foreach (var pm in UnityEngine.Object.FindObjectsByType<ProgressionManager>(FindObjectsSortMode.None))
-            {
-                if (pm != null) UnityEngine.Object.DestroyImmediate(pm.gameObject);
-            }
-            foreach (var qm in UnityEngine.Object.FindObjectsByType<QuestManager>(FindObjectsSortMode.None))
-            {
-                if (qm != null) UnityEngine.Object.DestroyImmediate(qm.gameObject);
-            }
+                DestroyImmediateSafe(ref questObject);
+                DestroyImmediateSafe(ref progressionObject);
+                DestroyImmediateSafe(ref saveObject);
+                mockSaveManager = null;
+                progressionManager = null;
 
-            ClearSingleton(typeof(QuestManager), "Instance");
-            ClearSingleton(typeof(ProgressionManager), "Instance");
-            ClearSingleton(typeof(SaveManager), "_instance");
-            SaveManager.ClearSaveFilePathForTests();
+                for (int i = 0; i < createdQuests.Count; i++)
+                {
+                    if (createdQuests[i] != null)
+                    {
+                        UnityEngine.Object.DestroyImmediate(createdQuests[i]);
+                    }
+                }
+                createdQuests.Clear();
+            }
         }
 
         [Test]
@@ -503,6 +502,261 @@ namespace VillaDelChef.EditorTests
         }
 
         // ------------------------------------------------------------------
+        // L4.12
+        [Test]
+        public void AutomaticRecipe_RequiresTheSameDishCookedAndDeliveredAfterAcceptance()
+        {
+            var quest = Resources.Load<QuestSO>("Quests/HistoriasRestaurante/quest_hist_01");
+            var recipe = Resources.Load<RecipeSO>("Recipes/rec_humitas");
+            Assert.AreEqual(RecipeDiscoveryMode.Automatico, recipe.discoveryMode);
+            StringAssert.Contains("Cocina y entrega", QuestManager.GetObjectiveText(quest, preferHint: true));
+            SetPlayerLevel(recipe.unlockLevel);
+            questManager.allQuests.Add(quest);
+            InvokePrivate(questManager, "Start");
+
+            var oldDish = questObject.AddComponent<DishInstance>();
+            oldDish.recipeData = recipe;
+            InvokePrivate(questManager, "RecordCookedDish", oldDish);
+            Assert.IsTrue(questManager.AcceptArcQuest(quest));
+            var active = questManager.activeQuests.Find(q => q.questData == quest);
+            var fresh = questObject.AddComponent<DishInstance>();
+            fresh.recipeData = recipe;
+            InvokePrivate(questManager, "RecordCookedDish", fresh);
+            GameEvents.TriggerQuestProgressMade(QuestType.CookDishes, recipe.recipeID, 1);
+            GameEvents.TriggerDishDelivered(oldDish, null);
+            Assert.AreEqual(0, active.currentProgress);
+
+            var second = CreateQuest("another", requiredAmount: 1, isPartOfArc: true,
+                questType: quest.questType, targetID: recipe.recipeID);
+            questManager.allQuests.Add(second);
+            Assert.IsTrue(questManager.AcceptArcQuest(second));
+            GameEvents.TriggerDishDelivered(fresh, null);
+            GameEvents.TriggerDishDelivered(fresh, null);
+            Assert.AreEqual(1, active.currentProgress);
+            Assert.IsTrue(questManager.IsReadyToClaim(active));
+            Assert.IsFalse(active.isCompleted);
+            Assert.AreEqual(0, questManager.activeQuests.Find(q => q.questData == second).currentProgress);
+        }
+
+        [Test]
+        public void ExperimentalRecipe_DeliveryDoesNotReplaceDiscovery()
+        {
+            var recipe = Resources.Load<RecipeSO>("Recipes/rec_cabrito_al_jugo");
+            Assert.AreEqual(RecipeDiscoveryMode.Experimentacion, recipe.discoveryMode);
+            var quest = CreateQuest("experiment", requiredAmount: 1, isPartOfArc: true,
+                questType: QuestType.DescubrirRecetaExperimentando, targetID: recipe.recipeID);
+            SetPlayerLevel(recipe.unlockLevel);
+            questManager.allQuests.Add(quest);
+            InvokePrivate(questManager, "Start");
+            Assert.IsTrue(questManager.AcceptArcQuest(quest));
+            var dish = questObject.AddComponent<DishInstance>();
+            dish.recipeData = recipe;
+            InvokePrivate(questManager, "RecordCookedDish", dish);
+            GameEvents.TriggerDishDelivered(dish, null);
+            Assert.AreEqual(QuestState.Activa, questManager.GetQuestState(quest.questID));
+            InvokePrivate(questManager, "HandleExperimentResolved",
+                new ExperimentEvaluation(ExperimentOutcome.Descubierta, recipe));
+            Assert.AreEqual(QuestState.ListaParaCobrar, questManager.GetQuestState(quest.questID));
+        }
+
+        [TestCase("story_03_elena")]
+        [TestCase("story_05_tomas")]
+        [TestCase("story_07_bruno")]
+        [TestCase("story_08_sofia")]
+        [TestCase("story_10_lucas")]
+        [TestCase("story_12_marina")]
+        [TestCase("story_13_amelia")]
+        public void MerchantIntroduction_RequiresPreviousMilestoneAndAllowsItsOwnTarget(string id)
+        {
+            SetPlayerLevel(50);
+            var story = Resources.Load<QuestSO>("Quests/" + id);
+            var arc = Resources.Load<QuestSO>("Quests/" + story.targetID);
+            questManager.allQuests.AddRange(new[] { story, arc });
+            foreach (var idPrev in story.prerequisiteQuestIDs)
+                questManager.allQuests.Add(Resources.Load<QuestSO>("Quests/" + idPrev));
+            Assert.IsFalse(questManager.CheckArcOffer(arc, out _, out int lockedLevel));
+            Assert.AreEqual(0, lockedLevel);
+            Assert.IsFalse(questManager.AcceptArcQuest(arc));
+            foreach (var idPrev in story.prerequisiteQuestIDs)
+                mockSaveManager.CurrentSave.quests.Add(new QuestSaveData { questID = idPrev, isCompleted = true });
+            InvokePrivate(questManager, "Start");
+            Assert.AreEqual(QuestState.Activa, questManager.GetQuestState(id));
+            Assert.IsTrue(questManager.AcceptArcQuest(arc));
+            Assert.AreEqual(QuestState.ListaParaCobrar, questManager.GetQuestState(id));
+        }
+
+        [TestCase(false, false)]
+        [TestCase(true, true)]
+        public void EarlyMerchantAcceptance_RepairsStoryOnceAndKeepsLoadedNarrative(bool completed, bool existingStory)
+        {
+            var previous = Resources.Load<QuestSO>("Quests/story_02_completo");
+            var story = Resources.Load<QuestSO>("Quests/story_03_elena");
+            var arc = Resources.Load<QuestSO>("Quests/quest_elena_01");
+            questManager.allQuests.AddRange(new[] { previous, story, arc });
+            InvokePrivate(questManager, "Start");
+            questManager.merchantRelationships["elena"] = 9;
+            questManager.merchantStoryChapters["elena"] = 3;
+            var save = CreateCleanSave(2);
+            save.merchantRelationships["Elena"] = 2;
+            save.merchantStoryChapters["Elena"] = 1;
+            save.playerAttitude = NarrativeAttitude.Curioso;
+            save.quests.Add(new QuestSaveData { questID = previous.questID, isCompleted = true });
+            save.quests.Add(new QuestSaveData { questID = arc.questID, isAccepted = true, isCompleted = completed });
+            if (existingStory) save.quests.Add(new QuestSaveData { questID = story.questID, isAccepted = true });
+            mockSaveManager.CurrentSave = save;
+            InvokePrivate(questManager, "HandleSaveLoaded", save);
+            Assert.AreEqual(QuestState.ListaParaCobrar, questManager.GetQuestState(story.questID));
+            Assert.AreEqual(2, save.merchantRelationships["elena"]);
+            Assert.AreEqual(1, save.merchantStoryChapters["elena"]);
+            Assert.AreEqual(NarrativeAttitude.Curioso, save.playerAttitude);
+            questManager.ReloadQuestsFromSave();
+            Assert.AreEqual(1, questManager.activeQuests.Find(q => q.questData == story).currentProgress);
+            Assert.IsFalse(questManager.AcceptArcQuest(arc));
+
+            var empty = CreateCleanSave(1);
+            empty.merchantRelationships = null;
+            empty.merchantStoryChapters = null;
+            mockSaveManager.CurrentSave = empty;
+            InvokePrivate(questManager, "HandleSaveLoaded", empty);
+            Assert.AreEqual(0, questManager.GetMerchantRelationship("elena"));
+            Assert.AreEqual(0, questManager.GetMerchantStoryChapter("elena"));
+            Assert.AreEqual(empty.playerAttitude, questManager.playerAttitude);
+        }
+
+        [Test]
+        public void PurchasedExpansions_StillCountWhenLucasQuestsArriveLater()
+        {
+            SetPlayerLevel(8);
+            var previous = Resources.Load<QuestSO>("Quests/story_08_sofia");
+            var terrace = Resources.Load<QuestSO>("Quests/story_09_ampliar");
+            var second = Resources.Load<QuestSO>("Quests/quest_lucas_02");
+            var last = Resources.Load<QuestSO>("Quests/quest_lucas_03");
+            questManager.allQuests.AddRange(new[] { previous, terrace, second, last });
+            var save = mockSaveManager.CurrentSave;
+            save.playerAttitude = last.requiredAttitude;
+            save.unlockedExpansions.AddRange(new[] { "exp_terrace", "exp_crops" });
+            save.quests.Add(new QuestSaveData { questID = previous.questID, isCompleted = true });
+            save.quests.Add(new QuestSaveData { questID = second.questID, isCompleted = true });
+            InvokePrivate(questManager, "Start");
+            Assert.AreEqual(QuestState.ListaParaCobrar, questManager.GetQuestState(terrace.questID));
+            Assert.IsTrue(questManager.AcceptArcQuest(last));
+            Assert.AreEqual(QuestState.ListaParaCobrar, questManager.GetQuestState(last.questID));
+        }
+
+        [Test]
+        public void LegacySlots_StaggerAndRespectRecipeLevel()
+        {
+            foreach (string id in new[] { "amelia_kitchen", "earn_coins", "serve_burgers", "bruno_grill",
+                "bake_pizzas", "sofia_prestige", "tomas_flour", "marina_salmon", "elena_garden",
+                "harvest_strawberries", "lucas_terrace" })
+                questManager.allQuests.Add(Resources.Load<QuestSO>("Quests/quest_" + id));
+            InvokePrivate(questManager, "Start");
+            CollectionAssert.AreEquivalent(new[] { "quest_amelia_kitchen", "quest_serve_burgers" },
+                questManager.activeQuests.ConvertAll(a => a.questData.questID));
+            Assert.AreEqual(QuestState.Bloqueada, questManager.GetQuestState("quest_bruno_grill"));
+            SetPlayerLevel(2);
+            Assert.AreEqual(QuestState.Disponible, questManager.GetQuestState("quest_bruno_grill"));
+            InvokePrivate(questManager, "HandleLevelUp", 2);
+            Assert.AreEqual(3, questManager.activeQuests.Count);
+            Assert.AreEqual(QuestState.Bloqueada, questManager.GetQuestState("quest_tomas_flour"));
+            SetPlayerLevel(3);
+            Assert.AreEqual(QuestState.Disponible, questManager.GetQuestState("quest_tomas_flour"));
+            Assert.AreEqual(QuestState.Bloqueada, questManager.GetQuestState("quest_marina_salmon"));
+        }
+
+        [Test]
+        public void LegacyExpansions_PreservePartialHarvestAndCreditTerrace()
+        {
+            foreach (string id in new[] { "quest_elena_garden", "quest_harvest_strawberries", "quest_lucas_terrace" })
+            {
+                questManager.allQuests.Add(Resources.Load<QuestSO>("Quests/" + id));
+                mockSaveManager.CurrentSave.quests.Add(new QuestSaveData { questID = id, isAccepted = true,
+                    currentProgress = id == "quest_elena_garden" ? 2 : 0 });
+            }
+            InvokePrivate(questManager, "Start");
+            Assert.IsEmpty(questManager.activeQuests);
+            InvokePrivate(questManager, "SyncToSave");
+            questManager.ReloadQuestsFromSave();
+            GameEvents.TriggerQuestProgressMade(QuestType.UnlockExpansion, "exp_crops", 1);
+            Assert.AreEqual(2, questManager.activeQuests.Count);
+            Assert.AreEqual(2, questManager.activeQuests.Find(a => a.questData.questID == "quest_elena_garden").currentProgress);
+            GameEvents.TriggerQuestProgressMade(QuestType.UnlockExpansion, "exp_terrace", 1);
+            Assert.AreEqual(QuestState.ListaParaCobrar, questManager.GetQuestState("quest_lucas_terrace"));
+        }
+
+        [Test]
+        public void Sofia_ShowsCurrentCoinGoal()
+        {
+            var data = CreateQuest("quest_sofia_prestige", requiredAmount: 25000, questType: QuestType.EarnCoins);
+            StringAssert.Contains(VillaDelChef.Economy.ChileanCurrency.Format(25000), QuestManager.GetObjectiveText(data));
+        }
+
+        [TestCase("quest_bruno_grill", "4 completos italianos")]
+        [TestCase("quest_serve_burgers", "5 completos italianos")]
+        [TestCase("quest_marina_salmon", "2 platos")]
+        [TestCase("quest_bake_pizzas", "3 pizzas margarita")]
+        public void LegacyDescription_OnlyChangesDisplay(string id, string expected)
+        {
+            var data = Resources.Load<QuestSO>("Quests/" + id);
+            string original = data.description;
+            StringAssert.Contains(expected, QuestManager.GetObjectiveText(data));
+            StringAssert.Contains(expected, QuestManager.GetObjectiveText(data, true));
+            Assert.AreEqual(original, data.description);
+        }
+
+        [Test]
+        public void Lucas_AcceptAndReload_CountExistingWorktopOnce()
+        {
+            var go = new GameObject("Test_Worktop");
+            var furniture = ScriptableObject.CreateInstance<FurnitureSO>();
+            try
+            {
+                furniture.furnitureID = "kitchen_worktop";
+                go.AddComponent<VillaDelChef.Building.GridObject>().furnitureData = furniture;
+                var quest = CreateQuest("quest_lucas_02", requiredAmount: 1, questType: QuestType.BuyFurniture,
+                    targetID: "kitchen_worktop", isPartOfArc: true, merchantID: "lucas");
+                questManager.allQuests.Add(quest);
+                InvokePrivate(questManager, "Start");
+                Assert.IsTrue(questManager.AcceptArcQuest(quest));
+                Assert.AreEqual(QuestState.ListaParaCobrar, questManager.GetQuestState(quest.questID));
+                questManager.ReloadQuestsFromSave();
+                Assert.AreEqual(1, questManager.activeQuests.Find(a => a.questData == quest).currentProgress);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+                UnityEngine.Object.DestroyImmediate(furniture);
+            }
+        }
+
+        [TestCase(0)]
+        [TestCase(2)]
+        public void Huerta_StaysActiveUntilHarvestAndClaim(int progress)
+        {
+            SetPlayerLevel(2);
+            var elena = Resources.Load<QuestSO>("Quests/story_03_elena");
+            var arc = Resources.Load<QuestSO>("Quests/quest_elena_01");
+            var huerta = Resources.Load<QuestSO>("Quests/story_04_huerta");
+            var tomas = Resources.Load<QuestSO>("Quests/story_05_tomas");
+            questManager.allQuests.AddRange(new[] { elena, arc, huerta, tomas });
+            var save = mockSaveManager.CurrentSave;
+            save.quests.Add(new QuestSaveData { questID = elena.questID, isCompleted = true });
+            save.quests.Add(new QuestSaveData { questID = arc.questID, isCompleted = true });
+            save.quests.Add(new QuestSaveData { questID = huerta.questID, isAccepted = true, currentProgress = progress });
+            InvokePrivate(questManager, "Start");
+            Assert.AreEqual(QuestState.Activa, questManager.GetQuestState(huerta.questID));
+            Assert.AreEqual(QuestState.Bloqueada, questManager.GetQuestState(tomas.questID));
+            StringAssert.Contains("HUERTO", QuestManager.GetObjectiveText(huerta));
+            InvokePrivate(questManager, "SyncToSave");
+            questManager.ReloadQuestsFromSave();
+            GameEvents.TriggerQuestProgressMade(QuestType.UnlockExpansion, "exp_crops", 1);
+            Assert.AreEqual(huerta.description, QuestManager.GetObjectiveText(huerta));
+            Assert.AreEqual(progress, questManager.activeQuests.Find(q => q.questData == huerta).currentProgress);
+            GameEvents.TriggerQuestProgressMade(QuestType.HarvestCrops, huerta.targetID, huerta.requiredAmount - progress);
+            questManager.CompleteQuest(huerta);
+            Assert.AreEqual(QuestState.Activa, questManager.GetQuestState(tomas.questID));
+        }
+
         // Helpers de construcción y aislamiento de pruebas
         // ------------------------------------------------------------------
 
@@ -569,35 +823,16 @@ namespace VillaDelChef.EditorTests
 
         private static void InvokePrivate(object target, string method, params object[] args)
         {
-            MethodInfo info = target.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic);
+            MethodInfo info = target.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
             Assert.IsNotNull(info, $"No se encontró el método privado {method} en {target.GetType().Name}.");
             info.Invoke(target, args);
         }
 
         private static void SetPrivateField(object target, string fieldName, object value)
         {
-            FieldInfo field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            FieldInfo field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
             Assert.IsNotNull(field, $"No se encontró el campo privado {fieldName} en {target.GetType().Name}.");
             field.SetValue(target, value);
-        }
-
-        private static void ClearSingleton(Type type, string fieldOrPropertyName)
-        {
-            SetSingleton(type, fieldOrPropertyName, null);
-        }
-
-        private static void SetSingleton(Type type, string propertyOrFieldName, object value)
-        {
-            var property = type.GetProperty(propertyOrFieldName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-            if (property != null && property.CanWrite)
-            {
-                property.SetValue(null, value);
-                return;
-            }
-
-            var field = type.GetField(propertyOrFieldName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
-                        ?? type.GetField("<" + propertyOrFieldName + ">k__BackingField", BindingFlags.Static | BindingFlags.NonPublic);
-            field?.SetValue(null, value);
         }
 
         private static void DestroyImmediateSafe(ref GameObject go)

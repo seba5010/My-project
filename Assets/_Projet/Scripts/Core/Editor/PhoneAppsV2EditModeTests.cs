@@ -338,7 +338,8 @@ namespace VillaDelChef.EditorTests
         private static void InvokePrivateMethod(object target, string methodName)
         {
             MethodInfo mi = target.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic);
-            mi?.Invoke(target, null);
+            Assert.IsNotNull(mi, $"{target.GetType().Name}.{methodName} not found");
+            mi.Invoke(target, null);
         }
 
         private static void SetStaticField(System.Type type, string fieldName, object value)

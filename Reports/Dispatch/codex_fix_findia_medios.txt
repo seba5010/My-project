@@ -1,0 +1,4 @@
+Proyecto Unity Villa del Chef (no ejecutes Unity). Lee Reports/L4_12/AGY/AUDIT_FIN_DE_DIA.md hallazgos 2 y 6 (Media). Verifica primero si siguen ocurriendo con el codigo actual. Si son reales, corrigelos con cambios minimos:
+(2) DaySummaryUI cuenta "Clientes atendidos" solo cuando el cliente quedo satisfecho: el numero debe contar todos los clientes servidos (y si quieres, mostrar aparte los satisfechos), coherente con ShiftSummaryService.
+(6) La renovacion de misiones diarias depende solo de OnNewDay: al cargar una partida cuyo dia de juego ya cambio respecto a dailyQuestsDay, debe renovarse aunque el evento OnNewDay no se dispare.
+NO toques RestaurantOperatingManager.cs ni CustomerManager.cs (otro agente). Tests EditMode con miembros public. Compila con Roslyn: 0 errores en ambos ensamblados. PROHIBIDO git commit/push/reset/checkout/clean/stash/add, borrar, instalar, tocar arte. Informe breve en espanol en Reports/L4_12/AGY/FIX_FINDIA_MEDIOS.md.

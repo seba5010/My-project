@@ -51,6 +51,10 @@ namespace VillaDelChef.UI
         private static readonly Color GoldenTitle = new Color(0.48f, 0.28f, 0.09f, 1f);
         private static readonly Color DarkText = new Color(0.16f, 0.14f, 0.13f, 1f);
         private static readonly Color MutedText = new Color(0.34f, 0.32f, 0.29f, 1f);
+        // R28: texto cálido oscuro y legible (>= 14 pt) sobre el panel crema.
+        private static readonly Color EmptyStateTextColor = new Color(0.20f, 0.12f, 0.08f, 1f);
+        private const string EmptyStateTitle = "Aún no tienes mensajes";
+        private const string EmptyStateHint = "Tus clientes y amigos te escribirán aquí";
         private static readonly Color UnreadAccent = new Color(0.08f, 0.43f, 0.24f, 1f);
         private static readonly Color ReadAccent = new Color(0.50f, 0.48f, 0.45f, 1f);
         private static readonly Color DeleteRed = new Color(0.85f, 0.25f, 0.25f, 1f);
@@ -333,21 +337,27 @@ namespace VillaDelChef.UI
 
             messageListScroll.content = messageListContainer;
 
-            // Empty state
+            // Empty state (R27: sin imágenes ni placeholders; R28: 14-16 pt mínimo legible)
             emptyStatePanel = NewUIObject("EmptyState", listPanel).GetComponent<RectTransform>();
             emptyStatePanel.anchorMin = Vector2.zero;
             emptyStatePanel.anchorMax = Vector2.one;
             emptyStatePanel.offsetMin = new Vector2(16, 16);
             emptyStatePanel.offsetMax = new Vector2(-16, -16);
             emptyStatePanel.gameObject.AddComponent<RectMask2D>();
+            var emptyLayoutElement = emptyStatePanel.gameObject.AddComponent<LayoutElement>();
+            emptyLayoutElement.minHeight = 120f;
+            emptyLayoutElement.flexibleHeight = 1f;
             var emptyVlg = emptyStatePanel.gameObject.AddComponent<VerticalLayoutGroup>();
             emptyVlg.childAlignment = TextAnchor.MiddleCenter;
             emptyVlg.childControlWidth = true;
             emptyVlg.childControlHeight = true;
             emptyVlg.childForceExpandWidth = true;
-            emptyVlg.childForceExpandHeight = true;
-            emptyStateText = AddFullText(emptyStatePanel, "No hay mensajes aún.\nLos vecinos y comerciantes\nte escribirán al cierre del turno.", 18, TextAnchor.MiddleCenter, MutedText);
-            emptyStateText.font = _uiFont;
+            emptyVlg.childForceExpandHeight = false;
+            emptyVlg.spacing = 6f;
+            emptyVlg.padding = new RectOffset(12, 12, 12, 12);
+            emptyStateText = AddFullText(emptyStatePanel, EmptyStateTitle, 16, TextAnchor.MiddleCenter, EmptyStateTextColor, true, font: _uiFont);
+            emptyStateText.name = "EmptyStateTitle";
+            AddFullText(emptyStatePanel, EmptyStateHint, 14, TextAnchor.MiddleCenter, EmptyStateTextColor, font: _uiFont).name = "EmptyStateHint";
             emptyStatePanel.gameObject.SetActive(false);
 
             // ===== PANEL DERECHO: DETALLE DEL MENSAJE (40% ancho) =====
@@ -392,6 +402,8 @@ namespace VillaDelChef.UI
             roleIcon.sizeDelta = new Vector2(32, 32);
             _detailRoleIconImg = roleIcon.gameObject.AddComponent<Image>();
             _detailRoleIconImg.color = EmeraldGreen;
+            // R27: sin retrato no se muestra un cuadro de color vacío.
+            _detailRoleIconImg.enabled = false;
             _detailRoleIconImg.raycastTarget = false;
             roleIcon.name = "RoleIcon";
 
@@ -502,9 +514,12 @@ namespace VillaDelChef.UI
             if (!EnsureInitialized()) return;
 
             if (_messageService == null) _messageService = VillageMessageService.Instance;
-            if (_messageService == null) return;
 
-            _currentMessages = _messageService.GetMessagesForPhone() ?? new List<VillageMessage>();
+            // Sin servicio disponible (p. ej. escena sin VillageMessageService) se
+            // muestra el estado vacío en lugar de dejar el panel en blanco.
+            _currentMessages = _messageService != null
+                ? (_messageService.GetMessagesForPhone() ?? new List<VillageMessage>())
+                : new List<VillageMessage>();
 
             // Limpiar lista actual
             for (int i = messageListContainer.childCount - 1; i >= 0; i--)
@@ -515,13 +530,17 @@ namespace VillaDelChef.UI
             if (_currentMessages.Count == 0)
             {
                 _compactDetail = false;
+                // La lista vacía se oculta para que el estado vacío reciba todo el alto.
+                if (messageListScroll != null) messageListScroll.gameObject.SetActive(false);
                 emptyStatePanel.gameObject.SetActive(true);
+                emptyStatePanel.SetAsLastSibling();
                 detailPanel.gameObject.SetActive(false);
                 UpdateUnreadBadge(0);
                 ApplyResponsiveVisibility();
                 return;
             }
 
+            if (messageListScroll != null) messageListScroll.gameObject.SetActive(true);
             emptyStatePanel.gameObject.SetActive(false);
             detailPanel.gameObject.SetActive(true);
 
@@ -597,7 +616,8 @@ namespace VillaDelChef.UI
             }
             else
             {
-                avImg.color = EmeraldGreen;
+                // R27: sin retrato no se deja un Image visible sin sprite.
+                avImg.enabled = false;
             }
             avImg.raycastTarget = false;
             var avLe = avObj.gameObject.AddComponent<LayoutElement>();
@@ -672,11 +692,13 @@ namespace VillaDelChef.UI
                     _detailRoleIconImg.sprite = portrait;
                     _detailRoleIconImg.color = Color.white;
                     _detailRoleIconImg.preserveAspect = true;
+                    _detailRoleIconImg.enabled = true;
                 }
                 else
                 {
+                    // R27: sin retrato se oculta el Image en vez de mostrar un cuadro de color.
                     _detailRoleIconImg.sprite = null;
-                    _detailRoleIconImg.color = EmeraldGreen;
+                    _detailRoleIconImg.enabled = false;
                 }
             }
             if (detailDayText != null)
@@ -689,7 +711,7 @@ namespace VillaDelChef.UI
             // Mostrar/ocultar botón de encargo
             bool hasQuest = !string.IsNullOrEmpty(msg.linkedQuestId);
             if (acceptQuestButton != null)
-                acceptQuestButton.gameObject.SetActive(hasQuest && !msg.rewardClaimed);
+                acceptQuestButton.gameObject.SetActive(hasQuest && !msg.rewardClaimed && !QuestManager.TutorialBlocksOffers());
 
             // Actualizar textos de botones
             if (markReadButton != null)
@@ -771,7 +793,7 @@ namespace VillaDelChef.UI
         private void ShowToast(string text)
         {
             // Usamos FloatingTextManager para mostrar toast
-            VillaDelChef.UI.FloatingTextManager.Instance?.Show(text, Vector3.up * 2f, DarkText);
+            if (VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show(text, Vector3.up * 2f, DarkText);
         }
 
         /// <summary>
@@ -804,7 +826,7 @@ namespace VillaDelChef.UI
         {
             var go = NewUIObject("Label", parent);
             var txt = go.AddComponent<Text>();
-            txt.font = font ?? _uiFont;
+            txt.font = (font != null ? font : _uiFont);
             txt.text = text;
             txt.fontSize = fontSize;
             txt.alignment = alignment;
@@ -823,7 +845,7 @@ namespace VillaDelChef.UI
         {
             var go = NewUIObject("Text", parent);
             var txt = go.AddComponent<Text>();
-            txt.font = font ?? _uiFont;
+            txt.font = (font != null ? font : _uiFont);
             txt.text = text;
             txt.fontSize = fontSize;
             txt.alignment = alignment;
@@ -835,17 +857,14 @@ namespace VillaDelChef.UI
             return txt;
         }
 
-        private void ApplySprite(Image img, Sprite sprite, Color color)
+        private void ApplySprite(Image img, Sprite sprite, Color color, bool disableIfMissing = false)
         {
-            if (sprite != null)
-            {
-                img.sprite = sprite;
-                img.color = color;
-            }
-            else
-            {
-                img.color = color;
-            }
+            if (img == null) return;
+            img.sprite = sprite;
+            img.color = color;
+            // R27: los avatares/retratos se ocultan si no hay sprite; fondos, badges y
+            // botones conservan su rectangulo de color como fallback cuando falta el asset.
+            img.enabled = sprite != null || !disableIfMissing;
         }
     }
 }

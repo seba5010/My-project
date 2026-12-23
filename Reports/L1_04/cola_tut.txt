@@ -1,0 +1,2 @@
+08:45 inicia AUDIT_TUTORIAL_FLUJO intento 1
+09:03 termina AUDIT_TUTORIAL_FLUJO (exit=0)

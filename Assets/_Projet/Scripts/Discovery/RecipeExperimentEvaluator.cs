@@ -64,7 +64,7 @@ namespace VillaDelChef.Discovery
                 case ExperimentOutcome.PlatoImperfecto: return "Aún te falta maestría para perfeccionar esta preparación.";
                 case ExperimentOutcome.Descubierta: return "¡Receta nueva descubierta! Revisa tu recetario.";
                 case ExperimentOutcome.YaConocida: return "Esta receta ya está aprendida.";
-                default: return "La combinación no corresponde a una receta descubierta.";
+                default: return "La combinación no coincide con ninguna receta experimental.";
             }
         }
     }
@@ -105,6 +105,11 @@ namespace VillaDelChef.Discovery
             candidates.Sort((a, b) => string.CompareOrdinal(a.recipeID, b.recipeID));
             var target = candidates[0];
 
+            // Si la receta ya está aprendida, reportarlo de forma clara aunque la técnica
+            // o el nivel no coincidan: nunca se redescubre ni se anuncia como nueva.
+            if (isUnlocked != null && isUnlocked(target))
+                return new ExperimentEvaluation(ExperimentOutcome.YaConocida, target);
+
             // En una receta secreta subir de nivel permite intentar, NO desbloquea por sí solo.
             int minLevel = Math.Max(target.unlockLevel, target.minExperimentLevel);
             if (level < minLevel)
@@ -118,8 +123,6 @@ namespace VillaDelChef.Discovery
             }
             if (satisfiesMastery != null && !satisfiesMastery(target))
                 return new ExperimentEvaluation(ExperimentOutcome.PlatoImperfecto, target);
-            if (isUnlocked != null && isUnlocked(target))
-                return new ExperimentEvaluation(ExperimentOutcome.YaConocida, target);
             return new ExperimentEvaluation(ExperimentOutcome.Descubierta, target);
         }
 

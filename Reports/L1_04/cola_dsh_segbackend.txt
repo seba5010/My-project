@@ -1,0 +1,2 @@
+11:48 inicia AUDIT_BACKEND_SEGURIDAD intento 1
+11:57 termina AUDIT_BACKEND_SEGURIDAD (exit=0)

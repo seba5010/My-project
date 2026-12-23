@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
++
++Tests:
++- `MainMenuAmbientDebugTests.Menu_UsesCompleteDirectionalFramesOnThePavement`: aserciones intactas, ahora mide sobre 
+un canvas v├ílido. Unity EditMode: `NOT_RUN` en esta sesi├│n.
++- `Lanz2EditModeTests.DiscoveryContainer_InactiveNestedContainer_IsReused` (NUEVO): reutilizaci├│n de contenedor 
+inactivo anidado e idempotencia de la segunda b├║squeda. Unity EditMode: `NOT_RUN` en esta sesi├│n.
+ 
+
+> build ┬À subq-savant-1.4-free
+Final verification of the edited regions:
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=644][0m
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/Editor/MainMenuAmbientDebugTests.cs [90m[offset=170][0m
+> build ┬À subq-savant-1.4-free
+Listo. Ambas partes quedaron resueltas y documentadas.
+
+## A) `Menu_UsesCompleteDirectionalFramesOnThePavement`
+
+**Veredicto: el fallo era de la PRUEBA, no del c├│digo.** Evidencia:
+
+- `01_MainMenu.unity` serializa el RectTransform ra├¡z de `Canvas_MainMenu` con `m_LocalScale: {x: 0, y: 0, z: 0}`. Ese transform lo conduce el componente `Canvas` en runtime; en la escena de previsualizaci├│n EditMode nunca se actualiza.
+- Con escala cero, toda la cadena `localToWorld` colapsa al origen: por eso `imageWorld` y `feetWorld` valen `(0,0,0)` y `InverseTransformPoint` sobre una matriz singular devuelve basura (`242`).
+- `imageRect == feetRect` es esperado: la `Image` se estira al `VisualRoot`, del mismo tama├▒o que el `ActorRoot`.
+- El c├│digo del actor es correcto: `visualRoot.anchoredPosition = (0,-6)` compensa exactamente las 6 filas transparentes bajo las suelas (primera fila opaca = 6), de modo que la suela coincide con el pivote-pies. Con matrices v├ílidas: `soleVsFeet = +6 - 6 = 0`.
+
+**Correcci├│n** en `MainMenuAmbientDebugTests.cs`: el `SetUp` ahora llama a `PreparePreviewCanvas()`, que ejecuta `Canvas.ForceUpdateCanvases()` y fija `localScale = 1`, `localPosition = 0`, `sizeDelta = 1920x1080` en el canvas ra├¡z (en batchmode no hay Game View). La aserci├│n `soleVsFeet == 0` se mantiene intacta. De paso, el mensaje de diagn├│stico ya no usa `?.` sobre objetos Unity.
+
+## B) `GameObject.Find` en `RecipeDiscoveryWorldBootstrap`
+
+- `FindOrCreateContainer()` (ahora p├║blico) usa `FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None)`, filtra por nombre y por escena activa, y solo crea un contenedor si no existe.
+- Prueba nueva `Lanz2EditModeTests.DiscoveryContainer_InactiveNestedContainer_IsReused`: crea un contenedor inactivo anidado a dos niveles, verifica que se reutilice (`AreSame`) y que una segunda b├║squeda sea idempotente.
+
+## Archivos tocados
+
+- `Assets/_Projet/Scripts/Core/Editor/MainMenuAmbientDebugTests.cs`
+- `Assets/_Projet/Scripts/Discovery/RecipeDiscoveryWorldBootstrap.cs`
+- `Assets/_Projet/Scripts/Core/Editor/Lanz2EditModeTests.cs`
+- `Reports/L4_12/LANZ/MENU_PIES.md` (informe)
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (entrada al final, solo agregada)
+
+Sin tocar escenas `.unity`, arte, `.meta`, `SaveData.cs`, ni operaciones de Git. No se ejecut├│ Unity ni se compil├│: ambos tests quedan `NOT_RUN` para verificaci├│n en Unity EditMode.

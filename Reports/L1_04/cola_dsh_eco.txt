@@ -1,0 +1,2 @@
+10:38 inicia AUDIT_ECONOMIA intento 1
+12:08 termina AUDIT_ECONOMIA (exit=124)

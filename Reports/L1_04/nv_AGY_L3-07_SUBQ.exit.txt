@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
++- Codex: aura/VFX de activaci├│n (`activationVFX`) y SFX (`activationSFX`) de los 4 Milagros; ganchos ya presentes y 
+nulos-seguros. ├ìconos faltantes de los 4 Milagros heredados (hoy ocultos sin cuadro blanco, R27).
++- Decisi├│n del propietario: plan ┬º9.7 dice 3 recetas para el primer Milagro y el dise├▒o profundo fija 6 (valor 
+actual del asset); los Milagros heredados no tienen haza├▒a ni fuente de puntos.
++- `criticalChance` (platos perfectos) no tiene sistema consumidor; documentado como gancho.
++- Compilar y correr la suite EditMode, m├ís QA Play Mode de una jornada con los 4 Milagros.
++
++Tests:
++- `MiraclesEditModeTests` (10, categor├¡a `VDC_L3_MIRACLES`): cat├ílogo can├│nico con 
+duraci├│n/recarga/fatiga/haza├▒a; efectos distintos seg├║n GDD; ciclo 
+disponibleÔåÆactivoÔåÆfatigaÔåÆrecargaÔåÆdisponible; imposibilidad de activar otro durante la fatiga; estados visibles 
+del bot├│n del HUD y R27 sin ├¡cono; mensaje del mentor configurable; desbloqueo de los 4 con datos del restaurante 
+sin ciudad; persistencia de equipado/puntos/desbloqueados; Tiempo Lento sin tocar `Time.timeScale`; multiplicador de 
+movimiento del jugador con Servicio Impecable y fatiga. Unity EditMode: `NOT_RUN` en esta sesi├│n.
+ 
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Reports/L4_12/AGY/VDC-L3-07.md 
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/Editor/MiraclesEditModeTests.cs [90m[limit=18, offset=188][0m
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[limit=60, offset=664][0m
+> build ┬À subq-savant-1.4-free
+He terminado la tarjeta VDC-L3-07. Resumen de lo hecho:
+
+**Revisi├│n previa**
+- Le├¡ `AGENTS.md`, las ├║ltimas 300 l├¡neas de `AI_SESSION_LOG.md` y mi tarjeta en `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`.
+- Busqu├® `Miracle`/`Milagro` en todo el proyecto: la mayor parte ya exist├¡a (`MiracleManager`, `MiracleSO`, `MiracleHUDButton`, app Milagros del tel├®fono, `CharacterMiracleAura`, `MiracleQuest`, campos en `SaveData`). No dupliqu├® nada.
+
+**Datos y l├│gica**
+- Los 4 `MiracleSO` del GDD ┬º17.2 ya est├ín en `Resources/Miracles/` con duraci├│n, recarga, fatiga breve, haza├▒a de desbloqueo e ├¡conos: Manos R├ípidas (15/120/6 s), Enfoque Total (20/180/8 s), Servicio Impecable (20/180/8 s), Tiempo Lento (12/300/10 s).
+- Complet├® el ├║nico efecto desconectado: el `movespeed` del Milagro activo (y la fatiga ├ù0,85) solo lo consum├¡a el ayudante. En `PlayerController.cs` a├▒ad├¡ `ApplyMiracleMoveMultiplier` y lo apliqu├® en `MoveCharacter`, sin alterar `VelocidadParaEscena`.
+- Todo se activa/desbloquea dentro de `02_Restaurant` (bot├│n del HUD) o por el tel├®fono; ninguna haza├▒a exige la ciudad.
+
+**Tests nuevos** (`Scripts/Core/Editor/MiraclesEditModeTests.cs`, 10 casos): cat├ílogo can├│nico, efectos del GDD, ciclo disponibleÔåÆactivoÔåÆfatigaÔåÆrecargaÔåÆdisponible, bloqueo de otro Milagro en fatiga, estados del HUD con R27 sin ├¡cono, mentor configurable (`TutorialManager.MentorName`), desbloqueo de los 4 sin ciudad, persistencia en `SaveData` existente, Tiempo Lento sin tocar `Time.timeScale` y multiplicador de movimiento del jugador.
+
+**Arte/audio que falta** (Codex): `activationVFX` y `activationSFX` de los 4 Milagros (los ganchos ya son nulos-seguros), m├ís los ├¡conos de los 4 Milagros heredados (`fuego_elqui`, `cosecha_dorada`, `gracia_culinaria`, `inspiracion_mistral`), hoy ocultos sin cuadro blanco.
+
+**Informe:** `Reports/L4_12/AGY/VDC-L3-07.md` ┬À **Bit├ícora:** entrada agregada al final de `AI_SESSION_LOG.md`.
+
+No ejecut├® Unity ni compil├® (Unity EditMode: `NOT_RUN`). No toqu├® escenas, `.png`, `.meta` existentes, `SaveData.cs` ni los archivos protegidos por coordinaci├│n; sin git.

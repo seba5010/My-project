@@ -1,0 +1,17 @@
+- **Codex L6-06-ART fase 2 (226 variantes) → ACEPTADA_TECNICA con 3 correcciones devueltas:**
+- Tras ACEPTADA_TECNICA, se regeneraron 106 PNG entre Art y Resources de candidatos y 12 hojas QA. Inventario actualizado en `Assets/_Projet/Documentation/PlanLanzamiento/Arte/Candidatos/VariantesHorarias/README.md`.
+- **Dirección: L6-06-ART fase 2 con correcciones (106 PNG + 12 hojas QA) → ACEPTADA (arte candidato).**
+- **Dirección: Codex L6-03-ART plano de la plaza → ACEPTADA.**
+- **Dirección: DeepSeek L6-06-DEV-A (horario unificado) → ACEPTADA_TECNICA.**
+- **DeepSeek D2 `PlazaCompositionBuilder` → compila al primer intento (ACEPTADA_TECNICA a falta de la pasada Unity).** Creó solo los 2 archivos pedidos; no hay archivos sueltos. Pendiente al volver: `BuildBatch` en ba
+- **Nemotron N1, auditoría de codificación (solo lectura) → ACEPTADA.** Encontró 0 errores en Quests, Recipes y NarrativeV8. Dirección lo verificó: 0 bytes U+FFFD y 0 dobles codificaciones. El carácter raro que s
+- D3 DeepSeek L6-06-DEV-B: ACEPTADA_TECNICA. openHour/closingHour con [Obsolete]+[HideInInspector], lógica usa DayPhaseSchedule. Compila 0 errores.
+- Codex íconos Milagros: ACEPTADA. 19 PNG + 19 meta (PPU16, Point, Sprite, GUID únicos).
+- L2-05, L4-07, L2-06 (Antigravity) y L3-07b (DeepSeek): ACEPTADA_TECNICA, compila 0 errores.
+- L3-11 DeepSeek ACEPTADA_TECNICA (compila 0 errores).
+- L3-09 Codex RECETARIO_V1.md: ACEPTADA. Aplicación encargada a DeepSeek (D10) tras su cola.
+**Codex:** L3-09 recetario (ACEPTADA), L3-06 auditoría campaña, L4-05 frames, L5-03 legal (por revisar), L4-02 arte candidato en `Candidatos/UI_L4_02/` (espera revisión visual del dueño).
+- L207 tracker+celebración, Q1 Milagros (enseñanza Don Mateo vía HUDController + app teléfono con R27/RectMask2D/Equipar), Q2 DaySummaryUI (panel abajo-centro, raíz sin Image bloqueante, cierre ESC/✕): ACEPTADA_TE
+- Revisadas al reanudar: Q3 encargos diarios (migración SaveData segura, nulls saneados), Q4 comerciantes, subagente Q10 recetario + Q9 simulador: ACEPTADA_TECNICA, ambos csproj 0 errores. Q5 ayudante se cortó sin camb
+     - En `OpenInviteModal()` y en `CreateFallbackModal()` se presenta la **silueta negra** del candidato (`CandidateSilhouetteImage` con `color = Color.black`, `preserveAspect = true`, `raycastTarget = false`, `enabled 
+- Antigravity Q5..Q8 y P2..P4 (teléfono) entregadas, compilan 0 errores. DeepSeek L3-05 reputación ACEPTADA_TECNICA. Codex PH-01 íconos candidatos (espera dueño).

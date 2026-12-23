@@ -7,7 +7,7 @@ namespace VillaDelChef.Building
     /// <summary>
     /// Plano canónico de la cocina inicial. Es la ÚNICA fuente de coordenadas para la
     /// organización de arranque; no se ejecuta al cargar partidas existentes.
-    /// La cocina ocupa x=8..23, y=1..6 y conserva pasillos libres en y=3, y=5 y x=12.
+    /// La cocina ocupa x=8..23, y=1..6 y conserva pasillos libres en y=2..4 y en el acceso (13,5).
     /// </summary>
     public static class KitchenLayoutPlan
     {
@@ -36,7 +36,7 @@ namespace VillaDelChef.Building
         }
 
         // Plano Canónico Oficial 16x6 por Zonas Funcionales (media_1792713176376.jpg / BasicPack V4)
-        // 1. Zona de Cocción (Pared Sur, y = 1, x: 8..17): Cocina gas, freidora, parrilla carbón, horno industrial, horno leña/piedra.
+        // 1. Zona de Cocción (Pared Sur, y = 1, x: 8..17): Cocina gas, freidora, parrilla carbón, horno industrial, mesón sur.
         // 2. Zona de Emplatado / Despacho (Pared Sur, y = 1, x: 18..23): DeliveryCounter, carrito despacho.
         // 3. Pasillo Central (y = 2, 3, 4): Cero obstáculos, 3 casillas completamente libres para Chef y Ayudante.
         // 4. Zona de Lavado (Pared Norte, y = 5, x: 8..12): Fregadero doble, procesador, papelera residuos.
@@ -49,8 +49,9 @@ namespace VillaDelChef.Building
             new Slot("stove_01", "Cocina a Gas", 9, 1),
             new Slot("station_freidora", "Freidora Profesional", 11, 1),
             new Slot("grill_01", "Parrilla de Hierro", 12, 1),
+            new Slot("kitchen_worktop_compact", "Mesón auxiliar", 14, 1),
             new Slot("station_horno_industrial", "Horno Industrial", 15, 1),
-            new Slot("station_horno", "Horno a la Piedra", 17, 1),
+            new Slot("kitchen_worktop", "Mesón sur", 17, 1),
 
             // --- ZONA DE EMPLATADO / DESPACHO (Pared Sur, y = 1, x: 18..23) ---
             new Slot("counter_delivery", "Mostrador de Despacho", 20, 1),
@@ -70,13 +71,20 @@ namespace VillaDelChef.Building
             new Slot("station_microondas", "Microondas Gourmet", 22, 5)
         };
 
+        public static Vector2Int PositionOf(string id, int? row = null)
+        {
+            // Sin fila se conserva el mesón de preparación del norte.
+            if (id == "kitchen_worktop" && !row.HasValue) row = 5;
+            return Slots.Single(slot => slot.id == id && (!row.HasValue || slot.position.y == row.Value)).position;
+        }
+
         public static readonly string[] StarterFurnitureIDs =
         {
-            "station_refrigerador", "station_fregadero", "stove_01", "station_horno",
-            "grill_01", "kitchen_worktop", "counter_delivery",
+            "station_refrigerador", "station_fregadero", "stove_01",
+            "grill_01", "kitchen_worktop_compact", "kitchen_worktop", "counter_delivery",
             "station_molino", "station_procesador", "station_mesaamasado",
             "station_horno_industrial", "station_freidora", "station_congelador",
-            "station_prensalactea", "station_marmitadulce"
+            "station_prensalactea", "station_marmitadulce", "station_microondas"
         };
 
         public static bool IsStarterFurniture(string furnitureID)
@@ -135,6 +143,7 @@ namespace VillaDelChef.Building
                 if (!used.Contains(obj)) obj.RegisterWithGrid();
             }
 
+            KitchenRunContinuity.InstallForModules(candidates.ToArray());
             message = placed == 0
                 ? "No se encontró ningún módulo del plano básico para ordenar."
                 : $"Plano aplicado a {placed} módulo(s). Los módulos avanzados no se movieron.";

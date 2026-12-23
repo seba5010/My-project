@@ -1,0 +1,2 @@
+12:52 inicia AUDIT_BOTONES_TACTILES intento 1
+13:00 termina AUDIT_BOTONES_TACTILES (exit=0)

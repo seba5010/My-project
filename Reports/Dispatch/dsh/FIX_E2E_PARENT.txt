@@ -1,0 +1,13 @@
+Proyecto Unity Villa del Chef. Tarea: arreglar el fallo del escenario 5 de la prueba de servicio real.
+
+Resultado de la ultima corrida (Reports/L4_12/LANZ/servicio_e2e_playmode.txt): escenarios 1 a 4 pasan completos. En el escenario 5 pasan todas las comprobaciones de guardado (partida guardada, mesa sucia, snapshot escrito) y luego aparece:
+FAIL Esc5: guardar | Assertion failed on expression: 't.GetParent() == nullptr'
+En Reports/L4_12/LANZ/servicio_e2e_unity.log (linea ~2552) la asercion sale justo cuando Unity sale de PlayMode para la fase de carga, inmediatamente antes de "Loaded scene 'Temp/__Backupscenes/0.backup'". El runner es Assets/_Projet/Scripts/Core/Editor/ServicioE2EPlayModeRunner.cs (Esc5 cerca de la linea 474-517).
+
+Esa asercion de Unity aparece cuando se llama DontDestroyOnLoad sobre un objeto que no es raiz, o cuando se cambia el padre de un transform (SetParent / transform.parent =) mientras se destruye o desactiva la jerarquia al salir de PlayMode. Antes ya se corrigio un caso en KitchenActor.OnDisable. Busca el origen real en Assets/_Projet/Scripts (no Editor): OnDisable, OnDestroy, OnApplicationQuit, SaveGame y codigo que corre al guardar (SaveManager y lo que serializa estado), managers con DontDestroyOnLoad que podrian estar como hijos, y cualquier SetParent en esos caminos (por ejemplo platos que se devuelven a un pool o a otro padre al desactivarse, RecipeExperimentUI linea ~109, DishInstance, DeliveryCounter, Table, WorkerController, CustomerController).
+
+Corrige la causa real con guardas minimas: no cambiar padres durante la desactivacion/destruccion (por ejemplo comprobar un flag de aplicacion saliendo o EditorApplication saliendo de PlayMode, o gameObject.activeInHierarchy y que el padre destino no se este destruyendo), y DontDestroyOnLoad solo sobre transform.root. No ocultes la asercion en el runner: el runner debe seguir fallando ante errores reales. No cambies la logica de juego, tiempos, precios ni el formato de guardado.
+
+Escribe un informe corto en Reports/L4_12/AGY/FIX_E2E_PARENT.md con el origen encontrado, archivo y linea, y el cambio.
+
+PROHIBIDO: git commit, push, reset, checkout, clean, stash, add; borrar archivos; instalar paquetes; ejecutar Unity; tocar arte. El codigo debe compilar (C# valido, revisa llaves y usings).

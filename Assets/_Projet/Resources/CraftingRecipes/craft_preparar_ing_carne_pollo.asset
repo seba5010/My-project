@@ -18,8 +18,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ''
   craftID: craft_preparar_ing_carne_pollo
   recipeName: Preparar Pollo Desmenuzado
-  description: Receta nueva V3; balance inicial revisable. Arte del resultado provisional
-    cuando no existe sprite propio.
+  description: Pollo desmenuzado, tierno y listo para empanadas, guisos y rellenos.
   requiredStation: 2
   icon: {fileID: 21300000, guid: d4b669488aca4d978e296b4677c575f4, type: 3}
   craftTimeSeconds: 8

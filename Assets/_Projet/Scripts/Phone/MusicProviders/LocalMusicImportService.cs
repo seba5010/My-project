@@ -26,7 +26,7 @@ namespace VillaDelChef.Phone.MusicProviders
         {
             while (pendingOutcomes.TryDequeue(out ImportOutcome outcome))
             {
-                if (outcome.success) OnImportCompleted?.Invoke(outcome.value);
+                if (outcome.success) SafeInvoke(OnImportCompleted, outcome.value, nameof(OnImportCompleted));
                 else Fail(outcome.value);
             }
         }
@@ -47,9 +47,9 @@ namespace VillaDelChef.Phone.MusicProviders
                 string directory = Path.Combine(Application.persistentDataPath, "RadioLocal");
                 ThreadPool.QueueUserWorkItem(_ => ImportAuthorizedFile(selected, directory));
             }
-            else Fail("Seleccion cancelada.");
+            else Fail("Selección cancelada.");
 #else
-            Fail("El selector nativo todavia no esta disponible en esta plataforma.");
+            Fail("El selector nativo todavía no está disponible en esta plataforma.");
 #endif
         }
 
@@ -59,7 +59,7 @@ namespace VillaDelChef.Phone.MusicProviders
             int separator = payload.IndexOf('|');
             string state = separator >= 0 ? payload.Substring(0, separator) : "ERR";
             string value = separator >= 0 ? payload.Substring(separator + 1) : payload;
-            if (state == "OK" && File.Exists(value)) OnImportCompleted?.Invoke(value);
+            if (state == "OK" && File.Exists(value)) SafeInvoke(OnImportCompleted, value, nameof(OnImportCompleted));
             else Fail(string.IsNullOrWhiteSpace(value) ? "No se pudo importar el archivo." : value);
         }
 
@@ -126,7 +126,24 @@ namespace VillaDelChef.Phone.MusicProviders
         private void Fail(string message)
         {
             Debug.LogWarning("[RadioElqui] " + message);
-            OnImportError?.Invoke(message);
+            SafeInvoke(OnImportError, message, nameof(OnImportError));
+        }
+
+        private static void SafeInvoke<T>(Action<T> evt, T arg, string name)
+        {
+            if (evt == null) return;
+            foreach (Delegate d in evt.GetInvocationList())
+            {
+                try
+                {
+                    if (d.Target is UnityEngine.Object unityObj && unityObj == null) continue;
+                    ((Action<T>)d)(arg);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[LocalMusicImportService] Excepcion aislada en suscriptor de {name}: {ex.Message}");
+                }
+            }
         }
 
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
@@ -174,7 +191,7 @@ namespace VillaDelChef.Phone.MusicProviders
                 maxFile = path.Capacity,
                 fileTitle = new StringBuilder(512),
                 maxFileTitle = 512,
-                title = "Importar musica personal a Radio Elqui",
+                title = "Importar música personal a Radio Elqui",
                 flags = 0x00001000 | 0x00000800 | 0x00000008
             };
             return GetOpenFileName(ref dialog) ? path.ToString() : string.Empty;

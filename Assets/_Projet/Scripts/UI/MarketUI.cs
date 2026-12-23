@@ -91,7 +91,7 @@ namespace VillaDelChef.UI
             // 1. Close Button top-right anchor
             if (closeButton == null)
             {
-                closeButton = root.Find("CloseBtn")?.GetComponent<Button>();
+                closeButton = (root.Find("CloseBtn") is var transformRef && transformRef != null ? transformRef.GetComponent<Button>() : null);
             }
 
             if (closeButton == null)
@@ -119,8 +119,8 @@ namespace VillaDelChef.UI
                 {
                     if (img.sprite == null)
                     {
-                        img.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice")
-                                  ?? Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger");
+                        img.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") is var spriteRef && spriteRef != null ? spriteRef
+                                  : Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger"));
                     }
                     if (img.sprite != null) img.type = Image.Type.Sliced;
                     img.color = new Color(0.92f, 0.25f, 0.25f, 1f);
@@ -163,7 +163,7 @@ namespace VillaDelChef.UI
                     tRt.anchorMax = new Vector2(0.5f, 1f);
                     tRt.pivot = new Vector2(0.5f, 1f);
                     tRt.sizeDelta = new Vector2(500f, 44f);
-                    tRt.anchoredPosition = new Vector2(0f, -36f);
+                    tRt.anchoredPosition = new Vector2(0f, -16f);
                 }
                 Text titleText = titleTr.GetComponent<Text>();
                 if (titleText != null)
@@ -176,7 +176,7 @@ namespace VillaDelChef.UI
             // 3. Ensure ScrollRect, Viewport, and ContentSizeFitter
             if (itemsContainer != null)
             {
-                UIScrollHelper.EnsureScrollRectSetup(itemsContainer, isGrid: true, columns: 4);
+                ProductCardLayout.ConfigureGrid(itemsContainer, ProductCardLayout.MarketSize);
             }
 
             // 4. Category Tabs Setup (ChefVille photo 5 style)
@@ -266,6 +266,12 @@ namespace VillaDelChef.UI
                 {
                     img.color = isActive ? new Color(0.88f, 0.68f, 0.22f) : new Color(0.2f, 0.23f, 0.28f);
                 }
+                // P2: la etiqueta también cambia de color para mantener contraste en pestañas inactivas.
+                Text lbl = child.GetComponentInChildren<Text>(true);
+                if (lbl != null)
+                {
+                    lbl.color = isActive ? new Color(0.18f, 0.12f, 0.08f) : Color.white;
+                }
             }
         }
 
@@ -285,6 +291,14 @@ namespace VillaDelChef.UI
                     return ing.category == IngredientCategory.Procesado || ing.category == IngredientCategory.Conserva || ing.category == IngredientCategory.Aderezo;
                 default:
                     return true;
+            }
+        }
+
+        private void Update()
+        {
+            if (IsOpen() && EscapeRouter.TryConsume(EscapePriority.Panel))
+            {
+                Close();
             }
         }
 
@@ -347,7 +361,7 @@ namespace VillaDelChef.UI
             cardGO.transform.SetParent(itemsContainer, false);
 
             RectTransform rt = cardGO.AddComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(170, 190);
+            rt.sizeDelta = ProductCardLayout.MarketSize;
 
             Image bg = cardGO.AddComponent<Image>();
             bg.color = new Color(0.16f, 0.18f, 0.23f, 0.95f);
@@ -357,32 +371,35 @@ namespace VillaDelChef.UI
             iconGO.transform.SetParent(cardGO.transform, false);
             RectTransform iconRT = iconGO.AddComponent<RectTransform>();
             iconRT.sizeDelta = new Vector2(56, 56);
-            iconRT.anchoredPosition = new Vector2(0f, 45f);
+            iconRT.anchoredPosition = new Vector2(0f, 62f);
             Image iconImg = iconGO.AddComponent<Image>();
-            if (ing.icon != null) iconImg.sprite = ing.icon;
+            Sprite icon = ing.icon;
+            if (icon == null && !string.IsNullOrEmpty(ing.ingredientID))
+            {
+                IngredientSO canonical = Resources.Load<IngredientSO>("Ingredients/" + ing.ingredientID);
+                if (canonical != null) icon = canonical.icon;
+            }
+            iconImg.sprite = icon;
+            iconImg.enabled = icon != null; // R27: nunca placeholder blanco
 
             // Name
-            GameObject nameGO = new GameObject("Name");
+            GameObject nameGO = new GameObject("Name", typeof(RectTransform));
             nameGO.transform.SetParent(cardGO.transform, false);
-            RectTransform nameRT = nameGO.AddComponent<RectTransform>();
-            nameRT.sizeDelta = new Vector2(150, 25);
-            nameRT.anchoredPosition = new Vector2(0f, 2f);
             Text nameText = nameGO.AddComponent<Text>();
             nameText.text = ing.ingredientName;
-            UIFontHelper.ApplyCozyStyle(nameText, 14, new Color(0.18f, 0.12f, 0.08f), true);
-            nameText.alignment = TextAnchor.MiddleCenter;
-            nameText.raycastTarget = false;
+            UIFontHelper.ApplyCozyStyle(nameText, 14, ProductCardLayout.Ink, true);
+            ProductCardLayout.ConfigureName(nameText, 6f);
 
             // Stock badge (current in inventory)
             int currentStock = InventoryManager.Instance != null ? InventoryManager.Instance.GetItemCount(ing.ingredientID) : 0;
             GameObject stockGO = new GameObject("Stock");
             stockGO.transform.SetParent(cardGO.transform, false);
             RectTransform stockRT = stockGO.AddComponent<RectTransform>();
-            stockRT.sizeDelta = new Vector2(150, 20);
-            stockRT.anchoredPosition = new Vector2(0f, -22f);
+            stockRT.sizeDelta = new Vector2(260, 24);
+            stockRT.anchoredPosition = new Vector2(0f, -34f);
             Text stockText = stockGO.AddComponent<Text>();
             stockText.text = $"Tienes: {currentStock}";
-            UIFontHelper.ApplyCozyStyle(stockText, 12, new Color(0.75f, 0.85f, 0.95f), true);
+            UIFontHelper.ApplyCozyStyle(stockText, 14, new Color(0.75f, 0.85f, 0.95f), true);
             stockText.alignment = TextAnchor.MiddleCenter;
             stockText.raycastTarget = false;
 
@@ -391,7 +408,7 @@ namespace VillaDelChef.UI
             buyBtnGO.transform.SetParent(cardGO.transform, false);
             RectTransform btnRT = buyBtnGO.AddComponent<RectTransform>();
             btnRT.sizeDelta = new Vector2(140, 36);
-            btnRT.anchoredPosition = new Vector2(0f, -58f);
+            btnRT.anchoredPosition = new Vector2(0f, -70f);
 
             int price = ing.buyPrice;
             bool canAfford = EconomyManager.Instance != null && EconomyManager.Instance.HasCoins(price);
@@ -400,8 +417,9 @@ namespace VillaDelChef.UI
             btnImg.color = canAfford ? new Color(0.2f, 0.65f, 0.35f) : new Color(0.4f, 0.4f, 0.45f);
 
             Button buyBtn = buyBtnGO.AddComponent<Button>();
-            buyBtn.interactable = canAfford;
             UIFontHelper.SetupButton(buyBtn, 1.05f, 0.95f);
+            // P1: SetupButton fuerza interactable = true; el estado de compra se aplica después.
+            buyBtn.interactable = canAfford;
 
             GameObject btnTextGO = new GameObject("Text");
             btnTextGO.transform.SetParent(buyBtnGO.transform, false);
@@ -448,21 +466,21 @@ namespace VillaDelChef.UI
             if (Time.unscaledTime < purchaseLockUntil) return;
             purchaseLockUntil = Time.unscaledTime + 0.30f;
 
-            if (!EconomyManager.Instance.SpendCoins(price))
+            if (!EconomyManager.Instance.SpendCoins(price, CoinSpendSource.Compra))
             {
                 Debug.LogWarning("[MarketUI] Falló la deducción de monedas.");
                 return;
             }
 
-            bool added = InventoryManager.Instance.AddItem(ing.ingredientID, 1);
+            bool added = InventoryManager.Instance.TryAddPurchase(ing.ingredientID, 1);
             if (!added)
             {
-                EconomyManager.Instance.AddCoins(price);
+                EconomyManager.Instance.AddCoins(price, CoinSource.Reembolso);
                 Debug.LogError($"[MarketUI] Inventario no pudo almacenar '{ing.ingredientID}'. Rollback efectuado.");
                 return;
             }
 
-            AudioManager.Instance?.PlayCoin();
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayCoin();
             GameEvents.TriggerQuestProgressMade(QuestType.CollectIngredients, ing.ingredientID, 1);
             RefreshMarket();
         }
@@ -473,20 +491,21 @@ namespace VillaDelChef.UI
             if (EconomyManager.Instance == null || InventoryManager.Instance == null) return false;
 
             int unitPrice = ing.buyPrice;
+            if (unitPrice > int.MaxValue / amount) return false;
             int totalPrice = unitPrice * amount;
 
             if (!EconomyManager.Instance.HasCoins(totalPrice)) return false;
-            if (!EconomyManager.Instance.SpendCoins(totalPrice)) return false;
+            if (!EconomyManager.Instance.SpendCoins(totalPrice, CoinSpendSource.Compra)) return false;
 
-            bool added = InventoryManager.Instance.AddItem(ing.ingredientID, amount);
+            bool added = InventoryManager.Instance.TryAddPurchase(ing.ingredientID, amount);
             if (!added)
             {
-                EconomyManager.Instance.AddCoins(totalPrice);
+                EconomyManager.Instance.AddCoins(totalPrice, CoinSource.Reembolso);
                 Debug.LogError($"[MarketUI] Falló la entrega de '{ing.ingredientID}'. Reembolsando {totalPrice} monedas.");
                 return false;
             }
 
-            AudioManager.Instance?.PlayCoin();
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayCoin();
             GameEvents.TriggerQuestProgressMade(QuestType.CollectIngredients, ing.ingredientID, amount);
             return true;
         }

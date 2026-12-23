@@ -1,0 +1,6 @@
+OBSERVACIONES DE CLAUDE sobre la captura Reports/QA_Capturas/16_cocina_runtime.png (pasada 37), para ORDEN_COCINA:
+- Bien: la línea continua de mesones norte y sur ya se lee como cocina real; el pasillo central está libre; la puerta (13,5) está libre.
+- Pared norte: el procesador (sobre el fregadero, izquierda), el molino y el microondas (derecha) aparecen PEGADOS EN LA PARED por encima de la línea de mesones, flotando, no apoyados sobre la cubierta. Deben quedar con su base sobre la cubierta del mesón de su casilla.
+- La papelera (waste_bin) aparece sobre la cubierta; un basurero va en el piso, delante o en el hueco del mesón, nunca sobre la encimera.
+- El refrigerador alto se ve chico y blanco frente al resto; debe leerse como mueble alto de doble puerta (más alto que los mesones, misma base).
+- Comedor visible arriba: mesas con mantel blanco; el dueño decidió inicio humilde con 4 mesas de madera table_wood (Reports/Dispatch/DECISION_COMEDOR_2026-12-17.txt).

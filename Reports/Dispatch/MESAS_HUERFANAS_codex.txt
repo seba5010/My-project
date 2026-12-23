@@ -1,0 +1,8 @@
+TAREA MESAS_HUERFANAS (Codex). Raiz D:\escritorio\juego creado\My project. NO ejecutes Unity.
+Lee Reports/L4_12/AGY/REV_SILLAS_CLIENTES.md seccion 5.B. Verifica cada hallazgo contra el codigo ACTUAL (otro agente acaba de editar Table.cs/CustomerController.cs; las lineas pueden haber cambiado):
+- B5.1 (obligatorio si se confirma): isOrderTakingReserved no se limpia en CancelCustomerReservation, CancelPartyReservation ni MarkDirty de Table.cs. Una mesa puede quedar bloqueada para que el ayudante tome la comanda. Corrigelo.
+- B5.2: MarkDirty deja pendingDinerOrders/currentOrder/tableCoordinatedDish/currentParty/isReserved. Limpialos SOLO si confirmas que MarkDirty se llama cuando ya no queda ningun comensal de esa mesa comiendo (revisa CustomerPartyController y todos los llamadores). Si no es seguro, no lo toques y explicalo.
+- B5.3: solo reporta si es real; no lo cambies salvo que encuentres un camino concreto que lo dispare.
+Agrega pruebas EditMode en Assets/_Projet/Scripts/Core/Editor/MesasHuerfanasEditModeTests.cs para lo que corrijas (crear Table en GameObject, simular reserva, cancelar, verificar flags). Sigue los patrones de los tests existentes (grep de otros tests de Table).
+Informe Reports/L4_12/AGY/MESAS_HUERFANAS.md con archivo:linea antes/despues.
+PROHIBIDO: git (commit, push, reset, checkout, clean, stash, add), borrar o mover archivos, instalar paquetes, editar escenas, .meta, arte, .asset, SaveData.cs, SaveManager.cs.

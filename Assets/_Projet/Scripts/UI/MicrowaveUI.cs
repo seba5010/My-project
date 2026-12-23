@@ -137,30 +137,44 @@ namespace VillaDelChef.UI
                 return;
             }
 
-            // Botón de recalentado por lote si hay más de 1 platillo guardado
-            if (storedDishes.Count > 1)
+            // H-17: solo ofrecer recalentar lo que CanReheatPreparedDish acepta
+            // (frío/descongelado y con recalentados disponibles).
+            long nowUtc = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            var reheatable = new List<StoredPreparedDishEntry>();
+            foreach (var entry in storedDishes)
+            {
+                if (PreservationManager.CanReheatPreparedDish(entry, nowUtc)) reheatable.Add(entry);
+            }
+            if (reheatable.Count == 0)
+            {
+                CreateEmptyMessage("Ningún platillo puede recalentarse ahora.\nLos congelados deben descongelarse primero y los ya recalentados deben enfriarse.");
+                return;
+            }
+
+            // Botón de recalentado por lote si hay más de 1 platillo listo para recalentar
+            if (reheatable.Count > 1)
             {
                 CreateActionCard(
                     null,
                     "♨️ Recalentar Todos los Platillos",
-                    $"Restaura simultáneamente los {storedDishes.Count} platos conservados en frío y déjalos humeantes para servir.",
+                    $"Restaura simultáneamente los {reheatable.Count} platos conservados en frío y déjalos humeantes para servir.",
                     "♨️ Calentar Todos",
                     new Color(0.95f, 0.55f, 0.15f),
                     () =>
                     {
-                        var list = new System.Collections.Generic.List<StoredPreparedDishEntry>(storedDishes);
+                        var list = new System.Collections.Generic.List<StoredPreparedDishEntry>(reheatable);
                         foreach (var entry in list)
                         {
-                            PreservationManager.Instance?.ReheatStoredDish(entry);
+                            DeliveryCounter.TryReheatToCounter(entry);
                         }
                         RefreshCurrentTab();
                     }
                 );
             }
 
-            for (int i = 0; i < storedDishes.Count; i++)
+            for (int i = 0; i < reheatable.Count; i++)
             {
-                var entry = storedDishes[i];
+                var entry = reheatable[i];
                 RecipeSO recipe = Resources.Load<RecipeSO>($"Recipes/{entry.recipeID}");
                 if (recipe != null)
                 {
@@ -181,7 +195,7 @@ namespace VillaDelChef.UI
                             }
                             else
                             {
-                                PreservationManager.Instance.ReheatStoredDish(entry);
+                                DeliveryCounter.TryReheatToCounter(entry);
                                 RefreshCurrentTab();
                             }
                         }
@@ -250,7 +264,7 @@ namespace VillaDelChef.UI
                             int count = InventoryManager.Instance != null ? InventoryManager.Instance.GetItemCount(fId) : 0;
                             if (count > 0)
                             {
-                                PreservationManager.Instance?.QuickDefrostInMicrowave(fId, count);
+                                if (PreservationManager.Instance is var preservationManagerRef && preservationManagerRef != null) preservationManagerRef.QuickDefrostInMicrowave(fId, count);
                             }
                         }
                         RefreshCurrentTab();
@@ -284,7 +298,7 @@ namespace VillaDelChef.UI
                             }
                             else
                             {
-                                PreservationManager.Instance?.QuickDefrostInMicrowave(localFId, 1);
+                                if (PreservationManager.Instance is var preservationManagerRef2 && preservationManagerRef2 != null) preservationManagerRef2.QuickDefrostInMicrowave(localFId, 1);
                                 RefreshCurrentTab();
                             }
                         }
@@ -300,30 +314,33 @@ namespace VillaDelChef.UI
 
         private void PopulateCounterLeftoversTab()
         {
-            if (DeliveryCounter.Instance == null || DeliveryCounter.Instance.readyDishes.Count == 0)
+            var available = DeliveryCounter.Instance != null
+                ? DeliveryCounter.Instance.readyDishes.FindAll(d => d != null && !d.isReserved && d.recipeData != null)
+                : new List<DishInstance>();
+            if (available.Count == 0)
             {
                 CreateEmptyMessage("El mostrador de entrega no tiene platos sobrantes en este momento.\nTodo está limpio y despachado.");
                 return;
             }
 
             // Batch save button if multiple
-            if (DeliveryCounter.Instance.readyDishes.Count > 1)
+            if (available.Count > 1)
             {
                 CreateActionCard(
                     null,
                     "📦 Guardar Todos los Platos Sobrantes",
-                    $"Transfiere los {DeliveryCounter.Instance.readyDishes.Count} platos del mostrador al Refrigerador de una sola vez.",
+                    $"Transfiere los {available.Count} platos del mostrador al Refrigerador de una sola vez.",
                     "❄️ Refrigerar Todos",
                     new Color(0.2f, 0.65f, 0.45f),
                     () =>
                     {
-                        DeliveryCounter.Instance.StoreAllUnclaimedDishesInColdStorage(false);
+                        if (DeliveryCounter.Instance != null) DeliveryCounter.Instance.StoreAllUnclaimedDishesInColdStorage(false);
                         RefreshCurrentTab();
                     }
                 );
             }
 
-            foreach (var dish in DeliveryCounter.Instance.readyDishes)
+            foreach (var dish in available)
             {
                 if (dish == null || dish.recipeData == null) continue;
                 var localDish = dish;
@@ -337,7 +354,7 @@ namespace VillaDelChef.UI
                     new Color(0.15f, 0.65f, 0.85f),
                     () =>
                     {
-                        PreservationManager.Instance?.StorePreparedDish(localDish, false);
+                        DeliveryCounter.TryStoreCounterDish(localDish);
                         RefreshCurrentTab();
                     }
                 );

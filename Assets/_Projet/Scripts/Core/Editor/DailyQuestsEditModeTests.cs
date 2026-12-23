@@ -17,7 +17,7 @@ namespace VillaDelChef.EditorTests
     /// Tests EditMode para Encargos Diarios (VDC-L3-01):
     /// - Sorteo determinístico con semilla y filtrado por nivel del jugador.
     /// - Conteo de diarias aparte del tope 1 Historia + 3 otras de QuestManager.
-    /// - Racha consecutiva al completar las 3 diarias, bono 50 * racha con tope 500 y reinicio al omitir un día.
+    /// - Racha consecutiva al completar las 3 diarias, bono 2000 * racha con tope 20000 y reinicio al omitir un día.
     /// - Migración segura de un SaveData antiguo sin campos diarios.
     /// Usa mock polimórfico R19 de SaveManager y directorio temporal aislado para el test de migración.
     /// </summary>
@@ -221,7 +221,7 @@ namespace VillaDelChef.EditorTests
 
             try
             {
-                // Día 1: completar las 3 diarias -> racha 1, bono = 50
+                // Día 1: completar las 3 diarias -> racha 1, bono = 2000
                 int coinsBeforeDay1 = economyManager.Coins;
                 var day1Quests = questManager.EnsureDailyQuestsForDay(1, seedOverride: 101);
                 Assert.AreEqual(3, day1Quests.Count);
@@ -230,9 +230,9 @@ namespace VillaDelChef.EditorTests
                 Assert.AreEqual(1, questManager.DailyStreak, "Completar 3/3 en día 1 debe dejar racha en 1.");
                 Assert.IsTrue(questManager.DailyBonusClaimedToday);
                 Assert.AreEqual(1, lastEventStreak);
-                Assert.AreEqual(50, lastEventBonus, "Bono de racha 1 debe ser 50.");
-                Assert.AreEqual(coinsBeforeDay1 + questRewardSum1 + 50, economyManager.Coins,
-                    "EconomyManager debe acreditar las recompensas + 50 de bono de racha.");
+                Assert.AreEqual(2000, lastEventBonus, "Bono de racha 1 debe ser 2000.");
+                Assert.AreEqual(coinsBeforeDay1 + questRewardSum1 + 2000, economyManager.Coins,
+                    "EconomyManager debe acreditar las recompensas + 2000 de bono de racha.");
 
                 // Re-entrar el mismo día 1 no vuelve a sortear ni cobra doble bono
                 var sameDay = questManager.EnsureDailyQuestsForDay(1, seedOverride: 999);
@@ -240,17 +240,17 @@ namespace VillaDelChef.EditorTests
                 Assert.AreEqual(day1Quests[0].questID, sameDay[0].questID);
                 Assert.AreEqual(1, questManager.DailyStreak);
 
-                // Día 2 consecutivo: completar las 3 -> racha 2, bono = 100
+                // Día 2 consecutivo: completar las 3 -> racha 2, bono = 4000
                 int coinsBeforeDay2 = economyManager.Coins;
                 var day2Quests = questManager.EnsureDailyQuestsForDay(2, seedOverride: 202);
                 int questRewardSum2 = CompleteAllDailyQuests(day2Quests);
 
                 Assert.AreEqual(2, questManager.DailyStreak, "Día consecutivo debe incrementar la racha a 2.");
                 Assert.AreEqual(2, lastEventStreak);
-                Assert.AreEqual(100, lastEventBonus, "Bono de racha 2 debe ser 100.");
-                Assert.AreEqual(coinsBeforeDay2 + questRewardSum2 + 100, economyManager.Coins);
+                Assert.AreEqual(4000, lastEventBonus, "Bono de racha 2 debe ser 4000.");
+                Assert.AreEqual(coinsBeforeDay2 + questRewardSum2 + 4000, economyManager.Coins);
 
-                // Tope de 500: simular racha previa de 10 en día 10 y completar día 11 -> racha 11, bono topado en 500
+                // Tope de 20000: simular racha previa de 10 en día 10 y completar día 11 -> racha 11, bono topado en 20000
                 mockSaveManager.CurrentSave.dailyStreak = 10;
                 mockSaveManager.CurrentSave.lastDailyStreakDay = 10;
                 mockSaveManager.CurrentSave.dailyQuestsDay = 10;
@@ -260,20 +260,20 @@ namespace VillaDelChef.EditorTests
 
                 Assert.AreEqual(11, questManager.DailyStreak);
                 Assert.AreEqual(11, lastEventStreak);
-                Assert.AreEqual(500, lastEventBonus, "El bono de racha debe tener tope máximo de 500.");
-                Assert.AreEqual(coinsBeforeDay11 + questRewardSum11 + 500, economyManager.Coins);
-                Assert.AreEqual(500, QuestManager.CalculateDailyStreakBonus(10));
-                Assert.AreEqual(500, QuestManager.CalculateDailyStreakBonus(25));
+                Assert.AreEqual(20000, lastEventBonus, "El bono de racha debe tener tope máximo de 20000.");
+                Assert.AreEqual(coinsBeforeDay11 + questRewardSum11 + 20000, economyManager.Coins);
+                Assert.AreEqual(20000, QuestManager.CalculateDailyStreakBonus(10));
+                Assert.AreEqual(20000, QuestManager.CalculateDailyStreakBonus(25));
 
                 // Omitir día 12 y saltar al día 13 -> la racha debe reiniciarse a 0
                 var day13Quests = questManager.EnsureDailyQuestsForDay(13, seedOverride: 1313);
                 Assert.AreEqual(0, questManager.DailyStreak, "Saltar un día sin completar las 3 debe reiniciar la racha a 0.");
                 Assert.IsFalse(questManager.DailyBonusClaimedToday);
 
-                // Completar las 3 del día 13 reinicia la racha en 1 (bono 50)
+                // Completar las 3 del día 13 reinicia la racha en 1 (bono 2000)
                 CompleteAllDailyQuests(day13Quests);
                 Assert.AreEqual(1, questManager.DailyStreak);
-                Assert.AreEqual(50, lastEventBonus);
+                Assert.AreEqual(2000, lastEventBonus);
             }
             finally
             {

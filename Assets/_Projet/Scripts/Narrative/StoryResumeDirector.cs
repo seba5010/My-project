@@ -66,7 +66,7 @@ namespace VillaDelChef.Narrative
         /// <returns>Datos de reanudación serializables</returns>
         public ResumeData CaptureResumeState()
         {
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save == null)
             {
                 Debug.LogWarning("[StoryResumeDirector] No hay save manager disponible");

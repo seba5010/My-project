@@ -74,7 +74,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 totalMiniJuegosJugados = save.totalMiniJuegosJugados >= 0 ? save.totalMiniJuegosJugados : 0;
@@ -166,7 +166,7 @@ namespace VillaDelChef.Narrative
                         Debug.Log($"[Chapter16_MiniJuegosOpcionales] Ganaste: {nombreMiniJuego}");
 
                         // Actualizar save
-                        var save = SaveManager.Instance?.CurrentSave;
+                        var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                         if (save != null)
                         {
                             save.totalMiniJuegosJugados = totalMiniJuegosJugados;
@@ -212,7 +212,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter16_MiniJuegosOpcionales] QTE completado con calidad estándar.");
             }
 
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.totalMiniJuegosJugados = totalMiniJuegosJugados;
@@ -235,7 +235,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter16_MiniJuegosOpcionales] CH16 desbloqueado: 10 mini-juegos ganados");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalMiniJuegosJugados = totalMiniJuegosJugados;
@@ -257,11 +257,14 @@ namespace VillaDelChef.Narrative
         {
             int currentPoints = 0;
 
-            // Mini-juegos ganados (60% del progreso)
-            currentPoints += Mathf.RoundToInt(60f * totalMiniJuegosGanados / totalMiniJuegosMeta); // Max 60% a 10 mini-juegos
+            if (totalMiniJuegosMeta > 0)
+            {
+                // Mini-juegos ganados (60% del progreso)
+                currentPoints += Mathf.RoundToInt(60f * totalMiniJuegosGanados / totalMiniJuegosMeta); // Max 60% a 10 mini-juegos
 
-            // Mini-juegos jugados (25% del progreso)
-            currentPoints += Mathf.RoundToInt(25f * totalMiniJuegosJugados / (totalMiniJuegosMeta * 2)); // Max 25% a 20 jugados
+                // Mini-juegos jugados (25% del progreso)
+                currentPoints += Mathf.RoundToInt(25f * totalMiniJuegosJugados / (totalMiniJuegosMeta * 2)); // Max 25% a 20 jugados
+            }
 
             // Tasa de éxito (15% del progreso)
             float tasaExito = totalMiniJuegosJugados > 0 ? (float)totalMiniJuegosGanados / totalMiniJuegosJugados : 0f;

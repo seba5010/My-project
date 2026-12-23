@@ -1,0 +1,18 @@
+TAREA MANZANAS2 — Rellenar el interior hueco de las manzanas de 05_Vicuna (pedido expreso del dueño, 2026-12-17)
+
+Contexto: MANZANAS1 ya puso fachadas continuas en el perímetro de ~30 manzanas del casco (ver Reports/L4_12/pass25/RESUMEN_MANZANAS1.md y Reports/QA_Capturas/09_ciudad_general.png). El dueño mandó captura de la manzana del Pueblito Artesanal (norte de la plaza, entre la Iglesia y la Torre/Prat): por dentro es un gran patio de tierra vacío con 2 árboles y 2 jardineras sueltas. Dice: está hueco por dentro, construirlo para rellenar esos huecos.
+
+Objetivo: que el interior de cada manzana se vea habitado y construido, como una cuadra colonial real vista desde arriba, sin grandes superficies de tierra vacía.
+
+1. Manzana del Pueblito Artesanal (prioridad 1): convertir su interior en el patio del Pueblito Artesanal: pasillos de adoquín/baldosa peatonal, módulos de talleres artesanales y puestos de artesanía (telares, cerámica/greda, papayas, pisco/dulces, piedras/lapislázuli), toldos, faroles, bancas, macetas de greda con flores, un árbol pimiento central. Accesible desde la calle por un portón/zaguán de la fachada, con colisiones en módulos y pasillos transitables.
+2. Resto de manzanas del casco: subdividir el interior en lotes detrás de cada fachada: techumbres de teja de las casas que siguen hacia adentro (crujías), patios traseros con parrón, huertos, gallinero o leñera, pircas/medianeras de adobe separando lotes, algún árbol frutal o pimiento. Variación determinista por hash de posición. Ninguna manzana con más de ~25% de tierra desnuda visible.
+3. Reutiliza primero sprites existentes (inventaria Art/Environment/SectoresV1, Art/Exterior, Art/Environment/Decorations, Resources/Decorations, stall_*, decor_*, patio_parron, pirca, etc.). Si faltan piezas esenciales (techumbre de teja vista desde arriba, tramo de muro de adobe/medianera, puesto de artesanía, taller), DIBÚJALAS NUEVAS cumpliendo AGENTS.md reglas 6 y 8 (nada plano ni geométrico: volumen, 4-6 tonos por material, luz arriba-izquierda, sombra de contacto, supersampling 4x + Lanczos, PPU 16, Point, sin compresión), en Assets/_Projet/Art/Environment/Manzanas2/ y copia en Resources si el builder carga por Resources. Muestra cada sprite nuevo en una lámina QA Reports/QA_Arte/manzanas2_sprites.png.
+4. Integración en el builder: PlazaCompositionBuilder.VicunaCity2026.cs (mismo plan de manzanas de MANZANAS1). Mantener calles, veredas, cruces, paraderos y accesos de tiendas 100% libres. Rendimiento: usa tilemaps para techos/pisos/muros donde se pueda y agrupa colisiones por sector como ya hace MANZANAS1.
+5. Agrega o extiende un test EditMode: el interior de las manzanas del casco tiene cobertura mínima y nada invade calzada/vereda.
+
+Prohibido (estricto):
+- NO lanzar Unity ni ejecutar tests en Unity (tu usuario sandbox no tiene licencia). Compila con Roslyn como en MANZANAS1. Claude hará el bake, tests y capturas.
+- NO modificar sprites existentes ni sus .meta (regla 5); los nuevos van solo en la carpeta nueva. NO tocar alimentos, memorial de Gabriela Mistral v5, Torre Bauer v4, la plaza ni 02_Restaurant.
+- NO commit, push, reset, checkout, clean ni borrar archivos.
+
+Entrega: Reports/L4_12/pass26/RESUMEN_MANZANAS2.md (qué hiciste, sprites reutilizados y nuevos, riesgos) y entrada en Assets/_Projet/Documentation/AI_SESSION_LOG.md.

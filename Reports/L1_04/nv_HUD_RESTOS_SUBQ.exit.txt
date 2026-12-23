@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+ - `Assets/_Projet/Scripts/UI/RestaurantHUDPresentation.cs`: el layout del HUD coloca el banner debajo de la barra 
+superior y, con tracker visible, debajo de tarjeta + toast de recompensa.
+ - `Assets/_Projet/Scripts/UI/TableOrderNotesUI.cs`: fuentes 11-13 ÔåÆ 14-15 pt (R28.4), fichas 260├ù78 con alto 
+declarado, columna de texto ensanchada, t├¡tulo/estado 66/34 % y widget de 444 px para 5 fichas.
+ - `Assets/_Projet/Scripts/Core/Editor/HUDRestosEditModeTests.cs` (NUEVO): 7 casos EditMode (banner ├ù3 resoluciones, 
+banner que sube sin tracker, ajuste de textos de comandas, almac├®n de reserva ├ù2).
+ - `Assets/_Projet/Scripts/Core/Editor/HelperMessagesEditModeTests.cs` y `MiracleTeachingAndPhoneEditModeTests.cs`: 
+expectativa del anclaje del banner actualizada a (0.5, 1) por el cambio de ubicaci├│n.
++- `Assembly-CSharp-Editor.csproj`: l├¡nea `<Compile Include>` del test nuevo (artefacto generado por Unity).
+ - `Reports/L4_12/AGY/HUD_RESTOS.md` (NUEVO): informe con archivo:l├¡nea y pendientes.
+ - `Assets/_Projet/Documentation/AI_SESSION_LOG.md`: esta entrada.
+ 
+ What was done:
+
+> build ┬À subq-savant-1.4-free
+All four points are addressed. Summary of the work:
+
+## Cambios
+
+**┬º4.2 ÔÇö Banner de notificaci├│n (`HUDController.cs` + `RestaurantHUDPresentation.cs`)**
+- El banner pasa de la esquina superior derecha (donde tapaba el tracker) a **arriba al centro**, anclado en `(0.5, 1)`.
+- `ApplyNotificationPlacement(float)` (nuevo, p├║blico) lo recoloca; el layout del HUD lo desplaza **debajo de la tarjeta de misi├│n + toast de recompensa** mientras el tracker est├í visible, y justo bajo la barra cuando no lo est├í. Nunca toca reloj ni PAUSA (viven dentro de la barra superior). Ancho acotado al padre en pantallas angostas.
+
+**┬º4.3 ÔÇö Comandas legibles (`TableOrderNotesUI.cs`)**
+- Fuentes 11ÔÇô13 pt ÔåÆ **14ÔÇô15 pt** (`ScaleFontSize`, piso R28.4).
+- Fichas 208├ù54 ÔåÆ **260├ù78** con `LayoutElement.preferredHeight/minHeight` a juego, columna de texto ensanchada y reparto t├¡tulo 66 % / estado 34 % para 2 l├¡neas + 1 l├¡nea a 14 pt; widget de 444 px para 5 fichas completas.
+
+**┬º4.4 ÔÇö Almac├®n de reserva (`HUDController.cs`)**
+- De abajo-izquierda `(0,0)` (encima del joystick) a **abajo-centro** `(0.5, 0)` en `(0, 80)`, sobre el dock y lejos de joystick, bot├│n de acci├│n y pesta├▒a del tel├®fono.
+
+**┬º4.1** no se toc├│ (decisi├│n del due├▒o).
+
+## Pruebas
+- Nueva suite `Assets/_Projet/Scripts/Core/Editor/HUDRestosEditModeTests.cs` (categor├¡a `VDC_L4_03_HUD_RESTOS`, 7 casos): solape del banner a 2400├ù1080/1920├ù1080/1080├ù1920, reposicionamiento al ocultar el tracker, ajuste real de textos de comandas con el nombre de plato m├ís largo del cat├ílogo (`preferredHeight`/`preferredWidth`) y almac├®n de reserva libre de joystick/tel├®fono/acci├│n/dock.
+- Actualic├® la expectativa de anclaje del banner en `HelperMessagesEditModeTests` y `MiracleTeachingAndPhoneEditModeTests` (antes fijaban la esquina derecha).
+
+## Documentaci├│n
+- `Reports/L4_12/AGY/HUD_RESTOS.md` (informe completo) y entrada en `AI_SESSION_LOG.md`.
+
+No se ejecut├│ Unity ni se compil├│ (regla del brief): relectura completa de cada archivo, llaves y `#if` balanceados, APIs verificadas contra el ├írbol, comparaciones expl├¡citas `!= null` sobre objetos Unity. Sin escenas, arte, `.meta`, `SaveData.cs` ni operaciones git.

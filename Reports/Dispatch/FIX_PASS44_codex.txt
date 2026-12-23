@@ -1,0 +1,9 @@
+TAREA FIX_PASS44 (Codex, PROGRAMAR, esfuerzo medio). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raiz. Lee AGENTS.md y Reports/L4_12/pass44/editmode.xml.
+La pasada 44 dejo 2 fallos, ambos por el trabajo de frames de hoy (hojas FramesFix2 integradas y tu reenlace de clips de Amaro):
+1) AmbientCharacterSystemEditModeTests.VDC_QA_AMBIENT_001_FullSuite, Test 59 (idempotencia y aislamiento de vestuarios): discrepancia de keyframes o sprites en Assets/_Projet/Art/Animations/Characters/amaro/Normal/Idle_Down.anim. Averigua que espera el test (probablemente que el generador de clips produzca lo mismo que hay en disco) y deja el generador y los clips coherentes, para que el reenlace de Amaro sobreviva a una regeneracion. No debilites el test.
+2) MainMenuAmbientDebugTests.Menu_UsesCompleteDirectionalFramesOnThePavement: Expected 6 but was 3 en CheckPixels (MainMenuAmbientDebugTests.cs:178). Averigua si las hojas integradas movieron pies o celdas que el menu usa, y corrige la causa real (datos del menu o celdas), sin bajar la exigencia del test ni tocar PNG.
+3) Comedor (Reports/QA_Capturas/15_comedor_fragmentos.png): las sillas al SUR de cada mesa siguen viendose igual que las del norte (respaldo arriba). Deben verse de espaldas mirando a la mesa (seccion 4.7: spriteBack para silla al sur). Revisa Chair.UpdateChairFacing y como el generador asigna la orientacion; agrega test.
+Si al empezar todavia corre tu tarea AMARO_RIGHT, no toques la hoja de Amaro.
+REGLAS: != null explicito; grep de cada miembro; no inventes miembros; DestroyImmediate en editor; cambios de escena via generador o reparador con test.
+Informe en Reports/L4_12/AGY/FIX_PASS44.md. Una linea en AI_SESSION_LOG.md. No ejecutes Unity.
+PROHIBIDO: git, borrar o mover archivos, instalar paquetes, tocar PNG, comida, Gabriela Mistral, Torre Bauer, 05_Vicuna, afinidad o QuestSO.

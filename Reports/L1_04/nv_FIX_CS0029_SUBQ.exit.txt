@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+   - Compilaci├│n y EditMode: `NOT_RUN` en esta sesi├│n (sin terminal ni Unity). Revisi├│n est├ítica de firmas y APIs 
+reales. Sin commit, push, reset, checkout, clean ni borrados.
+ 
++### 2026-12-17 - subq-savant (SubQ Savant 1.4 Free): ARREGLOS_MENORES_H7 -> ENTREGADA_PARA_REVISION
++
++- **Archivos tocados:**
++  - `Assets/_Projet/Scripts/Discovery/RecipeDiscoveryWorldBootstrap.cs` (`FindOrCreateContainer`: corregido el 
+CS0029).
++  - `Reports/L4_12/LANZ/ARREGLOS_MENORES.md` (una l├¡nea al final explicando el arreglo).
++  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final).
++- **Qu├® hice:**
++  1. Le├¡ `AGENTS.md`, las ├║ltimas 300 l├¡neas de esta bit├ícora y el contexto de mi tarjeta en 
+`PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` (no hay tarjeta espec├¡fica para este micro-arreglo; se relaciona con 
+VDC-L4-12).
++  2. `root.transform.Find(ContainerName)` devuelve `Transform` y se asignaba a `GameObject existing`: ahora se guarda 
+en `Transform found` y se retorna directamente (equivalente a usar `found.gameObject`).
++  3. Agregu├® `if (root.name == ContainerName) return root.transform;` para que la b├║squeda de inactivos cumpla la 
+intenci├│n del Hallazgo 7 cuando el contenedor es un root (as├¡ se crea en esta funci├│n y en los editores).
++- **Supuestos:** el contenedor inactivo puede ser un root o un hijo de otro root; no hab├¡a otros errores de tipos en 
+la funci├│n.
++- **Pendientes:** compilar en Unity y confirmar que desaparece el CS0029 (no ejecutado en esta sesi├│n).
++- **Tests:** `NOT_RUN` (sin terminal ni Unity). Revisi├│n est├ítica del m├®todo; sin cambios en escenas, arte, 
+`.meta` ni otros archivos; sin commit, push, reset, checkout, clean ni borrados.
++
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Reports/L4_12/LANZ/ARREGLOS_MENORES.md [90m[offset=57][0m
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=10924][0m
+> build ┬À subq-savant-1.4-free
+Listo. Corregido ├║nicamente `FindOrCreateContainer` en `Assets/_Projet/Scripts/Discovery/RecipeDiscoveryWorldBootstrap.cs`:
+
+- **Causa del CS0029:** `root.transform.Find(ContainerName)` devuelve `Transform` y se asignaba a `GameObject existing`.
+- **Arreglo:** ahora se guarda en `Transform found` y se retorna directamente (equivale a usar `found.gameObject`). Adem├ís se comprueba `root.name == ContainerName`, porque el contenedor inactivo puede ser el propio root (as├¡ se crea en esa funci├│n y en los editores), manteniendo la intenci├│n del Hallazgo 7.
+- Revisada la funci├│n completa: no quedan otros errores de tipos.
+
+Documentaci├│n:
+- A├▒adida una l├¡nea al final de `Reports/L4_12/LANZ/ARREGLOS_MENORES.md`.
+- A├▒adida mi entrada al final de `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo agregar).
+
+No ejecut├® Unity, no hice commit/push ni toqu├® otros archivos, escenas, arte o `.meta`. Compilaci├│n en Unity queda pendiente de verificaci├│n.

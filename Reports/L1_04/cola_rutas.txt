@@ -1,0 +1,2 @@
+08:27 inicia FIX_RUTAS intento 1
+08:39 termina FIX_RUTAS (exit=0)

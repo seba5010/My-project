@@ -66,7 +66,9 @@ namespace VillaDelChef.Phone.MusicProviders
                     RadioElquiFederatedProviders.HideFailedApi(Id, web.responseCode);
                     output.message = web.responseCode == 429
                         ? "ccMixter: límite temporal de consultas."
-                        : "ccMixter: no disponible (HTTP " + web.responseCode + ").";
+                        : (web.responseCode == 0
+                            ? "ccMixter: sin conexión o tiempo de espera agotado."
+                            : "ccMixter: no disponible (HTTP " + web.responseCode + ").");
                     Debug.LogWarning("[RadioElquiV5] ccMixter HTTP " + web.responseCode + ": " + web.error);
                     completed(output);
                     yield break;
@@ -111,6 +113,7 @@ namespace VillaDelChef.Phone.MusicProviders
         {
             public int upload_id;
             public string upload_name;
+            public string upload_tags;
             public string user_real_name;
             public string user_name;
             public string license_url;
@@ -176,7 +179,7 @@ namespace VillaDelChef.Phone.MusicProviders
                         id = item.upload_id.ToString(CultureInfo.InvariantCulture),
                         title = title,
                         artist = artist,
-                        genre = "Independiente",
+                        genre = Economy.MusicTasteTipPolicy.CanonicalGenres(item.upload_tags),
                         sourceLabel = "ccMixter",
                         creditUrl = credit,
                         streamUrl = stream,

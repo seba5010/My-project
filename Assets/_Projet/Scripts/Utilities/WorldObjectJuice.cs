@@ -21,8 +21,6 @@ namespace VillaDelChef.Utilities
         private Vector3 baseLocalPos;
         private bool hasCachedBasePos = false;
 
-        private static AudioClip cachedPopSFX;
-
         private void Awake()
         {
             CacheBaseTransform();
@@ -144,29 +142,7 @@ namespace VillaDelChef.Utilities
 
         public static void PlayPopSound(Vector3 position)
         {
-            if (cachedPopSFX == null)
-            {
-                cachedPopSFX = Resources.Load<AudioClip>("SFX/touch_pop");
-#if UNITY_EDITOR
-                if (cachedPopSFX == null)
-                {
-                    cachedPopSFX = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Projet/Audio/SFX/touch_pop.wav");
-                }
-#endif
-            }
-
-            if (cachedPopSFX != null && Managers.AudioManager.Instance != null)
-            {
-                // Reproduce con ligera modulación de tono (pitch variation) para que cada toque se sienta único
-                var src = Managers.AudioManager.Instance.sfxSource;
-                if (src != null)
-                {
-                    float originalPitch = src.pitch;
-                    src.pitch = Random.Range(0.94f, 1.08f);
-                    src.PlayOneShot(cachedPopSFX, 0.45f);
-                    src.pitch = originalPitch;
-                }
-            }
+            Managers.AudioManager.Instance.PlayTouchPop(pitch: Random.Range(0.94f, 1.08f));
         }
     }
 }

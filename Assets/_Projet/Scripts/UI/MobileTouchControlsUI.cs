@@ -91,6 +91,8 @@ namespace VillaDelChef.UI
         /// <summary>
         /// Asegura la existencia e instalación de los controles táctiles en el Canvas especificado.
         /// R28.1: en PC (no móvil) los controles quedan siempre ocultos y no se crea ninguna instancia.
+        /// F1: los controles se instalan dentro del contenedor con SafeAreaFitter (si existe) para
+        /// respetar el área segura en móviles con notch/isla dinámica.
         /// </summary>
         public static MobileTouchControlsUI EnsureInstalled(Canvas canvas)
         {
@@ -103,29 +105,34 @@ namespace VillaDelChef.UI
                 return null;
             }
 
-            if (Instance != null)
-            {
-                Instance.gameObject.SetActive(true);
-                Instance.BuildUIIfMissing();
-                Instance.LoadPreferences();
-                return Instance;
-            }
-
             if (canvas == null)
             {
                 canvas = UICanvasHelper.FindInterfaceCanvas();
             }
 
+            if (Instance != null)
+            {
+                Instance.gameObject.SetActive(true);
+                Instance.AttachToSafeArea(canvas);
+                Instance.BuildUIIfMissing();
+                Instance.LoadPreferences();
+                return Instance;
+            }
+
             if (canvas == null) return null;
 
+            RectTransform safeParent = ResolveSafeAreaParent(canvas);
             GameObject go = new GameObject("MobileTouchControlsUI", typeof(RectTransform), typeof(MobileTouchControlsUI));
-            go.transform.SetParent(canvas.transform, false);
+            go.transform.SetParent(safeParent != null ? safeParent : canvas.transform, false);
 
             var rect = go.GetComponent<RectTransform>();
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = Vector2.zero;
-            rect.offsetMax = Vector2.zero;
+            StretchToParent(rect);
+
+            // Si no hay contenedor de safe area en la escena, el propio root se ajusta.
+            if (safeParent == null)
+            {
+                go.AddComponent<SafeAreaFitter>();
+            }
 
             var ctrl = go.GetComponent<MobileTouchControlsUI>();
             ctrl.BuildUIIfMissing();
@@ -135,6 +142,73 @@ namespace VillaDelChef.UI
             // creación previa a la activación del objeto).
             if (Instance == null) Instance = ctrl;
             return ctrl;
+        }
+
+        private void AttachToSafeArea(Canvas canvas)
+        {
+            if (canvas == null) canvas = targetCanvas;
+            if (canvas == null) return;
+
+            RectTransform safeParent = ResolveSafeAreaParent(canvas);
+            RectTransform selfRect = transform as RectTransform;
+            if (selfRect == null) return;
+
+            if (safeParent != null)
+            {
+                if (transform.parent != safeParent)
+                    transform.SetParent(safeParent, false);
+
+                SafeAreaFitter selfFitter = GetComponent<SafeAreaFitter>();
+                if (selfFitter != null)
+                {
+                    if (Application.isPlaying) Destroy(selfFitter);
+                    else DestroyImmediate(selfFitter);
+                }
+
+                StretchToParent(selfRect);
+                return;
+            }
+
+            // Sin contenedor de safe area: asegurar que el root se auto-ajuste al área segura.
+            if (GetComponent<SafeAreaFitter>() == null)
+                gameObject.AddComponent<SafeAreaFitter>();
+        }
+
+        private static RectTransform ResolveSafeAreaParent(Canvas canvas)
+        {
+            if (canvas == null) return null;
+
+            if (canvas.GetComponent<SafeAreaFitter>() != null)
+                return canvas.transform as RectTransform;
+
+            Transform named = canvas.transform.Find("SafeAreaContainer");
+            if (named is RectTransform namedRect && namedRect.GetComponent<SafeAreaFitter>() != null)
+                return namedRect;
+
+            SafeAreaFitter[] fitters = canvas.GetComponentsInChildren<SafeAreaFitter>(true);
+            for (int i = 0; i < fitters.Length; i++)
+            {
+                SafeAreaFitter fitter = fitters[i];
+                if (fitter == null) continue;
+                if (fitter.GetComponent<MobileTouchControlsUI>() != null) continue;
+                RectTransform rt = fitter.transform as RectTransform;
+                if (rt == null) continue;
+                if (rt.GetComponentInParent<MobileTouchControlsUI>() != null) continue;
+                // Preferir contenedores directos del canvas para evitar modales/overlays.
+                if (rt.parent == canvas.transform) return rt;
+            }
+
+            if (named is RectTransform namedFallback) return namedFallback;
+            return null;
+        }
+
+        private static void StretchToParent(RectTransform rect)
+        {
+            if (rect == null) return;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
         }
 
         /// <summary>
@@ -308,9 +382,12 @@ namespace VillaDelChef.UI
         public void ClampJoystickPosition()
         {
             if (joystickBase == null) return;
-            RectTransform canvasRect = targetCanvas != null ? targetCanvas.GetComponent<RectTransform>() : null;
-            float maxW = canvasRect != null ? canvasRect.rect.width : 1920f;
-            float maxH = canvasRect != null ? canvasRect.rect.height : 1080f;
+            // F1: limitar al rect raíz de los controles (safe area cuando exista) para no
+            // permitir que el joystick quede en zonas inseguras del dispositivo.
+            RectTransform boundsRect = transform as RectTransform;
+            if (boundsRect == null && targetCanvas != null) boundsRect = targetCanvas.GetComponent<RectTransform>();
+            float maxW = boundsRect != null ? boundsRect.rect.width : 1920f;
+            float maxH = boundsRect != null ? boundsRect.rect.height : 1080f;
 
             float clampedX = Mathf.Clamp(joystickBase.anchoredPosition.x, 10f, Mathf.Max(10f, maxW - joystickBase.sizeDelta.x - 10f));
             float clampedY = Mathf.Clamp(joystickBase.anchoredPosition.y, 10f, Mathf.Max(10f, maxH - joystickBase.sizeDelta.y - 10f));
@@ -401,7 +478,7 @@ namespace VillaDelChef.UI
 
                 Text lbl = lblGO.GetComponent<Text>();
                 UIFontHelper.ApplyCozyStyle(lbl, 14, new Color(0.40f, 1.0f, 0.55f), true);
-                lbl.text = "[ ARRASTRAR AQUI ]";
+                lbl.text = "[ ARRASTRAR AQUÍ ]";
                 lbl.alignment = TextAnchor.MiddleCenter;
             }
 
@@ -508,6 +585,11 @@ namespace VillaDelChef.UI
         public void HandleFloatingPointerDown(PointerEventData eventData)
         {
             if (isEditMode) return;
+            if (UIInputFocusGuard.BlocksWorldMovementAndCamera)
+            {
+                ResetJoystickState();
+                return;
+            }
             if (joystickBase == null) return;
 
             Camera cam = targetCanvas != null && targetCanvas.renderMode == RenderMode.ScreenSpaceCamera ? targetCanvas.worldCamera : null;
@@ -522,6 +604,11 @@ namespace VillaDelChef.UI
         public void HandleJoystickDown(PointerEventData eventData)
         {
             if (isEditMode) return;
+            if (UIInputFocusGuard.BlocksWorldMovementAndCamera)
+            {
+                ResetJoystickState();
+                return;
+            }
             if (joystickCanvasGroup != null) joystickCanvasGroup.alpha = 1.0f;
             HandleJoystickDrag(eventData);
         }
@@ -536,6 +623,12 @@ namespace VillaDelChef.UI
                 Vector2 delta = eventData.delta / (targetCanvas != null ? targetCanvas.scaleFactor : 1f);
                 joystickBase.anchoredPosition += delta;
                 ClampJoystickPosition();
+                return;
+            }
+
+            if (UIInputFocusGuard.BlocksWorldMovementAndCamera)
+            {
+                ResetJoystickState();
                 return;
             }
 
@@ -564,6 +657,11 @@ namespace VillaDelChef.UI
         public void HandleJoystickUp(PointerEventData eventData)
         {
             if (isEditMode) return;
+            ResetJoystickState();
+        }
+
+        private void ResetJoystickState()
+        {
             inputVector = Vector2.zero;
             if (joystickKnob != null) joystickKnob.anchoredPosition = Vector2.zero;
 
@@ -578,6 +676,7 @@ namespace VillaDelChef.UI
         private void OnActionButtonClicked()
         {
             if (isEditMode) return;
+            if (UIInputFocusGuard.BlocksWorldMovementAndCamera) return;
             if (PlayerController.Instance != null)
             {
                 PlayerController.Instance.TryInteractWithNearby();

@@ -18,9 +18,10 @@ MonoBehaviour:
   selectableAsHelper: 0
   canAppearAsCustomer: 1
   normalPreview: {fileID: 21300000, guid: 4143598fa7d319048e2c55df8271b4c0, type: 3}
-  blackChefPreview: {fileID: 0}
+  blackChefPreview: {fileID: 2823290622376834213, guid: 1b0e5ffbd1fafe24d8f2cfc8e70ab6a8, type: 3}
   whiteChefPreview: {fileID: 21300000, guid: 54c6e3a95dc7cdfc807245754aae4384, type: 3}
   portrait: {fileID: 21300000, guid: 4143598fa7d319048e2c55df8271b4c0, type: 3}
+  menuIdleSolePixels: {x: 4, y: 4}
   normalMovementSprites:
   - {fileID: 6660268554678667392, guid: 8edfdbad7016efb47ab5330799d60aae, type: 3}
   - {fileID: 700420754253375620, guid: 8edfdbad7016efb47ab5330799d60aae, type: 3}

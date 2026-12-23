@@ -76,11 +76,11 @@ namespace VillaDelChef.EditorTests
             DestroyImmediateSafe(ref questObject);
             DestroyImmediateSafe(ref saveObject);
 
-            foreach (var sm in UnityEngine.Object.FindObjectsByType<SaveManager>(FindObjectsSortMode.None))
+            foreach (var sm in UnityEngine.Object.FindObjectsByType<SaveManager>())
             {
                 if (sm != null) UnityEngine.Object.DestroyImmediate(sm.gameObject);
             }
-            foreach (var wc in UnityEngine.Object.FindObjectsByType<WorldClockManager>(FindObjectsSortMode.None))
+            foreach (var wc in UnityEngine.Object.FindObjectsByType<WorldClockManager>())
             {
                 if (wc != null) UnityEngine.Object.DestroyImmediate(wc.gameObject);
             }
@@ -382,7 +382,8 @@ namespace VillaDelChef.EditorTests
 
             var field = type.GetField(propertyName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
                         ?? type.GetField("<" + propertyName + ">k__BackingField", BindingFlags.Static | BindingFlags.NonPublic);
-            field?.SetValue(null, value);
+            Assert.IsNotNull(field, $"{type.Name}.{propertyName} not found");
+            field.SetValue(null, value);
         }
 
         private static void DestroyImmediateSafe(ref GameObject go)

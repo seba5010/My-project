@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+[0mÔåÉ [0mEdit Assets/_Projet/Scripts/Core/Editor/FirstHelperEditModeTests.cs
+Index: Assets/_Projet/Scripts/Core/Editor/FirstHelperEditModeTests.cs
+===================================================================
+--- Assets/_Projet/Scripts/Core/Editor/FirstHelperEditModeTests.cs
++++ Assets/_Projet/Scripts/Core/Editor/FirstHelperEditModeTests.cs
+@@ -75,8 +75,10 @@
+             string tempDir = string.IsNullOrEmpty(Application.temporaryCachePath)
+                 ? Path.GetTempPath()
+                 : Application.temporaryCachePath;
+             tempSavePath = Path.Combine(tempDir, "VDC_L4_11_first_helper_test_save.json");
++            TryDeleteFile(tempSavePath);
++            TryDeleteFile(tempSavePath + ".bak");
+             SaveManager.SetSaveFilePathForTests(tempSavePath);
+ 
+             // Limpiar singletons previos antes de que Awake de los nuevos componentes los vea.
+             SetStaticField(typeof(SaveManager), "_instance", null);
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[limit=15, offset=955][0m
+[0mÔ£▒ [0mGrep "VDC-L4-11 -> ENTREGADA_PARA_REVISION" [90min Assets/_Projet/Documentation/AI_SESSION_LOG.md ┬À 1 
+match[0m
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/Editor/FirstHelperEditModeTests.cs [90m[limit=45, offset=63][0m
+> build ┬À subq-savant-1.4-free
+Trabajo terminado. Resumen de lo entregado:
+
+## VDC-L4-11 ÔÇö Primer ayudante + tarjetas
+
+**Verificaci├│n previa (sin duplicar):** ya exist├¡an la silueta en runtime, el di├ílogo del desconocido, aceptar/rechazar, el disparo a los 3 clientes servidos, la contrataci├│n desde Personal y la restauraci├│n del ayudante. El bug hist├│rico del prefab de tarjetas ya estaba resuelto y documentado (ISSUE #047 / DECISI├ôN 032).
+
+**Huecos completados:**
+- `CharacterCardUI.cs`: b├║squeda **jer├írquica** de `Icon/Name/Status/Button` (R27: `Transform.Find` no es recursivo y soporta `IconFrame/Icon`), y el bot├│n de tarjeta ya no queda clicable para un amigo que est├í en el restaurante (`SetupButton` forzaba `interactable = true`).
+- `HelperIntroDialogUI.cs`: destrucci├│n de duplicados segura en EditMode (`DestroyImmediate` fuera de PlayMode).
+- `FirstHelperEditModeTests.cs` (nuevo): suite consolidada con mock R19 de `SaveManager` y **ruta de guardado aislada** (aceptar llama a `SaveGame()` y jam├ís toca la partida real).
+- `HelperIntroDialogEditModeTests.cs`: consolidado como puntero para no duplicar pruebas ni romper su `.meta`.
+- `Assembly-CSharp-Editor.csproj`: una l├¡nea de compilaci├│n del test nuevo.
+
+**Reglas del propietario:** el ayudante sale siempre de `Resources/Characters` (Friends reales, nunca dummy); rechazar no instancia NPC en cocina; el mono Tom├ís qued├│ intacto. La silueta se genera oscureciendo el sprite (negro con alfa original) y `Image.enabled = false` si no hay sprite. No se toc├│ arte, escenas, prefabs, `.meta` ni `SaveData.cs`.
+
+**Tests:** 7 pruebas EditMode creadas/consolidadas. `NOT_RUN` en esta sesi├│n (no se ejecut├│ Unity, seg├║n el protocolo). Informe en `Reports/L4_12/AGY/VDC-L4-11.md` y entrada agregada al final de `AI_SESSION_LOG.md`.

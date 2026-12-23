@@ -317,7 +317,7 @@ namespace VillaDelChef.Narrative
             }
             Debug.Log($"[CampaignContract] Estado de campaña actualizado a: {currentState}");
             // Persistir en todos los cambios de estado, no solo en Completed (P0-01)
-            CampaignContractManager.Instance?.PersistCampaignState();
+            if (CampaignContractManager.Instance is var campaignContractManagerRef && campaignContractManagerRef != null) campaignContractManagerRef.PersistCampaignState();
         }
 
         /// <summary>
@@ -512,7 +512,7 @@ namespace VillaDelChef.Narrative
             public virtual void OnProgressUpdated()
             {
                 // G07: Persistir inmediatamente al actualizar el progreso de cualquier objetivo
-                CampaignContractManager.Instance?.PersistCampaignObjectives();
+                if (CampaignContractManager.Instance is var campaignContractManagerRef && campaignContractManagerRef != null) campaignContractManagerRef.PersistCampaignObjectives();
             }
         }
     }
@@ -587,7 +587,7 @@ namespace VillaDelChef.Narrative
             if (activeContract != null)
             {
                 // Cargar estado persistente y objetivos desde SaveManager si existe
-                LoadCampaignObjectivesFromSave(SaveManager.Instance?.CurrentSave);
+                LoadCampaignObjectivesFromSave((SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null));
 
                 Debug.Log($"[CampaignContractManager] Contrato activo: {activeContract.campaignName} (Estado: {activeContract.currentState})");
                 Debug.Log($"[CampaignContractManager] Capítulos: {activeContract.chapters.Count}");
@@ -621,7 +621,7 @@ namespace VillaDelChef.Narrative
         public void PersistCampaignObjectives(SaveData targetSave = null)
         {
             if (activeContract == null) return;
-            var save = targetSave ?? SaveManager.Instance?.CurrentSave;
+            var save = targetSave ?? (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save == null) return;
 
             save.campaignState = activeContract.currentState.ToString();
@@ -644,7 +644,7 @@ namespace VillaDelChef.Narrative
                 }
             }
 
-            if (targetSave == null) SaveManager.Instance?.MarkDirty();
+            if (targetSave == null) { if (SaveManager.Instance is var saveManagerRef2 && saveManagerRef2 != null) saveManagerRef2.MarkDirty(); }
         }
 
         /// <summary>
@@ -653,7 +653,7 @@ namespace VillaDelChef.Narrative
         public void LoadCampaignObjectivesFromSave(SaveData sourceSave = null)
         {
             if (activeContract == null) return;
-            var save = sourceSave ?? SaveManager.Instance?.CurrentSave;
+            var save = sourceSave ?? (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save == null) return;
 
             if (!string.IsNullOrEmpty(save.campaignState))

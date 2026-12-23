@@ -1,0 +1,1230 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 12 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\compositions\\cocina.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 10 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\compositions\\construccion.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 7 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\compositions\\hook.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 14 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\compositions\\platos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 13 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\compositions\\servir.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 7 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\gameplay_v1\\compositions\\telefono.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 8
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 23,
+    "infoCount": 6,
+    "findings": [
+      {
+        "selector": "#hk-t1",
+        "dataAttributes": {
+          "data-start": "0.02",
+          "data-duration": "3.51",
+          "data-track-index": "3"
+        },
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 103.14,
+          "y": 85,
+          "width": 873.72,
+          "height": 160
+        },
+        "time": 1.864,
+        "rect": {
+          "left": 103.14,
+          "top": 85,
+          "right": 976.86,
+          "bottom": 245,
+          "width": 873.72,
+          "height": 160
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡HORA PUNTA!",
+        "message": "<div> \"¡HORA PUNTA!\" is outside the safe area: TikTok (left and top and right edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.864,
+        "lastSeen": 1.864,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.864
+        ]
+      },
+      {
+        "selector": "#hk-sub",
+        "dataAttributes": {
+          "data-start": "0.41",
+          "data-duration": "3.12",
+          "data-track-index": "4"
+        },
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 150.7,
+          "y": 1381,
+          "width": 778.6,
+          "height": 99
+        },
+        "time": 1.864,
+        "rect": {
+          "left": 150.7,
+          "top": 1381,
+          "right": 929.3,
+          "bottom": 1480,
+          "width": 778.6,
+          "height": 99
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "EL LOCAL SE LLENA",
+        "message": "<div> \"EL LOCAL SE LLENA\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.864,
+        "lastSeen": 1.864,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.864
+        ]
+      },
+      {
+        "selector": "#hk-bub",
+        "dataAttributes": {
+          "data-start": "1.58",
+          "data-duration": "1.95",
+          "data-track-index": "6"
+        },
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 345.17,
+          "y": 1565.04,
+          "width": 422.72,
+          "height": 59.92
+        },
+        "time": 1.864,
+        "rect": {
+          "left": 345.17,
+          "top": 1565.04,
+          "right": 767.89,
+          "bottom": 1624.96,
+          "width": 422.72,
+          "height": 59.92
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "«¡Chef, mi pedido!»",
+        "message": "<div> \"«¡Chef, mi pedido!»\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.864,
+        "lastSeen": 1.864,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.864
+        ]
+      },
+      {
+        "selector": "#co-p1",
+        "dataAttributes": {
+          "data-start": "0.02",
+          "data-duration": "3.49",
+          "data-track-index": "3"
+        },
+        "sourceFile": "compositions/cocina.html",
+        "bbox": {
+          "x": 54,
+          "y": 144,
+          "width": 484.08,
+          "height": 68
+        },
+        "time": 5.593,
+        "rect": {
+          "left": 54,
+          "top": 144,
+          "right": 538.08,
+          "bottom": 212,
+          "width": 484.08,
+          "height": 68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "COCINA AL TOQUE",
+        "message": "<div> \"COCINA AL TOQUE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.593,
+        "lastSeen": 5.593,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.593
+        ]
+      },
+      {
+        "selector": "#co-sub1",
+        "dataAttributes": {
+          "data-start": "0.39",
+          "data-duration": "3.12",
+          "data-track-index": "4"
+        },
+        "sourceFile": "compositions/cocina.html",
+        "bbox": {
+          "x": 115.05,
+          "y": 1402,
+          "width": 849.9,
+          "height": 107
+        },
+        "time": 5.593,
+        "rect": {
+          "left": 115.05,
+          "top": 1402,
+          "right": 964.95,
+          "bottom": 1509,
+          "width": 849.9,
+          "height": 107
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "HORNEA, FRÍE Y ASA",
+        "message": "<div> \"HORNEA, FRÍE Y ASA\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.593,
+        "lastSeen": 5.593,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.593
+        ]
+      },
+      {
+        "selector": "#co-sub1b",
+        "dataAttributes": {
+          "data-start": "0.78",
+          "data-duration": "2.73",
+          "data-track-index": "5"
+        },
+        "sourceFile": "compositions/cocina.html",
+        "bbox": {
+          "x": 266.8,
+          "y": 1540,
+          "width": 546.4,
+          "height": 68
+        },
+        "time": 5.593,
+        "rect": {
+          "left": 266.8,
+          "top": 1540,
+          "right": 813.2,
+          "bottom": 1608,
+          "width": 546.4,
+          "height": 68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡A TODA VELOCIDAD!",
+        "message": "<div> \"¡A TODA VELOCIDAD!\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.593,
+        "lastSeen": 5.593,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.593
+        ]
+      },
+      {
+        "selector": "#co-p2",
+        "dataAttributes": {
+          "data-start": "3.51",
+          "data-duration": "3.51",
+          "data-track-index": "3"
+        },
+        "sourceFile": "compositions/cocina.html",
+        "bbox": {
+          "x": 54,
+          "y": 144,
+          "width": 669.77,
+          "height": 68
+        },
+        "time": 9.322,
+        "rect": {
+          "left": 54,
+          "top": 144,
+          "right": 723.77,
+          "bottom": 212,
+          "width": 669.77,
+          "height": 68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡NO LOS HAGAS ESPERAR!",
+        "message": "<div> \"¡NO LOS HAGAS ESPERAR!\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.322,
+        "lastSeen": 9.322,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.322
+        ]
+      },
+      {
+        "selector": "#co-sub2",
+        "dataAttributes": {
+          "data-start": "3.90",
+          "data-duration": "3.12",
+          "data-track-index": "4"
+        },
+        "sourceFile": "compositions/cocina.html",
+        "bbox": {
+          "x": 129.08,
+          "y": 1402,
+          "width": 821.84,
+          "height": 107
+        },
+        "time": 9.322,
+        "rect": {
+          "left": 129.08,
+          "top": 1402,
+          "right": 950.92,
+          "bottom": 1509,
+          "width": 821.84,
+          "height": 107
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "LA PACIENCIA BAJA",
+        "message": "<div> \"LA PACIENCIA BAJA\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.322,
+        "lastSeen": 9.322,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.322
+        ]
+      },
+      {
+        "selector": "#co-sub2b",
+        "dataAttributes": {
+          "data-start": "4.29",
+          "data-duration": "2.73",
+          "data-track-index": "5"
+        },
+        "sourceFile": "compositions/cocina.html",
+        "bbox": {
+          "x": 367.3,
+          "y": 1540,
+          "width": 345.39,
+          "height": 70
+        },
+        "time": 9.322,
+        "rect": {
+          "left": 367.3,
+          "top": 1540,
+          "right": 712.69,
+          "bottom": 1610,
+          "width": 345.39,
+          "height": 70
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡ATIENDE YA!",
+        "message": "<div> \"¡ATIENDE YA!\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.322,
+        "lastSeen": 9.322,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.322
+        ]
+      },
+      {
+        "selector": "#sv-p2",
+        "dataAttributes": {
+          "data-start": "2.34",
+          "data-duration": "2.34",
+          "data-track-index": "3"
+        },
+        "sourceFile": "compositions/servir.html",
+        "bbox": {
+          "x": 34.29,
+          "y": 144.07,
+          "width": 181.38,
+          "height": 67.86
+        },
+        "time": 13.051,
+        "rect": {
+          "left": 34.29,
+          "top": 144.07,
+          "right": 215.67,
+          "bottom": 211.93,
+          "width": 181.38,
+          "height": 67.86
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "COBRA",
+        "message": "<div> \"COBRA\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.051,
+        "lastSeen": 13.051,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.051
+        ]
+      },
+      {
+        "selector": "#sv-bub",
+        "dataAttributes": {
+          "data-start": "2.34",
+          "data-duration": "2.34",
+          "data-track-index": "4"
+        },
+        "sourceFile": "compositions/servir.html",
+        "bbox": {
+          "x": 274.95,
+          "y": 1439.17,
+          "width": 530.08,
+          "height": 91.66
+        },
+        "time": 13.051,
+        "rect": {
+          "left": 274.95,
+          "top": 1439.17,
+          "right": 805.03,
+          "bottom": 1530.83,
+          "width": 530.08,
+          "height": 91.66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡Y LA PROPINA!",
+        "message": "<div> \"¡Y LA PROPINA!\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.051,
+        "lastSeen": 13.051,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.051
+        ]
+      },
+      {
+        "selector": "#pl-t1",
+        "dataAttributes": {
+          "data-start": "0.02",
+          "data-duration": "5.44",
+          "data-track-index": "1"
+        },
+        "sourceFile": "compositions/platos.html",
+        "bbox": {
+          "x": 78.78,
+          "y": 126,
+          "width": 922.44,
+          "height": 130
+        },
+        "time": 16.78,
+        "rect": {
+          "left": 78.78,
+          "top": 126,
+          "right": 1001.22,
+          "bottom": 256,
+          "width": 922.44,
+          "height": 130
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PLATOS CHILENOS",
+        "message": "<div> \"PLATOS CHILENOS\" is outside the safe area: TikTok (left and top and right edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.78,
+        "lastSeen": 20.509,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          16.78,
+          20.509
+        ]
+      },
+      {
+        "selector": "#pl-t2",
+        "dataAttributes": {
+          "data-start": "0.39",
+          "data-duration": "5.07",
+          "data-track-index": "2"
+        },
+        "sourceFile": "compositions/platos.html",
+        "bbox": {
+          "x": 323.31,
+          "y": 255,
+          "width": 433.36,
+          "height": 66
+        },
+        "time": 16.78,
+        "rect": {
+          "left": 323.31,
+          "top": 255,
+          "right": 756.67,
+          "bottom": 321,
+          "width": 433.36,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "RECETAS DE ACÁ",
+        "message": "<div> \"RECETAS DE ACÁ\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.78,
+        "lastSeen": 20.509,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          16.78,
+          20.509
+        ]
+      },
+      {
+        "selector": "#pl-d0 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/platos.html",
+        "bbox": {
+          "x": 105.64,
+          "y": 633,
+          "width": 233.72,
+          "height": 35
+        },
+        "time": 16.78,
+        "rect": {
+          "left": 105.64,
+          "top": 633,
+          "right": 339.36,
+          "bottom": 668,
+          "width": 233.72,
+          "height": 35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Completo italiano",
+        "message": "<div> \"Completo italiano\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.78,
+        "lastSeen": 20.509,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          16.78,
+          20.509
+        ]
+      },
+      {
+        "selector": "#pl-d2 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/platos.html",
+        "bbox": {
+          "x": 799.08,
+          "y": 633,
+          "width": 106.84,
+          "height": 35
+        },
+        "time": 16.78,
+        "rect": {
+          "left": 799.08,
+          "top": 633,
+          "right": 905.92,
+          "bottom": 668,
+          "width": 106.84,
+          "height": 35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Cazuela",
+        "message": "<div> \"Cazuela\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.78,
+        "lastSeen": 20.509,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          16.78,
+          20.509
+        ]
+      },
+      {
+        "selector": "#pl-d3 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/platos.html",
+        "bbox": {
+          "x": 115.09,
+          "y": 1023,
+          "width": 214.82,
+          "height": 35
+        },
+        "time": 16.78,
+        "rect": {
+          "left": 115.09,
+          "top": 1023,
+          "right": 329.91,
+          "bottom": 1058,
+          "width": 214.82,
+          "height": 35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Pastel de choclo",
+        "message": "<div> \"Pastel de choclo\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.78,
+        "lastSeen": 20.509,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          16.78,
+          20.509
+        ]
+      },
+      {
+        "selector": "#pl-d5 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/platos.html",
+        "bbox": {
+          "x": 730.78,
+          "y": 1023,
+          "width": 243.44,
+          "height": 35
+        },
+        "time": 16.78,
+        "rect": {
+          "left": 730.78,
+          "top": 1023,
+          "right": 974.22,
+          "bottom": 1058,
+          "width": 243.44,
+          "height": 35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Mote con huesillos",
+        "message": "<div> \"Mote con huesillos\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.78,
+        "lastSeen": 20.509,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          16.78,
+          20.509
+        ]
+      },
+      {
+        "selector": "#pl-d6 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/platos.html",
+        "bbox": {
+          "x": 167.35,
+          "y": 1414.97,
+          "width": 110.29,
+          "height": 35.95
+        },
+        "time": 16.78,
+        "rect": {
+          "left": 167.35,
+          "top": 1414.97,
+          "right": 277.64,
+          "bottom": 1450.92,
+          "width": 110.29,
+          "height": 35.95
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Humitas",
+        "message": "<div> \"Humitas\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.78,
+        "lastSeen": 20.509,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          16.78,
+          20.509
+        ]
+      },
+      {
+        "selector": "#pl-d7 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/platos.html",
+        "bbox": {
+          "x": 442.17,
+          "y": 1420.19,
+          "width": 190.64,
+          "height": 38.45
+        },
+        "time": 16.78,
+        "rect": {
+          "left": 442.17,
+          "top": 1420.19,
+          "right": 632.81,
+          "bottom": 1458.64,
+          "width": 190.64,
+          "height": 38.45
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Pan amasado",
+        "message": "<div> \"Pan amasado\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.78,
+        "lastSeen": 20.509,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          16.78,
+          20.509
+        ]
+      },
+      {
+        "selector": "#pl-d8 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/platos.html",
+        "bbox": {
+          "x": 778.04,
+          "y": 1413.05,
+          "width": 148.92,
+          "height": 35.03
+        },
+        "time": 20.509,
+        "rect": {
+          "left": 778.04,
+          "top": 1413.05,
+          "right": 926.96,
+          "bottom": 1448.08,
+          "width": 148.92,
+          "height": 35.03
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Charquicán",
+        "message": "<div> \"Charquicán\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.509,
+        "lastSeen": 20.509,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.509
+        ]
+      },
+      {
+        "selector": "#cl-q",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cierre.html",
+        "bbox": {
+          "x": 137.54,
+          "y": 900.91,
+          "width": 804.92,
+          "height": 103.73
+        },
+        "time": 27.967,
+        "rect": {
+          "left": 137.54,
+          "top": 900.91,
+          "right": 942.46,
+          "bottom": 1004.64,
+          "width": 804.92,
+          "height": 103.73
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¿AGUANTAS EL DÍA?",
+        "message": "<div> \"¿AGUANTAS EL DÍA?\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 27.967,
+        "lastSeen": 33.527,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          27.967,
+          31.696,
+          33.527
+        ]
+      },
+      {
+        "selector": "#cl-t1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cierre.html",
+        "bbox": {
+          "x": 168.81,
+          "y": 1026,
+          "width": 742.38,
+          "height": 117
+        },
+        "time": 31.696,
+        "rect": {
+          "left": 168.81,
+          "top": 1026,
+          "right": 911.19,
+          "bottom": 1143,
+          "width": 742.38,
+          "height": 117
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PRÓXIMAMENTE",
+        "message": "<div> \"PRÓXIMAMENTE\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 31.696,
+        "lastSeen": 33.527,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          31.696,
+          33.527
+        ]
+      },
+      {
+        "selector": "#cl-follow",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cierre.html",
+        "bbox": {
+          "x": 329.8,
+          "y": 1507,
+          "width": 260.4,
+          "height": 61
+        },
+        "time": 31.696,
+        "rect": {
+          "left": 329.8,
+          "top": 1507,
+          "right": 590.2,
+          "bottom": 1568,
+          "width": 260.4,
+          "height": 61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡SÍGUENOS!",
+        "message": "<div> \"¡SÍGUENOS!\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 31.696,
+        "lastSeen": 33.527,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          31.696,
+          33.527
+        ]
+      },
+      {
+        "code": "canvas_covered",
+        "severity": "info",
+        "time": 24.238,
+        "selector": "#construccion > div:nth-of-type(1)",
+        "message": "An opaque element covers the canvas above every other visible clip, so the frame shows only it.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "fixHint": "Move the full-frame element below the content (earlier in the DOM or a lower z-index / track), or mark a deliberate full-frame card with data-layout-allow-occlusion.",
+        "dataAttributes": {
+          "data-hf-inner-root": "true",
+          "data-hf-authored-id": "root",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-layout-allow-overflow": "",
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "compositions/construccion.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 24.238,
+        "lastSeen": 24.238,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.238
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 27.967,
+        "selector": "#cl-q",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 137.54,
+          "top": 900.91,
+          "right": 942.46,
+          "bottom": 1004.64,
+          "width": 804.92,
+          "height": 103.73
+        },
+        "containerSelector": "#cl-wipe > div:nth-of-type(2)",
+        "text": "¿AGUANTAS EL DÍA?",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 27.71,
+          "end": 33.56
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/cierre.html",
+        "bbox": {
+          "x": 137.54,
+          "y": 900.91,
+          "width": 804.92,
+          "height": 103.73
+        },
+        "firstSeen": 27.967,
+        "lastSeen": 33.527,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          27.967,
+          33.527
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 33.527,
+        "selector": "#cl-t1",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 168.81,
+          "top": 1026,
+          "right": 911.19,
+          "bottom": 1143,
+          "width": 742.38,
+          "height": 117
+        },
+        "containerSelector": "#cl-fade",
+        "text": "PRÓXIMAMENTE",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 27.71,
+          "end": 33.56
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/cierre.html",
+        "bbox": {
+          "x": 168.81,
+          "y": 1026,
+          "width": 742.38,
+          "height": 117
+        },
+        "firstSeen": 33.527,
+        "lastSeen": 33.527,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          33.527
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 33.527,
+        "selector": "#cl-t2",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 376.41,
+          "top": 1146,
+          "right": 703.58,
+          "bottom": 1204,
+          "width": 327.17,
+          "height": 58
+        },
+        "containerSelector": "#cl-fade",
+        "text": "PC Y CELULAR",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 27.71,
+          "end": 33.56
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/cierre.html",
+        "bbox": {
+          "x": 376.41,
+          "y": 1146,
+          "width": 327.17,
+          "height": 58
+        },
+        "firstSeen": 33.527,
+        "lastSeen": 33.527,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          33.527
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 33.527,
+        "selector": "#cl-follow",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 329.8,
+          "top": 1507,
+          "right": 590.2,
+          "bottom": 1568,
+          "width": 260.4,
+          "height": 61
+        },
+        "containerSelector": "#cl-fade",
+        "text": "¡SÍGUENOS!",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 27.71,
+          "end": 33.56
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/cierre.html",
+        "bbox": {
+          "x": 329.8,
+          "y": 1507,
+          "width": 260.4,
+          "height": 61
+        },
+        "firstSeen": 33.527,
+        "lastSeen": 33.527,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          33.527
+        ]
+      },
+      {
+        "code": "canvas_covered",
+        "severity": "info",
+        "time": 33.527,
+        "selector": "#cierre > div:nth-of-type(1)",
+        "message": "An opaque element covers the canvas above every other visible clip, so the frame shows only it.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "fixHint": "Move the full-frame element below the content (earlier in the DOM or a lower z-index / track), or mark a deliberate full-frame card with data-layout-allow-occlusion.",
+        "dataAttributes": {
+          "data-hf-inner-root": "true",
+          "data-hf-authored-id": "root",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-layout-allow-overflow": "",
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "compositions/cierre.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 33.527,
+        "lastSeen": 33.527,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          33.527
+        ]
+      }
+    ],
+    "duration": 33.56,
+    "samples": [
+      1.864,
+      5.593,
+      9.322,
+      13.051,
+      16.78,
+      20.509,
+      24.238,
+      27.967,
+      31.696,
+      33.527
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 29,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.864,
+      9.322,
+      16.78,
+      24.238,
+      31.696
+    ],
+    "checked": 20,
+    "passed": 20
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 269
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

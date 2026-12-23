@@ -1,0 +1,14 @@
+REGLAS DEL DIRECTOR PARA NEMOTRON (lee primero; son errores tuyos anteriores):
+1) Dos veces terminaste pensando sin escribir ningun archivo y se perdio todo. ESCRIBE TEMPRANO: en tus primeros 5 pasos crea el informe con lo que sepas y luego lo completas.
+2) ANTES de afirmar algo de un archivo, abrelo o haz grep. No inventes.
+3) Trabaja en pasos chicos. El limite de NVIDIA te corta seguido.
+4) El proyecto tiene espacios en la ruta: usa comillas en shell.
+5) No escribas dentro de Assets/.
+---
+TAREA FRAMES_MARCHA (Nemotron, con shell y python). Proyecto Unity 6 Villa del Chef en el directorio actual. Lee Reports/L4_12/AGY/REV_PERSONAJES.md filas de lucas y tomas: sus caminatas izquierda y derecha estan intercambiadas (lucas filas 20-31, tomas filas 28-31 de su hoja rnormal).
+1) Con python y PIL abre Assets/_Projet/Generated/CharacterSprites/lucas/movimientos_lucas_rnormal_reconstructed.png y la hoja equivalente de tomas; celdas 128x128. Compara contra un personaje sano (por ejemplo carlos) para confirmar en que filas mira cada lado.
+2) Revisa los clips Assets/_Projet/Art/Animations/Characters/lucas/Normal/Walk_Left.anim, Walk_Right.anim, Idle_Left.anim, Idle_Right.anim (y los de tomas) para ver que sprites usa cada uno.
+3) Decide la correccion minima: o intercambiar referencias de sprite entre Walk_Left y Walk_Right en los .anim, o voltear las celdas en la hoja. Escribe los archivos corregidos en Reports/L4_12/FRAMES/fix_1219/{lucas|tomas}/ con el mismo nombre, y una tira QA png antes/despues.
+Informe Reports/L4_12/AGY/FRAMES_MARCHA.md con la evidencia y la correccion exacta.
+IMPORTANTE: Unity esta corriendo pruebas ahora. NO escribas nada dentro de Assets/. Todo lo que produzcas va a Reports/L4_12/FRAMES/fix_1219/{personaje}/ con el mismo nombre de archivo que reemplazaria, y el Director lo integra despues de revisarlo.
+PROHIBIDO: git (commit, push, add, reset, checkout, clean, stash), borrar o mover archivos, instalar paquetes, ejecutar Unity, tocar comida protegida (Lotes 01-08), Gabriela Mistral, Torre Bauer.

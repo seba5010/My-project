@@ -1,0 +1,1 @@
+DECISIÓN DEL DUEÑO (2026-12-17): el comedor inicial de 02_Restaurant parte con 4 MESAS DE MADERA HUMILDES (table_wood) con sillas de madera (chair_wood), según AGENTS.md sección 4.6 (inicio progresivo). Las mesas de mantel blanco, caoba y bistró se compran después. Esto prevalece sobre las 5 mesas blancas de la regla 13 punto 8 de AGENTS.md.

@@ -1,0 +1,5 @@
+TAREA FRAMES_UNIFORMES (agente opencode, SOLO LECTURA Y PROPUESTA). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raiz. Lee Reports/L4_12/AGY/REV_PERSONAJES.md (duvan y mauricio con controlador chef mixto rbchef+rnchef; sebas con 4 variantes y estados en conflicto; tori con movimientos.png sin sufijo; andres_arica con rbnormal; belial con movimiento_rnormal). Lee CHARACTERS.md o el documento de convencion de nombres que exista, y AGENTS.md 4.5.
+Para cada uno: abre su carpeta en Assets/_Projet/Generated/CharacterSprites/ y Assets/_Projet/Art/Animations/Characters/, y el codigo que elige la hoja segun uniforme (grep de 'rnchef' y 'rbchef' en Assets/_Projet/Scripts). Determina si el defecto afecta al juego (el personaje se ve mal o sin animacion) o es solo nombre. Propone la correccion minima exacta.
+Informe Reports/L4_12/AGY/FRAMES_UNIFORMES.md con archivo:linea y gravedad real.
+NO EDITES NINGUN ARCHIVO del proyecto.
+PROHIBIDO: git (commit, push, add, reset, checkout, clean, stash), borrar o mover archivos, instalar paquetes, ejecutar Unity, tocar comida protegida (Lotes 01-08), Gabriela Mistral, Torre Bauer.

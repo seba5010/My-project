@@ -160,10 +160,10 @@ namespace VillaDelChef.UI
             _spawnedItems.Add(item);
 
             // Buscar componentes en el prefab
-            var textHeadline = item.transform.Find("Text_Headline")?.GetComponent<TextMeshProUGUI>();
-            var textDay = item.transform.Find("Text_Day")?.GetComponent<TextMeshProUGUI>();
-            var textStatus = item.transform.Find("Text_Status")?.GetComponent<TextMeshProUGUI>();
-            var btnListen = item.transform.Find("Button_Listen")?.GetComponent<Button>();
+            var textHeadline = (item.transform.Find("Text_Headline") is var transformRef && transformRef != null ? transformRef.GetComponent<TextMeshProUGUI>() : null);
+            var textDay = (item.transform.Find("Text_Day") is var transformRef2 && transformRef2 != null ? transformRef2.GetComponent<TextMeshProUGUI>() : null);
+            var textStatus = (item.transform.Find("Text_Status") is var transformRef3 && transformRef3 != null ? transformRef3.GetComponent<TextMeshProUGUI>() : null);
+            var btnListen = (item.transform.Find("Button_Listen") is var transformRef4 && transformRef4 != null ? transformRef4.GetComponent<Button>() : null);
             var bgImage = item.GetComponent<Image>();
 
             // Configurar textos
@@ -220,7 +220,7 @@ namespace VillaDelChef.UI
                 }
 
                 // Feedback visual flotante
-                FloatingTextManager.Instance?.Show(
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show(
                     "📻 Titular escuchado",
                     Vector3.up * 1.5f,
                     new Color(0.9f, 0.8f, 0.2f)
@@ -234,8 +234,8 @@ namespace VillaDelChef.UI
         {
             // Intentar obtener clip de estática desde Resources o AudioManager
             // Fallback: usar buttonClickSFX si no hay clip dedicado
-            return Resources.Load<AudioClip>("Audio/SFX/radio_static") ?? 
-                   (AudioManager.Instance != null ? AudioManager.Instance.buttonClickSFX : null);
+            return (Resources.Load<AudioClip>("Audio/SFX/radio_static") is var audioClipRef && audioClipRef != null ? audioClipRef : 
+                   (AudioManager.Instance != null ? AudioManager.Instance.buttonClickSFX : null));
         }
 
         // ==================== RESPONSIVE HANDLING ====================

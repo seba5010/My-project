@@ -39,6 +39,9 @@ namespace VillaDelChef.UI
         private Coroutine typewriterRoutine;
         private string fullDialogueString = "";
         private bool isTyping = false;
+        private int openedFrame = -1;
+        private int lastAdvanceFrame = -1;
+        private float lastAdvanceUnscaledTime = -10f;
 
         private void Awake()
         {
@@ -59,6 +62,24 @@ namespace VillaDelChef.UI
         private void OnDestroy()
         {
             if (Instance == this) Instance = null;
+        }
+
+        private void Update()
+        {
+            if (!IsOpen() || PauseMenuUI.IsPaused || UIInputFocusGuard.IsTextInputFocused)
+            {
+                return;
+            }
+            if (openedFrame == Time.frameCount)
+            {
+                return;
+            }
+
+            bool backPressed = EscapeRouter.TryConsume(EscapePriority.Dialog) || UIInputFocusGuard.IsGamepadBackPressed();
+            if (backPressed)
+            {
+                Close();
+            }
         }
 
         public static NPCConversationDialogueUI EnsureInstalled(HUDController hud = null)
@@ -113,21 +134,24 @@ namespace VillaDelChef.UI
             backBtn.onClick.AddListener(OnBackdropClicked);
 
             // Recuadro de diálogo anclado en la parte inferior
-            var boxGO = new GameObject("DialogueBox", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            var boxGO = new GameObject("DialogueBox", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
             boxGO.transform.SetParent(panelRoot.transform, false);
             dialogueBox = (RectTransform)boxGO.transform;
             dialogueBox.anchorMin = new Vector2(0.5f, 0f);
             dialogueBox.anchorMax = new Vector2(0.5f, 0f);
             dialogueBox.pivot = new Vector2(0.5f, 0f);
-            dialogueBox.sizeDelta = new Vector2(880, 200);
+            dialogueBox.sizeDelta = new Vector2(880, 244);
             dialogueBox.anchoredPosition = new Vector2(0, 24);
 
             var boxImg = boxGO.GetComponent<Image>();
-            boxImg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
-                         ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice");
+            boxImg.sprite = (Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") is var spriteRef && spriteRef != null ? spriteRef
+                         : Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice"));
             if (boxImg.sprite != null) boxImg.type = Image.Type.Sliced;
             boxImg.color = new Color(0.96f, 0.94f, 0.90f, 0.98f);
             boxImg.raycastTarget = true;
+            var boxBtn = boxGO.GetComponent<Button>();
+            boxBtn.transition = Selectable.Transition.None;
+            boxBtn.onClick.AddListener(OnBackdropClicked);
 
             // Pergamino interior para contraste y calidez
             var parchmentGO = new GameObject("ParchmentInner", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -138,8 +162,8 @@ namespace VillaDelChef.UI
             parchRt.offsetMin = new Vector2(10, 10);
             parchRt.offsetMax = new Vector2(-10, -10);
             var parchImg = parchmentGO.GetComponent<Image>();
-            parchImg.sprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice")
-                           ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice");
+            parchImg.sprite = (Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                           : Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice"));
             if (parchImg.sprite != null) parchImg.type = Image.Type.Sliced;
             parchImg.color = new Color(0.98f, 0.96f, 0.92f, 1f);
             parchImg.raycastTarget = false;
@@ -154,8 +178,8 @@ namespace VillaDelChef.UI
             portFrameRt.sizeDelta = new Vector2(110, 110);
             portFrameRt.anchoredPosition = new Vector2(85, 10);
             var frameImg = portraitFrameGO.GetComponent<Image>();
-            frameImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_wood")
-                           ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            frameImg.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_wood") is var spriteRef3 && spriteRef3 != null ? spriteRef3
+                           : Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice"));
             if (frameImg.sprite != null) frameImg.type = Image.Type.Sliced;
             frameImg.color = new Color(0.75f, 0.60f, 0.45f);
 
@@ -169,6 +193,7 @@ namespace VillaDelChef.UI
             portraitImage = portraitGO.GetComponent<Image>();
             portraitImage.preserveAspect = true;
             portraitImage.raycastTarget = false;
+            portraitImage.enabled = portraitImage.sprite != null;
 
             // Nombre del personaje
             var nameGO = new GameObject("NameText", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text), typeof(Shadow));
@@ -177,8 +202,8 @@ namespace VillaDelChef.UI
             nameRt.anchorMin = new Vector2(0, 1);
             nameRt.anchorMax = new Vector2(0, 1);
             nameRt.pivot = new Vector2(0, 1);
-            nameRt.sizeDelta = new Vector2(300, 32);
-            nameRt.anchoredPosition = new Vector2(160, -18);
+            nameRt.sizeDelta = new Vector2(640, 34);
+            nameRt.anchoredPosition = new Vector2(160, -16);
             nameText = nameGO.GetComponent<Text>();
             UIFontHelper.ApplyCozyStyle(nameText, 22, new Color(0.35f, 0.20f, 0.10f), true);
             nameText.alignment = TextAnchor.MiddleLeft;
@@ -190,10 +215,10 @@ namespace VillaDelChef.UI
             roleRt.anchorMin = new Vector2(0, 1);
             roleRt.anchorMax = new Vector2(0, 1);
             roleRt.pivot = new Vector2(0, 1);
-            roleRt.sizeDelta = new Vector2(400, 24);
-            roleRt.anchoredPosition = new Vector2(160, -48);
+            roleRt.sizeDelta = new Vector2(640, 28);
+            roleRt.anchoredPosition = new Vector2(160, -50);
             roleText = roleGO.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(roleText, 14, new Color(0.65f, 0.40f, 0.25f), false);
+            UIFontHelper.ApplyCozyStyle(roleText, 16, new Color(0.65f, 0.40f, 0.25f), false);
             roleText.alignment = TextAnchor.MiddleLeft;
 
             // Texto de Diálogo
@@ -203,35 +228,40 @@ namespace VillaDelChef.UI
             textRt.anchorMin = new Vector2(0, 0);
             textRt.anchorMax = new Vector2(1, 1);
             textRt.pivot = new Vector2(0, 1);
-            textRt.offsetMin = new Vector2(160, 52);
-            textRt.offsetMax = new Vector2(-28, -74);
+            textRt.offsetMin = new Vector2(160, 66);
+            textRt.offsetMax = new Vector2(-28, -80);
             dialogueText = textGO.GetComponent<Text>();
             UIFontHelper.ApplyCozyStyle(dialogueText, 17, new Color(0.18f, 0.14f, 0.10f), false);
             dialogueText.alignment = TextAnchor.UpperLeft;
+            dialogueText.horizontalOverflow = HorizontalWrapMode.Wrap;
             dialogueText.lineSpacing = 1.15f;
+            dialogueText.resizeTextForBestFit = true;
+            dialogueText.resizeTextMinSize = 16;
+            dialogueText.resizeTextMaxSize = Mathf.Max(16, dialogueText.fontSize);
 
             // Botón de Aceptar Misión (verde cozy)
-            var acceptGO = CreateButton(dialogueBox, "AcceptQuestBtn", new Vector2(-310, 28), new Vector2(180, 42),
-                Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice") ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/button_green_9slice"),
+            var acceptGO = CreateButton(dialogueBox, "AcceptQuestBtn", new Vector2(-340, 32), new Vector2(210, 50),
+                (Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice") is var spriteRef4 && spriteRef4 != null ? spriteRef4 : Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/button_green_9slice")),
                 new Color(0.28f, 0.72f, 0.32f), "📜 Aceptar Misión", OnAcceptQuestClicked);
             acceptQuestButton = acceptGO.GetComponent<Button>();
             acceptQuestButtonText = acceptGO.GetComponentInChildren<Text>();
 
             // Botón de Ver Tienda (dorado/azul cozy)
-            var shopGO = CreateButton(dialogueBox, "OpenShopBtn", new Vector2(-120, 28), new Vector2(160, 42),
-                Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice") ?? Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_primary"),
+            var shopGO = CreateButton(dialogueBox, "OpenShopBtn", new Vector2(-125, 32), new Vector2(190, 50),
+                (Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice") is var spriteRef5 && spriteRef5 != null ? spriteRef5 : Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_primary")),
                 new Color(0.22f, 0.55f, 0.82f), "🏪 Ver Tienda", OnOpenShopClicked);
             openShopButton = shopGO.GetComponent<Button>();
             openShopButtonText = shopGO.GetComponentInChildren<Text>();
 
             // Botón Cerrar (✕)
-            var closeGO = CreateButton(dialogueBox, "CloseBtn", new Vector2(-22, -22), new Vector2(36, 36),
-                Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") ?? Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger"),
+            var closeGO = CreateButton(dialogueBox, "CloseBtn", new Vector2(-28, -28), new Vector2(50, 50),
+                (Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") is var spriteRef6 && spriteRef6 != null ? spriteRef6 : Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger")),
                 new Color(0.90f, 0.25f, 0.22f), "✕", Close);
             var cRt = closeGO.GetComponent<RectTransform>();
             cRt.anchorMin = cRt.anchorMax = new Vector2(1, 1);
             cRt.pivot = new Vector2(0.5f, 0.5f);
             closeButton = closeGO.GetComponent<Button>();
+            closeGO.transform.SetAsLastSibling();
 
             // Mantener oculto por defecto para no bloquear raycasts de la interfaz ni del mundo
             if (panelRoot != null) panelRoot.SetActive(false);
@@ -267,7 +297,7 @@ namespace VillaDelChef.UI
 
             var t = txtGO.GetComponent<Text>();
             t.text = label;
-            UIFontHelper.ApplyCozyStyle(t, 14, UIDesignTheme.ColorTextDark, true);
+            UIFontHelper.ApplyCozyStyle(t, 16, UIDesignTheme.ColorTextDark, true);
             t.alignment = TextAnchor.MiddleCenter;
             t.raycastTarget = false;
 
@@ -352,7 +382,10 @@ namespace VillaDelChef.UI
                 openShopButton.gameObject.SetActive(hasShop);
             }
 
+            openedFrame = Time.frameCount;
+            lastAdvanceUnscaledTime = Time.unscaledTime;
             panelRoot.SetActive(true);
+            if (closeButton != null) closeButton.transform.SetAsLastSibling();
             StartTypewriter(spokenText);
         }
 
@@ -362,24 +395,24 @@ namespace VillaDelChef.UI
 
             if (npc.npcName.Contains("Lucas", StringComparison.OrdinalIgnoreCase))
             {
-                return $"¡Qué tal, Chef! En la villa todos elogian tu sazón, pero tus comensales necesitan comodidad. {quest.description} Si lo haces, ¡te daré buena recompensa en madera y monedas!";
+                return $"¡Qué tal, Chef! En la villa todos elogian tu sazón, pero tus comensales necesitan comodidad. {QuestManager.GetObjectiveText(quest)} Si lo haces, ¡te daré buena recompensa en madera y monedas!";
             }
             if (npc.npcName.Contains("Elena", StringComparison.OrdinalIgnoreCase))
             {
-                return $"¡Hola, vecino! Mis hortalizas frescas esperan lucirse en tus platos. {quest.description} ¿Me echas una mano con eso?";
+                return $"¡Hola, vecino! Mis hortalizas frescas esperan lucirse en tus platos. {QuestManager.GetObjectiveText(quest)} ¿Me echas una mano con eso?";
             }
             if (npc.npcName.Contains("Bruno", StringComparison.OrdinalIgnoreCase))
             {
-                return $"Directo al grano, chef: {quest.description} Cumple con ello y tendremos un trato muy provechoso.";
+                return $"Directo al grano, chef: {QuestManager.GetObjectiveText(quest)} Cumple con ello y tendremos un trato muy provechoso.";
             }
 
-            return $"¡Hola Chef! Tengo una propuesta para ti: {quest.description} ¿Aceptas el encargo?";
+            return $"¡Hola Chef! Tengo una propuesta para ti: {QuestManager.GetObjectiveText(quest)} ¿Aceptas el encargo?";
         }
 
         private string GetActiveQuestDialogue(NPCSO npc, ActiveQuest active)
         {
             if (active == null || active.questData == null) return npc.greetingDialogue;
-            return $"¿Cómo va el encargo, chef? Llevas {active.currentProgress} de {active.questData.requiredAmount}. {active.questData.description} ¡Sé que harás un excelente trabajo!";
+            return $"¿Cómo va el encargo, chef? Llevas {active.currentProgress} de {active.questData.requiredAmount}. {QuestManager.GetObjectiveText(active.questData)} ¡Sé que harás un excelente trabajo!";
         }
 
         private void StartTypewriter(string text)
@@ -407,6 +440,16 @@ namespace VillaDelChef.UI
 
         private void OnBackdropClicked()
         {
+            if (openedFrame == Time.frameCount ||
+                lastAdvanceFrame == Time.frameCount ||
+                (Time.unscaledTime - lastAdvanceUnscaledTime) < 0.12f)
+            {
+                return;
+            }
+
+            lastAdvanceFrame = Time.frameCount;
+            lastAdvanceUnscaledTime = Time.unscaledTime;
+
             if (isTyping)
             {
                 // Completar texto instantáneamente
@@ -427,8 +470,8 @@ namespace VillaDelChef.UI
             {
                 if (QuestManager.Instance.AcceptArcQuest(pendingQuest))
                 {
-                    AudioManager.Instance?.PlayLevelUp();
-                    FloatingTextManager.Instance?.ShowSuccess($"¡Misión aceptada: {pendingQuest.title}!", dialogueBox.position + Vector3.up * 1.5f);
+                    if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayLevelUp();
+                    if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.ShowSuccess($"¡Misión aceptada: {pendingQuest.title}!", dialogueBox.position + Vector3.up * 1.5f);
                     if (QuestHUDTrackerUI.Instance != null)
                     {
                         QuestHUDTrackerUI.Instance.RefreshDisplay();

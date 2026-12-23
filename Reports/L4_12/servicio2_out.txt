@@ -1,0 +1,81 @@
+EXIT 2
+2026-12-19T16:16:55.5769196-03:00
+PASS InicializaciÇün escena 02_Restaurant activa
+PASS Fase 0: partida nueva en memoria sesiÇün en memoria (no toca el guardado real)
+PASS Fase 0: partida nueva en memoria partida en memoria disponible
+PASS Esc1: llegada CustomerManager disponible
+PASS Esc1: llegada cliente activo en escena
+PASS Esc1: llegada cliente sentado con mesa
+PASS Esc1: comanda comanda tomada por el jugador
+PASS Esc1: comanda receta pedida registrada
+PASS Esc1: comanda receta del pedido de Esc1
+PASS Esc1: comanda cliente y receta vigentes
+PASS Esc1: comanda inventario disponible
+PASS Esc1: comanda receta vÇ­lida
+PASS Esc1: comanda estaciÇün de cocina disponible para rec_completo_italiano
+PASS Esc1: comanda chef disponible
+PASS Esc1: preparaciÇün cocciÇün iniciada para rec_completo_italiano
+PASS Esc1: cocciÇün plato listo en la estaciÇün
+PASS Esc1: retiro al mostrador retiro del plato aceptado
+PASS Esc1: retiro al mostrador plato en el mostrador
+PASS Esc1: entrega cliente y mesa presentes
+PASS Esc1: entrega entrega solicitada a la mesa
+PASS Esc1: entrega el cliente recibiÇü el plato
+PASS Esc1: entrega con receta la comanda servida sigue registrada en la mesa
+PASS Esc1: entrega con receta la comanda del cliente se sirviÇü con su receta
+PASS Esc1: pago servicio pagado marcado como satisfecho
+PASS Esc1: pago venta con CoinSource.Venta 1400 == precio 1400
+PASS Esc1: pago monedas acreditadas 1750 == desglose 1750
+PASS Esc1: pago DayStatsTracker suma la venta
+PASS Esc1: pago DayStatsTracker suma la propina
+PASS Esc1: pago DayStatsTracker cuenta 1 comensal
+PASS Esc1: pago la comanda pagada corresponde a la receta servida
+PASS Esc1: mesa sucia persistente la mesa del servicio sigue existiendo
+PASS Esc1: mesa sucia persistente la mesa queda sucia despuÇ¸s del pago
+PASS Esc1: mesa sucia persistente el plato sucio queda en la mesa
+PASS Esc1: mesa sucia persistente la mesa sucia no ofrece sillas
+PASS Esc1: limpieza del jugador limpiada, la mesa vuelve a estar disponible
+PASS Esc1: limpieza del jugador sillas disponibles tras limpiar
+PASS Esc2: mesa sucia bloquea clientes hay una mesa de servicio
+PASS Esc2: mesa sucia bloquea clientes la mesa sucia no admite clientes
+PASS Esc2: mesa sucia bloquea clientes la mesa sucia no admite grupos
+PASS Esc2: mesa sucia bloquea clientes la mesa sucia bloquea construcciÇün
+PASS Esc2: mesa sucia bloquea clientes la mesa sucia bloquea la admisiÇün de clientes
+PASS Esc2: limpieza del jugador el jugador limpia la mesa
+PASS Esc2: limpieza del ayudante WorkerManager disponible
+PASS Esc2: limpieza del ayudante WorkerSO disponible
+PASS Esc2: limpieza del ayudante ayudante instanciado
+PASS Esc2: limpieza del ayudante la mesa queda disponible tras el ayudante
+PASS Esc2: limpieza del ayudante sin reservas huÇ¸rfanas en Table_11_12
+PASS Esc2: limpieza del ayudante sin reservas huÇ¸rfanas en Table_19_12
+PASS Esc2: limpieza del ayudante sin reservas huÇ¸rfanas en Table_11_9
+PASS Esc2: limpieza del ayudante sin reservas huÇ¸rfanas en Table_19_9
+PASS Esc2: R19 ReleaseReservations campo de reserva del ayudante localizado
+PASS Esc2: R19 ReleaseReservations ReleaseReservations limpia ambas reservas de mesa
+PASS Esc2: R19 ReleaseReservations ReleaseReservations cancela la tarea de cocina
+PASS Esc3: llegada del grupo grupo de 2 admitido
+PASS Esc3: llegada del grupo controlador del grupo creado
+PASS Esc3: llegada del grupo el grupo tiene mesa
+PASS Esc3: llegada del grupo dos miembros en el grupo
+PASS Esc3: llegada del grupo miembro activo del grupo
+PASS Esc3: llegada del grupo miembro activo del grupo
+PASS Esc3 miembro 1: comanda comanda tomada por el jugador
+PASS Esc3 miembro 1: comanda receta pedida registrada
+PASS Esc3 miembro 2: comanda comanda tomada por el jugador
+PASS Esc3 miembro 2: comanda receta pedida registrada
+PASS Esc3 miembro 2: comanda cliente y receta vigentes
+PASS Esc3 miembro 2: comanda inventario disponible
+PASS Esc3 miembro 2: comanda receta vÇ­lida
+PASS Esc3 miembro 2: comanda estaciÇün de cocina disponible para rec_pan_amasado
+PASS Esc3 miembro 2: comanda chef disponible
+PASS Esc3 miembro 1: preparaciÇün cocciÇün iniciada para rec_pan_amasado
+PASS Esc3 miembro 1: cocciÇün plato listo en la estaciÇün
+PASS Esc3 miembro 1: retiro al mostrador retiro del plato aceptado
+PASS Esc3 miembro 1: retiro al mostrador plato en el mostrador
+PASS Esc3 miembro 1: entrega cliente y mesa presentes
+PASS Esc3 miembro 1: entrega entrega solicitada a la mesa
+FAIL Esc3 miembro 1: entrega | System.TimeoutException: Timeout esperando: cliente comiendo
+  at VillaDelChef.EditorTools.ServicioE2EPlayModeRunner+<WaitFor>d__47.MoveNext () [0x00038] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\ServicioE2EPlayModeRunner.cs:843 
+  at VillaDelChef.EditorTools.ServicioE2EPlayModeRunner+<RunNested>d__25.MoveNext () [0x00041] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\ServicioE2EPlayModeRunner.cs:134 
+  at VillaDelChef.EditorTools.RestaurantPlayModeBatch.Tick () [0x000b3] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RestaurantPlayModeBatch.cs:144 
+FAIL sesiÇün incompleta o con errores

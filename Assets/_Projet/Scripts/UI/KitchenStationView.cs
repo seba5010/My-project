@@ -34,6 +34,20 @@ namespace VillaDelChef.UI
         private readonly List<KitchenReferenceGraphic> checks=new List<KitchenReferenceGraphic>();
         private readonly List<int> stepIndices=new List<int>();
         private bool lastPrep;
+        private Canvas rootCanvas;
+        private float nextStationLookup;
+        private (string name, int amount) ingredientKey;
+        private (int step, int count) promptKey;
+        private string ingredientLabel, stepPrompt;
+        private int lastSeconds = -1, lastGrace = -1;
+        private string graceLabel, destination, destinationLabel;
+        private Vector3 _lastClampCamPos;
+        private float _lastClampCamOrtho = -1f;
+        private Vector3 _lastClampStationPos;
+        private int _lastClampScreenW = -1;
+        private int _lastClampScreenH = -1;
+        private Rect _lastClampSafeArea;
+        private Camera _lastClampCamera;
 
         private void Awake()
         {
@@ -47,12 +61,19 @@ namespace VillaDelChef.UI
             station = appliance != null ? (IProductionFeedback)appliance : null;
         }
         private void Start(){Build();}
-        private void OnDisable(){if(root!=null)root.SetActive(false);}
-        private void OnDestroy(){if(root!=null)Destroy(root);}
+        private void OnDisable(){if(root!=null && root.activeSelf)root.SetActive(false);}
+        private void OnDestroy()
+        {
+            if (root == null) return;
+            if (Application.isPlaying) Destroy(root);
+            else DestroyImmediate(root);
+        }
         private void Build()
         {
+            lastSeconds = -1;
             root=new GameObject("StationActionBubbles",typeof(RectTransform),typeof(Canvas),typeof(GraphicRaycaster));
-            var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;canvas.sortingOrder=120;canvas.worldCamera=VillaDelChef.Core.MainCameraCache.Get();
+            rootCanvas=root.GetComponent<Canvas>();
+            var canvas=rootCanvas;canvas.renderMode=RenderMode.WorldSpace;canvas.sortingOrder=120;canvas.worldCamera=VillaDelChef.Core.MainCameraCache.Get();
             board=root.GetComponent<RectTransform>();board.sizeDelta=new Vector2(460,210);
             steps=K.Rect(board,"PreparationSteps",230,105,460,210);
             pointer=K.Shape(board,"ActiveStepPointer",230,30,72,37,KitchenGlyph.Arrow,K.Gold,new Color(1,0.61f,0.07f)).rectTransform;pointer.localRotation=Quaternion.Euler(0,0,-90);
@@ -67,11 +88,26 @@ namespace VillaDelChef.UI
             K.Shape(clockGroup,"HourHand",60,49,23,3,KitchenGlyph.Rounded,Color.white).radius=0;
             progressRing=K.Shape(clockGroup,"CountdownRing",49,49,96,96,KitchenGlyph.Ring,K.Gold);progressRing.thickness=5;
             timerText=K.Text(clockGroup,"Countdown",49,104,160,31,"",22,new Color(0.77f,0.93f,1));
-            roleButtons=K.Rect(board,"RoleChoices",230,191,270,31);
-            K.Button(roleButtons,"Chef",65,15,124,30,"Chef",()=>SelectRole(false),new Color(0.99f,0.97f,0.83f),new Color(0.77f,0.78f,0.65f));
-            K.Button(roleButtons,"Helper",205,15,124,30,"Ayudante",()=>SelectRole(true),new Color(0.99f,0.97f,0.83f),new Color(0.77f,0.78f,0.65f));
-            cancel=K.Button(board,"CancelPreparation",435,33,32,32,"×",()=>station.TaskOwner?.CancelTask(),new Color(0.95f,0.94f,0.81f),new Color(0.67f,0.69f,0.6f)).transform;
+            roleButtons=K.Rect(board,"RoleChoices",230,220,270,48);
+            var chefBtn=K.Button(roleButtons,"Chef",65,24,124,48,"Chef",()=>SelectRole(false),new Color(0.99f,0.97f,0.83f),new Color(0.77f,0.78f,0.65f));
+            AddTouchHitZone(chefBtn,124f,48f);
+            var helperBtn=K.Button(roleButtons,"Helper",205,24,124,48,"Ayudante",()=>SelectRole(true),new Color(0.99f,0.97f,0.83f),new Color(0.77f,0.78f,0.65f));
+            AddTouchHitZone(helperBtn,124f,48f);
+            cancel=K.Button(board,"CancelPreparation",435,33,48,48,"×",()=>{ if (station.TaskOwner is var kitchenActorRef && kitchenActorRef != null) kitchenActorRef.CancelTask(); },new Color(0.95f,0.94f,0.81f),new Color(0.67f,0.69f,0.6f)).transform;
+            cancel.SetAsLastSibling();
             root.SetActive(false);
+        }
+        private static void AddTouchHitZone(Button button,float width,float height)
+        {
+            if(button==null)return;
+            button.GetComponentInChildren<Text>(true).fontSize = 19;
+            var hitGo=new GameObject("TouchHitZone",typeof(RectTransform),typeof(Image));
+            hitGo.transform.SetParent(button.transform,false);
+            var rt=hitGo.GetComponent<RectTransform>();
+            rt.anchorMin=new Vector2(0.5f,0.5f);rt.anchorMax=new Vector2(0.5f,0.5f);rt.pivot=new Vector2(0.5f,0.5f);
+            rt.anchoredPosition=Vector2.zero;rt.sizeDelta=new Vector2(width,height);
+            var img=hitGo.GetComponent<Image>();img.color=new Color(0f,0f,0f,0f);img.raycastTarget=true;
+            hitGo.transform.SetAsFirstSibling();
         }
         private void RebuildSteps()
         {
@@ -86,6 +122,7 @@ namespace VillaDelChef.UI
                 float y=93+Mathf.Abs(i-(count-1)*0.5f)*13;
                 var button=K.CircleButton(steps,"Step_"+index,x,y,74,()=>station.AdvancePreparation(index),new Color(0.69f,0.7f,0.62f));
                 button.transition=Selectable.Transition.None;
+                button.navigation = new Navigation { mode = Navigation.Mode.None };
                 var group=button.gameObject.AddComponent<CanvasGroup>();stepGroups.Add(group);
                 stepButtons.Add(button);stepIndices.Add(index);stepRings.Add(button.targetGraphic as KitchenReferenceGraphic);
                 var reqs=builtRecipe!=null?builtRecipe.requiredIngredients:null;
@@ -111,73 +148,198 @@ namespace VillaDelChef.UI
         {
             foreach(var actor in KitchenActor.ActiveActors)
                 if(actor!=null&&(actor.GetComponent<Workers.WorkerController>()!=null)==helper){actor.Select();return;}
-            FloatingTextManager.Instance?.ShowWarning("No hay ayudante contratado",station.Object.transform.position+Vector3.up);
+            if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.ShowWarning("No hay ayudante contratado",station.Object.transform.position+Vector3.up);
         }
+        private void LayoutDishResult(bool showResult)
+        {
+            float height = showResult ? 248f : 210f;
+            if (board.sizeDelta.y == height) return;
+            board.sizeDelta = new Vector2(460, height);
+            caption.rectTransform.anchoredPosition = new Vector2(230, showResult ? -172 : -163);
+            _lastClampCamera = null;
+        }
+
         private void LateUpdate()
         {
-            if(root==null||station==null)return;
+            if(root==null)return;
+            // La interfaz no usa el operador de nulidad de Unity al destruir el componente.
+            if ((station as UnityEngine.Object) == null)
+            {
+                if (root.activeSelf) root.SetActive(false);
+                _lastClampCamera = null;
+                if (Time.unscaledTime < nextStationLookup) return;
+                station = GetComponent<IProductionFeedback>();
+                nextStationLookup = station == null ? Time.unscaledTime + 1f : 0f;
+                lastPrep = false;
+            }
+            if (station == null || station.Object == null)
+            {
+                if (root.activeSelf) root.SetActive(false);
+                _lastClampCamera = null;
+                return;
+            }
             // Autonomous workers never expose the player's manual ingredient buttons.
             bool isWorkerPreparing=station.State==StationState.Preparing && station.TaskOwner!=null &&
-                station.TaskOwner.GetComponent<VillaDelChef.Workers.WorkerController>()!=null;
+                station.TaskOwner.IsHelper;
             bool visible=!isWorkerPreparing && station.State!=StationState.Idle &&
                 (BuildManager.Instance==null||!BuildManager.Instance.isBuildMode);
-            root.SetActive(visible);if(!visible)return;
+            if (root.activeSelf != visible) root.SetActive(visible);
+            if (!visible) { _lastClampCamera = null; return; }
             var camera=VillaDelChef.Core.MainCameraCache.Get();
-            root.GetComponent<Canvas>().worldCamera=camera;
-            float scale=camera!=null?camera.orthographicSize*2f/Mathf.Max(360,Screen.height):0.01f;
-            // Fit the arc on narrow devices instead of letting the last bubble be clipped.
-            scale*=Mathf.Min(1f,Mathf.Max(1,Screen.width-16)/460f);
-            board.localScale=Vector3.one*scale;
-            board.position=station.Object.transform.position+Vector3.up*(0.65f+board.rect.height*scale*0.5f);
-            if(camera!=null)
+            if(rootCanvas==null)rootCanvas=root.GetComponent<Canvas>();
+            if(rootCanvas!=null && rootCanvas.worldCamera != camera)rootCanvas.worldCamera=camera;
+            LayoutDishResult(station.State == StationState.DishReady || station.State == StationState.Burnt);
+            Vector3 stationPos = station.Object.transform.position;
+            Vector3 camPos = camera != null ? camera.transform.position : Vector3.zero;
+            float camOrtho = camera != null ? camera.orthographicSize : 0f;
+            Rect safe = Screen.safeArea;
+            if (_lastClampCamera != camera || _lastClampStationPos != stationPos ||
+                _lastClampCamPos != camPos || !Mathf.Approximately(_lastClampCamOrtho, camOrtho) ||
+                _lastClampScreenW != Screen.width || _lastClampScreenH != Screen.height || _lastClampSafeArea != safe)
             {
-                var screen=camera.WorldToScreenPoint(board.position);
-                float pixelScale=scale*Screen.height/(camera.orthographicSize*2f);
-                Vector2 half=board.rect.size*pixelScale/2;
-                Rect safe=Screen.safeArea;
-                screen.x=Mathf.Clamp(screen.x,safe.xMin+half.x+4,Mathf.Max(safe.xMin+half.x+4,safe.xMax-half.x-4));
-                screen.y=Mathf.Clamp(screen.y,safe.yMin+half.y+4,Mathf.Max(safe.yMin+half.y+4,safe.yMax-half.y-4));
-                board.position=camera.ScreenToWorldPoint(screen);
+                _lastClampCamera = camera;
+                _lastClampStationPos = stationPos;
+                _lastClampCamPos = camPos;
+                _lastClampCamOrtho = camOrtho;
+                _lastClampScreenW = Screen.width;
+                _lastClampScreenH = Screen.height;
+                _lastClampSafeArea = safe;
+
+                float scale=camera!=null?camOrtho*2f/Mathf.Max(360,Screen.height):0.01f;
+                // Fit the arc on narrow devices instead of letting the last bubble be clipped.
+                scale*=Mathf.Min(1f,Mathf.Max(1,Screen.width-16)/460f);
+                board.localScale=Vector3.one*scale;
+                board.position=stationPos+Vector3.up*(0.65f+board.rect.height*scale*0.5f);
+                if(camera!=null)
+                {
+                    var screen=camera.WorldToScreenPoint(board.position);
+                    float pixelScale=scale*Screen.height/(camOrtho*2f);
+                    Vector2 half=board.rect.size*pixelScale/2;
+                    screen.x=Mathf.Clamp(screen.x,safe.xMin+half.x+4,Mathf.Max(safe.xMin+half.x+4,safe.xMax-half.x-4));
+                    screen.y=Mathf.Clamp(screen.y,safe.yMin+half.y+4,Mathf.Max(safe.yMin+half.y+4,safe.yMax-half.y-4));
+                    board.position=camera.ScreenToWorldPoint(screen);
+                }
             }
             bool prep=station.State==StationState.Preparing,ready=station.State==StationState.DishReady,burnt=station.State==StationState.Burnt;
             steps.gameObject.SetActive(prep);cancel.gameObject.SetActive(prep);
             dishAction.gameObject.SetActive(ready||burnt);clockGroup.gameObject.SetActive(!prep&&!ready&&!burnt);
             roleButtons.gameObject.SetActive(ready||burnt);
-            pointer.gameObject.SetActive(prep||ready);
+            bool canAdvance = prep && station.CanAdvancePreparation && station.PreparationStep < station.PreparationStepCount;
+            pointer.gameObject.SetActive(canAdvance || ready);
             stateText.gameObject.SetActive(prep);
             if(prep)
             {
                 if(!lastPrep||builtRecipe!=station.DisplayRecipe||builtPage!=station.PreparationStep/5)RebuildSteps();
                 for(int i=0;i<stepButtons.Count;i++)
                 {
-                    int index=stepIndices[i];bool active=index==station.PreparationStep,complete=index<station.PreparationStep;
-                    stepButtons[i].interactable=active&&station.IsPreparingAtStation;
+                    int index=stepIndices[i];bool active=canAdvance && index==station.PreparationStep,complete=index<station.PreparationStep;
+                    stepButtons[i].interactable = active;
+                    if (active && !UIInputFocusGuard.KitchenBlocksInput && Time.timeScale > 0 &&
+                        (HelperIntroDialogUI.Instance == null || !HelperIntroDialogUI.Instance.IsModalVisible) &&
+                        !UIInputFocusGuard.IsTextInputFocused &&
+                        (PhoneUIController.Instance == null || !PhoneUIController.Instance.BlocksWorldInput))
+                    {
+                        var events = UnityEngine.EventSystems.EventSystem.current;
+                        if (events != null && (events.currentSelectedGameObject == null ||
+                            !events.currentSelectedGameObject.activeInHierarchy ||
+                            events.currentSelectedGameObject != stepButtons[i].gameObject &&
+                            events.currentSelectedGameObject.transform.IsChildOf(steps)))
+                            events.SetSelectedGameObject(stepButtons[i].gameObject);
+                    }
                     stepGroups[i].alpha=active||complete?1f:0.5f;checks[i].gameObject.SetActive(complete);
-                    var ring=stepRings[i];ring.color=ring.lowerColor=active?K.Gold:complete?K.Green:new Color(0.68f,0.7f,0.64f);ring.SetVerticesDirty();
+                    var ring=stepRings[i];
+                    Color targetRingColor = active ? K.Gold : complete ? K.Green : new Color(0.68f, 0.7f, 0.64f);
+                    if (ring != null && (ring.color != targetRingColor || ring.lowerColor != targetRingColor))
+                    {
+                        ring.color = ring.lowerColor = targetRingColor;
+                        ring.SetVerticesDirty();
+                    }
                     stepButtons[i].transform.localScale=Vector3.one*(active?1.15f:0.88f);
-                    if(active)pointer.anchoredPosition=new Vector2(stepButtons[i].GetComponent<RectTransform>().anchoredPosition.x,-27+Mathf.Sin(Time.unscaledTime*4f)*5);
+                    if(active)pointer.anchoredPosition=new Vector2(((RectTransform)stepButtons[i].transform).anchoredPosition.x,-27+Mathf.Sin(Time.unscaledTime*4f)*5);
                 }
-                var reqs=station.DisplayRecipe?.requiredIngredients;
-                int current=station.PreparationStep;
-                string step=station.FinalAction;
-                if(reqs!=null&&current<reqs.Count&&reqs[current]?.ingredient!=null)step=$"{reqs[current].ingredient.ingredientName} ×{reqs[current].amount}";
-                caption.text=step;
-                stateText.text=station.IsPreparingAtStation?$"Toca el círculo iluminado · Paso {Mathf.Min(current+1,station.PreparationStepCount)}/{station.PreparationStepCount}":$"{station.TaskOwner?.Role ?? "Chef"} en camino…";
+                var reqs = builtRecipe != null ? builtRecipe.requiredIngredients : null;
+                int current = station.PreparationStep;
+                var req = reqs != null && current < reqs.Count ? reqs[current] : null;
+                if (req != null && req.ingredient != null)
+                {
+                    var key = (req.ingredient.ingredientName, req.amount);
+                    if (ingredientLabel == null || ingredientKey != key)
+                    {
+                        ingredientKey = key;
+                        ingredientLabel = $"{ingredientKey.name} ×{ingredientKey.amount}";
+                    }
+                    caption.text = ingredientLabel;
+                }
+                else caption.text = station.FinalAction;
+                if (canAdvance)
+                {
+                    int count = station.PreparationStepCount;
+                    if (stepPrompt == null || promptKey != (current, count))
+                    {
+                        promptKey = (current, count);
+                        stepPrompt = $"Toca el círculo iluminado · Paso {Mathf.Min(current + 1, count)}/{count}";
+                    }
+                    stateText.text = stepPrompt;
+                }
+                else stateText.text = station.IsPreparingAtStation ? "Preparando…" : "Chef en camino…";
             }
             else if(ready||burnt)
             {
                 dishIcon.sprite=station.DisplayRecipe!=null?(station.DisplayRecipe.finishedDishSprite!=null?station.DisplayRecipe.finishedDishSprite:station.DisplayRecipe.icon):null;dishIcon.enabled=dishIcon.sprite!=null;
                 dishIcon.color=burnt?new Color(0.23f,0.19f,0.16f):Color.white;
-                var rim=dishAction.targetGraphic as KitchenReferenceGraphic;rim.color=rim.lowerColor=burnt?new Color(0.9f,0.31f,0.19f):K.Green;rim.SetVerticesDirty();
+                var rim=dishAction.targetGraphic as KitchenReferenceGraphic;
+                Color targetRimColor = burnt ? new Color(0.9f, 0.31f, 0.19f) : K.Green;
+                if (rim != null && (rim.color != targetRimColor || rim.lowerColor != targetRimColor))
+                {
+                    rim.color = rim.lowerColor = targetRimColor;
+                    rim.SetVerticesDirty();
+                }
                 dishAction.interactable=station.TaskOwner==null;
                 pointer.anchoredPosition=new Vector2(230,-25+Mathf.Sin(Time.unscaledTime*4f)*5);
-                caption.text=burnt?"Se estropeó · Toca para limpiar":station.TaskOwner!=null?$"{station.TaskOwner.Role} viene a retirarlo":station.CanSpoil?$"¡Listo! Retirar en {K.Duration(Mathf.Max(0,station.GraceSeconds-station.ReadyAge))}":station is ApplianceWorkstation appliance?"¡Listo! Retirar · "+appliance.CurrentOperation?.Destination:station.DisplayRecipe?.outputIngredient!=null?"¡Listo! Retirar al inventario":"¡Listo! Toca para llevar al mesón";
+                if (burnt) caption.text = "Se estropeó · Toca para limpiar";
+                else if (station.TaskOwner != null)
+                    caption.text = station.TaskOwner.IsHelper ? "Ayudante viene a retirarlo" : "Chef viene a retirarlo";
+                else if (station.CanSpoil)
+                {
+                    int seconds = Mathf.CeilToInt(Mathf.Max(0, station.GraceSeconds - station.ReadyAge));
+                    if (seconds != lastGrace)
+                    {
+                        lastGrace = seconds;
+                        graceLabel = $"¡Listo! Retirar en {K.Duration(seconds)}";
+                    }
+                    caption.text = graceLabel;
+                }
+                else if (station is ApplianceWorkstation appliance)
+                {
+                    string target = appliance.CurrentOperation?.Destination;
+                    if (destinationLabel == null || destination != target)
+                    {
+                        destination = target;
+                        destinationLabel = "¡Listo! Retirar · " + target;
+                    }
+                    caption.text = destinationLabel;
+                }
+                else caption.text = station.DisplayRecipe != null && station.DisplayRecipe.outputIngredient != null
+                    ? "¡Listo! Retirar al inventario" : "¡Listo! Toca para llevar al mesón";
             }
             else
             {
                 caption.text=station.State==StationState.Cleaning?"Limpiando…":"";
-                timerText.text=station.State==StationState.Cooking?K.Duration(Mathf.Max(0,station.Duration-station.Elapsed)):"2 s";
-                progressRing.ringFill=station.Duration>0?Mathf.Clamp01(station.Elapsed/station.Duration):0;progressRing.SetVerticesDirty();
+                int seconds = station.State == StationState.Cooking
+                    ? Mathf.CeilToInt(Mathf.Max(0, station.Duration - station.Elapsed)) : 2;
+                if (seconds != lastSeconds)
+                {
+                    lastSeconds = seconds;
+                    timerText.text = K.Duration(seconds);
+                }
+                float targetFill = station.Duration > 0 ? Mathf.Clamp01(station.Elapsed / station.Duration) : 0f;
+                if (Mathf.Abs(progressRing.ringFill - targetFill) > 0.002f ||
+                    (targetFill <= 0f && progressRing.ringFill > 0f) ||
+                    (targetFill >= 1f && progressRing.ringFill < 1f))
+                {
+                    progressRing.ringFill = targetFill;
+                    progressRing.SetVerticesDirty();
+                }
             }
             lastPrep=prep;
         }

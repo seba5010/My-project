@@ -159,8 +159,8 @@ namespace VillaDelChef.URBAN
                 sr = gameObject.AddComponent<SpriteRenderer>();
             }
             
-            Sprite lampSprite = Resources.Load<Sprite>("Art/Environment/street_lamp_vicuna") 
-                ?? Resources.Load<Sprite>("street_lamp_vicuna");
+            Sprite lampSprite = (Resources.Load<Sprite>("Art/Environment/street_lamp_vicuna") is var spriteRef && spriteRef != null ? spriteRef 
+                : Resources.Load<Sprite>("street_lamp_vicuna"));
             if (lampSprite != null)
             {
                 sr.sprite = lampSprite;

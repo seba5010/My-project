@@ -305,10 +305,9 @@ namespace VillaDelChef.EditorTools
                 }
 
                 // Test 12: Ciclo de vida y limpieza profunda de pooling (Sección 45)
-                GameObject actorGO = new GameObject("Test_ActorForPool", typeof(RectTransform), typeof(Image), typeof(AmbientSpriteAnimator), typeof(AmbientCharacterActor));
+                GameObject actorGO = new GameObject("Test_ActorForPool", typeof(RectTransform), typeof(AmbientSpriteAnimator), typeof(AmbientCharacterActor));
                 actorGO.transform.SetParent(testRoot.transform, false);
                 AmbientCharacterActor testActor = actorGO.GetComponent<AmbientCharacterActor>();
-                testActor.characterImage = actorGO.GetComponent<Image>();
                 testActor.spriteAnimator = actorGO.GetComponent<AmbientSpriteAnimator>();
 
                 // Asignar character
@@ -379,6 +378,7 @@ namespace VillaDelChef.EditorTools
                     testPath.waypoints.Add(new AmbientWaypoint(Vector2.zero));
                     testActor.gameObject.SetActive(true);
                     testActor.Initialize(alexSO, testPath, null);
+                    testActor.SetAction(CharacterAction.Idle, CharacterDirection.Down);
 
                     Sprite[] idleFrames = alexSO.GetActionFrames(CharacterAction.Idle, CharacterDirection.Down);
                     Sprite expectedIdleFrame0 = idleFrames != null && idleFrames.Length > 0 ? idleFrames[0] : null;
@@ -410,7 +410,7 @@ namespace VillaDelChef.EditorTools
                 // Avanzar animación 4 frames completos
                 testActor.spriteAnimator.UpdateAnimation(0.5f);
                 Vector2 postAnimSize = actorRT.sizeDelta;
-                Vector2 postImgSize = testActor.characterImage.rectTransform.sizeDelta;
+                Vector2 postImgSize = testActor.characterImage.rectTransform.rect.size;
 
                 bool containerStable = initialSize == postAnimSize &&
                                        initialSize == postImgSize &&
@@ -428,39 +428,45 @@ namespace VillaDelChef.EditorTools
                     Debug.LogError($"[FALLÓ 15/16] Contenedor inestable o pivot incorrecto: initialSize={initialSize}, postAnimSize={postAnimSize}.");
                 }
 
-                // Test 16: Scale Range Safety & Depth Clamp (Tarea C & H)
-                // La altura visual calculada nunca puede caer bajo minVisualHeight (75 px) ni exceder maxVisualHeight (140 px)
-                actorRT.anchoredPosition = new Vector2(0f, -450f); // Near
-                // Invocar actualización de profundidad mediante reflexión o método
-                var depthMethod = typeof(AmbientCharacterActor).GetMethod("UpdateDepthScaleAndSorting", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-                depthMethod?.Invoke(testActor, null);
-                float nearHeight = testActor.CalculatedVisualHeight;
-
-                actorRT.anchoredPosition = new Vector2(0f, -120f); // Far
-                depthMethod?.Invoke(testActor, null);
-                float farHeight = testActor.CalculatedVisualHeight;
-
-                actorRT.anchoredPosition = new Vector2(0f, 1000f); // Extreme Far
-                depthMethod?.Invoke(testActor, null);
-                float extremeFarHeight = testActor.CalculatedVisualHeight;
-
-                actorRT.anchoredPosition = new Vector2(0f, -1000f); // Extreme Near
-                depthMethod?.Invoke(testActor, null);
-                float extremeNearHeight = testActor.CalculatedVisualHeight;
-
-                bool depthSafetyPass = nearHeight >= 110f && nearHeight <= 140f &&
-                                       farHeight >= 75f && farHeight <= 95f &&
-                                       extremeFarHeight >= 75f &&
-                                       extremeNearHeight <= 140f;
-
-                if (depthSafetyPass)
+                // Test 16. Misma celda y escala en las cuatro profundidades del menú.
+                bool uniform = AmbientCharacterActor.HasMenuFrames(alexSO);
+                foreach (float y in new[] { -450f, -120f, 1000f, -1000f })
                 {
-                    Debug.Log($"[PASÓ 16/16] Seguridad de Escala y Profundidad: Near={nearHeight:F1}px, Far={farHeight:F1}px, Clamped Bounds [{testActor.minVisualHeight}..{testActor.maxVisualHeight}] px.");
+                    var route = new AmbientPath();
+                    route.waypoints.Add(new AmbientWaypoint(new Vector2(0f, y)));
+                    route.waypoints.Add(new AmbientWaypoint(new Vector2(100f, y)));
+                    actorRT.localScale = Vector3.one * 0.8f;
+                    testActor.Initialize(alexSO, route, null);
+                    bool valid = testActor.AssignedCharacter == alexSO &&
+                        Mathf.Approximately(actorRT.anchoredPosition.y, y) &&
+                        actorRT.localScale == Vector3.one && testActor.VisualRoot.localScale == Vector3.one &&
+                        testActor.characterImage.rectTransform.localScale == Vector3.one &&
+                        actorRT.rect.size == new Vector2(128f, 128f) &&
+                        testActor.characterImage.rectTransform.rect.size == actorRT.rect.size &&
+                        Mathf.Approximately(testActor.CalculatedVisualHeight, 128f);
+                    if (!valid) Debug.LogError($"[16/16] Escala incorrecta en Y={y}, altura={testActor.CalculatedVisualHeight}");
+                    uniform &= valid;
+                }
+
+                var pending = new HashSet<string> { "bruno", "elena", "marina", "mauricio", "sofia" };
+                bool filterValid = true;
+                foreach (var candidate in spawner.AvailableFriends)
+                {
+                    if (!AmbientCharacterActor.HasMenuFrames(candidate))
+                    {
+                        filterValid = false;
+                        continue;
+                    }
+                    pending.Remove(candidate.characterID);
+                }
+                if (uniform && filterValid && pending.Count == 0)
+                {
+                    Debug.Log("[PASÓ 16/16] Escala unitaria en cuatro profundidades y cinco hojas reparadas disponibles.");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError($"[FALLÓ 16/16] Calibración de escala falló: near={nearHeight}, far={farHeight}, extremeFar={extremeFarHeight}, extremeNear={extremeNearHeight}.");
+                    Debug.LogError($"[FALLÓ 16/16] Escala uniforme={uniform}, filtro={filterValid}, hojas ausentes={string.Join(", ", pending)}");
                 }
 
                 // Test 17: Derived normalized dimensions divisible por 4 columnas (Fase 7.UI.C.1B)
@@ -822,10 +828,10 @@ namespace VillaDelChef.EditorTools
                         visualOffsetDoesNotAlterPath = false;
                         Debug.LogError($"[FALLÓ 28/32] ActorRoot cambió de posición al tener visualOffset: {testActor2.ActorRoot.anchoredPosition}");
                     }
-                    if (testActor2.VisualRoot != null && testActor2.VisualRoot.anchoredPosition != new Vector2(42f, -18f))
+                    if (testActor2.VisualRoot != null && testActor2.VisualRoot.anchoredPosition != new Vector2(0f, -6f))
                     {
                         visualOffsetDoesNotAlterPath = false;
-                        Debug.LogError($"[FALLÓ 28/32] VisualRoot no adoptó el visualOffset: {testActor2.VisualRoot.anchoredPosition}");
+                        Debug.LogError($"[FALLÓ 28/32] VisualRoot no mantuvo el apoyo canónico de pies (0,-6): {testActor2.VisualRoot.anchoredPosition}");
                     }
 
                     // Restaurar
@@ -837,30 +843,28 @@ namespace VillaDelChef.EditorTools
                 }
                 if (visualOffsetDoesNotAlterPath)
                 {
-                    Debug.Log("[PASÓ 28/32] (Test 37) Visual offset se aplica exclusivamente en VisualRoot sin alterar la posición lógica de ruta en ActorRoot.");
+                    Debug.Log("[PASÓ 28/32] (Test 37) El offset visual del perfil no altera la posición lógica de ruta y VisualRoot conserva el apoyo canónico de pies (0,-6).");
                     passedCount++;
                 }
 
-                // TEST 29 (Test 38): Body height runtime usa referenceBodyHeight, no canvas height
+                // TEST 29 (Test 38): Altura de cuerpo en runtime = celda canónica a escala unitaria uniforme.
                 bool bodyHeightRuntimeValid = false;
                 if (alexSO2 != null && alexSO2.extractionProfile != null)
                 {
                     testActor2.Initialize(alexSO2, null, null);
-                    float refH = alexSO2.ReferenceBodyPixelHeight;
-                    float expectedScale = testActor2.nearVisualHeight / refH;
-                    float expectedHeight = alexSO2.extractionProfile.normalizedCanvasHeight * expectedScale;
+                    float expectedHeight = alexSO2.normalMovementSprites[16].rect.size.y;
                     if (Mathf.Abs(testActor2.ActorRoot.sizeDelta.y - expectedHeight) < 0.5f)
                     {
                         bodyHeightRuntimeValid = true;
                     }
                     else
                     {
-                        Debug.LogError($"[FALLÓ 29/32] Altura calculada {testActor2.ActorRoot.sizeDelta.y} no coincide con escala corporal esperada {expectedHeight} (refBodyH={refH}).");
+                        Debug.LogError($"[FALLÓ 29/32] Altura calculada {testActor2.ActorRoot.sizeDelta.y} no coincide con la celda canónica {expectedHeight}.");
                     }
                 }
                 if (bodyHeightRuntimeValid)
                 {
-                    Debug.Log("[PASÓ 29/32] (Test 38) Cálculo de tamaño en runtime utiliza referenceBodyPixelHeight preservando la escala visual anatómica.");
+                    Debug.Log("[PASÓ 29/32] (Test 38) Altura de cuerpo en runtime igual a la celda canónica con escala unitaria uniforme.");
                     passedCount++;
                 }
 

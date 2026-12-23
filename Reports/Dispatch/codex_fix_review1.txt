@@ -1,0 +1,5 @@
+Proyecto Unity Villa del Chef (no ejecutes Unity). Corrige los hallazgos 1, 4 y 8 de tu revision Reports/L4_12/AGY/REVIEW_CAMBIOS_HOY.md:
+(1) SaveManager: un principal vacio pero JSON valido ({} o sin datos de juego) no debe aceptarse ni copiarse sobre el .bak; tratalo como corrupto y recupera el .bak. Define un criterio minimo de partida valida que no rechace saves antiguos legitimos.
+(4) StoryEpisodeService nunca se instancia: asegurar su creacion en el arranque del juego (RestaurantBootstrap, con el mismo patron que usa para otros managers faltantes), sin duplicarlo si ya existe.
+(8) DeliveryCounter: restaurar platos guardados no debe emitir OnDishReady (ni la ruta de desborde); solo las cocciones nuevas.
+NO toques BuildManager.cs (otro agente lo esta editando). Agrega tests EditMode para 1 y 8. Usa solo miembros public desde los tests (los tests estan en Assembly-CSharp-Editor sin InternalsVisibleTo). Compila con Roslyn: 0 errores en ambos ensamblados. PROHIBIDO git commit/push/reset/checkout/clean/stash/add, borrar, instalar, tocar arte. Informe breve en espanol en Reports/L4_12/AGY/FIX_REVIEW_1_4_8.md.

@@ -137,18 +137,18 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual(1, firstUnlocked.Count);
             Assert.AreEqual(1, PlayerPrefs.GetInt(HUDController.MiracleTaughtPrefKey, 0));
             Assert.IsTrue(hud.IsNotificationVisible, "Debe mostrarse el aviso de esquina al primer desbloqueo");
-            StringAssert.Contains("Don Mateo", hud.LastNotificationMessage);
+            StringAssert.Contains(TutorialManager.MentorName, hud.LastNotificationMessage);
             StringAssert.Contains("Manos Rápidas", hud.LastNotificationMessage);
             StringAssert.Contains("fatiga", hud.LastNotificationMessage.ToLowerInvariant());
             StringAssert.Contains("recarga", hud.LastNotificationMessage.ToLowerInvariant());
 
-            // Verificar anclaje en esquina superior derecha (nunca modal central R14)
+            // Verificar anclaje arriba al centro, bajo la barra y fuera del tracker (nunca modal central R14)
             FieldInfo panelField = typeof(HUDController).GetField("notificationPanel", BindingFlags.Instance | BindingFlags.NonPublic);
             GameObject bannerObj = panelField != null ? panelField.GetValue(hud) as GameObject : null;
-            Assert.IsNotNull(bannerObj, "El banner de esquina debe existir");
+            Assert.IsNotNull(bannerObj, "El banner de aviso debe existir");
             RectTransform bannerRect = bannerObj.GetComponent<RectTransform>();
-            Assert.AreEqual(Vector2.one, bannerRect.anchorMin);
-            Assert.AreEqual(Vector2.one, bannerRect.anchorMax);
+            Assert.AreEqual(new Vector2(0.5f, 1f), bannerRect.anchorMin);
+            Assert.AreEqual(new Vector2(0.5f, 1f), bannerRect.anchorMax);
 
             // Segundo desbloqueo NO debe repetir la enseñanza
             hud.ShowNotification("Aviso posterior", 2f);

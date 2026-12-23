@@ -65,14 +65,14 @@ namespace VillaDelChef.Customers
         [SerializeField] private float serviceBufferSeconds = 18f;
 
         /// <summary>
-        /// La paciencia efectiva nunca debe ser menor que el tiempo de cocción más el
+        /// La paciencia efectiva nunca debe ser menor que el tiempo real de preparación más el
         /// desplazamiento/entrega. Evita que un cliente impaciente pida una receta de 22 s
         /// con 30 s de paciencia y quede matemáticamente condenado (UAT-018).
         /// </summary>
-        public static float ComputePatienceForRecipe(float basePatienceSeconds, float cookTimeSeconds, float bufferSeconds)
+        public static float ComputePatienceForRecipe(float basePatienceSeconds, float preparationTimeSeconds, float bufferSeconds)
         {
             float basePatience = Mathf.Max(1f, basePatienceSeconds);
-            float required = Mathf.Max(0f, cookTimeSeconds) + Mathf.Max(0f, bufferSeconds);
+            float required = Mathf.Max(0f, preparationTimeSeconds) + Mathf.Max(0f, bufferSeconds);
             return Mathf.Max(basePatience, required);
         }
 
@@ -104,18 +104,35 @@ namespace VillaDelChef.Customers
         private int currentPathIndex = 0;
         private float moveSpeed = 2.5f;
         private bool patienceTimeoutHandled;
+        private float kitchenCheckRemaining;
+        private float kitchenDecayMultiplier = 1f;
+        private float nextMissingOrderWarningTime;
         private bool orderEventPublished;
         private bool paymentCommitted;
         private bool idleDialogueConsidered;
         private float idleDialogueTimer;
         private const float IdleDialogueDelaySeconds = 8f;
 
-        private const float OrderBubbleWorldScale = 0.48f;
-        private const float OrderIconWorldSize = 0.46f;
+        // La burbuja se dimensiona en proporción al ancho real del personaje, no con
+        // una escala mundial fija: una nube enorme sobre un chibi de 1.20 u se veía
+        // desproporcionada y empujaba el ícono fuera de sus límites.
+        private const float OrderBubbleWidthFactor = 1.05f;
+        private const float OrderBubbleMinWorldWidth = 0.55f;
+        private const float OrderBubbleMaxWorldWidth = 1.0f;
         private const float OrderBubbleHeadPadding = 0.12f;
+        private const float OrderIconBubbleRatio = 0.42f;
+        private const float OrderNameWorldCharacterSize = 0.09f;
+        private const float OrderRecipeWorldCharacterSize = 0.07f;
+        private const float OrderCountdownWorldCharacterSize = 0.06f;
 
         private float playerFocusUntilTime = 0f;
         private bool isDialogueActive = false;
+        private bool departureStarted;
+        private bool seatedPoseActive = false;
+        private float seatedVisualHeadOffset = -1f;
+        private float seatedVisualWidth = -1f;
+        private bool recipeNameVisibleInBubble = false;
+        private Vector3 patienceFillBaseScale = Vector3.one;
 
         public bool IsDialogueActive => isDialogueActive;
 
@@ -145,6 +162,12 @@ namespace VillaDelChef.Customers
         /// Cuando es atendido por el ayudante, las acciones son 100% directas y no despliegan modales de chat en pantalla.
         /// </summary>
         public bool attendedByWorker { get; set; } = false;
+
+        /// <summary>
+        /// Indica si este comensal llegó a completar su comida en esta visita.
+        /// Se usa para no otorgar afinidad de "comer juntos" cuando salió sin comer.
+        /// </summary>
+        public bool HadEatenMeal { get; set; }
 
         /// <summary>
         /// Muestra un texto en la burbuja de pensamiento del mundo sobre la cabeza del comensal sin abrir modal de pantalla.
@@ -203,7 +226,11 @@ namespace VillaDelChef.Customers
 
             if (currentState == CustomerState.DecidingOrder)
             {
-                FloatingTextManager.Instance?.Show("💭 Decidiendo qué pedir...", transform.position + Vector3.up * 1.5f, new Color(1f, 0.9f, 0.4f));
+                var decidingFloatingText = FloatingTextManager.Instance;
+                if (decidingFloatingText != null)
+                {
+                    decidingFloatingText.Show("💭 Decidiendo qué pedir...", transform.position + Vector3.up * 1.5f, new Color(1f, 0.9f, 0.4f));
+                }
                 return;
             }
 
@@ -222,21 +249,21 @@ namespace VillaDelChef.Customers
             if (currentState != CustomerState.WaitingForFood) return;
 
             var actor = KitchenActor.DefaultActor;
-            // 1. Si el chef o el ayudante lleva el plato en sus manos, entregarlo directamente
-            if (actor != null && actor.CarriedDish != null && actor.CarriedDish.recipeData != null && orderedDish != null)
+            // 1. Si el chef o el ayudante lleva el plato en sus manos (sin tarea activa), entregarlo directamente
+            if (actor != null && !actor.IsBusy && actor.CarriedDish != null && actor.CarriedDish.recipeData != null && orderedDish != null)
             {
                 if (actor.CarriedDish.recipeData.recipeID == orderedDish.recipeID)
                 {
                     DishInstance dish = actor.CarriedDish;
-                    if (ReceiveDish(dish))
+                    if (ReceiveDishFrom(dish, actor.GetComponent<Workers.WorkerController>()))
                     {
-                        if (assignedTable != null)
+                        actor.ConsumeCarriedDish(dish);
+                        GameEvents.TriggerDishDelivered(dish, assignedTable);
+                        var servedFloatingText = FloatingTextManager.Instance;
+                        if (servedFloatingText != null)
                         {
-                            var matchingOrder = assignedTable.FindUnreservedOrderForRecipe(dish.recipeData) 
-                                             ?? assignedTable.FindPendingOrderForRecipe(dish.recipeData);
-                            if (matchingOrder != null) assignedTable.FulfillDinerOrder(matchingOrder, dish);
+                            servedFloatingText.ShowSuccess($"¡Servido: {orderedDish.recipeName}!", transform.position + Vector3.up * 1.2f);
                         }
-                        FloatingTextManager.Instance?.ShowSuccess($"¡Servido: {orderedDish.recipeName}!", transform.position + Vector3.up * 1.2f);
                         return;
                     }
                 }
@@ -257,7 +284,12 @@ namespace VillaDelChef.Customers
 
             // 3. Recordatorio flotante si el plato aún no está cocinado e interacción directa de conversación
             OpenDirectConversationDialogue();
-            FloatingTextManager.Instance?.Show($"💭 ¡Quiere: {orderedDish?.recipeName}!", transform.position + Vector3.up * 1.5f, new Color(1f, 0.9f, 0.4f));
+            var reminderFloatingText = FloatingTextManager.Instance;
+            if (reminderFloatingText != null)
+            {
+                string wantedDishName = orderedDish != null ? orderedDish.recipeName : string.Empty;
+                reminderFloatingText.Show($"💭 ¡Quiere: {wantedDishName}!", transform.position + Vector3.up * 1.5f, new Color(1f, 0.9f, 0.4f));
+            }
         }
 
         /// <summary>
@@ -321,6 +353,10 @@ namespace VillaDelChef.Customers
             EnsureOrderBubbleVisual();
         }
 
+        private float _lastPatienceBarRatio = -1f;
+        private float _lastPatienceColorRatio = -1f;
+        private int _lastPatienceCountdownSecond = -1;
+
         private void Update()
         {
             // Segundos reales; el juego pausado no genera escucha ni propinas.
@@ -329,76 +365,126 @@ namespace VillaDelChef.Customers
             {
                 // Suave balanceo vertical (bobbing)
                 float bob = Mathf.Sin(Time.time * 2.8f) * 0.04f;
-                UpdateOrderBubbleLayout(bob);
+                UpdateOrderBubbleBobbingOrLayout(bob);
 
                 // Actualizar barra de paciencia
                 if (currentState == CustomerState.WaitingForFood && maxPatience > 0f)
                 {
                     float ratio = Mathf.Clamp01(currentPatience / maxPatience);
-                    if (patienceBarFillTransform != null)
+                    if (patienceBarFillTransform != null &&
+                        Mathf.Abs(ratio - _lastPatienceBarRatio) > 0.001f)
                     {
-                        patienceBarFillTransform.localScale = new Vector3(ratio, 1f, 1f);
+                        _lastPatienceBarRatio = ratio;
+                        patienceBarFillTransform.localScale = new Vector3(
+                            patienceFillBaseScale.x * ratio,
+                            patienceFillBaseScale.y,
+                            1f);
                     }
-                    if (patienceBarFillRenderer != null)
+                    if (patienceBarFillRenderer != null &&
+                        (Mathf.Abs(ratio - _lastPatienceColorRatio) > 0.004f ||
+                         (ratio <= 0f && _lastPatienceColorRatio > 0f) ||
+                         (ratio >= 1f && _lastPatienceColorRatio < 1f)))
                     {
+                        _lastPatienceColorRatio = ratio;
                         Color c = (ratio > 0.5f)
                             ? Color.Lerp(Color.yellow, new Color(0.2f, 0.85f, 0.35f), (ratio - 0.5f) * 2f)
                             : Color.Lerp(new Color(0.95f, 0.25f, 0.2f), Color.yellow, ratio * 2f);
                         patienceBarFillRenderer.color = c;
                     }
-                    patienceCountdownUI?.Refresh();
+                    if (patienceCountdownUI != null)
+                    {
+                        int currentSec = Mathf.Max(0, Mathf.FloorToInt(currentPatience));
+                        if (currentSec != _lastPatienceCountdownSecond)
+                        {
+                            _lastPatienceCountdownSecond = currentSec;
+                            patienceCountdownUI.Refresh();
+                        }
+                    }
                 }
+                else
+                {
+                    _lastPatienceBarRatio = -1f;
+                    _lastPatienceColorRatio = -1f;
+                    _lastPatienceCountdownSecond = -1;
+                }
+            }
+            else if (_lastPatienceCountdownSecond != -1)
+            {
+                _lastPatienceBarRatio = -1f;
+                _lastPatienceColorRatio = -1f;
+                _lastPatienceCountdownSecond = -1;
             }
         }
 
         // El jugador puede poner musica mientras llegan los clientes. Se cuenta
         // solo una escucha real de un genero compatible estando en una mesa.
         private string[] preferredMusicGenres = new string[0];
+        private string lastMusicGenre;
+        private string[] lastMusicPreferences;
+        private bool lastGenreMatched;
         private float musicListeningSeconds;
+        private readonly MusicVisitReactions musicReactions = new MusicVisitReactions();
+        private int reactedPlayback = -1;
+        private bool enjoyingMusic;
+        public float MusicListeningSeconds => musicListeningSeconds;
 
         private void TrackMusicEnjoyment(float elapsedSeconds)
         {
-            if (musicListeningSeconds >= MusicTasteTipPolicy.RequiredListeningSeconds) return;
             bool atTable = assignedTable != null && (currentState == CustomerState.WaitingForOrderTaking ||
                 currentState == CustomerState.WaitingForFood || currentState == CustomerState.Eating);
-            bool isEffective = MusicTasteTipPolicy.IsRadioPlaybackEffective(out string currentGenre);
-            musicListeningSeconds = MusicTasteTipPolicy.CountListeningSeconds(
-                musicListeningSeconds, elapsedSeconds, atTable, isEffective,
-                currentGenre, preferredMusicGenres);
+            VillaDelChef.Phone.VillaMusicTrack track = null;
+            int sequence = -1;
+            enjoyingMusic = atTable && elapsedSeconds > 0f &&
+                MusicTasteTipPolicy.TryGetEffectiveTrack(out track, out sequence) &&
+                MatchesMusicPreferences(track.genre);
+            musicListeningSeconds = MusicTasteTipPolicy.AccumulateListeningSeconds(
+                musicListeningSeconds, elapsedSeconds, enjoyingMusic);
+            if (!enjoyingMusic) return;
+            if (reactedPlayback == sequence) return;
+            reactedPlayback = sequence;
+            ReactToMusicTrack(track.title, track.artist, track.genre);
+        }
+
+        private bool MatchesMusicPreferences(string genre)
+        {
+            // Setup y el pool reemplazan el arreglo completo al cambiar de visita.
+            if (lastMusicPreferences != preferredMusicGenres || lastMusicGenre != genre)
+            {
+                lastGenreMatched = MusicTasteTipPolicy.IsGenreCompatible(genre, preferredMusicGenres);
+                lastMusicGenre = genre;
+                lastMusicPreferences = preferredMusicGenres;
+            }
+            return lastGenreMatched;
         }
 
         /// <summary>
         /// Reacción inmediata ante un cambio de canción desde el reproductor in-game (GDD Sección 19 y 20).
-        /// Si la canción coincide con su preferencia musical, emite feedback visual y eleva su satisfacción.
+        /// Si la canción coincide con su preferencia musical, emite feedback visual una vez por reproducción.
         /// </summary>
         public void ReactToMusicTrack(string title, string artist, string genre)
         {
-            if (string.IsNullOrEmpty(genre) || preferredMusicGenres == null || preferredMusicGenres.Length == 0) return;
-
-            bool matches = false;
-            for (int i = 0; i < preferredMusicGenres.Length; i++)
+            if (!enjoyingMusic || !gameObject.activeInHierarchy || !MatchesMusicPreferences(genre)) return;
+            if (!musicReactions.TryReact(title, artist, genre, preferredMusicGenres)) return;
+            string fallback = $"♪ ¡Le encanta {genre}!";
+            string characterId = characterAppearance != null ? characterAppearance.characterID : string.Empty;
+            string reaction = PersonalityDatabase.GetLine(characterId, PersonalityDatabase.MusicaGusta, fallback);
+            var musicFloatingText = UI.FloatingTextManager.Instance;
+            if (musicFloatingText != null)
             {
-                if (string.Equals(preferredMusicGenres[i], genre, System.StringComparison.OrdinalIgnoreCase))
-                {
-                    matches = true;
-                    break;
-                }
+                musicFloatingText.Show(reaction, transform.position + Vector3.up * 1.5f, new Color(0.95f, 0.45f, 0.95f));
             }
+        }
 
-            if (matches)
-            {
-                if (maxPatience > 0f)
-                {
-                    currentPatience = Mathf.Min(maxPatience, currentPatience + (maxPatience * 0.15f));
-                }
-                if (gameObject.activeInHierarchy)
-                {
-                    string fallback = $"♪ ¡Le encanta {genre}!";
-                    string characterId = characterAppearance != null ? characterAppearance.characterID : string.Empty;
-                    string reaction = PersonalityDatabase.GetLine(characterId, PersonalityDatabase.MusicaGusta, fallback);
-                    UI.FloatingTextManager.Instance?.Show(reaction, transform.position + Vector3.up * 1.5f, new Color(0.95f, 0.45f, 0.95f));
-                }
-            }
+        private static Sprite cachedOrderBubbleSprite;
+        private static Sprite cachedOrderBubbleFallbackSprite;
+        private static Sprite cachedPatienceBgSprite;
+        private static Sprite cachedPatienceFillSprite;
+
+        private static Sprite LoadUiSpriteCached(ref Sprite cache, string path)
+        {
+            if (cache == null)
+                cache = Resources.Load<Sprite>(path);
+            return cache;
         }
 
         public void EnsureOrderBubbleVisual()
@@ -416,11 +502,15 @@ namespace VillaDelChef.Customers
             {
                 orderBubble = new GameObject("OrderBubbleRoot");
                 orderBubble.transform.SetParent(transform, false);
-                CircleCollider2D bubbleCol = orderBubble.GetComponent<CircleCollider2D>();
-                if (bubbleCol == null) bubbleCol = orderBubble.AddComponent<CircleCollider2D>();
-                bubbleCol.isTrigger = true;
-                bubbleCol.radius = 1.4f;
-                bubbleCol.offset = new Vector2(0f, 1.6f);
+            }
+
+            // Directiva del propietario: burbujas, etiquetas y UI en mundo NUNCA
+            // llevan collider. Se retiran también los que dejaron versiones anteriores.
+            Collider2D bubbleCollider = orderBubble.GetComponent<Collider2D>();
+            if (bubbleCollider != null)
+            {
+                if (Application.isPlaying) Destroy(bubbleCollider);
+                else DestroyImmediate(bubbleCollider);
             }
 
             Transform bgTransform = orderBubble.transform.Find("BubbleBG");
@@ -438,8 +528,12 @@ namespace VillaDelChef.Customers
             }
             if (bgSR.sprite == null)
             {
-                bgSR.sprite = Resources.Load<Sprite>("UI/HUD/bubble_thought_customer")
-                           ?? Resources.Load<Sprite>("UI/Phone/ui_chat_bubble_in_9slice");
+                Sprite bubbleSprite = LoadUiSpriteCached(ref cachedOrderBubbleSprite, "UI/HUD/bubble_thought_customer");
+                if (bubbleSprite == null)
+                {
+                    bubbleSprite = LoadUiSpriteCached(ref cachedOrderBubbleFallbackSprite, "UI/Phone/ui_chat_bubble_in_9slice");
+                }
+                bgSR.sprite = bubbleSprite;
             }
             ConfigureBubbleRenderer(bgSR, 20);
 
@@ -489,7 +583,7 @@ namespace VillaDelChef.Customers
             }
             if (patienceBgRenderer.sprite == null)
             {
-                patienceBgRenderer.sprite = Resources.Load<Sprite>("UI/HUD/bubble_patience_bg");
+                patienceBgRenderer.sprite = LoadUiSpriteCached(ref cachedPatienceBgSprite, "UI/HUD/bubble_patience_bg");
             }
             ConfigureBubbleRenderer(patienceBgRenderer, 21);
 
@@ -508,7 +602,7 @@ namespace VillaDelChef.Customers
             }
             if (patienceBarFillRenderer.sprite == null)
             {
-                patienceBarFillRenderer.sprite = Resources.Load<Sprite>("UI/HUD/bubble_patience_fill");
+                patienceBarFillRenderer.sprite = LoadUiSpriteCached(ref cachedPatienceFillSprite, "UI/HUD/bubble_patience_fill");
             }
             patienceBarFillRenderer.color = new Color(0.2f, 0.85f, 0.35f);
             patienceBarFillTransform = fillTransform;
@@ -534,20 +628,145 @@ namespace VillaDelChef.Customers
                 col.radius = 0.6f;
                 col.offset = new Vector2(0f, 0.6f);
             }
+            // El comensal es un actor, no un obstáculo: su collider sirve para
+            // interacción (raycast) y jamás debe bloquear al jugador.
+            col.isTrigger = true;
 
             UpdateOrderBubbleText();
             UpdateOrderBubbleLayout(0f);
         }
 
+        private GameObject _cachedBubbleOwner;
+        private Transform _cachedBubbleBgTransform;
+        private SpriteRenderer _cachedBubbleBgRenderer;
+        private Transform _cachedOrderIconTransform;
+        private Transform _cachedPatienceTransform;
+        private Transform _cachedBarBgTransform;
+        private SpriteRenderer _cachedBarBgRenderer;
+        private readonly List<SpriteRenderer> _cachedBubbleRenderers = new List<SpriteRenderer>(8);
+        private bool _hasBubbleLayoutCache;
+        private Vector3 _cachedBubbleBaseLocalPos;
+        private Vector3 _cachedBubbleBobLocalStep;
+        private Sprite _lastBubbleLayoutSprite;
+        private Sprite _lastBubbleLayoutIconSprite;
+        private float _lastBubbleLayoutScaleX;
+        private float _lastBubbleLayoutScaleY;
+        private bool _lastBubbleLayoutSeated;
+        private CustomerState _lastBubbleLayoutState;
+        private bool _lastBubbleLayoutDialogue;
+        private bool _lastBubbleLayoutPatienceBarActive;
+        private bool _lastBubbleLayoutRecipeVisible;
+        private string _lastBubbleLayoutRecipeText;
+        private Vector3 _lastBubbleLayoutPos;
+        private int _lastBubbleSortingBase = int.MinValue;
+        private Vector3 _lastNeighborBubbleOffset;
+        private float _nextNeighborBubbleCheckTime;
+        private int _lastNeighborBubbleCustomerCount = -1;
+
+        private static readonly List<CustomerController> _activeBubbleCustomers = new List<CustomerController>(16);
+        private const float NeighborBubbleMinHorizSep = 0.85f;
+        private const float NeighborBubbleMinVertSep = 0.85f;
+        private const float NeighborBubbleVerticalStep = 0.65f;
+
+        private void EnsureBubbleChildCache()
+        {
+            if (orderBubble == null) return;
+            if (_cachedBubbleOwner == orderBubble && _cachedBubbleBgTransform != null) return;
+
+            _cachedBubbleOwner = orderBubble;
+            _cachedBubbleBgTransform = orderBubble.transform.Find("BubbleBG");
+            _cachedBubbleBgRenderer = _cachedBubbleBgTransform != null ? _cachedBubbleBgTransform.GetComponent<SpriteRenderer>() : null;
+            _cachedOrderIconTransform = orderBubble.transform.Find("OrderIcon");
+            _cachedPatienceTransform = orderBubble.transform.Find("PatienceBarRoot");
+            _cachedBarBgTransform = _cachedPatienceTransform != null ? _cachedPatienceTransform.Find("PBarBG") : null;
+            _cachedBarBgRenderer = _cachedBarBgTransform != null ? _cachedBarBgTransform.GetComponent<SpriteRenderer>() : null;
+            _cachedBubbleRenderers.Clear();
+            orderBubble.GetComponentsInChildren(true, _cachedBubbleRenderers);
+            _hasBubbleLayoutCache = false;
+        }
+
+        private string VisibleRecipeText =>
+            recipeNameVisibleInBubble && recipeNameText != null ? recipeNameText.text : null;
+
+        private void UpdateOrderBubbleBobbingOrLayout(float bobOffset)
+        {
+            if (orderBubble == null) return;
+            EnsureBubbleChildCache();
+
+            SpriteRenderer visualRenderer = ResolveCharacterRenderer();
+            Sprite currentSprite = visualRenderer != null ? visualRenderer.sprite : null;
+            Sprite currentIconSprite = orderIconRenderer != null ? orderIconRenderer.sprite : null;
+            Vector3 lossy = transform.lossyScale;
+            Vector3 pos = transform.position;
+
+            bool patienceBarActive = patienceBar != null && patienceBar.activeSelf;
+            string recipeText = VisibleRecipeText;
+            bool shouldRefreshNeighbor = !_hasBubbleLayoutCache ||
+                _lastBubbleLayoutSeated != seatedPoseActive ||
+                _lastBubbleLayoutState != currentState ||
+                _lastNeighborBubbleCustomerCount != _activeBubbleCustomers.Count ||
+                Mathf.Abs(pos.x - _lastBubbleLayoutPos.x) > 0.02f ||
+                Mathf.Abs(pos.y - _lastBubbleLayoutPos.y) > 0.02f ||
+                Time.unscaledTime >= _nextNeighborBubbleCheckTime;
+            Vector3 neighborOffset;
+            if (shouldRefreshNeighbor)
+            {
+                neighborOffset = ComputeNeighborBubbleOffset();
+                _lastNeighborBubbleCustomerCount = _activeBubbleCustomers.Count;
+                _nextNeighborBubbleCheckTime = Time.unscaledTime + 0.15f;
+            }
+            else
+            {
+                neighborOffset = _lastNeighborBubbleOffset;
+            }
+            int bubbleBaseOrder = GetBubbleBaseSortingOrder();
+            bool needsFullLayout = !_hasBubbleLayoutCache ||
+                _lastBubbleLayoutSprite != currentSprite ||
+                _lastBubbleLayoutIconSprite != currentIconSprite ||
+                _lastBubbleLayoutSeated != seatedPoseActive ||
+                _lastBubbleLayoutState != currentState ||
+                _lastBubbleLayoutDialogue != isDialogueActive ||
+                _lastBubbleLayoutPatienceBarActive != patienceBarActive ||
+                _lastBubbleLayoutRecipeVisible != recipeNameVisibleInBubble ||
+                !string.Equals(_lastBubbleLayoutRecipeText, recipeText) ||
+                _lastBubbleSortingBase != bubbleBaseOrder ||
+                (neighborOffset - _lastNeighborBubbleOffset).sqrMagnitude > 0.0001f ||
+                Mathf.Abs(lossy.x - _lastBubbleLayoutScaleX) > 0.001f ||
+                Mathf.Abs(lossy.y - _lastBubbleLayoutScaleY) > 0.001f ||
+                Mathf.Abs(pos.x - _lastBubbleLayoutPos.x) > 0.001f ||
+                Mathf.Abs(pos.y - _lastBubbleLayoutPos.y) > 0.001f;
+
+            if (needsFullLayout)
+            {
+                UpdateOrderBubbleLayout(bobOffset);
+                return;
+            }
+
+            orderBubble.transform.localPosition = _cachedBubbleBaseLocalPos + _cachedBubbleBobLocalStep * bobOffset;
+        }
+
         private void NormalizeIconScale(SpriteRenderer iconRenderer, Sprite iconSprite)
         {
-            if (iconRenderer == null || iconSprite == null) return;
+            if (iconRenderer == null || iconSprite == null || orderBubble == null) return;
+            EnsureBubbleChildCache();
+
+            SpriteRenderer bgRenderer = _cachedBubbleBgRenderer;
+            float bubbleLocalWidth = (bgRenderer != null && bgRenderer.sprite != null)
+                ? bgRenderer.sprite.bounds.size.x
+                : 2f;
+            float bubbleLocalHeight = (bgRenderer != null && bgRenderer.sprite != null)
+                ? bgRenderer.sprite.bounds.size.y
+                : 2f;
+
+            Vector3 bubbleLossy = orderBubble.transform.lossyScale;
+            float bubbleWorldWidth = bubbleLocalWidth * Mathf.Abs(bubbleLossy.x);
+            float bubbleWorldHeight = bubbleLocalHeight * Mathf.Abs(bubbleLossy.y);
+            float iconWorldSize = Mathf.Min(bubbleWorldWidth, bubbleWorldHeight) * OrderIconBubbleRatio;
+
             float maxDim = Mathf.Max(iconSprite.bounds.size.x, iconSprite.bounds.size.y);
-            float parentScale = orderBubble != null
-                ? Mathf.Max(Mathf.Abs(orderBubble.transform.lossyScale.x), Mathf.Abs(orderBubble.transform.lossyScale.y))
-                : 1f;
+            float parentScale = Mathf.Max(Mathf.Abs(bubbleLossy.x), Mathf.Abs(bubbleLossy.y));
             float factor = (maxDim > 0.001f && parentScale > 0.001f)
-                ? OrderIconWorldSize / (maxDim * parentScale)
+                ? iconWorldSize / (maxDim * parentScale)
                 : 1f;
             iconRenderer.transform.localScale = new Vector3(factor, factor, 1f);
         }
@@ -556,49 +775,223 @@ namespace VillaDelChef.Customers
         {
             EnsureOrderBubbleVisual();
             UpdateOrderBubbleLayout(0f);
-            UpdateOrderBubbleText();
 
-            if (orderIconRenderer == null) return;
-
-            Sprite dishSprite = GetOrderDisplaySprite();
-            orderIconRenderer.sprite = dishSprite;
-            orderIconRenderer.enabled = dishSprite != null;
-            if (dishSprite != null)
+            if (orderIconRenderer != null)
             {
-                NormalizeIconScale(orderIconRenderer, dishSprite);
+                Sprite dishSprite = GetOrderDisplaySprite();
+                orderIconRenderer.sprite = dishSprite;
+                orderIconRenderer.enabled = dishSprite != null;
+                if (dishSprite != null)
+                {
+                    NormalizeIconScale(orderIconRenderer, dishSprite);
+                }
             }
+
+            UpdateOrderBubbleText();
         }
 
         private void UpdateOrderBubbleLayout(float bobOffset)
         {
             if (orderBubble == null) return;
+            EnsureBubbleChildCache();
 
-            float parentScaleX = Mathf.Abs(transform.lossyScale.x) > 0.0001f ? transform.lossyScale.x : 1f;
-            float parentScaleY = Mathf.Abs(transform.lossyScale.y) > 0.0001f ? transform.lossyScale.y : 1f;
+            float parentScaleX = Mathf.Max(0.0001f, Mathf.Abs(transform.lossyScale.x));
+            float parentScaleY = Mathf.Max(0.0001f, Mathf.Abs(transform.lossyScale.y));
+
+            SpriteRenderer visualRenderer = ResolveCharacterRenderer();
+            float characterWidth = 0.7f;
+            if (seatedPoseActive && seatedVisualWidth > 0f)
+            {
+                characterWidth = seatedVisualWidth;
+            }
+            else if (visualRenderer != null && visualRenderer.enabled && visualRenderer.sprite != null)
+            {
+                Bounds characterBounds = visualRenderer.bounds;
+                if (characterBounds.size.x > 0.05f) characterWidth = characterBounds.size.x;
+            }
+
+            SpriteRenderer bgRenderer = _cachedBubbleBgRenderer;
+            Vector2 bubbleLocalSize = (bgRenderer != null && bgRenderer.sprite != null)
+                ? (Vector2)bgRenderer.sprite.bounds.size
+                : new Vector2(2f, 2f);
+            Vector3 bubbleLocalCenter = (bgRenderer != null && bgRenderer.sprite != null)
+                ? bgRenderer.sprite.bounds.center
+                : Vector3.zero;
+
+            // Nube proporcional al ancho del personaje (no una nube gigante fija).
+            float targetWorldWidth = Mathf.Clamp(
+                characterWidth * OrderBubbleWidthFactor,
+                OrderBubbleMinWorldWidth,
+                OrderBubbleMaxWorldWidth);
+            float bubbleScale = bubbleLocalSize.x > 0.001f ? targetWorldWidth / bubbleLocalSize.x : 1f;
+
             orderBubble.transform.localScale = new Vector3(
-                OrderBubbleWorldScale / parentScaleX,
-                OrderBubbleWorldScale / parentScaleY,
+                bubbleScale / parentScaleX,
+                bubbleScale / parentScaleY,
                 1f);
             orderBubble.transform.rotation = Quaternion.identity;
 
-            SpriteRenderer visualRenderer = ResolveCharacterRenderer();
-            Vector3 worldAnchor = transform.position + Vector3.up * (Characters.CharacterAppearanceController.TargetWorldHeight + OrderBubbleHeadPadding + bobOffset);
-            if (visualRenderer != null && visualRenderer.enabled && visualRenderer.sprite != null)
+            LayoutOrderIcon(bubbleLocalSize, bubbleLocalCenter);
+            LayoutPatienceBar(bubbleLocalSize, bubbleLocalCenter);
+            LayoutBubbleTexts(bubbleLocalSize, bubbleLocalCenter);
+
+            Vector3 baseWorldAnchor = transform.position + Vector3.up * (Characters.CharacterAppearanceController.TargetWorldHeight + OrderBubbleHeadPadding);
+            if (seatedPoseActive && seatedVisualHeadOffset > 0f)
             {
-                worldAnchor.x = visualRenderer.bounds.center.x;
-                worldAnchor.y = visualRenderer.bounds.max.y + OrderBubbleHeadPadding + GetBubbleBottomOffset() + bobOffset;
+                // Ancla con la silueta normal cacheada: la celda Extended es 8x8 u
+                // y su tope superior dejaría la burbuja flotando muy arriba.
+                baseWorldAnchor.x = transform.position.x;
+                baseWorldAnchor.y = transform.position.y + seatedVisualHeadOffset
+                    + OrderBubbleHeadPadding + GetBubbleBottomOffset();
             }
-            worldAnchor.z = transform.position.z;
-            orderBubble.transform.localPosition = transform.InverseTransformPoint(worldAnchor);
+            else if (visualRenderer != null && visualRenderer.enabled && visualRenderer.sprite != null)
+            {
+                baseWorldAnchor.x = visualRenderer.bounds.center.x;
+                baseWorldAnchor.y = visualRenderer.bounds.max.y + OrderBubbleHeadPadding + GetBubbleBottomOffset();
+            }
+            Vector3 neighborOffset = ComputeNeighborBubbleOffset();
+            baseWorldAnchor += neighborOffset;
+            baseWorldAnchor.z = transform.position.z;
+
+            UpdateOrderBubbleSortingOrder();
+
+            _cachedBubbleBaseLocalPos = transform.InverseTransformPoint(baseWorldAnchor);
+            _cachedBubbleBobLocalStep = transform.InverseTransformVector(Vector3.up);
+            _lastBubbleLayoutSprite = visualRenderer != null ? visualRenderer.sprite : null;
+            _lastBubbleLayoutIconSprite = orderIconRenderer != null ? orderIconRenderer.sprite : null;
+            _lastBubbleLayoutScaleX = transform.lossyScale.x;
+            _lastBubbleLayoutScaleY = transform.lossyScale.y;
+            _lastBubbleLayoutSeated = seatedPoseActive;
+            _lastBubbleLayoutState = currentState;
+            _lastBubbleLayoutDialogue = isDialogueActive;
+            _lastBubbleLayoutPatienceBarActive = patienceBar != null && patienceBar.activeSelf;
+            _lastBubbleLayoutRecipeVisible = recipeNameVisibleInBubble;
+            _lastBubbleLayoutRecipeText = VisibleRecipeText;
+            _lastBubbleLayoutPos = transform.position;
+            _lastNeighborBubbleOffset = neighborOffset;
+            _lastNeighborBubbleCustomerCount = _activeBubbleCustomers.Count;
+            _nextNeighborBubbleCheckTime = Time.unscaledTime + 0.15f;
+            _hasBubbleLayoutCache = true;
+
+            orderBubble.transform.localPosition = _cachedBubbleBaseLocalPos + _cachedBubbleBobLocalStep * bobOffset;
+        }
+
+        /// <summary>
+        /// Coloca el ícono del plato centrado dentro de la nube (nunca flotando fuera).
+        /// </summary>
+        private void LayoutOrderIcon(Vector2 bubbleLocalSize, Vector3 bubbleLocalCenter)
+        {
+            if (orderBubble == null) return;
+            EnsureBubbleChildCache();
+            Transform iconTransform = _cachedOrderIconTransform;
+            if (iconTransform == null) return;
+
+            iconTransform.localPosition = new Vector3(
+                bubbleLocalCenter.x,
+                bubbleLocalCenter.y + bubbleLocalSize.y * 0.08f,
+                0f);
+
+            if (orderIconRenderer != null && orderIconRenderer.sprite != null)
+            {
+                NormalizeIconScale(orderIconRenderer, orderIconRenderer.sprite);
+            }
+        }
+
+        /// <summary>
+        /// Pega la barra de paciencia al borde inferior de la nube sin taparla y
+        /// mantiene legible el contador mm:ss que cuelga de ella.
+        /// </summary>
+        private void LayoutPatienceBar(Vector2 bubbleLocalSize, Vector3 bubbleLocalCenter)
+        {
+            if (orderBubble == null) return;
+            EnsureBubbleChildCache();
+            Transform patienceTransform = _cachedPatienceTransform;
+            if (patienceTransform == null) return;
+
+            SpriteRenderer barBgRenderer = _cachedBarBgRenderer;
+            float barHalfHeight = (barBgRenderer != null && barBgRenderer.sprite != null)
+                ? barBgRenderer.sprite.bounds.size.y * 0.5f
+                : 0.15f;
+
+            patienceTransform.localPosition = new Vector3(
+                bubbleLocalCenter.x,
+                bubbleLocalCenter.y - bubbleLocalSize.y * 0.5f - barHalfHeight - 0.02f,
+                0f);
+
+            if (patienceBarFillTransform != null && patienceBarFillRenderer != null && patienceBarFillRenderer.sprite != null)
+            {
+                float barWidth = (barBgRenderer != null && barBgRenderer.sprite != null)
+                    ? barBgRenderer.sprite.bounds.size.x
+                    : 1f;
+                float fillWidth = patienceBarFillRenderer.sprite.bounds.size.x;
+                patienceFillBaseScale = new Vector3(
+                    fillWidth > 0.0001f ? barWidth / fillWidth : 1f,
+                    1f,
+                    1f);
+                float bgLeft = (barBgRenderer != null && barBgRenderer.sprite != null)
+                    ? barBgRenderer.sprite.bounds.min.x
+                    : -barWidth * 0.5f;
+                float fillLeft = patienceBarFillRenderer.sprite.bounds.min.x * patienceFillBaseScale.x;
+                patienceBarFillTransform.localPosition = new Vector3(bgLeft - fillLeft, 0f, 0f);
+            }
+
+            if (patienceCountdownUI != null && patienceCountdownUI.CountdownText != null)
+            {
+                TextMesh countdown = patienceCountdownUI.CountdownText;
+                float bubbleLossy = Mathf.Max(0.0001f, Mathf.Abs(orderBubble.transform.lossyScale.y));
+                float inverse = 1f / bubbleLossy;
+                countdown.transform.localScale = new Vector3(inverse, inverse, 1f);
+                countdown.characterSize = OrderCountdownWorldCharacterSize;
+                countdown.transform.localPosition = new Vector3(0f, -(barHalfHeight + 0.08f * inverse), 0f);
+            }
+        }
+
+        /// <summary>
+        /// Mantiene el nombre del cliente legible en el mundo y el texto secundario
+        /// dentro de la nube solo cuando no hay ícono de plato.
+        /// </summary>
+        private void LayoutBubbleTexts(Vector2 bubbleLocalSize, Vector3 bubbleLocalCenter)
+        {
+            if (orderBubble == null) return;
+            float bubbleLossy = Mathf.Max(0.0001f, Mathf.Abs(orderBubble.transform.lossyScale.y));
+            float inverse = 1f / bubbleLossy;
+
+            if (customerNameText != null)
+            {
+                Transform nameTransform = customerNameText.transform;
+                nameTransform.localScale = new Vector3(inverse, inverse, 1f);
+                customerNameText.characterSize = OrderNameWorldCharacterSize;
+                float nameWorldY = (bubbleLocalCenter.y + bubbleLocalSize.y * 0.5f) * bubbleLossy
+                    + 0.08f + OrderNameWorldCharacterSize * 0.5f;
+                nameTransform.localPosition = new Vector3(0f, nameWorldY * inverse, 0f);
+            }
+
+            if (recipeNameText != null)
+            {
+                bool shouldShow = recipeNameVisibleInBubble && !isDialogueActive;
+                recipeNameText.gameObject.SetActive(shouldShow);
+                if (shouldShow)
+                {
+                    Transform recipeTransform = recipeNameText.transform;
+                    recipeTransform.localScale = new Vector3(inverse, inverse, 1f);
+                    recipeNameText.characterSize = OrderRecipeWorldCharacterSize;
+                    recipeTransform.localPosition = new Vector3(
+                        bubbleLocalCenter.x,
+                        bubbleLocalCenter.y - bubbleLocalSize.y * 0.08f,
+                        0f);
+                }
+            }
         }
 
         private float GetBubbleBottomOffset()
         {
+            EnsureBubbleChildCache();
             float bottomOffset = 0f;
-            SpriteRenderer[] bubbleRenderers = orderBubble.GetComponentsInChildren<SpriteRenderer>(true);
-            foreach (SpriteRenderer renderer in bubbleRenderers)
+            for (int i = 0; i < _cachedBubbleRenderers.Count; i++)
             {
+                SpriteRenderer renderer = _cachedBubbleRenderers[i];
                 if (renderer == null || renderer.sprite == null) continue;
+                if (!renderer.enabled || !renderer.gameObject.activeInHierarchy) continue;
                 bottomOffset = Mathf.Max(bottomOffset, orderBubble.transform.position.y - renderer.bounds.min.y);
             }
             return bottomOffset;
@@ -652,6 +1045,23 @@ namespace VillaDelChef.Customers
                     ? "¡Tomar Pedido!"
                     : (orderedDish != null ? orderedDish.recipeName : string.Empty);
             }
+            UpdateBubbleContentVisibility();
+        }
+
+        /// <summary>
+        /// El texto secundario solo se muestra dentro de la nube cuando no hay
+        /// ícono de plato: evita la nube vacía y el texto ilegible superpuesto.
+        /// </summary>
+        private void UpdateBubbleContentVisibility()
+        {
+            bool hasIcon = orderIconRenderer != null && orderIconRenderer.enabled && orderIconRenderer.sprite != null;
+            recipeNameVisibleInBubble = !hasIcon
+                && recipeNameText != null
+                && !string.IsNullOrEmpty(recipeNameText.text);
+            if (recipeNameText != null)
+            {
+                recipeNameText.gameObject.SetActive(recipeNameVisibleInBubble && !isDialogueActive);
+            }
         }
 
         private string GetCustomerDisplayName()
@@ -702,6 +1112,65 @@ namespace VillaDelChef.Customers
             return textMesh;
         }
 
+        private int GetBubbleBaseSortingOrder()
+        {
+            SpriteRenderer visualRenderer = ResolveCharacterRenderer();
+            int charOrder = visualRenderer != null ? visualRenderer.sortingOrder : 0;
+            // Siempre por encima de muebles y personaje, pero por debajo de la interfaz (Canvases >= 190).
+            return Mathf.Clamp(Mathf.Max(20, charOrder + 10), 20, 170);
+        }
+
+        private void UpdateOrderBubbleSortingOrder()
+        {
+            if (orderBubble == null) return;
+            int baseOrder = GetBubbleBaseSortingOrder();
+            if (_lastBubbleSortingBase == baseOrder) return;
+            _lastBubbleSortingBase = baseOrder;
+
+            EnsureBubbleChildCache();
+            if (_cachedBubbleBgRenderer != null) ConfigureBubbleRenderer(_cachedBubbleBgRenderer, baseOrder);
+            if (_cachedBarBgRenderer != null) ConfigureBubbleRenderer(_cachedBarBgRenderer, baseOrder + 1);
+            if (orderIconRenderer != null) ConfigureBubbleRenderer(orderIconRenderer, baseOrder + 2);
+            if (patienceBarFillRenderer != null) ConfigureBubbleRenderer(patienceBarFillRenderer, baseOrder + 3);
+            if (recipeNameText != null) ConfigureBubbleRenderer(recipeNameText.GetComponent<MeshRenderer>(), baseOrder + 4);
+            if (customerNameText != null) ConfigureBubbleRenderer(customerNameText.GetComponent<MeshRenderer>(), baseOrder + 5);
+            if (patienceCountdownUI != null) patienceCountdownUI.SyncSorting();
+            Transform narrative = orderBubble.transform.Find("NarrativeDialogueText");
+            if (narrative != null) ConfigureBubbleRenderer(narrative.GetComponent<MeshRenderer>(), baseOrder + 6);
+        }
+
+        private Vector3 ComputeNeighborBubbleOffset()
+        {
+            if (orderBubble == null || !orderBubble.activeInHierarchy) return Vector3.zero;
+            if (!_activeBubbleCustomers.Contains(this)) _activeBubbleCustomers.Add(this);
+
+            int stackIndex = 0;
+            Vector3 myPos = transform.position;
+            int myIdx = _activeBubbleCustomers.IndexOf(this);
+            for (int i = _activeBubbleCustomers.Count - 1; i >= 0; i--)
+            {
+                CustomerController other = _activeBubbleCustomers[i];
+                if (other == null)
+                {
+                    _activeBubbleCustomers.RemoveAt(i);
+                    continue;
+                }
+                if (other == this || !other.isActiveAndEnabled || other.orderBubble == null || !other.orderBubble.activeInHierarchy)
+                    continue;
+
+                Vector3 otherPos = other.transform.position;
+                if (Mathf.Abs(myPos.x - otherPos.x) < NeighborBubbleMinHorizSep &&
+                    Mathf.Abs(myPos.y - otherPos.y) < NeighborBubbleMinVertSep)
+                {
+                    // Determinístico: el cliente más al norte (o con registro anterior a igual Y) sube su burbuja.
+                    bool otherHasPriority = otherPos.y < myPos.y - 0.05f ||
+                        (Mathf.Abs(otherPos.y - myPos.y) <= 0.05f && i < myIdx);
+                    if (otherHasPriority) stackIndex++;
+                }
+            }
+            return stackIndex > 0 ? new Vector3(0f, stackIndex * NeighborBubbleVerticalStep, 0f) : Vector3.zero;
+        }
+
         private void ConfigureBubbleRenderer(Renderer renderer, int sortingOrder)
         {
             if (renderer == null) return;
@@ -713,10 +1182,29 @@ namespace VillaDelChef.Customers
             renderer.sortingOrder = sortingOrder;
         }
 
+        private void ResetDialogueForPool()
+        {
+            isDialogueActive = false;
+            playerFocusUntilTime = 0f;
+            if (orderBubble == null) return;
+            var narrative = orderBubble.transform.Find("NarrativeDialogueText");
+            if (narrative != null) narrative.gameObject.SetActive(false);
+            if (customerNameText != null) customerNameText.gameObject.SetActive(true);
+            if (recipeNameText != null) recipeNameText.gameObject.SetActive(recipeNameVisibleInBubble);
+        }
+
         public void OnSpawnFromPool()
         {
+            ResetDialogueForPool();
+            // Cachés de presentación: un cliente reutilizado no debe conservar
+            // relleno, color, segundo ni profundidad del servicio anterior.
+            _lastPatienceBarRatio = -1f;
+            _lastPatienceColorRatio = -1f;
+            _lastPatienceCountdownSecond = -1;
+            _cachedDepthSortingOrder = int.MinValue;
             CustomerOrderDialoguePresenter.Shared.EndOrder(CustomerSessionId);
             CustomerSessionId = System.Guid.NewGuid().ToString("N");
+            departureStarted = false;
             currentState = CustomerState.Entering;
             assignedTable = null;
             assignedChair = null;
@@ -729,15 +1217,20 @@ namespace VillaDelChef.Customers
             paymentCommitted = false;
             orderTaken = false;
             manualOrderBonus = false;
+            nextMissingOrderWarningTime = 0f;
+            HadEatenMeal = false;
             musicListeningSeconds = 0f;
+            musicReactions.Clear();
+            reactedPlayback = -1;
+            enjoyingMusic = false;
             preferredMusicGenres = new string[0];
             attendedByWorker = false;
-            playerFocusUntilTime = 0f;
             // F23: Limpiar estado de grupo al salir del pool
             isPartyMember = false;
             partyController = null;
-            transform.SetParent(null);
+            if (!RuntimeLifecycle.IsQuitting) transform.SetParent(null);
 
+            ExitSeatedPose();
             EnsureOrderBubbleVisual();
             if (characterRenderer != null) characterRenderer.color = Color.white;
             if (orderBubble != null) orderBubble.SetActive(false);
@@ -759,10 +1252,27 @@ namespace VillaDelChef.Customers
         public void OnReturnToPool()
         {
             StopAllCoroutines();
+            ResetDialogueForPool();
+            ExitSeatedPose();
             CustomerOrderDialoguePresenter.Shared.EndOrder(CustomerSessionId);
-            if (assignedTable != null)
+            // El coordinador V8 no debe conservar el turno de conversación de esta visita:
+            // la instancia vuelve al pool y se reutiliza, heredando burbuja y bloqueo.
+            V8ConversationCoordinator v8Coordinator = V8ConversationCoordinator.GetExistingInstance();
+            if (v8Coordinator != null) v8Coordinator.CancelForOwner(this);
+            if (partyController != null)
+            {
+                if (assignedTable != null && assignedTable.currentParty == partyController)
+                    assignedTable.RemoveDinerOrder(this);
+                partyController.ReturnMemberToPool(this);
+            }
+            else if (!isPartyMember && assignedTable != null)
             {
                 assignedTable.CancelCustomerReservation(this);
+            }
+            else if (isPartyMember && assignedTable != null)
+            {
+                // Miembro de grupo huérfano (sin controlador): no dejar su pedido colgado en la mesa.
+                assignedTable.RemoveDinerOrder(this);
             }
             ReleaseTableReference();
             orderedDish = null;
@@ -778,7 +1288,12 @@ namespace VillaDelChef.Customers
             paymentCommitted = false;
             orderTaken = false;
             manualOrderBonus = false;
+            nextMissingOrderWarningTime = 0f;
+            HadEatenMeal = false;
             musicListeningSeconds = 0f;
+            musicReactions.Clear();
+            reactedPlayback = -1;
+            enjoyingMusic = false;
             preferredMusicGenres = new string[0];
             currentEpisodeOrderId = null;
             currentEpisodeStoryId = null;
@@ -786,7 +1301,7 @@ namespace VillaDelChef.Customers
             // F23: Resetear pertenencia grupal y desvincular del transform de grupo
             isPartyMember = false;
             partyController = null;
-            transform.SetParent(null);
+            if (!RuntimeLifecycle.IsQuitting) transform.SetParent(null);
 
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
@@ -835,13 +1350,16 @@ namespace VillaDelChef.Customers
             }
         }
 
-        public void Setup(CustomerSO behaviorData, CharacterSO friendAppearance, Vector2Int spawnGrid, Vector2Int exitGrid, bool asParty = false)
+        public void Setup(CustomerSO behaviorData, CharacterSO friendAppearance, Vector2Int spawnGrid, Vector2Int exitGrid, bool asParty = false, bool resuming = false)
         {
             EnsureCustomerSessionId();
             customerData = behaviorData;
             characterAppearance = friendAppearance;
             preferredMusicGenres = MusicTasteTipPolicy.ResolveGenres(friendAppearance, behaviorData);
             musicListeningSeconds = 0f;
+            musicReactions.Clear();
+            reactedPlayback = -1;
+            enjoyingMusic = false;
             exitGridPos = exitGrid;
             isPartyMember = asParty;
 
@@ -853,13 +1371,19 @@ namespace VillaDelChef.Customers
             {
                 if (appearanceController == null)
                 {
-                    appearanceController = GetComponent<Characters.CharacterAppearanceController>() 
-                        ?? gameObject.AddComponent<Characters.CharacterAppearanceController>();
+                    appearanceController = GetComponent<Characters.CharacterAppearanceController>();
+                    if (appearanceController == null)
+                    {
+                        appearanceController = gameObject.AddComponent<Characters.CharacterAppearanceController>();
+                    }
                 }
                 appearanceController.ApplyCharacter(characterAppearance, ScriptableObjects.CharacterOutfit.Normal, allowCrossOutfitFallback: false);
                 if (animator == null) animator = GetComponent<Animator>();
-                extendedAnimationPlayer = GetComponent<Characters.CharacterExtendedAnimationPlayer>()
-                    ?? gameObject.AddComponent<Characters.CharacterExtendedAnimationPlayer>();
+                extendedAnimationPlayer = GetComponent<Characters.CharacterExtendedAnimationPlayer>();
+                if (extendedAnimationPlayer == null)
+                {
+                    extendedAnimationPlayer = gameObject.AddComponent<Characters.CharacterExtendedAnimationPlayer>();
+                }
                 extendedAnimationPlayer.Bind(characterAppearance.characterID, characterRenderer, animator);
             }
             else
@@ -902,7 +1426,7 @@ namespace VillaDelChef.Customers
             currentState = CustomerState.Entering;
 
             // F07: Si es miembro de un grupo, el CustomerPartyController gestiona la mesa y sillas; no arranca el ciclo solitario
-            if (!isPartyMember)
+            if (!isPartyMember && !resuming)
             {
                 StartCoroutine(CustomerLifecycleRoutine());
             }
@@ -923,9 +1447,7 @@ namespace VillaDelChef.Customers
             if (foundTable == null)
             {
                 // No tables available -> Leave
-                yield return StartCoroutine(WalkToRoutine(exitGridPos, null));
-                GameEvents.TriggerCustomerLeft(this);
-                DespawnCustomer();
+                yield return LeaveRestaurantRoutine();
                 yield break;
             }
 
@@ -938,35 +1460,53 @@ namespace VillaDelChef.Customers
             currentState = CustomerState.WalkingToTable;
             Vector2Int chairGrid = assignedChair != null ? assignedChair.gridPosition : assignedTable.gridPosition;
             bool reachedChair = false;
-            yield return StartCoroutine(WalkToRoutine(chairGrid, success => reachedChair = success));
+            yield return WalkToRoutine(chairGrid, success => reachedChair = success);
 
             if (!reachedChair)
             {
-                // REGLA CRÍTICA FASE 7.0.2: Si no hay camino a la mesa, NUNCA teletransportar.
-                // Liberación atómica de la reserva antes de anular referencias locales.
-                Debug.LogWarning($"[CustomerController] No se pudo alcanzar la mesa en {chairGrid}. Cancelando reserva de mesa de forma segura.");
-                Table failedTable = assignedTable;
-                Chair failedChair = assignedChair;
-
-                if (failedTable != null)
+                // Hallazgo 4: reintentar una vez antes de cancelar reserva y salir.
+                // Si un mueble movió el camino temporalmente, dar una oportunidad extra de replanificación.
+                yield return new WaitForSeconds(0.5f);
+                bool retryChair = false;
+                yield return WalkToRoutine(chairGrid, success => retryChair = success);
+                if (!retryChair)
                 {
-                    failedTable.CancelCustomerReservation(this);
-                }
-                else if (failedChair != null)
-                {
-                    failedChair.SetOccupied(false);
-                }
+                    // REGLA CRÍTICA FASE 7.0.2: Si no hay camino a la mesa, NUNCA teletransportar.
+                    // Liberación atómica de la reserva antes de anular referencias locales.
+                    Debug.LogWarning($"[CustomerController] No se pudo alcanzar la mesa en {chairGrid} tras reintento. Cancelando reserva de mesa de forma segura.");
+                    Table failedTable = assignedTable;
+                    Chair failedChair = assignedChair;
 
-                assignedTable = null;
-                assignedChair = null;
+                    if (failedTable != null)
+                    {
+                        failedTable.CancelCustomerReservation(this);
+                    }
+                    else if (failedChair != null)
+                    {
+                        failedChair.SetOccupied(false);
+                    }
 
-                yield return StartCoroutine(WalkToRoutine(exitGridPos, null));
-                GameEvents.TriggerCustomerLeft(this);
-                DespawnCustomer();
-                yield break;
+                    assignedTable = null;
+                    assignedChair = null;
+
+                    yield return LeaveRestaurantRoutine();
+                    yield break;
+                }
+                // El reintento tuvo éxito: se continúa al asiento
+                reachedChair = true;
             }
 
-            // The seated state is non-simulated so a chair collider does not eject the diner.
+            SeatAtAssignedChair();
+            yield return StartCoroutine(PlaySitAnimationForAssignedChair());
+            assignedTable.CustomerSeated(this);
+
+            yield return StartCoroutine(OrderAndEatRoutine(isParty: false));
+        }
+
+        private void SeatAtAssignedChair()
+        {
+            // Seated diners are kinematic with a trigger collider: the chair
+            // collider cannot eject them and they never block the player.
             Rigidbody2D seatedBody = GetComponent<Rigidbody2D>();
             if (seatedBody != null)
             {
@@ -977,10 +1517,6 @@ namespace VillaDelChef.Customers
             CircleCollider2D seatedCol = GetComponent<CircleCollider2D>();
             if (seatedCol != null) seatedCol.isTrigger = true;
             if (assignedChair != null) transform.position = assignedChair.GetSitPosition();
-            yield return StartCoroutine(PlaySitAnimationForAssignedChair());
-            assignedTable.CustomerSeated(this);
-
-            yield return StartCoroutine(OrderAndEatRoutine(isParty: false));
         }
 
         public void AssignPartySeat(Table table, Chair chair)
@@ -994,6 +1530,12 @@ namespace VillaDelChef.Customers
 
         private IEnumerator PartySeatRoutine(Chair chair)
         {
+            if (chair == null && assignedTable == null)
+            {
+                if (partyController != null) partyController.DisbandPartyAndLeave();
+                else StartCoroutine(LeaveRestaurantRoutine());
+                yield break;
+            }
             Vector2Int chairGrid = chair != null ? chair.gridPosition : assignedTable.gridPosition;
             bool reached = false;
             yield return StartCoroutine(WalkToRoutine(chairGrid, success => reached = success));
@@ -1001,11 +1543,21 @@ namespace VillaDelChef.Customers
             if (!reached)
             {
                 if (partyController != null) partyController.DisbandPartyAndLeave();
+                else yield return StartCoroutine(LeaveRestaurantRoutine());
                 yield break;
             }
 
             Rigidbody2D partyBody = GetComponent<Rigidbody2D>();
-            if (partyBody != null) partyBody.simulated = false;
+            if (partyBody != null)
+            {
+                // Kinematic (no simulated=false): un collider estático bajo un
+                // cuerpo desactivado bloqueaba al jugador junto a las mesas.
+                partyBody.bodyType = RigidbodyType2D.Kinematic;
+                partyBody.simulated = true;
+                partyBody.linearVelocity = Vector2.zero;
+            }
+            CircleCollider2D partyCol = GetComponent<CircleCollider2D>();
+            if (partyCol != null) partyCol.isTrigger = true;
             if (assignedChair != null) transform.position = assignedChair.GetSitPosition();
             yield return StartCoroutine(PlaySitAnimationForAssignedChair());
             if (partyController != null) partyController.NotifyMemberSeated(this);
@@ -1017,9 +1569,9 @@ namespace VillaDelChef.Customers
         {
             // 3. Deciding Order
             currentState = CustomerState.DecidingOrder;
-            // El cliente ya está sentado: Talk mantiene la pose de espera viva
-            // durante la decisión, la toma de comanda y la espera del plato.
-            extendedAnimationPlayer?.PlayLoop(CharacterExtendedAction.Talk, seatedDirection);
+            // El cliente ya está sentado: se conserva el frame sentado durante la
+            // decisión, la toma de comanda y la espera del plato.
+            EnsureSeatedIdlePose();
             EnsureOrderBubbleVisual();
             if (orderBubble != null)
             {
@@ -1068,7 +1620,12 @@ namespace VillaDelChef.Customers
                             pendingStoryOrderDialogue = introDialogue;
 
                             // El episodio define la receta objetivo - usarla como pedido forzado
-                            var episodeRecipe = RecipeManager.Instance?.GetRecipeByID(bestEpisode.recipe.recipe_id);
+                            RecipeSO episodeRecipe = null;
+                            var activeRecipeManager = RecipeManager.Instance;
+                            if (activeRecipeManager != null)
+                            {
+                                episodeRecipe = activeRecipeManager.GetRecipeByID(bestEpisode.recipe.recipe_id);
+                            }
                             if (episodeRecipe != null)
                             {
                                 orderedDish = episodeRecipe;
@@ -1095,7 +1652,9 @@ namespace VillaDelChef.Customers
             // F0-06: Validar que la receta elegida tenga estación activa colocada en el restaurante
             if (orderedDish != null && RecipeManager.Instance != null && !RecipeManager.Instance.IsRecipeOrderable(orderedDish))
             {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
                 Debug.LogWarning($"[CustomerController] Plato '{orderedDish.recipeName}' no es ordenable (sin estación activa). Buscando alternativa...");
+#endif
                 var companionDish = GetTableCompanionDish();
                 orderedDish = RecipeManager.Instance.GetRandomUnlockedRecipe(companionDish);
             }
@@ -1133,19 +1692,12 @@ namespace VillaDelChef.Customers
                 ConfirmOrderTaken(null, isAutoTimeout: true);
             }
 
-            if (assignedTable != null)
+            // Una entrega inmediata tras confirmar ya puede haber iniciado la comida.
+            if (currentState == CustomerState.Eating)
             {
-                assignedTable.RegisterDinerOrder(this, orderedDish);
+                yield return WaitEatPayAndLeave(isParty);
+                yield break;
             }
-
-            // 4. Waiting for Food
-            maxPatience = ComputePatienceForRecipe(
-                customerData != null ? customerData.basePatienceSeconds : 60f,
-                orderedDish != null ? orderedDish.cookTimeSeconds : 0f,
-                serviceBufferSeconds);
-            currentPatience = Mathf.Max(0f, maxPatience);
-            patienceTimeoutHandled = false;
-            currentState = CustomerState.WaitingForFood;
             if (animator != null && animator.enabled) animator.SetBool("IsThinking", true);
             RefreshOrderBubblePresentation();
             if (orderBubble != null) orderBubble.SetActive(true);
@@ -1154,11 +1706,82 @@ namespace VillaDelChef.Customers
             {
                 yield return StartCoroutine(ShowNarrativeOrWaitForV8(orderDialogue, 3.5f));
             }
-            PublishOrderEventOnce();
             idleDialogueTimer = 0f;
             idleDialogueConsidered = false;
 
-            float previousPatienceRatio = 1f;
+            yield return WaitEatPayAndLeave(isParty);
+        }
+
+        internal Save.WaitingDinerSaveEntry CaptureWaitingDiner()
+        {
+            if (isParty || currentState != CustomerState.WaitingForFood || patienceTimeoutHandled ||
+                assignedTable == null || assignedChair == null || characterAppearance == null ||
+                customerData == null || orderedDish == null || paymentCommitted) return null;
+            return new Save.WaitingDinerSaveEntry
+            {
+                tableX = assignedTable.gridPosition.x, tableY = assignedTable.gridPosition.y,
+                chairX = assignedChair.gridPosition.x, chairY = assignedChair.gridPosition.y,
+                characterID = characterAppearance.characterID, customerID = customerData.customerID,
+                recipeID = orderedDish.recipeID, episodeOrderID = currentEpisodeOrderId,
+                episodeStoryID = currentEpisodeStoryId, patience = currentPatience,
+                maxPatience = maxPatience, musicSeconds = musicListeningSeconds,
+                manualBonus = manualOrderBonus, worker = attendedByWorker
+            };
+        }
+
+        internal void ResumeWaiting(Save.WaitingDinerSaveEntry entry, Table table, Chair chair, RecipeSO recipe)
+        {
+            assignedTable = table;
+            assignedChair = chair;
+            chair.SetOccupied(true);
+            table.CustomerSeated(this);
+            SeatAtAssignedChair();
+            seatedDirection = Characters.CharacterExtendedAnimationPlayer.DirectionFromChairRotation(
+                assignedChair != null ? assignedChair.rotationDegrees : 0);
+            UpdateSeatedSortingOrder();
+            EnterSeatedPose();
+            EnsureSeatedIdlePose();
+            orderedDish = recipe;
+            currentEpisodeOrderId = entry.episodeOrderID;
+            currentEpisodeStoryId = entry.episodeStoryID;
+            maxPatience = Mathf.Max(1f, entry.maxPatience);
+            currentPatience = Mathf.Clamp(entry.patience, 0f, maxPatience);
+            musicListeningSeconds = entry.musicSeconds;
+            manualOrderBonus = entry.manualBonus;
+            attendedByWorker = entry.worker;
+            orderTaken = orderEventPublished = true;
+            currentState = CustomerState.WaitingForFood;
+            table.RegisterDinerOrder(this, recipe);
+            // Restauración (continuar partida): reconstruir la entrada del tablero sin
+            // volver a publicar OnCustomerOrdered ni acreditar estadísticas/misiones.
+            if (OrderBoardService.Instance != null)
+            {
+                OrderBoardService.Instance.RestoreOrderFromTable(table, this, recipe);
+            }
+            EnsureOrderBubbleVisual();
+            RefreshOrderBubblePresentation();
+            if (orderBubble != null) orderBubble.SetActive(true);
+            if (patienceBar != null) patienceBar.SetActive(true);
+            StartCoroutine(WaitEatPayAndLeave(false));
+        }
+
+        private bool CanWarnMissingOrder()
+        {
+            if (!isActiveAndEnabled || currentState != CustomerState.WaitingForFood ||
+                patienceTimeoutHandled || personalDish != null || orderedDish == null ||
+                assignedTable == null || Time.time < nextMissingOrderWarningTime) return false;
+
+            // El menú excluye el plato reservado incluso cuando ya viene hacia este cliente.
+            foreach (var order in assignedTable.pendingDinerOrders)
+                if (order != null && order.customer == this)
+                    return !order.isServed && !order.isDeliveryReserved && order.deliveredDish == null;
+            return false;
+        }
+
+        private IEnumerator WaitEatPayAndLeave(bool isParty)
+        {
+            kitchenCheckRemaining = 0f; // También al reutilizar el cliente desde el pool.
+            float previousPatienceRatio = maxPatience > 0 ? currentPatience / maxPatience : 0f;
             
             while (currentState == CustomerState.WaitingForFood)
             {
@@ -1183,8 +1806,12 @@ namespace VillaDelChef.Customers
                     {
                         EconomyManager.Instance.ModifyReputation(-repPenalty);
                     }
-                    FloatingTextManager.Instance?.ShowReputation(-repPenalty, transform.position + Vector3.up * 0.4f);
-                    FloatingTextManager.Instance?.ShowWarning("¡Paciencia agotada!", transform.position + Vector3.up * 0.7f);
+                    var penaltyFloatingText = FloatingTextManager.Instance;
+                    if (penaltyFloatingText != null)
+                    {
+                        penaltyFloatingText.ShowReputation(-repPenalty, transform.position + Vector3.up * 0.4f);
+                        penaltyFloatingText.ShowWarning("¡Paciencia agotada!", transform.position + Vector3.up * 0.7f);
+                    }
 
                     GameEvents.TriggerCustomerServed(this, false);
                     if (isParty && partyController != null) partyController.DisbandPartyAndLeave();
@@ -1227,6 +1854,20 @@ namespace VillaDelChef.Customers
                     }
                 }
 
+                if (!isParty && CanWarnMissingOrder())
+                {
+                    RecipeManager recipes = RecipeManager.Instance;
+                    if (recipes != null && !recipes.IsRecipeOrderable(orderedDish))
+                    {
+                        nextMissingOrderWarningTime = Time.time + 12f;
+                        var missingFloatingText = FloatingTextManager.Instance;
+                        if (missingFloatingText != null)
+                        {
+                            missingFloatingText.ShowWarning($"Faltan ingredientes o estación para {orderedDish.recipeName}", transform.position + Vector3.up * 1.5f);
+                        }
+                    }
+                }
+
                 previousPatienceRatio = patienceRatio;
 
                 yield return null;
@@ -1235,7 +1876,7 @@ namespace VillaDelChef.Customers
             // 5. Eating
             currentState = CustomerState.Eating;
             if (animator != null && animator.enabled) animator.SetBool("IsThinking", false);
-            extendedAnimationPlayer?.PlayLoop(CharacterExtendedAction.Eat, seatedDirection);
+            EnsureSeatedIdlePose();
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
             if (isParty && partyController != null) partyController.NotifyMemberServed(this);
@@ -1264,11 +1905,11 @@ namespace VillaDelChef.Customers
                 yield return null;
             }
 
-            // Tras comer vuelve a la pose sentada conversacional mientras paga
-            // y se despide; Eat dejó de estar activo.
-            extendedAnimationPlayer?.PlayLoop(CharacterExtendedAction.Talk, seatedDirection);
+            // Tras comer vuelve a la pose sentada mientras paga y se despide.
+            EnsureSeatedIdlePose();
 
             // 6. Paying
+            HadEatenMeal = true;
             currentState = CustomerState.Paying;
             if (!TryBeginPayment()) yield break;
             int payAmount = orderedDish != null ? orderedDish.sellPrice : 15;
@@ -1291,7 +1932,11 @@ namespace VillaDelChef.Customers
             {
                 int manualTip = Mathf.RoundToInt(payAmount * 0.10f);
                 tip += manualTip;
-                FloatingTextManager.Instance?.ShowSuccess($"+{ChileanCurrency.Format(manualTip)} Bono atención personalizada", transform.position + Vector3.up * 1.4f);
+                var manualTipFloatingText = FloatingTextManager.Instance;
+                if (manualTipFloatingText != null)
+                {
+                    manualTipFloatingText.ShowSuccess($"+{ChileanCurrency.Format(manualTip)} Bono atención personalizada", transform.position + Vector3.up * 1.4f);
+                }
             }
 
             // Bono de satisfacción por Aderezo Artesanal / Mayonesa Casera
@@ -1300,7 +1945,11 @@ namespace VillaDelChef.Customers
             {
                 int dressingTip = Mathf.RoundToInt(payAmount * dishForBonus.dressingTipBonus);
                 tip += dressingTip;
-                FloatingTextManager.Instance?.Show($"+{ChileanCurrency.Format(dressingTip)} ¡{dishForBonus.appliedDressing.ingredientName}!", transform.position + Vector3.up * 1.0f, Color.yellow);
+                var dressingFloatingText = FloatingTextManager.Instance;
+                if (dressingFloatingText != null)
+                {
+                    dressingFloatingText.Show($"+{ChileanCurrency.Format(dressingTip)} ¡{dishForBonus.appliedDressing.ingredientName}!", transform.position + Vector3.up * 1.0f, Color.yellow);
+                }
             }
             else if (orderedDish != null && orderedDish.requiredIngredients != null)
             {
@@ -1325,7 +1974,11 @@ namespace VillaDelChef.Customers
             {
                 int roscasBonus = Mathf.RoundToInt(payAmount * 0.20f);
                 tip += roscasBonus;
-                FloatingTextManager.Instance?.Show($"+{ChileanCurrency.Format(roscasBonus)} ¡Roscas Esponjosas!", transform.position + Vector3.up * 1.2f, new Color(1f, 0.85f, 0.4f));
+                var roscasFloatingText = FloatingTextManager.Instance;
+                if (roscasFloatingText != null)
+                {
+                    roscasFloatingText.Show($"+{ChileanCurrency.Format(roscasBonus)} ¡Roscas Esponjosas!", transform.position + Vector3.up * 1.2f, new Color(1f, 0.85f, 0.4f));
+                }
             }
 
             if (satisfactionRatio > 0.6f && animator != null && animator.enabled)
@@ -1342,9 +1995,13 @@ namespace VillaDelChef.Customers
             {
                 tip += musicTip;
                 TriggerCelebrateSafe();
-                FloatingTextManager.Instance?.ShowSuccess(
-                    "♫ ¡Le gustó la música! +" + ChileanCurrency.Format(musicTip),
-                    transform.position + Vector3.up * 1.8f);
+                var musicTipFloatingText = FloatingTextManager.Instance;
+                if (musicTipFloatingText != null)
+                {
+                    musicTipFloatingText.ShowSuccess(
+                        "♫ ¡Le gustó la música! +" + ChileanCurrency.Format(musicTip),
+                        transform.position + Vector3.up * 1.8f);
+                }
             }
 
             // Bonificaciones de Maestría Culinaria (5 Estrellas)
@@ -1395,6 +2052,13 @@ namespace VillaDelChef.Customers
                 }
             }
 
+            // El cobro puede guardar antes de que termine la despedida.
+            if (assignedTable != null && personalDish != null)
+            {
+                assignedTable.MarkSlotEaten(this);
+                personalDish = null;
+            }
+
             if (EconomyManager.Instance != null)
             {
                 // Desglose contable para balance y auditoría
@@ -1424,11 +2088,16 @@ namespace VillaDelChef.Customers
                 RecipeMasteryManager.Instance.RecordSuccessfulServing(orderedDish.recipeID, CustomerSessionId);
             }
 
-            FloatingTextManager.Instance?.ShowGold(totalGold, transform.position + Vector3.up * 0.4f);
-            FloatingTextManager.Instance?.ShowReputation(repReward, transform.position + Vector3.up * 0.7f);
+            var paymentFloatingText = FloatingTextManager.Instance;
+            if (paymentFloatingText != null)
+            {
+                paymentFloatingText.ShowGold(totalGold, transform.position + Vector3.up * 0.4f);
+                paymentFloatingText.ShowReputation(repReward, transform.position + Vector3.up * 0.7f);
+            }
 
+            EnsureCustomerSessionId();
             GameEvents.TriggerCustomerServed(this, true);
-            GameEvents.TriggerQuestProgressMade(QuestType.ServeCustomers, "", 1);
+            GameEvents.TriggerQuestProgressMade(QuestType.ServeCustomers, "", 1, $"customer:{CustomerSessionId}");
 
             // 7. Leaving
             // Despedida V8 sólo para cliente solo y sólo después del pago real.
@@ -1440,9 +2109,9 @@ namespace VillaDelChef.Customers
                 yield return StartCoroutine(ShowNarrativeOrWaitForV8(farewellDialogue, 2.5f));
             }
 
-            // Celebración de pie antes de salir: Jump usa los frames de cuerpo
-            // completo y solo se reproduce si el servicio fue satisfactorio.
-            if (satisfactionRatio > 0.6f &&
+            // Celebración de pie antes de salir: Jump usa frames de cuerpo completo
+            // y solo se reproduce si el cliente ya no está en pose sentada.
+            if (!seatedPoseActive && satisfactionRatio > 0.6f &&
                 extendedAnimationPlayer != null && extendedAnimationPlayer.IsAvailable)
             {
                 yield return extendedAnimationPlayer.PlayOneShot(
@@ -1452,7 +2121,9 @@ namespace VillaDelChef.Customers
             // LeaveRestaurantRoutine must observe Paying before changing state to mark the table dirty.
             if (isParty && partyController != null)
             {
-                partyController.NotifyMemberFinishedEating(this);
+                partyController.NotifyMemberFinishedEating(this, HadEatenMeal);
+                while (partyController != null && !partyController.hasFinishedEating)
+                    yield return null;
             }
             yield return StartCoroutine(LeaveRestaurantRoutine());
         }
@@ -1484,6 +2155,43 @@ namespace VillaDelChef.Customers
             }
         }
 
+        private bool IsOrderInProgress()
+        {
+            if (orderedDish == null) return false;
+            bool Matches(RecipeSO recipe) => recipe != null && (recipe == orderedDish ||
+                (!string.IsNullOrEmpty(orderedDish.recipeID) && recipe.recipeID == orderedDish.recipeID));
+
+            // Tanto KitchenActor como la IA de servicio reservan la comanda antes de recoger el plato.
+            if (assignedTable != null && assignedTable.pendingDinerOrders != null)
+                foreach (var order in assignedTable.pendingDinerOrders)
+                    if (order != null && order.customer == this && order.isDeliveryReserved &&
+                        !order.isServed && Matches(order.recipe)) return true;
+
+            foreach (var station in CookingStation.activeStations)
+                if (station != null && station.isActiveAndEnabled && station.State == StationState.Cooking &&
+                    Matches(station.currentRecipe)) return true;
+
+            // CraftingStation se registra mediante ApplianceWorkstation.Ensure en Awake.
+            foreach (var appliance in ApplianceWorkstation.Active)
+            {
+                if (appliance == null || !appliance.isActiveAndEnabled || appliance.State != StationState.Cooking)
+                    continue;
+                var operation = appliance.CurrentOperation;
+                if (operation != null && operation.IsDish && Matches(operation.dishRecipe)) return true;
+            }
+
+            foreach (var actor in KitchenActor.ActiveActors)
+                if (actor != null && actor.isActiveAndEnabled && actor.CarriedDish != null &&
+                    Matches(actor.CarriedDish.recipeData)) return true;
+
+            var workers = WorkerManager.Instance;
+            if (workers != null && workers.activeWorkers != null)
+                foreach (var worker in workers.activeWorkers)
+                    if (worker != null && worker.isActiveAndEnabled && worker.carryingDish != null &&
+                        Matches(worker.carryingDish.recipeData)) return true;
+            return false;
+        }
+
         public bool AdvancePatience(float scaledDeltaTime)
         {
             if (currentState != CustomerState.WaitingForFood || patienceTimeoutHandled) return false;
@@ -1495,7 +2203,14 @@ namespace VillaDelChef.Customers
                     : 1f;
                 float phaseMult = VillaDelChef.Environment.DayPhaseSchedule.GetPatienceDecayMultiplier(
                     VillaDelChef.Environment.DayPhaseSchedule.GetCurrentHour());
-                currentPatience = Mathf.Max(0f, currentPatience - scaledDeltaTime * miracleMult * phaseMult);
+                kitchenCheckRemaining -= scaledDeltaTime;
+                if (kitchenCheckRemaining <= 0f)
+                {
+                    kitchenDecayMultiplier = IsOrderInProgress() ? 0.6f : 1f;
+                    kitchenCheckRemaining = 0.25f;
+                }
+                currentPatience = Mathf.Max(0f, currentPatience - scaledDeltaTime * miracleMult * phaseMult * kitchenDecayMultiplier
+                    * (enjoyingMusic ? MusicTasteTipPolicy.PatienceDecayMultiplier : 1f));
             }
             if (currentPatience > 0f) return false;
             patienceTimeoutHandled = true;
@@ -1516,7 +2231,7 @@ namespace VillaDelChef.Customers
             GameEvents.TriggerCustomerOrdered(this);
         }
 
-        private void EnsureCustomerSessionId()
+        internal void EnsureCustomerSessionId()
         {
             if (string.IsNullOrWhiteSpace(CustomerSessionId)) CustomerSessionId = System.Guid.NewGuid().ToString("N");
         }
@@ -1538,7 +2253,8 @@ namespace VillaDelChef.Customers
             {
                 // La historia tiene prioridad: retirar una burbuja V8 del mismo
                 // cliente antes de mostrar el texto autoral.
-                V8ConversationCoordinator.GetExistingInstance()?.CancelForOwner(this);
+                V8ConversationCoordinator existingCoordinator = V8ConversationCoordinator.GetExistingInstance();
+                if (existingCoordinator != null) existingCoordinator.CancelForOwner(this);
                 return CustomerOrderDialoguePresenter.Shared.TryPresent(
                     CustomerSessionId,
                     dialogueEvent,
@@ -1644,7 +2360,7 @@ namespace VillaDelChef.Customers
                 {
                     foreach (var member in partyController.members)
                     {
-                        if (member != null && member != this && member.orderedDish != null)
+                        if (member != this && partyController.IsOriginalMember(member) && member.orderedDish != null)
                         {
                             return member.orderedDish;
                         }
@@ -1698,7 +2414,8 @@ namespace VillaDelChef.Customers
             {
                 assignedTable.tableCoordinatedDish = dish;
             }
-            RecipeManager.Instance?.RecordTableOrder(dish.recipeID);
+            var leadDishRecipeManager = RecipeManager.Instance;
+            if (leadDishRecipeManager != null) leadDishRecipeManager.RecordTableOrder(dish.recipeID);
         }
         #endregion
 
@@ -1715,7 +2432,7 @@ namespace VillaDelChef.Customers
                 List<RecipeSO> counterRecipes = new List<RecipeSO>();
                 foreach (var dish in DeliveryCounter.Instance.readyDishes)
                 {
-                    if (dish != null && dish.isCooked && !dish.isReserved && recipes.IsRecipeOrderable(dish.recipeData))
+                    if (RecipeManager.IsReadyForOrder(dish) && recipes.IsRecipeOrderable(dish.recipeData))
                     {
                         if (!counterRecipes.Contains(dish.recipeData))
                         {
@@ -1804,7 +2521,7 @@ namespace VillaDelChef.Customers
             {
                 foreach (var dish in DeliveryCounter.Instance.readyDishes)
                 {
-                    if (dish != null && dish.isCooked && !dish.isReserved && recipes.IsRecipeOrderable(dish.recipeData))
+                    if (RecipeManager.IsReadyForOrder(dish) && recipes.IsRecipeOrderable(dish.recipeData))
                     {
                         if (seenIds.Add(dish.recipeData.recipeID))
                         {
@@ -1898,7 +2615,7 @@ namespace VillaDelChef.Customers
             }
             narrativeText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             narrativeText.fontSize = 32;
-            narrativeText.characterSize = 0.06f;
+            narrativeText.characterSize = 0.08f;
             narrativeText.fontStyle = FontStyle.Normal;
             narrativeText.alignment = TextAlignment.Center;
             narrativeText.anchor = TextAnchor.MiddleCenter;
@@ -1911,7 +2628,10 @@ namespace VillaDelChef.Customers
             {
                 ConfigureBubbleRenderer(meshRenderer, 26);
             }
-            narrativeTransform.localPosition = new Vector3(0f, 1.80f, 0f);
+            float narrativeInverse = 1f / Mathf.Max(0.0001f, Mathf.Abs(orderBubble.transform.lossyScale.y));
+            narrativeTransform.localScale = new Vector3(narrativeInverse, narrativeInverse, 1f);
+            // Centrado en la nube: la escala está desacoplada para que sea legible.
+            narrativeTransform.localPosition = Vector3.zero;
 
             // Ocultar icono de pedido y mostrar solo el texto narrativo
             if (orderIconRenderer != null) orderIconRenderer.enabled = false;
@@ -1932,10 +2652,24 @@ namespace VillaDelChef.Customers
             isDialogueActive = false;
             if (narrativeTransform != null) narrativeTransform.gameObject.SetActive(false);
             if (customerNameText != null) customerNameText.gameObject.SetActive(true);
-            if (recipeNameText != null) recipeNameText.gameObject.SetActive(true);
+            if (orderIconRenderer != null)
+            {
+                Sprite dishSprite = GetOrderDisplaySprite();
+                orderIconRenderer.sprite = dishSprite;
+                orderIconRenderer.enabled = dishSprite != null;
+            }
+            UpdateBubbleContentVisibility();
+            // El diálogo ocultó la barra de paciencia: si el comensal sigue
+            // esperando el plato, el temporizador visual debe reaparecer.
+            if (patienceBar != null && currentState == CustomerState.WaitingForFood)
+            {
+                patienceBar.SetActive(true);
+            }
         }
 
-        public bool ReceiveDish(DishInstance dish)
+        public bool ReceiveDish(DishInstance dish) => ReceiveDishFrom(dish, null);
+
+        public bool ReceiveDishFrom(DishInstance dish, Workers.WorkerController server)
         {
             if (currentState != CustomerState.WaitingForFood)
             {
@@ -1961,23 +2695,30 @@ namespace VillaDelChef.Customers
                 return false;
             }
 
-            personalDish = dish;
-
             if (assignedTable != null)
             {
-                assignedTable.PlaceDish(dish, this);
+                if (!assignedTable.PlaceDish(dish, this))
+                {
+                    return false;
+                }
             }
             else
             {
                 dish.transform.SetParent(transform);
                 dish.transform.localPosition = new Vector3(0f, 0.2f, 0f);
-                dish.motionAnimator?.RecalibrateOrigin(dish.transform.localPosition);
+                var receivedDishMotion = dish.motionAnimator;
+                if (receivedDishMotion != null)
+                {
+                    receivedDishMotion.RecalibrateOrigin(dish.transform.localPosition);
+                }
                 dish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.OnTable);
                 dish.TriggerServeBounce(0.12f, 0.32f);
             }
+            personalDish = dish;
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
             currentState = CustomerState.Eating;
+            GameEvents.TriggerDishAccepted(customerData, server);
 
             string storySuccessDialogue = GetStoryDialogue(CustomerDialogueEvent.Served);
             if (!string.IsNullOrEmpty(currentEpisodeOrderId) && StoryEpisodeService.Instance != null)
@@ -1998,6 +2739,7 @@ namespace VillaDelChef.Customers
 
         public void LeaveRestaurant()
         {
+            if (departureStarted) return;
             StopAllCoroutines();
             StartCoroutine(LeaveRestaurantRoutine());
         }
@@ -2017,19 +2759,36 @@ namespace VillaDelChef.Customers
             }
 
             orderTaken = true;
+            if (assignedTable != null) assignedTable.RegisterDinerOrder(this, orderedDish);
+            maxPatience = ComputePatienceForRecipe(
+                customerData != null ? customerData.basePatienceSeconds : 60f,
+                RecipePreparationTime.ComputeSeconds(orderedDish),
+                serviceBufferSeconds);
+            currentPatience = Mathf.Max(0f, maxPatience);
+            patienceTimeoutHandled = false;
             currentState = CustomerState.WaitingForFood;
+
+            string orderedDishName = orderedDish != null ? orderedDish.recipeName : string.Empty;
 
             if (isAutoTimeout)
             {
                 manualOrderBonus = false;
-                FloatingTextManager.Instance?.Show($"📝 Comanda auto-confirmada: {orderedDish?.recipeName}", transform.position + Vector3.up * 1.0f, Color.white);
+                var autoConfirmFloatingText = FloatingTextManager.Instance;
+                if (autoConfirmFloatingText != null)
+                {
+                    autoConfirmFloatingText.Show($"📝 Comanda auto-confirmada: {orderedDishName}", transform.position + Vector3.up * 1.0f, Color.white);
+                }
             }
             else if (worker != null)
             {
                 manualOrderBonus = false;
                 attendedByWorker = true;
                 string wName = (worker.workerData != null && !string.IsNullOrEmpty(worker.workerData.workerName)) ? worker.workerData.workerName : "Ayudante";
-                FloatingTextManager.Instance?.ShowSuccess($"📝 Comanda tomada por {wName}: {orderedDish?.recipeName}", transform.position + Vector3.up * 1.0f);
+                var workerOrderFloatingText = FloatingTextManager.Instance;
+                if (workerOrderFloatingText != null)
+                {
+                    workerOrderFloatingText.ShowSuccess($"📝 Comanda tomada por {wName}: {orderedDishName}", transform.position + Vector3.up * 1.0f);
+                }
             }
             else
             {
@@ -2037,25 +2796,38 @@ namespace VillaDelChef.Customers
                 manualOrderBonus = true;
                 attendedByWorker = false;
                 SetPlayerFocus(20f);
-                FloatingTextManager.Instance?.ShowSuccess($"📝 ¡Comanda tomada a mano!: {orderedDish?.recipeName} (+10% propina bonus)", transform.position + Vector3.up * 1.0f);
+                var manualOrderFloatingText = FloatingTextManager.Instance;
+                if (manualOrderFloatingText != null)
+                {
+                    manualOrderFloatingText.ShowSuccess($"📝 ¡Comanda tomada a mano!: {orderedDishName} (+10% propina bonus)", transform.position + Vector3.up * 1.0f);
+                }
             }
 
-            VillaDelChef.Managers.AudioManager.Instance?.PlayCoin();
+            var orderAudioManager = VillaDelChef.Managers.AudioManager.Instance;
+            if (orderAudioManager != null) orderAudioManager.PlayCoin();
             GameEvents.TriggerOrderTaken(this, assignedTable, orderedDish);
+            // El tablero ignora pedidos ya servidos. Publicar antes de esperar el diálogo.
+            if (orderedDish != null) PublishOrderEventOnce();
             return true;
         }
 
         private IEnumerator LeaveRestaurantRoutine()
         {
+            if (departureStarted) yield break;
+            departureStarted = true;
             bool hadEaten = (currentState == CustomerState.Paying || currentState == CustomerState.Eating);
+            if (hadEaten) HadEatenMeal = true;
             bool abandonedOrder = !hadEaten && currentState == CustomerState.WaitingForFood && orderedDish != null;
             string storyFailureDialogue = abandonedOrder
                 ? GetStoryDialogue(CustomerDialogueEvent.LeavingAngry)
                 : string.Empty;
             currentState = CustomerState.Leaving;
+            if (extendedAnimationPlayer != null) extendedAnimationPlayer.StopAndRestoreAnimator();
+            ExitSeatedPose();
             CircleCollider2D leavingCol = GetComponent<CircleCollider2D>();
             if (leavingCol != null) leavingCol.isTrigger = false;
-            extendedAnimationPlayer?.StopAndRestoreAnimator();
+            // Hallazgo 2: físico contra muros, pero sin bloquear al jugador ni al ayudante.
+            IgnoreStaffCollisions(leavingCol);
             if (characterRenderer != null)
             {
                 int depthOrder = Mathf.RoundToInt(-transform.position.y * 10f) + 10;
@@ -2075,8 +2847,9 @@ namespace VillaDelChef.Customers
                 yield return StartCoroutine(ShowNarrativeDialogue(failureDialogue, 3.0f));
             }
 
-            currentEpisodeOrderId = null;
-            currentEpisodeStoryId = null;
+            // QC-05: el id del episodio se conserva hasta emitir OnCustomerLeft para que
+            // StoryEpisodeService pueda cerrar el episodio si la salida no pasó por
+            // servicio exitoso ni por abandono de pedido. OnReturnToPool lo limpia.
 
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
@@ -2104,11 +2877,6 @@ namespace VillaDelChef.Customers
                     {
                         assignedChair.SetOccupied(false);
                     }
-                    if (partyController != null)
-                    {
-                        partyController.NotifyMemberFinishedEating(this);
-                    }
-                    // CustomerPartyController gestiona el estado Dirty cuando todos los miembros terminen
                 }
                 else
                 {
@@ -2124,20 +2892,30 @@ namespace VillaDelChef.Customers
                 ReleaseTableReference();
             }
 
+            // La recuperación de servicio puede haber liberado la referencia a la mesa.
+            if (partyController != null)
+                partyController.NotifyMemberFinishedEating(this, hadEaten);
+
             bool reachedExit = false;
-            yield return StartCoroutine(WalkToRoutine(exitGridPos, success => reachedExit = success));
+            yield return WalkToRoutine(exitGridPos, success => reachedExit = success);
             if (!reachedExit)
             {
-                Debug.LogWarning("[CustomerController] No se pudo alcanzar la salida transitando. Despawn seguro sin teletransporte visual.");
+                yield return WalkToExitAdjacentRoutine(ok => reachedExit = ok);
+            }
+            if (!reachedExit)
+            {
+                Debug.LogWarning("[CustomerController] No se pudo alcanzar la salida ni celdas adyacentes. Despawn en sitio sin teletransporte.");
             }
 
             GameEvents.TriggerCustomerLeft(this);
+            currentEpisodeOrderId = null;
+            currentEpisodeStoryId = null;
             DespawnCustomer();
         }
 
         public void DespawnCustomer()
         {
-            extendedAnimationPlayer?.StopAndRestoreAnimator();
+            if (extendedAnimationPlayer != null) extendedAnimationPlayer.StopAndRestoreAnimator();
             StopAllCoroutines();
             if (ObjectPoolManager.Instance != null)
             {
@@ -2154,14 +2932,67 @@ namespace VillaDelChef.Customers
             seatedDirection = Characters.CharacterExtendedAnimationPlayer.DirectionFromChairRotation(
                 assignedChair != null ? assignedChair.rotationDegrees : 0);
             UpdateSeatedSortingOrder();
+            EnterSeatedPose();
             if (extendedAnimationPlayer == null || !extendedAnimationPlayer.IsAvailable)
                 yield break;
             yield return extendedAnimationPlayer.PlayOneShot(
                 CharacterExtendedAction.Sit, seatedDirection, holdLastFrame: true);
+            // Se conserva el último frame sentado; Talk/Eat de las hojas Extended
+            // son animaciones de pie y devolvían al comensal parado sobre la silla.
+            extendedAnimationPlayer.ShowFinalFrame(CharacterExtendedAction.Sit, seatedDirection);
+        }
+
+        /// <summary>
+        /// Entra en la pose sentada: congela la calibración de escala para que los
+        /// frames Extended (celda 128x128) no encojan al personaje a la mitad, y
+        /// mantiene el Animator de locomoción desactivado por el reproductor Extended.
+        /// </summary>
+        private void EnterSeatedPose()
+        {
+            seatedPoseActive = true;
+            // Medir la silueta normal ANTES de aplicar los frames Extended: la
+            // celda 128x128 no debe usarse para anclar la burbuja ni dimensionarla.
+            if (characterRenderer != null && characterRenderer.sprite != null)
+            {
+                seatedVisualHeadOffset = Mathf.Max(0.4f, characterRenderer.bounds.max.y - transform.position.y);
+                seatedVisualWidth = Mathf.Max(0.05f, characterRenderer.bounds.size.x);
+            }
+            if (appearanceController != null) appearanceController.enabled = false;
+        }
+
+        private void ExitSeatedPose()
+        {
+            if (!seatedPoseActive) return;
+            seatedPoseActive = false;
+            seatedVisualHeadOffset = -1f;
+            seatedVisualWidth = -1f;
+            if (appearanceController != null)
+            {
+                appearanceController.enabled = true;
+                // LateUpdate recalibra con el siguiente frame de locomoción;
+                // no forzar aquí con el frame Sit todavía visible.
+            }
+        }
+
+        /// <summary>
+        /// Repone el frame fijo de sentado sin animar caminata ni oscilación.
+        /// </summary>
+        private void EnsureSeatedIdlePose()
+        {
+            if (!seatedPoseActive) return;
+            if (extendedAnimationPlayer != null)
+            {
+                extendedAnimationPlayer.ShowFinalFrame(CharacterExtendedAction.Sit, seatedDirection);
+            }
         }
 
         public void UpdateSeatedSortingOrder()
         {
+            _lastSortingState = (CustomerState)(-1);
+            _lastSortingPosY = float.NaN;
+            // El orden sentado lo fija este método: invalidar la caché de
+            // profundidad para que LateUpdate lo reponga al levantarse.
+            _cachedDepthSortingOrder = int.MinValue;
             if (characterRenderer == null) characterRenderer = GetComponentInChildren<SpriteRenderer>();
             if (characterRenderer == null) return;
 
@@ -2205,7 +3036,56 @@ namespace VillaDelChef.Customers
             float scale = Mathf.Max(0.001f, Mathf.Abs(transform.lossyScale.x));
             feet.radius = 0.16f / scale;
             feet.offset = new Vector2(0f, -0.14f / scale);
+            // Físico solo mientras camina (contrato existente); al sentarse se
+            // vuelve trigger para no bloquear al jugador.
+            // Hallazgo 2: sigue físico (respeta muros) pero ignora al jugador y
+            // al ayudante para no bloquearlos.
             feet.isTrigger = false;
+            IgnoreStaffCollisions(feet);
+        }
+
+        private void OnEnable()
+        {
+            WorkerManager.OnWorkersChanged += RefreshStaffCollisions;
+            if (!_activeBubbleCustomers.Contains(this)) _activeBubbleCustomers.Add(this);
+        }
+
+        private void OnDisable()
+        {
+            WorkerManager.OnWorkersChanged -= RefreshStaffCollisions;
+            _activeBubbleCustomers.Remove(this);
+            isDialogueActive = false;
+            if (orderBubble != null) orderBubble.SetActive(false);
+            if (patienceBar != null) patienceBar.SetActive(false);
+        }
+
+        private void RefreshStaffCollisions()
+        {
+            var feet = GetComponent<CircleCollider2D>();
+            if (feet != null && feet.isActiveAndEnabled) IgnoreStaffCollisions(feet);
+        }
+
+        private static void IgnoreStaffCollisions(Collider2D own)
+        {
+            if (own == null || !own.isActiveAndEnabled) return;
+
+            var player = PlayerController.Instance;
+            if (player != null) IgnoreAgainst(own, player);
+
+            var workerManager = WorkerManager.Instance;
+            if (workerManager != null && workerManager.activeWorkers != null)
+            {
+                var workers = workerManager.activeWorkers;
+                for (int i = 0; i < workers.Count; i++)
+                    IgnoreAgainst(own, workers[i]);
+            }
+        }
+
+        private static void IgnoreAgainst(Collider2D own, Component other)
+        {
+            if (other == null) return;
+            foreach (var col in other.GetComponentsInChildren<Collider2D>())
+                if (col != null && col.isActiveAndEnabled && col != own) Physics2D.IgnoreCollision(own, col, true);
         }
 
         private IEnumerator WalkToRoutine(Vector2Int targetGrid, System.Action<bool> onComplete = null)
@@ -2219,7 +3099,7 @@ namespace VillaDelChef.Customers
             bool succeeded = false;
             while (replans <= 3)
             {
-                Vector2Int start = grid.WorldToGrid(transform.position);
+                Vector2Int start = grid.WorldToGrid(rigidbody.position);
                 currentPath = GridPathfinding.FindPath(start, targetGrid);
                 if (currentPath == null) break;
                 if (currentPath.Count == 0) { succeeded = true; break; }
@@ -2232,7 +3112,8 @@ namespace VillaDelChef.Customers
                     if (!grid.IsWalkable(cell.x, cell.y)) { blocked = true; break; }
                     Vector2 destination = grid.GridToWorld(cell);
                     float stalledFor = 0f;
-                    Vector2 previousPosition = rigidbody.position;
+                    float bestDistance = Vector2.Distance(rigidbody.position, destination);
+                    float timeLeft = 1.5f + 2f * bestDistance / Mathf.Max(0.1f, moveSpeed);
                     while (Vector2.Distance(rigidbody.position, destination) > 0.10f)
                     {
                         if (!grid.IsWalkable(cell.x, cell.y)) { blocked = true; break; }
@@ -2249,12 +3130,18 @@ namespace VillaDelChef.Customers
                         Vector2 next = Vector2.MoveTowards(rigidbody.position, destination,
                             Mathf.Max(0.1f, moveSpeed) * Time.fixedDeltaTime);
                         rigidbody.MovePosition(next);
-                        yield return new WaitForFixedUpdate();
-                        if (Vector2.Distance(previousPosition, rigidbody.position) < 0.003f)
-                            stalledFor += Time.fixedDeltaTime;
-                        else stalledFor = 0f;
-                        previousPosition = rigidbody.position;
-                        if (stalledFor >= 1.5f)
+                        yield return _waitForFixedUpdate;
+                        float distance = Vector2.Distance(rigidbody.position, destination);
+                        if (distance <= 0.10f) break;
+                        timeLeft -= Time.fixedDeltaTime;
+                        stalledFor += Time.fixedDeltaTime;
+                        // Los empujones laterales y las oscilaciones no renuevan el plazo.
+                        if (bestDistance - distance >= 0.003f)
+                        {
+                            bestDistance = distance;
+                            stalledFor = 0f;
+                        }
+                        if (stalledFor >= 1.5f || timeLeft <= 0f)
                         {
                             int hitCount = Physics2D.OverlapCircle(rigidbody.position, 0.4f, ContactFilter2D.noFilter, _stallOverlapBuffer);
                             string hitNames = "";
@@ -2277,9 +3164,34 @@ namespace VillaDelChef.Customers
                 yield return new WaitForSeconds(0.3f);
             }
             if (animator != null && animator.enabled) animator.SetFloat("Speed", 0f);
+            if (succeeded && currentState == CustomerState.Leaving)
+            {
+                // El perímetro de un obstáculo puede extenderse mucho más allá del umbral.
+                Vector2Int end = grid.WorldToGrid(rigidbody.position);
+                Vector2Int delta = end - exitGridPos;
+                succeeded = grid.IsWalkable(end.x, end.y) && Mathf.Abs(delta.x) + Mathf.Abs(delta.y) <= 1;
+            }
             if (!succeeded)
                 Debug.LogWarning($"[CustomerController] Ruta física bloqueada hasta {targetGrid}; reservas serán liberadas sin teletransporte.");
             onComplete?.Invoke(succeeded);
+        }
+
+        private static readonly Vector2Int[] ExitOffsets =
+            { Vector2Int.down, Vector2Int.up, Vector2Int.left, Vector2Int.right };
+
+        private IEnumerator WalkToExitAdjacentRoutine(System.Action<bool> onDone)
+        {
+            GridManager grid = GridManager.Instance;
+            bool reached = false;
+            foreach (var offset in ExitOffsets)
+            {
+                if (grid == null) break;
+                var cell = exitGridPos + offset;
+                if (!grid.IsWalkable(cell.x, cell.y)) continue;
+                yield return WalkToRoutine(cell, success => reached = success);
+                if (reached) break;
+            }
+            onDone?.Invoke(reached);
         }
 
         private Table FindAvailableTable()
@@ -2288,13 +3200,19 @@ namespace VillaDelChef.Customers
         }
 
         private static readonly Collider2D[] _stallOverlapBuffer = new Collider2D[16];
+        // Instrucción de espera reutilizable: `new WaitForFixedUpdate()` por paso físico generaba
+        // basura en cada frame de cada cliente caminando (QA_RENDIMIENTO_FRAME).
+        private static readonly WaitForFixedUpdate _waitForFixedUpdate = new WaitForFixedUpdate();
         private Sprite _lastCalibratedSprite;
+        private CustomerState _lastSortingState = (CustomerState)(-1);
+        private float _lastSortingPosY = float.NaN;
+        private int _cachedDepthSortingOrder = int.MinValue;
 
         private void LateUpdate()
         {
             if (characterRenderer != null && characterRenderer.sprite != null)
             {
-                if (characterRenderer.sprite != _lastCalibratedSprite)
+                if (!seatedPoseActive && characterRenderer.sprite != _lastCalibratedSprite)
                 {
                     _lastCalibratedSprite = characterRenderer.sprite;
                     CalibrateScale();
@@ -2303,8 +3221,20 @@ namespace VillaDelChef.Customers
                     currentState == CustomerState.WalkingToTable ||
                     currentState == CustomerState.Leaving)
                 {
-                    int depthOrder = Mathf.RoundToInt(-transform.position.y * 10f) + 10;
-                    characterRenderer.sortingOrder = Mathf.Max(6, depthOrder);
+                    float posY = transform.position.y;
+                    if (currentState != _lastSortingState ||
+                        float.IsNaN(_lastSortingPosY) ||
+                        Mathf.Abs(posY - _lastSortingPosY) > 0.005f)
+                    {
+                        _lastSortingState = currentState;
+                        _lastSortingPosY = posY;
+                        int depthOrder = Mathf.Max(6, Mathf.RoundToInt(-posY * 10f) + 10);
+                        if (depthOrder != _cachedDepthSortingOrder)
+                        {
+                            _cachedDepthSortingOrder = depthOrder;
+                            characterRenderer.sortingOrder = depthOrder;
+                        }
+                    }
                 }
             }
         }

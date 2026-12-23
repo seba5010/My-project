@@ -1,0 +1,12 @@
+TAREA VERIF_CALC (verificación de cálculo; responde SOLO con la tabla y la conclusión).
+Regla: un módulo es un rectángulo RectInt(x0, y0, w, h). En el test, bloquea las celdas enteras con x desde x0 hasta x0 + w (ambos incluidos) e y desde y0 hasta y0 + h (ambos incluidos).
+Datos: x = 51, y = 64. Cada módulo se crea como RectInt(x + dx, y + dy, w, h).
+Módulos:
+A) lámpara: dx 3, dy 0, w 2, h 4
+B) flores: dx 6, dy 0, w 2, h 2
+C) puesto pisco: dx 8, dy 3, w 6, h 5
+D) puesto papayas: dx -14, dy 3, w 6, h 5
+1. Para cada módulo escribe x0, y0 y el rango de celdas bloqueadas (x min..max, y min..max). Haz cada suma por separado.
+2. El mostrador de un puesto es (x0 + 3, y0 - 1). Calcula el mostrador de C y de D.
+3. ¿La celda (60, 66) está bloqueada por algún módulo? ¿Cuál?
+Formato: tabla y luego las respuestas 2 y 3 en una línea cada una.

@@ -14,7 +14,7 @@ namespace VillaDelChef.EditorTests
 {
     /// <summary>
     /// Tests EditMode para VDC-L2-07 y VDC-L2-08:
-    /// prioridad Historia -> primera Activa -> primera ListaParaCobrar, oculto con CanvasGroup
+    /// prioridad de cobro y seguimiento de Historia, oculto con CanvasGroup
     /// sin misiones, anclas (1,1), ancho <= 440, barra anclada en Vector2.zero (R28.3),
     /// fuentes >= 14 pt, fondos raycastTarget = false, sin Update() y toast de esquina al cobrar.
     /// </summary>
@@ -85,7 +85,7 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
-        public void Priority_ShowsHistoriaActiveFirst_ThenFirstActive_ThenReadyToClaim()
+        public void Priority_ShowsClaimableSecondaryBeforeUnfinishedStory()
         {
             QuestSO secondaryActive = CreateQuest("sec_01", "Encargo Lateral", QuestCategory.Secundaria, required: 5);
             QuestSO historiaActive = CreateQuest("story_01", "Abrir el Restaurante", QuestCategory.Historia, required: 3);
@@ -98,47 +98,53 @@ namespace VillaDelChef.EditorTests
             questManager.allQuests = new List<QuestSO> { secondaryActive, historiaActive, readyQuest };
             questManager.activeQuests = new List<ActiveQuest> { aqSecondary, aqReady, aqHistoria };
 
-            // 1. Historia Activa tiene prioridad absoluta aunque esté al final de la lista.
+            // Historia es prioritaria mientras ninguna secundaria esté lista.
+            aqReady.currentProgress = 1;
             tracker.RefreshDisplay();
             Assert.IsTrue(tracker.IsVisible, "El tracker debe ser visible con misiones activas.");
             Assert.AreEqual("Abrir el Restaurante", tracker.titleText.text, "Debe priorizar la misión de Historia Activa.");
 
-            // 2. Sin Historia Activa, muestra la primera misión Activa.
+            aqReady.currentProgress = 2;
+            tracker.RefreshDisplay();
+            Assert.AreEqual(readyQuest.title, tracker.titleText.text);
             aqHistoria.isCompleted = true;
             tracker.RefreshDisplay();
-            Assert.IsTrue(tracker.IsVisible);
-            Assert.AreEqual("Encargo Lateral", tracker.titleText.text, "Sin Historia Activa, debe mostrar la primera Activa.");
+            Assert.AreSame(readyQuest, questManager.GetNextObjective());
+            Assert.AreEqual(readyQuest.title, tracker.titleText.text);
+            StringAssert.Contains("Lista para cobrar", tracker.progressText.text);
+            Assert.AreEqual(1f, tracker.progressBar.value);
 
-            // 3. Sin ninguna Activa, muestra la primera ListaParaCobrar con texto 'Lista para cobrar'.
+            secondaryActive.hintText = "Compra desde el teléfono";
+            aqReady.isCompleted = true;
+            tracker.RefreshDisplay();
+            Assert.AreEqual(secondaryActive.title, tracker.titleText.text);
+            StringAssert.Contains(secondaryActive.hintText, tracker.progressText.text);
+            Assert.AreEqual(0.2f, tracker.progressBar.value, 0.001f);
             aqSecondary.isCompleted = true;
             tracker.RefreshDisplay();
             Assert.IsTrue(tracker.IsVisible);
-            Assert.AreEqual("Cosecha Lista", tracker.titleText.text, "Sin Activas, debe mostrar la primera ListaParaCobrar.");
-            StringAssert.Contains("Lista para cobrar", tracker.progressText.text,
-                "Una misión ListaParaCobrar debe indicar 'Lista para cobrar'.");
+            Assert.AreEqual(0f, tracker.progressBar.value);
+            StringAssert.Contains("Misiones", tracker.progressText.text);
         }
 
-        [Test]
-        public void NoQuests_HidesTrackerWithCanvasGroup()
+        [TestCase(1920, 1080)]
+        [TestCase(2400, 1080)]
+        public void NoQuests_KeepsPhoneAccessAtTopRight(int width, int height)
         {
-            questManager.allQuests = new List<QuestSO>();
+            ((RectTransform)canvasObject.transform).sizeDelta = new Vector2(width, height);
             questManager.activeQuests = new List<ActiveQuest>();
-
             tracker.RefreshDisplay();
-
-            Assert.IsNotNull(tracker.trackerCanvasGroup, "TrackerCard debe tener CanvasGroup.");
-            Assert.IsFalse(tracker.IsVisible, "El tracker debe estar oculto sin misiones.");
-            Assert.AreEqual(0f, tracker.trackerCanvasGroup.alpha, 0.001f, "CanvasGroup.alpha debe ser 0 al ocultarse.");
-            Assert.IsFalse(tracker.trackerCanvasGroup.interactable, "CanvasGroup.interactable debe ser false al ocultarse.");
-            Assert.IsFalse(tracker.trackerCanvasGroup.blocksRaycasts, "CanvasGroup.blocksRaycasts debe ser false al ocultarse.");
-
-            // También oculto si solo hay misiones ya completadas.
-            QuestSO doneQuest = CreateQuest("done_01", "Ya Completada", QuestCategory.Historia, required: 1);
-            questManager.activeQuests.Add(new ActiveQuest { questData = doneQuest, currentProgress = 1, isAccepted = true, isCompleted = true });
-            tracker.RefreshDisplay();
-
-            Assert.IsFalse(tracker.IsVisible, "El tracker debe permanecer oculto si todas las misiones están completadas.");
-            Assert.AreEqual(0f, tracker.trackerCanvasGroup.alpha, 0.001f);
+            Assert.IsTrue(tracker.IsVisible);
+            Assert.IsTrue(tracker.trackerCanvasGroup.interactable);
+            Assert.IsTrue(tracker.trackerCanvasGroup.blocksRaycasts);
+            Assert.IsTrue(tracker.viewButton.targetGraphic.raycastTarget);
+            Assert.AreEqual(Vector2.one, tracker.trackerCard.anchorMax);
+            Assert.AreEqual(Vector2.one, tracker.trackerCard.pivot);
+            Assert.AreEqual("Misiones", tracker.viewButtonText.text);
+            RectTransform bar = (RectTransform)tracker.progressBar.transform;
+            RectTransform button = (RectTransform)tracker.viewButton.transform;
+            Assert.Less(bar.anchoredPosition.x + bar.rect.width,
+                tracker.trackerCard.rect.width + button.anchoredPosition.x - button.rect.width);
         }
 
         [Test]
@@ -158,10 +164,10 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual(Vector2.zero, barRt.anchorMax, "ProgressBar.anchorMax debe ser Vector2.zero (R28.3).");
             Assert.AreEqual(Vector2.zero, barRt.pivot, "ProgressBar.pivot debe ser Vector2.zero (R28.3).");
 
-            // Botón 'Ver'
-            Assert.IsNotNull(tracker.viewButton, "Debe existir el botón 'Ver'.");
+            // Botón 'Misiones'
+            Assert.IsNotNull(tracker.viewButton, "Debe existir el botón 'Misiones'.");
             Assert.IsNotNull(tracker.viewButtonText);
-            Assert.AreEqual("Ver", tracker.viewButtonText.text);
+            Assert.AreEqual("Misiones", tracker.viewButtonText.text);
 
             // Fuentes >= 14 pt con UIFontHelper
             Assert.GreaterOrEqual(tracker.headerText.fontSize, 14, "headerText debe ser >= 14 pt.");
@@ -210,7 +216,7 @@ namespace VillaDelChef.EditorTests
 
                 string toastMessage = tracker.rewardToastText.text;
                 StringAssert.Contains("Primer Servicio", toastMessage);
-                StringAssert.Contains("+250 oro", toastMessage);
+                StringAssert.Contains("+$250 oro", toastMessage);
                 StringAssert.Contains("+60 XP", toastMessage);
 
                 // Nunca modal central: anclado estrictamente en la esquina superior derecha (1,1)

@@ -1,4 +1,5 @@
-using UnityEngine;
+﻿using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace VillaDelChef.UI
@@ -14,18 +15,25 @@ namespace VillaDelChef.UI
         private const string ORDER_CARD_PREFAB_PATH = "UI/OrderCard";
         private const string NARRATIVE_BUBBLE_PREFAB_PATH = "UI/NarrativeBubble";
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void InitializeOrderBoard()
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void RegisterSceneListener()
         {
-            // Solo inicializar en la escena de gameplay
-            if (!IsGameplayScene()) return;
+            SceneManager.sceneLoaded -= InitializeOrderBoard;
+            SceneManager.sceneLoaded += InitializeOrderBoard;
+        }
+
+        private static void InitializeOrderBoard(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.name != "02_Restaurant" && scene.name != "Restaurant") return;
+
+            // El servicio debe estar listo antes de crear la interfaz, incluso sin prefab.
+            EnsureComponentsInitialized();
 
             // Verificar si ya existe un OrderBoardUI en la escena
             var existingBoard = FindAnyObjectByType<OrderBoardUI>();
             if (existingBoard != null)
             {
                 Debug.Log("[OrderBoardInitializer] OrderBoardUI ya existe en la escena.");
-                EnsureComponentsInitialized(existingBoard);
                 return;
             }
 
@@ -42,19 +50,14 @@ namespace VillaDelChef.UI
             }
         }
 
-        private static bool IsGameplayScene()
-        {
-            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
-            return scene.name == "02_Restaurant" || scene.name == "Restaurant";
-        }
-
         private static void InstantiateFromPrefab(GameObject prefab)
         {
             GameObject instance = Instantiate(prefab);
             instance.name = "OrderBoardCanvas";
             
             // Asegurar que persista en la escena
-            DontDestroyOnLoad(instance);
+            if (Application.isPlaying)
+                DontDestroyOnLoad(instance);
             
             var boardUI = instance.GetComponent<OrderBoardUI>();
             if (boardUI == null)
@@ -62,14 +65,14 @@ namespace VillaDelChef.UI
                 boardUI = instance.AddComponent<OrderBoardUI>();
             }
 
-            EnsureComponentsInitialized(boardUI);
             Debug.Log("[OrderBoardInitializer] OrderBoardCanvas instanciado desde prefab.");
         }
 
         private static void CreateProgrammaticOrderBoard()
         {
             GameObject canvasGO = new GameObject("OrderBoardCanvas");
-            DontDestroyOnLoad(canvasGO);
+            if (Application.isPlaying)
+                DontDestroyOnLoad(canvasGO);
 
             // Canvas
             var canvas = canvasGO.AddComponent<Canvas>();
@@ -81,7 +84,8 @@ namespace VillaDelChef.UI
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 0.5f;
 
-            canvasGO.AddComponent<GraphicRaycaster>();
+            // Nace oculto: el raycaster se activa solo al abrir el tablero (sección 4.6.1).
+            canvasGO.AddComponent<GraphicRaycaster>().enabled = false;
 
             // SafeAreaFitter para responsive
             var safeAreaFitter = canvasGO.AddComponent<SafeAreaFitter>();
@@ -153,9 +157,9 @@ namespace VillaDelChef.UI
             boardUI.contentContainer = scrollView.transform.Find("Viewport/Content") as RectTransform;
             boardUI.scrollRect = scrollView.GetComponent<ScrollRect>();
             boardUI.panelCanvasGroup = canvasGroup;
-            boardUI.closeButton = header.transform.Find("CloseButton")?.GetComponent<Button>();
-            boardUI.titleText = header.transform.Find("TitleText")?.GetComponent<Text>();
-            boardUI.ordersCountText = footer.transform.Find("OrdersCountText")?.GetComponent<Text>();
+            boardUI.closeButton = (header.transform.Find("CloseButton") is var transformRef && transformRef != null ? transformRef.GetComponent<Button>() : null);
+            boardUI.titleText = (header.transform.Find("TitleText") is var transformRef2 && transformRef2 != null ? transformRef2.GetComponent<Text>() : null);
+            boardUI.ordersCountText = (footer.transform.Find("OrdersCountText") is var transformRef3 && transformRef3 != null ? transformRef3.GetComponent<Text>() : null);
 
             // Cargar prefab de tarjeta
             GameObject cardPrefab = Resources.Load<GameObject>(ORDER_CARD_PREFAB_PATH);
@@ -177,6 +181,10 @@ namespace VillaDelChef.UI
             header.transform.SetParent(parent, false);
             var headerRect = header.AddComponent<RectTransform>();
             headerRect.sizeDelta = new Vector2(0, 50);
+            var headerLayout = header.AddComponent<LayoutElement>();
+            headerLayout.minHeight = 50f;
+            headerLayout.preferredHeight = 50f;
+            headerLayout.flexibleHeight = 0f;
 
             var hlg = header.AddComponent<HorizontalLayoutGroup>();
             hlg.childAlignment = TextAnchor.MiddleCenter;
@@ -205,7 +213,13 @@ namespace VillaDelChef.UI
             GameObject closeBtnGO = new GameObject("CloseButton");
             closeBtnGO.transform.SetParent(header.transform, false);
             var closeRect = closeBtnGO.AddComponent<RectTransform>();
-            closeRect.sizeDelta = new Vector2(44, 44);
+            closeRect.sizeDelta = new Vector2(48, 48);
+            var closeLayout = closeBtnGO.AddComponent<LayoutElement>();
+            closeLayout.minWidth = 48f;
+            closeLayout.preferredWidth = 48f;
+            closeLayout.minHeight = 48f;
+            closeLayout.preferredHeight = 48f;
+            closeLayout.flexibleWidth = 0f;
 
             var closeImg = closeBtnGO.AddComponent<Image>();
             closeImg.color = UIDesignTheme.ColorWoodBase;
@@ -232,6 +246,7 @@ namespace VillaDelChef.UI
             closeIconText.alignment = TextAnchor.MiddleCenter;
             closeIconText.color = UIDesignTheme.ColorTextDark;
             UIFontHelper.ApplyCozyStyle(closeIconText, 20, UIDesignTheme.ColorTextDark, true);
+            closeBtn.transform.SetAsLastSibling();
 
             return header;
         }
@@ -245,6 +260,9 @@ namespace VillaDelChef.UI
             scrollRect.anchorMax = new Vector2(1, 1);
             scrollRect.offsetMin = new Vector2(0, 0);
             scrollRect.offsetMax = new Vector2(0, -50); // Espacio para footer
+            var scrollLayout = scrollViewGO.AddComponent<LayoutElement>();
+            scrollLayout.minHeight = 120f;
+            scrollLayout.flexibleHeight = 1f;
 
             var scrollViewImage = scrollViewGO.AddComponent<Image>();
             scrollViewImage.color = Color.clear;
@@ -267,7 +285,7 @@ namespace VillaDelChef.UI
 
             var viewportImage = viewportGO.AddComponent<Image>();
             viewportImage.color = Color.clear;
-            viewportImage.raycastTarget = false;
+            viewportImage.raycastTarget = true; // Raycast target para que ScrollRect reciba drag en áreas vacías del viewport
             viewportGO.AddComponent<RectMask2D>();
 
             // Content
@@ -304,6 +322,10 @@ namespace VillaDelChef.UI
             footer.transform.SetParent(parent, false);
             var footerRect = footer.AddComponent<RectTransform>();
             footerRect.sizeDelta = new Vector2(0, 40);
+            var footerLayout = footer.AddComponent<LayoutElement>();
+            footerLayout.minHeight = 36f;
+            footerLayout.preferredHeight = 36f;
+            footerLayout.flexibleHeight = 0f;
 
             GameObject countGO = new GameObject("OrdersCountText");
             countGO.transform.SetParent(footer.transform, false);
@@ -328,7 +350,8 @@ namespace VillaDelChef.UI
         {
             GameObject cardGO = new GameObject("OrderCard_Prefab");
             cardGO.SetActive(false); // Prefab inactivo
-            DontDestroyOnLoad(cardGO);
+            if (Application.isPlaying)
+                DontDestroyOnLoad(cardGO);
 
             var cardRect = cardGO.AddComponent<RectTransform>();
             cardRect.sizeDelta = new Vector2(480, 120);
@@ -365,8 +388,9 @@ namespace VillaDelChef.UI
             leftVlg.childForceExpandHeight = false;
             leftVlg.spacing = 4;
             var leftLayout = leftCol.AddComponent<LayoutElement>();
-            leftLayout.flexibleWidth = 1;
-            leftLayout.minWidth = 200;
+            leftLayout.flexibleWidth = 0.5f;
+            leftLayout.minWidth = 110;
+            leftLayout.preferredWidth = 130;
 
             // Mesa
             GameObject tableGO = new GameObject("TableNumberText");
@@ -403,22 +427,24 @@ namespace VillaDelChef.UI
             centerVlg.childForceExpandHeight = false;
             centerVlg.spacing = 4;
             var centerLayout = centerCol.AddComponent<LayoutElement>();
-            centerLayout.minWidth = 100;
-            centerLayout.preferredWidth = 100;
+            centerLayout.minWidth = 160;
+            centerLayout.preferredWidth = 190;
+            centerLayout.flexibleWidth = 1f;
 
             // Sprite plato
             GameObject dishGO = new GameObject("DishSpriteImage");
             dishGO.transform.SetParent(centerCol.transform, false);
             var dishRect = dishGO.AddComponent<RectTransform>();
-            dishRect.sizeDelta = new Vector2(64, 64);
+            dishRect.sizeDelta = new Vector2(52, 52);
             var dishImage = dishGO.AddComponent<Image>();
             dishImage.preserveAspect = true;
             dishImage.raycastTarget = false;
+            dishImage.enabled = false;
             var dishLayout = dishGO.AddComponent<LayoutElement>();
-            dishLayout.minWidth = 64;
-            dishLayout.minHeight = 64;
-            dishLayout.preferredWidth = 64;
-            dishLayout.preferredHeight = 64;
+            dishLayout.minWidth = 52;
+            dishLayout.minHeight = 52;
+            dishLayout.preferredWidth = 52;
+            dishLayout.preferredHeight = 52;
 
             // Receta
             GameObject recipeGO = new GameObject("RecipeNameText");
@@ -426,13 +452,16 @@ namespace VillaDelChef.UI
             var recipeText = recipeGO.AddComponent<Text>();
             recipeText.text = "Completo Italiano";
             recipeText.font = UIFontHelper.GetCozyFont();
-            recipeText.fontSize = 13;
+            recipeText.fontSize = 14;
             recipeText.alignment = TextAnchor.MiddleCenter;
             recipeText.color = UIDesignTheme.ColorTextDark;
-            UIFontHelper.ApplyCozyStyle(recipeText, 13, UIDesignTheme.ColorTextDark, true);
-            recipeText.resizeTextForBestFit = true;
-            recipeText.resizeTextMinSize = 10;
-            recipeText.resizeTextMaxSize = 14;
+            UIFontHelper.ApplyCozyStyle(recipeText, 14, UIDesignTheme.ColorTextDark, true);
+            recipeText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            recipeText.verticalOverflow = VerticalWrapMode.Truncate;
+            recipeText.resizeTextForBestFit = false;
+            var recipeLayout = recipeGO.AddComponent<LayoutElement>();
+            recipeLayout.minHeight = 36f;
+            recipeLayout.preferredHeight = 40f;
 
             // Columna derecha: Estado + Timer + Prioridad + Botón Ver mesa
             GameObject rightCol = new GameObject("RightColumn");
@@ -470,6 +499,7 @@ namespace VillaDelChef.UI
             stateIndRect.sizeDelta = new Vector2(10, 10);
             var stateIndImage = stateIndicatorGO.AddComponent<Image>();
             stateIndImage.color = UIDesignTheme.ColorSuccess;
+            stateIndImage.raycastTarget = false;
             var circleSprite = Resources.Load<Sprite>("UI/Icons/ui_circle_white");
             if (circleSprite != null) stateIndImage.sprite = circleSprite;
 
@@ -481,11 +511,11 @@ namespace VillaDelChef.UI
             var stateText = stateGO.AddComponent<Text>();
             stateText.text = "Pendiente";
             stateText.font = UIFontHelper.GetCozyFont();
-            stateText.fontSize = 13;
+            stateText.fontSize = 14;
             stateText.fontStyle = FontStyle.Bold;
             stateText.alignment = TextAnchor.MiddleRight;
             stateText.color = UIDesignTheme.ColorTextDark;
-            UIFontHelper.ApplyCozyStyle(stateText, 13, UIDesignTheme.ColorTextDark, true);
+            UIFontHelper.ApplyCozyStyle(stateText, 14, UIDesignTheme.ColorTextDark, true);
 
             // Timer paciencia
             GameObject timerGO = new GameObject("PatienceTimeText");
@@ -509,20 +539,20 @@ namespace VillaDelChef.UI
             var priorityText = priorityGO.AddComponent<Text>();
             priorityText.text = "Pri: 850";
             priorityText.font = UIFontHelper.GetModernFont();
-            priorityText.fontSize = 11;
+            priorityText.fontSize = 14;
             priorityText.alignment = TextAnchor.MiddleRight;
             priorityText.color = new Color(0.4f, 0.3f, 0.2f, 1f);
-            UIFontHelper.ApplyCozyStyle(priorityText, 11, new Color(0.4f, 0.3f, 0.2f, 1f), false);
+            UIFontHelper.ApplyCozyStyle(priorityText, 14, new Color(0.4f, 0.3f, 0.2f, 1f), false);
 
             // Botón Ver mesa
             GameObject btnGO = new GameObject("ViewTableButton");
             btnGO.transform.SetParent(rightCol.transform, false);
             var btnRect = btnGO.AddComponent<RectTransform>();
-            btnRect.sizeDelta = new Vector2(120, 36);
+            btnRect.sizeDelta = new Vector2(120, 44);
             var btnLayout = btnGO.AddComponent<LayoutElement>();
             btnLayout.preferredWidth = 120;
-            btnLayout.preferredHeight = 36;
-            btnLayout.minHeight = 36;
+            btnLayout.preferredHeight = 44;
+            btnLayout.minHeight = 44;
 
             var btnImg = btnGO.AddComponent<Image>();
             btnImg.color = UIDesignTheme.ColorAccentWarm;
@@ -543,11 +573,11 @@ namespace VillaDelChef.UI
             var btnText = btnTextGO.AddComponent<Text>();
             btnText.text = "Ver mesa";
             btnText.font = UIFontHelper.GetCozyFont();
-            btnText.fontSize = 13;
+            btnText.fontSize = 14;
             btnText.fontStyle = FontStyle.Bold;
             btnText.alignment = TextAnchor.MiddleCenter;
             btnText.color = UIDesignTheme.ColorTextDark;
-            UIFontHelper.ApplyCozyStyle(btnText, 13, UIDesignTheme.ColorTextDark, true);
+            UIFontHelper.ApplyCozyStyle(btnText, 14, UIDesignTheme.ColorTextDark, true);
 
             // Agregar componente OrderCardUI
             var cardUI = cardGO.AddComponent<OrderCardUI>();
@@ -564,28 +594,24 @@ namespace VillaDelChef.UI
             return cardGO;
         }
 
-        private static void EnsureComponentsInitialized(OrderBoardUI boardUI)
+        private static void EnsureComponentsInitialized()
         {
             // Asegurar OrderBoardService
-            if (OrderBoardService.Instance == null)
+            var service = OrderBoardService.Instance;
+            if (service == null)
             {
-                GameObject serviceGO = new GameObject("OrderBoardService");
-                serviceGO.AddComponent<OrderBoardService>();
-                DontDestroyOnLoad(serviceGO);
+                service = new GameObject("OrderBoardService").AddComponent<OrderBoardService>();
             }
+            service.enabled = true;
+            service.Initialize();
 
             // Asegurar NarrativeBubbleUI
             if (NarrativeBubbleUI.Instance == null)
             {
                 GameObject bubbleGO = new GameObject("NarrativeBubbleUI");
                 bubbleGO.AddComponent<NarrativeBubbleUI>();
-                DontDestroyOnLoad(bubbleGO);
-            }
-
-            // Suscribir eventos si no lo está
-            if (boardUI != null)
-            {
-                // El Start() de OrderBoardUI ya hace SubscribeToService
+                if (Application.isPlaying)
+                    DontDestroyOnLoad(bubbleGO);
             }
         }
     }

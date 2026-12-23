@@ -111,6 +111,7 @@ namespace VillaDelChef.Save
         [SerializeField] private List<SerializedDictNotebookPageEntry> serializedNotebookPages = new List<SerializedDictNotebookPageEntry>();
         [SerializeField] private List<SerializedDictStringStringEntry> serializedWorkerPolicies = new List<SerializedDictStringStringEntry>();
         [SerializeField] private List<SerializedDictStringIntEntry> serializedWorkerBlockReasons = new List<SerializedDictStringIntEntry>();
+        [SerializeField] private List<SerializedDictStringIntEntry> serializedCharacterAffinityScores = new List<SerializedDictStringIntEntry>();
 
         // Capítulos narrativos
         [SerializeField] private List<SerializedDictStringIntEntry> serializedClientesPorPersonalidad = new List<SerializedDictStringIntEntry>();
@@ -130,6 +131,7 @@ namespace VillaDelChef.Save
             SyncNotebookPagesToList(notebookPages, serializedNotebookPages);
             SyncStringStringToList(workerPolicies, serializedWorkerPolicies);
             SyncStringIntToList(workerBlockReasons, serializedWorkerBlockReasons);
+            SyncStringIntToList(characterAffinityScores, serializedCharacterAffinityScores);
 
             SyncStringIntToList(clientesPorPersonalidad, serializedClientesPorPersonalidad);
             SyncStringIntToList(elementosPorCategoria, serializedElementosPorCategoria);
@@ -161,7 +163,9 @@ namespace VillaDelChef.Save
             SyncStringStringToDict(serializedWorkerPolicies, workerPolicies);
 
             if (workerBlockReasons == null) workerBlockReasons = new Dictionary<string, int>();
+            if (characterAffinityScores == null) characterAffinityScores = new Dictionary<string, int>();
             SyncStringIntToDict(serializedWorkerBlockReasons, workerBlockReasons);
+            SyncStringIntToDict(serializedCharacterAffinityScores, characterAffinityScores);
 
             if (serializedClientesPorPersonalidad != null && serializedClientesPorPersonalidad.Count > 0)
             {

@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using VillaDelChef.Characters;
 using VillaDelChef.Core;
 using VillaDelChef.Economy;
 using VillaDelChef.Managers;
+using VillaDelChef.NPC;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
 
@@ -56,6 +58,14 @@ namespace VillaDelChef.UI
             ShowMissions();
         }
 
+        internal void OpenTrackedMission(ActiveQuest quest)
+        {
+            if (quest != null)
+                currentMissionTab = IsMerchantMission(quest) ? MissionTab.Comerciantes
+                    : IsDailyMission(quest) ? MissionTab.Diarias : MissionTab.Historia;
+            OpenToView(View.Misiones);
+        }
+
         public static bool IsMerchantMission(ActiveQuest quest)
         {
             if (quest == null || quest.questData == null) return false;
@@ -80,6 +90,15 @@ namespace VillaDelChef.UI
             return QuestManager.GetEffectiveCategory(quest.questData) == QuestCategory.Historia;
         }
 
+        public static bool CanClaimMissionInPhone(QuestManager questMgr, ActiveQuest quest)
+        {
+            if (questMgr == null || quest == null || quest.questData == null || quest.isCompleted)
+                return false;
+            if (IsCityAccessLockedForPhone() && QuestManager.IsCityBoundDailyQuest(quest.questData))
+                return false;
+            return questMgr.IsReadyToClaim(quest);
+        }
+
         public static int GetClaimableMissionsCount(QuestManager questMgr = null)
         {
             QuestManager mgr = questMgr != null ? questMgr : QuestManager.Instance;
@@ -89,7 +108,7 @@ namespace VillaDelChef.UI
             for (int i = 0; i < mgr.activeQuests.Count; i++)
             {
                 ActiveQuest q = mgr.activeQuests[i];
-                if (q != null && q.questData != null && !q.isCompleted && mgr.IsReadyToClaim(q))
+                if (CanClaimMissionInPhone(mgr, q))
                 {
                     count++;
                 }
@@ -108,6 +127,9 @@ namespace VillaDelChef.UI
                 ActiveQuest q = mgr.activeQuests[i];
                 if (q != null && q.questData != null && !q.isCompleted && IsDailyMission(q))
                 {
+                    // Misiones diarias de ciudad/mapa bloqueadas no cuentan como pendientes imposibles.
+                    if (IsCityAccessLockedForPhone() && QuestManager.IsCityBoundDailyQuest(q.questData))
+                        continue;
                     count++;
                 }
             }
@@ -126,7 +148,8 @@ namespace VillaDelChef.UI
                 switch (normalized)
                 {
                     case MissionTab.Historia:
-                        if (!q.isCompleted && IsStoryMission(q))
+                        if (!q.isCompleted && !IsMerchantMission(q) &&
+                            (IsStoryMission(q) || QuestManager.GetEffectiveCategory(q.questData) == QuestCategory.Secundaria))
                             result.Add(q);
                         break;
                     case MissionTab.Comerciantes:
@@ -135,7 +158,12 @@ namespace VillaDelChef.UI
                         break;
                     case MissionTab.Diarias:
                         if (IsDailyMission(q))
+                        {
+                            // Ciudad bloqueada: ocultar diarias de mapa/ciudad que no se pueden completar.
+                            if (!q.isCompleted && IsCityAccessLockedForPhone() && QuestManager.IsCityBoundDailyQuest(q.questData))
+                                break;
                             result.Add(q);
+                        }
                         break;
                     case MissionTab.Hechas:
                         if (q.isCompleted)
@@ -251,7 +279,7 @@ namespace VillaDelChef.UI
                 : new List<ActiveQuest>();
 
             int activeCount = quests.Count(q => !q.isCompleted);
-            int claimableCount = quests.Count(q => questMgr != null && questMgr.IsReadyToClaim(q));
+            int claimableCount = quests.Count(q => CanClaimMissionInPhone(questMgr, q));
             int completedCount = quests.Count(q => q.isCompleted);
 
             // 1. Tarjeta de Cabecera con resumen y actitud narrativa
@@ -267,11 +295,11 @@ namespace VillaDelChef.UI
 
             string claimMsg = claimableCount > 0 ? $" · <color=#2E7D32><b>¡{claimableCount} para cobrar!</b></color>" : "";
             AddLabel(headerCard, $"Objetivos del Restaurante ({activeCount} activas{claimMsg})", 18, TextAnchor.MiddleLeft, GoldenTitle, true, 26);
-            string attitudeStr = questMgr != null ? questMgr.playerAttitude.ToString() : "Pragmático";
+            string attitudeStr = questMgr != null ? QuestManager.GetAttitudeDisplayName(questMgr.playerAttitude) : "Pragmático";
             AddLabel(headerCard, $"Actitud: <b>{attitudeStr}</b> · Completadas: {completedCount}", 15, TextAnchor.MiddleLeft, MutedText, false, 22);
 
             // 2. Barra de Pestañas de Filtrado: Historia | Comerciantes | Diarias | Hechas
-            RectTransform tabRow = AddCard("MissionsFilterTabs", 48);
+            RectTransform tabRow = AddCard("MissionsFilterTabs", 52);
             HorizontalLayoutGroup thlg = tabRow.gameObject.AddComponent<HorizontalLayoutGroup>();
             thlg.spacing = 6;
             thlg.childControlWidth = true;
@@ -282,13 +310,26 @@ namespace VillaDelChef.UI
 
             int pendingDailiesCount = GetPendingDailyMissionsCount(questMgr);
 
-            CreateMissionFilterPill(tabRow, MissionTab.Historia, "Historia", 1.0f);
-            CreateMissionFilterPill(tabRow, MissionTab.Comerciantes, "Comerciantes", 1.35f);
-            CreateMissionFilterPill(tabRow, MissionTab.Diarias, "Diarias", 0.95f, pendingDailiesCount);
-            CreateMissionFilterPill(tabRow, MissionTab.Hechas, "Hechas", 0.95f);
+            CreateMissionFilterPill(tabRow, MissionTab.Historia, "Historia", 0.95f);
+            CreateMissionFilterPill(tabRow, MissionTab.Comerciantes, "Comerciantes", 1.48f);
+            CreateMissionFilterPill(tabRow, MissionTab.Diarias, "Diarias", 0.92f, pendingDailiesCount);
+            CreateMissionFilterPill(tabRow, MissionTab.Hechas, "Hechas", 0.90f);
+
+            // 2b. Fichas de beneficio por comerciante (VDC-L3-04): relación, descuento
+            // actual y siguiente, más receta/ingrediente del cierre del arco.
+            if (currentMissionTab == MissionTab.Comerciantes)
+            {
+                CreateMerchantBenefitsSection();
+            }
 
             // 3. Filtrar misiones según pestaña activa
             List<ActiveQuest> filtered = FilterMissionsForTab(quests, currentMissionTab);
+
+            // 3a. Con la ciudad bloqueada, la pestaña Comerciantes ofrece aceptar los
+            // encargos de arco desde el teléfono (misma lógica de QuestManager que VendorUI).
+            List<QuestSO> arcOffers = currentMissionTab == MissionTab.Comerciantes
+                ? CollectMerchantArcOffers()
+                : null;
 
             // 3b. Panel de Racha y Bono del Día en la pestaña Diarias (L3-01)
             if (currentMissionTab == MissionTab.Diarias)
@@ -296,12 +337,14 @@ namespace VillaDelChef.UI
                 CreateDailyStreakCard(questMgr, save, filtered);
             }
 
-            if (filtered.Count == 0)
+            if (filtered.Count == 0 && (arcOffers == null || arcOffers.Count == 0))
             {
                 string emptyMsg = currentMissionTab == MissionTab.Hechas
                     ? "Aún no has completado misiones.\n¡Cocina platos y atiende clientes para avanzar!"
                     : currentMissionTab == MissionTab.Comerciantes
-                    ? "Visita a los comerciantes en la plaza para desbloquear sus arcos del Valle de Elqui."
+                    ? IsCityAccessLockedForPhone()
+                        ? "Los comerciantes te enviarán encargos por teléfono."
+                        : "Visita a los comerciantes en la plaza para desbloquear sus arcos del Valle de Elqui."
                     : currentMissionTab == MissionTab.Diarias
                     ? "No hay encargos diarios activos hoy.\nVuelve al iniciar el siguiente día de servicio."
                     : "No hay misiones de historia activas en este momento.\n¡Sigue cocinando y subiendo de nivel!";
@@ -311,7 +354,7 @@ namespace VillaDelChef.UI
             {
                 // Ordenar: primero listas para cobrar, luego en curso, luego completadas; desempate por capítulo y orden
                 var sorted = filtered
-                    .OrderByDescending(q => questMgr != null && questMgr.IsReadyToClaim(q))
+                    .OrderByDescending(q => CanClaimMissionInPhone(questMgr, q))
                     .ThenBy(q => q.isCompleted)
                     .ThenBy(q => q.questData.chapter)
                     .ThenBy(q => q.questData.sortOrder)
@@ -321,6 +364,9 @@ namespace VillaDelChef.UI
                 {
                     CreateMissionItemCard(q);
                 }
+
+                if (arcOffers != null)
+                    foreach (var offer in arcOffers) CreateMerchantArcOfferCard(offer);
             }
 
             // 4. Acceso al Libro de Historias desde el canal oficial de Misiones.
@@ -350,7 +396,7 @@ namespace VillaDelChef.UI
                 out int completedToday,
                 out int totalToday);
 
-            RectTransform card = AddCard("DailyStreakCard", 122, SageLight);
+            RectTransform card = AddCard("DailyStreakCard", 144, SageLight);
             VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
             vlg.childAlignment = TextAnchor.UpperLeft;
             vlg.childControlWidth = true;
@@ -406,11 +452,29 @@ namespace VillaDelChef.UI
             string subNote = bonusClaimedToday
                 ? "Vuelve mañana para mantener tu racha activa."
                 : "Completa los encargos de hoy para sumar racha y cobrar el bono.";
-            AddLabel(card, subNote, 14, TextAnchor.MiddleLeft, MutedText, false, 20);
+            AddLabel(card, subNote, 14, TextAnchor.MiddleLeft, MutedText, false, 40);
+        }
+
+        /// <summary>
+        /// AUDIT_PROGRESION H-05: true si la receta que premia la misión ya estaba
+        /// desbloqueada antes de cobrarla (RecipeManager o, si no existe, el guardado).
+        /// </summary>
+        private static bool IsRecipeRewardAlreadyUnlocked(QuestSO questData)
+        {
+            if (questData == null || questData.unlockedRecipeReward == null) return false;
+            RecipeSO reward = QuestManager.ResolveVisibleRecipeReward(questData.unlockedRecipeReward);
+            if (reward == null || string.IsNullOrEmpty(reward.recipeID)) return false;
+
+            RecipeManager recipes = RecipeManager.Instance;
+            if (recipes != null) return recipes.IsRecipeUnlocked(reward.recipeID);
+
+            return SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null &&
+                SaveManager.Instance.CurrentSave.unlockedRecipes != null &&
+                SaveManager.Instance.CurrentSave.unlockedRecipes.Contains(reward.recipeID);
         }
 
         /// <summary>Resumen visible solo después del cobro idempotente en QuestManager.</summary>
-        private void ShowMissionRewardSummary(QuestSO questData, ActiveQuest completed)
+        private void ShowMissionRewardSummary(QuestSO questData, ActiveQuest completed, bool recipeAlreadyUnlocked = false)
         {
             if (questData == null || completed == null || !completed.isCompleted) return;
             BeginScreen(View.Misiones, "¡MISIÓN COMPLETADA!");
@@ -432,9 +496,13 @@ namespace VillaDelChef.UI
             if (completed.relationshipChange != 0)
                 AddLabel(card, "Relación con comerciante +" + completed.relationshipChange, 15,
                     TextAnchor.MiddleCenter, DarkText, false, 28);
-            if (questData.unlockedRecipeReward != null)
-                AddLabel(card, "Receta desbloqueada: " + questData.unlockedRecipeReward.recipeName,
-                    15, TextAnchor.MiddleCenter, DarkText, true, 28);
+            if (questData.unlockedRecipeReward != null && !recipeAlreadyUnlocked)
+            {
+                RecipeSO visibleReward = QuestManager.ResolveVisibleRecipeReward(questData.unlockedRecipeReward);
+                if (visibleReward != null)
+                    AddLabel(card, "Receta desbloqueada: " + visibleReward.recipeName,
+                        15, TextAnchor.MiddleCenter, DarkText, true, 28);
+            }
             CreateButton("Volver a Misiones", SageLight, ShowMissions, 48);
             CreateButton("Inicio del Teléfono", SageLight, ShowHome, 44);
         }
@@ -449,9 +517,10 @@ namespace VillaDelChef.UI
             RectTransform pill = NewUIObject("Pill_" + tab, parent).GetComponent<RectTransform>();
             LayoutElement le = pill.gameObject.AddComponent<LayoutElement>();
             le.flexibleWidth = flexibleWidth;
-            le.minHeight = 36f;
+            le.minHeight = 42f;
 
             Image img = pill.gameObject.AddComponent<Image>();
+            EnsureTouchHeight(img, le.minHeight);
             ApplySprite(img, isActive ? pillActiveSprite : pillInactiveSprite, bg);
 
             Button btn = pill.gameObject.AddComponent<Button>();
@@ -480,12 +549,184 @@ namespace VillaDelChef.UI
             }
         }
 
+        /// <summary>
+        /// Con la ciudad cerrada (CityAccessConfig), el teléfono es el canal para aceptar
+        /// encargos de arco de mercaderes sin entrar a 05_Vicuna (R12).
+        /// </summary>
+        public static bool IsCityAccessLockedForPhone()
+        {
+            return !CityAccessConfig.IsCityAccessAllowed(out _);
+        }
+
+        /// <summary>
+        /// Encargos aceptables o pendientes de nivel o actitud. No duplica reglas: delega en
+        /// <see cref="QuestManager.CanAcceptArcQuest"/> (orden del arco, actitud y nivel),
+        /// exactamente igual que la tarjeta de VendorUI.
+        /// </summary>
+        private List<QuestSO> CollectMerchantArcOffers()
+        {
+            var offers = new List<QuestSO>();
+            QuestManager manager = QuestManager.Instance;
+            if (manager == null || manager.allQuests == null) return offers;
+            if (QuestManager.TutorialBlocksOffers() || !IsCityAccessLockedForPhone()) return offers;
+
+            var seenIDs = new HashSet<string>();
+            for (int i = 0; i < manager.allQuests.Count; i++)
+            {
+                QuestSO candidate = manager.allQuests[i];
+                if (candidate == null || !candidate.isPartOfArc) continue;
+                if (string.IsNullOrEmpty(candidate.questID) || !seenIDs.Add(candidate.questID)) continue;
+                if (!manager.EvaluateArcOffer(candidate, out _, out int lockedUntil, out bool needsAttitude) &&
+                    lockedUntil == 0 && !needsAttitude)
+                    continue;
+                offers.Add(candidate);
+            }
+
+            return offers.OrderBy(q => string.IsNullOrEmpty(q.merchantID))
+                .ThenBy(QuestManager.GetArcRequiredLevel)
+                .ThenBy(q => q.questID, StringComparer.Ordinal).ToList();
+        }
+
+        /// <summary>
+        /// Ficha visible por comerciante en la app Misiones (VDC-L3-04): nivel de relación,
+        /// descuento actual, siguiente beneficio y receta/ingrediente del cierre del arco.
+        /// Lee la misma fuente que VendorUI y la tienda del teléfono (MerchantBenefitsService).
+        /// </summary>
+        private void CreateMerchantBenefitsSection()
+        {
+            AddInfoText("Relación con comerciantes · el descuento se aplica en la tienda del teléfono y en sus puestos.", 44);
+
+            IReadOnlyList<string> merchantIDs = MerchantBenefitsService.MerchantIDs;
+            for (int i = 0; i < merchantIDs.Count; i++)
+            {
+                string merchantID = merchantIDs[i];
+                MerchantBenefitInfo info = MerchantBenefitsService.GetBenefitInfo(merchantID);
+                string arcLine = MerchantBenefitsService.FormatArcBenefit(info);
+
+                RectTransform card = AddCard("MerchantBenefitCard_" + merchantID,
+                    string.IsNullOrEmpty(arcLine) ? 112f : 142f, ScreenCreamColor);
+                card.gameObject.name = "MerchantBenefitCard_" + merchantID;
+
+                VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
+                vlg.childAlignment = TextAnchor.UpperLeft;
+                vlg.childControlWidth = true;
+                vlg.childControlHeight = true;
+                vlg.childForceExpandWidth = true;
+                vlg.childForceExpandHeight = false;
+                vlg.spacing = 2;
+                vlg.padding = new RectOffset(14, 14, 6, 6);
+
+                AddLabel(card, MerchantBenefitsService.FormatBenefitTitle(info),
+                    16, TextAnchor.MiddleLeft, GoldenTitle, true, 26).gameObject.name = "MerchantBenefitTitle";
+                AddLabel(card, MerchantBenefitsService.FormatCurrentBenefit(info),
+                    14, TextAnchor.MiddleLeft, DarkText, false, 28).gameObject.name = "MerchantBenefitCurrent";
+                AddLabel(card, MerchantBenefitsService.FormatNextBenefit(info),
+                    14, TextAnchor.MiddleLeft, MutedText, false, 28).gameObject.name = "MerchantBenefitNext";
+
+                if (!string.IsNullOrEmpty(arcLine))
+                {
+                    AddLabel(card, arcLine, 14, TextAnchor.MiddleLeft,
+                        info.arcComplete ? EmeraldGreen : WarmAmber, false, 28).gameObject.name = "MerchantBenefitArc";
+                }
+            }
+        }
+
+        /// <summary>
+        /// Tarjeta de oferta de encargo de arco en la pestaña Comerciantes del teléfono.
+        /// Aceptar reutiliza QuestManager.AcceptArcQuest (dispara StartMerchantMission para
+        /// story_03_elena y siguientes y persiste el diario).
+        /// </summary>
+        private void CreateMerchantArcOfferCard(QuestSO offer)
+        {
+            if (offer == null || QuestManager.TutorialBlocksOffers()) return;
+
+            RectTransform card = AddCard("QuestOffer_" + offer.questID, 246, ScreenCreamColor);
+            VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
+            vlg.childAlignment = TextAnchor.UpperLeft;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+            vlg.spacing = 4;
+            vlg.padding = new RectOffset(16, 16, 10, 10);
+
+            string merchantName = !string.IsNullOrEmpty(offer.storySpeakerName)
+                ? offer.storySpeakerName
+                : (!string.IsNullOrEmpty(offer.merchantID) ? offer.merchantID : "la villa");
+            Text title = AddLabel(card, "📜 Encargo de " + merchantName + ": " + offer.title,
+                17, TextAnchor.MiddleLeft, GoldenTitle, true, 44);
+            title.gameObject.name = "OfferTitle";
+
+            string objective = QuestManager.GetObjectiveText(offer);
+            if (!string.IsNullOrEmpty(objective))
+            {
+                AddLabel(card, objective, 14, TextAnchor.MiddleLeft, DarkText, false, 42);
+            }
+
+            string rewardStr = $"Recompensa: {ChileanCurrency.Format(offer.rewardCoins)} · {offer.rewardXP} XP";
+            if (offer.relationshipChange != 0)
+            {
+                rewardStr += $" · Relación +{offer.relationshipChange}";
+            }
+            Text reward = AddLabel(card, rewardStr, 14, TextAnchor.MiddleLeft, new Color(0.40f, 0.28f, 0.15f), false, 20);
+            reward.gameObject.name = "OfferRewardLabel";
+
+            var quests = QuestManager.Instance;
+            if (quests == null) return;
+            if (!quests.EvaluateArcOffer(offer, out string reason, out _, out bool needsAttitude))
+            {
+                AddLabel(card, reason, 15, TextAnchor.MiddleLeft, DarkText, true, 24)
+                    .gameObject.name = "OfferLockReason";
+                if (needsAttitude) CreateAttitudeButtons(card, quests.playerAttitude);
+                return;
+            }
+
+            AddLabel(card, "Nivel del encargo: " + QuestManager.GetArcRequiredLevel(offer),
+                14, TextAnchor.MiddleLeft, MutedText, false, 20);
+
+            CreateSmallPillButton(card, "Aceptar", () =>
+            {
+                QuestManager manager = QuestManager.Instance;
+                if (manager == null || !manager.AcceptArcQuest(offer)) return;
+                var audio = AudioManager.Instance; if (audio != null) audio.PlayButtonClick();
+                // `?.` no detecta objetos Unity destruidos (falso null): usar el operador de Unity.
+                if (QuestHUDTrackerUI.Instance != null)
+                {
+                    QuestHUDTrackerUI.Instance.RefreshDisplay();
+                }
+                ShowMissions();
+            }, SageLight, 44f);
+        }
+
+        private void CreateAttitudeButtons(Transform card, NarrativeAttitude current)
+        {
+            var row = NewUIObject("AttitudeButtons", card);
+            var layout = row.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = 6;
+            layout.childControlWidth = layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            foreach (NarrativeAttitude attitude in Enum.GetValues(typeof(NarrativeAttitude)))
+            {
+                CreateSmallPillButton(row.transform, QuestManager.GetAttitudeDisplayName(attitude), () =>
+                {
+                    var dialogue = DialogueManager.Instance;
+                    if (dialogue == null) return;
+                    dialogue.SetPlayerAttitude(attitude);
+                    if (SaveManager.Instance != null) SaveManager.Instance.MarkDirty();
+                    ShowMissions();
+                }, SageLight, 44f, attitude == current);
+            }
+        }
+
         private void CreateMissionItemCard(ActiveQuest quest)
         {
             QuestSO data = quest.questData;
-            bool canClaim = QuestManager.Instance != null && QuestManager.Instance.IsReadyToClaim(quest);
+            bool cityLockedQuest = IsCityAccessLockedForPhone() && QuestManager.IsCityBoundDailyQuest(data);
+            bool canClaim = CanClaimMissionInPhone(QuestManager.Instance, quest);
             // Reservar espacio para descripción, progreso, recompensa, fijación y botón Cobrar.
-            int cardHeight = quest.isCompleted ? 132 : (canClaim ? 224 : 182);
+            bool showHint = !quest.isCompleted && !canClaim && data.questID == "quest_tomas_02"
+                && !string.IsNullOrEmpty(data.hintText);
+            int cardHeight = quest.isCompleted ? 172 : (canClaim ? 274 : showHint ? 252 : 228);
 
             RectTransform card = AddCard("QuestCard_" + data.questID, cardHeight, ScreenCreamColor);
             VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -512,17 +753,20 @@ namespace VillaDelChef.UI
 
             string badgeStr = quest.isCompleted ? "<color=#2E7D32>✓ Hecha</color>"
                             : canClaim ? "<color=#D84315><b>¡Lista!</b></color>"
+                            : cityLockedQuest ? "<color=#795548>Ciudad bloqueada</color>"
                             : "<color=#E65100>En curso</color>";
             Text statusTxt = AddLabel(topRow, badgeStr, 14, TextAnchor.MiddleRight, DarkText, true, 24);
             statusTxt.gameObject.name = "QuestStatus";
 
             // Descripción
-            if (!string.IsNullOrEmpty(data.description))
+            string objective = QuestManager.GetObjectiveText(data);
+            if (!string.IsNullOrEmpty(objective))
             {
-                AddLabel(card, data.description, 14, TextAnchor.MiddleLeft, DarkText, false, 20);
+                AddLabel(card, objective, 14, TextAnchor.MiddleLeft, DarkText, false, 42);
             }
 
             // Barra de Progreso y Objetivo
+            if (showHint) AddLabel(card, data.hintText, 14, TextAnchor.MiddleLeft, DarkText, true, 24);
             int target = Mathf.Max(1, data.requiredAmount);
             int cur = Mathf.Clamp(quest.currentProgress, 0, target);
             float progressRatio = Mathf.Clamp01((float)cur / target);
@@ -558,7 +802,7 @@ namespace VillaDelChef.UI
             // Texto numérico de progreso
             Text progLabel = AddLabel(progressRow, $"{cur} / {target}", 14, TextAnchor.MiddleRight, MutedText, true, 20);
             progLabel.gameObject.name = "ProgressLabel";
-            LayoutElement progLe = progLabel.GetComponent<LayoutElement>() ?? progLabel.gameObject.AddComponent<LayoutElement>();
+            LayoutElement progLe = (progLabel.GetComponent<LayoutElement>() is var layoutElementRef && layoutElementRef != null ? layoutElementRef : progLabel.gameObject.AddComponent<LayoutElement>());
             progLe.minWidth = 76;
             progLe.preferredWidth = 84;
 
@@ -572,7 +816,7 @@ namespace VillaDelChef.UI
             {
                 rewardStr += $" · Relación +{quest.relationshipChange}";
             }
-            Text rewardTxt = AddLabel(card, rewardStr, 14, TextAnchor.MiddleLeft, new Color(0.40f, 0.28f, 0.15f), false, 20);
+            Text rewardTxt = AddLabel(card, rewardStr, 14, TextAnchor.MiddleLeft, new Color(0.40f, 0.28f, 0.15f), false, 36);
             rewardTxt.gameObject.name = "RewardLabel";
 
             // El jugador decide qué misión mostrar en el HUD; mantiene pestaña activa al refrescar.
@@ -585,25 +829,51 @@ namespace VillaDelChef.UI
                     if (manager == null) return;
                     string targetID = manager.PinnedQuestID == data.questID ? "" : data.questID;
                     if (!manager.SetPinnedQuest(targetID)) return;
-                    QuestHUDTrackerUI.Instance?.RefreshDisplay();
+                    // `?.` no detecta objetos Unity destruidos (falso null): usar el operador de Unity.
+                    if (QuestHUDTrackerUI.Instance != null)
+                    {
+                        QuestHUDTrackerUI.Instance.RefreshDisplay();
+                    }
                     ShowMissions();
                 }, SageLight, 42f);
             }
 
-            // Botón Cobrar si está lista (entrega idempotente)
+            // Botón Cobrar si está lista (entrega idempotente + guardia anti doble toque)
             if (canClaim)
             {
+                int beforeCount = card.childCount;
+                bool claimTriggered = false;
+                Button claimButton = null;
                 CreateSmallPillButton(card, "Cobrar", () =>
                 {
+                    if (claimTriggered) return;
                     QuestManager manager = QuestManager.Instance;
-                    if (manager == null || !manager.IsReadyToClaim(quest)) return;
+                    if (!CanClaimMissionInPhone(manager, quest)) return;
+                    claimTriggered = true;
+                    if (claimButton != null) claimButton.interactable = false;
+
+                    // Se consulta antes del cobro: CompleteQuest desbloquea la receta y
+                    // después ya no se podría distinguir si era nueva (H-05).
+                    bool recipeAlreadyUnlocked = IsRecipeRewardAlreadyUnlocked(data);
                     manager.CompleteQuest(quest);
-                    if (!quest.isCompleted) return;
-                    AudioManager.Instance?.PlayCoin();
-                    FloatingTextManager.Instance?.ShowGold(data.rewardCoins, Vector3.zero);
-                    QuestHUDTrackerUI.Instance?.RefreshDisplay();
-                    ShowMissionRewardSummary(data, quest);
+                    if (!quest.isCompleted)
+                    {
+                        claimTriggered = false;
+                        if (claimButton != null) claimButton.interactable = true;
+                        return;
+                    }
+                    RefreshBadge();
+                    // `?.` no detecta objetos Unity destruidos (falso null): usar el operador de Unity.
+                    if (QuestHUDTrackerUI.Instance != null)
+                    {
+                        QuestHUDTrackerUI.Instance.RefreshDisplay();
+                    }
+                    ShowMissionRewardSummary(data, quest, recipeAlreadyUnlocked);
                 }, EmeraldGreen, 46f);
+                if (card.childCount > beforeCount)
+                {
+                    claimButton = card.GetChild(card.childCount - 1).GetComponent<Button>();
+                }
             }
         }
     }

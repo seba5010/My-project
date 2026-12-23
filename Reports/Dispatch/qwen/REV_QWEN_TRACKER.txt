@@ -1,0 +1,10 @@
+TAREA REV_QWEN_TRACKER: eres revisor. Abajo va la propuesta de Qwen para una falla en Unity EditMode: MissingReferenceException, QuestHUDTrackerUI destruido, en EnsureLayout (QuestHUDTrackerUI.cs:163) llamado desde RefreshDisplay (:497) desde un lambda de PhoneUIController.Missions.cs. Test: LanzSoloRestauranteEditModeTests.ArcQuest_CanBeAcceptedFromPhoneMissions_WhenCityLocked.
+Evalúa con el código real adjunto: 1) ¿es correcta la causa? (en Unity, ?. no detecta objetos destruidos; == null sí); 2) ¿qué partes de la propuesta son correctas y cuáles erróneas o contradictorias (por ejemplo números de línea inventados, o la conclusión final)? 3) da el cambio mínimo correcto con los números de línea reales, y di si también conviene limpiar Instance en el TearDown del test o en Awake. Responde en español, máximo 400 palabras. Si algo no está en el código adjunto, dilo; no inventes.
+@Reports/L1_04/qwen_DIAG_TRACKER_LANZ.md:1-120
+@Assets/_Projet/Scripts/UI/QuestHUDTrackerUI.cs:15-100
+@Assets/_Projet/Scripts/UI/QuestHUDTrackerUI.cs:155-170
+@Assets/_Projet/Scripts/UI/QuestHUDTrackerUI.cs:490-500
+@Assets/_Projet/Scripts/UI/PhoneUIController.Missions.cs:575-585
+@Assets/_Projet/Scripts/UI/PhoneUIController.Missions.cs:685-710
+@Assets/_Projet/Scripts/Core/Editor/LanzSoloRestauranteEditModeTests.cs:55-110
+@Assets/_Projet/Scripts/Core/Editor/LanzSoloRestauranteEditModeTests.cs:205-260

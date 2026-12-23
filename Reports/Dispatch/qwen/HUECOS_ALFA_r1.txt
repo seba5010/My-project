@@ -1,0 +1,12 @@
+TAREA HUECOS_ALFA (Qwen, script Python pequeño). Escribe un script completo Reports/Dispatch/tools/huecos_alfa.py.
+Objetivo: detectar huecos transparentes DENTRO de sprites PNG (píxeles con alfa 0 rodeados por la silueta, como el horno industrial que tiene alfa 0 en (32,36) y (32,38)).
+Uso: python huecos_alfa.py CARPETA_O_PNG [--min 1]
+Algoritmo:
+1. Abre cada PNG con Pillow en RGBA. Máscara: opaco si alfa > 0.
+2. Relleno por inundación (BFS 4 vecinos) desde TODOS los píxeles transparentes del borde de la imagen: eso es el exterior.
+3. Todo píxel transparente que NO fue alcanzado es un hueco interior. Agrupa los huecos en componentes conexas.
+4. Imprime una tabla: archivo | tamaño | huecos (componentes) | píxeles en huecos | primer hueco (x,y con origen arriba a la izquierda).
+5. Exit 1 si algún archivo tiene al menos --min píxeles en huecos; exit 0 si ninguno. Si no encuentra PNG, exit 2.
+Recorre carpetas de forma recursiva. Ignora archivos que empiezan con lamina_.
+Recuerda los errores de tu ficha: prueba mentalmente con un PNG real antes de entregar; usa colas (collections.deque), no recursión.
+Entrega solo el script completo en un bloque python.

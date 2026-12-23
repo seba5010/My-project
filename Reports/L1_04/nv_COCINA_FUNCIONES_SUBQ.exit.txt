@@ -1,0 +1,41 @@
+﻿EXIT 1 (model opencode/subq-savant-1.4-free)
++  2. Descart├® las APIs inventadas del dise├▒o (`DeliveryCounter.GetReadyDishes`, 
+`ProductionContracts.GetActiveMenu`, `KitchenActor.heldItem`) y us├® las reales: 
+`DeliveryCounter.Instance.readyDishes` (`DeliveryCounter.cs:93`), `RecipeSubstitutionService.GetBestSubstitute` 
+(`RecipeSubstitutionService.cs:191`), `RecipeManager.allRecipes` (`RecipeManager.cs:25`), 
+`InventoryManager.GetAllItems/RemoveItem` (`InventoryManager.cs:130,147`) y `IngredientSO.preservationState == 
+PreservationState.Descompuesto` (`IngredientSO.cs:25-32`).
++  3. Especiero: pista diaria de sustituci├│n (3.5 s) con semilla de d├¡a; sin sustituto muestra condimentos del Lote 
+04 con stock. Plantas: riego 1/d├¡a por planta en `PlayerPrefs` (`VDC_KitchenProp_{prop}_Day`), balanceo acotado ┬▒5┬░ 
+y +2 XP la primera vez del d├¡a. Papelera: descarta descompuestos del inventario y avisa cu├íntos o ┬½Nada que 
+botar┬╗. Carrito: ventana de 30 s que marca los platos listos con la estrella existente y suena campana suave v├¡a 
+`AudioManager.dayStartClip` (`AudioManager.cs:69,330`).
++  4. Interacci├│n reutilizada: `IInteractable` + colliders trigger instalados por c├│digo (el instalador no toca 
+colliders de autor├¡a); sin luces ni halos frontales. No se edit├│ la escena, ni arte, ni `.meta`, ni `SaveData.cs`, 
+ni los archivos reservados por otra instancia.
++- **Supuestos:**
++  - La persistencia diaria guarda solo el n├║mero de d├¡a; un d├¡a guardado mayor al actual se trata como de otra 
+partida y no bloquea el riego.
++  - El ├¡tem can├│nico `ing_comida_descompuesta` y todo `IngredientSO` en estado Descompuesto son basura para la 
+papelera.
++- **Pendientes:**
++  - Compilar `Assembly-CSharp`/`Assembly-CSharp-Editor` y ejecutar la categor├¡a `COCINA_FUNCIONES` en EditMode (lo 
+har├í Claude). Revisar en Play Mode balanceo, campana y marcadores.
++  - Corregir hallazgos de la auditor├¡a est├ítica (secci├│n 6 del informe): iconos blancos `ProductIcon`/`Portrait`, 
+props sin sombra de contacto y desalineaciones de 0.15/0.35 en plantas.
++- **Tests:**
++  - `Assets/_Projet/Scripts/Core/Editor/CocinaFuncionesEditModeTests.cs` (NUEVO, categor├¡a `COCINA_FUNCIONES`, 
+aislamiento R19 de singletons): instalador idempotente + collider trigger escalado + collider de autor├¡a intacto + 
+sin luces/halos; riego diario por planta y reinicio al d├¡a siguiente; d├¡a viejo no bloquea; +2 XP solo una vez; 
+balanceo acotado; clasificaci├│n y descarte selectivo de descompuestos; formato de pista y stock del especiero con 
+fallback; marcadores del carrito y limpieza al salir el plato del mostrador; prompts no vac├¡os.
++  - Compilaci├│n y EditMode: `NOT_RUN` en esta sesi├│n (sin terminal ni Unity). Revisi├│n est├ítica de firmas y APIs 
+reales. Sin commit, push, reset, checkout, clean ni borrados.
++
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs [90m[offset=79, limit=30][0m
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/Editor/CocinaFuncionesEditModeTests.cs [90m[offset=1, limit=75][0m
+> build ┬À subq-savant-1.4-free
+[91m[1mError: [0mTransport: The socket connection was closed unexpectedly. For more information, pass `verbose: 
+true` in the second argument to fetch()

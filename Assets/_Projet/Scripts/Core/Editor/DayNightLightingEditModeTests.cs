@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System;
 using NUnit.Framework;
 using UnityEditor;
@@ -645,6 +645,43 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void NightVariantController_ReappliesVariant_AfterReenable_InSamePhase()
+        {
+            GameObject go = new GameObject("Test_NightVariant_Reenable", typeof(SpriteRenderer));
+            try
+            {
+                var sr = go.GetComponent<SpriteRenderer>();
+                Sprite daySp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+                Sprite nightSp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+                sr.sprite = daySp;
+
+                var controller = go.AddComponent<NightVariantController>();
+                controller.daySprite = daySp;
+                controller.nightSprite = nightSp;
+
+                // Mismo fase/hora antes y después: Día a las 12:00.
+                controller.UpdateVisuals(12f);
+                Assert.AreEqual(daySp, sr.sprite, "Precondición: en día debe usar daySprite.");
+
+                go.SetActive(false);
+                // Simula mutación externa mientras estaba inactivo (pool/reset/manual).
+                sr.sprite = nightSp;
+                Assert.AreEqual(nightSp, sr.sprite, "Precondición: el sprite quedó mutado mientras estaba inactivo.");
+
+                go.SetActive(true);
+                // En EditMode Unity no llama OnEnable: se invoca a mano como lo haría el juego.
+                typeof(NightVariantController).GetMethod("OnEnable", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(controller, null);
+                // OnEnable reevalúa con la hora por defecto (12:00, misma fase/hora) sin WorldClockManager.
+                Assert.AreEqual(daySp, sr.sprite,
+                    "Al reactivar en la misma fase/hora, debe reaplicar la variante correcta (no quedar stale por dedupe).");
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
         public void ArchitectureAssets_HaveAllRequiredTimeVariants()
         {
             // Verificación de existencia de variantes en Resources
@@ -711,6 +748,7 @@ namespace VillaDelChef.EditorTests
                 suite.WindowLightController_SwapsToWarmLitAtNight_AndDayAtNoon,
                 suite.WindowLightController_SwapsAcrossAllFourPhases,
                 suite.NightVariantController_SwapsAcrossAllFourPhases,
+                suite.NightVariantController_ReappliesVariant_AfterReenable_InSamePhase,
                 suite.ArchitectureAssets_HaveAllRequiredTimeVariants
             };
 

@@ -18,8 +18,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ''
   craftID: craft_bebida_mandarina
   recipeName: Jugo de Mandarina
-  description: Receta nueva V3; balance inicial revisable. Arte del resultado provisional
-    cuando no existe sprite propio.
+  description: Jugo de mandarinas jugosas, cítrico y refrescante, exprimido al momento.
   requiredStation: 8
   icon: {fileID: 21300000, guid: bbed67ae18622d244829051d476b9552, type: 3}
   craftTimeSeconds: 6

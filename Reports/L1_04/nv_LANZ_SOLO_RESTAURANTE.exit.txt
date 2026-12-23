@@ -1,0 +1,41 @@
+﻿EXIT 1 (model opencode/deepseek-v4.1-flash-free)
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/ScriptableObjects/QuestSO.cs 
+[0mÔ£▒ [0mGrep "SelectDailyQuests" [90min Assets/_Projet/Scripts ┬À 7 matches[0m
+> build ┬À deepseek-v4.1-flash-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/Editor/DailyQuestsEditModeTests.cs 
+[0mÔ£▒ [0mGrep "public " [90min Assets/_Projet/Scripts/Managers/ExpansionManager.cs ┬À 11 matches[0m
+> build ┬À deepseek-v4.1-flash-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Managers/ExpansionManager.cs [90m[limit=110, offset=1][0m
+> build ┬À deepseek-v4.1-flash-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Managers/ExpansionManager.cs [90m[limit=60, offset=205][0m
+[0mÔ£▒ [0mGrep "unlockedExpansions" [90min Assets/_Projet/Scripts/Save/SaveData.cs ┬À 2 matches[0m
+> build ┬À deepseek-v4.1-flash-free
+[0mÔ£▒ [0mGlob "Assets/_Projet/Scripts/UI/*Phone*.cs" [90m11 matches[0m
+[0mÔ£▒ [0mGlob "Assets/_Projet/Scripts/Phone/*.cs" [90m9 matches[0m
+> build ┬À deepseek-v4.1-flash-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/UI/PhoneUIController.Missions.cs 
+> build ┬À deepseek-v4.1-flash-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/UI/VendorUI.cs [90m[limit=190, offset=640][0m
+> build ┬À deepseek-v4.1-flash-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/Editor/SceneSplitR1EditModeTests.cs [90m[limit=60, offset=205][0m
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/Editor/VicunaCity2026EditModeTests.cs [90m[limit=70, offset=445][0m
+> build ┬À deepseek-v4.1-flash-free
+[0mÔ£▒ [0mGrep "TryExitToVicuna|IsExitAllowedByTutorial|ExitRestaurantToVicuna|FastTravelStop\.IsUnlockedByTutorial" 
+[90min Assets/_Projet ┬À 18 matches[0m
+> build ┬À deepseek-v4.1-flash-free
+[0mÔ£▒ [0mGrep "VicunaSceneName|05_Vicuna|ExitRestaurantToVicuna|EnterRestaurantFromVicuna" [90min 
+Assets/_Projet/Scripts ┬À 99 matches[0m
+> build ┬À deepseek-v4.1-flash-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/UI/PauseMenuUI.cs [90m[limit=80, offset=1][0m
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/UI/PhoneUIController.Mapa.cs 
+> build ┬À deepseek-v4.1-flash-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/UI/PhoneMessageUI.cs [90m[limit=60, offset=730][0m
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Managers/QuestManager.cs [90m[limit=130, offset=1053][0m
+> build ┬À deepseek-v4.1-flash-free
+[0mÔ£▒ [0mGrep "private RectTransform AddCard|private Text AddLabel|private void AddInfoText|private RectTransform 
+CreateButton|private RectTransform CreateSmallPillButton|private void BeginScreen|private GameObject NewUIObject|enum 
+View|public void ShowHome|public void OpenToView" [90min Assets/_Projet/Scripts/UI/PhoneUIController.cs ┬À 7 
+matches[0m
+> build ┬À deepseek-v4.1-flash-free
+[91m[1mError: [0mFree usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch 
+models.

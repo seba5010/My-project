@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f6fc367763c88409678cdcc8338cf9, type: 3}
+  m_Name: quest_hist_08
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
+  questID: quest_hist_08
+  title: El choclo en su punto
+  description: Cocina el choclo tierno hasta encontrar su textura ideal.
+  questType: 0
+  icon: {fileID: 21300000, guid: c1eb1f6914ca1aa1435d286797a3cc54, type: 3}
+  targetID: prep_cocer_ing_choclo
+  requiredAmount: 1
+  rewardCoins: 140
+  rewardXP: 30
+  rewardReputation: 2
+  storySpeakerName: el mentor
+  unlockedRecipeReward: {fileID: 0}
+  unlockedFurnitureReward: {fileID: 0}
+  merchantID: 
+  relationshipChange: 0
+  isPartOfArc: 1
+  parentArc: 1
+  parentArcID: historias_restaurante
+  requiredAttitude: 0
+  requiresSpecificAttitude: 0
+  requiredLevel: 1
+  prerequisiteQuestIDs: []
+  category: 0
+  chapter: 2
+  sortOrder: 8
+  hintText: Cocina el choclo tierno hasta encontrar su textura ideal.

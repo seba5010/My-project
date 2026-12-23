@@ -50,7 +50,7 @@ namespace VillaDelChef.Network.Modes
         public static CoopKitchenLayoutPayload CreateLocalKitchenExportPayload()
         {
             var payload = new CoopKitchenLayoutPayload();
-            payload.chefName = (SaveManager.Instance?.CurrentSave?.playerName) ?? "Chef";
+            payload.chefName = ((SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.playerName : null)) ?? "Chef";
             payload.kitchenTheme = "Tradicional";
 
             if (BuildManager.Instance != null && BuildManager.Instance.activeFurniture != null)

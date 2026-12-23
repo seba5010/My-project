@@ -1,0 +1,12 @@
+TAREA MANZANAS5 (Codex, generador de ciudad). Repo: D:\escritorio\juego creado\My project. Todo en español.
+Contexto: el dueño ve las manzanas huecas por dentro. Revisamos la vista satelital real (Esri) del centro de Vicuña: Reports/L4_12/pass30/vicuna_centro_z18.png y vicuna_manzanas_zoom.png (míralas). Análisis de Nemotron VL en Reports/L4_12/pass30/NV_SATELITE_MANZANAS.md. Conclusión de Claude:
+- El interior real de cada manzana está aprox. 60 por ciento techado: las casas son profundas, con techos a dos aguas de teja de arcilla y techos de plancha metálica o fibrocemento que siguen hacia el fondo de la manzana; 25 por ciento es copa de árboles frutales densa (huertos de fondo); 10 por ciento patios de tierra pequeños y fragmentados; alguna piscina pequeña ocasional.
+- Hay algunos claustros con patio central (hoteles, colegios, edificios coloniales grandes).
+- Las casas comunes NO tienen terrazas ni azoteas transitables con escalera (no se confirma ninguna en la imagen). Por eso NO se hace circuito con escalera: el interior se TAPA con el techo que corresponde.
+Objetivo:
+1. En PlazaCompositionBuilder.VicunaCity2026.cs, haz que el interior de cada manzana del damero central siga esa proporción: prolonga los techos de las casas hacia el fondo (teja y planchas, reutilizando sprites de techo existentes), agrupa árboles existentes en masas densas de huerto de fondo (no árboles sueltos en fila), deja patios de tierra pequeños, y como mucho 1 piscina pequeña cada 3 manzanas si existe un sprite apto (si no existe, omítela; no crees arte).
+2. Conserva el acceso y los mostradores del Pueblito y todo lo que exigen los tests actuales (BFS Manzanas2, conectividad de techos Manzanas3, cobertura Manzanas4, restos huerto viejo).
+3. Test EditMode nuevo: en cada manzana central, el interior (excluyendo una franja de 3 tiles del borde) tiene al menos 50 por ciento cubierto por techo o copa de árbol y como máximo 20 por ciento de tierra descubierta.
+4. Compila con Roslyn externo, 0 errores. NO ejecutes Unity.
+Prohibido: memorial Mistral v5 y Torre Bauer v4 y sus rutas, asfalto en la plaza (R24), tocar .unity, arte o .meta existentes, PlayerController.cs, CameraController2D.cs, PauseMenuUI.cs, BuildManager.cs, PhoneShopService.cs. Prohibido commit, push, reset, checkout, clean, stash, borrar archivos.
+Entregables: Reports/L4_12/pass30/RESUMEN_MANZANAS5.md y entrada ### 2026-12-17 — Codex — MANZANAS5 — ENTREGADA_PARA_REVISION en AI_SESSION_LOG.md.

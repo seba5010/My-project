@@ -100,22 +100,33 @@ namespace VillaDelChef.Managers
             selectedCrop = crop;
         }
 
+        private bool IsPlotIndexUsed(int index)
+        {
+            for (int i = 0; i < activePlots.Count; i++)
+            {
+                if (activePlots[i] != null && activePlots[i].plotIndex == index)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         public void RegisterPlot(CropPlot plot)
         {
             if (plot == null) return;
 
             if (!activePlots.Contains(plot))
             {
-                // R04: Asignar el menor índice no ocupado para evitar colisiones tras venta/destrucción de parcelas
-                int nextIndex = 0;
-                HashSet<int> usedIndices = new HashSet<int>();
-                for (int i = 0; i < activePlots.Count; i++)
+                // FIX_HUERTO2: Conservar plotIndex válido (>= 0) y único configurado en escena;
+                // solo asignar el menor índice libre si falta (< 0) o colisiona con otra parcela activa.
+                if (plot.plotIndex < 0 || IsPlotIndexUsed(plot.plotIndex))
                 {
-                    if (activePlots[i] != null) usedIndices.Add(activePlots[i].plotIndex);
+                    int nextIndex = 0;
+                    while (IsPlotIndexUsed(nextIndex)) nextIndex++;
+                    plot.plotIndex = nextIndex;
                 }
-                while (usedIndices.Contains(nextIndex)) nextIndex++;
 
-                plot.plotIndex = nextIndex;
                 activePlots.Add(plot);
                 RestorePlotFromSave(plot);
             }
@@ -184,11 +195,13 @@ namespace VillaDelChef.Managers
             var savedPlots = SaveManager.Instance.CurrentSave.cropPlots;
             if (savedPlots == null || savedPlots.Count == 0) return;
 
-            // Priorizar coincidencia espacial exacta por coordenadas de grilla (R04)
-            var data = savedPlots.Find(p => p != null && p.gridX == plot.gridPosition.x && p.gridY == plot.gridPosition.y);
+            // FIX_HUERTO2: Buscar primero por plotIndex único para que parcelas con gridPosition (0,0)
+            // en escena (ej. índices 3..5) recuperen cada una su cultivo; usar gridX/gridY solo como
+            // respaldo cuando el plotIndex no aparece en saves antiguos.
+            var data = savedPlots.Find(p => p != null && p.plotIndex == plot.plotIndex);
             if (data == null)
             {
-                data = savedPlots.Find(p => p != null && p.plotIndex == plot.plotIndex);
+                data = savedPlots.Find(p => p != null && p.gridX == plot.gridPosition.x && p.gridY == plot.gridPosition.y);
             }
 
             if (data != null && data.isPlanted && !string.IsNullOrEmpty(data.cropID))

@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
++++ Reports/L4_12/AGY/VDC-L3-05.md
+@@ -33,9 +33,9 @@
+ ## 3. Qu├® se complet├│
+ 
+ ### 3.1 Conversi├│n reputaci├│n ÔåÆ estrellas (sin ciudad)
+ 
+-`ReputationMilestones.StarsFromReputation(int)` = `clamp(reputaci├│n / 20, 0, 5)`; `ReadCurrentStars()` lee 
+`EconomyManager.Reputation` y cae a `SaveData.reputation`. La reputaci├│n inicial del juego es 10 (0,5Ôÿà), as├¡ que 
+el primer hito se cobra con el primer servicio. Nada depende de `05_Vicuna`: el sistema vive en la escena del 
+restaurante y en el HUD.
++`ReputationMilestones.StarsFromReputation(int)` = `clamp(reputaci├│n / 20, 0, 5)`; `ReadCurrentStars()` lee 
+`EconomyManager.Reputation` y cae a `SaveData.reputation`. La reputaci├│n inicial del juego es 10 (0,5Ôÿà), as├¡ que 
+la primera estrella llega con 10 puntos m├ís de reputaci├│n (unos 5 comensales servidos a +2 cada uno). Nada depende 
+de `05_Vicuna`: el sistema vive en la escena del restaurante y en el HUD.
+ 
+ ### 3.2 Tabla de hitos (recompensas ya existentes en `Resources`)
+ 
+ | Estrella | Recompensa | Tipo | `Resources` |
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=840, limit=60][0m
+> build ┬À subq-savant-1.4-free
+All work is complete. Final summary:
+
+## VDC-L3-05 ÔÇö Hitos de reputaci├│n conectados al tracker
+
+**Verificaci├│n previa (sin duplicar):** el sistema base ya exist├¡a y estaba aceptado t├®cnicamente (tabla 1ÔÇô5Ôÿà, conversi├│n reputaci├│nÔåÆestrellas, cobro idempotente, entrega de recetas/muebles, 4 tests verdes en `pass39/editmode.xml`). Faltaba la conexi├│n real con el tracker de misiones.
+
+**Completado (c├│digo):**
+- `Assets/_Projet/Scripts/UI/QuestHUDTrackerUI.cs` ÔÇö insignia `ÔÿàN/5` en la cabecera, pr├│ximo hito visible cuando no hay misi├│n activa, y `ShowMilestoneToast()` reutilizando el toast de esquina (R14).
+- `Assets/_Projet/Scripts/Progression/ReputationMilestones.cs` ÔÇö `BuildTrackerHint()`, aviso con singular/plural y enrutado del aviso al toast del tracker.
+- Sin tocar `SaveData.cs`, `QuestManager`, escenas, arte, `.meta` ni archivos de la lista de coordinaci├│n. Funciona sin la ciudad.
+
+**Persistencia:** solo campos existentes de `SaveData` (`reputation`, `unlockedRecipes`, `pendingFurnitureToPlace`). Se documenta el campo faltante ("hitos cobrados"): al no poder tocar `SaveData.cs`, ese estado vive en `PlayerPrefs VDC_RepMilestones` (limitaci├│n por dispositivo, no por ranura).
+
+**Ritmo (referencia L3-02):** 73,6 platos/h al N1 y +2 de reputaci├│n por comensal ÔçÆ ~1Ôÿà cada 13ÔÇô20 min al 40ÔÇô60 % del techo, dentro de la meta de retenci├│n.
+
+**Tests:** `Assets/_Projet/Scripts/Core/Editor/ReputationMilestonesEditModeTests.cs` ÔÇö 8 nuevas (12 en total): escala/clamp de estrellas, rangos inv├ílidos, avisos y pista del tracker, buz├│n de muebles con mock R19, suscripci├│n al evento, lectura desde econom├¡a/save y las dos integraciones de tracker. Unity EditMode: `NOT_RUN` en esta sesi├│n (regla del brief).
+
+**Informes:** `Reports/L4_12/AGY/VDC-L3-05.md` y entrada agregada al final de `Assets/_Projet/Documentation/AI_SESSION_LOG.md`. Sin commit ni push.

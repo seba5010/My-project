@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
   questID: story_07_bruno
   title: El corte de Bruno
-  description: "Bruno, de la Carnicer\xEDa, quiere conocerte."
+  description: "Acepta el encargo de Bruno desde Misiones del tel\xE9fono."
   questType: 11
   icon: {fileID: 0}
   targetID: quest_bruno_01
@@ -38,4 +38,4 @@ MonoBehaviour:
   category: 0
   chapter: 3
   sortOrder: 7
-  hintText: "Bruno, de la Carnicer\xEDa, quiere conocerte."
+  hintText: "Acepta el encargo de Bruno desde Misiones del tel\xE9fono."

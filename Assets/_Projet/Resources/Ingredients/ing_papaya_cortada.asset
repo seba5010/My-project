@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_papaya_cortada
   ingredientName: Papaya en cubos
-  description: "Nuevo ingrediente/etapa Lote 05 de Villa del Chef. Se obtiene de compra o preparaci\xF3n f\xEDsica seg\xFAn categor\xEDa."
+  description: Papaya en cubos, dulce y jugosa, lista para postres y almíbar.
   category: 2
   icon: {fileID: 21300000, guid: f45e0be949ea4f83830186e34d955abc, type: 3}
   leaveningType: 0

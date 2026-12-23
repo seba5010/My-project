@@ -9,6 +9,12 @@ namespace VillaDelChef.Narrative
     /// Implementación de VDC-ATR-014: CH14: Sistema de Logros y Trofeos.
     /// Este capítulo define el sistema de logros y trofeos que el jugador puede desbloquear
     /// completando diversas tareas y hitos a lo largo de la campaña.
+    ///
+    /// NOTA DE WIRING (FIX_CAPITULOS_WIRING): no existe en el proyecto un sistema de logros
+    /// independiente que alimente estas definiciones (solo este capítulo las posee). El
+    /// ChapterEventBridge no llama a ActualizarProgresoLogro para no inventar correspondencias
+    /// evento→logro (p. ej. si "Cocinar 5 recetas" cuenta recetas únicas o platos totales).
+    /// La conexión queda pendiente de que el sistema dueño de logros defina esa semántica.
     /// </summary>
     public class Chapter14_LogrosTrofeos : MonoBehaviour
     {
@@ -77,7 +83,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 totalLogrosDesbloqueados = save.totalLogrosDesbloqueados >= 0 ? save.totalLogrosDesbloqueados : 0;
@@ -91,6 +97,20 @@ namespace VillaDelChef.Narrative
             {
                 InicializarLogrosPorDefecto();
             }
+
+            // Reconciliar al reabrir: el total persistido nunca debe quedar por debajo
+            // de los logros realmente desbloqueados en las definiciones (sin duplicar).
+            int desbloqueadosReales = 0;
+            foreach (var logro in definicionesLogros)
+            {
+                if (logro != null && logro.desbloqueado) desbloqueadosReales++;
+            }
+            totalLogrosDesbloqueados = Mathf.Max(totalLogrosDesbloqueados, desbloqueadosReales);
+            // Nunca degradar el progreso persistido si una definición antigua perdió flags.
+            progresoGeneral = Mathf.Max(progresoGeneral, CalcularProgresoGeneral());
+
+            // Reconciliar al reabrir: si ya se alcanzó el umbral, desbloquear una sola vez.
+            CheckCH14Progress();
 
             Debug.Log("[Chapter14_LogrosTrofeos] Capítulo 14 inicializado");
         }
@@ -298,19 +318,17 @@ namespace VillaDelChef.Narrative
                     {
                         logro.desbloqueado = true;
                         totalLogrosDesbloqueados++;
+                        progresoGeneral = CalcularProgresoGeneral();
                         Debug.Log($"[Chapter14_LogrosTrofeos] Logro desbloqueado: {logro.nombreLogro}");
 
-                        // Actualizar save
-                        var save = SaveManager.Instance?.CurrentSave;
+                        // Actualizar save (el capítulo CH14 solo se marca al alcanzar el umbral global)
+                        var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                         if (save != null)
                         {
                             save.totalLogrosDesbloqueados = totalLogrosDesbloqueados;
                             save.definicionesLogros = definicionesLogros;
-                            save.ch14Unlocked = true;
+                            save.progresoGeneral = progresoGeneral;
                         }
-
-                        // Disparar evento
-                        ChapterUnlockedEvents.Trigger("CH14", "Logro Desbloqueado: " + logro.nombreLogro);
                     }
 
                     CheckCH14Progress();
@@ -331,7 +349,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter14_LogrosTrofeos] CH14 desbloqueado: 15 logros desbloqueados");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalLogrosDesbloqueados = totalLogrosDesbloqueados;
@@ -351,10 +369,12 @@ namespace VillaDelChef.Narrative
         /// <returns>Progreso general 0-1</returns>
         private float CalcularProgresoGeneral()
         {
+            if (definicionesLogros == null || definicionesLogros.Count == 0) return 0f;
+
             int logrosDesbloqueados = 0;
             foreach (var logro in definicionesLogros)
             {
-                if (logro.desbloqueado) logrosDesbloqueados++;
+                if (logro != null && logro.desbloqueado) logrosDesbloqueados++;
             }
             return (float)logrosDesbloqueados / definicionesLogros.Count;
         }
@@ -365,15 +385,27 @@ namespace VillaDelChef.Narrative
         /// <returns>Progreso porcentual</returns>
         public int GetProgress()
         {
-            int currentPoints = 0;
+            int total = (definicionesLogros != null && definicionesLogros.Count > 0)
+                ? definicionesLogros.Count
+                : totalLogrosDisponibles;
 
-            // Logros desbloqueados (60% del progreso)
-            currentPoints += Mathf.RoundToInt(60f * totalLogrosDesbloqueados / totalLogrosDisponibles); // Max 60% a 30 logros
+            if (total <= 0)
+            {
+                return ch14Unlocked ? 100 : 0;
+            }
 
-            // Progreso general (40% del progreso)
-            currentPoints += Mathf.RoundToInt(40f * Mathf.RoundToInt(progresoGeneral * 100f)); // Max 40% a 100%
+            int desbloqueados = Mathf.Max(0, totalLogrosDesbloqueados);
+            if (definicionesLogros != null && definicionesLogros.Count > 0)
+            {
+                int reales = 0;
+                foreach (var logro in definicionesLogros)
+                {
+                    if (logro != null && logro.desbloqueado) reales++;
+                }
+                desbloqueados = Mathf.Max(desbloqueados, reales);
+            }
 
-            return Mathf.Clamp(currentPoints, 0, 100);
+            return Mathf.Clamp(Mathf.RoundToInt(100f * desbloqueados / total), 0, 100);
         }
 
         /// <summary>

@@ -458,8 +458,8 @@ namespace VillaDelChef.NPC
                 psr.sortingOrder = -10;
             }
 
-            Sprite lanternSprite = LoadSprite("Furniture/Decorations/Lote05/wall_lantern_elqui")
-                                ?? LoadSprite("Furniture/Decorations/prop_wall_sconce_lit");
+            Sprite lanternSprite = (LoadSprite("Furniture/Decorations/Lote05/wall_lantern_elqui") is var spriteRef && spriteRef != null ? spriteRef
+                                : LoadSprite("Furniture/Decorations/prop_wall_sconce_lit"));
             if (lanternSprite != null)
             {
                 for (int lx = -6; lx <= 6; lx += 12)
@@ -512,9 +512,9 @@ namespace VillaDelChef.NPC
         private void BuildCounterWithCashRegisterAndScale(GameObject parent)
         {
             // Mostrador al fondo: mantiene despejado el acceso y la vista desde la puerta.
-            Sprite counterSprite = LoadSprite("Furniture/Counters/counter_delivery")
-                                ?? LoadSprite("Furniture/Kitchen/Stations/Lote03/counter_service_steel_v2_front")
-                                ?? LoadSprite("Furniture/Kitchen/Stations/counter_service_steel");
+            Sprite counterSprite = (LoadSprite("Furniture/Counters/counter_delivery") is var spriteRef && spriteRef != null ? spriteRef
+                                : (LoadSprite("Furniture/Kitchen/Stations/Lote03/counter_service_steel_v2_front") is var spriteRef4 && spriteRef4 != null ? spriteRef4
+                                : LoadSprite("Furniture/Kitchen/Stations/counter_service_steel")));
 
             GameObject counterGO = new GameObject("Mostrador_Principal");
             counterGO.transform.SetParent(parent.transform, false);
@@ -541,8 +541,8 @@ namespace VillaDelChef.NPC
             counterTrigger.controller = this;
 
             // 2. Caja Registradora Oficial (Cash Register)
-            Sprite registerSprite = LoadSprite("Furniture/prop_caja_registradora")
-                                 ?? LoadSprite("Furniture/Decorations/prop_caja_registradora");
+            Sprite registerSprite = (LoadSprite("Furniture/prop_caja_registradora") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                                 : LoadSprite("Furniture/Decorations/prop_caja_registradora"));
             if (registerSprite != null)
             {
                 GameObject registerGO = new GameObject("Caja_Registradora_Comercial");
@@ -556,8 +556,8 @@ namespace VillaDelChef.NPC
             }
 
             // 3. Balanza de Mostrador (Merchant Scale)
-            Sprite scaleSprite = LoadSprite("Furniture/prop_balanza_mostrador")
-                              ?? LoadSprite("Furniture/Decorations/prop_balanza_mostrador");
+            Sprite scaleSprite = (LoadSprite("Furniture/prop_balanza_mostrador") is var spriteRef3 && spriteRef3 != null ? spriteRef3
+                              : LoadSprite("Furniture/Decorations/prop_balanza_mostrador"));
             if (scaleSprite != null)
             {
                 GameObject scaleGO = new GameObject("Balanza_Mostrador");
@@ -696,8 +696,8 @@ namespace VillaDelChef.NPC
             display.transform.localPosition = position;
 
             // Escaparate de estantería de despensa rústica (shelf_pantry_wood_front) en lugar de mesa de comedor
-            Sprite shelfSprite = LoadSprite("Furniture/Kitchen/Lote04/shelf_pantry_wood_front")
-                              ?? LoadSprite("Furniture/Kitchen/Stations/shelf_kitchen_spices");
+            Sprite shelfSprite = (LoadSprite("Furniture/Kitchen/Lote04/shelf_pantry_wood_front") is var spriteRef && spriteRef != null ? spriteRef
+                              : LoadSprite("Furniture/Kitchen/Stations/shelf_kitchen_spices"));
             if (shelfSprite != null)
             {
                 GameObject visual = new GameObject("Escaparate_Estanteria");
@@ -801,7 +801,7 @@ namespace VillaDelChef.NPC
             foreach (VendorItemEntry item in vendor.catalog)
             {
                 if (item == null) continue;
-                Sprite icon = ResolveCatalogDisplaySprite(item.itemID) ?? item.icon;
+                Sprite icon = (ResolveCatalogDisplaySprite(item.itemID) is var spriteRef && spriteRef != null ? spriteRef : item.icon);
                 if (icon != null) sprites.Add(icon);
             }
             Debug.Log($"[ShopInterior] Display catalog shop='{shopID}' npc='{normalizedNpcID}' vendor='{(vendor != null ? vendor.vendorID : "<null>")}' catalog={(vendor != null && vendor.catalog != null ? vendor.catalog.Count : 0)} displayed={sprites.Count}");
@@ -839,7 +839,7 @@ namespace VillaDelChef.NPC
             FurnitureSO furniture = Resources.Load<FurnitureSO>($"Furniture/{itemID}");
             if (furniture != null)
             {
-                Sprite furnitureIcon = furniture.shopIcon ?? furniture.spriteFront;
+                Sprite furnitureIcon = (furniture.shopIcon != null ? furniture.shopIcon : furniture.spriteFront);
                 if (furnitureIcon != null) return furnitureIcon;
             }
 
@@ -852,7 +852,7 @@ namespace VillaDelChef.NPC
             };
             foreach (string path in paths)
             {
-                Sprite sprite = Resources.Load<Sprite>(path) ?? LoadSprite(path);
+                Sprite sprite = (Resources.Load<Sprite>(path) is var spriteRef2 && spriteRef2 != null ? spriteRef2 : LoadSprite(path));
                 if (sprite != null) return sprite;
             }
             return null;
@@ -954,7 +954,11 @@ namespace VillaDelChef.NPC
             AddReservedIdentity(reserved, saveData != null ? saveData.selectedHelperCharacterID : null);
 
             GameObject taggedPlayer = null;
-            try { taggedPlayer = GameObject.FindWithTag("Player"); } catch { }
+            try { taggedPlayer = GameObject.FindWithTag("Player"); }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning($"[ShopInteriorController] Fallo al buscar la etiqueta Player para reservar identidades: {ex.Message}");
+            }
             if (taggedPlayer != null)
             {
                 CharacterAppearanceController playerAppearance = taggedPlayer.GetComponent<CharacterAppearanceController>();
@@ -971,9 +975,9 @@ namespace VillaDelChef.NPC
                     AddReservedIdentity(reserved, workerAppearance.CurrentCharacter.characterID);
             }
 
-            NPCSO merchantData = explicitMerchantData
-                                 ?? (merchantNpc != null ? merchantNpc.npcData : null)
-                                 ?? ResolveNpcData(npcID);
+            NPCSO merchantData = (explicitMerchantData != null ? explicitMerchantData
+                                 : ((merchantNpc != null ? merchantNpc.npcData : null) is var nPCSORef2 && nPCSORef2 != null ? nPCSORef2
+                                 : ResolveNpcData(npcID)));
             AddReservedIdentity(reserved, npcID);
             if (merchantData != null)
             {
@@ -1135,7 +1139,11 @@ namespace VillaDelChef.NPC
                 anim.SetFloat("MoveX", facingDir.x);
                 anim.SetFloat("MoveY", facingDir.y);
                 anim.SetFloat("Speed", 0f);
-                try { anim.Update(0f); } catch { }
+                try { anim.Update(0f); }
+                catch (System.Exception ex)
+                {
+                    Debug.LogWarning($"[ShopInteriorController] Fallo al evaluar la orientacion del cliente de la tienda: {ex.Message}");
+                }
             }
             else if (sr != null)
             {
@@ -1165,7 +1173,7 @@ namespace VillaDelChef.NPC
             shadowGO.transform.SetParent(shopperGO.transform, false);
             shadowGO.transform.localPosition = new Vector3(0f, 0.05f, 0f);
             SpriteRenderer shadowSR = shadowGO.AddComponent<SpriteRenderer>();
-            Sprite shadowSprite = LoadSprite("UI/HUD/shadow_bubble") ?? LoadSprite("Environment/shadow_contact_medium");
+            Sprite shadowSprite = (LoadSprite("UI/HUD/shadow_bubble") is var spriteRef && spriteRef != null ? spriteRef : LoadSprite("Environment/shadow_contact_medium"));
             if (shadowSprite != null)
             {
                 shadowSR.sprite = shadowSprite;
@@ -1283,7 +1291,7 @@ namespace VillaDelChef.NPC
                 playerCollider.offset = new Vector2(0f, 0.4f);
                 CharacterAppearanceController appearance = playerObj.AddComponent<CharacterAppearanceController>();
 
-                string charId = SaveManager.Instance?.SaveData?.selectedPlayerCharacterID;
+                string charId = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.SaveData?.selectedPlayerCharacterID : null);
                 CharacterSO charSO = !string.IsNullOrEmpty(charId)
                     ? Resources.Load<CharacterSO>($"Characters/{charId}")
                     : null;
@@ -1424,8 +1432,8 @@ namespace VillaDelChef.NPC
             UIFontHelper.SetupButton(exitBtn);
             exitBtn.onClick.AddListener(() =>
             {
-                VendorUI.Instance?.Close();
-                MarketUI.Instance?.Close();
+                if (VendorUI.Instance is var vendorUIRef && vendorUIRef != null) vendorUIRef.Close();
+                if (MarketUI.Instance is var marketUIRef && marketUIRef != null) marketUIRef.Close();
                 ShopTransitionManager.ExitShop();
             });
 
@@ -1457,7 +1465,7 @@ namespace VillaDelChef.NPC
 
             Text coinsTxt = coinsTxtGO.GetComponent<Text>();
             int currentCoins = EconomyManager.Instance != null ? EconomyManager.Instance.Coins : 0;
-            coinsTxt.text = $"🪙 ${currentCoins:N0}";
+            coinsTxt.text = $"🪙 {ChileanCurrency.Format(currentCoins)}";
             coinsTxt.alignment = TextAnchor.MiddleCenter;
             UIFontHelper.ApplyCozyStyle(coinsTxt, 18, new Color(1f, 0.88f, 0.4f), true);
 
@@ -1601,7 +1609,7 @@ namespace VillaDelChef.NPC
 
         public void Interact()
         {
-            controller?.OpenTrade();
+            if (controller != null) controller.OpenTrade();
         }
     }
 
@@ -1615,8 +1623,8 @@ namespace VillaDelChef.NPC
 
         public void Interact()
         {
-            VendorUI.Instance?.Close();
-            MarketUI.Instance?.Close();
+            if (VendorUI.Instance is var vendorUIRef && vendorUIRef != null) vendorUIRef.Close();
+            if (MarketUI.Instance is var marketUIRef && marketUIRef != null) marketUIRef.Close();
             ShopTransitionManager.ExitShop();
         }
 

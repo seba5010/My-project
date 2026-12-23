@@ -1,0 +1,17 @@
+REGLAS DEL DIRECTOR PARA NEMOTRON (lee primero; son errores tuyos anteriores):
+1) Una vez quitaste un guard #if con codigo roto y rompiste la compilacion de todo el juego. Nunca quites guards ni dejes codigo a medias.
+2) ANTES de usar cualquier miembro de otra clase haz grep de su declaracion (public ... nombre) en el archivo de esa clase. Si no aparece, no existe: no lo inventes.
+3) Trabaja en pasos chicos y deja cada archivo compilable al terminar cada paso. El limite de NVIDIA te corta seguido.
+4) Un intento tuyo termino con exit 127 sin cambios: si un comando de shell falla, revisa la ruta (el proyecto tiene espacios: usa comillas) y sigue.
+5) Solo crea archivos nuevos en Assets/_Projet/Scripts/Backend, Resources/Backend y el test; no edites archivos existentes del juego.
+---
+TAREA BACKEND_FASE0 (programar, archivos NUEVOS). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raiz. Lee AGENTS.md (R19, R30, R34) y Assets/_Projet/Documentation/PlanLanzamiento/PLAN_BACKEND_DJANGO.md completo (secciones 10 y 12: fase 0 del lado Unity).
+Haz la base del cliente, solo fase 0, contra un servidor FALSO (el Django del dueno aun no existe):
+1) Assets/_Projet/Scripts/Backend/BackendConfig.cs: ScriptableObject con URL base, timeouts y entorno dev/prod; cargable desde Resources/Backend/BackendConfig (crea el .asset solo si sabes generarlo bien; si no, deja que el codigo use valores por defecto cuando falte).
+2) Assets/_Projet/Scripts/Backend/BackendClient.cs: interfaz IBackendTransport (para poder inyectar el servidor falso) + implementacion con UnityWebRequest; manejo de JWT (access y refresh) y cola offline en Application.persistentDataPath/Backend/queue.json. Todo null-safe: si no hay red o falla, el juego sigue 100% local y nunca lanza excepciones hacia el juego.
+3) Assets/_Projet/Scripts/Backend/AuthService.cs: sesion de invitado (POST auth/guest segun el plan), guarda el token fuera de SaveData (no toques villadelchef_save.json ni SaveData*.cs), en Application.persistentDataPath/Backend/session.json.
+4) Assets/_Projet/Scripts/Backend/FakeBackendTransport.cs (o dentro de Editor si solo lo usan tests) y pruebas EditMode en Assets/_Projet/Scripts/Core/Editor/BackendFase0EditModeTests.cs: invitado ok, sin red no rompe, token se guarda y recarga, cola offline persiste. Las pruebas no deben hacer red real ni llamar EditorApplication.Exit.
+5) Nada se inicia solo en el juego todavia: no agregues el cliente a escenas ni a RestaurantBootstrap (eso lo decide el director despues).
+6) Informe Reports/L4_12/AGY/BACKEND_FASE0.md con archivos creados y lista de grep de cada miembro externo que usaste.
+Antes de usar cualquier miembro de otra clase, grep de su declaracion. Usa namespace VillaDelChef.Backend. Deja todo compilable. No ejecutes Unity.
+PROHIBIDO: git, borrar o mover archivos, instalar paquetes, editar archivos existentes, escenas, arte, .meta existentes.

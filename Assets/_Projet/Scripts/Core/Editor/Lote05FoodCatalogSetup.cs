@@ -43,7 +43,7 @@ namespace VillaDelChef.EditorTools
             Directory.CreateDirectory(Recipes);
             var fresh = new HashSet<string>();
             // Los estados intermedios tienen precio 0: NO aparecen como compra automática.
-            MakeIngredient("ing_papaya_entera", "Papaya fresca del valle", IngredientCategory.Comprable, PreparationStage.EnteroCrudo, 32, 4, 900, fresh);
+            MakeIngredient("ing_papaya_entera", "Papaya fresca", IngredientCategory.Comprable, PreparationStage.EnteroCrudo, 32, 4, 900, fresh);
             MakeIngredient("ing_papaya_partida", "Papaya partida", IngredientCategory.Procesado, PreparationStage.PeladoCortado, 0, 4, 700, fresh);
             MakeIngredient("ing_papaya_cortada", "Papaya en cubos", IngredientCategory.Procesado, PreparationStage.PeladoCortado, 0, 4, 600, fresh);
             MakeIngredient("ing_papaya_almibar", "Papaya en almíbar", IngredientCategory.Conserva, PreparationStage.CozinadoFinal, 0, 4, 2400, fresh);
@@ -78,8 +78,8 @@ namespace VillaDelChef.EditorTools
                 10, 18, 0, 13, "Carne cocida lentamente con cebolla y caldo.", "ing_cabrito_guisado", 1,
                 Req("ing_cabrito_crudo",1),Req("ing_cebolla_picada",1),Req("ing_caldo",1));
 
-            MakeRecipe("rec_dulce_papaya_elqui", "Dulce de papaya del Elqui", StationType.Cocina, RecipeCategory.Postre,
-                5, 9, 180, 28, "Postre de papaya en almíbar y limón. Receta de experimentación por nivel.", null, 1,
+            MakeRecipe("rec_dulce_papaya_elqui", "Dulce de Papaya", StationType.Cocina, RecipeCategory.Postre,
+                5, 9, 180, 28, "Postre de papaya en almíbar con un toque de limón, dulce y fresco.", null, 1,
                 Req("ing_papaya_almibar",1), Req("ing_lemon",1));
             MakeRecipe("rec_churrasca_queso_cabra", "Churrasca con queso de cabra", StationType.MesaPreparacion, RecipeCategory.Acompanamiento,
                 7, 8, 220, 33, "Churrasca dorada rellena con queso de cabra local.", null, 1,
@@ -121,7 +121,7 @@ namespace VillaDelChef.EditorTools
             if(obj!=null) return obj; // No reescribir un asset ya modificado por el usuario.
             obj=ScriptableObject.CreateInstance<IngredientSO>();
             obj.ingredientID=id;obj.ingredientName=name;
-            obj.description="Nuevo ingrediente/etapa Lote 05 de Villa del Chef. Se obtiene de compra o preparación física según categoría.";
+            obj.description="Ingrediente fresco y de temporada, listo para tus preparaciones.";
             obj.category=category;obj.preparationStage=stage;obj.buyPrice=buy;
             obj.sellPrice=buy>0?Mathf.Max(1,buy/3):0;
             obj.unlockLevel=level;obj.shelfLifeSeconds=life;obj.isPerishable=true;

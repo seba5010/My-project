@@ -51,7 +51,7 @@ namespace VillaDelChef.UI
         public Font uiFont;
         public int titleFontSize = 22;
         public int optionTitleFontSize = 16;
-        public int optionDescFontSize = 13;
+        public int optionDescFontSize = 14;
         public float minButtonHeight = 48f;
 
         // Estado
@@ -82,8 +82,14 @@ namespace VillaDelChef.UI
             }
 
             if (panelRoot != null) panelRoot.SetActive(false);
-            if (panelCanvasGroup == null) panelCanvasGroup = panelRoot?.GetComponent<CanvasGroup>();
+            if (panelCanvasGroup == null) panelCanvasGroup = (panelRoot != null ? panelRoot.GetComponent<CanvasGroup>() : null);
             if (panelCanvasGroup == null && panelRoot != null) panelCanvasGroup = panelRoot.AddComponent<CanvasGroup>();
+            if (panelCanvasGroup != null)
+            {
+                panelCanvasGroup.alpha = 0f;
+                panelCanvasGroup.blocksRaycasts = false;
+                panelCanvasGroup.interactable = false;
+            }
 
             SetupCloseButton();
             EnsureUIFont();
@@ -111,14 +117,20 @@ namespace VillaDelChef.UI
 
                 if (panelCanvasGroup.alpha <= 0f && !_isOpen)
                 {
-                    panelRoot.SetActive(false);
+                    if (panelRoot != null) panelRoot.SetActive(false);
                     panelCanvasGroup.blocksRaycasts = false;
                     panelCanvasGroup.interactable = false;
                 }
             }
 
+            if (_isOpen && (_currentCustomer == null || !_currentCustomer.gameObject.activeInHierarchy || _currentCustomer.currentState == CustomerState.Leaving))
+            {
+                Close();
+                return;
+            }
+
             // Cerrar con ESC
-            if (_isOpen && Input.GetKeyDown(KeyCode.Escape))
+            if (_isOpen && EscapeRouter.TryConsume(EscapePriority.Dialog))
             {
                 Close();
             }
@@ -134,11 +146,10 @@ namespace VillaDelChef.UI
 
         private void ApplySafeArea()
         {
-            Canvas canvas = GetComponentInParent<Canvas>();
-            GameObject safeAreaRoot = canvas != null ? canvas.gameObject : transform.root.gameObject;
-            if (safeAreaRoot.GetComponent<SafeAreaFitter>() == null)
+            GameObject safeAreaTarget = panelRoot != null ? panelRoot : gameObject;
+            if (safeAreaTarget.GetComponent<Canvas>() == null && safeAreaTarget.GetComponent<SafeAreaFitter>() == null)
             {
-                safeAreaRoot.AddComponent<SafeAreaFitter>();
+                safeAreaTarget.AddComponent<SafeAreaFitter>();
             }
 
             if (panelRoot != null && panelRoot.transform is RectTransform panelRect)
@@ -238,9 +249,12 @@ namespace VillaDelChef.UI
             if (panelRoot != null)
             {
                 panelRoot.SetActive(true);
-                panelCanvasGroup.alpha = 0f;
-                panelCanvasGroup.blocksRaycasts = true;
-                panelCanvasGroup.interactable = true;
+                if (panelCanvasGroup != null)
+                {
+                    panelCanvasGroup.alpha = 0f;
+                    panelCanvasGroup.blocksRaycasts = true;
+                    panelCanvasGroup.interactable = true;
+                }
             }
 
             // Asegurar que esté al frente
@@ -249,8 +263,12 @@ namespace VillaDelChef.UI
                 panelRoot.transform.SetAsLastSibling();
             }
 
-            // Accesibilidad: anunciar apertura
-            FloatingTextManager.Instance?.Show("Opciones de Rescate", transform.position + Vector3.up, Color.white);
+            // Accesibilidad: anunciar apertura sobre el cliente (coordenada de mundo, no de UI)
+            if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null)
+            {
+                Vector3 worldPos = customer != null ? customer.transform.position + Vector3.up * 1.5f : Vector3.zero;
+                floatingTextManagerRef.Show("Opciones de Rescate", worldPos, Color.white);
+            }
         }
 
         /// <summary>
@@ -260,8 +278,8 @@ namespace VillaDelChef.UI
         {
             var options = new List<RecoveryOption>();
             var inventory = InventoryManager.Instance;
-            var ingredientSO = Resources.Load<IngredientSO>($"Ingredients/{missingIngredientId}") 
-                ?? FindIngredientById(missingIngredientId);
+            var ingredientSO = (Resources.Load<IngredientSO>($"Ingredients/{missingIngredientId}") is var ingredientSORef && ingredientSORef != null ? ingredientSORef 
+                : FindIngredientById(missingIngredientId));
             string ingredientName = ingredientSO != null ? ingredientSO.ingredientName : missingIngredientId;
 
             // Opción 1: Comprar a proveedor
@@ -277,7 +295,7 @@ namespace VillaDelChef.UI
             });
 
             // Opción 2: Preparar sustituto compatible
-            var substitutes = RecipeSubstitutionService.Instance?.GetSubstituteRecipes(recipe, inventory);
+            var substitutes = (RecipeSubstitutionService.Instance is var recipeSubstitutionServiceRef && recipeSubstitutionServiceRef != null ? recipeSubstitutionServiceRef.GetSubstituteRecipes(recipe, inventory) : null);
             bool hasSubstitutes = substitutes != null && substitutes.Count > 0;
             options.Add(new RecoveryOption
             {
@@ -404,7 +422,7 @@ namespace VillaDelChef.UI
             ExecuteOptionAction(selectedOption);
 
             // Registrar en StoryEpisodeService si hay episodio activo
-            if (!string.IsNullOrEmpty(_currentCustomer?.CurrentEpisodeOrderId) 
+            if (!string.IsNullOrEmpty((_currentCustomer != null ? _currentCustomer.CurrentEpisodeOrderId : null)) 
                 && StoryEpisodeService.Instance != null)
             {
                 if (StoryEpisodeService.Instance.TryGetStoryIdByOrderId(_currentCustomer.CurrentEpisodeOrderId, out string storyId))
@@ -445,7 +463,8 @@ namespace VillaDelChef.UI
                 // Navegar a la tienda con filtro del ingrediente
                 // PhoneUIController tiene lógica interna para filtrar por categoría/ingrediente
                 // Aquí podríamos añadir un método público en PhoneUIController para filtrar
-                FloatingTextManager.Instance?.Show($"Buscando {ingredientId} en la tienda...", Vector3.up * 2f, UIDesignTheme.ColorAccentWarm);
+                Vector3 worldPos = _currentCustomer != null ? _currentCustomer.transform.position + Vector3.up * 1.5f : Vector3.up * 2f;
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"Buscando {ingredientId} en la tienda...", worldPos, UIDesignTheme.ColorAccentWarm);
             }
         }
 
@@ -482,7 +501,7 @@ namespace VillaDelChef.UI
             // Publicar evento de nuevo pedido
             GameEvents.TriggerCustomerOrdered(_currentCustomer);
 
-            FloatingTextManager.Instance?.Show($"¡Cambio a {substituteRecipe.recipeName}!", _currentCustomer.transform.position + Vector3.up * 1.5f, UIDesignTheme.ColorSuccess);
+            if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"¡Cambio a {substituteRecipe.recipeName}!", _currentCustomer.transform.position + Vector3.up * 1.5f, UIDesignTheme.ColorSuccess);
         }
 
         private void ExecutePostponeWithoutPenalty()
@@ -496,11 +515,64 @@ namespace VillaDelChef.UI
             // Extender reserva de mesa
             if (_currentCustomer.assignedTable != null)
             {
-                _currentCustomer.assignedTable.tableState = TableState.Reserved;
-                _currentCustomer.assignedTable.isReserved = true;
+                Table table = _currentCustomer.assignedTable;
+                table.isReserved = true;
+                table.tableState = TableState.Reserved;
+
+                // Garantizar liberación al expirar o al irse el cliente (no dejar Reserved huérfano).
+                StartCoroutine(ReleaseReservationWhenCustomerLeavesOrExpires(_currentCustomer, table));
             }
 
-            FloatingTextManager.Instance?.Show("Pedido pospuesto sin penalización", _currentCustomer.transform.position + Vector3.up * 1.5f, UIDesignTheme.ColorSuccess);
+            if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show("Pedido pospuesto sin penalización", _currentCustomer.transform.position + Vector3.up * 1.5f, UIDesignTheme.ColorSuccess);
+        }
+
+        private System.Collections.IEnumerator ReleaseReservationWhenCustomerLeavesOrExpires(CustomerController customer, Table table)
+        {
+            // Esperar mientras el cliente siga activo y con paciencia; liberar al expirar o irse.
+            while (customer != null && table != null)
+            {
+                bool customerLeaving = customer.currentState == CustomerState.Leaving || !customer.gameObject.activeInHierarchy;
+                bool patienceExpired = customer.currentPatience <= 0f;
+                if (customerLeaving || patienceExpired)
+                {
+                    break;
+                }
+
+                // Si la mesa ya no está reservada/ocupada por este contexto, salir sin tocar nada.
+                bool sameCustomerContext = table.currentCustomer == customer || customer.assignedTable == table;
+                bool samePartyContext = table.currentParty != null && (customer.isPartyMember || customer.isParty);
+                if (!sameCustomerContext && !samePartyContext)
+                {
+                    yield break;
+                }
+
+                if (!table.isReserved && table.tableState != TableState.Reserved)
+                {
+                    yield break;
+                }
+
+                yield return null;
+            }
+
+            if (customer == null || table == null) yield break;
+            if (!table.isReserved && table.tableState != TableState.Reserved) yield break;
+
+            bool sameCustomerContextFinal = table.currentCustomer == customer || customer.assignedTable == table;
+            bool samePartyContextFinal = table.currentParty != null && (customer.isPartyMember || customer.isParty);
+            if (!sameCustomerContextFinal && !samePartyContextFinal) yield break;
+
+            bool isPartyGroup = customer.isPartyMember || customer.isParty || table.currentParty != null;
+            if (isPartyGroup)
+            {
+                table.RemoveDinerOrder(customer);
+                ReleaseOnlyAffectedGroupMember(table, customer);
+                customer.ReleaseTableReference();
+            }
+            else
+            {
+                table.CancelCustomerReservation(customer);
+                customer.ReleaseTableReference();
+            }
         }
 
         private void ExecuteNotifyPolitely()
@@ -512,26 +584,90 @@ namespace VillaDelChef.UI
             if (NarrativeBubbleUI.Instance != null)
             {
                 NarrativeBubbleUI.Instance.ShowNarrativeDialogue(
-                    _currentCustomer, 
-                    "Lo siento mucho, no podemos preparar tu pedido hoy. ¡Vuelve pronto!", 
-                    3.5f, 
+                    _currentCustomer,
+                    "Lo siento mucho, no podemos preparar tu pedido hoy. ¡Vuelve pronto!",
+                    3.5f,
                     DialogueMoment.Failure);
             }
 
             // Cliente se va SIN penalización de reputación
             // Forzar estado Leaving pero sin llamar a TriggerCustomerServed con false
             _currentCustomer.currentState = CustomerState.Leaving;
-            
+
             // Liberar mesa y silla
             if (_currentCustomer.assignedTable != null)
             {
-                _currentCustomer.assignedTable.RemoveDinerOrder(_currentCustomer);
-                _currentCustomer.assignedTable.CancelCustomerReservation(_currentCustomer);
+                Table table = _currentCustomer.assignedTable;
+                table.RemoveDinerOrder(_currentCustomer);
+
+                bool isPartyGroup = _currentCustomer.isPartyMember || _currentCustomer.isParty || table.currentParty != null;
+                if (isPartyGroup)
+                {
+                    ReleaseOnlyAffectedGroupMember(table, _currentCustomer);
+                }
+                else
+                {
+                    table.CancelCustomerReservation(_currentCustomer);
+                }
             }
+
             _currentCustomer.ReleaseTableReference();
 
             // Despawn limpio
             _currentCustomer.LeaveRestaurant();
+        }
+
+        private static void ReleaseOnlyAffectedGroupMember(Table table, CustomerController customer)
+        {
+            if (table == null || customer == null) return;
+
+            // Liberar solo la silla del cliente afectado; no tocar el resto del grupo.
+            if (customer.assignedChair != null)
+            {
+                customer.assignedChair.SetOccupied(false);
+            }
+
+            bool anyOtherActive = false;
+            if (table.currentParty != null && table.currentParty.members != null)
+            {
+                for (int i = 0; i < table.currentParty.members.Count; i++)
+                {
+                    CustomerController member = table.currentParty.members[i];
+                    if (member == null || member == customer) continue;
+                    if (member.assignedTable == table)
+                    {
+                        anyOtherActive = true;
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                // Grupo sin controlador: verificar sillas ocupadas por otros clientes.
+                for (int i = 0; i < table.chairs.Count; i++)
+                {
+                    Chair chair = table.chairs[i];
+                    if (chair == null || chair == customer.assignedChair) continue;
+                    if (chair.isOccupied)
+                    {
+                        anyOtherActive = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!anyOtherActive)
+            {
+                // Era el último miembro activo: liberar reserva del grupo/mesa de forma segura.
+                if (table.currentParty != null)
+                {
+                    table.CancelPartyReservation(table.currentParty);
+                }
+                else
+                {
+                    table.CancelCustomerReservation(customer);
+                }
+            }
         }
 
         /// <summary>

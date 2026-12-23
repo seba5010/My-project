@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace VillaDelChef.UI.MainMenu
@@ -150,6 +151,10 @@ namespace VillaDelChef.UI.MainMenu
 
             if (pulseCoroutine != null) StopCoroutine(pulseCoroutine);
             pulseCoroutine = StartCoroutine(StartPromptPulseRoutine());
+
+            // Gamepad/keyboard: give the prompt focus so "Submit" works without a mouse.
+            if (startPromptButton != null && EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(startPromptButton.gameObject);
         }
 
         private IEnumerator StartPromptPulseRoutine()
@@ -250,6 +255,7 @@ namespace VillaDelChef.UI.MainMenu
                 menuButtonsPanel.localScale = Vector3.one * MenuFitScale();
             }
             panelTransitionCoroutine = null;
+            SelectDefaultMenuButton();
         }
 
         public void RevealMenuInstantly()
@@ -271,6 +277,29 @@ namespace VillaDelChef.UI.MainMenu
                     menuButtonsCanvasGroup.blocksRaycasts = true;
                 }
             }
+            SelectDefaultMenuButton();
+        }
+
+        private void SelectDefaultMenuButton()
+        {
+            if (menuButtonsPanel == null || EventSystem.current == null) return;
+            Button fallback = null;
+            Button[] buttons = menuButtonsPanel.GetComponentsInChildren<Button>(true);
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                Button btn = buttons[i];
+                if (btn == null || !btn.gameObject.activeInHierarchy || !btn.IsInteractable()) continue;
+                string n = btn.name;
+                if (n.IndexOf("Continue", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    EventSystem.current.SetSelectedGameObject(btn.gameObject);
+                    return;
+                }
+                if (n.IndexOf("Play", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                    fallback = btn;
+                if (fallback == null) fallback = btn;
+            }
+            if (fallback != null) EventSystem.current.SetSelectedGameObject(fallback.gameObject);
         }
 
         private float MenuFitScale()

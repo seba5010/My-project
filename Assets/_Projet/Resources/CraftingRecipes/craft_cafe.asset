@@ -18,8 +18,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ''
   craftID: craft_cafe
   recipeName: Café de filtro
-  description: V4. Receta filtrada por aparato; recogida física y transporte según
-    salida.
+  description: Café de filtro recién pasado, aromático y reconfortante.
   requiredStation: 10
   icon: {fileID: 21300000, guid: b843c9ac32214ac3bbb373932bf4477e, type: 3}
   availableInRecipeBook: 1

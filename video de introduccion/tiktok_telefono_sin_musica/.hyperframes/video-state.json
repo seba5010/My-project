@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "historyId": "faf0e285-f6c9-4682-a7e1-1556fd92e2f1",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/audio/coin_clink.wav": {
+      "hash": "6ce881cfb1eb851296f2e7d57979ae01a8caa2b9310f926b6b7be6da96a6d612",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\6c\\6ce881cfb1eb851296f2e7d57979ae01a8caa2b9310f926b6b7be6da96a6d612"
+    },
+    "assets/audio/impact.wav": {
+      "hash": "5395633f15a975f6ddf1b62a7e5f8bbd4b048bdd4473591c1f1cc460e39f3be7",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\53\\5395633f15a975f6ddf1b62a7e5f8bbd4b048bdd4473591c1f1cc460e39f3be7"
+    },
+    "assets/audio/level_up.wav": {
+      "hash": "6f2ddbfdf3890c0d31687eef55944977210cdccc358e81c03b61350df621c41b",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\6f\\6f2ddbfdf3890c0d31687eef55944977210cdccc358e81c03b61350df621c41b"
+    },
+    "assets/audio/touch_pop.wav": {
+      "hash": "c6528a3bc68c0531f200852985ccef2a1cc9a32369fd0e3c9b40cdba95f8d57e",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\c6\\c6528a3bc68c0531f200852985ccef2a1cc9a32369fd0e3c9b40cdba95f8d57e"
+    },
+    "assets/audio/whoosh_a.wav": {
+      "hash": "a678d1b0ad9a6606f91c809bddef1dcef39ae66148cfd5e1f36e06dd3e14b3a7",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\a6\\a678d1b0ad9a6606f91c809bddef1dcef39ae66148cfd5e1f36e06dd3e14b3a7"
+    },
+    "assets/audio/whoosh_b.wav": {
+      "hash": "ad9d13a85f895375cd3639885fe9f697dcf7775b0013df37f0be36e797e7b7f5",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\ad\\ad9d13a85f895375cd3639885fe9f697dcf7775b0013df37f0be36e797e7b7f5"
+    },
+    "assets/chibi/andrea_cheer.png": {
+      "hash": "8269bf1369ee9e6493e83ad020e5e3fc35254657275850027c5013d6cc73c92d",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\82\\8269bf1369ee9e6493e83ad020e5e3fc35254657275850027c5013d6cc73c92d"
+    },
+    "assets/chibi/mario_cheer.png": {
+      "hash": "383f1c44fb74b7ef8f4022bca8e5e29ca7c928bb9bd0ee65fa3a1ee77727466c",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\38\\383f1c44fb74b7ef8f4022bca8e5e29ca7c928bb9bd0ee65fa3a1ee77727466c"
+    },
+    "assets/chibi/millaray_cheer.png": {
+      "hash": "8c8926c7fe638774e28feb36c8118df4ba95642f45562943c3f35eb523deff23",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\8c\\8c8926c7fe638774e28feb36c8118df4ba95642f45562943c3f35eb523deff23"
+    },
+    "assets/chibi/nico_cheer.png": {
+      "hash": "828db75ab4fa803ff71050f471d2dc0db03349766ecfddd4733888d0f6c686a2",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\82\\828db75ab4fa803ff71050f471d2dc0db03349766ecfddd4733888d0f6c686a2"
+    },
+    "assets/chibi/seba_cheer.png": {
+      "hash": "c68e23236dbea3dd2ca97b31ba60b79943beaeafa2ea88d662b72bf74cced674",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\c6\\c68e23236dbea3dd2ca97b31ba60b79943beaeafa2ea88d662b72bf74cced674"
+    },
+    "assets/fonts/Fredoka-Bold.ttf": {
+      "hash": "2ba02e68b152868aef9ba28e24b3648c7d457fe6f25c761f2c2c53fb61a73fc8",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\2b\\2ba02e68b152868aef9ba28e24b3648c7d457fe6f25c761f2c2c53fb61a73fc8"
+    },
+    "assets/tel/01_ShowHome.png": {
+      "hash": "09dafcd242dda39f18de7820c60a6778e33ba72d106731a51b4e7fa86e650557",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\09\\09dafcd242dda39f18de7820c60a6778e33ba72d106731a51b4e7fa86e650557"
+    },
+    "assets/tel/02_ShowShop.png": {
+      "hash": "e05b90a920a42bc713621d873ab5fc82069f8375dd2a1146f4ab7633db8a72df",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\e0\\e05b90a920a42bc713621d873ab5fc82069f8375dd2a1146f4ab7633db8a72df"
+    },
+    "assets/tel/07_ShowRecipeBookExperiment.png": {
+      "hash": "b206817b615e08825cf04fe5432175bef623be4a2545b39f228cbcd3aedd2da7",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\b2\\b206817b615e08825cf04fe5432175bef623be4a2545b39f228cbcd3aedd2da7"
+    },
+    "assets/tel/08_ShowDishMenu.png": {
+      "hash": "2d0a5dfa6702eec372ee8444e799fed4fdc4c5583eefb015942b5da66683c1be",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\2d\\2d0a5dfa6702eec372ee8444e799fed4fdc4c5583eefb015942b5da66683c1be"
+    },
+    "assets/tel/10_ShowChat.png": {
+      "hash": "8847aa850dc9a951ca8964103e3a29d29d7d9e1892173e6d049ed3debab21f17",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\88\\8847aa850dc9a951ca8964103e3a29d29d7d9e1892173e6d049ed3debab21f17"
+    },
+    "assets/tel/12_ShowMiDia.png": {
+      "hash": "d980486dc3387b9f00dc8f5c860706b8248f586c27b2530f2e2c6164775fe7a1",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\d9\\d980486dc3387b9f00dc8f5c860706b8248f586c27b2530f2e2c6164775fe7a1"
+    },
+    "assets/tel/16_ShowMilagros.png": {
+      "hash": "b4255ee32ca1a242c33a0c034db5a5a0800d992d13300ae1de49f4cb79bdeed4",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\b4\\b4255ee32ca1a242c33a0c034db5a5a0800d992d13300ae1de49f4cb79bdeed4"
+    },
+    "assets/tel/fondo.png": {
+      "hash": "9f892c8f09697758b0716c0f5906a271aa769e373ba4944cc189a06a0124292b",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\9f\\9f892c8f09697758b0716c0f5906a271aa769e373ba4944cc189a06a0124292b"
+    },
+    "assets/tel/restaurante.png": {
+      "hash": "ad9de3034948ae30668334788efa758866e6a0ed8b6ffac553114f7f7365a53d",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\ad\\ad9de3034948ae30668334788efa758866e6a0ed8b6ffac553114f7f7365a53d"
+    },
+    "hyperframes.json": {
+      "hash": "61b3eea3fcd0116e0a72196181c949bacac07636354e485f0c1737b07847e243",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\61\\61b3eea3fcd0116e0a72196181c949bacac07636354e485f0c1737b07847e243"
+    },
+    "index.html": {
+      "hash": "7c3e134e08b90f31c45aa860d822133b733deb2e05552a8a6519dde2a7789bb1",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\7c\\7c3e134e08b90f31c45aa860d822133b733deb2e05552a8a6519dde2a7789bb1"
+    },
+    "assets/art/keyart.png": {
+      "hash": "950235942cc1a74de57793f1f79d059da110de3b52c5c22927fc501a39b477be",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\95\\950235942cc1a74de57793f1f79d059da110de3b52c5c22927fc501a39b477be"
+    },
+    "assets/audio/hora_pico.mp3": {
+      "hash": "65274892e3bdf84fb2585a41961651f302283870e2c02632f065c662db64cb86",
+      "content": "C:\\Users\\seba5\\.cache\\hyperframes\\history\\faf0e285-f6c9-4682-a7e1-1556fd92e2f1\\blobs\\65\\65274892e3bdf84fb2585a41961651f302283870e2c02632f065c662db64cb86"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "56e59270-c404-4aee-ad77-fc2823eea4e5",
+      "completedAt": 1797726367695,
+      "output": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\tiktok_telefono_sin_musica\\renders\\Villa_del_Chef_TikTok_Telefono_SinMusica.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

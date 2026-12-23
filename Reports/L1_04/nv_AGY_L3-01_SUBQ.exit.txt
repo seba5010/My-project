@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+[0mÔåÉ [0mEdit Assets/_Projet/Documentation/AI_SESSION_LOG.md
+Index: Assets/_Projet/Documentation/AI_SESSION_LOG.md
+===================================================================
+--- Assets/_Projet/Documentation/AI_SESSION_LOG.md
++++ Assets/_Projet/Documentation/AI_SESSION_LOG.md
+@@ -646,8 +646,9 @@
+ 
+ Files touched:
+ - `Assets/_Projet/Scripts/Managers/QuestManager.cs`: helper `IsCityBoundDailyQuest`, sobrecarga de 
+`SelectDailyQuests` con `cityAccessAllowed` (las anteriores delegan con `true`) y `EnsureDailyQuestsForDay` pasando 
+`CityAccessConfig.IsCityAccessAllowed`.
+ - `Assets/_Projet/Scripts/Core/Editor/DailyOrdersEditModeTests.cs` (NUEVO): 4 pruebas EditMode con mock R19 de 
+`SaveManager`.
++- `Assembly-CSharp-Editor.csproj`: una l├¡nea `<Compile Include>` para el test nuevo (artefacto generado por Unity).
+ - `Reports/L4_12/AGY/VDC-L3-01.md` (NUEVO): informe con archivo:l├¡nea.
+ - `Assets/_Projet/Documentation/AI_SESSION_LOG.md`: esta entrada.
+ 
+ What was done:
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assembly-CSharp-Editor.csproj [90m[offset=298, limit=12][0m
+> build ┬À subq-savant-1.4-free
+Listo. Resumen de la entrega `VDC-L3-01`:
+
+**Verificaci├│n previa (no dupliqu├® nada)**
+- Ya exist├¡an: los 6 campos diarios en `SaveData`/`SaveManager`, sorteo determinista por d├¡a y nivel, racha + bono (50 ├ù racha, tope 500), evento de bono, pesta├▒a **Diarias** del tel├®fono, generador con 12 `QuestSO` diarios y la suite heredada `DailyQuestsEditModeTests`.
+- Faltaba una sola regla del encargo: excluir encargos que requieran ciudad cuando `CityAccessConfig` est├í bloqueada.
+
+**Cambios**
+- `Assets/_Projet/Scripts/Managers/QuestManager.cs`
+  - `IsCityBoundDailyQuest(QuestSO)` nuevo.
+  - Sobrecarga de `SelectDailyQuests(...)` con `cityAccessAllowed`; las sobrecargas anteriores siguen existiendo y delegan con `true` (API intacta).
+  - `EnsureDailyQuestsForDay` pasa `CityAccessConfig.IsCityAccessAllowed` e `IsCropsExpansionUnlocked`.
+- `Assets/_Projet/Scripts/Core/Editor/DailyOrdersEditModeTests.cs` (nuevo, 4 pruebas): mismo d├¡a = mismo sorteo; d├¡as distintos cambian; nunca sale diaria de ciudad/huerto bloqueados; racha sube y bono se paga una sola vez.
+- `Assembly-CSharp-Editor.csproj`: una l├¡nea del test nuevo (artefacto generado por Unity).
+- `Reports/L4_12/AGY/VDC-L3-01.md` y entrada en `AI_SESSION_LOG.md`.
+
+**Persistencia:** no hizo falta ning├║n campo nuevo; no toqu├® `SaveData.cs`.
+
+**Pendiente:** no se ejecut├│ Unity ni la suite EditMode (regla del brief); compilaci├│n y corrida quedan para la revisi├│n de Direcci├│n. Sin escenas, arte, `.meta` ni operaciones Git.

@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Narrative;
+using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.Save
 {
@@ -66,7 +67,22 @@ namespace VillaDelChef.Save
         public int frenzyActivations = -1;
         public List<VillaDelChef.Narrative.Chapter06_ModoFrenesi.FrenzyHistorial> frenzyHistory = null;
         public int goldDuringFrenzy = -1;
-        public bool helperContracted = false;
+        // JsonUtility ignora el antiguo flag serializado. Solo la selección del elenco decide.
+        public bool helperContracted => ResolveHelper() != null;
+
+        public CharacterSO ResolveHelper()
+        {
+            var helper = CharacterSO.ResolveByID(selectedHelperCharacterID);
+            if (helper == null || !helper.selectableAsHelper || string.IsNullOrWhiteSpace(helper.characterID))
+                return null;
+
+            if (!helper.HasCompleteOutfit(CharacterOutfit.ChefWhite) &&
+                !helper.HasCompleteOutfit(CharacterOutfit.ChefBlack)) return null;
+
+            var player = CharacterSO.ResolveByID(selectedPlayerCharacterID);
+            return helper == player ? null : helper;
+        }
+
         public List<string> helperHistory = null;
         public int helperOrdersServed = -1;
         public float helperServiceTime = -1f;
@@ -142,20 +158,51 @@ namespace VillaDelChef.Save
         public List<string> activeMerchants = new List<string>();
         public bool campanaGlobalCompletada = false;
 
+        // Ambas grafías existen en JSON. Una campaña completada en cualquiera de ellas se conserva.
+        internal bool SyncCampaignCompletion(bool completed = false)
+        {
+            bool result = completed || campañaGlobalCompletada || campanaGlobalCompletada;
+            campañaGlobalCompletada = result;
+            campanaGlobalCompletada = result;
+            return result;
+        }
+
         /// <summary>
         /// Normaliza las colecciones de campana que puedan venir nulas de partidas antiguas.
         /// </summary>
         public void NormalizeChapterCollections()
         {
-            if (finalesPosibles == null) finalesPosibles = new List<string>();
-            if (completedObjectives == null) completedObjectives = new List<string>();
-            if (activeMerchants == null) activeMerchants = new List<string>();
-            if (historialTutoriales == null) historialTutoriales = new List<string>();
-            if (hitosDesbloqueados == null) hitosDesbloqueados = new List<string>();
-            if (ingredientesCriticos == null) ingredientesCriticos = new List<string>();
-            if (tiposPersonalidad == null) tiposPersonalidad = new List<string>();
-            if (categoriasDecoracion == null) categoriasDecoracion = new List<string>();
-            if (helperHistory == null) helperHistory = new List<string>();
+            calificacionesCliente ??= new();
+            categoriasDecoracion ??= new();
+            clientesPorPersonalidad ??= new();
+            definicionesLogros ??= new();
+            elementosPorCategoria ??= new();
+            finalesPosibles ??= new();
+            frenzyHistory ??= new();
+            helperHistory ??= new();
+            historialClientes ??= new();
+            historialColocaciones ??= new();
+            historialElementos ??= new();
+            historialEventos ??= new();
+            historialGuardados ??= new();
+            historialPedidos ??= new();
+            historialRecetas ??= new();
+            historialReproduccion ??= new();
+            historialReseñas ??= new();
+            historialServicios ??= new();
+            historialTutoriales ??= new();
+            hitosDesbloqueados ??= new();
+            ingredientesCriticos ??= new();
+            ingredientStockDictionary ??= new();
+            listaMisiones ??= new();
+            miniJuegosDisponibles ??= new();
+            ocupacionGrilla ??= new();
+            pasosTutorialActual ??= new();
+            recetasMetaPorCategoria ??= new();
+            recetasPorCategoria ??= new();
+            tiposPersonalidad ??= new();
+            completedObjectives ??= new();
+            activeMerchants ??= new();
         }
     }
 }

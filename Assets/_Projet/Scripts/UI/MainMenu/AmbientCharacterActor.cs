@@ -31,6 +31,16 @@ namespace VillaDelChef.UI.MainMenu
         [Header("Components")]
         public RectTransform visualRoot;
         public Image characterImage;
+        private CanvasGroup visibilityGroup;
+        internal CanvasGroup VisibilityGroup
+        {
+            get
+            {
+                if (visibilityGroup == null && !TryGetComponent(out visibilityGroup))
+                    visibilityGroup = gameObject.AddComponent<CanvasGroup>();
+                return visibilityGroup;
+            }
+        }
         public Animator animator;
         public AmbientSpriteAnimator spriteAnimator;
 
@@ -91,7 +101,7 @@ namespace VillaDelChef.UI.MainMenu
 #if UNITY_EDITOR
             if (animationPolicy == AmbientAnimationPolicy.WalkIdleOnly && !CharacterAnimationResolver.IsActionAllowed(action, animationPolicy))
             {
-                Debug.LogError($"[AmbientCharacterActor] '{characterSO?.characterID ?? "unknown"}' intentó ejecutar acción prohibida '{action}' bajo política WalkIdleOnly en Main Menu. Forzando Idle defensivamente.");
+                Debug.LogError($"[AmbientCharacterActor] '{(characterSO != null ? characterSO.characterID : null) ?? "unknown"}' intentó ejecutar acción prohibida '{action}' bajo política WalkIdleOnly en Main Menu. Forzando Idle defensivamente.");
             }
 #endif
             if (!CharacterAnimationResolver.IsActionAllowed(action, animationPolicy))
@@ -118,6 +128,8 @@ namespace VillaDelChef.UI.MainMenu
         private void Awake()
         {
             rectTransform = GetComponent<RectTransform>();
+            rectTransform.pivot = new Vector2(0.5f, 0f);
+            rectTransform.anchorMin = rectTransform.anchorMax = Vector2.one * 0.5f;
             EnsureVisualHierarchy();
             EnsureSpriteAnimator();
         }
@@ -197,12 +209,29 @@ namespace VillaDelChef.UI.MainMenu
             }
         }
 
+        public static bool HasMenuFrames(CharacterSO character)
+        {
+            if (character == null || !character.IsAmbientEligible) return false;
+            // Solo las secuencias usadas por el paseo horizontal, sin exigir 64 celdas.
+            // El paseo usa un anclaje fijo, incluso al pasar de Walk a Idle.
+            if (character.menuIdleSolePixels != new Vector2Int(6, 6)) return false;
+            var frames = character.normalMovementSprites;
+            if (frames == null || frames.Length < 32 || frames[0] == null) return false;
+            for (int i = 16; i < 32; i++)
+            {
+                var frame = frames[i];
+                if (frame == null || frame.rect.size != new Vector2(128, 128) ||
+                    frame.texture != frames[0].texture) return false;
+            }
+            return true;
+        }
+
         public void Initialize(CharacterSO character, AmbientPath path, Action<AmbientCharacterActor> onFinished, int startWaypointIndex = 0)
         {
             // Tarea B: Regla estricta: solo personajes válidos para ambientación (canónicos de 64 o personalizados verificados)
-            if (character == null || !character.IsAmbientEligible)
+            if (!HasMenuFrames(character))
             {
-                Debug.LogWarning($"[AmbientCharacterActor] '{character?.characterID ?? "null"}' no es elegible para ambientación. Rehusando spawn ambiental.");
+                Debug.LogWarning($"[AmbientCharacterActor] '{(character != null ? character.characterID : null) ?? "null"}' no es elegible para ambientación. Rehusando spawn ambiental.");
                 DeactivateAndReset();
                 return;
             }
@@ -217,51 +246,28 @@ namespace VillaDelChef.UI.MainMenu
             EnsureVisualHierarchy();
             EnsureSpriteAnimator();
 
-            // Calibración visual por personaje (Fase 7.UI.C.1D):
-            // La escala visual utiliza la altura de referencia del cuerpo (referenceBodyPixelHeight)
-            // de modo que todos los personajes tengan un tamaño corporal coherente en pantalla
-            Sprite initialSprite = (characterSO.normalMovementSprites != null && characterSO.normalMovementSprites.Length > 0)
-                ? characterSO.normalMovementSprites[0]
-                : null;
-            float cellW = initialSprite != null ? initialSprite.rect.width : 180f;
-            float cellH = initialSprite != null ? initialSprite.rect.height : 135f;
-
-            float refBodyH = characterSO.ReferenceBodyPixelHeight;
-            float bodyScale = nearVisualHeight / Mathf.Max(1f, refBodyH);
-
-            float baseWidth = cellW * bodyScale;
-            float baseHeight = cellH * bodyScale;
-
-            // ActorRoot: Posición lógica de los pies sobre el suelo (pivot inferior centrado)
+            // Las hojas rnormal verificadas comparten escala y seis filas bajo las suelas.
+            // El origen de la ruta es el centro del fondo, el pivote del actor son los pies.
+            rectTransform.anchorMin = rectTransform.anchorMax = Vector2.one * 0.5f;
             rectTransform.pivot = new Vector2(0.5f, 0f);
-            rectTransform.sizeDelta = new Vector2(baseWidth, baseHeight);
+            rectTransform.localScale = Vector3.one;
+            rectTransform.sizeDelta = characterSO.normalMovementSprites[16].rect.size;
+            visualRoot.anchorMin = visualRoot.anchorMax = visualRoot.pivot = rectTransform.pivot;
+            visualRoot.anchoredPosition = Vector2.down * 6f;
+            visualRoot.sizeDelta = rectTransform.sizeDelta;
+            visualRoot.localScale = Vector3.one;
 
-            // VisualRoot: Ajuste visual local (offset específico sin alterar la ruta lógica)
-            if (visualRoot != null)
-            {
-                visualRoot.pivot = new Vector2(0.5f, 0f);
-                visualRoot.anchorMin = new Vector2(0.5f, 0f);
-                visualRoot.anchorMax = new Vector2(0.5f, 0f);
-                visualRoot.anchoredPosition = characterSO.VisualOffset;
-                visualRoot.sizeDelta = new Vector2(baseWidth, baseHeight);
-                visualRoot.localScale = Vector3.one;
-            }
+            var imageRect = characterImage.rectTransform;
+            imageRect.pivot = rectTransform.pivot;
+            imageRect.anchorMin = Vector2.zero;
+            imageRect.anchorMax = Vector2.one;
+            imageRect.offsetMin = imageRect.offsetMax = Vector2.zero;
+            imageRect.localScale = Vector3.one;
+            characterImage.type = Image.Type.Simple;
+            characterImage.useSpriteMesh = false;
+            characterImage.preserveAspect = true;
 
-            if (characterImage != null)
-            {
-                var imgRt = characterImage.rectTransform;
-                imgRt.pivot = new Vector2(0.5f, 0f);
-                imgRt.anchorMin = new Vector2(0.5f, 0f);
-                imgRt.anchorMax = new Vector2(0.5f, 0f);
-                imgRt.anchoredPosition = Vector2.zero;
-                imgRt.sizeDelta = new Vector2(baseWidth, baseHeight);
-                imgRt.localScale = Vector3.one;
-                characterImage.preserveAspect = false;
-            }
-
-            // Iniciar animación canónica con Idle inicial correspondiente
             spriteAnimator.SetCharacter(characterSO);
-            SetAction(CharacterAction.Idle, (CharacterDirection)lastFacingDirection);
 
             // Deshabilitar Animator nativo si se renderiza por Image.sprite para evitar conflictos
             if (animator != null)
@@ -281,15 +287,25 @@ namespace VillaDelChef.UI.MainMenu
                 {
                     rectTransform.anchoredPosition = startWp.position;
                 }
-                UpdateDepthScaleAndSorting();
 
                 if (moveCoroutine != null) StopCoroutine(moveCoroutine);
-                moveCoroutine = StartCoroutine(FollowPathRoutine(currentWaypointIndex));
+                if (Application.isPlaying)
+                    moveCoroutine = StartCoroutine(FollowPathRoutine(currentWaypointIndex));
+                else if (currentWaypointIndex + 1 < currentPath.Count)
+                    BeginWalk(currentPath.GetWaypoint(currentWaypointIndex + 1).position - LogicalPosition);
             }
             else
             {
                 FinishRoute();
             }
+        }
+
+        private CharacterDirection BeginWalk(Vector2 delta)
+        {
+            var direction = (CharacterDirection)CharacterAnimationUtility.GetDirectionFromDelta(delta);
+            movementState = AmbientMovementState.Walking;
+            SetAction(CharacterAction.Walk, direction);
+            return direction;
         }
 
         private IEnumerator FollowPathRoutine(int startIndex)
@@ -307,14 +323,7 @@ namespace VillaDelChef.UI.MainMenu
                 float distance = Vector2.Distance(startPos, endPos);
                 float duration = distance / Mathf.Max(moveSpeed, 10f);
 
-                // Determinar orientación según vector de desplazamiento
-                Vector2 delta = endPos - startPos;
-                CharacterDirection moveDir = (CharacterDirection)CharacterAnimationUtility.GetDirectionFromDelta(delta);
-
-                movementState = AmbientMovementState.Walking;
-                // Transición a Walk: si continúa en la misma dirección o gira en Transit Waypoint,
-                // no se inserta Idle intermedio ni se detiene la velocidad
-                SetAction(CharacterAction.Walk, moveDir);
+                CharacterDirection moveDir = BeginWalk(endPos - startPos);
 
                 // Desplazamiento simultáneo: RectTransform y animación de frames en paralelo continuo
                 float elapsed = 0f;
@@ -323,12 +332,10 @@ namespace VillaDelChef.UI.MainMenu
                     elapsed += Time.deltaTime;
                     float t = Mathf.Clamp01(elapsed / duration);
                     rectTransform.anchoredPosition = Vector2.Lerp(startPos, endPos, t);
-                    UpdateDepthScaleAndSorting();
                     yield return null;
                 }
 
                 rectTransform.anchoredPosition = endPos;
-                UpdateDepthScaleAndSorting();
 
                 // LÓGICA DE WAYPOINT: Transit vs Stop (Fase 7.UI.C.1F / Sección 6-10)
                 // - Transit Waypoint: NO cambia a Idle, NO pausa, NO reinicia ciclo de marcha, continúa de inmediato.
@@ -350,25 +357,6 @@ namespace VillaDelChef.UI.MainMenu
             }
 
             FinishRoute();
-        }
-
-        private void UpdateDepthScaleAndSorting()
-        {
-            if (rectTransform == null) return;
-
-            // Escala por profundidad Y (más abajo = más cerca = mayor escala)
-            float tY = Mathf.InverseLerp(nearY, farY, rectTransform.anchoredPosition.y);
-            tY = Mathf.Clamp01(tY);
-            float targetHeight = Mathf.Lerp(nearVisualHeight, farVisualHeight, tY);
-            targetHeight = Mathf.Clamp(targetHeight, minVisualHeight, maxVisualHeight);
-            float baseVisualHeight = Mathf.Max(1f, rectTransform.sizeDelta.y);
-            float depthScale = targetHeight / baseVisualHeight;
-            rectTransform.localScale = new Vector3(depthScale, depthScale, 1f);
-
-            // Sorting: personajes con menor Y (más adelante) se sitúan al final de la jerarquía de hermanos
-            int siblingCount = transform.parent != null ? transform.parent.childCount : 1;
-            int targetSibling = Mathf.Clamp(Mathf.RoundToInt((1f - tY) * (siblingCount - 1)), 0, siblingCount - 1);
-            transform.SetSiblingIndex(targetSibling);
         }
 
         private void FinishRoute()

@@ -14,6 +14,7 @@ using VillaDelChef.Restaurant;
 using VillaDelChef.Core;
 using VillaDelChef.Environment;
 using System.Linq;
+using System.Reflection;
 using VillaDelChef.Managers;
 using VillaDelChef.Cooking;
 using VillaDelChef.Progression;
@@ -590,23 +591,60 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void CookStationUI_LayoutBounds_DiscreteAndNonOverlapping_VDC_UAT_004()
         {
-            // Verificación de cotas y no solapamiento en los elementos de acción de CookStationUI
-            // Clock Rim: x=525, w=66 -> [492..558]
-            // Start Rim: x=730, w=296 -> [582..878]
-            // Experiment Button: x=1040, w=180 -> [950..1130]
-            float clockMaxX = 525f + 66f / 2f;
-            float startMinX = 730f - 296f / 2f;
-            float startMaxX = 730f + 296f / 2f;
-            float expMinX = 1040f - 180f / 2f;
+            var host = new GameObject("CookStationLayoutTest");
+            var ui = host.AddComponent<CookStationUI>();
+            var recipe = ScriptableObject.CreateInstance<RecipeSO>();
+            try
+            {
+                const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                typeof(CookStationUI).GetMethod("BuildReferenceView", flags).Invoke(ui, null);
+                // Efficiency solo existe al mostrar el detalle de una receta.
+                recipe.recipeID = "uat_layout";
+                recipe.recipeName = "Prueba";
+                typeof(CookStationUI).GetField("selectedRecipe", flags).SetValue(ui, recipe);
+                typeof(CookStationUI).GetMethod("RenderSelectedRecipe", flags).Invoke(ui, null);
+                var board = ui.panelRoot.transform.Find("ReferenceComposition") as RectTransform;
+                Assert.IsNotNull(board);
 
-            Assert.Less(clockMaxX, startMinX, "El reloj de cocina no debe solaparse con el botón Comenzar.");
-            Assert.Less(startMaxX, expMinX, "El botón Comenzar no debe solaparse con el botón Experimentar.");
+                // Medir cada control en el mismo espacio, incluso dentro de otro panel.
+                var corners = new Vector3[4];
+                Rect Measure(string path)
+                {
+                    var control = board.Find(path) as RectTransform;
+                    Assert.IsNotNull(control, path);
+                    control.GetWorldCorners(corners);
+                    var bounds = new Bounds(board.InverseTransformPoint(corners[0]), Vector3.zero);
+                    for (int i = 1; i < corners.Length; i++)
+                        bounds.Encapsulate(board.InverseTransformPoint(corners[i]));
+                    Assert.Greater(bounds.size.x, 0f, path);
+                    Assert.Greater(bounds.size.y, 0f, path);
+                    return new Rect(bounds.min, bounds.size);
+                }
 
-            // Selector de Chef vs Ayudante: y=583, w=175 -> [522.5..697.5] y [714.5..889.5]
-            float chefMaxX = 610f + 175f / 2f;
-            float helperMinX = 802f - 175f / 2f;
+                Rect experiment = Measure("ExperimentButton");
+                Rect panel = Measure("MasteryPanel");
+                Assert.IsTrue(panel.Contains(experiment.min) && panel.Contains(experiment.max),
+                    $"ExperimentButton {experiment} debe quedar dentro de MasteryPanel {panel}.");
+                // El eje Y local de Unity crece hacia arriba.
+                Assert.Less(Measure("DishCarousel").yMax, experiment.yMin, "Experimentar debe quedar sobre el carrusel.");
+                Assert.Less(experiment.yMax, Measure("MasteryAndRewardsRight/Efficiency").yMin,
+                    "Experimentar debe quedar debajo de Efficiency.");
+                foreach (string path in new[] { "ChooseHelper", "ActorSelection", "StartRecipe", "StartGoldRim" })
+                {
+                    Rect other = Measure(path);
+                    Assert.IsFalse(experiment.Overlaps(other), $"ExperimentButton {experiment} invade {path} {other}.");
+                }
 
-            Assert.Less(chefMaxX, helperMinX, "El botón Chef no debe solaparse con el botón Ayudante.");
+                Assert.Less(Measure("ClockDarkRim").xMax, Measure("StartGoldRim").xMin, "Reloj y Comenzar");
+                Assert.Less(Measure("ChooseChef").xMax, Measure("ChooseHelper").xMin, "Chef y Ayudante");
+            }
+            finally
+            {
+                // La vista usa un Canvas independiente del objeto de prueba.
+                if (ui.panelRoot != null) Object.DestroyImmediate(ui.panelRoot);
+                Object.DestroyImmediate(host);
+                Object.DestroyImmediate(recipe);
+            }
         }
 
         private static void AssertIsOpenFollowsPanelRoot(MonoBehaviour modal, GameObject panelRoot)
@@ -1159,8 +1197,6 @@ namespace VillaDelChef.EditorTests
         public static void Economy_FurnitureAndEquipmentPrices_ScaledProportionallyAcrossTiers_VDC_UAT_042()
         {
             // VDC-UAT-042: Precios de equipamiento y mobiliario escalados proporcionalmente en CLP
-            ChileEconomyPrices.ApplyToLoadedResources();
-
             var chairs = Resources.Load<FurnitureSO>("Furniture/chair_wood");
             var tables = Resources.Load<FurnitureSO>("Furniture/table_wood");
             var plots = Resources.Load<FurnitureSO>("Furniture/crop_plot");
@@ -1168,33 +1204,65 @@ namespace VillaDelChef.EditorTests
             var stove = Resources.Load<FurnitureSO>("Furniture/stove_01");
             var industrialOven = Resources.Load<FurnitureSO>("Furniture/station_horno_industrial");
 
-            Assert.IsNotNull(chairs, "Silla básica debe existir.");
-            Assert.IsNotNull(tables, "Mesa básica debe existir.");
-            Assert.IsNotNull(plots, "Sembradero debe existir.");
-            Assert.IsNotNull(mixer, "Batidora debe existir.");
-            Assert.IsNotNull(stove, "Cocina a gas debe existir.");
-            Assert.IsNotNull(industrialOven, "Horno industrial debe existir.");
+            int chairsCost = chairs != null ? chairs.cost : 0;
+            int chairsSell = chairs != null ? chairs.sellPrice : 0;
+            int tablesCost = tables != null ? tables.cost : 0;
+            int tablesSell = tables != null ? tables.sellPrice : 0;
+            int plotsCost = plots != null ? plots.cost : 0;
+            int plotsSell = plots != null ? plots.sellPrice : 0;
+            int mixerCost = mixer != null ? mixer.cost : 0;
+            int mixerSell = mixer != null ? mixer.sellPrice : 0;
+            int stoveCost = stove != null ? stove.cost : 0;
+            int stoveSell = stove != null ? stove.sellPrice : 0;
+            int industrialCost = industrialOven != null ? industrialOven.cost : 0;
+            int industrialSell = industrialOven != null ? industrialOven.sellPrice : 0;
 
-            // Nivel 1 (Starter): Accesible con capital de trabajo inicial (250.000 CLP)
-            Assert.AreEqual(18900, chairs.cost, "Silla de madera debe costar $18.900 CLP.");
-            Assert.AreEqual(51400, tables.cost, "Mesa de madera debe costar $51.400 CLP.");
-            Assert.AreEqual(29300, plots.cost, "Sembradero debe costar $29.300 CLP.");
-            Assert.AreEqual(52100, mixer.cost, "Batidora debe costar $52.100 CLP.");
-            Assert.Less(chairs.cost + tables.cost + mixer.cost, ChileEconomyPrices.InitialWorkingCapital,
-                "El paquete starter de mobiliario debe ser financiable con el capital inicial.");
+            try
+            {
+                ChileEconomyPrices.ApplyToLoadedResources();
 
-            // Nivel 2 (Intermedio): Equipamiento profesional
-            Assert.AreEqual(312400, stove.cost, "Cocina a gas profesional debe costar $312.400 CLP.");
-            Assert.Greater(stove.cost, mixer.cost * 4, "La cocina profesional debe reflejar mayor inversión que la batidora.");
+                Assert.IsNotNull(chairs, "Silla básica debe existir.");
+                Assert.IsNotNull(tables, "Mesa básica debe existir.");
+                Assert.IsNotNull(plots, "Sembradero debe existir.");
+                Assert.IsNotNull(mixer, "Batidora debe existir.");
+                Assert.IsNotNull(stove, "Cocina a gas debe existir.");
+                Assert.IsNotNull(industrialOven, "Horno industrial debe existir.");
 
-            // Nivel 3 (Avanzado): Alta gama industrial
-            Assert.AreEqual(1171000, industrialOven.cost, "Horno industrial debe costar $1.171.000 CLP.");
-            Assert.Greater(industrialOven.cost, stove.cost * 3, "El horno convector industrial debe ser un hito de alta gama.");
+                // Nivel 1 (Starter): Accesible con capital de trabajo inicial (250.000 CLP)
+                Assert.AreEqual(18900, chairs.cost, "Silla de madera debe costar $18.900 CLP.");
+                Assert.AreEqual(36000, tables.cost, "Mesa de madera debe costar $36.000 CLP.");
+                Assert.AreEqual(29000, plots.cost, "Sembradero debe costar $29.000 CLP.");
+                Assert.AreEqual(36000, mixer.cost, "Batidora debe costar $36.000 CLP.");
+                Assert.Less(chairs.cost + tables.cost + mixer.cost, ChileEconomyPrices.InitialWorkingCapital,
+                    "El paquete starter de mobiliario debe ser financiable con el capital inicial.");
+                Assert.LessOrEqual(tables.cost, 40000, "Un mueble normal no debe superar $40.000 CLP.");
+                Assert.LessOrEqual(mixer.cost, 40000, "Un mueble normal no debe superar $40.000 CLP.");
 
-            // Liquidación justa (50% de valor de compra)
-            Assert.AreEqual(chairs.cost / 2, chairs.sellPrice);
-            Assert.AreEqual(stove.cost / 2, stove.sellPrice);
-            Assert.AreEqual(industrialOven.cost / 2, industrialOven.sellPrice);
+                // Nivel 2 (Intermedio): Equipamiento profesional
+                Assert.AreEqual(105000, stove.cost, "Cocina a gas profesional debe costar $105.000 CLP.");
+                Assert.Greater(stove.cost, mixer.cost * 2, "La cocina profesional (estación grande) debe reflejar mayor inversión que la batidora (mueble normal).");
+                Assert.GreaterOrEqual(stove.cost, 54000, "Una estación grande debe costar al menos $54.000 CLP.");
+                Assert.LessOrEqual(stove.cost, 108000, "Una estación grande no debe superar $108.000 CLP.");
+
+                // Nivel 3 (Avanzado): Alta gama industrial
+                Assert.AreEqual(108000, industrialOven.cost, "Horno industrial debe costar $108.000 CLP.");
+                Assert.GreaterOrEqual(industrialOven.cost, stove.cost, "El horno convector industrial debe seguir siendo la estación más cara.");
+                Assert.LessOrEqual(industrialOven.cost, 108000, "Una estación grande no debe superar $108.000 CLP.");
+
+                // Liquidación justa (50% de valor de compra)
+                Assert.AreEqual(chairs.cost / 2, chairs.sellPrice);
+                Assert.AreEqual(stove.cost / 2, stove.sellPrice);
+                Assert.AreEqual(industrialOven.cost / 2, industrialOven.sellPrice);
+            }
+            finally
+            {
+                if (chairs != null) { chairs.cost = chairsCost; chairs.sellPrice = chairsSell; }
+                if (tables != null) { tables.cost = tablesCost; tables.sellPrice = tablesSell; }
+                if (plots != null) { plots.cost = plotsCost; plots.sellPrice = plotsSell; }
+                if (mixer != null) { mixer.cost = mixerCost; mixer.sellPrice = mixerSell; }
+                if (stove != null) { stove.cost = stoveCost; stove.sellPrice = stoveSell; }
+                if (industrialOven != null) { industrialOven.cost = industrialCost; industrialOven.sellPrice = industrialSell; }
+            }
         }
 
         [Test]

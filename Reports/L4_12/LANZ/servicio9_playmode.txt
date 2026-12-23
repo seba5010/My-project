@@ -1,0 +1,331 @@
+2026-12-20T20:11:25.3939316-03:00
+PASS Inicialización escena 02_Restaurant activa
+PASS Fase 0: partida nueva en memoria sesión en memoria (no toca el guardado real)
+PASS Fase 0: partida nueva en memoria partida en memoria disponible
+PASS Esc1: llegada CustomerManager disponible
+PASS Esc1: llegada cliente activo en escena
+PASS Esc1: llegada cliente sentado con mesa
+PASS Esc1: comanda comanda tomada por el jugador
+PASS Esc1: comanda receta pedida registrada
+PASS Esc1: comanda receta del pedido de Esc1
+PASS Esc1: cocina cliente y receta vigentes
+PASS Esc1: cocina inventario disponible
+PASS Esc1: cocina receta válida
+PASS Esc1: cocina estación de cocina disponible para rec_fries
+PASS Esc1: cocina chef disponible
+PASS Esc1: preparación cocción iniciada para rec_fries
+PASS Esc1: cocción plato listo en la estación
+PASS Esc1: retiro al mostrador retiro del plato aceptado
+PASS Esc1: retiro al mostrador plato en el mostrador
+PASS Esc1: entrega cliente y mesa presentes | vivo=True, estado=WaitingForFood, paciencia=600,0/600,0, mesaAsignada=Table_11_12, mesaArg=Table_11_12
+PASS Esc1: entrega entrega solicitada a la mesa
+PASS Esc1: entrega el cliente recibió el plato
+PASS Esc1: entrega con receta la comanda servida sigue registrada en la mesa
+PASS Esc1: entrega con receta la comanda del cliente se sirvió con su receta
+PASS Esc1: pago servicio pagado marcado como satisfecho
+PASS Esc1: pago venta con CoinSource.Venta 1350 == precio 1350
+PASS Esc1: pago monedas acreditadas 1688 == desglose 1688
+PASS Esc1: pago DayStatsTracker suma la venta
+PASS Esc1: pago DayStatsTracker suma la propina
+PASS Esc1: pago DayStatsTracker cuenta 1 comensal
+PASS Esc1: pago la comanda pagada corresponde a la receta servida
+PASS Esc1: mesa sucia persistente la mesa del servicio sigue existiendo
+PASS Esc1: mesa sucia persistente la mesa queda sucia después del pago
+PASS Esc1: mesa sucia persistente el plato sucio queda en la mesa
+PASS Esc1: mesa sucia persistente la mesa sucia no ofrece sillas
+PASS Esc1: limpieza del jugador limpiada, la mesa vuelve a estar disponible
+PASS Esc1: limpieza del jugador sillas disponibles tras limpiar
+PASS Esc2: mesa sucia bloquea clientes hay una mesa de servicio
+PASS Esc2: mesa sucia bloquea clientes la mesa sucia no admite clientes
+PASS Esc2: mesa sucia bloquea clientes la mesa sucia no admite grupos
+PASS Esc2: mesa sucia bloquea clientes la mesa sucia bloquea construcción
+PASS Esc2: mesa sucia bloquea clientes la mesa sucia bloquea la admisión de clientes
+PASS Esc2: limpieza del jugador el jugador limpia la mesa
+PASS Esc2: limpieza del ayudante WorkerManager disponible
+PASS Esc2: limpieza del ayudante WorkerSO disponible
+PASS Esc2: limpieza del ayudante ayudante instanciado
+PASS Esc2: limpieza del ayudante la mesa queda disponible tras el ayudante
+PASS Esc2: limpieza del ayudante sin reservas huérfanas en Table_11_12
+PASS Esc2: limpieza del ayudante sin reservas huérfanas en Table_19_12
+PASS Esc2: limpieza del ayudante sin reservas huérfanas en Table_11_9
+PASS Esc2: limpieza del ayudante sin reservas huérfanas en Table_19_9
+PASS Esc2: R19 ReleaseReservations campo de reserva del ayudante localizado
+PASS Esc2: R19 ReleaseReservations ReleaseReservations limpia ambas reservas de mesa
+PASS Esc2: R19 ReleaseReservations ReleaseReservations cancela la tarea de cocina
+PASS Esc3: llegada del grupo grupo de 2 admitido
+PASS Esc3: llegada del grupo controlador del grupo creado
+PASS Esc3: llegada del grupo el grupo tiene mesa
+PASS Esc3: llegada del grupo dos miembros en el grupo
+PASS Esc3: llegada del grupo miembro activo del grupo
+PASS Esc3: llegada del grupo miembro activo del grupo
+PASS Esc3 miembro 1: comanda comanda tomada por el jugador
+PASS Esc3 miembro 1: comanda receta pedida registrada
+PASS Esc3 miembro 2: comanda comanda tomada por el jugador
+PASS Esc3 miembro 2: comanda receta pedida registrada
+PASS Esc3 miembro 1: cocina cliente y receta vigentes
+PASS Esc3 miembro 1: cocina inventario disponible
+PASS Esc3 miembro 1: cocina receta válida
+PASS Esc3 miembro 1: cocina estación de cocina disponible para rec_hallulla
+PASS Esc3 miembro 1: cocina chef disponible
+PASS Esc3 miembro 1: preparación cocción iniciada para rec_hallulla
+PASS Esc3 miembro 1: cocción plato listo en la estación
+PASS Esc3 miembro 1: retiro al mostrador retiro del plato aceptado
+PASS Esc3 miembro 1: retiro al mostrador plato en el mostrador
+PASS Esc3 miembro 2: cocina cliente y receta vigentes
+PASS Esc3 miembro 2: cocina inventario disponible
+PASS Esc3 miembro 2: cocina receta válida
+PASS Esc3 miembro 2: cocina estación de cocina disponible para rec_pan_amasado
+PASS Esc3 miembro 2: cocina chef disponible
+PASS Esc3 miembro 2: preparación cocción iniciada para rec_pan_amasado
+PASS Esc3 miembro 2: cocción plato listo en la estación
+PASS Esc3 miembro 2: retiro al mostrador retiro del plato aceptado
+PASS Esc3 miembro 2: retiro al mostrador plato en el mostrador
+PASS Esc3 servicio 1: entrega mesa del grupo presente
+PASS Esc3 servicio 1: entrega entrega solicitada a la mesa del grupo
+PASS Esc3 servicio 1: entrega el receptor del plato sigue activo
+PASS Esc3 servicio 1: entrega con receta la comanda servida sigue registrada en la mesa
+PASS Esc3 servicio 1: entrega con receta la comanda del cliente se sirvió con su receta
+PASS Esc3 servicio 1: pago servicio pagado marcado como satisfecho
+PASS Esc3 servicio 1: pago venta con CoinSource.Venta 900 == precio 900
+PASS Esc3 servicio 1: pago monedas acreditadas 990 == desglose 990
+PASS Esc3 servicio 1: pago DayStatsTracker suma la venta
+PASS Esc3 servicio 1: pago DayStatsTracker suma la propina
+PASS Esc3 servicio 1: pago DayStatsTracker cuenta 1 comensal
+PASS Esc3 servicio 1: pago la comanda pagada corresponde a la receta servida
+PASS Esc3 servicio 2: entrega mesa del grupo presente
+PASS Esc3 servicio 2: entrega entrega solicitada a la mesa del grupo
+PASS Esc3 servicio 2: entrega el receptor del plato sigue activo
+PASS Esc3 servicio 2: entrega con receta la comanda servida sigue registrada en la mesa
+PASS Esc3 servicio 2: entrega con receta la comanda del cliente se sirvió con su receta
+PASS Esc3 servicio 2: pago servicio pagado marcado como satisfecho
+PASS Esc3 servicio 2: pago venta con CoinSource.Venta 900 == precio 900
+PASS Esc3 servicio 2: pago monedas acreditadas 1098 == desglose 1098
+PASS Esc3 servicio 2: pago DayStatsTracker suma la venta
+PASS Esc3 servicio 2: pago DayStatsTracker suma la propina
+PASS Esc3 servicio 2: pago DayStatsTracker cuenta 1 comensal
+PASS Esc3 servicio 2: pago la comanda pagada corresponde a la receta servida
+PASS Esc3 servicio 2: pago todos los miembros vivos del grupo fueron servidos y auditados
+PASS Esc3: cierre del grupo mesa sucia tras el grupo
+PASS Esc3: cierre del grupo un plato sucio por comensal del grupo
+PASS Esc3: cierre del grupo el miembro publicó su salida
+PASS Esc3: cierre del grupo el miembro publicó su salida
+PASS Esc4: llegada CustomerManager disponible
+PASS Esc4: llegada cliente activo en escena
+PASS Esc4: llegada cliente sentado con mesa
+PASS Esc4: comanda comanda tomada por el jugador
+PASS Esc4: comanda receta pedida registrada
+PASS Esc4: comanda receta del impaciente
+PASS Esc4: cocina cliente y receta vigentes
+PASS Esc4: cocina inventario disponible
+PASS Esc4: cocina receta válida
+PASS Esc4: cocina estación de cocina disponible para rec_strawberry_cake
+PASS Esc4: cocina chef disponible
+PASS Esc4: preparación cocción iniciada para rec_strawberry_cake
+PASS Esc4: cocción plato listo en la estación
+PASS Esc4: retiro al mostrador retiro del plato aceptado
+PASS Esc4: retiro al mostrador plato en el mostrador
+PASS Esc4: retiro al mostrador receta final del impaciente
+PASS Esc4: abandono por paciencia el impaciente no cuenta como atendido
+PASS Esc4: abandono por paciencia el impaciente no paga
+PASS Esc4: mesa liberada la mesa se libera limpia
+PASS Esc4: mesa liberada la mesa vuelve a admitir clientes
+PASS Esc4: plato no huérfano el plato cocinado sigue disponible para otra orden
+PASS Esc5: preparación del guardado a mitad de servicio partida en memoria disponible
+PASS Esc5: llegada CustomerManager disponible
+PASS Esc5: llegada cliente activo en escena
+PASS Esc5: llegada cliente sentado con mesa
+PASS Esc5: comanda comanda tomada por el jugador
+PASS Esc5: comanda receta pedida registrada
+PASS Esc5: comanda receta del cliente en espera
+PASS Esc5: cocina cliente y receta vigentes
+PASS Esc5: cocina inventario disponible
+PASS Esc5: cocina receta válida
+PASS Esc5: cocina estación de cocina disponible para rec_fries
+PASS Esc5: cocina chef disponible
+PASS Esc5: preparación cocción iniciada para rec_fries
+PASS Esc5: cocción plato listo en la estación
+PASS Esc5: retiro al mostrador retiro del plato aceptado
+PASS Esc5: retiro al mostrador plato en el mostrador
+PASS Esc5: retiro al mostrador receta final del cliente en espera
+PASS Esc5: retiro al mostrador plato en el mostrador antes de guardar
+PASS Esc5: retiro al mostrador mesa sucia con plato para el guardado
+PASS Esc5: guardar partida guardada en memoria
+PASS Esc5: guardar la mesa sucia conserva platos antes de guardar
+PASS Esc5: guardar snapshot escrito para la siguiente fase
+PASS Inicialización escena 02_Restaurant activa
+PASS Esc5 carga 1: dinero partida cargada desde el snapshot
+PASS Esc5 carga 1: dinero expectativas del snapshot presentes
+PASS Esc5 carga 1: dinero saldo restaurado sin cobro doble
+PASS Esc5 carga 1: mostrador receta esperada registrada
+PASS Esc5 carga 1: mostrador mostrador disponible
+PASS Esc5 carga 1: mostrador un único plato de la receta en el mostrador (sin duplicados)
+PASS Esc5 carga 1: mostrador el plato no se recalentó al cargar
+PASS Esc5 carga 1: mostrador cantidad total de platos del mostrador conservada
+PASS Esc5 carga 1: cliente en espera cliente sentado esperando su plato restaurado
+PASS Esc5 carga 1: cliente en espera el cliente espera la misma receta
+PASS Esc5 carga 1: cliente en espera comanda única del cliente vinculada al plato restaurado
+PASS Esc5 carga 1: cliente en espera sin clientes duplicados tras la carga
+PASS Esc5 carga 1: mesa sucia mesa sucia restaurada en su posición
+PASS Esc5 carga 1: mesa sucia la mesa sucia es distinta de la mesa con pedido
+PASS Esc5 carga 1: mesa sucia la mesa sigue sucia tras cargar
+PASS Esc5 carga 1: mesa sucia platos sucios conservados sin duplicar
+PASS Esc5 carga 1: limpieza de la mesa restaurada mesa limpia tras interactuar
+PASS Esc5 carga 1: entrega cliente y mesa presentes | vivo=True, estado=WaitingForFood, paciencia=599,6/600,0, mesaAsignada=Table_19_12, mesaArg=Table_19_12
+PASS Esc5 carga 1: entrega entrega solicitada a la mesa
+PASS Esc5 carga 1: entrega el cliente recibió el plato
+PASS Esc5 carga 1: entrega con receta la comanda servida sigue registrada en la mesa
+PASS Esc5 carga 1: entrega con receta la comanda del cliente se sirvió con su receta
+PASS Esc5 carga 1: pago servicio pagado marcado como satisfecho
+PASS Esc5 carga 1: pago venta con CoinSource.Venta 1350 == precio 1350
+PASS Esc5 carga 1: pago monedas acreditadas 1823 == desglose 1823
+PASS Esc5 carga 1: pago DayStatsTracker suma la venta
+PASS Esc5 carga 1: pago DayStatsTracker suma la propina
+PASS Esc5 carga 1: pago DayStatsTracker cuenta 1 comensal
+PASS Esc5 carga 1: pago la comanda pagada corresponde a la receta servida
+PASS Esc5 carga 1: salida tras el pago queda un solo plato sucio
+PASS Esc5 carga 1: salida el mostrador descontó solo el plato servido
+PASS Esc6 cliente 1: llegada CustomerManager disponible
+PASS Esc6 cliente 1: llegada cliente activo en escena
+PASS Esc6 cliente 1: llegada cliente sentado con mesa
+PASS Esc6 cliente 1: llegada cliente 1 sentado
+PASS Esc6 cliente 1: llegada mesa única para el cliente 1
+PASS Esc6 cliente 2: llegada CustomerManager disponible
+PASS Esc6 cliente 2: llegada cliente activo en escena
+PASS Esc6 cliente 2: llegada cliente sentado con mesa
+PASS Esc6 cliente 2: llegada cliente 2 sentado
+PASS Esc6 cliente 2: llegada mesa única para el cliente 2
+PASS Esc6 cliente 3: llegada CustomerManager disponible
+PASS Esc6 cliente 3: llegada cliente activo en escena
+PASS Esc6 cliente 3: llegada cliente sentado con mesa
+PASS Esc6 cliente 3: llegada cliente 3 sentado
+PASS Esc6 cliente 3: llegada mesa única para el cliente 3
+PASS Esc6 cliente 1: comanda comanda tomada por el jugador
+PASS Esc6 cliente 1: comanda receta pedida registrada
+PASS Esc6 cliente 2: comanda comanda tomada por el jugador
+PASS Esc6 cliente 2: comanda receta pedida registrada
+PASS Esc6 cliente 3: comanda comanda tomada por el jugador
+PASS Esc6 cliente 3: comanda receta pedida registrada
+PASS Esc6 cliente 3: comanda pedido vigente del cliente 1 | vivo=True, estado=WaitingForFood, paciencia=600,0/600,0, mesaAsignada=Table_11_12, mesaArg=Table_11_12
+PASS Esc6 cliente 1: cocina cliente y receta vigentes
+PASS Esc6 cliente 1: cocina inventario disponible
+PASS Esc6 cliente 1: cocina receta válida
+PASS Esc6 cliente 1: cocina estación de cocina disponible para rec_sushi
+PASS Esc6 cliente 1: cocina chef disponible
+PASS Esc6 cliente 1: preparación cocción iniciada para rec_sushi
+PASS Esc6 cliente 1: cocción plato listo en la estación
+PASS Esc6 cliente 1: retiro al mostrador retiro del plato aceptado
+PASS Esc6 cliente 1: retiro al mostrador plato en el mostrador
+PASS Esc6 cliente 1: entrega cliente y mesa presentes | vivo=True, estado=WaitingForFood, paciencia=600,0/600,0, mesaAsignada=Table_11_12, mesaArg=Table_11_12
+PASS Esc6 cliente 1: entrega entrega solicitada a la mesa
+PASS Esc6 cliente 1: entrega el cliente recibió el plato
+PASS Esc6 cliente 1: entrega con receta la comanda servida sigue registrada en la mesa
+PASS Esc6 cliente 1: entrega con receta la comanda del cliente se sirvió con su receta
+PASS Esc6 cliente 1: pago servicio pagado marcado como satisfecho
+PASS Esc6 cliente 1: pago venta con CoinSource.Venta 3400 == precio 3400
+PASS Esc6 cliente 1: pago monedas acreditadas 14080 == desglose 14080
+PASS Esc6 cliente 1: pago DayStatsTracker suma la venta
+PASS Esc6 cliente 1: pago DayStatsTracker suma la propina
+PASS Esc6 cliente 1: pago DayStatsTracker cuenta 1 comensal
+PASS Esc6 cliente 1: pago la comanda pagada corresponde a la receta servida
+PASS Esc6 cliente 1: pago plato consumido del cliente 1
+PASS Esc6 cliente 1: pago pedido vigente del cliente 2 | vivo=True, estado=WaitingForFood, paciencia=600,0/600,0, mesaAsignada=Table_19_12, mesaArg=Table_19_12
+PASS Esc6 cliente 2: cocina cliente y receta vigentes
+PASS Esc6 cliente 2: cocina inventario disponible
+PASS Esc6 cliente 2: cocina receta válida
+PASS Esc6 cliente 2: cocina estación de cocina disponible para rec_completo_italiano
+PASS Esc6 cliente 2: cocina chef disponible
+PASS Esc6 cliente 2: preparación cocción iniciada para rec_completo_italiano
+PASS Esc6 cliente 2: cocción plato listo en la estación
+PASS Esc6 cliente 2: retiro al mostrador retiro del plato aceptado
+PASS Esc6 cliente 2: retiro al mostrador plato en el mostrador
+PASS Esc6 cliente 2: entrega cliente y mesa presentes | vivo=True, estado=WaitingForFood, paciencia=600,0/600,0, mesaAsignada=Table_19_12, mesaArg=Table_19_12
+PASS Esc6 cliente 2: entrega entrega solicitada a la mesa
+PASS Esc6 cliente 2: entrega el cliente recibió el plato
+PASS Esc6 cliente 2: entrega con receta la comanda servida sigue registrada en la mesa
+PASS Esc6 cliente 2: entrega con receta la comanda del cliente se sirvió con su receta
+PASS Esc6 cliente 2: pago servicio pagado marcado como satisfecho
+PASS Esc6 cliente 2: pago venta con CoinSource.Venta 1400 == precio 1400
+PASS Esc6 cliente 2: pago monedas acreditadas 1750 == desglose 1750
+PASS Esc6 cliente 2: pago DayStatsTracker suma la venta
+PASS Esc6 cliente 2: pago DayStatsTracker suma la propina
+PASS Esc6 cliente 2: pago DayStatsTracker cuenta 1 comensal
+PASS Esc6 cliente 2: pago la comanda pagada corresponde a la receta servida
+PASS Esc6 cliente 2: pago plato consumido del cliente 2
+PASS Esc6 cliente 2: pago pedido vigente del cliente 3 | vivo=True, estado=WaitingForFood, paciencia=600,0/600,0, mesaAsignada=Table_11_9, mesaArg=Table_11_9
+PASS Esc6 cliente 3: cocina cliente y receta vigentes
+PASS Esc6 cliente 3: cocina inventario disponible
+PASS Esc6 cliente 3: cocina receta válida
+PASS Esc6 cliente 3: cocina estación de cocina disponible para rec_pan_amasado
+PASS Esc6 cliente 3: cocina chef disponible
+PASS Esc6 cliente 3: preparación cocción iniciada para rec_pan_amasado
+PASS Esc6 cliente 3: cocción plato listo en la estación
+PASS Esc6 cliente 3: retiro al mostrador retiro del plato aceptado
+PASS Esc6 cliente 3: retiro al mostrador plato en el mostrador
+PASS Esc6 cliente 3: entrega cliente y mesa presentes | vivo=True, estado=WaitingForFood, paciencia=600,0/600,0, mesaAsignada=Table_11_9, mesaArg=Table_11_9
+PASS Esc6 cliente 3: entrega entrega solicitada a la mesa
+PASS Esc6 cliente 3: entrega el cliente recibió el plato
+PASS Esc6 cliente 3: entrega con receta la comanda servida sigue registrada en la mesa
+PASS Esc6 cliente 3: entrega con receta la comanda del cliente se sirvió con su receta
+PASS Esc6 cliente 3: pago servicio pagado marcado como satisfecho
+PASS Esc6 cliente 3: pago venta con CoinSource.Venta 900 == precio 900
+PASS Esc6 cliente 3: pago monedas acreditadas 990 == desglose 990
+PASS Esc6 cliente 3: pago DayStatsTracker suma la venta
+PASS Esc6 cliente 3: pago DayStatsTracker suma la propina
+PASS Esc6 cliente 3: pago DayStatsTracker cuenta 1 comensal
+PASS Esc6 cliente 3: pago la comanda pagada corresponde a la receta servida
+PASS Esc6 cliente 3: pago plato consumido del cliente 3
+PASS Esc7: llegada CustomerManager disponible
+PASS Esc7: llegada cliente activo en escena
+PASS Esc7: llegada cliente sentado con mesa
+PASS Esc7: llegada BuildManager disponible
+PASS Esc7: llegada la mesa es movible por el jugador
+PASS Esc7: vender mesa ocupada la mesa ocupada no se vendió
+PASS Esc7: vender mesa ocupada sin reembolso por una mesa ocupada
+PASS Esc7: vender mesa ocupada el cliente conserva su mesa
+PASS Esc7: mover mesa ocupada la mesa no entró en movimiento
+PASS Esc7: mover mesa ocupada no se activó el modo construcción
+PASS Esc7: comanda comanda tomada por el jugador
+PASS Esc7: comanda receta pedida registrada
+PASS Esc7: cocina cliente y receta vigentes
+PASS Esc7: cocina inventario disponible
+PASS Esc7: cocina receta válida
+PASS Esc7: cocina estación de cocina disponible para rec_empanada_pino
+PASS Esc7: cocina chef disponible
+PASS Esc7: preparación cocción iniciada para rec_empanada_pino
+PASS Esc7: cocción plato listo en la estación
+PASS Esc7: retiro al mostrador retiro del plato aceptado
+PASS Esc7: retiro al mostrador plato en el mostrador
+PASS Esc7: entrega cliente y mesa presentes | vivo=True, estado=WaitingForFood, paciencia=600,0/600,0, mesaAsignada=Table_11_12, mesaArg=Table_11_12
+PASS Esc7: entrega entrega solicitada a la mesa
+PASS Esc7: entrega el cliente recibió el plato
+PASS Esc7: entrega con receta la comanda servida sigue registrada en la mesa
+PASS Esc7: entrega con receta la comanda del cliente se sirvió con su receta
+PASS Esc7: pago servicio pagado marcado como satisfecho
+PASS Esc7: pago venta con CoinSource.Venta 3500 == precio 3500
+PASS Esc7: pago monedas acreditadas 7700 == desglose 7700
+PASS Esc7: pago DayStatsTracker suma la venta
+PASS Esc7: pago DayStatsTracker suma la propina
+PASS Esc7: pago DayStatsTracker cuenta 1 comensal
+PASS Esc7: pago la comanda pagada corresponde a la receta servida
+PASS Esc7: vender mesa con plato sucio mesa con plato sucio
+PASS Esc7: vender mesa con plato sucio la mesa sucia no se vendió
+PASS Esc7: vender mesa con plato sucio sin reembolso por una mesa sucia
+PASS Esc7: vender mesa con plato sucio mesa lista tras limpiar
+PASS Inicialización escena 02_Restaurant activa
+PASS Esc5 carga 2: dinero partida cargada desde el snapshot
+PASS Esc5 carga 2: dinero expectativas del snapshot presentes
+PASS Esc5 carga 2: dinero saldo restaurado sin cobro doble
+PASS Esc5 carga 2: mostrador receta esperada registrada
+PASS Esc5 carga 2: mostrador mostrador disponible
+PASS Esc5 carga 2: mostrador un único plato de la receta en el mostrador (sin duplicados)
+PASS Esc5 carga 2: mostrador el plato no se recalentó al cargar
+PASS Esc5 carga 2: mostrador cantidad total de platos del mostrador conservada
+PASS Esc5 carga 2: cliente en espera cliente sentado esperando su plato restaurado
+PASS Esc5 carga 2: cliente en espera el cliente espera la misma receta
+PASS Esc5 carga 2: cliente en espera comanda única del cliente vinculada al plato restaurado
+PASS Esc5 carga 2: cliente en espera sin clientes duplicados tras la carga
+PASS Esc5 carga 2: mesa sucia mesa sucia restaurada en su posición
+PASS Esc5 carga 2: mesa sucia la mesa sucia es distinta de la mesa con pedido
+PASS Esc5 carga 2: mesa sucia la mesa sigue sucia tras cargar
+PASS Esc5 carga 2: mesa sucia platos sucios conservados sin duplicar
+PASS sesión completa sin errores

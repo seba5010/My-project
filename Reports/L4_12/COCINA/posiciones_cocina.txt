@@ -1,0 +1,66 @@
+y=   -5.0 x=   -2.5 escala=(0.5479732, 0.55135596) Door_Kitchen
+y=   -5.5 x=   -5.5 escala=(1.0, 1.0) Wall_Kitchen_Partition_Left
+y=   -5.5 x=    3.0 escala=(1.0, 1.0) Wall_Kitchen_Partition_Right
+y=  -5.72 x=   -4.5 escala=(1.0, 1.0) Socket_Cubierta_Auto
+y=  -5.72 x=    4.0 escala=(1.0, 1.0) Socket_Cubierta_Auto
+y=  -5.72 x=    5.5 escala=(1.0, 1.0) Socket_Cubierta_Auto
+y=  -5.72 x=    6.5 escala=(1.0, 1.0) Socket_Cubierta_Auto
+y=  -5.97 x=   -6.0 escala=(1.0, 1.0) Socket_Cubierta_Auto
+y=  -6.12 x=   1.45 escala=(1.0, 1.0) Socket_batidora
+y=  -6.12 x=   1.45 escala=(0.04, 0.04) Prop_Prep_StandMixer
+y=  -6.15 x=  -1.42 escala=(1.0, 1.0) Socket_tabla
+y=  -6.15 x=  -1.42 escala=(0.04, 0.04) Prop_Prep_CuttingBoard
+y=  -6.15 x=  -0.62 escala=(1.0, 1.0) Socket_cuchillo
+y=  -6.15 x=  -0.62 escala=(0.04, 0.04) Prop_Prep_ChefKnife
+y=  -6.15 x=   0.58 escala=(1.0, 1.0) Socket_frascos
+y=  -6.15 x=   0.58 escala=(0.04, 0.04) Prop_Prep_IngredientContainers
+y=  -6.16 x=    4.0 escala=(1.0, 1.0) Socket_repisa_sup
+y=  -6.18 x=    1.0 escala=(1.0, 1.0) Socket_plato
+y=  -6.24 x=   -4.5 escala=(1.0, 1.0) Socket_cubierta_1
+y=  -6.24 x=    2.5 escala=(1.0, 1.0) Socket_cubierta_1
+y=  -6.24 x=    5.5 escala=(1.0, 1.0) Socket_cubierta_1
+y=  -6.24 x=    6.5 escala=(1.0, 1.0) Socket_cubierta_1
+y=  -6.26 x=  -6.42 escala=(1.0, 1.0) Socket_cubierta_izq
+y=  -6.26 x=  -5.58 escala=(1.0, 1.0) Socket_cubierta_der
+y=  -6.35 x=   -7.5 escala=(1.0, 1.0) Prop_Plant_Wash
+y=  -6.35 x=    7.5 escala=(1.0, 1.0) Prop_Plant_Storage
+y=   -6.5 x=   -6.0 escala=(1.0, 1.0) Station_Fregadero Doble
+y=   -6.5 x=   -4.5 escala=(1.0, 1.0) CraftingStation_Procesador Culinario
+y=   -6.5 x=   -3.5 escala=(0.05, 0.05) Prop_WasteBin
+y=   -6.5 x=   -1.0 escala=(1.0, 1.0) CraftingStation_Mesa de Amasado
+y=   -6.5 x=    1.0 escala=(1.0, 1.0) Station_Mesa de Preparacion
+y=   -6.5 x=    2.5 escala=(1.0, 1.0) "Station_Arc\xF3n Congelador"
+y=   -6.5 x=    4.0 escala=(1.0, 1.0) Station_Refrigerador Alto
+y=   -6.5 x=    5.5 escala=(1.0, 1.0) CraftingStation_Molino de Grano
+y=   -6.5 x=    6.5 escala=(1.0, 1.0) Station_Microondas Gourmet
+y=   -8.0 x=   -2.5 escala=(0.16842106, 0.16842106) PlayerAvatar_Chef
+y=   -8.0 x=    0.0 escala=(1.0, 1.0) Floor_Kitchen
+y=   -8.0 x=    1.5 escala=(0.13714287, 0.13714287) Worker_Tomas
+y= -10.15 x=    7.6 escala=(0.75, 0.75) Prop_Plant_Dispatch
+y= -10.16 x=  -6.28 escala=(0.04, 0.04) Prop_CookingPot
+y= -10.16 x=  -6.28 escala=(1.0, 1.0) Socket_hornilla_izq
+y= -10.16 x=  -5.72 escala=(1.0, 1.0) Socket_hornilla_der
+y=  -10.2 x=   -4.5 escala=(1.0, 1.0) Socket_hornilla_1
+y=  -10.2 x=   -3.0 escala=(1.0, 1.0) Socket_hornilla_1
+y=  -10.2 x=    0.0 escala=(1.0, 1.0) Socket_hornilla_1
+y=  -10.2 x=    2.0 escala=(1.0, 1.0) Socket_hornilla_1
+y= -10.22 x=    3.5 escala=(0.04, 0.04) Prop_DishRack
+y= -10.22 x=    3.5 escala=(1.0, 1.0) Socket_escurridor
+y= -10.32 x=  -7.45 escala=(1.0, 1.0) Socket_repisa_sup
+y= -10.36 x=   4.56 escala=(1.0, 1.0) Socket_bandeja_1
+y= -10.36 x=    5.0 escala=(1.0, 1.0) Socket_bandeja_2
+y= -10.36 x=    5.0 escala=(1.0, 1.0) BandejaDespacho
+y= -10.36 x=   5.44 escala=(1.0, 1.0) Socket_bandeja_3
+y=  -10.5 x=  -7.45 escala=(0.75, 0.95) Prop_SpiceShelf_Low
+y=  -10.5 x=   -6.0 escala=(1.0, 1.0) Station_Cocina a Gas
+y=  -10.5 x=   -4.5 escala=(1.0, 1.0) Station_Freidora Profesional
+y=  -10.5 x=   -3.0 escala=(1.0, 1.0) Station_Parrilla de Hierro
+y=  -10.5 x=    0.0 escala=(1.0, 1.0) Station_Horno Industrial
+y=  -10.5 x=    2.0 escala=(1.0, 1.0) Station_Horno a la Piedra
+y=  -10.5 x=    3.5 escala=(0.9, 0.9) Prop_DishCounterBase
+y=  -10.5 x=    5.0 escala=(1.0, 1.0) DeliveryCounter
+y=  -10.5 x=    5.0 escala=(1.0, 1.0) ServingVisuals
+y=  -10.5 x=    6.5 escala=(0.18, 0.18) Prop_CartService
+y=  -10.6 x=  -7.45 escala=(1.0, 1.0) Socket_repisa_inf
+y=  -10.8 x=  -7.45 escala=(1.15, 0.85) ContactShadow
+y=  -11.5 x=    0.0 escala=(1.0, 1.0) Wall_Bottom

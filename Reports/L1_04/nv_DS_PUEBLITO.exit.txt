@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/deepseek-v4.1-flash-free)
+`05_Vicuna.unity` (solo lectura).
++  2. Calcul├® la regla de `BlockedCells(..., 0.35f)`: cada `Module` de `w├ùh` bloquea `(w+1)├ù(h+1)` celdas 
+(`x0..x0+w`, `y0..y0+h`), y tabul├® todos los m├│dulos de `Market()` m├ís las dos jambas de la fachada.
++  3. Identifiqu├® que la escena horneada usa `x = 51, y = 64` (no 52): coinciden `Landmark_Pueblito_de_los_Artesanos` 
+en (51, 59.5), `Interior_puesto_pisco_dulces` en (62, 69.5) con tama├▒o 6├ù5 y el fallo real `(62, 66)` del XML; el 
+patio real es `x 36..65, y 64..85`. El mostrador de papayas queda en `(40, 66)` (la tarjeta asum├¡a 41).
++  4. Determin├® que el mostrador `(62, 66)` queda en una bolsa encerrada por el puesto de pisco (`x 59..65, y 
+67..72`), la maceta frontal derecha (`x 57..59, y 64..66`), la l├ímpara frontal derecha (`x 54..56, y 64..68`) y el 
+borde este del patio; el puesto bajo de papayas s├¡ es alcanzable por la columna oeste `x = 36` y la fila `y = 77`.
++  5. Propuse el cambio m├¡nimo (NO aplicado): desplazar el puesto `pisco_dulces` una celda al norte (`dy` 3ÔåÆ4 solo 
+para `i == 4`), diff de una l├¡nea en `PlazaCompositionBuilder.VicunaCity2026.cs` (~2117), que mueve su mostrador a 
+`(62, 67)` y abre la fila `y = 67` sin tocar zagu├ín, patio ni otros m├│dulos.
++- **Supuestos:**
++  - La tarjeta asum├¡a `x = 52`; tomo como verdad la escena horneada y el fallo del XML (`x = 51`). El cambio 
+propuesto es relativo a `x` y tambi├®n fue simulado con `x = 52`.
++  - La simulaci├│n JS modela el per├¡metro del patio y sus accesos porque el BFS real tambi├®n ve los s├│lidos 
+urbanos vecinos fuera del `court`; no reemplaza la corrida real de Unity.
++- **Pendientes:**
++  - Aplicar el diff, hornear `05_Vicuna.unity` y ejecutar el test EditMode en la sesi├│n licenciada de Unity (no 
+autorizado en esta tarea).
++  - El otro fallo de `pass26/editmode.xml` (`galpon_huerto` en `RestaurantFrontage_...`) queda fuera de alcance y sin 
+analizar.
++- **Tests:**
++  - Sin tests nuevos ni ejecuci├│n de Unity (`NOT_RUN`). Verificaci├│n est├ítica con simulaci├│n JS de 
+`BlockedCells`/BFS: reproduce el fallo en `(62, 66)` y valida que con `dy = 4` los 5 mostradores y el zagu├ín son 
+alcanzables, sin solapes y dentro del patio. Sin cambios en c├│digo, escenas ni arte.
+
+> build ┬À deepseek-v4.1-flash-free
+Listo. Solo escrib├¡ dos archivos:
+
+- `Reports/L4_12/pass26/DS_PUEBLITO.md` ÔÇö an├ílisis completo, tabla de celdas bloqueadas por m├│dulo, causa del fallo y diff propuesto sin aplicar.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` ÔÇö entrada `DS_PUEBLITO -> ENTREGADA_PARA_REVISION` agregada ├║nicamente al final.
+
+Hallazgos principales:
+- La escena horneada y el fallo real corresponden a **x = 51, y = 64** (no 52): el patio real es `x 36..65, y 64..85`, y el mostrador de pisco es `(62, 66)`, exactamente el error del XML. El de papayas queda en `(40, 66)`.
+- El mostrador `(62, 66)` queda atrapado por el puesto de pisco (`x 59..65, y 67..72`), la maceta frontal derecha (`x 57..59, y 64..66`), la l├ímpara derecha (`x 54..56, y 64..68`) y el borde este del patio.
+- El puesto bajo de papayas **s├¡ es alcanzable** por la columna oeste `x = 36` y la fila `y = 77`.
+- Cambio m├¡nimo propuesto: desplazar solo el puesto `pisco_dulces` una celda al norte (`dy` 3ÔåÆ4 para `i == 4`), con un diff de una l├¡nea en `PlazaCompositionBuilder.VicunaCity2026.cs`; su mostrador pasa a `(62, 67)` y la fila `y = 67` queda libre.
+
+No ejecut├® Unity, no modifiqu├® c├│digo, escenas, PNG ni realic├® operaciones Git destructivas.

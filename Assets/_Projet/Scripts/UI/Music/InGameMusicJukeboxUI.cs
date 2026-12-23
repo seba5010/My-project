@@ -21,6 +21,9 @@ namespace VillaDelChef.UI.Music
 
         public static event Action<string, string, string> OnTrackSwitched; // title, artist, genre
 
+        private static void PublishTrackSwitched(string title, string artist, string genre) =>
+            VillaDelChef.Core.GameEvents.SafeInvokeAction(OnTrackSwitched, title, artist, genre, nameof(OnTrackSwitched));
+
         [Header("UI Controls")]
         [SerializeField] private Button nextTrackButton;
         [SerializeField] private Button prevTrackButton;
@@ -52,9 +55,9 @@ namespace VillaDelChef.UI.Music
 
         private void RegisterButtons()
         {
-            nextTrackButton?.onClick.AddListener(OnNextTrackClicked);
-            prevTrackButton?.onClick.AddListener(OnPrevTrackClicked);
-            playPauseButton?.onClick.AddListener(OnPlayPauseClicked);
+            if (nextTrackButton != null) nextTrackButton.onClick.AddListener(OnNextTrackClicked);
+            if (prevTrackButton != null) prevTrackButton.onClick.AddListener(OnPrevTrackClicked);
+            if (playPauseButton != null) playPauseButton.onClick.AddListener(OnPlayPauseClicked);
         }
 
         private void Start()
@@ -126,8 +129,8 @@ namespace VillaDelChef.UI.Music
             if (current != null)
             {
                 string title = !string.IsNullOrEmpty(current.title) ? current.title : "Pista Musical";
-                string artist = !string.IsNullOrEmpty(current.artist) ? current.artist : "Artista de Vicuña";
-                string genre = !string.IsNullOrEmpty(current.genre) ? current.genre : "Folk";
+                string artist = !string.IsNullOrEmpty(current.artist) ? current.artist : "Artista local";
+                string genre = !string.IsNullOrEmpty(current.genre) ? current.genre : "Desconocido";
                 SetLabels(title, artist, genre);
             }
             else
@@ -137,7 +140,7 @@ namespace VillaDelChef.UI.Music
 
             if (playPauseText != null)
             {
-                playPauseText.text = hub.IsPlaying ? "⏸ Pausa" : "▶ Play";
+                playPauseText.text = hub.IsPlaying ? "⏸ Pausa" : "▶ Reproducir";
             }
         }
 
@@ -158,10 +161,9 @@ namespace VillaDelChef.UI.Music
             {
                 string title = current.title ?? "Pista";
                 string artist = current.artist ?? "Artista";
-                string genre = current.genre ?? "Folk";
+                string genre = current.genre ?? "Desconocido";
 
-                OnTrackSwitched?.Invoke(title, artist, genre);
-                TriggerCustomerReactions(title, artist, genre);
+                PublishTrackSwitched(title, artist, genre);
             }
         }
 

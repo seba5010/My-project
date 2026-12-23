@@ -1,0 +1,2 @@
+STEP 1 VillaDelChef.EditorTools.RestaurantSceneSetupEditor.RepairRestaurantSceneStations EXIT 0
+STEP 2 VillaDelChef.EditorTools.PlazaCompositionBuilder.BuildVicunaCity2026Batch EXIT 0

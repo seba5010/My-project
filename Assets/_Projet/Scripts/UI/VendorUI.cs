@@ -110,8 +110,8 @@ namespace VillaDelChef.UI
             {
                 if (rootImg.sprite == null)
                 {
-                    rootImg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
-                                  ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice");
+                    rootImg.sprite = (Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") is var spriteRef && spriteRef != null ? spriteRef
+                                  : Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice"));
                 }
                 if (rootImg.sprite != null)
                 {
@@ -123,7 +123,7 @@ namespace VillaDelChef.UI
             // 1. Close Button top-right anchor
             if (closeButton == null)
             {
-                closeButton = root.Find("CloseBtn")?.GetComponent<Button>();
+                closeButton = (root.Find("CloseBtn") is var transformRef && transformRef != null ? transformRef.GetComponent<Button>() : null);
             }
 
             if (closeButton == null)
@@ -155,8 +155,8 @@ namespace VillaDelChef.UI
                 {
                     if (img.sprite == null)
                     {
-                        img.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice")
-                                  ?? Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger");
+                        img.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                                  : Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger"));
                     }
                     if (img.sprite != null) img.type = Image.Type.Sliced;
                     img.color = new Color(0.92f, 0.25f, 0.25f, 1f);
@@ -207,8 +207,8 @@ namespace VillaDelChef.UI
                 fRT.sizeDelta = new Vector2(74f, 74f);
                 fRT.anchoredPosition = new Vector2(21f, -13f);
                 Image fImg = frameTr.GetComponent<Image>();
-                fImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_wood")
-                           ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+                fImg.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_wood") is var spriteRef3 && spriteRef3 != null ? spriteRef3
+                           : Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice"));
                 if (fImg.sprite != null) fImg.type = Image.Type.Sliced;
                 fImg.color = new Color(0.48f, 0.34f, 0.22f, 1f);
                 fImg.raycastTarget = false;
@@ -216,7 +216,7 @@ namespace VillaDelChef.UI
 
             if (npcPortraitImage == null)
             {
-                Transform pTr = root.Find("NpcPortrait") ?? root.Find("Portrait");
+                Transform pTr = (root.Find("NpcPortrait") is var transformRef2 && transformRef2 != null ? transformRef2 : root.Find("Portrait"));
                 if (pTr != null) npcPortraitImage = pTr.GetComponent<Image>();
             }
             if (npcPortraitImage == null)
@@ -241,7 +241,7 @@ namespace VillaDelChef.UI
             // 3. Name & Role (beside portrait)
             if (npcNameText == null)
             {
-                Transform nTr = root.Find("NpcName") ?? root.Find("NameText");
+                Transform nTr = (root.Find("NpcName") is var transformRef3 && transformRef3 != null ? transformRef3 : root.Find("NameText"));
                 if (nTr != null) npcNameText = nTr.GetComponent<Text>();
             }
             if (npcNameText == null)
@@ -265,7 +265,7 @@ namespace VillaDelChef.UI
 
             if (npcRoleText == null)
             {
-                Transform rTr = root.Find("NpcRole") ?? root.Find("RoleText");
+                Transform rTr = (root.Find("NpcRole") is var transformRef4 && transformRef4 != null ? transformRef4 : root.Find("RoleText"));
                 if (rTr != null) npcRoleText = rTr.GetComponent<Text>();
             }
             if (npcRoleText == null)
@@ -305,8 +305,8 @@ namespace VillaDelChef.UI
                 bRT.sizeDelta = new Vector2(350f, 66f);
                 bRT.anchoredPosition = new Vector2(370f, -12f);
                 Image bImg = bubbleTr.GetComponent<Image>();
-                bImg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
-                           ?? Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice");
+                bImg.sprite = (Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") is var spriteRef4 && spriteRef4 != null ? spriteRef4
+                           : Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice"));
                 if (bImg.sprite != null) bImg.type = Image.Type.Sliced;
                 bImg.color = new Color(0.16f, 0.12f, 0.08f, 0.90f);
                 bImg.raycastTarget = false;
@@ -314,7 +314,7 @@ namespace VillaDelChef.UI
 
             if (dialogueText == null)
             {
-                Transform dTr = root.Find("DialogueText") ?? root.Find("GreetingText");
+                Transform dTr = (root.Find("DialogueText") is var transformRef5 && transformRef5 != null ? transformRef5 : root.Find("GreetingText"));
                 if (dTr != null) dialogueText = dTr.GetComponent<Text>();
             }
             if (dialogueText == null)
@@ -338,7 +338,7 @@ namespace VillaDelChef.UI
 
             if (restockTimerText == null)
             {
-                Transform tTr = root.Find("RestockTimerText") ?? root.Find("TimerText");
+                Transform tTr = (root.Find("RestockTimerText") is var transformRef6 && transformRef6 != null ? transformRef6 : root.Find("TimerText"));
                 if (tTr != null) restockTimerText = tTr.GetComponent<Text>();
             }
             if (restockTimerText == null)
@@ -380,7 +380,7 @@ namespace VillaDelChef.UI
                 bRT.anchorMax = new Vector2(0f, 1f);
                 bRT.pivot = new Vector2(0f, 1f);
                 bRT.anchoredPosition = new Vector2(105f, -74f);
-                bRT.sizeDelta = new Vector2(580f, 22f);
+                bRT.sizeDelta = new Vector2(580f, 38f);
                 merchantBondText.alignment = TextAnchor.MiddleLeft;
                 merchantBondText.raycastTarget = false;
                 UIFontHelper.ApplyCozyStyle(merchantBondText, 13, new Color(1f, 0.72f, 0.82f), true);
@@ -446,11 +446,17 @@ namespace VillaDelChef.UI
                 if (scrollRect != null) scrollRect.content = itemsContainer as RectTransform;
             }
 
-            closeButton?.transform.SetAsLastSibling();
+            if (closeButton != null) closeButton.transform.SetAsLastSibling();
         }
 
         private void Update()
         {
+            if (IsOpen() && EscapeRouter.TryConsume(EscapePriority.Panel))
+            {
+                Close();
+                return;
+            }
+
             if (IsOpen() && currentVendor != null && restockTimerText != null)
             {
                 timerTick += Time.deltaTime;
@@ -559,10 +565,11 @@ namespace VillaDelChef.UI
             string greeting = data.greetingDialogue;
             int relationship = 0;
             int chapter = 0;
-            if (!string.IsNullOrEmpty(currentMerchantID) && QuestManager.Instance != null)
+            if (!string.IsNullOrEmpty(currentMerchantID))
             {
-                relationship = QuestManager.Instance.GetMerchantRelationship(currentMerchantID);
-                chapter = QuestManager.Instance.GetMerchantStoryChapter(currentMerchantID);
+                // VDC-L3-04: relación y capítulo desde la fuente única (QuestManager / guardado).
+                relationship = MerchantBenefitsService.GetRelationshipLevel(currentMerchantID);
+                chapter = MerchantBenefitsService.GetStoryChapter(currentMerchantID);
 
                 if (DialogueManager.Instance != null)
                 {
@@ -577,7 +584,7 @@ namespace VillaDelChef.UI
             if (currentVendor is ChefMatiasVendorController matias)
             {
                 greeting = matias.GetCurrentDialogue();
-                ContextualTutorialManager.Instance?.TriggerChefMatiasTutorial();
+                if (ContextualTutorialManager.Instance is var contextualTutorialManagerRef && contextualTutorialManagerRef != null) contextualTutorialManagerRef.TriggerChefMatiasTutorial();
             }
 
             if (dialogueText != null) dialogueText.text = greeting;
@@ -588,9 +595,11 @@ namespace VillaDelChef.UI
                 if (!string.IsNullOrEmpty(currentMerchantID))
                 {
                     merchantBondText.gameObject.SetActive(true);
-                    int discountPercent = VendorController.CalculateRelationshipDiscountPercent(relationship);
+                    MerchantBenefitInfo benefit = MerchantBenefitsService.GetBenefitInfo(currentMerchantID);
                     string chapterLabel = chapter >= 3 ? "historia completa 💮" : $"capítulo {chapter}/3";
-                    merchantBondText.text = FormatRelationshipBenefitLine(relationship, discountPercent, chapterLabel);
+                    string relationshipLine = FormatRelationshipBenefitLine(relationship, benefit.discountPercent, chapterLabel);
+                    string arcLine = MerchantBenefitsService.FormatArcBenefit(benefit);
+                    merchantBondText.text = string.IsNullOrEmpty(arcLine) ? relationshipLine : relationshipLine + "\n" + arcLine;
                 }
                 else
                 {
@@ -645,9 +654,9 @@ namespace VillaDelChef.UI
         {
             isLevelLocked = !string.IsNullOrEmpty(reason)
                 && reason.IndexOf("nivel", System.StringComparison.OrdinalIgnoreCase) >= 0;
-            if (isLevelLocked && quest != null && quest.requiredLevel > 1)
+            if (isLevelLocked && quest != null)
             {
-                return $"Disponible en nivel {quest.requiredLevel}";
+                return $"Disponible en nivel {QuestManager.GetArcRequiredLevel(quest)}";
             }
             return string.IsNullOrEmpty(reason) ? "No disponible todavía." : reason;
         }
@@ -704,8 +713,8 @@ namespace VillaDelChef.UI
             mle.flexibleHeight = 0;
 
             Image bg = card.GetComponent<Image>();
-            bg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
-                     ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice");
+            bg.sprite = (Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") is var spriteRef && spriteRef != null ? spriteRef
+                     : Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice"));
             if (bg.sprite != null) bg.type = Image.Type.Sliced;
             bg.color = new Color(0.44f, 0.32f, 0.48f, 0.98f);
 
@@ -769,8 +778,8 @@ namespace VillaDelChef.UI
                 btnRt.anchoredPosition = new Vector2(-60f, 0f);
 
                 Image btnImg = btnObj.GetComponent<Image>();
-                btnImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice")
-                             ?? Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice");
+                btnImg.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                             : Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice"));
                 if (btnImg.sprite != null) btnImg.type = Image.Type.Sliced;
                 btnImg.color = new Color(0.28f, 0.62f, 0.88f, 1f);
 
@@ -820,13 +829,13 @@ namespace VillaDelChef.UI
             }
 
             // Bind card data
-            Transform iconTr = cardObj.transform.Find("IconFrame/Icon")
-                            ?? cardObj.transform.Find("Icon");
+            Transform iconTr = (cardObj.transform.Find("IconFrame/Icon") is var transformRef && transformRef != null ? transformRef
+                            : cardObj.transform.Find("Icon"));
             Image iconImg = iconTr != null ? iconTr.GetComponent<Image>() : null;
-            Text nameTxt = cardObj.transform.Find("Name")?.GetComponent<Text>();
-            Text priceTxt = cardObj.transform.Find("Price")?.GetComponent<Text>();
-            Text stockTxt = cardObj.transform.Find("Stock")?.GetComponent<Text>();
-            Button buyBtn = cardObj.transform.Find("BuyButton")?.GetComponent<Button>();
+            Text nameTxt = (cardObj.transform.Find("Name") is var transformRef2 && transformRef2 != null ? transformRef2.GetComponent<Text>() : null);
+            Text priceTxt = (cardObj.transform.Find("Price") is var transformRef3 && transformRef3 != null ? transformRef3.GetComponent<Text>() : null);
+            Text stockTxt = (cardObj.transform.Find("Stock") is var transformRef4 && transformRef4 != null ? transformRef4.GetComponent<Text>() : null);
+            Button buyBtn = (cardObj.transform.Find("BuyButton") is var transformRef5 && transformRef5 != null ? transformRef5.GetComponent<Button>() : null);
 
             bool purchasable = currentVendor != null && currentVendor.IsCatalogEntryPurchasable(item);
 
@@ -838,9 +847,9 @@ namespace VillaDelChef.UI
                 if (ingSO != null) resolvedIcon = ingSO.icon;
                 if (resolvedIcon == null)
                 {
-                    resolvedIcon = Resources.Load<Sprite>("Art/Food/InUse/RawIngredients/" + item.itemID)
-                                ?? Resources.Load<Sprite>("Art/Food/InUse/PreparedDishes/" + item.itemID)
-                                ?? Resources.Load<Sprite>("Food/" + item.itemID);
+                    resolvedIcon = (Resources.Load<Sprite>("Art/Food/InUse/RawIngredients/" + item.itemID) is var spriteRef && spriteRef != null ? spriteRef
+                                : (Resources.Load<Sprite>("Art/Food/InUse/PreparedDishes/" + item.itemID) is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                                : Resources.Load<Sprite>("Food/" + item.itemID)));
                 }
             }
 
@@ -944,8 +953,8 @@ namespace VillaDelChef.UI
                 {
                     var item = catalog[index];
                     int stock = currentVendor.GetStock(item.itemID);
-                    Button buyBtn = child.Find("BuyButton")?.GetComponent<Button>();
-                    Text stockTxt = child.Find("Stock")?.GetComponent<Text>();
+                    Button buyBtn = (child.Find("BuyButton") is var transformRef && transformRef != null ? transformRef.GetComponent<Button>() : null);
+                    Text stockTxt = (child.Find("Stock") is var transformRef2 && transformRef2 != null ? transformRef2.GetComponent<Text>() : null);
                     Text btnTxt = buyBtn != null ? buyBtn.GetComponentInChildren<Text>() : null;
                     Image btnImg = buyBtn != null ? buyBtn.GetComponent<Image>() : null;
 
@@ -954,7 +963,7 @@ namespace VillaDelChef.UI
 
                     if (stockTxt != null) stockTxt.text = isRecipeOwned ? "En tu recetario" : $"Stock disponible: {stock}/{item.maxStock}";
                     int effectivePrice = currentVendor.GetEffectiveUnitPrice(item);
-                    Text priceTxt = child.Find("Price")?.GetComponent<Text>();
+                    Text priceTxt = (child.Find("Price") is var transformRef3 && transformRef3 != null ? transformRef3.GetComponent<Text>() : null);
                     if (priceTxt != null)
                     {
                         priceTxt.text = isRecipeOwned ? "✓ Aprendida" : currentVendor.IsCatalogEntryPurchasable(item) ? ChileanCurrency.Format(effectivePrice) : "No disponible";
@@ -1004,8 +1013,8 @@ namespace VillaDelChef.UI
             le.flexibleHeight = 0;
 
             Image bg = card.GetComponent<Image>();
-            bg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
-                     ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice");
+            bg.sprite = (Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") is var spriteRef && spriteRef != null ? spriteRef
+                     : Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice"));
             if (bg.sprite != null) bg.type = Image.Type.Sliced;
             bg.color = new Color(0.38f, 0.26f, 0.18f, 0.98f);
 
@@ -1018,8 +1027,8 @@ namespace VillaDelChef.UI
             parchRt.offsetMin = new Vector2(4, 4);
             parchRt.offsetMax = new Vector2(-4, -4);
             Image parchImg = parchObj.GetComponent<Image>();
-            parchImg.sprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice")
-                           ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice");
+            parchImg.sprite = (Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                           : Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice"));
             if (parchImg.sprite != null) parchImg.type = Image.Type.Sliced;
             parchImg.color = new Color(0.98f, 0.96f, 0.92f, 1f);
             parchImg.raycastTarget = false;
@@ -1034,8 +1043,8 @@ namespace VillaDelChef.UI
             ifRt.sizeDelta = new Vector2(58, 58);
             ifRt.anchoredPosition = new Vector2(16, 0);
             Image ifImg = iconFrame.GetComponent<Image>();
-            ifImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_wood")
-                        ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            ifImg.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_wood") is var spriteRef3 && spriteRef3 != null ? spriteRef3
+                        : Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice"));
             if (ifImg.sprite != null) ifImg.type = Image.Type.Sliced;
             ifImg.color = new Color(0.52f, 0.36f, 0.24f);
             ifImg.raycastTarget = false;
@@ -1119,8 +1128,8 @@ namespace VillaDelChef.UI
             btnRt.anchoredPosition = new Vector2(-16, 0);
 
             Image btnImg = btnObj.GetComponent<Image>();
-            btnImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice")
-                         ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/button_green_9slice");
+            btnImg.sprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice") is var spriteRef4 && spriteRef4 != null ? spriteRef4
+                         : Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/button_green_9slice"));
             if (btnImg.sprite != null) btnImg.type = Image.Type.Sliced;
             btnImg.color = new Color(0.24f, 0.68f, 0.32f, 1f);
 

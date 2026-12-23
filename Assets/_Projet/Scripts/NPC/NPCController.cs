@@ -149,7 +149,7 @@ namespace VillaDelChef.NPC
             else
             {
                 Debug.LogWarning($"[NPCController] VendorUI no encontrado en la escena. Abriendo MarketUI genérico.");
-                MarketUI.Instance?.Open();
+                if (MarketUI.Instance is var marketUIRef && marketUIRef != null) marketUIRef.Open();
             }
         }
 

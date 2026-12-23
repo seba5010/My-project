@@ -1,0 +1,137 @@
+## VillaDelChef.EditorTests.HuertoFix2EditModeTests Requirement3_FallbackPlantingWithoutCropSelectionUI_ChargesSeedCostOnce_AndBlocksWhenInsufficient
+La prueba requiere que no exista CropSelectionUI activo.
+  Expected: null
+  But was:  <CropSelectionModal_Auto (VillaDelChef.UI.CropSelectionUI)>
+at VillaDelChef.EditorTests.HuertoFix2EditModeTests.Requirement3_FallbackPlantingWithoutCropSelectionUI_ChargesSeedCostOnce_AndBlocksWhenInsufficient () [0x00044] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\HuertoFix2EditModeTests.cs:224
+
+## VillaDelChef.EditorTests.QaTactilEditModeTests CameraController2D_BlocksPanAndZoom_WhenPhoneOpenOrBuildModeActive
+En modo construccion el pan no debe desactivar el seguimiento.
+  Expected: True
+  But was:  False
+
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+at VillaDelChef.EditorTests.QaTactilEditModeTests.CameraController2D_BlocksPanAndZoom_WhenPhoneOpenOrBuildModeActive () [0x000a7] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTactilEditModeTests.cs:102
+
+--TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaTactilEditModeTests.SetStaticProperty (System.Type type, System.String propName, System.Object value) [0x00009] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTactilEditModeTests.cs:207 
+  at VillaDelChef.EditorTests.QaTactilEditModeTests.TearDown () [0x0000b] in D:\escritorio\juego creado\My project\Assets
+
+## VillaDelChef.EditorTests.QaTactilEditModeTests CameraController2D_FollowsPlayer_WithinRestaurantAndExpansionBounds
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+--TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaTactilEditModeTests.SetStaticProperty (System.Type type, System.String propName, System.Object value) [0x00009] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTactilEditModeTests.cs:207 
+  at VillaDelChef.EditorTests.QaTactilEditModeTests.TearDown () [0x0000b] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTactilEditModeTests.cs:36 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.
+
+## VillaDelChef.EditorTests.QaTactilEditModeTests MobileTouchControlsUI_BlocksJoystickAndAction_WhenBuildModeActive
+El joystick debe permanecer en cero en modo construccion.
+  Expected: (0.00, 0.00)
+  But was:  (0.71, 0.71)
+
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+at VillaDelChef.EditorTests.QaTactilEditModeTests.MobileTouchControlsUI_BlocksJoystickAndAction_WhenBuildModeActive () [0x000d7] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTactilEditModeTests.cs:169
+
+--TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaTactilEditModeTests.SetStaticProperty (System.Type type, System.String propName, System.Object value) [0x00009] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTactilEditModeTests.cs:207 
+  at VillaDelChef.EditorTests.QaTactilEditModeTests.TearDown () [0x0000b] in D:\escritorio\juego creado\My project\Assets\
+
+## VillaDelChef.EditorTests.QaTactilEditModeTests TouchInputManager_ProcessSingleTouch_OverUI_NeverPansCamera
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+--TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaTactilEditModeTests.SetStaticProperty (System.Type type, System.String propName, System.Object value) [0x00009] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTactilEditModeTests.cs:207 
+  at VillaDelChef.EditorTests.QaTactilEditModeTests.TearDown () [0x0000b] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTactilEditModeTests.cs:36 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.
+
+## VillaDelChef.EditorTests.QaTactilEditModeTests UIInputFocusGuard_BlocksWorld_WhenPhoneOpenOrBuildModeActive
+Expected: True
+  But was:  False
+
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+at VillaDelChef.EditorTests.QaTactilEditModeTests.UIInputFocusGuard_BlocksWorld_WhenPhoneOpenOrBuildModeActive () [0x00046] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTactilEditModeTests.cs:65
+
+--TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.QaTactilEditModeTests.SetStaticProperty (System.Type type, System.String propName, System.Object value) [0x00009] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTactilEditModeTests.cs:207 
+  at VillaDelChef.EditorTests.QaTactilEditModeTests.TearDown () [0x0000b] in D:\escritorio\juego creado\My project\Assets\_Proje
+
+## VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests T2_ValidReservation_ClaimsExactlyRequestedChairs
+Expected: 3
+  But was:  0
+at VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T2_ValidReservation_ClaimsExactlyRequestedChairs () [0x0002c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RestaurantServicePartyEditModeTests.cs:70
+
+## VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests T4_CancelPartyReservation_ReleasesChairsAndRemovesAllPartyTickets
+Expected: 0
+  But was:  4
+at VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T4_CancelPartyReservation_ReleasesChairsAndRemovesAllPartyTickets () [0x00099] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RestaurantServicePartyEditModeTests.cs:109
+
+## VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests T9_OneHundredPartyCycles_SizesOneToFourLeaveNoReservationsOrTickets
+Reserva ciclo 2
+  Expected: 3
+  But was:  0
+at VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T9_OneHundredPartyCycles_SizesOneToFourLeaveNoReservationsOrTickets () [0x00039] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RestaurantServicePartyEditModeTests.cs:188
+
+## VillaDelChef.EditorTests.RevGruposEditModeTests T1_GroupOnlySitsAtTableWithSufficientCapacity
+Expected: same as <RevGrupos_Table_Cap4 (VillaDelChef.Restaurant.Table)>
+  But was:  null
+at VillaDelChef.EditorTests.RevGruposEditModeTests.T1_GroupOnlySitsAtTableWithSufficientCapacity () [0x0003e] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RevGruposEditModeTests.cs:91
+
+## VillaDelChef.EditorTests.RevGruposEditModeTests T6_Level1And2_CapsSimultaneousCustomersAtTwo
+System.ArgumentException : Set Method not found for 'CurrentLevel'
+at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.RevGruposEditModeTests.T6_Level1And2_CapsSimultaneousCustomersAtTwo () [0x0003f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RevGruposEditModeTests.cs:235 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5d
+
+## VillaDelChef.EditorTests.RevMisionesRestauranteEditModeTests PhoneCheckoutCart_ChargesOnceAndRollsBackOnInventoryFailure
+Expected: String containing "revertida"
+  But was:  "falló el guardado. se revirtió la compra completa en memoria; comprueba el archivo de partida."
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual, System.String message, System.Object[] args) [0x00008] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual) [0x00001] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at VillaDelChef.EditorTests.RevMisionesRestauranteEditModeTests.PhoneCheckoutCart_ChargesOnceAndRollsBackOnInventoryFailure () [0x00142] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RevMisionesRestauranteEditModeTests.cs:228
+
+## VillaDelChef.EditorTests.RevMisionesRestauranteEditModeTests PhoneParcel_ClaimIsIdempotent_AndPartialAddDoesNotDuplicate
+No se pudo guardar la entrega. Se revirtio en memoria.
+  Expected: True
+  But was:  False
+at VillaDelChef.EditorTests.RevMisionesRestauranteEditModeTests.PhoneParcel_ClaimIsIdempotent_AndPartialAddDoesNotDuplicate () [0x00060] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RevMisionesRestauranteEditModeTests.cs:190
+
+## VillaDelChef.EditorTests.ServicioFlujoFixEditModeTests Finding10_PartySeatRoutine_WithNullChairAndTable_ExitsSafely
+PartySeatRoutine debe terminar inmediatamente cuando chair y assignedTable son nulos.
+  Expected: False
+  But was:  True
+at VillaDelChef.EditorTests.ServicioFlujoFixEditModeTests.Finding10_PartySeatRoutine_WithNullChairAndTable_ExitsSafely () [0x0005d] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\ServicioFlujoFixEditModeTests.cs:309
+
+## VillaDelChef.EditorTests.WorkerLifecycleEditModeTests FullCounter_WaitEndsOnExpiryOrOverflow(True)
+System.NullReferenceException : Object reference not set to an instance of an object
+at VillaDelChef.EditorTests.WorkerLifecycleEditModeTests.Call (System.Object target, System.String method, System.Object[] args) [0x00000] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Workers\Editor\WorkerLifecycleEditModeTests.cs:52 
+  at VillaDelChef.EditorTests.WorkerLifecycleEditModeTests.Task (VillaDelChef.Workers.WorkerController worker, System.String name, System.Object[] args) [0x00000] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Workers\Editor\WorkerLifecycleEditModeTests.cs:96 
+  at VillaDelChef.EditorTests.WorkerLifecycleEditModeTests.FullCounter_WaitEndsOnExpiryOrOverflow (System.Boolean expires) [0x0006a] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Workers\Editor\WorkerLifecycleEditModeTests.cs:237 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0
+
+## VillaDelChef.EditorTests.WorkerLifecycleEditModeTests FullCounter_WaitEndsOnExpiryOrOverflow(False)
+System.NullReferenceException : Object reference not set to an instance of an object
+at VillaDelChef.EditorTests.WorkerLifecycleEditModeTests.Call (System.Object target, System.String method, System.Object[] args) [0x00000] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Workers\Editor\WorkerLifecycleEditModeTests.cs:52 
+  at VillaDelChef.EditorTests.WorkerLifecycleEditModeTests.Task (VillaDelChef.Workers.WorkerController worker, System.String name, System.Object[] args) [0x00000] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Workers\Editor\WorkerLifecycleEditModeTests.cs:96 
+  at VillaDelChef.EditorTests.WorkerLifecycleEditModeTests.FullCounter_WaitEndsOnExpiryOrOverflow (System.Boolean expires) [0x0006a] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Workers\Editor\WorkerLifecycleEditModeTests.cs:237 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0
+

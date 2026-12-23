@@ -44,7 +44,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 totalMisionesCompletadas = save.totalMisionesCompletadas >= 0 ? save.totalMisionesCompletadas : 0;
@@ -53,9 +53,16 @@ namespace VillaDelChef.Narrative
                 ch13Unlocked = save.ch13Unlocked;
             }
 
-            // Registrar eventos
+            // Registrar eventos sin duplicar suscripciones al re-inicializar
+            // (recarga de escena o reapertura de la partida).
+            ChapterGameEvents.OnMissionStarted -= OnMissionStarted;
+            ChapterGameEvents.OnMissionCompleted -= OnMissionCompleted;
             ChapterGameEvents.OnMissionStarted += OnMissionStarted;
             ChapterGameEvents.OnMissionCompleted += OnMissionCompleted;
+
+            // Reconciliar al reabrir: si el progreso guardado ya alcanzó el umbral,
+            // desbloquear una sola vez (el guard ch13Unlocked evita repetirlo).
+            CheckCH13Progress();
 
             Debug.Log("[Chapter13_SistemaMisiones] Capítulo 13 inicializado");
         }
@@ -67,8 +74,10 @@ namespace VillaDelChef.Narrative
         private void OnMissionStarted(MissionSO mission)
         {
             if (mission == null) return;
+            if (!RegistrarMisionActiva(mission)) return;
 
             totalMisionesActivas++;
+            PersistirProgreso();
             CheckCH13Progress();
         }
 
@@ -76,23 +85,90 @@ namespace VillaDelChef.Narrative
         /// Evento cuando se completa una misión.
         /// </summary>
         /// <param name="mission">Misión completada</param>
-        /// <param name="reward">Recompensa obtenida</param>
+        /// <param name="reward">Recompensa obtenida (ya entregada por QuestManager; aquí no se vuelve a otorgar)</param>
         private void OnMissionCompleted(MissionSO mission, int reward)
         {
             if (mission == null) return;
 
-            totalMisionesActivas--;
-            totalMisionesCompletadas++;
+            MissionSO registrada = BuscarMision(mission);
+            // Ya contabilizada (misma misión al recargar/reabrir): nunca duplicar progreso.
+            if (registrada != null && registrada.completada) return;
 
-            // Agregar recompensa al save
-            var save = SaveManager.Instance?.CurrentSave;
-            if (save != null)
+            bool estabaActiva = registrada != null;
+            if (registrada == null)
             {
-                save.totalMisionesCompletadas = totalMisionesCompletadas;
-                save.totalMisionesActivas = totalMisionesActivas;
+                registrada = mission;
+                listaMisiones.Add(registrada);
             }
 
+            registrada.completada = true;
+            if (estabaActiva) totalMisionesActivas = Mathf.Max(0, totalMisionesActivas - 1);
+            totalMisionesCompletadas++;
+
+            PersistirProgreso();
             CheckCH13Progress();
+        }
+
+        /// <summary>
+        /// Registra una misión activa una sola vez (por missionID o nombre).
+        /// Devuelve false si ya estaba registrada.
+        /// </summary>
+        private bool RegistrarMisionActiva(MissionSO mission)
+        {
+            MissionSO registrada = BuscarMision(mission);
+            if (registrada != null) return false;
+
+            listaMisiones.Add(mission);
+            return true;
+        }
+
+        /// <summary>
+        /// Busca una misión ya registrada por su identificador estable; para
+        /// entradas antiguas sin missionID usa el nombre como respaldo.
+        /// </summary>
+        private MissionSO BuscarMision(MissionSO mission)
+        {
+            if (mission == null || listaMisiones == null) return null;
+
+            string id = mission.missionID;
+            if (!string.IsNullOrEmpty(id))
+            {
+                foreach (var m in listaMisiones)
+                {
+                    if (m != null && m.missionID == id) return m;
+                }
+
+                // Entradas antiguas sin missionID: nunca confundir dos misiones con ID
+                // distinto aunque compartan nombre.
+                foreach (var m in listaMisiones)
+                {
+                    if (m != null && string.IsNullOrEmpty(m.missionID) &&
+                        !string.IsNullOrEmpty(mission.nombreMision) && m.nombreMision == mission.nombreMision)
+                        return m;
+                }
+                return null;
+            }
+
+            // Misiones narrativas sin ID: el nombre es la única clave disponible.
+            foreach (var m in listaMisiones)
+            {
+                if (m != null && !string.IsNullOrEmpty(mission.nombreMision) && m.nombreMision == mission.nombreMision)
+                    return m;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Persiste el progreso del capítulo sin tocar economía ni recompensas.
+        /// </summary>
+        private void PersistirProgreso()
+        {
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
+            if (save == null) return;
+
+            save.totalMisionesCompletadas = totalMisionesCompletadas;
+            save.totalMisionesActivas = totalMisionesActivas;
+            save.listaMisiones = listaMisiones;
         }
 
         /// <summary>
@@ -107,7 +183,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter13_SistemaMisiones] CH13 desbloqueado: 10 misiones completadas");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalMisionesCompletadas = totalMisionesCompletadas;
@@ -142,7 +218,10 @@ namespace VillaDelChef.Narrative
             int currentPoints = 0;
 
             // Misiones completadas (50% del progreso)
-            currentPoints += Mathf.RoundToInt(50f * totalMisionesCompletadas / totalMisionesCampaña); // Max 50% a 20 misiones
+            if (totalMisionesCampaña > 0)
+            {
+                currentPoints += Mathf.RoundToInt(50f * totalMisionesCompletadas / totalMisionesCampaña); // Max 50% a 20 misiones
+            }
 
             // Misiones activas (25% del progreso)
             currentPoints += Mathf.RoundToInt(25f * totalMisionesActivas / 5f); // Max 25% a 5 misiones activas
@@ -179,6 +258,9 @@ namespace VillaDelChef.Narrative
     [CreateAssetMenu(fileName = "NewMission", menuName =  "VillaDelChef/Missions/New Mission")]
     public class MissionSO : ScriptableObject
     {
+        [Tooltip("Identificador estable (questID real o ID narrativo). Evita duplicar progreso al recargar.")]
+        public string missionID;
+
         [Tooltip("Nombre de la misión")]
         public string nombreMision;
 
@@ -208,9 +290,5 @@ namespace VillaDelChef.Narrative
         /// </summary>
         /// <returns>True si la misión está completada</returns>
         public bool PuedeCompletarse() => progresoActual >= 100 && !completada;
-
-        /// <summary>
-        /// Registra progreso en la misión.
-        ///
-}
+    }
 }

@@ -21,7 +21,9 @@ namespace VillaDelChef.ScriptableObjects
         UnlockMerchantRecipe,
         ImproveMerchantRelationship,
         // L3-07f: usar un Milagro (targetID = miracleID, vacío = cualquiera). Agregado al final para no romper serialización.
-        UseMiracle
+        UseMiracle,
+        // L4-12: descubrir una receta mediante experimentación culinaria (targetID = recipeID descubierta).
+        DescubrirRecetaExperimentando = 16
     }
 
     public enum QuestCategory

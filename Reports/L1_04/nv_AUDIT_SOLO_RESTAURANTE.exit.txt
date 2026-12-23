@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/deepseek-v4.1-flash-free)
+`FastTravelStop.cs`, `SaveData.cs` (solo si se usa flag), escena/bootstrap y pruebas.
++- **Supuestos:**
++  - El bloqueo ┬½Pr├│ximamente┬╗ convive con el bloqueo por tutorial; se propone que el tutorial tenga precedencia 
+para conservar los mensajes y pruebas actuales, dejando visible el aviso de ciudad al completar/saltar el tutorial 
+(alternativa de invertir precedencia documentada).
++  - El tutorial es saltable (`TutorialUI.cs:337-397` ÔåÆ `TutorialManager.SkipTutorial()` ÔåÆ `CompleteTutorial()`), 
+por lo que el paso de cosecha con huerto bloqueado no es un deadlock permanente.
++  - La compra de `crop_plot` por `BuildUI` para cosechar sin `exp_crops` es una inferencia est├ítica marcada como no 
+verificada y no se propone como camino can├│nico.
++  - Las recompensas de receta de los arcos son auto-desbloqueables por nivel salvo `rec_mote_con_huesillos`, que 
+est├í `hiddenInV1: 1`.
++- **Pendientes:**
++  - Decidir y aplicar el cambio de bloqueo en `RestaurantExitDoorTrigger.cs` (no aplicado en esta tarea de 
+auditor├¡a).
++  - Definir si el desbloqueo de ciudad ser├í por nivel, por flag persistido o siempre ┬½Pr├│ximamente┬╗, y configurar 
+los valores en escena/bootstrap.
++  - Decidir tratamiento de tutorial/huerto (`exp_crops`), de la cadena de historia detenida en `story_03_elena` 
+(posible canal telef├│nico de aceptaci├│n de arcos) y de `rec_pastel_choclo_abuela`.
++  - Verificar en juego el atajo de `crop_plot` y la situaci├│n de `exp_kitchen`.
++- **Tests:** `NOT_RUN` (sin terminal ni Unity en esta sesi├│n). Verificaci├│n est├ítica mediante lectura/grep de 
+scripts, assets, escena YAML y pruebas EditMode existentes; no se modific├│ c├│digo, escenas, arte ni `.meta`.
+ 
+ 
+ ### 2026-12-17 ÔÇö Codex ÔÇö FRAMES_AUDIT ÔÇö ENTREGADA_PARA_REVISION
+ 
+
+> build ┬À deepseek-v4.1-flash-free
+He entregado la auditor├¡a en modo solo lectura:
+
+- **Informe:** `Reports/L4_12/LANZ/AUDIT_SOLO_RESTAURANTE.md`
+- **Bit├ícora:** entrada `### 2026-12-17 ÔÇö OpenCode (DeepSeek) ÔÇö AUDIT_SOLO_RESTAURANTE ÔÇö ENTREGADA_PARA_REVISION` agregada al final de `Assets/_Projet/Documentation/AI_SESSION_LOG.md`
+
+### Hallazgos principales
+1. **Recetas/ingredientes:** el tel├®fono vende todo ingrediente con `buyPrice > 0` y `BuildUI` expone todas las estaciones/muebles. Los 13 ingredientes con `buyPrice: 0` se producen en estaciones interiores. La ├║nica receta inalcanzable en solo restaurante es **`rec_pastel_choclo_abuela`** (3 fragmentos, dos pistas y una cuarta dependiente de `quest_elena_03` solo en `05_Vicuna`).
+2. **Misiones:** la historia se bloquea en **`story_03_elena`** porque los 21 encargos de arco solo se aceptan por NPC/`VendorUI` en ciudad. El candidato de `VillageMessageService.cs:533-554` no se activa en la pr├íctica porque `QuestManager` no carga encargos de arco no aceptados en `activeQuests`. Tambi├®n quedan afectadas `story_05..15`, las diarias de cosecha (`daily_05`, `daily_09`) y las secundarias de cosecha mientras el huerto (`exp_crops`) est├® bloqueado.
+3. **Expansiones:** las 5 `ExpansionSO` se compran dentro del restaurante; ning├║n vendedor tiene ├¡tems exclusivos (solo servicios narrativos, fragmentos y diferencias de precio como `crop_plot`). Queda pendiente verificar si `exp_kitchen` carece de `ExpansionSign` en escena.
+4. **Bloqueo de salida:** `RestaurantExitDoorTrigger.cs:16, 44-59, 76-117` solo bloquea por tutorial (`"Termina el tutorial para salir a Vicu├▒a"`), y el tutorial es saltable. Las pruebas `SceneSplitR1EditModeTests.cs:216-248` fijan ese comportamiento.
+5. **Propuesta m├¡nima ordenada:** a├▒adir a `RestaurantExitDoorTrigger` un modo de bloqueo configurable (`None`/`ComingSoon`/`RequireLevel`/`RequireFlag`/`RequireLevelAndFlag`), `cityRequiredLevel`, `cityUnlockFlagKey` y `ComingSoonMessage`, con helper `IsCityAccessAllowed(out reasons)` y precedencia tutorial ÔåÆ bloqueo de ciudad; pasos opcionales en `FastTravelStop.cs`, `SaveData.cs`, escena/bootstrap y pruebas.
+
+No se modific├│ c├│digo, escenas, arte ni `.meta`; no se ejecutaron pruebas (`NOT_RUN`) ni se hizo commit/push.

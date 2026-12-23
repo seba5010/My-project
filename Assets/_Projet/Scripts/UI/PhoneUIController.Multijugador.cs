@@ -15,8 +15,8 @@ namespace VillaDelChef.UI
 
             MultiplayerManager mgr = MultiplayerManager.Instance;
             bool connected = mgr != null && mgr.IsConnected;
-            string roleLabel = mgr != null ? mgr.Role.ToString() : "Sin sesión";
-            string modeLabel = mgr != null ? mgr.ActiveMode.ToString() : "SinglePlayer";
+            string roleLabel = mgr != null ? GetMultiplayerRoleLabel(mgr.Role) : "Sin sesión";
+            string modeLabel = mgr != null ? GetMultiplayerModeLabel(mgr.ActiveMode) : "Individual";
 
             // 1. Estado de conexión actual
             RectTransform statusCard = AddCard("MpStatusCard", 108, ScreenCreamColor);
@@ -31,7 +31,7 @@ namespace VillaDelChef.UI
             string connState = connected ? "<color=#2E7D32><b>CONECTADO P2P</b></color>" : "<color=#7A5533>Listo para Wi-Fi / LAN</color>";
             AddLabel(statusCard, $"Red Local: {connState}", 17, TextAnchor.MiddleLeft, DarkText, true, 24);
             AddLabel(statusCard, $"Rol: {roleLabel}  |  Modo: {modeLabel}", 14, TextAnchor.MiddleLeft, MutedText, false, 22);
-            AddLabel(statusCard, $"Chef VS Chef QA: {(ChefVsChefController.IsVsModeUnlocked ? "ACTIVO (Playtest)" : "Bloqueado (R35)")}",
+            AddLabel(statusCard, $"Modo Chef VS Chef: {(ChefVsChefController.IsVsModeUnlocked ? "Disponible (prueba)" : "Próximamente")}",
                 14, TextAnchor.MiddleLeft, GoldenTitle, true, 22);
 
             // 2. Botón principal para abrir el Lobby P2P completo
@@ -52,7 +52,7 @@ namespace VillaDelChef.UI
                     CoopSessionHUD.ShowHUD();
                 });
 
-            AddMultiplayerActionCard("TradeCard", "Intercambio de Recetas del Valle",
+            AddMultiplayerActionCard("TradeCard", "Intercambio de Recetas",
                 "Propón tus recetas desbloqueadas e intercámbialas con otro chef.",
                 "ABRIR INTERCAMBIO", new Color(0.42f, 0.26f, 0.58f), () =>
                 {
@@ -62,9 +62,9 @@ namespace VillaDelChef.UI
 
             AddMultiplayerActionCard("VsCard", "Modo Chef VS Chef (Arena Simétrica)",
                 ChefVsChefController.IsVsModeUnlocked
-                    ? "Arena VS habilitada para QA: cocinas espejo aisladas sin alterar tu partida."
-                    : "Requiere certificación 100% base (puedes activar QA Playtest aquí para revisar).",
-                ChefVsChefController.IsVsModeUnlocked ? "INICIAR ARENA VS" : "ACTIVAR QA PLAYTEST VS",
+                    ? "Arena VS habilitada para prueba: cocinas espejo aisladas sin alterar tu partida."
+                    : "Se habilitará en una actualización futura.",
+                ChefVsChefController.IsVsModeUnlocked ? "INICIAR ARENA VS" : "ACTIVAR PRUEBA VS",
                 new Color(0.62f, 0.24f, 0.22f), () =>
                 {
                     if (!ChefVsChefController.IsVsModeUnlocked)
@@ -99,6 +99,7 @@ namespace VillaDelChef.UI
             ble.minHeight = ble.preferredHeight = 36f;
 
             Image bImg = btnRt.gameObject.AddComponent<Image>();
+            EnsureTouchHeight(bImg, ble.minHeight);
             bImg.sprite = LoadSprite("UI/Buttons/ui_button_secondary_9slice");
             if (bImg.sprite != null) bImg.type = Image.Type.Sliced;
             bImg.color = btnColor;
@@ -118,6 +119,27 @@ namespace VillaDelChef.UI
             if (opened)
             {
                 TogglePhone();
+            }
+        }
+
+        private static string GetMultiplayerRoleLabel(NetworkRole role)
+        {
+            switch (role)
+            {
+                case NetworkRole.Host: return "Anfitrión";
+                case NetworkRole.Client: return "Cliente";
+                default: return "Sin sesión";
+            }
+        }
+
+        private static string GetMultiplayerModeLabel(MultiplayerGameMode mode)
+        {
+            switch (mode)
+            {
+                case MultiplayerGameMode.Coop: return "Cooperativo";
+                case MultiplayerGameMode.ChefVsChef: return "Chef VS Chef";
+                case MultiplayerGameMode.RecipeTrading: return "Intercambio de recetas";
+                default: return "Individual";
             }
         }
     }

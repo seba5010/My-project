@@ -1,9 +1,11 @@
 using UnityEngine;
+using VillaDelChef.Cooking;
 using VillaDelChef.Interaction;
 using VillaDelChef.PlayerInput;
 using VillaDelChef.Restaurant;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
+using VillaDelChef.UI;
 
 namespace VillaDelChef.Characters
 {
@@ -15,10 +17,31 @@ namespace VillaDelChef.Characters
     [RequireComponent(typeof(SpriteRenderer))]
     public class PlayerController : MonoBehaviour
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private static bool warnedLegacyAxes;
+#endif
+
         public static PlayerController Instance { get; private set; }
 
         [Header("Movement Settings")]
         public float moveSpeed = 4.2f;
+        [SerializeField, Min(0.1f)] private float velocidadExterior = 7f;
+        [SerializeField, Min(0.1f)] private float aceleracionExterior = 42f;
+        private bool enVicuna;
+        private float velocidadActual;
+
+        public float VelocidadParaEscena(string escena) =>
+            escena == NPC.ShopTransitionManager.CitySceneName ? velocidadExterior : moveSpeed;
+
+        /// <summary>
+        /// L3-07: velocidad de movimiento con el multiplicador del Milagro activo
+        /// (incluye la fatiga breve ×0,85). Sin gestor devuelve la velocidad base.
+        /// </summary>
+        public static float ApplyMiracleMoveMultiplier(float baseSpeed, VillaDelChef.Managers.MiracleManager miracleManager)
+        {
+            if (miracleManager == null) return baseSpeed;
+            return baseSpeed * miracleManager.GetActiveMultiplier("movespeed");
+        }
         public Vector2 walkBoundsMin = new Vector2(-13.5f, -21.5f);
         public Vector2 walkBoundsMax = new Vector2(73.5f, 41.5f);
 
@@ -103,7 +126,14 @@ namespace VillaDelChef.Characters
             ApplySelectedCharacterFromSave();
 
             // Garantizar que los límites de movimiento cubran toda la Plaza y el mundo de Vicuña
-            if (walkBoundsMax.x < 70f)
+            enVicuna = gameObject.scene.name == NPC.ShopTransitionManager.CitySceneName;
+            if (enVicuna && CameraController2D.TryGetCityBounds(out Rect zona))
+            {
+                // Reservar espacio para el radio y el desplazamiento de los pies.
+                walkBoundsMin = zona.min + Vector2.one * 0.5f;
+                walkBoundsMax = zona.max - Vector2.one * 0.5f;
+            }
+            else if (walkBoundsMax.x < 70f)
             {
                 walkBoundsMin = new Vector2(-13.5f, -21.5f);
                 walkBoundsMax = new Vector2(73.5f, 41.5f);
@@ -185,7 +215,7 @@ namespace VillaDelChef.Characters
                 var allChars = Resources.LoadAll<CharacterSO>("Characters");
                 if (allChars != null && allChars.Length > 0)
                 {
-                    characterSO = System.Array.Find(allChars, c => c != null && c.selectableAsPlayer) ?? allChars[0];
+                    characterSO = (System.Array.Find(allChars, c => c != null && c.selectableAsPlayer) is var characterSORef && characterSORef != null ? characterSORef : allChars[0]);
                     if (characterSO != null && SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
                     {
                         SaveManager.Instance.SaveData.selectedPlayerCharacterID = characterSO.characterID;
@@ -210,17 +240,78 @@ namespace VillaDelChef.Characters
                     animator.Rebind();
                     animator.Update(0f);
                 }
-                catch { }
+                catch (System.Exception ex)
+                {
+                    Debug.LogWarning($"[PlayerController] Fallo al reiniciar y evaluar el Animator del jugador: {ex.Message}");
+                }
             }
         }
 
+        public const float StickDeadzone = 0.2f;
+
+        /// <summary>
+        /// Aplica zona muerta radial al stick analógico y reescala el rango útil para evitar deriva.
+        /// </summary>
+        public static Vector2 ApplyStickDeadzone(Vector2 stick, float deadzone = StickDeadzone)
+        {
+            float mag = stick.magnitude;
+            if (mag <= deadzone) return Vector2.zero;
+            float scaled = Mathf.Clamp01((mag - deadzone) / Mathf.Max(0.0001f, 1f - deadzone));
+            return (stick / mag) * scaled;
+        }
+
+        private void OnEnable()
+        {
+#if ENABLE_INPUT_SYSTEM
+            UnityEngine.InputSystem.InputSystem.onDeviceChange -= HandleInputDeviceChange;
+            UnityEngine.InputSystem.InputSystem.onDeviceChange += HandleInputDeviceChange;
+#endif
+        }
+
+        private void OnDisable()
+        {
+#if ENABLE_INPUT_SYSTEM
+            UnityEngine.InputSystem.InputSystem.onDeviceChange -= HandleInputDeviceChange;
+#endif
+            ResetMovementInputState();
+        }
+
+        private void ResetMovementInputState()
+        {
+            moveInput = Vector2.zero;
+            velocidadActual = 0f;
+            isMoving = false;
+        }
+
+#if ENABLE_INPUT_SYSTEM
+        private void HandleInputDeviceChange(UnityEngine.InputSystem.InputDevice device, UnityEngine.InputSystem.InputDeviceChange change)
+        {
+            if (device is UnityEngine.InputSystem.Gamepad &&
+                (change == UnityEngine.InputSystem.InputDeviceChange.Disconnected ||
+                 change == UnityEngine.InputSystem.InputDeviceChange.Removed))
+            {
+                ResetMovementInputState();
+                UpdateAnimation(Vector2.zero);
+            }
+        }
+#endif
+
         private void Update()
         {
-            if (VillaDelChef.UI.UIInputFocusGuard.IsTextInputFocused ||
-                (VillaDelChef.UI.PhoneUIController.Instance != null && VillaDelChef.UI.PhoneUIController.Instance.BlocksWorldInput))
+            // Botón Y del gamepad: abre y cierra el teléfono incluso cuando el teléfono ya bloquea el mundo.
+            if (UIInputFocusGuard.IsGamepadNorthPressed() &&
+                !UIInputFocusGuard.IsTextInputFocused &&
+                !UIInputFocusGuard.KitchenBlocksInput &&
+                !UIInputFocusGuard.IsModalBlockingWorld &&
+                Time.timeScale > 0f &&
+                VillaDelChef.UI.PhoneUIController.Instance != null)
             {
-                moveInput = Vector2.zero;
-                isMoving = false;
+                VillaDelChef.UI.PhoneUIController.Instance.TogglePhone();
+            }
+
+            if (UIInputFocusGuard.BlocksWorldMovementAndCamera)
+            {
+                ResetMovementInputState();
                 UpdateAnimation(moveInput);
                 return;
             }
@@ -228,29 +319,35 @@ namespace VillaDelChef.Characters
             ReadMovementInput();
             UpdateAnimation(moveInput);
 
-            // Teclas de atajo de interacción rápida en PC (E o Enter) y Gamepad (Botón A / Botón 0)
-            if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.JoystickButton0))
+            var build = Building.BuildManager.Instance;
+            if (build != null && build.isBuildMode && build.HasSelection && !TutorialUI.ConsumesWorldSubmit)
+            {
+                bool place = Input.GetKeyDown(KeyCode.JoystickButton0);
+#if ENABLE_INPUT_SYSTEM
+                place |= UnityEngine.InputSystem.Gamepad.current?.buttonSouth.wasPressedThisFrame == true;
+#endif
+                if (place)
+                {
+                    build.SubmitPlacement();
+                    return;
+                }
+            }
+
+            // Teclas de atajo de interacción rápida en PC (E o Enter) y Gamepad (Botón A / Botón 0),
+            // combinadas en una sola comprobación para evitar doble interacción en el mismo frame.
+            bool submitAllowed = !VillaDelChef.UI.TutorialUI.ConsumesWorldSubmit;
+            bool interactPressed = Input.GetKeyDown(KeyCode.E) ||
+                ((Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.JoystickButton0)) && submitAllowed);
+#if ENABLE_INPUT_SYSTEM
+            if (submitAllowed && UnityEngine.InputSystem.Gamepad.current?.buttonSouth.wasPressedThisFrame == true)
+            {
+                interactPressed = true;
+            }
+#endif
+            if (interactPressed)
             {
                 TryInteractWithNearby();
             }
-
-#if ENABLE_INPUT_SYSTEM
-            if (UnityEngine.InputSystem.Gamepad.current != null)
-            {
-                var pad = UnityEngine.InputSystem.Gamepad.current;
-                if (pad.buttonSouth.wasPressedThisFrame)
-                {
-                    TryInteractWithNearby();
-                }
-                if (pad.buttonNorth.wasPressedThisFrame)
-                {
-                    if (VillaDelChef.UI.PhoneUIController.Instance != null)
-                    {
-                        VillaDelChef.UI.PhoneUIController.Instance.TogglePhone();
-                    }
-                }
-            }
-#endif
         }
 
         private void FixedUpdate()
@@ -258,13 +355,21 @@ namespace VillaDelChef.Characters
             MoveCharacter();
         }
 
+        /// <summary>
+        /// Orden de dibujo por profundidad según la posición Y de los pies.
+        /// Debe usarse en todos los personajes que caminan entre muebles.
+        /// </summary>
+        public static int GetDepthSortingOrder(float worldY)
+        {
+            return Mathf.Max(6, Mathf.RoundToInt(-worldY * 10f) + 10);
+        }
+
         private void LateUpdate()
         {
             // Sorting dinámico basado en la posición vertical para respetar profundidad frente a mesas y estaciones
             if (spriteRenderer != null)
             {
-                int depthOrder = Mathf.RoundToInt(-transform.position.y * 10f) + 10;
-                spriteRenderer.sortingOrder = Mathf.Max(6, depthOrder);
+                spriteRenderer.sortingOrder = GetDepthSortingOrder(transform.position.y);
             }
         }
 
@@ -286,12 +391,10 @@ namespace VillaDelChef.Characters
             if (UnityEngine.InputSystem.Gamepad.current != null)
             {
                 var pad = UnityEngine.InputSystem.Gamepad.current;
-                Vector2 stick = pad.leftStick.ReadValue();
-                if (stick.sqrMagnitude > 0.04f)
-                {
-                    h += stick.x;
-                    v += stick.y;
-                }
+                Vector2 stick = ApplyStickDeadzone(pad.leftStick.ReadValue());
+                h += stick.x;
+                v += stick.y;
+
                 Vector2 dpad = pad.dpad.ReadValue();
                 if (dpad.sqrMagnitude > 0.04f)
                 {
@@ -303,10 +406,20 @@ namespace VillaDelChef.Characters
 
             try
             {
-                h += Input.GetAxisRaw("Horizontal");
-                v += Input.GetAxisRaw("Vertical");
+                Vector2 legacyAxis = ApplyStickDeadzone(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")));
+                h += legacyAxis.x;
+                v += legacyAxis.y;
             }
-            catch { }
+            catch (System.Exception)
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                if (!warnedLegacyAxes)
+                {
+                    warnedLegacyAxes = true;
+                    Debug.LogWarning("[PlayerController] No se pudieron leer los ejes legacy Horizontal y Vertical.");
+                }
+#endif
+            }
 
             if (touchMoveInput.sqrMagnitude > 0.01f)
             {
@@ -324,6 +437,10 @@ namespace VillaDelChef.Characters
             }
 
             isMoving = moveInput.sqrMagnitude > 0.01f;
+            if (!isMoving)
+            {
+                moveInput = Vector2.zero;
+            }
 
             // Si el jugador pulsa teclas para moverse, la cámara reanuda el seguimiento suave automáticamente
             if (isMoving && CameraController2D.Instance != null && !CameraController2D.Instance.isFollowing)
@@ -334,16 +451,27 @@ namespace VillaDelChef.Characters
 
         private void MoveCharacter()
         {
+            float velocidad = moveSpeed;
+            if (enVicuna)
+            {
+                // Acelerar al caminar y detenerse sin derrape al soltar el control.
+                velocidadActual = moveInput == Vector2.zero ? 0f :
+                    Mathf.MoveTowards(velocidadActual, VelocidadParaEscena(gameObject.scene.name),
+                        aceleracionExterior * Time.fixedDeltaTime);
+                velocidad = velocidadActual;
+            }
+            // L3-07: el Milagro activo acelera (o la fatiga breve frena) al chef.
+            velocidad = ApplyMiracleMoveMultiplier(velocidad, VillaDelChef.Managers.MiracleManager.Instance);
             if (rb != null)
             {
-                Vector2 targetPos = rb.position + moveInput * (moveSpeed * Time.fixedDeltaTime);
+                Vector2 targetPos = rb.position + moveInput * (velocidad * Time.fixedDeltaTime);
                 targetPos.x = Mathf.Clamp(targetPos.x, walkBoundsMin.x, walkBoundsMax.x);
                 targetPos.y = Mathf.Clamp(targetPos.y, walkBoundsMin.y, walkBoundsMax.y);
                 rb.MovePosition(targetPos);
             }
             else
             {
-                Vector3 targetPos = transform.position + (Vector3)(moveInput * (moveSpeed * Time.fixedDeltaTime));
+                Vector3 targetPos = transform.position + (Vector3)(moveInput * (velocidad * Time.fixedDeltaTime));
                 targetPos.x = Mathf.Clamp(targetPos.x, walkBoundsMin.x, walkBoundsMax.x);
                 targetPos.y = Mathf.Clamp(targetPos.y, walkBoundsMin.y, walkBoundsMax.y);
                 transform.position = targetPos;
@@ -391,6 +519,8 @@ namespace VillaDelChef.Characters
 
         public void TryInteractWithNearby()
         {
+            if (UIInputFocusGuard.KitchenBlocksInput) return;
+            if (Building.BuildManager.Instance != null && Building.BuildManager.Instance.isBuildMode) return;
             // Radio de interacción de 1.2 unidades alrededor de los pies del personaje
             Vector2 checkPos = (Vector2)transform.position + new Vector2(0f, -0.2f);
             int hitCount = Physics2D.OverlapCircle(checkPos, 1.2f, ContactFilter2D.noFilter, _interactOverlapBuffer);
@@ -418,7 +548,8 @@ namespace VillaDelChef.Characters
 
             if (bestInteractable != null)
             {
-                bestInteractable.Interact();
+                // H-16: reabrir el panel de una estación en preparación (OnInteract solo lo abre en Idle).
+                if (!CookStationUI.TryReopenPreparation(bestInteractable as CookingStation)) bestInteractable.Interact();
             }
         }
 

@@ -15,24 +15,43 @@ namespace VillaDelChef.Tests
         private GameObject host;
         private CustomRadioManager radio;
         private string playbackError;
-        private bool previousEnterPlayModeOptionsEnabled;
-        private UnityEditor.EnterPlayModeOptions previousEnterPlayModeOptions;
         private bool createdHost;
+        private bool redirectedSave;
+        // SessionState sobrevive a la recarga de dominio. -1 indica que no iniciamos la transición.
+        private const string OptionsKey = "VillaDelChef.RadioElquiFunctionalQA.PreviousOptionsEnabled";
+
+        private void RecordPlaybackError(string message) => playbackError = message;
 
         [UnitySetUp]
         public IEnumerator SetUp()
         {
-            // La QA de red necesita un domain reload real: con "Reload Domain"
-            // desactivado, UnityWebRequest puede quedar esperando indefinidamente.
-            previousEnterPlayModeOptionsEnabled = UnityEditor.EditorSettings.enterPlayModeOptionsEnabled;
-            previousEnterPlayModeOptions = UnityEditor.EditorSettings.enterPlayModeOptions;
+            if (Application.isBatchMode)
+                Assert.Ignore("La QA de radio requiere reproducción en tiempo real fuera de batchmode.");
+            if (AudioSettings.outputSampleRate <= 0 ||
+                Array.Exists(System.Environment.GetCommandLineArgs(), arg => string.Equals(arg, "-noaudio", StringComparison.OrdinalIgnoreCase)))
+                Assert.Ignore("No hay salida de audio habilitada.");
+
+            Assert.That(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode, Is.False,
+                "La QA de radio debe comenzar en Edit Mode.");
+            // La QA de red necesita una recarga de dominio real.
+            UnityEditor.SessionState.SetInt(OptionsKey, UnityEditor.EditorSettings.enterPlayModeOptionsEnabled ? 1 : 0);
             UnityEditor.EditorSettings.enterPlayModeOptionsEnabled = false;
             yield return new EnterPlayMode();
-            yield return null;
+            Assert.That(Application.isPlaying, Is.True, "No se pudo entrar en Play Mode.");
 
+            // Una frecuencia configurada no garantiza que el dispositivo esté procesando audio.
+            double startDsp = AudioSettings.dspTime;
+            double deadline = Time.realtimeSinceStartupAsDouble + 2;
+            while (AudioSettings.dspTime <= startDsp && Time.realtimeSinceStartupAsDouble < deadline)
+                yield return null;
+            if (AudioSettings.dspTime <= startDsp)
+                Assert.Ignore("El reloj DSP no avanza. Se necesita una salida de audio activa.");
+
+            playbackError = null;
             // Redirigir el save a un archivo temporal para blindar los datos del usuario real
             VillaDelChef.Save.SaveManager.SetSaveFilePathForTests(
                 System.IO.Path.Combine(Application.temporaryCachePath, "radio_qa_save.json"));
+            redirectedSave = true;
 
             // La carga de la escena de arranque puede destruir objetos creados en la
             // escena activa y cortar la corrutina remota. El host de QA se conserva
@@ -45,31 +64,49 @@ namespace VillaDelChef.Tests
             else
             {
                 host = new GameObject("RadioElquiTimelineFunctionalQA");
+                createdHost = true;
                 UnityEngine.Object.DontDestroyOnLoad(host);
                 if (UnityEngine.Object.FindAnyObjectByType<AudioListener>() == null)
                 {
                     host.AddComponent<AudioListener>();
                 }
                 radio = host.AddComponent<CustomRadioManager>();
-                createdHost = true;
             }
-            radio.OnPlaybackError += message => playbackError = message;
+            radio.OnPlaybackError += RecordPlaybackError;
             yield return null;
         }
 
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            VillaDelChef.Save.SaveManager.ClearSaveFilePathForTests();
-            if (radio != null) radio.StopRadio();
-            if (createdHost && host != null) UnityEngine.Object.Destroy(host);
-            host = null;
-            radio = null;
-            createdHost = false;
-            yield return null;
-            yield return new ExitPlayMode();
-            UnityEditor.EditorSettings.enterPlayModeOptionsEnabled = previousEnterPlayModeOptionsEnabled;
-            UnityEditor.EditorSettings.enterPlayModeOptions = previousEnterPlayModeOptions;
+            int previous = UnityEditor.SessionState.GetInt(OptionsKey, -1);
+            if (previous < 0) yield break;
+
+            try
+            {
+                if (redirectedSave)
+                {
+                    VillaDelChef.Save.SaveManager.ClearSaveFilePathForTests();
+                    redirectedSave = false;
+                }
+                if (radio != null)
+                {
+                    radio.OnPlaybackError -= RecordPlaybackError;
+                    radio.StopRadio();
+                }
+                if (createdHost && host != null) UnityEngine.Object.Destroy(host);
+                host = null;
+                radio = null;
+                createdHost = false;
+            }
+            finally
+            {
+                UnityEditor.EditorSettings.enterPlayModeOptionsEnabled = previous != 0;
+                UnityEditor.SessionState.EraseInt(OptionsKey);
+            }
+
+            if (UnityEditor.EditorApplication.isPlaying && UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)
+                yield return new ExitPlayMode();
         }
 
         [UnityTest]
@@ -94,11 +131,6 @@ namespace VillaDelChef.Tests
             });
 
             yield return WaitUntilLoaded(30f);
-            if (Application.isBatchMode && radio.PlaybackDuration <= 0f)
-            {
-                Assert.Ignore("El entorno -batchmode no cuenta con hardware de audio activo en esta plataforma; prueba de avance omitida.");
-            }
-
             Assert.That(radio.PlaybackDuration, Is.GreaterThan(5f), "La duración del audio local debe ser superior a 5 segundos.");
             Assert.That(radio.CanSeek, Is.True, "El reproductor debe permitir desplazamiento (seek) en audio local.");
             

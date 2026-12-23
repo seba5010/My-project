@@ -1,0 +1,41 @@
+﻿EXIT 1 (model opencode/subq-savant-1.4-free)
+-- `Assets/_Projet/Scripts/Core/Editor/MobileLayoutEditModeTests.cs` (NUEVO): 15 casos EditMode (2400x1080 y 
+1920x1080) de anclas, fuentes ÔëÑ 14 sin divisi├│n por escala, fila del dock sin tapar tel├®fono/joystick/acci├│n, 
+tracker y modal de nivel sin solape con reloj/PAUSA, resumen del d├¡a y R32.
++- `Assets/_Projet/Scripts/Core/Editor/MobileLayoutEditModeTests.cs` (NUEVO): 14 casos EditMode (2400x1080 y 
+1920x1080) de anclas, fuentes ÔëÑ 14 sin divisi├│n por escala, fila del dock sin tapar tel├®fono/joystick/acci├│n, 
+tracker y modal de nivel sin solape con reloj/PAUSA, resumen del d├¡a y R32.
+ - `Assets/_Projet/Scripts/Core/Editor/PhoneShopAndHUDRefinementEditModeTests.cs`: expectativa de comandas a `148 + 
+CardHeight + 8` por el nuevo apilado.
+ - `Reports/L4_12/AGY/VDC-L4-03.md`: informe con archivo:l├¡nea de la auditor├¡a y hallazgos pendientes de decisi├│n.
+ 
+ What was done:
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/Editor/MobileLayoutEditModeTests.cs [90m[limit=16, offset=162][0m
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=479][0m
+> build ┬À subq-savant-1.4-free
+He terminado la tarjeta VDC-L4-03. Resumen de la entrega:
+
+## Auditor├¡a (reglas 11, 12, 22/R28 y 26/R32)
+
+- **Cumpl├¡an ya:** `TouchInputManager` (R32: toque iniciado sobre UI marca `touchStartedOnUI` y nunca panea ni hace zoom, `ProcessSingleTouch` en `TouchInputManager.cs:414-439`), `CameraController2D` (bloquea rueda/pan sobre UI o con foco de texto), `UIInputFocusGuard`, `QuestHUDTrackerUI` (14 pt m├¡nimo, esquina derecha, barra anclada a `Vector2.zero`), `LevelUpModalUI` (440x226 arriba-derecha, textos 26/18/17 con m├¡nimo 14), `DaySummaryUI` (abajo-centro, m├¡nimo 14) y `MobileTouchControlsUI` (joystick abajo-izquierda, acci├│n abajo-derecha, ocultos en PC).
+- **Corregido:**
+  1. `DayNightClockUI.cs:303-304` ÔÇö texto de d├¡a de **11 ÔåÆ 14 pt**.
+  2. `RestaurantHUDPresentation.cs:216-238` ÔÇö las comandas compart├¡an anclaje exacto con el tracker; ahora se apilan debajo (y se actualiz├│ la expectativa en `PhoneShopAndHUDRefinementEditModeTests.cs:112-115`).
+  3. `RestaurantHUDPresentation.cs:224` ÔÇö el offset del tracker no se convert├¡a a unidades de referencia: con `scaleFactor Ôëê 0.67` (720p) quedaba dentro de la barra superior. Ahora usa `unitsPerPixel`.
+  4. `RestaurantHUDPresentation.cs:181-197` ÔÇö en m├│vil 20:9 (2400x1080) el dock ca├¡a en la columna de escritorio por el umbral `width < 1400`; ahora todo m├│vil usa la **fila inferior centrada**.
+  5. `RestaurantHUDPresentation.cs:135,168` ÔÇö reservas de pesta├▒a del tel├®fono y de PAUSA escaladas por `canvas.scaleFactor` (a 2400x1080 f├¡sico el reloj se solapaba ~6 px con PAUSA).
+  6. `SafeAreaFitter.cs:30-32` ÔÇö guarda contra `Screen.width/height <= 0` (anclas NaN en batchmode).
+- **Desviaci├│n documentada, sin revertir:** el dock real es `CONSTRUIR / ALMAC├ëN / INVENTARIO` con `MISIONES` desactivado desde antes (fijado por pruebas verdes y `P0PlayModeRuntimeUat`), aunque la regla 11 nombre `CONSTRUIR / INVENTARIO / MISIONES`. Requiere decisi├│n de direcci├│n; no se revirti├│ unilateralmente.
+
+## Pruebas
+
+`Assets/_Projet/Scripts/Core/Editor/MobileLayoutEditModeTests.cs` (nueva, categor├¡a `VDC_L4_03_MOBILE_LAYOUT`): 10 m├®todos / 14 casos simulando 2400x1080 y 1920x1080 que verifican anclas, fuentes ÔëÑ 14 sin cambios al variar la escala, fila del dock sin tapar tel├®fono/joystick/acci├│n, tracker y modal de nivel sin solape con reloj/PAUSA, resumen del d├¡a y R32. `NOT_RUN`: no se compil├│ ni ejecut├│ Unity en esta sesi├│n (regla del brief).
+
+## Entregables
+
+- `Reports/L4_12/AGY/VDC-L4-03.md` (informe con archivo:l├¡nea)
+- Entrada agregada al final de `Assets/_Projet/Documentation/AI_SESSION_LOG.md`
+- Sin commit, sin push, sin tocar escenas, arte, `.meta`, `SaveData.cs` ni los archivos de otras instancias.

@@ -19,8 +19,8 @@ MonoBehaviour:
   prefab: {fileID: 0}
   useExplicitCraftStation: 0
   craftStationType: 0
-  useExplicitCookingStation: 0
-  cookingStationType: 0
+  useExplicitCookingStation: 1
+  cookingStationType: 5
   requiresWorkSurface: 0
   workSurfaceSlots: 2
   kitchenUtility: 
@@ -47,7 +47,7 @@ MonoBehaviour:
   spriteFront: {fileID: 21300000, guid: 1adafe62c8f777e216ef102641fab827, type: 3}
   spriteBack: {fileID: 21300000, guid: 950904f342fa82b7712921b3326421e7, type: 3}
   spriteSideRight: {fileID: 21300000, guid: bbc0e0d750f701af8ca568dc0edcf594, type: 3}
-  spriteSideLeft: {fileID: 0}
+  spriteSideLeft: {fileID: 21300000, guid: 46454f0f0f1d417c9287ebc29c0fdd48, type: 3}
   cost: 8130
   sellPrice: 4065
   unlockLevel: 1

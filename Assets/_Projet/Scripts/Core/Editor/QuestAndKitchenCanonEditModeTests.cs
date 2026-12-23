@@ -108,7 +108,7 @@ namespace VillaDelChef.EditorTests
                 "Station_Fregadero Doble",
                 "Station_Cocina a Gas",
                 "Station_Parrilla de Hierro",
-                "Station_Horno a la Piedra",
+                "Station_MesonSur",
                 "Station_Horno Industrial",
                 "Station_Freidora Profesional",
                 "Station_Refrigerador Alto",
@@ -151,7 +151,7 @@ namespace VillaDelChef.EditorTests
                 "Station_Freidora Profesional",
                 "Station_Parrilla de Hierro",
                 "Station_Horno Industrial",
-                "Station_Horno a la Piedra",
+                "Station_MesonSur",
                 "DeliveryCounter"
             };
 

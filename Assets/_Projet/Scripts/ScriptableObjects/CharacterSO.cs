@@ -82,6 +82,9 @@ namespace VillaDelChef.ScriptableObjects
         [Tooltip("64 frames canónicos de movimientos_rnormal (orden Y descendente, X ascendente: 16 filas x 4 columnas)")]
         public Sprite[] normalMovementSprites = new Sprite[0];
 
+        [Tooltip("Margen inferior en reposo horizontal (izquierda, derecha), en pixeles. El paseo requiere el mismo apoyo que Walk.")]
+        public Vector2Int menuIdleSolePixels = new Vector2Int(6, 6);
+
         [Header("Chibi Mold Fallback (Decisión 46)")]
         [Tooltip("Habilita el reemplazo automático por fotogramas del Molde Chibi si una pose o animación no está disponible en la hoja del personaje.")]
         public bool enableChibiMoldFallback = true;
@@ -209,6 +212,30 @@ namespace VillaDelChef.ScriptableObjects
         /// Returns the dialogue modifiers for this character.
         /// </summary>
         public CharacterDialogueModifiers GetDialogueModifiers() => dialogueModifiers;
+
+        /// <summary>
+        /// Resuelve un CharacterSO por su ID guardado, tolerando diferencias de mayúsculas
+        /// y partidas antiguas que almacenaron el nombre del asset en vez del characterID canónico.
+        /// Devuelve null si el id está vacío o no hay coincidencia.
+        /// </summary>
+        public static CharacterSO ResolveByID(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id)) return null;
+
+            string normalizedID = id.Trim();
+            CharacterSO direct = Resources.Load<CharacterSO>($"Characters/{normalizedID}");
+            if (direct != null) return direct;
+
+            foreach (CharacterSO candidate in Resources.LoadAll<CharacterSO>("Characters"))
+            {
+                if (candidate == null) continue;
+                if (string.Equals(candidate.characterID, normalizedID, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(candidate.name, normalizedID, StringComparison.OrdinalIgnoreCase))
+                    return candidate;
+            }
+
+            return null;
+        }
 
         public bool HasValidWalkAndIdle() => HasValidWalkAndIdle(out _);
 
@@ -532,66 +559,174 @@ namespace VillaDelChef.ScriptableObjects
             return GetActionFrames(action, (CharacterDirection)direction);
         }
 
-        /// <summary>
-        /// Retorna el sprite de preview correspondiente al vestuario solicitado.
-        /// Si allowCrossOutfitFallback es false (obligatorio para Customers), nunca se mezclan prendas de chef con ropa normal.
-        /// </summary>
+        [NonSerialized] private Dictionary<RuntimeAnimatorController, Sprite> chefIdleFrames;
+        [NonSerialized] private HashSet<CharacterOutfit> warnedOutfits;
+
+        // La hoja reconstruida vive fuera de Resources. El clip del uniforme mantiene
+        // la referencia al sub-sprite importado también en el reproductor.
+        internal Sprite GetIdleSprite(CharacterOutfit outfit)
+        {
+            if (outfit == CharacterOutfit.Normal)
+                return normalMovementSprites != null && normalMovementSprites.Length > 0
+                    ? normalMovementSprites[0] : null;
+
+            var controller = AnimatorFor(outfit);
+            if (controller == null ||
+                (controller is AnimatorOverrideController overrides && overrides.runtimeAnimatorController == null))
+                return null;
+
+            string sheet = outfit == CharacterOutfit.ChefBlack
+                ? "movimientos_rnchef_reconstructed_" : "movimientos_rbchef_reconstructed_";
+            if (chefIdleFrames != null && chefIdleFrames.TryGetValue(controller, out var cached) &&
+                cached != null && cached.name.StartsWith(sheet, StringComparison.Ordinal))
+                return cached;
+
+            foreach (var clip in EnumerateIdleDownClips(controller))
+            {
+                Sprite frame = ExtractIdleSpriteFromClip(clip, sheet);
+                if (frame == null || !frame.name.StartsWith(sheet, StringComparison.Ordinal)) continue;
+                chefIdleFrames ??= new Dictionary<RuntimeAnimatorController, Sprite>();
+                chefIdleFrames[controller] = frame;
+                return frame;
+            }
+            return null;
+        }
+
+        private static IEnumerable<AnimationClip> EnumerateIdleDownClips(RuntimeAnimatorController controller)
+        {
+            if (controller is AnimatorOverrideController overrideController)
+            {
+                var overrides = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+                overrideController.GetOverrides(overrides);
+                for (int i = 0; i < overrides.Count; i++)
+                {
+                    var key = overrides[i].Key;
+                    var value = overrides[i].Value != null ? overrides[i].Value : key;
+                    if (value == null) continue;
+                    if ((key != null && key.name == "Idle_Down") || value.name == "Idle_Down")
+                        yield return value;
+                }
+                yield break;
+            }
+
+            var clips = controller.animationClips;
+            if (clips == null) yield break;
+            for (int i = 0; i < clips.Length; i++)
+            {
+                var clip = clips[i];
+                if (clip != null && clip.name == "Idle_Down")
+                    yield return clip;
+            }
+        }
+
+        private static Sprite ExtractIdleSpriteFromClip(AnimationClip clip, string sheetPrefix)
+        {
+            if (clip == null) return null;
+
+#if UNITY_EDITOR
+            var bindings = UnityEditor.AnimationUtility.GetObjectReferenceCurveBindings(clip);
+            for (int i = 0; i < bindings.Length; i++)
+            {
+                var binding = bindings[i];
+                if (binding.type != typeof(SpriteRenderer) || binding.propertyName != "m_Sprite")
+                    continue;
+
+                var keys = UnityEditor.AnimationUtility.GetObjectReferenceCurve(clip, binding);
+                if (keys == null) continue;
+
+                for (int k = 0; k < keys.Length; k++)
+                {
+                    if (keys[k].value is Sprite sprite &&
+                        sprite != null &&
+                        sprite.name.StartsWith(sheetPrefix, StringComparison.Ordinal))
+                    {
+                        return sprite;
+                    }
+                }
+            }
+            return null;
+#else
+            var sample = new GameObject("CharacterSO.Idle") { hideFlags = HideFlags.HideAndDontSave };
+            try
+            {
+                var renderer = sample.AddComponent<SpriteRenderer>();
+                renderer.enabled = false;
+                clip.SampleAnimation(sample, 0f);
+                var frame = renderer.sprite;
+                return frame != null && frame.name.StartsWith(sheetPrefix, StringComparison.Ordinal)
+                    ? frame : null;
+            }
+            finally
+            {
+                if (Application.isPlaying) Destroy(sample);
+                else DestroyImmediate(sample);
+            }
+#endif
+        }
+
+        private Sprite PreviewFor(CharacterOutfit outfit)
+        {
+            Sprite preview = outfit switch
+            {
+                CharacterOutfit.ChefBlack => blackChefPreview,
+                CharacterOutfit.ChefWhite => whiteChefPreview,
+                _ => normalPreview
+            };
+            return preview != null ? preview : GetIdleSprite(outfit);
+        }
+
+        private RuntimeAnimatorController AnimatorFor(CharacterOutfit outfit) => outfit switch
+        {
+            CharacterOutfit.ChefBlack => blackChefAnimator,
+            CharacterOutfit.ChefWhite => whiteChefAnimator,
+            _ => normalAnimator
+        };
+
+        // La consulta estricta del selector y los clientes nunca entra en este método.
+        private T CrossOutfitFallback<T>(CharacterOutfit requested, Func<CharacterOutfit, T> resolve,
+            out CharacterOutfit backup)
+            where T : UnityEngine.Object
+        {
+            backup = requested == CharacterOutfit.ChefBlack
+                ? CharacterOutfit.ChefWhite : CharacterOutfit.ChefBlack;
+            var resource = resolve(backup);
+            if (resource == null)
+            {
+                backup = requested == CharacterOutfit.Normal ? CharacterOutfit.ChefWhite : CharacterOutfit.Normal;
+                resource = resolve(backup);
+            }
+
+            warnedOutfits ??= new HashSet<CharacterOutfit>();
+            if (warnedOutfits.Add(requested))
+            {
+                string result = resource != null ? $"Respaldo: {backup}." : "Sin respaldo disponible.";
+                Debug.LogWarning($"[CharacterSO] {characterID}: falta {typeof(T).Name} de {requested}. {result}", this);
+            }
+            if (resource == null) backup = requested;
+            return resource;
+        }
+
         public Sprite GetPreviewSprite(CharacterOutfit outfit, bool allowCrossOutfitFallback = true)
         {
-            switch (outfit)
-            {
-                case CharacterOutfit.ChefBlack:
-                    if (blackChefPreview != null) return blackChefPreview;
-                    return allowCrossOutfitFallback ? (whiteChefPreview != null ? whiteChefPreview : normalPreview) : null;
-                case CharacterOutfit.ChefWhite:
-                    if (whiteChefPreview != null) return whiteChefPreview;
-                    return allowCrossOutfitFallback ? (blackChefPreview != null ? blackChefPreview : normalPreview) : null;
-                case CharacterOutfit.Normal:
-                default:
-                    if (normalPreview != null) return normalPreview;
-                    // REGLA CRÍTICA: Los clientes NUNCA usan ropa de chef. Si allowCrossOutfitFallback es false, retornar null.
-                    return allowCrossOutfitFallback ? (blackChefPreview != null ? blackChefPreview : whiteChefPreview) : null;
-            }
+            var preview = PreviewFor(outfit);
+            return preview != null || !allowCrossOutfitFallback
+                ? preview : CrossOutfitFallback(outfit, PreviewFor, out _);
         }
 
-        /// <summary>
-        /// Retorna el Animator Controller correspondiente al vestuario solicitado.
-        /// Si allowCrossOutfitFallback es false (obligatorio para Customers), nunca se asigna un animador de chef a comensales.
-        /// </summary>
-        public RuntimeAnimatorController GetAnimator(CharacterOutfit outfit, bool allowCrossOutfitFallback = true)
+        public RuntimeAnimatorController GetAnimator(CharacterOutfit outfit, bool allowCrossOutfitFallback = true) =>
+            GetAnimator(outfit, allowCrossOutfitFallback, out _);
+
+        internal RuntimeAnimatorController GetAnimator(CharacterOutfit outfit, bool allowCrossOutfitFallback,
+            out CharacterOutfit appliedOutfit)
         {
-            switch (outfit)
-            {
-                case CharacterOutfit.ChefBlack:
-                    if (blackChefAnimator != null) return blackChefAnimator;
-                    return allowCrossOutfitFallback ? (whiteChefAnimator != null ? whiteChefAnimator : normalAnimator) : null;
-                case CharacterOutfit.ChefWhite:
-                    if (whiteChefAnimator != null) return whiteChefAnimator;
-                    return allowCrossOutfitFallback ? (blackChefAnimator != null ? blackChefAnimator : normalAnimator) : null;
-                case CharacterOutfit.Normal:
-                default:
-                    if (normalAnimator != null) return normalAnimator;
-                    // REGLA CRÍTICA: Los clientes NUNCA usan animaciones de chef. Si allowCrossOutfitFallback es false, retornar null.
-                    return allowCrossOutfitFallback ? (blackChefAnimator != null ? blackChefAnimator : whiteChefAnimator) : null;
-            }
+            appliedOutfit = outfit;
+            var controller = AnimatorFor(outfit);
+            return controller != null || !allowCrossOutfitFallback
+                ? controller : CrossOutfitFallback(outfit, AnimatorFor, out appliedOutfit);
         }
 
-        /// <summary>
-        /// Comprueba si el vestuario solicitado está completamente implementado (Sprite Preview no nulo y Animator Controller no nulo)
-        /// sin permitir sustituciones de otros trajes.
-        /// </summary>
-        public bool HasCompleteOutfit(CharacterOutfit outfit)
-        {
-            switch (outfit)
-            {
-                case CharacterOutfit.ChefBlack:
-                    return blackChefPreview != null && blackChefAnimator != null;
-                case CharacterOutfit.ChefWhite:
-                    return whiteChefPreview != null && whiteChefAnimator != null;
-                case CharacterOutfit.Normal:
-                default:
-                    return normalPreview != null && normalAnimator != null;
-            }
-        }
+        // Un fotograma propio recuperado sirve como vista previa. Otro traje nunca habilita la selección.
+        public bool HasCompleteOutfit(CharacterOutfit outfit) =>
+            AnimatorFor(outfit) != null && PreviewFor(outfit) != null;
     }
 }

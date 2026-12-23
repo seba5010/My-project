@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using VillaDelChef.Building;
+using VillaDelChef.Characters;
 using VillaDelChef.Core;
 using VillaDelChef.Restaurant;
 using VillaDelChef.UI;
@@ -9,6 +10,10 @@ namespace VillaDelChef.PlayerInput
 {
     public class CameraController2D : MonoBehaviour
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private static bool warnedLegacyScroll;
+#endif
+
         public static CameraController2D Instance { get; private set; }
 
         [Header("Target Camera")]
@@ -18,11 +23,35 @@ namespace VillaDelChef.PlayerInput
         public Transform targetToFollow;
         public bool isFollowing = true;
         public Vector2 followOffset = Vector2.zero;
+        private float _nextPlayerSearchTime;
+        private const float PlayerSearchRetryInterval = 1f;
 
         [Header("Zoom Bounds")]
         public float minZoom = 3.5f;
         public float maxZoom = 12f;
         public float defaultZoom = 7.5f;
+        [SerializeField, Min(0.1f)] private float zoomExterior = 9f;
+        public float ZoomExterior => Mathf.Clamp(zoomExterior, minZoom, maxZoom);
+        private bool enVicuna;
+        private bool IsCameraInputBlocked => UIInputFocusGuard.BlocksWorldMovementAndCamera;
+        // Guard unificado (R36): bloquea cámara si teléfono, cocina o texto están activos (modo construcción permite pan/zoom libre fuera de UI/mueble).
+        // Fin guard unificado R36.
+
+        internal static bool TryGetCityBounds(out Rect zona)
+        {
+            zona = default;
+            var raiz = GameObject.Find("WorldBounds_Vicuna2026");
+            if (raiz == null) return false;
+            BoxCollider2D Borde(string lado) =>
+                (raiz.transform.Find("WorldBounds_" + lado) is var transformRef && transformRef != null ? transformRef.GetComponent<BoxCollider2D>() : null);
+            var oeste = Borde("West");
+            var este = Borde("East");
+            var sur = Borde("South");
+            var norte = Borde("North");
+            if (!oeste || !este || !sur || !norte) return false;
+            zona = Rect.MinMaxRect(oeste.bounds.max.x, sur.bounds.max.y, este.bounds.min.x, norte.bounds.min.y);
+            return zona.width > 1f && zona.height > 1f;
+        }
         public float zoomSpeed = 0.08f;
 
         [Header("Pan Settings")]
@@ -102,6 +131,20 @@ namespace VillaDelChef.PlayerInput
 
         private void Start()
         {
+            enVicuna = gameObject.scene.name == NPC.ShopTransitionManager.CitySceneName;
+            if (enVicuna)
+            {
+                isFollowing = true;
+                followOffset = Vector2.zero;
+                defaultZoom = targetZoom = ZoomExterior;
+                if (targetCamera != null) targetCamera.orthographicSize = targetZoom;
+                if (TryGetCityBounds(out Rect zona))
+                {
+                    useCustomBounds = true;
+                    minBounds = zona.min;
+                    maxBounds = zona.max;
+                }
+            }
             if (dynamicRoomBounds)
             {
                 useCustomBounds = true;
@@ -134,10 +177,15 @@ namespace VillaDelChef.PlayerInput
             // Si el target se perdió o aún no se encontraba, intentar enlazarlo
             if (targetToFollow == null)
             {
-                FindAndFollowPlayer(snapImmediately: true);
+                if (Time.unscaledTime >= _nextPlayerSearchTime)
+                {
+                    _nextPlayerSearchTime = Time.unscaledTime + PlayerSearchRetryInterval;
+                    FindAndFollowPlayer(snapImmediately: true);
+                }
             }
 
             // Zoom directo con la rueda del ratón en PC
+            if (IsCameraInputBlocked) return;
             HandleMouseWheelZoom();
 
             // Tecla de acceso rápido para re-centrar la cámara en el personaje (Espacio o C)
@@ -172,6 +220,7 @@ namespace VillaDelChef.PlayerInput
 
             // Interpolación de zoom (zoom suave)
             targetCamera.orthographicSize = Mathf.Lerp(targetCamera.orthographicSize, targetZoom, Time.deltaTime * panDamping);
+            if (enVicuna) transform.position = PosicionAcotada(transform.position);
         }
 
         private void HandleMouseWheelZoom()
@@ -200,7 +249,16 @@ namespace VillaDelChef.PlayerInput
                     scroll = Input.GetAxis("Mouse ScrollWheel");
                 }
             }
-            catch { }
+            catch (System.Exception)
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                if (!warnedLegacyScroll)
+                {
+                    warnedLegacyScroll = true;
+                    Debug.LogWarning("[CameraController2D] No se pudo leer Mouse ScrollWheel con la entrada legacy.");
+                }
+#endif
+            }
 
             if (Mathf.Abs(scroll) > 0.01f)
             {
@@ -212,12 +270,22 @@ namespace VillaDelChef.PlayerInput
 
         public void FindAndFollowPlayer(bool snapImmediately = false)
         {
-            GameObject player = GameObject.FindWithTag("Player")
-                             ?? GameObject.Find("PlayerAvatar_Chef")
-                             ?? GameObject.Find("PlayerAvatar");
-            if (player != null)
+            Transform playerTransform = null;
+            if (PlayerController.Instance != null)
             {
-                SetTarget(player.transform, snapImmediately);
+                playerTransform = PlayerController.Instance.transform;
+            }
+            else
+            {
+                GameObject player = (GameObject.FindWithTag("Player") is var gameObjectRef && gameObjectRef != null ? gameObjectRef
+                                 : (GameObject.Find("PlayerAvatar_Chef") is var gameObjectRef2 && gameObjectRef2 != null ? gameObjectRef2
+                                 : GameObject.Find("PlayerAvatar")));
+                if (player != null) playerTransform = player.transform;
+            }
+
+            if (playerTransform != null)
+            {
+                SetTarget(playerTransform, snapImmediately);
             }
         }
 
@@ -261,6 +329,7 @@ namespace VillaDelChef.PlayerInput
 
         public void Pan(Vector2 deltaWorld)
         {
+            if (IsCameraInputBlocked) return;
             // Al arrastrar manualmente la cámara para explorar el mapa, pausamos el seguimiento automático
             isFollowing = false;
             targetPosition -= new Vector3(deltaWorld.x * panSpeed, deltaWorld.y * panSpeed, 0f);
@@ -269,6 +338,7 @@ namespace VillaDelChef.PlayerInput
 
         public void Zoom(float deltaZoom)
         {
+            if (IsCameraInputBlocked) return;
             targetZoom = Mathf.Clamp(targetZoom - deltaZoom * zoomSpeed, minZoom, maxZoom);
             ClampPosition();
         }
@@ -371,6 +441,11 @@ namespace VillaDelChef.PlayerInput
 
         private void ClampPosition()
         {
+            targetPosition = PosicionAcotada(targetPosition);
+        }
+
+        private Vector3 PosicionAcotada(Vector3 targetPosition)
+        {
             float vertExtent = (targetCamera != null && targetCamera.orthographic) ? targetCamera.orthographicSize : targetZoom;
             float aspect = (targetCamera != null && targetCamera.aspect > 0.01f) ? targetCamera.aspect : (16f / 9f);
             float horzExtent = vertExtent * aspect;
@@ -397,6 +472,7 @@ namespace VillaDelChef.PlayerInput
             {
                 targetPosition.y = Mathf.Clamp(targetPosition.y, minY, maxY);
             }
+            return targetPosition;
         }
     }
 }

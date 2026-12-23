@@ -1,0 +1,10 @@
+﻿EXIT 1 (model nvidia/moonshotai/kimi-k3.1-pro)
+opencode.exe : [0m
+En C:\Users\seba5\AppData\Roaming\npm\opencode.ps1: 12 Carácter: 12
++   $input | & "$basedir/node_modules/@opencode/cli/bin/opencode.exe"   ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([0m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+> build ┬À moonshotai/kimi-k3.1-pro
+[91m[1mError: [0mProvider request failed with HTTP 401: Unauthorized access

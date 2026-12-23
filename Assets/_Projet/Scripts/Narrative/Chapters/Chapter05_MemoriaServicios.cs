@@ -59,7 +59,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 totalPlatosServidos = save.totalPlatosServidos >= 0 ? save.totalPlatosServidos : 0;
@@ -123,8 +123,8 @@ namespace VillaDelChef.Narrative
             var servicio = new ServicioHistorial
             {
                 fecha = System.DateTime.Now.ToString("dd/MM/yyyy"),
-                recetaID = recipe?.recipeID ?? "desconocida",
-                clienteID = customer?.customerID ?? "desconocido",
+                recetaID = (recipe != null ? recipe.recipeID : null) ?? "desconocida",
+                clienteID = (customer != null ? customer.customerID : null) ?? "desconocido",
                 monedasGanadas = CalcularMonedasGanadas(recipe),
                 satisfaccionCliente = 3, // Valor por defecto, se actualizaría con feedback real
                 fueFrenzy = IsCurrentlyInFrenzy()
@@ -139,7 +139,7 @@ namespace VillaDelChef.Narrative
             }
 
             // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.totalPlatosServidos = totalPlatosServidos;
@@ -195,7 +195,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter05_MemoriaServicios] CH05 desbloqueado: 50 platos servidos");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalPlatosServidos = totalPlatosServidos;
@@ -233,7 +233,7 @@ namespace VillaDelChef.Narrative
             if (recetasMaestria5Estrellas == canonicalCount) return;
 
             recetasMaestria5Estrellas = canonicalCount;
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.recetasMaestria5Estrellas = canonicalCount;

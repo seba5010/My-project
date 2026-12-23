@@ -1,0 +1,6 @@
+TAREA FIX_MISIONES_CHOCLO2 (agente opencode, EDITAR 3 assets). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raiz. Tu informe anterior mostro que CookingStation.cs:370 emite QuestType.CookDishes (valor 0) con el recipeID al terminar CUALQUIER receta, incluidas las prep_*. Decision del Director: en Assets/_Projet/Resources/Quests/HistoriasRestaurante/ cambia SOLO estos campos:
+- quest_hist_02.asset: questType 16 -> 0 ; targetID ing_choclo -> prep_cocer_ing_choclo
+- quest_hist_08.asset: questType 16 -> 0 ; targetID ing_choclo -> prep_cocer_ing_choclo
+- quest_hist_14.asset: questType 16 -> 0 ; targetID ing_choclo -> prep_asar_ing_choclo
+Antes confirma con grep que QuestType.CookDishes es el primer valor del enum (0) en Assets/_Projet/Scripts/ScriptableObjects/QuestSO.cs y que Resources/Recipes/prep_cocer_ing_choclo.asset y prep_asar_ing_choclo.asset existen con ese recipeID. Revisa en QuestManager.cs como compara targetID con CookDishes (exacto o vacio=cualquiera) y anotalo. Respeta la indentacion YAML exacta. Relee los 3 archivos. Agrega al final de Reports/L4_12/AGY/FIX_MISIONES.md una seccion Choclo aplicado con antes/despues.
+PROHIBIDO: git, borrar o mover archivos, instalar paquetes, ejecutar Unity, editar codigo C#, escenas, .meta, arte u otros .asset.

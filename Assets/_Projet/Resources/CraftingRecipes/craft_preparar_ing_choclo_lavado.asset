@@ -18,8 +18,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ''
   craftID: craft_preparar_ing_choclo_lavado
   recipeName: Preparar Pastelera de Choclo con Albahaca
-  description: Receta nueva V3; balance inicial revisable. Arte del resultado provisional
-    cuando no existe sprite propio.
+  description: Pastelera de choclo con albahaca, dulce y cremosa, lista para servir.
   requiredStation: 2
   icon: {fileID: 21300000, guid: 6d23783a4f23081097063f38154bb621, type: 3}
   craftTimeSeconds: 8

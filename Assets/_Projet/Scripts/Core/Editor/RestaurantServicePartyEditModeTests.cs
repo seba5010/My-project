@@ -20,12 +20,18 @@ namespace VillaDelChef.EditorTests
         private Table table;
         private CustomerPartyController party;
         private RecipeSO recipe;
+        private object previousEconomyManagerInstance;
 
         [SetUp]
         public void SetUp()
         {
+            FieldInfo economyInstanceField = typeof(EconomyManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.IsNotNull(economyInstanceField, "EconomyManager._instance field not found");
+            previousEconomyManagerInstance = economyInstanceField.GetValue(null);
+
             table = Track(new GameObject("ServiceParty_Table")).AddComponent<Table>();
             FurnitureSO furniture = Track(ScriptableObject.CreateInstance<FurnitureSO>());
+            furniture.sizeX = furniture.sizeY = 2;
             furniture.maxDinersCapacity = 4;
             table.furnitureData = furniture;
             party = Track(new GameObject("ServiceParty_Group")).AddComponent<CustomerPartyController>();
@@ -42,6 +48,10 @@ namespace VillaDelChef.EditorTests
                 if (createdObject != null) Object.DestroyImmediate(createdObject);
             }
             createdObjects.Clear();
+
+            FieldInfo economyInstanceField = typeof(EconomyManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.IsNotNull(economyInstanceField, "EconomyManager._instance field not found");
+            economyInstanceField.SetValue(null, previousEconomyManagerInstance);
         }
 
         [Test]
@@ -233,7 +243,9 @@ namespace VillaDelChef.EditorTests
         public void T11_OneHundredConsecutiveServiceCycles_FullFlowLeavesNoOrphanReservationsOrDuplicatePayments()
         {
             EconomyManager economy = Track(new GameObject("OneHundredService_Economy")).AddComponent<EconomyManager>();
-            typeof(EconomyManager).GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic)?.Invoke(economy, null);
+            MethodInfo awakeMethod = typeof(EconomyManager).GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(awakeMethod, "EconomyManager.Awake method not found");
+            awakeMethod.Invoke(economy, null);
             AddChairs(2);
             int initialCoins = economy.Coins;
             int successfulServices = 0;
@@ -277,7 +289,6 @@ namespace VillaDelChef.EditorTests
 
             Assert.AreEqual(100, successfulServices, "Deben completarse exactamente 100 servicios consecutivos");
             Assert.AreEqual(initialCoins + (100 * recipe.sellPrice), economy.Coins, "El balance final debe reflejar exactamente 100 cobros sin duplicación");
-            typeof(EconomyManager).GetField("instance", BindingFlags.Static | BindingFlags.NonPublic)?.SetValue(null, null);
         }
 
         private List<CustomerController> CreateCustomers(int count)

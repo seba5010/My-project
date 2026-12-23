@@ -24,6 +24,10 @@ namespace VillaDelChef.Narrative
         [Tooltip("Estado: ¿Campaña global completada?")]
         public bool campañaGlobalCompletada = false;
 
+        private SaveManager saveManager;
+        private SaveData loadedSave;
+        private readonly HashSet<string> countedChapterUnlocks = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
         [Tooltip("Progreso: Capítulos desbloqueados de 12 totales")]
         public int capitulosDesbloqueados = 0;
 
@@ -48,10 +52,17 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            UnsubscribeFromSave();
+            saveManager = SaveManager.Instance;
+            if (saveManager != null)
+            {
+                saveManager.OnLoadGame += LoadCompletion;
+                saveManager.OnSaveGame += SaveCompletion;
+                LoadCompletion(saveManager.CurrentSave);
+            }
+            var save = loadedSave;
             if (save != null)
             {
-                campañaGlobalCompletada = save.campañaGlobalCompletada;
                 capitulosDesbloqueados = save.capitulosDesbloqueados >= 0 ? save.capitulosDesbloqueados : 0;
                 estrellasFinales = save.estrellasFinales >= 0 ? save.estrellasFinales : 0;
                 puntuacionFinalTotal = save.puntuacionFinalTotal >= 0 ? save.puntuacionFinalTotal : 0;
@@ -62,9 +73,33 @@ namespace VillaDelChef.Narrative
             SincronizarCapitulosDesbloqueados();
 
             // Suscribir a desbloqueos de capítulos
+            ChapterUnlockedEvents.OnChapterUnlocked -= HandleChapterUnlocked;
             ChapterUnlockedEvents.OnChapterUnlocked += HandleChapterUnlocked;
 
             Debug.Log("[Chapter12_CampanaCompleta] Capítulo 12 inicializado");
+        }
+
+        private void UnsubscribeFromSave()
+        {
+            if (saveManager != null)
+            {
+                saveManager.OnLoadGame -= LoadCompletion;
+                saveManager.OnSaveGame -= SaveCompletion;
+            }
+            loadedSave = null;
+        }
+
+        private void LoadCompletion(SaveData save)
+        {
+            loadedSave = save;
+            campañaGlobalCompletada = save != null && save.SyncCampaignCompletion();
+        }
+
+        private void SaveCompletion(SaveData save)
+        {
+            // Evitar trasladar el progreso si se creó otra partida con el capítulo aún activo.
+            if (save == loadedSave)
+                campañaGlobalCompletada = save.SyncCampaignCompletion(campañaGlobalCompletada);
         }
 
         private void HandleChapterUnlocked(string chapterId, string chapterName)
@@ -94,11 +129,15 @@ namespace VillaDelChef.Narrative
         {
             // Extraer número del nombre (ej. "CH03" → 3)
             int numero = ExtraerNumeroCapitulo(nombreCapítulo);
-            if (numero > 0 && numero <= totalCapítulosCampaña)
-            {
-                capitulosDesbloqueados = Mathf.Min(capitulosDesbloqueados + 1, totalCapítulosCampaña);
-                Debug.Log($"[Chapter12_CampanaCompleta] Capítulo {nombreCapítulo} desbloqueado. Total: {capitulosDesbloqueados}/{totalCapítulosCampaña}");
-            }
+            if (numero <= 0 || numero > totalCapítulosCampaña) return;
+
+            string chapterKey = $"CH{numero:D2}";
+            if (!countedChapterUnlocks.Add(chapterKey))
+                return;
+
+            // Mantener baseline guardado y sumar solo capítulos nuevos vistos en esta sesión.
+            capitulosDesbloqueados = Mathf.Clamp(Mathf.Max(capitulosDesbloqueados + 1, countedChapterUnlocks.Count), 0, totalCapítulosCampaña);
+            Debug.Log($"[Chapter12_CampanaCompleta] Capítulo {chapterKey} desbloqueado. Total: {capitulosDesbloqueados}/{totalCapítulosCampaña}");
         }
 
         /// <summary>
@@ -109,16 +148,17 @@ namespace VillaDelChef.Narrative
         private int ExtraerNumeroCapitulo(string nombreCapítulo)
         {
             if (string.IsNullOrEmpty(nombreCapítulo)) return 0;
-            
-            // Buscar dígitos en el nombre
-            foreach (char c in nombreCapítulo)
+
+            int value = 0;
+            bool hasDigit = false;
+            for (int i = 0; i < nombreCapítulo.Length; i++)
             {
-                if (char.IsDigit(c))
-                {
-                    return int.Parse(c.ToString());
-                }
+                char c = nombreCapítulo[i];
+                if (!char.IsDigit(c)) continue;
+                hasDigit = true;
+                value = (value * 10) + (c - '0');
             }
-            return 0;
+            return hasDigit ? value : 0;
         }
 
         /// <summary>
@@ -145,7 +185,7 @@ namespace VillaDelChef.Narrative
             }
             else
             {
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null && save.calificacionPromedio >= 0f)
                 {
                     reputacionEstrellas = save.calificacionPromedio;
@@ -190,10 +230,16 @@ namespace VillaDelChef.Narrative
             int currentPoints = 0;
 
             // Capítulos desbloqueados (40% del progreso)
-            currentPoints += Mathf.RoundToInt(40f * capitulosDesbloqueados / totalCapítulosCampaña); // Max 40% a 12 capítulos
+            if (totalCapítulosCampaña > 0)
+            {
+                currentPoints += Mathf.RoundToInt(40f * capitulosDesbloqueados / totalCapítulosCampaña); // Max 40% a 12 capítulos
+            }
 
             // Estrellas finales (30% del progreso)
-            currentPoints += Mathf.RoundToInt(30f * estrellasFinales / estrellasMaximas); // Max 30% a 5 estrellas
+            if (estrellasMaximas > 0)
+            {
+                currentPoints += Mathf.RoundToInt(30f * estrellasFinales / estrellasMaximas); // Max 30% a 5 estrellas
+            }
 
             // Puntuación final (30% del progreso)
             currentPoints += Mathf.RoundToInt(30f * puntuacionFinalTotal / (40 + 30 + 30)); // Max 30% a puntuación total 100
@@ -206,6 +252,7 @@ namespace VillaDelChef.Narrative
         /// </summary>
         private void OnDestroy()
         {
+            UnsubscribeFromSave();
             ChapterUnlockedEvents.OnChapterUnlocked -= HandleChapterUnlocked;
         }
     }

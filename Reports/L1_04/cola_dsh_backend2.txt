@@ -1,0 +1,2 @@
+15:28 inicia BACKEND_FASE0 intento 1
+15:34 termina BACKEND_FASE0 (exit=1)

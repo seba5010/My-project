@@ -1,0 +1,9 @@
+SIN_XML (no compiló o no corrió)
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoRestaurante.cs(233,17): error CS1002: ; expected
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoRestaurante.cs(233,30): error CS1002: ; expected
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoRestaurante.cs(233,40): error CS1002: ; expected
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoRestaurante.cs(233,52): error CS1002: ; expected
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoRestaurante.cs(234,17): error CS1002: ; expected
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoRestaurante.cs(234,30): error CS1002: ; expected
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoRestaurante.cs(234,40): error CS1002: ; expected
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoRestaurante.cs(234,66): error CS1003: Syntax error, ',' expected

@@ -1,0 +1,13 @@
+TAREA DIAG_TRACKER_LANZ (solo diagnóstico y propuesta; no escribes archivos).
+En Unity EditMode falla el test LanzSoloRestauranteEditModeTests.ArcQuest_CanBeAcceptedFromPhoneMissions_WhenCityLocked con:
+MissingReferenceException: The object of type QuestHUDTrackerUI has been destroyed but you are still trying to access it.
+at QuestHUDTrackerUI.EnsureLayout (QuestHUDTrackerUI.cs:163) <- RefreshDisplay (:497) <- un lambda de PhoneUIController.
+Pista: en Unity, el operador ?. de C# NO detecta objetos destruidos (null falso de UnityEngine.Object). Verifica si esa es la causa, y si Instance puede quedar apuntando a un objeto destruido (por ejemplo cuando un test anterior destruye el tracker con DestroyImmediate sin que corra OnDestroy en modo edición).
+Entrega: 1) causa en 3 a 5 líneas, citando número de línea; 2) el cambio mínimo propuesto como diff para producción (null-safe real con comparación == null de Unity) y, si hace falta, para el test; 3) qué otras llamadas Instance?. del mismo tipo hay en las líneas mostradas.
+@Assets/_Projet/Scripts/UI/QuestHUDTrackerUI.cs:15-120
+@Assets/_Projet/Scripts/UI/QuestHUDTrackerUI.cs:155-170
+@Assets/_Projet/Scripts/UI/QuestHUDTrackerUI.cs:490-500
+@Assets/_Projet/Scripts/UI/PhoneUIController.Missions.cs:570-590
+@Assets/_Projet/Scripts/UI/PhoneUIController.Missions.cs:680-712
+@Assets/_Projet/Scripts/Core/Editor/LanzSoloRestauranteEditModeTests.cs:55-110
+@Assets/_Projet/Scripts/Core/Editor/LanzSoloRestauranteEditModeTests.cs:205-260

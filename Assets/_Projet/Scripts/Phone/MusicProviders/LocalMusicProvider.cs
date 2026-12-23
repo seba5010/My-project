@@ -38,23 +38,28 @@ namespace VillaDelChef.Phone.MusicProviders
             foreach (CustomRadioManager.LocalTrack file in radio.GetTracks())
             {
                 if (request.IsCancelled) yield break;
-                string title = LocalMusicImportService.DisplayTitle(file.filePath);
+                VillaMusicTrack track = FromFile(file.filePath);
                 if (!string.IsNullOrWhiteSpace(request.query) &&
-                    MusicTrackMatcher.Score(request.query, title, "Archivo personal", "") <= 0) continue;
-                output.tracks.Add(new VillaMusicTrack
-                {
-                    id = "local:" + file.filePath,
-                    provider = Id,
-                    sourceLabel = DisplayName,
-                    localPath = file.filePath,
-                    title = title,
-                    artist = "Archivo personal",
-                    genre = "Desconocido",
-                    availability = File.Exists(file.filePath) ? MusicAvailability.LocalFile : MusicAvailability.Unavailable
-                });
+                    MusicTrackMatcher.Score(request.query, track.title, track.artist, track.genre) <= 0 &&
+                    MusicTrackMatcher.Score(request.query, LocalMusicImportService.DisplayTitle(file.filePath), "", "") <= 0) continue;
+                output.tracks.Add(track);
             }
             output.message = "Biblioteca local: " + output.tracks.Count + " coincidencias.";
             completed(output);
+        }
+
+        public static VillaMusicTrack FromFile(string path)
+        {
+            var track = new VillaMusicTrack
+            {
+                id = "local:" + path,
+                provider = "local",
+                sourceLabel = "Biblioteca local",
+                localPath = path,
+                availability = File.Exists(path) ? MusicAvailability.LocalFile : MusicAvailability.Unavailable
+            };
+            LocalTrackMetadata.Apply(track);
+            return track;
         }
     }
 }

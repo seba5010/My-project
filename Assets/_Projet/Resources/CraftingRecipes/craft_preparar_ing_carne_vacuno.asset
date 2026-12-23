@@ -18,8 +18,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ''
   craftID: craft_preparar_ing_carne_vacuno
   recipeName: Preparar Posta de Vacuno Picada
-  description: Receta nueva V3; balance inicial revisable. Arte del resultado provisional
-    cuando no existe sprite propio.
+  description: Posta de vacuno picada, lista para guisos, pino y empanadas.
   requiredStation: 2
   icon: {fileID: 21300000, guid: 91984fd47cf24437bc77ce4bd801469b, type: 3}
   craftTimeSeconds: 8

@@ -1,0 +1,7 @@
+total=1243 pasan=1234 fallan=6 omitidas=3
+FALLA CriticalPath_KitchenStation_IsRejectedWhenLastAccessGapIsClosed | Expected: True
+FALLA VisibleDrawing_StaysInsideFootprint_ForKitchenModules | ComputeModuleSize debe limitar el ancho visible de un módulo 1x1 a su huella.
+FALLA T9_CountertopWithMountedAppliance_BlocksSale | Expected: True
+FALLA NoQuestPointsToHiddenRecipe | Misiones que apuntan a recetas hiddenInV1: quest_hist_11 -> rec_cazuela, quest_hist_17 -> rec_cazuela
+FALLA CarganTodasLas20HistoriasDelRestaurante | Se esperaban 20 quest_hist_* en Resources/Quests/HistoriasRestaurante, se encontraron 16
+FALLA CompanionWithDessert_HarmonizesWithDessertOrTeaOverHeavyStew | En una mesa con postre/merienda, los comensales deben armonizar con dulces o bebidas.

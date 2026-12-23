@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+                 }
+-                KitchenRunContinuity.Install(force: true);
+                 Shot("16_cocina_runtime", new Vector3(0f, -7.6f, 0f), 4.8f);
+             }
+             finally
+             {
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/Editor/QASceneCaptureTool.cs [90m[limit=35, offset=52][0m
+> build ┬À subq-savant-1.4-free
+All work is in place. Let me do a final verification pass on the files I created/edited:
+[0mÔ£▒ [0mGrep "#if|#else|#endif|public static|private static" [90min 
+Assets/_Projet/Scripts/Building/KitchenRunContinuity.cs ┬À 19 matches[0m
+[0mÔ£▒ [0mGrep "#if|#endif|\[Test\]|public void" [90min 
+Assets/_Projet/Scripts/Core/Editor/KitchenContinuityEditModeTests.cs ┬À 27 matches[0m
+> build ┬À subq-savant-1.4-free
+Listo. Resumen de la entrega:
+
+## COCINA_CONTINUA
+
+**Diagn├│stico (archivo:l├¡nea)**
+- Huecos: el ajuste usaba `width * cell * 0.9f` y `Fit` tomaba el m├¡nimo entre ancho y alto (`KitchenFurniturePresentation.cs`), as├¡ que cada sprite quedaba m├ís angosto que su casilla.
+- Escalas dispares: cada objeto se estiraba dentro de su propia huella (`KitchenModuleRules.Dimensions`), refrigerador topado a 2.3 de alto y sin sprites en su `FurnitureSO` (`station_refrigerador.asset:39-42`).
+- Microondas flotante: sin `SurfaceHost`/`SocketSurfaceHost` se dibujaba a 0.93 de celda contra la pared; adem├ís quedaba `AwaitingSurface` sin ocupar grilla (`GridObject.cs:67,147-156`).
+- Sin muebles bajos continuos en la escena.
+
+**Correcci├│n**
+- `KitchenModuleRules`: constantes compartidas `CounterTopHeight=1.45`, `TallModuleHeight=1.95`, `CounterApplianceHeight=0.62`, `IsCounterAppliance` y `ComputeModuleSize` (altura de encimera com├║n, ancho nunca mayor que la huella). Integrado en el ajuste base.
+- Nuevo `KitchenRunContinuity.cs`: franja visual continua de mesones en paredes norte/sur con arte existente, cortada en la puerta (13,5), fuera del corredor y=2..4, idempotente y solo-presentaci├│n (sin GridObject, colliders ni guardado).
+- `QASceneCaptureTool`: nueva toma `16_cocina_runtime` con la presentaci├│n modular y la franja activadas antes de capturar (con limpieza en `finally`).
+- Tests: `KitchenContinuityEditModeTests.cs` (12 pruebas: escala, continuidad, R15, puerta, apoyo/sorting del microondas, desvinculaci├│n).
+
+**Auditor├¡a de superficies (partes 1-3):** incluida en `Reports/L4_12/COCINA/COCINA_CONTINUA.md` con matriz de cobertura y casos borde.
+
+## Notas importantes
+- **Compilaci├│n y tests: NOT_RUN** en esta sesi├│n (no hay terminal y Unity lo tienes abierto). Revis├® sintaxis, `#if/#endif` y llaves de cada archivo tocado.
+- Mientras trabajaba, **otras instancias editaron en paralelo** los mismos archivos (`KitchenFurniturePresentation.cs`, `FurnitureSocketHost.cs`, `FurnitureSO.cs`, `SuperficiesEditModeTests.cs`) y la bit├ícora se reescribi├│ dos veces; no revert├¡ su trabajo y solo agregu├® mi entrada al final.
+- Pendientes: asignar superficie real a microondas/procesador/molino en la escena generada (requiere turno de Unity y aprobaci├│n), `FurnitureSO` de `counter_kitchen_steel_cabinet` y piezas de uni├│n para Codex, y calibrar `surfaceTopMargin` con la captura 16.
+
+Archivos: `KitchenFurniturePresentation.cs`, `KitchenRunContinuity.cs` (nuevo), `QASceneCaptureTool.cs`, `KitchenContinuityEditModeTests.cs` (nuevo), `Reports/L4_12/COCINA/COCINA_CONTINUA.md`, `AI_SESSION_LOG.md`. Sin commit, push, escenas ni arte tocados.

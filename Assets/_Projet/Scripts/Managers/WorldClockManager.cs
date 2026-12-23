@@ -83,6 +83,7 @@ namespace VillaDelChef.Managers
         {
             LoadClockFromSave();
             EvaluateInterval(suppressEvents: true);
+            GameEvents.TriggerClockTick(CurrentHour, CurrentMinute, CurrentIntervalName);
             StartCoroutine(InitializeMenuSpecials());
         }
 
@@ -183,8 +184,13 @@ namespace VillaDelChef.Managers
 
         public List<string> GetRecommendedRecipesForCurrentInterval()
         {
+            return GetRecommendedRecipes(currentInterval);
+        }
+
+        public static List<string> GetRecommendedRecipes(MealTimeInterval interval)
+        {
             var list = new List<string>();
-            switch (currentInterval)
+            switch (interval)
             {
                 case MealTimeInterval.Desayuno:
                     list.Add("rec_pan_amasado");
@@ -210,8 +216,8 @@ namespace VillaDelChef.Managers
                     list.Add("rec_asado_parrillero");
                     list.Add("rec_salmon_grill");
                     list.Add("rec_pescado_frito");
-                    list.Add("rec_lentejas_longaniza");
-                    list.Add("rec_costillar_cerdo");
+                    list.Add("rec_lentejas_con_longaniza");
+                    list.Add("rec_costillar_de_cerdo");
                     break;
                 default:
                     list.Add("rec_completo_italiano");

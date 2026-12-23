@@ -1,0 +1,16 @@
+TAREA VERIF_POSICIONES_COCINA (verificador de cálculo; NO reescribas código). Responde SOLO con tablas y veredicto.
+Datos: posiciones mundiales reales de todos los objetos de la cocina en la escena 02_Restaurant (x, y en unidades; 1 casilla = 1 unidad; casilla de grilla (gx, gy) corresponde a x = gx - 15.5... usa solo las coordenadas mundiales dadas).
+Reglas:
+- Pared norte de la cocina: estaciones en y = -6.5; pared sur: y = -10.5. Corredor central libre: y entre -9.5 y -7.5 (no debe haber muebles ni utensilios; personajes sí pueden).
+- Puerta interior en (-2.5, -5.0) con paso libre justo debajo en x = -2.5, y = -6.5.
+- Ancho de cada estación (casillas): Fregadero 2, Procesador 1, Papelera 1, Mesa de Amasado 2, Mesa de Preparacion 2, Arcón Congelador 1, Refrigerador Alto 2, Molino 1, Microondas 1, Cocina a Gas 2, Freidora 1, Parrilla 2, Horno Industrial 2, Horno a la Piedra 2, Base de vajilla 1, Especiero 1, plantas 1. Una estación de ancho 2 centrada en x ocupa de x-1 a x+1; de ancho 1, de x-0.5 a x+0.5.
+- Los utensilios (Prop_*, Socket_*) deben estar sobre la cubierta de una estación de su misma pared (su x dentro del rango de alguna estación, y su y a menos de 0.5 de la y de la pared).
+- No debe existir ningún trabajador NPC en la cocina salvo un ayudante contratado del elenco; Worker_Tomas es un NPC reservado que no debe aparecer.
+Posiciones:
+@Reports/L4_12/COCINA/posiciones_cocina.txt:1-70
+Tareas:
+1. Tabla de estaciones por pared: nombre | x | rango ocupado | ¿se solapa con otra? (haz cada resta y suma por separado).
+2. Tabla de utensilios: nombre | x, y | estación debajo | ¿flota o queda fuera de una cubierta?
+3. ¿Algo ocupa el corredor central o el paso bajo la puerta?
+4. ¿Hay NPC no permitidos?
+Luego lista de problemas ordenada por gravedad y una línea VEREDICTO OK o ERROR.

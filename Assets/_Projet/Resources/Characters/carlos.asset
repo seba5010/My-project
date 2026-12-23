@@ -21,6 +21,7 @@ MonoBehaviour:
   blackChefPreview: {fileID: 21300000, guid: 5c4c17ad17466734a9ff9583d634ee02, type: 3}
   whiteChefPreview: {fileID: 21300000, guid: ea8d77cb7566d4142a43f61c33573c72, type: 3}
   portrait: {fileID: 21300000, guid: 793632ac65f3c64448332c111dd5fe34, type: 3}
+  menuIdleSolePixels: {x: 6, y: 3}
   normalMovementSprites:
   - {fileID: 6660268554678667392, guid: 010558b0d40df0a48b3c5c831511fc54, type: 3}
   - {fileID: 700420754253375620, guid: 010558b0d40df0a48b3c5c831511fc54, type: 3}

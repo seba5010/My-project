@@ -89,6 +89,7 @@ namespace VillaDelChef.UI
         // Estado
         private Tab _currentTab = Tab.Acts;
         private bool _isOpen = false;
+        internal bool IsOpen => _isOpen;
         private float _targetAlpha = 0f;
         private readonly List<StoryListItemUI> _activeStoryItems = new List<StoryListItemUI>();
         private readonly List<GameObject> _activeNotebookPages = new List<GameObject>();
@@ -116,7 +117,7 @@ namespace VillaDelChef.UI
 
             if (panelRoot != null) panelRoot.SetActive(false);
             if (detailPanelRoot != null) detailPanelRoot.SetActive(false);
-            if (panelCanvasGroup == null) panelCanvasGroup = panelRoot?.GetComponent<CanvasGroup>();
+            if (panelCanvasGroup == null) panelCanvasGroup = (panelRoot != null ? panelRoot.GetComponent<CanvasGroup>() : null);
             if (panelCanvasGroup == null && panelRoot != null) panelCanvasGroup = panelRoot.AddComponent<CanvasGroup>();
 
             SetupDetailCloseButton();
@@ -157,11 +158,11 @@ namespace VillaDelChef.UI
             AddRuntimeTab("TabEspeciales", "Calendario y especiales", Tab.Specials);
 
             actsContentContainer = RuntimeContent(panel, "ActsContent",
-                "CRONICAS DE VILLA DEL CHEF\n\nActo I - La casona frente a la Plaza\nActo II - Sabores del Valle de Elqui\nActo III - Los amigos de la villa\n\nCompleta servicios y misiones para desbloquear cada capitulo.");
+                "CRÓNICAS DE VILLA DEL CHEF\n\nActo I - La casona frente a la Plaza\nActo II - Sabores del Valle de Elqui\nActo III - Los amigos de la villa\n\nCompleta servicios y misiones para desbloquear cada capítulo.");
             progressContentContainer = RuntimeContent(panel, "ProgressContent",
-                "PROGRESO DE LA VILLA\n\nCuaderno de viaje, identidad del restaurante, reputacion y recuerdos de tus comensales.");
+                "PROGRESO DE LA VILLA\n\nCuaderno de viaje, identidad del restaurante, reputación y recuerdos de tus comensales.");
             specialsContentContainer = RuntimeContent(panel, "SpecialsContent",
-                "CALENDARIO ESTACIONAL\n\nPrimavera - Festival de la Plaza\nVerano - Cosecha del Valle\nOtono - Semana de la Cocina Chilena\nInvierno - Noches de Cazuela\n\nEspecial del chef: consulta la pizarra diaria del restaurante.");
+                "CALENDARIO ESTACIONAL\n\nPrimavera - Festival de la Plaza\nVerano - Cosecha del Valle\nOtoño - Semana de la Cocina Chilena\nInvierno - Noches de Cazuela\n\nEspecial del chef: consulta la pizarra diaria del restaurante.");
         }
 
         private void AddRuntimeTab(string name, string label, Tab tab)
@@ -257,7 +258,7 @@ namespace VillaDelChef.UI
             }
 
             // Cerrar con ESC
-            if (_isOpen && Input.GetKeyDown(KeyCode.Escape))
+            if (_isOpen && EscapeRouter.TryConsume(EscapePriority.Panel))
             {
                 if (_detailPanelOpen)
                 {
@@ -637,7 +638,7 @@ namespace VillaDelChef.UI
             titleLayout.flexibleWidth = 1;
 
             // Progreso del acto
-            var progress = StoryProgressTracker.Instance?.GetActProgress(act) ?? 0f;
+            var progress = (StoryProgressTracker.Instance is var storyProgressTrackerRef && storyProgressTrackerRef != null ? storyProgressTrackerRef.GetActProgress(act) : 0f);
             GameObject progressGO = new GameObject("Progress");
             progressGO.transform.SetParent(headerGO.transform, false);
             Text progressText = progressGO.AddComponent<Text>();
@@ -780,7 +781,7 @@ namespace VillaDelChef.UI
                 progressIdentityTitleValueText == null || progressIdentityMetricsText == null ||
                 progressIdentityDecorContainer == null) return;
 
-            var identity = RestaurantIdentityEvaluator.Instance?.GetIdentity();
+            var identity = (RestaurantIdentityEvaluator.Instance is var restaurantIdentityEvaluatorRef && restaurantIdentityEvaluatorRef != null ? restaurantIdentityEvaluatorRef.GetIdentity() : null);
             if (identity == null) return;
 
             progressIdentityTitleText.text = "🏷️ Identidad de la Casona";
@@ -881,11 +882,11 @@ namespace VillaDelChef.UI
             // Chef Specials
             if (specialsChefSpecialTitleText != null)
             {
-                specialsChefSpecialTitleText.text = "⭐ Chef Specials";
+                specialsChefSpecialTitleText.text = "⭐ Especiales del Chef";
                 UIFontHelper.ApplyCozyStyle(specialsChefSpecialTitleText, 20, new Color(1f, 0.94f, 0.78f), true);
             }
 
-            CreateSpecialItem("Chef Special: Receta Secreta del Abuelo", "Desbloquea al alcanzar maestría 5★ en 3 recetas tradicionales", "Especial", true);
+            CreateSpecialItem("Especial del Chef: Receta Secreta del Abuelo", "Desbloquea al alcanzar maestría 5★ en 3 recetas tradicionales", "Especial", true);
 
             // Radio Local
             if (specialsRadioTitleText != null)
@@ -1017,7 +1018,7 @@ namespace VillaDelChef.UI
             // Receta
             if (detailRecipeText != null && def.recipe != null)
             {
-                var recipeSO = RecipeManager.Instance?.GetRecipeByID(def.recipe.recipe_id);
+                var recipeSO = (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(def.recipe.recipe_id) : null);
                 string recipeName = recipeSO != null ? recipeSO.recipeName : def.recipe.recipe_name;
                 detailRecipeText.text = $"🍽 {recipeName} (Nivel {def.recipe.unlock_level}+)";
                 UIFontHelper.ApplyCozyStyle(detailRecipeText, 16, UIDesignTheme.ColorTextDark, false);
@@ -1080,8 +1081,8 @@ namespace VillaDelChef.UI
             // Arte del plato
             if (detailDishArtImage != null && def.recipe != null)
             {
-                var recipeSO = RecipeManager.Instance?.GetRecipeByID(def.recipe.recipe_id);
-                Sprite sprite = recipeSO?.finishedDishSprite ?? recipeSO?.icon;
+                var recipeSO = (RecipeManager.Instance is var recipeManagerRef2 && recipeManagerRef2 != null ? recipeManagerRef2.GetRecipeByID(def.recipe.recipe_id) : null);
+                Sprite sprite = ((recipeSO != null ? recipeSO.finishedDishSprite : null) is var spriteRef && spriteRef != null ? spriteRef : (recipeSO != null ? recipeSO.icon : null));
                 if (sprite != null)
                 {
                     detailDishArtImage.sprite = sprite;
@@ -1192,7 +1193,7 @@ namespace VillaDelChef.UI
                 // Receta
                 if (storyRecipeText != null && _episode.recipe != null)
                 {
-                    var recipeSO = RecipeManager.Instance?.GetRecipeByID(_episode.recipe.recipe_id);
+                    var recipeSO = (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(_episode.recipe.recipe_id) : null);
                     string recipeName = recipeSO != null ? recipeSO.recipeName : _episode.recipe.recipe_name;
                     storyRecipeText.text = $"🍽 {recipeName}";
                     UIFontHelper.ApplyCozyStyle(storyRecipeText, 14, UIDesignTheme.ColorTextDark, false);
@@ -1228,8 +1229,8 @@ namespace VillaDelChef.UI
                 // Arte del plato
                 if (dishArtImage != null && _episode.recipe != null)
                 {
-                    var recipeSO = RecipeManager.Instance?.GetRecipeByID(_episode.recipe.recipe_id);
-                    Sprite sprite = recipeSO?.finishedDishSprite ?? recipeSO?.icon;
+                    var recipeSO = (RecipeManager.Instance is var recipeManagerRef2 && recipeManagerRef2 != null ? recipeManagerRef2.GetRecipeByID(_episode.recipe.recipe_id) : null);
+                    Sprite sprite = ((recipeSO != null ? recipeSO.finishedDishSprite : null) is var spriteRef && spriteRef != null ? spriteRef : (recipeSO != null ? recipeSO.icon : null));
                     if (sprite != null)
                     {
                         dishArtImage.sprite = sprite;

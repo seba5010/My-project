@@ -1,0 +1,58 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:0;width:1920px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:18px #3b2418;paint-order:stroke fill;text-shadow:0 12px 0 #24140b;line-height:1}
+.plate{position:absolute;left:0;top:64px;height:186px;padding:0 70px 0 96px;display:flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 44px 44px 0;color:#fff4dc;
+ font-size:80px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.plate.low{top:auto;bottom:70px}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:34px;
+ padding:22px 40px;font-size:58px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.shade{position:absolute;left:0;width:1920px}
+</style>
+  <div id="root" data-composition-id="phone" data-width="1920" data-height="1080" data-duration="4.4"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="ph-bg" class="clip abs" data-start="0" data-duration="4.4" data-track-index="0" style="inset:0;background:linear-gradient(160deg,#2a6b68,#0f2e2d)">
+      <div id="ph-t1" class="abs" style="left:130px;top:330px;font-size:150px;color:#fff4dc;-webkit-text-stroke:18px #3b2418;paint-order:stroke fill;text-shadow:0 12px 0 #24140b;line-height:1">EL PUEBLO</div>
+      <div id="ph-t2" class="abs" style="left:130px;top:520px;font-size:110px;color:#f2b33d;-webkit-text-stroke:16px #3b2418;paint-order:stroke fill;text-shadow:0 10px 0 #24140b;line-height:1">EN TU BOLSILLO</div>
+      <div id="ph-phone" class="abs" style="left:1170px;top:70px;width:560px;height:950px;background:#2a1a12;border:12px solid #3b2418;border-radius:70px;box-shadow:0 20px 0 rgba(0,0,0,.35)">
+        <div class="abs" style="left:18px;top:18px;right:18px;bottom:18px;background:#f6e7c8;border-radius:50px"></div>
+        <div class="abs" style="left:0;top:50px;width:536px;text-align:center;font-size:44px;color:#3b2418">Villa del Chef</div>
+        <div id="ph-a0" class="abs" style="left:38px;top:150px;width:140px;text-align:center"><img class="pix" src="assets/ui/app_missions.png" style="width:128px;height:128px"><div style="font-size:28px;color:#3b2418;margin-top:6px">Misiones</div></div>
+        <div id="ph-a1" class="abs" style="left:198px;top:150px;width:140px;text-align:center"><img class="pix" src="assets/ui/app_map.png" style="width:128px;height:128px"><div style="font-size:28px;color:#3b2418;margin-top:6px">Mapa</div></div>
+        <div id="ph-a2" class="abs" style="left:358px;top:150px;width:140px;text-align:center"><img class="pix" src="assets/ui/app_music.png" style="width:128px;height:128px"><div style="font-size:28px;color:#3b2418;margin-top:6px">Radio</div></div>
+        <div id="ph-a3" class="abs" style="left:38px;top:400px;width:140px;text-align:center"><img class="pix" src="assets/ui/app_recipebook.png" style="width:128px;height:128px"><div style="font-size:28px;color:#3b2418;margin-top:6px">Recetas</div></div>
+        <div id="ph-a4" class="abs" style="left:198px;top:400px;width:140px;text-align:center"><img class="pix" src="assets/ui/app_messages.png" style="width:128px;height:128px"><div style="font-size:28px;color:#3b2418;margin-top:6px">Mensajes</div></div>
+        <div id="ph-a5" class="abs" style="left:358px;top:400px;width:140px;text-align:center"><img class="pix" src="assets/ui/app_miracles.png" style="width:128px;height:128px"><div style="font-size:28px;color:#3b2418;margin-top:6px">Milagros</div></div>
+        <div id="ph-a6" class="abs" style="left:38px;top:650px;width:140px;text-align:center"><img class="pix" src="assets/ui/app_album.png" style="width:128px;height:128px"><div style="font-size:28px;color:#3b2418;margin-top:6px">Álbum</div></div>
+        <div id="ph-a7" class="abs" style="left:198px;top:650px;width:140px;text-align:center"><img class="pix" src="assets/ui/app_profile.png" style="width:128px;height:128px"><div style="font-size:28px;color:#3b2418;margin-top:6px">Perfil</div></div>
+        <div id="ph-a8" class="abs" style="left:358px;top:650px;width:140px;text-align:center"><img class="pix" src="assets/ui/app_parcels.png" style="width:128px;height:128px"><div style="font-size:28px;color:#3b2418;margin-top:6px">Encargos</div></div>
+      </div>
+    </div>
+
+    <div id="ph-wipe" class="clip abs" data-start="0" data-duration="0.5" data-track-index="9" style="left:-300px;top:0;width:2600px;height:1080px;z-index:60"><div class="abs" style="inset:0;background:#3b2418;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)"></div><div class="abs" style="inset:0;background:#1f5c5a;clip-path:polygon(12% 0,42% 0,30% 100%,0 100%)"></div><div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(41% 0,43% 0,31% 100%,29% 100%)"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ph-phone", {y:1100}, {y:0, duration:0.55, ease:"expo.out"}, 0.05);
+    tl.fromTo("#ph-t1", {x:-80, opacity:0}, {x:0, opacity:1, duration:0.4, ease:"expo.out"}, 0.35);
+    tl.fromTo("#ph-t2", {x:-80, opacity:0}, {x:0, opacity:1, duration:0.4, ease:"expo.out"}, 0.6);
+    tl.fromTo("#ph-a0", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"back.out(2.2)"}, 0.75);
+    tl.fromTo("#ph-a1", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"back.out(2.2)"}, 0.83);
+    tl.fromTo("#ph-a2", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"back.out(2.2)"}, 0.91);
+    tl.fromTo("#ph-a3", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"back.out(2.2)"}, 0.99);
+    tl.fromTo("#ph-a4", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"back.out(2.2)"}, 1.07);
+    tl.fromTo("#ph-a5", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"back.out(2.2)"}, 1.15);
+    tl.fromTo("#ph-a6", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"back.out(2.2)"}, 1.23);
+    tl.fromTo("#ph-a7", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"back.out(2.2)"}, 1.31);
+    tl.fromTo("#ph-a8", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"back.out(2.2)"}, 1.39);
+
+    tl.fromTo("#ph-wipe", {x:0}, {x:2700, duration:0.45, ease:"power3.in"}, 0.02);
+    window.__timelines["phone"] = tl;
+  </script>
+</template>

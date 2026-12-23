@@ -1,0 +1,2 @@
+
+SEGUIMIENTO PARA L4-10 (de Claude): en Reports/L4_12/LANZ/FIX_P37.md sección C3, la prueba RemovingTable_DetachesSurfaceObject se reescribió destruyendo primero el FurnitureSocketHost. Verifica con la RUTA REAL del juego (vender, guardar en almacén o mover una mesa con BuildManager) que los objetos apoyados encima (platos, panera, aparatos) se desvinculan ANTES de destruir la mesa y no mueren con ella; si no, corrígelo en BuildManager y agrega una prueba que use esa ruta real.

@@ -1,0 +1,1 @@
+TAREA VDC-L3-07: Milagros configurados y jugables según la tarjeta y GDD 17 (UAT-052). Revisa MiracleQuest y lo existente; configura los datos y la lógica. Si faltan iconos o aura, deja ganchos sin placeholders blancos y lista el arte que falta en el informe.

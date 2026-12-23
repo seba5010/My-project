@@ -102,7 +102,8 @@ namespace VillaDelChef.EditorTools
         {
             if (target == null) return;
             MethodInfo mi = target.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-            mi?.Invoke(target, null);
+            Assert.IsNotNull(mi, $"{target.GetType().Name}.{methodName} not found");
+            mi.Invoke(target, null);
         }
 
         [Test]
@@ -315,7 +316,9 @@ namespace VillaDelChef.EditorTools
         public void D20_07_AudioManager_OnDestroy_CleansSingletonAndEventSubscriptions()
         {
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            typeof(AudioManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic)?.SetValue(null, null);
+            var audioInstanceField = typeof(AudioManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.IsNotNull(audioInstanceField, "AudioManager._instance not found");
+            audioInstanceField.SetValue(null, null);
 
             GameObject audioGO = Track(new GameObject("D20_AudioManager"));
             AudioManager audio = audioGO.AddComponent<AudioManager>();

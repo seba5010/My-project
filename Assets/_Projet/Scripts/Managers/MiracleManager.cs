@@ -43,6 +43,8 @@ namespace VillaDelChef.Managers
         [Header("Estado Runtime")]
         [SerializeField] private int currentMiraclePoints = 0;
         private readonly Dictionary<string, float> miracleCooldowns = new Dictionary<string, float>();
+        // Buffer reutilizado para iterar claves sin asignar una List nueva por frame.
+        private readonly List<string> cooldownKeysBuffer = new List<string>();
         [SerializeField] private List<string> unlockedMiracles = new List<string>();
         [SerializeField] private MiracleSO activeMiracle = null;
         [SerializeField] private float activeMiracleEndTime = 0f;
@@ -110,7 +112,7 @@ namespace VillaDelChef.Managers
                 // L3-07h: al cerrar el restaurante el milagro termina sin fatiga.
                 MiracleSO ended = activeMiracle;
                 activeMiracle = null;
-                OnMiracleDeactivated?.Invoke(ended);
+                GameEvents.SafeInvokeAction(OnMiracleDeactivated, ended, nameof(OnMiracleDeactivated));
             }
 
             if (fatigueMiracle != null && Time.time >= fatigueEndTime)
@@ -158,8 +160,9 @@ namespace VillaDelChef.Managers
         public void AdvanceCooldowns(float deltaTime)
         {
             if (miracleCooldowns.Count == 0) return;
-            var keys = new List<string>(miracleCooldowns.Keys);
-            foreach (var key in keys)
+            cooldownKeysBuffer.Clear();
+            cooldownKeysBuffer.AddRange(miracleCooldowns.Keys);
+            foreach (var key in cooldownKeysBuffer)
             {
                 float remaining = miracleCooldowns[key] - deltaTime;
                 if (remaining <= 0f) miracleCooldowns.Remove(key);
@@ -223,10 +226,10 @@ namespace VillaDelChef.Managers
                 Destroy(vfx, miracle.duration);
             }
             if (miracle.activationSFX != null)
-                AudioManager.Instance?.PlaySFX(miracle.activationSFX);
+                { if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlaySFX(miracle.activationSFX); }
 
             Debug.Log($"[MiracleManager] Milagro activado: {miracle.miracleName} por {miracle.duration}s");
-            OnMiracleActivated?.Invoke(miracle);
+            GameEvents.SafeInvokeAction(OnMiracleActivated, miracle, nameof(OnMiracleActivated));
             GameEvents.TriggerQuestProgressMade(QuestType.UseMiracle, miracle.miracleID, 1);
             return true;
         }
@@ -245,7 +248,7 @@ namespace VillaDelChef.Managers
                 fatigueEndTime = Time.time + ended.fatigueDuration;
             }
 
-            OnMiracleDeactivated?.Invoke(ended);
+            GameEvents.SafeInvokeAction(OnMiracleDeactivated, ended, nameof(OnMiracleDeactivated));
             Debug.Log($"[MiracleManager] Milagro terminado: {ended.miracleName} (fatiga {ended.fatigueDuration}s)");
         }
 
@@ -260,7 +263,9 @@ namespace VillaDelChef.Managers
         public float GetActiveMultiplier(string effectType)
         {
             if (string.IsNullOrEmpty(effectType)) return 1f;
-            string key = effectType.ToLowerInvariant();
+            // Evitar normalizar de nuevo las claves canónicas consultadas cada frame.
+            string key = effectType is "cookspeed" or "patiencedecay" or "movespeed"
+                ? effectType : effectType.ToLowerInvariant();
 
             if (activeMiracle != null)
             {
@@ -451,7 +456,8 @@ namespace VillaDelChef.Managers
         // Persistencia
         // ------------------------------------------------------------------
 
-        private void LoadMiraclesFromResources()
+        /// <summary>Carga el catálogo de milagros desde Resources (útil en EditMode, donde Awake no se ejecuta tras AddComponent).</summary>
+        public void LoadMiraclesFromResources()
         {
             var miracles = Resources.LoadAll<MiracleSO>("Miracles");
             foreach (var m in miracles)
@@ -463,7 +469,7 @@ namespace VillaDelChef.Managers
 
         private void LoadUnlockedMiracles()
         {
-            if (SaveManager.Instance?.CurrentSave == null) return;
+            if ((SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null) == null) return;
             var save = SaveManager.Instance.CurrentSave;
             if (save.unlockedMiracles != null)
                 unlockedMiracles = new List<string>(save.unlockedMiracles);
@@ -473,7 +479,7 @@ namespace VillaDelChef.Managers
 
         public void SaveMiracleData()
         {
-            if (SaveManager.Instance?.CurrentSave == null) return;
+            if ((SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null) == null) return;
             var save = SaveManager.Instance.CurrentSave;
             save.unlockedMiracles = new List<string>(unlockedMiracles);
             save.miraclePoints = currentMiraclePoints;

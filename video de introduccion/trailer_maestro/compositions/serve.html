@@ -1,0 +1,41 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:0;width:1920px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:18px #3b2418;paint-order:stroke fill;text-shadow:0 12px 0 #24140b;line-height:1}
+.plate{position:absolute;left:0;top:64px;height:186px;padding:0 70px 0 96px;display:flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 44px 44px 0;color:#fff4dc;
+ font-size:80px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.plate.low{top:auto;bottom:70px}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:34px;
+ padding:22px 40px;font-size:58px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.shade{position:absolute;left:0;width:1920px}
+</style>
+  <div id="root" data-composition-id="serve" data-width="1920" data-height="1080" data-duration="3.5"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <video id="sv-v" class="clip full" src="assets/clips/c_serve.mp4" data-start="0" data-duration="3.5" data-media-start="0.8" data-playback-rate="0.8" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <div id="sv-p" class="plate clip" data-start="0" data-duration="3.5" data-track-index="2" style="z-index:6">SIRVE Y COBRA</div>
+    <img id="sv-c0" class="clip abs pix" src="assets/ui/ui_icon_coin_3d.png" data-start="1.0" data-duration="2.50" data-track-index="3" style="left:1420px;top:420px;width:128px;height:128px;z-index:5">
+    <img id="sv-c1" class="clip abs pix" src="assets/ui/ui_icon_coin_3d.png" data-start="1.25" data-duration="2.25" data-track-index="4" style="left:1490px;top:420px;width:128px;height:128px;z-index:5">
+    <img id="sv-c2" class="clip abs pix" src="assets/ui/ui_icon_coin_3d.png" data-start="1.5" data-duration="2.00" data-track-index="5" style="left:1560px;top:420px;width:128px;height:128px;z-index:5">
+    <div id="sv-b" class="bubble clip" data-start="1.8" data-duration="1.7" data-track-index="6" style="left:1180px;top:640px;z-index:6;background:#f2b33d">¡Y LA PROPINA!</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sv-p", {x:-300}, {x:0, duration:0.3, ease:"expo.out"}, 0);
+    tl.fromTo("#sv-c0", {y:80, scale:0.3, opacity:0}, {y:-190, scale:1, opacity:1, duration:0.45, ease:"back.out(2)"}, 1.0);
+    tl.to("#sv-c0", {opacity:0, y:-260, duration:0.3}, 2.80);
+    tl.fromTo("#sv-c1", {y:80, scale:0.3, opacity:0}, {y:-220, scale:1, opacity:1, duration:0.45, ease:"back.out(2)"}, 1.25);
+    tl.to("#sv-c1", {opacity:0, y:-290, duration:0.3}, 2.85);
+    tl.fromTo("#sv-c2", {y:80, scale:0.3, opacity:0}, {y:-250, scale:1, opacity:1, duration:0.45, ease:"back.out(2)"}, 1.5);
+    tl.to("#sv-c2", {opacity:0, y:-320, duration:0.3}, 2.90);
+    tl.fromTo("#sv-b", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.32, ease:"back.out(2.2)"}, 1.8);
+
+    window.__timelines["serve"] = tl;
+  </script>
+</template>

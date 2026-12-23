@@ -50,6 +50,12 @@ namespace VillaDelChef.ScriptableObjects
         [Tooltip("Puntos de apoyo opcionales sobre esta estación. Si está vacía, FurnitureSocketHost genera un socket automático 'Cubierta_Auto' usando K1.")]
         public List<FurnitureSocket> sockets = new List<FurnitureSocket>();
 
+        [Header("Superficie (punto de apoyo)")]
+        [Tooltip("Margen vertical restado a bounds.max.y para el socket automático 'Cubierta_Auto'. Si es < 0 se usa FurnitureSocketHost.autoTopMargin (0.22).")]
+        public float surfaceTopMargin = -1f;
+        [Tooltip("Desplazamiento de sortingOrder del socket automático sobre la estación (se fuerza mínimo 1).")]
+        public int surfaceSortingOffset = 1;
+
         /// <summary>
         /// Obtiene el sprite correspondiente según el ángulo cardinal de rotación (0, 90, 180, 270).
         /// </summary>

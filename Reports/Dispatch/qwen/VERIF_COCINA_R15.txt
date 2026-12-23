@@ -1,0 +1,10 @@
+TAREA VERIF_COCINA_R15 (verificador de cálculo; NO reescribas código). Responde SOLO con la tabla y el veredicto.
+Regla canónica R15 (cocina 16x6, x 8..23, y 1..6; corredor central y 2, 3, 4 debe quedar libre):
+Pared sur y=1: especiero (8,1) 1x1; cocina a gas stove_01 (9,1) 2x1; freidora (11,1) 1x1; parrilla grill_01 (12,1) 2x1; horno industrial (15,1) 2x1; horno piedra station_horno (17,1) 2x1; mesa vajilla (19,1); mostrador counter_delivery (20,1) 3x1; carrito (22,1); planta (23,1).
+Pared norte y=5: planta (8,5); fregadero (9,5) 2x1; procesador (11,5) 1x1; papelera (12,5); puerta (13,6) con pasillo libre en (13,5); mesa amasado (14,5) 2x1; mesón kitchen_worktop (16,5) 2x1; congelador (18,5) 1x1; refrigerador (19,5) 2x1; molino (21,5) 1x1; microondas (22,5) 1x1; planta (23,5).
+Código actual:
+@Assets/_Projet/Scripts/Building/KitchenLayoutPlan.cs:1-70
+Nota: el ancho de cada objeto NO está en el código; usa el ancho que indica R15 para cada slot.
+1. Para cada slot del código: posición, ancho según R15, celdas ocupadas (x desde..hasta). Haz cada suma por separado.
+2. ¿Hay dos objetos que ocupen la misma celda? ¿Alguno invade y 2, 3 o 4, o la celda (13,5)? ¿Algún slot de R15 falta en el código o está en otra posición?
+Formato: tabla slot | posición | celdas | coincide con R15 (sí/no y por qué). Luego lista de solapes y faltantes, y una línea VEREDICTO OK o ERROR.

@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+fila y=1 y sin invadir y=2..4; fallback al socket sin franja. Unity EditMode: `NOT_RUN` en esta sesi├│n.
+ 
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=514, limit=30][0m
+> build ┬À subq-savant-1.4-free
+[0mÔ£▒ [0mGlob "Assets/_Projet/Resources/Furniture/kitchen_worktop.asset" [90m1 match[0m
+[0mÔ£▒ [0mGlob "Assets/_Projet/Resources/Furniture/counter_delivery.asset" [90m1 match[0m
+> build ┬À subq-savant-1.4-free
+[0mÔ£▒ [0mGrep "spriteFront" [90min Assets/_Projet/Resources/Furniture/kitchen_worktop.asset ┬À 1 match[0m
+> build ┬À subq-savant-1.4-free
+He completado los dos arreglos de FIX_P39.
+
+## A) Escurreplatos flotante
+
+**Causa:** `SeatCountertopProp` calculaba `y = host.y + socketLocalY * lossyScale.y`. El mueble base (`Prop_DishCounterBase`, escala Y 1.5338) elevaba el escurridor a `-9.6958`, es decir fila y=2 sobre el corredor central.
+
+**Fix en** `Assets/_Projet/Scripts/Core/Editor/RestaurantSceneSetupEditor.cs`:
+- `SeatCountertopProp` usa `KitchenRunContinuity.TryGetCounterSurface(host.position)` cuando el anfitri├│n est├í en una fila de mes├│n continuo (misma regla que microondas/procesador/molino). En la pared sur queda en `-10.19`, fila y=1. Sin franja conserva el socket declarado.
+- `EnsureCanonicalKitchenSupportProps` reconstruye la franja solo para medir y la descarta con `KitchenRunContinuity.Clear()` en `finally`.
+
+**Prueba nueva:** `Assets/_Projet/Scripts/Core/Editor/DishRackSeatingEditModeTests.cs` con 2 tests: base en el plano de cubierta, dentro de los bounds del mueble, fila y=1 sin invadir y=2..4 (y evidencia de que el socket escalado ca├¡a en y=2), m├ís el fallback sin franja.
+
+## B) SetUp de suites de plaza
+
+**Causa:** la guarda de FIX_P37 solo miraba la escena activa; Unity falla si **cualquier** escena cargada est├í sin t├¡tulo y sucia.
+
+**Fix:** nuevo helper compartido `Assets/_Projet/Scripts/Core/Editor/EditModeSceneTestUtil.cs`:
+- recorre `SceneManager.sceneCount`/`GetSceneAt`;
+- batchmode ÔåÆ crea escena `Single` limpia;
+- editor interactivo ÔåÆ guarda solo las sin t├¡tulo modificadas en `Temp`, con `Assert.Ignore` si falla.
+
+Aplicado en `PlazaCompositionBuilderEditModeTests.cs`, `PlazaV3AndSectorsEditModeTests.cs`, `VicunaCity2026EditModeTests.cs` y `SceneSplitR1EditModeTests.cs` (se eliminaron las guardas locales duplicadas).
+
+## Entregables
+
+- Informe: `Reports/L4_12/LANZ/FIX_P39.md`
+- Entrada agregada al final de `Assets/_Projet/Documentation/AI_SESSION_LOG.md`
+
+No ejecut├® Unity ni compil├®; las suites quedan `NOT_RUN` para la pr├│xima corrida. No se tocaron escenas `.unity`, arte, `.meta`, `SaveData.cs`, ni se hicieron operaciones de Git.

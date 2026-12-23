@@ -1,0 +1,235 @@
+"""Pruebas de los endpoints de telemetría (autenticación JWT y agrupación)."""
+
+from django.contrib import admin
+from django.contrib.auth import get_user_model
+from django.core.cache import cache
+from django.test import TestCase
+from django.utils import timezone
+from rest_framework.test import APIClient
+from rest_framework_simplejwt.tokens import RefreshToken
+
+from .admin import ErrorReportAdmin
+from .models import ErrorReport, TelemetryEvent, compute_fingerprint
+
+EVENTS_URL = '/api/v1/telemetry/events'
+ERRORS_URL = '/api/v1/telemetry/errors'
+
+
+class TelemetryTestCase(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.user = get_user_model().objects.create_user(
+            username='chef_telemetria', password='clave-de-prueba-123'
+        )
+        access = RefreshToken.for_user(self.user).access_token
+        self.auth_client = APIClient()
+        self.auth_client.credentials(HTTP_AUTHORIZATION='Bearer {}'.format(access))
+        self.guest_client = APIClient()
+        self.ts = timezone.now().isoformat()
+
+    def make_event(self, name='session_start', **overrides):
+        event = {
+            'name': name,
+            'ts': self.ts,
+            'props': {'level': 3, 'day': 12},
+            'session_id': 'sesion-abc',
+            'client_version': '1.4.0',
+            'platform': 'android',
+        }
+        event.update(overrides)
+        return event
+
+    def make_error(self, message='NullReferenceException en Cocina', **overrides):
+        error = {
+            'message': message,
+            'stack': (
+                'NullReferenceException en Cocina\n'
+                '  en ChefController.Cook()\n'
+                '  en KitchenStation.Update()\n'
+                '  en Update() [0x00021] en Assets/Scripts/Core.cs:line 88'
+            ),
+            'scene': '02_Restaurant',
+            'client_version': '1.4.0',
+            'platform': 'android',
+            'device_model': 'Pixel 7',
+            'ts': self.ts,
+        }
+        error.update(overrides)
+        return error
+
+
+class TelemetryEventsTests(TelemetryTestCase):
+    def test_requires_authentication(self):
+        response = self.guest_client.post(
+            EVENTS_URL, {'events': [self.make_event()]}, format='json'
+        )
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(TelemetryEvent.objects.count(), 0)
+
+    def test_batch_of_100_is_accepted(self):
+        batch = [self.make_event(name='evento_{}'.format(i)) for i in range(100)]
+        response = self.auth_client.post(EVENTS_URL, {'events': batch}, format='json')
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data, {'accepted': 100})
+        self.assertEqual(TelemetryEvent.objects.count(), 100)
+        stored = TelemetryEvent.objects.get(name='evento_0')
+        self.assertEqual(stored.user, self.user)
+        self.assertEqual(stored.session_id, 'sesion-abc')
+        self.assertEqual(stored.props, {'level': 3, 'day': 12})
+        self.assertEqual(stored.client_version, '1.4.0')
+        self.assertEqual(stored.platform, 'android')
+
+    def test_batch_over_limit_returns_400_and_stores_nothing(self):
+        batch = [self.make_event() for _ in range(101)]
+        response = self.auth_client.post(EVENTS_URL, {'events': batch}, format='json')
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.data['error'], 'batch_too_large')
+        self.assertIn('detail', response.data)
+        self.assertEqual(TelemetryEvent.objects.count(), 0)
+
+    def test_invalid_item_returns_400_with_canonical_error(self):
+        event = self.make_event()
+        del event['name']
+        response = self.auth_client.post(EVENTS_URL, {'events': [event]}, format='json')
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.data['error'], 'validation_error')
+        self.assertEqual(TelemetryEvent.objects.count(), 0)
+
+    def test_bare_list_payload_is_accepted(self):
+        response = self.auth_client.post(
+            EVENTS_URL, [self.make_event()], format='json'
+        )
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(TelemetryEvent.objects.count(), 1)
+
+    def test_missing_batch_key_returns_400(self):
+        response = self.auth_client.post(EVENTS_URL, {}, format='json')
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.data['error'], 'invalid_payload')
+
+
+class TelemetryErrorsTests(TelemetryTestCase):
+    def test_anonymous_batch_of_20_is_accepted(self):
+        batch = [self.make_error(message='Fallo {}'.format(i)) for i in range(20)]
+        response = self.guest_client.post(ERRORS_URL, {'errors': batch}, format='json')
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data['accepted'], 20)
+        self.assertEqual(response.data['groups'], 20)
+        self.assertEqual(ErrorReport.objects.count(), 20)
+        self.assertIsNone(ErrorReport.objects.first().user)
+
+    def test_duplicate_errors_are_grouped_with_counter(self):
+        batch = [
+            self.make_error(),
+            self.make_error(ts=self.ts),
+            self.make_error(message='Otro error distinto'),
+        ]
+        response = self.guest_client.post(ERRORS_URL, {'errors': batch}, format='json')
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data['groups'], 2)
+        self.assertEqual(ErrorReport.objects.count(), 2)
+        grouped = ErrorReport.objects.get(message='NullReferenceException en Cocina')
+        self.assertEqual(grouped.count, 2)
+        self.assertEqual(grouped.scene, '02_Restaurant')
+        self.assertEqual(grouped.device_model, 'Pixel 7')
+        self.assertEqual(len(grouped.fingerprint), 64)
+
+    def test_counter_increments_on_later_batches(self):
+        payload = {'errors': [self.make_error()]}
+        self.assertEqual(self.guest_client.post(ERRORS_URL, payload, format='json').status_code, 201)
+        self.assertEqual(self.guest_client.post(ERRORS_URL, payload, format='json').status_code, 201)
+        report = ErrorReport.objects.get()
+        self.assertEqual(report.count, 2)
+        self.assertGreaterEqual(report.last_seen, report.first_seen)
+
+    def test_authenticated_error_is_linked_to_user(self):
+        response = self.auth_client.post(
+            ERRORS_URL, {'errors': [self.make_error()]}, format='json'
+        )
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(ErrorReport.objects.get().user, self.user)
+
+    def test_batch_over_limit_returns_400_and_stores_nothing(self):
+        batch = [self.make_error() for _ in range(21)]
+        response = self.guest_client.post(ERRORS_URL, {'errors': batch}, format='json')
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.data['error'], 'batch_too_large')
+        self.assertEqual(ErrorReport.objects.count(), 0)
+
+    def test_invalid_error_returns_400_with_canonical_error(self):
+        error = self.make_error()
+        del error['message']
+        response = self.guest_client.post(ERRORS_URL, {'errors': [error]}, format='json')
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.data['error'], 'validation_error')
+        self.assertEqual(ErrorReport.objects.count(), 0)
+
+    def test_fingerprint_uses_message_and_first_three_stack_lines(self):
+        base = self.make_error()
+        same = self.make_error(stack=base['stack'] + '\n  en LineaExtra()')
+        different = self.make_error(message='Mensaje otro')
+        self.assertEqual(
+            compute_fingerprint(base['message'], base['stack']),
+            compute_fingerprint(same['message'], same['stack']),
+        )
+        self.assertNotEqual(
+            compute_fingerprint(base['message'], base['stack']),
+            compute_fingerprint(different['message'], different['stack']),
+        )
+
+
+class TelemetryAdminTests(TelemetryTestCase):
+    def test_error_admin_has_listing_filters_and_search(self):
+        self.guest_client.post(
+            ERRORS_URL, {'errors': [self.make_error()]}, format='json'
+        )
+        admin_obj = ErrorReportAdmin(ErrorReport, admin.site)
+        self.assertEqual(admin_obj.ordering, ('-count', '-last_seen'))
+        self.assertIn('platform', admin_obj.list_filter)
+        self.assertIn('message', admin_obj.search_fields)
+
+        get_user_model().objects.create_superuser(
+            username='admin_telemetria', email='admin@ejemplo.test',
+            password='clave-de-prueba-123',
+        )
+        self.assertTrue(self.client.login(
+            username='admin_telemetria', password='clave-de-prueba-123'
+        ))
+        response = self.client.get('/admin/telemetry/errorreport/')
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'NullReferenceException')
+        response = self.client.get('/admin/telemetry/errorreport/?q=NullReferenceException')
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'NullReferenceException')
+        response = self.client.get('/admin/telemetry/errorreport/?platform__exact=android')
+        self.assertEqual(response.status_code, 200)
+
+
+class TelemetryThrottlingTests(TelemetryTestCase):
+    """Verifica que los endpoints de telemetría limiten la tasa de peticiones (429)."""
+
+    def test_events_returns_429_after_rate_limit(self):
+        """60 eventos/min: la 61ª petición a /events debe devolver 429."""
+        cache.clear()
+        for i in range(60):
+            resp = self.auth_client.post(
+                EVENTS_URL, {'events': [self.make_event(name=f'ev-{i}')]}, format='json'
+            )
+            self.assertIn(resp.status_code, (201, 429), resp.content)
+        resp = self.auth_client.post(
+            EVENTS_URL, {'events': [self.make_event(name='ev-extra')]}, format='json'
+        )
+        self.assertEqual(resp.status_code, 429, resp.content)
+
+    def test_errors_returns_429_after_rate_limit(self):
+        """30 errores/min (anon): la 31ª petición a /errors debe devolver 429."""
+        cache.clear()
+        for i in range(30):
+            resp = self.guest_client.post(
+                ERRORS_URL, {'errors': [self.make_error(message=f'err-{i}')]}, format='json'
+            )
+            self.assertIn(resp.status_code, (201, 429), resp.content)
+        resp = self.guest_client.post(
+            ERRORS_URL, {'errors': [self.make_error(message='err-extra')]}, format='json'
+        )
+        self.assertEqual(resp.status_code, 429, resp.content)

@@ -22,7 +22,9 @@ namespace VillaDelChef.UI
         public static KitchenReferenceGraphic Shape(Transform parent,string name,float x,float y,float w,float h,KitchenGlyph glyph,Color tint)=>Shape(parent,name,x,y,w,h,glyph,tint,tint);
         public static Text Text(Transform parent,string name,float x,float y,float w,float h,string value,int size,Color color,bool shadow=true)
         {
-            var r=Rect(parent,name,x,y,w,h);var t=r.gameObject.AddComponent<Text>();t.font=UIFontHelper.GetCozyFont();t.text=value;t.fontSize=size;t.fontStyle=FontStyle.Bold;t.color=color;t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;
+            int baseSize = Mathf.Max(14, size);
+            var r=Rect(parent,name,x,y,w,h);var t=r.gameObject.AddComponent<Text>();t.font=UIFontHelper.GetCozyFont();t.text=value;t.fontSize=UIFontHelper.ScaleFontSize(baseSize, 14);t.fontStyle=FontStyle.Bold;t.color=color;t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;
+            UIFontHelper.RegisterScaledText(t, baseSize, 14);
             if(shadow){var s=r.gameObject.AddComponent<Shadow>();s.effectColor=new Color(0.08f,0.1f,0.1f,0.85f);s.effectDistance=new Vector2(2,-3);}
             return t;
         }
@@ -63,7 +65,15 @@ namespace VillaDelChef.UI
             return b;
         }
         public static void Clear(Transform root)
-        {foreach(Transform c in root){c.gameObject.SetActive(false);Object.Destroy(c.gameObject);}}
+        {
+            for (int i = root.childCount - 1; i >= 0; --i)
+            {
+                var child = root.GetChild(i).gameObject;
+                child.SetActive(false);
+                if (Application.isPlaying) Object.Destroy(child);
+                else Object.DestroyImmediate(child);
+            }
+        }
         public static string Duration(float seconds)
         {int s=Mathf.Max(0,Mathf.CeilToInt(seconds));return s>=3600?$"{s/3600} h {s%3600/60} min":s>=60?$"{s/60} min {s%60} s":$"{s} s";}
     }

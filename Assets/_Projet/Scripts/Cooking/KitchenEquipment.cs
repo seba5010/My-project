@@ -29,14 +29,29 @@ namespace VillaDelChef.Cooking
                 default:return new List<string>();
             }
         }
+        // Required conserva su contrato de listas mutables independientes.
+        private static readonly Dictionary<ProductionAction, List<string>> defaults = new Dictionary<ProductionAction, List<string>>();
+        internal static IReadOnlyList<string> ReadRequired(List<string> authored, ProductionAction action)
+        {
+            if (authored != null && authored.Count > 0) return authored;
+            if (!defaults.TryGetValue(action, out var ids))
+                defaults[action] = ids = Required(null, action);
+            return ids;
+        }
+
         public static void EnsureStarterKit()
         {
-            var save=SaveManager.Instance?.CurrentSave;if(save==null)return;
+            var save=(SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);if(save==null)return;
             if(save.kitchenToolsOwned==null)save.kitchenToolsOwned=new List<string>();
             // Reusable baseline equipment, granted once per pack tool. No ingredient is created here.
             foreach(var tool in Tools)if(tool!=null&&tool.Complete&&!save.kitchenToolsOwned.Contains(tool.toolID))save.kitchenToolsOwned.Add(tool.toolID);
         }
-        public static KitchenToolSO Find(string id)=>System.Array.Find(Tools,t=>t!=null&&t.toolID==id);
+        public static KitchenToolSO Find(string id)
+        {
+            foreach (var tool in Tools)
+                if (tool != null && tool.toolID == id) return tool;
+            return null;
+        }
         public static bool Check(List<string> authored,ProductionAction action,out string reason)
         {
             EnsureStarterKit();reason="";
@@ -49,12 +64,12 @@ namespace VillaDelChef.Cooking
         }
         public static Sprite ToolSprite(RecipeSO recipe,ProductionAction action,int direction,int toolIndex=0)
         {
-            var required=Required(recipe!=null?recipe.requiredToolIDs:null,action);
-            return required.Count>0?Find(required[Mathf.Clamp(toolIndex,0,required.Count-1)])?.View(direction):null;
+            var required=ReadRequired(recipe!=null?recipe.requiredToolIDs:null,action);
+            return required.Count>0?(Find(required[Mathf.Clamp(toolIndex,0,required.Count-1)]) is var kitchenToolSORef && kitchenToolSORef != null ? kitchenToolSORef.View(direction) : null):null;
         }
         public static void RecordUse(List<string> authored,ProductionAction action)
         {
-            var save=SaveManager.Instance?.CurrentSave;if(save==null)return;
+            var save=(SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);if(save==null)return;
             if(save.kitchenToolUses==null)save.kitchenToolUses=new List<InventoryItemEntry>();
             foreach(string id in Required(authored,action))
             {

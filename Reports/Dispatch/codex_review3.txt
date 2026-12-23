@@ -1,0 +1,5 @@
+Proyecto Unity Villa del Chef (no ejecutes Unity). Revision SOLO LECTURA (git diff/status solo lectura permitidos) de cambios recientes de otros agentes, buscando bugs reales de jugabilidad o compilacion:
+- subq: aviso "Requiere: estacion" en el recetario del telefono (Reports/L4_12/AGY/FIX_RECETA_REQUIERE_ESTACION.md): que no rompa el layout (texto truncado/solapado R27), que use la misma regla que RecipeManager para pedidos, rendimiento (no buscar estaciones en cada frame).
+- subq: radio en movil (FIX_RADIO_CARPETA_MOVIL.md): suscripciones OnStatusMessage desuscritas, null-safe.
+- iceman: copia forense de saves rechazados (FIX_SAVE_COPIA_CORRUPTA.md): que el borrado de copias antiguas solo pueda tocar archivos .corrupt-*, nunca el save ni el .bak, y que no falle en Android (persistentDataPath).
+Para cada hallazgo: archivo:linea, escenario concreto, severidad. Si no hay bugs, dilo. NO modifiques archivos. PROHIBIDO git commit/push/reset/checkout/clean/stash/add, borrar, instalar. Informe en espanol en Reports/L4_12/AGY/REVIEW_CAMBIOS_3.md.

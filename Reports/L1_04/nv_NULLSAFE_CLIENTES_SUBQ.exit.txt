@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+===================================================================
+--- Assets/_Projet/Scripts/Restaurant/Table.cs
++++ Assets/_Projet/Scripts/Restaurant/Table.cs
+@@ -1021,9 +1021,10 @@
+                 {
+                     FulfillDinerOrder(matchingOrder, dish);
+                 }
+ 
+-                Save.SaveManager.ExistingInstance?.MarkDirty();
++                var placeSaveManager = Save.SaveManager.ExistingInstance;
++                if (placeSaveManager != null) placeSaveManager.MarkDirty();
+             }
+ 
+             if (pendingDinerOrders != null && pendingDinerOrders.Count > 0)
+             {
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÉ [0mEdit Assets/_Projet/Scripts/Restaurant/Table.cs
+Index: Assets/_Projet/Scripts/Restaurant/Table.cs
+===================================================================
+--- Assets/_Projet/Scripts/Restaurant/Table.cs
++++ Assets/_Projet/Scripts/Restaurant/Table.cs
+@@ -1105,9 +1105,13 @@
+             }
+ 
+             // Emplatado V1: ajustar caja visible <= 0.21 x 0.18125 (50% en 1x1), sin rebote 1.35
+             dish.SetCustomSurfaceFit(new Vector2(0.21f * pieceScale * scaleX, 0.18125f * pieceScale * scaleY));
+-            dish.motionAnimator?.RecalibrateOrigin(dish.transform.localPosition);
++            var slottedDishMotion = dish.motionAnimator;
++            if (slottedDishMotion != null)
++            {
++                slottedDishMotion.RecalibrateOrigin(dish.transform.localPosition);
++            }
+             dish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.OnTable);
+ 
+             EnsurePlaceSettingVisual(slot, anchor, baseOrder, hostSortLayerID, pieceScale, scaleX, scaleY, 
+isEmptyDirty: false);
+             UpdatePaneraVisual(heightH, visualCenter, baseOrder, hostSortLayerID, scaleX, scaleY);
+
+> build ┬À subq-savant-1.4-free

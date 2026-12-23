@@ -18,8 +18,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_mezcla_reposteria
   ingredientName: Mezcla de Repostería
-  description: Nuevo insumo V3. Icono provisional reutilizado; ajustar balance y arte
-    en Unity.
+  description: Mezcla repostera tamizada, lista para queques y dulces.
   category: 2
   icon: {fileID: 21300000, guid: 1ba327d654c4e4d45b3dabc7e346b0c3, type: 3}
   leaveningType: 5

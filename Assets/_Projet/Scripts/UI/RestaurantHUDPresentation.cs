@@ -31,6 +31,7 @@ namespace VillaDelChef.UI
         private Sprite buttonPrimary;
         private Rect lastSafeArea;
         private Vector2Int lastSize;
+        private float lastPauseReserve;
         private float lastScale;
         private float unitsPerPixel;
 
@@ -46,8 +47,8 @@ namespace VillaDelChef.UI
             if (hud == null || root == null || canvas == null || canvas.renderMode == RenderMode.WorldSpace) return;
 
             wood = Resources.Load<Sprite>("UI/HUD/ui_topbar_wood_plaque");
-            pill = Resources.Load<Sprite>("UI/HUD/ui_badge_pill_wood")
-                ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            pill = (Resources.Load<Sprite>("UI/HUD/ui_badge_pill_wood") is var spriteRef && spriteRef != null ? spriteRef
+                : Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice"));
             buttonWood = Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice");
             buttonSuccess = Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice");
             buttonDanger = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice");
@@ -102,7 +103,8 @@ namespace VillaDelChef.UI
             if (!IsConfigured) return;
             // Layout is rebuilt only when the screen, safe area or canvas scale changes.
             if (lastSafeArea != Screen.safeArea || lastSize.x != Screen.width || lastSize.y != Screen.height ||
-                !Mathf.Approximately(lastScale, canvas.scaleFactor)) ApplyLayout();
+                !Mathf.Approximately(lastScale, canvas.scaleFactor) ||
+                !Mathf.Approximately(lastPauseReserve, PauseMenuUI.PauseReservePixels(canvas.scaleFactor))) ApplyLayout();
         }
 
         private void ApplyLayout()
@@ -124,20 +126,27 @@ namespace VillaDelChef.UI
         {
             if (!IsConfigured || canvas == null) return;
 
-            float scale = Mathf.Max(0.01f, canvas.scaleFactor);
-            unitsPerPixel = 1f / scale;
-            bool stacked = width < 1100f || width < height;
             const float margin = 12f;
             const float gap = 8f;
-            const float phoneTabReserve = 250f;
+            // La pestaña del teléfono vive en unidades de referencia (215 px + 24 de margen):
+            // la reserva se convierte a píxeles de pantalla con la escala del canvas para que
+            // no se solapen en pantallas de alta densidad.
+            float phoneTabReserve = 250f * Mathf.Max(0.01f, canvas.scaleFactor);
+            float scale = Mathf.Max(0.01f, canvas.scaleFactor);
+            unitsPerPixel = 1f / scale;
+            float pauseReserve = lastPauseReserve = PauseMenuUI.PauseReservePixels(scale);
+            float minSingleRowWidth = margin * 2 + 160f + 230f + 436f + 205f + pauseReserve + gap * 4;
+            bool isMobile = MobileTouchControlsUI.IsMobilePlatform();
+            bool stacked = width < 1100f || width < height || (isMobile && width < minSingleRowWidth);
             float headerHeight = stacked ? 140f : 82f;
 
             Place(topBar, 0, 0, width, headerHeight);
             Skin(topBar, wood, Color.white);
-            float levelWidth = stacked ? (width - margin * 2 - gap * 2) * 0.27f : 160f;
-            float moneyWidth = stacked ? (width - margin * 2 - gap * 2) * 0.32f : 230f;
+            float available = width - pauseReserve - margin * 2 - gap * 2;
+            float levelWidth = stacked ? available * 0.27f : 160f;
+            float moneyWidth = stacked ? available * 0.32f : 230f;
             float clockWidth = stacked
-                ? Mathf.Clamp(width - margin * 2 - gap * 2 - levelWidth - moneyWidth, 120f, 205f)
+                ? Mathf.Min(available - levelWidth - moneyWidth, 205f)
                 : 205f;
             Place(levelPanel, margin, 8, levelWidth, 64);
             Place(moneyPanel, margin + levelWidth + gap, 8, moneyWidth, 64);
@@ -159,8 +168,9 @@ namespace VillaDelChef.UI
             LayoutButton(hud.staffButton, controlsX + statusWidth + gap, controlsY, staffWidth, 48, 15);
             LayoutButton(hud.masteryButton, controlsX + statusWidth + staffWidth + gap * 2, controlsY, masteryWidth, 48, 15);
 
-            // Reserva de 116px para el botón PAUSA de 104px + margen, garantizando 0 colisiones
-            const float pauseReserve = 116f;
+            // Mantener la fila y el dock de escritorio. El reloj cabe en el espacio restante.
+            if (!stacked && !isMobile)
+                clockWidth = Mathf.Min(clockWidth, Mathf.Max(120f, width - margin - pauseReserve - controlsX - opsWidth - gap));
             float clockX = width - margin - pauseReserve - clockWidth;
             LayoutClock(clockX, 8, clockWidth);
 
@@ -177,17 +187,20 @@ namespace VillaDelChef.UI
             if (hud.inventoryButton != null) actionList.Add(hud.inventoryButton);
 
             Button[] actions = actionList.ToArray();
-            bool isMobile = MobileTouchControlsUI.IsMobilePlatform();
-            if (stacked || (isMobile && width < 1400f))
+            if (stacked || isMobile)
             {
                 // En móvil / pantalla apilada: Dock horizontal en la base con ancho controlado
                 // para dejar libre el joystick a la izquierda y el botón de acción / teléfono a la derecha.
-                float dockWidth = Mathf.Min(460f, Mathf.Max(0f, width - margin * 2 - phoneTabReserve));
+                // R28/regla 11: en 20:9 (2400x1080) también es una única fila inferior, no una
+                // columna lateral, aunque el ancho supere los 1400 px.
+                float leftReserve = isMobile ? 176f * scale : margin * 2;
+                float dockWidth = Mathf.Min(460f, Mathf.Max(0f, width - leftReserve - phoneTabReserve));
                 float buttonWidth = actions.Length > 0
                     ? Mathf.Max(0f, (dockWidth - gap * (actions.Length - 1)) / (float)actions.Length)
                     : dockWidth;
-                float dockX = isMobile && width >= 1100f
-                    ? (width - dockWidth) * 0.5f
+                // Centrado en móvil respetando las reservas de joystick (izquierda) y pestaña del teléfono (derecha).
+                float dockX = isMobile
+                    ? Mathf.Clamp((width - dockWidth) * 0.5f, leftReserve, Mathf.Max(leftReserve, width - phoneTabReserve - dockWidth))
                     : margin;
                 Place(actionDock, dockX, height - margin - 56f, dockWidth, 56f);
                 for (int i = 0; i < actions.Length; i++)
@@ -196,7 +209,7 @@ namespace VillaDelChef.UI
             else
             {
                 // En PC de escritorio: Dock compacto vertical a la derecha,
-                // orden CONSTRUIR -> ALMACÉN -> INVENTARIO -> MISIONES sin invadir la calle.
+                // orden CONSTRUIR -> ALMACÉN -> INVENTARIO sin invadir la calle.
                 float dockWidth = 144f;
                 float dockHeight = actions.Length * 56f;
                 float dockY = Mathf.Max(110f, (height - dockHeight) * 0.52f);
@@ -217,13 +230,37 @@ namespace VillaDelChef.UI
             // Los widgets de comandas y misión deben comenzar debajo de la barra
             // superior; en móvil apilado se separan 8px (140+8=148px para pruebas P0);
             // en escritorio se añade 16px (82+16=98px) para garantizar 0 solape con el nivel/topbar.
-            float topOffset = stacked ? (headerHeight + 8f) : (headerHeight + 16f);
+            // La barra se coloca en píxeles físicos (Place divide por scaleFactor), así que
+            // el offset se convierte a unidades de referencia del canvas para que el
+            // tracker quede debajo de ella en cualquier densidad de pantalla (R28).
+            float topOffset = (stacked ? (headerHeight + 8f) : (headerHeight + 16f)) * unitsPerPixel;
             QuestHUDTrackerUI tracker = hud != null ? hud.GetComponentInChildren<QuestHUDTrackerUI>(true) : null;
             if (tracker == null) tracker = QuestHUDTrackerUI.Instance;
             if (tracker != null) tracker.ApplyResponsiveLayout(topOffset);
             TableOrderNotesUI notes = hud != null ? hud.GetComponentInChildren<TableOrderNotesUI>(true) : null;
             if (notes == null) notes = TableOrderNotesUI.Instance;
-            if (notes != null) notes.ApplyResponsiveLayout(topOffset);
+            if (notes != null)
+            {
+                // R14/R28: ambos widgets comparten la esquina superior derecha. Las
+                // comandas se apilan debajo de la tarjeta de misión para no solaparse
+                // con ella (antes compartían exactamente el mismo anclaje).
+                float notesTopOffset = topOffset + QuestHUDTrackerUI.CardHeight + 8f;
+                notes.ApplyResponsiveLayout(notesTopOffset);
+            }
+
+            // El banner de avisos del HUD vive arriba al centro, debajo de la barra
+            // superior y de la columna de misiones (tarjeta + toast) para no taparla
+            // ni invadir el reloj o PAUSA (regla 22 / R14).
+            if (hud != null)
+            {
+                float notificationOffset = topOffset;
+                if (tracker != null && tracker.IsVisible)
+                {
+                    float toastHeight = tracker.rewardToastPanel != null ? tracker.rewardToastPanel.rect.height : 0f;
+                    notificationOffset = topOffset + QuestHUDTrackerUI.CardHeight + 8f + toastHeight + 8f;
+                }
+                hud.ApplyNotificationPlacement(notificationOffset);
+            }
         }
 
         private void LayoutCounters(float levelWidth, float moneyWidth)
@@ -236,7 +273,7 @@ namespace VillaDelChef.UI
             if (hud.xpSlider != null)
             {
                 Place(hud.xpSlider.transform as RectTransform, 10, 34, levelWidth - 20, 9);
-                Image background = hud.xpSlider.transform.Find("Background")?.GetComponent<Image>();
+                Image background = (hud.xpSlider.transform.Find("Background") is var transformRef && transformRef != null ? transformRef.GetComponent<Image>() : null);
                 if (background != null) SetSkin(background, Resources.Load<Sprite>("UI/HUD/ui_xp_bar_bg"), Color.white);
                 if (hud.xpSlider.fillRect != null)
                 {
@@ -245,7 +282,9 @@ namespace VillaDelChef.UI
                 }
             }
             Style(hud.xpText, 14, UIDesignTheme.ColorTextDark, false, TextAnchor.MiddleCenter);
-            PlaceText(hud.xpText, 10, 45, levelWidth - 20, 16);
+            // R28.4 / VDC_TextScale: caja más alta y sin truncado vertical para que Texto Grande no recorte el XP.
+            PlaceText(hud.xpText, 10, 44, levelWidth - 20, 20);
+            if (hud.xpText != null) hud.xpText.verticalOverflow = VerticalWrapMode.Overflow;
 
             Place(coinIcon.rectTransform, 10, 6, 24, 24);
             Style(hud.coinsText, 16, new Color(0.35f, 0.20f, 0.04f), false, TextAnchor.MiddleLeft);
@@ -437,6 +476,7 @@ namespace VillaDelChef.UI
             image.sprite = Resources.Load<Sprite>(resource);
             image.preserveAspect = true;
             image.raycastTarget = false;
+            image.enabled = image.sprite != null;
             return image;
         }
 

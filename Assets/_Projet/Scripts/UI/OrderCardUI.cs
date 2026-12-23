@@ -31,6 +31,12 @@ namespace VillaDelChef.UI
 
         private OrderBoardService.ActiveOrderInfo _orderInfo;
         private OrderBoardUI _boardUI;
+        private int _lastPatienceSecond = -1;
+        private bool _lastPatienceWarning;
+        private float _lastPatienceRatio = -1f;
+        private bool _hasCachedPatience;
+        private OrderBoardService.OrderState _lastOrderState;
+        private bool _hasCachedState;
 
         public OrderBoardService.ActiveOrderInfo OrderInfo => _orderInfo;
 
@@ -38,6 +44,10 @@ namespace VillaDelChef.UI
         {
             _orderInfo = orderInfo;
             _boardUI = boardUI;
+            _hasCachedPatience = false;
+            _hasCachedState = false;
+            _lastPatienceSecond = -1;
+            _lastPatienceRatio = -1f;
 
             SetupButton();
             RefreshDisplay();
@@ -60,7 +70,7 @@ namespace VillaDelChef.UI
                     rt.anchorMax = Vector2.one;
                     rt.offsetMin = Vector2.zero;
                     rt.offsetMax = Vector2.zero;
-                    UIFontHelper.ApplyCozyStyle(btnText, 13, textColorNormal, true);
+                    UIFontHelper.ApplyCozyStyle(btnText, 14, textColorNormal, true);
                     btnText.text = "Ver mesa";
                 }
                 
@@ -74,7 +84,7 @@ namespace VillaDelChef.UI
 
         private void OnViewTableClicked()
         {
-            _boardUI?.OnViewTableClicked(_orderInfo.table);
+            if (_boardUI != null) _boardUI.OnViewTableClicked(_orderInfo.table);
         }
 
         public void RefreshTimer()
@@ -120,6 +130,7 @@ namespace VillaDelChef.UI
             }
             else if (dishSpriteImage != null)
             {
+                dishSpriteImage.sprite = null;
                 dishSpriteImage.enabled = false;
             }
 
@@ -139,12 +150,16 @@ namespace VillaDelChef.UI
         private void UpdateStateDisplay()
         {
             if (_orderInfo == null) return;
+            if (_hasCachedState && _lastOrderState == _orderInfo.state) return;
+
+            _lastOrderState = _orderInfo.state;
+            _hasCachedState = true;
 
             if (stateText != null)
             {
                 stateText.alignment = TextAnchor.MiddleRight;
                 stateText.text = _orderInfo.StateText;
-                UIFontHelper.ApplyCozyStyle(stateText, 13, textColorNormal, true);
+                UIFontHelper.ApplyCozyStyle(stateText, 14, textColorNormal, true);
             }
 
             // Indicador de color por estado
@@ -158,31 +173,77 @@ namespace VillaDelChef.UI
         {
             if (_orderInfo == null) return;
 
-            if (patienceTimeText != null)
+            float ratio = _orderInfo.PatienceRatio;
+            if (float.IsNaN(ratio) || float.IsInfinity(ratio)) ratio = 0f;
+            ratio = Mathf.Clamp01(ratio);
+
+            int displaySecond = _orderInfo.patienceRemaining <= 0f ? 0 : Mathf.FloorToInt(_orderInfo.patienceRemaining);
+            bool isWarning = ratio < 0.3f;
+
+            if (patienceTimeText != null && (!_hasCachedPatience || _lastPatienceSecond != displaySecond || _lastPatienceWarning != isWarning))
             {
                 patienceTimeText.alignment = TextAnchor.MiddleRight;
                 patienceTimeText.text = _orderInfo.PatienceTimeText;
-                
-                // Cambiar color si paciencia crítica (< 30%)
-                Color patienceColor = _orderInfo.PatienceRatio < 0.3f ? textColorWarning : textColorNormal;
-                UIFontHelper.ApplyCozyStyle(patienceTimeText, 15, patienceColor, true);
-            }
 
-            // Barra de paciencia (opcional)
-            if (patienceFillImage != null)
-            {
-                patienceFillImage.fillAmount = _orderInfo.PatienceRatio;
-                
-                // Color de la barra según paciencia
-                if (_orderInfo.PatienceRatio > 0.5f)
+                // Cambiar color si paciencia crítica (< 30%)
+                Color patienceColor = isWarning ? textColorWarning : textColorNormal;
+                if (!_hasCachedPatience)
                 {
-                    patienceFillImage.color = Color.Lerp(Color.yellow, new Color(0.2f, 0.85f, 0.35f), (_orderInfo.PatienceRatio - 0.5f) * 2f);
+                    UIFontHelper.ApplyCozyStyle(patienceTimeText, 15, patienceColor, true);
                 }
                 else
                 {
-                    patienceFillImage.color = Color.Lerp(new Color(0.95f, 0.25f, 0.2f), Color.yellow, _orderInfo.PatienceRatio * 2f);
+                    patienceTimeText.color = patienceColor;
                 }
             }
+
+            // Barra de paciencia (opcional). Umbral pequeño para evitar writes redundantes
+            // en refrescos de 0.25s cuando la variación visual es imperceptible.
+            bool ratioChanged = !_hasCachedPatience
+                || Mathf.Abs(_lastPatienceRatio - ratio) >= 0.002f
+                || (ratio <= 0.001f && _lastPatienceRatio > 0.001f)
+                || (ratio >= 0.999f && _lastPatienceRatio < 0.999f);
+            if (patienceFillImage != null && ratioChanged)
+            {
+                bool shouldEnable = ratio > 0.001f;
+                if (patienceFillImage.enabled != shouldEnable)
+                    patienceFillImage.enabled = shouldEnable;
+
+                if (patienceFillImage.type == Image.Type.Filled)
+                {
+                    patienceFillImage.fillAmount = ratio;
+                }
+                else
+                {
+                    RectTransform fillRect = patienceFillImage.rectTransform;
+                    // R28.3: anclar en Vector2.zero para que el ancho dinámico no desborde.
+                    fillRect.anchorMin = Vector2.zero;
+                    fillRect.anchorMax = Vector2.zero;
+                    fillRect.pivot = Vector2.zero;
+                    fillRect.anchoredPosition = Vector2.zero;
+                    RectTransform parentRect = fillRect.parent as RectTransform;
+                    float maxWidth = parentRect != null && parentRect.rect.width > 0f ? parentRect.rect.width : 120f;
+                    float targetWidth = ratio * maxWidth;
+                    float targetHeight = Mathf.Max(2f, fillRect.sizeDelta.y);
+                    if (Mathf.Abs(fillRect.sizeDelta.x - targetWidth) > 0.5f || Mathf.Abs(fillRect.sizeDelta.y - targetHeight) > 0.01f)
+                        fillRect.sizeDelta = new Vector2(targetWidth, targetHeight);
+                }
+
+                // Color de la barra según paciencia
+                if (ratio > 0.5f)
+                {
+                    patienceFillImage.color = Color.Lerp(Color.yellow, new Color(0.2f, 0.85f, 0.35f), (ratio - 0.5f) * 2f);
+                }
+                else
+                {
+                    patienceFillImage.color = Color.Lerp(new Color(0.95f, 0.25f, 0.2f), Color.yellow, ratio * 2f);
+                }
+            }
+
+            _lastPatienceSecond = displaySecond;
+            _lastPatienceWarning = isWarning;
+            _lastPatienceRatio = ratio;
+            _hasCachedPatience = true;
         }
 
         private void UpdatePriorityDisplay()
@@ -191,7 +252,7 @@ namespace VillaDelChef.UI
 
             priorityText.alignment = TextAnchor.MiddleRight;
             priorityText.text = $"Pri: {_orderInfo.PriorityScore}";
-            UIFontHelper.ApplyCozyStyle(priorityText, 11, new Color(0.4f, 0.3f, 0.2f, 1f), false);
+            UIFontHelper.ApplyCozyStyle(priorityText, 14, new Color(0.4f, 0.3f, 0.2f, 1f), false);
         }
 
         private void OnDestroy()

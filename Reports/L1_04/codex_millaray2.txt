@@ -1,0 +1,35 @@
+(node:16728) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[codex] Starting Codex task thread.
+[codex] Thread ready (01a28f84-b7dd-7581-85a2-4d67a4aa2a91).
+[codex] Turn started (01a28f84-baa8-74b1-9b19-7c5ff9b35a9b).
+[codex] Assistant message captured: Voy a revisar el informe y la guía de sprites, localizar las copias de la hoja y guardar el r...
+[codex] Running command: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encod...
+[codex] Command completed: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encod... (exit 0)
+[codex] Running command: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem Asse...
+[codex] Command completed: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem Asse... (exit 0)
+[codex] Running command: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@' from pathlib im...
+[codex] Command completed: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@' from pathlib im... (exit 0)
+[codex] Assistant message captured: El respaldo coincide byte por byte con el original. En la tira de prueba, L01 ya mira a la iz...
+[codex] Running command: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@' from pathlib im...
+[codex] Command completed: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@' from pathlib im... (exit 0)
+[codex] Running command: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Add-Content -Encod...
+[codex] Command completed: "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Add-Content -Encod... (exit 0)
+[codex] Assistant message captured: **MILLARAY_SALTO2 completada.** ✅ - Respaldo original creado y verificado. - L01 corregida me...
+[codex] Turn completion inferred after the main thread finished and subagent work drained.
+**MILLARAY_SALTO2 completada.** ✅
+
+- Respaldo original creado y verificado.
+- L01 corregida mediante espejo horizontal exacto de R01.
+- Confirmado visualmente que mira a la izquierda.
+- Altura del pie, transparencia y formato 512×2048 RGBA conservados.
+- Las otras 63 celdas permanecen idénticas píxel por píxel.
+- No existe una copia de la hoja en Resources.
+
+**Resultado visual**
+
+![Millaray salto corregido](Reports/L4_12/FRAMES/millaray_salto_qa.png)
+
+[Informe actualizado](Reports/L4_12/AGY/MILLARAY_SALTO.md) · [Respaldo original](Reports/L4_12/FRAMES/respaldo_millaray_1219/movimientos_extended_reconstructed.png)
+
+Sin ejecutar Unity ni Git. Sin modificar `.meta`, `.asset`, `.anim`, código, escenas ni otros personajes.

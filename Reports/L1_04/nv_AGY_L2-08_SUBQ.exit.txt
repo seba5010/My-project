@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+--- Assets/_Projet/Scripts/Core/Editor/LevelUpModalEditModeTests.cs
++++ Assets/_Projet/Scripts/Core/Editor/LevelUpModalEditModeTests.cs
+@@ -64,13 +64,15 @@
+             canvasObject = new GameObject("L2_08_Canvas", typeof(RectTransform), typeof(Canvas));
+             ((RectTransform)canvasObject.transform).sizeDelta = new Vector2(1920f, 1080f);
+ 
+             saveObject = new GameObject("L2_08_MockSaveManager");
++            SetSingleton(typeof(SaveManager), "_instance", null);
+             mockSaveManager = saveObject.AddComponent<MockSaveManager>();
+             mockSaveManager.CurrentSave = CreateCleanSave();
+             SetSingleton(typeof(SaveManager), "_instance", mockSaveManager);
+ 
+             economyObject = new GameObject("L2_08_EconomyManager");
++            SetSingleton(typeof(EconomyManager), "_instance", null);
+             economyManager = economyObject.AddComponent<EconomyManager>();
+             SetSingleton(typeof(EconomyManager), "_instance", economyManager);
+ 
+             modalObject = new GameObject("LevelUpModal", typeof(RectTransform), typeof(Image));
+
+> build ┬À subq-savant-1.4-free
+[0mÔ£▒ [0mGrep "raycastTarget" [90min Assets/_Projet/Scripts/Core/Editor ┬À 60 matches[0m
+> build ┬À subq-savant-1.4-free
+He completado la tarjeta. Resumen:
+
+## VDC-L2-08 ÔÇö Celebraci├│n de cobro y LevelUpModalUI
+
+**Verificado sin rehacer** (avance heredado de Antigravity/Codex, corrida cortada por l├¡mite de uso):
+- `QuestManager.cs:68,1175-1185,1205,1283-1300`: evento `OnQuestRewardClaimed`, acreditaci├│n real de oro (`CoinSource.Recompensa`), XP y reputaci├│n, invocaci├│n resiliente R34.
+- `QuestHUDTrackerUI.cs:587-607`: toast de esquina de 2.5 s con ÔÇ£+oro +XPÔÇØ y `AudioManager.PlayCoin`.
+- `AudioManager.cs:261-269`: dedupe por frame del sonido de moneda (evita dobles al cobrar).
+- `LevelUpModalUI.cs`: `Describe` con ÔÇ£Desbloqueaste / En nivel N+1ÔÇØ, instalaci├│n bajo el tracker y reanclaje a esquina.
+- `QuestTrackerEditModeTests.cs:192`: prueba del cobro; en `pass37/editmode.xml` ese fixture figura 5/5 en verde.
+
+**Completado por m├¡**:
+- `LevelUpModalUI.cs`: la superficie del panel ahora bloquea el toque mientras est├í visible (┬º4.6.1), guardas de `panelRoot`, `Describe` tolerante a callback nulo y `ApplyPendingDescription()` p├║blico extra├¡do de `LateUpdate`.
+- `LevelUpModalEditModeTests.cs` (nuevo): 6 pruebas EditMode de texto, anclaje R14 (mueve el modal serializado centrado a la esquina superior derecha), raycasts, R27 y bono de nivel con `MockSaveManager` R19 (nunca el save real).
+- `AGENTS.md:123`: corregido solo el punto 8 de la regla 13 con la decisi├│n del due├▒o del 2026-12-17 (`DECISION_COMEDOR_2026-12-17.txt`): 4 mesas `table_wood` + sillas `chair_wood`; las blancas/caoba/bistr├│ se compran despu├®s.
+- Informe en `Reports/L4_12/AGY/VDC-L2-08.md` y entrada en `AI_SESSION_LOG.md`.
+
+**Pendiente**: compilaci├│n y corrida de la suite EditMode (las hace Claude con Unity), capturas 16:9/20:9 en Play Mode y arte nuevo del modal (Codex; los ganchos R27 quedan listos). No toqu├® escenas, PNG, `.meta`, `SaveData.cs`, ni los sistemas de otros agentes, y no hice operaciones de Git.

@@ -54,7 +54,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 nivelActual = save.nivelActual >= 0 ? save.nivelActual : 1;
@@ -117,7 +117,7 @@ namespace VillaDelChef.Narrative
             Debug.Log($"[Chapter11_ProgresionFinal] Subido al nivel {nivelActual}!");
 
             // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.nivelActual = nivelActual;
@@ -171,7 +171,7 @@ namespace VillaDelChef.Narrative
             totalPlatosCampaña += cantidad;
 
             // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.totalPlatosCampaña = totalPlatosCampaña;
@@ -192,7 +192,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter11_ProgresionFinal] Campaña marcada como completada al alcanzar nivel 25");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.campañaCompletada = true;
@@ -214,10 +214,16 @@ namespace VillaDelChef.Narrative
             int currentPoints = 0;
 
             // Nivel actual (40% del progreso)
-            currentPoints += Mathf.RoundToInt(40f * nivelActual / nivelMaximoCampaña); // Max 40% a nivel 50
+            if (nivelMaximoCampaña > 0)
+            {
+                currentPoints += Mathf.RoundToInt(40f * nivelActual / nivelMaximoCampaña); // Max 40% a nivel 50
+            }
 
             // Experiencia actual (30% del progreso)
-            currentPoints += Mathf.RoundToInt(30f * experienciaActual / experienciaSiguienteNivel); // Max 30% a exp siguiente nivel
+            if (experienciaSiguienteNivel > 0)
+            {
+                currentPoints += Mathf.RoundToInt(30f * experienciaActual / experienciaSiguienteNivel); // Max 30% a exp siguiente nivel
+            }
 
             // Platos de campaña (30% del progreso)
             currentPoints += Mathf.RoundToInt(30f * totalPlatosCampaña / 500f); // Aproximado: max 30% a 500 platos

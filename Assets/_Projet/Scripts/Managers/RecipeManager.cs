@@ -26,6 +26,40 @@ namespace VillaDelChef.Managers
         public bool IsInitialized { get; private set; }
 
         private HashSet<string> unlockedRecipeIDs = new HashSet<string>();
+        private SaveManager boundSaveManager;
+
+        // Cache de elegibilidad por frame (solo en PlayMode). Evita repetir el recorrido
+        // recursivo de ingredientes/estaciones cuando se evalúan muchas recetas por pedido.
+        private int _orderableCacheFrame = -1;
+        private readonly Dictionary<string, bool> _ingredientsObtainableCache = new Dictionary<string, bool>();
+        private readonly Dictionary<string, bool> _stationAvailableCache = new Dictionary<string, bool>();
+
+        private void InvalidateOrderableCache()
+        {
+            _orderableCacheFrame = -1;
+            _ingredientsObtainableCache.Clear();
+            _stationAvailableCache.Clear();
+        }
+
+        private void HandleInventoryUpdated(string itemID, int count)
+        {
+            InvalidateOrderableCache();
+        }
+
+        private bool CanUseOrderableCache()
+        {
+            return Application.isPlaying;
+        }
+
+        private void EnsureOrderableCacheFrame()
+        {
+            if (!CanUseOrderableCache()) return;
+            int frame = Time.frameCount;
+            if (_orderableCacheFrame == frame) return;
+            _orderableCacheFrame = frame;
+            _ingredientsObtainableCache.Clear();
+            _stationAvailableCache.Clear();
+        }
 
         private void Awake()
         {
@@ -37,6 +71,8 @@ namespace VillaDelChef.Managers
             {
                 _instance = this;
                 ClearRecentTableOrders();
+                GameEvents.OnLevelUp -= OnPlayerLevelUp;
+                GameEvents.OnLevelUp += OnPlayerLevelUp;
             }
             else if (_instance != this)
             {
@@ -50,14 +86,62 @@ namespace VillaDelChef.Managers
             foreach(var r in Resources.LoadAll<RecipeSO>("Recipes"))
                 if(r!=null&&!allRecipes.Exists(old=>old!=null&&old.recipeID==r.recipeID))allRecipes.Add(r);
             LoadUnlockedRecipes();
-            IsInitialized = true;
+            BindSaveManager();
+            GameEvents.OnLevelUp -= OnPlayerLevelUp;
             GameEvents.OnLevelUp += OnPlayerLevelUp;
+            GameEvents.OnInventoryUpdated += HandleInventoryUpdated;
         }
 
         private void OnDestroy()
         {
+            UnbindSaveManager();
             GameEvents.OnLevelUp -= OnPlayerLevelUp;
+            GameEvents.OnInventoryUpdated -= HandleInventoryUpdated;
             if (_instance == this) _instance = null;
+        }
+
+        private static SaveManager ResolveSaveManager()
+        {
+            SaveManager manager = SaveManager.ExistingInstance;
+            if (manager == null) manager = SaveManager.Instance;
+            return manager;
+        }
+
+        private void BindSaveManager()
+        {
+            UnbindSaveManager();
+            boundSaveManager = ResolveSaveManager();
+            if (boundSaveManager != null) boundSaveManager.OnLoadGame += HandleSaveLoaded;
+        }
+
+        private void UnbindSaveManager()
+        {
+            if (boundSaveManager != null) boundSaveManager.OnLoadGame -= HandleSaveLoaded;
+            boundSaveManager = null;
+        }
+
+        private void HandleSaveLoaded(SaveData save)
+        {
+            if (!IsInitialized) return;
+            // OnLoadGame no garantiza que maestría ya haya recibido esta partida.
+            RecipeMasteryManager.Instance.HydrateRecords(save);
+            LoadUnlockedRecipes();
+        }
+
+        /// <summary>
+        /// R8/QG-13: el orden de Start entre RecipeManager y ProgressionManager no está
+        /// garantizado. Se toma el mayor nivel entre el guardado y ProgressionManager,
+        /// igual que QuestManager.GetPlayerLevel.
+        /// </summary>
+        private static int GetEffectivePlayerLevel()
+        {
+            int level = 1;
+            SaveManager saveManager = ResolveSaveManager();
+            SaveData save = saveManager != null ? saveManager.CurrentSave : null;
+            if (save != null) level = Mathf.Max(level, save.level);
+            if (Progression.ProgressionManager.Instance != null)
+                level = Mathf.Max(level, Progression.ProgressionManager.Instance.CurrentLevel);
+            return level;
         }
 
         private void LoadUnlockedRecipes()
@@ -88,6 +172,8 @@ namespace VillaDelChef.Managers
                 if (recipe != null && !recipe.hiddenInV1 && recipe.discoveryMode == RecipeDiscoveryMode.Automatico && CanUnlockRecipe(recipe, out _))
                     unlockedRecipeIDs.Add(recipe.recipeID);
             SyncToSave();
+            InvalidateOrderableCache();
+            IsInitialized = true;
         }
 
         public bool CanUnlockRecipe(RecipeSO recipe, out string reason)
@@ -95,7 +181,7 @@ namespace VillaDelChef.Managers
             reason = string.Empty;
             if (recipe == null) return false;
 
-            int currentLevel = Progression.ProgressionManager.Instance != null ? Progression.ProgressionManager.Instance.CurrentLevel : (SaveManager.Instance?.CurrentSave?.level ?? 1);
+            int currentLevel = GetEffectivePlayerLevel();
             if (currentLevel < recipe.unlockLevel)
             {
                 reason = $"Requiere Nivel {recipe.unlockLevel} (Nivel actual: {currentLevel}).";
@@ -142,14 +228,19 @@ namespace VillaDelChef.Managers
                     }
                 }
             }
-            if (anyUnlocked) SyncToSave();
+            if (anyUnlocked)
+            {
+                SyncToSave();
+                InvalidateOrderableCache();
+                NotifyRecipeCatalogChanged();
+            }
         }
 
         private readonly Dictionary<string, int> sessionMastery = new Dictionary<string, int>();
         public int GetCompletedBatches(string recipeID)
         {
             if (string.IsNullOrEmpty(recipeID)) return 0;
-            var entries = SaveManager.Instance?.CurrentSave?.recipeMastery;
+            var entries = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.recipeMastery : null);
             if (entries != null) return entries.Find(e => e != null && e.recipeID == recipeID)?.completedBatches ?? 0;
             return sessionMastery.TryGetValue(recipeID, out int count) ? count : 0;
         }
@@ -163,7 +254,7 @@ namespace VillaDelChef.Managers
         public void RecordProductionBatch(string id)
         {
             if(string.IsNullOrEmpty(id))return;
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 if (save.recipeMastery == null) save.recipeMastery = new List<RecipeMasteryEntry>();
@@ -185,8 +276,10 @@ namespace VillaDelChef.Managers
         public float GetMasteryTipBonusMultiplier(string recipeID) => RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetTipBonusMultiplier(recipeID) : 0f;
         public float GetMasteryGoldBonusMultiplier(string recipeID) => RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetCoinBonusMultiplier(recipeID) : 0f;
 
-        public void EvaluateMasteryUnlocks()
+        public void EvaluateMasteryUnlocks(bool announce = true)
         {
+            if (!IsInitialized) return;
+
             bool anyUnlocked = false;
             foreach (var recipe in allRecipes)
             {
@@ -197,7 +290,7 @@ namespace VillaDelChef.Managers
                         unlockedRecipeIDs.Add(recipe.recipeID);
                         anyUnlocked = true;
                         Debug.Log($"[RecipeManager] ¡Nueva receta desbloqueada por maestría culinaria: {recipe.recipeName}!");
-                        VillaDelChef.UI.FloatingTextManager.Instance?.Show(
+                        if (announce && VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show(
                             $"📖 ¡Nueva Receta Desbloqueada!\n{recipe.recipeName}",
                             Vector3.up * 1.8f,
                             new Color(0.4f, 0.9f, 1f)
@@ -205,7 +298,12 @@ namespace VillaDelChef.Managers
                     }
                 }
             }
-            if (anyUnlocked) SyncToSave();
+            if (anyUnlocked)
+            {
+                SyncToSave();
+                InvalidateOrderableCache();
+                NotifyRecipeCatalogChanged();
+            }
         }
 
         // Recetario V1 (VDC-L3-09): las recetas ocultas no se desbloquean solas ni entran en pedidos.
@@ -234,6 +332,20 @@ namespace VillaDelChef.Managers
                 unlockedRecipeIDs.Add(recipeID);
                 Debug.Log($"[RecipeManager] Receta desbloqueada: {recipeID}");
                 SyncToSave();
+                InvalidateOrderableCache();
+                NotifyRecipeCatalogChanged();
+            }
+        }
+
+        private static void NotifyRecipeCatalogChanged()
+        {
+            if (VillaDelChef.UI.RecipeMasteryUI.Instance != null && VillaDelChef.UI.RecipeMasteryUI.Instance.IsOpen)
+            {
+                VillaDelChef.UI.RecipeMasteryUI.Instance.RefreshUI();
+            }
+            if (VillaDelChef.UI.PhoneUIController.Instance != null)
+            {
+                VillaDelChef.UI.PhoneUIController.Instance.RefreshRecipeViewsIfOpen();
             }
         }
 
@@ -253,15 +365,16 @@ namespace VillaDelChef.Managers
         public RecipeSO GetRecipeByID(string recipeID)
         {
             if (string.IsNullOrEmpty(recipeID)) return null;
-            return allRecipes.Find(r => r != null && r.recipeID == recipeID) ?? Resources.Load<RecipeSO>($"Recipes/{recipeID}");
+            return (allRecipes.Find(r => r != null && r.recipeID == recipeID) is var recipeSORef && recipeSORef != null ? recipeSORef : Resources.Load<RecipeSO>($"Recipes/{recipeID}"));
         }
 
         public List<RecipeSO> GetAvailableMenuRecipes()
         {
             List<RecipeSO> list = new List<RecipeSO>();
+            HashSet<string> readyDishRecipeIDs = BuildReadyDishRecipeIDSet();
             foreach (var r in allRecipes)
             {
-                if (IsRecipeOrderable(r))
+                if (IsRecipeOrderable(r, true, readyDishRecipeIDs))
                 {
                     list.Add(r);
                 }
@@ -270,25 +383,181 @@ namespace VillaDelChef.Managers
         }
 
         // Order eligibility differs from CanCook: occupied equipment and missing ingredients
-        // do not remove a recipe that the player can prepare or buy supplies for later.
+        // do not remove a recipe that the player can prepare or buy supplies for later,
+        // as long as every required ingredient (or its intermediate chain) can be bought,
+        // is already in inventory, or can be produced on an active station.
         public bool IsRecipeOrderable(RecipeSO recipe, bool includePreparedCounter = true)
         {
-            if (recipe == null || recipe.hiddenInV1 || string.IsNullOrEmpty(recipe.recipeID) || recipe.outputIngredient != null || !IsRecipeUnlocked(recipe.recipeID)) return false;
-            var counter = DeliveryCounter.Instance;
-            if (includePreparedCounter && counter != null && counter.isActiveAndEnabled && counter.readyDishes != null)
-                foreach (var dish in counter.readyDishes)
-                    if (dish != null && dish.isCooked && !dish.isReserved && dish.recipeData != null && dish.recipeData.recipeID == recipe.recipeID) return true;
+            return IsRecipeOrderable(recipe, includePreparedCounter, null);
+        }
 
+        private bool IsRecipeOrderable(RecipeSO recipe, bool includePreparedCounter, HashSet<string> readyDishRecipeIDs)
+        {
+            if (recipe == null || recipe.hiddenInV1 || string.IsNullOrEmpty(recipe.recipeID) || recipe.outputIngredient != null || !IsRecipeUnlocked(recipe.recipeID)) return false;
+            if (includePreparedCounter && IsReadyDishAvailable(recipe.recipeID, readyDishRecipeIDs)) return true;
+            if (!HasAvailableStationForCached(recipe)) return false;
+            return AreIngredientsObtainableCached(recipe);
+        }
+
+        internal static bool IsReadyForOrder(DishInstance dish) =>
+            dish != null && dish.isCooked && !dish.isReserved && dish.recipeData != null &&
+            !string.IsNullOrEmpty(dish.recipeData.recipeID) && dish.IsSafeToServe();
+
+        private static HashSet<string> BuildReadyDishRecipeIDSet()
+        {
+            var counter = DeliveryCounter.Instance;
+            if (counter == null || !counter.isActiveAndEnabled || counter.readyDishes == null) return null;
+
+            HashSet<string> ids = null;
+            foreach (var dish in counter.readyDishes)
+            {
+                if (!IsReadyForOrder(dish)) continue;
+                if (ids == null) ids = new HashSet<string>();
+                ids.Add(dish.recipeData.recipeID);
+            }
+            return ids;
+        }
+
+        private static bool IsReadyDishAvailable(string recipeID, HashSet<string> readyDishRecipeIDs)
+        {
+            if (string.IsNullOrEmpty(recipeID)) return false;
+            if (readyDishRecipeIDs != null) return readyDishRecipeIDs.Contains(recipeID);
+
+            var counter = DeliveryCounter.Instance;
+            if (counter == null || !counter.isActiveAndEnabled || counter.readyDishes == null) return false;
+            foreach (var dish in counter.readyDishes)
+            {
+                if (IsReadyForOrder(dish) && dish.recipeData.recipeID == recipeID) return true;
+            }
+            return false;
+        }
+
+        private bool HasAvailableStationForCached(RecipeSO recipe)
+        {
+            if (recipe == null || string.IsNullOrEmpty(recipe.recipeID)) return HasAvailableStationFor(recipe);
+            if (!CanUseOrderableCache()) return HasAvailableStationFor(recipe);
+
+            EnsureOrderableCacheFrame();
+            if (_stationAvailableCache.TryGetValue(recipe.recipeID, out bool cached)) return cached;
+
+            bool available = HasAvailableStationFor(recipe);
+            _stationAvailableCache[recipe.recipeID] = available;
+            return available;
+        }
+
+        private bool AreIngredientsObtainableCached(RecipeSO recipe)
+        {
+            if (recipe == null || string.IsNullOrEmpty(recipe.recipeID)) return AreIngredientsObtainable(recipe != null ? recipe.requiredIngredients : null, new HashSet<string>());
+            if (!CanUseOrderableCache()) return AreIngredientsObtainable(recipe.requiredIngredients, new HashSet<string>());
+
+            EnsureOrderableCacheFrame();
+            if (_ingredientsObtainableCache.TryGetValue(recipe.recipeID, out bool cached)) return cached;
+
+            bool obtainable = AreIngredientsObtainable(recipe.requiredIngredients, new HashSet<string>());
+            _ingredientsObtainableCache[recipe.recipeID] = obtainable;
+            return obtainable;
+        }
+
+        private bool AreIngredientsObtainable(IList<IngredientRequirement> requirements, HashSet<string> visitedIngredientIDs)
+        {
+            if (requirements == null || requirements.Count == 0) return true;
+            foreach (var req in requirements)
+            {
+                if (req == null || req.ingredient == null || req.amount <= 0) continue;
+                if (!CanObtainOrProduceIngredient(req.ingredient, req.amount, visitedIngredientIDs)) return false;
+            }
+            return true;
+        }
+
+        private bool CanObtainOrProduceIngredient(IngredientSO ingredient, int requiredAmount, HashSet<string> visitedIngredientIDs)
+        {
+            if (ingredient == null || string.IsNullOrEmpty(ingredient.ingredientID)) return false;
+            if (ingredient.buyPrice > 0 && ingredient.preservationState != PreservationState.Descompuesto) return true;
+
+            var inv = Inventory.InventoryManager.Instance;
+            if (inv != null && inv.GetItemCount(ingredient.ingredientID) >= requiredAmount) return true;
+
+            if (!visitedIngredientIDs.Add(ingredient.ingredientID)) return false;
+
+            if (allRecipes != null)
+            {
+                foreach (var prep in allRecipes)
+                {
+                    if (prep == null || prep.hiddenInV1 || prep.outputIngredient == null) continue;
+                    if (prep.outputIngredient.ingredientID != ingredient.ingredientID) continue;
+                    if (!IsRecipeUnlocked(prep.recipeID) || !HasAvailableStationFor(prep)) continue;
+                    if (AreIngredientsObtainable(prep.requiredIngredients, visitedIngredientIDs))
+                    {
+                        visitedIngredientIDs.Remove(ingredient.ingredientID);
+                        return true;
+                    }
+                }
+            }
+
+            if (ApplianceWorkstation.Active.Count > 0)
+            {
+                var manager = CraftingManager.Instance;
+                IEnumerable<CraftingRecipeSO> crafts = manager != null ? manager.allCraftRecipes : Resources.LoadAll<CraftingRecipeSO>("CraftingRecipes");
+                if (crafts != null)
+                {
+                    int level = GetEffectivePlayerLevel();
+                    foreach (var craft in crafts)
+                    {
+                        if (craft == null || !craft.availableInRecipeBook || craft.outputKind != CraftOutputKind.Ingredient ||
+                            craft.resultIngredient == null || craft.resultIngredient.ingredientID != ingredient.ingredientID ||
+                            craft.requiredPlayerLevel > level || !ProductionRecipeValidation.Valid(craft)) continue;
+
+                        bool hasAppliance = false;
+                        foreach (var appliance in ApplianceWorkstation.Active)
+                        {
+                            if (appliance != null && appliance.isActiveAndEnabled && appliance.Object != null && appliance.Object.isActiveAndEnabled &&
+                                !appliance.Object.AwaitingSurface && (appliance.Craft == null || appliance.Craft.isActiveAndEnabled) &&
+                                appliance.AcceptsCraft(craft))
+                            {
+                                hasAppliance = true;
+                                break;
+                            }
+                        }
+
+                        if (hasAppliance && AreIngredientsObtainable(craft.requiredIngredients, visitedIngredientIDs))
+                        {
+                            visitedIngredientIDs.Remove(ingredient.ingredientID);
+                            return true;
+                        }
+                    }
+                }
+            }
+
+            visitedIngredientIDs.Remove(ingredient.ingredientID);
+            return false;
+        }
+
+        /// <summary>
+        /// True when an active cooking station or craft appliance can produce this recipe.
+        /// Shared with IsRecipeOrderable so the recipe book hint and order filtering never
+        /// diverge; Horno Industrial still covers Horno through ProductionProfiles.CanCook.
+        /// </summary>
+        public bool HasAvailableStationFor(RecipeSO recipe)
+        {
+            if (recipe == null) return false;
             foreach (var station in CookingStation.allActiveStations)
                 if (station != null && station.isActiveAndEnabled && !station.AwaitingSurface && ProductionProfiles.CanCook(station.stationType, recipe.requiredStation)) return true;
 
             // Craft appliances produce their authored resultDish, not every RecipeSO whose
             // station enum resembles theirs. A microwave alone cannot produce a fresh meal.
             if (ApplianceWorkstation.Active.Count == 0) return false;
+            if (ApplianceWorkstation.IsTablePreparation(recipe))
+            {
+                foreach (var appliance in ApplianceWorkstation.Active)
+                    if (appliance != null && appliance.isActiveAndEnabled && appliance.Craft != null &&
+                        appliance.Craft.isActiveAndEnabled && !appliance.Craft.AwaitingSurface &&
+                        appliance.Craft.stationType == CraftingStationType.MesaAmasado) return true;
+                return false;
+            }
             var manager = CraftingManager.Instance;
             IEnumerable<CraftingRecipeSO> crafts = manager != null ? manager.allCraftRecipes : Resources.LoadAll<CraftingRecipeSO>("CraftingRecipes");
             if (crafts == null) return false;
-            int level = Progression.ProgressionManager.Instance != null ? Progression.ProgressionManager.Instance.CurrentLevel : SaveManager.Instance?.CurrentSave?.level ?? 1;
+            int level = GetEffectivePlayerLevel();
             foreach (var craft in crafts)
             {
                 if (craft == null || !craft.availableInRecipeBook || craft.outputKind != CraftOutputKind.PreparedDish ||
@@ -322,6 +591,13 @@ namespace VillaDelChef.Managers
 
         public IReadOnlyList<string> RecentTableOrderIDs => recentTableOrderIDs;
 
+        // Coincidencia por token exacto del ID: "te" no debe marcar pastel/lentejas/mote/steak.
+        private static bool HasIDToken(string lowerID, string token)
+        {
+            if (string.IsNullOrEmpty(lowerID) || string.IsNullOrEmpty(token)) return false;
+            return ("_" + lowerID + "_").Contains("_" + token + "_");
+        }
+
         private static bool IsOnceMealRecipe(string recipeID)
         {
             if (string.IsNullOrEmpty(recipeID)) return false;
@@ -338,8 +614,8 @@ namespace VillaDelChef.Managers
                    lower.Contains("queque") ||
                    lower.Contains("kuchen") ||
                    lower.Contains("leche_asada") ||
-                   lower.Contains("te") ||
-                   lower.Contains("cafe");
+                   HasIDToken(lower, "te") ||
+                   HasIDToken(lower, "cafe");
         }
 
         private static bool IsBreakfastRecipe(string recipeID)
@@ -351,8 +627,8 @@ namespace VillaDelChef.Managers
                    lower.Contains("dobladita") ||
                    lower.Contains("ave_palta") ||
                    lower.Contains("huevo_frito") ||
-                   lower.Contains("te") ||
-                   lower.Contains("cafe");
+                   HasIDToken(lower, "te") ||
+                   HasIDToken(lower, "cafe");
         }
         #endregion
 
@@ -451,7 +727,7 @@ namespace VillaDelChef.Managers
         {
             if (candidates == null || candidates.Count == 0) return null;
             var clock = WorldClockManager.Instance;
-            clock?.EnsureDailyMenuSpecials();
+            if (clock != null) clock.EnsureDailyMenuSpecials();
             var recommended = clock != null ? clock.GetRecommendedRecipesForCurrentInterval() : null;
             MealTimeInterval interval = clock != null ? clock.CurrentInterval : MealTimeInterval.Almuerzo;
 
@@ -505,11 +781,11 @@ namespace VillaDelChef.Managers
                     {
                         if (recipe.category == RecipeCategory.Postre)
                         {
-                            weight *= 3.5f;
+                            weight *= 4.0f;
                         }
                         else if (recipe.category == RecipeCategory.Bebida)
                         {
-                            weight *= 2.5f;
+                            weight *= 3.0f;
                         }
                         else if (recipe.category == RecipeCategory.PlatoPrincipal)
                         {
@@ -519,7 +795,7 @@ namespace VillaDelChef.Managers
                             }
                             else
                             {
-                                weight *= 0.05f;
+                                weight *= 0.005f; // En mesa de once/postre, suprimir platos fuertes pesados (cazuela/guisos)
                             }
                         }
                     }

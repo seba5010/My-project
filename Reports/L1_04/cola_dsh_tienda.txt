@@ -1,0 +1,2 @@
+21:09 inicia FIX_TIENDA_R11 intento 1
+21:12 termina FIX_TIENDA_R11 (exit=0)

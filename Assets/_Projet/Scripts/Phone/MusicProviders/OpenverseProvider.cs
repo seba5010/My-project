@@ -65,7 +65,9 @@ namespace VillaDelChef.Phone.MusicProviders
                     RadioElquiFederatedProviders.HideFailedApi(Id, web.responseCode);
                     output.message = web.responseCode == 429
                         ? "Openverse: límite temporal de consultas."
-                        : "Openverse: no disponible (HTTP " + web.responseCode + ").";
+                        : (web.responseCode == 0
+                            ? "Openverse: sin conexión o tiempo de espera agotado."
+                            : "Openverse: no disponible (HTTP " + web.responseCode + ").");
                     Debug.LogWarning("[RadioElquiV5] Openverse HTTP " + web.responseCode + ": " + web.error);
                     completed(output);
                     yield break;
@@ -104,10 +106,14 @@ namespace VillaDelChef.Phone.MusicProviders
         }
 
         [Serializable]
+        private sealed class OpenTag { public string name; }
+
+        [Serializable]
         private sealed class OpenItem
         {
             public string id;
             public string title;
+            public OpenTag[] tags;
             public string creator;
             public string url;
             public string license;
@@ -146,7 +152,8 @@ namespace VillaDelChef.Phone.MusicProviders
                     id = item.id,
                     title = title,
                     artist = artist,
-                    genre = "Música libre",
+                    genre = Economy.MusicTasteTipPolicy.CanonicalGenres(item.tags == null ? null :
+                        string.Join(",", Array.ConvertAll(item.tags, tag => tag?.name))),
                     sourceLabel = "Openverse",
                     creditUrl = credit,
                     streamUrl = item.url,

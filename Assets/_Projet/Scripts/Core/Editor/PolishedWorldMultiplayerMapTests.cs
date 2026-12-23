@@ -379,6 +379,12 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void PhoneInteractiveMap_Renders132Roads_And_45POIs()
         {
+            // Esta prueba valida el mapa cuando la ciudad está habilitada.
+            // El lanzamiento la bloquea por defecto (CityAccessConfig.Bloqueada), así que se habilita solo para esta prueba.
+            CityAccessConfig config = ScriptableObject.CreateInstance<CityAccessConfig>();
+            config.mode = CityAccessMode.Abierta;
+            CityAccessConfig.SetOverrideForTests(config);
+
             var root = new GameObject("PhoneMap_Test");
             try
             {
@@ -398,6 +404,9 @@ namespace VillaDelChef.EditorTests
             }
             finally
             {
+                CityAccessConfig.ClearOverrideForTests();
+                if (config != null) Object.DestroyImmediate(config);
+
                 // Desactivar antes de destruir: así OnDisable de los gráficos con RectMask2D corre
                 // con su CanvasRenderer aún presente (DestroyImmediate de una jerarquía activa
                 // puede borrar el CanvasRenderer primero y lanzar MissingComponentException).

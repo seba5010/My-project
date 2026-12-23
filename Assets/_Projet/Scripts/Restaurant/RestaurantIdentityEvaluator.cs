@@ -154,7 +154,7 @@ namespace VillaDelChef.Restaurant
 
         private void HydrateFromSave()
         {
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save == null) return;
 
             if (save.restaurantIdentity != null)
@@ -196,7 +196,7 @@ namespace VillaDelChef.Restaurant
             UpdateUnlockedDecor(profile);
 
             _currentIdentity = profile;
-            SaveManager.Instance?.MarkDirty();
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
 
             Debug.Log($"[RestaurantIdentityEvaluator] 🏷️ Identidad evaluada: {profile.dominantStyle} - \"{profile.title}\"");
             Debug.Log($"  Métricas: Trad={profile.metrics.GetValueOrDefault("traditionalRecipesRatio"):P0}, " +
@@ -215,7 +215,7 @@ namespace VillaDelChef.Restaurant
         /// </summary>
         private void CollectMetrics(IdentityProfile profile)
         {
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             var mastery = RecipeMasteryManager.Instance;
             var regulars = RegularCustomerService.Instance;
             var progression = ProgressionManager.Instance;
@@ -230,13 +230,13 @@ namespace VillaDelChef.Restaurant
             int serviceCount = 0;
 
             // Recetas tradicionales del valle (platos de olla, guisos)
-            string[] traditionalRecipes = { "rec_cazuela", "rec_cazuela_vacuno", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada", "rec_lentejas_longaniza", "rec_asado_parrillero", "rec_costillar_cerdo" };
+            string[] traditionalRecipes = { "rec_cazuela", "rec_cazuela_vacuno", "rec_pastel_choclo", "rec_charquican", "rec_porotos_granados", "rec_carbonada", "rec_lentejas_con_longaniza", "rec_asado_parrillero", "rec_costillar_de_cerdo" };
             // Recetas rápidas (once, completos, sándwiches, empanadas)
             string[] fastRecipes = { "rec_completo_italiano", "rec_completo_clasico", "rec_churrasco_italiano", "rec_churrasco_clasico", "rec_empanada_pino", "rec_empanada_queso", "rec_sopaipillas", "rec_mote_huesillos", "rec_pan_amasado", "rec_hallulla", "rec_dobladitas", "rec_ave_palta" };
             // Recetas que usan ingredientes de huerta (cultivos)
             string[] gardenIngredientRecipes = { "rec_pastel_choclo", "rec_porotos_granados", "rec_charquican", "rec_cazuela", "rec_cazuela_vacuno", "rec_carbonada", "rec_ensalada_chilena", "rec_pebre", "rec_chancho_piedra" };
             // Recetas regionales específicas del Valle del Elqui
-            string[] regionalRecipes = { "rec_pastel_choclo", "rec_cazuela", "rec_cazuela_vacuno", "rec_charquican", "rec_porotos_granados", "rec_carbonada", "rec_chupe_locos", "rec_pisco_sour_elqui", "rec_papaya_dulce" };
+            string[] regionalRecipes = { "rec_pastel_choclo", "rec_cazuela", "rec_cazuela_vacuno", "rec_charquican", "rec_porotos_granados", "rec_carbonada", "rec_chupe_locos", "rec_pisco_sour_elqui", "rec_dulce_papaya_elqui" };
 
             if (mastery != null)
             {
@@ -249,7 +249,7 @@ namespace VillaDelChef.Restaurant
                     serviceCount += rec.successfulServings;
 
                     // Tiempo de servicio estimado basado en cookTime de la receta
-                    var recipeSO = RecipeManager.Instance?.GetRecipeByID(rec.recipeID);
+                    var recipeSO = (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(rec.recipeID) : null);
                     if (recipeSO != null)
                     {
                         totalServiceTime += recipeSO.cookTimeSeconds * rec.successfulServings;
@@ -330,10 +330,10 @@ namespace VillaDelChef.Restaurant
             profile.metrics["regularCustomerRate"] = totalRegularVisits > 0 ? (float)regularServed / totalRegularVisits : 0f;
 
             // Métricas adicionales
-            profile.metrics["currentLevel"] = progression?.CurrentLevel ?? (save?.level ?? 1);
-            profile.metrics["currentDay"] = worldClock?.DayOfPlaythrough ?? (save?.currentDay ?? 1);
-            profile.metrics["totalMasteryStars"] = mastery?.GetTotalMasteryStars() ?? 0;
-            profile.metrics["masteredRecipesCount"] = mastery?.GetMasteredRecipesCount() ?? 0;
+            profile.metrics["currentLevel"] = (progression != null ? progression.CurrentLevel : (save?.level ?? 1));
+            profile.metrics["currentDay"] = (worldClock != null ? worldClock.DayOfPlaythrough : (save?.currentDay ?? 1));
+            profile.metrics["totalMasteryStars"] = (mastery != null ? mastery.GetTotalMasteryStars() : 0);
+            profile.metrics["masteredRecipesCount"] = (mastery != null ? mastery.GetMasteredRecipesCount() : 0);
         }
 
         /// <summary>

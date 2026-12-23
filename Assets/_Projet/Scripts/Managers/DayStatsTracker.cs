@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Core;
+using VillaDelChef.Customers;
 using VillaDelChef.Economy;
 using VillaDelChef.ScriptableObjects;
 
@@ -27,6 +28,8 @@ namespace VillaDelChef.Managers
             public int tips;
             public int miracles;
             public int quests;
+            public int purchaseExpenses;
+            public int angryCustomers;
         }
 
         [Serializable]
@@ -47,6 +50,12 @@ namespace VillaDelChef.Managers
         /// <summary>Milagros activados durante el día.</summary>
         public static int MiraclesUsed { get; private set; }
 
+        /// <summary>Monedas gastadas en compras con origen <see cref="CoinSpendSource.Compra"/>.</summary>
+        public static int PurchaseExpenses { get; private set; }
+
+        /// <summary>Comensales que se fueron enojados por agotarse su paciencia.</summary>
+        public static int AngryCustomers { get; private set; }
+
         /// <summary>Eventos de progreso de misión registrados durante el día.</summary>
         public static int QuestsProgressed { get; private set; }
 
@@ -54,22 +63,33 @@ namespace VillaDelChef.Managers
         private static RestaurantOperatingManager attachedOperatingManager;
         private static RestaurantOperatingState lastObservedPhase = RestaurantOperatingState.Closed;
         private static bool hasObservedPhase;
+        private static bool hasOpenedInCurrentService;
+        private static readonly HashSet<string> seenCustomerSessions = new HashSet<string>();
 
         /// <summary>
-        /// Suscribe los contadores una única vez (flag <c>initialized</c>) y engancha
-        /// el controlador de apertura para reiniciar el día.
+        /// Suscribe los contadores (idempotente) y engancha el controlador de apertura
+        /// para reiniciar el día. Si ya estaba inicializado, re-suscribe para reparar
+        /// suscripciones perdidas tras recargas sin duplicar handlers.
         /// </summary>
         public static void Initialize()
         {
             AttachOperatingManager(RestaurantOperatingManager.Instance);
 
-            if (initialized) return;
-            initialized = true;
+            // Idempotente: desuscribir antes de suscribir evita duplicados y repara
+            // suscripciones perdidas cuando initialized ya era true.
+            GameEvents.OnCustomerServed -= HandleCustomerServed;
+            GameEvents.OnQuestProgressMade -= HandleQuestProgressMade;
+            MiracleManager.OnMiracleActivated -= HandleMiracleActivated;
+            EconomyManager.OnCoinsEarned -= HandleCoinsEarned;
+            EconomyManager.OnCoinsSpent -= HandleCoinsSpent;
 
             GameEvents.OnCustomerServed += HandleCustomerServed;
             GameEvents.OnQuestProgressMade += HandleQuestProgressMade;
             MiracleManager.OnMiracleActivated += HandleMiracleActivated;
             EconomyManager.OnCoinsEarned += HandleCoinsEarned;
+            EconomyManager.OnCoinsSpent += HandleCoinsSpent;
+
+            initialized = true;
         }
 
         /// <summary>Pone todos los contadores del día en cero.</summary>
@@ -80,6 +100,9 @@ namespace VillaDelChef.Managers
             Tips = 0;
             MiraclesUsed = 0;
             QuestsProgressed = 0;
+            PurchaseExpenses = 0;
+            AngryCustomers = 0;
+            seenCustomerSessions.Clear();
         }
 
         /// <summary>
@@ -94,6 +117,7 @@ namespace VillaDelChef.Managers
             attachedOperatingManager = manager;
             lastObservedPhase = attachedOperatingManager.State;
             hasObservedPhase = true;
+            hasOpenedInCurrentService = lastObservedPhase == RestaurantOperatingState.Open;
             attachedOperatingManager.OnOperatingPhaseChanged += HandleOperatingPhaseChanged;
         }
 
@@ -106,6 +130,7 @@ namespace VillaDelChef.Managers
                 attachedOperatingManager = null;
             }
             hasObservedPhase = false;
+            hasOpenedInCurrentService = false;
             lastObservedPhase = RestaurantOperatingState.Closed;
         }
 
@@ -146,7 +171,9 @@ namespace VillaDelChef.Managers
             int customersServed,
             int tips,
             int miraclesUsed,
-            int questsProgressed)
+            int questsProgressed,
+            int purchaseExpenses = 0,
+            int angryCustomers = 0)
         {
             var entry = new DayHistoryEntry
             {
@@ -155,7 +182,9 @@ namespace VillaDelChef.Managers
                 customers = Mathf.Max(0, customersServed),
                 tips = Mathf.Max(0, tips),
                 miracles = Mathf.Max(0, miraclesUsed),
-                quests = Mathf.Max(0, questsProgressed)
+                quests = Mathf.Max(0, questsProgressed),
+                purchaseExpenses = Mathf.Max(0, purchaseExpenses),
+                angryCustomers = Mathf.Max(0, angryCustomers)
             };
 
             List<DayHistoryEntry> entries = LoadDayHistory();
@@ -187,7 +216,9 @@ namespace VillaDelChef.Managers
                 CustomersServed,
                 Tips,
                 MiraclesUsed,
-                QuestsProgressed);
+                QuestsProgressed,
+                PurchaseExpenses,
+                AngryCustomers);
         }
 
         /// <summary>Limpia el historial guardado en <c>PlayerPrefs</c> (útil para pruebas).</summary>
@@ -199,7 +230,13 @@ namespace VillaDelChef.Managers
 
         private static void HandleCustomerServed(object customer, bool satisfied)
         {
-            CustomersServed++;
+            if (customer is CustomerController cc && !string.IsNullOrEmpty(cc.CustomerSessionId))
+            {
+                if (!seenCustomerSessions.Add(cc.CustomerSessionId)) return;
+            }
+
+            if (satisfied) CustomersServed++;
+            else AngryCustomers++;
         }
 
         private static void HandleQuestProgressMade(QuestType type, string targetID, int amount)
@@ -240,6 +277,15 @@ namespace VillaDelChef.Managers
         {
             if (amount <= 0) return;
 
+            if (source == CoinSource.Reembolso)
+            {
+                PurchaseExpenses = Mathf.Max(0, PurchaseExpenses - amount);
+                return;
+            }
+
+            // L4-12: ventas de muebles no son ingresos ganados del servicio.
+            if (source == CoinSource.VentaMueble) return;
+
             switch (source)
             {
                 case CoinSource.Venta:
@@ -249,6 +295,12 @@ namespace VillaDelChef.Managers
                     Tips += amount;
                     break;
             }
+        }
+
+        private static void HandleCoinsSpent(int amount, CoinSpendSource source)
+        {
+            if (amount <= 0 || source != CoinSpendSource.Compra) return;
+            PurchaseExpenses += amount;
         }
 
         private static void HandleOperatingPhaseChanged(RestaurantOperatingState phase)
@@ -262,10 +314,12 @@ namespace VillaDelChef.Managers
 
             if (phase == RestaurantOperatingState.Open)
             {
+                hasOpenedInCurrentService = true;
                 Reset();
             }
-            else if (phase == RestaurantOperatingState.Closed && wasActiveService)
+            else if (phase == RestaurantOperatingState.Closed && wasActiveService && hasOpenedInCurrentService)
             {
+                hasOpenedInCurrentService = false;
                 RecordCurrentDayToHistory();
             }
         }

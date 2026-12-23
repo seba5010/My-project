@@ -1027,7 +1027,7 @@ namespace VillaDelChef.EditorTools
             }
 
             string frozenID = shop.GetFrozenDeliveryVariant(item) != null ? shop.GetFrozenDeliveryVariant(item).ingredientID : item.ingredientID;
-            if (!PhoneShopPricing.TryGetTotal(item.buyPrice, 1, PhoneDeliveryMode.Directo, out int expectedCost))
+            if (!PhoneShopPricing.TryGetTotal(PhoneMerchantPricing.GetEffectiveUnitPrice(item), 1, PhoneDeliveryMode.Directo, out int expectedCost))
                 return CreateResponse(id, action, false, "El precio oficial de entrega directa no pudo calcularse.");
             int originalCoins = economy.Coins;
             int topUp = Mathf.Max(0, expectedCost - originalCoins + 25);

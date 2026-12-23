@@ -58,7 +58,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 totalPedidosProcesados = save.totalPedidosProcesados >= 0 ? save.totalPedidosProcesados : 0;
@@ -171,7 +171,7 @@ namespace VillaDelChef.Narrative
             }
 
             // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.totalPedidosProcesados = totalPedidosProcesados;
@@ -194,7 +194,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter10_SistemaPedidos] CH10 desbloqueado: 30 pedidos procesados");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalPedidosProcesados = totalPedidosProcesados;
@@ -243,11 +243,17 @@ namespace VillaDelChef.Narrative
             currentPoints += Mathf.RoundToInt(50f * totalPedidosProcesados / 30f); // Max 50% a 30 pedidos
 
             // Pedidos en cola (30% del progreso) - menor es mejor
-            currentPoints += Mathf.RoundToInt(30f * (1f - (float)pedidosEnColaActual / tamanioMaximoCola)); // Max 30% a 0 en cola
+            if (tamanioMaximoCola > 0)
+            {
+                currentPoints += Mathf.RoundToInt(30f * (1f - (float)pedidosEnColaActual / tamanioMaximoCola)); // Max 30% a 0 en cola
+            }
 
             // Tiempo de espera (20% del progreso) - menor es mejor
-            float tiempoPromedio = GetTiempoPromedioEspera();
-            currentPoints += Mathf.RoundToInt(20f * (1f - tiempoPromedio / tiempoMaximoEspera)); // Max 20% a 0 tiempo
+            if (tiempoMaximoEspera > 0f)
+            {
+                float tiempoPromedio = GetTiempoPromedioEspera();
+                currentPoints += Mathf.RoundToInt(20f * (1f - tiempoPromedio / tiempoMaximoEspera)); // Max 20% a 0 tiempo
+            }
 
             return Mathf.Clamp(currentPoints, 0, 100);
         }

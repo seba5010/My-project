@@ -1,0 +1,2 @@
+19:54 inicia FIX_PRUEBAS_FRAGILES intento 1
+20:24 termina FIX_PRUEBAS_FRAGILES (exit=0)

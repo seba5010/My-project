@@ -19,7 +19,6 @@ namespace VillaDelChef.UI
         private CanvasGroup canvasGroup;
         private Text titleText;
         private Image progressBarFill;
-        private Text timerText;
         private Coroutine pulseRoutine;
 
         // Elementos de la alerta central de pantalla (Horda & Frenesí)
@@ -287,11 +286,6 @@ namespace VillaDelChef.UI
 
         private void Update()
         {
-            if (bannerRoot == null || centerAlertRoot == null)
-            {
-                EnsureUIHierarchy();
-            }
-
             // Reconciliación defensiva: la UI no debe depender únicamente del evento.
             // Si el manager terminó el frenesí por cierre de local, expiración o recarga,
             // el banner y la alerta central se limpian en el siguiente frame.
@@ -302,6 +296,11 @@ namespace VillaDelChef.UI
                 if (pulseRoutine != null) { StopCoroutine(pulseRoutine); pulseRoutine = null; }
                 if (centerAlertRoutine != null) { StopCoroutine(centerAlertRoutine); centerAlertRoutine = null; }
                 return;
+            }
+
+            if (bannerRoot == null || centerAlertRoot == null)
+            {
+                EnsureUIHierarchy();
             }
 
             if (bannerRoot != null && !bannerRoot.activeSelf)
@@ -413,7 +412,7 @@ namespace VillaDelChef.UI
             // FASE 2: CLÍMAX ("¡LLEGÓ EL FRENESÍ A MÁXIMA POTENCIA!")
             // ==========================================
             // Efecto de sonido triunfal
-            AudioManager.Instance?.PlayLevelUp();
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayLevelUp();
 
             centerAlertBg.color = new Color(1.0f, 0.50f, 0.05f, 0.98f); // Dorado / Fuego ardiente
             centerAlertHeadline.text = "🔥 ¡¡LLEGÓ EL FRENESÍ A MÁXIMA POTENCIA!! 🔥";

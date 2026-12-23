@@ -18,6 +18,23 @@ namespace VillaDelChef.Economy
         public const int CatalogYear = 2026;
         public const int SuggestedTipPercent = 10; // Propina sugerida en restaurantes chilenos; voluntaria.
 
+        // Bandas de recompensa de misiones (Reports/Dispatch/dsh/ECONOMIA_PRECIOS.txt, punto 1).
+        private const int MinQuestReward = 8000;
+        private const int DailyQuestRewardMin = 8000;
+        private const int DailyQuestRewardMax = 20000;
+        private const int MerchantQuestRewardMin = 10000;
+        private const int MerchantQuestRewardMax = 30000;
+        private const int HistoriaQuestRewardMin = 15000;
+        private const int HistoriaQuestRewardMax = 45000;
+
+        private enum QuestRewardBand
+        {
+            None,
+            Daily,
+            Merchant,
+            Historia
+        }
+
         /// <summary>
         /// Tarifa real aproximada de micro / taxi colectivo urbano dentro del radio urbano de Vicuña
         /// (Región de Coquimbo, Chile, referencia 2025-2026: $600-$800 CLP urbano local; $700 CLP canónico).
@@ -88,24 +105,24 @@ steak:5400;strawberry_cake:2850;sushi:3400;tacos:3550;te:700;tomatican:4500;
 tostadas:250;waffle:1900;
 ");
         private static readonly Dictionary<string, int> FurniturePrices = Map(@"
-chair_bar_stool:25600;chair_cushion:31900;chair_cushion_emerald:43200;
-chair_cushion_sapphire:43200;chair_terrace_wicker:29300;chair_wood:18900;
-counter_delivery:81300;crop_plot:29300;door_kitchen_bistro:62300;
-door_kitchen_rustic:55300;door_kitchen_steel:106300;door_kitchen_wood:42300;
-door_restaurant_double:149700;floor_checker_retro:10400;floor_cobblestone:13000;
-floor_marble_carrara:29900;floor_planks_pine:11700;floor_terracotta:13700;
-floor_wood_oak:16900;floor_wood_walnut:18900;grill_01:201700;
-kitchen_dish_rack:20800;kitchen_drawer_cabinet:77400;
-kitchen_ingredient_containers:15600;kitchen_spice_shelf:18900;
-kitchen_waste_bin:22800;kitchen_worktop:81300;station_batidora:52100;
-station_cafetera:117100;station_congelador:315100;station_fregadero:159400;
-station_freidora:146400;station_hervidor:22800;station_horno:318900;
-station_horno_stone:533600;station_juguera:51400;station_marmitadulce:106100;
-station_horno_industrial:1171000;station_mesaamasado:84300;station_microondas:84300;
-station_molino:117100;station_prensalactea:190500;station_procesador:91500;
-station_refrigerador:357900;station_tostadora:29300;stove_01:312400;
-table_bistro_small:35900;table_dining_white:87100;table_round:44900;
-table_round_wood:52800;table_terrace_wicker:55300;table_wood:51400;
+chair_bar_stool:26000;chair_cushion:32000;chair_cushion_emerald:35000;
+chair_cushion_sapphire:35000;chair_terrace_wicker:29000;chair_wood:18900;
+counter_delivery:36000;crop_plot:29000;door_kitchen_bistro:36000;
+door_kitchen_rustic:36000;door_kitchen_steel:36000;door_kitchen_wood:36000;
+door_restaurant_double:36000;floor_checker_retro:13000;floor_cobblestone:14000;
+floor_marble_carrara:30000;floor_planks_pine:14000;floor_terracotta:15000;
+floor_wood_oak:17000;floor_wood_walnut:19000;grill_01:100000;
+kitchen_dish_rack:21000;kitchen_drawer_cabinet:36000;
+kitchen_ingredient_containers:16000;kitchen_spice_shelf:19000;
+kitchen_waste_bin:23000;kitchen_worktop:36000;station_batidora:36000;
+station_cafetera:90000;station_congelador:100000;station_fregadero:95000;
+station_freidora:92000;station_hervidor:23000;station_horno:100000;
+station_horno_stone:105000;station_juguera:36000;station_marmitadulce:36000;
+station_horno_industrial:108000;station_mesaamasado:36000;station_microondas:36000;
+station_molino:36000;station_prensalactea:36000;station_procesador:36000;
+station_refrigerador:105000;station_tostadora:29000;stove_01:105000;
+table_bistro_small:36000;table_dining_white:36000;table_round:36000;
+table_round_wood:36000;table_terrace_wicker:36000;table_wood:36000;
 ");
         private static readonly Dictionary<string, int> ExpansionPrices = Map(@"
 exp_crafting:220300;exp_crops:300000;exp_kitchen:476300
@@ -152,6 +169,121 @@ exp_market:551600;exp_terrace:359100
 
         private static int RoundTo50(int value) => ((Mathf.Max(0, value) + 49) / 50) * 50;
         private static int RoundTo100(int value) => ((Mathf.Max(0, value) + 99) / 100) * 100;
+        private static int RoundTo500(int value) => ((Mathf.Max(0, value) + 499) / 500) * 500;
+
+        /// <summary>
+        /// Clasifica una mision en su banda de recompensa usando solo datos existentes de QuestSO:
+        /// prefijo de questID, category, merchantID e isPartOfArc.
+        /// La historia principal (story_) no se reescala; recibe solo piso y redondeo.
+        /// </summary>
+        private static QuestRewardBand ClassifyQuestReward(QuestSO quest)
+        {
+            string id = quest.questID ?? string.Empty;
+            if (id.StartsWith("story_", StringComparison.OrdinalIgnoreCase))
+                return QuestRewardBand.None;
+            if (id.StartsWith("quest_hist_", StringComparison.OrdinalIgnoreCase) || quest.category == QuestCategory.Historia)
+                return QuestRewardBand.Historia;
+            if (id.StartsWith("daily_", StringComparison.OrdinalIgnoreCase) || quest.category == QuestCategory.Diaria)
+                return QuestRewardBand.Daily;
+            if (quest.category == QuestCategory.Comerciante || !string.IsNullOrEmpty(quest.merchantID) || quest.isPartOfArc)
+                return QuestRewardBand.Merchant;
+            return QuestRewardBand.None;
+        }
+
+        private static void GetQuestRewardRange(QuestRewardBand band, out int min, out int max)
+        {
+            switch (band)
+            {
+                case QuestRewardBand.Daily:
+                    min = DailyQuestRewardMin;
+                    max = DailyQuestRewardMax;
+                    return;
+                case QuestRewardBand.Merchant:
+                    min = MerchantQuestRewardMin;
+                    max = MerchantQuestRewardMax;
+                    return;
+                case QuestRewardBand.Historia:
+                    min = HistoriaQuestRewardMin;
+                    max = HistoriaQuestRewardMax;
+                    return;
+                default:
+                    min = MinQuestReward;
+                    max = MinQuestReward;
+                    return;
+            }
+        }
+
+        /// <summary>
+        /// Reescala las recompensas de mision por banda (diaria, comerciante, historia del restaurante)
+        /// conservando el orden relativo dentro de cada banda: quien pagaba mas sigue pagando mas o igual.
+        /// La posicion se calcula sobre el valor original (no sobre el nivel) precisamente porque los
+        /// assets actuales no son monotonicos por nivel y el orden relativo es el contrato prioritario.
+        /// El nivel requerido solo desempata recompensas iguales. Historia principal (story_) no cambia.
+        /// Expuesto para las pruebas EditMode, que pueden pasar misiones sinteticas sin cargar Resources.
+        /// </summary>
+        public static void ApplyQuestRewardBands(IList<QuestSO> quests)
+        {
+            if (quests == null) return;
+
+            var bandQuests = new Dictionary<QuestRewardBand, List<QuestSO>>();
+            foreach (QuestSO quest in quests)
+            {
+                if (quest == null || quest.rewardCoins <= 0) continue;
+
+                QuestRewardBand band = ClassifyQuestReward(quest);
+                if (band == QuestRewardBand.None)
+                {
+                    quest.rewardCoins = RoundTo500(Mathf.Max(quest.rewardCoins, MinQuestReward));
+                    continue;
+                }
+
+                if (!bandQuests.TryGetValue(band, out List<QuestSO> list))
+                {
+                    list = new List<QuestSO>();
+                    bandQuests[band] = list;
+                }
+                list.Add(quest);
+            }
+
+            foreach (KeyValuePair<QuestRewardBand, List<QuestSO>> pair in bandQuests)
+            {
+                GetQuestRewardRange(pair.Key, out int min, out int max);
+                ApplyBandRange(pair.Value, min, max);
+            }
+        }
+
+        private static void ApplyBandRange(List<QuestSO> quests, int min, int max)
+        {
+            var ordered = new List<QuestSO>(quests);
+            ordered.Sort((a, b) =>
+            {
+                int byReward = a.rewardCoins.CompareTo(b.rewardCoins);
+                if (byReward != 0) return byReward;
+                int byLevel = a.requiredLevel.CompareTo(b.requiredLevel);
+                if (byLevel != 0) return byLevel;
+                return string.CompareOrdinal(a.questID ?? string.Empty, b.questID ?? string.Empty);
+            });
+
+            int distinct = 1;
+            for (int i = 1; i < ordered.Count; i++)
+                if (ordered[i].rewardCoins != ordered[i - 1].rewardCoins) distinct++;
+
+            int group = 0;
+            int index = 0;
+            while (index < ordered.Count)
+            {
+                int original = ordered[index].rewardCoins;
+                int end = index;
+                while (end + 1 < ordered.Count && ordered[end + 1].rewardCoins == original) end++;
+
+                float t = distinct <= 1 ? 0.5f : (float)group / (distinct - 1);
+                int target = Mathf.Clamp(RoundTo500(Mathf.RoundToInt(Mathf.Lerp(min, max, t))), min, max);
+                for (int i = index; i <= end; i++) ordered[i].rewardCoins = target;
+
+                group++;
+                index = end + 1;
+            }
+        }
 
         public static int GetFurniturePrice(string id, FurnitureCategory category)
         {
@@ -163,10 +295,10 @@ exp_market:551600;exp_terrace:359100
             if (id.StartsWith("wall_", StringComparison.OrdinalIgnoreCase)) return 15600;
             switch (category)
             {
-                case FurnitureCategory.Cocina: return 117000;
+                case FurnitureCategory.Cocina: return 108000;
                 case FurnitureCategory.Silla: return 22800;
-                case FurnitureCategory.Mesa: return 51400;
-                case FurnitureCategory.MesaEntrega: return 81300;
+                case FurnitureCategory.Mesa: return 36000;
+                case FurnitureCategory.MesaEntrega: return 36000;
                 case FurnitureCategory.Sembradero: return 29300;
                 case FurnitureCategory.Decoracion: return 16300;
                 default: return 26000;
@@ -199,6 +331,22 @@ exp_market:551600;exp_terrace:359100
             long required = rawCost * 17L / 10L + 40L;
             int floor = required > int.MaxValue - 100 ? int.MaxValue - 100 : (int)required;
             return Mathf.Max(target, RoundTo100(floor));
+        }
+
+        private static void ApplySalesGoal(QuestSO quest)
+        {
+            if (quest == null || quest.questType != QuestType.EarnCoins) return;
+            if (quest.requiredAmount < 15000)
+            {
+                quest.requiredAmount = 25000;
+                if (quest.questID == "quest_earn_coins")
+                    quest.description = "Gana $25.000 CLP atendiendo clientes y ampliando tu menu.";
+            }
+            if (quest.questID == "daily_02_earn_5000")
+            {
+                string amount = ChileanCurrency.Format(quest.requiredAmount);
+                quest.description = quest.hintText = $"Reúne {amount} en ventas del restaurante.";
+            }
         }
 
         /// <summary>Idempotente. Ejecutar antes de que las tiendas carguen sus catalogos.</summary>
@@ -256,19 +404,11 @@ exp_market:551600;exp_terrace:359100
                     }
                 }
             }
-            foreach (QuestSO quest in Resources.LoadAll<QuestSO>("Quests"))
-            {
-                if (quest == null) continue;
-                if (quest.questType == QuestType.EarnCoins && quest.requiredAmount < 15000)
-                {
-                    quest.requiredAmount = 25000;
-                    if (quest.questID == "quest_earn_coins")
-                        quest.description = "Gana $25.000 CLP atendiendo clientes y ampliando tu menu.";
-                }
-                // Recompensa equivalente a encargos de proveedores y clientela.
-                if (quest.rewardCoins > 0 && quest.rewardCoins < 2000)
-                    quest.rewardCoins = Mathf.Clamp(quest.rewardCoins * 40, 2500, 40000);
-            }
+            QuestSO[] quests = Resources.LoadAll<QuestSO>("Quests");
+            foreach (QuestSO quest in quests) ApplySalesGoal(quest);
+            // Recompensas por categoria (diaria, comerciante, historia del restaurante),
+            // conservando el orden relativo y el piso universal de 8.000 CLP.
+            ApplyQuestRewardBands(quests);
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]

@@ -47,7 +47,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 suppliersVisited = save.suppliersVisited >= 0 ? save.suppliersVisited : 0;
@@ -85,12 +85,13 @@ namespace VillaDelChef.Narrative
         /// <param name="amount">Cantidad comprada</param>
         private void OnIngredientPurchased(string ingredientID, int amount)
         {
-            // Actualizar stock
-            if (ingredientStockLevels.ContainsKey(ingredientID))
-            {
-                ingredientStockLevels[ingredientID] += amount;
-                suppliersVisited = Mathf.Max(suppliersVisited, 1);
-            }
+            if (string.IsNullOrEmpty(ingredientID) || amount <= 0) return;
+
+            if (!ingredientStockLevels.ContainsKey(ingredientID))
+                ingredientStockLevels[ingredientID] = 0;
+
+            ingredientStockLevels[ingredientID] += amount;
+            RecalculateDerivedStockCounts();
 
             // Verificar condición de desbloqueo
             CheckCH03Progress();
@@ -119,15 +120,17 @@ namespace VillaDelChef.Narrative
         /// <param name="changes">Cambios en el inventario</param>
         private void OnInventoryChanged(Dictionary<string, int> changes)
         {
-            // Actualizar niveles de stock
+            if (changes == null) return;
+
+            // Actualizar niveles de stock (incluye ingredientes nuevos para no bloquear CH03
+            // en lanzamiento solo-restaurante donde no existe compra por proveedores de ciudad).
             foreach (var change in changes)
             {
-                if (ingredientStockLevels.ContainsKey(change.Key))
-                {
-                    ingredientStockLevels[change.Key] = change.Value;
-                }
+                if (string.IsNullOrEmpty(change.Key)) continue;
+                ingredientStockLevels[change.Key] = Mathf.Max(0, change.Value);
             }
 
+            RecalculateDerivedStockCounts();
             CheckCH03Progress();
         }
 
@@ -168,19 +171,26 @@ namespace VillaDelChef.Narrative
         /// </summary>
         private void CheckCH03Progress()
         {
-            // Condición: Comprar ingredientes a 3 proveedores distintos
+            // Lanzamiento solo-restaurante: no hay proveedores de ciudad disponibles.
+            // Se considera progreso válido tener ingredientes distintos en stock (inventario real).
+            int distinctStockedIngredients = CountDistinctStockedIngredients();
             int uniqueSuppliers = CountUniqueSuppliers();
-            if (uniqueSuppliers >= 3 && !ch03Unlocked)
+            int progressCount = Mathf.Max(uniqueSuppliers, distinctStockedIngredients);
+            suppliersVisited = Mathf.Max(suppliersVisited, progressCount);
+
+            if (progressCount >= 3 && !ch03Unlocked)
             {
                 ch03Unlocked = true;
-                Debug.Log("[Chapter03_IngredienteFaltante] CH03 desbloqueado: 3 proveedores visitados");
+                Debug.Log("[Chapter03_IngredienteFaltante] CH03 desbloqueado: inventario/proveedores disponibles en restaurante");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.ch03Unlocked = true;
                     save.suppliersVisited = suppliersVisited;
+                    save.ingredientsInStock = ingredientsInStock;
+                    save.ingredientStockDictionary = new Dictionary<string, int>(ingredientStockLevels);
                     save.ordersCompletedWithIngredients = ordersCompletedWithIngredients;
                 }
 
@@ -198,11 +208,33 @@ namespace VillaDelChef.Narrative
             var unique = new HashSet<string>();
             foreach (var kvp in ingredientStockLevels)
             {
+                if (kvp.Value <= 0) continue;
                 // Asumir que diferentes prefijos de ingrediente = diferentes proveedores
                 string supplier = GetSupplierFromIngredientKey(kvp.Key);
-                if (!string.IsNullOrEmpty(supplier)) unique.Add(supplier);
+                if (!string.IsNullOrEmpty(supplier))
+                    unique.Add(supplier);
+                else
+                    unique.Add(kvp.Key); // fallback: ingrediente distinto cuenta como fuente/progreso
             }
             return unique.Count;
+        }
+
+        private int CountDistinctStockedIngredients()
+        {
+            int count = 0;
+            foreach (var kvp in ingredientStockLevels)
+                if (kvp.Value > 0) count++;
+            return count;
+        }
+
+        private void RecalculateDerivedStockCounts()
+        {
+            ingredientsInStock = 0;
+            foreach (var kvp in ingredientStockLevels)
+            {
+                if (kvp.Value > 0) ingredientsInStock += kvp.Value;
+            }
+            suppliersVisited = Mathf.Max(suppliersVisited, Mathf.Max(CountUniqueSuppliers(), CountDistinctStockedIngredients()));
         }
 
         /// <summary>
@@ -240,7 +272,7 @@ namespace VillaDelChef.Narrative
             ch03Unlocked = true;
             Debug.Log("[Chapter03_IngredienteFaltante] CH03 desbloqueado manualmente");
 
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 save.ch03Unlocked = true;
@@ -267,12 +299,15 @@ namespace VillaDelChef.Narrative
             currentPoints += Mathf.RoundToInt(30f * uniqueSuppliers / 3f); // Max 30% a 3 proveedores
 
             // Ingredientes en stock (30% del progreso)
-            int stockedIngredients = 0;
-            foreach (var stock in ingredientStockLevels.Values)
+            if (criticalIngredients != null && criticalIngredients.Count > 0)
             {
-                if (stock > 0) stockedIngredients++;
+                int stockedIngredients = 0;
+                foreach (var stock in ingredientStockLevels.Values)
+                {
+                    if (stock > 0) stockedIngredients++;
+                }
+                currentPoints += Mathf.RoundToInt(30f * stockedIngredients / criticalIngredients.Count);
             }
-            currentPoints += Mathf.RoundToInt(30f * stockedIngredients / criticalIngredients.Count);
 
             // Pedidos completados (40% del progreso)
             currentPoints += Mathf.RoundToInt(40f * ordersCompletedWithIngredients / 10f); // Max 40% a 10 pedidos

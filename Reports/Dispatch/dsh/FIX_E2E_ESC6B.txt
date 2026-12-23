@@ -1,0 +1,13 @@
+Proyecto Unity Villa del Chef. Segunda vuelta del escenario 6 de la prueba de servicio (ServicioE2EPlayModeRunner.cs). Lee Reports/L4_12/AGY/FIX_E2E_ESC6.md (tu informe anterior).
+
+Resultado nuevo con tu diagnostico (Reports/L4_12/LANZ/servicio_e2e_playmode.txt): escenarios 1 a 5 pasan. En Esc6, justo despues de que el cliente 2 paga, el chequeo del cliente 3 ya muestra: vivo=True, estado=Leaving, paciencia=600,0/600,0, mesaAsignada=null. Es decir, el cliente 3 se fue ANTES de cocinar su plato. La paciencia 600 que se ve es la que MakePatient le vuelve a poner cuando ya se estaba yendo: el reset de paciencia de OrderAndEatRoutine ocurre mas tarde que los 2 frames de espera (probablemente tras un dialogo o animacion), asi que su paciencia real se agota mientras se atiende a los clientes 1 y 2.
+
+Arreglo pedido (solo en el runner, sin tocar el juego):
+1. Mantener la paciencia de los clientes de prueba de forma robusta: mientras dure Esc6 (y donde se use MakePatient), un vigilante por frame que, para cada cliente vigilado vivo en estado WaitingForFood u OrderTaking o similar, fije maxPatience y currentPatience a 600. Puede ser una lista estatica de clientes protegidos que se revisa en el Tick o en un EditorApplication.update mientras corre el escenario, y que se vacia al terminar el escenario.
+2. MakePatient no debe tocar a un cliente que ya esta en Leaving (no ocultar el estado real).
+3. Que el fallo de 'cliente y mesa presentes' siga mostrando DescribeCustomer.
+No cambies la logica del juego ni otros escenarios mas alla de usar el vigilante.
+
+Actualiza Reports/L4_12/AGY/FIX_E2E_ESC6.md con una seccion 'Vuelta 2'.
+
+PROHIBIDO: git commit/push/reset/checkout/clean/stash/add; borrar archivos; instalar paquetes; ejecutar Unity; tocar arte. Debe compilar (C# valido, revisa llaves).

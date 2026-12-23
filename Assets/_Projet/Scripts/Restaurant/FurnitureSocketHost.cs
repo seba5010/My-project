@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Building;
 using VillaDelChef.Cooking;
+using VillaDelChef.Core;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
 #if UNITY_EDITOR
@@ -60,6 +61,7 @@ namespace VillaDelChef.Restaurant
         private bool _hasRestoredFromSave;
 
         public int CurrentRotationDegrees => _currentRotationDegrees;
+        public GridObject HostGridObject => GetComponent<GridObject>();
         public int SlotCount
         {
             get
@@ -129,6 +131,40 @@ namespace VillaDelChef.Restaurant
         }
 
         /// <summary>
+        /// Margen de cubierta para el socket automático: dato por superficie del FurnitureSO
+        /// o StationSO si está configurado (&gt;= 0), si no el margen local del host.
+        /// </summary>
+        private float ResolveAutoTopMargin()
+        {
+            GridObject gridObj = GetComponent<GridObject>();
+            if (gridObj != null && gridObj.furnitureData != null && gridObj.furnitureData.surfaceTopMargin >= 0f)
+                return gridObj.furnitureData.surfaceTopMargin;
+
+            CookingStation station = GetComponent<CookingStation>();
+            if (station != null && station.stationData != null && station.stationData.surfaceTopMargin >= 0f)
+                return station.stationData.surfaceTopMargin;
+
+            return autoTopMargin;
+        }
+
+        private FurnitureSocket CreateAutoSocketDefinition()
+        {
+            int sortingOffset = 1;
+            GridObject gridObj = GetComponent<GridObject>();
+            if (gridObj != null && gridObj.furnitureData != null)
+            {
+                sortingOffset = Mathf.Max(1, gridObj.furnitureData.surfaceSortingOffset);
+            }
+            else
+            {
+                CookingStation station = GetComponent<CookingStation>();
+                if (station != null && station.stationData != null)
+                    sortingOffset = Mathf.Max(1, station.stationData.surfaceSortingOffset);
+            }
+            return new FurnitureSocket(AutoSocketId, SocketKind.Cubierta, Vector2.zero, sortingOffset);
+        }
+
+        /// <summary>
         /// Crea o sincroniza los Transforms hijos Socket_&lt;id&gt; y actualiza sus posiciones relativas
         /// al renderer visible del mueble.
         /// </summary>
@@ -143,8 +179,7 @@ namespace VillaDelChef.Restaurant
 
             if (isAutoFallback)
             {
-                var autoDef = new FurnitureSocket(AutoSocketId, SocketKind.Cubierta, Vector2.zero, 1);
-                RegisterOrReuseSlot(autoDef, isAuto: true, previousStates);
+                RegisterOrReuseSlot(CreateAutoSocketDefinition(), isAuto: true, previousStates);
             }
             else
             {
@@ -162,8 +197,7 @@ namespace VillaDelChef.Restaurant
 
                 if (_slots.Count == 0)
                 {
-                    var autoDef = new FurnitureSocket(AutoSocketId, SocketKind.Cubierta, Vector2.zero, 1);
-                    RegisterOrReuseSlot(autoDef, isAuto: true, previousStates);
+                    RegisterOrReuseSlot(CreateAutoSocketDefinition(), isAuto: true, previousStates);
                 }
             }
 
@@ -240,7 +274,7 @@ namespace VillaDelChef.Restaurant
                 Vector3 worldPos;
                 if (slot.IsAuto)
                 {
-                    float surfaceY = visualBounds.max.y - Mathf.Max(0f, autoTopMargin);
+                    float surfaceY = visualBounds.max.y - Mathf.Max(0f, ResolveAutoTopMargin());
                     worldPos = new Vector3(visualBounds.center.x, surfaceY, transform.position.z);
                 }
                 else
@@ -251,6 +285,23 @@ namespace VillaDelChef.Restaurant
                         visualBounds.center.x + offsetX,
                         visualBounds.center.y + offsetY,
                         transform.position.z);
+                }
+
+                // El pivote de la olla est? 66 px por debajo del metal en la celda trasera.
+                if (slot.SocketTransform.name == "Socket_hornilla_izq" && _currentRotationDegrees == 0)
+                {
+                    var potTransform = slot.SocketTransform.Find("Prop_CookingPot");
+                    var pot = potTransform != null ? potTransform.GetComponent<SpriteRenderer>() : null;
+                    var stoveTransform = transform.Find("KitchenVisual");
+                    var stove = stoveTransform != null ? stoveTransform.GetComponent<SpriteRenderer>() : null;
+                    if (pot != null && pot.sprite != null && pot.sprite.name == "lidded_pot_back" &&
+                        stove != null && stove.enabled && stove.sprite != null && stove.sprite.name == "station_stove_pro")
+                    {
+                        // Centro del quemador delantero izquierdo, medido desde la esquina inferior.
+                        var burner = (new Vector2(21f, 42f) - stove.sprite.pivot) / stove.sprite.pixelsPerUnit;
+                        var foot = (new Vector2(293.5f, 66f) - pot.sprite.pivot) / pot.sprite.pixelsPerUnit;
+                        worldPos = stove.transform.TransformPoint(burner) - pot.transform.TransformVector(foot);
+                    }
                 }
 
                 slot.SocketTransform.position = worldPos;
@@ -265,18 +316,17 @@ namespace VillaDelChef.Restaurant
             if (slot.SocketTransform == null) return;
 
             int targetOrder = hostSortingOrder + Mathf.Max(1, slot.Definition.sortingOffset);
-            for (int c = 0; c < slot.SocketTransform.childCount; c++)
+            // Recursivo: los props decorativos pueden tener piezas anidadas (tapa, asa, sombra)
+            // que antes quedaban con su sortingOrder por defecto detrás del mueble.
+            SpriteRenderer[] renderers = slot.SocketTransform.GetComponentsInChildren<SpriteRenderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
             {
-                Transform child = slot.SocketTransform.GetChild(c);
-                if (child == null) continue;
-                if (slot.Occupant != null && child.gameObject == slot.Occupant) continue;
+                SpriteRenderer sr = renderers[i];
+                if (sr == null) continue;
+                if (slot.Occupant != null && sr.transform.IsChildOf(slot.Occupant.transform)) continue;
 
-                SpriteRenderer sr = child.GetComponent<SpriteRenderer>();
-                if (sr != null)
-                {
-                    sr.sortingLayerID = hostSortingLayerID;
-                    sr.sortingOrder = targetOrder;
-                }
+                sr.sortingLayerID = hostSortingLayerID;
+                sr.sortingOrder = targetOrder;
             }
         }
 
@@ -409,7 +459,8 @@ namespace VillaDelChef.Restaurant
             string slotId,
             GameObject obj,
             Vector3 localOffset = default,
-            int? sortingOrderOverride = null)
+            int? sortingOrderOverride = null,
+            bool alignToSupportPoint = true)
         {
             if (string.IsNullOrEmpty(slotId) || obj == null) return null;
             if (!_initialized) EnsureSockets(allowPresentationRefresh: false);
@@ -424,9 +475,162 @@ namespace VillaDelChef.Restaurant
             obj.transform.localPosition = localOffset;
             obj.transform.localRotation = Quaternion.identity;
 
+            if (alignToSupportPoint)
+            {
+                // Ajustar antes de calcular la base. Los props y aparatos conservan su escala.
+                var dish = obj.GetComponent<DishInstance>();
+                var item = obj.GetComponent<SurfaceSlotItem>();
+                if (dish != null || (item != null && string.Equals(item.itemKind, "Ingredient", StringComparison.OrdinalIgnoreCase)))
+                {
+                    float limit = DishInstance.ServingWorldSize;
+                    if (KitchenSurfaceAnchor.TryResolveHostVisual(transform, false, out Bounds surface, out _, out _))
+                    {
+                        float margin = surface.extents.x - Mathf.Abs(obj.transform.position.x - surface.center.x);
+                        if (margin > 0.01f) limit = Mathf.Min(limit, 2f * margin);
+                    }
+                    foreach (var other in _slots)
+                    {
+                        if (other == slot || other.SocketTransform == null || other.Definition.kind != slot.Definition.kind) continue;
+                        Vector3 gap = other.SocketTransform.position - slot.SocketTransform.position;
+                        float distance = Mathf.Max(Mathf.Abs(gap.x), Mathf.Abs(gap.y));
+                        if (distance > 0.01f) limit = Mathf.Min(limit, distance * 0.94f);
+                    }
+                    if (dish != null) dish.SetCustomSurfaceFit(Vector2.one * limit);
+                    else if (obj.TryGetComponent<SpriteRenderer>(out var food) && food.sprite != null)
+                        obj.transform.localScale = DishInstance.ServingLocalScale(food.sprite, slot.SocketTransform, limit);
+                }
+
+                // Punto de apoyo: la base visual del ocupante descansa sobre el socket,
+                // no su pivote (evita props hundidos a media altura del mueble).
+                float supportDeltaY = ComputeSupportDeltaY(slot.SocketTransform, obj);
+                obj.transform.localPosition += new Vector3(0f, supportDeltaY, 0f);
+                if (dish != null && dish.motionAnimator != null)
+                    dish.motionAnimator.RecalibrateOrigin(obj.transform.localPosition);
+            }
+
             ApplySlotSortingToOccupant(slot, obj, sortingOrderOverride);
-            SaveManager.ExistingInstance?.MarkDirty();
+            if (SaveManager.ExistingInstance != null) SaveManager.ExistingInstance.MarkDirty();
             return slot.SocketTransform;
+        }
+
+        /// <summary>
+        /// Coloca un GridObject (aparato de cubierta, prop funcional) en un socket y lo marca
+        /// como objeto de esta superficie (SocketSurfaceHost), sin ocupar celdas de la grilla.
+        /// </summary>
+        public bool TryFindApplianceSlot(GridObject moving, out string id, string requested = null)
+        {
+            id = null;
+            var host = HostGridObject;
+            if (host == null || host is KitchenWorkSurface || host == moving) return false;
+            var data = host.furnitureData;
+            if (data == null || (data.category != FurnitureCategory.Mesa && data.workSurfaceSlots <= 0 &&
+                data.furnitureID != "kitchen_worktop")) return false;
+            if (!_initialized) EnsureSockets(allowPresentationRefresh: false);
+            foreach (var candidate in _slots)
+            {
+                if (!string.IsNullOrEmpty(requested) && candidate.Definition.id != requested) continue;
+                if (candidate.Definition.kind != SocketKind.Cubierta || candidate.SocketTransform == null) continue;
+                bool blocked = false;
+                foreach (var other in _slots)
+                {
+                    if (other.Occupant == null || (moving != null && other.Occupant == moving.gameObject)) continue;
+                    var delta = candidate.SocketTransform.position - other.SocketTransform.position;
+                    if (other == candidate || (Mathf.Abs(delta.x) < 0.85f && Mathf.Abs(delta.y) < 0.85f))
+                    {
+                        blocked = true;
+                        break;
+                    }
+                }
+                if (blocked) continue;
+                id = candidate.Definition.id;
+                if (candidate.Definition.sortingOffset >= 6) break;
+            }
+            return id != null;
+        }
+
+        public bool MountGridObject(GridObject item, string slotId = null, Vector3 localOffset = default, int? sortingOrderOverride = null)
+        {
+            if (item == null) return false;
+            if (!_initialized) EnsureSockets(allowPresentationRefresh: false);
+
+            if (KitchenModuleRules.IsCounterAppliance(item.furnitureData))
+            {
+                if (!TryFindApplianceSlot(item, out var available, slotId)) return false;
+                slotId = available;
+            }
+
+            if (string.IsNullOrEmpty(slotId))
+            {
+                // Preferir la cubierta dedicada a aparatos (sortingOffset alto, p. ej. "Center")
+                // antes que una plaza de vajilla.
+                Transform fallback = null;
+                for (int i = 0; i < _slots.Count; i++)
+                {
+                    SocketSlotState candidate = _slots[i];
+                    if (candidate.Definition.kind != SocketKind.Cubierta) continue;
+                    CleanupDestroyedOccupant(candidate);
+                    if (candidate.Occupant != null || candidate.SocketTransform == null) continue;
+                    if (candidate.Definition.sortingOffset >= 6) { slotId = candidate.Definition.id; break; }
+                    if (fallback == null) fallback = candidate.SocketTransform;
+                }
+                if (string.IsNullOrEmpty(slotId) && fallback != null) TryGetSocketId(fallback, out slotId);
+                if (string.IsNullOrEmpty(slotId)) return false;
+            }
+
+            item.UnregisterFromGrid();
+            if (item.SurfaceHost != null) item.SurfaceHost.Detach(item);
+            if (item.SocketSurfaceHost != null && (item.SocketSurfaceHost != this || item.SocketSurfaceSlotId != slotId))
+            {
+                item.SocketSurfaceHost.ReleaseItem(item.gameObject);
+                item.ClearSocketSurface(markAwaiting: false);
+            }
+
+            Transform placed = PlaceInSlot(slotId, item.gameObject, localOffset, sortingOrderOverride);
+            if (placed == null) return false;
+
+            item.AssignSocketSurface(this, slotId);
+            return true;
+        }
+
+        /// <summary>
+        /// True si algún socket está ocupado por un GridObject funcional (aparato, utensilio),
+        /// excluyendo platos y props decorativos simples.
+        /// </summary>
+        public bool HasMountedGridObjects()
+        {
+            if (!_initialized) EnsureSockets(allowPresentationRefresh: false);
+            for (int i = 0; i < _slots.Count; i++)
+            {
+                SocketSlotState slot = _slots[i];
+                CleanupDestroyedOccupant(slot);
+                if (slot.Occupant != null && slot.Occupant.GetComponent<GridObject>() != null)
+                    return true;
+            }
+            return false;
+        }
+
+        private static SpriteRenderer ResolvePrimaryRenderer(GameObject obj)
+        {
+            if (obj == null) return null;
+            DishInstance dish = obj.GetComponent<DishInstance>();
+            if (dish != null && dish.dishRenderer != null) return dish.dishRenderer;
+
+            SpriteRenderer sr = obj.GetComponent<SpriteRenderer>();
+            if (sr != null) return sr;
+            return obj.GetComponentInChildren<SpriteRenderer>(true);
+        }
+
+        private static float ComputeSupportDeltaY(Transform socket, GameObject obj)
+        {
+            if (socket == null || obj == null) return 0f;
+            SpriteRenderer sr = ResolvePrimaryRenderer(obj);
+            if (sr == null || sr.sprite == null) return 0f;
+
+            float scaleY = Mathf.Abs(socket.lossyScale.y);
+            if (scaleY < 0.0001f) scaleY = 1f;
+
+            Bounds bounds = sr.bounds;
+            return (socket.position.y - bounds.min.y) / scaleY;
         }
 
         private void ApplySlotSortingToOccupant(SocketSlotState slot, GameObject obj, int? sortingOrderOverride)
@@ -465,7 +669,7 @@ namespace VillaDelChef.Restaurant
         /// </summary>
         public bool Remove(GameObject obj)
         {
-            if (obj == null) return false;
+            if (obj == null || RuntimeLifecycle.IsQuitting) return false;
             if (!_initialized) EnsureSockets(allowPresentationRefresh: false);
 
             for (int i = 0; i < _slots.Count; i++)
@@ -474,12 +678,14 @@ namespace VillaDelChef.Restaurant
                 if (slot.Occupant == obj)
                 {
                     slot.Occupant = null;
+                    GridObject gridItem = obj.GetComponent<GridObject>();
+                    if (gridItem != null) gridItem.ClearSocketSurface(markAwaiting: true);
                     if (obj.transform.parent == slot.SocketTransform && (!Application.isPlaying || obj.scene.isLoaded))
                     {
                         obj.transform.SetParent(null, true);
                     }
                     RestoreHiddenDecorations(slot);
-                    SaveManager.ExistingInstance?.MarkDirty();
+                    if (SaveManager.ExistingInstance != null) SaveManager.ExistingInstance.MarkDirty();
                     return true;
                 }
             }
@@ -492,7 +698,7 @@ namespace VillaDelChef.Restaurant
         /// </summary>
         public bool Remove(string slotId)
         {
-            if (string.IsNullOrEmpty(slotId)) return false;
+            if (string.IsNullOrEmpty(slotId) || RuntimeLifecycle.IsQuitting) return false;
             if (!_initialized) EnsureSockets(allowPresentationRefresh: false);
 
             if (!_slotsById.TryGetValue(slotId, out SocketSlotState slot))
@@ -504,13 +710,55 @@ namespace VillaDelChef.Restaurant
                 return false;
 
             slot.Occupant = null;
+            GridObject occupantGrid = occupant.GetComponent<GridObject>();
+            if (occupantGrid != null) occupantGrid.ClearSocketSurface(markAwaiting: true);
             if (occupant.transform.parent == slot.SocketTransform && (!Application.isPlaying || occupant.scene.isLoaded))
             {
                 occupant.transform.SetParent(null, true);
             }
             RestoreHiddenDecorations(slot);
-            SaveManager.ExistingInstance?.MarkDirty();
+            if (SaveManager.ExistingInstance != null) SaveManager.ExistingInstance.MarkDirty();
             return true;
+        }
+
+        /// <summary>
+        /// Desvincula todos los ocupantes de esta superficie ANTES de que el mueble anfitrión
+        /// se venda, se almacene o se mueva. Los GridObject sobreviven: si son aparatos de
+        /// cubierta quedan en AwaitingSurface (a la espera de otra superficie) y nunca se
+        /// destruyen junto con la jerarquía del mueble. Los platos se omiten porque los
+        /// administran Table/DeliveryCounter con su persistencia dedicada.
+        /// Devuelve la cantidad de ocupantes desvinculados.
+        /// </summary>
+        public int DetachAllOccupants(bool markAwaiting = true)
+        {
+            if (RuntimeLifecycle.IsQuitting) return 0;
+
+            if (!_initialized) EnsureSockets(allowPresentationRefresh: false);
+
+            int detachedCount = 0;
+            for (int i = 0; i < _slots.Count; i++)
+            {
+                SocketSlotState slot = _slots[i];
+                GameObject occ = slot.Occupant;
+                if (occ == null)
+                {
+                    RestoreHiddenDecorations(slot);
+                    continue;
+                }
+                if (occ.GetComponent<DishInstance>() != null) continue;
+
+                slot.Occupant = null;
+                GridObject gridItem = occ.GetComponent<GridObject>();
+                if (gridItem != null) gridItem.ClearSocketSurface(markAwaiting);
+                if (occ.transform.parent == slot.SocketTransform && (!Application.isPlaying || occ.scene.isLoaded))
+                {
+                    occ.transform.SetParent(null, true);
+                }
+                RestoreHiddenDecorations(slot);
+                detachedCount++;
+            }
+            if (detachedCount > 0 && SaveManager.ExistingInstance != null) SaveManager.ExistingInstance.MarkDirty();
+            return detachedCount;
         }
 
         /// <summary>
@@ -599,6 +847,26 @@ namespace VillaDelChef.Restaurant
                 ids.Add(_slots[i].Definition.id);
             }
             return ids;
+        }
+
+        /// <summary>Índice estable del slot dentro de la lista actual (para persistencia).</summary>
+        public int GetSlotIndex(string slotId)
+        {
+            if (string.IsNullOrEmpty(slotId)) return -1;
+            if (!_initialized) EnsureSockets(allowPresentationRefresh: false);
+            for (int i = 0; i < _slots.Count; i++)
+            {
+                if (string.Equals(_slots[i].Definition.id, slotId, StringComparison.Ordinal)) return i;
+            }
+            return -1;
+        }
+
+        /// <summary>Id del slot en el índice indicado, o null si no existe.</summary>
+        public string GetSlotIdAt(int index)
+        {
+            if (!_initialized) EnsureSockets(allowPresentationRefresh: false);
+            if (index < 0 || index >= _slots.Count) return null;
+            return _slots[index].Definition.id;
         }
 
         /// <summary>
@@ -765,14 +1033,50 @@ namespace VillaDelChef.Restaurant
             slot.HiddenDecorations.Clear();
         }
 
+        /// <summary>
+        /// Al destruirse el mueble anfitrión, los objetos genéricos montados se desvinculan y
+        /// sobreviven (no se destruyen en silencio con la jerarquía). Los platos siguen siendo
+        /// responsabilidad de Table/DeliveryCounter (persistencia dedicada).
+        /// </summary>
+        private void OnDestroy()
+        {
+            // En la salida de PlayMode todo el host se destruye junto con sus
+            // ocupantes: desvincular aquí cambiaría el padre de objetos que
+            // Unity ya está destruyendo.
+            if (RuntimeLifecycle.IsQuitting) return;
+
+            for (int i = 0; i < _slots.Count; i++)
+            {
+                SocketSlotState slot = _slots[i];
+                GameObject occ = slot.Occupant;
+                slot.Occupant = null;
+                RestoreHiddenDecorations(slot);
+                if (occ == null) continue;
+                if (occ.GetComponent<VillaDelChef.Cooking.DishInstance>() != null) continue;
+
+                GridObject gridItem = occ.GetComponent<GridObject>();
+                if (gridItem != null)
+                {
+                    gridItem.ClearSocketSurface(markAwaiting: true);
+                }
+                if (occ.transform.parent == slot.SocketTransform &&
+                    (!Application.isPlaying || occ.scene.isLoaded))
+                {
+                    occ.transform.SetParent(null, true);
+                }
+            }
+        }
+
         // =========================================================================
         // PERSISTENCIA GENERALIZADA DE SLOTS DE SUPERFICIE (SaveManager / R19)
         // =========================================================================
 
         private bool IsManagedByDedicatedPersistence()
         {
-            // Table usa tableServings (K4) y DeliveryCounter usa deliveryCounterDishes (F13)
-            return GetComponent<Table>() != null || GetComponent<DeliveryCounter>() != null;
+            // Table usa tableServings (K4) y DeliveryCounter usa deliveryCounterDishes (F13).
+            // Estaciones con persistencia dedicada gestionan sus propios ocupantes de socket.
+            return GetComponent<Table>() != null || GetComponent<DeliveryCounter>() != null
+                || GetComponent<CookingStation>() != null || GetComponent<ApplianceWorkstation>() != null;
         }
 
         public SurfaceSlotHostSaveEntry PopulateSurfaceSlotsSaveEntry()
@@ -1082,7 +1386,7 @@ namespace VillaDelChef.Restaurant
             List<FurnitureSocket> definitions = ResolveEffectiveDefinitions(out bool isAutoFallback);
             if (isAutoFallback || definitions == null || definitions.Count == 0)
             {
-                float surfaceY = visualBounds.max.y - Mathf.Max(0f, autoTopMargin);
+                float surfaceY = visualBounds.max.y - Mathf.Max(0f, ResolveAutoTopMargin());
                 Vector3 autoPos = new Vector3(visualBounds.center.x, surfaceY, transform.position.z);
                 bool occ = _initialized && IsOccupied(AutoSocketId);
                 DrawSocketGizmo(autoPos, AutoSocketId, SocketKind.Cubierta, occ, selected);

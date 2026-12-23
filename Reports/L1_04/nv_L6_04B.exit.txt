@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/deepseek-v4.1-flash-free)
+posterior para mostrar `rec_mote_huesillos`.
++- **Tests creados:** `L6_04B_InteraccionesPlazaEditModeTests.cs` con 3 pruebas: sentarse bloquea movimiento y 
+levantarse lo libera; compra descuenta 1500 exactos y suma 1 unidad; sin dinero no descuenta ni agrega. Informe en 
+`Reports/L4_12/L6_04/RESUMEN_L6_04B.md`.
++
++
+ ### 2026-12-17 ÔÇö Codex ÔÇö MANZANAS5 ÔÇö ENTREGADA_PARA_REVISION
+ 
+ - Fondos con techos profundos, huertos agrupados y patios separados. Se conserva el Pueblito. Sin piscinas por falta 
+de sprite apto.
+ - Nuevo test EditMode por cuadra con franja de tres casillas, m├¡nimo 50 % de techo o copa y m├íximo 20 % de tierra.
+
+> build ┬À deepseek-v4.1-flash-free
+Implementaci├│n de **VDC-L6-04B** completada y entregada para revisi├│n.
+
+### Archivos creados / modificados
+
+- **`Assets/_Projet/Scripts/Urban/BenchSitPoint.cs`** (nuevo)
+  - `IInteractable` con `Sit(PlayerController)`, `StandUp()`, `Interact()` e `IsPlayerSeated`.
+  - Bloquea el movimiento desactivando `PlayerController.enabled`, anulando entrada t├íctil y velocidad.
+  - Se levanta con movimiento (teclado/gamepad/t├íctil), nueva interacci├│n, teclas `E`/`Return`/bot├│n Sur o `OnDisable`.
+  - Usa `CharacterExtendedAnimationPlayer` con la acci├│n `Sit` si existe el set del personaje y restaura el `Animator` al levantarse.
+- **`Assets/_Projet/Scripts/Urban/MoteCartVendor.cs`** (nuevo)
+  - Precio serializado por defecto **1500 CLP**, origen `CoinSpendSource.Compra`.
+  - Resuelve el ID can├│nico desde `Resources/Recipes/rec_mote_huesillos`.
+  - Descuenta con `EconomyManager.SpendCoins(precio, origen)`, agrega 1 unidad con `InventoryManager.AddItem`, revierte si falla el alta.
+  - Sin fondos no cobra ni agrega; avisos ├║nicamente con `HUDController.NotifyPlayer` (esquina, sin modales).
+- **`Assets/_Projet/Scripts/Economy/EconomyManager.cs`** (edici├│n aditiva)
+  - `CoinSpendSource`, `LastSpendSource`, `LastSpendAmount`, `OnCoinsSpent` con invocaci├│n resiliente R34 y sobrecarga `SpendCoins(int, CoinSpendSource)`.
+  - `SpendCoins(int)` conserva su comportamiento delegando con origen `Otro`.
+- **`Assets/_Projet/Scripts/Core/Editor/L6_04B_InteraccionesPlazaEditModeTests.cs`** (nuevo)
+  - 3 pruebas: sentarse bloquea movimiento y levantarse lo libera; compra descuenta exacto y suma 1; sin dinero no descuenta ni agrega.
+- **`Reports/L4_12/L6_04/RESUMEN_L6_04B.md`** (nuevo).
+- **`Assets/_Projet/Documentation/AI_SESSION_LOG.md`**: solo se agreg├│ la entrada final `### 2026-12-17 ÔÇö OpenCode (DeepSeek) ÔÇö VDC-L6-04B ÔÇö ENTREGADA_PARA_REVISION`.
+
+### Estado de verificaci├│n
+
+- **Unity / EditMode / compilaci├│n: NOT_RUN** (sin terminal en esta sesi├│n; revisi├│n est├ítica de APIs y namespaces).
+- Pendiente de Claude: integrar ambos componentes en `05_Vicuna.unity` con `Collider2D` y ejecutar la suite EditMode.
+- Sin cambios en escenas, arte, `.meta`, `SaveData.cs` ni archivos prohibidos.

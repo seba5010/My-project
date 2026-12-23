@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+[0mÔåÉ [0mEdit Assets/_Projet/Scripts/Core/Editor/LoteARestosEditModeTests.cs
+Index: Assets/_Projet/Scripts/Core/Editor/LoteARestosEditModeTests.cs
+===================================================================
+--- Assets/_Projet/Scripts/Core/Editor/LoteARestosEditModeTests.cs
++++ Assets/_Projet/Scripts/Core/Editor/LoteARestosEditModeTests.cs
+@@ -109,8 +109,9 @@
+                 Assert.AreEqual(30, stored.targetFrameRate);
+             }
+             finally
+             {
++                UnityEditor.SessionState.SetBool("VDC.FirstSession.Memory", previousInMemoryFirstSession);
+                 SaveManager.ClearSaveFilePathForTests();
+                 if (instanceField != null) instanceField.SetValue(null, previousInstance);
+                 AudioManager currentAudio = AudioManager.ExistingInstance;
+                 if (previousAudio == null && currentAudio != null) Object.DestroyImmediate(currentAudio.gameObject);
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/Editor/LoteARestosEditModeTests.cs [90m[limit=75, offset=70][0m
+> build ┬À subq-savant-1.4-free
+Terminado. Resumen de lo entregado:
+
+## UAT-007 ÔÇö Men├║ principal
+- **`Assets/_Projet/Scripts/UI/MainMenuController.cs`**
+  - Nuevo selector ventana/pantalla completa en Opciones (`fullscreenToggleButton`); si la escena no lo trae se crea en runtime (no se puede editar la escena), con etiqueta de estado y toggle.
+  - `OnCloseOptionsClicked` ahora guarda con la **misma v├¡a ├║nica** que `PauseMenuUI`: `SaveManager.Instance.SaveGame()` (un solo helper `PersistMenuSettings`, tambi├®n al pasar a Cr├®ditos con Opciones abiertas).
+  - No se toc├│ `AmbientCharacter*` ni el fondo del men├║.
+
+## UAT-018 ÔÇö Paciencia inicial
+- **`Assets/_Projet/Scripts/Cooking/RecipePreparationTime.cs` (nuevo):** c├ílculo est├ítico puro = cocci├│n final + descongelado (8 s), lavado (3 s), elaboraciones de electrodom├®stico (`CraftingRecipeSO.craftTimeSeconds`) y cocciones intermedias (`RecipeSO` con `outputIngredient`), con deduplicaci├│n y tope de profundidad. `StationSO` se revis├│ y no aporta tiempos.
+- **`CustomerController.cs`:** una sola l├¡nea cambia el piso de paciencia a `RecipePreparationTime.ComputeSeconds(orderedDish)`; la f├│rmula `max(base, preparaci├│n + margen)` queda intacta (el test heredado sigue v├ílido).
+- **`WorkerProductionPlanner.cs`:** usa las constantes compartidas de lavado/descongelado para no duplicar duraciones.
+
+## Pruebas
+**`Assets/_Projet/Scripts/Core/Editor/LoteARestosEditModeTests.cs`** (nuevo, 5 casos): toggle de ventana, creaci├│n idempotente del selector, guardado real al cerrar Opciones en archivo temporal, suma de etapas de preparaci├│n (41 s sint├®ticos) y paciencia > preparaci├│n para todas las recetas iniciales reales.
+
+## Documentaci├│n
+- Informe: `Reports/L4_12/AGY/LOTEA_RESTOS.md`
+- Entrada en `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (`VDC-L4-08 (LOTEA_RESTOS) -> ENTREGADA_PARA_REVISION`)
+
+**No ejecut├® Unity ni compil├®** (restricci├│n del brief): todos los archivos se releyeron completos tras guardarlos y la compilaci├│n/corrida EditMode queda para la direcci├│n. Sin escenas, arte, `.meta`, `SaveData.cs`, borrados ni operaciones Git.

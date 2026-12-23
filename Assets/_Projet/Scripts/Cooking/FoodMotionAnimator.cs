@@ -63,6 +63,9 @@ namespace VillaDelChef.Cooking
             public float horizontalPhase;
         }
         private List<SteamPuff> steamPuffs = new List<SteamPuff>();
+        // Puffs desactivados listos para reutilizar: evita new GameObject + AddComponent + Destroy
+        // cada vez que el vapor se apaga y enciende (plato guardado, recalentado o reabierto).
+        private readonly List<SteamPuff> inactiveSteamPuffs = new List<SteamPuff>();
         private static Sprite cachedSteamSprite;
 
         private void Awake()
@@ -398,26 +401,44 @@ namespace VillaDelChef.Cooking
 
             for (int i = 0; i < steamPuffCount; i++)
             {
-                GameObject puffGO = new GameObject($"SteamPuff_{i}");
-                puffGO.transform.SetParent(transform);
-                puffGO.transform.localPosition = Vector3.zero;
-
-                SpriteRenderer sr = puffGO.AddComponent<SpriteRenderer>();
-                sr.sprite = puffSprite;
-                sr.sortingOrder = 15;
-                sr.color = new Color(1f, 1f, 1f, 0f);
-
-                SteamPuff puff = new SteamPuff
+                SteamPuff puff = TakeInactiveSteamPuff();
+                if (puff == null)
                 {
-                    go = puffGO,
-                    sr = sr,
-                    age = ((float)i / Mathf.Max(1, steamPuffCount)) * 1.8f, // Stagger initial spawn
-                    lifetime = Random.Range(1.6f, 2.2f),
-                    startOffset = new Vector3(Random.Range(-0.1f, 0.1f), 0.1f, 0f),
-                    horizontalPhase = Random.Range(0f, Mathf.PI * 2f)
-                };
+                    GameObject puffGO = new GameObject($"SteamPuff_{i}");
+                    puffGO.transform.SetParent(transform);
+                    SpriteRenderer sr = puffGO.AddComponent<SpriteRenderer>();
+                    sr.sortingOrder = 15;
+                    puff = new SteamPuff { go = puffGO, sr = sr };
+                }
+
+                puff.go.name = $"SteamPuff_{i}";
+                puff.go.SetActive(true);
+                puff.go.transform.SetParent(transform, false);
+                puff.go.transform.localPosition = Vector3.zero;
+                puff.go.transform.localScale = Vector3.one;
+                puff.sr.sprite = puffSprite;
+                puff.sr.sortingOrder = 15;
+                puff.sr.color = new Color(1f, 1f, 1f, 0f);
+                puff.age = ((float)i / Mathf.Max(1, steamPuffCount)) * 1.8f; // Stagger initial spawn
+                puff.lifetime = Random.Range(1.6f, 2.2f);
+                puff.startOffset = new Vector3(Random.Range(-0.1f, 0.1f), 0.1f, 0f);
+                puff.horizontalPhase = Random.Range(0f, Mathf.PI * 2f);
                 steamPuffs.Add(puff);
             }
+        }
+
+        private SteamPuff TakeInactiveSteamPuff()
+        {
+            while (inactiveSteamPuffs.Count > 0)
+            {
+                int last = inactiveSteamPuffs.Count - 1;
+                SteamPuff puff = inactiveSteamPuffs[last];
+                inactiveSteamPuffs.RemoveAt(last);
+                // Unity destruye objetos reales (plato eliminado, cambio de escena):
+                // la comprobación == null descarta la entrada muerta en vez de devolverla.
+                if (puff != null && puff.go != null && puff.sr != null) return puff;
+            }
+            return null;
         }
 
         private void UpdateSteamPuffs()
@@ -427,6 +448,7 @@ namespace VillaDelChef.Cooking
             for (int i = 0; i < steamPuffs.Count; i++)
             {
                 SteamPuff puff = steamPuffs[i];
+                if (puff == null || puff.go == null || puff.sr == null) continue;
                 puff.age += dt;
 
                 if (puff.age >= puff.lifetime)
@@ -471,10 +493,10 @@ namespace VillaDelChef.Cooking
         {
             for (int i = 0; i < steamPuffs.Count; i++)
             {
-                if (steamPuffs[i].go != null)
-                {
-                    Destroy(steamPuffs[i].go);
-                }
+                SteamPuff puff = steamPuffs[i];
+                if (puff == null || puff.go == null) continue;
+                puff.go.SetActive(false);
+                if (!inactiveSteamPuffs.Contains(puff)) inactiveSteamPuffs.Add(puff);
             }
             steamPuffs.Clear();
         }

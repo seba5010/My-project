@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/deepseek-v4.1-flash-free)
++  4. Med├¡ el rendimiento de Ollama: carga del modelo 26,9ÔÇô27,8 s; evaluaci├│n de prompt ~40,5 tok/s (609 tokens en 
+15,0 s); generaci├│n ~4,2 tok/s (22 tokens en 5,2 s). El prompt oficial (~2000 tokens) necesita ~50 s solo de 
+evaluaci├│n, incompatible con el corte de 30 s.
++- **Supuestos:**
++  - El timeout de ~30 s es una restricci├│n fija del runtime `execute`/`fetch`; prob├® `timeout: 120000` en la 
+inicializaci├│n y no tuvo efecto.
++  - No se sustituy├│ `qwen2.5-coder:14b` por otro modelo (7b/3b instalados) para no falsear la dupla pedida.
++- **Pendientes:**
++  - Ejecutar `python Reports/Dispatch/qwen_tarea.py VERIF_VARIANTES_r1` con timeout ÔëÑ600 s desde una terminal real; 
+revisar la respuesta, guardar `verificar_variantes.py` y completar rondas 2ÔÇô4.
++  - Crear fixtures negativos con Pillow en `Reports/Dispatch/tools/_prueba/` y correr la validaci├│n 
+positiva/negativa.
++  - No se cre├│ `Reports/Dispatch/tools/verificar_variantes.py` ni `Reports/L1_04/qwen_VERIF_VARIANTES_r1.md` (sin 
+respuesta de Qwen). No se toc├│ la ficha ni c├│digo/escenas/sprites/`.meta`; sin git destructivo ni Unity.
++- **Tests:** `NOT_RUN` (no hay script generado ni Python/Pillow disponibles). Verificaci├│n ejecutada: s├│lo sondas 
+HTTP reales contra Ollama y revisi├│n est├ítica del inventario de `_Drop_Archive/supermercados_v1/`.
+ 
+ ### 2026-12-17 - OpenCode (DeepSeek V4.1 Flash 1214 Free): DS_PAPAYAS -> ENTREGADA_PARA_REVISION
+ - **Archivos tocados:**
+   - `Reports/L4_12/pass27/DS_PAPAYAS.md` (creado; an├ílisis, simulaci├│n y diff propuesto, sin aplicar).
+
+> build ┬À deepseek-v4.1-flash-free
+No pude completar la sesi├│n de supervisi├│n en este entorno; lo dejo documentado sin fabricar resultados.
+
+**Bloqueo concreto**
+- No hay terminal disponible (ni en `execute` ni en subagentes): `execute` es un runtime JS restringido sin `import`/`fs` y `fetch('file://')` bloqueado, as├¡ que no pude lanzar `python Reports/Dispatch/qwen_tarea.py VERIF_VARIANTES_r1`.
+- Repliqu├® la llamada de `qwen_tarea.py` por HTTP a Ollama (`/api/generate`, ficha + tarea completas, `num_ctx: 12288`, `temperature: 0.2`, `stream:false` y `stream:true`): ambos intentos terminaron en `Error: The operation timed out.` a los ~30 s del runtime.
+- Mediciones reales: carga de `qwen2.5-coder:14b` **26,9ÔÇô27,8 s**; evaluaci├│n de prompt **~40,5 tok/s** (609 tokens en 15,0 s); generaci├│n **~4,2 tok/s**. El prompt oficial (~2000 tokens) necesita ~50 s solo para evaluarse, m├ís ~3ÔÇô4 min para un script completo, muy por encima del corte de 30 s. `timeout: 120000` no tuvo efecto. No cambi├® a 7b/3b para no falsear la dupla pedida.
+
+**Entregado**
+- `Reports/Dispatch/qwen/VERIF_VARIANTES_r1.txt`: tarea completa para Qwen (CLI, agrupaci├│n por sufijos, ignorar `supermercados_v1_comparativa.png`, validaci├│n Pillow de tama├▒o y silueta `alpha > 0`, tabla ASCII, exit 0/1, casos positivos y negativos).
+- `Reports/L4_12/pass28/DS_SUPERVISA_QWEN.md`: informe veraz con ronda 1 sin respuesta, evidencia t├®cnica, estado de pruebas `NOT_RUN` y evaluaci├│n de la dupla (no operativa en este harness sin terminal).
+- Entrada agregada al final de `Assets/_Projet/Documentation/AI_SESSION_LOG.md` como `DS_SUPERVISA_QWEN ÔåÆ ENTREGADA_PARA_REVISION`, declarando el bloqueo.
+
+**No creado (a prop├│sito, sin respuesta de Qwen)**
+- `Reports/Dispatch/tools/verificar_variantes.py`
+- `Reports/Dispatch/tools/_prueba/` y fixtures negativos
+- `Reports/L1_04/qwen_VERIF_VARIANTES_r1.md`
+
+No toqu├® la ficha del modelo, c├│digo del juego, escenas, sprites ni `.meta`; sin git destructivo ni Unity. Para desbloquearlo hace falta lanzar `python Reports/Dispatch/qwen_tarea.py VERIF_VARIANTES_r1` desde una terminal real con timeout ÔëÑ600 s.

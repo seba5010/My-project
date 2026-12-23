@@ -1,0 +1,7 @@
+Proyecto Unity Villa del Chef (no ejecutes Unity). Corrige los hallazgos 1, 2, 5, 6 y 7 de tu revision Reports/L4_12/AGY/REVIEW_CAMBIOS_4.md:
+(1) QuestManager: al regenerar diarias el mismo dia con dailyQuestIDs vacio, conservar el avance parcial ya guardado en save.quests para la misma mision (no reiniciar a 0).
+(2) ShiftSummaryService: al reactivarse (OnEnable) y al volver de Vicuna con un RestaurantOperatingManager nuevo, volver a enlazarse a OnOperatingPhaseChanged del gestor actual, sin duplicar suscripciones.
+(5) Tienda: la tarjeta de la cuadricula debe mostrar el mismo stock que la ficha superior (ID pedido + variante congelada), sin duplicar la regla.
+(6) MatchesCategory: la cebolla fresca (categoria Comprable) debe volver a aparecer en Verduras; la exclusion solo debe aplicar a categorias procesadas reales.
+(7) Condimentos: ing_salmon no debe aparecer por contener "sal"; usa coincidencia por palabra/ID exacto o categoria, sin romper sal, salsa_tomate ni otros condimentos.
+NO toques RestaurantOperatingManager.cs, DayStatsTracker.cs ni CustomerManager.cs (otro agente). Tests EditMode para 1, 5, 6 y 7 con miembros public. Compila con Roslyn: 0 errores en ambos ensamblados. PROHIBIDO git commit/push/reset/checkout/clean/stash/add, borrar, instalar, tocar arte. Informe breve en espanol en Reports/L4_12/AGY/FIX_REVIEW4.md.

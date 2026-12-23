@@ -1,0 +1,41 @@
+﻿EXIT 1 (model opencode/subq-savant-1.4-free)
+                         // mediante SurfaceHost/SocketSurfaceHost, no ocup├índola directamente.
+                         if (cell.occupyingObject != null && cell.occupyingObject != obj)
+                         {
+-                            Debug.LogWarning($"[GridManager] Celda ({x},{y}) ya ocupada por 
+'{cell.occupyingObject.name}'; se ignora '{obj.name}' para evitar solapamiento.");
++                            string rejectedName = obj != null ? obj.name : "null";
++                            Debug.LogWarning($"[GridManager] Celda ({x},{y}) ya ocupada por 
+'{cell.occupyingObject.name}'; se ignora '{rejectedName}' para evitar solapamiento.");
+                             continue;
+                         }
+                         cell.occupyingObject = obj;
+                         if (!cell.isStaticObstacle)
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Building/GridManager.cs [90m[offset=276, limit=30][0m
+> build ┬À subq-savant-1.4-free
+He completado la tarea VDC-L4-10. Resumen de lo entregado:
+
+## Respuesta al due├▒o
+**S├¡, dos muebles pueden colocarse pegados.** La grilla rechaza compartir la misma casilla y el fantasma se pinta rojo solo cuando el dibujo de un mueble invade de verdad la casilla del vecino o cuando la colocaci├│n cortar├¡a una ruta cr├¡tica.
+
+## Cambios de c├│digo
+- **`GridManager.cs:277-301`** ÔÇö `SetOccupancy` ya no roba una casilla ocupada por otro mueble (nunca encimados; conserva al due├▒o y avisa).
+- **`GridObject.cs:69-71`** ÔÇö un aparato de encimera pendiente de apoyo conserva esa intenci├│n en `Setup` (no se registra en el piso). **`GridObject.cs:178-200`** ÔÇö nuevo `GetVisibleWorldBounds()`.
+- **`BuildManager.cs`**:
+  - `:527,577` microondas/procesador/molino se manejan como aparatos de superficie.
+  - `:557` el fantasma ejecuta la validaci├│n de rutas y se pinta rojo.
+  - `:1872-2093` conectividad BFS antes/despu├®s: mesa, estaci├│n, puerta de cocina `(13,5..7)`, entrada `(14..17,15)` y la mesa que se coloca.
+  - `:2129-2204` rechazo de solape visual real entre vecinos laterales.
+  - `:1346-1352` restauraci├│n de aparatos guardados sobre superficie.
+- **`KitchenWorkSurface.cs:25`** ÔÇö el montaje acepta `IsCounterAppliance` (una l├¡nea; fuera de los cuatro sistemas nombrados, queda avisado para revisi├│n).
+
+## Pruebas nuevas
+`Assets/_Projet/Scripts/Core/Editor/BuildAdjacencyEditModeTests.cs` ÔÇö 10 pruebas EditMode (categor├¡a `VDC_L4_10_BUILD_ADJACENCY`) que cubren los 5 puntos, incluido el montaje por `FurnitureSocketHost`.
+
+## Documentaci├│n
+- Informe: `Reports/L4_12/AGY/VDC-L4-10.md`.
+- Entrada agregada al final de `AI_SESSION_LOG.md`.
+
+**No se ejecut├│ Unity**: compilaci├│n y corrida de la suite quedan pendientes (`NOT_RUN`). No se tocaron escenas, arte, `.meta`, `SaveData.cs`, ni se hicieron operaciones de Git.

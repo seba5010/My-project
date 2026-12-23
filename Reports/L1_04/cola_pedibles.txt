@@ -1,0 +1,2 @@
+10:52 inicia AUDIT_RECETAS_PEDIBLES intento 1
+12:06 termina AUDIT_RECETAS_PEDIBLES (exit=1)

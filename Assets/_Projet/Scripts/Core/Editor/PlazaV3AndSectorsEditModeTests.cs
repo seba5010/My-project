@@ -26,15 +26,15 @@ namespace VillaDelChef.EditorTests
         [SetUp]
         public void SetUp()
         {
-            testScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            EditModeSceneTestUtil.EnsureAdditiveSceneCreationAllowed("PlazaV3AndSectors");
+            testScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             SceneManager.SetActiveScene(testScene);
         }
 
         [TearDown]
         public void TearDown()
         {
-            if (testScene.IsValid() && testScene.isLoaded)
-                EditorSceneManager.CloseScene(testScene, true);
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         }
 
         [Test]

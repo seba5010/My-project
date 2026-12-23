@@ -54,6 +54,9 @@ namespace VillaDelChef.URBAN
 
         private SpriteRenderer _renderer;
         private float _lastEvaluatedHour = -999f;
+        private DayPhase _lastEvaluatedPhase;
+        private bool _lastEvaluatedShopOpen;
+        private bool _hasEvaluated;
 
         private void Awake()
         {
@@ -74,39 +77,45 @@ namespace VillaDelChef.URBAN
 
                 if (spriteDawn == null)
                 {
-                    spriteDawn = Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_dawn")
-                              ?? Resources.Load<Sprite>($"Exterior/{baseName}_dawn")
-                              ?? Resources.Load<Sprite>($"Decorations/{baseName}_dawn");
+                    spriteDawn = (Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_dawn") is var spriteRef && spriteRef != null ? spriteRef
+                              : (Resources.Load<Sprite>($"Exterior/{baseName}_dawn") is var spriteRef6 && spriteRef6 != null ? spriteRef6
+                              : Resources.Load<Sprite>($"Decorations/{baseName}_dawn")));
                 }
                 if (spriteSunset == null)
                 {
-                    spriteSunset = Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_sunset")
-                                ?? Resources.Load<Sprite>($"Exterior/{baseName}_sunset")
-                                ?? Resources.Load<Sprite>($"Decorations/{baseName}_sunset");
+                    spriteSunset = (Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_sunset") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                                : (Resources.Load<Sprite>($"Exterior/{baseName}_sunset") is var spriteRef7 && spriteRef7 != null ? spriteRef7
+                                : Resources.Load<Sprite>($"Decorations/{baseName}_sunset")));
                 }
                 if (spriteNight == null)
                 {
-                    spriteNight = Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_night")
-                               ?? Resources.Load<Sprite>($"Exterior/{baseName}_night")
-                               ?? Resources.Load<Sprite>($"Decorations/{baseName}_night");
+                    spriteNight = (Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_night") is var spriteRef3 && spriteRef3 != null ? spriteRef3
+                               : (Resources.Load<Sprite>($"Exterior/{baseName}_night") is var spriteRef8 && spriteRef8 != null ? spriteRef8
+                               : Resources.Load<Sprite>($"Decorations/{baseName}_night")));
                 }
                 if (spriteClosed == null)
                 {
-                    spriteClosed = Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_closed")
-                                ?? Resources.Load<Sprite>($"Exterior/{baseName}_closed")
-                                ?? Resources.Load<Sprite>($"Decorations/{baseName}_closed");
+                    spriteClosed = (Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_closed") is var spriteRef4 && spriteRef4 != null ? spriteRef4
+                                : (Resources.Load<Sprite>($"Exterior/{baseName}_closed") is var spriteRef9 && spriteRef9 != null ? spriteRef9
+                                : Resources.Load<Sprite>($"Decorations/{baseName}_closed")));
                 }
                 if (spriteClosedLit == null)
                 {
-                    spriteClosedLit = Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_closed_lit")
-                                   ?? spriteNight
-                                   ?? spriteClosed;
+                    spriteClosedLit = (Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_closed_lit") is var spriteRef5 && spriteRef5 != null ? spriteRef5
+                                   : (spriteNight != null ? spriteNight
+                                   : spriteClosed));
                 }
             }
         }
 
         private void OnEnable()
         {
+            // Al reactivar, forzar reevaluación aunque la fase/hora/estado comercial no cambien.
+            _hasEvaluated = false;
+            _lastEvaluatedHour = -999f;
+            _lastEvaluatedPhase = default;
+            _lastEvaluatedShopOpen = false;
+
             GameEvents.OnClockTick += HandleClockTick;
             DayNightVisualController.OnVisualStateChanged += HandleVisualStateChanged;
             UpdateStallState();
@@ -146,15 +155,21 @@ namespace VillaDelChef.URBAN
         public void UpdateStallState(float hour)
         {
             hour = Mathf.Repeat(hour, 24f);
-            if (Mathf.Abs(hour - _lastEvaluatedHour) < 0.02f) return;
+            DayPhase phase = DayPhaseSchedule.GetPhase(hour);
+            bool shopOpen = DayPhaseSchedule.IsShopOpen(hour);
+            if (_hasEvaluated && phase == _lastEvaluatedPhase && shopOpen == _lastEvaluatedShopOpen &&
+                Mathf.Abs(hour - _lastEvaluatedHour) < 0.01f) return;
+            _hasEvaluated = true;
             _lastEvaluatedHour = hour;
+            _lastEvaluatedPhase = phase;
+            _lastEvaluatedShopOpen = shopOpen;
 
             StallVisualState targetState;
-            if (DayPhaseSchedule.IsShopOpen(hour))
+            if (shopOpen)
             {
                 targetState = StallVisualState.Open;
             }
-            else if (DayPhaseSchedule.GetPhase(hour) == DayPhase.Night)
+            else if (phase == DayPhase.Night)
             {
                 targetState = StallVisualState.ClosedWithLight;
             }

@@ -47,6 +47,9 @@ namespace VillaDelChef.UI.Multiplayer
         private Rect _lastSafeArea;
         private Vector2Int _lastScreenSize;
         private float _lastScaleFactor = -1f;
+        // Cache del Canvas: AdaptToScreen corre en LateUpdate y no debe pagar
+        // GetComponentInParent cada frame mientras el lobby está abierto.
+        private Canvas _cachedCanvas;
 
         /// <summary>
         /// Muestra el lobby multijugador, asegurando su existencia procedural y anidado en el Canvas de pantalla adecuado.
@@ -127,7 +130,8 @@ namespace VillaDelChef.UI.Multiplayer
         public void AdaptToScreen(bool force = false)
         {
             if (windowTransform == null) return;
-            Canvas canvas = windowTransform.GetComponentInParent<Canvas>();
+            if (_cachedCanvas == null) _cachedCanvas = windowTransform.GetComponentInParent<Canvas>();
+            Canvas canvas = _cachedCanvas;
             if (canvas == null) return;
 
             float scaleFactor = canvas.rootCanvas != null ? Mathf.Max(0.01f, canvas.rootCanvas.scaleFactor) : 1f;
@@ -630,7 +634,7 @@ namespace VillaDelChef.UI.Multiplayer
         public void Hide()
         {
             if (lobbyRoot != null) lobbyRoot.SetActive(false);
-            LanDiscoveryBeacon.Instance?.StopListening();
+            if (LanDiscoveryBeacon.Instance is var lanDiscoveryBeaconRef && lanDiscoveryBeaconRef != null) lanDiscoveryBeaconRef.StopListening();
         }
 
         private void SelectMode(MultiplayerGameMode mode)
@@ -691,7 +695,7 @@ namespace VillaDelChef.UI.Multiplayer
         private void OnSearchLanClicked()
         {
             UpdateStatus("Buscando salas activas en tu red local Wi-Fi (UDP broadcast)...");
-            LanDiscoveryBeacon.Instance?.StartListening();
+            if (LanDiscoveryBeacon.Instance is var lanDiscoveryBeaconRef && lanDiscoveryBeaconRef != null) lanDiscoveryBeaconRef.StartListening();
         }
 
         private void OnManualConnectClicked()
@@ -713,7 +717,7 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void OnDisconnectClicked()
         {
-            MultiplayerManager.Instance?.DisconnectSession();
+            if (MultiplayerManager.Instance is var multiplayerManagerRef && multiplayerManagerRef != null) multiplayerManagerRef.DisconnectSession();
             UpdateStatus("Desconectado de la sesión multijugador.");
         }
 

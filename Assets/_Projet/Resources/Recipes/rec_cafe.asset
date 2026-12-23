@@ -17,7 +17,7 @@ MonoBehaviour:
   m_Name: rec_cafe
   m_EditorClassIdentifier: ''
   recipeID: rec_cafe
-  recipeName: Café de filtro
+  recipeName: Café de Filtro
   icon: {fileID: 21300000, guid: b843c9ac32214ac3bbb373932bf4477e, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: b843c9ac32214ac3bbb373932bf4477e, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: b843c9ac32214ac3bbb373932bf4477e, type: 3}
@@ -40,5 +40,4 @@ MonoBehaviour:
   sellPrice: 105
   experienceReward: 10
   unlockLevel: 1
-  description: V4. Se prepara en su aparato y el chef lo lleva al mesón. Icono de
-    alimento provisional reutilizado.
+  description: Café de filtro recién pasado, aromático y calentito, ideal para la once.

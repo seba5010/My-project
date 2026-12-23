@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
++- No se ejecut├│ Unity ni se compil├│: la corrida de la suite EditMode queda para direcci├│n.
++
++Tests:
++- `DiningLayoutPlanEditModeTests` (22): plano de 4 mesas, presupuesto de 16 sillas, centro de circulaci├│n, simetr├¡a 
+de 180┬░, pasillos BFS entradaÔåÆmesas y cocinaÔåÆmesas, sillas adyacentes y orientadas a su mesa, puertas/entrada 
+libres, eje x=13, solapes, ids, decoraci├│n y mapa ASCII. Unity EditMode: `NOT_RUN` en esta sesi├│n.
+
+> build ┬À subq-savant-1.4-free
+Verificaci├│n final: compruebo que ning├║n otro c├│digo dependa de las 5 mesas o de los ids retirados (`table_5`, `chair_5_*`), y releo el informe guardado.
+[0mÔåÆ [0mRead Reports/L4_12/REST/ORDEN_COMEDOR.md [90m[limit=40][0m
+[0mÔ£▒ [0mGrep "DiningLayoutPlan" [90min Assets ┬À 50 matches[0m
+[0mÔ£▒ [0mGrep "table_5|chair_5_" [90min Assets ┬À 0 matches[0m
+> build ┬À subq-savant-1.4-free
+[0mÔ£▒ [0mGrep "DiningLayoutPlan" [90min Assets/_Projet/Scripts/Core/Editor/RestaurantSceneSetupEditor.cs ┬À 0 
+matches[0m
+[0mÔ£▒ [0mGrep "DiningLayoutPlan" [90min Assets/_Projet/Scripts/Building ┬À 1 match[0m
+> build ┬À subq-savant-1.4-free
+Listo. Entrega ajustada y verificada por relectura completa (sin ejecutar Unity ni compilar).
+
+## Qu├® hice
+
+**`DiningLayoutPlan.cs`** (Versi├│n 2): el comedor pasa de 5 a **4 mesas `table_wood`** 2x2, retirando la central (14,11) y redistribuyendo el resto en un anillo sim├®trico:
+
+| Mesa | Origen | Zona |
+|---|---|---|
+| `table_1` | (11, 9) | Suroeste, junto a cocina |
+| `table_2` | (19, 9) | Sureste, junto a cocina |
+| `table_3` | (11, 12) | Noroeste |
+| `table_4` | (19, 12) | Noreste |
+
+- **16 sillas `chair_wood`** (4 por mesa, el m├íximo): en la banda exterior y la que mira al muro cercano; el lado que da al pasillo central queda libre para servir.
+- Filas a 2 casillas de margen de cada muro y columnas lo m├ís centradas que permite el eje de servicio `x = 13` (sim├®tricas respecto a `x = 15.5`). El plano es invariante bajo giro de 180┬░: ni vac├¡o al centro (queda como cruce de circulaci├│n) ni apretado en esquinas.
+- Pasillos libres desde la entrada (14..17, 15) y desde la puerta de cocina (13,7) a cada mesa; ninguna silla toca el muro `y = 7` ni la fila de entrada.
+
+**`DiningLayoutPlanEditModeTests.cs`**: 22 pruebas (antes 20), con posiciones de 4 mesas, presupuesto Ôëñ16 sillas, centro sin mesas, simetr├¡a de 180┬░, mapa ASCII 4 mesas/16 sillas, y todas las anteriores (BFS entrada/cocinaÔåÆmesas, adyacencia y orientaci├│n de sillas, muros, puertas, eje x=13, solapes, ids, decoraci├│n).
+
+**`Reports/L4_12/REST/ORDEN_COMEDOR.md`**: plano en texto actualizado (ASCII, tablas, criterios, pruebas, pendientes). **`AI_SESSION_LOG.md`**: entrada agregada al final.
+
+## L├¡mites respetados
+Solo toqu├® esos archivos; no hubo git, ni escenas, ni arte, ni `.meta`, ni `SaveData.cs`. Sin consumidores externos de los datos antiguos (verifiqu├® que `RestaurantSceneSetupEditor.cs` a├║n no referencia `DiningLayoutPlan`: la integraci├│n sigue siendo de Codex, junto con el arte de cuadros/pizarra y el SO de buganvilia).

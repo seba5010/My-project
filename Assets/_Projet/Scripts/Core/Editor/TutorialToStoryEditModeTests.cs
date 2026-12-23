@@ -5,6 +5,8 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using VillaDelChef.Core;
 using VillaDelChef.Managers;
 using VillaDelChef.Progression;
 using VillaDelChef.Save;
@@ -16,7 +18,7 @@ namespace VillaDelChef.EditorTests
     /// <summary>
     /// Tests EditMode para VDC-L2-06:
     /// verifica que al completar el tutorial (paso final o salto) se recargan las misiones
-    /// y story_01_abrir queda Activa, que los textos del tutorial usan Don Mateo y que
+    /// y story_01_abrir queda Activa, que los textos del tutorial usan el mentor configurado y que
     /// TutorialUI respeta R14 y la higiene de raycasts del punto 20 de AGENTS.md.
     /// </summary>
     [Category("VDC_L2_TUTORIAL_TO_STORY")]
@@ -46,8 +48,6 @@ namespace VillaDelChef.EditorTests
             }
         }
 
-        private const string TutorialCompletedPrefKey = "VillaDelChef_TutorialCompleted";
-
         private GameObject saveObject;
         private GameObject progressionObject;
         private GameObject questObject;
@@ -59,16 +59,17 @@ namespace VillaDelChef.EditorTests
         private TutorialManager tutorialManager;
         private readonly List<QuestSO> createdQuests = new List<QuestSO>();
 
-        private bool hadOriginalTutorialPref;
-        private int originalTutorialPrefValue;
+        private bool previousMemoryMode;
+        private CityAccessConfig city;
 
         [SetUp]
         public void SetUp()
         {
-            hadOriginalTutorialPref = PlayerPrefs.HasKey(TutorialCompletedPrefKey);
-            originalTutorialPrefValue = PlayerPrefs.GetInt(TutorialCompletedPrefKey, 0);
-            PlayerPrefs.SetInt(TutorialCompletedPrefKey, 0);
-
+            previousMemoryMode = SaveManager.InMemoryFirstSession;
+            UnityEditor.SessionState.SetBool("VDC.FirstSession.Memory", true);
+            city = ScriptableObject.CreateInstance<CityAccessConfig>();
+            city.mode = CityAccessMode.Bloqueada;
+            CityAccessConfig.SetOverrideForTests(city);
             CleanupSceneObjects();
 
             saveObject = new GameObject("L2_06_MockSaveManager");
@@ -94,15 +95,9 @@ namespace VillaDelChef.EditorTests
         {
             CleanupSceneObjects();
 
-            if (hadOriginalTutorialPref)
-            {
-                PlayerPrefs.SetInt(TutorialCompletedPrefKey, originalTutorialPrefValue);
-            }
-            else
-            {
-                PlayerPrefs.DeleteKey(TutorialCompletedPrefKey);
-            }
-            PlayerPrefs.Save();
+            CityAccessConfig.ClearOverrideForTests();
+            if (city != null) UnityEngine.Object.DestroyImmediate(city);
+            UnityEditor.SessionState.SetBool("VDC.FirstSession.Memory", previousMemoryMode);
         }
 
         [Test]
@@ -115,6 +110,8 @@ namespace VillaDelChef.EditorTests
             tutorialManager.currentStep = TutorialStep.ExplainQuestsAndFinish;
             tutorialManager.isTutorialActive = true;
 
+            questManager.ReloadQuests();
+            Assert.AreEqual(QuestState.Bloqueada, questManager.GetQuestState(story01.questID));
             bool finishedEventFired = false;
             QuestState stateDuringFinishedEvent = QuestState.Bloqueada;
             tutorialManager.OnTutorialFinished += () =>
@@ -159,7 +156,7 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
-        public void TutorialTexts_UseDonMateoAndNeverChefMatias()
+        public void TutorialTexts_StayInRestaurantWhenCityLocked()
         {
             var messagesByStep = new Dictionary<TutorialStep, string>();
             tutorialManager.OnTutorialStepChanged += (step, msg) => messagesByStep[step] = msg ?? string.Empty;
@@ -180,19 +177,142 @@ namespace VillaDelChef.EditorTests
                 tutorialManager.TriggerCurrentStepMessage();
 
                 Assert.IsTrue(messagesByStep.TryGetValue(step, out string msg), $"Falta mensaje para {step}.");
-                Assert.IsFalse(msg.IndexOf("Matías", StringComparison.OrdinalIgnoreCase) >= 0,
-                    $"El paso {step} no debe mencionar a Matías.");
-                Assert.IsFalse(msg.IndexOf("Matias", StringComparison.OrdinalIgnoreCase) >= 0,
-                    $"El paso {step} no debe mencionar a Matias.");
+                StringAssert.DoesNotContain("plaza", msg.ToLowerInvariant());
+                StringAssert.DoesNotContain("vicuña", msg.ToLowerInvariant());
             }
 
-            Assert.IsTrue(
-                messagesByStep[TutorialStep.ExplainQuestsAndFinish].Contains("Don Mateo"),
-                "El paso final del tutorial debe nombrar al mentor como Don Mateo.");
+            StringAssert.Contains("Misiones", messagesByStep[TutorialStep.ExplainQuestsAndFinish]);
+            StringAssert.Contains("Abrir las puertas", messagesByStep[TutorialStep.ExplainQuestsAndFinish]);
+        }
+
+        [TestCase(CityAccessMode.Bloqueada)]
+        [TestCase(CityAccessMode.Abierta)]
+        public void Instructions_RespectServiceAndQuestTiming(CityAccessMode mode)
+        {
+            city.mode = mode;
+            StringAssert.DoesNotContain("propina", tutorialManager.GetMessageForStep(TutorialStep.ExplainMarketAndFarming));
+            string final = tutorialManager.GetMessageForStep(TutorialStep.ExplainQuestsAndFinish);
+            StringAssert.Contains("Al terminar", final);
+            StringAssert.Contains("Abrir las puertas", final);
+        }
+
+        [TestCase(RestaurantOperatingState.Closed, true)]
+        [TestCase(RestaurantOperatingState.Open, false)]
+        public void Service_MentionsOpeningOnlyWhenClosed(RestaurantOperatingState phase, bool expected)
+        {
+            var previous = RestaurantOperatingManager.Instance;
+            var restaurant = tutorialObject.AddComponent<RestaurantOperatingManager>();
+            try
+            {
+                SetSingleton(typeof(RestaurantOperatingManager), "<Instance>k__BackingField", restaurant);
+                typeof(RestaurantOperatingManager).GetField("<State>k__BackingField",
+                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance).SetValue(restaurant, phase);
+                string text = tutorialManager.GetMessageForStep(TutorialStep.ServeCustomer);
+                Assert.AreEqual(expected, text.Contains("CERRADO"));
+                StringAssert.Contains("mesa", text);
+            }
+            finally { SetSingleton(typeof(RestaurantOperatingManager), "<Instance>k__BackingField", previous); }
+        }
+
+        private TutorialUI CreatePanel(float width)
+        {
+            uiCanvasObject = new GameObject("TutorialCanvas", typeof(RectTransform), typeof(Canvas));
+            var viewport = new GameObject("Viewport", typeof(RectTransform)).GetComponent<RectTransform>();
+            viewport.SetParent(uiCanvasObject.transform, false);
+            viewport.sizeDelta = new Vector2(width, 800f);
+            var panel = new GameObject("TutorialPanel", typeof(RectTransform));
+            panel.transform.SetParent(viewport, false);
+            var ui = panel.AddComponent<TutorialUI>();
+            SetSingleton(typeof(TutorialUI), "<Instance>k__BackingField", ui);
+            ui.EnsureVisualHierarchy();
+            ui.RefreshTutorialPresentation();
+            return ui;
+        }
+
+        [TestCase(352f)]
+        [TestCase(960f)]
+        public void LargeInstructions_FitWithoutCoveringButtons(float width)
+        {
+            var ui = CreatePanel(width);
+            ui.instructionText.fontSize = Mathf.RoundToInt(18 * UIFontHelper.LargeTextScale);
+            for (var step = TutorialStep.HarvestFirstCrop; step < TutorialStep.Completed; step++)
+            {
+                ui.ShowStep(step, tutorialManager.GetMessageForStep(step));
+                RectTransform body = ui.instructionText.rectTransform;
+                Assert.GreaterOrEqual(body.rect.height, ui.instructionText.preferredHeight);
+                var skip = (RectTransform)ui.skipButton.transform;
+                var next = (RectTransform)ui.nextButton.transform;
+                Assert.GreaterOrEqual(skip.rect.height, 44f);
+                Bounds textBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(ui.transform, body);
+                Bounds skipBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(ui.transform, skip);
+                Bounds nextBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(ui.transform, next);
+                Assert.IsFalse(skipBounds.Intersects(nextBounds));
+                Assert.IsFalse(textBounds.Intersects(skipBounds));
+                Assert.IsFalse(textBounds.Intersects(nextBounds));
+            }
+            StringAssert.Contains("Finalizar", ui.nextButton.GetComponentInChildren<Text>().text);
         }
 
         [Test]
-        public void TutorialUI_UsesDonMateo_RespectsR14AndPoint20RaycastHygiene()
+        public void Shortcuts_RespectTextFocusAndKeepSkipConfirmation()
+        {
+            var ui = CreatePanel(960f);
+            var events = new GameObject("TutorialEvents", typeof(EventSystem)).GetComponent<EventSystem>();
+            var previous = EventSystem.current;
+            const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Public;
+            var registryField = typeof(EventSystem).GetField("m_EventSystems", BindingFlags.Static | flags);
+            Assert.IsNotNull(registryField, "EventSystem.m_EventSystems not found");
+            var registry = (List<EventSystem>)registryField.GetValue(null);
+            var frame = typeof(TutorialUI).GetField("stepShownFrame", BindingFlags.Instance | flags);
+            void Press(bool next = false, bool skip = false, bool submit = false)
+            {
+                frame.SetValue(ui, Time.frameCount - 1);
+                InvokePrivate(ui, "HandleShortcut", next, skip, submit);
+            }
+            try
+            {
+                if (registry != null && !registry.Contains(events)) registry.Add(events);
+                EventSystem.current = events;
+                var input = new GameObject("Search", typeof(RectTransform), typeof(Image), typeof(InputField));
+                input.transform.SetParent(uiCanvasObject.transform, false);
+                var label = new GameObject("Text", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+                label.transform.SetParent(input.transform, false);
+                label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                input.GetComponent<InputField>().textComponent = label;
+                input.GetComponent<InputField>().targetGraphic = input.GetComponent<Image>();
+                events.SetSelectedGameObject(input);
+                Assert.IsTrue(UIInputFocusGuard.IsTextInputFocused);
+                Press(next: true);
+                Press(skip: true);
+                StringAssert.DoesNotContain("Seguro", ui.skipButtonText.text);
+                Assert.AreSame(input, events.currentSelectedGameObject);
+                events.SetSelectedGameObject(null);
+                Press(submit: true);
+                Assert.AreEqual(TutorialStep.HarvestFirstCrop, tutorialManager.currentStep);
+                Press(next: true);
+                Assert.AreEqual(TutorialStep.CookFirstDish, tutorialManager.currentStep);
+                questManager.allQuests = new List<QuestSO> { CreateStory01Quest() };
+                questManager.activeQuests = new List<ActiveQuest>();
+                tutorialManager.AdvanceStep(TutorialStep.ExplainMarketAndFarming);
+                Press(submit: true);
+                Assert.AreEqual(TutorialStep.ExplainQuestsAndFinish, tutorialManager.currentStep);
+                Press(skip: true);
+                StringAssert.Contains("Seguro", ui.skipButtonText.text);
+                Assert.IsTrue(tutorialManager.isTutorialActive);
+                Press(skip: true);
+                Assert.IsFalse(tutorialManager.isTutorialActive);
+            }
+            finally
+            {
+                SetSingleton(typeof(TutorialUI), "submitConsumedFrame", -1);
+                registry?.Remove(events);
+                if (previous != null) EventSystem.current = previous;
+                UnityEngine.Object.DestroyImmediate(events.gameObject);
+            }
+        }
+
+        [Test]
+        public void TutorialUI_UsesConfiguredMentor_RespectsR14AndPoint20RaycastHygiene()
         {
             uiCanvasObject = new GameObject("L2_06_TutorialCanvas", typeof(RectTransform), typeof(Canvas));
             var panelObj = new GameObject("TutorialPanel", typeof(RectTransform));
@@ -202,10 +322,7 @@ namespace VillaDelChef.EditorTests
             tutorialUI.EnsureVisualHierarchy();
 
             Assert.IsNotNull(tutorialUI.speakerNameText);
-            Assert.IsTrue(tutorialUI.speakerNameText.text.Contains("Don Mateo"),
-                "TutorialUI debe mostrar a Don Mateo como mentor.");
-            Assert.IsFalse(tutorialUI.speakerNameText.text.IndexOf("Matías", StringComparison.OrdinalIgnoreCase) >= 0,
-                "TutorialUI no debe mencionar a Matías.");
+            StringAssert.Contains(TutorialManager.MentorName, tutorialUI.speakerNameText.text);
 
             // R14: sin modal central (anclado en franja superior, no en 0.5, 0.5).
             RectTransform rootRT = tutorialUI.panelRoot.GetComponent<RectTransform>();
@@ -226,6 +343,50 @@ namespace VillaDelChef.EditorTests
                 "NextBtn debe mantener raycastTarget = true.");
             Assert.IsTrue(tutorialUI.skipButton.GetComponent<Image>().raycastTarget,
                 "SkipBtn debe mantener raycastTarget = true.");
+        }
+
+        // FIX_TUTORIAL_VISIBLE: en partida nueva el panel debe quedar activo, opaco y por
+        // encima del HUD, mostrando el primer paso con texto y botón Siguiente (no solo Saltar).
+        [Test]
+        public void TutorialUI_OnNewGame_IsActiveVisibleAndSortedAboveHud()
+        {
+            uiCanvasObject = new GameObject("L2_06_HudCanvas", typeof(RectTransform), typeof(Canvas));
+            Canvas hudCanvas = uiCanvasObject.GetComponent<Canvas>();
+            hudCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            hudCanvas.sortingOrder = 100;
+
+            var panelObj = new GameObject("TutorialPanel", typeof(RectTransform));
+            panelObj.transform.SetParent(uiCanvasObject.transform, false);
+
+            tutorialManager.currentStep = TutorialStep.HarvestFirstCrop;
+            tutorialManager.isTutorialActive = true;
+
+            var tutorialUI = panelObj.AddComponent<TutorialUI>();
+            tutorialUI.EnsureVisualHierarchy();
+            tutorialUI.RefreshTutorialPresentation();
+
+            Assert.IsTrue(tutorialUI.panelRoot.activeSelf, "En partida nueva el panel del tutorial debe quedar activo.");
+            Assert.IsTrue(tutorialUI.panelRoot.activeInHierarchy, "El panel debe estar en la jerarquía activa.");
+            Assert.IsNotNull(tutorialUI.canvasGroup, "El panel debe tener CanvasGroup de visibilidad.");
+            Assert.Greater(tutorialUI.canvasGroup.alpha, 0f, "El CanvasGroup no puede quedar transparente.");
+            Assert.IsTrue(tutorialUI.canvasGroup.blocksRaycasts, "El tutorial visible debe recibir toques.");
+            Assert.IsNotNull(tutorialUI.tutorialCanvas, "El tutorial debe tener Canvas propio.");
+            Assert.IsTrue(tutorialUI.tutorialCanvas.overrideSorting, "El Canvas del tutorial debe sobrescribir el orden.");
+            Assert.Greater(tutorialUI.tutorialCanvas.sortingOrder, hudCanvas.sortingOrder,
+                "El tutorial debe dibujarse por encima del HUD.");
+
+            StringAssert.Contains(TutorialManager.MentorName, tutorialUI.speakerNameText.text);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(tutorialUI.instructionText.text),
+                "El primer paso no puede mostrar texto vacío.");
+            Assert.IsTrue(tutorialUI.nextButton != null && tutorialUI.nextButton.gameObject.activeSelf,
+                "El primer paso debe ofrecer el botón Siguiente, no solo Saltar.");
+            Assert.IsTrue(tutorialUI.skipButton != null && tutorialUI.skipButton.gameObject.activeSelf);
+
+            tutorialUI.skipButton.onClick.Invoke();
+            Assert.IsTrue(tutorialManager.isTutorialActive,
+                "Un solo toque en Saltar no debe completar el tutorial.");
+            StringAssert.Contains("Seguro", tutorialUI.skipButtonText.text,
+                "Saltar debe pedir una segunda confirmación antes de omitir.");
         }
 
         private QuestSO CreateStory01Quest()
@@ -336,8 +497,9 @@ namespace VillaDelChef.EditorTests
 
         private static void InvokePrivate(object target, string methodName, params object[] args)
         {
-            MethodInfo method = target.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic);
-            method?.Invoke(target, args);
+            MethodInfo method = target.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+            Assert.IsNotNull(method, $"{target.GetType().Name}.{methodName} not found");
+            method.Invoke(target, args);
         }
     }
 }

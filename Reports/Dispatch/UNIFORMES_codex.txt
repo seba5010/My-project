@@ -1,0 +1,9 @@
+TAREA UNIFORMES (Codex, personajes). Proyecto Unity 6 Villa del Chef en el directorio actual. Lee AGENTS.md (regla 4, 4.5 y la regla R18 de invariante de atuendos), Reports/L4_12/AGY/FRAMES_UNIFORMES.md y Reports/L4_12/AGY/REV_PERSONAJES.md.
+Corrige SOLO lo que afecta al juego del restaurante (el jugador, el ayudante y los clientes salen del elenco de Friends):
+1) duvan y mauricio: controlador chef mixto rbchef+rnchef: cada clip de ChefBlack debe usar la hoja rbchef y cada clip de ChefWhite la hoja rnchef; ningun clip mezcla hojas. Corrige las referencias en sus .anim.
+2) Perfil al reves dentro de una secuencia (FRAMES_UNIFORMES y REV_PERSONAJES: alex, duvan, mauricio rnchef, seba, sebas cocina, diego_serena, diego_vallenar, jorge): verifica cada caso con una tira visual grande (celdas a 128 px, no miniaturas) y corrige solo los clips donde un frame mira al lado contrario de su direccion, cambiando la referencia al frame correcto de la misma hoja. Si el arte de esa direccion no existe en la hoja, no inventes: reportalo.
+3) tori: movimientos.png sin sufijo: verifica si su Animator llega a una hoja valida para cada uniforme; corrige la referencia si falla.
+Lightning revisa ahora a sebas cocinando (FRAMES_SEBAS): si ya entrego Reports/L4_12/AGY/FRAMES_SEBAS.md, validalo y aplicalo; si no, hazlo tu.
+Puedes editar los .anim y .controller dentro de Assets/_Projet/Art/Animations/Characters/ y Assets/_Projet/Generated/CharacterSprites/*/Extended/Animations/. Respaldo previo de cada archivo en Reports/L4_12/FRAMES/respaldo_uniformes_1219/. No toques PNG ni .meta.
+Por cada personaje genera una tira QA grande antes/despues en Reports/L4_12/FRAMES/uniformes_1219/. Informe Reports/L4_12/AGY/UNIFORMES.md.
+PROHIBIDO: git, borrar o mover archivos, instalar paquetes, ejecutar Unity, tocar codigo C#, comida protegida, Gabriela Mistral, Torre Bauer.

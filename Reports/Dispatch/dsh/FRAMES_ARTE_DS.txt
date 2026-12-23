@@ -1,0 +1,10 @@
+TAREA FRAMES_ARTE_DS (agente opencode DeepSeek). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raiz. No tienes shell: tu entregable es UN SCRIPT PYTHON que el Director ejecutara.
+Lee AGENTS.md regla 4, Assets/_Projet/Documentation/SPRITESHEET_INGESTION_GUIDE.md y Reports/L4_12/AGY/REV_PERSONAJES.md (filas de elena, mauricio, marina, sofia, amelia, bruno, con numeros de fila exactos). Las hojas estan en Assets/_Projet/Generated/CharacterSprites/{nombre}/ (celdas 128x128; mira los .meta para la grilla). Busca las fuentes originales en Assets/_Projet/Art/Characters y Reports/L4_12/FRAMES.
+Escribe Reports/L4_12/FRAMES/fix_1219/reparar_frames.py (python 3 + PIL, sin otras librerias) que, SIN tocar Assets/, lea cada hoja y escriba la version reparada en Reports/L4_12/FRAMES/fix_1219/{nombre}/{mismo nombre de archivo}.png, mas una tira QA qa_strip_{nombre}.png con antes/despues y linea roja de piso:
+1) elena, marina, sofia: corte horizontal de pelo en perfiles (filas 20-31): rellenar desde la celda del mismo personaje y direccion que este sana; marina y sofia: borrar el fragmento de otra cabeza bajo los zapatos (fila 16); bajar suelas flotantes a la linea de piso comun.
+2) mauricio: coronilla recortada (filas 28-39), suela suspendida (fila 13), apoyo elevado al servir (57-59).
+3) amelia: bajar 4 px para que la suela toque el piso.
+4) bruno: normalizar la altura de la caminata a la del idle (sin deformar: desplazar, no escalar, salvo que la escala real cambie).
+Conservar arte, ropa y logos; no redibujar. Tamano de hoja, grilla y transparencia identicos. El script debe imprimir por personaje que celdas cambio. Informe Reports/L4_12/AGY/FRAMES_ARTE.md explicando el metodo y como verificarlo.
+PROHIBIDO: git, borrar o mover archivos, instalar paquetes, escribir dentro de Assets/.
+- lucas: sus filas 20-23 y 28-31 miran ambas a la derecha (verificado por el Director); el intercambio de clips NO sirve. Agrega al script: voltear horizontalmente las celdas de la fila que corresponda a Walk_Left (20-23) para que mire a la izquierda, en Reports/L4_12/FRAMES/fix_1219/lucas/. tomas: NO tocar, su caminata original esta bien.

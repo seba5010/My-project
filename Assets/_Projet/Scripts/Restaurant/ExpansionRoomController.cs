@@ -48,9 +48,22 @@ namespace VillaDelChef.Restaurant
 
         private void Start()
         {
-            bool unlocked = !string.IsNullOrEmpty(expansionId)
-                && ExpansionManager.Instance != null
-                && ExpansionManager.Instance.IsExpansionUnlocked(expansionId);
+            bool unlocked = false;
+            if (!string.IsNullOrEmpty(expansionId))
+            {
+                if (ExpansionManager.Instance != null && ExpansionManager.Instance.IsExpansionUnlocked(expansionId))
+                {
+                    unlocked = true;
+                }
+                else
+                {
+                    var save = Save.SaveManager.ExistingInstance != null ? Save.SaveManager.ExistingInstance.CurrentSave : null;
+                    if (save != null && save.unlockedExpansions != null && save.unlockedExpansions.Contains(expansionId))
+                    {
+                        unlocked = true;
+                    }
+                }
+            }
 
             ApplyLockState(unlocked, notifyCamera: true);
         }

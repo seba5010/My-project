@@ -99,7 +99,7 @@ namespace VillaDelChef.Restaurant
 
         private void HydrateFromSave()
         {
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save == null) return;
 
             if (save.reviews != null)
@@ -260,7 +260,7 @@ namespace VillaDelChef.Restaurant
         /// </summary>
         private Review GenerateReview(CustomerController customer, float waitTime, float satisfaction, bool fresh, bool clean)
         {
-            var profile = RegularCustomerService.Instance?.GetOrCreateProfile(customer);
+            var profile = (RegularCustomerService.Instance is var regularCustomerServiceRef && regularCustomerServiceRef != null ? regularCustomerServiceRef.GetOrCreateProfile(customer) : null);
             string fictionalName = profile != null ? $"{customer.characterAppearance.displayName} ({profile.fictionalCustomerId})" : customer.characterAppearance.displayName;
 
             // Determinar rating (1-5) basado en satisfacción
@@ -275,7 +275,7 @@ namespace VillaDelChef.Restaurant
             else trigger = "buena experiencia";
 
             // Generar texto según rating y arquetipo
-            string text = GenerateReviewText(customer.customerData?.archetype ?? CustomerArchetype.Normal, rating, trigger, customer.orderedDish?.recipeName);
+            string text = GenerateReviewText((customer.customerData != null ? customer.customerData.archetype : CustomerArchetype.Normal), rating, trigger, (customer.orderedDish != null ? customer.orderedDish.recipeName : null));
 
             long currentDay = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : 1;
 
@@ -287,7 +287,7 @@ namespace VillaDelChef.Restaurant
                 rating = rating,
                 triggerCondition = trigger,
                 dayGenerated = currentDay,
-                recipeId = customer.orderedDish?.recipeID ?? "",
+                recipeId = (customer.orderedDish != null ? customer.orderedDish.recipeID : null) ?? "",
                 waitTimeSeconds = waitTime,
                 satisfactionRatio = satisfaction,
                 freshIngredients = fresh,
@@ -302,7 +302,7 @@ namespace VillaDelChef.Restaurant
         /// </summary>
         private Review GenerateNegativeReview(CustomerController customer)
         {
-            var profile = RegularCustomerService.Instance?.GetOrCreateProfile(customer);
+            var profile = (RegularCustomerService.Instance is var regularCustomerServiceRef && regularCustomerServiceRef != null ? regularCustomerServiceRef.GetOrCreateProfile(customer) : null);
             string fictionalName = profile != null ? $"{customer.characterAppearance.displayName} ({profile.fictionalCustomerId})" : customer.characterAppearance.displayName;
 
             string[] negativeTexts = {
@@ -401,7 +401,7 @@ namespace VillaDelChef.Restaurant
                 _reviews.RemoveAt(_reviews.Count - 1);
             }
 
-            SaveManager.Instance?.MarkDirty();
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
             Debug.Log($"[ReviewService] Nueva reseña: {review.rating}★ - \"{review.text}\" (Trigger: {review.triggerCondition})");
         }
 
@@ -440,7 +440,7 @@ namespace VillaDelChef.Restaurant
             var review = new Review
             {
                 reviewId = $"rev_test_{System.Guid.NewGuid().ToString().Substring(0, 8)}",
-                authorFictionalName = $"Tester ({customer.characterAppearance?.displayName ?? "Anónimo"})",
+                authorFictionalName = $"Tester ({(customer.characterAppearance != null ? customer.characterAppearance.displayName : null) ?? "Anónimo"})",
                 text = forcedRating >= 4 ? "¡Reseña de prueba: Excelente!" : "Reseña de prueba: Mejorable.",
                 rating = Mathf.Clamp(forcedRating, 1, 5),
                 triggerCondition = "test_manual",

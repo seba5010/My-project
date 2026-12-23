@@ -3,6 +3,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using VillaDelChef.Save;
+using VillaDelChef.NPC;
 
 namespace VillaDelChef.UI
 {
@@ -14,20 +15,51 @@ namespace VillaDelChef.UI
     /// </summary>
     public class PauseMenuUI : MonoBehaviour
     {
+        private const string MainMenuSceneName = "01_MainMenu";
         private const string RestaurantSceneName = "02_Restaurant";
         private const string CitySceneName = "05_Vicuna";
 
         private static PauseMenuUI instance;
+        public static bool IsPaused => instance != null && instance.isPaused;
+        public bool IsOpen => isPaused;
+        private const float PauseInset = 16f, PauseWidth = 104f;
+        internal static float PauseReservePixels(float fallbackScale)
+        {
+            float scale = instance != null && instance.canvas != null ? instance.canvas.scaleFactor : fallbackScale;
+            return (PauseWidth + PauseInset) * scale;
+        }
 
         private Canvas canvas;
         private GameObject pauseButton;
+        private GameObject botonRegreso;
+
+        public static bool TieneAtajoRestaurante(string escena) =>
+            escena == ShopTransitionManager.CitySceneName;
+
+        private bool PuedeVolver => !isPaused && Time.timeScale > 0f &&
+            !ShopTransitionManager.IsTransitioning && !UIInputFocusGuard.IsTextInputFocused &&
+            (PhoneUIController.Instance == null || !PhoneUIController.Instance.BlocksWorldInput);
+
+        private void VolverAlRestaurante()
+        {
+            if (!PuedeVolver || !TieneAtajoRestaurante(SceneManager.GetActiveScene().name)) return;
+            var puerta = Object.FindAnyObjectByType<RestaurantDoorTrigger>();
+            if (puerta != null) puerta.EnterRestaurant();
+            else ShopTransitionManager.EnterRestaurantFromVicuna(ShopTransitionManager.DefaultCityRestaurantSpawn);
+        }
         private GameObject modalRoot;
         private GameObject touchSettingsModalRoot;
         private Text fullscreenLabel;
         private Text opacityStatusLabel;
         private Image fixedModeBtnImg;
         private Image floatingModeBtnImg;
+        private Slider musicVolumeSlider;
+        private Slider radioVolumeSlider;
+        private Text musicVolumeLabel;
+        private Text radioVolumeLabel;
         private bool isPaused;
+        private bool isReturningToMenu;
+        private Button saveMenuButton;
 
         private Sprite woodPanelSprite;
         private Sprite parchmentSprite;
@@ -82,7 +114,7 @@ namespace VillaDelChef.UI
         private void OnDestroy()
         {
             if (instance == this) instance = null;
-            if (isPaused) Time.timeScale = 1f;
+            ReleasePause();
         }
 
         private void Update()
@@ -90,6 +122,22 @@ namespace VillaDelChef.UI
             bool phoneOpen = PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput;
             if (pauseButton != null && !isPaused)
                 pauseButton.SetActive(!phoneOpen);
+
+            if (botonRegreso != null)
+            {
+                botonRegreso.SetActive(PuedeVolver);
+                bool volver = Input.GetKeyDown(KeyCode.H);
+#if ENABLE_INPUT_SYSTEM
+                volver |= UnityEngine.InputSystem.Gamepad.current?.rightShoulder.wasPressedThisFrame == true;
+#else
+                volver |= Input.GetKeyDown(KeyCode.JoystickButton5);
+#endif
+                if (volver && PuedeVolver)
+                {
+                    VolverAlRestaurante();
+                    return;
+                }
+            }
 
             if (UIInputFocusGuard.HandleEscapeForTextFocus()) return;
             if (UIInputFocusGuard.IsTextInputFocused) return;
@@ -104,27 +152,94 @@ namespace VillaDelChef.UI
                 ToggleFullscreen();
             }
 
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (isPaused)
             {
-                // Si la cocina está abierta, CookStationUI consume Escape para cerrarse.
-                // La pausa se abre en la siguiente pulsación, sin superponer ambos paneles.
-                if (!isPaused && IsKitchenPanelOpen()) return;
+                GameObject activeRoot = (touchSettingsModalRoot != null && touchSettingsModalRoot.activeInHierarchy)
+                    ? touchSettingsModalRoot
+                    : modalRoot;
+                UIInputFocusGuard.EnsureModalSelection(activeRoot);
+                UIInputFocusGuard.HandleDpadNavigation(activeRoot);
+            }
+
+            ProcessEscapeAndBack();
+        }
+
+        /// <summary>
+        /// Procesa Escape / botón Atrás de Android y botones Start/Back respetando EscapeRouter.
+        /// Devuelve true si la entrada fue consumida.
+        /// </summary>
+        public bool ProcessEscapeAndBack(bool? escapePressedOverride = null, bool? startPressedOverride = null, bool? backPressedOverride = null)
+        {
+            bool startPressed = startPressedOverride ?? UIInputFocusGuard.IsGamepadStartPressed();
+            bool backPressed = backPressedOverride ?? UIInputFocusGuard.IsGamepadBackPressed();
+
+            if (!isPaused)
+            {
+                if (IsKitchenPanelOpen()) return false;
+
+                bool escConsumed = EscapeRouter.TryConsume(EscapePriority.Pause, escapePressedOverride);
+                bool startAllowed = startPressed && !EscapeRouter.HasHigherPriorityModalOpen(EscapePriority.Pause);
+
+                if (escConsumed || startAllowed)
+                {
+                    TogglePause();
+                    return true;
+                }
+                return false;
+            }
+
+            bool escTriggered = !EscapeRouter.WasConsumedThisFrame &&
+                (escapePressedOverride ?? EscapeRouter.IsEscapePressedThisFrame());
+            if (escTriggered)
+            {
+                EscapeRouter.ConsumeEscape();
+            }
+
+            if (escTriggered || startPressed)
+            {
+                // Si el modo de edición de controles táctiles está activo, Escape lo cancela y vuelve a ajustes táctiles
+                if (MobileTouchControlsUI.Instance != null && MobileTouchControlsUI.Instance.isEditMode)
+                {
+                    MobileTouchControlsUI.Instance.EndEditMode(false);
+                    return true;
+                }
 
                 // Si los ajustes táctiles están abiertos, Escape regresa a la pausa
                 if (touchSettingsModalRoot != null && touchSettingsModalRoot.activeSelf)
                 {
                     CloseTouchSettingsModal();
-                    return;
+                    return true;
                 }
 
                 TogglePause();
+                return true;
             }
+
+            if (backPressed)
+            {
+                if (MobileTouchControlsUI.Instance != null && MobileTouchControlsUI.Instance.isEditMode)
+                {
+                    MobileTouchControlsUI.Instance.EndEditMode(false);
+                    return true;
+                }
+
+                if (touchSettingsModalRoot != null && touchSettingsModalRoot.activeSelf)
+                {
+                    CloseTouchSettingsModal();
+                    return true;
+                }
+
+                Resume();
+                return true;
+            }
+
+            return false;
         }
 
         private static bool IsKitchenPanelOpen()
         {
             CookStationUI kitchen = CookStationUI.Instance;
-            return kitchen != null && kitchen.panelRoot != null && kitchen.panelRoot.activeSelf;
+            return UIInputFocusGuard.KitchenBlocksInput || (kitchen != null && kitchen.panelRoot != null && kitchen.panelRoot.activeInHierarchy);
         }
 
         private static void EnsureEventSystem()
@@ -146,19 +261,30 @@ namespace VillaDelChef.UI
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
 
-            woodPanelSprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
-                ?? Resources.Load<Sprite>("UI/Panels/ui_panel_kitchen_menu");
-            parchmentSprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice")
-                ?? Resources.Load<Sprite>("UI/Panels/ui_panel_parchment");
+            woodPanelSprite = (Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") is var spriteRef && spriteRef != null ? spriteRef
+                : Resources.Load<Sprite>("UI/Panels/ui_panel_kitchen_menu"));
+            parchmentSprite = (Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                : Resources.Load<Sprite>("UI/Panels/ui_panel_parchment"));
             btnPrimarySprite = Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice");
             btnSecondarySprite = Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice");
             btnDangerSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice");
             btnSuccessSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice");
 
             // Botón visible para táctil/ratón posicionado en la esquina superior derecha
-            pauseButton = CreateButton(canvasObj.transform, "PauseButton", "PAUSA", new Vector2(1f, 1f),
-                new Vector2(-16f, -16f), new Vector2(104f, 44f), btnSecondarySprite, new Color(0.20f, 0.16f, 0.12f, 0.88f),
+            var safe = new GameObject("PauseSafeArea", typeof(RectTransform));
+            safe.transform.SetParent(canvasObj.transform, false);
+            safe.AddComponent<SafeAreaFitter>();
+            pauseButton = CreateButton(safe.transform, "PauseButton", "PAUSA", new Vector2(1f, 1f),
+                new Vector2(-PauseInset, -PauseInset), new Vector2(PauseWidth, 44f), btnSecondarySprite, new Color(0.20f, 0.16f, 0.12f, 0.88f),
                 TogglePause, 16);
+
+            if (TieneAtajoRestaurante(SceneManager.GetActiveScene().name))
+            {
+                botonRegreso = CreateButton(safe.transform, "VolverAlRestaurante", "Volver al restaurante",
+                    Vector2.one, new Vector2(-136f, -16f), new Vector2(244f, 54f),
+                    btnPrimarySprite, new Color(0.85f, 0.52f, 0.16f), VolverAlRestaurante, 19);
+                botonRegreso.GetComponent<Button>().navigation = new Navigation { mode = Navigation.Mode.None };
+            }
 
             modalRoot = new GameObject("PauseModalRoot", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
             modalRoot.transform.SetParent(canvasObj.transform, false);
@@ -246,7 +372,14 @@ namespace VillaDelChef.UI
             layout.padding = new RectOffset(0, 0, 0, 0);
 
             CreateLayoutButton(content.transform, "ResumeButton", "▶  Reanudar", btnSuccessSprite, new Color(0.23f, 0.55f, 0.33f), TogglePause);
-            CreateLayoutButton(content.transform, "SaveMenuButton", "💾  Guardar y volver al menú", btnPrimarySprite, new Color(0.85f, 0.52f, 0.16f), SaveAndReturnToMenu);
+            Text saveMenuLabel = CreateLayoutButton(content.transform, "SaveMenuButton", "💾  Guardar y volver al menú", btnPrimarySprite, new Color(0.85f, 0.52f, 0.16f), SaveAndReturnToMenu);
+            saveMenuButton = saveMenuLabel != null ? saveMenuLabel.GetComponentInParent<Button>() : null;
+
+            // Audio accesible sin salir de la pausa (R28: fuentes >= 14).
+            musicVolumeSlider = CreateVolumeRow(content.transform, "MusicVolumeRow", "Música",
+                PhoneUIController.GetSavedMusicVolume(), PhoneUIController.SetMusicVolumeSetting, out musicVolumeLabel);
+            radioVolumeSlider = CreateVolumeRow(content.transform, "RadioVolumeRow", "Radio",
+                PhoneUIController.GetSavedRadioVolume(), PhoneUIController.SetRadioVolumeSetting, out radioVolumeLabel);
 
             // CONDICIONAL: Ajustes de controles táctiles SOLO aparecen si el dispositivo es táctil o móvil
             if (MobileTouchControlsUI.IsMobilePlatform())
@@ -273,13 +406,21 @@ namespace VillaDelChef.UI
             }
 
             UpdateTouchSettingsView();
-            if (touchSettingsModalRoot != null) touchSettingsModalRoot.SetActive(true);
+            if (touchSettingsModalRoot != null)
+            {
+                touchSettingsModalRoot.SetActive(true);
+                UIInputFocusGuard.EnsureModalSelection(touchSettingsModalRoot);
+            }
         }
 
         private void CloseTouchSettingsModal()
         {
             if (touchSettingsModalRoot != null) touchSettingsModalRoot.SetActive(false);
-            if (modalRoot != null) modalRoot.SetActive(true);
+            if (modalRoot != null)
+            {
+                modalRoot.SetActive(true);
+                UIInputFocusGuard.EnsureModalSelection(modalRoot);
+            }
         }
 
         private void BuildTouchSettingsModal()
@@ -496,17 +637,16 @@ namespace VillaDelChef.UI
 
         private void StartMovePadMode()
         {
+            if (MobileTouchControlsUI.Instance == null) return;
+
             if (touchSettingsModalRoot != null) touchSettingsModalRoot.SetActive(false);
             if (modalRoot != null) modalRoot.SetActive(false);
 
-            if (MobileTouchControlsUI.Instance != null)
+            MobileTouchControlsUI.Instance.StartEditMode(() =>
             {
-                MobileTouchControlsUI.Instance.StartEditMode(() =>
-                {
-                    // Al terminar la edición, reabrir el menú de ajustes táctiles
-                    if (touchSettingsModalRoot != null) touchSettingsModalRoot.SetActive(true);
-                });
-            }
+                // Al terminar la edición, reabrir el menú de ajustes táctiles
+                if (touchSettingsModalRoot != null) touchSettingsModalRoot.SetActive(true);
+            });
         }
 
         private void ResetPadPosition()
@@ -610,6 +750,120 @@ namespace VillaDelChef.UI
             return text;
         }
 
+        /// <summary>
+        /// Fila compacta de audio (etiqueta + deslizador). Devuelve el deslizador y la
+        /// etiqueta para poder sincronizar ambos al abrir la pausa.
+        /// </summary>
+        private Slider CreateVolumeRow(Transform parent, string name, string label, float initialValue,
+            UnityEngine.Events.UnityAction<float> onChanged, out Text labelText)
+        {
+            var row = new GameObject(name, typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+            row.transform.SetParent(parent, false);
+            var rowLe = row.GetComponent<LayoutElement>();
+            rowLe.minHeight = rowLe.preferredHeight = 44f;
+            var hlg = row.GetComponent<HorizontalLayoutGroup>();
+            hlg.childAlignment = TextAnchor.MiddleLeft;
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = false;
+            hlg.childForceExpandHeight = true;
+            hlg.spacing = 10f;
+
+            labelText = CreateText(row.transform, "Label",
+                $"{label}: {Mathf.RoundToInt(Mathf.Clamp01(initialValue) * 100f)}%", 16,
+                TextAnchor.MiddleLeft, new Color(0.28f, 0.16f, 0.08f));
+            Text valueLabel = labelText;
+            var labelLe = labelText.gameObject.AddComponent<LayoutElement>();
+            labelLe.minWidth = 140f;
+            labelLe.preferredWidth = 150f;
+            labelLe.flexibleWidth = 0f;
+
+            return CreateVolumeSlider(row.transform, "Slider", initialValue, v =>
+            {
+                onChanged?.Invoke(v);
+                valueLabel.text = $"{label}: {Mathf.RoundToInt(Mathf.Clamp01(v) * 100f)}%";
+            });
+        }
+
+        private Slider CreateVolumeSlider(Transform parent, string name, float initialValue,
+            UnityEngine.Events.UnityAction<float> onChanged)
+        {
+            var root = new GameObject(name, typeof(RectTransform), typeof(LayoutElement));
+            root.transform.SetParent(parent, false);
+            var le = root.GetComponent<LayoutElement>();
+            le.minHeight = le.preferredHeight = 32f;
+            le.flexibleWidth = 1f;
+
+            Image touchBg = root.AddComponent<Image>();
+            touchBg.color = new Color(1f, 1f, 1f, 0.01f);
+
+            RectTransform track = new GameObject("Track", typeof(RectTransform)).GetComponent<RectTransform>();
+            track.SetParent(root.transform, false);
+            track.anchorMin = new Vector2(0f, 0.5f);
+            track.anchorMax = new Vector2(1f, 0.5f);
+            track.offsetMin = new Vector2(12f, -5f);
+            track.offsetMax = new Vector2(-12f, 5f);
+            Image trackImg = track.gameObject.AddComponent<Image>();
+            trackImg.color = new Color(0.84f, 0.80f, 0.74f, 1f);
+            trackImg.raycastTarget = false;
+
+            RectTransform fill = new GameObject("Fill", typeof(RectTransform)).GetComponent<RectTransform>();
+            fill.SetParent(track, false);
+            fill.anchorMin = Vector2.zero;
+            fill.anchorMax = Vector2.one;
+            fill.offsetMin = fill.offsetMax = Vector2.zero;
+            Image fillImg = fill.gameObject.AddComponent<Image>();
+            fillImg.color = new Color(0.85f, 0.52f, 0.16f);
+            fillImg.raycastTarget = false;
+
+            RectTransform handleArea = new GameObject("HandleArea", typeof(RectTransform)).GetComponent<RectTransform>();
+            handleArea.SetParent(root.transform, false);
+            handleArea.anchorMin = Vector2.zero;
+            handleArea.anchorMax = Vector2.one;
+            handleArea.offsetMin = new Vector2(12f, 0f);
+            handleArea.offsetMax = new Vector2(-12f, 0f);
+
+            RectTransform handle = new GameObject("Handle", typeof(RectTransform)).GetComponent<RectTransform>();
+            handle.SetParent(handleArea, false);
+            handle.anchorMin = new Vector2(0f, 0.5f);
+            handle.anchorMax = new Vector2(0f, 0.5f);
+            handle.sizeDelta = new Vector2(22f, 22f);
+            Image handleImg = handle.gameObject.AddComponent<Image>();
+            handleImg.color = new Color(0.23f, 0.55f, 0.33f);
+            handleImg.raycastTarget = false;
+
+            Slider slider = root.AddComponent<Slider>();
+            slider.targetGraphic = touchBg;
+            slider.direction = Slider.Direction.LeftToRight;
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.wholeNumbers = false;
+            slider.fillRect = fill;
+            slider.handleRect = handle;
+            slider.SetValueWithoutNotify(Mathf.Clamp01(initialValue));
+            if (onChanged != null) slider.onValueChanged.AddListener(onChanged);
+            return slider;
+        }
+
+        /// <summary>Refresca los deslizadores con el volumen vigente al abrir la pausa.</summary>
+        private void SyncVolumeControls()
+        {
+            if (musicVolumeSlider != null)
+            {
+                float music = PhoneUIController.GetSavedMusicVolume();
+                musicVolumeSlider.SetValueWithoutNotify(music);
+                if (musicVolumeLabel != null)
+                    musicVolumeLabel.text = $"Música: {Mathf.RoundToInt(music * 100f)}%";
+            }
+            if (radioVolumeSlider != null)
+            {
+                float radio = PhoneUIController.GetSavedRadioVolume();
+                radioVolumeSlider.SetValueWithoutNotify(radio);
+                if (radioVolumeLabel != null)
+                    radioVolumeLabel.text = $"Radio: {Mathf.RoundToInt(radio * 100f)}%";
+            }
+        }
+
         private void TogglePause()
         {
             if (isPaused) Resume();
@@ -621,16 +875,45 @@ namespace VillaDelChef.UI
             if (isPaused) return;
             isPaused = true;
             Time.timeScale = 0f;
+            // La radio ignora el listener y recibe la pausa también por separado.
+            var radio = Phone.CustomRadioManager.Instance;
+            if (radio != null) radio.SetMenuPaused(true);
+            Managers.AudioManager.MenuPaused = true;
+            var audio = Managers.AudioManager.ExistingInstance;
+            if (audio != null)
+            {
+                audio.PauseMusic();   // F9
+                audio.PauseSFX();     // F2: los efectos ya lanzados también se detienen
+            }
             if (modalRoot != null) modalRoot.SetActive(true);
             if (touchSettingsModalRoot != null) touchSettingsModalRoot.SetActive(false);
             if (pauseButton != null) pauseButton.SetActive(false);
+            SyncVolumeControls();
+            UIInputFocusGuard.EnsureModalSelection(modalRoot);
+        }
+
+        private void ReleasePause()
+        {
+            if (!isPaused) return;
+            isPaused = false;
+            Time.timeScale = 1f;
+            // F9/F2: se reanuda con el contrato del AudioManager (que respeta la radio
+            // activa y el segundo plano). Si la app está en background no suena nada.
+            Managers.AudioManager.MenuPaused = false;
+            var radio = Phone.CustomRadioManager.Instance;
+            if (radio != null) radio.SetMenuPaused(false);
+            var audio = Managers.AudioManager.ExistingInstance;
+            if (audio != null)
+            {
+                audio.ResumeMusic();  // F9
+                audio.ResumeSFX();    // F2
+            }
         }
 
         private void Resume()
         {
             if (!isPaused) return;
-            isPaused = false;
-            Time.timeScale = 1f;
+            ReleasePause();
             if (modalRoot != null) modalRoot.SetActive(false);
             if (touchSettingsModalRoot != null) touchSettingsModalRoot.SetActive(false);
             if (pauseButton != null)
@@ -639,10 +922,36 @@ namespace VillaDelChef.UI
 
         private void SaveAndReturnToMenu()
         {
-            SaveManager.Instance?.SaveGame();
+            if (isReturningToMenu) return;
+            isReturningToMenu = true;
+            if (saveMenuButton != null) saveMenuButton.interactable = false;
+
+            try
+            {
+                if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.SaveGame();
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogException(ex, this);
+            }
+
+            if (!VillaDelChef.Core.SceneAvailability.CanLoad(MainMenuSceneName))
+            {
+                Debug.LogError($"[PauseMenuUI] Scene '{MainMenuSceneName}' is unavailable. Check Build Settings.", this);
+                isReturningToMenu = false;
+                if (saveMenuButton != null) saveMenuButton.interactable = true;
+                var subtitleTransform = modalRoot != null ? modalRoot.transform.Find("PauseModal/InnerParchment/Subtitle") : null;
+                var subtitleText = subtitleTransform != null ? subtitleTransform.GetComponent<Text>() : null;
+                if (subtitleText != null) subtitleText.text = "No se pudo volver al menú (escena no disponible).";
+                return;
+            }
+
+            var radio = Phone.CustomRadioManager.Instance;
+            if (radio != null) radio.StopRadio();
+
+            ReleasePause();
             Time.timeScale = 1f;
-            isPaused = false;
-            SceneManager.LoadScene("01_MainMenu");
+            SceneManager.LoadScene(MainMenuSceneName);
         }
 
         private void ToggleFullscreen()
@@ -662,8 +971,8 @@ namespace VillaDelChef.UI
 
         private void QuitGame()
         {
-            SaveManager.Instance?.SaveGame();
-            Time.timeScale = 1f;
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.SaveBeforeQuit();
+            ReleasePause();
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else

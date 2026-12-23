@@ -279,8 +279,17 @@ namespace VillaDelChef.Tests.Editor
             Assert.AreEqual(10, dish.dishRenderer.sortingOrder, "Plato terminado en DeliveryCounter debe usar sortingOrder 10.");
             Assert.IsTrue(host.IsOccupied("bandeja_1"));
 
+            var next = Track(new GameObject("Dish_Next")).AddComponent<DishInstance>();
+            next.Setup(recipe);
+            Assert.IsTrue(counter.AddDish(next));
             DishInstance taken = counter.TakeSpecificDish(dish);
             Assert.AreEqual(dish, taken);
+            Assert.IsNull(taken.transform.parent);
+            Assert.IsTrue(taken.gameObject.activeSelf);
+            Assert.AreSame(host.GetSocket("bandeja_1"), next.transform.parent);
+            Assert.AreSame(next, counter.TakeNextDish());
+            Assert.IsNull(next.transform.parent);
+            Assert.IsTrue(next.gameObject.activeSelf);
             Assert.IsFalse(host.IsOccupied("bandeja_1"), "Al retirar el plato debe liberarse la bandeja.");
         }
 

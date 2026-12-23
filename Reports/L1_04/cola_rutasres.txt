@@ -1,0 +1,2 @@
+16:38 inicia AUDIT_RUTAS_RESOURCES intento 1
+17:20 termina AUDIT_RUTAS_RESOURCES (exit=0)

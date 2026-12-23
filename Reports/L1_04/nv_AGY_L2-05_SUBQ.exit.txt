@@ -1,0 +1,41 @@
+﻿EXIT 1 (model opencode/subq-savant-1.4-free)
++
++Supuestos:
++- "Las 32 misiones" del encargo = 21 arcos + 11 secundarias generales; la Historia Cap. 1-5 son los 15 `story_*` y 
+las 12 diarias van en anexo.
++- Con `CityAccessConfig.mode = Bloqueada` (default del c├│digo, sin asset en `Resources/Config`) los arcos se aceptan 
+por la app Misiones del tel├®fono (R12); la actitud final se elige en `QuestUI`.
++
++Pendientes:
++- Aprobaci├│n del propietario de las decisiones de ┬º9 (orden, reasignaciones, retiro de `quest_lucas_terrace`, regla 
+de secuencia del tel├®fono, nombre del mentor). No se toc├│ ning├║n asset de misi├│n ni `.meta`.
++
++Tests:
++- No aplica (solo documentaci├│n). Sin ejecutar Unity.
++
+ ### 2026-12-17 - subq-savant (SubQ Savant 1.4 Free via opencode): VDC-L4-12 (ORDEN_COMEDOR, ajuste a 4 mesas) -> 
+ENTREGADA_PARA_REVISION
+ 
+ Files touched:
+ - `Assets/_Projet/Scripts/Building/DiningLayoutPlan.cs`: `Version = 2`; `Tables` reducido a 4 mesas `table_wood` 2x2 
+en (11,9), (19,9), (11,12), (19,12) (se retira la mesa central (14,11)); `Chairs` reducido a 16 sillas `chair_wood` (4 
+por mesa) en banda exterior y banda hacia el muro cercano, dejando libre el lado del pasillo central; comentarios del 
+contrato actualizados.
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=326, limit=45][0m
+> build ┬À subq-savant-1.4-free
+Tarea VDC-L2-05 completada (solo dise├▒o, sin tocar assets).
+
+**Entregable:** `Assets/_Projet/Documentation/PlanLanzamiento/MISIONES_COLUMNA_V1.md` (v1.1, pase de datos sobre los 59 QuestSO le├¡dos uno por uno).
+
+**Qu├® contiene**
+- **Las 32 misiones del encargo** (21 arcos + 11 secundarias generales) con archivo, tipo, nivel, prerrequisito y recompensa reales, m├ís la propuesta de niveles/prerrequisitos de las 11 secundarias (hoy sin campos L2 serializados).
+- **Historia Cap. 1-5:** los 15 `story_*` existentes, con tipo, objetivo, nivel, prerrequisito, recompensa y cap├¡tulo/orden.
+- **Orden de comerciantes** validado contra los assets: Elena N1 ÔåÆ Tom├ís N2 ÔåÆ Bruno N3 ÔåÆ Sof├¡a N4 ÔåÆ Lucas N5 ÔåÆ Marina N6 ÔåÆ Amelia N7 (coincide con los niveles de entrada ya serializados).
+- **Duplicados reales con evidencia:** D1 frutillas (`quest_harvest_strawberries` vs `quest_elena_garden`), D2 terraza (`story_09_ampliar` vs `quest_lucas_terrace`), D3 completos (`story_02_completo` vs `quest_serve_burgers` vs `quest_bruno_grill`), m├ís solapes del pool diario.
+- **Columna de ciudad bloqueada:** ninguna misi├│n exige f├¡sicamente `05_Vicuna`; 28 (7 entradas de Historia + 21 arcos) dependen del canal tel├®fono, con la evidencia en `PhoneUIController.Missions.cs` y `CityAccessConfig`. Se marcan tambi├®n las que dependen de `exp_crops` (huerto interior) y de actitud (`QuestUI`).
+- **Riesgos de secuencia:** oferta de arco en el tel├®fono antes de la Historia de entrada (el evento `StartMerchantMission` se perder├¡a) y `story_04_huerta` bloqueada por el costo de `exp_crops`.
+- **Anexo** con las 12 diarias y las decisiones pendientes del propietario.
+
+**Bit├ícora:** entrada agregada al final de `AI_SESSION_LOG.md` como `VDC-L2-05 -> ENTREGADA_PARA_REVISION`. No se modific├│ ning├║n asset de misi├│n, `.meta`, escena, c├│digo ni arte; no se ejecut├│ Unity ni operaciones de Git.

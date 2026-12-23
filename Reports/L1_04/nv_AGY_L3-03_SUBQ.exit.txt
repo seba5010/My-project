@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+ - 2026-12-17 ┬À Codex ┬À ORDEN_COCINA. Plano R15 compartido, apoyo de tres aparatos, puerta y franja continua. 
+Despacho 2├ù1 m├ís carrito en (22,1). Comedor sin cambios por ausencia de DiningLayoutPlan. Roslyn OK, EditMode y 
+captura pendientes. Reports/L4_12/COCINA/ORDEN_COCINA.md
+
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/UI/UIFontHelper.cs [90m[limit=20, offset=25][0m
+[0mÔ£▒ [0mGrep "ScaleFontSize" [90min Assets/_Projet/Scripts/UI/UIFontHelper.cs ┬À 3 matches[0m
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/Editor/DaySummaryUIEditModeTests.cs [90m[limit=110, offset=180][0m
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[limit=55, offset=222][0m
+> build ┬À subq-savant-1.4-free
+[0mÔ£▒ [0mGrep "public void DaySummary_" [90min Assets/_Projet/Scripts/Core/Editor/DaySummaryUIEditModeTests.cs ┬À 
+7 matches[0m
+[0mÔ£▒ [0mGrep "hadDayHistoryKey = |if \(hadDayHistoryKey\)" [90min 
+Assets/_Projet/Scripts/Core/Editor/DaySummaryUIEditModeTests.cs ┬À 2 matches[0m
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/Editor/DaySummaryUIEditModeTests.cs [90m[limit=110, offset=289][0m
+> build ┬À subq-savant-1.4-free
+[0mÔåÆ [0mRead Assets/_Projet/Scripts/Core/Editor/DaySummaryUIEditModeTests.cs [90m[limit=15, offset=398][0m
+> build ┬À subq-savant-1.4-free
+Listo. Primero verifiqu├® lo que ya exist├¡a (Antigravity lo hab├¡a avanzado) y no lo rehice; complet├® lo que faltaba de la tarjeta.
+
+## Ya exist├¡a (verificado, intacto)
+- `Assets/_Projet/Scripts/UI/DaySummaryUI.cs` con panel inferior anclado abajo-centro (nunca modal central), bot├│n X con `SetAsLastSibling`, cierre ESC, textos de ingresos/clientes/propinas/milagros/misiones y l├¡nea "Ma├▒ana: ÔÇª" desde `QuestManager.GetNextObjective()`.
+- `Assets/_Projet/Scripts/Managers/DayStatsTracker.cs` (contadores del d├¡a + historial de 7 d├¡as).
+- Enganche en `RestaurantBootstrap.cs:104-105,611-630` (solo escena del restaurante, no depende de la ciudad).
+- Los XML de `Reports/L4_12/pass10..pass21` mostraban la suite antigua en verde.
+
+## Completado en esta sesi├│n
+- **Estrellas** (faltaba: solo hab├¡a "Milagros usados"): nueva fila `Estrellas: N/5` con `ReputationMilestones.ReadCurrentStars()` (reputaci├│n del restaurante, 20 pts/estrella). Se conserva "Milagros usados" porque Codex trabaja en Milagros y la app "Mi d├¡a" ya usa ese contador.
+- **Toque exterior** (faltaba): catcher transparente de pantalla completa detr├ís del panel, activo solo mientras el resumen se ve; el fondo del panel bloquea el clic para que tocarlo no lo cierre.
+- **ESC** extra├¡do a `HandleEscapePressed()` para poder probarlo en EditMode.
+- Tests actualizados/ampliados en `DaySummaryUIEditModeTests.cs` (7 tests: cierre al cerrar restaurante, anclas inferiores, campos con estrellas, formato de estrellas, toque exterior, ESC, higiene de raycasts/14 pt), con respaldo/restauraci├│n de `PlayerPrefs` para no tocar datos reales.
+
+## Entregables de bit├ícora
+- Informe: `Reports/L4_12/AGY/VDC-L3-03.md` (archivo:l├¡nea).
+- Entrada agregada al final de `Assets/_Projet/Documentation/AI_SESSION_LOG.md` como `VDC-L3-03 -> ENTREGADA_PARA_REVISION`.
+
+**Pendiente:** no ejecut├® Unity ni la suite EditMode (sin terminal/Unity en esta sesi├│n); compilaci├│n y pruebas quedan para Claude. El estado de la tarjeta en el plan no se modific├│.

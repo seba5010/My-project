@@ -1,0 +1,2 @@
+13:48 inicia FRAMES_MARCHA intento 1
+14:02 termina FRAMES_MARCHA (exit=0)

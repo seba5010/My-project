@@ -49,10 +49,29 @@ namespace VillaDelChef.StoryEpisodes
             }
         }
 
+        // La carga no debe reproducir di?logos ni eventos de una visita anterior.
+        private static void FailUnrestoredEpisode(StoryEpisodeState state)
+        {
+            state.status = EpisodeStatus.Failed;
+            state.current_order_id = null;
+            state.completedTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        }
+
+        internal void DiscardUnrestoredOrder(string orderId, string storyId)
+        {
+            if (string.IsNullOrEmpty(orderId) || !_activeOrderToStory.TryGetValue(orderId, out var mapped) ||
+                mapped != storyId || !_states.TryGetValue(mapped, out var state) || state == null ||
+                state.status != EpisodeStatus.Active || state.current_order_id != orderId) return;
+
+            _activeOrderToStory.Remove(orderId);
+            FailUnrestoredEpisode(state);
+            PersistState(mapped);
+        }
+
         private void Start()
         {
             LoadDefinitions();
-            HydrateFromSave();
+            HydrateFromSave(SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null);
             SubscribeToEvents();
         }
 
@@ -88,10 +107,11 @@ namespace VillaDelChef.StoryEpisodes
             GameEvents.OnQuestCompleted -= OnQuestCompletedHandler;
             GameEvents.OnMealIntervalChanged -= OnMealIntervalChangedHandler;
 
-            if (SaveManager.Instance != null)
+            var save = SaveManager.ExistingInstance;
+            if (save != null)
             {
-                SaveManager.Instance.OnSaveGame -= OnSaveGame;
-                SaveManager.Instance.OnLoadGame -= OnLoadGame;
+                save.OnSaveGame -= OnSaveGame;
+                save.OnLoadGame -= OnLoadGame;
             }
         }
 
@@ -149,12 +169,11 @@ namespace VillaDelChef.StoryEpisodes
         /// <summary>
         /// Hidrata los estados desde SaveData al cargar partida.
         /// </summary>
-        private void HydrateFromSave()
+        private void HydrateFromSave(SaveData save)
         {
             _states.Clear();
             _activeOrderToStory.Clear();
 
-            var save = SaveManager.Instance?.CurrentSave;
             if (save != null && save.storyEpisodes != null)
             {
                 foreach (var kvp in save.storyEpisodes)
@@ -163,11 +182,14 @@ namespace VillaDelChef.StoryEpisodes
                     {
                         _states[kvp.Key] = kvp.Value;
 
-                        // Reconstruir mapa order_id -> story_id para estados activos
-                        if (kvp.Value.status == EpisodeStatus.Active && !string.IsNullOrEmpty(kvp.Value.current_order_id))
-                        {
-                            _activeOrderToStory[kvp.Value.current_order_id] = kvp.Key;
-                        }
+                        if (kvp.Value.status != EpisodeStatus.Active) continue;
+                        string orderId = kvp.Value.current_order_id;
+                        if (!string.IsNullOrEmpty(orderId) && save.waitingDiners != null &&
+                            save.waitingDiners.Exists(d => d != null && d.episodeOrderID == orderId &&
+                                d.episodeStoryID == kvp.Key && d.patience > 0))
+                            _activeOrderToStory[orderId] = kvp.Key;
+                        else
+                            FailUnrestoredEpisode(kvp.Value);
                     }
                 }
             }
@@ -246,7 +268,7 @@ namespace VillaDelChef.StoryEpisodes
                 return false;
             }
 
-            var recipeSO = RecipeManager.Instance?.GetRecipeByID(def.recipe.recipe_id);
+            var recipeSO = (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(def.recipe.recipe_id) : null);
             if (recipeSO == null)
             {
                 reason = $"RecipeSO no encontrado: {def.recipe.recipe_id}";
@@ -260,7 +282,7 @@ namespace VillaDelChef.StoryEpisodes
             }
 
             // 2. Nivel de jugador >= unlock_level
-            int currentLevel = ProgressionManager.Instance?.CurrentLevel ?? SaveManager.Instance?.CurrentSave?.level ?? 1;
+            int currentLevel = (ProgressionManager.Instance is var progressionManagerRef && progressionManagerRef != null ? progressionManagerRef.CurrentLevel : (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.level : (int?)null) ?? 1);
             if (currentLevel < def.recipe.unlock_level)
             {
                 reason = $"Requiere nivel {def.recipe.unlock_level} (actual: {currentLevel})";
@@ -270,7 +292,7 @@ namespace VillaDelChef.StoryEpisodes
             // 3. Maestría prerrequisito (si existe en RecipeSO)
             if (!string.IsNullOrEmpty(recipeSO.requiredMasteryRecipeID) && recipeSO.requiredMasteryStars > 0)
             {
-                int currentStars = RecipeMasteryManager.Instance?.GetStars(recipeSO.requiredMasteryRecipeID) ?? 0;
+                int currentStars = (RecipeMasteryManager.Instance is var recipeMasteryManagerRef && recipeMasteryManagerRef != null ? recipeMasteryManagerRef.GetStars(recipeSO.requiredMasteryRecipeID) : 0);
                 if (currentStars < recipeSO.requiredMasteryStars)
                 {
                     var prereqRecipe = RecipeManager.Instance.GetRecipeByID(recipeSO.requiredMasteryRecipeID);
@@ -302,7 +324,7 @@ namespace VillaDelChef.StoryEpisodes
                         {
                             string reqRecipeId = parts[0];
                             int reqStars = int.TryParse(parts[1], out int s) ? s : 1;
-                            int currentStars = RecipeMasteryManager.Instance?.GetStars(reqRecipeId) ?? 0;
+                            int currentStars = (RecipeMasteryManager.Instance is var recipeMasteryManagerRef2 && recipeMasteryManagerRef2 != null ? recipeMasteryManagerRef2.GetStars(reqRecipeId) : 0);
                             if (currentStars < reqStars)
                             {
                                 var reqRecipe = RecipeManager.Instance.GetRecipeByID(reqRecipeId);
@@ -450,7 +472,7 @@ namespace VillaDelChef.StoryEpisodes
             if (success)
             {
                 var campaign = VillaDelChef.Narrative.CampaignContractManager.Instance;
-                campaign?.OnStoryCompleted(storyId);
+                if (campaign != null) campaign.OnStoryCompleted(storyId);
             }
 
             // Disparar diálogo apropiado
@@ -602,7 +624,7 @@ namespace VillaDelChef.StoryEpisodes
             if (customerData == null || candidateRecipe == null)
                 return result;
 
-            int currentLevel = ProgressionManager.Instance?.CurrentLevel ?? SaveManager.Instance?.CurrentSave?.level ?? 1;
+            int currentLevel = (ProgressionManager.Instance is var progressionManagerRef && progressionManagerRef != null ? progressionManagerRef.CurrentLevel : (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.level : (int?)null) ?? 1);
             string currentAct = GetCurrentPlayerAct(currentLevel);
 
             // Obtener todos los episodios para esta receta (usando el índice del loader)
@@ -635,7 +657,7 @@ namespace VillaDelChef.StoryEpisodes
                 }
 
                 // 1. Verificar RecipeManager.IsRecipeOrderable
-                var recipeSO = RecipeManager.Instance?.GetRecipeByID(def.recipe.recipe_id);
+                var recipeSO = (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(def.recipe.recipe_id) : null);
                 if (recipeSO == null || !RecipeManager.Instance.IsRecipeOrderable(recipeSO))
                     continue;
 
@@ -646,7 +668,7 @@ namespace VillaDelChef.StoryEpisodes
                 // 3. Maestría prerrequisito
                 if (!string.IsNullOrEmpty(recipeSO.requiredMasteryRecipeID) && recipeSO.requiredMasteryStars > 0)
                 {
-                    int currentStars = RecipeMasteryManager.Instance?.GetStars(recipeSO.requiredMasteryRecipeID) ?? 0;
+                    int currentStars = (RecipeMasteryManager.Instance is var recipeMasteryManagerRef && recipeMasteryManagerRef != null ? recipeMasteryManagerRef.GetStars(recipeSO.requiredMasteryRecipeID) : 0);
                     if (currentStars < recipeSO.requiredMasteryStars)
                         continue;
                 }
@@ -673,7 +695,7 @@ namespace VillaDelChef.StoryEpisodes
                             {
                                 string reqRecipeId = parts[0];
                                 int reqStars = int.TryParse(parts[1], out int s) ? s : 1;
-                                int currentStars = RecipeMasteryManager.Instance?.GetStars(reqRecipeId) ?? 0;
+                                int currentStars = (RecipeMasteryManager.Instance is var recipeMasteryManagerRef2 && recipeMasteryManagerRef2 != null ? recipeMasteryManagerRef2.GetStars(reqRecipeId) : 0);
                                 if (currentStars < reqStars)
                                 {
                                     conditionsMet = false;
@@ -825,7 +847,7 @@ namespace VillaDelChef.StoryEpisodes
                 // Nota: SaveManager se encarga de actualizar data.saveVersion = 8 en su migración
             }
 
-            HydrateFromSave();
+            HydrateFromSave(data);
             Debug.Log($"[StoryEpisodeService] OnLoadGame completado. Episodios cargados: {_states.Count}");
         }
 
@@ -866,7 +888,7 @@ namespace VillaDelChef.StoryEpisodes
 
         private void PersistState(string storyId)
         {
-            SaveManager.Instance?.MarkDirty();
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
         }
 
         // ==================== EVENT HANDLERS (Pasivos) ====================
@@ -892,12 +914,24 @@ namespace VillaDelChef.StoryEpisodes
 
         private void OnCustomerLeftHandler(object customerObj)
         {
-            // NOTA: Requiere que CustomerController exponga EpisodeOrderId
-            // if (customerObj is Customers.CustomerController customer && !string.IsNullOrEmpty(customer.EpisodeOrderId))
-            // {
-            //     CompleteByOrderId(customer.EpisodeOrderId, false);
-            // }
-            // Implementación pendiente de integración en CustomerController.
+            if (customerObj == null) return;
+
+            // QC-05: la salida del cliente cierra el episodio que siga abierto.
+            // Si fue servido, CustomerController ya lo completó con éxito y limpió el id.
+            // Si abandonó el pedido, ya lo cerró como fallo antes de caminar a la salida.
+            // Este cierre cubre las demás salidas (grupo disuelto, ruta fallida, retirada
+            // temprana) que antes dejaban el episodio activo indefinidamente.
+            string orderId = customerObj is VillaDelChef.Customers.CustomerController customer && customer != null
+                ? customer.CurrentEpisodeOrderId
+                : null;
+            if (string.IsNullOrEmpty(orderId)) return;
+
+            // No tocar episodios ya completados: solo se cierra un order_id aún activo.
+            if (!_activeOrderToStory.TryGetValue(orderId, out string storyId)) return;
+            if (string.IsNullOrEmpty(storyId) || !_states.TryGetValue(storyId, out StoryEpisodeState state) ||
+                state == null || state.status != EpisodeStatus.Active || state.current_order_id != orderId) return;
+
+            CompleteByOrderId(orderId, false);
         }
 
         private void OnRecipeMasteryUpgradedHandler(string recipeID, int newStars)

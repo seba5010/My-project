@@ -11,6 +11,32 @@ namespace VillaDelChef.Cooking
         // Explicit compatibility: industrial ovens can bake the ordinary oven's menu.
         public static bool CanCook(StationType appliance,StationType required)
             =>appliance==required||appliance==StationType.HornoIndustrial&&required==StationType.Horno;
+        // R10: recetas de café, té, tostadas, licuados y batidos se producen con
+        // electrodomésticos de craft; no existe una CookingStation de esos tipos.
+        public static bool IsCraftApplianceStation(StationType type)
+        {
+            switch(type)
+            {
+                case StationType.Cafetera:
+                case StationType.Batidora:
+                case StationType.Juguera:
+                case StationType.Tostadora:
+                case StationType.Hervidor: return true;
+                default: return false;
+            }
+        }
+        public static bool TryGetCraftApplianceType(StationType type,out CraftingStationType craftType)
+        {
+            switch(type)
+            {
+                case StationType.Cafetera: craftType=CraftingStationType.Cafetera; return true;
+                case StationType.Batidora: craftType=CraftingStationType.Batidora; return true;
+                case StationType.Juguera: craftType=CraftingStationType.Juguera; return true;
+                case StationType.Tostadora: craftType=CraftingStationType.Tostadora; return true;
+                case StationType.Hervidor: craftType=CraftingStationType.Hervidor; return true;
+                default: craftType=default(CraftingStationType); return false;
+            }
+        }
         public static ProductionAction ForCooking(StationType type)
         {
             switch(type){case StationType.Parrilla:return ProductionAction.Grill;case StationType.Horno:case StationType.HornoIndustrial:return ProductionAction.Bake;
@@ -44,6 +70,7 @@ namespace VillaDelChef.Cooking
         int PreparationStep { get; }
         int PreparationStepCount { get; }
         bool IsPreparingAtStation { get; }
+        bool CanAdvancePreparation { get; }
         float Elapsed { get; }
         float Duration { get; }
         float GraceSeconds { get; }
@@ -72,7 +99,7 @@ namespace VillaDelChef.Cooking
             return true;
         }
     }
-    public enum ApplianceOperationKind { Craft, Wash, Freeze, Defrost, StoreIngredient, RetrieveIngredient, ReheatDish, StoreDish }
+    public enum ApplianceOperationKind { Craft, Wash, Freeze, Defrost, StoreIngredient, RetrieveIngredient, ReheatDish, StoreDish, ThawDish }
     public class ApplianceOperation
     {
         public string id,name;
@@ -82,13 +109,14 @@ namespace VillaDelChef.Cooking
         public IngredientSO input,output;
         public RecipeSO dishRecipe;
         public DishInstance sourceDish;
+        public bool fromHands;
         public string storedDishID;
         public bool frozen;
         public int amount=1,level=1;
         public float seconds=3;
         public List<IngredientRequirement> requirements=new List<IngredientRequirement>();
-        public Sprite Icon=>craft!=null?(craft.outputKind==CraftOutputKind.PreparedDish?craft.resultDish?.icon:craft.resultIngredient?.icon):dishRecipe!=null?(dishRecipe.finishedDishSprite??dishRecipe.icon):output!=null?output.icon:input!=null?input.icon:null;
+        public Sprite Icon=>craft!=null?(craft.outputKind==CraftOutputKind.PreparedDish?(craft.resultDish != null ? craft.resultDish.icon : null):(craft.resultIngredient != null ? craft.resultIngredient.icon : null)):dishRecipe!=null?((dishRecipe.finishedDishSprite != null ? dishRecipe.finishedDishSprite:dishRecipe.icon)):output!=null?output.icon:input!=null?input.icon:null;
         public bool IsDish=>kind==ApplianceOperationKind.ReheatDish||kind==ApplianceOperationKind.Craft&&craft!=null&&craft.outputKind==CraftOutputKind.PreparedDish;
-        public string Destination=>kind==ApplianceOperationKind.StoreIngredient||kind==ApplianceOperationKind.StoreDish?"Almacenamiento en frío":IsDish?"Mesón de servicio":"Inventario de insumos";
+        public string Destination=>kind==ApplianceOperationKind.StoreIngredient||kind==ApplianceOperationKind.StoreDish||kind==ApplianceOperationKind.ThawDish?"Almacenamiento en frío":IsDish?"Mesón de servicio":"Inventario de insumos";
     }
 }

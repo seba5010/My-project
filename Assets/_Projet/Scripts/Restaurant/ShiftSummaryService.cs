@@ -1,7 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using VillaDelChef.Managers;
 using VillaDelChef.UI;
 
@@ -39,15 +41,55 @@ namespace VillaDelChef.Restaurant
         private RestaurantOperatingManager operatingManager;
         private bool shiftOpen;
         private int shiftSequence;
+        private Coroutine pendingCloseRoutine;
+        private float pendingCloseTime;
 
         public ShiftSummary LatestSummary { get; private set; }
+
+        /// <summary>
+        /// Devuelve el último resumen cerrado o, si el turno sigue abierto/cerrándose al final del frame,
+        /// una instantánea con los pedidos atendidos y la espera promedio acumulada hasta el momento.
+        /// </summary>
+        public ShiftSummary GetCurrentSummarySnapshot()
+        {
+            if (!shiftOpen && LatestSummary != null)
+            {
+                return LatestSummary;
+            }
+
+            if (!shiftOpen && outcomes.Count == 0)
+            {
+                return LatestSummary;
+            }
+
+            int servedCount = 0;
+            float waitSum = 0f;
+            for (int i = 0; i < outcomes.Count; i++)
+            {
+                OrderBoardService.OrderOutcome outcome = outcomes[i];
+                if (outcome == null) continue;
+                if (outcome.served) servedCount++;
+                waitSum += Mathf.Max(0f, outcome.waitSeconds);
+            }
+
+            return new ShiftSummary
+            {
+                shiftSequence = shiftSequence,
+                openedAt = currentOpenedAt,
+                closedAt = currentOpenedAt,
+                servedOrders = servedCount,
+                abandonedOrders = outcomes.Count - servedCount,
+                averageWaitSeconds = outcomes.Count == 0 ? 0f : waitSum / outcomes.Count
+            };
+        }
 
         private void Awake()
         {
             if (Instance == null)
             {
                 Instance = this;
-                DontDestroyOnLoad(gameObject);
+                if (Application.isPlaying)
+                    DontDestroyOnLoad(gameObject);
             }
             else if (Instance != this)
             {
@@ -57,28 +99,45 @@ namespace VillaDelChef.Restaurant
 
         private void OnEnable()
         {
+            if (Instance != this) return;
+            OrderBoardService.OnOrderFinalized -= RecordOutcome;
             OrderBoardService.OnOrderFinalized += RecordOutcome;
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+            SceneManager.sceneLoaded += HandleSceneLoaded;
+            AttachOperatingManager();
         }
 
         private void Start()
         {
+            if (Instance == this) AttachOperatingManager();
+        }
+
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (this == null) return;
             AttachOperatingManager();
-            if (operatingManager != null && operatingManager.IsOpen) BeginShift(Time.time);
         }
 
         private void OnDisable()
         {
             OrderBoardService.OnOrderFinalized -= RecordOutcome;
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
             DetachOperatingManager();
+            CancelPendingClose(finalize: true);
         }
 
         private void OnDestroy()
         {
+            OrderBoardService.OnOrderFinalized -= RecordOutcome;
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+            DetachOperatingManager();
+            CancelPendingClose(finalize: false);
             if (Instance == this) Instance = null;
         }
 
         public void BeginShift(float openedAt)
         {
+            CancelPendingClose(finalize: true);
             if (shiftOpen) return;
             shiftOpen = true;
             shiftSequence++;
@@ -90,7 +149,7 @@ namespace VillaDelChef.Restaurant
 
         public void RecordOutcome(OrderBoardService.OrderOutcome outcome)
         {
-            if (!shiftOpen || outcome == null || string.IsNullOrWhiteSpace(outcome.outcomeId)) return;
+            if ((!shiftOpen && pendingCloseRoutine == null) || outcome == null || string.IsNullOrWhiteSpace(outcome.outcomeId)) return;
             if (!recordedOutcomeIds.Add(outcome.outcomeId)) return;
             outcomes.Add(new OrderBoardService.OrderOutcome
             {
@@ -103,6 +162,12 @@ namespace VillaDelChef.Restaurant
         }
 
         public ShiftSummary CloseShift(float closedAt)
+        {
+            CancelPendingClose(finalize: false);
+            return CloseShiftImmediate(closedAt);
+        }
+
+        private ShiftSummary CloseShiftImmediate(float closedAt)
         {
             if (!shiftOpen) return LatestSummary;
             shiftOpen = false;
@@ -122,17 +187,52 @@ namespace VillaDelChef.Restaurant
                     .ToList()
             };
             LatestSummary.reviews = BuildReviews(LatestSummary);
-            OnSummaryReady?.Invoke(LatestSummary);
+            VillaDelChef.Core.GameEvents.SafeInvokeAction(OnSummaryReady, LatestSummary, nameof(OnSummaryReady));
             return LatestSummary;
+        }
+
+        private void ScheduleClose(float closedAt)
+        {
+            if (!shiftOpen || pendingCloseRoutine != null) return;
+            pendingCloseTime = Mathf.Max(0f, closedAt);
+            if (isActiveAndEnabled)
+            {
+                pendingCloseRoutine = StartCoroutine(CloseAfterFrame());
+            }
+            else
+            {
+                CloseShiftImmediate(pendingCloseTime);
+            }
+        }
+
+        private IEnumerator CloseAfterFrame()
+        {
+            yield return new WaitForEndOfFrame();
+            pendingCloseRoutine = null;
+            if (shiftOpen) CloseShiftImmediate(pendingCloseTime);
+        }
+
+        private void CancelPendingClose(bool finalize)
+        {
+            if (pendingCloseRoutine == null) return;
+            StopCoroutine(pendingCloseRoutine);
+            pendingCloseRoutine = null;
+            if (finalize && shiftOpen) CloseShiftImmediate(pendingCloseTime);
         }
 
         private float currentOpenedAt;
 
-        private void AttachOperatingManager()
+        internal void AttachOperatingManager()
         {
-            if (operatingManager != null) return;
-            operatingManager = RestaurantOperatingManager.Instance;
-            if (operatingManager != null) operatingManager.OnOperatingPhaseChanged += HandleOperatingPhaseChanged;
+            var current = RestaurantOperatingManager.Instance;
+            if (!isActiveAndEnabled || ReferenceEquals(operatingManager, current)) return;
+            DetachOperatingManager();
+            if (current == null) return;
+
+            operatingManager = current;
+            operatingManager.OnOperatingPhaseChanged += HandleOperatingPhaseChanged;
+            if (current.IsOpen || current.State == RestaurantOperatingState.Closing)
+                HandleOperatingPhaseChanged(current.State);
         }
 
         private void DetachOperatingManager()
@@ -143,8 +243,20 @@ namespace VillaDelChef.Restaurant
 
         private void HandleOperatingPhaseChanged(RestaurantOperatingState state)
         {
-            if (state == RestaurantOperatingState.Open) BeginShift(Time.time);
-            else if (state == RestaurantOperatingState.Closed) CloseShift(Time.time);
+            if (state == RestaurantOperatingState.Open)
+            {
+                CancelPendingClose(finalize: true);
+                BeginShift(Time.time);
+            }
+            else if (state == RestaurantOperatingState.Closing)
+            {
+                CancelPendingClose(finalize: false);
+                if (!shiftOpen) BeginShift(Time.time);
+            }
+            else if (state == RestaurantOperatingState.Closed)
+            {
+                ScheduleClose(Time.time);
+            }
         }
 
         private static List<ShiftReview> BuildReviews(ShiftSummary summary)

@@ -1,0 +1,2 @@
+19:46 inicia FIX_MODULOS_HUERFANOS intento 1
+20:35 termina FIX_MODULOS_HUERFANOS (exit=1)

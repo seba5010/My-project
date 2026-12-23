@@ -18,9 +18,28 @@ namespace VillaDelChef.Phone
     {
         public static PhoneShopService Instance { get; private set; }
         private readonly List<IngredientSO> catalog = new List<IngredientSO>();
+        private readonly List<IngredientSO> visibleCatalog = new List<IngredientSO>();
         private bool catalogLoaded;
-        private bool checkoutInProgress;
         private bool purchaseInProgress;
+        private bool resourceIndexBuilt;
+        private readonly HashSet<string> recipeIngredientIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private readonly List<CraftingRecipeLink> craftingRecipeLinks = new List<CraftingRecipeLink>();
+
+        private struct CraftingRecipeLink
+        {
+            public int requiredPlayerLevel;
+            public bool availableInRecipeBook;
+            public string[] ingredientIDs;
+        }
+
+        // Productos que deben llegar frescos porque las recetas exigen su ID base exacto.
+        private static readonly HashSet<string> FreshDeliveryIngredientIDs = new HashSet<string>
+        {
+            "ing_cebolla",
+            "ing_choclo",
+            "ing_lettuce",
+            "ing_zapallo"
+        };
 
         private void Awake()
         {
@@ -40,7 +59,7 @@ namespace VillaDelChef.Phone
             error = null;
             if (Data == null || EconomyManager.Instance == null || InventoryManager.Instance == null)
             {
-                error = "La partida aun no termina de cargar. Intenta nuevamente.";
+                error = "La partida aún no termina de cargar. Intenta nuevamente.";
                 return false;
             }
             if (Data.phoneShopOrders == null) Data.phoneShopOrders = new List<PhoneShopOrder>();
@@ -64,9 +83,144 @@ namespace VillaDelChef.Phone
             return catalog;
         }
 
+        /// <summary>
+        /// Catálogo visible en la tienda del teléfono: solo productos que el jugador puede usar ahora.
+        /// No reemplaza a GetCatalog() (la validación de compra sigue usando el catálogo completo).
+        /// El índice de recetas/crafteos se construye una sola vez; el filtrado por nivel/stock es en memoria.
+        /// </summary>
+        public IReadOnlyList<IngredientSO> GetVisibleCatalog()
+        {
+            EnsureResourceIndex();
+            RebuildVisibleCatalog();
+            return visibleCatalog;
+        }
+
+        /// <summary>
+        /// Recalcula la lista visible sin recorrer Resources (el índice ya está cacheado).
+        /// Llamar al abrir la tienda para reflejar nivel/stock actuales.
+        /// </summary>
+        public void RebuildVisibleCatalog()
+        {
+            EnsureResourceIndex();
+            GetCatalog();
+
+            int effectiveLevel = GetEffectivePlayerLevel();
+            visibleCatalog.Clear();
+
+            for (int i = 0; i < catalog.Count; i++)
+            {
+                IngredientSO item = catalog[i];
+                if (item == null || string.IsNullOrWhiteSpace(item.ingredientID)) continue;
+
+                bool hasStock = HasStockInPantry(item.ingredientID);
+                if (hasStock)
+                {
+                    visibleCatalog.Add(item);
+                    continue;
+                }
+
+                if (item.unlockLevel > effectiveLevel) continue;
+
+                if (IsIngredientUsedByRecipeOrCrafting(item.ingredientID, effectiveLevel))
+                    visibleCatalog.Add(item);
+            }
+        }
+
+        private void EnsureResourceIndex()
+        {
+            if (resourceIndexBuilt) return;
+            resourceIndexBuilt = true;
+
+            recipeIngredientIds.Clear();
+            RecipeSO[] recipes = Resources.LoadAll<RecipeSO>("Recipes");
+            for (int r = 0; r < recipes.Length; r++)
+            {
+                RecipeSO recipe = recipes[r];
+                if (recipe == null || recipe.requiredIngredients == null) continue;
+                for (int i = 0; i < recipe.requiredIngredients.Count; i++)
+                {
+                    IngredientRequirement req = recipe.requiredIngredients[i];
+                    if (req != null && req.ingredient != null && !string.IsNullOrWhiteSpace(req.ingredient.ingredientID))
+                        recipeIngredientIds.Add(req.ingredient.ingredientID);
+                }
+            }
+
+            craftingRecipeLinks.Clear();
+            CraftingRecipeSO[] craftingRecipes = Resources.LoadAll<CraftingRecipeSO>("CraftingRecipes");
+            for (int c = 0; c < craftingRecipes.Length; c++)
+            {
+                CraftingRecipeSO craft = craftingRecipes[c];
+                if (craft == null || craft.requiredIngredients == null) continue;
+
+                var ids = new List<string>();
+                for (int i = 0; i < craft.requiredIngredients.Count; i++)
+                {
+                    IngredientRequirement req = craft.requiredIngredients[i];
+                    if (req != null && req.ingredient != null && !string.IsNullOrWhiteSpace(req.ingredient.ingredientID))
+                        ids.Add(req.ingredient.ingredientID);
+                }
+
+                craftingRecipeLinks.Add(new CraftingRecipeLink
+                {
+                    requiredPlayerLevel = craft.requiredPlayerLevel,
+                    availableInRecipeBook = craft.availableInRecipeBook,
+                    ingredientIDs = ids.ToArray()
+                });
+            }
+        }
+
+        private bool IsIngredientUsedByRecipeOrCrafting(string ingredientID, int effectiveLevel)
+        {
+            if (recipeIngredientIds.Contains(ingredientID)) return true;
+
+            for (int i = 0; i < craftingRecipeLinks.Count; i++)
+            {
+                CraftingRecipeLink craft = craftingRecipeLinks[i];
+                if (craft.requiredPlayerLevel > effectiveLevel) continue;
+                if (craft.ingredientIDs == null) continue;
+                for (int j = 0; j < craft.ingredientIDs.Length; j++)
+                {
+                    if (string.Equals(craft.ingredientIDs[j], ingredientID, StringComparison.OrdinalIgnoreCase))
+                        return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool HasStockInPantry(string ingredientID)
+        {
+            if (string.IsNullOrWhiteSpace(ingredientID)) return false;
+            if (InventoryManager.Instance == null) return false;
+            return InventoryManager.Instance.GetItemCount(ingredientID) > 0;
+        }
+
+        /// <summary>
+        /// Mismo criterio efectivo que RecipeManager.GetEffectivePlayerLevel():
+        /// máximo entre nivel guardado y ProgressionManager.CurrentLevel (orden de carga no garantizado).
+        /// </summary>
+        private static int GetEffectivePlayerLevel()
+        {
+            int level = 1;
+            SaveManager saveManager = SaveManager.ExistingInstance != null ? SaveManager.ExistingInstance : SaveManager.Instance;
+            SaveData save = saveManager != null ? saveManager.CurrentSave : null;
+            if (save != null) level = Mathf.Max(level, save.level);
+            if (VillaDelChef.Progression.ProgressionManager.Instance != null)
+                level = Mathf.Max(level, VillaDelChef.Progression.ProgressionManager.Instance.CurrentLevel);
+            return level;
+        }
+
         public IngredientSO GetFrozenDeliveryVariant(IngredientSO item)
         {
             if (item == null) return null;
+
+            // R2/R3 (QA_RECETAS): la cadena de frío no debe entregar una variante que las recetas
+            // no aceptan. ing_lettuce e ing_zapallo se descongelaban como su variante "lavada"
+            // (ing_lettuce_lavada / ing_zapallo_lavado), pero las recetas exigen el ingrediente
+            // base fresco (rec_salmon_grill, rec_cazuela_pollo...). Se entregan frescos igual
+            // que los productos sin variante congelada; el congelado sigue disponible desde el
+            // congelador/cultivo. No cambia precios.
+            if (FreshDeliveryIngredientIDs.Contains(item.ingredientID)) return item;
             if (item.frozenVariant != null) return item.frozenVariant;
             if (item.preservationState == PreservationState.Congelado || item.ingredientID.Contains("congelad")) return item;
 
@@ -77,8 +231,8 @@ namespace VillaDelChef.Phone
 
             if (isPerishableFood)
             {
-                IngredientSO candidate = Resources.Load<IngredientSO>("Ingredients/" + item.ingredientID + "_congelado")
-                                      ?? Resources.Load<IngredientSO>("Ingredients/" + item.ingredientID + "_congelada");
+                IngredientSO candidate = (Resources.Load<IngredientSO>("Ingredients/" + item.ingredientID + "_congelado") is var ingredientSORef && ingredientSORef != null ? ingredientSORef
+                                      : Resources.Load<IngredientSO>("Ingredients/" + item.ingredientID + "_congelada"));
                 if (candidate != null) return candidate;
 
                 if (item.ingredientID == "ing_carne_vacuno" || item.ingredientID == "ing_meat")
@@ -102,7 +256,7 @@ namespace VillaDelChef.Phone
             // ejecute dos cobros/entregas concurrentes (UAT-049).
             if (purchaseInProgress)
             {
-                message = "Ya se esta procesando una compra.";
+                message = "Ya se está procesando una compra.";
                 return false;
             }
 
@@ -122,7 +276,7 @@ namespace VillaDelChef.Phone
             if (!EnsureData(out message)) return false;
             if (requested == null || !GetCatalog().Contains(requested))
             {
-                message = "Producto no disponible en el catalogo.";
+                message = "Producto no disponible en el catálogo.";
                 return false;
             }
             if (Data.level < requested.unlockLevel)
@@ -130,10 +284,10 @@ namespace VillaDelChef.Phone
                 message = "Este producto se desbloquea en el nivel " + requested.unlockLevel + ".";
                 return false;
             }
-            int effectivePrice = PhoneShopPricing.GetEffectiveUnitPrice(requested.buyPrice);
+            int effectivePrice = PhoneMerchantPricing.GetEffectiveUnitPrice(requested);
             if (!PhoneShopPricing.TryGetTotal(effectivePrice, quantity, mode, out int cost))
             {
-                message = "Cantidad o precio no valido.";
+                message = "Cantidad o precio no válido.";
                 return false;
             }
             if (!EconomyManager.Instance.HasCoins(cost))
@@ -141,7 +295,8 @@ namespace VillaDelChef.Phone
                 message = "No te alcanzan las lukas. Necesitas " + ChileanCurrency.Format(cost) + ".";
                 return false;
             }
-            if (!EconomyManager.Instance.SpendCoins(cost))
+            int previousCoins = EconomyManager.Instance.Coins;
+            if (!EconomyManager.Instance.SpendCoins(cost, CoinSpendSource.Compra))
             {
                 message = "El cobro no se pudo completar.";
                 return false;
@@ -166,38 +321,52 @@ namespace VillaDelChef.Phone
             };
             Data.phoneShopOrders.Add(order);
 
-            if (mode == PhoneDeliveryMode.Directo && !InventoryManager.Instance.AddItem(order.itemID, order.quantity))
+            int added = 0;
+            if (mode == PhoneDeliveryMode.Directo)
             {
-                Data.phoneShopOrders.Remove(order);
-                EconomyManager.Instance.AddCoins(cost, CoinSource.Reembolso);
-                save.MarkDirty();
-                message = "No se pudo entregar el producto. Compra revertida.";
-                return false;
+                if (!InventoryManager.Instance.AddItem(order.itemID, order.quantity, out added) || added < order.quantity)
+                {
+                    if (added > 0) InventoryManager.Instance.RemoveItem(order.itemID, added);
+                    Data.phoneShopOrders.Remove(order);
+                    EconomyManager.Instance.AddCoins(cost, CoinSource.Reembolso);
+                    save.MarkDirty();
+                    message = "No se pudo entregar el producto. Compra revertida.";
+                    return false;
+                }
             }
 
             save.MarkDirty();
             if (!save.SaveGame())
             {
                 // Reversion en memoria (sin duplicar productos ni perder dinero).
-                if (mode == PhoneDeliveryMode.Directo) InventoryManager.Instance.RemoveItem(order.itemID, order.quantity);
+                if (mode == PhoneDeliveryMode.Directo && added > 0) InventoryManager.Instance.RemoveItem(order.itemID, added);
                 Data.phoneShopOrders.Remove(order);
                 EconomyManager.Instance.AddCoins(cost, CoinSource.Reembolso);
                 save.MarkDirty();
-                message = "Fallo el guardado. Se revirtio la compra en memoria; comprueba el archivo de partida.";
+                message = "Falló el guardado. Se revirtió la compra en memoria; comprueba el archivo de partida.";
                 return false;
             }
-            // L2-03a: la compra quedó cobrada y guardada; recién ahora cuenta para misiones
-            // CollectIngredients, con el ID base canónico (no la variante congelada).
-            GameEvents.TriggerQuestProgressMade(QuestType.CollectIngredients, requested.ingredientID, quantity);
+            NotifyDeliveredIngredients(order);
+            GameEvents.TriggerPhoneShopPurchased(requested.ingredientID, quantity);
 
             message = mode == PhoneDeliveryMode.Directo
                 ? (arrivesFrozen
                     ? $"Compra lista: {quantity}x {deliveredName} en el inventario. ❄️ ¡Llegó congelado! Descongélalo en el microondas para cocinar."
                     : $"Compra lista: {quantity}x {deliveredName} en el inventario.")
                 : (arrivesFrozen
-                    ? $"Pedido confirmado: {quantity}x {deliveredName}. ❄️ Llegará congelado en tu encomienda listo para el microondas."
-                    : "Pedido confirmado. Tu paquete llegará en 2 minutos reales.");
+                    ? $"Pedido confirmado: {quantity}x {deliveredName}. ❄️ Llegará congelado; recógelo en la app Paquetes del teléfono en 2 minutos y descongélalo en el microondas."
+                    : "Pedido confirmado. Recógelo en la app Paquetes del teléfono en 2 minutos.");
             return true;
+        }
+
+        public static string CartDeliveryComparison(PhoneDeliveryMode selected, int selectedTotal)
+        {
+            var other = selected == PhoneDeliveryMode.Directo ? PhoneDeliveryMode.Paquete : PhoneDeliveryMode.Directo;
+            if (!PhoneCartService.TryGetTotals(other, out int otherTotal, out _)) return null;
+            int direct = selected == PhoneDeliveryMode.Directo ? selectedTotal : otherTotal;
+            int parcel = selected == PhoneDeliveryMode.Paquete ? selectedTotal : otherTotal;
+            if (parcel <= direct) return null;
+            return $"Directo {ChileanCurrency.Format(direct)} vs Paquete {ChileanCurrency.Format(parcel)} (+{PhoneShopPricing.DeliverySeconds / 60} min)";
         }
 
         /// <summary>
@@ -210,20 +379,20 @@ namespace VillaDelChef.Phone
         public bool TryCheckoutCart(PhoneDeliveryMode mode, out string message, out List<PhoneShopOrder> createdOrders)
         {
             createdOrders = new List<PhoneShopOrder>();
-            if (checkoutInProgress)
+            if (purchaseInProgress)
             {
-                message = "Ya se esta procesando el carrito.";
+                message = "Ya se está procesando el carrito.";
                 return false;
             }
 
-            checkoutInProgress = true;
+            purchaseInProgress = true;
             try
             {
                 return ExecuteCheckoutCart(mode, out message, createdOrders);
             }
             finally
             {
-                checkoutInProgress = false;
+                purchaseInProgress = false;
             }
         }
 
@@ -234,7 +403,7 @@ namespace VillaDelChef.Phone
             List<PhoneCartLine> lines = PhoneCartService.GetLines();
             if (lines.Count == 0)
             {
-                message = "El carrito esta vacio. Agrega productos desde la tienda.";
+                message = "El carrito está vacío. Agrega productos desde la tienda.";
                 return false;
             }
 
@@ -246,18 +415,18 @@ namespace VillaDelChef.Phone
                 IngredientSO requested = catalog.FirstOrDefault(i => i != null && i.ingredientID == line.itemID);
                 if (requested == null)
                 {
-                    message = "Hay un producto del carrito que ya no esta en el catalogo.";
+                    message = "Hay un producto del carrito que ya no está en el catálogo.";
                     return false;
                 }
                 if (Data.level < requested.unlockLevel)
                 {
-                    message = "«" + requested.ingredientName + "» se desbloquea en el nivel " + requested.unlockLevel + ". Quitalo del carrito para continuar.";
+                    message = "«" + requested.ingredientName + "» se desbloquea en el nivel " + requested.unlockLevel + ". Quítalo del carrito para continuar.";
                     return false;
                 }
-                int effectivePrice = PhoneShopPricing.GetEffectiveUnitPrice(requested.buyPrice);
+                int effectivePrice = PhoneMerchantPricing.GetEffectiveUnitPrice(requested);
                 if (!PhoneShopPricing.TryGetTotal(effectivePrice, line.quantity, mode, out int cost))
                 {
-                    message = "Cantidad o precio no valido en «" + requested.ingredientName + "».";
+                    message = "Cantidad o precio no válido en «" + requested.ingredientName + "».";
                     return false;
                 }
                 // El envío de paquete se cobra solo en la primera línea del pedido.
@@ -283,7 +452,8 @@ namespace VillaDelChef.Phone
                 message = "No te alcanzan las lukas. Necesitas " + ChileanCurrency.Format((int)total) + ".";
                 return false;
             }
-            if (!EconomyManager.Instance.SpendCoins((int)total))
+            int previousCoins = EconomyManager.Instance.Coins;
+            if (!EconomyManager.Instance.SpendCoins((int)total, CoinSpendSource.Compra))
             {
                 message = "El cobro no se pudo completar.";
                 return false;
@@ -306,12 +476,16 @@ namespace VillaDelChef.Phone
                     status = mode == PhoneDeliveryMode.Directo ? PhoneOrderStatus.Entregado : PhoneOrderStatus.EnCamino
                 };
 
-                if (mode == PhoneDeliveryMode.Directo && !InventoryManager.Instance.AddItem(order.itemID, order.quantity))
+                if (mode == PhoneDeliveryMode.Directo)
                 {
-                    RollbackCheckout(createdOrders, (int)total);
-                    createdOrders.Clear();
-                    message = "No se pudo entregar «" + order.itemName + "» al inventario. Compra revertida por completo.";
-                    return false;
+                    if (!InventoryManager.Instance.AddItem(order.itemID, order.quantity, out int addedNow) || addedNow < order.quantity)
+                    {
+                        if (addedNow > 0) InventoryManager.Instance.RemoveItem(order.itemID, addedNow);
+                        RollbackCheckout(createdOrders, previousCoins);
+                        createdOrders.Clear();
+                        message = "No se pudo entregar «" + order.itemName + "» al inventario. Compra revertida por completo.";
+                        return false;
+                    }
                 }
 
                 Data.phoneShopOrders.Add(order);
@@ -324,22 +498,28 @@ namespace VillaDelChef.Phone
             save.MarkDirty();
             if (!save.SaveGame())
             {
-                RollbackCheckout(createdOrders, (int)total);
+                RollbackCheckout(createdOrders, previousCoins);
                 createdOrders.Clear();
                 foreach (PhoneCartLine line in cartBackup) lines.Add(line);
                 save.MarkDirty();
-                message = "Fallo el guardado. Se revirtio la compra completa en memoria; comprueba el archivo de partida.";
+                message = "Falló el guardado. Se revirtió la compra completa en memoria; comprueba el archivo de partida.";
                 return false;
+            }
+
+            foreach (PhoneShopOrder deliveredOrder in createdOrders) NotifyDeliveredIngredients(deliveredOrder);
+            foreach (PhoneCartLine line in cartBackup)
+            {
+                GameEvents.TriggerPhoneShopPurchased(line.itemID, line.quantity);
             }
 
             int units = specs.Sum(s => s.quantity);
             message = mode == PhoneDeliveryMode.Directo
-                ? $"Compra confirmada: {specs.Count} producto(s), {units} unidad(es) por {ChileanCurrency.Format((int)total)}. Ya estan en tu inventario."
-                : $"Pedido confirmado: {specs.Count} producto(s), {units} unidad(es) por {ChileanCurrency.Format((int)total)}. Llegaran al buzon en 2 minutos reales.";
+                ? $"Compra confirmada: {specs.Count} productos, {units} unidades por {ChileanCurrency.Format((int)total)}. Ya están en tu inventario."
+                : $"Pedido confirmado: {specs.Count} productos, {units} unidades por {ChileanCurrency.Format((int)total)}. Recógelos en la app Paquetes del teléfono en 2 minutos.";
             return true;
         }
 
-        private void RollbackCheckout(List<PhoneShopOrder> createdOrders, int total)
+        private void RollbackCheckout(List<PhoneShopOrder> createdOrders, int previousCoins)
         {
             foreach (PhoneShopOrder order in createdOrders)
             {
@@ -352,7 +532,14 @@ namespace VillaDelChef.Phone
                 }
                 Data.phoneShopOrders.Remove(order);
             }
-            if (total > 0 && EconomyManager.Instance != null) EconomyManager.Instance.AddCoins(total);
+            if (EconomyManager.Instance != null)
+            {
+                int refund = Mathf.Max(0, previousCoins - EconomyManager.Instance.Coins);
+                if (refund > 0)
+                    EconomyManager.Instance.AddCoins(refund, CoinSource.Reembolso);
+                else
+                    EconomyManager.Instance.RestoreCoinsSnapshot(previousCoins);
+            }
             if (SaveManager.Instance != null) SaveManager.Instance.MarkDirty();
         }
 
@@ -384,18 +571,64 @@ namespace VillaDelChef.Phone
             if (changed) SaveManager.Instance.MarkDirty();
         }
 
+        // Solo después de guardar la entrega. Un paquete pagado aún no está en inventario.
+        private static void NotifyDeliveredIngredients(PhoneShopOrder order)
+        {
+            if (order.status != PhoneOrderStatus.Entregado || order.quantity <= 0 ||
+                string.IsNullOrWhiteSpace(order.itemID)) return;
+
+            // El buzón persiste el producto transportado. thawedVariant puede ser una
+            // preparación lavada, distinta del ingrediente base de la misión.
+            string id = order.itemID switch
+            {
+                "ing_vacuno_congelado" or "ing_meat" => "ing_carne_vacuno",
+                "ing_cerdo_congelado" => "ing_carne_cerdo",
+                "ing_pollo_congelado" => "ing_carne_pollo",
+                "ing_papa_congelada" => "ing_potato",
+                "ing_lettuce_cosechada" => "ing_lettuce",
+                var frozen when frozen.EndsWith("_congelado", StringComparison.Ordinal)
+                    => frozen.Substring(0, frozen.Length - "_congelado".Length),
+                var frozen when frozen.EndsWith("_congelada", StringComparison.Ordinal)
+                    => frozen.Substring(0, frozen.Length - "_congelada".Length),
+                _ => order.itemID
+            };
+            GameEvents.TriggerQuestProgressMade(QuestType.CollectIngredients, id, order.quantity);
+            GameEvents.TriggerPhoneShopDelivered(order.itemID, order.quantity);
+        }
+
         public bool TryClaim(string orderID, out string message)
+        {
+            // AddItem y la reversión notifican al inventario de forma síncrona.
+            if (purchaseInProgress)
+            {
+                message = "Ya se está procesando una operación de la tienda.";
+                return false;
+            }
+
+            purchaseInProgress = true;
+            try
+            {
+                return ExecuteClaim(orderID, out message);
+            }
+            finally
+            {
+                purchaseInProgress = false;
+            }
+        }
+
+        private bool ExecuteClaim(string orderID, out string message)
         {
             if (!EnsureData(out message)) return false;
             RefreshParcelStates();
             PhoneShopOrder order = Data.phoneShopOrders.Find(o => o != null && o.orderID == orderID);
             if (order == null || order.deliveryMode != PhoneDeliveryMode.Paquete || order.status != PhoneOrderStatus.ListoParaRetirar)
             {
-                message = "El paquete aun no esta listo o ya fue recibido.";
+                message = "El paquete aún no está listo o ya fue recibido.";
                 return false;
             }
-            if (!InventoryManager.Instance.AddItem(order.itemID, order.quantity))
+            if (!InventoryManager.Instance.AddItem(order.itemID, order.quantity, out int addedClaim) || addedClaim < order.quantity)
             {
+                if (addedClaim > 0) InventoryManager.Instance.RemoveItem(order.itemID, addedClaim);
                 message = "No se pudo ingresar el paquete al inventario.";
                 return false;
             }
@@ -404,11 +637,13 @@ namespace VillaDelChef.Phone
             if (!SaveManager.Instance.SaveGame())
             {
                 order.status = PhoneOrderStatus.ListoParaRetirar;
-                InventoryManager.Instance.RemoveItem(order.itemID, order.quantity);
+                if (addedClaim > 0) InventoryManager.Instance.RemoveItem(order.itemID, addedClaim);
                 SaveManager.Instance.MarkDirty();
-                message = "No se pudo guardar la entrega. Se revirtio en memoria.";
+                message = "No se pudo guardar la entrega. Se revirtió en memoria.";
                 return false;
             }
+            NotifyDeliveredIngredients(order);
+            GameEvents.TriggerPhoneShopParcelClaimed(order.itemID, order.quantity);
             bool isFrozen = order.itemID.Contains("congelad");
             message = isFrozen
                 ? $"¡Paquete recibido! {order.quantity}x {order.itemName}. ❄️ Recuerda descongelarlo en el microondas antes de cocinar."
@@ -421,7 +656,7 @@ namespace VillaDelChef.Phone
             if (!EnsureData(out message)) return false;
             RefreshParcelStates();
             PhoneShopOrder order = Data.phoneShopOrders.Find(o => o != null && o.status == PhoneOrderStatus.ListoParaRetirar);
-            if (order == null) { message = "Aun no hay paquetes listos."; return false; }
+            if (order == null) { message = "Aún no hay paquetes listos."; return false; }
             return TryClaim(order.orderID, out message);
         }
 
@@ -451,11 +686,42 @@ namespace VillaDelChef.Phone
                 return false;
             }
 
-            EconomyManager.Instance.SpendCoins(ExpressAccelerationCost);
-            order.availableAtUtc = Math.Max(now, order.availableAtUtc - ExpressSecondsSaved);
-            RefreshParcelStates();
-            SaveManager.Instance?.MarkDirty();
-            SaveManager.Instance?.SaveGame();
+            if (purchaseInProgress)
+            {
+                message = "Hay una compra en curso.";
+                return false;
+            }
+
+            purchaseInProgress = true;
+            try
+            {
+                var economy = EconomyManager.Instance;
+                var save = SaveManager.Instance;
+                int previousCoins = economy.Coins;
+                long previousTime = order.availableAtUtc;
+                var previousStatus = order.status;
+                if (!economy.SpendCoins(ExpressAccelerationCost, CoinSpendSource.Compra))
+                {
+                    message = "El cobro no se pudo completar.";
+                    return false;
+                }
+                order.availableAtUtc = Math.Max(now, previousTime - ExpressSecondsSaved);
+                order.status = PhoneShopPricing.GetStatusAfterTime(order, now);
+                save.MarkDirty();
+                if (!save.SaveGame())
+                {
+                    order.availableAtUtc = previousTime;
+                    order.status = previousStatus;
+                    economy.AddCoins(ExpressAccelerationCost, CoinSource.Reembolso);
+                    save.MarkDirty();
+                    message = "Falló el guardado. Se revirtió el envío express.";
+                    return false;
+                }
+            }
+            finally
+            {
+                purchaseInProgress = false;
+            }
             message = $"¡Envío acelerado -{ExpressSecondsSaved}s! Pagado: {ChileanCurrency.Format(ExpressAccelerationCost)}.";
             return true;
         }
@@ -468,8 +734,8 @@ namespace VillaDelChef.Phone
             long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             order.availableAtUtc = Math.Max(now, order.availableAtUtc - seconds);
             RefreshParcelStates();
-            SaveManager.Instance?.MarkDirty();
-            SaveManager.Instance?.SaveGame();
+            var save1 = SaveManager.Instance; if (save1 != null) save1.MarkDirty();
+            var save2 = SaveManager.Instance; if (save2 != null) save2.SaveGame();
             return true;
         }
 
@@ -479,8 +745,8 @@ namespace VillaDelChef.Phone
             int count = Data.phoneShopOrders.RemoveAll(o => o != null && o.status == PhoneOrderStatus.Entregado);
             if (count > 0)
             {
-                SaveManager.Instance?.MarkDirty();
-                SaveManager.Instance?.SaveGame();
+                var save1 = SaveManager.Instance; if (save1 != null) save1.MarkDirty();
+                var save2 = SaveManager.Instance; if (save2 != null) save2.SaveGame();
             }
             return count;
         }
@@ -497,14 +763,34 @@ namespace VillaDelChef.Phone
         public List<PhoneChatMessage> GetLocalMessages()
         {
             if (!EnsureData(out _)) return new List<PhoneChatMessage>();
+            NormalizePlayerMessageFlags(Data.phoneChatMessages);
             return Data.phoneChatMessages;
         }
 
         public List<PhoneChatMessage> GetMessagesForThread(string threadID)
         {
             if (!EnsureData(out _)) return new List<PhoneChatMessage>();
-            if (string.IsNullOrWhiteSpace(threadID)) return Data.phoneChatMessages;
-            return Data.phoneChatMessages.Where(m => m != null && m.threadID == threadID).ToList();
+            List<PhoneChatMessage> messages = string.IsNullOrWhiteSpace(threadID)
+                ? Data.phoneChatMessages
+                : Data.phoneChatMessages.Where(m => m != null && m.threadID == threadID).ToList();
+            NormalizePlayerMessageFlags(messages);
+            return messages;
+        }
+
+        /// <summary>
+        /// Chats guardados antes del arreglo no marcaban isPlayerMessage. Si el mensaje es local
+        /// y su senderID es el personaje del jugador, se trata como enviado por el jugador.
+        /// </summary>
+        private void NormalizePlayerMessageFlags(List<PhoneChatMessage> messages)
+        {
+            if (messages == null || Data == null || string.IsNullOrWhiteSpace(Data.selectedPlayerCharacterID)) return;
+            for (int i = 0; i < messages.Count; i++)
+            {
+                PhoneChatMessage entry = messages[i];
+                if (entry == null || entry.isPlayerMessage || !entry.localOnly) continue;
+                if (string.Equals(entry.senderID, Data.selectedPlayerCharacterID, StringComparison.OrdinalIgnoreCase))
+                    entry.isPlayerMessage = true;
+            }
         }
 
         public bool SaveLocalMessage(string body, out string message)
@@ -528,6 +814,7 @@ namespace VillaDelChef.Phone
                 threadID = threadID,
                 senderID = Data.selectedPlayerCharacterID,
                 body = body,
+                isPlayerMessage = true,
                 localOnly = true,
                 createdAtUtc = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
             };

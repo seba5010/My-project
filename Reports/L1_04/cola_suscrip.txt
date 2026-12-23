@@ -1,0 +1,2 @@
+13:00 inicia AUDIT_SUSCRIPCIONES intento 1
+13:26 termina AUDIT_SUSCRIPCIONES (exit=0)

@@ -1,0 +1,11 @@
+TAREA VERIF_L6_04 (verificador de cálculo de cámara; NO reescribas código). Responde SOLO con la tabla y el veredicto.
+Código nuevo de la cámara (Codex):
+@Assets/_Projet/Scripts/Input/CameraController2D.cs:20-50
+@Assets/_Projet/Scripts/Input/CameraController2D.cs:120-145
+@Assets/_Projet/Scripts/Input/CameraController2D.cs:405-450
+Supón una pantalla 16:9 (aspect 1.7778) y otra 20:9 (aspect 2.2222). Supón límites urbanos min_x -274.3, max_x 425.1 y que minZoom y maxZoom son los valores por defecto del código.
+Para cada pantalla y para zoom 9 y para el zoom máximo:
+1. media altura visible = orthographicSize; medio ancho = orthographicSize * aspect. Haz cada multiplicación por separado.
+2. Rango permitido del centro X de la cámara tras ClampPosition (min_x + medio ancho .. max_x - medio ancho).
+3. ¿Puede verse fuera de los límites en algún caso? ¿Qué pasa si el medio ancho supera la mitad del ancho del mundo?
+Formato: tabla pantalla | zoom | medio ancho | rango X del centro | ¿se ve fuera? Luego una línea: VEREDICTO OK o ERROR (línea exacta).

@@ -40,6 +40,8 @@ namespace VillaDelChef.Managers
         private Dictionary<string, float> activePerishableTimers = new Dictionary<string, float>();
         private List<ColdStorageItemEntry> coldStorage = new List<ColdStorageItemEntry>();
         private List<StoredPreparedDishEntry> storedDishes = new List<StoredPreparedDishEntry>();
+        private SaveManager boundSaveManager;
+        private bool inventoryEventsBound;
 
         private void Awake()
         {
@@ -54,10 +56,104 @@ namespace VillaDelChef.Managers
             }
         }
 
+        private void OnEnable()
+        {
+            if (Instance == this)
+            {
+                BindSaveManager();
+                BindInventoryEvents();
+            }
+        }
+
+        private void OnDisable()
+        {
+            UnbindInventoryEvents();
+            UnbindSaveManager();
+        }
+
+        private void OnDestroy()
+        {
+            UnbindInventoryEvents();
+            UnbindSaveManager();
+            if (Instance == this) Instance = null;
+        }
+
         private void Start()
         {
+            BindSaveManager();
+            BindInventoryEvents();
             LoadColdStorageFromSave();
             ApplyOfflineSpoilage();
+        }
+
+        private void BindSaveManager()
+        {
+            SaveManager manager = SaveManager.ExistingInstance ?? SaveManager.Instance;
+            if (boundSaveManager == manager) return;
+            UnbindSaveManager();
+            boundSaveManager = manager;
+            if (boundSaveManager != null)
+            {
+                boundSaveManager.OnLoadGame += HandleSaveLoaded;
+            }
+        }
+
+        private void UnbindSaveManager()
+        {
+            if (boundSaveManager != null)
+            {
+                boundSaveManager.OnLoadGame -= HandleSaveLoaded;
+                boundSaveManager = null;
+            }
+        }
+
+        private void BindInventoryEvents()
+        {
+            if (inventoryEventsBound) return;
+            GameEvents.OnInventoryUpdated += HandleInventoryUpdated;
+            inventoryEventsBound = true;
+        }
+
+        private void UnbindInventoryEvents()
+        {
+            if (!inventoryEventsBound) return;
+            GameEvents.OnInventoryUpdated -= HandleInventoryUpdated;
+            inventoryEventsBound = false;
+        }
+
+        private void HandleInventoryUpdated(string itemID, int newCount)
+        {
+            if (newCount > 0 || string.IsNullOrEmpty(itemID)) return;
+            PruneDepletedTimerForItem(itemID);
+        }
+
+        private void PruneDepletedTimerForItem(string itemID)
+        {
+            if (string.IsNullOrEmpty(itemID)) return;
+            if (!activePerishableTimers.ContainsKey(itemID)) return;
+            // Si aún hay stock rastreado (p.ej. queda lote frío), se conserva el contador:
+            // la antigüedad del lote frío se guarda en su entrada de cold storage.
+            if (IsPerishableStillTracked(itemID)) return;
+            activePerishableTimers.Remove(itemID);
+        }
+
+        private void HandleSaveLoaded(SaveData save)
+        {
+            LoadColdStorageFromSaveData(save);
+            GameEvents.TriggerColdStorageUpdated();
+        }
+
+        /// <summary>
+        /// Limpia las colecciones en memoria al iniciar una partida nueva para evitar
+        /// heredar inventario frío o temporizadores de la sesión anterior.
+        /// </summary>
+        public void ResetForNewGame()
+        {
+            checkTimer = 0f;
+            coldStorage.Clear();
+            storedDishes.Clear();
+            activePerishableTimers.Clear();
+            GameEvents.TriggerColdStorageUpdated();
         }
 
         private void Update()
@@ -75,13 +171,19 @@ namespace VillaDelChef.Managers
 
         private void LoadColdStorageFromSave()
         {
+            SaveData save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            LoadColdStorageFromSaveData(save);
+        }
+
+        private void LoadColdStorageFromSaveData(SaveData save)
+        {
+            checkTimer = 0f;
             coldStorage.Clear();
             storedDishes.Clear();
             activePerishableTimers.Clear();
 
-            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            if (save != null)
             {
-                var save = SaveManager.Instance.CurrentSave;
                 if (save.coldStorageInventory != null)
                 {
                     coldStorage.AddRange(save.coldStorageInventory);
@@ -101,7 +203,10 @@ namespace VillaDelChef.Managers
                 {
                     foreach (var entry in save.perishableTrackers)
                     {
-                        activePerishableTimers[entry.itemID] = entry.freshnessTimerSeconds;
+                        if (entry != null && !string.IsNullOrEmpty(entry.itemID))
+                        {
+                            activePerishableTimers[entry.itemID] = entry.freshnessTimerSeconds;
+                        }
                     }
                 }
             }
@@ -140,14 +245,18 @@ namespace VillaDelChef.Managers
 
             if (spoiledCount > 0)
             {
+#if UNITY_EDITOR
                 Debug.Log($"[PreservationManager] Offline spoilage: {spoiledCount} perecederos caducaron mientras estabas fuera.");
-                FloatingTextManager.Instance?.Show($"⚠️ {spoiledCount} alimentos caducaron por falta de frío.", Vector3.up * 1.5f, Color.yellow);
+#endif
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"⚠️ {spoiledCount} alimentos caducaron por falta de frío.", Vector3.up * 1.5f, Color.yellow);
             }
         }
 
         private void TickAmbientSpoilage(float deltaSeconds)
         {
             if (InventoryManager.Instance == null) return;
+
+            PruneDepletedPerishableTimers();
 
             var items = InventoryManager.Instance.GetAllItems();
             List<string> itemsToSpoil = null;
@@ -201,9 +310,18 @@ namespace VillaDelChef.Managers
                     {
                         InventoryManager.Instance.AddItem(spoiledFoodID, amountToSpoil);
                         GameEvents.TriggerFoodSpoiled(spoilID, amountToSpoil);
-                        FloatingTextManager.Instance?.Show($"⚠️ 1x {spoilID} caducó a temp. ambiente", Vector3.up * 1.2f, new Color(1f, 0.5f, 0.2f));
+                        IngredientSO spoiledIng = FindIngredient(spoilID);
+                        string displayName = spoiledIng != null && !string.IsNullOrWhiteSpace(spoiledIng.ingredientName)
+                            ? spoiledIng.ingredientName
+                            : spoilID;
+                        if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"⚠️ 1x {displayName} caducó a temp. ambiente", Vector3.up * 1.2f, new Color(1f, 0.5f, 0.2f));
+#if UNITY_EDITOR
                         Debug.LogWarning($"[PreservationManager] {spoilID} caducó por estar a temperatura ambiente sin congelar/refrigerar.");
+#endif
                     }
+                    // Si el lote quedó agotado, se limpia su contador: la siguiente compra
+                    // del mismo id no debe heredar la antigüedad de un lote ya consumido.
+                    if (!IsPerishableStillTracked(spoilID)) activePerishableTimers.Remove(spoilID);
                 }
                 SyncToSave();
             }
@@ -218,7 +336,7 @@ namespace VillaDelChef.Managers
             if (string.IsNullOrEmpty(rawIngredientID) || amount <= 0) return false;
             if (InventoryManager.Instance == null || InventoryManager.Instance.GetItemCount(rawIngredientID) < amount)
             {
-                FloatingTextManager.Instance?.Show("No tienes suficientes ingredientes para lavar", Vector3.zero, Color.red);
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show("No tienes suficientes ingredientes para lavar", Vector3.zero, Color.red);
                 return false;
             }
 
@@ -229,7 +347,7 @@ namespace VillaDelChef.Managers
             if (targetWashed == null)
             {
                 // Fallback convention: if target is already washed or no variant, cannot wash
-                FloatingTextManager.Instance?.Show("Este ingrediente no requiere lavado", Vector3.zero, Color.white);
+                if (FloatingTextManager.Instance is var floatingTextManagerRef2 && floatingTextManagerRef2 != null) floatingTextManagerRef2.Show("Este ingrediente no requiere lavado", Vector3.zero, Color.white);
                 return false;
             }
 
@@ -241,9 +359,9 @@ namespace VillaDelChef.Managers
                 activePerishableTimers[targetWashed.ingredientID] = 0f;
 
                 // Hygiene & culinary reward
-                ProgressionManager.Instance?.AddExperience(5 * amount);
+                if (ProgressionManager.Instance is var progressionManagerRef && progressionManagerRef != null) progressionManagerRef.AddExperience(5 * amount);
                 GameEvents.TriggerFoodWashed(rawIngredientID, targetWashed.ingredientID, amount);
-                FloatingTextManager.Instance?.Show($"✨ ¡{targetWashed.ingredientName} Lavado! (+Higiene & Frescura)", Vector3.up * 1.2f, new Color(0.2f, 0.8f, 1f));
+                if (FloatingTextManager.Instance is var floatingTextManagerRef3 && floatingTextManagerRef3 != null) floatingTextManagerRef3.Show($"✨ ¡{targetWashed.ingredientName} Lavado! (+Higiene & Frescura)", Vector3.up * 1.2f, new Color(0.2f, 0.8f, 1f));
                 SyncToSave();
                 return true;
             }
@@ -256,7 +374,7 @@ namespace VillaDelChef.Managers
             if (string.IsNullOrEmpty(ingredientID) || amount <= 0) return false;
             if (InventoryManager.Instance == null || InventoryManager.Instance.GetItemCount(ingredientID) < amount)
             {
-                FloatingTextManager.Instance?.Show("No tienes suficientes ingredientes", Vector3.zero, Color.red);
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show("No tienes suficientes ingredientes", Vector3.zero, Color.red);
                 return false;
             }
 
@@ -273,9 +391,9 @@ namespace VillaDelChef.Managers
                     activePerishableTimers.Remove(ingredientID);
                     activePerishableTimers[targetFrozen.ingredientID] = 0f; // Frozen stops decay
 
-                    ProgressionManager.Instance?.AddExperience(4 * amount);
+                    if (ProgressionManager.Instance is var progressionManagerRef && progressionManagerRef != null) progressionManagerRef.AddExperience(4 * amount);
                     GameEvents.TriggerFoodFrozen(ingredientID, targetFrozen.ingredientID, amount);
-                    FloatingTextManager.Instance?.Show($"❄️ ¡{targetFrozen.ingredientName} Congelado! (Preservación 100%)", Vector3.up * 1.2f, new Color(0.5f, 0.9f, 1f));
+                    if (FloatingTextManager.Instance is var floatingTextManagerRef2 && floatingTextManagerRef2 != null) floatingTextManagerRef2.Show($"❄️ ¡{targetFrozen.ingredientName} Congelado! (Preservación 100%)", Vector3.up * 1.2f, new Color(0.5f, 0.9f, 1f));
                     SyncToSave();
                     return true;
                 }
@@ -300,7 +418,7 @@ namespace VillaDelChef.Managers
             IngredientSO frozenIng = FindIngredient(frozenIngredientID);
             if (frozenIng == null) return false;
 
-            IngredientSO targetThawed = frozenIng.thawedVariant ?? frozenIng.previousStage;
+            IngredientSO targetThawed = (frozenIng.thawedVariant != null ? frozenIng.thawedVariant : frozenIng.previousStage);
             if (targetThawed == null) return false;
 
             if (InventoryManager.Instance.RemoveItem(frozenIngredientID, amount))
@@ -309,7 +427,7 @@ namespace VillaDelChef.Managers
                 activePerishableTimers[targetThawed.ingredientID] = 0f; // Freshly thawed
 
                 GameEvents.TriggerFoodThawed(frozenIngredientID, targetThawed.ingredientID, amount);
-                FloatingTextManager.Instance?.Show($"💧 {targetThawed.ingredientName} Descongelado listo para cocinar", Vector3.up * 1.2f, Color.white);
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"💧 {targetThawed.ingredientName} Descongelado listo para cocinar", Vector3.up * 1.2f, Color.white);
                 SyncToSave();
                 return true;
             }
@@ -325,12 +443,21 @@ namespace VillaDelChef.Managers
                 return false;
             }
 
+            var existing = coldStorage.Find(e => e.itemID == itemID && e.isFrozen == asFrozen);
+            if (existing != null && existing.amount > int.MaxValue - amount)
+            {
+                return false;
+            }
+
+            // Capturar antes de RemoveItem: al retirar del inventario puede dispararse
+            // OnInventoryUpdated y podar el contador compartido si el stock ambiental llega a 0.
+            float timerAge = activePerishableTimers.TryGetValue(itemID, out float t) ? t : 0f;
             if (InventoryManager.Instance.RemoveItem(itemID, amount))
             {
-                var existing = coldStorage.Find(e => e.itemID == itemID && e.isFrozen == asFrozen);
                 if (existing != null)
                 {
                     existing.amount += amount;
+                    if (timerAge > existing.freshnessTimerSeconds) existing.freshnessTimerSeconds = timerAge;
                 }
                 else
                 {
@@ -339,14 +466,19 @@ namespace VillaDelChef.Managers
                         itemID = itemID,
                         amount = amount,
                         isFrozen = asFrozen,
-                        storedTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
+                        storedTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
+                        freshnessTimerSeconds = timerAge
                     });
                 }
 
-                activePerishableTimers.Remove(itemID);
+                // La refrigeración solo ralentiza la descomposición: se conserva la
+                // antigüedad acumulada del lote para que guardarlo no reinicie su vida.
+                // Además se guarda la antigüedad en la entrada fría para que, si una unidad
+                // ambiental del mismo id caduca y resetea el contador compartido, el lote
+                // frío no salga "fresco" al retirarlo.
                 SyncToSave();
                 GameEvents.TriggerColdStorageUpdated();
-                FloatingTextManager.Instance?.Show($"❄️ Guardado en Refrigerador (+Frío)", Vector3.up * 1.2f, Color.cyan);
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"❄️ Guardado en Refrigerador (+Frío)", Vector3.up * 1.2f, Color.cyan);
                 return true;
             }
 
@@ -357,24 +489,46 @@ namespace VillaDelChef.Managers
         {
             if (string.IsNullOrEmpty(itemID) || amount <= 0) return false;
 
-            var existing = coldStorage.Find(e => e.itemID == itemID);
-            if (existing == null || existing.amount < amount) return false;
+            var existing = coldStorage.Find(e => e.itemID == itemID && e.amount >= amount);
+            if (!TryRetrieveFromColdEntry(existing, amount)) return false;
 
-            existing.amount -= amount;
-            if (existing.amount <= 0)
+            if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"📦 Retirado del Refrigerador", Vector3.up * 1.2f, Color.white);
+            return true;
+        }
+
+        private bool TryRetrieveFromColdEntry(ColdStorageItemEntry entry, int amount)
+        {
+            if (entry == null || amount <= 0 || entry.amount < amount || InventoryManager.Instance == null) return false;
+
+            var inventory = InventoryManager.Instance;
+            if (inventory.GetItemCount(entry.itemID) > int.MaxValue - amount) return false;
+
+            // AddItem publica OnInventoryUpdated antes de retornar. Reservar antes
+            // para que otro retiro desde un listener no use las mismas unidades.
+            float coldAge = entry.freshnessTimerSeconds;
+            entry.amount -= amount;
+            if (!inventory.AddItem(entry.itemID, amount, out int added) || added != amount)
             {
-                coldStorage.Remove(existing);
+                if (added > 0) inventory.RemoveItem(entry.itemID, added);
+                entry.amount += amount;
+                return false;
             }
+            if (entry.amount == 0) coldStorage.Remove(entry);
 
-            if (InventoryManager.Instance != null)
+            // El frío no reinicia el contador: al retirar se conserva la antigüedad
+            // guardada del lote frío. Si el contador compartido actual es menor (p.ej.
+            // fue reseteado por caducidad de otra unidad ambiental), se usa la mayor.
+            if (activePerishableTimers.TryGetValue(entry.itemID, out float currentAge))
             {
-                InventoryManager.Instance.AddItem(itemID, amount);
-                activePerishableTimers[itemID] = 0f; // Fresh when retrieved
+                if (coldAge > currentAge) activePerishableTimers[entry.itemID] = coldAge;
+            }
+            else
+            {
+                activePerishableTimers[entry.itemID] = coldAge;
             }
 
             SyncToSave();
             GameEvents.TriggerColdStorageUpdated();
-            FloatingTextManager.Instance?.Show($"📦 Retirado del Refrigerador", Vector3.up * 1.2f, Color.white);
             return true;
         }
 
@@ -383,15 +537,15 @@ namespace VillaDelChef.Managers
             if (InventoryManager.Instance == null) return false;
             if (InventoryManager.Instance.GetItemCount(spoiledFoodID) < spoiledRequired)
             {
-                FloatingTextManager.Instance?.Show($"Necesitas al menos {spoiledRequired}x comida descompuesta para compost", Vector3.zero, Color.yellow);
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"Necesitas al menos {spoiledRequired}x comida descompuesta para compost", Vector3.zero, Color.yellow);
                 return false;
             }
 
             if (InventoryManager.Instance.RemoveItem(spoiledFoodID, spoiledRequired))
             {
                 InventoryManager.Instance.AddItem(organicFertilizerID, 1);
-                ProgressionManager.Instance?.AddExperience(15);
-                FloatingTextManager.Instance?.Show("🌱 ¡Compost Orgánico Creado! (+1 Fertilizante)", Vector3.up * 1.2f, new Color(0.4f, 0.9f, 0.3f));
+                if (ProgressionManager.Instance is var progressionManagerRef && progressionManagerRef != null) progressionManagerRef.AddExperience(15);
+                if (FloatingTextManager.Instance is var floatingTextManagerRef2 && floatingTextManagerRef2 != null) floatingTextManagerRef2.Show("🌱 ¡Compost Orgánico Creado! (+1 Fertilizante)", Vector3.up * 1.2f, new Color(0.4f, 0.9f, 0.3f));
                 SyncToSave();
                 return true;
             }
@@ -537,8 +691,10 @@ namespace VillaDelChef.Managers
             GameEvents.TriggerColdStorageUpdated();
 
             string modeLabel = asFrozen ? "🧊 Ultracongelador (Detenido al 100%)" : "❄️ Refrigerador (Frío listo para microondas)";
-            FloatingTextManager.Instance?.Show($"❄️ ¡{dish.recipeData.recipeName} guardado en {modeLabel}!", Vector3.up * 1.5f, Color.cyan);
+            if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"❄️ ¡{dish.recipeData.recipeName} guardado en {modeLabel}!", Vector3.up * 1.5f, Color.cyan);
+#if UNITY_EDITOR
             Debug.Log($"[PreservationManager] Platillo {dish.recipeData.recipeName} conservado en frío exitosamente.");
+#endif
 
             Destroy(dish.gameObject);
             return true;
@@ -564,8 +720,10 @@ namespace VillaDelChef.Managers
             {
                 Vector3 noticePos = spawnPoint != null ? spawnPoint.position :
                     (VillaDelChef.Restaurant.DeliveryCounter.Instance != null ? VillaDelChef.Restaurant.DeliveryCounter.Instance.transform.position + new Vector3(0f, 0.5f, 0f) : Vector3.zero);
-                FloatingTextManager.Instance?.Show("⚠️ ¡Mostrador de entrega lleno! Libera un espacio primero.", noticePos, Color.yellow);
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show("⚠️ ¡Mostrador de entrega lleno! Libera un espacio primero.", noticePos, Color.yellow);
+#if UNITY_EDITOR
                 Debug.LogWarning("[PreservationManager] No se puede recalentar el platillo: el mostrador de entrega no tiene espacio disponible.");
+#endif
                 return null;
             }
 
@@ -603,7 +761,7 @@ namespace VillaDelChef.Managers
             }
 
             GameEvents.TriggerDishReheated(recipe, entry.isFrozen);
-            FloatingTextManager.Instance?.Show($"♨️ ¡{recipe.recipeName} Recalentado al Vapor!", spawnPos + Vector3.up * 1.0f, new Color(1f, 0.65f, 0.2f));
+            if (FloatingTextManager.Instance is var floatingTextManagerRef2 && floatingTextManagerRef2 != null) floatingTextManagerRef2.Show($"♨️ ¡{recipe.recipeName} Recalentado al Vapor!", spawnPos + Vector3.up * 1.0f, new Color(1f, 0.65f, 0.2f));
 
             return newDish;
         }
@@ -616,18 +774,18 @@ namespace VillaDelChef.Managers
             IngredientSO frozenIng = FindIngredient(frozenIngredientID);
             if (frozenIng == null) return false;
 
-            IngredientSO targetThawed = frozenIng.thawedVariant ?? frozenIng.previousStage;
+            IngredientSO targetThawed = (frozenIng.thawedVariant != null ? frozenIng.thawedVariant : frozenIng.previousStage);
             if (targetThawed == null)
             {
                 string baseId = frozenIngredientID.Replace("_congelado", "").Replace("_congelada", "");
                 targetThawed = FindIngredient(baseId);
                 if (targetThawed == null)
                 {
-                    if (baseId.Contains("vacuno")) targetThawed = FindIngredient("ing_carne_vacuno") ?? FindIngredient("ing_meat");
+                    if (baseId.Contains("vacuno")) targetThawed = (FindIngredient("ing_carne_vacuno") is var ingredientSORef2 && ingredientSORef2 != null ? ingredientSORef2 : FindIngredient("ing_meat"));
                     else if (baseId.Contains("cerdo")) targetThawed = FindIngredient("ing_carne_cerdo");
                     else if (baseId.Contains("pollo")) targetThawed = FindIngredient("ing_carne_pollo");
-                    else if (baseId.Contains("papa")) targetThawed = FindIngredient("ing_potato") ?? FindIngredient("ing_papa");
-                    else if (baseId.Contains("lettuce")) targetThawed = FindIngredient("ing_lettuce_cosechada") ?? FindIngredient("ing_lettuce");
+                    else if (baseId.Contains("papa")) targetThawed = (FindIngredient("ing_potato") is var ingredientSORef3 && ingredientSORef3 != null ? ingredientSORef3 : FindIngredient("ing_papa"));
+                    else if (baseId.Contains("lettuce")) targetThawed = (FindIngredient("ing_lettuce_cosechada") is var ingredientSORef4 && ingredientSORef4 != null ? ingredientSORef4 : FindIngredient("ing_lettuce"));
                 }
             }
             if (targetThawed == null) return false;
@@ -638,7 +796,7 @@ namespace VillaDelChef.Managers
                 activePerishableTimers[targetThawed.ingredientID] = 0f;
 
                 GameEvents.TriggerFoodDefrostedInMicrowave(frozenIngredientID, targetThawed.ingredientID);
-                FloatingTextManager.Instance?.Show($"⚡ ¡{targetThawed.ingredientName} Descongelado!", Vector3.up * 1.2f, new Color(0.2f, 0.9f, 1f));
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"⚡ ¡{targetThawed.ingredientName} Descongelado!", Vector3.up * 1.2f, new Color(0.2f, 0.9f, 1f));
                 SyncToSave();
                 return true;
             }
@@ -651,29 +809,61 @@ namespace VillaDelChef.Managers
         {
             long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();GetStoredDishes();entry=storedDishes.Find(e=>e.storageID==id);if(!CanReheatPreparedDish(entry,now)){entry=null;return false;}
             // CanReheatPreparedDish rechaza congelados y descongelación incompleta.
-            storedDishes.Remove(entry);SyncToSave();SaveManager.Instance?.MarkDirty();GameEvents.TriggerColdStorageUpdated();return true;
+            storedDishes.Remove(entry);SyncToSave();if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();GameEvents.TriggerColdStorageUpdated();return true;
         }
         public bool HasColdItem(string id,bool frozen,int amount)=>coldStorage.Exists(e=>e.itemID==id&&e.isFrozen==frozen&&e.amount>=amount);
         public bool RetrieveColdItemForProduction(string id,bool frozen,int amount)
         {
             if(InventoryManager.Instance==null||amount<=0)return false;
-            var e=coldStorage.Find(x=>x.itemID==id&&x.isFrozen==frozen&&x.amount>=amount);if(e==null)return false;
-            e.amount-=amount;if(e.amount==0)coldStorage.Remove(e);
-            InventoryManager.Instance.AddItem(id,amount);activePerishableTimers[id]=0;SyncToSave();SaveManager.Instance?.MarkDirty();GameEvents.TriggerColdStorageUpdated();return true;
+            var e=coldStorage.Find(x=>x.itemID==id&&x.isFrozen==frozen&&x.amount>=amount);
+            if(!TryRetrieveFromColdEntry(e,amount))return false;
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
+            return true;
         }
         public void NotifyProductionOutput(Cooking.ApplianceOperationKind kind,string source,string target,int amount,bool awardExperience=true)
         {
             activePerishableTimers[target]=0;
-            switch(kind){case Cooking.ApplianceOperationKind.Wash:if(awardExperience)ProgressionManager.Instance?.AddExperience(5*amount);GameEvents.TriggerFoodWashed(source,target,amount);break;
-            case Cooking.ApplianceOperationKind.Freeze:if(awardExperience)ProgressionManager.Instance?.AddExperience(4*amount);GameEvents.TriggerFoodFrozen(source,target,amount);break;
+            switch(kind){case Cooking.ApplianceOperationKind.Wash:if(awardExperience){ if (ProgressionManager.Instance is var progressionManagerRef && progressionManagerRef != null) progressionManagerRef.AddExperience(5*amount); }GameEvents.TriggerFoodWashed(source,target,amount);break;
+            case Cooking.ApplianceOperationKind.Freeze:if(awardExperience){ if (ProgressionManager.Instance is var progressionManagerRef2 && progressionManagerRef2 != null) progressionManagerRef2.AddExperience(4*amount); }GameEvents.TriggerFoodFrozen(source,target,amount);break;
             case Cooking.ApplianceOperationKind.Defrost:GameEvents.TriggerFoodThawed(source,target,amount);break;}
-            SyncToSave();SaveManager.Instance?.MarkDirty();
+            SyncToSave();if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
         }
 
         private IngredientSO FindIngredient(string itemID)
         {
             if (string.IsNullOrEmpty(itemID)) return null;
             return Resources.Load<IngredientSO>($"Ingredients/{itemID}");
+        }
+
+        /// <summary>
+        /// ¿El identificador sigue existiendo, sea en inventario o conservado en frío?
+        /// Los lotes refrigerados conservan su contador de antigüedad y no deben purgarse.
+        /// </summary>
+        private bool IsPerishableStillTracked(string itemID)
+        {
+            if (InventoryManager.Instance != null && InventoryManager.Instance.GetItemCount(itemID) > 0) return true;
+            return coldStorage.Exists(entry => entry.itemID == itemID && entry.amount > 0);
+        }
+
+        /// <summary>
+        /// Limpia los contadores de perecederos cuyo stock llegó a cero (consumido o
+        /// caducado) para que la siguiente compra del mismo id no se eche a perder antes
+        /// de tiempo heredando la antigüedad de un lote agotado.
+        /// </summary>
+        private void PruneDepletedPerishableTimers()
+        {
+            if (activePerishableTimers.Count == 0) return;
+
+            List<string> depletedIDs = null;
+            foreach (var pair in activePerishableTimers)
+            {
+                if (IsPerishableStillTracked(pair.Key)) continue;
+                if (depletedIDs == null) depletedIDs = new List<string>();
+                depletedIDs.Add(pair.Key);
+            }
+
+            if (depletedIDs == null) return;
+            foreach (string id in depletedIDs) activePerishableTimers.Remove(id);
         }
 
         public void SyncToSave()

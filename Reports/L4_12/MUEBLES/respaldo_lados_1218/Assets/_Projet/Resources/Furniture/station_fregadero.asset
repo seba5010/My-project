@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6af216b743840d4f9c0b491c9ca90f5, type: 3}
+  m_Name: station_fregadero
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.FurnitureSO
+  furnitureID: station_fregadero
+  furnitureName: Fregadero Doble
+  category: 2
+  shopIcon: {fileID: 21300000, guid: 7c225309033b02b4bbf5d9c88f80144a, type: 3}
+  prefab: {fileID: 0}
+  useExplicitCraftStation: 0
+  craftStationType: 0
+  useExplicitCookingStation: 0
+  cookingStationType: 0
+  requiresWorkSurface: 0
+  workSurfaceSlots: 0
+  kitchenUtility: 
+  sockets:
+  - id: cubierta_izq
+    kind: 0
+    localPos: {x: -0.42, y: 0.24}
+    sortingOffset: 1
+  - id: cubierta_der
+    kind: 0
+    localPos: {x: 0.42, y: 0.24}
+    sortingOffset: 1
+  allowedZones: 00000000i
+  useKitchenModules: 1
+  kitchenModuleWidth: 2
+  kitchenModuleDepth: 1
+  sizeX: 2
+  sizeY: 2
+  maxDinersCapacity: 4
+  spriteFront: {fileID: 0}
+  spriteBack: {fileID: 0}
+  spriteSideRight: {fileID: 0}
+  spriteSideLeft: {fileID: 0}
+  cost: 15940
+  sellPrice: 7970
+  unlockLevel: 1
+  comfortRating: 6
+  description: "Estaci\xF3n de lavado con agua fresca para higienizar verduras de la huerta."

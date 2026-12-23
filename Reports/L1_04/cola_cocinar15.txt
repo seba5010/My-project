@@ -1,0 +1,2 @@
+15:14 inicia AUDIT_COCINA_R15 intento 1
+15:30 termina AUDIT_COCINA_R15 (exit=0)

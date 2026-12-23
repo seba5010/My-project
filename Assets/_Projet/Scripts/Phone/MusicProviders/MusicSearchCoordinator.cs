@@ -70,16 +70,30 @@ namespace VillaDelChef.Phone.MusicProviders
 
                     pending++;
                     IMusicProvider current = provider;
+                    IEnumerator operation = RunProvider(current,
+                        new MusicSearchRequest { query = query, isCancelled = cancelled },
+                        response =>
+                        {
+                            responses.Add(response ?? new MusicProviderResult());
+                            pending--;
+                            if (!IsCancelled(cancelled)) Report(progress, responses, query);
+                        });
+                    // En EditMode el host no ejecuta corrutinas hijas. Avanzarlas con Search.
+                    if (!Application.isPlaying)
+                    {
+                        using (operation as IDisposable)
+                        {
+                            while (operation.MoveNext())
+                            {
+                                if (IsCancelled(cancelled)) yield break;
+                                yield return operation.Current;
+                            }
+                        }
+                        continue;
+                    }
                     try
                     {
-                        Coroutine handle = host.StartCoroutine(RunProvider(current,
-                            new MusicSearchRequest { query = query, isCancelled = cancelled },
-                            response =>
-                            {
-                                responses.Add(response ?? new MusicProviderResult());
-                                pending--;
-                                if (!IsCancelled(cancelled)) Report(progress, responses, query);
-                            }));
+                        Coroutine handle = host.StartCoroutine(operation);
                         handles.Add(handle);
                         running.Add(handle);
                     }

@@ -1,0 +1,65 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:40px;width:1000px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:14px #3b2418;paint-order:stroke fill;text-shadow:0 10px 0 #24140b;line-height:1.05}
+.plate{position:absolute;left:0;padding:20px 46px 20px 54px;display:inline-flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 36px 36px 0;color:#fff4dc;
+ font-size:56px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.38)}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:30px;
+ padding:16px 28px;font-size:40px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.frame-box{position:absolute;left:40px;width:1000px;height:780px;border:8px solid #f2b33d;border-radius:28px;
+ overflow:hidden;background:#0e0805;box-shadow:0 16px 0 rgba(0,0,0,.45)}
+</style>
+  <div id="root" data-composition-id="cocina" data-width="1080" data-height="1920" data-duration="7.02"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="co-bg" class="clip abs" data-start="0" data-duration="7.02" data-track-index="0" style="inset:0;background:radial-gradient(circle at 50% 45%,#3b2418,#140c08 82%)"></div>
+    <div id="co-m1-wrap" class="clip abs" data-start="0.00" data-duration="3.51" data-track-index="2" style="left:20px;top:200px;width:1040px;height:1150px;border:8px solid #f2b33d;border-radius:28px;z-index:4;overflow:hidden">
+      <img id="co-m1" class="abs pix" src="assets/fallbacks/g02_cocina.png" style="left:0;top:0;width:100%;height:100%;object-fit:cover">
+    </div>
+    <div id="co-m2-wrap" class="clip abs" data-start="3.51" data-duration="3.51" data-track-index="2" style="left:20px;top:200px;width:1040px;height:1150px;border:8px solid #e0533c;border-radius:28px;z-index:4;overflow:hidden">
+      <img id="co-m2" class="abs pix" src="assets/fallbacks/g03_impacientes.png" style="left:0;top:0;width:100%;height:100%;object-fit:cover">
+    </div>
+    <div id="co-p1" class="plate clip" data-start="0.02" data-duration="3.49" data-track-index="3" style="top:118px;z-index:12">COCINA AL TOQUE</div>
+    <div id="co-sub1" class="big clip" data-start="0.39" data-duration="3.12" data-track-index="4" style="top:1410px;font-size:88px;color:#f2b33d;z-index:8">HORNEA, FRÍE Y ASA</div>
+    <div id="co-sub1b" class="big clip" data-start="0.78" data-duration="2.73" data-track-index="5" style="top:1545px;font-size:56px;color:#fff4dc;z-index:8">¡A TODA VELOCIDAD!</div>
+    <div id="co-p2" class="plate clip" data-start="3.51" data-duration="3.51" data-track-index="3" style="top:118px;border-color:#e0533c;z-index:12">¡NO LOS HAGAS ESPERAR!</div>
+    <div id="co-sub2" class="big clip" data-start="3.90" data-duration="3.12" data-track-index="4" style="top:1410px;font-size:88px;color:#ff8a6a;z-index:8">LA PACIENCIA BAJA</div>
+    <div id="co-sub2b" class="big clip" data-start="4.29" data-duration="2.73" data-track-index="5" style="top:1545px;font-size:58px;color:#f2b33d;z-index:8">¡ATIENDE YA!</div>
+
+    <div id="co-fl-351" class="clip abs" data-start="3.51" data-duration="0.22" data-track-index="10" style="inset:0;z-index:80;pointer-events:none">
+      <div id="co-fl-351-in" class="abs" style="inset:0;background:#ffffff"></div>
+    </div>
+    <div id="co-wipe" class="clip abs" data-start="0" data-duration="0.42" data-track-index="9" style="left:-200px;top:0;width:1500px;height:1920px;z-index:60">
+      <div class="abs" style="inset:0;background:#3b2418;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)"></div>
+      <div class="abs" style="inset:0;background:#1f5c5a;clip-path:polygon(14% 0,44% 0,30% 100%,0 100%)"></div>
+      <div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(43% 0,45% 0,31% 100%,29% 100%)"></div>
+    </div>
+    <div id="co-fl-0" class="clip abs" data-start="0.00" data-duration="0.22" data-track-index="10" style="inset:0;z-index:80;pointer-events:none">
+      <div id="co-fl-0-in" class="abs" style="inset:0;background:#ffffff"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#co-m1", {scale:1.24}, {scale:1.02, duration:0.26, ease:"expo.out", transformOrigin:"42% 62%"}, 0.00);
+    tl.to("#co-m1", {scale:1.16, duration:3.25, ease:"none", transformOrigin:"42% 62%"}, 0.26);
+    tl.fromTo("#co-m2", {scale:1.24}, {scale:1.02, duration:0.26, ease:"expo.out", transformOrigin:"50% 48%"}, 3.51);
+    tl.to("#co-m2", {scale:1.12, duration:3.25, ease:"none", transformOrigin:"50% 48%"}, 3.77);
+    tl.fromTo("#co-p1", {x:-900, scale:0.9}, {x:0, scale:1, duration:0.38, ease:"back.out(1.5)"}, 0.02);
+    tl.to("#co-p1", {x:-900, duration:0.22, ease:"power2.in"}, 3.30);
+    tl.fromTo("#co-sub1", {y:55, scale:0.78, opacity:0}, {y:0, scale:1, opacity:1, duration:0.38, ease:"back.out(2.2)"}, 0.39);
+    tl.fromTo("#co-sub1b", {y:40, scale:0.78, opacity:0}, {y:0, scale:1, opacity:1, duration:0.38, ease:"back.out(2.2)"}, 0.78);
+    tl.fromTo("#co-p2", {x:-900, scale:0.9}, {x:0, scale:1, duration:0.38, ease:"back.out(1.5)"}, 3.51);
+    tl.fromTo("#co-sub2", {scale:2.0, y:-28, opacity:0}, {scale:1, y:0, opacity:1, duration:0.34, ease:"back.out(2.2)"}, 3.90);
+    tl.fromTo("#co-sub2b", {y:40, scale:0.78, opacity:0}, {y:0, scale:1, opacity:1, duration:0.38, ease:"back.out(2.2)"}, 4.29);
+
+    tl.fromTo("#co-fl-351-in", {opacity:0.92}, {opacity:0, duration:0.20, ease:"power2.out"}, 3.51);
+    tl.fromTo("#co-wipe", {x:0}, {x:1600, duration:0.4, ease:"power3.in"}, 0.02);
+    tl.fromTo("#co-fl-0-in", {opacity:0.92}, {opacity:0, duration:0.20, ease:"power2.out"}, 0.00);
+    window.__timelines["cocina"] = tl;
+  </script>
+</template>

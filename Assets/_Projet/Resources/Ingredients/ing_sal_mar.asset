@@ -16,8 +16,8 @@ MonoBehaviour:
   ingredientName: Sal de Mar
   icon: {fileID: 21300000, guid: 676b4bb7901e7408564eb63379811145, type: 3}
   category: 0
-  baseBuyPrice: 8
-  baseSellPrice: 2
+  buyPrice: 8
+  sellPrice: 2
   unlockedByDefault: 1
   requiredLevel: 1
   maxStackSize: 99

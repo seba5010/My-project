@@ -25,7 +25,6 @@ namespace VillaDelChef.Restaurant
         public float autoCloseDelay = 0.4f;
 
         private SpriteRenderer _sr;
-        private AudioSource _audioSource;
         private WorldObjectJuice _juice;
         private int _occupantCount = 0;
         private Coroutine _closeCoroutine;
@@ -39,19 +38,14 @@ namespace VillaDelChef.Restaurant
             _juice = GetComponent<WorldObjectJuice>();
             if (_juice == null) _juice = gameObject.AddComponent<WorldObjectJuice>();
 
-            _audioSource = GetComponent<AudioSource>();
-            if (_audioSource == null)
-            {
-                _audioSource = gameObject.AddComponent<AudioSource>();
-                _audioSource.playOnAwake = false;
-                _audioSource.spatialBlend = 0f; // 2D sound
-                _audioSource.volume = 0.85f;
-            }
+            // F5 (L4_12): los SFX de puerta se reproducen a través de AudioManager
+            // (PlayDoorOpen/PlayDoorClose) para respetar el volumen guardado de Efectos
+            // y la pausa del menú. Ya no se crea un AudioSource paralelo a volumen fijo.
 
             // Auto-resolución de sprites si no fueron asignados en el Inspector
             if (spriteClosed == null)
             {
-                spriteClosed = _sr.sprite ?? Resources.Load<Sprite>("Decorations/door_restaurant_double");
+                spriteClosed = (_sr.sprite is var spriteRef && spriteRef != null ? spriteRef : Resources.Load<Sprite>("Decorations/door_restaurant_double"));
             }
             if (spriteOpen == null)
             {
@@ -59,12 +53,12 @@ namespace VillaDelChef.Restaurant
                 string openName = closedName.Replace("_closed", "_open");
                 if (!openName.EndsWith("_open")) openName += "_open";
 
-                spriteOpen = Resources.Load<Sprite>($"Decorations/{openName}") ?? Resources.Load<Sprite>(openName);
+                spriteOpen = (Resources.Load<Sprite>($"Decorations/{openName}") is var spriteRef2 && spriteRef2 != null ? spriteRef2 : Resources.Load<Sprite>(openName));
 #if UNITY_EDITOR
                 if (spriteOpen == null)
                 {
-                    spriteOpen = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/_Projet/Art/Construction/Doors/{openName}.png")
-                                 ?? UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/_Projet/Art/Environment/Decorations/{openName}.png");
+                    spriteOpen = (UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/_Projet/Art/Construction/Doors/{openName}.png") is var spriteRef3 && spriteRef3 != null ? spriteRef3
+                                 : UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/_Projet/Art/Environment/Decorations/{openName}.png"));
                 }
 #endif
                 if (spriteOpen == null)
@@ -129,6 +123,9 @@ namespace VillaDelChef.Restaurant
         public float proximityDetectionRadius = 2.2f;
         private float _proximityScanTimer = 0f;
         private bool _proximityOccupant = false;
+        // Caché del fallback de jugador: este sondeo corre cada 0.12 s y
+        // FindAnyObjectByType recorre la escena completa. Se invalida solo.
+        private Characters.PlayerController _cachedPlayer = null;
 
         private void Update()
         {
@@ -146,7 +143,19 @@ namespace VillaDelChef.Restaurant
             bool anyNear = false;
 
             // 1. Jugador
-            var player = Characters.PlayerController.Instance ?? FindAnyObjectByType<Characters.PlayerController>();
+            var player = Characters.PlayerController.Instance;
+            if (player == null)
+            {
+                // Fallback cacheado: solo se re-escanea la escena si no hay caché o si
+                // el jugador cacheado dejó de estar activo (mismos criterios que
+                // FindAnyObjectByType, que ignora objetos inactivos). La comparación
+                // de nulo de Unity invalida la caché automáticamente al destruirse.
+                if (_cachedPlayer == null || !_cachedPlayer.isActiveAndEnabled)
+                {
+                    _cachedPlayer = FindAnyObjectByType<Characters.PlayerController>();
+                }
+                player = _cachedPlayer;
+            }
             if (player != null && Vector2.Distance(pos, player.transform.position) <= proximityDetectionRadius)
             {
                 anyNear = true;
@@ -270,11 +279,9 @@ namespace VillaDelChef.Restaurant
                 _juice.Punch(0.08f, 0.25f);
             }
 
-            if (sfxDoorOpen != null && _audioSource != null)
-            {
-                _audioSource.pitch = Random.Range(0.96f, 1.04f);
-                _audioSource.PlayOneShot(sfxDoorOpen, 0.9f);
-            }
+            // F5 (L4_12): vía centralizada de AudioManager (respeta volumen de Efectos y pausa).
+            // Micro-variación de tono recuperada del camino anterior (Random.Range(0.96f, 1.04f)).
+            VillaDelChef.Managers.AudioManager.ExistingInstance?.PlayDoorOpen(pitch: Random.Range(0.96f, 1.04f));
         }
 
         public void CloseDoor()
@@ -290,11 +297,9 @@ namespace VillaDelChef.Restaurant
                 _juice.Punch(0.05f, 0.20f);
             }
 
-            if (sfxDoorClose != null && _audioSource != null)
-            {
-                _audioSource.pitch = Random.Range(0.96f, 1.04f);
-                _audioSource.PlayOneShot(sfxDoorClose, 0.85f);
-            }
+            // F5 (L4_12): vía centralizada de AudioManager (respeta volumen de Efectos y pausa).
+            // Micro-variación de tono recuperada del camino anterior (Random.Range(0.96f, 1.04f)).
+            VillaDelChef.Managers.AudioManager.ExistingInstance?.PlayDoorClose(pitch: Random.Range(0.96f, 1.04f));
         }
 
         private IEnumerator DelayedClose()

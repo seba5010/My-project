@@ -70,6 +70,11 @@ namespace VillaDelChef.Editor
 
                     if (quest.questID != mission.id) { quest.questID = mission.id; dirty = true; }
                     if (quest.title != mission.title) { quest.title = mission.title; dirty = true; }
+                    if (mission.hintText != null && quest.hintText != mission.hintText)
+                    {
+                        quest.hintText = mission.hintText;
+                        dirty = true;
+                    }
                     if (quest.description != mission.description) { quest.description = mission.description; dirty = true; }
                     if (quest.questType != mission.questType) { quest.questType = mission.questType; dirty = true; }
                     if (quest.targetID != mission.targetID) { quest.targetID = mission.targetID; dirty = true; }
@@ -150,6 +155,7 @@ namespace VillaDelChef.Editor
             public string id;
             public string title;
             public string description;
+            public string hintText;
             public QuestType questType;
             public string targetID; // "" = cualquier objetivo aceptado por el tipo
             public int amount;
@@ -282,6 +288,7 @@ namespace VillaDelChef.Editor
                             id = "quest_tomas_02",
                             title = "Una once con horario",
                             description = "Prepara 2 infusiones de té a la hora de la once.",
+                            hintText = "Compra y coloca un hervidor en Construir.",
                             questType = QuestType.CraftItems,
                             targetID = "craft_te",
                             amount = 2,
@@ -410,7 +417,7 @@ namespace VillaDelChef.Editor
                         {
                             id = "quest_lucas_02",
                             title = "Cada cosa a su escala",
-                            description = "Ordena la cocina: instala 1 mesón de trabajo bien orientado.",
+                            description = "Deja instalado 1 mesón de trabajo.",
                             questType = QuestType.BuyFurniture,
                             targetID = "kitchen_worktop",
                             amount = 1,

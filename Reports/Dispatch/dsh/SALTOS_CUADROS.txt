@@ -1,0 +1,9 @@
+TAREA SALTOS_CUADROS (agente opencode, edicion de texto precisa). Proyecto Unity 6 Villa del Chef; tu directorio actual es la raiz. Lee Reports/L4_12/AGY/SALTOS_ASSET.md.
+Hechos verificados visualmente por Codex (filas contadas desde cero, 4 poses por fila, hoja Extended de 4 columnas x 16 filas, celdas de 128 px): en camilo, erin y rafa, la fila 6 (jump_left) mira a la izquierda en las poses 1, 2 y 4 y a la DERECHA en la pose 3; la fila 7 (jump_right) es al reves: mira a la derecha en las poses 1, 2 y 4 y a la IZQUIERDA en la pose 3. En dafne, las filas 6 y 7 estan completamente invertidas.
+Correccion pedida:
+- camilo, erin, rafa: en jump_left cambia SOLO la pose 3 para que use la pose 3 de la fila 7; en jump_right cambia SOLO la pose 3 para que use la pose 3 de la fila 6.
+- dafne: jump_left usa las 4 poses de la fila 7 y jump_right las 4 de la fila 6.
+- millaray: NO tocar, solo reportar.
+Hay que hacerlo en DOS lugares por personaje, y ambos deben quedar identicos: (a) los clips Assets/_Projet/Generated/CharacterSprites/{nombre}/Extended/Animations/{nombre}_jump_left.anim y _jump_right.anim; (b) el arreglo frames de Assets/_Projet/Resources/CharacterExtendedAnimations/{nombre}.asset (SALTOS_ASSET.md explica que entradas son los saltos). Obtén el fileID de cada sprite (por ejemplo {nombre}_jump_right_02) en Assets/_Projet/Generated/CharacterSprites/{nombre}/Extended/movimientos_extended_reconstructed.png.meta. Cambia solo referencias de sprite, nada mas. Antes de editar, copia cada archivo a Reports/L4_12/FRAMES/respaldo_cuadros_1219/{nombre}/.
+Relee cada archivo editado y confirma que el .anim y el .asset apuntan a los mismos 4 sprites por salto. Informe Reports/L4_12/AGY/SALTOS_CUADROS.md con tabla antes/despues por clip.
+PROHIBIDO: git, borrar o mover archivos, instalar paquetes, ejecutar Unity, tocar PNG, .meta, codigo, otros personajes (duvan, mauricio, diego_serena y diego_vallenar ya estan bien).

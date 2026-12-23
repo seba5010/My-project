@@ -151,7 +151,7 @@ namespace VillaDelChef.Narrative
         /// </summary>
         private void HydrateFromSave()
         {
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save == null) return;
 
             if (save.notebookPages != null)
@@ -213,7 +213,7 @@ namespace VillaDelChef.Narrative
             // Aquí solo la marco si ya se cumplió (persistido en SaveData como flag temporal)
             TryUnlock("vc_nota_04", () =>
             {
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save == null) return false;
                 // Usamos un flag en SaveData para marcar que se cumplió hoy
                 // La lógica real de conteo está en OnCustomerServedHandler
@@ -246,11 +246,11 @@ namespace VillaDelChef.Narrative
             {
                 page.isUnlocked = true;
                 page.unlockedDay = currentDay;
-                SaveManager.Instance?.MarkDirty();
+                if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
                 Debug.Log($"[NotebookService] 📖 Página desbloqueada: {page.title} (Día {currentDay})");
 
                 // Feedback visual
-                VillaDelChef.UI.FloatingTextManager.Instance?.Show(
+                if (VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show(
                     $"📖 Nueva página: {page.title}",
                     Vector3.up * 2f,
                     new Color(0.9f, 0.7f, 0.2f)
@@ -275,10 +275,10 @@ namespace VillaDelChef.Narrative
             // Contar clientes habituales servidos hoy para vc_nota_04
             if (satisfied && customerObj is CustomerController customer && customer.characterAppearance != null)
             {
-                var profile = RegularCustomerService.Instance?.GetOrCreateProfile(customer);
+                var profile = (RegularCustomerService.Instance is var regularCustomerServiceRef && regularCustomerServiceRef != null ? regularCustomerServiceRef.GetOrCreateProfile(customer) : null);
                 if (profile != null && profile.IsRecognized)
                 {
-                    var save = SaveManager.Instance?.CurrentSave;
+                    var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                     if (save != null)
                     {
                         long today = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : 1;
@@ -292,7 +292,7 @@ namespace VillaDelChef.Narrative
                         {
                             save.communityShiftCompletedDay = today;
                         }
-                        SaveManager.Instance?.MarkDirty();
+                        if (SaveManager.Instance is var saveManagerRef2 && saveManagerRef2 != null) saveManagerRef2.MarkDirty();
                     }
                 }
             }
@@ -355,7 +355,7 @@ namespace VillaDelChef.Narrative
                 long currentDay = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : 1;
                 page.isUnlocked = true;
                 page.unlockedDay = currentDay;
-                SaveManager.Instance?.MarkDirty();
+                if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
             }
         }
 

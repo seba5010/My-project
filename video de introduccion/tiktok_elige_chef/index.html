@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#140c08}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:40px;width:1000px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:14px #3b2418;paint-order:stroke fill;text-shadow:0 10px 0 #24140b;line-height:1.05}
+.plate{position:absolute;left:0;padding:22px 48px 22px 54px;display:inline-flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 36px 36px 0;color:#fff4dc;
+ font-size:56px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.38)}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:30px;
+ padding:18px 30px;font-size:42px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.frame-box{position:absolute;left:40px;width:1000px;height:760px;border:8px solid #f2b33d;border-radius:28px;
+ overflow:hidden;background:#0e0805;box-shadow:0 16px 0 rgba(0,0,0,.45)}
+.clip-in{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="tiktok_elige_chef" data-start="0" data-duration="18.00"
+         data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="ec-bg" class="clip abs" data-start="0" data-duration="2.8" data-track-index="0" style="inset:0;background:radial-gradient(circle at 50% 45%,#3b2418,#140c08 85%)"></div>
+      <video id="ec-v" class="clip abs" src="assets/clips/c_select.mp4" data-start="0" data-duration="2.8" data-media-start="0.3" data-track-index="2" muted playsinline style="left:40px;top:460px;width:1000px;height:760px;object-fit:cover;border:8px solid #f2b33d;border-radius:28px;z-index:4"></video>
+      <div id="ec-t" class="big clip" data-start="0.1" data-duration="2.7" data-track-index="3" style="top:210px;font-size:120px;z-index:8">ELIGE TU CHEF</div>
+      <div id="ec-sub" class="big clip" data-start="0.4" data-duration="2.4" data-track-index="4" style="top:1310px;font-size:66px;color:#f2b33d;z-index:8">¿QUIÉN COCINA HOY?</div>
+      <div id="ec-p0" class="clip abs" data-start="2.80" data-duration="1.4" data-track-index="2" style="inset:0;z-index:6;background:#140c08">
+        <div id="ec-top0" class="abs" style="inset:0;clip-path:polygon(0 0,100% 0,100% 47%,0 57%)"><div class="abs" style="inset:0;background:#1f5c5a"></div>
+          <div class="abs" style="left:0;top:150px;width:1080px;height:760px;overflow:hidden">
+        <img id="ec0a1" class="abs" src="assets/cast/seba/s1.png" style="height:700px;left:80px;bottom:0px;opacity:1">
+        <img id="ec0a2" class="abs" src="assets/cast/seba/s2.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+        <img id="ec0a3" class="abs" src="assets/cast/seba/s3.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+        <img id="ec0a4" class="abs" src="assets/cast/seba/s4.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+        <img id="ec0a5" class="abs" src="assets/cast/seba/s5.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+          </div>
+          <div class="abs" style="right:110px;top:270px;font-size:96px;color:#fff4dc;-webkit-text-stroke:12px #3b2418;paint-order:stroke fill">Seba</div>
+        </div>
+        <div id="ec-bot0" class="abs" style="inset:0;clip-path:polygon(0 57%,100% 47%,100% 100%,0 100%)"><div class="abs" style="inset:0;background:#b8432f"></div>
+          <div class="abs" style="left:0;top:920px;width:1080px;height:720px;overflow:hidden">
+        <img id="ec0b1" class="abs" src="assets/cast/andrea/s1.png" style="height:700px;left:420px;bottom:0px;opacity:1">
+        <img id="ec0b2" class="abs" src="assets/cast/andrea/s2.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+        <img id="ec0b3" class="abs" src="assets/cast/andrea/s3.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+        <img id="ec0b4" class="abs" src="assets/cast/andrea/s4.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+        <img id="ec0b5" class="abs" src="assets/cast/andrea/s5.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+          </div>
+          <div class="abs" style="left:80px;top:1410px;font-size:96px;color:#fff4dc;-webkit-text-stroke:12px #3b2418;paint-order:stroke fill">Andrea</div>
+        </div>
+        <div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(0 56.4%,100% 46.4%,100% 47.6%,0 57.6%)"></div>
+      </div>
+      <div id="ec-p1" class="clip abs" data-start="4.20" data-duration="1.4" data-track-index="2" style="inset:0;z-index:6;background:#140c08">
+        <div id="ec-top1" class="abs" style="inset:0;clip-path:polygon(0 0,100% 0,100% 47%,0 57%)"><div class="abs" style="inset:0;background:#d08a1e"></div>
+          <div class="abs" style="left:0;top:150px;width:1080px;height:760px;overflow:hidden">
+        <img id="ec1a1" class="abs" src="assets/cast/juan/s1.png" style="height:700px;left:80px;bottom:0px;opacity:1">
+        <img id="ec1a2" class="abs" src="assets/cast/juan/s2.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+        <img id="ec1a3" class="abs" src="assets/cast/juan/s3.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+        <img id="ec1a4" class="abs" src="assets/cast/juan/s4.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+        <img id="ec1a5" class="abs" src="assets/cast/juan/s5.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+          </div>
+          <div class="abs" style="right:110px;top:270px;font-size:96px;color:#fff4dc;-webkit-text-stroke:12px #3b2418;paint-order:stroke fill">Juan</div>
+        </div>
+        <div id="ec-bot1" class="abs" style="inset:0;clip-path:polygon(0 57%,100% 47%,100% 100%,0 100%)"><div class="abs" style="inset:0;background:#1f5c5a"></div>
+          <div class="abs" style="left:0;top:920px;width:1080px;height:720px;overflow:hidden">
+        <img id="ec1b1" class="abs" src="assets/cast/millaray/s1.png" style="height:700px;left:420px;bottom:0px;opacity:1">
+        <img id="ec1b2" class="abs" src="assets/cast/millaray/s2.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+        <img id="ec1b3" class="abs" src="assets/cast/millaray/s3.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+        <img id="ec1b4" class="abs" src="assets/cast/millaray/s4.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+        <img id="ec1b5" class="abs" src="assets/cast/millaray/s5.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+          </div>
+          <div class="abs" style="left:80px;top:1410px;font-size:96px;color:#fff4dc;-webkit-text-stroke:12px #3b2418;paint-order:stroke fill">Millaray</div>
+        </div>
+        <div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(0 56.4%,100% 46.4%,100% 47.6%,0 57.6%)"></div>
+      </div>
+      <div id="ec-p2" class="clip abs" data-start="5.60" data-duration="1.4" data-track-index="2" style="inset:0;z-index:6;background:#140c08">
+        <div id="ec-top2" class="abs" style="inset:0;clip-path:polygon(0 0,100% 0,100% 47%,0 57%)"><div class="abs" style="inset:0;background:#b8432f"></div>
+          <div class="abs" style="left:0;top:150px;width:1080px;height:760px;overflow:hidden">
+        <img id="ec2a1" class="abs" src="assets/cast/nico/s1.png" style="height:700px;left:80px;bottom:0px;opacity:1">
+        <img id="ec2a2" class="abs" src="assets/cast/nico/s2.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+        <img id="ec2a3" class="abs" src="assets/cast/nico/s3.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+        <img id="ec2a4" class="abs" src="assets/cast/nico/s4.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+        <img id="ec2a5" class="abs" src="assets/cast/nico/s5.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+          </div>
+          <div class="abs" style="right:110px;top:270px;font-size:96px;color:#fff4dc;-webkit-text-stroke:12px #3b2418;paint-order:stroke fill">Nico</div>
+        </div>
+        <div id="ec-bot2" class="abs" style="inset:0;clip-path:polygon(0 57%,100% 47%,100% 100%,0 100%)"><div class="abs" style="inset:0;background:#5b3a8c"></div>
+          <div class="abs" style="left:0;top:920px;width:1080px;height:720px;overflow:hidden">
+        <img id="ec2b1" class="abs" src="assets/cast/dafne/s1.png" style="height:700px;left:420px;bottom:0px;opacity:1">
+        <img id="ec2b2" class="abs" src="assets/cast/dafne/s2.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+        <img id="ec2b3" class="abs" src="assets/cast/dafne/s3.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+        <img id="ec2b4" class="abs" src="assets/cast/dafne/s4.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+        <img id="ec2b5" class="abs" src="assets/cast/dafne/s5.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+          </div>
+          <div class="abs" style="left:80px;top:1410px;font-size:96px;color:#fff4dc;-webkit-text-stroke:12px #3b2418;paint-order:stroke fill">Dafne</div>
+        </div>
+        <div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(0 56.4%,100% 46.4%,100% 47.6%,0 57.6%)"></div>
+      </div>
+      <div id="ec-p3" class="clip abs" data-start="7.00" data-duration="1.4" data-track-index="2" style="inset:0;z-index:6;background:#140c08">
+        <div id="ec-top3" class="abs" style="inset:0;clip-path:polygon(0 0,100% 0,100% 47%,0 57%)"><div class="abs" style="inset:0;background:#5b3a8c"></div>
+          <div class="abs" style="left:0;top:150px;width:1080px;height:760px;overflow:hidden">
+        <img id="ec3a1" class="abs" src="assets/cast/mario/s1.png" style="height:700px;left:80px;bottom:0px;opacity:1">
+        <img id="ec3a2" class="abs" src="assets/cast/mario/s2.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+        <img id="ec3a3" class="abs" src="assets/cast/mario/s3.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+        <img id="ec3a4" class="abs" src="assets/cast/mario/s4.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+        <img id="ec3a5" class="abs" src="assets/cast/mario/s5.png" style="height:700px;left:80px;bottom:0px;opacity:0">
+          </div>
+          <div class="abs" style="right:110px;top:270px;font-size:96px;color:#fff4dc;-webkit-text-stroke:12px #3b2418;paint-order:stroke fill">Mario</div>
+        </div>
+        <div id="ec-bot3" class="abs" style="inset:0;clip-path:polygon(0 57%,100% 47%,100% 100%,0 100%)"><div class="abs" style="inset:0;background:#d08a1e"></div>
+          <div class="abs" style="left:0;top:920px;width:1080px;height:720px;overflow:hidden">
+        <img id="ec3b1" class="abs" src="assets/cast/conny/s1.png" style="height:700px;left:420px;bottom:0px;opacity:1">
+        <img id="ec3b2" class="abs" src="assets/cast/conny/s2.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+        <img id="ec3b3" class="abs" src="assets/cast/conny/s3.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+        <img id="ec3b4" class="abs" src="assets/cast/conny/s4.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+        <img id="ec3b5" class="abs" src="assets/cast/conny/s5.png" style="height:700px;left:420px;bottom:0px;opacity:0">
+          </div>
+          <div class="abs" style="left:80px;top:1410px;font-size:96px;color:#fff4dc;-webkit-text-stroke:12px #3b2418;paint-order:stroke fill">Conny</div>
+        </div>
+        <div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(0 56.4%,100% 46.4%,100% 47.6%,0 57.6%)"></div>
+      </div>
+      <div id="ec-grid" class="clip abs" data-start="8.4" data-duration="5.0" data-track-index="2" style="inset:0;z-index:8;background:radial-gradient(circle at 50% 50%,#5a3622,#24140b 78%)">
+        <div id="ec-gt" class="big" style="top:165px;font-size:88px">29 AMIGOS PARA ELEGIR</div>
+        <img id="ec-g0" class="abs pix" src="assets/chibi/alex_front.png" style="left:80px;top:330px;width:192px;height:192px">
+        <img id="ec-g1" class="abs pix" src="assets/chibi/amaro_front.png" style="left:264px;top:330px;width:192px;height:192px">
+        <img id="ec-g2" class="abs pix" src="assets/chibi/andrea_front.png" style="left:448px;top:330px;width:192px;height:192px">
+        <img id="ec-g3" class="abs pix" src="assets/chibi/andres_arica_front.png" style="left:632px;top:330px;width:192px;height:192px">
+        <img id="ec-g4" class="abs pix" src="assets/chibi/bastian_front.png" style="left:816px;top:330px;width:192px;height:192px">
+        <img id="ec-g5" class="abs pix" src="assets/chibi/belial_front.png" style="left:80px;top:540px;width:192px;height:192px">
+        <img id="ec-g6" class="abs pix" src="assets/chibi/benja_bacaba_front.png" style="left:264px;top:540px;width:192px;height:192px">
+        <img id="ec-g7" class="abs pix" src="assets/chibi/camilo_front.png" style="left:448px;top:540px;width:192px;height:192px">
+        <img id="ec-g8" class="abs pix" src="assets/chibi/carlos_front.png" style="left:632px;top:540px;width:192px;height:192px">
+        <img id="ec-g9" class="abs pix" src="assets/chibi/conny_front.png" style="left:816px;top:540px;width:192px;height:192px">
+        <img id="ec-g10" class="abs pix" src="assets/chibi/dafne_front.png" style="left:80px;top:750px;width:192px;height:192px">
+        <img id="ec-g11" class="abs pix" src="assets/chibi/dana_front.png" style="left:264px;top:750px;width:192px;height:192px">
+        <img id="ec-g12" class="abs pix" src="assets/chibi/diego_serena_front.png" style="left:448px;top:750px;width:192px;height:192px">
+        <img id="ec-g13" class="abs pix" src="assets/chibi/diego_vallenar_front.png" style="left:632px;top:750px;width:192px;height:192px">
+        <img id="ec-g14" class="abs pix" src="assets/chibi/duvan_front.png" style="left:816px;top:750px;width:192px;height:192px">
+        <img id="ec-g15" class="abs pix" src="assets/chibi/erin_front.png" style="left:80px;top:960px;width:192px;height:192px">
+        <img id="ec-g16" class="abs pix" src="assets/chibi/jorge_front.png" style="left:264px;top:960px;width:192px;height:192px">
+        <img id="ec-g17" class="abs pix" src="assets/chibi/juan_front.png" style="left:448px;top:960px;width:192px;height:192px">
+        <img id="ec-g18" class="abs pix" src="assets/chibi/mario_front.png" style="left:632px;top:960px;width:192px;height:192px">
+        <img id="ec-g19" class="abs pix" src="assets/chibi/maty_hermano_front.png" style="left:816px;top:960px;width:192px;height:192px">
+        <img id="ec-g20" class="abs pix" src="assets/chibi/mauricio_front.png" style="left:80px;top:1170px;width:192px;height:192px">
+        <img id="ec-g21" class="abs pix" src="assets/chibi/millaray_front.png" style="left:264px;top:1170px;width:192px;height:192px">
+        <img id="ec-g22" class="abs pix" src="assets/chibi/nico_front.png" style="left:448px;top:1170px;width:192px;height:192px">
+        <img id="ec-g23" class="abs pix" src="assets/chibi/nikol_front.png" style="left:632px;top:1170px;width:192px;height:192px">
+        <img id="ec-g24" class="abs pix" src="assets/chibi/rafa_front.png" style="left:816px;top:1170px;width:192px;height:192px">
+        <img id="ec-g25" class="abs pix" src="assets/chibi/seba_front.png" style="left:172px;top:1380px;width:192px;height:192px">
+        <img id="ec-g26" class="abs pix" src="assets/chibi/sebas_front.png" style="left:356px;top:1380px;width:192px;height:192px">
+        <img id="ec-g27" class="abs pix" src="assets/chibi/tori_front.png" style="left:540px;top:1380px;width:192px;height:192px">
+        <img id="ec-g28" class="abs pix" src="assets/chibi/zack_front.png" style="left:724px;top:1380px;width:192px;height:192px">
+      </div>
+      <div id="ec-cl-wrap" class="clip abs" data-start="13.40" data-duration="4.60" data-track-index="0" style="inset:0;background:radial-gradient(circle at 50% 35%,#4a2c1b,#140c08 82%);overflow:hidden">
+        <img id="ec-cl-art" class="abs" src="assets/art/keyart.png" style="left:-210px;top:110px;width:1500px;height:845px;border-radius:24px">
+        <div class="abs" style="left:0;top:730px;width:1080px;height:1190px;background:linear-gradient(rgba(20,12,8,0) 0%,rgba(20,12,8,.98) 14%,#140c08 22%)"></div>
+        <div id="ec-cl-t1" class="big" style="top:960px;font-size:108px;color:#f2b33d">PRÓXIMAMENTE</div>
+        <div id="ec-cl-t2" class="big" style="top:1095px;font-size:48px;-webkit-text-stroke:8px #3b2418">PC · CELULAR</div>
+        <img id="ec-cl-c0" class="abs pix" src="assets/chibi/nico_cheer.png" style="left:60px;top:1185px;width:230px;height:230px">
+        <img id="ec-cl-c1" class="abs pix" src="assets/chibi/andrea_cheer.png" style="left:235px;top:1203px;width:230px;height:230px">
+        <img id="ec-cl-c2" class="abs pix" src="assets/chibi/seba_cheer.png" style="left:410px;top:1185px;width:230px;height:230px">
+        <img id="ec-cl-c3" class="abs pix" src="assets/chibi/millaray_cheer.png" style="left:585px;top:1203px;width:230px;height:230px">
+        <img id="ec-cl-c4" class="abs pix" src="assets/chibi/mario_cheer.png" style="left:760px;top:1185px;width:230px;height:230px">
+        <div id="ec-cl-follow" class="bubble" style="left:210px;top:1475px;width:500px;text-align:center;background:#f2b33d;font-size:54px">¡SÍGUENOS!</div>
+        <div id="ec-cl-fade" class="abs" style="inset:0;background:#000;opacity:0"></div>
+      </div>
+
+      <audio id="mus" class="clip" src="assets/audio/sonido_de_fondo_de_dia.mp3" data-start="0" data-duration="18.00" data-media-start="12" data-volume="0.85" data-fade-in="0.2" data-fade-out="1.6" data-track-index="1"></audio>
+      <audio id="sfx0" class="clip" src="assets/audio/impact.wav" data-start="0.10" data-duration="0.89" data-volume="0.7" data-track-index="3"></audio>
+      <audio id="sfx1" class="clip" src="assets/audio/whoosh_a.wav" data-start="2.82" data-duration="0.34" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx2" class="clip" src="assets/audio/whoosh_a.wav" data-start="4.22" data-duration="0.34" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx3" class="clip" src="assets/audio/whoosh_a.wav" data-start="5.62" data-duration="0.34" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx4" class="clip" src="assets/audio/whoosh_a.wav" data-start="7.02" data-duration="0.34" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx5" class="clip" src="assets/audio/touch_pop.wav" data-start="8.55" data-duration="0.07" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx6" class="clip" src="assets/audio/impact.wav" data-start="13.75" data-duration="0.89" data-volume="0.7" data-track-index="3"></audio>
+      <audio id="sfx7" class="clip" src="assets/audio/coin_clink.wav" data-start="14.85" data-duration="0.34" data-volume="0.5" data-track-index="3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ec-t", {scale:2.1, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"expo.out"}, 0.10);
+      tl.fromTo("#ec-t", {y:0}, {y:8, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 0.38);
+      tl.fromTo("#ec-sub", {y:24, opacity:0}, {y:0, opacity:1, duration:0.3, ease:"expo.out"}, 0.4);
+      tl.fromTo("#ec-top0", {x:-600}, {x:0, duration:0.24, ease:"expo.out"}, 2.80);
+      tl.fromTo("#ec-bot0", {x:600}, {x:0, duration:0.24, ease:"expo.out"}, 2.80);
+      tl.set("#ec0a1", {opacity:0}, 2.92); tl.set("#ec0a2", {opacity:1}, 2.92);
+      tl.set("#ec0a2", {opacity:0}, 3.04); tl.set("#ec0a3", {opacity:1}, 3.04);
+      tl.set("#ec0a3", {opacity:0}, 3.16); tl.set("#ec0a4", {opacity:1}, 3.16);
+      tl.set("#ec0a4", {opacity:0}, 3.28); tl.set("#ec0a5", {opacity:1}, 3.28);
+      tl.set("#ec0a5", {opacity:0}, 3.40); tl.set("#ec0a1", {opacity:1}, 3.40);
+      tl.set("#ec0a1", {opacity:0}, 3.52); tl.set("#ec0a2", {opacity:1}, 3.52);
+      tl.set("#ec0a2", {opacity:0}, 3.64); tl.set("#ec0a3", {opacity:1}, 3.64);
+      tl.set("#ec0a3", {opacity:0}, 3.76); tl.set("#ec0a4", {opacity:1}, 3.76);
+      tl.set("#ec0a4", {opacity:0}, 3.88); tl.set("#ec0a5", {opacity:1}, 3.88);
+      tl.set("#ec0a5", {opacity:0}, 4.00); tl.set("#ec0a1", {opacity:1}, 4.00);
+      tl.set("#ec0a1", {opacity:0}, 4.12); tl.set("#ec0a2", {opacity:1}, 4.12);
+      tl.set("#ec0b1", {opacity:0}, 2.92); tl.set("#ec0b2", {opacity:1}, 2.92);
+      tl.set("#ec0b2", {opacity:0}, 3.04); tl.set("#ec0b3", {opacity:1}, 3.04);
+      tl.set("#ec0b3", {opacity:0}, 3.16); tl.set("#ec0b4", {opacity:1}, 3.16);
+      tl.set("#ec0b4", {opacity:0}, 3.28); tl.set("#ec0b5", {opacity:1}, 3.28);
+      tl.set("#ec0b5", {opacity:0}, 3.40); tl.set("#ec0b1", {opacity:1}, 3.40);
+      tl.set("#ec0b1", {opacity:0}, 3.52); tl.set("#ec0b2", {opacity:1}, 3.52);
+      tl.set("#ec0b2", {opacity:0}, 3.64); tl.set("#ec0b3", {opacity:1}, 3.64);
+      tl.set("#ec0b3", {opacity:0}, 3.76); tl.set("#ec0b4", {opacity:1}, 3.76);
+      tl.set("#ec0b4", {opacity:0}, 3.88); tl.set("#ec0b5", {opacity:1}, 3.88);
+      tl.set("#ec0b5", {opacity:0}, 4.00); tl.set("#ec0b1", {opacity:1}, 4.00);
+      tl.set("#ec0b1", {opacity:0}, 4.12); tl.set("#ec0b2", {opacity:1}, 4.12);
+      tl.fromTo("#ec-top1", {x:-600}, {x:0, duration:0.24, ease:"expo.out"}, 4.20);
+      tl.fromTo("#ec-bot1", {x:600}, {x:0, duration:0.24, ease:"expo.out"}, 4.20);
+      tl.set("#ec1a1", {opacity:0}, 4.32); tl.set("#ec1a2", {opacity:1}, 4.32);
+      tl.set("#ec1a2", {opacity:0}, 4.44); tl.set("#ec1a3", {opacity:1}, 4.44);
+      tl.set("#ec1a3", {opacity:0}, 4.56); tl.set("#ec1a4", {opacity:1}, 4.56);
+      tl.set("#ec1a4", {opacity:0}, 4.68); tl.set("#ec1a5", {opacity:1}, 4.68);
+      tl.set("#ec1a5", {opacity:0}, 4.80); tl.set("#ec1a1", {opacity:1}, 4.80);
+      tl.set("#ec1a1", {opacity:0}, 4.92); tl.set("#ec1a2", {opacity:1}, 4.92);
+      tl.set("#ec1a2", {opacity:0}, 5.04); tl.set("#ec1a3", {opacity:1}, 5.04);
+      tl.set("#ec1a3", {opacity:0}, 5.16); tl.set("#ec1a4", {opacity:1}, 5.16);
+      tl.set("#ec1a4", {opacity:0}, 5.28); tl.set("#ec1a5", {opacity:1}, 5.28);
+      tl.set("#ec1a5", {opacity:0}, 5.40); tl.set("#ec1a1", {opacity:1}, 5.40);
+      tl.set("#ec1a1", {opacity:0}, 5.52); tl.set("#ec1a2", {opacity:1}, 5.52);
+      tl.set("#ec1b1", {opacity:0}, 4.32); tl.set("#ec1b2", {opacity:1}, 4.32);
+      tl.set("#ec1b2", {opacity:0}, 4.44); tl.set("#ec1b3", {opacity:1}, 4.44);
+      tl.set("#ec1b3", {opacity:0}, 4.56); tl.set("#ec1b4", {opacity:1}, 4.56);
+      tl.set("#ec1b4", {opacity:0}, 4.68); tl.set("#ec1b5", {opacity:1}, 4.68);
+      tl.set("#ec1b5", {opacity:0}, 4.80); tl.set("#ec1b1", {opacity:1}, 4.80);
+      tl.set("#ec1b1", {opacity:0}, 4.92); tl.set("#ec1b2", {opacity:1}, 4.92);
+      tl.set("#ec1b2", {opacity:0}, 5.04); tl.set("#ec1b3", {opacity:1}, 5.04);
+      tl.set("#ec1b3", {opacity:0}, 5.16); tl.set("#ec1b4", {opacity:1}, 5.16);
+      tl.set("#ec1b4", {opacity:0}, 5.28); tl.set("#ec1b5", {opacity:1}, 5.28);
+      tl.set("#ec1b5", {opacity:0}, 5.40); tl.set("#ec1b1", {opacity:1}, 5.40);
+      tl.set("#ec1b1", {opacity:0}, 5.52); tl.set("#ec1b2", {opacity:1}, 5.52);
+      tl.fromTo("#ec-top2", {x:-600}, {x:0, duration:0.24, ease:"expo.out"}, 5.60);
+      tl.fromTo("#ec-bot2", {x:600}, {x:0, duration:0.24, ease:"expo.out"}, 5.60);
+      tl.set("#ec2a1", {opacity:0}, 5.72); tl.set("#ec2a2", {opacity:1}, 5.72);
+      tl.set("#ec2a2", {opacity:0}, 5.84); tl.set("#ec2a3", {opacity:1}, 5.84);
+      tl.set("#ec2a3", {opacity:0}, 5.96); tl.set("#ec2a4", {opacity:1}, 5.96);
+      tl.set("#ec2a4", {opacity:0}, 6.08); tl.set("#ec2a5", {opacity:1}, 6.08);
+      tl.set("#ec2a5", {opacity:0}, 6.20); tl.set("#ec2a1", {opacity:1}, 6.20);
+      tl.set("#ec2a1", {opacity:0}, 6.32); tl.set("#ec2a2", {opacity:1}, 6.32);
+      tl.set("#ec2a2", {opacity:0}, 6.44); tl.set("#ec2a3", {opacity:1}, 6.44);
+      tl.set("#ec2a3", {opacity:0}, 6.56); tl.set("#ec2a4", {opacity:1}, 6.56);
+      tl.set("#ec2a4", {opacity:0}, 6.68); tl.set("#ec2a5", {opacity:1}, 6.68);
+      tl.set("#ec2a5", {opacity:0}, 6.80); tl.set("#ec2a1", {opacity:1}, 6.80);
+      tl.set("#ec2a1", {opacity:0}, 6.92); tl.set("#ec2a2", {opacity:1}, 6.92);
+      tl.set("#ec2b1", {opacity:0}, 5.72); tl.set("#ec2b2", {opacity:1}, 5.72);
+      tl.set("#ec2b2", {opacity:0}, 5.84); tl.set("#ec2b3", {opacity:1}, 5.84);
+      tl.set("#ec2b3", {opacity:0}, 5.96); tl.set("#ec2b4", {opacity:1}, 5.96);
+      tl.set("#ec2b4", {opacity:0}, 6.08); tl.set("#ec2b5", {opacity:1}, 6.08);
+      tl.set("#ec2b5", {opacity:0}, 6.20); tl.set("#ec2b1", {opacity:1}, 6.20);
+      tl.set("#ec2b1", {opacity:0}, 6.32); tl.set("#ec2b2", {opacity:1}, 6.32);
+      tl.set("#ec2b2", {opacity:0}, 6.44); tl.set("#ec2b3", {opacity:1}, 6.44);
+      tl.set("#ec2b3", {opacity:0}, 6.56); tl.set("#ec2b4", {opacity:1}, 6.56);
+      tl.set("#ec2b4", {opacity:0}, 6.68); tl.set("#ec2b5", {opacity:1}, 6.68);
+      tl.set("#ec2b5", {opacity:0}, 6.80); tl.set("#ec2b1", {opacity:1}, 6.80);
+      tl.set("#ec2b1", {opacity:0}, 6.92); tl.set("#ec2b2", {opacity:1}, 6.92);
+      tl.fromTo("#ec-top3", {x:-600}, {x:0, duration:0.24, ease:"expo.out"}, 7.00);
+      tl.fromTo("#ec-bot3", {x:600}, {x:0, duration:0.24, ease:"expo.out"}, 7.00);
+      tl.set("#ec3a1", {opacity:0}, 7.12); tl.set("#ec3a2", {opacity:1}, 7.12);
+      tl.set("#ec3a2", {opacity:0}, 7.24); tl.set("#ec3a3", {opacity:1}, 7.24);
+      tl.set("#ec3a3", {opacity:0}, 7.36); tl.set("#ec3a4", {opacity:1}, 7.36);
+      tl.set("#ec3a4", {opacity:0}, 7.48); tl.set("#ec3a5", {opacity:1}, 7.48);
+      tl.set("#ec3a5", {opacity:0}, 7.60); tl.set("#ec3a1", {opacity:1}, 7.60);
+      tl.set("#ec3a1", {opacity:0}, 7.72); tl.set("#ec3a2", {opacity:1}, 7.72);
+      tl.set("#ec3a2", {opacity:0}, 7.84); tl.set("#ec3a3", {opacity:1}, 7.84);
+      tl.set("#ec3a3", {opacity:0}, 7.96); tl.set("#ec3a4", {opacity:1}, 7.96);
+      tl.set("#ec3a4", {opacity:0}, 8.08); tl.set("#ec3a5", {opacity:1}, 8.08);
+      tl.set("#ec3a5", {opacity:0}, 8.20); tl.set("#ec3a1", {opacity:1}, 8.20);
+      tl.set("#ec3a1", {opacity:0}, 8.32); tl.set("#ec3a2", {opacity:1}, 8.32);
+      tl.set("#ec3b1", {opacity:0}, 7.12); tl.set("#ec3b2", {opacity:1}, 7.12);
+      tl.set("#ec3b2", {opacity:0}, 7.24); tl.set("#ec3b3", {opacity:1}, 7.24);
+      tl.set("#ec3b3", {opacity:0}, 7.36); tl.set("#ec3b4", {opacity:1}, 7.36);
+      tl.set("#ec3b4", {opacity:0}, 7.48); tl.set("#ec3b5", {opacity:1}, 7.48);
+      tl.set("#ec3b5", {opacity:0}, 7.60); tl.set("#ec3b1", {opacity:1}, 7.60);
+      tl.set("#ec3b1", {opacity:0}, 7.72); tl.set("#ec3b2", {opacity:1}, 7.72);
+      tl.set("#ec3b2", {opacity:0}, 7.84); tl.set("#ec3b3", {opacity:1}, 7.84);
+      tl.set("#ec3b3", {opacity:0}, 7.96); tl.set("#ec3b4", {opacity:1}, 7.96);
+      tl.set("#ec3b4", {opacity:0}, 8.08); tl.set("#ec3b5", {opacity:1}, 8.08);
+      tl.set("#ec3b5", {opacity:0}, 8.20); tl.set("#ec3b1", {opacity:1}, 8.20);
+      tl.set("#ec3b1", {opacity:0}, 8.32); tl.set("#ec3b2", {opacity:1}, 8.32);
+      tl.fromTo("#ec-gt", {y:-30, opacity:0}, {y:0, opacity:1, duration:0.3, ease:"expo.out"}, 8.42);
+      tl.fromTo("#ec-g0", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 8.55);
+      tl.fromTo("#ec-g1", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 8.59);
+      tl.fromTo("#ec-g2", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 8.63);
+      tl.fromTo("#ec-g3", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 8.67);
+      tl.fromTo("#ec-g4", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 8.71);
+      tl.fromTo("#ec-g5", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 8.75);
+      tl.fromTo("#ec-g6", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 8.79);
+      tl.fromTo("#ec-g7", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 8.83);
+      tl.fromTo("#ec-g8", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 8.87);
+      tl.fromTo("#ec-g9", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 8.91);
+      tl.fromTo("#ec-g10", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 8.95);
+      tl.fromTo("#ec-g11", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 8.99);
+      tl.fromTo("#ec-g12", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.03);
+      tl.fromTo("#ec-g13", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.07);
+      tl.fromTo("#ec-g14", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.11);
+      tl.fromTo("#ec-g15", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.15);
+      tl.fromTo("#ec-g16", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.19);
+      tl.fromTo("#ec-g17", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.23);
+      tl.fromTo("#ec-g18", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.27);
+      tl.fromTo("#ec-g19", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.31);
+      tl.fromTo("#ec-g20", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.35);
+      tl.fromTo("#ec-g21", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.39);
+      tl.fromTo("#ec-g22", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.43);
+      tl.fromTo("#ec-g23", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.47);
+      tl.fromTo("#ec-g24", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.51);
+      tl.fromTo("#ec-g25", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.55);
+      tl.fromTo("#ec-g26", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.59);
+      tl.fromTo("#ec-g27", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.63);
+      tl.fromTo("#ec-g28", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.25, ease:"back.out(2.1)"}, 9.67);
+      tl.fromTo("#ec-cl-art", {scale:1.0}, {scale:1.06, duration:4.60, ease:"none", transformOrigin:"50% 25%"}, 13.40);
+      tl.fromTo("#ec-cl-t1", {scale:2.1, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"expo.out"}, 13.75);
+      tl.fromTo("#ec-cl-t1", {y:0}, {y:8, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 14.03);
+      tl.fromTo("#ec-cl-t2", {y:24, opacity:0}, {y:0, opacity:1, duration:0.3, ease:"expo.out"}, 14.15);
+      tl.fromTo("#ec-cl-c0", {y:220, opacity:0}, {y:0, opacity:1, duration:0.38, ease:"back.out(1.6)"}, 13.95);
+      tl.fromTo("#ec-cl-c1", {y:220, opacity:0}, {y:0, opacity:1, duration:0.38, ease:"back.out(1.6)"}, 14.03);
+      tl.fromTo("#ec-cl-c2", {y:220, opacity:0}, {y:0, opacity:1, duration:0.38, ease:"back.out(1.6)"}, 14.11);
+      tl.fromTo("#ec-cl-c3", {y:220, opacity:0}, {y:0, opacity:1, duration:0.38, ease:"back.out(1.6)"}, 14.19);
+      tl.fromTo("#ec-cl-c4", {y:220, opacity:0}, {y:0, opacity:1, duration:0.38, ease:"back.out(1.6)"}, 14.27);
+      tl.fromTo("#ec-cl-follow", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"back.out(2.1)"}, 14.85);
+      tl.fromTo("#ec-cl-fade", {opacity:0}, {opacity:1, duration:0.45, ease:"none"}, 17.55);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["tiktok_elige_chef"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

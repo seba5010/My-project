@@ -36,5 +36,4 @@ MonoBehaviour:
   sellPrice: 130
   experienceReward: 20
   unlockLevel: 1
-  description: Elaboración nueva V3 a partir de variantes existentes. Tiempo y balance
-    iniciales; validar en Play Mode.
+  description: Queque esponjoso de chocolate, horneado hasta quedar tierno y aromático.

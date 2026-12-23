@@ -1,0 +1,29 @@
+TAREA MANZANAS1 — Villa del Chef, escena 05_Vicuna.unity (Unity 6, 2D pixel art)
+
+Contexto: CALLES2 ya está aprobado (calles ortogonales limpias, tests 1002/1005 con 0 fallos). Capturas actuales: Reports/QA_Capturas/09_ciudad_general.png y 11_ciudad_barrios.png. Problema que queda: las manzanas están vacías (tierra café) y hay edificios sueltos flotando en medio de la manzana sin relación con la calle.
+
+Objetivo: que cada manzana del damero se lea como una cuadra colonial real de pueblo chileno: fachada continua pegada a la vereda en todo el perímetro y patio interior.
+
+Archivo principal: Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilder.VicunaCity2026.cs (y parciales relacionados). Lee primero AGENTS.md (reglas R17, R21, R23, R25, R37) y Reports/L4_12/pass24/RESUMEN_CALLES2.md.
+
+Qué hacer:
+1. Detectar las manzanas: los polígonos o rectángulos cerrados que forman las calles ya alineadas (usa los mismos datos de ejes que CALLES2).
+2. Fachadas continuas: en cada lado de la manzana que da a una calle, colocar fachadas una al lado de la otra, base pegada a la línea de vereda, orientadas hacia la calle, sin huecos mayores a 1 tile salvo un pasaje o portón cada tanto. Usar SOLO sprites de fachada que ya existen en el repo (busca facade_*, casona, casa colonial, store_*, etc. en Art y Resources). Variar el sprite con un hash determinista de la posición (nada de Random sin semilla) para que no se repita el mismo en fila.
+3. Los establecimientos reales (R17: Heladería La Bilbaína, Café Zamora, Teatro Municipal, Farmacia, BancoEstado, Unimarc, etc.) y las 7 tiendas del bulevar mantienen su identidad: reubícalos SOBRE la línea de fachada de su calle real en vez de flotar dentro de la manzana. Edificios sueltos genéricos que hoy flotan dentro de manzanas se mueven al frente o se eliminan si sobran.
+4. Interior de manzana: patio de tierra o pasto con algunos árboles, parrones o huertos usando decoraciones existentes, sin tapar fachadas. Nunca fondo negro.
+5. Colisión: cada fachada con BoxCollider2D sólido según R21 (4x5, offset 0,2.5 si es 64x80; proporcional si es otro tamaño). Las veredas y calles deben quedar 100% transitables; no tapar cruces ni pasos peatonales.
+6. Esquinas: la fachada de esquina no invade la intersección.
+7. Rendimiento: si son muchas manzanas, prioriza las del casco (las cuadras ortogonales alrededor de la plaza, aprox. 6x5 cuadras); en la periferia irregular basta con fachadas dispersas a lo largo de la calle.
+
+Prohibido (estricto):
+- NO lanzar Unity ni ejecutar tests en Unity: tu usuario sandbox no tiene licencia y queda colgado. Claude correrá el bake y los tests al terminar.
+- NO crear ni modificar sprites PNG ni .meta (regla 5 de AGENTS.md). Solo código.
+- NO tocar la plaza, el memorial de Gabriela Mistral v5, la Torre Bauer v4, ni 02_Restaurant.
+- NO commit, push, reset, checkout, clean ni borrar archivos.
+- No cambiar firmas públicas usadas por tests sin actualizar los tests correspondientes.
+
+Entrega:
+- Código compilable (revisa con cuidado nombres y usings; no puedes compilar en Unity, así que relee tus cambios).
+- Si agregas un test de regresión EditMode simple (por ejemplo, que ninguna fachada quede dentro de la calzada), mejor.
+- Escribe Reports/L4_12/pass25/RESUMEN_MANZANAS1.md con: qué cambiaste, qué sprites usaste, qué edificios reubicaste, riesgos.
+- Agrega tu entrada en Assets/_Projet/Documentation/AI_SESSION_LOG.md.

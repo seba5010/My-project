@@ -106,7 +106,7 @@ namespace VillaDelChef.Restaurant
 
         private void HydrateFromSave()
         {
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             // El estado se guarda en SaveData vía OnSaveGame callback
             // No hay campo dedicado en SaveData, usamos el evento OnLoadGame para restaurar
             RefreshAutoHighlights();
@@ -144,31 +144,39 @@ namespace VillaDelChef.Restaurant
         {
             if (string.IsNullOrEmpty(recipeId)) return false;
 
-            var recipe = RecipeManager.Instance?.GetRecipeByID(recipeId);
+            var recipe = (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(recipeId) : null);
             if (recipe == null)
             {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
                 Debug.LogWarning($"[ChefSpecialService] Receta no encontrada: {recipeId}");
+#endif
                 return false;
             }
 
             // Validaciones
             if (!RecipeManager.Instance.IsRecipeOrderable(recipe))
             {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
                 Debug.LogWarning($"[ChefSpecialService] Receta no ordenable: {recipeId}");
+#endif
                 return false;
             }
 
             // Verificar estación disponible
             if (!HasAvailableStationFor(recipe))
             {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
                 Debug.LogWarning($"[ChefSpecialService] No hay estación disponible para: {recipeId}");
+#endif
                 return false;
             }
 
             // Verificar ingredientes en inventario (al menos para 1 porción)
             if (!InventoryManager.Instance.HasIngredients(recipe.requiredIngredients))
             {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
                 Debug.LogWarning($"[ChefSpecialService] Ingredientes insuficientes para: {recipeId}");
+#endif
                 return false;
             }
 
@@ -176,9 +184,11 @@ namespace VillaDelChef.Restaurant
             _state.selectedRecipeId = recipeId;
             _state.selectionDay = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : 1;
 
-            SaveManager.Instance?.MarkDirty();
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
             OnSpecialSelected?.Invoke(recipeId);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
             Debug.Log($"[ChefSpecialService] Especial seleccionado: {recipe.recipeName} ({recipeId})");
+#endif
             return true;
         }
 
@@ -197,7 +207,7 @@ namespace VillaDelChef.Restaurant
                 return null;
             }
 
-            return RecipeManager.Instance?.GetRecipeByID(_state.selectedRecipeId);
+            return (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(_state.selectedRecipeId) : null);
         }
 
         /// <summary>
@@ -217,7 +227,7 @@ namespace VillaDelChef.Restaurant
                     TryAdoptDefaultHighlight(new List<string>(_state.autoHighlightedRecipeIds));
             }
             if (!_state.HasSpecial) return null;
-            return RecipeManager.Instance?.GetRecipeByID(_state.selectedRecipeId);
+            return (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(_state.selectedRecipeId) : null);
         }
 
         /// <summary>
@@ -252,7 +262,7 @@ namespace VillaDelChef.Restaurant
             if (changed)
             {
                 _state.autoHighlightedRecipeIds = highlights;
-                SaveManager.Instance?.MarkDirty();
+                if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
                 OnAutoHighlightsUpdated?.Invoke(highlights);
                 Debug.Log($"[ChefSpecialService] Auto-highlights actualizados: {string.Join(", ", highlights)}");
             }
@@ -303,8 +313,8 @@ namespace VillaDelChef.Restaurant
             // y por rareza (especiales/gourmet primero)
             candidates.Sort((a, b) =>
             {
-                int starsA = mastery?.GetStars(a.recipeID) ?? 0;
-                int starsB = mastery?.GetStars(b.recipeID) ?? 0;
+                int starsA = (mastery != null ? mastery.GetStars(a.recipeID) : 0);
+                int starsB = (mastery != null ? mastery.GetStars(b.recipeID) : 0);
                 if (starsA != starsB) return starsA.CompareTo(starsB); // Menos estrellas primero
                 return ((int)b.rarity).CompareTo((int)a.rarity); // Mayor rareza primero
             });
@@ -355,7 +365,7 @@ namespace VillaDelChef.Restaurant
             if (!_state.HasSpecial) return;
             _state.selectedRecipeId = null;
             _state.selectionDay = 0;
-            SaveManager.Instance?.MarkDirty();
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
             OnSpecialCleared?.Invoke();
             Debug.Log("[ChefSpecialService] Especial limpiado.");
         }
@@ -397,8 +407,8 @@ namespace VillaDelChef.Restaurant
         /// </summary>
         public void ForceSave()
         {
-            SaveManager.Instance?.MarkDirty();
-            SaveManager.Instance?.SaveGame();
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
+            if (SaveManager.Instance is var saveManagerRef2 && saveManagerRef2 != null) saveManagerRef2.SaveGame();
         }
     }
 }

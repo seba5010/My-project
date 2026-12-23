@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_papaya_almibar
   ingredientName: "Papaya en alm\xEDbar"
-  description: "Nuevo ingrediente/etapa Lote 05 de Villa del Chef. Se obtiene de compra o preparaci\xF3n f\xEDsica seg\xFAn categor\xEDa."
+  description: Papaya en almíbar, dulce y brillante, perfecta para postres.
   category: 5
   icon: {fileID: 21300000, guid: 9f9acb24e2d246f8ad3b3237ef4bdde9, type: 3}
   leaveningType: 0

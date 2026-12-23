@@ -45,7 +45,17 @@ namespace VillaDelChef.UI
         private CharacterSO pendingSelectedFriend;
         private CharacterOutfit pendingSelectedOutfit = CharacterOutfit.ChefWhite;
         private List<CharacterSO> availableFriends = new List<CharacterSO>();
+        private GameObject backdropRoot;
         private bool buttonsHooked;
+        private bool ownsMenuRoot;
+
+        // Cache de layout: evita GetComponentInParent<Canvas> y escrituras de escala/clamp cada frame.
+        private Canvas layoutCanvas;
+        private RectTransform layoutRect;
+        private Rect lastSafeArea;
+        private Vector2Int lastScreenSize;
+        private Vector2 lastRectSize;
+        private float lastCanvasScaleFactor = -1f;
 
         private void Awake()
         {
@@ -55,11 +65,58 @@ namespace VillaDelChef.UI
             }
             else
             {
-                Destroy(gameObject);
+                if (Application.isPlaying) Destroy(gameObject);
+                else DestroyImmediate(gameObject);
                 return;
             }
 
             if (menuRoot != null) menuRoot.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            // El menú generado cuelga del Canvas, no del controlador.
+            if (ownsMenuRoot && menuRoot != null)
+            {
+                if (Application.isPlaying) Destroy(menuRoot);
+                else DestroyImmediate(menuRoot);
+            }
+            if (backdropRoot != null)
+            {
+                if (Application.isPlaying) Destroy(backdropRoot);
+                else DestroyImmediate(backdropRoot);
+                backdropRoot = null;
+            }
+
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (ownsMenuRoot && menuRoot != null) menuRoot.SetActive(false);
+            if (backdropRoot != null) backdropRoot.SetActive(false);
+        }
+
+        private void Update()
+        {
+            if (menuRoot == null || !menuRoot.activeInHierarchy) return;
+            if (UIInputFocusGuard.IsTextInputFocused) return;
+
+            if (EscapeRouter.TryConsume(EscapePriority.Panel, IsEscapePressed()))
+            {
+                Close();
+            }
+        }
+
+        private static bool IsEscapePressed()
+        {
+#if ENABLE_INPUT_SYSTEM
+            if (UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame == true) return true;
+#endif
+            return Input.GetKeyDown(KeyCode.Escape);
         }
 
         private void Start()
@@ -69,7 +126,7 @@ namespace VillaDelChef.UI
 
         private void HookButtons()
         {
-            if (buttonsHooked) return;
+            if (buttonsHooked || menuRoot == null) return;
             if (closeBtn != null) closeBtn.onClick.AddListener(Close);
             if (changeHelperBtn != null) changeHelperBtn.onClick.AddListener(OpenSelectionPanel);
             if (dismissHelperBtn != null) dismissHelperBtn.onClick.AddListener(OnDismissHelperClicked);
@@ -123,7 +180,22 @@ namespace VillaDelChef.UI
 
             if (menuRoot == null) return;
 
+            // Revalidar Canvas/escala la próxima vez que LateUpdate corra con el menú abierto.
+            layoutCanvas = null;
+            layoutRect = null;
+            lastCanvasScaleFactor = -1f;
+
+            EnsureBackdrop();
+            if (backdropRoot != null)
+            {
+                backdropRoot.SetActive(true);
+                backdropRoot.transform.SetAsLastSibling();
+            }
+
             menuRoot.SetActive(true);
+            menuRoot.transform.SetAsLastSibling();
+            if (closeBtn != null) closeBtn.transform.SetAsLastSibling();
+
             // Sin ayudante contratado, mostrar inmediatamente los personajes elegibles.
             // Evita abrir una ficha vacía que parece un panel roto.
             if (ResolveCurrentHelper() == null) OpenSelectionPanel();
@@ -133,6 +205,36 @@ namespace VillaDelChef.UI
         public void Close()
         {
             if (menuRoot != null) menuRoot.SetActive(false);
+            if (backdropRoot != null) backdropRoot.SetActive(false);
+        }
+
+        private void EnsureBackdrop()
+        {
+            if (backdropRoot != null || menuRoot == null) return;
+
+            Transform parent = menuRoot.transform.parent;
+            if (parent == null) return;
+
+            GameObject bdGO = new GameObject("StaffMenu_Backdrop", typeof(RectTransform), typeof(Image), typeof(Button));
+            bdGO.transform.SetParent(parent, false);
+
+            RectTransform bdRT = bdGO.GetComponent<RectTransform>();
+            bdRT.anchorMin = Vector2.zero;
+            bdRT.anchorMax = Vector2.one;
+            bdRT.offsetMin = Vector2.zero;
+            bdRT.offsetMax = Vector2.zero;
+
+            Image bdImg = bdGO.GetComponent<Image>();
+            bdImg.color = new Color(0f, 0f, 0f, 0.55f);
+            bdImg.raycastTarget = true;
+
+            Button bdBtn = bdGO.GetComponent<Button>();
+            bdBtn.transition = Selectable.Transition.None;
+            bdBtn.navigation = new Navigation { mode = Navigation.Mode.None };
+            bdBtn.onClick.AddListener(Close);
+
+            backdropRoot = bdGO;
+            backdropRoot.SetActive(false);
         }
 
         private static Canvas FindInterfaceCanvas()
@@ -144,12 +246,32 @@ namespace VillaDelChef.UI
         {
             if (menuRoot == null || !menuRoot.activeInHierarchy) return;
             RectTransform rect = menuRoot.transform as RectTransform;
-            Canvas canvas = menuRoot.GetComponentInParent<Canvas>();
-            if (rect == null || canvas == null || canvas.rootCanvas.renderMode == RenderMode.WorldSpace) return;
-            float scale = Mathf.Max(0.01f, canvas.rootCanvas.scaleFactor);
+            if (rect == null) return;
+
+            // Cachear el Canvas: Transform.Find/GetComponentInParent no se repite cada frame.
+            if (layoutCanvas == null || layoutRect != rect)
+            {
+                layoutCanvas = menuRoot.GetComponentInParent<Canvas>();
+                layoutRect = rect;
+                lastCanvasScaleFactor = -1f;
+            }
+            if (layoutCanvas == null || layoutCanvas.rootCanvas == null || layoutCanvas.rootCanvas.renderMode == RenderMode.WorldSpace) return;
+
+            float scale = Mathf.Max(0.01f, layoutCanvas.rootCanvas.scaleFactor);
+            Rect safeArea = Screen.safeArea;
+            Vector2Int screenSize = new Vector2Int(Screen.width, Screen.height);
+            Vector2 rectSize = rect.rect.size;
+            if (Mathf.Approximately(scale, lastCanvasScaleFactor) && safeArea == lastSafeArea &&
+                screenSize == lastScreenSize && rectSize == lastRectSize) return;
+
+            lastCanvasScaleFactor = scale;
+            lastSafeArea = safeArea;
+            lastScreenSize = screenSize;
+            lastRectSize = rectSize;
+
             float fit = Mathf.Min(Screen.height > Screen.width ? float.PositiveInfinity : 1f,
-                Mathf.Max(1, Screen.safeArea.width / scale - 40) / Mathf.Max(1, rect.rect.width),
-                Mathf.Max(1, Screen.safeArea.height / scale - 40) / Mathf.Max(1, rect.rect.height));
+                Mathf.Max(1, safeArea.width / scale - 40) / Mathf.Max(1, rectSize.x),
+                Mathf.Max(1, safeArea.height / scale - 40) / Mathf.Max(1, rectSize.y));
             rect.localScale = Vector3.one * fit;
             MainMenuController.ClampPanelToParent(rect, 20);
         }
@@ -158,13 +280,14 @@ namespace VillaDelChef.UI
         {
             if (overviewPanel != null) overviewPanel.SetActive(true);
             if (selectionPanel != null) selectionPanel.SetActive(false);
+            if (closeBtn != null) closeBtn.transform.SetAsLastSibling();
 
             RefreshOverviewDisplay();
         }
 
         private void RefreshOverviewDisplay()
         {
-            CharacterOutfit outfit = SaveManager.Instance?.SaveData?.helperChefOutfit ?? CharacterOutfit.ChefWhite;
+            CharacterOutfit outfit = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.SaveData?.helperChefOutfit : (CharacterOutfit?)null) ?? CharacterOutfit.ChefWhite;
             CharacterSO helperSO = ResolveCurrentHelper();
 
             if (helperSO != null)
@@ -175,9 +298,9 @@ namespace VillaDelChef.UI
                 {
                     // Fallback solo de presentación: no cambia el uniforme guardado ni habilita
                     // acciones para un outfit incompleto.
-                    currentHelperPreview.sprite = helperSO.GetPreviewSprite(outfit, allowCrossOutfitFallback: false)
-                        ?? helperSO.normalPreview
-                        ?? helperSO.portrait;
+                    currentHelperPreview.sprite = (helperSO.GetPreviewSprite(outfit, allowCrossOutfitFallback: false) is var spriteRef && spriteRef != null ? spriteRef
+                        : (helperSO.normalPreview != null ? helperSO.normalPreview
+                        : helperSO.portrait));
                 }
 
                 if (changeOutfitBlackBtn != null)
@@ -217,63 +340,39 @@ namespace VillaDelChef.UI
 
         private CharacterSO ResolveCurrentHelper()
         {
-            string helperID = SaveManager.Instance?.SaveData?.selectedHelperCharacterID ?? "";
-            if (string.IsNullOrWhiteSpace(helperID)) return null;
-
-            string normalizedID = helperID.Trim();
-            CharacterSO direct = Resources.Load<CharacterSO>($"Characters/{normalizedID}");
-            if (direct != null) return direct;
-
-            // Recupera partidas antiguas con diferencias de mayúsculas o con el nombre
-            // del asset en vez del characterID canónico.
-            foreach (CharacterSO candidate in Resources.LoadAll<CharacterSO>("Characters"))
-            {
-                if (candidate == null) continue;
-                if (string.Equals(candidate.characterID, normalizedID, System.StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(candidate.name, normalizedID, System.StringComparison.OrdinalIgnoreCase))
-                    return candidate;
-            }
-            return null;
+            var manager = SaveManager.ExistingInstance;
+            return manager != null ? manager.CurrentSave?.ResolveHelper() : null;
         }
 
         private void SetCurrentHelperOutfit(CharacterOutfit outfit)
         {
-            string helperID = SaveManager.Instance?.SaveData?.selectedHelperCharacterID ?? "";
-            if (string.IsNullOrEmpty(helperID)) return;
-
-            CharacterSO helperSO = Resources.Load<CharacterSO>($"Characters/{helperID}");
-            if (helperSO == null || !helperSO.HasCompleteOutfit(outfit))
+            var helperSO = ResolveCurrentHelper();
+            if (helperSO == null) return;
+            if (!helperSO.HasCompleteOutfit(outfit))
             {
-                Debug.LogWarning($"[StaffMenuUI] No se puede cambiar al uniforme {outfit} porque no está completo para '{(helperSO != null ? helperSO.displayName : helperID)}'.");
+                Debug.LogWarning($"[StaffMenuUI] Uniforme {outfit} incompleto para '{helperSO.displayName}'.");
                 return;
             }
 
             if (SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
             {
                 SaveManager.Instance.SaveData.helperChefOutfit = outfit;
+                if (WorkerManager.Instance != null) WorkerManager.Instance.ReconcileHelper(SaveManager.Instance.CurrentSave);
                 SaveManager.Instance.SaveGame();
             }
-
-            HelperIntroDialogUI.ApplyHelperToRestaurant(helperSO, outfit);
             RefreshOverviewDisplay();
         }
 
         private void OnDismissHelperClicked()
         {
-            string oldHelperID = SaveManager.Instance?.SaveData?.selectedHelperCharacterID ?? "";
+            string oldHelperID = ResolveCurrentHelper()?.characterID;
             if (string.IsNullOrEmpty(oldHelperID)) return;
 
             if (SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
             {
                 SaveManager.Instance.SaveData.selectedHelperCharacterID = "";
+                if (WorkerManager.Instance != null) WorkerManager.Instance.ReconcileHelper(SaveManager.Instance.CurrentSave);
                 SaveManager.Instance.SaveGame();
-            }
-
-            // Despawnear worker activo en runtime para no dejar huérfanos visuales
-            if (WorkerManager.Instance != null && WorkerManager.Instance.activeWorkers.Count > 0)
-            {
-                var worker = WorkerManager.Instance.activeWorkers[0];
-                WorkerManager.Instance.DespawnWorker(worker);
             }
 
             Debug.Log($"[StaffMenuUI] Ayudante '{oldHelperID}' retirado. Reingresa de inmediato al pool de comensales elegibles.");
@@ -284,6 +383,7 @@ namespace VillaDelChef.UI
         {
             if (overviewPanel != null) overviewPanel.SetActive(false);
             if (selectionPanel != null) selectionPanel.SetActive(true);
+            if (closeBtn != null) closeBtn.transform.SetAsLastSibling();
 
             LoadEligibleFriends();
         }
@@ -291,26 +391,20 @@ namespace VillaDelChef.UI
         private void LoadEligibleFriends()
         {
             availableFriends.Clear();
-            var allCharacters = Resources.LoadAll<CharacterSO>("Characters");
+            string currentHelperID = ResolveCurrentHelper()?.characterID;
+            var eligible = HelperIntroDialogUI.GetEligibleHelperFriends();
 
-            string playerID = SaveManager.Instance?.SaveData?.selectedPlayerCharacterID ?? "";
-            string currentHelperID = SaveManager.Instance?.SaveData?.selectedHelperCharacterID ?? "";
-
-            foreach (var ch in allCharacters)
+            foreach (var ch in eligible)
             {
                 if (ch == null) continue;
-                // Excluir al protagonista (Sección 10)
-                if (!string.IsNullOrEmpty(playerID) && ch.characterID.Equals(playerID, System.StringComparison.OrdinalIgnoreCase)) continue;
                 // Excluir al ayudante que ya está contratado
                 if (!string.IsNullOrEmpty(currentHelperID) && ch.characterID.Equals(currentHelperID, System.StringComparison.OrdinalIgnoreCase)) continue;
-                if (!ch.selectableAsHelper) continue;
-
                 availableFriends.Add(ch);
             }
 
             // REGLA CRÍTICA FASE 7.0.2: NO preseleccionar automáticamente al primer amigo (podría ser comensal activo)
             // Sin embargo, preservar pendingSelectedFriend si ya hay uno seleccionado y sigue siendo elegible
-            bool friendStillEligible = availableFriends.Exists(f => f.characterID.Equals(pendingSelectedFriend?.characterID, System.StringComparison.OrdinalIgnoreCase));
+            bool friendStillEligible = availableFriends.Exists(f => f.characterID.Equals((pendingSelectedFriend != null ? pendingSelectedFriend.characterID : null), System.StringComparison.OrdinalIgnoreCase));
             if (!friendStillEligible)
             {
                 pendingSelectedFriend = null;
@@ -328,15 +422,17 @@ namespace VillaDelChef.UI
             // Limpiar hijos previos
             for (int i = friendsGridContainer.childCount - 1; i >= 0; i--)
             {
-                friendsGridContainer.GetChild(i).gameObject.SetActive(false);
-                Destroy(friendsGridContainer.GetChild(i).gameObject);
+                GameObject childGO = friendsGridContainer.GetChild(i).gameObject;
+                childGO.SetActive(false);
+                if (Application.isPlaying) Destroy(childGO);
+                else DestroyImmediate(childGO);
             }
 
             foreach (var friend in availableFriends)
             {
                 bool isCurrentlyCustomer = CustomerManager.Instance != null && CustomerManager.Instance.IsFriendCurrentlyCustomer(friend.characterID);
 
-                CharacterCardUI.CreateProceduralCard(
+                GameObject cardGO = CharacterCardUI.CreateProceduralCard(
                     friendsGridContainer,
                     friend,
                     isCurrentlyCustomer,
@@ -346,6 +442,51 @@ namespace VillaDelChef.UI
                         UpdateSelectionDisplay();
                     }
                 );
+
+                ConfigureCardLegibility(cardGO);
+            }
+        }
+
+        private static void ConfigureCardLegibility(GameObject cardGO)
+        {
+            if (cardGO == null) return;
+            CharacterCardUI cardUI = cardGO.GetComponent<CharacterCardUI>();
+            if (cardUI == null) return;
+
+            if (cardUI.PreviewImage != null)
+            {
+                cardUI.PreviewImage.enabled = cardUI.PreviewImage.sprite != null;
+            }
+
+            if (cardUI.NameText != null)
+            {
+                // Base fija (no leer fontSize ya escalado) para no acumular multiplicadores con VDC_TextScale.
+                cardUI.NameText.fontSize = UIFontHelper.ScaleFontSize(15);
+                UIFontHelper.RegisterScaledText(cardUI.NameText, 15);
+                cardUI.NameText.resizeTextForBestFit = true;
+                cardUI.NameText.resizeTextMinSize = 14;
+                cardUI.NameText.resizeTextMaxSize = UIFontHelper.ScaleFontSize(15);
+                cardUI.NameText.horizontalOverflow = HorizontalWrapMode.Wrap;
+                cardUI.NameText.verticalOverflow = VerticalWrapMode.Overflow;
+                RectTransform nameRT = cardUI.NameText.rectTransform;
+                nameRT.anchorMin = new Vector2(0.03f, 0.17f);
+                nameRT.anchorMax = new Vector2(0.97f, 0.44f);
+                nameRT.offsetMin = Vector2.zero;
+                nameRT.offsetMax = Vector2.zero;
+            }
+
+            if (cardUI.StatusText != null)
+            {
+                cardUI.StatusText.fontSize = UIFontHelper.ScaleFontSize(14);
+                UIFontHelper.RegisterScaledText(cardUI.StatusText, 14);
+                cardUI.StatusText.resizeTextForBestFit = true;
+                cardUI.StatusText.resizeTextMinSize = 14;
+                cardUI.StatusText.resizeTextMaxSize = UIFontHelper.ScaleFontSize(14);
+                RectTransform statusRT = cardUI.StatusText.rectTransform;
+                statusRT.anchorMin = new Vector2(0.02f, 0.01f);
+                statusRT.anchorMax = new Vector2(0.98f, 0.18f);
+                statusRT.offsetMin = Vector2.zero;
+                statusRT.offsetMax = Vector2.zero;
             }
         }
 
@@ -376,9 +517,9 @@ namespace VillaDelChef.UI
 
                 if (selectionPreviewImage != null)
                 {
-                    selectionPreviewImage.sprite = pendingSelectedFriend.GetPreviewSprite(pendingSelectedOutfit, allowCrossOutfitFallback: false)
-                        ?? pendingSelectedFriend.normalPreview
-                        ?? pendingSelectedFriend.portrait;
+                    selectionPreviewImage.sprite = (pendingSelectedFriend.GetPreviewSprite(pendingSelectedOutfit, allowCrossOutfitFallback: false) is var spriteRef && spriteRef != null ? spriteRef
+                        : (pendingSelectedFriend.normalPreview != null ? pendingSelectedFriend.normalPreview
+                        : pendingSelectedFriend.portrait));
                 }
 
                 if (confirmSelectionBtn != null)
@@ -401,7 +542,7 @@ namespace VillaDelChef.UI
         {
             if (pendingSelectedFriend == null) return;
 
-            string playerID = SaveManager.Instance?.SaveData?.selectedPlayerCharacterID ?? "";
+            string playerID = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.SaveData?.selectedPlayerCharacterID : null) ?? "";
             if (pendingSelectedFriend.characterID.Equals(playerID, System.StringComparison.OrdinalIgnoreCase) || !pendingSelectedFriend.selectableAsHelper)
             {
                 Debug.LogError($"[StaffMenuUI] Amigo inválido para ayudante: '{pendingSelectedFriend.characterID}'.");
@@ -419,24 +560,13 @@ namespace VillaDelChef.UI
             if (CustomerManager.Instance != null && CustomerManager.Instance.IsFriendCurrentlyCustomer(pendingSelectedFriend.characterID))
             {
                 Debug.LogWarning($"[StaffMenuUI] Este amigo ({pendingSelectedFriend.displayName}) está visitando el restaurante como comensal. Podrás elegirlo cuando termine su visita.");
-                FloatingTextManager.Instance?.ShowWarning("Este amigo está visitando el restaurante", Vector3.zero);
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.ShowWarning("Este amigo está visitando el restaurante", Vector3.zero);
                 return;
             }
 
-            string oldHelperID = SaveManager.Instance?.SaveData?.selectedHelperCharacterID ?? "";
+            string oldHelperID = ResolveCurrentHelper()?.characterID;
 
-            if (SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
-            {
-                var data = SaveManager.Instance.SaveData;
-                data.selectedHelperCharacterID = pendingSelectedFriend.characterID;
-                data.helperChefOutfit = pendingSelectedOutfit;
-                data.helperIntroTriggered = true;
-                data.helperSelectionSkipped = false;
-                SaveManager.Instance.SaveGame();
-            }
-
-            // Aplicar nuevo helper a la escena de restaurante
-            HelperIntroDialogUI.ApplyHelperToRestaurant(pendingSelectedFriend, pendingSelectedOutfit);
+            if (!HelperIntroDialogUI.TryHireHelper(pendingSelectedFriend, pendingSelectedOutfit)) return;
 
             Debug.Log($"[StaffMenuUI] ¡Relevo completado! Antiguo ayudante '{oldHelperID}' reincorporado a comensales. Nuevo ayudante: '{pendingSelectedFriend.displayName}' con uniforme {pendingSelectedOutfit}.");
 
@@ -451,11 +581,12 @@ namespace VillaDelChef.UI
             GameObject root = new GameObject("StaffMenu_Fallback");
             root.transform.SetParent(canvas.transform, false);
             menuRoot = root;
+            ownsMenuRoot = true;
 
             RectTransform rt = root.AddComponent<RectTransform>();
             rt.anchorMin = new Vector2(0.5f, 0.5f);
             rt.anchorMax = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = new Vector2(620, 420);
+            rt.sizeDelta = new Vector2(680, 450);
             rt.anchoredPosition = Vector2.zero;
 
             Image bg = root.AddComponent<Image>();
@@ -483,6 +614,7 @@ namespace VillaDelChef.UI
             prevGO.transform.SetParent(overviewPanel.transform, false);
             currentHelperPreview = prevGO.AddComponent<Image>();
             currentHelperPreview.preserveAspect = true;
+            currentHelperPreview.enabled = false;
             RectTransform prevRT = prevGO.GetComponent<RectTransform>();
             prevRT.anchoredPosition = new Vector2(-150f, 20f);
             prevRT.sizeDelta = new Vector2(160, 200);
@@ -494,9 +626,12 @@ namespace VillaDelChef.UI
             currentHelperNameText.text = "";
             UIFontHelper.ApplyCozyStyle(currentHelperNameText, 22, Color.white, true);
             currentHelperNameText.alignment = TextAnchor.MiddleLeft;
+            currentHelperNameText.resizeTextForBestFit = true;
+            currentHelperNameText.resizeTextMinSize = 14;
+            currentHelperNameText.resizeTextMaxSize = UIFontHelper.ScaleFontSize(22);
             RectTransform nRT = nameGO.GetComponent<RectTransform>();
             nRT.anchoredPosition = new Vector2(80f, 60f);
-            nRT.sizeDelta = new Vector2(280, 40);
+            nRT.sizeDelta = new Vector2(300, 44);
 
             // Status
             GameObject statGO = new GameObject("Status");
@@ -521,9 +656,6 @@ namespace VillaDelChef.UI
             // Dismiss Helper Btn
             dismissHelperBtn = CreateButton(overviewPanel.transform, new Vector2(120f, -120f), new Vector2(160, 45), "RETIRAR", new Color(0.75f, 0.25f, 0.25f));
 
-            // Close Btn
-            closeBtn = CreateButton(overviewPanel.transform, new Vector2(260f, 175f), new Vector2(40, 40), "✕", new Color(0.4f, 0.4f, 0.4f));
-
             // Selection Panel
             selectionPanel = new GameObject("SelectionPanel");
             selectionPanel.transform.SetParent(root.transform, false);
@@ -537,16 +669,19 @@ namespace VillaDelChef.UI
             UIFontHelper.ApplyCozyStyle(sTitleTxt, 18, Color.white, true);
             sTitleTxt.alignment = TextAnchor.MiddleCenter;
             RectTransform sTitleRT = selTitle.GetComponent<RectTransform>();
-            sTitleRT.anchoredPosition = new Vector2(0f, 170f);
-            sTitleRT.sizeDelta = new Vector2(450, 35);
+            sTitleRT.anchoredPosition = new Vector2(-15f, 185f);
+            sTitleRT.sizeDelta = new Vector2(480, 36);
 
             // Container Grid
             GameObject gridGO = new GameObject("GridContainer");
             gridGO.transform.SetParent(selectionPanel.transform, false);
             friendsGridContainer = gridGO.transform;
             RectTransform gridRT = gridGO.AddComponent<RectTransform>();
-            gridRT.anchoredPosition = new Vector2(-90f, 10f);
-            gridRT.sizeDelta = new Vector2(360, 240);
+            gridRT.anchoredPosition = new Vector2(-115f, 18f);
+            gridRT.sizeDelta = new Vector2(380, 268);
+            Image gridBg = gridGO.AddComponent<Image>();
+            gridBg.color = new Color(0f, 0f, 0f, 0.18f);
+            gridBg.raycastTarget = true;
             gridGO.AddComponent<RectMask2D>();
             ScrollRect friendScroll = gridGO.AddComponent<ScrollRect>();
             friendScroll.horizontal = false;
@@ -563,8 +698,9 @@ namespace VillaDelChef.UI
             friendsGridContainer = contentRT;
             friendScroll.content = contentRT;
             GridLayoutGroup glg = gridContent.AddComponent<GridLayoutGroup>();
-            glg.cellSize = new Vector2(100, 110);
-            glg.spacing = new Vector2(10, 10);
+            glg.cellSize = new Vector2(114, 134);
+            glg.spacing = new Vector2(8, 8);
+            glg.padding = new RectOffset(6, 6, 6, 6);
             glg.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             glg.constraintCount = 3;
             ContentSizeFitter fitter = gridContent.AddComponent<ContentSizeFitter>();
@@ -575,8 +711,9 @@ namespace VillaDelChef.UI
             sPrevGO.transform.SetParent(selectionPanel.transform, false);
             selectionPreviewImage = sPrevGO.AddComponent<Image>();
             selectionPreviewImage.preserveAspect = true;
+            selectionPreviewImage.enabled = false;
             RectTransform sPrevRT = sPrevGO.GetComponent<RectTransform>();
-            sPrevRT.anchoredPosition = new Vector2(180f, 50f);
+            sPrevRT.anchoredPosition = new Vector2(200f, 70f);
             sPrevRT.sizeDelta = new Vector2(120, 140);
 
             GameObject sNameGO = new GameObject("SelName");
@@ -585,17 +722,20 @@ namespace VillaDelChef.UI
             selectionNameText.text = "";
             UIFontHelper.ApplyCozyStyle(selectionNameText, 16, Color.white, true);
             selectionNameText.alignment = TextAnchor.MiddleCenter;
+            selectionNameText.resizeTextForBestFit = true;
+            selectionNameText.resizeTextMinSize = 14;
+            selectionNameText.resizeTextMaxSize = UIFontHelper.ScaleFontSize(18);
             RectTransform snRT = sNameGO.GetComponent<RectTransform>();
-            snRT.anchoredPosition = new Vector2(180f, -30f);
-            snRT.sizeDelta = new Vector2(160, 30);
+            snRT.anchoredPosition = new Vector2(200f, -24f);
+            snRT.sizeDelta = new Vector2(210, 44);
 
-            selectOutfitBlackBtn = CreateButton(selectionPanel.transform, new Vector2(120f, -80f), new Vector2(90, 35), "Negro", new Color(0.2f, 0.2f, 0.2f));
-            selectOutfitWhiteBtn = CreateButton(selectionPanel.transform, new Vector2(220f, -80f), new Vector2(90, 35), "Blanco", new Color(0.85f, 0.85f, 0.85f));
+            selectOutfitBlackBtn = CreateButton(selectionPanel.transform, new Vector2(145f, -84f), new Vector2(96, 56), "Negro", new Color(0.2f, 0.2f, 0.2f));
+            selectOutfitWhiteBtn = CreateButton(selectionPanel.transform, new Vector2(255f, -84f), new Vector2(96, 56), "Blanco", new Color(0.85f, 0.85f, 0.85f));
             Text swTxt = selectOutfitWhiteBtn.GetComponentInChildren<Text>();
             if (swTxt != null) swTxt.color = Color.black;
 
-            confirmSelectionBtn = CreateButton(selectionPanel.transform, new Vector2(170f, -140f), new Vector2(160, 45), "CONFIRMAR", new Color(0.2f, 0.65f, 0.35f));
-            cancelSelectionBtn = CreateButton(selectionPanel.transform, new Vector2(-150f, -140f), new Vector2(140, 45), "VOLVER", new Color(0.5f, 0.5f, 0.5f));
+            confirmSelectionBtn = CreateButton(selectionPanel.transform, new Vector2(200f, -154f), new Vector2(180, 56), "CONFIRMAR", new Color(0.2f, 0.65f, 0.35f));
+            cancelSelectionBtn = CreateButton(selectionPanel.transform, new Vector2(-180f, -154f), new Vector2(150, 56), "VOLVER", new Color(0.5f, 0.5f, 0.5f));
 
             Sprite frameSprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
             if (frameSprite != null)
@@ -610,6 +750,10 @@ namespace VillaDelChef.UI
                 frameImage.fillCenter = false; frameImage.raycastTarget = false;
                 frameImage.pixelsPerUnitMultiplier = canvas.referencePixelsPerUnit / Mathf.Max(1, frameSprite.pixelsPerUnit);
             }
+
+            // Close Btn en la raíz para estar visible y al frente tanto en Overview como en Selection
+            closeBtn = CreateButton(root.transform, new Vector2(300f, 188f), new Vector2(48, 56), "✕", new Color(0.4f, 0.4f, 0.4f));
+            closeBtn.transform.SetAsLastSibling();
 
             HookButtons();
             OpenOverviewPanel();

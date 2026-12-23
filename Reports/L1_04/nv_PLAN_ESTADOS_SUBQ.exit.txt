@@ -1,0 +1,11 @@
+﻿EXIT 1 (model opencode/subq-savant-1.4-free)
+opencode.exe : [0m
+En C:\Users\seba5\AppData\Roaming\npm\opencode.ps1: 12 Carácter: 12
++   $input | & "$basedir/node_modules/@opencode/cli/bin/opencode.exe"   ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([0m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+> build · subq-savant-1.4-free
+[91m[1mError: [0mFree usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch 
+models.

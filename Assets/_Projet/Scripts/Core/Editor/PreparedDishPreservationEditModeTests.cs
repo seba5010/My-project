@@ -24,6 +24,22 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void Counter_OffersColdStorageOptionsAndExplainsRejectedDish()
+        {
+            var counter = Track(new GameObject("Counter")).AddComponent<VillaDelChef.Restaurant.DeliveryCounter>();
+            var dish = Track(new GameObject("Dish")).AddComponent<DishInstance>();
+            dish.Setup(Track(ScriptableObject.CreateInstance<RecipeSO>()));
+            counter.readyDishes.Add(dish);
+            StringAssert.Contains("Opciones de frío", counter.InteractionPrompt);
+            var reason = typeof(VillaDelChef.UI.PreservationUI).GetMethod("StorageRestriction",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            Assert.IsNotNull(reason);
+            Assert.IsNull(reason.Invoke(null, new object[] { dish }));
+            dish.ReheatDish();
+            StringAssert.Contains("recalentado", (string)reason.Invoke(null, new object[] { dish }));
+        }
+
+        [Test]
         public void LegacyEntries_MigrateWithoutChangingRecipeIdentity()
         {
             var chilled = Entry("rec_cazuela", false, 1_000);

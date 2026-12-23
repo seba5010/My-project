@@ -12,6 +12,35 @@ namespace VillaDelChef.EditorTests
     public class ChileEconomy2026EditModeTests
     {
         [Test]
+        public void PhoneShippingUsesWholeLineAndRejectsOverflow()
+        {
+            Assert.IsTrue(PhoneShopPricing.TryGetTotal(190, 2, PhoneDeliveryMode.Directo, out int direct));
+            Assert.AreEqual(475, direct);
+            Assert.IsTrue(PhoneShopPricing.TryGetTotal(190, 2, PhoneDeliveryMode.Paquete, out int parcel));
+            Assert.AreEqual(1880, parcel);
+            Assert.IsFalse(PhoneShopPricing.TryGetTotal(int.MaxValue, 2, PhoneDeliveryMode.Directo, out _));
+        }
+
+        [TestCase(int.MaxValue, 1)]
+        [TestCase(int.MaxValue - 1, 2)]
+        public void PurchaseRejectsInsufficientSpaceWithoutPartialDelivery(int count, int quantity)
+        {
+            var go = new GameObject("QA inventory");
+            go.SetActive(false);
+            try
+            {
+                var stock = go.AddComponent<VillaDelChef.Inventory.InventoryManager>();
+                var field = stock.GetType().GetField("inventory",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                var items = (System.Collections.Generic.Dictionary<string, int>)field.GetValue(stock);
+                items["ing_sal"] = count;
+                Assert.IsFalse(stock.TryAddPurchase("ing_sal", quantity));
+                Assert.AreEqual(count, items["ing_sal"]);
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
         public void NewSaveStartsWithChileanWorkingCapital()
         {
             Assert.AreEqual(250000, ChileEconomyPrices.InitialWorkingCapital);
@@ -84,7 +113,7 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void FurnitureAndPhonePricingUseSameClpScale()
         {
-            Assert.AreEqual(1171000, ChileEconomyPrices.GetFurniturePrice("station_horno_industrial", FurnitureCategory.Cocina));
+            Assert.AreEqual(108000, ChileEconomyPrices.GetFurniturePrice("station_horno_industrial", FurnitureCategory.Cocina));
             Assert.AreEqual(18900, ChileEconomyPrices.GetFurniturePrice("chair_wood", FurnitureCategory.Silla));
             Assert.AreEqual(1500, PhoneShopPricing.ParcelFlatFee);
             Assert.IsTrue(PhoneShopPricing.TryGetTotal(300, 2, PhoneDeliveryMode.Paquete, out int parcel));
@@ -174,8 +203,8 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual(300000, crops.costGold);
             Assert.AreEqual(18900, chair.cost);
             Assert.AreEqual(9450, chair.sellPrice);
-            Assert.AreEqual(1171000, oven.cost);
-            Assert.AreEqual(585500, oven.sellPrice);
+            Assert.AreEqual(108000, oven.cost);
+            Assert.AreEqual(54000, oven.sellPrice);
             Assert.AreEqual(29300, worker.hireCost);
 
             ChileEconomyPrices.ApplyToLoadedResources();

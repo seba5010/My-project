@@ -36,6 +36,7 @@ namespace VillaDelChef.NPC
         [Header("Door Entry")]
         [Tooltip("Disparador de proximidad de la puerta. Si falta, se busca en los hijos.")]
         public ShopDoorTrigger doorTrigger;
+        [HideInInspector] public Vector2 cityStreetNormal;
 
         public string InteractionPrompt => IsTradingOpen ? $"🏪 {shopName}\n[Tocar para Entrar]" : $"🏪 {shopName}\n[Cerrado por horario]";
         public bool IsLevelUnlocked => VillaDelChef.Progression.ProgressionManager.Instance == null ||
@@ -69,15 +70,15 @@ namespace VillaDelChef.NPC
 
         public void ShowClosedFeedback()
         {
-            FloatingTextManager.Instance?.Show($"🏪 {shopName}: cerrado por horario", transform.position + Vector3.up * 1.5f,
+            if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"🏪 {shopName}: cerrado por horario", transform.position + Vector3.up * 1.5f,
                 new Color(0.2f, 0.3f, 0.35f));
         }
 
         public void ShowLockedFeedback()
         {
             int req = unlockLevelRequirement;
-            FloatingTextManager.Instance?.Show($"🔒 Se desbloquea en Nivel {req}", transform.position + Vector3.up * 1.5f, Color.yellow);
-            AudioManager.Instance?.PlayButtonClick();
+            if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"🔒 Se desbloquea en Nivel {req}", transform.position + Vector3.up * 1.5f, Color.yellow);
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
         }
 
         public void RefreshUnlockState()
@@ -144,7 +145,7 @@ namespace VillaDelChef.NPC
                 return;
             }
 
-            string npcId = associatedNPC?.npcData?.npcID ?? (npcData != null ? npcData.npcID : "npc_elena");
+            string npcId = (associatedNPC != null ? (associatedNPC.npcData != null ? associatedNPC.npcData.npcID : null) : null) ?? (npcData != null ? npcData.npcID : "npc_elena");
             Vector3 exteriorPos = transform.position + new Vector3(0f, -1.6f, 0f);
             ShopTransitionManager.EnterShop(shopID, shopName, npcId, exteriorPos);
         }
@@ -285,6 +286,25 @@ namespace VillaDelChef.NPC
             if (stallRenderer == null) stallRenderer = GetComponent<SpriteRenderer>();
             if (stallRenderer == null || stallRenderer.sprite == null) return;
 
+            // En el damero la puerta es un trigger exterior. La raíz conserva la caja sólida R21.
+            if (cityStreetNormal != Vector2.zero)
+            {
+                foreach (string segment in new[] { "FacadeBlock_Left", "FacadeBlock_Right", "FacadeBlock_Lintel" })
+                {
+                    var legacy = transform.Find(segment);
+                    if (legacy != null) legacy.gameObject.SetActive(false);
+                }
+                EnsureDoorTrigger(GetDoorOpeningBounds());
+                Vector3 normal = cityStreetNormal;
+                Vector3 edge = Vector3.up * 2.5f + normal * (normal.x == 0f ? 2.5f : 2f);
+                doorTrigger.transform.localPosition = edge + normal * 0.6f;
+                doorTrigger.returnOffset = edge + normal * 1.25f;
+                var trigger = doorTrigger.GetComponent<BoxCollider2D>();
+                trigger.size = new Vector2(1.6f, 1.6f);
+                trigger.offset = Vector2.zero;
+                return;
+            }
+
             Bounds facade = stallRenderer.sprite.bounds;
             if (facade.size.y < 3f)
             {
@@ -393,8 +413,8 @@ namespace VillaDelChef.NPC
                 if (s != null) return s;
             }
 #endif
-            return Resources.Load<Sprite>("Exterior/sign_stall_wood")
-                ?? Resources.Load<Sprite>("Exterior/sign_wooden_rustic");
+            return (Resources.Load<Sprite>("Exterior/sign_stall_wood") is var spriteRef && spriteRef != null ? spriteRef
+                : Resources.Load<Sprite>("Exterior/sign_wooden_rustic"));
         }
 
         private void CreateFloatingSign()

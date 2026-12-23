@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using VillaDelChef.Core;
 
@@ -12,21 +14,89 @@ namespace VillaDelChef.UI
     {
         public static FloatingTextManager Instance { get; private set; }
 
+        private const int MaxActiveTexts = 16;
+        private const float OverlapHorizontalRadius = 1.6f;
+        private const float OverlapVerticalRadius = 0.45f;
+        private const float StackVerticalStep = 0.48f;
+
         public GameObject floatingTextPrefab;
         private Canvas worldCanvas;
+        private readonly List<FloatingText> activeTexts = new List<FloatingText>();
+        private readonly Queue<FloatingText> localPool = new Queue<FloatingText>();
+        private bool wasPaused = false;
+
+        public int ActiveCount => activeTexts.Count;
 
         private void Awake()
         {
             if (Instance == null)
             {
                 Instance = this;
-                DontDestroyOnLoad(gameObject);
+                if (Application.isPlaying) DontDestroyOnLoad(gameObject);
+                SceneManager.sceneLoaded -= HandleSceneLoaded;
+                SceneManager.sceneLoaded += HandleSceneLoaded;
                 SetupWorldCanvas();
                 PrewarmPool();
             }
             else
             {
-                Destroy(gameObject);
+                if (Application.isPlaying) Destroy(gameObject);
+                else DestroyImmediate(gameObject);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+            if (Instance == this) Instance = null;
+        }
+
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            ClearAllActive();
+        }
+
+        private void Update()
+        {
+            bool isPaused = PauseMenuUI.IsPaused || Time.timeScale <= 0.001f;
+            if (isPaused && !wasPaused && activeTexts.Count > 0)
+            {
+                ClearAllActive();
+            }
+            wasPaused = isPaused;
+        }
+
+        public void ClearAllActive()
+        {
+            for (int i = activeTexts.Count - 1; i >= 0; i--)
+            {
+                FloatingText ft = activeTexts[i];
+                if (ft != null && ft.gameObject.activeSelf)
+                {
+                    ft.DespawnNow();
+                }
+            }
+            activeTexts.Clear();
+        }
+
+        internal void NotifyReturned(FloatingText ft)
+        {
+            if (ft != null) activeTexts.Remove(ft);
+        }
+
+        internal void ReturnToLocalPool(FloatingText ft)
+        {
+            if (ft == null) return;
+            activeTexts.Remove(ft);
+            ft.OnReturnToPool();
+            ft.gameObject.SetActive(false);
+            if (worldCanvas != null)
+            {
+                ft.transform.SetParent(worldCanvas.transform, false);
+            }
+            if (!localPool.Contains(ft))
+            {
+                localPool.Enqueue(ft);
             }
         }
 
@@ -84,13 +154,30 @@ namespace VillaDelChef.UI
         /// </summary>
         public void Show(string text, Vector3 worldPosition, Color color)
         {
+            // Durante la salida de PlayMode la jerarquía se está destruyendo:
+            // crear o reparentar un texto flotante dispara la aserción de Unity
+            // ('t.GetParent() == nullptr').
+            if (RuntimeLifecycle.IsQuitting) return;
+
             if (floatingTextPrefab == null)
             {
                 floatingTextPrefab = CreateDefaultFloatingTextPrefab();
             }
 
-            Vector3 spawnPos = new Vector3(worldPosition.x, worldPosition.y + 0.3f, 0f);
-            GameObject obj;
+            if (worldCanvas == null)
+            {
+                SetupWorldCanvas();
+            }
+
+            PruneInactiveTexts();
+            if (activeTexts.Count >= MaxActiveTexts && activeTexts[0] != null)
+            {
+                activeTexts[0].DespawnNow();
+                PruneInactiveTexts();
+            }
+
+            Vector3 spawnPos = ResolveNonOverlappingPosition(new Vector3(worldPosition.x, worldPosition.y + 0.3f, 0f));
+            GameObject obj = null;
 
             if (ObjectPoolManager.Instance != null)
             {
@@ -98,7 +185,23 @@ namespace VillaDelChef.UI
             }
             else
             {
-                obj = Instantiate(floatingTextPrefab, spawnPos, Quaternion.identity);
+                while (localPool.Count > 0)
+                {
+                    FloatingText pooled = localPool.Dequeue();
+                    if (pooled != null)
+                    {
+                        obj = pooled.gameObject;
+                        obj.transform.position = spawnPos;
+                        obj.transform.rotation = Quaternion.identity;
+                        obj.SetActive(true);
+                        break;
+                    }
+                }
+                if (obj == null)
+                {
+                    obj = Instantiate(floatingTextPrefab, spawnPos, Quaternion.identity);
+                    obj.SetActive(true);
+                }
             }
 
             if (obj != null)
@@ -113,8 +216,45 @@ namespace VillaDelChef.UI
                 if (ft != null)
                 {
                     ft.Setup(text, color);
+                    if (!activeTexts.Contains(ft)) activeTexts.Add(ft);
                 }
             }
+        }
+
+        private void PruneInactiveTexts()
+        {
+            for (int i = activeTexts.Count - 1; i >= 0; i--)
+            {
+                if (activeTexts[i] == null || !activeTexts[i].gameObject.activeInHierarchy)
+                {
+                    activeTexts.RemoveAt(i);
+                }
+            }
+        }
+
+        private Vector3 ResolveNonOverlappingPosition(Vector3 basePos)
+        {
+            Vector3 candidate = basePos;
+            for (int step = 0; step < 8; step++)
+            {
+                bool overlaps = false;
+                for (int i = 0; i < activeTexts.Count; i++)
+                {
+                    FloatingText other = activeTexts[i];
+                    if (other == null || !other.gameObject.activeInHierarchy) continue;
+                    Vector3 pos = other.transform.position;
+                    if (Mathf.Abs(pos.x - candidate.x) < OverlapHorizontalRadius &&
+                        Mathf.Abs(pos.y - candidate.y) < OverlapVerticalRadius)
+                    {
+                        overlaps = true;
+                        break;
+                    }
+                }
+
+                if (!overlaps) break;
+                candidate.y += StackVerticalStep;
+            }
+            return candidate;
         }
 
         public void ShowGold(int amount, Vector3 position)

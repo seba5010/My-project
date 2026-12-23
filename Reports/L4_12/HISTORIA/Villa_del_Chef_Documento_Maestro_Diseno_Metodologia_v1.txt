@@ -1,0 +1,1223 @@
+
+VILLA DEL CHEF
+Documento Maestro de Diseño, Modo de Juego y Metodología Técnica
+Guía exhaustiva para análisis y continuidad con Copilot
+Versión
+1.1
+Fecha
+24-09-2026
+Estado
+Documento de diseño + arquitectura + metodología
+Alcance
+Exhaustivo; sin límite rígido de páginas
+Fuente: decisiones de diseño del propietario + auditoría técnica más reciente del proyecto.
+
+Cómo usar este documento con Copilot
+Regla de uso: este documento debe tratarse como fuente de verdad funcional. Si el código actual contradice una regla de diseño aquí definida, Copilot debe señalar la contradicción antes de modificar, no reinterpretar silenciosamente la intención.
+Índice de contenidos
+1. Propósito y alcance del documento
+2. Resumen ejecutivo del juego
+3. Pilares de diseño
+4. Fantasía del jugador y tono
+5. Flujo de escenas y campaña inicial
+6. Escenario 0: nombre, protagonista y comienzo de la historia
+7. Escenario 1: el primer restaurante
+8. Estado operativo: abrir y cerrar restaurante
+9. Elenco de personajes: principio de identidad única
+10. Convención oficial de vestuario
+11. Regla por rol: Player, Helper y Customer
+12. Pool dinámico de Friends como clientes
+13. CharacterSO frente a CustomerSO
+14. NPC oficiales y comerciantes
+15. Pipeline de arte y spritesheets
+16. Mapeo de animaciones 4×16
+17. Estado técnico actual del sistema de personajes
+18. Escenario intermedio: aparición del primer ayudante
+19. Ciclo de juego principal
+20. Cocina, pedidos y entrega
+21. Mesas, suciedad y servicio
+22. Farming y crafting
+23. Economía, reputación y progresión
+24. Construcción, grid y expansión
+25. UI/UX móvil
+26. Guardado y persistencia
+27. Metodología de arquitectura
+28. Metodología de desarrollo por fases
+29. Metodología de trabajo con Copilot/IA
+30. QA y estrategia de pruebas
+31. Milagros del Chef (Fase futura)
+32. Música, ambiente y personalidades (Fase futura)
+33. Multiplayer, intercambio y Chef VS Chef (Fase futura)
+34. Riesgos principales y decisiones pendientes
+35. Criterios de aceptación de Fase 7
+36. Escenario E2E recomendado para auditoría
+37. Reglas MUST / MUST NOT para Copilot
+38. Estructura de carpetas recomendada
+39. Plantilla de reporte para cada avance
+40. Conclusión y principio rector
+41. Viaje del jugador: de minuto a minuto
+42. Primeros 30 minutos: onboarding progresivo
+43. Máquina de estados del restaurante
+44. Resolución dinámica de roles de CharacterSO
+45. Metodología de spawn de clientes Friends
+46. Metodología de comportamiento de clientes
+47. Sistema de ayudantes y metodología de personal
+48. Pipeline detallado de importación de personajes
+49. Reglas de animación en runtime
+50. Sistema narrativo y datos de diálogo
+51. Metodología de tutoriales y ayudas contextuales
+52. Desbloqueo de recetas y metodología de descubrimiento
+53. Tiendas, abastecimiento e ingredientes
+54. Grafo de crafting y dependencias
+55. Expansión, construcción y progresión espacial
+56. Reputación, satisfacción y feedback
+57. Ritmo de sesión y timers
+58. Accesibilidad y usabilidad
+59. Presupuesto de rendimiento móvil
+60. Save schema, versionado y migraciones
+61. Filosofía de errores y fallbacks
+62. Herramientas Editor y validación de datos
+63. Metodología Git, ramas y commits
+64. Matriz de pruebas funcionales
+65. Definition of Done (DoD) por funcionalidad
+66. Registro de riesgos de producto y tecnología
+67. Roadmap detallado después de Fase 7
+68. Procedimiento operativo recomendado para Copilot
+69. Diccionario de datos funcional
+70. Checklist canónico de reglas no negociables
+1. Propósito y alcance del documento
+Este documento consolida la visión de diseño, el funcionamiento del modo de juego, las reglas de personajes, la arquitectura técnica y la metodología de trabajo de Villa del Chef. Está pensado como fuente de contexto para Copilot u otros agentes de programación, de modo que puedan continuar el proyecto sin reinterpretar reglas ya decididas ni borrar trabajo existente.
+La inspiración emocional es recuperar la sensación de los juegos sociales de restaurante de la infancia, especialmente la idea de construir, cocinar, recibir clientes, progresar y compartir el restaurante con personajes cercanos. Sin embargo, Villa del Chef debe mantener identidad propia: nombres, personajes, arte, interfaces, mapa, sonidos, narrativa, código y sistemas deben ser originales del proyecto.
+La regla central es sencilla: el jugador debe sentir que la historia le pertenece. Elige quién será el protagonista, decide el uniforme con el que trabajará, construye su restaurante, decide cuándo abrir o cerrar, selecciona a un amigo como ayudante y ve al resto de sus amigos visitar el local como clientes con ropa normal. El juego debe crecer desde esa identidad personal hacia progresión, crafting, reputación, expansión, habilidades especiales, ambiente musical y, solo en fases posteriores, funciones sociales o competitivas.
+2. Resumen ejecutivo del juego
+Villa del Chef es un juego 2D móvil de gestión de restaurante, cocina, cultivo, crafting, decoración y progresión social. La experiencia base combina sesiones cortas de gestión con una campaña personal: el jugador empieza con un local pequeño y recursos limitados, cocina manualmente, recibe clientes, compra ingredientes a comerciantes, cultiva, procesa materiales, amplía el restaurante y gana reputación.
+El protagonista se elige al comenzar una partida y queda asociado permanentemente a esa partida. El jugador puede escoger uniforme de chef negro o blanco. Un segundo personaje puede convertirse en ayudante y trabajar como camarero/worker. Todos los personajes de Friends que no sean protagonista ni ayudante quedan disponibles como clientes y deben aparecer con su ropa normal, nunca con uniforme de chef.
+La progresión combina tres dimensiones: economía (monedas y compras), nivel/experiencia (desbloqueos) y reputación/prestigio (calidad percibida del restaurante y mejores oportunidades). A largo plazo se incorporarán Milagros del Chef, personalidades, ambiente musical, recetas especiales y sistemas sociales. Multiplayer, streaming musical externo y Chef VS Chef son ideas futuras y no deben bloquear el núcleo single-player.
+3. Pilares de diseño
+Los pilares deben orientar cada nueva función y servir como filtro de alcance.
+Identidad personal: el jugador reconoce a los personajes como personas concretas del elenco de Friends, no como skins genéricas. La selección de protagonista debe importar.
+Restaurante propio: el local debe sentirse modificable. La estructura inicial sirve de base, pero la colocación de muebles, expansión, pisos/muros cuando sea técnicamente seguro y decoración deben permitir expresión personal.
+Ciclo claro y satisfactorio: conseguir ingredientes, cocinar, servir, cobrar, limpiar y mejorar. Cada paso debe producir feedback visible y comprensible.
+Progresión legible: desbloqueos por nivel, reputación, recetas, crafting, tiendas y expansiones. Evitar sistemas duplicados que hagan lo mismo con nombres distintos.
+Personajes vivos: protagonista, ayudante, clientes y NPC oficiales deben tener roles claros. El rol de un Friend es dinámico; la identidad no se duplica.
+Móvil primero: controles táctiles, sesiones de 2 a 10 minutos, UI legible, safe area, landscape y rendimiento estable.
+Arquitectura sostenible: data-driven, ScriptableObjects, estados explícitos, eventos, guardado versionado, herramientas de Editor no destructivas y pruebas repetibles.
+4. Fantasía del jugador y tono
+La fantasía no es “ser el mejor chef del mundo” desde el primer minuto, sino construir algo propio desde una oportunidad pequeña. El protagonista ahorra, consigue un lugar sencillo y decide convertirlo en restaurante. El tono debe ser cercano, optimista, cálido y ligeramente nostálgico, con humor y vínculos entre personajes.
+La villa funciona como entorno social. Los comerciantes oficiales son parte estable del mundo; los Friends representan el círculo social dinámico del jugador. Esta separación permite que el restaurante sea personal sin perder coherencia narrativa.
+El juego no debe castigar al usuario por cerrar el restaurante para reorganizarse. Cerrar evita nuevos clientes, pero respeta a quienes ya están dentro. Este detalle apoya una sensación de control y evita presión artificial.
+5. Flujo de escenas y campaña inicial
+Flujo objetivo para una nueva partida:
+00_Boot → 01_MainMenu → 03_Prologue → 02_Restaurant
+Flujo de Continuar:
+Si prologueCompleted == false, cargar 03_Prologue.
+Si prologueCompleted == true, cargar 02_Restaurant.
+No renombrar las escenas existentes para evitar romper referencias. 03_Prologue se añade como escena nueva.
+La portada debe mostrar el logo/arte principal y pequeños personajes animados saludando, festejando o realizando acciones simples. La interacción inicial puede ser “Toca para comenzar”. La portada es presentación; no debe contener sistemas complejos de gameplay.
+6. Escenario 0: nombre, protagonista y comienzo de la historia
+El prólogo comienza con un Narrador presentado inicialmente como “voz” o presencia sin cuerpo físico obligatorio. La secuencia base es:
+1. Narrador: “Hola… ¿cómo te llamas?”
+2. El jugador introduce su nombre.
+3. Se valida que no esté vacío y que no sean solo espacios. Longitud sugerida: 16–20 caracteres.
+4. Narrador: “Mucho gusto, {playerName}. Ahora dime… ¿quién será el protagonista de esta historia?”
+5. Se muestra el selector de Friends disponibles como protagonistas.
+6. Antes de confirmar: “Este será el protagonista de tu historia. No podrás cambiarlo durante esta partida.”
+7. El jugador confirma.
+8. Elige uniforme de chef: negro o blanco.
+9. Narrador: “Así comienza mi historia…”
+10. Se reproduce la introducción del primer restaurante y luego se entra a 02_Restaurant.
+Los hitos principales del prólogo deben guardarse. Si el jugador cierra la aplicación después de escribir el nombre o elegir personaje, Continuar debe devolverlo al prólogo en el paso correcto.
+7. Escenario 1: el primer restaurante
+La narrativa base es que el protagonista trabajó y ahorró hasta reunir lo suficiente para perseguir su sueño. Encuentra un pequeño local alejado del centro. El lugar no es perfecto, pero es suyo y puede transformarlo.
+Al entrar por primera vez:
+El restaurante comienza cerrado.
+El jugador recibe la cantidad inicial de monedas definida por el balance actual.
+Existe una base física mínima del edificio y equipamiento suficiente para completar el tutorial.
+Se presentan controles de construcción y cocina de forma progresiva, no todos a la vez.
+Un botón del HUD permite Abrir/Cerrar restaurante.
+La narrativa debe enseñar sistemas reales. Evitar diálogos que prometan una función aún no implementada.
+8. Estado operativo: abrir y cerrar restaurante
+Debe existir un único RestaurantStateManager o equivalente con responsabilidad clara sobre el estado operativo.
+Abierto: CustomerManager puede crear nuevos clientes según sus temporizadores y condiciones de reputación/nivel.
+Cerrado: se detiene exclusivamente la llegada de nuevos clientes. Los clientes que ya están dentro continúan su máquina de estados: esperar, sentarse, ordenar, recibir comida, comer, pagar y retirarse.
+Cerrar el restaurante no expulsa clientes, no cancela pedidos y no limpia mesas automáticamente. Al volver a abrir, el sistema retoma el spawn respetando su temporizador para evitar una oleada instantánea.
+El estado puede persistirse con restaurantOpen. Los clientes activos no necesitan persistirse todavía; al recargar, el restaurante puede restaurar su estado operativo en un mundo sin clientes activos y continuar desde ahí.
+9. Elenco de personajes: principio de identidad única
+CharacterSO representa quién es el personaje. Player, Helper y Customer son roles de runtime, no identidades distintas.
+No crear assets como dafne_player, dafne_helper y dafne_customer. Debe existir un solo CharacterSO dafne, reutilizable según el rol que ocupe en esa partida.
+La misma regla aplica a todos los Friends. Esto permite que, en una partida, Dafne sea protagonista y Alex ayudante; en otra, Alex sea protagonista y Dafne aparezca como cliente. El arte y la identidad se mantienen; cambia el rol.
+Los NPC oficiales de comercio no pertenecen automáticamente a este pool dinámico. Elena, Bruno, Tomás, Marina, Amelia, Lucas y Sofía son personajes persistentes del mundo con funciones comerciales/narrativas propias.
+10. Convención oficial de vestuario
+Las claves de vestuario forman parte de la especificación y no deben reinterpretarse:
+rnormal = ropa normal del personaje.
+rnchef = uniforme negro de chef.
+rbchef = uniforme blanco de chef.
+La misma convención se utiliza para previews y spritesheets de movimiento.
+Ejemplo conceptual para Dafne:
+dafne_rnormal.png → preview con ropa normal.
+dafne_rnchef.png → preview con uniforme negro.
+dafne_rbchef.png → preview con uniforme blanco.
+movimientos_rnormal.png → animaciones en ropa normal.
+movimientos_rnchef.png → animaciones en uniforme negro.
+movimientos_rbchef.png → animaciones en uniforme blanco.
+En runtime no conviene depender de strings dispersos. Utilizar un enum como CharacterOutfit.Normal, ChefBlack y ChefWhite; la herramienta de importación traduce esas opciones a la convención física de archivos.
+11. Regla por rol: Player, Helper y Customer
+La ropa se determina por el rol actual.
+Player en prólogo, selección o contexto social: rnormal + movimientos_rnormal.
+Player trabajando en el restaurante: rnchef + movimientos_rnchef o rbchef + movimientos_rbchef, según elección del jugador.
+Helper trabajando: uniforme negro o blanco según configuración/elección del ayudante.
+Customer: SIEMPRE rnormal + movimientos_rnormal.
+Un cliente jamás debe aparecer con uniforme de chef por el simple hecho de que su CharacterSO tenga variantes de chef. El rol Customer fuerza CharacterOutfit.Normal.
+Si un Friend deja de ser Helper, vuelve a ser elegible como cliente y, al aparecer, usa ropa normal. Si se convierte en Helper otra vez, sale del pool de clientes y usa uniforme durante el trabajo.
+12. Pool dinámico de Friends como clientes
+Todos los Friends válidos forman el elenco social principal. En una partida se excluyen temporalmente del pool de clientes los personajes que ocupan roles activos.
+Regla de elegibilidad:
+canAppearAsCustomer == true
+Y además:
+characterID != selectedPlayerCharacterID
+characterID != selectedHelperCharacterID
+Ejemplo: si Dafne es Player y Alex es Helper, el resto de Friends puede aparecer como clientes. Si el Helper cambia de Alex a Carlos, Carlos queda excluido y Alex vuelve a ser elegible.
+El pool debe actualizarse al cambiar Helper, al iniciar una nueva partida y al cargar un save.
+13. CharacterSO frente a CustomerSO
+No eliminar CustomerSO. Los dos tipos de datos resuelven problemas distintos:
+CharacterSO = identidad y apariencia. Contiene ID, nombre visible, previews, animators y capacidades de selección.
+CustomerSO = comportamiento como cliente. Puede conservar paciencia, multiplicadores de propina, XP, reputación, arquetipo y diálogos.
+En runtime, un cliente combina ambos:
+CustomerController = CharacterSO appearance + CustomerSO behavior
+Esto permite que un Friend tenga una identidad visual estable mientras el sistema de gameplay define cómo se comporta. En una primera versión el perfil puede asignarse de forma fija o aleatoria controlada. No acoplar la apariencia a los valores de paciencia/propina.
+14. NPC oficiales y comerciantes
+Elena, Bruno, Tomás, Marina, Amelia, Lucas y Sofía son NPC oficiales del mundo. No deben ser reemplazados automáticamente por Friends aleatorios.
+Funciones temáticas previstas:
+Elena: agricultura, semillas, cultivos y productos vegetales.
+Bruno: carnes/carnicería.
+Tomás: panadería y molino.
+Marina: pescadería.
+Amelia: equipamiento de cocina.
+Lucas: carpintería y mobiliario.
+Sofía: decoración y paisajismo.
+Si todavía no existe arte final dedicado, pueden conservar placeholders técnicos identificados como PENDIENTE ARTE NPC OFICIAL. La infraestructura no debe volver a regenerarlos destructivamente ni sobrescribir arte futuro.
+15. Pipeline de arte y spritesheets
+Los PNG originales en Assets/_Projet/Art/Characters/Friends/ son fuente de verdad y no deben ser alterados, reexportados, renombrados o reemplazados por generación procedural.
+Estructura recomendada por personaje:
+Friends/&lt;personaje&gt;/
+&lt;personaje&gt;_rnormal.png
+&lt;personaje&gt;_rnchef.png
+&lt;personaje&gt;_rbchef.png
+movimientos_rnormal.png
+movimientos_rnchef.png
+movimientos_rbchef.png
+Los previews se tratan normalmente como Sprite Single. Las hojas movimientos_* se validan como 4 columnas × 16 filas = 64 frames. No asumir dimensiones fijas: cellWidth = texture.width / 4; cellHeight = texture.height / 16.
+Importación recomendada: Sprite (2D and UI), Sprite Mode Multiple para movimientos, Filter Point, Compression None, Mip Maps Off, pivot Bottom Center consistente y .meta versionados en Git.
+16. Mapeo de animaciones 4×16
+Cuando una spritesheet cumpla el formato aprobado, las filas representan:
+1. Idle Down
+2. Walk Down
+3. Idle Up
+4. Walk Up
+5. Idle Left
+6. Walk Left
+7. Idle Right
+8. Walk Right
+9. Cook Down
+10. Cook Up
+11. Cook Left
+12. Cook Right
+13. Think / Wait
+14. Pickup
+15. Carry / Serve
+16. Celebrate
+Cada fila tiene cuatro frames. La herramienta de Editor debe ser idempotente: ejecutarla dos veces no debe duplicar clips, cambiar GUID ni romper referencias.
+Parámetros comunes del Animator: MoveX, MoveY, Speed, IsCooking, IsThinking, IsCarrying, y triggers Pickup, Serve, Celebrate. Puede mantenerse la implementación actual de controladores por outfit; una optimización futura podría usar AnimatorOverrideController si reduce duplicación sin introducir regresiones.
+17. Estado técnico actual del sistema de personajes
+Según la auditoría técnica más reciente del proyecto, la generación procedural que estaba produciendo NPCs/clientes pequeños fue identificada en ArtAssetGenerator.cs. Se desactivaron las llamadas principales de generación de NPCs/clientes y se añadió protección para no sobrescribir archivos existentes. También se preservan referencias de NPCSO y se evita que WorkerController pise un CharacterAppearanceController activo.
+La auditoría reporta 19 Friends detectados, 19 CharacterSO y 57 AnimatorControllers (Normal, Chef Negro y Chef Blanco por personaje), con slicing 4×16, 64 frames, PPU 16 y pivot Bottom Center. Los siete comerciantes oficiales permanecen como placeholders temporales hasta tener arte final dedicado.
+La corrección conceptual pendiente/obligatoria es que los Friends no elegidos como Player o Helper deben constituir el pool principal de clientes y usar exclusivamente su variante rnormal.
+18. Escenario intermedio: aparición del primer ayudante
+Después de un umbral configurable de clientes atendidos correctamente (sugerencia inicial: 3), se activa el evento del primer ayudante una única vez.
+Presentación sugerida: aparece una silueta temporal y un diálogo como “¡Oye! Este lugar tiene futuro. Parece que estás haciendo todo tú solo. Podría ayudarte atendiendo las mesas.”
+Opciones: “Elegir ayudante” y “Ahora no”. Si se elige ayudante, el selector muestra Friends disponibles, excluyendo al protagonista. Si se rechaza, el juego continúa y la opción puede quedar disponible mediante un menú de Personal/Equipo.
+El helper reutiliza la IA existente de Worker. La selección solo cambia identidad/apariencia/Animator; no se debe reescribir la lógica de limpieza, entrega o pathfinding.
+19. Ciclo de juego principal
+El loop central debe mantenerse comprensible:
+1. Conseguir o comprar ingredientes.
+2. Cultivar cuando corresponda.
+3. Procesar ingredientes mediante crafting.
+4. Abrir el restaurante.
+5. Recibir clientes.
+6. Tomar/preparar pedidos.
+7. Cocinar manualmente.
+8. Dejar plato listo en Delivery Counter.
+9. Helper/Worker recoge y entrega el plato correcto.
+10. Cliente come, paga y genera recompensas.
+11. Mesa queda Dirty.
+12. Worker limpia.
+13. El jugador reinvierte en recetas, estaciones, muebles, decoración y expansiones.
+Cerrar restaurante detiene nuevos clientes pero permite terminar el ciclo actual. Este loop debe funcionar antes de añadir sistemas sociales complejos.
+20. Cocina, pedidos y entrega
+El jugador inicia la cocina; el sistema no debe convertir la experiencia en simulación totalmente automática. RecipeSO representa platos finales solicitables por clientes. El Delivery Counter contiene platos listos y el Worker debe buscar coincidencia exacta con el pedido.
+Principios críticos:
+No tomar platos al azar.
+Reservar platos cuando un Worker acepta una tarea.
+Revalidar cliente/pedido antes de entregar.
+No dejar un plato en una mesa vacía si el cliente se fue.
+Si no puede entregarse, intentar devolverlo al mostrador; si está lleno, entrar en un estado de espera/reintento seguro.
+La colocación del plato en la mesa debe ocurrir una sola vez dentro del flujo de recepción.
+Estos principios evitan carreras, comida perdida y estados imposibles.
+21. Mesas, suciedad y servicio
+Las mesas utilizan estados explícitos: Available, Reserved, Occupied, WaitingFood, Eating, Dirty y Cleaning. El cliente no debe liberar mágicamente una mesa al volver al ObjectPool.
+Al finalizar una comida exitosa, la mesa pasa a Dirty. Solo el Worker que completa FinishCleaning() la devuelve a Available. La reserva de limpieza evita que dos Workers intenten limpiar la misma mesa.
+Este ciclo es importante para el ritmo: cuantos más clientes, más trabajo de servicio y más valor tiene contratar/seleccionar ayudantes.
+22. Farming y crafting
+Farming suministra ingredientes y funciona con tiempos UTC para permitir progreso offline. La actualización debe mantenerse centralizada, evitando un Update() costoso por cada parcela.
+Crafting convierte insumos intermedios: por ejemplo, trigo → harina → masa → plato final. CraftingRecipeSO debe estar separado de RecipeSO: el primero describe procesamiento de insumos y el segundo platos finales de restaurante.
+La obtención de un objeto nuevo puede abrir nuevas posibilidades de crafting. El sistema debe favorecer descubrimiento progresivo en lugar de presentar todas las recetas desde el inicio.
+23. Economía, reputación y progresión
+La economía debe conservar roles claros:
+Monedas: compras, mobiliario, ingredientes, expansiones.
+Experiencia/Nivel: desbloqueos progresivos.
+Reputación: funciona como el “prestigio” narrativo del restaurante. No crear un segundo recurso llamado Prestigio si representa lo mismo.
+La reputación puede influir en llegada de clientes, acceso a arquetipos especiales, propinas y misiones. El nivel desbloquea tiendas, recetas y contenido. Evitar que un mismo desbloqueo dependa simultáneamente de demasiadas monedas/nivel/reputación salvo que exista una razón de diseño clara.
+24. Construcción, grid y expansión
+El restaurante parte con una base existente. El jugador puede colocar, rotar y mover mobiliario mediante BuildManager. La validación debe impedir bloquear rutas críticas, construir sobre tiendas, paredes, zonas bloqueadas o footprints estáticos.
+Las tiendas de NPC usan footprint real y no deben ser movibles por long press. Las expansiones desbloquean zonas progresivas; la franja comercial pública se mantiene accesible independientemente de expansiones que bloqueen huerto o crafting.
+Pisos y muros editables son parte de la visión, pero si requieren refactor grande pueden quedar como Fase 7.1. La narrativa no debe depender de una herramienta arquitectónica aún inestable.
+25. UI/UX móvil
+La experiencia objetivo es landscape, móvil primero. Reglas:
+Canvas con Scale With Screen Size, referencia 1920×1080 y safe area.
+Controles grandes, legibles y separados para evitar taps accidentales.
+Tap, drag, pinch y long press deben tener estados mutuamente excluyentes: un drag no debe terminar como tap; un pinch no debe disparar interacción al soltar el segundo dedo; un long press no debe activar un tap final.
+Build Mode táctil debe mostrar preview/ghost, permitir arrastre, rotación por UI y confirmación al soltar cuando la posición sea válida.
+El botón Abrir/Cerrar restaurante debe comunicar estado claramente.
+El menú principal contiene Jugar/Nueva partida, Continuar, Opciones, Créditos y Salir solo en escritorio.
+26. Guardado y persistencia
+El save debe ser versionado y migrable. No borrar campos ni cambiar IDs persistentes sin una migración explícita.
+Campos relevantes para campaña/personajes:
+playerName
+selectedPlayerCharacterID
+selectedChefOutfit
+playerCharacterLocked
+prologueCompleted
+prologueStep
+selectedHelperCharacterID
+helperChefOutfit
+helperIntroTriggered
+helperSelectionSkipped
+restaurantOpen
+customersServedTotal
+El protagonista queda fijo durante la partida; el uniforme puede cambiar en el futuro. El helper puede cambiar y volver al pool de clientes.
+La recuperación desde .bak debe conservar un backup válido: si el main está corrupto y se restaura backup, no se debe sobrescribir inmediatamente el backup bueno con el main corrupto.
+27. Metodología de arquitectura
+La metodología técnica recomendada se basa en separación de responsabilidades y datos configurables.
+Data-driven: el contenido se define con ScriptableObjects y assets reales versionados. El runtime lee datos; no debería generar catálogos completos en memoria si ya existen en Resources.
+Identidad separada de rol: CharacterSO describe quién es; Player/Worker/Customer describen qué hace en ese momento.
+Comportamiento separado de apariencia: CustomerSO describe cómo se comporta el cliente; CharacterSO describe cómo se ve.
+State machines explícitas: clientes, mesas, workers, crafting y restaurante utilizan estados claros para evitar condiciones ambiguas.
+Event-driven: usar GameEvents existente antes de crear buses de eventos duplicados.
+Fallback controlado: arte procedural solo como fallback de desarrollo cuando no existe arte real. Nunca debe sobrescribir assets finales.
+Editor tools idempotentes: ejecutar una herramienta dos veces no debe duplicar assets, cambiar GUID o reescribir arte manual.
+28. Metodología de desarrollo por fases
+Cada fase debe producir una experiencia verificable y no solo código compilable.
+Secuencia recomendada:
+Fases 1–6.2: base técnica, comerciantes, crafting, expansión, progresión, optimización e integración.
+Fase 7: prólogo, personaje, uniformes, apertura/cierre, Friends como clientes y primer ayudante.
+Fase 8: Milagros del Chef y recetas especiales/comerciante de recetas.
+Fase 9: personalidades, música y ambiente.
+Fase 10: social/multiplayer, intercambio y Chef VS Chef.
+Una fase solo se marca [x] cuando existe integración real, persistencia si aplica, pruebas de runtime y ausencia de regresiones críticas. Si únicamente compila o funciona parcialmente, mantener [~].
+29. Metodología de trabajo con Copilot/IA
+Copilot debe trabajar como agente conservador del proyecto, no como generador indiscriminado.
+Antes de modificar:
+1. Leer AGENTS.md y documentación de estado.
+2. Revisar git status, diff y archivos existentes.
+3. Identificar la fuente de verdad de datos y arte.
+4. Explicar internamente qué va a cambiar y qué debe preservar.
+Durante el trabajo:
+No borrar PNG originales.
+No renombrar carpetas de Friends sin autorización.
+No fusionar personajes por nombres parecidos.
+No cambiar IDs persistentes arbitrariamente.
+No crear sistemas paralelos si existe uno equivalente.
+No afirmar “probado” si solo compiló.
+Mantener commits pequeños y comprensibles.
+Después:
+Compilar en Unity si es posible.
+Ejecutar validadores.
+Probar Play Mode.
+Actualizar documentación append-only.
+Informar pruebas realizadas y no realizadas.
+30. QA y estrategia de pruebas
+El QA debe cubrir comportamiento normal, fallos y persistencia.
+Personajes: seleccionar Player A, Helper B y comprobar que Customer C use rnormal. Verificar que A y B no aparezcan como clientes. Cambiar Helper y comprobar actualización del pool.
+Uniformes: Player negro → rnchef; Player blanco → rbchef; Customer siempre rnormal.
+Restaurante: cerrado no genera clientes; abierto retoma spawn; cerrar con clientes no interrumpe su ciclo.
+Servicio: plato correcto, cliente válido, devolución segura si falla, Dirty → Cleaning → Available.
+Guardado: nombre, personaje, outfit, helper, restaurante, crafting, farming, expansiones y economía sobreviven a cerrar/abrir.
+Migración: saves anteriores migran sin perder progreso.
+Input: tap/drag/pinch/long press/build en móvil y mouse en PC.
+Clean clone: las escenas y assets necesarios deben estar versionados; no depender de ejecutar generadores destructivos.
+31. Milagros del Chef (Fase futura)
+Los Milagros son habilidades especiales que reflejan cualidades del protagonista. No deben implementarse en Fase 7, pero la visión incluye:
+Enfoque: cocinar ligeramente más rápido durante una duración limitada.
+Manos Rápidas: acciones de servicio o interacción aceleradas.
+Tiempo Lento: percepción temporal que ofrece mayor ventana para decisiones/acciones, sin romper simulación.
+Inspiración: bonus temporal de calidad, satisfacción o propinas.
+Metodología futura: habilidad activa + duración + cooldown + feedback visual. Evitar poderes permanentes que hagan irrelevante la progresión de estaciones, workers o restaurante.
+32. Música, ambiente y personalidades (Fase futura)
+La visión incluye un televisor/equipo musical pixel art dentro del restaurante. Primero debe existir un sistema interno de ambiente musical; la conexión con Spotify/YouTube Music u otros servicios requiere investigación específica de APIs, autenticación, licencias, reproducción permitida y restricciones de plataforma. No asumir que cualquier servicio permite reproducir música arbitrariamente dentro del juego.
+La mecánica interesante es que la música tenga impacto social: ciertos perfiles/personajes pueden reaccionar mejor a determinados ambientes y otorgar más satisfacción o propina. La decoración y música pueden formar un sistema de ambiente del restaurante.
+Las personalidades se desarrollarán después de estabilizar identidad/roles. No mezclar personalidad con género o apariencia; debe ser metadata explícita.
+33. Multiplayer, intercambio y Chef VS Chef (Fase futura)
+El multiplayer se considera una expansión posterior del juego single-player. No debe implementarse antes de estabilizar guardado, roles, economía y loop principal.
+Ideas previstas:
+Cooperativo: dos jugadores trabajando en un restaurante.
+Restaurantes separados conectados socialmente.
+Versus: cada jugador administra su local bajo condiciones equivalentes.
+Intercambio de recetas.
+Chef VS Chef de aproximadamente 3 minutos con puntuación basada en clientes atendidos, precisión, satisfacción, calidad y rapidez.
+Wi-Fi local, Bluetooth o networking online deben evaluarse técnicamente en una fase específica. No añadir paquetes de red por anticipado.
+34. Riesgos principales y decisiones pendientes
+Riesgos actuales o próximos:
+Confundir el rol Customer con uniforme de chef. La regla debe estar centralizada en CharacterAppearanceController/spawner.
+Mantener dos fuentes de verdad para personajes. CharacterSO debe ser la identidad central.
+Reintroducir generación procedural destructiva al ejecutar herramientas Editor.
+Duplicar recursos: crear “Prestigio” separado de Reputation, o nuevos managers que repitan funciones existentes.
+Sobrecomplicar Fase 7 con pisos/muros, música, multiplayer o Milagros antes de terminar prólogo y roles.
+Crear 57 controladores difíciles de mantener. No es urgente, pero conviene evaluar AnimatorOverrideController en una fase de optimización.
+Nombres de carpetas/archivos especiales. Los IDs internos pueden normalizarse, pero las fuentes físicas no deben renombrarse automáticamente.
+Decisiones pendientes del propietario: Company Name, Android Package Name, iOS Bundle Identifier, arte final de NPC oficiales, selección de uniforme por helper, balance inicial exacto y momento final de aparición del ayudante.
+35. Criterios de aceptación de Fase 7
+Fase 7 se considera terminada únicamente si todos los siguientes puntos se verifican en runtime:
+Nueva partida entra a prólogo.
+Nombre se guarda.
+Selector usa Friends reales, no placeholders procedurales.
+Protagonista queda bloqueado para la partida.
+Se puede elegir uniforme negro o blanco y persiste.
+Prólogo termina y carga restaurante.
+Avatar muestra el Friend elegido.
+Botón Abrir/Cerrar controla nuevos spawns.
+Clientes existentes terminan su flujo después de cerrar.
+Evento de primer ayudante aparece una sola vez.
+Helper utiliza Friend diferente al protagonista.
+Friends no elegidos aparecen como clientes.
+Player y Helper están excluidos del pool de clientes.
+Cada cliente usa exclusivamente rnormal y movimientos_rnormal.
+Save/Load conserva personaje, outfit, helper y flags de historia.
+No se rompe farming, crafting, vendors, expansión, build mode, dirty tables ni delivery.
+Unity compila sin errores y se documentan warnings.
+Play Mode E2E ejecutado si el entorno lo permite.
+36. Escenario E2E recomendado para auditoría
+Prueba completa recomendada para una auditoría externa:
+BOOT → MAIN MENU → NUEVA PARTIDA → PRÓLOGO → NOMBRE → SELECCIÓN PLAYER → UNIFORME → INTRO → RESTAURANTE CERRADO → CONSTRUIR/REVISAR BASE → ABRIR → CLIENTE FRIEND EN RNORMAL → COCINAR → COUNTER → WORKER/HELPER → CLIENTE COME → PAGA → MESA DIRTY → LIMPIEZA → REPETIR HASTA EVENTO HELPER → ELEGIR HELPER → VERIFICAR QUE SALE DEL POOL DE CLIENTES → CAMBIAR HELPER SI ESTÁ IMPLEMENTADO → GUARDAR → CERRAR → ABRIR → CONTINUAR → RECUPERAR ESTADO.
+Durante la prueba registrar: personaje mostrado, outfit, comportamiento de clientes, errores de Console, referencias nulas, duplicados de singleton, tiempos offline y regresiones visuales.
+37. Reglas MUST / MUST NOT para Copilot
+MUST
+Tratar rnormal, rnchef y rbchef con sus significados oficiales.
+Forzar rnormal en clientes.
+Excluir Player y Helper del pool de clientes.
+Preservar PNG originales y .meta.
+Mantener NPC comerciantes separados de Friends.
+Reutilizar Worker/Customer/Build/Save existentes.
+Crear migraciones de save cuando cambie el esquema.
+Documentar pruebas reales.
+MUST NOT
+Generar reemplazos procedurales si existe arte real.
+Crear un CharacterSO por rol o por outfit.
+Fusionar personas con nombres similares.
+Renombrar carpetas de Friends automáticamente.
+Usar uniforme de chef en clientes.
+Iniciar Spotify, multiplayer o Milagros en Fase 7.
+Marcar una fase como completa solo porque compila.
+38. Estructura de carpetas recomendada
+Estructura conceptual:
+Assets/_Projet/Art/Characters/
+Friends/ → arte original de personajes dinámicos.
+NPC/ → NPC oficiales/comerciantes.
+Customers/ → placeholders/arquetipos legacy solo si siguen siendo necesarios como fallback.
+Workers/ → arte legacy/fallback de workers.
+Player/ → arte específico del player si existe fuera de Friends.
+Assets/_Projet/Resources/Characters/ → CharacterSO.
+Assets/_Projet/Animations/Characters/ → clips/controladores generados o estructura equivalente existente.
+No mover PNG de Friends a Resources. Resources debe contener datos, no convertirse en almacén indiscriminado de arte fuente.
+39. Plantilla de reporte para cada avance
+Cada sesión de Copilot debería finalizar con un reporte uniforme:
+Objetivo solicitado.
+Commit/base revisada.
+Archivos creados/modificados.
+Cambios por sistema.
+Personajes detectados y variantes disponibles.
+Casos ambiguos.
+Pruebas Unity ejecutadas.
+Pruebas no ejecutadas.
+Errores y warnings.
+Save version/migraciones.
+Regresiones encontradas.
+Estado real de fase: [x], [~], [!].
+Porcentaje estimado con justificación.
+Pasos manuales del propietario.
+Recomendación siguiente.
+No escribir “0 errores” sin indicar si corresponde a dotnet build, Unity batchmode, Unity Editor, Play Mode o APK física.
+40. Conclusión y principio rector
+Villa del Chef debe crecer desde un núcleo estable y personal. La tecnología está al servicio de una experiencia concreta: elegir a alguien del elenco como protagonista, convertir un local pequeño en un restaurante propio, recibir como clientes a los amigos no elegidos, pedir ayuda a otro personaje y construir una historia alrededor de esas relaciones.
+La mejor metodología para continuar no es agregar sistemas rápidamente, sino proteger decisiones ya tomadas, separar identidad/rol/comportamiento, validar cada fase en runtime y mantener el arte real como fuente de verdad. Cuando la Fase 7 funcione completamente, Milagros, música, personalidades y multiplayer podrán apoyarse sobre una base coherente sin reescribir el juego.
+41. Viaje del jugador: de minuto a minuto
+El diseño debe distinguir el ciclo de segundos/minutos del ciclo de progreso de horas o días. En una sesión corta, el jugador debe poder abrir el local, producir uno o más platos, observar clientes reales del elenco Friends, cobrar y ejecutar una mejora pequeña. En una sesión más larga puede cultivar, hacer crafting, reorganizar muebles, comprar en tiendas y avanzar historia.
+Cadencia recomendada para una sesión normal:
+1. Entrar al restaurante y revisar estado general.
+2. Recoger cultivos o crafting terminado si corresponde.
+3. Revisar ingredientes y platos disponibles.
+4. Ajustar distribución o equipo si se desea.
+5. Abrir restaurante.
+6. Atender una o varias oleadas de clientes.
+7. Cerrar cuando el jugador quiera detener nuevas llegadas.
+8. Terminar servicio de clientes presentes.
+9. Cobrar recompensas, limpiar y revisar progreso.
+10. Gastar monedas/XP/desbloqueos o preparar la siguiente sesión.
+El juego no debe obligar a que cada sesión cubra todos los sistemas. Farming y crafting son capas de abastecimiento; construcción y decoración son capas de personalización; la cocina y el servicio son el corazón operativo. El diseño debe permitir que el jugador elija en qué concentrarse sin quedar bloqueado por tareas secundarias.
+El objetivo de UX es que una sesión de dos minutos produzca una acción significativa y una sesión de diez minutos permita completar un ciclo más amplio. Las esperas offline deben complementar la experiencia, no reemplazar el juego activo.
+42. Primeros 30 minutos: onboarding progresivo
+La primera media hora debe enseñar sistemas en orden de necesidad. No se debe mostrar todo el HUD ni todas las tiendas desde el primer segundo si eso satura al jugador.
+Bloque 1 — Identidad (aprox. 0–5 min): nombre, elección de protagonista, preview en ropa normal, confirmación permanente y selección de uniforme negro/blanco. El jugador entiende que el protagonista es suyo y que el uniforme es una preferencia separada.
+Bloque 2 — Local inicial (aprox. 5–10 min): llegada al restaurante cerrado, reconocimiento de cocina, mesa, mostrador y botón Abrir. El tutorial explica únicamente los elementos imprescindibles para atender al primer cliente.
+Bloque 3 — Primer servicio (aprox. 10–15 min): abrir, recibir un Friend cliente en rnormal, preparar un plato y completar pago/suciedad/limpieza. Si todavía no hay Helper, la experiencia debe permitir finalizar el ciclo sin depender de IA auxiliar.
+Bloque 4 — Autonomía (aprox. 15–20 min): el jugador repite el ciclo con menos instrucciones y aprende a cerrar restaurante para reorganizarse.
+Bloque 5 — Ayudante (aprox. 20–25 min o tras el umbral configurado): evento narrativo, selección de un Friend distinto al Player y demostración de entrega/limpieza automática.
+Bloque 6 — Villa y progreso (aprox. 25–30 min): introducción controlada a tiendas, farming/crafting o una misión corta. No es necesario desbloquear todos estos sistemas de inmediato; el orden puede ajustarse según datos de PlayTest.
+Metodología: cada tutorial debe activar una función real, registrar su finalización y ser reanudable. Evitar tutoriales que simulen botones sin ejecutar el sistema real. Si un sistema está incompleto, no prometerlo narrativamente todavía.
+43. Máquina de estados del restaurante
+El estado operativo del restaurante debe ser explícito y pequeño. Como mínimo:
+Closed → no se crean clientes nuevos.
+Opening → transición visual/sonora opcional; prepara temporizadores sin generar múltiples clientes instantáneamente.
+Open → CustomerManager puede crear clientes según reglas normales.
+Closing → deja de aceptar nuevas llegadas, pero conserva los clientes ya activos.
+ClosedAfterService → todos los clientes terminaron y el local queda listo para edición/gestión.
+No es obligatorio materializar los cinco estados como enum si la implementación actual solo necesita Open/Closed, pero la semántica debe respetarse. En especial, “cerrar” significa cerrar admisión, no abortar servicio.
+Eventos recomendados: OnRestaurantOpened, OnRestaurantClosing, OnRestaurantClosed. Los sistemas que solo necesitan saber si pueden generar clientes deben consultar una propiedad única (IsOpen) y no mantener copias locales de estado.
+Persistencia: al guardar con restaurante abierto, puede persistirse restaurantOpen=true; al cargar no se reconstruyen clientes previos. El sistema debe iniciar temporizadores de spawn desde una condición segura para no producir una oleada accidental al reentrar.
+Prueba de borde obligatoria: pulsar Cerrar mientras un cliente está caminando hacia una mesa, otro espera plato y otro está comiendo. Ninguno debe desaparecer ni quedar en estado imposible. Solo debe impedirse la aparición del siguiente cliente.
+44. Resolución dinámica de roles de CharacterSO
+La identidad de un Friend es estable, pero su rol depende de la partida. Debe existir una única función o servicio responsable de resolver disponibilidad de roles, evitando que cada manager aplique reglas distintas.
+Reglas canónicas:
+Player: exactamente un CharacterSO seleccionado; nunca aparece como Customer mientras esa partida exista.
+Helper: cero o uno inicialmente; debe ser distinto del Player; puede cambiarse en fases posteriores.
+Customer: cualquier Friend marcado como elegible que no sea Player ni Helper.
+NPCOfficial: identidad separada de Friends y no participa automáticamente en el pool dinámico.
+Resolver un rol no debe duplicar ScriptableObjects ni archivos de arte. Las referencias persistentes son IDs, por ejemplo selectedPlayerCharacterID y selectedHelperCharacterID.
+Si un Helper se cambia, la actualización debe ser atómica desde el punto de vista del pool: el nuevo Helper se excluye; el anterior vuelve a elegible solo después de que su instancia Worker anterior haya sido retirada o reconfigurada. Esto evita que el mismo personaje aparezca simultáneamente como Worker y Customer durante una transición.
+Si un CharacterSO falta al cargar un save, no seleccionar otro personaje silenciosamente. Registrar error de datos y aplicar un fallback visual temporal, conservando el ID persistido para que el problema pueda repararse sin alterar la partida.
+45. Metodología de spawn de clientes Friends
+CustomerManager debe separar tres decisiones: cuándo aparece un cliente, qué identidad visual usa y qué perfil de comportamiento recibe.
+Paso A — Cadencia: reputación, nivel, capacidad del restaurante y estado Open determinan si corresponde intentar un spawn.
+Paso B — Elegibilidad de identidad: construir/consultar el conjunto de Friends con canAppearAsCustomer, excluir Player y Helper y excluir cualquier identidad ya reservada si se decide impedir duplicados simultáneos.
+Paso C — Selección: elegir una identidad según una política explícita. Al inicio puede ser uniforme/aleatoria. Más adelante puede aplicar pesos por historia, preferencias o cooldown de reaparición.
+Paso D — Comportamiento: asignar un CustomerSO compatible con el progreso actual. Esto controla paciencia, propina, reputación, diálogos y arquetipo sin cambiar la identidad.
+Paso E — Apariencia: forzar CharacterOutfit.Normal y movimientos_rnormal. No consultar selectedChefOutfit para clientes.
+Recomendación de variedad: evitar que el mismo Friend aparezca repetidamente en clientes consecutivos cuando existen suficientes candidatos. Se puede conservar un historial corto de IDs recientes, pero no añadir complejidad si el elenco todavía es pequeño.
+No crear copias físicas de sprites dentro de Customers. CustomerController debe recibir referencias al CharacterSO y al CustomerSO elegidos.
+46. Metodología de comportamiento de clientes
+El comportamiento de un cliente se modela independientemente de su apariencia. CustomerSO conserva los arquetipos existentes y puede evolucionar sin alterar CharacterSO.
+Variables de comportamiento relevantes:
+paciencia base;
+multiplicador de propina;
+XP/experiencia otorgada;
+reputación positiva y penalización;
+líneas de diálogo de pedido/espera/agradecimiento;
+requisitos de nivel/reputación si existen;
+probabilidad de aparición por arquetipo.
+Los arquetipos especiales deben ser raros por diseño y no convertir a una persona en “siempre impaciente” o “siempre VIP” salvo que se decida explícitamente como personalidad narrativa. En la arquitectura recomendada, el Friend define identidad; el CustomerSO define el comportamiento de esa visita.
+Satisfacción futura puede derivarse de factores como tiempo de espera, plato correcto, calidad, ambiente y música. Durante Fase 7, mantener la fórmula simple y observable. Cada penalización debe tener causa visible; no bajar reputación por condiciones que el jugador no puede comprender.
+Un cliente que se marcha por impaciencia debe liberar correctamente su reserva y no dejar una mesa en Dirty si nunca comió. Un cliente que terminó de comer sí debe dejar mesa Dirty antes de volver al pool.
+47. Sistema de ayudantes y metodología de personal
+El primer Helper es una extensión del sistema Worker existente, no un nuevo tipo de IA. La capa de personal se encarga de seleccionar qué CharacterSO viste al Worker y qué uniforme usa.
+Requisitos mínimos:
+Helper distinto del Player.
+Su ID persiste en el save.
+Mientras trabaja, usa ChefBlack o ChefWhite, nunca Normal salvo una futura escena social.
+Al dejar de ser Helper, vuelve a ser elegible como Customer y al aparecer usa Normal.
+WorkerController mantiene sus responsabilidades actuales de delivery y limpieza.
+El menú Personal/Equipo debe ser desacoplado de la IA. Cambiar Helper significa cambiar datos de apariencia y, si hace falta, reinstanciar/reconfigurar el Worker de forma segura.
+Si el jugador elige “Ahora no” durante el evento inicial, guardar el rechazo del popup para evitar repetición constante, pero mantener el acceso al menú de Personal. El juego debe ser jugable sin Helper al menos durante el tramo de onboarding.
+Futuro: múltiples workers pueden existir, pero Fase 7 no debe asumirlo salvo que la arquitectura actual ya lo soporte. Antes de ampliar personal, resolver correctamente reservas de platos, mesas sucias y retorno seguro de platos.
+48. Pipeline detallado de importación de personajes
+La herramienta de Editor debe operar en fases y producir un reporte antes de crear assets.
+Fase 1 — Descubrimiento: recorrer Art/Characters/Friends/ por carpeta; identificar preview y movimientos por claves oficiales. No corregir nombres ambiguos de forma destructiva.
+Fase 2 — Validación: verificar existencia de rnormal, dimensiones divisibles por 4×16 para movimientos, textura legible para importación y consistencia de IDs.
+Fase 3 — Configuración de TextureImporter: previews normalmente Single; movimientos Multiple, Point, sin mipmaps, compresión adecuada para pixel art y pivot uniforme.
+Fase 4 — Slicing: crear 64 SpriteMetaData o API equivalente respetando orden de filas y un naming determinista. Los pies/baseline deben conservarse.
+Fase 5 — Clips: crear/actualizar AnimationClips sin duplicar. Velocidades iniciales sugeridas: idle/cook 6–8 FPS, walk 8–10 FPS, sujetas a prueba visual.
+Fase 6 — Animator: crear/actualizar controladores de outfit con parámetros compatibles. Si ya existen, conservar GUID y solo corregir referencias.
+Fase 7 — CharacterSO: vincular previews y controladores. Nunca crear tres CharacterSO por persona.
+Fase 8 — Reporte: OK, warnings, assets ambiguos, faltantes y acciones manuales. Ningún warning debe provocar generación de arte inventado.
+49. Reglas de animación en runtime
+El Animator debe responder a estado de movimiento y contexto de acción, no a nombres de archivos. CharacterAppearanceController resuelve el controller adecuado y los scripts de gameplay actualizan parámetros comunes.
+Dirección: mantener MoveX/MoveY y recordar la última dirección no nula para que el Idle mire correctamente al detenerse.
+Movimiento: Speed &gt; 0 activa Walk en la dirección apropiada; Speed == 0 usa Idle.
+Cocina: el estado de cocina puede bloquear temporalmente locomoción o superponerse según la interacción. Las filas Cook Down/Up/Left/Right deben seleccionarse en función de la orientación hacia la estación.
+Carry/Serve: mientras el Worker lleva un plato, IsCarrying puede mantener una animación de carga; el trigger Serve debe corresponder al momento de entrega y no repetir si la rutina se reintenta.
+Celebrate: acción de feedback tras hitos concretos; no debe quedar en loop permanente.
+Si un controller/clip falta, fallar de forma visible pero segura: registrar warning y usar un frame normal de idle. Nunca sustituir el personaje por un sprite procedural sin informar.
+50. Sistema narrativo y datos de diálogo
+La narrativa inicial debe ser data-driven pero ligera. No se necesita un motor de novela visual completo.
+Un StorySequenceSO o estructura equivalente puede contener una secuencia de entradas con: sequenceID, speaker, texto, portrait opcional, condición y acción al finalizar. Las variables como {playerName} deben resolverse en runtime de forma controlada.
+Estados de prólogo sugeridos: AskName, ChooseCharacter, ConfirmCharacter, ChooseUniform, IntroStory, EnterRestaurant, Completed. Guardar el paso permite reanudar.
+Los diálogos deben ser cortos y vinculados a una acción real. No bloquear al jugador con largas secuencias después del onboarding. La historia puede reaparecer en hitos, comerciantes, expansiones y misiones.
+El Narrador no necesita identidad física por ahora. Puede ser una voz/presencia visual simple. Si en el futuro se convierte en personaje, hacerlo mediante un Character/NPC data asset y no reescribir el sistema de diálogo.
+Los textos deben permitir localización futura: evitar concatenar frases difíciles de traducir y centralizar cadenas narrativas cuando el proyecto madure.
+51. Metodología de tutoriales y ayudas contextuales
+Cada tutorial debe cumplir cuatro condiciones: enseñar una sola idea principal, usar el sistema real, poder completarse de forma inequívoca y persistir su finalización.
+Tipos de tutorial recomendados:
+Modal breve para decisiones críticas (personaje permanente, nueva partida).
+Tooltip contextual para botones nuevos (Abrir, Construir, Personal).
+Highlight de mundo para estación/mesa/mostrador.
+Checklist corto para el primer servicio.
+Evitar tutoriales que bloqueen toda la pantalla durante gameplay activo. Permitir cerrar/omitir ayudas repetibles cuando sea seguro.
+Los flags de tutorial no deben mezclarse con flags narrativos si representan cosas distintas. prologueCompleted indica historia inicial; un sistema de tutorial puede tener pasos propios.
+QA: probar interrupciones. Si el usuario cierra en medio de un tutorial, al volver debe reanudar o reconstruir un estado válido. Nunca asumir que un objeto temporal de escena sigue existiendo después de cargar.
+52. Desbloqueo de recetas y metodología de descubrimiento
+Las recetas deben sentirse descubiertas y conectadas orgánicamente con los ingredientes, estaciones de cocina y maestría culinaria previa, trascendiendo el paradigma de una lista lineal desbloqueada únicamente por nivel numérico del restaurante.
+Fuentes de desbloqueo posibles:
+nivel del restaurante;
+misión narrativa;
+interacción con comerciante;
+obtención de ingrediente clave;
+crafting de un insumo nuevo;
+futura compra a comerciante de recetas;
+futuro intercambio social.
+Condiciones Canónicas de Desbloqueo (RecipeSO y RecipeManager):Cada RecipeSO declara explícitamente sus condiciones data-driven:• requiredChefLevel: Nivel mínimo global del Chef.• requiredMasteryRecipeID y requiredMasteryStars: Prerrequisito culinario específico (ej. empanada_camaron_queso exige empanada_pino a 2★; cazuela_vacuno exige cazuela_pollo a 2★; dobladitas exige pan_amasado a 1★).• requiredTotalMasteryStars: Cantidad acumulada de estrellas del restaurante para platos gourmet.• requiredQuestID: Misión narrativa obligatoria.RecipeManager.CanUnlockRecipe evalúa de forma atómica todas las condiciones. La subida de nivel global NUNCA omite ni sortea los prerrequisitos de maestría culinaria.
+Una receta desbloqueada debe persistir por ID. Nunca basar guardado en índices de listas porque el orden de assets puede cambiar.
+El comerciante de recetas es contenido futuro: puede vender recetas exclusivas o rotativas, pero no debe implementarse antes de estabilizar el flujo base. Cuando llegue, utilizará la misma fuente de verdad de RecipeSO y no un segundo sistema de recetas paralelo.
+53. Tiendas, abastecimiento e ingredientes
+Los siete comerciantes oficiales estructuran el abastecimiento de la villa. Su valor de diseño es dar identidad a categorías de recursos y crear rutas de progreso fuera del restaurante.
+El stock utiliza VendorSO/VendorController con persistencia y restock UTC. Comprar debe descontar monedas, reducir stock y agregar correctamente al InventoryManager. El precio no debe almacenarse en múltiples lugares contradictorios.
+Las tiendas pueden tener requisitos de nivel. Tanto tocar el edificio como tocar el NPC debe consultar la misma fuente de gating. Un comercio bloqueado muestra feedback visible y no abre la UI.
+Metodología de balance: los ingredientes básicos deben ser accesibles por más de una vía razonable (compra o cultivo cuando corresponda), mientras ingredientes especiales pueden depender de comerciante, misión o nivel. Evitar que una receta esencial quede bloqueada por un timer largo sin alternativa durante el tutorial.
+El restock offline debe usar tiempo UTC y cargar de forma determinista. No utilizar Time.time para persistencia entre sesiones.
+54. Grafo de crafting y dependencias
+Crafting debe modelarse como un grafo de transformación de recursos. Ejemplo: trigo → harina → masa → plato. La profundidad debe aumentar gradualmente.
+Reglas:
+CraftingRecipeSO representa insumos intermedios, no pedidos de cliente.
+Cada craft tiene ID estable, requerimientos, resultado, cantidad, estación y tiempo.
+El resultado entra al inventario o queda ReadyToCollect según la arquitectura vigente.
+Timestamps absolutos UTC permiten completar offline.
+La UI debe mostrar claramente qué falta para iniciar un proceso.
+Evitar cadenas demasiado profundas al comienzo. Una receta inicial puede requerir 0–1 pasos de crafting; recetas avanzadas pueden requerir 2–3.
+El Data Validator debe detectar craftID duplicado, resultado nulo, lista de insumos inválida, cantidades &lt;= 0 y referencias de estación inconsistentes.
+El grafo puede usarse más adelante para mostrar “descubrimientos” o recomendaciones, pero no se necesita un algoritmo complejo de planificación en Fase 7.
+55. Expansión, construcción y progresión espacial
+La expansión espacial debe representar crecimiento del negocio. El restaurante inicial es deliberadamente limitado; nuevas zonas ofrecen espacio o funciones, no solo decoración.
+Zonas actuales/conceptuales: Kitchen, Dining, Exterior, Farming, Market, Crafting y Terrace. Cada FurnitureSO declara dónde puede colocarse. GridManager conoce desbloqueo y ocupación. Las expansiones territoriales administradas por ExpansionManager exigen un triple requisito:1. Nivel del Chef (requiredLevel).2. Costo en Monedas (cost).3. Estrellas de Maestría Culinaria Acumuladas (requiredMasteryStars).Las estrellas requeridas son permanentes y NO se consumen ni se gastan al desbloquear parcelas. Ejemplos calibrados: Huerto Alto del Valle (Nivel 3, 2★, $450), Taller de Molienda (Nivel 4, 6★, $750), Terraza Cordillera (Nivel 2, 1★, $300), Mercado Central (Nivel 6, 12★, $1,500).
+Al desbloquear una expansión, el sistema debe actualizar celdas de forma persistente y permitir construcción compatible. Las zonas públicas como el boulevard comercial no deberían quedar accidentalmente bloqueadas por expansiones privadas.
+Antes de confirmar un mueble, validar footprint, celdas desbloqueadas, walkability y rutas críticas. La restauración de valores temporales de pathfinding debe ocurrir incluso si una validación falla.
+Pisos y muros editables son un objetivo de diseño. Metodología recomendada: integrarlos como categorías del mismo sistema de construcción o una extensión coordinada del grid, no como un editor independiente que ignore pathfinding/zonas/save.
+56. Reputación, satisfacción y feedback
+Reputation es el equivalente funcional del prestigio del restaurante. Debe reflejar la percepción acumulada del servicio y servir como puerta a clientes/oportunidades más interesantes.
+Fuentes positivas: servir plato correcto, tiempo de espera razonable, arquetipos especiales satisfechos, misiones, posibles bonos de ambiente futuros.
+Fuentes negativas: cliente que se marcha por paciencia agotada, fallos de servicio definidos y eventualmente ambiente incompatible. No penalizar por bugs, rutas imposibles o sistemas que el jugador no puede controlar.
+Cada cambio relevante debe tener feedback visual o textual. El jugador debe entender por qué ganó o perdió reputación.
+No usar Reputation como moneda de gasto salvo decisión de diseño futura; su rol principal es progresión/atracción. Mantener separadas monedas, XP y reputación.
+Cuando se añada personalidad/música, la satisfacción de esa visita puede modificar propina/reputación, pero el núcleo debe seguir funcionando sin esos sistemas.
+57. Ritmo de sesión y timers
+Villa del Chef debe evitar el patrón de timers que fuerzan al jugador a esperar sin decisiones. Los tiempos largos pertenecen sobre todo a farming/crafting offline; cocina y servicio requieren interacción activa y respuesta rápida.
+Principios de temporización:
+Acciones de tutorial: cortas.
+Cocina básica: segundos suficientes para percibir progreso, no minutos frustrantes.
+Crafting intermedio: puede durar más y continuar offline.
+Cultivos: duración escalable por nivel/valor.
+Restock de vendors: suficiente para dar valor al stock sin bloquear el juego.
+Spawn de clientes: adaptado a capacidad y reputación, con límites para evitar sobrecarga.
+El botón Cerrar restaurante funciona como válvula de presión. El jugador decide cuándo dejar de aceptar demanda en vez de depender de una pausa externa.
+Cualquier aceleración futura debe respetar balance y no convertir el juego en pago/espera obligatorio si se implementan sistemas comerciales más adelante.
+58. Accesibilidad y usabilidad
+Aunque la estética sea pixel art, la UI no debe sacrificar legibilidad. Texto, botones y estados deben escalar independientemente del tamaño de los sprites del mundo.
+Recomendaciones:
+No depender únicamente de color para estados válidos/invalidos; combinar icono, texto o forma.
+Áreas táctiles mayores que el arte visible cuando sea necesario.
+Safe Area para notch/cámaras.
+Opción de volumen de música/SFX cuando la UI esté conectada.
+Feedback háptico opcional en móvil para confirmaciones importantes, si se implementa.
+Evitar parpadeos intensos y animaciones que dificulten lectura.
+Permitir cerrar diálogos y menús con controles claros.
+Los personajes no deben clasificarse o asignarse a voces por apariencia. Audio de selección debe provenir de metadata explícita o SFX neutral.
+La localización futura debe contemplarse en anchos de botones y textos; evitar layouts que solo funcionen con frases cortas en español.
+59. Presupuesto de rendimiento móvil
+Objetivo: experiencia estable en móviles de gama media, priorizando 60 FPS cuando el dispositivo lo permita y 30 FPS como opción/objetivo de respaldo.
+Prácticas vigentes/recomendadas:
+Object pooling para clientes y textos flotantes.
+Sprite Atlases para arte compatible, pero no reimportar destructivamente spritesheets Friends.
+Ticks centralizados para farming/crafting en vez de Update por entidad.
+Evitar Find* repetido cada frame; cachear referencias o usar managers.
+Evitar creación de texturas/sprites fallback si el asset real existe.
+Reducir allocations en loops de spawn/AI.
+Mantener UI modal inactiva cuando no se usa.
+Antes de optimizar, perfilar. No sacrificar mantenibilidad por micro-optimizaciones especulativas.
+Pruebas recomendadas: profiler en escena con máximo razonable de clientes/workers, build Android Development, medición de memoria, GC allocations y respuesta de input. Los resultados deben registrarse por dispositivo cuando sea posible.
+60. Save schema, versionado y migraciones
+El save es un contrato estricto de compatibilidad retroactiva. La versión canónica activa es saveVersion = 5. Se implementó la persistencia atómica del progreso de maestría mediante RecipeMasteryEntry (recipeID, masteryStars, successfulServings), garantizando que la fuente canónica de verdad sean los servicios exitosos acumulados y recalculando las estrellas según los umbrales oficiales [0, 3, 8, 15, 25, 40].
+Metodología:
+1. Cargar JSON principal.
+2. Validar parseo y versión.
+3. Si falla, intentar backup sin destruirlo.
+Migración Canónica v4 a v5 (SaveManager.MigrateSaveIfNeeded):1. Si saveVersion &lt; 5, se escanea la lista de recipeMastery.2. Para partidas antiguas donde existían estrellas pero no servicios registrados, se establece un piso canónico de servicios equivalentes a las estrellas registradas.3. Se recalculan las estrellas oficiales garantizando la invariante de 5 estrellas máximas.4. Se preservan intactas todas las recetas desbloqueadas, compras territoriales, inventario y monedas del jugador.5. Se graba la versión 5 mediante escritura atómica con archivo temporal (.tmp) y reemplazo seguro, protegiendo el backup (.bak).
+5. Validar datos esenciales después de migrar.
+6. Escribir una nueva versión válida mediante flujo temporal/backup.
+No copiar un main corrupto sobre un backup válido durante recuperación.
+IDs persistentes: characterID, recipeID, craftID, vendorID, furnitureID, expansionID y otros identificadores de contenido. No usar referencias de índice para persistencia.
+Campos nuevos deben tener defaults seguros. Para listas antiguas nulas, inicializar. Para enum de outfit, definir comportamiento de migración: partidas anteriores sin outfit pueden recibir un default explícito sin cambiar personaje.
+Las migraciones deben ser acumulativas (v1→v2, v2→v3) o capaces de llevar cualquier versión soportada a la actual de forma determinista.
+61. Filosofía de errores y fallbacks
+Un fallback técnico existe para mantener el juego operable, no para ocultar errores de contenido.
+Orden de prioridad para arte de Friend: CharacterSO real → preview/frame real → fallback visual claramente identificado. Nunca procedural definitivo cuando existe arte real.
+Para NPC oficial sin arte final: placeholder permitido y etiquetado. Para datos críticos faltantes: warning/error y comportamiento seguro, sin reasignar silenciosamente otra identidad.
+Los errores deben clasificarse:
+Critical: rompe compilación/save/flujo principal.
+High: permite exploit, pérdida de progreso o bloqueo de gameplay.
+Medium: función incompleta o regresión importante de UX.
+Low: polish, warning o deuda sin impacto inmediato.
+La documentación debe reabrir issues si reaparecen. No mantener “RESUELTO” solo porque una versión anterior lo estaba.
+62. Herramientas Editor y validación de datos
+Las herramientas Editor son parte del producto técnico y deben ser seguras para repositorio compartido.
+Herramientas deseables:
+Process Character Spritesheets.
+Build/Update Character Database.
+Validate Character Database.
+Validate Game Data.
+Setup Scenes (manual/recuperación, no destructivo).
+Populate ScriptableObjects cuando sea necesario.
+Reglas: idempotentes, no sobreescribir arte real, preservar GUID, no crear assets duplicados, no ejecutar acciones destructivas automáticamente al abrir Unity.
+GameDataValidator debe comprobar IDs duplicados/vacíos, referencias esenciales, bounds de expansiones/shops, recetas/crafting inválidos y CharacterSO incompletos. Para Friends que pueden ser clientes, rnormal/normalAnimator es requisito más importante que outfits chef.
+Un validator con 0 errores significa solo que sus reglas actuales pasan. El reporte debe indicar qué valida para evitar una falsa sensación de cobertura total.
+63. Metodología Git, ramas y commits
+Git debe preservar trazabilidad y permitir auditoría externa.
+Antes de una fase: git status, registrar commit base y evitar trabajar sobre cambios desconocidos. Si un agente debe corregir una interpretación crítica a mitad de trabajo, crear rama/backup o patch antes de continuar.
+No versionar: Library/, Temp/, Logs/, obj/, builds locales, UserSettings/ salvo decisión excepcional.
+Sí versionar: scripts, scenes, prefabs, ScriptableObjects, AnimationClips, AnimatorControllers, .meta, documentación y arte fuente aprobado.
+Commits deben ser pequeños por responsabilidad. Evitar un commit gigante que mezcle arte, save, networking y refactors no relacionados.
+Mensajes sugeridos: feat:, fix:, refactor:, docs:, test:. El objetivo no es obedecer una convención estética sino hacer el historial legible.
+Después de cada commit importante, la auditoría debe comparar contra la base anterior y verificar que no desaparecieron assets o escenas inesperadamente.
+64. Matriz de pruebas funcionales
+La siguiente matriz resume pruebas mínimas por subsistema.
+Personajes: Player usa CharacterSO correcto; uniforme negro/blanco correcto; Customer fuerza Normal; Helper distinto del Player; cambio de Helper actualiza pool.
+Prologue: nombre válido, confirmación de personaje, reanudación tras cierre, finalización y transición a restaurante.
+Restaurant State: cerrado sin spawns; abierto con spawns; cierre con clientes activos; reapertura sin oleada masiva.
+Customers: identidad Friend correcta, comportamiento CustomerSO, paciencia, pago, salida, retorno al pool sin limpiar mesa Dirty.
+Worker: reserva de plato, matching de receta, entrega, devolución, counter lleno, limpieza, cancelación y release de reservas.
+Cooking/Crafting: recipe válida, consumo de ingredientes, timestamps UTC, ready-to-collect offline.
+Farming: plantado, tick central, crecimiento offline, cosecha y persistencia.
+Vendors: nivel, stock, restock, compra, save/load y gating desde edificio/NPC.
+Building: placement, rotate, move, invalid cell, static shops, path safety, save/load furniture.
+Save: main válido, main corrupto + backup válido, migración, nueva partida, continuar.
+Maestría Culinaria y Progresión (Suite T01–T33 QAMasteryProgressionSuite.cs — 33/33 APROBADAS, 100% PASS):• T01–T07: Umbrales canónicos de 0 a 5 estrellas (0, 3, 8, 15, 25, 40 servicios acumulados) e invariante de 5★ tope.• T08–T13: Acreditación exclusiva por comensal pagado en mesa (CustomerController.State.Paying), descarte de platos cancelados o en mostrador, y deduplicación por tokens atómicos (servingTransactionTokens).• T14–T17: Verificación de bonos (+5% monedas/XP en 1★, -5% tiempo cocción en 2★, +1 porción respetando capacidad de mostrador en 3★, +10% propina y +1 rep en 4★, insignia dorada en 5★).• T18–T23: Desbloqueos dependientes entre recetas y requisitos de expansión territorial permanente.• T24–T25: Objetivos de misiones de maestría (MasterRecipe, ReachTotalMasteryStars, ReachRecipeStars) con recompensa única.• T26–T29: Persistencia v5, migración determinista v4→v5, backup y nueva partida limpia.• T30–T33: UI CookStationUI / RecipeMasteryUI, y regresión cero en restaurante, cocina y clientes (suite R01–R13 con 59/59 PASS).
+Escenas: Boot→Menu→Prologue/Restaurant, sin Missing Scripts ni singletons duplicados.
+65. Definition of Done (DoD) por funcionalidad
+Una tarea no está terminada cuando “hay código”. Se considera Done cuando cumple:
+1. Requisito funcional definido.
+2. Implementación integrada en sistema existente.
+3. Datos/assets necesarios creados y versionados.
+4. Save/migración resuelta si afecta persistencia.
+5. UI/feedback accesible si requiere interacción del jugador.
+6. Tests manuales o automatizados relevantes ejecutados.
+7. Unity compila sin errores.
+8. No introduce regresiones críticas conocidas.
+9. Documentación actualizada cuando cambia arquitectura o diseño.
+10. Git diff revisado y commit entendible.
+Para arte/personajes: además, PNG fuente intacto, .meta versionado, slicing correcto, Animator referenciado y prueba visual en escena.
+Para fases completas: debe existir al menos un E2E real. dotnet build o batchmode de importación no sustituyen Play Mode.
+66. Registro de riesgos de producto y tecnología
+Riesgo A — alcance excesivo: intentar implementar música externa, multiplayer y Milagros antes del single-player. Mitigación: roadmap estricto y gates por fase.
+Riesgo B — identidad inconsistente: Friend mostrado con outfit o sprite de otra persona. Mitigación: CharacterSO único, IDs estables y validator.
+Riesgo C — corrupción de arte: herramientas Editor sobreescriben PNG. Mitigación: no-overwrite, fuentes versionadas y revisión Git.
+Riesgo D — pérdida de save: migraciones incompletas o backup sobrescrito. Mitigación: versionado, pruebas de recuperación y escrituras seguras.
+Riesgo E — IA de Worker bloqueada: counter lleno/ruta imposible. Mitigación: estados explícitos y reintentos.
+Riesgo F — pathfinding roto por construcción. Mitigación: validación previa y restauración exacta de walkability.
+Riesgo G — duplicación arquitectónica: nuevos managers para sistemas existentes. Mitigación: auditoría previa y principio de extensión antes que reemplazo.
+Riesgo H — mantenimiento de animators: 57+ controllers. Mitigación futura: evaluar OverrideControllers cuando el sistema esté estable.
+67. Roadmap detallado después de Fase 7
+Fase 8 — Milagros del Chef y recetas especiales. Objetivo: habilidades con cooldown, feedback y balance; comerciante/obtención especial de recetas sin duplicar RecipeManager.
+Fase 9 — Personalidad, ambiente y música. Primero música interna; después evaluar legal/técnicamente servicios externos. Personalidades como metadata explícita que modifica satisfacción de forma comprensible.
+Fase 10 — Social/Multiplayer. Definir modelo de autoridad, sincronización de save/economía y qué acciones se comparten. No elegir tecnología de red antes de especificar el modo.
+Fase 10.x — Chef VS Chef. Modo competitivo corto con reglas cerradas y recursos equivalentes. Puntuación debe combinar cantidad, precisión, satisfacción/calidad y no favorecer solamente platos rápidos.
+Fase futura — intercambio de recetas y visitas. Requiere decidir si se intercambia desbloqueo, “copia” de receta o token; debe evitar duplicación/exploits.
+En cada fase futura, primero escribir un mini-TDD/GDD y criterios de aceptación, luego código.
+68. Procedimiento operativo recomendado para Copilot
+Cuando se entregue este documento a Copilot, el agente debe seguir este ciclo:
+A. Leer este documento + AGENTS.md + ROADMAP/KNOWN_ISSUES/TECHNICAL_DECISIONS.
+B. Identificar el objetivo exacto de la sesión y declarar qué se encuentra fuera de alcance.
+C. Auditar código actual antes de proponer clases nuevas.
+D. Revisar arte/datos reales en disco. Nunca confiar solo en nombres o documentación si puede comprobar el asset.
+E. Realizar cambios mínimos por subsistema y preservar compatibilidad.
+F. Ejecutar compilación/validator y, si el entorno lo permite, Play Mode.
+G. Entregar reporte con evidencia de pruebas y pendientes.
+H. Detenerse; no continuar automáticamente a la siguiente fase.
+Prompt de control recomendado: “Usa el Documento Maestro de Villa del Chef como fuente de verdad funcional. Si detectas contradicción entre documento y código, no decidas silenciosamente: reporta la contradicción, conserva datos/arte existentes y aplica la corrección mínima que respete persistencia y arquitectura actual.”
+69. Diccionario de datos funcional
+CharacterSO: identidad visual/social de un Friend. ID estable, nombre, previews, animators, flags de rol elegible.
+CustomerSO: comportamiento de una visita de cliente. Arquetipo, paciencia, propina, XP, reputación y diálogos.
+NPCSO: identidad/datos de NPC oficial, incluyendo comerciante y arte dedicado/fallback.
+VendorSO: catálogo, precio/stock/restock del comercio.
+RecipeSO: plato final cocinable y ordenable. Incluye campos de maestría: requiredChefLevel, requiredMasteryRecipeID, requiredMasteryStars, requiredTotalMasteryStars, requiredQuestID.
+CraftingRecipeSO: transformación de ingredientes/intermedios.
+FurnitureSO: definición de mueble, footprint, categoría, zonas y costo.
+ExpansionSO: área de cuadrícula desbloqueable. Incluye cost, requiredLevel y requiredMasteryStars (estrellas acumuladas permanentes).
+RecipeMasteryManager: Gestor singleton central que administra el dominio de recetas, cálculo de umbrales acumulativos [0, 3, 8, 15, 25, 40], concesión de bonificaciones en cocina y cobro, deduplicación de eventos y despacho de eventos OnRecipeMasteryUpgraded y OnRecipeMasteryMaxed.
+RecipeMasteryRecord / RecipeMasteryEntry: Modelo de datos en memoria y persistente con recipeID, masteryStars (0..5), successfulServings y tokens procesados.
+QuestType: Enum ampliado con MasterRecipe (dominar receta a 5★), ReachTotalMasteryStars (acumular N estrellas globales) y ReachRecipeStars (alcanzar N estrellas en un plato).
+Este diccionario debe mantenerse sincronizado cuando se creen nuevos ScriptableObjects. Si se introduce un nuevo tipo de datos, justificar por qué no cabe en uno existente.
+70. Checklist canónico de reglas no negociables
+1. rnormal significa ropa normal.
+2. rnchef significa uniforme negro de chef.
+3. rbchef significa uniforme blanco de chef.
+4. Customer siempre usa Normal/rnormal.
+5. Player y Helper nunca aparecen simultáneamente como Customer.
+6. Friend es una identidad única, no un asset distinto por rol.
+7. CustomerSO define comportamiento, no identidad visual.
+8. NPC oficiales no se sustituyen por Friends aleatorios.
+9. Arte real nunca se sobreescribe con procedural.
+10. PNG y .meta de personajes se preservan/versionan.
+11. Protagonista queda fijo por partida; uniforme puede cambiarse en el futuro.
+12. Helper puede cambiar y vuelve al pool de clientes al dejar el rol.
+13. Cerrar restaurante detiene nuevos clientes, no expulsa actuales.
+14. Worker entrega solo plato correcto y recupera platos fallidos.
+15. Mesa que fue usada queda Dirty hasta limpieza real.
+16. Farming/crafting offline usa UTC.
+17. RecipeSO y CraftingRecipeSO no se fusionan.
+18. Reputation es prestigio funcional; no duplicar recurso.
+19. BuildManager debe proteger rutas/zonas/footprints.
+20. Save siempre versionado y migrable.
+21. Herramientas Editor deben ser idempotentes y no destructivas.
+22. Una fase no se marca completa sin integración y pruebas reales.
+23. Spotify/multiplayer/Milagros están fuera de Fase 7.
+24. Copilot debe preservar trabajo existente y reportar contradicciones.
+25. La experiencia single-player estable es prioridad antes de expansión social.
+Fase 7.UI — Identidad Visual, Living Main Menu y Sistema de Diseño
+Esta fase oficial de desarrollo se establece entre la Fase 7 y la Fase 7.1 para resolver la desconexión entre la funcionalidad técnica ya consolidada y la experiencia visual y estética de la interfaz de usuario.
+Motivación y Problema Detectado
+Aunque los sistemas de menú, prólogo, selección de personajes y gestión del restaurante funcionan correctamente a nivel de código, la interfaz previa presentaba una apariencia marcadamente rectangular, técnica y plana, reminiscente de un mockup provisional. La falta de ambientación inicial reducía la sensación de entrar a un mundo vivo y cozy.
+Filosofía Visual: Una Villa Viva Detrás de la Interfaz
+El principio rector de la Fase 7.UI es transformar la pantalla de inicio y el prólogo en una ventana al mundo: la Villa completa permanece visible como escenario vivo. La interfaz se integra sobre este paisaje mediante materiales cálidos (madera, pergamino, papel artesanal) con bordes suaves y sombra, evitando los paneles sólidos invasivos.
+Living Main Menu y Ambient Character System
+En el Main Menu, la ilustración oficial de la Villa cubre la pantalla de forma responsiva mediante Aspect Ratio Fitter. Sobre este entorno, el sistema AmbientCharacterSpawner genera entre 3 y 6 personajes del elenco social (Friends) vistiendo ropa casual normal (rnormal) que transitan por rutas peatonales predefinidas (AmbientPath con waypoints). Ejecutan microhistorias visuales sin diálogos (caminar, pausar en idle, pensar, celebrar) sin afectar en ningún momento el estado del juego ni los datos de guardado (SaveData). [ESTADO: Fases 7.UI.B (Living Main Menu) y 7.UI.C (Ambient Character System) IMPLEMENTADAS Y ACTIVAS: Fondo oficial villa_del_chef_main_menu_background.png con AspectRatioFitter Cover, StartPrompt pulsante, panel integrado en madera/pergamino, 4 personajes iniciales inmediatos en frame 1 sobre 4 rutas predefinidas, pooling de 8 actores, 0 duplicados y 34/34 tests pasando. Fase 7.UI.D Prólogo Visual reservada para la siguiente sesión].
+Rediseño Visual del Prólogo y Flujo Inicial
+La escena de prólogo (03_Prologue) conserva exactamente su máquina de estados determinista (ResolveResumeStep, CanEnterRestaurant, validación estricta de uniformes de chef), pero sustituye el fondo genérico por la Villa con un overlay oscuro atenuado (alpha 0.35-0.50). Las tarjetas de personajes y formularios se integran en estética de pergamino y madera con transiciones discretas de escala y alpha.
+Sistema de Diseño, Responsive y Safe Area
+Se estandariza el UI Design System con tokens para colores (Marrón madera #4A2E18, Crema pergamino #FFF3DD, Verde éxito #4E8C3B, Naranja cálido #D97724, Rojo advertencia #B83A2E), animaciones breves (0.15-0.25s) y protección perimetral interactiva mediante SafeAreaController para dispositivos móviles (notches e islas dinámicas).
+Relación con Fases 7.1, 8, 9 y 10
+El UI Design System establecido en Fase 7.UI es obligatorio y reutilizable para todas las fases futuras: la UI de grupos (Fase 7.1), el catálogo de 50 recetas (Fase 8), los eventos estacionales y festividades (Fase 9) y la interfaz multijugador (Fase 10) adoptarán de forma homogénea estos componentes.
+Cierre Técnico de Fase 7.UI.B y Fase 7.UI.D (Rediseño Visual del Prólogo)
+En esta iteración se completó la corrección visual de calidad en el Main Menu (Fase 7.UI.B) y el rediseño visual integral de la escena de Prólogo (Fase 7.UI.D — 03_Prologue):1. Preservación del Fondo Oficial: La ilustración de la Villa (villa_del_chef_main_menu_background.png) mantiene su resolución nativa de 1670x941 px sin reescalado destructivo, con AspectRatioFitter en modo Cover (EnvelopeParent).2. Start Prompt Limpio: Se eliminó el texto duplicado sobre el fondo, aprovechando la indicación visual de la propia ilustración con un botón invisible de pantalla completa con soporte táctil y ratón.3. Continuidad Visual de la Villa en el Prólogo: 03_Prologue reutiliza el mismo fondo persistente de la Villa con un AtmosphericOverlay semitransparente (ColorOverlayDark #120904, alpha 0.42) que otorga legibilidad sin aislar al jugador del entorno campestre.4. Paneles y Transiciones de Prólogo: Los 5 paneles de progresión (Nombre, Selección de Personaje, Confirmación, Uniformes de Cocina y Bienvenida) fueron rediseñados bajo el estilo cálido de UIDesignTheme (madera y pergamino), con transiciones suaves mediante PrologueVisualController (AnimatePanelOpen y TransitionToScene).5. Integridad Funcional: Toda la lógica de gameplay (ResolveResumeStep, CanEnterRestaurant, exclusión de ChefWhite incompleto en Andrés Arica) se preservó intacta, validada al 100% con 34/34 pruebas en Unity Batchmode.
+Fase 7.UI.C.1: Pipeline Canónico de Spritesheets 4x16 y Animación Ambiental Real
+Especificación Canónica Oficial de Spritesheets: Cada spritesheet de movimiento de los personajes (movimientos_rnormal.png) se rige bajo el contrato estricto de una sola imagen PNG compuesta por 4 columnas y 16 filas para un total exacto de 64 frames (4 frames por fila), con fondo transparente y orden visual descendente de arriba hacia abajo.
+Normalización Geométrica y Corrección de Origen de Textura en Unity: Dado que las coordenadas de textura internas de Unity sitúan el origen (0,0) en la esquina inferior izquierda, cualquier lectura secuencial ingenua invierte verticalmente la totalidad de las animaciones. Se implementó la utilidad CharacterAnimationUtility.GetCanonicalSprites() que ordena cualquier arreglo de sprites priorizando 1º Y Descendente (filas visuales superiores primero) y 2º X Ascendente (columnas de izquierda a derecha), garantizando que el frame 0 corresponda siempre a la celda superior izquierda (Idle Down frame 0) y el frame 63 a la celda inferior derecha (Celebrate frame 3).
+Mapa Canónico de Filas y Estados:• Fila 0 (Frames 0..3): Idle Down (rostro/frente visible hacia la cámara).• Fila 1 (Frames 4..7): Walk Down (caminata hacia el frente).• Fila 2 (Frames 8..11): Idle Up (espalda visible).• Fila 3 (Frames 12..15): Walk Up (caminata hacia arriba).• Fila 4 (Frames 16..19): Idle Left (perfil izquierdo).• Fila 5 (Frames 20..23): Walk Left (caminata a la izquierda).• Fila 6 (Frames 24..27): Idle Right (perfil derecho).• Fila 7 (Frames 28..31): Walk Right (caminata a la derecha).• Filas 8..11 (Frames 32..47): Cocina direccional (Down, Up, Left, Right).• Fila 12 (Frames 48..51): Think (pausas y microhistorias reflexivas).• Fila 13 (Frames 52..55): Pickup.• Fila 14 (Frames 56..59): Carry / Serve.• Fila 15 (Frames 60..63): Celebrate (microhistorias de alegría y festejo).
+Animador por Software para UI Image (AmbientSpriteAnimator.cs): Los actores del Living Main Menu habitan dentro del Canvas UI y renderizan sobre UnityEngine.UI.Image.sprite, desacoplándose de los componentes Animator diseñados para SpriteRenderer. El controlador gestiona el avance temporal mediante Time.deltaTime con cero allocations por frame en Update. Frecuencias de refresco canónicas: Idle a 4 FPS (looping), Walk a 8 FPS (looping), Think a 5 FPS (looping durante pausa) y Celebrate a 8 FPS (1 ciclo completo).
+Memoria Direccional y Orientación Nativa: El cálculo de vector delta (endPos - startPos) orienta al personaje hacia la dirección real de desplazamiento sin aplicar flips artificiales horizontales en localScale (dado que la spritesheet posee filas independientes para Left y Right). Al detenerse en waypoints, el personaje retiene su última orientación (WalkLeft -&gt; IdleLeft; WalkRight -&gt; IdleRight), evitando revertir forzadamente a IdleDown.
+Preservación de Arte y Casos Ambiguos: 0 modificaciones a PNG fuente, 0 metadatos .meta reemplazados destructivamente. Juan (movimientos.png) se mantiene clasificado como AMBIGUOUS recurriendo defensivamente al fallback de normalPreview con advertencia única, mientras que los Friends con spritesheets canónicas completas animan sus 64 frames en el Living Main Menu.
+Subfase 7.UI.C.1: Calibración de Escala Visual, Bounding Box Estable y Exclusión de Previews Estáticos
+Reparación Crítica del Tamaño Visual: Se erradicó el bug de presentación estética donde los personajes ambientales aparecían como miniaturas o puntos ininteligibles (~19-27 px en pantallas 1080p). La altura visual lógica en Canvas se calibró mediante dimensiones explícitas: nearVisualHeight = 125 px (primer plano, rango objetivo 110–140 px) y farVisualHeight = 85 px (fondo de la plaza, rango objetivo 75–95 px), respaldadas por límites duros de seguridad (minVisualHeight = 75 px, maxVisualHeight = 140 px) que impiden bajo cualquier circunstancia que un actor se convierta en una mancha o punto imperceptible.
+Bounding Box Estable y Sin Vibración: El contenedor base RectTransform y su componente Image hijo anclan su pivot permanentemente en la base inferior centrada (0.5, 0), asegurando que los pies permanezcan fijos sobre los adoquines. El tamaño del contenedor se calcula una única vez al inicializarse según la relación de aspecto de la celda canónica (baseWidth = baseHeight * aspect), prohibiéndose estrictamente cualquier llamada a SetNativeSize() por frame o durante la animación, lo que elimina al 100% vibraciones, fluctuaciones de altura y saltos visuales entre fotogramas.
+Exclusión Estricta de Fallback a Previews Estáticos en Main Menu: Con el fin de preservar la inmersión de un pueblo vivo y auténticamente animado, el sistema ambiental del Main Menu admite exclusivamente a personajes que cuenten con los 64 frames canónicos completos de movimientos_rnormal (18 Friends verificados). Los personajes con datos ambiguos o incompletos (como juan) son formalmente omitidos del pool de spawn ambiental con registro de advertencia única en consola, quedando terminantemente prohibido mostrar imágenes estáticas (normalPreview) simulando caminar.
+Telemetría y Suite de Pruebas Ampliada: Se implementó un panel de depuración en pantalla configurable mediante debugAmbientCharacters en AmbientCharacterSpawner.cs para inspección en tiempo real de identificadores, estados, orientación, altura visual calculada y escala de profundidad. La suite de pruebas automatizadas AmbientCharacterSystemTest.cs se amplió a 16 pruebas unitarias y de integración pasando al 100% (16/16 PASSED).
+Subfase 7.UI.C.1B: Integridad de Frames y Normalización Derivada No Destructiva de Spritesheets
+Diagnóstico de Integridad Anatómica y Causa Raíz: En pruebas visuales del Main Menu, tras activarse la animación por software, se observó que ciertos personajes aparecían desalineados, con cabezas desprendidas, extremidades cortadas o torsos fragmentados. La auditoría geométrica física reveló que múltiples hojas poseen dimensiones no divisibles exactamente entre 4x16 (ej. Amaro 724x2172 con 135.75 px por fila), provocando que un slicing estático previo desfasara acumulativamente hasta 124 px en las filas inferiores, cortando a los personajes por la mitad. Asimismo, en personajes con figuras agrupadas en el centro (Alex 1024x1536 y Andrés Arica), la partición horizontal naive dividía en dos a los personajes de las columnas exteriores.
+Arquitectura No Destructiva (READ-ONLY Source): En conformidad con la directriz del propietario, el arte original situado en Assets/_Projet/Art/Characters/Friends/ se mantuvo 100% intacto y de solo lectura (0 modificaciones a archivos PNG fuente, 0 sustituciones destructivas de sus archivos .meta). Toda normalización se construyó como un pipeline derivado no destructivo hacia la carpeta de runtime Assets/_Projet/Generated/CharacterSprites/{friend}/movimientos_rnormal_normalized.png.
+Algoritmo de Normalización sin Remuestreo (0 Bilinear, 0 Bicubic): Las hojas normalizadas derivadas fueron generadas con dimensiones exactamente divisibles entre 4 columnas y 16 filas (normalizedWidth % 4 == 0, normalizedHeight % 16 == 0). Para cada una de las 64 celdas, los límites originales se extraen con proporciones acumuladas y detección de gutters transparentes para evitar cortes horizontales. Cada sprite original se transfiere pixel a pixel sobre una celda transparente con alineación a la base inferior centrada (Bottom-Center, pivot = 0.5, 0.0) y padding transparente puro para absorber variaciones de 1 px, sin interpolación ni deformación de píxeles.
+Vínculo en ScriptableObjects y Herramienta de Auditoría Visual: Los 18 CharacterSO de Friends elegibles en Resources/Characters/ fueron actualizados para apuntar a sus respectivos 64 sprites derivados en Generated/CharacterSprites/, manteniendo a Juan como caso ambiguo formalmente excluido. Se implementó la herramienta en Editor CharacterFrameAuditWindow.cs (Tools &gt; Villa del Chef &gt; Characters &gt; Audit Normal Movement Frames) para inspeccionar interactivamente las 16 filas de animación y generar Contact Sheets de QA en Temp/QA_ContactSheets/.
+Suite de Pruebas Automatizadas (23 Tests): La suite AmbientCharacterSystemTest.cs se amplió de 16 a 23 pruebas automatizadas (23/23 PASSED al 100%), cubriendo la divisibilidad de dimensiones derivadas, conteo exacto de 64 sprites por hoja, igualdad geométrica de rectángulos, anclaje inferior en pivot (0.5, 0), orden canónico de estados, preservación de archivos fuente y verificación de referencias en CharacterSO.
+Subfase 7.UI.C.1D: Calibración Per-Character, Auditoría Celda a Celda 2D y Separación ActorRoot/VisualRoot
+Diagnóstico del Error Reportado por el Propietario: Tras la ejecución en Play Mode interactivo, el propietario presentó una captura real confirmando un fotograma severamente desmembrado: zapatos aislados en la parte superior, espacio transparente en el centro, y cabeza con gorra en la parte inferior. La investigación matemática profunda evidenció la causa raíz: las spritesheets fuente de los personajes NO poseen una geometría física homogénea ni todas fueron dibujadas con 16 filas. En particular, Alex (1024x1536) posee físicamente 13 filas reales (~115 px por personaje), no 16 filas de 96 px. Forzar 16 cortes globales provocó que el corte cayera a Y=100 en mitad de las piernas, mutilando los pies y colocándolos en la fila inferior. Asimismo, Andrés Arica posee únicamente 10 filas reales (~137 px por personaje), y en hojas de 16 filas (Amaro), los pies en caminata bajan hasta Y=139 mientras la cabeza de la fila inferior empieza en Y=141, de modo que una línea de corte horizontal rígida a Y=136 rebanaba 4 px de zapatos.
+Principio de Calibración Soberana por Personaje (CharacterSpriteExtractionProfile): Se prohibió cualquier configuración global compartida. Cada Friend posee un ScriptableObject independiente en Assets/_Projet/Generated/CharacterProfiles/{friend}_sprite_profile.asset que define de forma persistente y determinista cómo cortar, alinear, normalizar y escalar a ese personaje en particular.
+Extracción Celular 2D Contorneada y Eliminación de Frames Mutilados: Se eliminaron completamente todos los frames corruptos previamente generados en Assets/_Projet/Generated/CharacterFramesV2/. En su lugar, el algoritmo aísla individualmente cada celda (r, c) encontrando los valles exactos entre pies y cabezas contiguas, extrayendo el cuerpo humano 100% completo (cabeza, pelo, gorra, torso, extremidades, zapatos y accesorios) con margen transparente de seguridad de 8 px. Los 1,114 frames generados para los 18 Friends fueron validados matemáticamente, comprobando la ausencia de vacíos en el centro corporal (min middle pixels &gt; 5) y certificando 0 errores de corte en la totalidad del elenco.
+Respeto a las Filas Físicas Reales: Alex se extrae en sus 13 filas físicas (52 frames limpios), Andrés Arica en sus 10 filas físicas (40 frames limpios), y los 16 amigos restantes en sus 16 filas completas (64 frames). Juan permanece formalmente excluido del pool ambiental por carecer de hoja de movimientos normales.
+Separación Arquitectónica Lógica vs Visual (ActorRoot y VisualRoot): Se implementó la jerarquía obligatoria en AmbientCharacterActor: ActorRoot (RectTransform con pivot inferior en 0.5, 0.0) representa exclusivamente la posición física de los pies sobre el suelo de la plaza y es la única entidad trasladada por las rutas de navegación. VisualRoot maneja el offset visual local y el sprite animado. Cambiar de frame del 0 al 63 o alterar el offset visual jamás modifica las coordenadas lógicas de ActorRoot.
+Escala Corporal en Runtime por ReferenceBodyPixelHeight: En lugar de escalar por la altura total del canvas del sprite, AmbientCharacterActor calcula su escala mediante scale = nearVisualHeight / profile.bodyReferenceHeight, homogeneizando la estatura aparente a ~120-125 px en primer plano y ~80-90 px al fondo de la plaza sin distorsionar el pixel art ni alterar el anclaje.
+Herramienta en Editor y Suite de Pruebas Ampliada: Se actualizó CharacterFrameAuditWindow.cs (Tools &gt; Villa del Chef &gt; Characters &gt; Audit Normal Movement Frames) con modo de inspección individual, override manual, vista simultánea de fila de 4 frames y contact sheets. La suite de pruebas automatizadas AmbientCharacterSystemTest.cs se amplió a 32 tests (32/32 PASSED), alcanzando un total consolidado de 61/61 pruebas del proyecto aprobadas al 100%.
+Anexo: Calibración Quirúrgica de Frames de Personajes (Carlos, Diego Serena, Diego Vallenar, Mario)
+En fecha 2026-09-24, tras la validación de 14 amigos con animación perfecta, se ejecutó una calibración quirúrgica píxel a píxel sobre los 4 personajes restantes que presentaban cortes en piernas o pies:1. Carlos: Identificación de 15 filas reales (60 frames), eliminando frames truncados de la fila 14 dividida erróneamente.2. Diego Serena: Implementación de corte asimétrico en la fila 13-14 (Y=1482 para columna 1, Y=1475-1476 para columnas restantes) para no cercenar zapatos ni cabello.3. Diego Vallenar: Alineación con los valles reales de 0 píxeles (cortes Y=1871 e Y=2004), preservando la integridad de pies en todas las filas.4. Mario: Ubicación exacta de líneas de separación en los 16 valles limpios y anclaje inferior homogéneo sin desplazamiento de pies.5. Arquitectura C#: Flexibilización de HasCanonicalMovementSprites a &gt;= 32 frames para admitir formalmente personajes con 60, 52 y 40 frames.Resultado: Compilación limpia sin errores ni advertencias. Cero modificaciones a assets fuente PNG.
+PROTOCOLO OFICIAL DE CALIBRACIÓN E INGESTA DE SPRITESHEETS DE PERSONAJES:Se ha establecido una normativa rigurosa tras la auditoría visual de los 18 personajes de Villa del Chef. Principios obligatorios:1. Heterogeneidad Geométrica: Nunca asumir 64 fotogramas uniformes ni cortes simétricos. Personajes como Carlos (15 filas / 60 frames), Alex (13 filas / 52 frames) y Andrés Arica (10 filas / 40 frames) poseen conteos válidos soportados por el motor (HasCanonicalMovementSprites &gt;= 32).2. Anclaje Dual e Integridad Anatómica: En animaciones de cuerpo completo (caminar, idle), los pies se anclan en la línea base (Y=121). En animaciones concebidas de medio cuerpo (cocina, bandejas de servicio), nunca anclar la cintura al piso; se debe realizar recomposición anatómica integrando las piernas de la postura de reposo y manteniendo la cabeza erguida en Y=11-12.3. Segmentación Per-Columna: En spritesheets con columnas desalineadas verticalmente (caso Diego Serena), los cortes inter-fila deben calcularse independientemente por columna.4. Tira de QA Obligatoria: Antes de validar un personaje, inspeccionar qa_strip_{nombre}.png con línea guía de suelo.
+Subfase 7.UI.C.1E: Sistema Semántico de Animaciones de Personajes y Política Walk / Idle Only en Living Main Menu
+Objetivo y Contexto de la Política: Para la pantalla de portada (Living Main Menu, 01_MainMenu), se establece una regla de ambientación estricta: los habitantes ambientales de la Villa del Chef únicamente pueden caminar y detenerse en reposo (Walk e Idle). El menú principal debe proyectar la atmósfera apacible, serena y viva de una plaza pública de pueblo donde los transeúntes pasean con naturalidad. Se prohíben de forma absoluta y total gestos descontextualizados como celebrar (Celebrate), pensar (Think), cocinar (Cook), recoger objetos (Pickup) o servir platos (CarryServe), erradicando cualquier microacción o animación aleatoria en dicha escena.
+Sistema Semántico Universal (CharacterAnimationResolver): Toda selección de animación queda centralizada en CharacterAnimationResolver, desacoplando el gameplay y la UI del uso de números de frame mágicos (como 28..31). Cualquier solicitud se realiza a través de CharacterAction (Idle, Walk, Cook, Think, Pickup, CarryServe, Celebrate) y CharacterDirection (Down, Up, Left, Right), mapeándose invariablemente a los 4 fotogramas correspondientes del contrato canónico de 64 frames.
+Política Estricta de Animación (AmbientAnimationPolicy.WalkIdleOnly): En el Living Main Menu rige AmbientAnimationPolicy.WalkIdleOnly. Bajo esta política, únicamente se admiten CharacterAction.Idle y CharacterAction.Walk. Las restantes acciones del catálogo quedan reservadas y plenamente preparadas para el restaurante jugable (clientes comensales, camareros y ayudantes de cocina).
+Ciclo Determinista de Locomoción y Retención de Orientación: Los actores ambientales siguen exclusivamente el ciclo orgánico: SPAWN -&gt; WALK -&gt; WAYPOINT -&gt; IDLE (WAIT) -&gt; WALK -&gt; ... -&gt; EXIT -&gt; POOL. La dirección de marcha se calcula dinámicamente según el vector dominante del segmento actual (delta.x, delta.y). Al llegar a un waypoint o detenerse, el personaje preserva su última orientación cardinal (WalkRight transiciona a IdleRight, WalkUp a IdleUp, etc.) durante una pausa configurable de reposo (idlePauseMin = 0.5s, idlePauseMax = 1.5s), tras la cual reanuda su caminata sin ejecutar gestos ajenos.
+Continuidad de Ciclo sin Reset Artificial: Si un transeúnte continúa desplazándose en la misma dirección a través de tramos consecutivos, el componente AmbientSpriteAnimator no reinicia el frame ni el temporizador de ciclo, garantizando una locomoción fluida y continua sin parpadeos.
+Safety Assert en Unity Editor y Limpieza de Object Pool: En el entorno de Unity Editor (#if UNITY_EDITOR), cualquier intento de solicitar una acción distinta a Walk o Idle sobre un actor en WalkIdleOnly dispara un Debug.LogError descriptivo y sustituye la acción defensivamente por Idle. Asimismo, el reciclaje en Object Pool (DeactivateAndReset) limpia exhaustivamente dirección, acción, temporizadores y referencias de animación.
+Validación y Pruebas Automatizadas: Se amplió la suite de pruebas a 43 pruebas unitarias y de integración en AmbientCharacterSystemTest.cs (100% exitosas), certificando la whitelist de acciones, 1000 iteraciones deterministas con cero gestos prohibidos, resolución precisa de frames, continuidad de ciclo y reciclaje limpio.
+Subfase 7.UI.C.1F: Integridad de Locomoción Continua y Tipología Transit vs Stop Waypoints
+Durante las pruebas en Unity de la escena 01_MainMenu, el diagnóstico verbal y evidencia de video del propietario identificaron que los peatones avanzaban 'a impulsos', deteniéndose bruscamente en cada giro o punto técnico de su ruta, alternando innecesariamente a estado Idle y reiniciando el ciclo de caminata desde el primer fotograma. Esto ocasionaba una sensación visual de deslizamiento y marcha entrecortada.
+1. Causa Raíz y Solución Arquitectónica: Transit vs Stop Waypoints
+La causa raíz residía en AmbientCharacterActor.FollowPathRoutine(): cuando pauseDuration era menor o igual a cero, el algoritmo generaba una pausa aleatoria de 0.5s a 1.5s en cada waypoint técnico de la ruta, forzando un cambio de estado a Idle y reseteando el frame al reanudar la marcha. Para erradicar este comportamiento sin recurrir a hacks manuales, se estableció una tipología semántica explícita (AmbientWaypointType):
+• Waypoint de Tránsito (AmbientWaypointType.Transit): Modifica exclusivamente la trayectoria o curvatura del camino. NO detiene al personaje, NO cambia a Idle, NO pausa el movimiento, NO reinicia el frame de la animación y NO altera la velocidad.
+• Waypoint de Parada (AmbientWaypointType.Stop): Representa una detención intencional en puntos de interés (miradores de plaza o costados). Detiene el movimiento de ActorRoot, transiciona a Idle respetando la orientación previa, espera la duración configurada (pauseDuration) y posteriormente reanuda la marcha de forma suave.
+2. Integridad del Ciclo de Marcha y Continuidad de Zancada
+El ciclo oficial de marcha humana se definió con cuatro fases canónicas: Abre (paso A) → Cierra (transición media) → Abre (paso contrario B) → Cierra (transición media) → Repite. En AmbientSpriteAnimator.cs, las transiciones entre segmentos de marcha conservan la fase fraccionaria del paso (currentFrameIndex % 4), de manera que al girar una esquina (ej. WalkRight hacia WalkDown), el personaje dobla fluidamente sin saltos de pie ni paradas espurias.
+3. Auditoría de los 18 Friends y Contrato Canónico Estricto de 64 Frames
+Se auditó exhaustivamente la fila de Walk en las 4 orientaciones cardinales (Down: 4–7, Up: 12–15, Left: 20–23, Right: 28–31) para los 18 Friends elegibles (Alex, Amaro, Andrea, Andrés Arica, Bastian, Belial, Benja Bacaba, Carlos, Conny, Dafne, Dana, Diego Serena, Diego Vallenar, Duvan, Erin, Jorge, Mario y Maty Hermano; manteniendo a Juan excluido por ambiguo). Se certificó que ningún Friend posee ciclos estáticos (A-A-A-A), verificando 0 frames duplicados y un movimiento visible y balanceado. Asimismo, se endureció la propiedad CharacterSO.HasCanonicalMovementSprites (Sección 52 del estándar) para requerir estrictamente 64 frames no nulos, rechazando formalmente hojas de 32 frames como canónicas completas. Los personajes con layouts celulares personalizados (Alex con 52 frames y Andrés Arica con 40 frames) validan su elegibilidad en portada mediante IsAmbientEligible.
+Subfase 7.UI.C.2: Coreografía Peatonal, Rutas Curadas y Perspectiva de Profundidad
+Se implementó la coreografía peatonal para que los habitantes de la Villa interactúen armoniosamente con la plaza, eliminando el cruce de elementos sólidos y garantizando perspectiva visual continua.
+1. Zonas de Exclusión Geométrica y Respeto a la Fuente Central
+Al tratarse de una ilustración 2D aplanada en el fondo del menú principal sin oclusión física real, se crearon volúmenes geométricos deterministas mediante AmbientObstacleZone. Queda estrictamente prohibido que cualquier ruta atraviese sólidos del escenario. Las zonas delimitadas son:
+• Fuente Central y Estatua: Rect(-340, -425, 680, 435), abarcando base de piedra, pilón de agua y monumento central.
+• Kiosco Lateral Izquierdo (Cocina Chilena): Rect(-960, -240, 410, 480).
+• Puesto Lateral Derecho (Mercado y Mote con Huesillos): Rect(550, -240, 410, 460).
+2. Rutas Curadas Deterministas
+En sustitución de trayectorias lineales sin criterio, se diseñaron 4 rutas peatonales curadas en AmbientCharacterSpawner.cs:• Front_Promenade_LtoR: Paseo frontal inferior de izquierda a derecha por delante de la fuente.• Front_Promenade_RtoL: Paseo frontal en sentido inverso con punto de parada contemplativa.• Cocina_Chilena_To_Plaza: Entrada desde el kiosco izquierdo bordeando la curvatura de la fuente hacia la plaza frontal.• Market_To_Plaza: Entrada desde el mercado derecho bordeando la curvatura opuesta hacia el primer plano.Todas las rutas cuentan con certificación algorítmica de 0 intersecciones contra las zonas prohibidas.
+3. Perspectiva, Escala Continua Monotónica y Ordenamiento Y
+Para responder a la solicitud del propietario de lograr sensación de profundidad (personajes más pequeños al fondo y más grandes en primer plano), se formalizó un escalado continuo frame a frame:• Coordenadas de calibración: nearY = -450, farY = -120.• Alturas visuales de referencia: nearVisualHeight = 125 px, farVisualHeight = 85 px (factor de escala relativo Near/Far = 0.68).• Monotonía Estricta: La altura visual decrece de manera estrictamente monotónica conforme la coordenada Y asciende hacia el fondo, sin escalonamientos bruscos ni alteraciones por cambio de frame de animación.• Y-Sorting en Tiempo Real: En AmbientCharacterSpawner.LateUpdate(), los personajes se ordenan dinámicamente mediante SetSiblingIndex por coordenada Y descendente, garantizando que los transeúntes en primer plano se dibujen siempre por delante de los transeúntes del fondo.
+4. Playback Semántico, Loop Policies y Limitación de Pesca
+Se consolidó el catálogo de acciones semánticas y sus políticas de reproducción para el proyecto:• Idle: Loop, 4 FPS.• Walk: Loop, 6–8 FPS.• Cook: Loop mientras la estación esté activa, 6–8 FPS.• Think: Configurable, 5 FPS.• Pickup: OneShot con callback único onComplete, 8 FPS.• CarryServe: OneShot / acción de entrega, 6–8 FPS.• Celebrate: OneShot con callback único onComplete, 8 FPS.• Política Living Main Menu: Estrictamente Walk e Idle únicamente (0 Cook, 0 Pickup, 0 CarryServe, 0 Celebrate, 0 Think).• Limitación de Fishing: No existen sprites de pesca en las hojas de los Friends; la pesca no se inventa visualmente hasta contar con arte fuente verificado.
+
+Capítulo 53: Mecánica Especial — Modo Frenesí Culinario (Hora Punta / Rush Hour)
+El Modo Frenesí (Idea 2 del Documento Maestro) es una mecánica central de clímax y alta gratificación para el gameplay loop de Villa del Chef. Representa los momentos de mayor efervescencia del restaurante tradicional: la "Hora Punta" o el momento cumbre del servicio, donde la cocina y el salón trabajan a máxima capacidad y las ganancias se duplican.
+1. Reglas y Condiciones de Activación
+• Activación Periódica: Se dispara de forma natural durante los turnos de servicio de mayor afluencia (Almuerzo y Cena) cada cierto intervalo de tiempo (ej. cada 2 a 3 minutos de juego activo).• Activación por Racha / Fervor: Se complementa con una barra de "Fervor Culinario" que se llena progresivamente al entregar platos calientes a tiempo y mantener satisfechos a los grupos de comensales sin demoras.• Duración: Cada ciclo de Modo Frenesí dura entre 30 y 45 segundos de juego intenso.
+2. Efectos y Multiplicadores Activos
+1. Cocción Acelerada (2x): Todas las estaciones gastronómicas (Horno de Barro, Parrilla a Carbón, Olla de Greda) reducen a la mitad sus tiempos de cocción. Los platos se cocinan el doble de rápido.2. Servicio y Movimiento Veloz (1.5x - 2x): El Protagonista y los Ayudantes (Workers) aumentan su velocidad de caminata y transporte de bandejas, permitiendo despachar múltiples mesas sin cuellos de botella.3. Llegada Rápida de Clientes (Rush de Comensales): La frecuencia de llegada de nuevos clientes y grupos (Customer Parties) se duplica, llenando las mesas libres del restaurante rápidamente.4. Ganancia Duplicada (x2 Oro y Propinas): Cada plato entregado y cuenta pagada durante el estado de frenesí multiplica por dos (x2) los ingresos brutos en monedas de oro y bonificaciones.
+3. Retroalimentación Audiovisual y Juice
+• Interfaz de Usuario (HUD): Un banner superior festivo anuncia "¡MODO FRENESÍ ACTIVADO! (x2 ORO — VELOCIDAD MÁXIMA)" con un temporizador circular o barra dorada decreciente.• Borde de Pantalla: Viñeta cálida con resplandor dorado y sutiles chispas que envuelven el salón del restaurante.• Audio Dinámico: Aceleración rítmica del tema musical o adición de percusión campesina festiva y tintineo reforzado de monedas al cobrar.
+4. Cinemática de Alerta en Centro de Pantalla (Secuencia de Impacto)
+Para maximizar la emoción y anticipación del jugador, la entrada al Modo Frenesí no es silenciosa, sino que despliega una secuencia cinemática en dos etapas en el centro exacto de la pantalla con tipografía destacada y animaciones elásticas:• Etapa 1 — Advertencia de Horda (1.8s):  Placa en rojo carmesí con icono de peligro y tipografía gigante vibrante:  "⚠️ ¡SE ACERCA UNA HORDA DE COMENSALES! ⚠️"  Subtexto: "¡PREPÁRATE!"  Genera una pulsación rítmica rápida advirtiendo al jugador que despeje estaciones y se prepare para la avalancha.• Etapa 2 — Clímax del Frenesí (2.2s):  Gran golpe de zoom con destello dorado y fuegos:  "🔥 ¡¡LLEGÓ EL FRENESÍ A MÁXIMA POTENCIA!! 🔥"  Subtexto: "⚡ x2 DINERO • COCINAS A TOPE • SERVICIO RÁPIDO ⚡"  Acompañado de sonido de victoria/fanfarria triunfal, disolviéndose suavemente hacia el HUD superior persistente con la barra de tiempo.
+
+Capítulo 54: Economía y Mercado Interno — Sistema Monetario Criollo (Pesos y Lukas)
+Para fortalecer la identidad y autenticidad chilena del juego, la economía y el mercado interno abandonan las monedas genéricas ("oro") y adoptan el Peso Chileno (CLP) con la nomenclatura y modismos culturales auténticos:
+1. Nomenclatura Monetaria: Pesos y Lukas
+• Monedas (&lt; $1.000 CLP): Se denominan estrictamente "Pesos".  - Se representan con el icono de moneda 🪙 en el mercado y textos flotantes.  - Ejemplos: $15 pesos, $80 pesos, $250 pesos, $500 pesos.• Billetes (≥ $1.000 CLP): Se denominan "Lukas" (o "Luka" en singular).  - 1 Luka = $1.000 CLP. Se representan con el icono de billete 💵 en las grandes ganancias.  - Ejemplos: "1 Luka ($1.000)", "2.5 Lukas ($2.500)", "10 Lukas ($10.000)".  - En botones compactos y tarjetas comerciales se resume como "1 Luka", "2.5 Lukas", etc.
+2. Integración en el Mercado Interno y Salón
+• Mercado Central de Abastos: Los botones de compra despliegan precios en formato compacto criollo ("Comprar $15 pesos", "Comprar 1 Luka").• Puestos Comerciales (Vendors): Los 7 comerciantes especialistas cotizan insumos y maquinaria en Pesos y Lukas.• Cobro a Comensales (Floating Text): Al pagar la cuenta en mesa, los clientes desprenden un texto flotante dinámico:  - Cuentas menores a $1.000: "+$240 pesos 🪙"  - Cuentas de $1.000 o superiores (con propina o grupo/frenesí): "+1.5 Lukas! 💵"• HUD Principal: El contador de dinero muestra el balance total desglosado (ej. "$2.500 (2.5 Lukas)").
+
+Capítulo 55: Pipeline Culinario e Inmersión — Fases de Preparación de Ingredientes (Mise en Place)
+Para elevar la inmersión del jugador y simular la auténtica experiencia de una cocina viva, los alimentos no se transforman mágicamente de la huerta al plato terminado. Se introduce el sistema de Fases de Preparación (Mise en Place), donde los ingredientes crudos atraviesan estados de picado, molienda, amasado y sofrito antes de incorporarse a las recetas maestras de la gastronomía criolla chilena:
+1. Las 4 Fases Culinarias (PreparationStage)
+• EnteroCrudo (Fase 0): Materia prima intacta cosechada en los sembraderos o adquirida en el mercado central.  - Ejemplos: Palta Hass con cáscara entera, Choclo dulce con chala, Tomate limachino de mata, Cebolla con piel, Carne cruda en pieza.• PeladoCortado (Fase 1): Procesamiento inicial en tabla de corte.  - Ejemplos: Palta cortada por la mitad (cuesco visible), Choclo desgranado grano a grano, Tomate en cubitos frescos, Cebolla picada en brunoise fina.• MolidoProcesado (Fase 2): Transformación a textura homogénea, puré o crema en estaciones de procesamiento.  - Ejemplos: Palta molida en pocillo tradicional de greda (textura suave para el Completo Italiano), Pastelera de choclo molido con albahaca campesina servida en paila de greda.• CozinadoFinal / Preparación Intermedia (Fase 3): Unión y precocción de ingredientes base listos para montaje.  - Ejemplos: Pino tradicional chileno (carne salteada con cebolla criolla, comino y ají de color), Masa amasada de empanada (harina blanca + huevo de granja elástica y dorada).
+2. Matriz de Recetas de Preparación (Crafting Intermedio)
+1. Molienda de Palta Criolla (craft_palta_molida):   - Estación: Procesador Culinario (5 seg).   - Insumos: 1 Palta Hass entera (ing_palta) ➔ 1 Palta Molida en Pocillo (ing_palta_molida).   - Destino: Completo Italiano Tradicional.2. Elaboración de Pastelera de Choclo (craft_choclo_pastelera):   - Estación: Procesador Culinario (8 seg).   - Insumos: 2 Choclos dulces (ing_choclo) ➔ 2 Pasteleras con Albahaca en Paila (ing_choclo_pastelera).   - Destino: Pastel de Choclo en Greda y Porotos Granados con Mazamorra.3. Picado de Tomate Limachino (craft_tomate_picado):   - Estación: Procesador Culinario (4 seg).   - Insumos: 1 Tomate Limachino (ing_tomate) ➔ 1 Tomate Picado en Cubos (ing_tomate_picado).   - Destino: Completo Italiano Tradicional y Pebres de la Casa.4. Picado de Cebolla en Brunoise (craft_cebolla_picada):   - Estación: Procesador Culinario (4 seg).   - Insumos: 1 Cebolla Criolla (ing_cebolla) ➔ 1 Cebolla Picada (ing_cebolla_picada).   - Destino: Base de Pino Tradicional y Charquicán Campesino.5. Cocción de Pino Tradicional Chileno (craft_pino):   - Estación: Procesador / Sofrito Culinario (10 seg).   - Insumos: 1 Carne Fresca (ing_meat) + 1 Cebolla Picada (ing_cebolla_picada) ➔ 2 Pino Tradicional (ing_pino_carne).   - Destino: Empanadas de Pino al Horno y Pastel de Choclo en Greda.6. Amasado de Masa para Empanadas (craft_masa):   - Estación: Mesa de Amasado (8 seg).   - Insumos: 1 Harina Blanca (ing_flour) + 1 Huevo de Granja (ing_egg) ➔ 2 Masa Amasada (ing_masa_amasada).   - Destino: Empanadas de Pino al Horno y Sopaipillas Criollas.
+3. Integración en Estaciones Físicas y Retroalimentación UI
+• Disposición en el Terreno: Las estaciones de procesamiento (Molino de Grano, Procesador Culinario y Mesa de Amasado) se ubican físicamente contiguas al huerto exterior de cultivos, permitiendo un flujo de trabajo fluido desde la cosecha hasta la cocina.• UI de Cocina Inteligente (CookStationUI): Al abrir cualquier fogón o parrilla, las tarjetas de recetas indican con etiquetas de color el estado exacto requerido (ej. "Palta Molida [Molido]: 1/1", "Tomate Limachino [Picado]: 1/1", "Pino Chileno [Mise en Place]: 1/1").• Guía al Jugador: Si el jugador no cuenta con el insumo preparado pero tiene la verdura o carne en su estado crudo, la interfaz lo orienta a la estación de transformación correspondiente, cerrando un bucle jugable gratificante y táctil.
+
+Capítulo 56: Catálogo Integral de Assets de Recetas y sus 3 Fases Visuales
+Para garantizar coherencia artística y una experiencia culinaria táctil, las 20 recetas oficiales de Villa del Chef cuentan con un ciclo de vida visual de 3 fases completas: Fase 1 (Preparación / En proceso de cocción), Fase 2 (Plato terminado / Icono de menú) y Fase 3 (Plato servido en mesa con vajilla y soporte de greda o cerámica para comensales):
+1. Ciclo de Vida Visual de una Receta (Las 3 Fases)
+• Fase 1 — Preparación / Mise en Place en Estación (cookingPhaseSprite):  Muestra el estado físico de los alimentos mientras se procesan en la cocina: la carne sellándose con marcas de carbón en la parrilla,   las papas en bastones en el canastillo de la freidora, la masa con enrejado crudo en el molde para hornear,   la paila de greda recibiendo la pastelera de choclo cruda espolvoreada con azúcar, o el rollo de sushi en la esterilla de bambú.• Fase 2 — Plato Terminado / Icono de Carta (icon):  Representación limpia del alimento recién finalizado, utilizado en el menú de selección, el libro de recetas,   la barra superior de despacho y las órdenes solicitadas por los comensales.• Fase 3 — Plato Servido en Mesa para Comensales (finishedDishSprite):  Montaje culinario sobre vajilla tradicional: platos de porcelana color marfil, pailas hondas de greda campesina,   fuentes ovaladas para hornear, tablas de madera noble con sal gruesa parrillera, y vasos altos con cucharas de postre.   Es el sprite que los garzones transportan y colocan sobre las mesas de los clientes.
+2. Catálogo Oficial de las 20 Recetas y sus Fases
+1. Hamburguesa Clásica (rec_burger):   - Prep: prep_burger.png (panes abiertos, carne cruda sazonada y queso laminado)   - Icono: 15_burger.png | Mesa: 16_burger_dish.png (servida en plato cerámico blanco)2. Papas Fritas Crujientes (rec_fries):   - Prep: prep_fries.png (canastillo escurridor con bastones de papa crudos)   - Icono: 44_frenchfries.png | Mesa: 45_frenchfries_dish.png (papas doradas en platillo)3. Pizza Margarita (rec_pizza):   - Prep: prep_pizza.png (pala de madera con masa cruda, salsa de tomate y mozzarella)   - Icono: 81_pizza.png | Mesa: 82_pizza_dish.png (pizza horneada humeante en plato)4. Bife de Lomo Jugoso (rec_steak):   - Prep: prep_steak.png (corte de lomo grueso marinado con romero y sal de mar)   - Icono: 95_steak.png | Mesa: 96_steak_dish.png (bife sellado en plato con guarnición)5. Tacos con Carne y Queso (rec_tacos):   - Prep: prep_tacos.png (tortillas de maíz abiertas recibiendo el sofrito)   - Icono: 99_taco.png | Mesa: 100_taco_dish.png (tacos montados con salsa y queso)6. Tarta de Frutillas Frescas (rec_strawberry_cake):   - Prep: prep_strawberry_cake.png (molde con bizcocho y frutillas laminadas frescas)   - Icono: 90_strawberrycake.png | Mesa: 91_strawberrycake_dish.png (tarta decorada en plato)7. Pie de Manzana Horneado (rec_apple_pie):   - Prep: prep_apple_pie.png (molde con manzanas especiadas y masa enrejada cruda)   - Icono: 05_apple_pie.png | Mesa: 06_apple_pie_dish.png (pie dorado crujiente en mesa)8. Pie de Limón Merengado (rec_lemon_pie):   - Prep: prep_lemon_pie.png (base horneada con crema de limón ácida y merengue crudo)   - Icono: 63_lemonpie.png | Mesa: 64_lemonpie_dish.png (merengue flameado en plato)9. Rolls de Salmón (rec_sushi):   - Prep: prep_sushi.png (esterilla makisu de bambú con alga nori, arroz y salmón fresco)   - Icono: 97_sushi.png | Mesa: 98_sushi_dish.png (piezas de sushi servidas con wasabi)10. Hot Dog Americano (rec_hotdog):   - Prep: prep_hotdog.png (pan de hot dog abierto con vienesa al vapor)   - Icono: 54_hotdog.png | Mesa: 56_hotdog_dish.png (hot dog servido en platillo)11. Ramen Tradicional (rec_ramen):   - Prep: prep_ramen.png (olla con caldo aromático hirviendo y fideos frescos al dente)   - Icono: 87_ramen.png | Mesa: 87_ramen_dish.png (bowl hondo de ramen con chashu y huevo)12. Waffles con Frutas (rec_waffle):   - Prep: prep_waffle.png (wafflera de hierro fundido abierta con masa en cocción)   - Icono: 101_waffle.png | Mesa: 102_waffle_dish.png (waffles dorados con miel y frutillas)13. Cazuela de Campo Tradicional (rec_cazuela):   - Prep: prep_cazuela.png (olla campesina con carne de vacuno, zapallo, papa y choclo)   - Icono: rec_cazuela.png | Mesa: rec_cazuela_dish.png (paila de greda sobre mantel rústico con caldo y cilantro)14. Pastel de Choclo en Greda (rec_pastel_choclo):   - Prep: prep_pastel_choclo.png (fuente de greda armada con pino al fondo y pastelera cruda)   - Icono: rec_pastel_choclo.png | Mesa: rec_pastel_choclo_dish.png (fuente de greda caramelizada en plato base)15. Empanada de Pino al Horno (rec_empanada_pino):   - Prep: prep_empanada_pino.png (empanada con repulgue artesanal en tabla enharinada)   - Icono: rec_empanada_pino.png | Mesa: rec_empanada_pino_dish.png (empanada dorada brillante con servilleta)16. Charquicán con Huevo Frito (rec_charquican):   - Prep: prep_charquican.png (olla con verduras en cubos chancándose junto al pino de carne)   - Icono: rec_charquican.png | Mesa: rec_charquican_dish.png (charquicán coronado con huevo a caballo)17. Porotos Granados con Mazamorra (rec_porotos_granados):   - Prep: prep_porotos_granados.png (olla de barro con porotos desgranados y mazamorra a fuego lento)   - Icono: rec_porotos_granados.png | Mesa: rec_porotos_granados_dish.png (plato de greda humeante con albahaca y cuchara)18. Completo Italiano Tradicional (rec_completo_italiano):   - Prep: prep_completo_italiano.png (pan copihue abierto con vienesa recibiendo tomate y palta)   - Icono: rec_completo_italiano.png | Mesa: rec_completo_italiano_dish.png (completo en platillo alargado con mayo)19. Asado Criollo Parrillero (rec_asado_parrillero):   - Prep: prep_asado_parrillero.png (tira de asado con sal parrillera asándose sobre brasas al rojo vivo)   - Icono: rec_asado_parrillero.png | Mesa: rec_asado_parrillero_dish.png (tabla de madera rústica con cortes jugosos y papas)20. Mote con Huesillos Helado (rec_mote_huesillos):   - Prep: prep_mote_huesillos.png (olla de cobre cociendo los huesillos en almíbar de chancaca y canela)   - Icono: rec_mote_huesillos.png | Mesa: rec_mote_huesillos_dish.png (vaso alto facetado con mote, huesillo y bombilla)
+3. Integración en la Interfaz (CookStationUI)
+• Tira de Fases Interactiva: En cada estación de cocina, la tarjeta del plato despliega la transición: [Prep] ➔ [Servido], permitiendo visualizar exactamente la transformación culinaria.• Visualización en Vivo en la Estación: Durante los segundos de cocción, el fogón o parrilla exhibe el sprite de la fase de preparación, pasando al sprite servido en plato una vez finalizado el tiempo.
+
+Capítulo 57: Fidelidad Visual — Escalado Pixel Art 32x32 e Ingesta de Librerías desde _Drop
+Con el objetivo de maximizar la calidad gráfica y la definición de los alimentos sin perder la estética acogedora retro, los assets culinarios del juego fueron redibujados y escalados a una resolución de 32x32 píxeles (1.024 píxeles por sprite, cuadriplicando la densidad de los antiguos sprites de 16x16). Además, se integraron y organizaron los paquetes de assets depositados en la carpeta de intercambio Assets/_Drop/:
+1. Beneficios del Formato 32x32 (4x Densidad de Píxeles)
+• Nitidez en Interfaz y HUD: Al desplegarse en tarjetas de cocina (CookStationUI), inventario (InventoryUI) y puestos de venta (MarketUI) a tamaños de 48x48 y 64x64, el formato 32x32 evita el pixelado tosco y luce limpio, artesanal y nítido.• Micro-detalles Culinarios Apetitosos:  - Palta Hass: Textura de piel rugosa con degradé de 4 tonos, corte con pulpa cremosa mantequilla y cuesco castaño con brillo esférico.  - Pastel de Choclo: Superficie de pastelera con motas oscuras caramelizadas de horno de barro, vapor y aceituna negra.  - Empanada de Pino: Barniz de yema tostada brillante con pliegues del repulgue artesanal en zigzag.  - Charquicán: Guiso rústico con dados de zapallo y carne, coronado por un huevo frito con yema líquida brillante.  - Porotos Granados: Porotos cranberry jaspeados en paila de greda con mazamorra y hojas de albahaca fresca.  - Completo Italiano: Pan copihue alargado con vienesa, cubos de tomate limachino, palta molida y cinta de mayonesa.  - Mote con Huesillos: Vaso alto facetado con mote al fondo, néctar ámbar de chancaca, huesillo flotando y cuchara larga.
+2. Ingesta e Integración de Assets desde Assets/_Drop/
+• Librería de Comida (food_pack_16x16.zip ➔ Assets/_Projet/Art/Food/Library_FoodPack/):  Se extrajeron y configuraron 188 nuevos sprites de alimentos individuales con sus archivos .meta correspondientes   (Point Filter, PPU 16, TrueColor sin compresión). Incluye ingredientes internacionales, repostería, carnes y vegetales.• Mobiliario y Paredes Interiores (roguelike_indoors.zip ➔ Assets/_Projet/Art/Furniture/Library_RoguelikeIndoors/):  Se incorporaron spritesheets de interiores, baldosas y paredes para enriquecer las futuras expansiones arquitectónicas de la villa.
+Capítulo 58: Sistema Integral de Conservación de Alimentos, Diferenciación Cárnica (Vacuno, Cerdo, Pollo), Higiene de Verduras y Ciclo Orgánico de Compost
+En respuesta a los requerimientos de profundidad culinaria y simulación cozy, se diseñó e integró un sistema integral de conservación de alimentos que transforma la gestión de la despensa del restaurante. Este subsistema separa rigurosamente las carnes según su especie animal, añade estados de higienización mediante lavado con agua corriente, preservación gélida criogénica y una mecánica de reciclaje de alimentos caducados en abono fértil para la huerta.
+58.1. Diferenciación Completa de Carnes (Vacuno, Cerdo y Pollo)
+El juego sustituye el concepto genérico de carne por tres líneas cárnicas independientes con identidad visual 32x32, precios y recetas diferenciadas:• Carne de Vacuno (Beef): Lomo grueso con veteado marmolado crudo (ing_carne_vacuno), posta picada para el pino tradicional de empanadas (ing_vacuno_picado), bife jugoso a las brasas (ing_vacuno_asado) y bloque congelado (ing_vacuno_congelado). Representa el insumo noble de platos principales y asados criollos.• Carne de Cerdo (Pork): Chuleta rosada con hueso y reborde de grasa blanca (ing_carne_cerdo), pulpa trozada en cubos para estofados (ing_cerdo_trozado), costillar asado crocante con cuero dorado caramelizado (ing_cerdo_asado) y corte congelado (ing_cerdo_congelado). Base fundamental del tocino, charcutería y embutidos.• Carne de Pollo (Chicken): Presa cruda de campo con hueso limpio (ing_carne_pollo), pechuga desmenuzada en hebras finas para cazuelas y pastel de choclo (ing_pollo_desmenuzado), presa dorada al horno (ing_pollo_dorado) y presa ultracongelada (ing_pollo_congelado).• Compatibilidad retroactiva: El ítem histórico ing_meat se mantiene mapeado como alias de Vacuno, garantizando que ninguna partida o receta previa sufra desconexiones.
+58.2. Estados Higiénicos y Físicos de Verduras (Fresca, Lavada y Congelada)
+Las verduras de huerta (Tomate Limachino, Choclo Dulce, Palta Hass, Cebolla Criolla, Lechuga Costina, Papa y Zapallo Camote) cuentan con tres estados físicos fundamentales:• Cosechada / Cruda: Recién recolectada del sembradero o adquirida en el huerto de Elena. Posee tierra rústica y un temporizador base de caducidad a temperatura ambiente (12 minutos).• Lavada e Higienizada: Pasa por la Estación de Fregadero. El sprite adquiere un brillo radiante, destello de limpieza y gotas de agua cristalinas. Extiende su vida útil un +50% y otorga entre un +10% y +20% de bono de satisfacción y propina en recetas servidas.• Congelada: Almacenada en el Congelador. El vegetal se recubre de una capa de escarcha gélida y cristales de hielo. Detiene su descomposición al 100% (cero degradación), permitiendo al jugador almacenar grandes reservas para horas punta.
+58.3. Arquitectura del Gestor de Conservación (PreservationManager)
+El subsistema PreservationManager.cs opera como un singleton persistente que supervisa el deterioro térmico:• Temperatura Ambiente: 1.0x ritmo de deterioro estándar. Los ingredientes perecederos que alcancen su tiempo límite (shelfLifeSeconds) caducan.• Variantes Lavadas: 0.65x ritmo de deterioro (+50% duración efectiva por eliminación de impurezas bacterianas).• Refrigeración en Frío: 0.1x ritmo de deterioro (90% más lento dentro del refrigerador).• Ultracongelación: 0.0x ritmo de deterioro (tiempo completamente detenido, conservación ilimitada).• Amortiguación Offline: Al reanudar la partida tras días de inactividad, se aplica un tope benévolo (máximo 3 unidades afectadas) para no penalizar frustrantemente al jugador casual.
+58.4. Muebles Interactivos: Fregadero Doble y Refrigerador Industrial
+Se introducen dos muebles colocables en grilla de cocina con scripts de interacción dedicados:• Fregadero Doble de Acero (station_fregadero / WashStation.cs): Ocupa 3x2 casillas. Permite lavar verduras cosechadas con agua fresca corriente y escuchar el sonido de grifo.• Refrigerador Industrial (station_refrigerador / ColdStorageStation.cs): Ocupa 2x3 casillas. Abre la despensa gélida para congelar carnes y vegetales o descongelarlos para cocina.• Interfaz Modal PreservationUI.cs: Ventana con estilo madera y pergamino que organiza tres pestañas dinámicas: [💧 Fregadero], [❄️ Congelador &amp; Frío] y [🌱 Compost &amp; Abono].
+58.5. Ciclo Ecológico de Compostaje y Abono Orgánico
+Fiel a la filosofía cozy de Villa del Chef, ningún alimento se pierde de forma destructiva. Si un ingrediente perecedero no es protegido y caduca a temperatura ambiente, se convierte en Comida Descompuesta (ing_comida_descompuesta). El jugador puede recolectar 3 lotes de comida descompuesta y llevarlos a la compostera para transformarlos en Fertilizante Orgánico (ing_fertilizante_organico). Este saco de abono enriquece los sembraderos de cultivo exterior, acelerando el crecimiento de las plantas en un 50% y cerrando un ciclo agrícola sustentable.
+Capítulo 59: Ecosistema Culinario Criollo – Ciclo Multietapa del Choclo e Ingredientes de Mise en Place
+En respuesta a la necesidad de máxima legibilidad e inmersión en la preparación gastronómica, se formalizó el ciclo multiestado de los ingredientes agrícolas criollos, tomando como eje de referencia el choclo dulce chileno.
+59.1. Necesidad del Diseño y Génesis
+Históricamente, el insumo base del choclo utilizaba una única textura estática para todas las etapas del juego. Esto impedía al jugador, a los clientes y al sistema de tareas de los ayudantes (workers) diferenciar a simple vista si el ingrediente en inventario o en la mesa de trabajo estaba crudo recién cosechado, limpio e higienizado para mise en place, hervido al vapor o asado a la brasa. Esta ambigüedad generaba fricción al armar platos icónicos como el Pastel de Choclo, las Humitas o la Cazuela de Campo.
+59.2. Mecánica de Transformación Culinaria de 4 Estados
+• Mazorca Entera de Cosecha (ing_choclo): Choclo silvestre con chala verde envolvente y barbas de maíz, tal como se extrae directamente de las parcelas de cultivo exterior o se adquiere en el puesto campesino de Elena.
+• Granos Lavados e Higienizados (ing_choclo_lavado): Mazorca deschada y desgranada en granos amarillos limpios tras pasar por la Estación de Fregadero. Cuenta con brillo de limpieza (+15% de propina en recetas que lo emplean).
+• Maíz Tierno Cocido al Vapor (ing_choclo_cocido): Grano hervido en olla a fuego lento con vapor sutil, base fundamental de la pastelera tradicional de greda y el relleno suave de las humitas con albahaca.
+• Mazorca Asada a las Brasas (ing_choclo_asado): Choclo dorado a fuego vivo en la parrilla de hierro con marcas de caramelizado rústico, demandado como acompañamiento estrella en parrilladas y asados criollos.
+59.3. Integración en Recetas y Estaciones de Cocina
+Cada estación de cocina (Fregadero, Olla Campesina, Horno Convector y Parrilla de Hierro) valida estrictamente el estado del choclo requerido en los ScriptableObjects (RecipeSO). Esto fomenta un gameplay de cadena de montaje culinaria donde el jugador debe planificar la secuencia de lavado, cocción y asado.
+Capítulo 60: Sistema de Mobiliario, Capacidad de Mesas (1x1 Bistró vs 2x2 Estándar) y Renovación HD Pixel Art
+Para dotar al salón del restaurante de flexibilidad espacial y máxima belleza visual, se reestructuró la mecánica de dimensiones y capacidad de mesas junto a una reconstrucción completa de pixel art en alta densidad (64x64 px).
+60.1. Necesidad del Diseño y Génesis
+La introducción de mesas compactas (1x1) para comensales individuales o parejas presentaba originalmente una resolución reducida de 32x32 píxeles procedimentales, lo que producía un efecto de baja fidelidad frente a las mesas estándar de 64x64 px. Asimismo, la mesa de gran gala exhibía un vacío transparente involuntario en el mantel y otras mesas poseían elementos geométricos inconexos. Se requería una estandarización a pixel art de alta densidad con acabados cálidos.
+60.2. Mecánica de Capacidad por Cuadrícula Física (GridManager y Table.Capacity)
+• Mesa Bistró Pequeña 1x1 (table_bistro_small): Capacidad física de 1 a 2 comensales (maxDinersCapacity = 2). Diseñada para comensales solitarios en horas punta o citas rápidas. Admite hasta 2 sillas en lados opuestos o adyacentes. Reconstruida en HD Pixel Art 64x64 px con spritePixelsToUnits = 64 (ocupa exactamente 1.0 x 1.0 unidades en la cuadrícula de Unity con el doble de densidad visual). Fabricada en mármol Carrara blanco con vetas grises, aro de bronce biselado, columna de hierro forjado estriada y base de 4 garras con topes de latón.
+• Mesa de Gran Gala Mantel Blanco 2x2 (table_dining_white): Capacidad para hasta 4 comensales (maxDinersCapacity = 4). Ocupa 2x2 casillas (sizeX = 2, sizeY = 2) con spritePixelsToUnits = 32. Luce un mantel de lino blanco satinado 100% opaco con caída en pliegues orgánicos, camino de mesa de terciopelo burdeo con ribetes dorados y patas de caoba peeking.
+• Mesa Redonda de Caoba Noble 2x2 (table_round_wood): Mesa de madera maciza con veteado concéntrico continuo, pedestal torneado y 4 patas curvas cabriolé unificadas a la columna central.
+• Mesa de Terraza Teca y Ratán 2x2 (table_terrace_wicker): Mesa de exteriores con listones de teca maciza con relieve y base cónica de mimbre tejido con anillos de bambú.
+60.3. Vinculación Automática Perimetral de Sillas (AutoDetectAdjacentChairs)
+Al emplazar o rotar una mesa en el modo construcción (BuildManager) o inicializar la escena (Table.Start), el sistema escanea el perímetro contiguo en la grilla asociando sillas automáticamente hasta agotar la capacidad física de la mesa. Si la mesa se reubica o demuele, las sillas se desvinculan limpiamente sin provocar errores de navegación en los clientes.
+Capítulo 61: Calibración Modular de Estaciones de Cocina (16x16 Grid) y Modernización de la Interfaz Táctil del Menú
+Se formalizó la disciplina de ingesta modular para estaciones de cocina en la grilla y la modernización estética de la interfaz táctil de gestión del menú.
+61.1. Necesidad del Diseño y Génesis
+Durante la inspección de control de calidad (QA) se identificaron desfases de recorte en los sprites de estaciones provenientes del tilesheet maestro (professional_kitchen.png), causados por offsets fuera de la cuadrícula de 16x16 px: cuchillos mutilados adheridos a colgadores de ollas, cajas grises vacías en lugar de especieros, parrillas dobles partidas y mesas con franjas residuales flotando. Por su parte, el panel del menú requería una interfaz táctil coherente con la temática cozy.
+61.2. Reglas de Calibración Modular Estricta (16x16 px)
+• Colgador de Ollas y Sartenes (rack_pots_pans, 48x32 px): Unidad colgante completa de acero con sartén honda, sartén plana, cucharón y espátula, libre de cuchillos ajenos.
+• Especiero de Cocina (shelf_kitchen_spices, 48x32 px): Estante de acero inoxidable con 3 frascos de especias criollas (pimentón, comino, orégano) y 2 botellas de aceites/aderezos con barandillas laterales anticaída.
+• Estación de Parrilla de Hierro (station_grill_iron, 48x48 px): Estación unitaria comercial de parrilla de hierro fundido con 4 perillas de control, termómetro digital central y repisa inferior de almacenaje.
+• Mesa de Preparación de Acero (station_prep_table_steel, 48x40 px): Mesa de mise en place simétrica y continua de 3 casillas de ancho, sin artefactos vecinos.
+61.3. Modernización de la Interfaz del Menú de Cocina (ui_panel_kitchen_menu y Botones Temáticos)
+Se implementó el panel ui_panel_kitchen_menu con marco de madera tallada y pergamino interior con 9-Slice para perfecta adaptación a pantallas móviles y PC. La familia de botones táctiles (ui_btn_kitchen_primary, ui_btn_kitchen_success, ui_btn_kitchen_danger, ui_btn_kitchen_wood) cuenta con 3 estados interactivos (Normal, Pressed, Disabled) y respuesta táctil para una experiencia cómoda.
+Capítulo 58: Calibración y Corrección de Geometría de Estaciones de Cocina y Mobiliario
+1. Origen y Necesidad del Cambio
+Durante la inspección visual en Unity de los assets de estaciones de cocina en la escena 02_Restaurant, se detectó que ciertas estaciones (como la mesa de preparación 'station_prep_table_steel', el estante 'shelf_kitchen_spices' y el perchero de ollas 'rack_pots_pans') presentaban cortes visuales anómalos: se visualizaba una mesa principal unida a un fragmento cortado de otra mesa contigua en el mismo sprite. Esto se debía a desfasajes en el bounding box y en la exportación de celdas de 48x48 y 64x64 px, donde se solapaban elementos adyacentes.
+2. Solución Aplicada e Integridad Geométrica
+Se procedió al aislamiento e inspección pixel-perfect de cada estación individual en 32x32 y 48x48 píxeles con canales alfa limpios. Se redibujaron los límites perimetrales de acero inoxidable, la bandeja de cortes de madera, el cuchillo de chef y el cuenco cerámico, eliminando cualquier artefacto fantasma perimetral. Asimismo, se calibraron sus sombras suaves en el suelo para asentamiento natural en la grilla.
+Capítulo 59: Rediseño y Densidad Visual HD (64x64) de Mesas de Comedor y Terrazas
+1. Origen y Necesidad del Cambio
+El propietario del proyecto solicitó aumentar la densidad de píxeles y el detalle visual de las mesas de comensales ('le falta más píxeles'). Las mesas previas utilizaban resoluciones de 32x32 px que, al escalar en cámaras ortográficas o pantallas de alta resolución, mostraban bordes toscos y falta de textura en materiales nobles (mármol, maderas finas, lino y mimbre).
+2. Catálogo Oficial de Mesas HD 64x64 (PPU 64)
+• Mesa Bistró Pequeña (table_bistro_small): Superficie redonda de mármol Carrara pulido con vetas grises realistas, bisel exterior de bronce envejecido con brillo especular y pie central de hierro forjado ornamental. Ocupa 1x1 casilla de cuadrícula (capacidad 1 a 2 comensales).
+• Mesa Comedor con Mantel Blanco (table_dining_white): Lujoso mantel de lino blanco con caída suave y opaca, pliegues diagonales con micro-sombreado, camino central de terciopelo rojo rubí y jarrón de cristal con rosas aromáticas. Ocupa 2x2 casillas (capacidad hasta 4 comensales).
+• Mesa Redonda de Madera Noble (table_round_wood): Madera de caoba pulida con vetas radiales concéntricas, centro de mesa de encaje blanco y frutero de cobre. Ocupa 2x2 casillas (capacidad hasta 4 comensales).
+• Mesa Terraza de Mimbre y Teca (table_terrace_wicker): Listones de teca natural resistente a la intemperie, tejido perimetral de ratán/mimbre artesanal con acabado texturizado y farolito rústico de vela encendida para ambientación cozy exterior. Ocupa 2x2 casillas (capacidad hasta 4 comensales).
+Capítulo 60: Recreación de los 7 NPCs Especialistas al Estilo Auténtico Chibi Anime HD
+1. Origen y Necesidad del Cambio
+A solicitud expresa del usuario ('los npc los puedes recrear como mis diseños de pixel art que cree usando referencia el mono que hiciste'), se identificó que los 7 personajes comerciantes oficiales (Bruno, Elena, Marina, Tomás, Amelia, Lucas y Sofía) habían sido generados inicialmente como monigotes esquemáticos de 16x24 px con caras amarillas y ojos circulares simples. En contraste, el elenco social del juego (los 29 personajes Friends de Assets/_Projet/Art/Characters/Friends/) posee una dirección de arte pixel art chibi anime única, vibrante y expresiva, con ojos detallados de iris sombreado y brillos especulares, tonos de piel naturales, cabello estilizado con volumen y sombras dinámicas, y vestuarios de alta fidelidad.
+2. Metodología de Fusión Artística: Identidad del Especialista + Estilo Auténtico
+Se preservaron al 100% las identidades temáticas, roles de tienda y accesorios definidos en la referencia ('el mono que hiciste'), recreándolos bajo las proporciones, paletas y técnicas de los personajes propios del usuario:
+• Bruno (Maestro Carnicero): Complexión robusta masculina, barba y bigote cuidados, mirada cálida y segura con ojos castaños, delantal de lona a rayas rojas y blancas, funda de cuchillo cruzada al pecho, paño blanco sobre el hombro, camisa gris arremangada y botas de trabajo con pisada firme.
+• Elena (Agricultora de la Villa): Sombrero de ala ancha de paja trenzada con cinta verde salvia y girasol radiante, dos trenzas castañas sobre los hombros con flequillo ligero, grandes ojos verde esmeralda con pecas adorables sobre la nariz, peto denim verde campestre con hebillas de bronce y botas de campo.
+• Marina (Pescadora del Muelle): Gorro de pescador marinero (beanie) azul cobalto con pin de ancla dorado, cabello negro azabache alborotado por el viento marítimo, ojos turquesa océano con sonrisa pícara, camiseta marinera bretona a rayas blancas y azules bajo chaqueta amarilla de agua desabrochada y botas de cubierta.
+• Tomás (Panadero Artesanal): Gorro alto de chef pastelero (toque blanche), cabello ondulado castaño claro, ojos ámbar dulces con manchita de harina en la mejilla izquierda, delantal de lino crudo sobre camisa arremangada con tirantes de cuero y zapatos espolvoreados con harina.
+• Amelia (Ingeniera &amp; Proveedora Gourmet): Gafas de soldador y aviador con montura de latón y lentes cian sobre la frente, coleta alta cobriza desordenada con mechones en las sienes, ojos dorados vivaces con sonrisa astuta y mancha de grasa mecánica en el pómulo, chaqueta técnica de trabajo azul petróleo con botones de bronce y llave inglesa en el bolsillo.
+• Lucas (Carpintero &amp; Constructor): Cabello castaño texturizado con lápiz de carpintero amarillo tras la oreja izquierda, ojos café cálidos, barba incipiente de un día, camisa de franela a cuadros negros y rojos (búfalo plaid), cinturón de herramientas de cuero engrasado con lazo para martillo y cinta métrica, vaqueros reforzados y botas de construcción.
+• Sofía (Decoradora &amp; Paisajista): Corona floral artesanal de margaritas blancas y lavanda silvestre sobre ondas castañas sueltas, ojos violeta amatista luminosos con sonrisa dulce y soñadora, vestido-delantal lila suave con tijeras de poda en el bolsillo sobre blusa verde menta con mangas abullonadas y botines de cuero claro.
+3. Formatos Técnicos y Calibración en Unity
+Para cada uno de los 7 especialistas se crearon dos activos gráficos oficiales:
+1. World Sprite (npc_{id}.png): Canvas normalizado de 116x140 px con la figura de pie (altura 118 px) y los pies apoyados en la línea de suelo Y=132, compartiendo exactamente la calibración de fotogramas de comensales y empleados. Configurado en Unity con PPU=100 en su .meta y protegido automáticamente en PixelArtAssetPostprocessor.cs, ocupando 1.4 unidades de altura en mundo para calzar al milímetro con el BoxCollider2D (1.0 x 1.4) de VendorBuilding.cs.
+2. Retrato de Diálogo (portrait_{id}.png): Medallón circular HD de 72x72 px con marco ornamental de bronce/oro, viñeta interior con paleta cromática representativa de cada oficio y busto detallado con primer plano de rostro, ojos y accesorios emblemáticos. Asignado en VendorUI.cs para mostrarse con nitidez absoluta en el cuadro de 70x70 px del encabezado de tienda.
+Capítulo 61: Sistema de Mobiliario y Estaciones Multidireccionales: Frente, Espalda y Perfil Lateral
+1. Origen y Necesidad del Cambio
+A solicitud expresa del usuario ('los assets de objetos como mesas y sillas de los que ya estan y la de la cocina e indumentaria ahi que desarrollarla de lado tamvien y al revez puedes hacerlo porfavor con todos los muebles en si porfa'), se abordó una de las limitaciones visuales clásicas de los juegos 2D con perspectiva top-down / isométrica 3/4: al rotar un GameObject en Unity mediante transform.rotation = Quaternion.Euler(0, 0, Z), el sprite bidimensional gira rígidamente en el plano de la pantalla. Esto provoca que, al girar 180° ('al revés' / hacia el norte), el mueble quede de cabeza (patas arriba), invirtiendo la dirección de la luz cenital y quebrando la ilusión espacial. De igual forma, al girar 90° o 270° ('de lado' / este y oeste), el objeto se vuelca de costado en lugar de mostrar su verdadero perfil volumétrico.
+Para solucionar esto de raíz, se desarrolló un sistema completo de pixel art multidireccional junto con una refactorización de la arquitectura de colocación y auto-orientación en grilla de Unity, dotando a cada silla, mesa, estación de cocina y mostrador de sus variantes genuinas de Frente (0° / Sur), Espalda (180° / Norte) y Perfil Lateral (90° Este / 270° Oeste).
+2. Arquitectura de Software y Lógica Direccional (C#)
+Se actualizaron los componentes medulares del motor para desacoplar la rotación de grilla respecto a la rotación física del transform:
+• FurnitureSO y StationSO (ScriptableObjects de Datos): Se incorporaron los campos serializados 'spriteFront', 'spriteBack', 'spriteSideRight' y 'spriteSideLeft', acompañados del método 'GetDirectionalSprite(int rotationDegrees, out bool flipX)'. Este método normaliza los ángulos (0, 90, 180, 270) y resuelve automáticamente las vistas cardinales. Para 270° (Oeste), reutiliza de forma inteligente 'spriteSideRight' aplicando flipX = true en el SpriteRenderer, garantizando consistencia y optimizando memoria de texturas.
+• GridObject.ApplyRotationVisuals(int rotation): Reemplaza la rotación del transform por la asignación directa del sprite direccional correspondiente manteniendo transform.rotation = Quaternion.identity. De esta forma, el asset siempre conserva su verticalidad, su línea de sombra de suelo y su iluminación canónica.
+• Auto-Orientación Inteligente de Sillas (Chair.UpdateChairFacing): Al vincularse a una mesa mediante Table.RegisterChair o AutoDetectAdjacentTable, la silla evalúa el vector delta respecto al centro de la mesa. Si la silla está ubicada debajo de la mesa (Y menor), se orienta automáticamente al norte (180° / espalda), mostrando su respaldo esculpido en primer plano como en un comedor real; si está arriba mira al sur (0° / frente), y si está a los costados mira al este (90°) u oeste (270°) en perfil lateral.
+• BuildManager y CookingStation: El fantasma de previsualización (ghostPreviewInstance) en el modo construcción ahora actualiza en tiempo real sus sprites direccionales y flipX al presionar rotar, y CookingStation sobrescribe ApplyRotationVisuals para leer StationSO.
+3. Catálogo Oficial de Nuevos Assets Multidireccionales (54 Sprites)
+Se confeccionaron 54 nuevos sprites pixel-perfect en sus resoluciones nativas (PPU 32 para muebles y PPU 16 para estaciones), con sombras elípticas de suelo y canales alfa limpios:
+Sillas de Restaurante (32x32, PPU 32)
+• Silla de Madera Rústica (chair_wood): Espalda con postes laterales y 3 barrotes torneados visibles; Perfil lateral con inclinación ergonómica y patas con listón transversal.
+• Silla Acolchada Rubí (chair_cushion): Espalda con panel de nogal noble y respaldo posterior tapizado con tachas doradas; Perfil con asiento afelpado en curva y vivo dorado.
+• Silla Acolchada Esmeralda (chair_cushion_emerald): Variante señorial en verde esmeralda con ribete de latón brillante en espalda y perfil.
+• Silla Acolchada Zafiro (chair_cushion_sapphire): Variante de lujo en terciopelo azul zafiro con ribete plateado en espalda y perfil.
+• Silla de Mimbre de Terraza (chair_terrace_wicker): Espalda con aro de bambú curvado y malla de ratán tejida; Perfil con silueta curva de caña natural.
+• Taburete de Bar de Cuero (chair_bar_stool): Espalda con aro reposapiés de bronce en primer plano; Perfil con asiento discoide de cuero coñac.
+Mesas de Comedor y Terraza (64x64, PPU 32)
+• Mesa Rústica de Roble (table_wood): Espalda con patas traseras en primer plano y camino de mesa drapeado al norte; Perfil con tablones longitudinales en corte y camino central.
+• Mesa Redonda a Cuadros (table_round): Espalda y Perfil con caída ondulada del mantel vichy rojo y blanco y pie central de fundición.
+• Mesa de Gran Gala Mantel Blanco (table_dining_white): Espalda con caída hasta el suelo y remate de borla dorada del camino burdeo al norte; Perfil con pliegues verticales.
+• Mesa Redonda de Caoba Noble (table_round_wood): Espalda y Perfil con tablero circular concéntrico pulido y patas de garra de león con casquillos de bronce.
+• Mesa de Terraza Teca y Ratán (table_terrace_wicker): Espalda y Perfil con tablero circular tejido y pedestal acampanado en reloj de arena.
+• Mesa Bistró de Mármol 1x1 (table_bistro_small): Espalda y Perfil con tablero de 51 px de mármol Carrara y pedestal de hierro con anillos de bronce.
+Estaciones de Cocina y Equipamiento (48x40, 48x48, 64x64, PPU 16)
+• Mesa de Preparación de Acero (station_prep_table_steel): Espalda con pestaña posterior antisalpicaduras; Perfil con patas de tubo y travesaño inferior.
+• Mostrador de Servicio (counter_service_steel): Espalda abierta del cocinero con estantes para fuentes y platos; Perfil con voladizo superior.
+• Mostrador de Entrega (Delivery) (counter_delivery): Espalda con riel metálico de comandas y tickets blancos; Perfil compacto de despacho.
+• Colgador de Ollas y Sartenes (rack_pots_pans): Espalda con fondos convexos de sartenes y cazuelas de cobre; Perfil en hilera.
+• Estante de Especias (shelf_kitchen_spices): Espalda con tabla de soporte y escuadras de anclaje con tornillos; Perfil con 2 repisas y botes.
+• Cocina a Gas Profesional (station_stove_pro): Espalda con rejilla de escape y acometida de gas de latón; Perfil con mandos y tirador.
+• Cocina Doble Compacta (station_stove_dual): Espalda con chasis metálico; Perfil con borde de plancha y patas.
+• Horno de Piedra y Barro (station_oven_stone): Espalda con domo macizo de mampostería y chimenea humeante; Perfil con boca ardiente lateral.
+• Horno Convector Industrial (station_oven_industrial): Espalda con triángulo de advertencia eléctrica y rejilla; Perfil con tirador vertical.
+• Parrilla de Hierro Fundido (station_grill_iron): Espalda con peto antisalpicaduras de acero; Perfil con pendiente para grasa.
+• Freidora de Cesta (station_fryer_basket): Espalda con válvula de drenaje de aceite; Perfil con mango negro de la cesta.
+• Fregadero Doble de Acero (station_sink_double): Espalda con tuberías de entrada de agua fría/caliente; Perfil con grifo de cuello de cisne.
+• Refrigerador Vertical Doble (station_refrigerator_tall): Espalda con serpentín condensador negro y compresor; Perfil con junta magnética.
+• Congelador Horizontal (station_freezer): Espalda con bisagras reforzadas y ventilador; Perfil con tapa abatible.
+• Microondas Rápido (station_microwave): Espalda con cable de alimentación y rejilla; Perfil con tirador de puerta.
+4. Control de Calidad y Registro Visual
+Se generó una lámina técnica maestra de inspección visual en 'scratch/qa_all_directional_showcase.png' (680x786 px) con los 27 elementos del restaurante alineados en sus 3 ángulos cardinales. La compilación de Assembly-CSharp.csproj arrojó 0 errores y 0 advertencias, confirmando la integración perfecta en el motor Unity.
+Capítulo 62: Catálogo de Suelos y Paredes ("A su pinta"), Entrada Principal con Puertas Dobles, Armonización de Entorno y Modernización del HUD In-Game
+1. Origen y Objetivos de la Actualización
+En respuesta directa a las necesidades operativas, estéticas y de personalización comunicadas por el usuario, esta fase abordó seis frentes clave del juego: (1) eliminación de bloqueos en el tutorial mediante avance manual y salto, (2) supresión total del solapamiento horizontal de letreros en los 7 puestos del mercado, (3) fusión panorámica continua del fondo exterior sin costura central, (4) modernización del HUD dentro del restaurante alineado con el tema de madera de nogal, pergamino y bronce, (5) reparación del umbral de entrada del restaurante instalando puertas dobles auténticas con cristal biselado y arco superior, y (6) desarrollo de un catálogo completo de 7 tipos de suelo y 6 tipos de pared para dotar al jugador de libertad creativa total ("A su pinta").
+2. Entrada al Restaurante y Puertas Dobles de Vaivén
+Anteriormente, las estaciones de crafteo (Molino de Grano, Procesador Culinario y Mesa de Amasado) estaban ubicadas accidentalmente frente a la entrada en x = 12..16, y = 17, bloqueando el acceso con una apariencia de mesas de acero grisáceas. Se reubicaron las tres estaciones al taller exterior izquierdo (x = 4). En el umbral se implementó:
+Puertas Dobles de Vaivén (door_restaurant_double.png, 64x48 px, PPU 32): Estructura en madera noble de roble barnizada, vidrieras biseladas con reflejos celestes y pomos gemelos de latón dorado.
+Arco de Bienvenida (arch_restaurant_entrance.png, 96x32 px, PPU 32): Arquitrabe rústico superior con faroles gemelos de forja que proyectan una cálida luz ámbar de acogida.
+Sendero Adoquinado (floor_cobblestone.png): Pavimentación rústica continua conectando el bulevar del mercado con el umbral interior (y = 16..19).
+3. Tutorial Interactivo Resiliente con Botón Siguiente y Saltar
+Para evitar que el jugador quede encallado si realiza una acción en un orden distinto al esperado, se modificaron TutorialManager.cs y TutorialUI.cs:
+Botón "Siguiente ➔" Incondicional: Permite forzar el paso siguiente desde el paso 0 en cualquier momento sin depender de triggers físicos.
+Botón "Saltar ✕": Permite a jugadores experimentados omitir todo el tutorial y desbloquear inmediatamente todas las herramientas.
+4. Puestos del Mercado (Cero Solapamiento) y Fondo Panorámico
+Los 7 puestos de mercado estaban separados por 4.0 unidades pero sus textos flotantes medían 7.5 unidades, generando una colisión visual masiva. Se creó sign_stall_wood.png (64x24 px) y se formatearon los títulos en 2 líneas cortas con emojis temáticos (Pescadería Marina, Carnicería Bruno, Huerto Elena, Panadería Lucas, Cocina Pro Amelia, Carpintería Tomás, Botánica Sofía) con un ancho máximo de 2.8 unidades, garantizando cero colisiones. Asimismo, se fusionaron las dos mitades del fondo en esenario_panorama_seamless.png (2864x1086 px), eliminando la costura vertical de corte.
+5. Catálogo de Personalización: 7 Suelos y 6 Paredes
+Se crearon 13 nuevos assets en Pixel Art (32x32 px, tileables) con sus ScriptableObjects correspondientes en Resources/Furniture/: 
+Tipo
+Asset
+Nombre
+Descripción Estética
+Piso
+floor_wood_oak
+Suelo de Roble Claro
+Tablones nórdicos cálidos y elegantes.
+Piso
+floor_wood_walnut
+Suelo de Nogal Noble
+Madera oscura señorial para restaurantes de alta cocina.
+Piso
+floor_terracotta
+Baldosa de Terracota
+Arcilla cocida toscana con juntas rústicas de mortero.
+Piso
+floor_checker_retro
+Damero Retro
+Clásico tablero de ajedrez en blanco marfil y negro carbón.
+Piso
+floor_marble_carrara
+Mármol de Carrara
+Piedra pulida blanca con sutiles vetas grises.
+Piso
+floor_planks_pine
+Duelas de Pino Miel
+Madera campestre acogedora y luminosa.
+Piso
+floor_cobblestone
+Adoquín de Piedra
+Roca gris tallada ideal para terrazas y entradas.
+Pared
+wall_wood_rustic
+Muro de Madera Rústica
+Tablas de cabaña alpina con vetas marcadas.
+Pared
+wall_brick_red
+Muro de Ladrillo Rojo
+Estilo bistró urbano e industrial visto.
+Pared
+wall_plaster_white
+Muro de Estuco Blanco
+Acabado mediterráneo limpio y luminoso.
+Pared
+wall_sage_green
+Muro Verde Salvia
+Pintura botánica elegante y relajante.
+Pared
+wall_navy_blue
+Muro Azul Marino
+Tono señorial profundo con zócalos de madera.
+Pared
+wall_warm_terracotta
+Muro Terracota Cálido
+Atmósfera rústica y acogedora de trattoria.
+6. Modernización del HUD In-Game (UIDesignTheme)
+Se reemplazaron los contenedores planos y colores cian genéricos del HUD in-game por los componentes artesanales hud_topbar_plaque.png (madera de nogal biselada), hud_badge_parchment.png (placas de pergamino para monedas, gemas, estrellas y clientes) y hud_btn_wood.png (botones táctiles de madera y bronce), unificando la identidad artística en todo el título.
+Capítulo 63: Arquitectura e Implementación Canónica del Sistema de Maestría Culinaria (5 Estrellas) y Progresión Integrada
+1. Origen, Filosofía y Alcance del Sistema
+Inspirado conceptualmente en la maestría de recetas de simuladores de cocina de referencia como ChefVille, Villa del Chef adapta esta mecánica bajo una identidad propia, acogedora y transparente. Se establece una especificación canónica de CINCO ESTRELLAS por receta, eliminando cualquier vestigio de energía, gemas premium o barreras sociales obligatorias. El objetivo es transformar la preparación de recetas típicas chilenas en un viaje gratificante de especialización, donde cada plato dominado incrementa la eficiencia de la cocina, la rentabilidad del restaurante, el prestigio gastronómico y habilita la expansión territorial hacia nuevas parcelas de la Villa.
+2. Arquitectura de Software y Relación de Clases
+El sistema reside bajo Assets/_Projet/Scripts/Managers/RecipeMasteryManager.cs y opera de forma desacoplada mediante eventos de C#:• RecipeMasteryManager (Singleton persistente): Núcleo de cálculo de umbrales [0, 3, 8, 15, 25, 40], registro de servicios pagados, consulta de bonos y sincronización con SaveManager.• CustomerController: Al efectuar el pago en mesa (State.Paying), despacha el evento canónico con token atómico hacia RecipeMasteryManager, aplicando además el bono de monedas/XP (+5% en 1★) y propina/reputación (+10% y +1 rep en 4★).• CookingStation: Consulta RecipeMasteryManager para aplicar la reducción de tiempo de cocción (-5% en 2★) y generar la porción adicional (+1 porción en 3★) previa validación en DeliveryCounter.HasSpace().• RecipeManager: Integra prerrequisitos culinarios cruzados (requiredMasteryRecipeID, requiredMasteryStars, requiredTotalMasteryStars), garantizando que las subidas de nivel no ignoren la maestría previa.• ExpansionManager: Valida requiredMasteryStars como condición permanente no consumible para la compra de parcelas.• QuestManager: Evalúa metas de maestría sin duplicar recompensas.• CookStationUI y RecipeMasteryUI: Proveen retroalimentación visual completa con estrellas (★/☆), barras de progreso, tiempos recalculados y acceso desde el HUD permanente (Btn_RecipeMastery).
+3. Regla Crítica de Acreditación y Deduplicación Atómica
+El progreso de maestría se acredita ÚNICAMENTE cuando un cliente real finaliza su estancia en mesa y paga satisfactoriamente. Está estrictamente prohibido acreditar dominio por encender la estación, cocinar o ubicar comida en el mostrador. Cada servicio exitoso genera un servingTransactionToken único (formato recipeID_customerID_timestamp_guid). RecipeMasteryManager verifica la ausencia previa del token en servingTransactionTokens antes de computar el servicio, eliminando cualquier riesgo de doble contabilidad frente a reconexiones, pausas de aplicación móvil o reintentos de ciclo.
+4. Persistencia, Versionado y Migración (saveVersion = 5)
+El esquema de datos en SaveData.cs se actualizó a la versión 5 incorporando successfulServings en RecipeMasteryEntry. La migración automática en SaveManager.MigrateSaveIfNeeded garantiza compatibilidad absoluta con partidas previas (versión 4), reconstruyendo el suelo canónico de servicios y recalculando las estrellas oficiales sin pérdida de información, preservando íntegramente inventario, finanzas, nivel, trabajadores y construcciones en la grilla.
+5. Control de Calidad y Resultados Verificados de QA
+La implementación fue sometida a la suite de pruebas unitarias deterministas QAMasteryProgressionSuite.cs ejecutada en Unity 6000.6.2f1 en modo batchmode:• T01–T33: 33 Aprobadas de 33 ejecutadas (100% PASS).• Suite de Regresión Integral QAValidationSuiteR01R13: 59 Aprobadas de 59 ejecutadas (100% PASS).• Cero regresiones en cocina, sistema de clientes, trabajadores o persistencia.
+Asset / Archivo
+Dimensiones / PPU
+Materialidad y Paleta
+Rol en el Entorno
+road_cobblestone_elqui.png
+32x32 pxPPU = 16 (Tiled)
+Piedra de río volcánica, 6 tonos (grises cálidos, musgo, arena)
+Calzada empedrada colonial de la calle San Martín/Gabriela Mistral.
+floor_vereda_vicuna.png
+32x32 pxPPU = 16 (Tiled)
+Terracota y arenisca, 6 tonos (arcilla tostada, ocre, bisel de granito)
+Paseo peatonal y vereda colonial que bordea el restaurante.
+decor_torre_bauer.png
+64x128 pxPPU = 16 (Single)
+Pino Oregón rojo bermellón, molduras blancas, esfera reloj marfil, veleta bronce (8 tonos)
+Hito monumental de la Torre Bauer en la perspectiva norte de la calle.
+street_lamp_vicuna.png
+32x64 pxPPU = 16 (Single)
+Hierro forjado negro, linterna hexagonal vidriada, luz cálida ámbar, sombra suelo (6 tonos)
+Faroles coloniales elquinos distribuidos a lo largo del paseo peatonal.
+decor_pirca_elqui.png
+48x24 pxPPU = 16 (Single)
+Piedras de río encajadas en seco, sombras de contacto, grietas minerales (6 tonos)
+Muros bajos de piedra del Elqui para delimitar huertos y patios.
+decor_planter_bougainvillea.png
+32x32 pxPPU = 16 (Single)
+Greda elquina cocida, hojas verde esmeralda, flores fucsia intenso (7 tonos)
+Jardineras ornamentales que aportan color y calidez al frontis y terrazas.
+Capítulo 63: Urbanismo Patrimonial y Red Vial 2026 de Vicuña (Valle de Elqui, IV Región de Coquimbo) – Ciudad, Calles, Plaza de Armas y Casona Gastronómica del Jugador
+1. Investigación Histórica, Geográfica y Cultural de Vicuña y el Valle del Elqui
+Vicuña es la capital y corazón cívico del Valle del Elqui en la Región de Coquimbo (Chile), ubicada a 62 km al oriente de La Serena en una cuenca fértil encajonada entre las estribaciones de la Cordillera de los Andes. Se trata de un enclave geográfico privilegiado reconocido a nivel mundial por sus cielos limpios y diáfanos (con más de 300 noches despejadas al año, convirtiéndola en la Capital Mundial de la Astronomía junto a los observatorios Mamalluca y Tololo), su fecundo río Elqui que riega plantaciones de parronales pisqueros, papayos elquinos, higueras y damascos, y por ser la cuna y tierra nutricia de la poetisa Gabriela Mistral (Lucila Godoy Alcayaga), primera Premio Nobel de Literatura de Iberoamérica (1945).
+Fundada el 22 de febrero de 1821 bajo el nombre de Villa de San Isidro de Vicuña por el intendente Joaquín Vicuña Larraín, la ciudad conserva una identidad donde conviven la arquitectura colonial en adobe y madera noble, la herencia alfarera y agrícola de la cultura Diaguita, y una vibrante cultura gastronómica basada en el pisco artesanal chileno, las churrascas a las brasas, el cabrito lechón al horno de barro y la cazuela campesina servida en paila de greda vidriada. La luz dorada del sol elquino resalta el contraste entre el verdor intenso del valle y las laderas áridas y minerales de los cerros Mamalluca y Peralillo bajo un cielo azul cobalto permanente.
+2. Morfología Urbana y Estructura de las Calles en el Año 2026 (El Trazado Real)
+El trazado urbano del centro histórico de Vicuña sigue el riguroso damero colonial fundacional articulado en torno a su plaza central, oficialmente denominada Plaza Gabriela Mistral. La manzana de la plaza está delimitada por cuatro arterias cardinales que en el año 2026 constituyen el corazón de la vida cívica, turística y comercial de la comuna:
+• Calle San Martín (Eje Poniente / Oeste): Es la arteria cívica y comercial más importante de la ciudad. Bordea la plaza por el oeste albergando la Ilustre Municipalidad de Vicuña (edificio consistorial blanco colonial), locales comerciales tradicionales, heladerías artesanales, tiendas de artesanía elquina y, en su acera frontal, la casona gastronómica del jugador. Hacia su extremo norte culmina en la imponente Torre Bauer.
+• Calle Gabriela Mistral (Eje Norte / ex Maipú): Bulevar histórico de amplias aceras que corre de poniente a oriente. Conecta la Torre Bauer y el centro cívico con la Casa-Museo y mausoleo de Gabriela Mistral, registrando un constante flujo de visitantes y peatones.
+• Calle Arturo Prat (Eje Oriente / Este): Flanco este de la plaza, caracterizado por casonas coloniales continuas de adobe y tejas, ferias de productores agrícolas del Elqui, venta de miel y frutos secos, con una vista despejada hacia los parronales y los cerros del valle.
+• Calle Chacabuco (Eje Sur): Límite sur del cuadrilátero, frente al cual se emplazan la Casa de la Cultura de Vicuña, la biblioteca pública comunal y talleres artísticos locales.
+Infraestructura Vial y Estándar de Calles en el Año 2026
+En el año 2026, las calles céntricas de Vicuña combinan armónicamente su legado patrimonial con estándares modernos de vialidad y accesibilidad universal:
+1. Calzadas Asfaltadas de Tránsito Lento: Las calzadas vehiculares de Calle San Martín y Calle Gabriela Mistral están pavimentadas con asfalto contemporáneo de agregados minerales oscuros, diseñadas para velocidad reducida en zona patrimonial, demarcadas con línea central discontinua amarilla y flechas direccionales de tránsito.
+2. Pasos de Cebra Termoplásticos Reflectantes: En las intersecciones y frente al restaurante del jugador se ubican cruces peatonales termoplásticos blancos de alto contraste ('pasos de cebra') con su respectiva línea blanca transversal de detención vehicular, permitiendo el cruce peatonal seguro hacia la plaza.
+3. Veredas con Accesibilidad Universal (Baldosas Podotáctiles): Las aceras peatonales cuentan con soleras de hormigón/granito y están revestidas de baldosas microvibradas grises complementadas con franjas de baldosas podotáctiles amarillas de botones de alerta y estrías guía en las ochavas y rebajes peatonales, cumpliendo la normativa chilena de accesibilidad.
+4. Señalética Vial Oficial Chilena: Postes metálicos urbanos con placas rectangulares de fondo verde reflectante y tipografía blanca estandarizada ('CALLE SAN MARTÍN' y 'CALLE GABRIELA MISTRAL') junto a la señalética reglamentaria octagonal roja de 'PARE'.
+5. Bolardos Urbanos de Seguridad: Bolardos de fundición de hierro negro con franjas reflectantes instalados en las esquinas de las aceras para evitar invasiones vehiculares y salvaguardar al peatón.
+3. Hitos Monumentales y Arquitectura Patrimonial de Vicuña
+El entorno de la plaza y las calles aledañas alberga monumentos arquitectónicos y escultóricos únicos en Chile:
+• La Torre Bauer (Hito Iconográfico Monumental de 1905): Mandada a construir por el alcalde alemán Adolfo Bauer e inspirada en los ayuntamientos de Ulm (Alemania). Estructura de pino oregón rojo bermellón de 28 metros de altura, con molduras, almenas medievales blancas, reloj mecánico alemán de cuatro esferas y campanario municipal en la esquina de San Martín con Gabriela Mistral.
+• La Ilustre Municipalidad de Vicuña: Edificio consistorial de fachada continua colonial ubicado en Calle San Martín contiguo a la Torre Bauer. Destaca por su frontis blanco encalado con arcos de medio punto, balcón presidencial de madera noble tallada y el escudo comunal de Vicuña en relieve en su frontispicio.
+• Iglesia Inmaculada Concepción (Antigua Parroquia San Isidro): Templo neoclásico frente a la plaza donde Gabriela Mistral fue bautizada el 7 de abril de 1889. Su fachada sobria y torre campanario presiden el centro cívico.
+• El Museo Escultórico al Aire Libre de Piedra Andina (1969–1971): Obra monumental de la Escuela de Canteros de la Universidad de Chile, dirigida por los destacados escultores nacionales Samuel Román (Premio Nacional de Arte) y su hijo Héctor Román Latorre. En piedra andina y andesita local esculpieron la pileta central con el rostro en bajorrelieve sereno de Gabriela Mistral presidiendo el agua cristalina, monolitos con versos y senderos con grecas de la cultura Diaguita.
+• Escultura de Gabriela Mistral en la Banca: Estatua a escala real de la poetisa sentada serenamente en una banca tradicional de madera y forja (obra del artista Daniel Muñoz Ovalle), invitando a vecinos y turistas a sentarse a su lado a leer o conversar.
+• Pimientos Centenarios (Schinus molle): Árboles emblemáticos del Valle del Elqui plantados a finales del siglo XIX. Poseen troncos gruesos y retorcidos con ramas péndulas lloronas de follaje aromático y bayas rosadas, que generan la densa sombra fresca que resguarda del sol elquino a los transeúntes de la plaza.
+4. Integración del Restaurante del Jugador en el Casco Histórico de Vicuña
+El restaurante del jugador no se concibe como un predio flotante, sino como una casona gastronómica patrimonial ubicada en la vereda poniente de Calle San Martín, justo enfrente de la Plaza Gabriela Mistral:
+• Conexión Vial y Flujo Peatonal: El portal de entrada de doble puerta batiente ('Entrance_DoubleDoors') desemboca directamente en el paseo peatonal de Calle San Martín. Frente al restaurante se ubica el paso de cebra que cruza la calzada hacia la explanada adoquinada de la plaza, permitiendo que los clientes (Friends y habitantes del valle) transiten de forma natural hacia el salón de comedor.• Patio Gastronómico y Feria Campesina: En la parte posterior y huertos del restaurante, los puestos de los artesanos especialistas (Elena, Bruno, Tomás, Sofía, Marina, etc.) recrean una auténtica feria de productores locales elquinos enmarcada por pircas de piedra seca y macetones con buganvilias fucsias.• Perspectiva Visual Patrimonial: Mirando hacia el norte por la calzada de Calle San Martín se aprecian la Ilustre Municipalidad y la Torre Bauer, situando al jugador de forma inequívoca en el Valle del Elqui.
+5. Catálogo Oficial de Nuevos Assets Pixel Art de Vicuña (PPU 16, Calidad HD 3D)
+Cumpliendo estrictamente con la Regla de Oro N° 6 de AGENTS.md (prohibición de diseños simples, planos o monocolor; volumen 3D con luces direccionales, paleta rica de 4 a 8 tonos y sombra de oclusión ambiental), se detalla el catálogo técnico de assets viales y urbanos:
+Asset
+Ruta en Proyecto
+Dimensiones &amp; PPU
+Descripción Visual y Función
+road_asphalt_vicuna.png
+Art/Environment/Tiles/
+32x32, PPU 16
+Calzada de asfalto contemporáneo 2026 con áridos minerales y línea amarilla central.
+road_crosswalk_vicuna.png
+Art/Environment/Tiles/
+64x32, PPU 16
+Paso de cebra chileno reflectante blanco con línea transversal de parada vehicular.
+floor_vereda_podotactil.png
+Art/Environment/Tiles/
+32x32, PPU 16
+Vereda microvibrada con solera de hormigón y franja podotáctil amarilla con botones de alerta.
+road_cobblestone_elqui.png
+Art/Environment/Tiles/
+32x32, PPU 16
+Adoquines de río redondeados de piedra andina para la explanada tradicional de la plaza.
+street_sign_vicuna.png
+Art/Environment/Decorations/
+32x48, PPU 16
+Poste metálico con placas verdes oficiales 'SAN MARTÍN' / 'GABRIELA MISTRAL' y señal 'PARE'.
+street_bollards_vicuna.png
+Art/Environment/Decorations/
+16x32, PPU 16
+Bolardos de fundición de hierro negro con franja reflectante para protección de esquinas.
+facade_municipalidad_vicuna.png
+Art/Environment/Decorations/
+96x80, PPU 16
+Frontis colonial de la Municipalidad de Vicuña: arquería blanca, balcón de madera y escudo comunal.
+decor_torre_bauer.png
+Art/Environment/Decorations/
+64x128, PPU 16
+Torre Bauer de pino oregón rojo bermellón con 4 niveles, almenas, reloj alemán de 4 esferas y veleta.
+decor_pileta_mistral.png
+Art/Environment/Decorations/
+96x64, PPU 16
+Pileta circular de piedra andina con agua turquesa y monumento con el rostro tallado de Gabriela Mistral.
+decor_arbol_pimiento.png
+Art/Environment/Decorations/
+64x96, PPU 16
+Pimiento centenario (Schinus molle) con tronco nudoso, ramas péndulas lloronas y bayas rosadas.
+decor_banca_vicuna.png
+Art/Environment/Decorations/
+48x32, PPU 16
+Banca de plaza colonial elquina de listones de madera noble color miel y patas curvas victorianas de forja.
+street_lamp_vicuna.png
+Art/Environment/Decorations/
+32x64, PPU 16
+Farol colonial elquino de hierro forjado negro con farola hexagonal vidriada y luz ámbar dorada.
+6. Políticas de Preservación del Paisaje de Fondo y Control de Regresiones
+1. Preservación Estricta del Paisaje de Fondo: Por instrucción expresa del propietario del proyecto, el fondo panorámico original en Assets/esenario/ se mantiene íntegro e intocado. Las intervenciones urbanas se circunscriben estrictamente a la red vial física de la escena (calzada, veredas, señalética, edificios y mobiliario), sin alterar ni sobreescribir el archivo de paisaje.2. Delimitación del Suelo del Restaurante: El suelo exterior ('Floor_Exterior_Ground') se delimita exactamente a la parcela del restaurante (34x28 unidades con centro en x=-2, y=0) con adoquines de río auténticos, evitando planos sobredimensionados que tapen el paisaje o los monumentos.3. Walkability y Seguridad Peatonal: El corredor hacia el portal de doble puerta ('Entrance_DoubleDoors' en x=0) se preserva 100% libre de obstáculos físicos o colisionadores intrusivos, garantizando que comensales y ayudantes transiten fluidamente entre la vereda, el paso de cebra y el comedor.4. Cero Errores de Compilación: Tanto RestaurantSceneSetupEditor.cs como 02_Restaurant.unity validan su compilación con 0 errores y 0 advertencias.

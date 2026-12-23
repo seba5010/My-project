@@ -208,7 +208,7 @@ namespace VillaDelChef.NPC
             {
                 if (!missingHomeLogged)
                 {
-                    Debug.LogWarning($"[VendorSchedule] {building?.shopID}: Ruta de regreso a casona fuera de cuadrícula. Ocultando actor en casona en cierre comercial.");
+                    Debug.LogWarning($"[VendorSchedule] {(building != null ? building.shopID : null)}: Ruta de regreso a casona fuera de cuadrícula. Ocultando actor en casona en cierre comercial.");
                     missingHomeLogged = true;
                 }
                 vendor.gameObject.SetActive(false);
@@ -229,7 +229,7 @@ namespace VillaDelChef.NPC
             }
             else
             {
-                Debug.LogWarning($"[VendorSchedule] {building?.shopID} no pudo llegar a casa (recorrido fallido). Permaneciendo en recuperación controlada.");
+                Debug.LogWarning($"[VendorSchedule] {(building != null ? building.shopID : null)} no pudo llegar a casa (recorrido fallido). Permaneciendo en recuperación controlada.");
                 State = ScheduleState.RouteBlockedRecovery;
                 travel = StartCoroutine(RecoverAndRetryRoute(false));
                 yield break;
@@ -277,7 +277,7 @@ namespace VillaDelChef.NPC
                 {
                     if (!missingHomeLogged)
                     {
-                        Debug.LogWarning($"[VendorSchedule] {building?.shopID}: Ruta residencial a {homeEntrance.position} fuera de cuadrícula navegable o pendiente de diseño. Operando en puesto sin simulación falsa.");
+                        Debug.LogWarning($"[VendorSchedule] {(building != null ? building.shopID : null)}: Ruta residencial a {homeEntrance.position} fuera de cuadrícula navegable o pendiente de diseño. Operando en puesto sin simulación falsa.");
                         missingHomeLogged = true;
                     }
                     vendor.gameObject.SetActive(true);
@@ -302,7 +302,7 @@ namespace VillaDelChef.NPC
                 }
                 else
                 {
-                    Debug.LogWarning($"[VendorSchedule] {building?.shopID} no pudo llegar al puesto (recorrido fallido). Iniciando recuperación controlada sin abrir comercio.");
+                    Debug.LogWarning($"[VendorSchedule] {(building != null ? building.shopID : null)} no pudo llegar al puesto (recorrido fallido). Iniciando recuperación controlada sin abrir comercio.");
                     State = ScheduleState.RouteBlockedRecovery;
                     SetTrading(false);
                     travel = StartCoroutine(RecoverAndRetryRoute(true));
@@ -325,7 +325,7 @@ namespace VillaDelChef.NPC
             while (RouteRetryCount < maxRetries)
             {
                 RouteRetryCount++;
-                Debug.Log($"[VendorSchedule] {building?.shopID} reintento de ruta {RouteRetryCount}/{maxRetries} en 5 segundos...");
+                Debug.Log($"[VendorSchedule] {(building != null ? building.shopID : null)} reintento de ruta {RouteRetryCount}/{maxRetries} en 5 segundos...");
                 yield return new WaitForSeconds(5f);
 
                 if (WorldClockManager.Instance != null)
@@ -361,7 +361,7 @@ namespace VillaDelChef.NPC
                 }
             }
 
-            Debug.LogWarning($"[VendorSchedule] {building?.shopID}: Límite de reintentos ({maxRetries}) agotado. Permaneciendo cerrado en estado seguro.");
+            Debug.LogWarning($"[VendorSchedule] {(building != null ? building.shopID : null)}: Límite de reintentos ({maxRetries}) agotado. Permaneciendo cerrado en estado seguro.");
             State = returningToWork ? ScheduleState.RouteBlockedRecovery : ScheduleState.AtHome;
             SetTrading(false);
             travel = null;

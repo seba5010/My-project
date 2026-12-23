@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+`RecipeDiscoveryWorldBootstrap.cs:118-124` |
+-| Detecci├│n de fragmentos ya presentes en escena | `RecipeDiscoveryWorldBootstrap.cs:147-159` |
+-| `InstallMissingSpots` (crea solo lo que falte, devuelve cu├íntos) | `RecipeDiscoveryWorldBootstrap.cs:168-184` |
++| `EnsureDiscoverySpotsForScene(string)` con reparto seg├║n `CityAccessConfig` | 
+`RecipeDiscoveryWorldBootstrap.cs:74-90` |
++| `GetSpotSpecs(sceneName, cityAccessible)` (puro, testeable) | `RecipeDiscoveryWorldBootstrap.cs:92-131` |
++| Con ciudad bloqueada, hojas 2 y 3 tambi├®n en el restaurante | `RecipeDiscoveryWorldBootstrap.cs:113-120` |
++| Con ciudad abierta, 02/03 siguen solo en `05_Vicuna` (comportamiento actual) | 
+`RecipeDiscoveryWorldBootstrap.cs:122-128` |
++| Detecci├│n de fragmentos ya presentes en escena | `RecipeDiscoveryWorldBootstrap.cs:151-163` |
++| `InstallMissingSpots` (crea solo lo que falte, devuelve cu├íntos) | `RecipeDiscoveryWorldBootstrap.cs:172-188` |
+ 
+ Posiciones nuevas en el comedor de `02_Restaurant` (l├¡mites interiores del comedor: X Ôëê ÔêÆ8ÔÇª7, Y Ôëê ÔêÆ5ÔÇª3):
+ 
+ - `pastel_abue_02` (`Spot_Atril_Comedor`): `(-7.0, 2.75)` ÔÇö esquina noroeste, junto al muro, detr├ís de la mesa 
+oeste.
+
+> build ┬À subq-savant-1.4-free
+All changes are complete. Here's a summary of the LANZ2 delivery:
+
+## Cambios realizados
+
+**1. Tutorial (`HarvestFirstCrop`)**
+- `GameEvents.cs:76-78` ÔÇö nuevo evento `OnPhoneShopPurchased` + `TriggerPhoneShopPurchased` usando `SafeInvokeAction` (cumple R34: `GetInvocationList`, omite objetos destruidos, try-catch por suscriptor). No exist├¡a evento de compra previo.
+- `PhoneShopService.cs:192` y `:337-341` ÔÇö se emite tras compra confirmada y guardada (pedido directo/paquete y cada l├¡nea del carrito).
+- `TutorialManager.cs:39-49, 102, 115-124, 137-144, 157, 213` ÔÇö el paso 0 avanza con la compra por tel├®fono **solo si `exp_crops` no est├í desbloqueado** (`QuestManager.IsCropsExpansionUnlocked()`); con huerto sigue exigiendo cosecha. El mensaje sin huerto ahora gu├¡a a comprar en la tienda del tel├®fono. Recompensas y bot├│n Saltar intactos.
+
+**2. Fragmentos `pastel_abue_02/03` en el restaurante**
+- `RecipeDiscoveryWorldBootstrap.cs` ÔÇö se reemplaz├│ el retorno temprano ┬½existe cualquier cach├®┬╗ (02_Restaurant ya trae `pastel_abue_01` serializada) por instalaci├│n idempotente por `fragmentID`. Con `CityAccessConfig` cerrada, las hojas 2 y 3 aparecen en el comedor en `(-7.0, 2.75)` y `(7.0, -2.0)` (X ÔêÆ8ÔÇª7, Y ÔêÆ5ÔÇª3, fuera de la cocina R15 filas 2ÔÇô4). Con la ciudad abierta, el reparto es el actual de `05_Vicuna`. `clue_04` no se toc├│.
+
+**3. Tests** (`Lanz2EditModeTests.cs`, categor├¡a `LANZ2`, mock R19):
+7 pruebas: paso 0 con compra sin huerto, sigue exigiendo cosecha con huerto, predicado puro, mensajes alternativos, fragmentos en restaurante con ciudad bloqueada, no con ciudad abierta (y siguen en Vicu├▒a), y segunda pasada sin duplicados.
+
+**4. Documentaci├│n**
+- `Reports/L4_12/LANZ/LANZ2.md` con archivo:l├¡nea de cada cambio.
+- Entrada `LANZ2 -> ENTREGADA_PARA_REVISION` al final de `AI_SESSION_LOG.md`.
+
+**Verificaci├│n:** `NOT_RUN` de compilaci├│n y EditMode (sin Unity/terminal en esta sesi├│n); revisi├│n est├ítica de firmas y usos. Sin cambios en escenas, arte, `.meta` existentes ni `SaveData.cs`; sin Git ni borrados.
+
+**Pendiente para revisi├│n:** validar visualmente en Play Mode las dos posiciones nuevas del comedor y el flujo del tutorial comprando por tel├®fono.

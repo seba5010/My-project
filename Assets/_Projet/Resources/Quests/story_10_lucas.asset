@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
   questID: story_10_lucas
   title: "Ordenar el sal\xF3n"
-  description: "Lucas te propone ordenar el sal\xF3n."
+  description: "Acepta el encargo de Lucas desde Misiones del tel\xE9fono."
   questType: 11
   icon: {fileID: 0}
   targetID: quest_lucas_01
@@ -38,4 +38,4 @@ MonoBehaviour:
   category: 0
   chapter: 4
   sortOrder: 10
-  hintText: "Lucas te propone ordenar el sal\xF3n."
+  hintText: "Acepta el encargo de Lucas desde Misiones del tel\xE9fono."

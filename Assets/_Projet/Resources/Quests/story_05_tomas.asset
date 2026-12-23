@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
   questID: story_05_tomas
   title: "La hornada de Tom\xE1s"
-  description: "Tom\xE1s, el panadero, necesita ayuda con su primera hornada."
+  description: "Acepta el encargo de Tom\xE1s desde Misiones del tel\xE9fono."
   questType: 11
   icon: {fileID: 0}
   targetID: quest_tomas_01
@@ -35,7 +35,8 @@ MonoBehaviour:
   requiredLevel: 2
   prerequisiteQuestIDs:
   - quest_elena_01
+  - story_04_huerta
   category: 0
   chapter: 2
   sortOrder: 5
-  hintText: "Tom\xE1s, el panadero, necesita ayuda con su primera hornada."
+  hintText: "Acepta el encargo de Tom\xE1s desde Misiones del tel\xE9fono."

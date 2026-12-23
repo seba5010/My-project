@@ -1,0 +1,9 @@
+SIN_XML (no compiló o no corrió)
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoRestaurante.cs(53,17): error CS0619: 'EditorApplication.SaveAssets()' is obsolete: 'Use AssetDatabase.SaveAssets instead (UnityUpgradable) -> AssetDatabase.SaveAssets()'
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoEditModeTests.cs(61,42): error CS0426: The type name 'QAFinding' does not exist in the type 'QAGeometricoRestaurante'
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoEditModeTests.cs(62,50): error CS0426: The type name 'QAFinding' does not exist in the type 'QAGeometricoRestaurante'
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoEditModeTests.cs(63,37): error CS0122: 'QAGeometricoRestaurante.CheckFlotando(GameObject, SpriteRenderer, List<QAFinding>, string, string, float, float, float)' is inaccessible due to its protection level
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoRestaurante.cs(355,62): error CS0246: The type or namespace name 'FurnitureSocketHost' could not be found (are you missing a using directive or an assembly reference?)
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoRestaurante.cs(356,62): error CS0246: The type or namespace name 'KitchenSurfaceAnchor' could not be found (are you missing a using directive or an assembly reference?)
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoRestaurante.cs(357,65): error CS0246: The type or namespace name 'FurnitureSocketHost' could not be found (are you missing a using directive or an assembly reference?)
+Assets\_Projet\Scripts\Core\Editor\QAGeometricoRestaurante.cs(358,65): error CS0246: The type or namespace name 'KitchenSurfaceAnchor' could not be found (are you missing a using directive or an assembly reference?)

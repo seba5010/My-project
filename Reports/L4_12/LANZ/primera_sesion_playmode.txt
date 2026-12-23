@@ -1,0 +1,51 @@
+2026-12-18T15:30:10.0664146-03:00
+FAIL Inicialización | System.TimeoutException: Inicialización
+  at VillaDelChef.EditorTools.FirstSessionSoloRestaurantePlayModeRunner.Tick () [0x00015] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FirstSessionSoloRestaurantePlayModeRunner.cs:128 
+FAIL primera sesión incompleta o con errores
+FAIL Inicialización | System.InvalidOperationException: Inicialización 02_Restaurant, partida nueva, ciudad y huerto bloqueados
+  at VillaDelChef.EditorTools.RestaurantPlayModeBatch.Check (System.Boolean condition, System.String detail) [0x00052] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RestaurantPlayModeBatch.cs:163 
+  at VillaDelChef.EditorTools.FirstSessionSoloRestaurantePlayModeRunner+<Run>d__9.MoveNext () [0x000d4] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FirstSessionSoloRestaurantePlayModeRunner.cs:59 
+  at VillaDelChef.EditorTools.RestaurantPlayModeBatch.Tick () [0x000b3] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RestaurantPlayModeBatch.cs:144 
+FAIL Inicialización | CaptureScreenshotAsTexture() cannot be called outside of playmode.
+UnityEngine.ScreenCapture:CaptureScreenshotAsTexture ()
+VillaDelChef.EditorTools.PhoneAppsCaptureRunner:CaptureScreenshot (string) (at Assets/_Projet/Scripts/Core/Editor/PhoneAppsCaptureRunner.cs:436)
+VillaDelChef.EditorTools.PhoneAppsCaptureRunner/<CaptureSequence>d__21:MoveNext () (at Assets/_Projet/Scripts/Core/Editor/PhoneAppsCaptureRunner.cs:321)
+UnityEditor.GUIView:ProcessEvent (UnityEngine.EntityId,intptr,bool&)
+
+FAIL PlayMode | Mismatched state in DefaultScenario, was Starting but expected Idle
+UnityEngine.Debug:LogAssertion (object)
+Unity.PlayMode.Editor.DefaultScenario:StateSyncedSanityCheck ()
+Unity.PlayMode.Editor.DefaultScenario:OnEnable ()
+
+FAIL Inicialización | Some objects were not cleaned up when closing the scene. (Did you spawn new GameObjects from OnDestroy?)
+The following scene GameObjects were found:
+SaveManager
+
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+VillaDelChef.EditorTools.PhoneAppsCaptureRunner:Finish (bool) (at Assets/_Projet/Scripts/Core/Editor/PhoneAppsCaptureRunner.cs:750)
+VillaDelChef.EditorTools.PhoneAppsCaptureRunner/<CaptureSequence>d__26:MoveNext () (at Assets/_Projet/Scripts/Core/Editor/PhoneAppsCaptureRunner.cs:403)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+FAIL PlayMode | Mismatched state in DefaultScenario, was Starting but expected Idle
+UnityEngine.Debug:LogAssertion (object)
+Unity.PlayMode.Editor.DefaultScenario:StateSyncedSanityCheck ()
+Unity.PlayMode.Editor.DefaultScenario:OnEnable ()
+
+FAIL Inicialización | Some objects were not cleaned up when closing the scene. (Did you spawn new GameObjects from OnDestroy?)
+The following scene GameObjects were found:
+SaveManager
+
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+VillaDelChef.EditorTools.PhoneAppsCaptureRunner:Finish (bool) (at Assets/_Projet/Scripts/Core/Editor/PhoneAppsCaptureRunner.cs:750)
+VillaDelChef.EditorTools.PhoneAppsCaptureRunner/<CaptureSequence>d__26:MoveNext () (at Assets/_Projet/Scripts/Core/Editor/PhoneAppsCaptureRunner.cs:403)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+FAIL Inicialización | Some objects were not cleaned up when closing the scene. (Did you spawn new GameObjects from OnDestroy?)
+The following scene GameObjects were found:
+SaveManager
+
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+VillaDelChef.EditorTools.PhoneAppsCaptureRunner:Finish (bool) (at Assets/_Projet/Scripts/Core/Editor/PhoneAppsCaptureRunner.cs:847)
+VillaDelChef.EditorTools.PhoneAppsCaptureRunner/<CaptureSequence>d__27:MoveNext () (at Assets/_Projet/Scripts/Core/Editor/PhoneAppsCaptureRunner.cs:408)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+

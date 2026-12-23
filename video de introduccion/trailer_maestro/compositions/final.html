@@ -1,0 +1,69 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:0;width:1920px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:18px #3b2418;paint-order:stroke fill;text-shadow:0 12px 0 #24140b;line-height:1}
+.plate{position:absolute;left:0;top:64px;height:186px;padding:0 70px 0 96px;display:flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 44px 44px 0;color:#fff4dc;
+ font-size:80px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.plate.low{top:auto;bottom:70px}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:34px;
+ padding:22px 40px;font-size:58px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.shade{position:absolute;left:0;width:1920px}
+</style>
+  <div id="root" data-composition-id="final" data-width="1920" data-height="1080" data-duration="8.0"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="fi-wrap" class="clip abs" data-start="0" data-duration="8" data-track-index="0" style="inset:0;overflow:hidden">
+      <img id="fi-art" class="abs" src="assets/art/keyart.png" style="left:-115px;top:-20px;width:2150px;height:1211px">
+      <div class="shade" style="bottom:0;height:520px;background:linear-gradient(rgba(20,12,8,0),rgba(20,12,8,.92) 70%)"></div>
+      <div id="fi-t1" class="big" style="top:470px;font-size:150px;color:#f2b33d">PRÓXIMAMENTE</div>
+      <div id="fi-t2" class="big" style="top:630px;font-size:64px;-webkit-text-stroke:10px #3b2418">PC · CELULAR</div>
+      <img id="fi-c0" class="abs pix" src="assets/chibi/rafa_cheer.png" style="left:-72px;top:735px;width:384px;height:384px">
+      <img id="fi-c1" class="abs pix" src="assets/chibi/conny_cheer.png" style="left:68px;top:755px;width:384px;height:384px">
+      <img id="fi-c2" class="abs pix" src="assets/chibi/juan_cheer.png" style="left:208px;top:735px;width:384px;height:384px">
+      <img id="fi-c3" class="abs pix" src="assets/chibi/dafne_cheer.png" style="left:348px;top:755px;width:384px;height:384px">
+      <img id="fi-c4" class="abs pix" src="assets/chibi/nico_cheer.png" style="left:488px;top:735px;width:384px;height:384px">
+      <img id="fi-c5" class="abs pix" src="assets/chibi/andrea_cheer.png" style="left:628px;top:755px;width:384px;height:384px">
+      <img id="fi-c6" class="abs pix" src="assets/chibi/seba_cheer.png" style="left:768px;top:735px;width:384px;height:384px">
+      <img id="fi-c7" class="abs pix" src="assets/chibi/millaray_cheer.png" style="left:908px;top:755px;width:384px;height:384px">
+      <img id="fi-c8" class="abs pix" src="assets/chibi/mario_cheer.png" style="left:1048px;top:735px;width:384px;height:384px">
+      <img id="fi-c9" class="abs pix" src="assets/chibi/tori_cheer.png" style="left:1188px;top:755px;width:384px;height:384px">
+      <img id="fi-c10" class="abs pix" src="assets/chibi/zack_cheer.png" style="left:1328px;top:735px;width:384px;height:384px">
+      <img id="fi-c11" class="abs pix" src="assets/chibi/carlos_cheer.png" style="left:1468px;top:755px;width:384px;height:384px">
+      <img id="fi-c12" class="abs pix" src="assets/chibi/benja_bacaba_cheer.png" style="left:1608px;top:735px;width:384px;height:384px">
+      <div id="fi-follow" class="bubble" style="left:1470px;top:300px;background:#f2b33d;font-size:56px">¡SÍGUENOS!</div>
+      <div id="fi-fade" class="abs" style="inset:0;background:#000;opacity:0"></div>
+    </div>
+
+    <div id="fi-wipe" class="clip abs" data-start="0" data-duration="0.5" data-track-index="9" style="left:-300px;top:0;width:2600px;height:1080px;z-index:60"><div class="abs" style="inset:0;background:#3b2418;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)"></div><div class="abs" style="inset:0;background:#1f5c5a;clip-path:polygon(12% 0,42% 0,30% 100%,0 100%)"></div><div class="abs" style="inset:0;background:#f2b33d;clip-path:polygon(41% 0,43% 0,31% 100%,29% 100%)"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fi-art", {scale:1.0}, {scale:1.06, duration:8, ease:"none", transformOrigin:"50% 25%"}, 0);
+    tl.fromTo("#fi-t1", {scale:2.3, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"expo.out"}, 2.6);
+    tl.fromTo("#fi-t1", {y:0}, {y:10, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 2.9);
+    tl.fromTo("#fi-t2", {y:30, opacity:0}, {y:0, opacity:1, duration:0.35, ease:"expo.out"}, 3.1);
+    tl.fromTo("#fi-c0", {y:380}, {y:0, duration:0.45, ease:"back.out(1.5)"}, 0.96);
+    tl.fromTo("#fi-c1", {y:380}, {y:0, duration:0.45, ease:"back.out(1.5)"}, 0.90);
+    tl.fromTo("#fi-c2", {y:380}, {y:0, duration:0.45, ease:"back.out(1.5)"}, 0.84);
+    tl.fromTo("#fi-c3", {y:380}, {y:0, duration:0.45, ease:"back.out(1.5)"}, 0.78);
+    tl.fromTo("#fi-c4", {y:380}, {y:0, duration:0.45, ease:"back.out(1.5)"}, 0.72);
+    tl.fromTo("#fi-c5", {y:380}, {y:0, duration:0.45, ease:"back.out(1.5)"}, 0.66);
+    tl.fromTo("#fi-c6", {y:380}, {y:0, duration:0.45, ease:"back.out(1.5)"}, 0.60);
+    tl.fromTo("#fi-c7", {y:380}, {y:0, duration:0.45, ease:"back.out(1.5)"}, 0.66);
+    tl.fromTo("#fi-c8", {y:380}, {y:0, duration:0.45, ease:"back.out(1.5)"}, 0.72);
+    tl.fromTo("#fi-c9", {y:380}, {y:0, duration:0.45, ease:"back.out(1.5)"}, 0.78);
+    tl.fromTo("#fi-c10", {y:380}, {y:0, duration:0.45, ease:"back.out(1.5)"}, 0.84);
+    tl.fromTo("#fi-c11", {y:380}, {y:0, duration:0.45, ease:"back.out(1.5)"}, 0.90);
+    tl.fromTo("#fi-c12", {y:380}, {y:0, duration:0.45, ease:"back.out(1.5)"}, 0.96);
+    tl.fromTo("#fi-follow", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.32, ease:"back.out(2.2)"}, 4.6);
+    tl.fromTo("#fi-fade", {opacity:0}, {opacity:1, duration:0.7, ease:"none"}, 7.3);
+
+    tl.fromTo("#fi-wipe", {x:0}, {x:2700, duration:0.45, ease:"power3.in"}, 0.02);
+    window.__timelines["final"] = tl;
+  </script>
+</template>

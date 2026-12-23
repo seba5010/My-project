@@ -207,7 +207,7 @@ namespace VillaDelChef.Narrative
         /// </summary>
         private float GetIdentityProgressForStory(string storyId, StoryEpisodeDefinition def)
         {
-            var identity = RestaurantIdentityEvaluator.Instance?.GetIdentity();
+            var identity = (RestaurantIdentityEvaluator.Instance is var restaurantIdentityEvaluatorRef && restaurantIdentityEvaluatorRef != null ? restaurantIdentityEvaluatorRef.GetIdentity() : null);
             if (identity == null || identity.metrics == null) return 0f;
 
             // Evaluar cuánto la identidad actual coincide con el tema de la historia

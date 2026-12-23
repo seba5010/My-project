@@ -1,0 +1,7 @@
+TAREA MILLARAY_SALTO (Codex). Proyecto Unity Villa del Chef; raiz D:\escritorio\juego creado\My project. NO ejecutes Unity.
+Contexto: Reports/L4_12/AGY/SALTOS_ASSET.md dice que Millaray podria tener invertida la pose 2 de jump_left. Las hojas extendidas son 4 columnas x 16 filas, celdas 128x128; fila 6 = jump_left, fila 7 = jump_right. Los saltos se leen de Assets/_Projet/Resources/CharacterExtendedAnimations/millaray.asset y tambien de los .anim de salto de millaray.
+1) Recorta cada pose de las filas 6 y 7 de la hoja de millaray a 128 px (no miniaturas) y determina hacia donde mira cada pose. Guarda una lamina QA en Reports/L4_12/FRAMES/millaray_salto_qa.png.
+2) Solo si una pose concreta esta invertida, corrige SOLO esa referencia de sprite en millaray.asset y en el .anim correspondiente (patron usado en camilo: jump_left = L00,L01,R02,L03). Antes copia los archivos originales a Reports/L4_12/FRAMES/respaldo_millaray_1219/.
+3) Si todo esta bien, no edites nada.
+Informe: Reports/L4_12/AGY/MILLARAY_SALTO.md con lo visto por pose y lo cambiado.
+PROHIBIDO: git (commit, push, reset, checkout, clean, stash, add), borrar o mover archivos, instalar paquetes, editar PNG, .meta, escenas, codigo C# o archivos de otros personajes.

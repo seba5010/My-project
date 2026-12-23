@@ -1,0 +1,8 @@
+TAREA DISENO_FUNCIONES_COCINA: eres diseñador de juego de Villa del Chef (simulador cozy de restaurante chileno en pixel art). El dueño pidió dar mini funciones a los muebles de cocina y comedor que hoy son solo decorativos. Con la lista real de objetos y posiciones (posiciones_cocina.txt) y la lista de scripts de cocina existentes (scripts_cocina.txt):
+1. Identifica qué objetos parecen decorativos (especiero de pared, mesa con vajilla, carrito de servicio, plantas esquineras, papelera, caja de cartón del comedor, otros que veas). Si no puedes saber si un objeto ya tiene función, márcalo como POR_VERIFICAR; no inventes.
+2. Para cada uno propone una mini función simple, cozy y útil (10 a 30 segundos de interacción como máximo), con: qué hace, qué da al jugador (bonus pequeño, comodidad o información), por qué no rompe el balance, y riesgo de implementación (bajo, medio, alto).
+3. Restricciones: no cambiar tiempos de cocción, paciencia de clientes ni recetas; nada de economía grande; no tocar el guardado principal; controles PC, táctil y mando; sin halos de luz frente a los muebles de cocina.
+4. Ordena las propuestas de menor a mayor riesgo y recomienda las 4 primeras para implementar.
+Formato Markdown, en español, máximo 900 palabras.
+@Reports/L4_12/COCINA/posiciones_cocina.txt
+@Reports/L4_12/COCINA/scripts_cocina.txt

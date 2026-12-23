@@ -2,6 +2,7 @@
 using UnityEngine;
 using VillaDelChef.Core;
 using VillaDelChef.Farming;
+using VillaDelChef.Inventory;
 using VillaDelChef.Managers;
 using VillaDelChef.ScriptableObjects;
 
@@ -41,6 +42,10 @@ namespace VillaDelChef.EditorTests
         public void HarvestReportsCropAndQuantityExactlyOnce()
         {
             var go = new GameObject("HarvestTest");
+            var previousInventory = InventoryManager.Instance;
+            var instance = typeof(InventoryManager).GetProperty(nameof(InventoryManager.Instance));
+            int harvests = 0;
+            void RecordHarvest(object source, CropSO item, int amount) => harvests++;
             int calls = 0, quantity = 0;
             string target = null;
             void Record(QuestType type, string id, int amount)
@@ -51,14 +56,19 @@ namespace VillaDelChef.EditorTests
                 quantity = amount;
             }
             GameEvents.OnQuestProgressMade += Record;
+            GameEvents.OnCropHarvested += RecordHarvest;
             try
             {
+                var inventory = go.AddComponent<InventoryManager>();
+                instance.SetValue(null, inventory);
                 var plot = go.AddComponent<CropPlot>();
                 plot.plantRenderer = go.AddComponent<SpriteRenderer>();
                 plot.plantedCrop = crop;
                 plot.currentState = PlotState.ReadyToHarvest;
                 plot.Harvest();
                 plot.Harvest();
+                Assert.AreEqual(3, inventory.GetItemCount(crop.harvestIngredient.ingredientID));
+                Assert.AreEqual(1, harvests);
                 Assert.AreEqual(1, calls);
                 Assert.AreEqual(crop.cropID, target);
                 Assert.AreEqual(3, quantity);
@@ -66,6 +76,8 @@ namespace VillaDelChef.EditorTests
             finally
             {
                 GameEvents.OnQuestProgressMade -= Record;
+                GameEvents.OnCropHarvested -= RecordHarvest;
+                instance.SetValue(null, previousInventory);
                 Object.DestroyImmediate(go);
             }
         }

@@ -12,6 +12,8 @@ namespace VillaDelChef.Cooking
         public RecipeSO recipe { get => recipeData; set => recipeData = value; }
         public bool isCooked = true;
         public bool kitchenMasteryCredited = false;
+        // Una devolución al mostrador no representa otra cocción.
+        internal bool pendingDishReady = true;
         [System.NonSerialized] public object targetCustomer;
         [System.NonSerialized] public object targetTable;
         [System.NonSerialized] public object targetDinerOrder;
@@ -32,7 +34,8 @@ namespace VillaDelChef.Cooking
         [Header("Visuals & Animation")]
         public SpriteRenderer dishRenderer;
         public FoodMotionAnimator motionAnimator;
-        private const float ServingWorldSize = 0.55f;
+        public const float ServingWorldSize = 0.68f;
+        private const float CarriedWorldSize = 0.55f;
         private bool _hasCustomSurfaceFit;
         private Vector2 _customSurfaceFitBox;
 
@@ -57,11 +60,12 @@ namespace VillaDelChef.Cooking
         public void RefreshPresentationScale()
         {
             if (dishRenderer == null || dishRenderer.sprite == null) return;
-            Vector3 localScale = _hasCustomSurfaceFit
-                ? FitLocalScale(dishRenderer.sprite, transform.parent, _customSurfaceFitBox)
-                : ServingLocalScale(dishRenderer.sprite, transform.parent);
+            bool carried = motionAnimator != null && motionAnimator.motionState == FoodMotionState.Carried;
+            float side = carried ? CarriedWorldSize : ServingWorldSize;
+            Vector2 box = !carried && _hasCustomSurfaceFit ? _customSurfaceFitBox : Vector2.one * side;
+            Vector3 localScale = FitLocalScale(dishRenderer.sprite, transform.parent, box);
             transform.localScale = localScale;
-            motionAnimator?.SetBaseTransform(transform.localPosition, localScale);
+            if (motionAnimator != null) motionAnimator.SetBaseTransform(transform.localPosition, localScale);
         }
 
         public static Vector3 FitLocalScale(Sprite sprite, Transform parent, Vector2 maxWorldSize)
@@ -79,14 +83,7 @@ namespace VillaDelChef.Cooking
 
         public static Vector3 ServingLocalScale(Sprite sprite, Transform parent, float worldSize = ServingWorldSize)
         {
-            if (sprite == null) return Vector3.one;
-            Vector2 size = sprite.bounds.size;
-            float nativeSize = Mathf.Max(size.x, size.y);
-            if (nativeSize <= 0f) return Vector3.one;
-            float scale = worldSize / nativeSize;
-            Vector3 parentScale = parent != null ? parent.lossyScale : Vector3.one;
-            return new Vector3(scale / Mathf.Max(0.001f, Mathf.Abs(parentScale.x)),
-                scale / Mathf.Max(0.001f, Mathf.Abs(parentScale.y)), 1f);
+            return FitLocalScale(sprite, parent, Vector2.one * worldSize);
         }
 
         private void OnTransformParentChanged() => RefreshPresentationScale();
@@ -152,22 +149,24 @@ namespace VillaDelChef.Cooking
                 motionAnimator = GetComponent<FoodMotionAnimator>();
                 if (motionAnimator == null) motionAnimator = gameObject.AddComponent<FoodMotionAnimator>();
             }
+            bool wasCarried = motionAnimator.motionState == FoodMotionState.Carried;
             motionAnimator.SetState(state);
+            if (wasCarried != (state == FoodMotionState.Carried)) RefreshPresentationScale();
         }
 
         public void TriggerSpawnBounce(float peakScaleMultiplier = 1.35f, float duration = 0.38f)
         {
-            motionAnimator?.TriggerSpawnBounce(peakScaleMultiplier, duration);
+            if (motionAnimator != null) motionAnimator.TriggerSpawnBounce(peakScaleMultiplier, duration);
         }
 
         public void TriggerServeBounce(float dropHeight = 0.12f, float duration = 0.3f)
         {
-            motionAnimator?.TriggerServeBounce(dropHeight, duration);
+            if (motionAnimator != null) motionAnimator.TriggerServeBounce(dropHeight, duration);
         }
 
         public void TriggerBiteJiggle(float intensity = 0.04f, float duration = 0.22f)
         {
-            motionAnimator?.TriggerBiteJiggle(intensity, duration);
+            if (motionAnimator != null) motionAnimator.TriggerBiteJiggle(intensity, duration);
         }
 
         public void ApplyDressing(IngredientSO dressing)
@@ -189,7 +188,7 @@ namespace VillaDelChef.Cooking
             {
                 dishRenderer.color = new Color(0.85f, 0.92f, 1f, 1f); // Tono frío / refrigerado
             }
-            motionAnimator?.SetupSteam(false);
+            if (motionAnimator != null) motionAnimator.SetupSteam(false);
         }
 
         public void FreezeDish()
@@ -203,11 +202,12 @@ namespace VillaDelChef.Cooking
             {
                 dishRenderer.color = new Color(0.72f, 0.88f, 1.0f, 1f); // Tono escarchado criogénico
             }
-            motionAnimator?.SetupSteam(false);
+            if (motionAnimator != null) motionAnimator.SetupSteam(false);
         }
 
         public void ReheatDish()
         {
+            pendingDishReady = false;
             isChilled = false;
             isFrozen = false;
             heatLevel = 1.0f;
@@ -233,7 +233,7 @@ namespace VillaDelChef.Cooking
                 recipeData.recipeID.Contains("burger")
             );
 
-            motionAnimator?.SetupSteam(isHotDish);
+            if (motionAnimator != null) motionAnimator.SetupSteam(isHotDish);
             TriggerSpawnBounce(1.3f, 0.35f);
         }
 
@@ -244,7 +244,43 @@ namespace VillaDelChef.Cooking
             heatLevel = 0.05f;
             preservationState = PreparedDishState.Thawing;
             stateChangedTimestampSeconds = UtcNowSeconds();
-            motionAnimator?.SetupSteam(false);
+            if (motionAnimator != null) motionAnimator.SetupSteam(false);
+        }
+
+        /// <summary>
+        /// Restaura el estado térmico persistido sin incrementar contadores ni
+        /// reiniciar la edad del plato. Es idempotente: cargar la partida dos
+        /// veces produce exactamente el mismo plato (no lo marca como recalentado).
+        /// </summary>
+        public void RestoreThermalState(PreparedDishState state, float heat, int savedReheatCount, long savedStateTimestampSeconds)
+        {
+            if (state == PreparedDishState.Legacy)
+            {
+                // Save viejo sin campos térmicos: inferir desde el calor guardado.
+                state = heat <= 0.05f ? PreparedDishState.Frozen
+                    : heat <= 0.35f ? PreparedDishState.Chilled
+                    : PreparedDishState.Fresh;
+            }
+
+            preservationState = state;
+            heatLevel = Mathf.Clamp01(heat);
+            reheatCount = Mathf.Max(0, savedReheatCount);
+            isFrozen = state == PreparedDishState.Frozen;
+            isChilled = state == PreparedDishState.Chilled || state == PreparedDishState.Thawing;
+            stateChangedTimestampSeconds = savedStateTimestampSeconds > 0
+                ? savedStateTimestampSeconds
+                : UtcNowSeconds();
+
+            if (dishRenderer != null)
+            {
+                dishRenderer.color = isFrozen ? new Color(0.72f, 0.88f, 1f, 1f)
+                    : isChilled ? new Color(0.85f, 0.92f, 1f, 1f)
+                    : Color.white;
+            }
+            if (motionAnimator != null && (isFrozen || isChilled || preservationState == PreparedDishState.Expired))
+            {
+                motionAnimator.SetupSteam(false);
+            }
         }
 
         public void MarkExpired()
@@ -253,7 +289,7 @@ namespace VillaDelChef.Cooking
             heatLevel = 0f;
             isChilled = false;
             isFrozen = false;
-            motionAnimator?.SetupSteam(false);
+            if (motionAnimator != null) motionAnimator.SetupSteam(false);
         }
 
         public bool IsSafeToServe(long nowUtcSeconds = 0)
@@ -269,13 +305,20 @@ namespace VillaDelChef.Cooking
             return false;
         }
 
+        // Un plato frío o en descongelación tampoco es servible, pero no está caducado.
+        internal bool IsExpiredForDelivery() =>
+            preservationState == PreparedDishState.Expired ||
+            (preservationState == PreparedDishState.Fresh || preservationState == PreparedDishState.Reheated) &&
+            !IsSafeToServe();
+
         public bool CanBeStored(long nowUtcSeconds = 0)
         {
-            return IsSafeToServe(nowUtcSeconds) && reheatCount < Managers.PreservationManager.MaxReheatCount;
+            return !isReserved && IsSafeToServe(nowUtcSeconds) && reheatCount < Managers.PreservationManager.MaxReheatCount;
         }
 
         private void MarkFresh()
         {
+            pendingDishReady = true;
             isChilled = false;
             isFrozen = false;
             heatLevel = 1f;

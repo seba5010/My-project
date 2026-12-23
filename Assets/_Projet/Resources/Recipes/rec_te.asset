@@ -17,7 +17,7 @@ MonoBehaviour:
   m_Name: rec_te
   m_EditorClassIdentifier: ''
   recipeID: rec_te
-  recipeName: Infusión de té
+  recipeName: Infusión de Té
   icon: {fileID: 21300000, guid: 00494ee3b46e495c84a176da6900f8d6, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: 00494ee3b46e495c84a176da6900f8d6, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: 00494ee3b46e495c84a176da6900f8d6, type: 3}
@@ -40,5 +40,4 @@ MonoBehaviour:
   sellPrice: 70
   experienceReward: 10
   unlockLevel: 1
-  description: V4. Se prepara en su aparato y el chef lo lleva al mesón. Icono de
-    alimento provisional reutilizado.
+  description: Compra agua potable y hojas de té por teléfono. En el hervidor, hierve el agua, recógela y úsala con las hojas.

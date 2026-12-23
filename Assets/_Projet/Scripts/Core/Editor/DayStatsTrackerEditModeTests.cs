@@ -104,6 +104,13 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void ExpiredOrderDoesNotCountAsServed()
+        {
+            GameEvents.TriggerCustomerServed(null, false);
+            Assert.AreEqual(0, DayStatsTracker.CustomersServed);
+        }
+
+        [Test]
         public void CustomersServed_IncrementsOnCustomerServed()
         {
             Assert.AreEqual(0, DayStatsTracker.CustomersServed);

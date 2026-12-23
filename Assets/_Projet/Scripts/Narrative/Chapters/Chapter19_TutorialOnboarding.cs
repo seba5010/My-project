@@ -67,7 +67,7 @@ namespace VillaDelChef.Narrative
         public void Initialize()
         {
             // Cargar estado desde save
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save != null)
             {
                 totalTutorialesCompletados = save.totalTutorialesCompletados >= 0 ? save.totalTutorialesCompletados : 0;
@@ -175,7 +175,7 @@ namespace VillaDelChef.Narrative
                 }
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalTutorialesCompletados = totalTutorialesCompletados;
@@ -222,7 +222,7 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[Chapter19_TutorialOnboarding] CH19 desbloqueado: 5 tutoriales completados");
 
                 // Actualizar save
-                var save = SaveManager.Instance?.CurrentSave;
+                var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
                 if (save != null)
                 {
                     save.totalTutorialesCompletados = totalTutorialesCompletados;
@@ -246,17 +246,23 @@ namespace VillaDelChef.Narrative
             int currentPoints = 0;
 
             // Tutoriales completados (50% del progreso)
-            currentPoints += Mathf.RoundToInt(50f * totalTutorialesCompletados / totalTutorialesPrincipales); // Max 50% a 10 tutoriales
+            if (totalTutorialesPrincipales > 0)
+            {
+                currentPoints += Mathf.RoundToInt(50f * totalTutorialesCompletados / totalTutorialesPrincipales); // Max 50% a 10 tutoriales
+            }
 
             // Paso actual (30% del progreso)
-            if (pasosTutorialActual.Count > 0)
+            if (pasosTutorialActual != null && pasosTutorialActual.Count > 0)
             {
                 float progresoActual = (float)totalTutorialesCompletados / pasosTutorialActual.Count;
                 currentPoints += Mathf.RoundToInt(30f * progresoActual); // Max 30% a 100% completados
             }
 
             // Historial (20% del progreso)
-            currentPoints += Mathf.RoundToInt(20f * historialTutoriales.Count / totalTutorialesPrincipales); // Max 20% a 10 tutoriales
+            if (totalTutorialesPrincipales > 0 && historialTutoriales != null)
+            {
+                currentPoints += Mathf.RoundToInt(20f * historialTutoriales.Count / totalTutorialesPrincipales); // Max 20% a 10 tutoriales
+            }
 
             return Mathf.Clamp(currentPoints, 0, 100);
         }

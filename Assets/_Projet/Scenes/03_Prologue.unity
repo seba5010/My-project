@@ -2534,7 +2534,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Managers.AudioManager
   musicSource: {fileID: 0}
   sfxSource: {fileID: 0}
-  backgroundMusic: {fileID: 0}
+  backgroundMusic: {fileID: 8300000, guid: 395270520828db64796c9df053a306b0, type: 3}
   coinSFX: {fileID: 0}
   cookingSFX: {fileID: 0}
   harvestSFX: {fileID: 0}

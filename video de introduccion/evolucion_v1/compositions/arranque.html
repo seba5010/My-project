@@ -1,0 +1,42 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:60px;width:960px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:12px #3b2418;paint-order:stroke fill;text-shadow:0 8px 0 #24140b;line-height:1.06}
+.plate{position:absolute;left:0;padding:18px 42px 18px 54px;display:inline-flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 34px 34px 0;color:#fff4dc;
+ font-size:50px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.38)}
+.badge{position:absolute;display:inline-flex;align-items:center;justify-content:center;
+ padding:12px 28px;border-radius:22px;border:5px solid #3b2418;font-size:40px;white-space:nowrap;
+ box-shadow:0 8px 0 rgba(0,0,0,.35)}
+</style>
+  <div id="root" data-composition-id="arranque" data-width="1080" data-height="1920" data-duration="4.68"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="ar-bg" class="clip abs" data-start="0" data-duration="4.68" data-track-index="0" style="inset:0;background:radial-gradient(circle at 50% 45%,#4b2218,#140c08 82%)"></div>
+    <div id="ar-t1" class="big clip" data-start="0" data-duration="4.68" data-track-index="1" style="top:115px;font-size:94px;color:#fff4dc;z-index:10">3 MESES DE DESARROLLO</div>
+    <div id="ar-t2" class="big clip" data-start="0.41" data-duration="4.27" data-track-index="2" style="top:325px;font-size:74px;color:#f2b33d;z-index:10">EN 40 SEGUNDOS</div>
+    <div id="ar-frame" class="clip abs" data-start="0.78" data-duration="3.90" data-track-index="3" style="left:54px;top:450px;width:972px;height:980px;border:8px solid #f2b33d;border-radius:28px;overflow:hidden;background:#0e0805;box-shadow:0 16px 0 rgba(0,0,0,.45);z-index:5">
+      <img id="ar-img" class="abs pix" src="assets/capturas/c01_dia1.png" style="left:0;top:0;width:100%;height:100%;object-fit:cover">
+    </div>
+    <div id="ar-d1" class="badge clip" data-start="0.90" data-duration="3.78" data-track-index="4" style="left:82px;top:482px;background:#e0533c;color:#fff4dc;font-size:46px;z-index:12">DÍA 1</div>
+    <div id="ar-dt" class="badge clip" data-start="1.17" data-duration="3.51" data-track-index="5" style="right:82px;top:482px;background:#3b2418;color:#f2b33d;border-color:#f2b33d;font-size:38px;z-index:12">21 SEP 2026</div>
+    <div id="ar-sub" class="big clip" data-start="1.56" data-duration="3.12" data-track-index="6" style="top:1480px;font-size:56px;color:#fff4dc;z-index:10">ASÍ EMPEZÓ TODO</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ar-t1", {scale:1.06, opacity:1}, {scale:1, duration:0.32, ease:"back.out(2.0)"}, 0.0);
+    tl.fromTo("#ar-t2", {y:45, scale:0.8, opacity:0}, {y:0, scale:1, opacity:1, duration:0.34, ease:"back.out(2.0)"}, 0.39);
+    tl.fromTo("#ar-frame", {scale:0.86, opacity:0}, {scale:1, opacity:1, duration:0.36, ease:"back.out(1.6)"}, 0.78);
+    tl.fromTo("#ar-img", {scale:1.18}, {scale:1.03, duration:3.80, ease:"none", transformOrigin:"55% 55%"}, 0.78);
+    tl.fromTo("#ar-d1", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 0.90);
+    tl.fromTo("#ar-dt", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.28, ease:"back.out(2.2)"}, 1.17);
+    tl.fromTo("#ar-sub", {y:38, scale:0.8, opacity:0}, {y:0, scale:1, opacity:1, duration:0.34, ease:"back.out(2.0)"}, 1.56);
+
+    window.__timelines["arranque"] = tl;
+  </script>
+</template>

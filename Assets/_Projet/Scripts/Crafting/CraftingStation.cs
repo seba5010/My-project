@@ -48,11 +48,36 @@ namespace VillaDelChef.Crafting
         public SpriteRenderer readyIndicator;
         public GameObject activeFX;
         public Transform outputSpawnPoint;
+        private int craftCollectSequence;
 
         private void Awake()
         {
             CalibrateCollider();
+            if (stationRenderer == null) stationRenderer = GetComponent<SpriteRenderer>();
+            EnsureActiveFXBehindStation();
             VillaDelChef.Cooking.ApplianceWorkstation.Ensure(this);
+        }
+
+        /// <summary>
+        /// R10: cualquier efecto luminoso opcional de estación debe renderizarse detrás del mueble
+        /// y sin opacar el pixel art ni los alimentos.
+        /// </summary>
+        public void EnsureActiveFXBehindStation()
+        {
+            if (activeFX == null) return;
+            if (stationRenderer == null) stationRenderer = GetComponent<SpriteRenderer>();
+            if (stationRenderer == null) return;
+
+            int behindOrder = stationRenderer.sortingOrder - 1;
+            foreach (var fxRenderer in activeFX.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                if (fxRenderer == null) continue;
+                fxRenderer.sortingLayerID = stationRenderer.sortingLayerID;
+                if (fxRenderer.sortingOrder >= stationRenderer.sortingOrder)
+                    fxRenderer.sortingOrder = behindOrder;
+                if (fxRenderer.color.a > 0.45f)
+                    fxRenderer.color = new Color(fxRenderer.color.r, fxRenderer.color.g, fxRenderer.color.b, 0.35f);
+            }
         }
 
         private void Start()
@@ -76,27 +101,35 @@ namespace VillaDelChef.Crafting
             }
         }
 
+        private void Update()
+        {
+            TickWithoutManager(Time.deltaTime);
+        }
+
+        private void TickWithoutManager(float seconds)
+        {
+            if (currentState != CraftingState.Crafting &&
+                (currentState != CraftingState.ReadyToCollect || !CanSpoil)) return;
+            if (!CraftingManager.Drives(this)) TickCrafting(seconds, 0);
+        }
+
         public void TickCrafting(float deltaSeconds, long nowUtc)
         {
+            // H-05: la pausa del juego congela la elaboración. El reloj de pared solo se usa
+            // al restaurar el guardado (avance offline), nunca para cerrar un trabajo en sesión.
+            if(Time.timeScale<=0f)return;
             if(currentState==CraftingState.ReadyToCollect&&CanSpoil)
             {
                 readyElapsed+=Mathf.Max(0,deltaSeconds);
-                if(readyElapsed>=GraceSeconds){currentState=CraftingState.Burnt;UpdateVisuals();CraftingManager.Instance?.SaveToCurrentSave();}
+                if(readyElapsed>=GraceSeconds){currentState=CraftingState.Burnt;UpdateVisuals();if (CraftingManager.Instance is var craftingManagerRef && craftingManagerRef != null) craftingManagerRef.SaveToCurrentSave();}
                 return;
             }
             if (currentState == CraftingState.Crafting)
             {
-                if (craftFinishTimestampUTC > 0 && nowUtc >= craftFinishTimestampUTC)
+                currentCraftTimer += Mathf.Max(0f,deltaSeconds);
+                if (currentCraftTimer >= totalCraftTime)
                 {
                     OnCraftFinished();
-                }
-                else
-                {
-                    currentCraftTimer += deltaSeconds;
-                    if (currentCraftTimer >= totalCraftTime)
-                    {
-                        OnCraftFinished();
-                    }
                 }
             }
         }
@@ -180,14 +213,18 @@ namespace VillaDelChef.Crafting
 
             GameEvents.TriggerCraftStarted(this, recipe);
             UpdateVisuals();
-            CraftingManager.Instance?.SaveToCurrentSave();
+            if (CraftingManager.Instance is var craftingManagerRef && craftingManagerRef != null) craftingManagerRef.SaveToCurrentSave();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
             Debug.Log($"[CraftingStation] Iniciada elaboración de {recipe.recipeName} ({recipe.craftTimeSeconds}s).");
+#endif
             return true;
         }
 
         public void OnCraftFinished()
         {
-            readyElapsed=Mathf.Max(0,System.DateTimeOffset.UtcNow.ToUnixTimeSeconds()-craftFinishTimestampUTC);
+            // H-05: la edad de gracia se mide en tiempo de juego transcurrido, no con el
+            // reloj de pared, para que una pausa no envejezca el plato listo.
+            readyElapsed=Mathf.Max(0f,currentCraftTimer-totalCraftTime);
             currentState = CraftingState.ReadyToCollect;
             currentCraftTimer = totalCraftTime;
 
@@ -197,8 +234,10 @@ namespace VillaDelChef.Crafting
             }
 
             UpdateVisuals();
-            CraftingManager.Instance?.SaveToCurrentSave();
-            Debug.Log($"[CraftingStation] ¡{currentRecipe?.recipeName} completado! Listo para recolectar.");
+            if (CraftingManager.Instance is var craftingManagerRef && craftingManagerRef != null) craftingManagerRef.SaveToCurrentSave();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            Debug.Log($"[CraftingStation] ¡{(currentRecipe != null ? currentRecipe.recipeName : null)} completado! Listo para recolectar.");
+#endif
         }
 
         public bool CollectCraftedItem()=>VillaDelChef.Cooking.KitchenActor.DefaultActor!=null && VillaDelChef.Cooking.KitchenActor.DefaultActor.RequestApplianceCollect(VillaDelChef.Cooking.ApplianceWorkstation.Ensure(this));
@@ -234,16 +273,18 @@ namespace VillaDelChef.Crafting
             }
 
             GameEvents.TriggerCraftCollected(this, recipe, amount);
-            GameEvents.TriggerQuestProgressMade(QuestType.CraftItems, craftId, amount);
+            GameEvents.TriggerQuestProgressMade(QuestType.CraftItems, craftId, amount, $"craft:{GetEntityId()}:{++craftCollectSequence}");
 
-            VillaDelChef.UI.FloatingTextManager.Instance?.ShowSuccess($"+{amount} {recipeName}", transform.position + Vector3.up * 0.8f);
+            if (VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.ShowSuccess($"+{amount} {recipeName}", transform.position + Vector3.up * 0.8f);
             if (xp > 0)
             {
-                VillaDelChef.UI.FloatingTextManager.Instance?.ShowXP(xp, transform.position + Vector3.up * 1.1f);
+                if (VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef2 && floatingTextManagerRef2 != null) floatingTextManagerRef2.ShowXP(xp, transform.position + Vector3.up * 1.1f);
             }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
             Debug.Log($"[CraftingStation] Recolectado {amount}x {recipeName}. Recompensa: +{xp} XP");
-            CraftingManager.Instance?.SaveToCurrentSave();
+#endif
+            if (CraftingManager.Instance is var craftingManagerRef && craftingManagerRef != null) craftingManagerRef.SaveToCurrentSave();
             return true;
         }
 
@@ -253,16 +294,16 @@ namespace VillaDelChef.Crafting
             if(currentState!=CraftingState.ReadyToCollect||r==null||r.outputKind!=CraftOutputKind.PreparedDish||r.resultDish==null)return null;
             currentRecipe=null;currentState=CraftingState.Idle;currentCraftTimer=totalCraftTime=0;craftStartTimestampUTC=craftFinishTimestampUTC=0;UpdateVisuals();
             var go=new GameObject("CraftedDish_"+r.craftID);go.transform.position=transform.position+Vector3.up*0.4f;var dish=go.AddComponent<VillaDelChef.Cooking.DishInstance>();dish.Setup(r.resultDish);
-            if(r.experienceReward>0)ProgressionManager.Instance?.AddExperience(r.experienceReward);
-            GameEvents.TriggerCraftCollected(this,r,1);GameEvents.TriggerQuestProgressMade(QuestType.CraftItems,r.craftID,1);CraftingManager.Instance?.SaveToCurrentSave();return dish;
+            if(r.experienceReward>0){ if (ProgressionManager.Instance is var progressionManagerRef && progressionManagerRef != null) progressionManagerRef.AddExperience(r.experienceReward); }
+            GameEvents.TriggerCraftCollected(this,r,1);GameEvents.TriggerQuestProgressMade(QuestType.CraftItems,r.craftID,1,$"craft:{GetEntityId()}:{++craftCollectSequence}");if (CraftingManager.Instance is var craftingManagerRef && craftingManagerRef != null) craftingManagerRef.SaveToCurrentSave();return dish;
         }
 
         internal bool DiscardBurnt()
         {
             if(currentState!=CraftingState.Burnt)return false;
             currentRecipe=null;currentState=CraftingState.Idle;currentCraftTimer=totalCraftTime=readyElapsed=savedGraceSeconds=0;craftStartTimestampUTC=craftFinishTimestampUTC=0;
-            var save=Save.SaveManager.Instance?.CurrentSave;if(save!=null)save.kitchenWasteCount++;
-            UpdateVisuals();CraftingManager.Instance?.SaveToCurrentSave();return true;
+            var save=(Save.SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);if(save!=null)save.kitchenWasteCount++;
+            UpdateVisuals();if (CraftingManager.Instance is var craftingManagerRef && craftingManagerRef != null) craftingManagerRef.SaveToCurrentSave();return true;
         }
         public void SpeedUpInstantly()
         {
@@ -287,13 +328,29 @@ namespace VillaDelChef.Crafting
 
         public void UpdateVisuals()
         {
+            Sprite product = null;
+            if (currentState == CraftingState.ReadyToCollect && currentRecipe != null)
+            {
+                product = VillaDelChef.Cooking.ApplianceWorkstation.FromCraft(currentRecipe)?.Icon;
+                if (product == null) product = currentRecipe.icon;
+            }
+            // El molino serializado puede carecer del indicador creado por el bootstrap.
+            if (product != null && readyIndicator == null && Application.isPlaying)
+            {
+                var output = new GameObject("ReadyIndicator");
+                output.transform.SetParent(transform, false);
+                output.transform.position = transform.position + Vector3.up * 0.4f;
+                readyIndicator = output.AddComponent<SpriteRenderer>();
+                readyIndicator.sortingOrder = 20;
+            }
             if (readyIndicator != null)
             {
-                bool isReady = (currentState == CraftingState.ReadyToCollect);
-                readyIndicator.gameObject.SetActive(isReady);
-                if (isReady && currentRecipe != null && currentRecipe.icon != null)
+                readyIndicator.gameObject.SetActive(product != null);
+                if (product != null)
                 {
-                    readyIndicator.sprite = currentRecipe.icon;
+                    readyIndicator.sprite = product;
+                    readyIndicator.transform.localScale = VillaDelChef.Cooking.DishInstance.ServingLocalScale(
+                        product, readyIndicator.transform.parent);
                 }
             }
 

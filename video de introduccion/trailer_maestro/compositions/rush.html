@@ -1,0 +1,57 @@
+<template>
+  <style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#140c08;font-family:'Fredoka',sans-serif;font-weight:700}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.pix{image-rendering:pixelated}
+.abs{position:absolute}
+.big{position:absolute;left:0;width:1920px;text-align:center;color:#fff4dc;letter-spacing:0.01em;
+ -webkit-text-stroke:18px #3b2418;paint-order:stroke fill;text-shadow:0 12px 0 #24140b;line-height:1}
+.plate{position:absolute;left:0;top:64px;height:186px;padding:0 70px 0 96px;display:flex;align-items:center;
+ background:#3b2418;border:6px solid #f2b33d;border-left:none;border-radius:0 44px 44px 0;color:#fff4dc;
+ font-size:80px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.plate.low{top:auto;bottom:70px}
+.bubble{position:absolute;background:#fffaf0;color:#3b2418;border:6px solid #3b2418;border-radius:34px;
+ padding:22px 40px;font-size:58px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.shade{position:absolute;left:0;width:1920px}
+</style>
+  <div id="root" data-composition-id="rush" data-width="1920" data-height="1080" data-duration="8.0"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <video id="rs-v0" class="clip full" src="assets/clips/c_order.mp4" data-start="0.0" data-duration="0.8" data-media-start="1.0" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <video id="rs-v1" class="clip full" src="assets/clips/c_rush2.mp4" data-start="0.8" data-duration="0.8" data-media-start="0.5" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <video id="rs-v2" class="clip full" src="assets/clips/c_cook.mp4" data-start="1.6" data-duration="0.6" data-media-start="1.2" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <video id="rs-v3" class="clip full" src="assets/clips/c_panlisto.mp4" data-start="2.2" data-duration="0.6" data-media-start="0.6" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <video id="rs-v4" class="clip full" src="assets/clips/c_serve.mp4" data-start="2.8" data-duration="0.6" data-media-start="1.2" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <video id="rs-v5" class="clip full" src="assets/clips/c_rush2.mp4" data-start="3.4" data-duration="0.6" data-media-start="2.2" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <video id="rs-v6" class="clip full" src="assets/clips/c_kitchen.mp4" data-start="4.0" data-duration="0.5" data-media-start="1.5" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <video id="rs-v7" class="clip full" src="assets/clips/c_rush2.mp4" data-start="4.5" data-duration="0.5" data-media-start="3.4" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <video id="rs-v8" class="clip full" src="assets/clips/c_rush1.mp4" data-start="5.0" data-duration="3.0" data-media-start="0.8" data-track-index="0" muted playsinline style="z-index:0"></video>
+    <div id="rs-stress" class="clip abs" data-start="0" data-duration="8" data-track-index="1" style="inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 180px rgba(210,36,24,0.75);opacity:0.25"></div>
+    <div id="rs-p" class="plate clip" data-start="0" data-duration="8" data-track-index="2" style="z-index:6;border-color:#e0533c">HORA PUNTA</div>
+    <div id="rs-t" class="big clip" data-start="0.05" data-duration="1.5" data-track-index="3" style="top:800px;font-size:210px;z-index:7">¡OTRA VEZ!</div>
+    <div id="rs-t2" class="big clip" data-start="5.3" data-duration="2.7" data-track-index="3" style="top:820px;font-size:130px;color:#ff8a6a;z-index:7">¡LA PACIENCIA SE ACABA!</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rs-v0", {scale:1.05, x:-10, y:6, rotation:-0.7}, {scale:1.03, x:10, y:-6, rotation:0.7, duration:0.114, yoyo:true, repeat:6, ease:"sine.inOut"}, 0.0);
+    tl.fromTo("#rs-v1", {scale:1.05, x:11, y:-7, rotation:0.8}, {scale:1.03, x:-11, y:7, rotation:-0.8, duration:0.114, yoyo:true, repeat:6, ease:"sine.inOut"}, 0.8);
+    tl.fromTo("#rs-v2", {scale:1.05, x:-8, y:-8, rotation:-0.5}, {scale:1.03, x:8, y:8, rotation:0.5, duration:0.12, yoyo:true, repeat:4, ease:"sine.inOut"}, 1.6);
+    tl.fromTo("#rs-v3", {scale:1.05, x:9, y:7, rotation:0.6}, {scale:1.03, x:-9, y:-7, rotation:-0.6, duration:0.12, yoyo:true, repeat:4, ease:"sine.inOut"}, 2.2);
+    tl.fromTo("#rs-v4", {scale:1.05, x:-12, y:4, rotation:-0.8}, {scale:1.03, x:12, y:-4, rotation:0.8, duration:0.12, yoyo:true, repeat:4, ease:"sine.inOut"}, 2.8);
+    tl.fromTo("#rs-v5", {scale:1.05, x:8, y:-6, rotation:0.5}, {scale:1.03, x:-8, y:6, rotation:-0.5, duration:0.12, yoyo:true, repeat:4, ease:"sine.inOut"}, 3.4);
+    tl.fromTo("#rs-v6", {scale:1.05, x:-10, y:6, rotation:-0.7}, {scale:1.03, x:10, y:-6, rotation:0.7, duration:0.125, yoyo:true, repeat:3, ease:"sine.inOut"}, 4.0);
+    tl.fromTo("#rs-v7", {scale:1.05, x:11, y:-7, rotation:0.8}, {scale:1.03, x:-11, y:7, rotation:-0.8, duration:0.125, yoyo:true, repeat:3, ease:"sine.inOut"}, 4.5);
+    tl.fromTo("#rs-v8", {scale:1.05, x:-8, y:-8, rotation:-0.5}, {scale:1.03, x:8, y:8, rotation:0.5, duration:0.12, yoyo:true, repeat:24, ease:"sine.inOut"}, 5.0);
+    tl.fromTo("#rs-stress", {opacity:0.25}, {opacity:0.85, duration:0.35, yoyo:true, repeat:15, ease:"sine.inOut"}, 0.2);
+    tl.fromTo("#rs-p", {x:-1300}, {x:0, duration:0.45, ease:"expo.out"}, 0.0);
+    tl.fromTo("#rs-t", {scale:2.3, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"expo.out"}, 0.05);
+    tl.fromTo("#rs-t", {y:0}, {y:10, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 0.35);
+    tl.to("#rs-t", {y:-70, opacity:0, duration:0.2, ease:"power2.in"}, 1.35);
+    tl.fromTo("#rs-t2", {scale:2.3, opacity:0}, {scale:1, opacity:1, duration:0.3, ease:"expo.out"}, 5.3);
+    tl.fromTo("#rs-t2", {y:0}, {y:10, duration:0.05, yoyo:true, repeat:5, ease:"none"}, 5.6);
+    tl.fromTo("#rs-p", {scale:1}, {scale:1.04, duration:0.25, yoyo:true, repeat:13, ease:"sine.inOut", transformOrigin:"0% 50%"}, 0.5);
+
+    window.__timelines["rush"] = tl;
+  </script>
+</template>

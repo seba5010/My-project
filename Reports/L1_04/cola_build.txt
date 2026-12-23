@@ -1,0 +1,2 @@
+09:03 inicia AUDIT_BUILD_LANZAMIENTO intento 1
+09:15 termina AUDIT_BUILD_LANZAMIENTO (exit=0)

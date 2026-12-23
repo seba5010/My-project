@@ -1,0 +1,8 @@
+TAREA MANZANAS5_FIX (Codex, generador de ciudad). Repo: D:\escritorio\juego creado\My project. Todo en español.
+Contexto: tu MANZANAS5 (rondas 1 y 2, ver Reports/L4_12/pass30/RESUMEN_MANZANAS5.md) se horneó en Unity (pasada 30): 1023 pruebas, 1018 pasan, 2 fallan. Captura Reports/QA_Capturas/09_ciudad_general.png.
+Fallas (Reports/L4_12/pass30/editmode.xml):
+1. FullVicunaRings_BfsConnectivityAcrossRings_AndZeroWorldBoundsVoids: Paradero no alcanzable por calles BFS desde el restaurante: paradero_hospital en (70, 180). El relleno nuevo bloquea su acceso; deja libre el paradero y su vereda/calle.
+2. Manzanas2_CoberturaPorCuadraYAccesoDesdeGabrielaMistral: falla en (40, 67), el mostrador del puesto de papayas del Pueblito quedó inalcanzable. Algo nuevo (mini plaza, muro medianero, patio o decoración) lo encierra. Reserva el patio completo del Pueblito (x 36..65, y 64..85) y su zaguán x 50..52 para que el relleno no los toque.
+3. En la captura todos los techos se ven rojos: la mezcla con tejado_manzana_ocre (mitad y mitad, más ocre al norte y sur) no se nota. Revisa que se aplique de verdad.
+Corrige la causa, no los tests. Roslyn 0 errores. NO ejecutes Unity. Mismas prohibiciones de MANZANAS5 (memorial, Torre Bauer, asfalto en plaza, .unity, arte, .meta, archivos de otras tareas). Prohibido commit, push, reset, checkout, clean, stash, borrar archivos.
+Actualiza Reports/L4_12/pass30/RESUMEN_MANZANAS5.md con una sección FIX y la bitácora.

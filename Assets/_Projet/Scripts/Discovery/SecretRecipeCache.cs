@@ -79,7 +79,7 @@ namespace VillaDelChef.Discovery
             if (!service.CollectFragment(clue.recipeID, clue.fragmentID))
             { Feedback("No se pudo recoger esta hoja; revisa la receta y la partida."); return; }
             Feedback(string.IsNullOrEmpty(clue.discoveredText) ? "¡Fragmento obtenido!" : clue.discoveredText);
-            VillaDelChef.Managers.ContextualTutorialManager.Instance?.TriggerDiscoveryTutorial();
+            if (VillaDelChef.Managers.ContextualTutorialManager.Instance is var contextualTutorialManagerRef && contextualTutorialManagerRef != null) contextualTutorialManagerRef.TriggerDiscoveryTutorial();
             ApplyCollectedState();
         }
         private bool WithinRange()
@@ -90,7 +90,7 @@ namespace VillaDelChef.Discovery
         private void Feedback(string message)
         {
             Debug.Log("[SecretRecipeCache] " + message);
-            VillaDelChef.UI.FloatingTextManager.Instance?.Show(message, transform.position + Vector3.up, new Color(1f,.84f,.40f));
+            if (VillaDelChef.UI.FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show(message, transform.position + Vector3.up, new Color(1f,.84f,.40f));
         }
         // Compatible con el mouse del editor; en móvil sigue usando el sistema de interacción del personaje.
         private void OnMouseUpAsButton() { Interact(); }

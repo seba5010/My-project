@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Villa del Chef — Portal público</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=VT323&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+:root {
+  --wood: #8B5A2B;
+  --wood-dark: #5D3A1A;
+  --wood-light: #C99A60;
+  --cream: #F6F1E7;
+  --cream-dark: #E8DCC0;
+  --terracotta: #C26A4A;
+  --terracotta-dark: #8F4A32;
+  --olive: #7A8E4A;
+  --olive-dark: #5A6A2F;
+  --ink: #2E2418;
+  --ink-soft: #5B4B33;
+  --glass: rgba(246,241,231,0.72);
+  --shadow: rgba(46,36,24,0.45);
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'VT323', monospace;
+  font-size: 1.12rem;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+h1,h2,h3,.display { font-family: 'Permanent Marker', cursive; letter-spacing: 0.02em; }
+a { color: var(--terracotta); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* background particles canvas */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.layer {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* header / hero */
+header { padding: 2.2rem 0 1rem; }
+.hero { text-align: center; padding: 1.5rem 0 1.2rem; }
+.hero .badge {
+  display: inline-block;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid var(--terracotta);
+  border-radius: 999px;
+  color: var(--terracotta-dark);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: 0.08em;
+  background: rgba(194,106,74,0.10);
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  margin: 0 0 0.6rem;
+  color: var(--ink);
+  text-shadow: 0 4px 0 var(--wood-dark);
+}
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* stats bar */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  padding: 1.1rem 0 2rem;
+  justify-content: center;
+  align-items: center;
+}
+.stat {
+  background: var(--glass);
+  border: 2px solid var(--wood);
+  border-radius: var(--radius);
+  padding: 0.85rem 1.1rem;
+  min-width: 150px;
+  text-align: center;
+  backdrop-filter: blur(6px);
+}
+ .stat { text-align: left; opacity: 1; }
+ .stat:nth-child(2) { opacity: 0.72; }
+ .stat:nth-child(2) .value { font-size: 1.45rem; }
+.stat .label {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+.stat .value {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.6rem;
+  color: var(--ink);
+}
+.stat .value.demo { color: var(--terracotta-dark); }
+
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  padding: 0.28rem 0.8rem;
+  border-radius: 999px;
+  background: var(--olive);
+  color: #fff;
+  font-weight: 700;
+  margin-left: 0.6rem;
+}
+.live-indicator .dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 rgba(255,255,255,0.6);
+  animation: pulse 1.6s infinite;
+}
+.live-indicator.offline { background: #8a6d52; }
+.live-indicator.offline .dot { background: #c9b19e; box-shadow: none; }
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+  70% { transform: scale(1.18); box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+}
+
+/* section title */
+.section-title {
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  color: var(--ink);
+  margin: 0 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.section-title .mark {
+  width: 9px; height: 9px; background: var(--terracotta); border-radius: 50%;
+}
+
+/* controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+}
+.btn {
+  background: var(--wood);
+  color: var(--cream);
+  border: 2px solid var(--wood-dark);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.btn:hover { background: var(--wood-dark); }
+.btn.active { background: var(--terracotta); border-color: var(--terracotta-dark); color: #fff; }
+.btn.secondary { background: var(--cream-dark); border-color: var(--ink-soft); color: var(--ink); }
+.btn.secondary:hover { background: var(--ink-soft); color: var(--cream); }
+
+/* ranking table */
+.ranking-card {
+  background: var(--glass);
+  border: 2px solid var(--wood);
+  border-radius: var(--radius);
+  padding: 1rem;
+  backdrop-filter: blur(8px);
+}
+table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+th, td { padding: 0.55rem 0.7rem; text-align: left; border-bottom: 1px solid rgba(46,36,24,0.12); }
+th { font-family: 'Permanent Marker', cursive; color: var(--ink); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(139,90,43,0.08); }
+td.pos { font-weight: 700; width: 44px; color: var(--terracotta-dark); }
+td.alias { color: var(--ink); font-weight: 600; }
+td .badge-char { font-size: 0.72rem; padding: 0.14rem 0.5rem; border-radius: 6px; background: var(--wood); color: #fff; border: 1px solid var(--wood-dark); }
+tr:hover td { background: rgba(139,90,43,0.06); }
+
+/* podium */
+.podium-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 56px;
+  gap: 0.9rem;
+  padding: 0.8rem 0 0.4rem;
+}
+ .podium-title { text-align: center; margin: 0 0 0.6rem; }
+#podium-canvas {
+  width: 100%; height: 360px; max-height: 70vh; z-index: 0; display: block;
+}
+.podium-labels {
+  display: flex; justify-content: center; gap: 1rem; margin-top: 0.6rem; z-index: 2;
+}
+.podium-label {
+  position: relative; text-align: center; color: var(--ink);
+  font-family: 'Permanent Marker', cursive;
+}
+.podium-label .rank {
+  font-size: 1.5rem; color: var(--terracotta-dark); font-weight: 700;
+}
+.podium-label .alias { font-size: 0.95rem; margin-top: 0.25rem; color: var(--ink-soft); }
+.podium-label .char { font-size: 0.8rem; color: var(--olive-dark); margin-top: 0.15rem; }
+
+/* top characters */
+.char-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+.char-card {
+  position: relative;
+  height: 230px;
+  border: 2px solid var(--wood);
+  border-radius: var(--radius);
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  cursor: default;
+}
+.char-card.featured { border-color: var(--terracotta); transform: scale(1.04); z-index: 2; }
+.char-card .thumb {
+  position: absolute; inset: 10px 10px 60px 10px;
+  background: linear-gradient(135deg, rgba(255,232,214,0.85), rgba(245,194,163,0.6));
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.char-card .thumb img {
+  width: 100%; height: 100%; object-fit: contain; object-position: top;
+  image-rendering: pixelated;
+  display: block;
+}
+.char-card .thumb .placeholder {
+  width: 100%; height: 100%; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--terracotta), #a65c3a);
+  color: #fff; font-weight: 900; font-size: 2.6rem; letter-spacing: 0.06em;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(105,60,35,0.45);
+}
+.char-card .info { position: absolute; bottom: 10px; left: 10px; right: 10px; padding: 0.5rem 0.7rem; background: rgba(46,36,24,0.78); color: #fff; border-radius: 6px; }
+.char-card .info .name { font-family: 'Permanent Marker', cursive; font-size: 1.05rem; }
+.char-card .info .count { font-size: 0.8rem; opacity: 0.9; margin-top: 0.15rem; }
+.char-card .featured-tag {
+  position: absolute; top: 8px; right: 8px;
+  font-size: 0.68rem; padding: 0.18rem 0.5rem; border-radius: 6px;
+  background: var(--terracotta); color: #fff; font-weight: 700; letter-spacing: 0.08em;
+}
+
+/* demo marker */
+.demo-banner {
+  text-align: center; padding: 0.85rem 0; font-size: 0.85rem; color: var(--terracotta-dark);
+  font-weight: 700; letter-spacing: 0.08em;
+}
+
+/* footer */
+footer {
+  margin-top: 3rem;
+  padding: 2rem 0 1.5rem;
+  border-top: 2px solid var(--wood);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  text-align: center;
+}
+footer .brand {
+  display: block;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.6rem;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+footer .aviso {
+  font-size: 0.85rem;
+  color: var(--terracotta-dark);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* mobile */
+@media (max-width: 640px) {
+  .podium-wrap { min-height: 300px; }
+  .stat { min-width: 130px; padding: 0.7rem 0.9rem; }
+  .stat .value { font-size: 1.3rem; }
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="layer">
+    <header class="container">
+      <div class="hero">
+        <span class="badge">Portal público · Villa del Chef</span>
+        <h1>Villa del Chef</h1>
+        <p>El ranking de chefs de la villa, el pódium 3D y los personajes más elegidos.</p>
+      </div>
+    </header>
+
+    <div class="stats container" id="stats">
+      <div class="stat">
+        <span class="label">Jugadores totales</span>
+        <span class="value" id="stat-total">—</span>
+      </div>
+      <div class="stat">
+        <span class="label">Nivel máximo</span>
+        <span class="value" id="stat-maxlevel">—</span>
+      </div>
+      <div class="stat">
+        <span class="label">Estado</span>
+        <span class="value live" id="stat-status">Conectando…</span>
+      </div>
+    </div>
+
+    <section class="container podium-wrap" id="podium-section">
+      <!-- podio: seccion pódium Top 3 -->
+      <div class="section-title podium-title"><span class="mark"></span>Pódium Top 3</div>
+      <canvas id="podium-canvas"></canvas>
+      <div class="podium-labels" id="podium-labels"></div>
+    </section>
+
+    <section class="container ranking-card" id="ranking-section">
+      <div class="section-title"><span class="mark"></span>Ranking público</div>
+      <div class="controls" id="ranking-controls">
+        <button class="btn active" data-board="level">Nivel</button>
+        <button class="btn" data-board="reputation">Reputación</button>
+        <button class="btn secondary" data-period="week">Semana</button>
+        <button class="btn secondary" data-period="all">Siempre</button>
+      </div>
+      <table id="ranking-table">
+        <thead>
+          <tr><th>#</th><th>Alias</th><th>Nivel</th><th>Reputación</th><th>Día</th><th>Personaje</th></tr>
+        </thead>
+        <tbody id="ranking-tbody"></tbody>
+      </table>
+    </section>
+
+    <section class="container">
+      <div class="section-title"><span class="mark"></span>Personaje más elegido</div>
+      <p style="color:var(--ink-soft); font-size:0.9rem; max-width:560px;">Tarjetas ordenadas por popularidad; la primera está destacada. Inclínalas con el ratón.</p>
+      <div class="char-grid" id="char-grid"></div>
+    </section>
+
+    <div class="demo-banner container" id="demo-banner" style="display:none;">
+      ⚠️ Datos de demostración (Demo). Se sustituyen por datos reales cuando la API pública tenga registros.
+    </div>
+  </div>
+
+  <footer class="container">
+    <div class="brand">Villa del Chef</div>
+    <div class="aviso">Aviso de actualización: los datos se actualizan cada 15 segundos mediante la API pública.</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    /* ---------- config ---------- */
+    const API = '/api/v1/public';
+    const IMG_BASE = '/static/web/personajes';
+
+    /* ---------- state ---------- */
+    const state = {
+      board: 'level',      // level | reputation
+      period: 'week',      // week | all
+      summary: null,
+      leaderboard: [],     // top10
+      characters: [],      // top5 by count
+      ws: null,
+      pollTimer: null,
+      wsOk: false,
+      isDemo: false,
+    };
+
+    /* ---------- dom ---------- */
+    const els = {
+      total: document.getElementById('stat-total'),
+      maxlevel: document.getElementById('stat-maxlevel'),
+      status: document.getElementById('stat-status'),
+      tbody: document.getElementById('ranking-tbody'),
+      controls: document.getElementById('ranking-controls'),
+      podiumCanvas: document.getElementById('podium-canvas'),
+      podiumLabels: document.getElementById('podium-labels'),
+      charGrid: document.getElementById('char-grid'),
+      demoBanner: document.getElementById('demo-banner'),
+    };
+
+    /* ---------- utils ---------- */
+    function el(tag, cls, html) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (html !== undefined) e.innerHTML = html;
+      return e;
+    }
+
+    function charImgSrc(id) {
+      return `${IMG_BASE}/${id}_rnormal.png`;
+    }
+
+    function fmtNum(n) { return String(n); }
+    function pluralizar(n, singular, plural) { return (Number(n) === 1 ? singular : plural); }
+
+    /* ---------- api ---------- */
+    async function getJSON(path) {
+      const res = await fetch(path);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function loadData() {
+      try {
+        const [summary, leaderboard, characters] = await Promise.all([
+          getJSON(`${API}/summary`),
+          getJSON(`${API}/leaderboard?board=${state.board}&period=${state.period}`),
+          getJSON(`${API}/characters`),
+        ]);
+        state.summary = summary;
+        state.leaderboard = (Array.isArray(leaderboard) ? leaderboard : ((leaderboard && leaderboard.top) || [])).slice(0, 10);
+        state.characters = (characters && characters.entries
+          ? characters.entries
+          : (characters || [])
+        ).sort((a, b) => (b.count || 0) - (a.count || 0)).slice(0, 5);
+        state.wsOk = true;
+        state.isDemo = false;
+        setStatus('En vivo', true);
+        renderAll();
+      } catch (err) {
+        console.warn('API no disponible, usando demo:', err);
+        state.wsOk = false;
+        state.isDemo = true;
+        setStatus('Sin conexión (demo)', false);
+        renderDemo();
+      }
+    }
+
+    function setStatus(txt, live) {
+      const s = els.status;
+      s.textContent = txt;
+      s.className = 'value live ' + (live ? '' : 'offline');
+    }
+
+    /* ---------- render ---------- */
+    function renderAll() {
+      renderStats();
+      renderPodium();
+      renderRanking();
+      renderCharacters();
+    }
+
+    function renderStats() {
+      const sum = state.summary || {};
+      els.total.textContent = fmtNum(sum.total_players ?? '—');
+      els.maxlevel.textContent = fmtNum(sum.max_level ?? '—');
+    }
+
+    function renderRanking() {
+      const lb = state.leaderboard;
+      els.tbody.innerHTML = '';
+      if (!lb.length) {
+        els.tbody.innerHTML = '<tr><td colspan="6" style="color:var(--ink-soft); text-align:center;">Sin datos</td></tr>';
+        return;
+      }
+      for (const e of lb) {
+        const tr = el('tr');
+        const charBadge = e.character_id
+          ? `<span class="badge-char">${escapeHtml(capitalize(e.character_id))}</span>`
+          : '<span class="badge-char">—</span>';
+        tr.innerHTML = `
+          <td class="pos">#${e.position ?? ''}</td>
+          <td class="alias">${escapeHtml(e.alias ?? '—')}</td>
+          <td>${fmtNum(e.level ?? '—')}</td>
+          <td>${fmtNum(e.reputation ?? '—')}</td>
+          <td>${fmtNum(e.day ?? '—')}</td>
+          <td>${charBadge}</td>
+        `;
+        els.tbody.appendChild(tr);
+      }
+    }
+
+    function renderPodium() {
+      const top3 = (state.leaderboard || []).slice(0, 3);
+      els.podiumLabels.innerHTML = '';
+      // orden visual izquierda→derecha: 2º, 1º (centro, más alto), 3º
+      const order = [1, 0, 2];
+      const displayRanks = ['2º', '1º', '3º'];
+      order.forEach((idx, i) => {
+        const e = top3[idx];
+        if (!e) return;
+        const lab = el('div', 'podium-label');
+        lab.innerHTML = `<div class="rank">${displayRanks[i]}</div><div class="alias">${escapeHtml(e.alias ?? '—')}</div><div class="char">${e.character_id ? escapeHtml(capitalize(e.character_id)) : '—'}</div>`;
+        els.podiumLabels.appendChild(lab);
+      });
+      if (typeof window.initPodium === 'function') {
+        window.initPodium(top3);
+      }
+    }
+
+    function renderCharacters() {
+      els.charGrid.innerHTML = '';
+      const chars = state.characters || [];
+      if (!chars.length) {
+        els.charGrid.innerHTML = '<p style="color:var(--ink-soft); grid-column:1/-1; text-align:center;">Sin datos de personajes</p>';
+        return;
+      }
+      chars.forEach((c, i) => {
+        const card = el('div', 'char-card' + (i === 0 ? ' featured' : ''));
+        const src = charImgSrc(c.character_id);
+        const featured = i === 0 ? '<div class="featured-tag">Más elegido</div>' : '';
+        const initials = (c.character_id || '').split(/[_\- ]/).map(p => p.charAt(0)).filter(Boolean).slice(0, 2).join('').toUpperCase() || '?';
+        card.innerHTML = featured +
+          `<div class="thumb"><img src="${escapeAttr(src)}" alt="${escapeHtml(capitalize(c.character_id))}" onerror="this.style.display='none';this.parentElement.querySelector('.placeholder').style.display='grid'"><div class="placeholder" style="display:none;">${escapeHtml(initials)}</div></div>` +
+           `<div class="info"><div class="name">${escapeHtml(capitalize(c.character_id ?? '—'))}</div><div class="count">${fmtNum(c.count ?? 0)} ${pluralizar(c.count ?? 1, 'elección', 'elecciones')} · ${(c.percentage||0).toFixed(1)}%</div></div>`;
+        els.charGrid.appendChild(card);
+        setupTiltCard(card);
+      });
+      if (state.isDemo) els.demoBanner.style.display = 'block';
+    }
+
+    /* ---------- demo empty state ---------- */
+    function renderDemo() {
+      state.isDemo = true;
+      els.demoBanner.style.display = 'block';
+      setStatus('Sin conexión (demo)', false);
+      renderStats();
+      renderRanking();
+      renderPodium();
+      renderCharacters();
+    }
+
+    /* ---------- tilt + parallax ---------- */
+    function setupTiltCard(card) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const thumb = card.querySelector('.thumb');
+      const img = thumb && thumb.querySelector('img');
+      const move = (e) => {
+        if (reduced) return;
+        const rect = card.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = (e.clientX - cx) / (rect.width / 2);   // -1..1
+        const dy = (e.clientY - cy) / (rect.height / 2);  // -1..1
+        const rotX = (dy * -12).toFixed(2);
+        const rotY = (dx * 12).toFixed(2);
+        card.style.transform = `perspective(600px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.02,1.02,1.02)`;
+        if (img) img.style.transform = `translate(${dx * -6}px, ${dy * -6}px) scale(1.03)`;
+      };
+      const reset = () => {
+        card.style.transform = '';
+        if (img) img.style.transform = '';
+      };
+      card.addEventListener('mousemove', move);
+      card.addEventListener('mouseleave', reset);
+      return { remove: () => { card.removeEventListener('mousemove', move); card.removeEventListener('mouseleave', reset); } };
+    }
+
+    /* ---------- background particles (vapor + particles) ---------- */
+    function initParticles() {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles = [];
+      function resize() { w = canvas.width = canvas.clientWidth * window.devicePixelRatio; h = canvas.height = canvas.clientHeight * window.devicePixelRatio; }
+      window.addEventListener('resize', resize); resize();
+      const count = Math.min(90, Math.floor((w * h) / 120000));
+      for (let i = 0; i < count; i++) particles.push({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 2 + 0.5,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        a: Math.random() * 0.6 + 0.2,
+      });
+      let mx = -1e6, my = -1e6;
+      window.addEventListener('mousemove', e => { mx = e.clientX * window.devicePixelRatio; my = e.clientY * window.devicePixelRatio; });
+      function step() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(46,36,24,0.16)';
+        for (const p of particles) {
+          p.x += p.vx; p.y += p.vy;
+          // gentle drift toward mouse (parallax)
+          const dx = mx - p.x, dy = my - p.y;
+          p.x += dx * 0.0008; p.y += dy * 0.0008;
+          if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+          ctx.globalAlpha = p.a;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(step);
+      }
+      step();
+    }
+
+    /* ---------- three podium ---------- */
+    window.initPodium = function (top3) {
+      const canvas = els.podiumCanvas;
+      if (!canvas) return;
+      // cleanup
+      if (window._podiumRenderer) {
+        window._podiumRenderer.dispose();
+        window._podiumRenderer = null;
+        window._podiumTextures.forEach(t => t.dispose());
+        window._podiumTextures = [];
+      }
+      window._podiumTextures = [];
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight || 1, 0.1, 100);
+      camera.position.set(0, 6, 14);
+      camera.lookAt(0, 2, 0);
+      window._podiumCamera = camera;
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+      scene.add(ambient);
+      const dir = new THREE.DirectionalLight(0xfff0e0, 1.0);
+      dir.position.set(4, 10, 6);
+      dir.castShadow = true;
+      dir.shadow.bias = -0.0005;
+      scene.add(dir);
+
+      const woodMat = new THREE.MeshStandardMaterial({ color: 0x8B5A2B, roughness: 0.7 });
+      const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 });
+
+      // piso cálido y más compacto con degradado suave
+      const floorCanvas = document.createElement('canvas');
+      floorCanvas.width = 256; floorCanvas.height = 256;
+      const fctx = floorCanvas.getContext('2d');
+      const grad = fctx.createLinearGradient(0, 0, 256, 256);
+      grad.addColorStop(0, '#7a5c3a');
+      grad.addColorStop(0.5, '#5c4a3a');
+      grad.addColorStop(1, '#4a3a2a');
+      fctx.fillStyle = grad;
+      fctx.fillRect(0, 0, 256, 256);
+      const floorTex = new THREE.CanvasTexture(floorCanvas);
+      window._podiumTextures.push(floorTex);
+      // piso con sombra suave
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.9 }));
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      const heights = [4.4, 3.3, 2.5];
+      // orden visual: 1º centro (x=0), 2º izquierda (x=-2.7), 3º derecha (x=2.7)
+      const xs = [0, -2.7, 2.7];
+      const boxes = [];
+
+      top3.forEach((entry, i) => {
+        // base cube
+        const box = new THREE.Mesh(new THREE.BoxGeometry(2.2, heights[i], 2.2), woodMat);
+        box.position.set(xs[i], heights[i] / 2, 0);
+        box.castShadow = true; box.receiveShadow = true;
+        scene.add(box);
+        boxes.push(box);
+
+        // shadow under box
+        const shadow = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.05, 32), shadowMat);
+        shadow.position.set(xs[i], 0.04, 0);
+        shadow.rotation.x = Math.PI / 2;
+        scene.add(shadow);
+
+        // sprite card facing camera
+        const tex = loadPodiumTexture(entry.character_id);
+        const cardMat = new THREE.SpriteMaterial({ map: tex, transparent: true, alphaTest: 0.2, color: 0xffffff });
+        const card = new THREE.Sprite(cardMat);
+        card.position.set(xs[i], heights[i] + 0.95, 0.02);
+        card.scale.set(1.7, 1.7, 1);
+        scene.add(card);
+      });
+
+      let sway = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        sway += 0.005;
+        camera.position.x = Math.sin(sway) * 0.8;
+        camera.lookAt(0, 2, 0);
+        if (!reduced) {
+          const t = performance.now() * 0.001;
+          boxes.forEach((b, i) => {
+            b.position.y = (heights[i] / 2) + Math.sin(t + i) * 0.06;
+          });
+        }
+        renderer.render(scene, camera);
+      }
+      animate();
+      window._podiumRenderer = renderer;
+    };
+
+    function loadPodiumTexture(charId) {
+      const loader = new THREE.TextureLoader();
+      let tex;
+      if (charId) {
+        tex = loader.load(charImgSrc(charId));
+      } else {
+        // 1x1 colored fallback
+        const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+        const cx = c.getContext('2d');
+        cx.fillStyle = '#C99A60'; cx.fillRect(0,0,64,64);
+        const t = new THREE.CanvasTexture(c);
+        window._podiumTextures.push(t);
+        return t;
+      }
+      tex.magFilter = THREE.NearestFilter;
+      tex.minFilter = THREE.NearestFilter;
+      window._podiumTextures.push(tex);
+      return tex;
+    }
+
+    /* ---------- ws ---------- */
+    function connectWS() {
+      const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const url = `${proto}//${location.host}/ws/ranking/`;
+      let ws;
+      try {
+        ws = new WebSocket(url);
+      } catch (err) {
+        console.warn('WS no se pudo crear', err);
+        schedulePoll();
+        return;
+      }
+      ws.onopen = () => {
+        state.ws = ws;
+        state.wsOk = true;
+        clearTimeout(state.pollTimer);
+        setStatus('En vivo (WS)', true);
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === 'summary') {
+            state.summary = {
+              total_players: msg.total_players,
+              max_level: msg.max_level,
+              max_day: msg.max_day,
+              top_character_id: msg.top_character_id,
+              top_character_count: msg.top_character_count,
+            };
+            renderStats();
+          } else if (msg.type === 'ranking_update') {
+            state.leaderboard = (msg.leaderboard || []).slice(0, 10);
+            state.characters = (msg.characters || []).slice(0, 5);
+            renderRanking();
+            renderPodium();
+            renderCharacters();
+          }
+        } catch (err) {
+          console.warn('WS mensaje inválido', err);
+        }
+      };
+      ws.onclose = () => {
+        state.ws = null;
+        state.wsOk = false;
+        setStatus('WS desconectado (reintento…)', false);
+        schedulePoll();
+      };
+      ws.onerror = () => {
+        state.wsOk = false;
+        setStatus('WS error (demo)', false);
+        ws.close();
+        schedulePoll();
+      };
+    }
+
+    let pollCount = 0;
+    function schedulePoll() {
+      clearTimeout(state.pollTimer);
+      state.pollTimer = setTimeout(() => {
+        pollCount++;
+        fetch(`${API}/leaderboard?board=${state.board}&period=${state.period}`)
+          .then(r => r.json())
+          .then(data => {
+            state.leaderboard = (Array.isArray(data) ? data : ((data && data.top) || [])).slice(0, 10);
+            renderRanking();
+            renderPodium();
+            setStatus('Actualizado (poll 15s)', false);
+          })
+          .catch(() => {})
+          .finally(() => schedulePoll());
+      }, 15000);
+    }
+
+    /* ---------- helpers ---------- */
+    function capitalize(s) {
+      if (!s) return s;
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;" }[c]));
+    }
+    function escapeAttr(s) { return escapeHtml(s).replace(/'/g, '&#39;'); }
+
+    /* ---------- init ---------- */
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    gsap.registerPlugin(ScrollTrigger);
+    initParticles();
+
+    // header entrance (skip if reduced motion)
+    if (!reduced) {
+      gsap.from('header', { y: 30, opacity: 0, duration: 0.8, ease: 'power2.out' });
+      gsap.from('.stats > .stat', { y: 30, opacity: 0, duration: 0.6, stagger: 0.1, delay: 0.2, ease: 'power2.out' });
+    }
+
+    // controls wiring
+    els.controls.addEventListener('click', ev => {
+      const btn = ev.target.closest('button');
+      if (!btn) return;
+      const board = btn.dataset.board;
+      const period = btn.dataset.period;
+      if (board) {
+        state.board = board;
+        els.controls.querySelectorAll('[data-board]').forEach(b => b.classList.toggle('active', b === btn));
+      }
+      if (period) {
+        state.period = period;
+        els.controls.querySelectorAll('[data-period]').forEach(b => b.classList.toggle('active', b === btn));
+      }
+      loadData();
+    });
+
+    loadData();
+    connectWS();
+
+    // window resize for podium
+    window.addEventListener('resize', () => {
+      const renderer = window._podiumRenderer;
+      const camera = window._podiumCamera;
+      if (!renderer || !camera) return;
+      const canvas = els.podiumCanvas;
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      camera.aspect = canvas.clientWidth / canvas.clientHeight || 1;
+      camera.updateProjectionMatrix();
+    });
+
+  </script>
+</body>
+</html>

@@ -52,7 +52,7 @@ namespace VillaDelChef.UI
         private CropPlot targetPlot;
         private List<CropSO> cachedCrops = new List<CropSO>();
 
-        public bool IsOpen => (panelRoot != null && panelRoot.activeSelf) || (panelRoot == null && gameObject.activeSelf);
+        public bool IsOpen => (panelRoot != null ? panelRoot : gameObject).activeInHierarchy;
 
         private void Awake()
         {
@@ -75,6 +75,7 @@ namespace VillaDelChef.UI
             {
                 closeButton.onClick.RemoveListener(Close);
                 closeButton.onClick.AddListener(Close);
+                closeButton.transform.SetAsLastSibling();
             }
             Close();
         }
@@ -82,7 +83,7 @@ namespace VillaDelChef.UI
         private void Update()
         {
             if (!IsOpen) return;
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (EscapeRouter.TryConsume(EscapePriority.Panel))
             {
                 Close();
             }
@@ -123,10 +124,19 @@ namespace VillaDelChef.UI
                 cRT.anchorMin = new Vector2(1f, 1f);
                 cRT.anchorMax = new Vector2(1f, 1f);
                 cRT.pivot = new Vector2(1f, 1f);
-                cRT.sizeDelta = new Vector2(44f, 44f);
+                cRT.sizeDelta = new Vector2(48f, 48f);
                 cRT.anchoredPosition = new Vector2(-12f, -12f);
 
                 Image cImg = closeObj.GetComponent<Image>();
+                Sprite dangerSp = (Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") is var dangerRef && dangerRef != null
+                    ? dangerRef
+                    : Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger"));
+                if (dangerSp != null)
+                {
+                    cImg.sprite = dangerSp;
+                    cImg.type = Image.Type.Sliced;
+                }
+                cImg.color = new Color(0.92f, 0.25f, 0.25f, 1f);
                 UIFontHelper.SetupButton(closeButton, 1.10f, 0.90f);
 
                 GameObject cTxtObj = new GameObject("Text", typeof(RectTransform), typeof(Text));
@@ -142,7 +152,9 @@ namespace VillaDelChef.UI
                 ctRT.anchorMax = Vector2.one;
                 ctRT.sizeDelta = Vector2.zero;
 
+                closeButton.onClick.RemoveListener(Close);
                 closeButton.onClick.AddListener(Close);
+                closeButton.transform.SetAsLastSibling();
             }
 
             // 2. Title top-center
@@ -182,14 +194,14 @@ namespace VillaDelChef.UI
                 subObj.transform.SetParent(panelRoot.transform, false);
                 subtitleText = subObj.GetComponent<Text>();
                 subtitleText.text = "Selecciona una semilla para plantar en esta parcela y cosechar insumos frescos.";
-                UIFontHelper.ApplyCozyStyle(subtitleText, 13, new Color(0.85f, 0.88f, 0.92f), true);
+                UIFontHelper.ApplyCozyStyle(subtitleText, 14, new Color(0.85f, 0.88f, 0.92f), true);
                 subtitleText.alignment = TextAnchor.MiddleCenter;
 
                 RectTransform sRT = subObj.GetComponent<RectTransform>();
                 sRT.anchorMin = new Vector2(0.5f, 1f);
                 sRT.anchorMax = new Vector2(0.5f, 1f);
                 sRT.pivot = new Vector2(0.5f, 1f);
-                sRT.sizeDelta = new Vector2(650f, 22f);
+                sRT.sizeDelta = new Vector2(650f, 28f);
                 sRT.anchoredPosition = new Vector2(0f, -54f);
             }
 
@@ -199,7 +211,7 @@ namespace VillaDelChef.UI
                 Transform scrollT = panelRoot.transform.Find("CropsScroll");
                 if (scrollT != null)
                 {
-                    Transform contentT = scrollT.Find("Viewport/Content") ?? scrollT.Find("Content");
+                    Transform contentT = (scrollT.Find("Viewport/Content") is var transformRef && transformRef != null ? transformRef : scrollT.Find("Content"));
                     if (contentT != null) cropsContainer = contentT;
                 }
             }
@@ -236,7 +248,7 @@ namespace VillaDelChef.UI
                 cRT.sizeDelta = new Vector2(0f, 600f);
 
                 GridLayoutGroup glg = contentObj.GetComponent<GridLayoutGroup>();
-                glg.cellSize = new Vector2(160f, 200f);
+                glg.cellSize = new Vector2(160f, 228f);
                 glg.spacing = new Vector2(14f, 14f);
                 glg.padding = new RectOffset(12, 12, 12, 12);
                 glg.childAlignment = TextAnchor.UpperCenter;
@@ -245,6 +257,11 @@ namespace VillaDelChef.UI
                 csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
                 sr.content = cRT;
+            }
+
+            if (closeButton != null)
+            {
+                closeButton.transform.SetAsLastSibling();
             }
         }
 
@@ -268,7 +285,8 @@ namespace VillaDelChef.UI
             if (panelRoot != null) panelRoot.SetActive(true);
 
             PopulateCropCards();
-            AudioManager.Instance?.PlayButtonClick();
+            if (closeButton != null) closeButton.transform.SetAsLastSibling();
+            if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayButtonClick();
         }
 
         public void Close()
@@ -315,9 +333,10 @@ namespace VillaDelChef.UI
                 iconRT.anchoredPosition = new Vector2(0f, -10f);
 
                 Image iconImg = iconObj.GetComponent<Image>();
-                Sprite iconSp = crop.seedIcon ?? crop.readyStageSprite;
+                Sprite iconSp = (crop.seedIcon != null ? crop.seedIcon : crop.readyStageSprite);
                 if (iconSp == null && crop.harvestIngredient != null) iconSp = crop.harvestIngredient.icon;
                 if (iconSp != null) iconImg.sprite = iconSp;
+                iconImg.enabled = iconSp != null;
                 iconImg.preserveAspect = true;
                 iconImg.color = isUnlocked ? Color.white : new Color(0.5f, 0.5f, 0.5f, 0.7f);
                 iconImg.raycastTarget = false;
@@ -334,7 +353,7 @@ namespace VillaDelChef.UI
 
                 Text nameTxt = nameObj.GetComponent<Text>();
                 nameTxt.text = crop.cropName;
-                UIFontHelper.ApplyCozyStyle(nameTxt, 13, isUnlocked ? new Color(1f, 0.92f, 0.65f) : Color.gray, true);
+                UIFontHelper.ApplyCozyStyle(nameTxt, 14, isUnlocked ? new Color(1f, 0.92f, 0.65f) : Color.gray, true);
                 nameTxt.alignment = TextAnchor.MiddleCenter;
                 nameTxt.raycastTarget = false;
 
@@ -345,13 +364,13 @@ namespace VillaDelChef.UI
                 infoRT.anchorMin = new Vector2(0f, 1f);
                 infoRT.anchorMax = new Vector2(1f, 1f);
                 infoRT.pivot = new Vector2(0.5f, 1f);
-                infoRT.sizeDelta = new Vector2(0f, 34f);
+                infoRT.sizeDelta = new Vector2(0f, 40f);
                 infoRT.anchoredPosition = new Vector2(0f, -104f);
 
                 Text infoTxt = infoObj.GetComponent<Text>();
                 string ingName = crop.harvestIngredient != null ? crop.harvestIngredient.ingredientName : "Cosecha";
                 infoTxt.text = $"🌾 x{crop.harvestAmount} {ingName}\n⏱ {crop.totalGrowthTimeSeconds:0}s";
-                UIFontHelper.ApplyCozyStyle(infoTxt, 11, new Color(0.80f, 0.88f, 0.95f), true);
+                UIFontHelper.ApplyCozyStyle(infoTxt, 14, new Color(0.80f, 0.88f, 0.95f), true);
                 infoTxt.alignment = TextAnchor.MiddleCenter;
                 infoTxt.raycastTarget = false;
 
@@ -362,13 +381,13 @@ namespace VillaDelChef.UI
                 costRT.anchorMin = new Vector2(0f, 1f);
                 costRT.anchorMax = new Vector2(1f, 1f);
                 costRT.pivot = new Vector2(0.5f, 1f);
-                costRT.sizeDelta = new Vector2(0f, 18f);
-                costRT.anchoredPosition = new Vector2(0f, -138f);
+                costRT.sizeDelta = new Vector2(0f, 24f);
+                costRT.anchoredPosition = new Vector2(0f, -146f);
 
                 Text costTxt = costObj.GetComponent<Text>();
                 costTxt.text = isUnlocked ? (crop.seedCost > 0 ? $"{ChileanCurrency.Format(crop.seedCost)} CLP" : "🌱 Gratis") : $"🔒 Nivel {crop.unlockLevel}";
                 Color costCol = isUnlocked ? (canAfford ? new Color(1f, 0.84f, 0.2f) : Color.red) : Color.gray;
-                UIFontHelper.ApplyCozyStyle(costTxt, 11, costCol, true);
+                UIFontHelper.ApplyCozyStyle(costTxt, 14, costCol, true);
                 costTxt.alignment = TextAnchor.MiddleCenter;
                 costTxt.raycastTarget = false;
 
@@ -379,7 +398,7 @@ namespace VillaDelChef.UI
                 btnRT.anchorMin = new Vector2(0.5f, 0f);
                 btnRT.anchorMax = new Vector2(0.5f, 0f);
                 btnRT.pivot = new Vector2(0.5f, 0f);
-                btnRT.sizeDelta = new Vector2(136f, 32f);
+                btnRT.sizeDelta = new Vector2(136f, 44f);
                 btnRT.anchoredPosition = new Vector2(0f, 8f);
 
                 Image btnImg = btnObj.GetComponent<Image>();
@@ -412,7 +431,7 @@ namespace VillaDelChef.UI
 
                 Text btnTxt = btnTxtObj.GetComponent<Text>();
                 btnTxt.text = isUnlocked ? "🌱 Sembrar" : "Bloqueado";
-                UIFontHelper.ApplyCozyStyle(btnTxt, 12, Color.white, true);
+                UIFontHelper.ApplyCozyStyle(btnTxt, 14, Color.white, true);
                 btnTxt.alignment = TextAnchor.MiddleCenter;
                 btnTxt.raycastTarget = false;
 
@@ -431,24 +450,18 @@ namespace VillaDelChef.UI
 
             if (ProgressionManager.Instance != null && ProgressionManager.Instance.CurrentLevel < crop.unlockLevel)
             {
-                FloatingTextManager.Instance?.Show($"¡Desbloqueas {crop.cropName} en el Nivel {crop.unlockLevel}!", targetPlot.transform.position + Vector3.up * 0.5f, Color.yellow);
+                if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"¡Desbloqueas {crop.cropName} en el Nivel {crop.unlockLevel}!", targetPlot.transform.position + Vector3.up * 0.5f, Color.yellow);
                 return;
             }
 
-            if (crop.seedCost > 0 && EconomyManager.Instance != null)
+            // Sembrar en la parcela objetivo (CropPlot.Plant valida y cobra seedCost una sola vez).
+            // F7 (L4_12): se eliminó PlayHarvest() de aquí porque sonaba a cosecha y se
+            // sumaba al pop de siembra. CropPlot.Plant() emite el único SFX (touch_pop).
+            if (!targetPlot.Plant(crop))
             {
-                if (!EconomyManager.Instance.HasCoins(crop.seedCost))
-                {
-                    FloatingTextManager.Instance?.Show($"Saldo insuficiente ({ChileanCurrency.Format(crop.seedCost)})", targetPlot.transform.position + Vector3.up * 0.5f, Color.red);
-                    return;
-                }
-                EconomyManager.Instance.SpendCoins(crop.seedCost);
+                return;
             }
-
-            // Sembrar en la parcela objetivo
-            targetPlot.Plant(crop);
-            AudioManager.Instance?.PlayHarvest();
-            FloatingTextManager.Instance?.Show($"🌱 ¡Sembraste {crop.cropName}!", targetPlot.transform.position + Vector3.up * 0.5f, Color.green);
+            if (FloatingTextManager.Instance is var floatingTextManagerRef3 && floatingTextManagerRef3 != null) floatingTextManagerRef3.Show($"🌱 ¡Sembraste {crop.cropName}!", targetPlot.transform.position + Vector3.up * 0.5f, Color.green);
 
             Close();
         }

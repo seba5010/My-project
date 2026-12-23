@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using VillaDelChef.Core;
 using VillaDelChef.Inventory;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
@@ -71,7 +72,7 @@ namespace VillaDelChef.Discovery
             var go = new GameObject("RecipeExperimentCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             var canvas = go.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 225;
+            canvas.sortingOrder = 10000;
             var scaler = go.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1350, 727);
@@ -98,6 +99,55 @@ namespace VillaDelChef.Discovery
             Build();
         }
 
+        internal static bool IsVisible => instance != null && instance.isActiveAndEnabled;
+        private CookStationUI returnTo;
+        private RectTransform book;
+        private bool navigationDirty;
+        private Button initialFocus;
+        private void LateUpdate()
+        {
+            var events = UnityEngine.EventSystems.EventSystem.current;
+            if (events == null) return;
+            if (navigationDirty)
+            {
+                initialFocus = UIInputFocusGuard.BindKitchenButtons(book, "Prev");
+                navigationDirty = false;
+            }
+            var current = events.currentSelectedGameObject;
+            if (current == null || !current.activeInHierarchy || !current.transform.IsChildOf(transform))
+                initialFocus?.Select();
+            else if (current.TryGetComponent<Button>(out var button)) UIInputFocusGuard.MoveKitchenFocus(button);
+        }
+
+        internal static void ReturnToCookbook(CookStationUI cookbook)
+        {
+            if (instance != null) instance.returnTo = cookbook;
+        }
+
+        private void Update()
+        {
+            if (UIInputFocusGuard.KitchenBackPressed) { Close(); return; }
+            if (book == null) return;
+            var bounds = ((RectTransform)transform).rect;
+            book.localScale = Vector3.one * Mathf.Min(1f, Mathf.Min(bounds.width / 1240f, bounds.height / 700f));
+        }
+
+        private void Close()
+        {
+            UIInputFocusGuard.KitchenClosed();
+            gameObject.SetActive(false);
+            if (instance == this) instance = null;
+            if (returnTo != null)
+            {
+                if (targetStationComponent is Cooking.CookingStation station && station != null)
+                    returnTo.OpenForStation(station);
+                else if (targetStationComponent is Cooking.ApplianceWorkstation appliance && appliance != null)
+                    returnTo.OpenForAppliance(appliance);
+            }
+            if (Application.isPlaying) Destroy(gameObject);
+            else DestroyImmediate(gameObject);
+        }
+
         private void OnEnable() { Refresh(); }
         private void OnDestroy() { if (instance == this) instance = null; }
 
@@ -113,14 +163,21 @@ namespace VillaDelChef.Discovery
             veilRect.offsetMax = Vector2.zero;
             veil.GetComponent<Image>().color = new Color(0.05f, 0.04f, 0.05f, 0.82f);
             veil.GetComponent<Image>().raycastTarget = true;
+            var backdrop = veil.AddComponent<Button>();
+            backdrop.navigation = new Navigation { mode = Navigation.Mode.None };
+            backdrop.onClick.AddListener(Close);
 
             // Panel Libro Central: 1200 x 660 px, centrado en pantalla (675, 363.5)
             var panel = K.Shape(transform, "ExperimentBook", 675, 363.5f, 1200, 660, KitchenGlyph.Rounded,
                 new Color(0.95f, 0.86f, 0.65f), new Color(0.75f, 0.56f, 0.35f)).transform;
 
+            book = (RectTransform)panel;
+            book.anchorMin = book.anchorMax = new Vector2(0.5f, 0.5f);
+            book.anchoredPosition = Vector2.zero;
+            panel.GetComponent<Graphic>().raycastTarget = true;
             // 1. Título y Cierre
             K.Text(panel, "Title", 600, 34, 760, 36, "Cuaderno de Experimentos Culinarios", 26, inkDark, false);
-            K.CloseButton(panel, "Close", 1145, 34, 42, () => Destroy(gameObject));
+            K.CloseButton(panel, "Close", 1145, 34, 42, Close);
 
             // Cinta de cabecera con el equipo activo
             K.Shape(panel, "StationBanner", 600, 74, 800, 36, KitchenGlyph.Rounded,
@@ -219,7 +276,7 @@ namespace VillaDelChef.Discovery
 
             if (targetStationComponent is Cooking.CookingStation cs)
             {
-                stationSprite = cs.stationData != null && cs.stationData.spriteFront != null ? cs.stationData.spriteFront : (cs.stationData != null ? cs.stationData.icon : cs.GetComponent<SpriteRenderer>()?.sprite);
+                stationSprite = cs.stationData != null && cs.stationData.spriteFront != null ? cs.stationData.spriteFront : (cs.stationData != null ? cs.stationData.icon : (cs.GetComponent<SpriteRenderer>() is var spriteRendererRef && spriteRendererRef != null ? spriteRendererRef.sprite : null));
             }
             else if (targetStationComponent is Cooking.ApplianceWorkstation aw)
             {
@@ -227,7 +284,7 @@ namespace VillaDelChef.Discovery
             }
             else if (targetStationComponent is Crafting.CraftingStation craft)
             {
-                stationSprite = craft.GetComponent<SpriteRenderer>()?.sprite;
+                stationSprite = (craft.GetComponent<SpriteRenderer>() is var spriteRendererRef2 && spriteRendererRef2 != null ? spriteRendererRef2.sprite : null);
             }
 
             stationTitleText.text = "Equipo: " + stationName;
@@ -241,6 +298,7 @@ namespace VillaDelChef.Discovery
         private void Refresh()
         {
             if (ingredientGrid == null || techniqueGroup == null) return;
+            navigationDirty = true;
             var inventory = InventoryManager.Instance;
             available.Clear();
             if (inventory != null)
@@ -263,8 +321,12 @@ namespace VillaDelChef.Discovery
             K.Clear(ingredientGrid);
             if (available.Count == 0)
             {
+                bool cityAllowed = CityAccessConfig.IsCityAccessAllowed(out _);
+                string cityHint = cityAllowed
+                    ? "Visita los puestos de la plaza o cosecha en tu huerto."
+                    : "Compra ingredientes en la tienda del teléfono o en tu huerto.";
                 K.Text(ingredientGrid, "EmptyMsg", 255, 170, 460, 60,
-                    "No tienes ingredientes en la despensa.\nVisita los puestos de la plaza o cosecha en tu huerto.", 14, new Color(0.45f, 0.38f, 0.30f), false);
+                    $"No tienes ingredientes en la despensa.\n{cityHint}", 14, new Color(0.45f, 0.38f, 0.30f), false);
             }
             else
             {
@@ -453,7 +515,7 @@ namespace VillaDelChef.Discovery
 
             Sprite resultSprite = Resources.Load<Sprite>(result.spritePath);
             if (result.outcome == ExperimentOutcome.Descubierta && result.recipe != null)
-                resultSprite = result.recipe.finishedDishSprite ?? result.recipe.icon ?? resultSprite;
+                resultSprite = (result.recipe.finishedDishSprite is var spriteRef && spriteRef != null ? spriteRef : (result.recipe.icon is var spriteRef2 && spriteRef2 != null ? spriteRef2 : resultSprite));
 
             resultIcon.sprite = resultSprite;
             resultIcon.enabled = resultSprite != null;

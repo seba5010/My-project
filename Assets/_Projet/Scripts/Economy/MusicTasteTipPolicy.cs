@@ -9,6 +9,34 @@ using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.Economy
 {
+    public sealed class MusicVisitReactions
+    {
+        private readonly HashSet<string> songs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> genres = new HashSet<string>();
+
+        public void Clear()
+        {
+            songs.Clear();
+            genres.Clear();
+        }
+
+        public bool TryReact(string title, string artist, string tags, IList<string> preferences)
+        {
+            if (!MusicTasteTipPolicy.IsGenreCompatible(tags, preferences)) return false;
+            bool fresh = true;
+            if (!string.IsNullOrWhiteSpace(title))
+                fresh = songs.Add(title.Trim() + "\0" + artist?.Trim());
+
+            // Registrar también los alias de una pista ya oída en otra fuente.
+            foreach (string genre in MusicTasteTipPolicy.CanonicalGenres(tags).Split('/'))
+            {
+                if (MusicTasteTipPolicy.IsGenreCompatible(genre, preferences))
+                    fresh &= genres.Add(genre.Trim());
+            }
+            return fresh;
+        }
+    }
+
     /// <summary>
     /// Bonificación opcional por música realmente escuchada durante la visita o el paseo urbano.
     /// Prioridad:
@@ -22,10 +50,15 @@ namespace VillaDelChef.Economy
     public static class MusicTasteTipPolicy
     {
         // Parámetros para comensales en restaurante
+        public const float PatienceDecayMultiplier = 0.95f;
         public const float RequiredListeningSeconds = 8f;
         public const float MinimumSatisfactionRatio = 0.50f;
         public const float BonusPercent = 0.05f;
         public const int MaximumBonusClp = 1500;
+        // Preferencia leve de llegadas: si el género sonando coincide con los gustos
+        // del tipo de cliente, su peso de aparición sube un poco (nunca filtra tipos
+        // ni altera el tope de clientes por nivel).
+        public const float ArrivalGenreWeightMultiplier = 1.25f;
 
         // Parámetros para peatones en la vía pública (Fase 5)
         public const float PedestrianListeningSecondsThreshold = 3f;
@@ -44,17 +77,32 @@ namespace VillaDelChef.Economy
         /// </summary>
         public static bool IsRadioPlaybackEffective(out string currentGenre)
         {
-            currentGenre = null;
+            bool effective = TryGetEffectiveTrack(out var song, out _);
+            currentGenre = effective ? song.genre : null;
+            return effective;
+        }
+
+        public static bool TryGetEffectiveTrack(out VillaMusicTrack song, out int sequence)
+        {
+            song = null;
+            sequence = -1;
             if (Time.timeScale <= 0f) return false;
 
             var hub = UnifiedMusicHub.Instance;
-            if (hub == null || !hub.IsPlaying || hub.IsLoading) return false;
-
-            var currentTrack = hub.Current;
-            if (currentTrack == null || string.IsNullOrWhiteSpace(currentTrack.genre)) return false;
-
-            currentGenre = currentTrack.genre;
-            return true;
+            if (hub != null && (hub.IsPlaying || hub.IsLoading))
+            {
+                if (!hub.IsAudible || hub.IsLoading) return false;
+                song = hub.Current;
+                sequence = hub.PlaybackSequence;
+            }
+            else
+            {
+                var device = DeviceNowPlayingService.Instance;
+                if (device == null) return false;
+                song = device.Current;
+                sequence = device.PlaybackSequence;
+            }
+            return song != null && !string.IsNullOrWhiteSpace(song.genre) && song.genre != "Desconocido";
         }
 
         /// <summary>
@@ -136,7 +184,7 @@ namespace VillaDelChef.Economy
             if (string.IsNullOrWhiteSpace(playingGenre) || preferences == null || preferences.Count == 0)
                 return false;
 
-            string[] heard = playingGenre.Split(new[] { '/', ',', ';', '|', '&', '+' },
+            string[] heard = playingGenre.Replace("R&B", "rnb").Replace("r&b", "rnb").Split(new[] { '/', ',', ';', '|', '&', '+' },
                 StringSplitOptions.RemoveEmptyEntries);
             foreach (string part in heard)
             {
@@ -161,6 +209,19 @@ namespace VillaDelChef.Economy
             return false;
         }
 
+        public static string CanonicalGenres(string tags)
+        {
+            if (string.IsNullOrWhiteSpace(tags)) return "Desconocido";
+            var genres = new List<string>();
+            foreach (string tag in tags.Replace("R&B", "rnb").Replace("r&b", "rnb")
+                .Split('/', ',', ';', '|', '&', '+', '\0'))
+            {
+                string genre = NormalizeGenre(tag);
+                if (genre.Length > 0 && !genres.Contains(genre)) genres.Add(genre);
+            }
+            return genres.Count == 0 ? "Desconocido" : string.Join(" / ", genres);
+        }
+
         public static string NormalizeGenre(string value)
         {
             if (string.IsNullOrWhiteSpace(value)) return string.Empty;
@@ -178,7 +239,7 @@ namespace VillaDelChef.Economy
             {
                 // Urbana / Rap / Trap / Hip-Hop
                 case "hip hop": case "hiphop": case "rap": case "trap":
-                case "urbana": case "urban": case "musica urbana":
+                case "urbano": case "urbana": case "urban": case "musica urbana":
                     return "urbano";
 
                 // Reguetón / Dembow
@@ -186,11 +247,11 @@ namespace VillaDelChef.Economy
                     return "reggaeton";
 
                 // Pop y derivados
-                case "pop": case "synthpop": case "electropop": case "dance pop":
+                case "latin pop": case "pop latino": case "pop": case "synthpop": case "electropop": case "dance pop":
                     return "pop";
 
                 // Rock
-                case "rock": case "hard rock": case "classic rock": case "rock and roll":
+                case "rock en espanol": case "rock latino": case "rock": case "hard rock": case "classic rock": case "rock and roll":
                 case "rock n roll": case "rock n roll ": case "punk": case "grunge":
                     return "rock";
 
@@ -207,14 +268,15 @@ namespace VillaDelChef.Economy
                 // Ritmos Latinos
                 case "latin": case "latin music": case "musica latina": case "latino": case "ritmo latino":
                     return "latino";
+                case "reggae": return "reggae";
                 case "salsa":
                     return "salsa";
                 case "bachata":
                     return "bachata";
 
                 // Electrónica y EDM
-                case "electronic": case "edm": case "electronica": case "techno": case "house":
-                case "electro": case "trance": case "dance":
+                case "musica electronica": case "electronic music": case "electronic": case "edm": case "electronica": case "techno": case "house":
+                case "rave": case "electro": case "trance": case "dance":
                     return "electronica";
 
                 // Jazz
@@ -222,7 +284,7 @@ namespace VillaDelChef.Economy
                     return "jazz";
 
                 // Clásica
-                case "classical": case "clasica": case "musica clasica": case "sinfonica": case "orquestal":
+                case "classical music": case "classical": case "clasica": case "musica clasica": case "sinfonica": case "orquestal":
                     return "clasica";
 
                 // Acústica
@@ -230,9 +292,13 @@ namespace VillaDelChef.Economy
                     return "acustica";
 
                 // Folclore chileno / Radio Elqui
-                case "folk": case "folklore": case "folclor": case "folclore": case "cueca":
+                case "folk music": case "folk rock": case "folk": case "folklore": case "folclor": case "folclore": case "cueca":
                 case "musica chilena": case "folclore chileno": case "tonada": case "andina": case "tradicional":
                     return "folclore";
+
+                case "balada": case "baladas": case "ballad": case "ballads":
+                case "balada romantica": case "baladas romanticas":
+                    return "baladas";
 
                 // Lo-Fi & R&B
                 case "lo fi": case "lofi": case "chillhop":
@@ -246,7 +312,7 @@ namespace VillaDelChef.Economy
                     return string.Empty;
 
                 default:
-                    return normalized;
+                    return string.Empty;
             }
         }
 
@@ -258,9 +324,15 @@ namespace VillaDelChef.Economy
         public static float CountListeningSeconds(float previousSeconds, float deltaTime,
             bool seated, bool audioPlaying, string genre, IList<string> preferences)
         {
+            bool listening = seated && audioPlaying && deltaTime > 0f &&
+                previousSeconds < RequiredListeningSeconds && IsGenreCompatible(genre, preferences);
+            return AccumulateListeningSeconds(previousSeconds, deltaTime, listening);
+        }
+
+        internal static float AccumulateListeningSeconds(float previousSeconds, float deltaTime, bool listening)
+        {
             float elapsed = Mathf.Clamp(previousSeconds, 0f, RequiredListeningSeconds);
-            if (!seated || !audioPlaying || deltaTime <= 0f || elapsed >= RequiredListeningSeconds ||
-                !IsGenreCompatible(genre, preferences))
+            if (!listening || deltaTime <= 0f || elapsed >= RequiredListeningSeconds)
                 return elapsed;
             return Mathf.Min(RequiredListeningSeconds, elapsed + deltaTime);
         }

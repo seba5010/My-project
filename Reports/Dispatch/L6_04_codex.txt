@@ -1,0 +1,11 @@
+TAREA VDC-L6-04 parte A (Codex, programación). Repo: D:\escritorio\juego creado\My project (Unity 6, C#). Todo en español.
+Lee AGENTS.md (R23, R28, R32, R36, R37), la tarjeta VDC-L6-04 en Assets/_Projet/Documentation/PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md y las últimas 150 líneas de AI_SESSION_LOG.md.
+Alcance SOLO lógica de movilidad en exterior (05_Vicuna), sin tocar escenas:
+1. Velocidad y aceleración del jugador en exterior: parámetros serializados con valores por defecto cómodos (más rápido que en el interior), sin cambiar el interior 02_Restaurant.
+2. Cámara exterior: encuadre y zoom por defecto para la ciudad, sin romper los límites ni R32.
+3. Atajo Volver al restaurante: botón/acción que usa ShopTransitionManager para regresar a 02_Restaurant, solo disponible en 05_Vicuna, sin modal central (R14), con paridad PC/táctil/gamepad (R36).
+4. Tests EditMode nuevos en archivo nuevo L6_04_MovilidadEditModeTests.cs: velocidad exterior mayor que interior, el atajo solo existe en 05_Vicuna, cámara exterior con zoom dentro de rango.
+Compila con Roslyn externo (0 errores). NO ejecutes Unity.
+PROHIBIDO tocar: PlazaCompositionBuilder*.cs, VicunaCity2026EditModeTests.cs, PlazaCompositionBuilderEditModeTests.cs, cualquier .unity, SaveData.cs, arte y .meta existentes, BuildManager.cs y PhoneShopService.cs (en revisión).
+Prohibido: commit, push, reset, checkout, clean, stash, borrar archivos.
+Entregables: Reports/L4_12/L6_04/RESUMEN_L6_04.md (qué cambió, archivo:línea, tests) y entrada ### 2026-12-17 — Codex — VDC-L6-04A — ENTREGADA_PARA_REVISION en AI_SESSION_LOG.md.

@@ -159,7 +159,7 @@ namespace VillaDelChef.UI.MainMenu
                 isPlaying = false;
                 lastPlaySucceeded = false;
                 onCompleteCallback = null;
-                Debug.LogWarning($"[AmbientSpriteAnimator] Acción '{action}' hacia '{direction}' no disponible para '{currentCharacter?.characterID ?? "unknown"}'. Se preserva la pose visual previa y no se ejecuta la acción.");
+                Debug.LogWarning($"[AmbientSpriteAnimator] Acción '{action}' hacia '{direction}' no disponible para '{(currentCharacter != null ? currentCharacter.characterID : null) ?? "unknown"}'. Se preserva la pose visual previa y no se ejecuta la acción.");
                 return;
             }
 

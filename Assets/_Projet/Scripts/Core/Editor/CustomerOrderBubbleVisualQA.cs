@@ -174,10 +174,24 @@ namespace VillaDelChef.EditorTools
                     {
                         throw new InvalidOperationException("El borde inferior del bocadillo no mantiene separación sobre la cabeza.");
                     }
-                    if (Mathf.Abs(Mathf.Abs(controller.orderBubble.transform.lossyScale.x) - 0.48f) > 0.002f ||
-                        Mathf.Abs(Mathf.Abs(controller.orderBubble.transform.lossyScale.y) - 0.48f) > 0.002f)
+
+                    Transform cloudTransform = controller.orderBubble.transform.Find("BubbleBG");
+                    SpriteRenderer cloudRenderer = cloudTransform != null ? cloudTransform.GetComponent<SpriteRenderer>() : null;
+                    float expectedWidth = Mathf.Clamp(controller.characterRenderer.bounds.size.x * 1.05f, 0.55f, 1.0f);
+                    if (cloudRenderer == null || Mathf.Abs(cloudRenderer.bounds.size.x - expectedWidth) > 0.02f)
                     {
-                        throw new InvalidOperationException("La escala mundial del bocadillo no es estable.");
+                        throw new InvalidOperationException("El ancho de la nube no es proporcional al personaje.");
+                    }
+
+                    Bounds cloudBounds = cloudRenderer.bounds;
+                    Bounds iconBounds = controller.orderIconRenderer.bounds;
+                    const float iconTolerance = 0.001f;
+                    if (iconBounds.min.x < cloudBounds.min.x - iconTolerance ||
+                        iconBounds.max.x > cloudBounds.max.x + iconTolerance ||
+                        iconBounds.min.y < cloudBounds.min.y - iconTolerance ||
+                        iconBounds.max.y > cloudBounds.max.y + iconTolerance)
+                    {
+                        throw new InvalidOperationException("El ícono del plato sobresale de la nube.");
                     }
                     if (controller.customerNameText.text != character.displayName ||
                         controller.recipeNameText.text != recipe.recipeName ||

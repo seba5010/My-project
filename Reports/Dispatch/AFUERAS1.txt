@@ -1,0 +1,12 @@
+TAREA AFUERAS1 (Codex, programación; arte nuevo solo si es imprescindible)
+Contexto: el casco de 05_Vicuna ya está bien (MANZANAS1-3: fachadas continuas, techos en L/U, patios de greda; ver Reports/L4_12/pass27/RESUMEN_MANZANAS3.md y Reports/QA_Capturas/09_ciudad_general.png). Las afueras (fuera del rectángulo core de MANZANAS1, ver Reports/QA_Capturas/11_ciudad_barrios.png) siguen con casas sueltas dispersas sobre tierra pelada y calles irregulares de OSM.
+Objetivo: que la periferia se lea como borde rural de pueblo del norte chico de Chile, menos densa que el casco pero habitada:
+1. A lo largo de cada calle periférica: casas aisladas o pareadas con antejardín, cercos de palo o pirca, portones, árboles (pimiento, algarrobo si existe sprite), algún galpón o bodega, sitios eriazos acotados (no grandes vacíos).
+2. Entre calles: parcelas agrícolas (parronales de uva pisquera, huertos, frutales) en hileras ordenadas siguiendo la orientación de las calles cercanas, separadas por acequias o caminos de tierra si hay sprites; sin tapar calles ni el río.
+3. Densidad decreciente desde el casco hacia los bordes; nada de fondo negro (R25), WorldBounds intactos (R23).
+4. Reutiliza sprites existentes (SectoresV1, Decorations, Manzanas2/3, parronal_borde, patio_parron, pirca, etc.). Si falta algo esencial, dibújalo en Assets/_Projet/Art/Environment/Afueras1/ con calidad AGENTS.md reglas 6 y 8 y lámina QA en Reports/QA_Arte/afueras1_sprites.png.
+5. Rendimiento: tilemaps y colisiones agrupadas por sector como en MANZANAS1-3; variación determinista por hash.
+6. Tests: los existentes deben seguir pasando; agrega uno simple de cobertura de la periferia (porcentaje de tierra desnuda bajo un umbral) y de que nada invade calzadas.
+Coordinación: DeepSeek está analizando la función local Market() (Pueblito Artesanal) en el mismo archivo PlazaCompositionBuilder.VicunaCity2026.cs; NO toques Market() ni el plan del casco. Trabaja en funciones nuevas o en la parte de periferia.
+Prohibido: lanzar Unity (usuario sandbox sin licencia; compila con Roslyn y Claude hará bake y tests); modificar sprites existentes o sus .meta; tocar plaza, memorial v5, Torre Bauer v4, 02_Restaurant; git commit, push, reset, checkout, clean, borrar archivos.
+Entrega: Reports/L4_12/pass28/RESUMEN_AFUERAS1.md y entrada en Assets/_Projet/Documentation/AI_SESSION_LOG.md.

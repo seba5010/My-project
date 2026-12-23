@@ -1,0 +1,41 @@
+﻿EXIT 0 (model opencode/subq-savant-1.4-free)
+ 
+ - Fallas: esperado 4, real 5 (`editmode.xml`, `TableSurfaceSlotsEditModeTests.cs:81` y `:286`).
+ - **Decisi├│n: la prueba qued├│ vieja, no el c├│digo.** `Table.BuildCanonicalTableSocketDefinitions` agrega 
+`West/East/North/South` + `Center` (`Table.cs:223-274`, `Center` en `:272`); `Center` es plaza de superficie para 
+aparatos/panera y est├í excluida de sillas/servicio (`Table.cs:270-272`, `:434`, `:462`, `:474`). Est├í documentado en 
+`Reports/L4_12/COCINA/SUPERFICIES.md:33,87-88,111` y en `Emplatado_V1.md:133` ("Center no es una silla adicional").
+ - `Table.cs` est├í siendo editado por otra instancia subq: **no se toc├│**. Se actualiz├│ el test 
+(`TableSurfaceSlotsEditModeTests.cs:78-86,99-103,293-296`) para no fijar un conteo exacto que dependa del dise├▒o 
+concurrente: exige >= 4 puestos, `SlotCount == surfaceSlots.Count`, los 4 direccionales presentes y, si `Center` 
+existe, que exista su socket y **nunca** tenga `boundChair`.
++- Si Producto decidiera que `Center` no debe existir en mesas, el cambio ser├¡a en `Table.cs:272` (y revisar sus 
+exclusiones en `:434,462,474`), archivo que pertenece a otra instancia subq; el test actual seguir├¡a pasando con 4 
+plazas.
+ 
+ ### C2. `SaveLoad_PreservesSurfaceSlotContents_AndNullSafeMigrationHandlesLegacySave`
+ 
+ - Falla: `Expected: (0.00, 0.00, 0.00)`, `But was: (0.00, 2.00, 0.00)` en `SurfaceSlotsSystemEditModeTests.cs:258`.
+
+> build ┬À subq-savant-1.4-free
+## FIX_P37 completado
+
+Informe: `Reports/L4_12/LANZ/FIX_P37.md` ┬À Bit├ícora: entrada agregada al final de `Assets/_Projet/Documentation/AI_SESSION_LOG.md`.
+
+### A) 13 fallas de plaza/ciudad en SetUp
+**Causa**: la escena activa de la corrida EditMode es una escena sin t├¡tulo que las suites previas ensucian. `NewScene(Additive)` la rechaza. Plaza fue la primera suite aditiva de la corrida (17:02:18) y fall├│; `VicunaCity2026` pas├│ despu├®s de que otra suite reemplazara la escena. Sin una prueba culpable ├║nica (cualquier suite que crea objetos ra├¡z ensucia la escena inicial).
+- `PlazaCompositionBuilderEditModeTests.cs:45-68` y `PlazaV3AndSectorsEditModeTests.cs:34-57`: helper `EnsureAdditiveSceneCreationAllowed()` al inicio del SetUp (reemplaza la escena sucia en batchmode; en editor interactivo la guarda en `Temp/`).
+- `MainMenuAmbientDebugTests.cs:16-34`: la preview de `01_MainMenu` ahora se abre en SetUp y se cierra siempre en TearDown.
+
+### B)
+- **Menu_UsesCompleteDirectionalFramesOnThePavement**: las validaciones de contenido de celda pasan (128├ù128, primera fila opaca 6, corona 100..126, cabeza < 32). Falla solo la alineaci├│n pies-transform: 242 px, exactamente `-ground` de la ruta `Front_Promenade_LtoR` (`AmbientCharacterSpawner.cs:137`). No est├í probado que sea arte; se a├▒adi├│ traza detallada en `MainMenuAmbientDebugTests.cs:161-167`.
+- **VDC_QA_AMBIENT_001_FullSuite**: fallaban los tests internos 28/29 por expectativas viejas (visualOffset y altura 135). Actualizados en `AmbientCharacterSystemTest.cs:816-869` al contrato actual (VisualRoot (0,-6), celda 128, escala unitaria).
+
+### C) Superficies de mesa
+- `T01`/`T07` (esperado 4, real 5) y `SaveLoad` (esperado 0, real Y=2): **las pruebas estaban viejas**. `Center` es plaza de superficie deliberada (`Table.cs:270-272`) y `PlaceInSlot` alinea la base del ocupante (`FurnitureSocketHost.cs:477-483`). Tests actualizados de forma robusta; **`Table.cs` no se toc├│** (lo edita otra instancia subq).
+- `RemovingTable_DetachesSurfaceObject`: `DestroyImmediate` de toda la jerarqu├¡a mata al hijo antes del OnDestroy del padre. El test ahora retira el host, verifica la desvinculaci├│n/supervivencia y luego destruye la mesa.
+
+### D) "Non-static method requires a target"
+Los tres fixtures tienen `[SetUp]/[TearDown]` de instancia en el ├írbol actual (`LanzSolo:61,102`, `TutorialToStory:65,93`, `DaySummary:71,108`): el TargetException corresponde al fixture a medio editar de la corrida. `DaySummary*` se informa ├║nicamente (es de otra instancia subq).
+
+Sin cambios en escenas `.unity`, PNG, `.meta`, `SaveData.cs` ni operaciones de Git. No se compil├│ ni ejecut├│ Unity; los 7 archivos C# editados fueron rele├¡dos completos y las suites EditMode quedan para la pr├│xima corrida.

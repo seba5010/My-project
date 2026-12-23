@@ -1,0 +1,41 @@
+﻿EXIT 1 (model opencode/subq-savant-1.4-free)
+[0mÔåÆ [0mRead Assets/_Projet/Documentation/AI_SESSION_LOG.md [90m[offset=460, limit=40][0m
+> build ┬À subq-savant-1.4-free
+Listo. Resumen de la reparaci├│n:
+
+**Resultado**: ambos archivos quedan reparados con la primera l├¡nea `#if UNITY_EDITOR && VDC_QA_GEOMETRICO` intacta (Claude la reactiva al comprobar la compilaci├│n). No se ejecut├│ Unity ni se compil├│ (regla del brief); cada archivo fue rele├¡do completo tras guardarlo, con `#if` cerrado y llaves balanceadas.
+
+**Qu├® se corrigi├│**
+- `QAGeometricoRestaurante.cs`
+  - APIs obsoletas fuera: `EditorApplication.currentScene/OpenScene/SaveAssets` ÔåÆ `EditorSceneManager.OpenScene`, `SceneManager.GetActiveScene` y `AssetDatabase`.
+  - Usings reales por namespace: `VillaDelChef.Restaurant` (`FurnitureSocketHost`, `KitchenSurfaceAnchor`) y `VillaDelChef.Building` (`GridObject`). Se elimin├│ `GetComponent<FurnitureSO>()` (es `ScriptableObject`, no `Component`): el tama├▒o de grilla sale de `GridObject.CurrentSizeX/Y`.
+  - Mediciones reales: textura legible + `Sprite.textureRect`, filas/columnas con alfa > 100/255 mapeadas a world space con `SpriteRenderer.bounds` (respetando flipX/flipY). Reglas FLOTANDO, ENCIMADOS, MAS_ANCHO, ORDEN, FUERA y PASILLO. Salida en la ruta real `Reports/QA_Geometrico/`, CSV con cultura invariante.
+  - Comentarios de razonamiento sueltos eliminados.
+- `QAGeometricoEditModeTests.cs`
+  - 7 pruebas que crean sus propios GameObjects/texturas/sprites y los destruyen en `[TearDown]`; ninguna abre o depende de escenas.
+  - `QAFinding` queda como tipo p├║blico de nivel superior y `CheckFlotando` es p├║blico.
+
+```json
+{
+  "task_id": "QAGEO_REPARAR",
+  "agent": "subq-savant",
+  "model": "SubQ Savant 1.4 Free",
+  "status": "ENTREGADA_PARA_REVISION",
+  "files_changed": [
+    "Assets/_Projet/Scripts/Core/Editor/QAGeometricoRestaurante.cs",
+    "Assets/_Projet/Scripts/Core/Editor/QAGeometricoEditModeTests.cs",
+    "Reports/L4_12/COCINA/QA_GEOMETRICO.md",
+    "Assets/_Projet/Documentation/AI_SESSION_LOG.md"
+  ],
+  "summary": "Herramienta y suite QA geom├®trica reparadas: APIs Unity 6, usings y namespaces reales, QAFinding p├║blico de nivel superior, CheckFlotando p├║blico y mediciones reales de alfa sobre SpriteRenderer con pruebas autocontenidas que crean sus propios GameObjects.",
+  "verification": [
+    "Relectura completa de QAGeometricoRestaurante.cs tras guardar: #if cerrado con #endif, llaves balanceadas, solo APIs Unity 6 (FindObjectsByType, EditorSceneManager, AssetDatabase).",
+    "Relectura completa de QAGeometricoEditModeTests.cs tras guardar: #if cerrado, 7 pruebas con [TearDown] de limpieza propio.",
+    "Namespaces confirmados por grep: VillaDelChef.Restaurant (FurnitureSocketHost, KitchenSurfaceAnchor), VillaDelChef.Building (GridObject), VillaDelChef.ScriptableObjects (FurnitureSO).",
+    "Errores de pass36 cubiertos uno a uno: SaveAssets obsoleto, CS0246 de los 4 tipos, CS0426 QAFinding, CS0122 CheckFlotando.",
+    "Unity EditMode: NOT_RUN (no se ejecut├│ Unity ni se compil├│)."
+  ],
+  "blockers": [],
+  "handoff_notes": "Claude debe compilar con VDC_QA_GEOMETRICO activo y correr la suite EditMode; luego EjecutarQA sobre 02_Restaurant.unity para contrastar hallazgos con la escena real. No existe tarjeta QAGEO_REPARAR en PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md: la tarea lleg├│ por brief."
+}
+```

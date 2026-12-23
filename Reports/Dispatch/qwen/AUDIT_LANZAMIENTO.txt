@@ -1,0 +1,12 @@
+TAREA AUDIT_LANZAMIENTO: eres auditor de QA de Villa del Chef. El primer lanzamiento (tráiler Próximamente) es solo el restaurante; la ciudad está bloqueada. Con los informes adjuntos (todos reales) haz una auditoría de errores y huecos para que el jugador pueda jugar de principio a fin sin la ciudad.
+1. Lista de bloqueos o errores que siguen abiertos (citando el informe y archivo:línea que ellos dan). No inventes nada que no esté en los informes; si deduces un riesgo, márcalo como DEDUCIDO.
+2. Contradicciones entre informes (por ejemplo un informe dice corregido y otro dice abierto).
+3. Recorrido del jugador en 15 pasos desde partida nueva hasta nivel 5 solo en restaurante; en cada paso di si está cubierto, en riesgo o roto según los informes.
+4. Top 10 tareas pendientes priorizadas para el lanzamiento.
+Español, Markdown, máximo 1200 palabras.
+@Reports/L4_12/LANZ/AUDIT_SOLO_RESTAURANTE.md
+@Reports/L4_12/LANZ/LANZ_SOLO_RESTAURANTE.md
+@Reports/L4_12/LANZ/LANZ2.md
+@Reports/L4_12/LANZ/REV_LANZ.md
+@Reports/L4_12/COCINA/COCINA_ARTE.md
+@Reports/L4_12/FRAMES/idle/sospechosos.txt

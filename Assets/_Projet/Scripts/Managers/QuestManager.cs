@@ -1,6 +1,10 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
+using VillaDelChef.Building;
+using VillaDelChef.Cooking;
 using VillaDelChef.Core;
+using VillaDelChef.Discovery;
 using VillaDelChef.Economy;
 using VillaDelChef.Progression;
 using VillaDelChef.Save;
@@ -81,8 +85,8 @@ namespace VillaDelChef.Managers
         public const int MaxActiveHistoriaQuests = 1;
         public const int MaxActiveNonHistoriaQuests = 3;
         public const int DailyQuestsPerDay = 3;
-        public const int DailyStreakBonusPerDay = 50;
-        public const int DailyStreakBonusCap = 500;
+        public const int DailyStreakBonusPerDay = 2000;
+        public const int DailyStreakBonusCap = 20000;
 
         public int DailyStreak => SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null
             ? Mathf.Max(0, SaveManager.Instance.CurrentSave.dailyStreak) : 0;
@@ -99,6 +103,20 @@ namespace VillaDelChef.Managers
 
         // Respaldo de nivel recibido por evento si ProgressionManager no está instanciado.
         private int cachedLevelFromEvent = 0;
+        private const string HuertaStoryID = "story_04_huerta";
+        private readonly Dictionary<string, QuestSaveData> deferredQuests = new Dictionary<string, QuestSaveData>();
+        private readonly HashSet<string> expansionsPurchasedSinceLoad = new HashSet<string>();
+
+        // Los platos quemados o descartados no deben quedar retenidos por el diario.
+        // LoadQuests reconstruye las ActiveQuest mientras el plato puede seguir en el mostrador.
+        private readonly ConditionalWeakTable<DishInstance, string> pendingDeliveries =
+            new ConditionalWeakTable<DishInstance, string>();
+
+        // Deduplicación por origen (instancia/sesión de cliente, plato o parcela) para
+        // evitar dobles emisiones sin descartar eventos legítimos en el mismo frame.
+        private const int MaxTrackedProgressOrigins = 1024;
+        private readonly HashSet<string> processedProgressOrigins = new HashSet<string>();
+        private readonly Queue<string> processedProgressOriginOrder = new Queue<string>();
 
         // Merchant relationship tracking (Phase 2+)
         /// <summary>
@@ -162,27 +180,55 @@ namespace VillaDelChef.Managers
             if (allQuests == null || allQuests.Count == 0)
             {
                 allQuests = new List<QuestSO>(Resources.LoadAll<QuestSO>("Quests"));
+                allQuests.AddRange(Resources.LoadAll<QuestSO>("Quests/HistoriasRestaurante"));
             }
-            LoadQuests();
-            if (HasDailyQuestsInPool())
-            {
-                EnsureDailyQuestsForCurrentDay();
-            }
-            LoadMerchantRelationshipsFromSave();
-            InitializeMerchantRelationships();
-            GameEvents.OnQuestProgressMade -= HandleQuestProgress;
-            GameEvents.OnQuestProgressMade += HandleQuestProgress;
+            boundSaveManager = SaveManager.Instance;
+            if (boundSaveManager != null) boundSaveManager.OnLoadGame += HandleSaveLoaded;
+            ReloadQuestsFromSave();
+            GameEvents.OnDishDelivered -= HandleDishDelivered;
+            GameEvents.OnDishDelivered += HandleDishDelivered;
+            GameEvents.OnQuestProgressMadeWithOrigin -= HandleQuestProgressWithOrigin;
+            GameEvents.OnQuestProgressMadeWithOrigin += HandleQuestProgressWithOrigin;
             GameEvents.OnLevelUp -= HandleLevelUp;
             GameEvents.OnLevelUp += HandleLevelUp;
             GameEvents.OnNewDay -= HandleNewDay;
             GameEvents.OnNewDay += HandleNewDay;
+            RecipeExperimentService.OnExperimentResolved -= HandleExperimentResolved;
+            RecipeExperimentService.OnExperimentResolved += HandleExperimentResolved;
+        }
+
+        private SaveManager boundSaveManager;
+        internal bool QuestsLoaded { get; private set; }
+
+        private void HandleSaveLoaded(SaveData _) => ReloadQuestsFromSave();
+
+        public void ReloadQuestsFromSave()
+        {
+            // Al sincronizar arcos durante la carga, SyncToSave puede reemplazar las diarias sin IDs.
+            var savedQuests = LoadQuests();
+            if (HasDailyQuestsInPool())
+            {
+                // El reloj puede seguir en su valor inicial si su Start se ejecuta tarde.
+                var save = SaveManager.Instance?.CurrentSave;
+                int day = save == null ? GetCurrentGameDay()
+                    : save.gameDay > 0 ? save.gameDay : save.currentDay;
+                EnsureDailyQuests(day, null, savedQuests);
+            }
+            QuestsLoaded = true;
+            var counter = Restaurant.DeliveryCounter.Instance;
+            if (counter != null) counter.RestorePendingQuestLinks(this);
+            foreach (var station in CookingStation.allActiveStations)
+                if (station != null) station.RestorePendingQuestLinks(this);
         }
 
         private void OnDestroy()
         {
-            GameEvents.OnQuestProgressMade -= HandleQuestProgress;
+            if (boundSaveManager != null) boundSaveManager.OnLoadGame -= HandleSaveLoaded;
+            GameEvents.OnQuestProgressMadeWithOrigin -= HandleQuestProgressWithOrigin;
             GameEvents.OnLevelUp -= HandleLevelUp;
             GameEvents.OnNewDay -= HandleNewDay;
+            RecipeExperimentService.OnExperimentResolved -= HandleExperimentResolved;
+            GameEvents.OnDishDelivered -= HandleDishDelivered;
             if (Instance == this) Instance = null;
         }
 
@@ -212,19 +258,11 @@ namespace VillaDelChef.Managers
 
         private void LoadMerchantRelationshipsFromSave()
         {
-            // Load from save if available
-            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
-            {
-                if (SaveManager.Instance.CurrentSave.merchantRelationships != null)
-                {
-                    merchantRelationships = NormalizeMerchantKeys(SaveManager.Instance.CurrentSave.merchantRelationships);
-                }
-                if (SaveManager.Instance.CurrentSave.merchantStoryChapters != null)
-                {
-                    merchantStoryChapters = NormalizeMerchantKeys(SaveManager.Instance.CurrentSave.merchantStoryChapters);
-                }
-                playerAttitude = SaveManager.Instance.CurrentSave.playerAttitude;
-            }
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            merchantRelationships = NormalizeMerchantKeys(save?.merchantRelationships);
+            merchantStoryChapters = NormalizeMerchantKeys(save?.merchantStoryChapters);
+            playerAttitude = save?.playerAttitude ?? NarrativeAttitude.Pragmatico;
+            InitializeMerchantRelationships();
         }
 
         /// <summary>
@@ -329,8 +367,35 @@ namespace VillaDelChef.Managers
         }
 
         /// <summary>
-        /// Misiones de arco de un comerciante, ordenadas canónicamente (_01, _02, _03).
+/// Extrae el número final del questID para orden natural.
+/// Ejemplo: "quest_elena_10" → 10, "quest_bruno_3" → 3.
+/// Si no hay número, retorna -1 para que quede al final del orden.
+/// </summary>
+private static int GetQuestSortNumber(string questID)
+{
+            if (string.IsNullOrEmpty(questID)) return -1;
+            // Buscar el último guion bajo y tomar lo después como número
+            int lastUnderscore = questID.LastIndexOf('_');
+            if (lastUnderscore < 0 || lastUnderscore >= questID.Length - 1) return -1;
+            string suffix = questID.Substring(lastUnderscore + 1);
+            if (int.TryParse(suffix, out int num))
+            {
+                return num;
+            }
+            return -1;
+        }
+
+        /// <summary>
+        /// Compara dos questIDs usando orden natural (por número final) con desempate ordinal.
         /// </summary>
+        private static int CompareQuestIDsNatural(string a, string b)
+        {
+            int na = GetQuestSortNumber(a);
+            int nb = GetQuestSortNumber(b);
+            if (na != nb) return na.CompareTo(nb);
+            // Mismo número (o ninguno), desempate ordinal
+            return string.CompareOrdinal(a, b);
+        }
         private List<QuestSO> GetArcQuestsOrdered(string merchantID)
         {
             var result = new List<QuestSO>();
@@ -347,7 +412,7 @@ namespace VillaDelChef.Managers
                 }
             }
 
-            result.Sort((a, b) => string.CompareOrdinal(a.questID, b.questID));
+            result.Sort((a, b) => CompareQuestIDsNatural(a.questID, b.questID));
             return result;
         }
 
@@ -428,13 +493,96 @@ namespace VillaDelChef.Managers
         }
 
         /// <summary>
+        /// Misión final del arco de un comerciante (null si no tiene arco).
+        /// VDC-L3-04: de ella salen la receta y el ingrediente exclusivo del cierre.
+        /// </summary>
+        public QuestSO GetArcClosingQuest(string merchantID)
+        {
+            var ordered = GetArcQuestsOrdered(merchantID);
+            return ordered.Count > 0 ? ordered[ordered.Count - 1] : null;
+        }
+
+        /// <summary>
         /// Verifica si una misión de arco puede aceptarse ahora: no aceptada aún,
         /// orden correlativo respetado, actitud del jugador si la misión la exige,
         /// y nivel del jugador desbloqueado para la receta objetivo.
         /// </summary>
         public bool CanAcceptArcQuest(QuestSO quest, out string reason)
         {
+            return CheckArcOffer(quest, out reason, out _);
+        }
+
+        public static int GetArcRequiredLevel(QuestSO quest)
+        {
+            int level = Mathf.Max(1, quest.requiredLevel);
+            var target = GetQuestRecipe(quest);
+            return target != null ? Mathf.Max(level, target.unlockLevel) : level;
+        }
+
+        private static RecipeSO GetQuestRecipe(QuestSO quest)
+        {
+            if ((quest.questType != QuestType.CookDishes &&
+                 quest.questType != QuestType.DescubrirRecetaExperimentando) ||
+                string.IsNullOrWhiteSpace(quest.targetID)) return null;
+            var recipes = RecipeManager.Instance;
+            return recipes != null
+                ? recipes.GetRecipeByID(quest.targetID)
+                : Resources.Load<RecipeSO>("Recipes/" + quest.targetID);
+        }
+
+        // Start de misiones puede preceder al del tutorial en una partida guardada.
+        internal static bool TutorialBlocksOffers()
+        {
+            var tutorial = TutorialManager.Instance;
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            return tutorial != null && tutorial.isTutorialActive &&
+                (save == null || (!save.tutorialCompleted && save.tutorialStep < (int)TutorialStep.Completed));
+        }
+
+        public static string GetObjectiveText(QuestSO quest, bool preferHint = false)
+        {
+            if (quest.questID == HuertaStoryID && !IsCropsExpansionUnlocked())
+            {
+                var crops = Resources.Load<ExpansionSO>("Expansions/exp_crops");
+                if (crops == null) return "Compra el huerto en el cartel HUERTO.";
+                string action = preferHint ? "Cartel HUERTO" : "Compra la expansión en el cartel HUERTO";
+                return $"{action}: nivel {crops.requiredRestaurantLevel}, {ChileanCurrency.Format(crops.costGold)} y {crops.requiredMasteryStars} ★ de maestría.";
+            }
+            if (quest.questID == "quest_sofia_prestige" && quest.questType == QuestType.EarnCoins)
+                return $"Genera {ChileanCurrency.Format(quest.requiredAmount)} atendiendo a los clientes.";
+            if (quest.questType == QuestType.CookDishes)
+            {
+                if (quest.targetID == "rec_completo_italiano" &&
+                    (quest.questID == "quest_bruno_grill" || quest.questID == "quest_serve_burgers"))
+                    return $"Prepara {quest.requiredAmount} completos italianos a la parrilla.";
+                if (quest.questID == "quest_marina_salmon" && quest.targetID == "rec_salmon_grill")
+                    return $"Prepara {quest.requiredAmount} platos de salmón grill con papa asada.";
+                if (quest.questID == "quest_bake_pizzas" && quest.targetID == "rec_pizza")
+                    return $"Hornea {quest.requiredAmount} pizzas margarita.";
+            }
+            if (quest.questType == QuestType.DescubrirRecetaExperimentando)
+            {
+                var recipe = GetQuestRecipe(quest);
+                if (recipe != null && recipe.discoveryMode == RecipeDiscoveryMode.Automatico)
+                    return $"Cocina y entrega {recipe.recipeName}.";
+            }
+            return preferHint && !string.IsNullOrEmpty(quest.hintText) ? quest.hintText : quest.description;
+        }
+
+        public bool CheckArcOffer(QuestSO quest, out string reason, out int lockedUntilLevel)
+            => EvaluateArcOffer(quest, out reason, out lockedUntilLevel, out _);
+
+        internal bool EvaluateArcOffer(QuestSO quest, out string reason, out int lockedUntilLevel,
+            out bool needsAttitude)
+        {
+            lockedUntilLevel = 0;
+            needsAttitude = false;
             reason = "";
+            if (TutorialBlocksOffers())
+            {
+                reason = "Completa el tutorial para aceptar encargos.";
+                return false;
+            }
             if (quest == null)
             {
                 reason = "No hay misión disponible.";
@@ -459,18 +607,25 @@ namespace VillaDelChef.Managers
                 }
             }
 
-            // Actitud: solo el capítulo final de cada arco pide la actitud preferida.
-            if (quest.requiresSpecificAttitude && playerAttitude != quest.requiredAttitude)
+            if (!HasCompletedPrerequisites(quest))
             {
-                reason = $"Requiere actitud: {GetAttitudeDisplayName(quest.requiredAttitude)}.";
+                reason = "Primero completa las misiones previas.";
                 return false;
             }
 
-            // Nivel: el jugador debe alcanzar el requiredLevel de la misión.
-            int playerLevel = GetPlayerLevel();
-            if (playerLevel < quest.requiredLevel)
+            int required = GetArcRequiredLevel(quest);
+            if (GetPlayerLevel() < required)
             {
-                reason = $"Disponible en nivel {quest.requiredLevel}.";
+                lockedUntilLevel = required;
+                reason = $"Disponible en nivel {required}.";
+                return false;
+            }
+
+            // Actitud: solo el capítulo final de cada arco pide la actitud preferida.
+            if (quest.requiresSpecificAttitude && playerAttitude != quest.requiredAttitude)
+            {
+                needsAttitude = true;
+                reason = $"Requiere actitud: {GetAttitudeDisplayName(quest.requiredAttitude)}.";
                 return false;
             }
 
@@ -494,6 +649,8 @@ namespace VillaDelChef.Managers
                 isAccepted = true
             };
             activeQuests.Add(aq);
+            if (quest.questType == QuestType.UnlockExpansion || CountsPlacedFurniture(quest))
+                SyncOneTimeQuestProgress();
 
             GameEvents.TriggerMerchantMissionStarted(quest.merchantID, quest.questID);
             GameEvents.TriggerQuestProgressMade(QuestType.StartMerchantMission, quest.questID, 1);
@@ -637,9 +794,51 @@ namespace VillaDelChef.Managers
         {
             if (quest == null) return false;
 
-            int minLevel = Mathf.Max(1, quest.requiredLevel);
+            if ((quest.questID == "story_01_abrir" || quest.isPartOfArc) && TutorialBlocksOffers()) return false;
+
+            if (!MeetsLegacyRequirements(quest.questID, playerLevel)) return false;
+
+            // Incluye también el unlockLevel de la receta objetivo: evita activar misiones de cocina
+            // que pidan recetas o estaciones que el jugador aún no puede tener.
+            int minLevel = GetArcRequiredLevel(quest);
             if (playerLevel < minLevel) return false;
 
+            return HasCompletedPrerequisites(quest);
+        }
+
+        private bool MeetsLegacyRequirements(string id, int level)
+        {
+            switch (id)
+            {
+                case "quest_elena_garden":
+                case "quest_harvest_strawberries":
+                    return HasPurchasedExpansion("exp_crops");
+                case "quest_lucas_terrace":
+                    return HasPurchasedExpansion("exp_terrace");
+                case "quest_earn_coins":
+                case "quest_bake_pizzas":
+                case "quest_bruno_grill":
+                    return level >= 2;
+                case "quest_sofia_prestige":
+                case "quest_tomas_flour":
+                    return level >= 3;
+                default:
+                    return true;
+            }
+        }
+
+        private bool HasPurchasedExpansion(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            if (expansionsPurchasedSinceLoad.Contains(id)) return true;
+            // Al cambiar de partida el ExpansionManager puede seguir en la partida anterior.
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (save != null) return save.unlockedExpansions?.Contains(id) == true;
+            return ExpansionManager.Instance != null && ExpansionManager.Instance.IsExpansionUnlocked(id);
+        }
+
+        private bool HasCompletedPrerequisites(QuestSO quest)
+        {
             if (quest.prerequisiteQuestIDs != null)
             {
                 for (int i = 0; i < quest.prerequisiteQuestIDs.Length; i++)
@@ -693,7 +892,7 @@ namespace VillaDelChef.Managers
             cmp = a.sortOrder.CompareTo(b.sortOrder);
             if (cmp != 0) return cmp;
 
-            return string.CompareOrdinal(a.questID ?? string.Empty, b.questID ?? string.Empty);
+            return CompareQuestIDsNatural(a.questID ?? string.Empty, b.questID ?? string.Empty);
         }
 
         private void CountActiveManagedQuests(out int activeHistoria, out int activeNonHistoria)
@@ -773,22 +972,29 @@ namespace VillaDelChef.Managers
                 if (isHistoria)
                 {
                     if (activeHistoria >= MaxActiveHistoriaQuests) continue;
-                    activeQuests.Add(CreateActiveQuest(qSO, null));
                     activeHistoria++;
                     activated++;
                 }
                 else
                 {
                     if (activeNonHistoria >= MaxActiveNonHistoriaQuests) continue;
-                    activeQuests.Add(CreateActiveQuest(qSO, null));
                     activeNonHistoria++;
                     activated++;
                 }
+
+                deferredQuests.TryGetValue(qSO.questID ?? "", out var deferred);
+                activeQuests.Add(CreateActiveQuest(qSO, deferred));
+                if (deferred != null) deferredQuests.Remove(qSO.questID);
 
                 if (activeHistoria >= MaxActiveHistoriaQuests && activeNonHistoria >= MaxActiveNonHistoriaQuests)
                 {
                     break;
                 }
+            }
+
+            if (activated > 0)
+            {
+                SyncOneTimeQuestProgress();
             }
 
             return activated;
@@ -861,17 +1067,13 @@ namespace VillaDelChef.Managers
             }
         }
 
-        private void LoadQuests()
+        private static Dictionary<string, QuestSaveData> IndexSavedQuests(List<QuestSaveData> quests)
         {
-            if (activeQuests == null) activeQuests = new List<ActiveQuest>();
-            activeQuests.Clear();
-            cachedLevelFromEvent = 0;
-
             // Indexar entradas del guardado por questID sin perder progreso si hubiera duplicados.
             var savedDict = new Dictionary<string, QuestSaveData>();
-            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null && SaveManager.Instance.CurrentSave.quests != null)
+            if (quests != null)
             {
-                foreach (var q in SaveManager.Instance.CurrentSave.quests)
+                foreach (var q in quests)
                 {
                     if (q == null || string.IsNullOrEmpty(q.questID)) continue;
                     if (savedDict.TryGetValue(q.questID, out var existing))
@@ -893,8 +1095,20 @@ namespace VillaDelChef.Managers
                     }
                 }
             }
+            return savedDict;
+        }
 
-            if (allQuests == null) return;
+        private Dictionary<string, QuestSaveData> LoadQuests()
+        {
+            if (activeQuests == null) activeQuests = new List<ActiveQuest>();
+            // Arcos y diarias pueden escribir en el guardado durante la propia carga.
+            LoadMerchantRelationshipsFromSave();
+            activeQuests.Clear();
+            cachedLevelFromEvent = 0;
+            deferredQuests.Clear();
+            expansionsPurchasedSinceLoad.Clear();
+            var savedDict = IndexSavedQuests(SaveManager.Instance != null ? SaveManager.Instance.CurrentSave?.quests : null);
+            if (allQuests == null) return savedDict;
 
             var seenIDs = new HashSet<string>();
             var uniqueQuests = new List<QuestSO>();
@@ -951,6 +1165,17 @@ namespace VillaDelChef.Managers
 
                 if (hasSave)
                 {
+                    // Guardados anteriores podían adelantar Tomás o Reputación incluso con progreso.
+                    bool pendingHuerta = System.Array.IndexOf(qSO.prerequisiteQuestIDs ?? System.Array.Empty<string>(), HuertaStoryID) >= 0
+                        && (!savedDict.TryGetValue(HuertaStoryID, out var huerta) || !huerta.isCompleted);
+                    bool pendingLegacy = sData.currentProgress < Mathf.Max(1, qSO.requiredAmount)
+                        && !MeetsLegacyRequirements(qSO.questID, GetPlayerLevel());
+                    if (!sData.isCompleted && (pendingHuerta || pendingLegacy))
+                    {
+                        // Preservar incluso el progreso parcial sin consumir cupo.
+                        deferredQuests[qSO.questID] = sData;
+                        continue;
+                    }
                     bool readyFromSave = sData.currentProgress >= Mathf.Max(1, qSO.requiredAmount);
                     if (sData.isCompleted || sData.currentProgress > 0 || readyFromSave)
                     {
@@ -994,8 +1219,10 @@ namespace VillaDelChef.Managers
             }
 
             // Pasada 3: llenar los cupos libres (1 Historia + 3 no-Historia) desde la cola.
-            FillAvailableQuestSlots(currentLevel);
+            // Si no entraron misiones nuevas, quedan por revisar las restauradas.
+            if (FillAvailableQuestSlots(currentLevel) == 0) SyncOneTimeQuestProgress();
             RaiseQuestsChanged();
+            return savedDict;
         }
 
         /// <summary>
@@ -1009,15 +1236,126 @@ namespace VillaDelChef.Managers
             return q.currentProgress >= required;
         }
 
+        /// <summary>
+        /// Reacciona a un experimento resuelto. Cuando el resultado es Descubierta,
+        /// avanza las misiones de tipo DescubrirRecetaExperimentando cuyo targetID
+        /// coincida con la receta descubierta.
+        /// </summary>
+        private void HandleExperimentResolved(ExperimentEvaluation evaluation)
+        {
+            if (evaluation == null || evaluation.outcome != ExperimentOutcome.Descubierta || evaluation.recipe == null) return;
+            if (evaluation.recipe.discoveryMode == RecipeDiscoveryMode.Automatico) return;
+            GameEvents.TriggerQuestProgressMade(QuestType.DescubrirRecetaExperimentando, evaluation.recipe.recipeID, 1);
+        }
+
+        internal void RecordCookedDish(DishInstance dish)
+        {
+            RegisterDish(dish, null);
+        }
+
+        internal List<string> GetLinkedQuestIDs(DishInstance dish)
+        {
+            if (activeQuests == null || dish == null || dish.recipeData == null ||
+                dish.recipeData.discoveryMode != RecipeDiscoveryMode.Automatico ||
+                !pendingDeliveries.TryGetValue(dish, out var questID)) return null;
+            foreach (var q in activeQuests)
+            {
+                if (IsPendingDishQuest(q, dish.recipeData.recipeID) && q.questData.questID == questID)
+                    return new List<string> { questID };
+            }
+            return null;
+        }
+
+        internal void RestoreDishLinks(DishInstance dish, List<string> ids)
+        {
+            if (ids != null && ids.Count > 0) RegisterDish(dish, ids);
+        }
+
+        private static bool IsPendingDishQuest(ActiveQuest q, string recipeID)
+        {
+            return q != null && q.isAccepted && !q.isCompleted && q.currentProgress == 0 &&
+                q.questData != null && !string.IsNullOrEmpty(q.questData.questID) &&
+                q.questData.questType == QuestType.DescubrirRecetaExperimentando &&
+                q.questData.targetID == recipeID;
+        }
+
+        private void RegisterDish(DishInstance dish, List<string> savedIDs)
+        {
+            if (activeQuests == null || dish == null || dish.recipeData == null ||
+                dish.recipeData.discoveryMode != RecipeDiscoveryMode.Automatico ||
+                pendingDeliveries.TryGetValue(dish, out _)) return;
+
+            // Incluso con varios IDs de un guardado anterior, solo se vincula la primera misión válida.
+            foreach (var q in activeQuests)
+            {
+                if (!IsPendingDishQuest(q, dish.recipeData.recipeID)) continue;
+                if (savedIDs != null && !savedIDs.Contains(q.questData.questID)) continue;
+                pendingDeliveries.Add(dish, q.questData.questID);
+                break;
+            }
+        }
+
+        private void HandleDishDelivered(object instance, object table)
+        {
+            if (!(instance is DishInstance dish) || dish == null ||
+                !pendingDeliveries.TryGetValue(dish, out var questID)) return;
+            pendingDeliveries.Remove(dish);
+            if (!dish.isCooked || dish.recipeData == null ||
+                dish.recipeData.discoveryMode != RecipeDiscoveryMode.Automatico) return;
+
+            ApplyQuestProgress(QuestType.DescubrirRecetaExperimentando, dish.recipeData.recipeID, 1, questID, $"dish_delivery:{dish.GetEntityId()}");
+        }
+
         private void HandleQuestProgress(QuestType type, string targetID, int amount)
         {
+            ApplyQuestProgress(type, targetID, amount, null, null);
+        }
+
+        private void HandleQuestProgressWithOrigin(QuestType type, string targetID, int amount, string originID)
+        {
+            ApplyQuestProgress(type, targetID, amount, null, originID);
+        }
+
+        private bool TryRegisterProgressOrigin(QuestType type, string originID)
+        {
+            if (string.IsNullOrEmpty(originID)) return true;
+
+            string key = $"{(int)type}:{originID}";
+            if (!processedProgressOrigins.Add(key))
+            {
+                return false;
+            }
+
+            processedProgressOriginOrder.Enqueue(key);
+            while (processedProgressOriginOrder.Count > MaxTrackedProgressOrigins)
+            {
+                string oldest = processedProgressOriginOrder.Dequeue();
+                processedProgressOrigins.Remove(oldest);
+            }
+            return true;
+        }
+
+        private void ApplyQuestProgress(QuestType type, string targetID, int amount, string linkedQuestID, string originID = null)
+        {
             if (activeQuests == null) return;
+            if (!TryRegisterProgressOrigin(type, originID))
+            {
+                return;
+            }
+
+            if (type == QuestType.UnlockExpansion && !string.IsNullOrEmpty(targetID) && amount > 0)
+            {
+                // El evento de compra precede a la escritura de unlockedExpansions.
+                expansionsPurchasedSinceLoad.Add(targetID);
+                if (targetID == "exp_crops" || targetID == "exp_terrace") FillAvailableQuestSlots(GetPlayerLevel());
+            }
 
             for (int i = 0; i < activeQuests.Count; i++)
             {
                 var q = activeQuests[i];
                 if (q == null || !q.isAccepted || q.isCompleted || q.questData == null) continue;
 
+                if (linkedQuestID != null && (!IsPendingDishQuest(q, targetID) || q.questData.questID != linkedQuestID)) continue;
                 if (q.questData.questType == type)
                 {
                     if (string.IsNullOrEmpty(q.questData.targetID) || q.questData.targetID == targetID)
@@ -1025,7 +1363,12 @@ namespace VillaDelChef.Managers
                         bool wasReady = IsReadyToClaim(q);
                         int required = Mathf.Max(1, q.questData.requiredAmount);
 
-                        if (type == QuestType.ReachRecipeStars || type == QuestType.ReachTotalMasteryStars)
+                        // Construir también emite BuyFurniture al mover el mismo mueble.
+                        if (CountsPlacedFurniture(q.questData))
+                        {
+                            q.currentProgress = Mathf.Max(q.currentProgress, CountPlacedFurniture(q.questData));
+                        }
+                        else if (type == QuestType.ReachRecipeStars || type == QuestType.ReachTotalMasteryStars)
                         {
                             q.currentProgress = Mathf.Max(q.currentProgress, amount);
                         }
@@ -1042,6 +1385,7 @@ namespace VillaDelChef.Managers
                         {
                             GameEvents.TriggerQuestReadyToClaim(q.questData);
                         }
+                        if (linkedQuestID != null) break;
                     }
                 }
             }
@@ -1113,6 +1457,13 @@ namespace VillaDelChef.Managers
                     AddMerchantRelationship(arcKey, 2);
                     arcJustCompleted = true;
                     completedArcMerchantKey = arcKey;
+
+                    // story_14_arcos (CompleteMerchantMission): al cerrar un arco de comerciante
+                    // se emite progreso. Solo arcos con merchantID (excluye historias_restaurante).
+                    if (!string.IsNullOrEmpty(q.merchantID))
+                    {
+                        GameEvents.TriggerQuestProgressMade(QuestType.CompleteMerchantMission, completedArcMerchantKey, 1);
+                    }
                 }
 
                 GameEvents.TriggerCharacterStoryProgressed(arcKey, merchantStoryChapters[arcKey]);
@@ -1130,9 +1481,10 @@ namespace VillaDelChef.Managers
                 }
             }
 
-            if (q.questData.unlockedRecipeReward != null && RecipeManager.Instance != null)
+            RecipeSO visibleReward = ResolveVisibleRecipeReward(q.questData.unlockedRecipeReward);
+            if (visibleReward != null && RecipeManager.Instance != null)
             {
-                RecipeManager.Instance.UnlockRecipe(q.questData.unlockedRecipeReward.recipeID);
+                RecipeManager.Instance.UnlockRecipe(visibleReward.recipeID);
             }
 
             // VDC-L3-01: actualizar progreso de encargos diarios y otorgar bono de racha al completar las 3.
@@ -1169,6 +1521,44 @@ namespace VillaDelChef.Managers
             }
         }
 
+        private static readonly Dictionary<string, string> HiddenRecipeRewardRedirects =
+            new Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase)
+            {
+                { "rec_mote_con_huesillos", "rec_mote_huesillos" }
+            };
+
+        /// <summary>
+        /// R5: una recompensa de misión nunca debe entregar una receta hiddenInV1, porque
+        /// por contrato V1 no entra en la carta ni en pedidos. Se redirige a su gemela visible.
+        /// </summary>
+        public static RecipeSO ResolveVisibleRecipeReward(RecipeSO reward)
+        {
+            if (reward == null || !reward.hiddenInV1) return reward;
+
+            if (!string.IsNullOrEmpty(reward.recipeID) &&
+                HiddenRecipeRewardRedirects.TryGetValue(reward.recipeID, out string mappedID) &&
+                !string.IsNullOrEmpty(mappedID))
+            {
+                RecipeSO mapped = Resources.Load<RecipeSO>($"Recipes/{mappedID}");
+                if (mapped != null && !mapped.hiddenInV1) return mapped;
+            }
+
+            if (!string.IsNullOrWhiteSpace(reward.recipeName))
+            {
+                RecipeSO[] candidates = Resources.LoadAll<RecipeSO>("Recipes");
+                for (int i = 0; i < candidates.Length; i++)
+                {
+                    RecipeSO candidate = candidates[i];
+                    if (candidate == null || candidate.hiddenInV1) continue;
+                    if (string.Equals(candidate.recipeName, reward.recipeName, System.StringComparison.OrdinalIgnoreCase))
+                        return candidate;
+                }
+            }
+
+            Debug.LogWarning($"[QuestManager] Recompensa de receta oculta sin equivalente visible: {reward.recipeID}");
+            return null;
+        }
+
         /// <summary>
         /// VDC-L3-04: construye el mensaje de esquina al cerrar el arco de un comerciante
         /// cuando la misión de cierre define una receta o ingrediente exclusivo.
@@ -1185,9 +1575,10 @@ namespace VillaDelChef.Managers
 
             if (closingQuest.unlockedRecipeReward != null)
             {
-                string recipeName = !string.IsNullOrWhiteSpace(closingQuest.unlockedRecipeReward.recipeName)
-                    ? closingQuest.unlockedRecipeReward.recipeName.Trim()
-                    : closingQuest.unlockedRecipeReward.recipeID;
+                RecipeSO visibleReward = ResolveVisibleRecipeReward(closingQuest.unlockedRecipeReward);
+                string recipeName = !string.IsNullOrWhiteSpace(visibleReward.recipeName)
+                    ? visibleReward.recipeName.Trim()
+                    : visibleReward.recipeID;
                 if (!string.IsNullOrWhiteSpace(recipeName))
                 {
                     return $"¡Arco de {merchantName} completado! Receta exclusiva desbloqueada: {recipeName}.";
@@ -1196,8 +1587,8 @@ namespace VillaDelChef.Managers
 
             if (!string.IsNullOrWhiteSpace(closingQuest.targetID))
             {
-                IngredientSO ing = Resources.Load<IngredientSO>($"Ingredients/{closingQuest.targetID}")
-                                ?? Resources.Load<IngredientSO>(closingQuest.targetID);
+                IngredientSO ing = (Resources.Load<IngredientSO>($"Ingredients/{closingQuest.targetID}") is var ingredientSORef && ingredientSORef != null ? ingredientSORef
+                                : Resources.Load<IngredientSO>(closingQuest.targetID));
                 if (ing != null)
                 {
                     string ingName = !string.IsNullOrWhiteSpace(ing.ingredientName) ? ing.ingredientName.Trim() : ing.ingredientID;
@@ -1290,7 +1681,7 @@ namespace VillaDelChef.Managers
 
         /// <summary>
         /// Calcula el bono de oro por completar las 3 misiones diarias del día:
-        /// 50 * racha con tope máximo de 500.
+        /// 2000 * racha con tope máximo de 20000.
         /// </summary>
         public static int CalculateDailyStreakBonus(int streak)
         {
@@ -1320,6 +1711,28 @@ namespace VillaDelChef.Managers
         /// </summary>
         public static List<QuestSO> SelectDailyQuests(IReadOnlyList<QuestSO> pool, int playerLevel, int seed, int count = DailyQuestsPerDay)
         {
+            return SelectDailyQuests(pool, playerLevel, seed, count, cropsExpansionUnlocked: true, cityAccessAllowed: true);
+        }
+
+        /// <summary>
+        /// Variante con estado del huerto: si <paramref name="cropsExpansionUnlocked"/> es false,
+        /// las diarias de cosecha (<see cref="QuestType.HarvestCrops"/>) no entran al sorteo porque
+        /// no pueden completarse sin la expansión exp_crops. La historia no cambia: story_04_huerta
+        /// sigue exigiéndose por nivel como hasta ahora.
+        /// </summary>
+        public static List<QuestSO> SelectDailyQuests(IReadOnlyList<QuestSO> pool, int playerLevel, int seed, int count, bool cropsExpansionUnlocked)
+        {
+            return SelectDailyQuests(pool, playerLevel, seed, count, cropsExpansionUnlocked, cityAccessAllowed: true);
+        }
+
+        /// <summary>
+        /// Variante completa del sorteo: además del huerto, respeta el acceso a la ciudad.
+        /// Si <paramref name="cityAccessAllowed"/> es false (CityAccessConfig bloqueada),
+        /// las diarias con interacción de mundo de comerciante (<see cref="IsCityBoundDailyQuest"/>)
+        /// no entran al pool porque no pueden completarse sin entrar a 05_Vicuna.
+        /// </summary>
+        public static List<QuestSO> SelectDailyQuests(IReadOnlyList<QuestSO> pool, int playerLevel, int seed, int count, bool cropsExpansionUnlocked, bool cityAccessAllowed)
+        {
             var result = new List<QuestSO>();
             if (pool == null || count <= 0) return result;
 
@@ -1332,14 +1745,16 @@ namespace VillaDelChef.Managers
                 var qSO = pool[i];
                 if (qSO == null || string.IsNullOrEmpty(qSO.questID)) continue;
                 if (GetEffectiveCategory(qSO) != QuestCategory.Diaria) continue;
-                if (Mathf.Max(1, qSO.requiredLevel) > effectiveLevel) continue;
+                if (GetArcRequiredLevel(qSO) > effectiveLevel) continue;
+                if (!cropsExpansionUnlocked && IsHarvestDailyQuest(qSO)) continue;
+                if (!cityAccessAllowed && IsCityBoundDailyQuest(qSO)) continue;
                 if (!seenIDs.Add(qSO.questID)) continue;
                 eligible.Add(qSO);
             }
 
             if (eligible.Count == 0) return result;
 
-            eligible.Sort((a, b) => string.CompareOrdinal(a.questID, b.questID));
+            eligible.Sort((a, b) => CompareQuestIDsNatural(a.questID, b.questID));
 
             var rng = new System.Random(seed);
             for (int i = eligible.Count - 1; i > 0; i--)
@@ -1357,6 +1772,184 @@ namespace VillaDelChef.Managers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Cuenta cuántos arcos de comerciantes están completamente cerrados.
+        /// Excluye arcos sin merchantID (p. ej. historias_restaurante).
+        /// </summary>
+        private int CountCompletedMerchantArcs()
+        {
+            if (allQuests == null) return 0;
+
+            var arcTotals = new Dictionary<string, int>();
+            var arcCompleted = new Dictionary<string, int>();
+            for (int i = 0; i < allQuests.Count; i++)
+            {
+                var qSO = allQuests[i];
+                if (qSO == null || !qSO.isPartOfArc) continue;
+                if (string.IsNullOrEmpty(qSO.merchantID)) continue;
+
+                string arcKey = string.IsNullOrEmpty(qSO.parentArcID) ? qSO.merchantID : qSO.parentArcID;
+                if (string.IsNullOrEmpty(arcKey)) continue;
+                arcKey = arcKey.ToLowerInvariant();
+
+                int total = 0;
+                arcTotals.TryGetValue(arcKey, out total);
+                arcTotals[arcKey] = total + 1;
+
+                int done = 0;
+                arcCompleted.TryGetValue(arcKey, out done);
+                if (IsQuestCompleted(qSO.questID))
+                {
+                    done++;
+                }
+                arcCompleted[arcKey] = done;
+            }
+
+            int completedArcs = 0;
+            foreach (var kv in arcTotals)
+            {
+                int done = 0;
+                arcCompleted.TryGetValue(kv.Key, out done);
+                if (kv.Value > 0 && done >= kv.Value)
+                {
+                    completedArcs++;
+                }
+            }
+
+            return completedArcs;
+        }
+
+        private static bool CountsPlacedFurniture(QuestSO quest)
+        {
+            return quest.questType == QuestType.BuyFurniture &&
+                ((quest.questID == "quest_lucas_01" && quest.targetID == "table_bistro_small") ||
+                 (quest.questID == "quest_amelia_01" && quest.targetID == "table_round") ||
+                 (quest.questID == "quest_lucas_02" && quest.targetID == "kitchen_worktop"));
+        }
+
+        private static int CountPlacedFurniture(QuestSO quest)
+        {
+            int count = 0;
+            int required = Mathf.Max(1, quest.requiredAmount);
+            foreach (var item in Object.FindObjectsByType<GridObject>(FindObjectsInactive.Exclude))
+            {
+                if (item.IsBeingDestroyed || item.furnitureData == null ||
+                    item.furnitureData.furnitureID != quest.targetID) continue;
+                if (++count >= required) break;
+            }
+            return count;
+        }
+
+        /// <summary>Recupera hitos anteriores al ingreso en el diario.</summary>
+        private void SyncOneTimeQuestProgress()
+        {
+            if (activeQuests == null) return;
+
+            int completedArcs = CountCompletedMerchantArcs();
+
+            bool changed = false;
+            for (int i = 0; i < activeQuests.Count; i++)
+            {
+                var q = activeQuests[i];
+                if (q == null || q.questData == null || q.isCompleted || !q.isAccepted) continue;
+                int targetProgress;
+                if (q.questData.questType == QuestType.StartMerchantMission)
+                {
+                    // En partidas antiguas el encargo pudo aceptarse antes de entrar la historia.
+                    var target = FindActiveQuest(q.questData.targetID);
+                    if (target == null || (!target.isAccepted && !target.isCompleted)) continue;
+                    targetProgress = 1;
+                }
+                else if (q.questData.questType == QuestType.UnlockExpansion)
+                {
+                    // La terraza de story_09 y el huerto de Lucas solo se compran una vez.
+                    if (!HasPurchasedExpansion(q.questData.targetID)) continue;
+                    targetProgress = 1;
+                }
+                else if (CountsPlacedFurniture(q.questData))
+                {
+                    targetProgress = CountPlacedFurniture(q.questData);
+                }
+                else if (q.questData.questType == QuestType.ReachTotalMasteryStars)
+                {
+                    var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+                    targetProgress = Mathf.Min(RecipeMasteryManager.TotalStarsForSave(save), Mathf.Max(1, q.questData.requiredAmount));
+                }
+                else if (q.questData.questType == QuestType.CompleteMerchantMission)
+                {
+                    targetProgress = Mathf.Min(completedArcs, Mathf.Max(1, q.questData.requiredAmount));
+                }
+                else continue;
+
+                if (q.currentProgress < targetProgress)
+                {
+                    bool wasReady = IsReadyToClaim(q);
+                    q.currentProgress = targetProgress;
+                    changed = true;
+                    if (!wasReady && IsReadyToClaim(q))
+                    {
+                        GameEvents.TriggerQuestReadyToClaim(q.questData);
+                    }
+                }
+            }
+
+            if (changed)
+            {
+                SyncToSave();
+            }
+        }
+
+        /// <summary>
+        /// ¿Es una misión diaria cuyo objetivo es cosechar? (no puede completarse sin huerto).
+        /// </summary>
+        public static bool IsHarvestDailyQuest(QuestSO quest)
+        {
+            return quest != null
+                && GetEffectiveCategory(quest) == QuestCategory.Diaria
+                && quest.questType == QuestType.HarvestCrops;
+        }
+
+        /// <summary>
+        /// ¿Es una diaria que exige interacción de mundo con un comerciante en la ciudad?
+        /// Con <see cref="VillaDelChef.Core.CityAccessConfig"/> bloqueada no se sortea.
+        /// Las misiones de arco normales no se ven afectadas: se aceptan por teléfono (R12);
+        /// esta clasificación es solo para encargos diarios y es conservadora: el pool
+        /// canónico actual (12 diarias de cocina/servicio/cosecha) no tiene ninguna.
+        /// </summary>
+        public static bool IsCityBoundDailyQuest(QuestSO quest)
+        {
+            if (quest == null || quest.category != QuestCategory.Diaria) return false;
+
+            switch (quest.questType)
+            {
+                case QuestType.StartMerchantMission:
+                case QuestType.CompleteMerchantMission:
+                case QuestType.UnlockMerchantRecipe:
+                case QuestType.ImproveMerchantRelationship:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        /// <summary>
+        /// ¿Está desbloqueada la expansión del huerto (exp_crops)? Consulta ExpansionManager
+        /// y, como respaldo, la lista persistida en el guardado.
+        /// </summary>
+        public static bool IsCropsExpansionUnlocked()
+        {
+            if (Instance != null && Instance.expansionsPurchasedSinceLoad.Contains("exp_crops")) return true;
+            if (ExpansionManager.Instance != null && ExpansionManager.Instance.IsExpansionUnlocked("exp_crops"))
+            {
+                return true;
+            }
+
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            return save != null
+                && save.unlockedExpansions != null
+                && save.unlockedExpansions.Contains("exp_crops");
         }
 
         /// <summary>
@@ -1397,17 +1990,27 @@ namespace VillaDelChef.Managers
         /// </summary>
         public IReadOnlyList<QuestSO> EnsureDailyQuestsForDay(int gameDay, int? seedOverride = null)
         {
+            return EnsureDailyQuests(gameDay, seedOverride, null);
+        }
+
+        private IReadOnlyList<QuestSO> EnsureDailyQuests(int gameDay, int? seedOverride,
+            Dictionary<string, QuestSaveData> loadedQuests)
+        {
             int targetDay = Mathf.Max(1, gameDay);
             if (activeQuests == null) activeQuests = new List<ActiveQuest>();
 
             var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            Dictionary<string, QuestSaveData> sameDayProgress = null;
             if (save != null)
             {
                 if (save.dailyQuestIDs == null) save.dailyQuestIDs = new List<string>();
                 if (save.dailyCompletedQuestIDs == null) save.dailyCompletedQuestIDs = new List<string>();
 
+                bool sameDay = save.dailyQuestsDay == targetDay;
+                bool hasDailyIds = save.dailyQuestIDs.Count > 0;
+
                 // Mismo día ya sorteado: restaurar/asegurar presencia sin volver a sortear.
-                if (save.dailyQuestsDay == targetDay && save.dailyQuestIDs.Count > 0)
+                if (sameDay && hasDailyIds)
                 {
                     var restored = new List<QuestSO>();
                     bool addedAny = false;
@@ -1438,23 +2041,38 @@ namespace VillaDelChef.Managers
                     return restored.AsReadOnly();
                 }
 
-                // Nuevo día: si se saltó un día sin completar las 3 diarias, la racha vuelve a 0.
-                if (save.dailyStreak > 0 && save.lastDailyStreakDay > 0 && targetDay > save.lastDailyStreakDay + 1)
+                // Mismo día pero IDs vacíos (estado inconsistente): regenerar sorteo sin
+                // borrar progreso ni permitir volver a cobrar el bono del mismo día.
+                if (sameDay)
                 {
-                    save.dailyStreak = 0;
+                    sameDayProgress = loadedQuests ?? IndexSavedQuests(save.quests);
                 }
+                else
+                {
+                    // Nuevo día: si se saltó un día sin completar las 3 diarias, la racha vuelve a 0.
+                    if (save.dailyStreak > 0 && save.lastDailyStreakDay > 0 && targetDay > save.lastDailyStreakDay + 1)
+                    {
+                        save.dailyStreak = 0;
+                    }
 
-                save.dailyQuestIDs.Clear();
-                save.dailyCompletedQuestIDs.Clear();
-                save.dailyBonusClaimedToday = false;
-                save.dailyQuestsDay = targetDay;
+                    save.dailyQuestIDs.Clear();
+                    save.dailyCompletedQuestIDs.Clear();
+                    save.dailyBonusClaimedToday = false;
+                    save.dailyQuestsDay = targetDay;
+                }
             }
 
             // Remover las diarias del día anterior para que el nuevo día arranque limpio.
             activeQuests.RemoveAll(aq => aq != null && aq.questData != null && GetEffectiveCategory(aq.questData) == QuestCategory.Diaria);
 
             int seed = seedOverride ?? ComputeDailySeed(targetDay);
-            var selected = SelectDailyQuests(allQuests, GetPlayerLevel(), seed, DailyQuestsPerDay);
+            var selected = SelectDailyQuests(
+                allQuests,
+                GetPlayerLevel(),
+                seed,
+                DailyQuestsPerDay,
+                IsCropsExpansionUnlocked(),
+                CityAccessConfig.IsCityAccessAllowed(out _));
 
             for (int i = 0; i < selected.Count; i++)
             {
@@ -1463,7 +2081,16 @@ namespace VillaDelChef.Managers
                 {
                     save.dailyQuestIDs.Add(qSO.questID);
                 }
-                activeQuests.Add(CreateActiveQuest(qSO, null));
+
+                QuestSaveData savedQuest = null;
+                sameDayProgress?.TryGetValue(qSO.questID, out savedQuest);
+                ActiveQuest aq = CreateActiveQuest(qSO, savedQuest);
+                if (save != null && save.dailyCompletedQuestIDs != null && save.dailyCompletedQuestIDs.Contains(qSO.questID))
+                {
+                    aq.isCompleted = true;
+                    aq.currentProgress = Mathf.Max(1, qSO.requiredAmount);
+                }
+                activeQuests.Add(aq);
             }
 
             SyncToSave();
@@ -1577,6 +2204,7 @@ namespace VillaDelChef.Managers
                     SaveManager.Instance.CurrentSave.quests = new List<QuestSaveData>();
                 }
                 SaveManager.Instance.CurrentSave.quests.Clear();
+                SaveManager.Instance.CurrentSave.quests.AddRange(deferredQuests.Values);
                 if (activeQuests != null)
                 {
                     foreach (var q in activeQuests)

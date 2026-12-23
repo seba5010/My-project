@@ -459,7 +459,8 @@ namespace VillaDelChef.Core.Editor.Tests
                 // En EditMode el OnEnable del EventSystem puede no haberse ejecutado
                 // todavía; el registro es el mismo que hace Unity al entrar en Play.
                 var registryField = typeof(EventSystem).GetField("m_EventSystems", BindingFlags.Static | BindingFlags.NonPublic);
-                var registry = registryField?.GetValue(null) as List<EventSystem>;
+                Assert.IsNotNull(registryField, "EventSystem.m_EventSystems not found");
+                var registry = registryField.GetValue(null) as List<EventSystem>;
                 if (registry != null && !registry.Contains(eventSystem)) registry.Add(eventSystem);
                 EventSystem.current = eventSystem;
                 eventSystem.SetSelectedGameObject(inputObject);

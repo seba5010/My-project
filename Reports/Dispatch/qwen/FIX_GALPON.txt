@@ -1,0 +1,6 @@
+TAREA FIX_GALPON.
+Un test falla con: 'No debe quedar galpon_huerto en 05_Vicuna.' El test revisa que NINGUN GameObject de la escena contenga 'galpon_huerto' en su nombre (es la limpieza de un huerto antiguo).
+El generador crea objetos interiores de manzana. Uno de los tiles usa el sprite galpon_huerto (variable shed) y por eso el GameObject se llama Interior_galpon_huerto.
+Otro test cuenta los techos por el prefijo de nombre 'Interior_tejado_manzana_' y los puestos por 'Interior_puesto_', asi que esos nombres NO deben cambiar.
+@Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilder.VicunaCity2026.cs:2062-2088
+Pide: cambio minimo dentro de Place para que SOLO el objeto creado con el tile shed se llame Interior_galpon_patio, y todos los demas conserven Interior_ + tile.sprite.name. Mantener el sprite. Da el diff exacto con las lineas completas.

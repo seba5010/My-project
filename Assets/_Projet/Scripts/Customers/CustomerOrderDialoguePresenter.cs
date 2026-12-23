@@ -150,7 +150,7 @@ namespace VillaDelChef.Customers
             archetypeCandidates.Clear();
             generalCandidates.Clear();
             if (!string.IsNullOrWhiteSpace(authoredStoryText)) storyCandidates.Add(authoredStoryText);
-            catalog?.CollectCandidates(
+            if (catalog != null) catalog.CollectCandidates(
                 dialogueEvent,
                 archetype,
                 storyId,
