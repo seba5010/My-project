@@ -1,0 +1,83 @@
+VillaDelChef.Core.Editor.CharacterAndRestaurantVisualRegressionTests.PrologueSelector_RendersEverySelectableCharacterPreview
+    Expected: property Count equal to 34
+  But was:  33
+
+VillaDelChef.Core.Editor.VsBloqueoEditModeTests.MultiplayerManager_HandshakeVsBloqueado_NoIniciaPartida
+    Target null para reflexión.
+  Expected: not null
+  But was:  null
+
+VillaDelChef.Core.Editor.VsBloqueoEditModeTests.MultiplayerManager_HandshakeVsDesbloqueadoQa_IniciaPartida
+    Target null para reflexión.
+  Expected: not null
+  But was:  null
+
+VillaDelChef.EditorTests.CocinaUiEditModeTests.PhoneOpening_ClosesCookStationUI
+  System.MissingFieldException : Field 'VillaDelChef.UI.PhoneUIController.Instance' not found.
+VillaDelChef.EditorTests.EconomiaDecisionesEditModeTests.Paciencia_SeMultiplicaPor0_6_MientrasLaCocinaTrabajaElPedido
+    Cuando la cocina trabaja el pedido del cliente, la paciencia debe decaer al 60% del decaimiento base.
+  Expected: 0.60000002384185791d +/- 9.9999997473787516E-05d
+  But was:  1.0d
+
+VillaDelChef.EditorTests.JornadaGuardadosEditModeTests.LoadClock(True,0)
+  Method is not public
+VillaDelChef.EditorTests.PanelPersonalEditModeTests.CloseByEscapeRouter_Dimmer_AndOnDisable_NeverLeavesHudBlocker
+  SetUp :   PauseMenuUI.IsPaused backing field not found
+  Expected: not null
+  But was:  null
+
+TearDown :   PauseMenuUI.IsPaused backing field not found
+  Expected: not null
+  But was:  null
+
+VillaDelChef.EditorTests.PanelPersonalEditModeTests.Coexistence_BlockedByPauseBuildPhoneKitchen_AndClosesSiblingHudPanels
+  SetUp :   PauseMenuUI.IsPaused backing field not found
+  Expected: not null
+  But was:  null
+
+TearDown :   PauseMenuUI.IsPaused backing field not found
+  Expected: not null
+  But was:  null
+
+VillaDelChef.EditorTests.PanelPersonalEditModeTests.DismissHelper_DespawnsWorkerAndReleasesTableAndDishReservations
+  SetUp :   PauseMenuUI.IsPaused backing field not found
+  Expected: not null
+  But was:  null
+
+TearDown :   PauseMenuUI.IsPaused backing field not found
+  Expected: not null
+  But was:  null
+
+VillaDelChef.EditorTests.PanelPersonalEditModeTests.OpenWithoutHelper_OpensSelectionWithoutWhitePlaceholders_AndNoTruncatedTexts
+  SetUp :   PauseMenuUI.IsPaused backing field not found
+  Expected: not null
+  But was:  null
+
+TearDown :   PauseMenuUI.IsPaused backing field not found
+  Expected: not null
+  But was:  null
+
+VillaDelChef.EditorTests.PizarraComandasEditModeTests.T3_ClosedBoard_DoesNotBlockHud_AndCloseWorksByButtonDimmerAndEscapeRouter
+    Expected: False
+  But was:  True
+
+VillaDelChef.EditorTests.RecetasMaestriaEditModeTests.T3_ClientMenu_HidesApplianceRecipesWithoutAppliance_AndShowsWhenPlaced
+    Expected: True
+  But was:  False
+
+VillaDelChef.EditorTests.RecetasMaestriaEditModeTests.T4_VendorRecipePurchase_UnlocksWithoutRecipeManagerAndBlocksDoubleCharge
+    Expected: 400
+  But was:  250400
+
+VillaDelChef.EditorTools.AlcanceLanzamientoEditModeTests.Reanudar_PartidaNuevaONombreVacio_NoRompeIntroNiLanza
+  System.Reflection.TargetParameterCountException : Incorrect number of parameters specified for TestCase
+VillaDelChef.EditorTools.AlcanceLanzamientoEditModeTests.Reanudar_PartidaNuevaONombreVacio_NoRompeIntroNiLanza
+  System.Reflection.TargetParameterCountException : Incorrect number of parameters specified for TestCase
+VillaDelChef.EditorTools.AlcanceLanzamientoEditModeTests.Reanudar_PartidaNuevaONombreVacio_NoRompeIntroNiLanza
+  System.Reflection.TargetParameterCountException : Incorrect number of parameters specified for TestCase
+VillaDelChef.EditorTools.AlcanceLanzamientoEditModeTests.Reanudar_PartidaNuevaONombreVacio_NoRompeIntroNiLanza
+  System.Reflection.TargetParameterCountException : Incorrect number of parameters specified for TestCase
+VillaDelChef.EditorTools.AlcanceLanzamientoEditModeTests.Reanudar_PartidaNuevaONombreVacio_NoRompeIntroNiLanza
+  System.Reflection.TargetParameterCountException : Incorrect number of parameters specified for TestCase
+VillaDelChef.EditorTools.AlcanceLanzamientoEditModeTests.Reanudar_PartidaNuevaONombreVacio_NoRompeIntroNiLanza
+  System.Reflection.TargetParameterCountException : Incorrect number of parameters specified for TestCase

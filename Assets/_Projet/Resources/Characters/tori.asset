@@ -15,10 +15,10 @@ MonoBehaviour:
   characterID: tori
   displayName: Tori
   selectableAsPlayer: 1
-  selectableAsHelper: 0
+  selectableAsHelper: 1
   canAppearAsCustomer: 1
   normalPreview: {fileID: 21300000, guid: 4143598fa7d319048e2c55df8271b4c0, type: 3}
-  blackChefPreview: {fileID: 2823290622376834213, guid: 1b0e5ffbd1fafe24d8f2cfc8e70ab6a8, type: 3}
+  blackChefPreview: {fileID: 21300000, guid: cf269acc526c4df0a0652fa6ca5942a9, type: 3}
   whiteChefPreview: {fileID: 21300000, guid: 54c6e3a95dc7cdfc807245754aae4384, type: 3}
   portrait: {fileID: 21300000, guid: 4143598fa7d319048e2c55df8271b4c0, type: 3}
   menuIdleSolePixels: {x: 4, y: 4}

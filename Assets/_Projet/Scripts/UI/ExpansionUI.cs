@@ -232,7 +232,9 @@ namespace VillaDelChef.UI
             }
 
             bool sellable = ExpansionCatalogGate.IsSellable(currentExpansion.expansionID);
-            bool canUnlock = sellable && levelMet && coinsMet && starsMet;
+            bool alreadyUnlocked = ExpansionManager.Instance != null &&
+                ExpansionManager.Instance.IsExpansionUnlocked(currentExpansion.expansionID);
+            bool canUnlock = !alreadyUnlocked && sellable && levelMet && coinsMet && starsMet;
             if (unlockButton != null)
             {
                 // SetupButton fuerza interactable = true: debe ejecutarse ANTES de aplicar el gate.
@@ -242,7 +244,11 @@ namespace VillaDelChef.UI
 
             if (unlockButtonText != null)
             {
-                if (!sellable)
+                if (alreadyUnlocked)
+                {
+                    unlockButtonText.text = "✓ Ya Desbloqueada";
+                }
+                else if (!sellable)
                 {
                     unlockButtonText.text = "🔒 Próximamente";
                 }
@@ -260,7 +266,8 @@ namespace VillaDelChef.UI
                 }
                 else
                 {
-                    unlockButtonText.text = warning != null ? "Confirmar compra" : "✨ ¡Desbloquear Zona!";
+                    unlockButtonText.text = warning != null && ExpansionManager.Instance.CashConfirmation.Blocked ? "Revisar saldo"
+                        : warning != null ? "Confirmar compra" : "✨ ¡Desbloquear Zona!";
                 }
                 UIFontHelper.ApplyCozyStyle(unlockButtonText, 16, Color.white, true);
                 unlockButtonText.raycastTarget = false;

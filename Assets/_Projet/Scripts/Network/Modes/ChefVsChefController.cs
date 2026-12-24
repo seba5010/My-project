@@ -28,7 +28,13 @@ namespace VillaDelChef.Network.Modes
         /// pero ese vs no se podra implementar hasta que la jugabilidad del juego sea 100% coherente en si porfavor"
         /// El modo VS está condicionado a la certificación total de coherencia de la jugabilidad base.
         /// </summary>
-        public static bool QaPlaytestUnlockEnabled { get; set; } = false;
+        public static bool CanPlaytestVs => Application.isEditor || Debug.isDebugBuild;
+        private static bool qaPlaytestUnlockEnabled;
+        public static bool QaPlaytestUnlockEnabled
+        {
+            get => CanPlaytestVs && qaPlaytestUnlockEnabled;
+            set => qaPlaytestUnlockEnabled = value && CanPlaytestVs;
+        }
         public static bool IsVsModeUnlocked => QaPlaytestUnlockEnabled;
         public const string VsLockedReason = "El modo competitivo VS (Batalla de Ventas) requiere certificación 100% de la jugabilidad base antes de su habilitación.";
 

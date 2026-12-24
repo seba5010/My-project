@@ -94,6 +94,7 @@ namespace VillaDelChef.UI
             GameEvents.OnRecipeMasteryUpgraded += HandleMasteryUpgraded;
             GameEvents.OnCustomerServed += HandleCustomerServed;
             GameEvents.OnDishReady += HandleDishReady;
+            GameEvents.OnProductionBatchRecorded += HandleProductionBatchRecorded;
             GameEvents.OnLevelUp += HandleLevelUp;
         }
 
@@ -102,6 +103,7 @@ namespace VillaDelChef.UI
             GameEvents.OnRecipeMasteryUpgraded -= HandleMasteryUpgraded;
             GameEvents.OnCustomerServed -= HandleCustomerServed;
             GameEvents.OnDishReady -= HandleDishReady;
+            GameEvents.OnProductionBatchRecorded -= HandleProductionBatchRecorded;
             GameEvents.OnLevelUp -= HandleLevelUp;
         }
 
@@ -116,6 +118,11 @@ namespace VillaDelChef.UI
         }
 
         private void HandleDishReady(object dishInstance)
+        {
+            if (IsOpen) RefreshUI();
+        }
+
+        private void HandleProductionBatchRecorded(string recipeID)
         {
             if (IsOpen) RefreshUI();
         }
@@ -166,7 +173,8 @@ namespace VillaDelChef.UI
                 }
                 SetBackdropActive(IsOpen);
             }
-            Close();
+            // Si se creó y abrió en el mismo clic, Start no debe cerrarlo (el primer toque no hacía nada).
+            if (!openedOnce) Close();
         }
 
         private void Update()
@@ -395,9 +403,12 @@ namespace VillaDelChef.UI
             backdrop.SetActive(active);
         }
 
+        private bool openedOnce;
+
         public void Open()
         {
             if (IsBlockedByPhoneOrTutorial()) return;
+            openedOnce = true;
 
             EnsureCanvasIntegrity();
             EnsureLayoutIntegrity();
@@ -497,7 +508,9 @@ namespace VillaDelChef.UI
                 // Limpiar tarjetas anteriores
                 for (int i = listContainer.childCount - 1; i >= 0; i--)
                 {
-                    Destroy(listContainer.GetChild(i).gameObject);
+                    GameObject child = listContainer.GetChild(i).gameObject;
+                    if (Application.isPlaying) Destroy(child);
+                    else DestroyImmediate(child);
                 }
 
                 var recipes = RecipeManager.Instance.allRecipes;
@@ -644,7 +657,7 @@ namespace VillaDelChef.UI
             string stateBadge = stars >= 5 
                 ? "<color=#55FF55>[¡DOMINADO!]</color>" 
                 : (stars > 0 ? $"<color=#88CCFF>[Progreso {stars}★]</color>" : "<color=#DDAA77>[Sin Estrellas]</color>");
-            titleText.text = $"<b>{dishName}</b>  <color=#FFD700>{starString}</color> {stateBadge}";
+            titleText.text = $"{dishName}  <color=#FFD700>{starString}</color> {stateBadge}";
             UIFontHelper.ApplyCozyStyle(titleText, 16, Color.white, true);
             titleText.alignment = TextAnchor.MiddleLeft;
             titleText.raycastTarget = false;
@@ -832,6 +845,7 @@ namespace VillaDelChef.UI
 
             var ui = modalGO.AddComponent<RecipeMasteryUI>();
             ui.panelRoot = modalGO;
+            ui.openedOnce = true; // nace abierto: Start no debe cerrarlo
             _instance = ui;
 
             // 1. Backdrop atenuador oscuro de pantalla completa (clic afuera para cerrar sin destellos)

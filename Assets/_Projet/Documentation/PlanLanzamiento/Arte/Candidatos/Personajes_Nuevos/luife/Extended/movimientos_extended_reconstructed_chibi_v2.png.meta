@@ -1,0 +1,1900 @@
+fileFormatVersion: 2
+guid: 1859d8d91e535014cb14cd7505a8e77c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2807222243813521310
+    second: movimientos_extended_reconstructed_chibi_v2_0
+  - first:
+      213: -5968897604369259510
+    second: movimientos_extended_reconstructed_chibi_v2_1
+  - first:
+      213: 6181830015333853322
+    second: movimientos_extended_reconstructed_chibi_v2_2
+  - first:
+      213: -8531894702179439709
+    second: movimientos_extended_reconstructed_chibi_v2_3
+  - first:
+      213: -1882724653602760120
+    second: movimientos_extended_reconstructed_chibi_v2_4
+  - first:
+      213: 102836584818879742
+    second: movimientos_extended_reconstructed_chibi_v2_5
+  - first:
+      213: -8723132288627879503
+    second: movimientos_extended_reconstructed_chibi_v2_6
+  - first:
+      213: -7869580510226380831
+    second: movimientos_extended_reconstructed_chibi_v2_7
+  - first:
+      213: -7793757270463358363
+    second: movimientos_extended_reconstructed_chibi_v2_8
+  - first:
+      213: -5362115212028456531
+    second: movimientos_extended_reconstructed_chibi_v2_9
+  - first:
+      213: 3582622393970606156
+    second: movimientos_extended_reconstructed_chibi_v2_10
+  - first:
+      213: -6221731313230925828
+    second: movimientos_extended_reconstructed_chibi_v2_11
+  - first:
+      213: -1205278057123337088
+    second: movimientos_extended_reconstructed_chibi_v2_12
+  - first:
+      213: 6448529121249826699
+    second: movimientos_extended_reconstructed_chibi_v2_13
+  - first:
+      213: 4352448752828794631
+    second: movimientos_extended_reconstructed_chibi_v2_14
+  - first:
+      213: -3681160200130350031
+    second: movimientos_extended_reconstructed_chibi_v2_15
+  - first:
+      213: 4763838704378851932
+    second: movimientos_extended_reconstructed_chibi_v2_16
+  - first:
+      213: 7254060120691194059
+    second: movimientos_extended_reconstructed_chibi_v2_17
+  - first:
+      213: -4418217994692459929
+    second: movimientos_extended_reconstructed_chibi_v2_18
+  - first:
+      213: -3205362295103826302
+    second: movimientos_extended_reconstructed_chibi_v2_19
+  - first:
+      213: -8585957450342653885
+    second: movimientos_extended_reconstructed_chibi_v2_20
+  - first:
+      213: 4928574255155832256
+    second: movimientos_extended_reconstructed_chibi_v2_21
+  - first:
+      213: -5151586677371657355
+    second: movimientos_extended_reconstructed_chibi_v2_22
+  - first:
+      213: 2274983759447991776
+    second: movimientos_extended_reconstructed_chibi_v2_23
+  - first:
+      213: 6772534198928046883
+    second: movimientos_extended_reconstructed_chibi_v2_24
+  - first:
+      213: 5792955191484294818
+    second: movimientos_extended_reconstructed_chibi_v2_25
+  - first:
+      213: 117441664573260747
+    second: movimientos_extended_reconstructed_chibi_v2_26
+  - first:
+      213: 4112875556399354030
+    second: movimientos_extended_reconstructed_chibi_v2_27
+  - first:
+      213: 6156638174268146231
+    second: movimientos_extended_reconstructed_chibi_v2_28
+  - first:
+      213: 2886358969965048349
+    second: movimientos_extended_reconstructed_chibi_v2_29
+  - first:
+      213: -5496946126732204434
+    second: movimientos_extended_reconstructed_chibi_v2_30
+  - first:
+      213: -7962795065356771934
+    second: movimientos_extended_reconstructed_chibi_v2_31
+  - first:
+      213: -6329690073829024813
+    second: movimientos_extended_reconstructed_chibi_v2_32
+  - first:
+      213: -4519586842720305331
+    second: movimientos_extended_reconstructed_chibi_v2_33
+  - first:
+      213: 1446558289346652817
+    second: movimientos_extended_reconstructed_chibi_v2_34
+  - first:
+      213: -1875322057755282471
+    second: movimientos_extended_reconstructed_chibi_v2_35
+  - first:
+      213: -7819834072537816026
+    second: movimientos_extended_reconstructed_chibi_v2_36
+  - first:
+      213: -4078559675597198016
+    second: movimientos_extended_reconstructed_chibi_v2_37
+  - first:
+      213: 1348011328936629240
+    second: movimientos_extended_reconstructed_chibi_v2_38
+  - first:
+      213: -1268646349608757456
+    second: movimientos_extended_reconstructed_chibi_v2_39
+  - first:
+      213: 7729428568092115144
+    second: movimientos_extended_reconstructed_chibi_v2_40
+  - first:
+      213: 8481824439612131776
+    second: movimientos_extended_reconstructed_chibi_v2_41
+  - first:
+      213: -6095433168696979101
+    second: movimientos_extended_reconstructed_chibi_v2_42
+  - first:
+      213: -5897695265471678184
+    second: movimientos_extended_reconstructed_chibi_v2_43
+  - first:
+      213: 166912820133703922
+    second: movimientos_extended_reconstructed_chibi_v2_44
+  - first:
+      213: -6587428406760430851
+    second: movimientos_extended_reconstructed_chibi_v2_45
+  - first:
+      213: 5929184359622232813
+    second: movimientos_extended_reconstructed_chibi_v2_46
+  - first:
+      213: 353266209459561145
+    second: movimientos_extended_reconstructed_chibi_v2_47
+  - first:
+      213: 812979926562828615
+    second: movimientos_extended_reconstructed_chibi_v2_48
+  - first:
+      213: -3149556726373626355
+    second: movimientos_extended_reconstructed_chibi_v2_49
+  - first:
+      213: -8377587352193605785
+    second: movimientos_extended_reconstructed_chibi_v2_50
+  - first:
+      213: -6305808161187663345
+    second: movimientos_extended_reconstructed_chibi_v2_51
+  - first:
+      213: -2951515241743732499
+    second: movimientos_extended_reconstructed_chibi_v2_52
+  - first:
+      213: 527605993037828932
+    second: movimientos_extended_reconstructed_chibi_v2_53
+  - first:
+      213: -3370373483951250016
+    second: movimientos_extended_reconstructed_chibi_v2_54
+  - first:
+      213: -4391722910333901505
+    second: movimientos_extended_reconstructed_chibi_v2_55
+  - first:
+      213: -4966227363240235746
+    second: movimientos_extended_reconstructed_chibi_v2_56
+  - first:
+      213: 8431277744106241328
+    second: movimientos_extended_reconstructed_chibi_v2_57
+  - first:
+      213: 3310354972528065866
+    second: movimientos_extended_reconstructed_chibi_v2_58
+  - first:
+      213: 1745356804287509037
+    second: movimientos_extended_reconstructed_chibi_v2_59
+  - first:
+      213: -8385205556282817492
+    second: movimientos_extended_reconstructed_chibi_v2_60
+  - first:
+      213: -1946077351251271020
+    second: movimientos_extended_reconstructed_chibi_v2_61
+  - first:
+      213: 2138538900808734959
+    second: movimientos_extended_reconstructed_chibi_v2_62
+  - first:
+      213: 7063752028717890456
+    second: movimientos_extended_reconstructed_chibi_v2_63
+  - first:
+      213: -6949630571836521670
+    second: movimientos_extended_reconstructed_chibi_v2_64
+  - first:
+      213: 1092358599216877103
+    second: movimientos_extended_reconstructed_chibi_v2_65
+  - first:
+      213: -3289072227104137785
+    second: movimientos_extended_reconstructed_chibi_v2_66
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1925
+        width: 59
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e977418e1c145f620800000000000000
+      internalID: 2807222243813521310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_1
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 1925
+        width: 59
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a04e3eed0473a2da0800000000000000
+      internalID: -5968897604369259510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_2
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1925
+        width: 59
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8862dd65a54ac550800000000000000
+      internalID: 6181830015333853322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_3
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 1925
+        width: 59
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3abae87e8fe989980800000000000000
+      internalID: -8531894702179439709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_4
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1797
+        width: 54
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84a132417e73fd5e0800000000000000
+      internalID: -1882724653602760120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_5
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1797
+        width: 54
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efc2b0c34595d6100800000000000000
+      internalID: 102836584818879742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_6
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1797
+        width: 55
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b1589f866531f680800000000000000
+      internalID: -8723132288627879503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_7
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 1797
+        width: 54
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e78e948832a9c290800000000000000
+      internalID: -7869580510226380831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_8
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 1669
+        width: 77
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56ad96c3e0307d390800000000000000
+      internalID: -7793757270463358363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_9
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 1669
+        width: 77
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da15356df90f595b0800000000000000
+      internalID: -5362115212028456531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_10
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 1669
+        width: 77
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c404af4f51808b130800000000000000
+      internalID: 3582622393970606156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_11
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 1669
+        width: 77
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cff22f2b558f7a9a0800000000000000
+      internalID: -6221731313230925828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_12
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 1541
+        width: 77
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08c279d2efdf54fe0800000000000000
+      internalID: -1205278057123337088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_13
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 1541
+        width: 77
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b879bdbe117cd7950800000000000000
+      internalID: 6448529121249826699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_14
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 1541
+        width: 77
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 707c3779411076c30800000000000000
+      internalID: 4352448752828794631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_15
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 1541
+        width: 77
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 134bce53d44e9ecc0800000000000000
+      internalID: -3681160200130350031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_16
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 1413
+        width: 54
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5232cdcf0e8c1240800000000000000
+      internalID: 4763838704378851932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_17
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 1423
+        width: 96
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc830210f399ba460800000000000000
+      internalID: 7254060120691194059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_18
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 1493
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7620e1e74265fa2c0800000000000000
+      internalID: -4418217994692459929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_19
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 1435
+        width: 93
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 286d7efa9f34483d0800000000000000
+      internalID: -3205362295103826302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_20
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 1413
+        width: 54
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34025b3703d88d880800000000000000
+      internalID: -8585957450342653885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_21
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1285
+        width: 54
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5e2bf1c20d56440800000000000000
+      internalID: 4928574255155832256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_22
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1295
+        width: 54
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573a0a11633e188b0800000000000000
+      internalID: -5151586677371657355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_23
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1307
+        width: 54
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e52ea30dad529f10800000000000000
+      internalID: 2274983759447991776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_24
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1285
+        width: 54
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32b7a44b8ffdcfd50800000000000000
+      internalID: 6772534198928046883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_25
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1157
+        width: 56
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a62d24ed06b46050800000000000000
+      internalID: 5792955191484294818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_26
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 1167
+        width: 84
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc348ba529c31a100800000000000000
+      internalID: 117441664573260747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_27
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 1179
+        width: 87
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea01290178ed31930800000000000000
+      internalID: 4112875556399354030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_28
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1157
+        width: 56
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 732ccdbdcc5c07550800000000000000
+      internalID: 6156638174268146231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_29
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1029
+        width: 56
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d12770bc0386e0820800000000000000
+      internalID: 2886358969965048349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_30
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 1039
+        width: 84
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e66eaae2f9ce6b3b0800000000000000
+      internalID: -5496946126732204434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_31
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 1051
+        width: 86
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ad1d26a3187e7190800000000000000
+      internalID: -7962795065356771934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_32
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 1029
+        width: 56
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dbda1bf96c6828a0800000000000000
+      internalID: -6329690073829024813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_33
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 901
+        width: 65
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4f702c56b33741c0800000000000000
+      internalID: -4519586842720305331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_34
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 901
+        width: 64
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19a67679915331410800000000000000
+      internalID: 1446558289346652817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_35
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 901
+        width: 63
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d3ba0c368489f5e0800000000000000
+      internalID: -1875322057755282471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_36
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 901
+        width: 64
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62423ef975e5a7390800000000000000
+      internalID: -7819834072537816026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_37
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 773
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04debcc859b0667c0800000000000000
+      internalID: -4078559675597198016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_38
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 773
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3587e592915b210800000000000000
+      internalID: 1348011328936629240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_39
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 773
+        width: 55
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03759f9dddcd46ee0800000000000000
+      internalID: -1268646349608757456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_40
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 773
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c003e59452744b60800000000000000
+      internalID: 7729428568092115144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_41
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 645
+        width: 59
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c9ce42a36e75b570800000000000000
+      internalID: 8481824439612131776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_42
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 645
+        width: 58
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 361deabf3dba86ba0800000000000000
+      internalID: -6095433168696979101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_43
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 645
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 819be04476d272ea0800000000000000
+      internalID: -5897695265471678184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_44
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 645
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f03788535ef05200800000000000000
+      internalID: 166912820133703922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_45
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 517
+        width: 59
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df22ab704c0c494a0800000000000000
+      internalID: -6587428406760430851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_46
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 517
+        width: 58
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deac51bc2c1b84250800000000000000
+      internalID: 5929184359622232813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_47
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 517
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b26cfdeebd07e400800000000000000
+      internalID: 353266209459561145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_48
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 517
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 741fc449fe8484b00800000000000000
+      internalID: 812979926562828615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_49
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 389
+        width: 77
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0ece8c28d68a44d0800000000000000
+      internalID: -3149556726373626355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_50
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 389
+        width: 71
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76fd1b580b4dcbb80800000000000000
+      internalID: -8377587352193605785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_51
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 389
+        width: 74
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0276a213e44d78a0800000000000000
+      internalID: -6305808161187663345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_52
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 389
+        width: 79
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de0b6b2868c1a07d0800000000000000
+      internalID: -2951515241743732499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_53
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 261
+        width: 97
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4431364fade625700800000000000000
+      internalID: 527605993037828932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_54
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 261
+        width: 90
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a5a0b06c270a31d0800000000000000
+      internalID: -3370373483951250016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_55
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 261
+        width: 94
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f356a9908477d03c0800000000000000
+      internalID: -4391722910333901505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_56
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 261
+        width: 99
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1dad3c768a641bb0800000000000000
+      internalID: -4966227363240235746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_57
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 133
+        width: 93
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03dfb1cff6ae10570800000000000000
+      internalID: 8431277744106241328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_58
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 133
+        width: 90
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4dbbf9fe4eb0fd20800000000000000
+      internalID: 3310354972528065866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_59
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 133
+        width: 94
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d223ed524c0c83810800000000000000
+      internalID: 1745356804287509037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_60
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 133
+        width: 96
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c24812929f3c1ab80800000000000000
+      internalID: -8385205556282817492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_61
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 139
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4922c35b5f42ef4e0800000000000000
+      internalID: -1946077351251271020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_62
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 5
+        width: 93
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe81f01cccd9dad10800000000000000
+      internalID: 2138538900808734959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_63
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 5
+        width: 90
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89bbc257b0d770260800000000000000
+      internalID: 7063752028717890456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_64
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 5
+        width: 94
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a334d7dc0d3fd8f90800000000000000
+      internalID: -6949630571836521670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_65
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 11
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e4aa1cb56d82f00800000000000000
+      internalID: 1092358599216877103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_chibi_v2_66
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 5
+        width: 96
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cddad65c3eda52d0800000000000000
+      internalID: -3289072227104137785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_extended_reconstructed_chibi_v2_0: 2807222243813521310
+      movimientos_extended_reconstructed_chibi_v2_1: -5968897604369259510
+      movimientos_extended_reconstructed_chibi_v2_10: 3582622393970606156
+      movimientos_extended_reconstructed_chibi_v2_11: -6221731313230925828
+      movimientos_extended_reconstructed_chibi_v2_12: -1205278057123337088
+      movimientos_extended_reconstructed_chibi_v2_13: 6448529121249826699
+      movimientos_extended_reconstructed_chibi_v2_14: 4352448752828794631
+      movimientos_extended_reconstructed_chibi_v2_15: -3681160200130350031
+      movimientos_extended_reconstructed_chibi_v2_16: 4763838704378851932
+      movimientos_extended_reconstructed_chibi_v2_17: 7254060120691194059
+      movimientos_extended_reconstructed_chibi_v2_18: -4418217994692459929
+      movimientos_extended_reconstructed_chibi_v2_19: -3205362295103826302
+      movimientos_extended_reconstructed_chibi_v2_2: 6181830015333853322
+      movimientos_extended_reconstructed_chibi_v2_20: -8585957450342653885
+      movimientos_extended_reconstructed_chibi_v2_21: 4928574255155832256
+      movimientos_extended_reconstructed_chibi_v2_22: -5151586677371657355
+      movimientos_extended_reconstructed_chibi_v2_23: 2274983759447991776
+      movimientos_extended_reconstructed_chibi_v2_24: 6772534198928046883
+      movimientos_extended_reconstructed_chibi_v2_25: 5792955191484294818
+      movimientos_extended_reconstructed_chibi_v2_26: 117441664573260747
+      movimientos_extended_reconstructed_chibi_v2_27: 4112875556399354030
+      movimientos_extended_reconstructed_chibi_v2_28: 6156638174268146231
+      movimientos_extended_reconstructed_chibi_v2_29: 2886358969965048349
+      movimientos_extended_reconstructed_chibi_v2_3: -8531894702179439709
+      movimientos_extended_reconstructed_chibi_v2_30: -5496946126732204434
+      movimientos_extended_reconstructed_chibi_v2_31: -7962795065356771934
+      movimientos_extended_reconstructed_chibi_v2_32: -6329690073829024813
+      movimientos_extended_reconstructed_chibi_v2_33: -4519586842720305331
+      movimientos_extended_reconstructed_chibi_v2_34: 1446558289346652817
+      movimientos_extended_reconstructed_chibi_v2_35: -1875322057755282471
+      movimientos_extended_reconstructed_chibi_v2_36: -7819834072537816026
+      movimientos_extended_reconstructed_chibi_v2_37: -4078559675597198016
+      movimientos_extended_reconstructed_chibi_v2_38: 1348011328936629240
+      movimientos_extended_reconstructed_chibi_v2_39: -1268646349608757456
+      movimientos_extended_reconstructed_chibi_v2_4: -1882724653602760120
+      movimientos_extended_reconstructed_chibi_v2_40: 7729428568092115144
+      movimientos_extended_reconstructed_chibi_v2_41: 8481824439612131776
+      movimientos_extended_reconstructed_chibi_v2_42: -6095433168696979101
+      movimientos_extended_reconstructed_chibi_v2_43: -5897695265471678184
+      movimientos_extended_reconstructed_chibi_v2_44: 166912820133703922
+      movimientos_extended_reconstructed_chibi_v2_45: -6587428406760430851
+      movimientos_extended_reconstructed_chibi_v2_46: 5929184359622232813
+      movimientos_extended_reconstructed_chibi_v2_47: 353266209459561145
+      movimientos_extended_reconstructed_chibi_v2_48: 812979926562828615
+      movimientos_extended_reconstructed_chibi_v2_49: -3149556726373626355
+      movimientos_extended_reconstructed_chibi_v2_5: 102836584818879742
+      movimientos_extended_reconstructed_chibi_v2_50: -8377587352193605785
+      movimientos_extended_reconstructed_chibi_v2_51: -6305808161187663345
+      movimientos_extended_reconstructed_chibi_v2_52: -2951515241743732499
+      movimientos_extended_reconstructed_chibi_v2_53: 527605993037828932
+      movimientos_extended_reconstructed_chibi_v2_54: -3370373483951250016
+      movimientos_extended_reconstructed_chibi_v2_55: -4391722910333901505
+      movimientos_extended_reconstructed_chibi_v2_56: -4966227363240235746
+      movimientos_extended_reconstructed_chibi_v2_57: 8431277744106241328
+      movimientos_extended_reconstructed_chibi_v2_58: 3310354972528065866
+      movimientos_extended_reconstructed_chibi_v2_59: 1745356804287509037
+      movimientos_extended_reconstructed_chibi_v2_6: -8723132288627879503
+      movimientos_extended_reconstructed_chibi_v2_60: -8385205556282817492
+      movimientos_extended_reconstructed_chibi_v2_61: -1946077351251271020
+      movimientos_extended_reconstructed_chibi_v2_62: 2138538900808734959
+      movimientos_extended_reconstructed_chibi_v2_63: 7063752028717890456
+      movimientos_extended_reconstructed_chibi_v2_64: -6949630571836521670
+      movimientos_extended_reconstructed_chibi_v2_65: 1092358599216877103
+      movimientos_extended_reconstructed_chibi_v2_66: -3289072227104137785
+      movimientos_extended_reconstructed_chibi_v2_7: -7869580510226380831
+      movimientos_extended_reconstructed_chibi_v2_8: -7793757270463358363
+      movimientos_extended_reconstructed_chibi_v2_9: -5362115212028456531
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

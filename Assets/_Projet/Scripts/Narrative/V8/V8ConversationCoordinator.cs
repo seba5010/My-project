@@ -178,7 +178,8 @@ namespace VillaDelChef.Narrative.V8
                 OnTurn = onLine == null ? null : (speaker, text) => onLine(text),
                 Validity = owner is CustomerController customer
                     ? (Func<bool>)(() => IsSoloOwnerValid(customer, soloKey))
-                    : null
+                    : null,
+                ReplyKey = ResolveReplyKey(soloKey, isExplicitPlayerInteraction, onLine != null)
             };
 
             if (!Enqueue(request))
@@ -541,6 +542,16 @@ namespace VillaDelChef.Narrative.V8
                         yield return null;
                     }
                 }
+                else if (ui != null && request.ReplyKey != null && i == request.Turns.Length - 1)
+                {
+                    // Chat interactivo: línea del personaje → respuesta del jugador → reacción.
+                    yield return RunReplyExchange(request, ui, turn);
+                    if (request.Cancelled || !CanContinue(request))
+                    {
+                        ui.Hide();
+                        yield break;
+                    }
+                }
                 else if (ui != null)
                 {
                     ui.ShowLine(V8IdentityResolver.GetDisplayName(turn.SpeakerId), turn.Text,
@@ -621,6 +632,98 @@ namespace VillaDelChef.Narrative.V8
             }
 
             if (CanContinue(request)) _activeCompleted = true;
+        }
+
+        /// <summary>Solo los chats explícitos con UI modal tienen respuestas del jugador.</summary>
+        public static string ResolveReplyKey(string soloKey, bool isExplicitPlayerInteraction, bool hasLineCallback)
+        {
+            if (!isExplicitPlayerInteraction || hasLineCallback) return null;
+            return V8ChatReplies.HasReplies(soloKey) ? soloKey : null;
+        }
+
+        public const float ReplyChoiceTimeoutSeconds = 20f;
+
+        private IEnumerator RunReplyExchange(Request request, V8ConversationBubbleUI ui, V8SpokenTurn turn)
+        {
+            string characterId = turn.SpeakerId;
+            string dish = request.Context != null ? request.Context.DishName : null;
+            string session = request.Context != null ? request.Context.EventSessionId : null;
+            IReadOnlyList<V8ChatReplyOption> options = V8ChatReplies.GetOptions(request.ReplyKey);
+            const int lineCount = 3;
+
+            // 1) Línea del personaje, escrita letra a letra.
+            ui.ShowLine(V8IdentityResolver.GetDisplayName(characterId), turn.Text,
+                V8IdentityResolver.GetPortrait(characterId), 1, lineCount);
+            while (ui.IsTyping && !ui.CancelRequested)
+            {
+                if (!CanContinue(request)) yield break;
+                yield return null;
+            }
+            if (ui.CancelRequested) { CancelByUser(request); yield break; }
+
+            // 2) Respuestas del jugador.
+            var labels = new List<string>(options.Count);
+            for (int k = 0; k < options.Count; k++) labels.Add(options[k].Label);
+            ui.ShowChoices(labels);
+            float waited = 0f;
+            while (ui.SelectedChoice < 0 && !ui.CancelRequested && waited < ReplyChoiceTimeoutSeconds)
+            {
+                if (!CanContinue(request)) yield break;
+                waited += Time.unscaledDeltaTime;
+                yield return null;
+            }
+            if (ui.CancelRequested) { CancelByUser(request); yield break; }
+            int choice = ui.SelectedChoice;
+            ui.HideChoices();
+            if (choice < 0 || choice >= options.Count) yield break; // sin respuesta: se cierra en silencio
+
+            V8ChatReplyOption option = options[choice];
+            string playerId = V8IdentityResolver.PlayerCharacterId;
+
+            // 3) Línea del jugador y 4) reacción del personaje.
+            string playerLine = V8ChatReplies.FillDish(option.PlayerLine, dish);
+            string reaction = V8ChatReplies.PickReaction(option, characterId, session, dish);
+            string playerName = string.IsNullOrEmpty(playerId) ? "Chef" : V8IdentityResolver.GetDisplayName(playerId);
+            Sprite playerPortrait = string.IsNullOrEmpty(playerId) ? null : V8IdentityResolver.GetPortrait(playerId);
+
+            for (int step = 0; step < 2; step++)
+            {
+                bool isPlayer = step == 0;
+                string text = isPlayer ? playerLine : reaction;
+                if (string.IsNullOrEmpty(text)) continue;
+                ui.ShowLine(isPlayer ? playerName : V8IdentityResolver.GetDisplayName(characterId), text,
+                    isPlayer ? playerPortrait : V8IdentityResolver.GetPortrait(characterId), step + 2, lineCount);
+                float duration = ComputeLineDuration(text) + 0.6f;
+                float elapsed = 0f;
+                while (elapsed < duration && !ui.AdvanceRequested && !ui.CancelRequested)
+                {
+                    if (!CanContinue(request)) yield break;
+                    elapsed += Time.unscaledDeltaTime;
+                    yield return null;
+                }
+                if (ui.CancelRequested) { CancelByUser(request); yield break; }
+            }
+
+            if (option.AffinityDelta != 0 && !string.IsNullOrEmpty(playerId) &&
+                !string.Equals(playerId, characterId, StringComparison.OrdinalIgnoreCase) &&
+                CharacterAffinityService.Instance != null)
+            {
+                CharacterAffinityService.Instance.ModifyAffinity(playerId, characterId, option.AffinityDelta);
+            }
+            ui.Hide();
+        }
+
+        private void CancelByUser(Request request)
+        {
+            request.Cancelled = true;
+            for (int j = _queue.Count - 1; j >= 0; j--)
+            {
+                if (_queue[j].IsExplicitPlayerInteraction)
+                {
+                    _pendingTokens.Remove(_queue[j].Token);
+                    _queue.RemoveAt(j);
+                }
+            }
         }
 
         private static bool CanContinue(Request request)
@@ -859,6 +962,7 @@ namespace VillaDelChef.Narrative.V8
             public bool IsAmbient;
             public bool IsExplicitPlayerInteraction;
             public bool Cancelled;
+            public string ReplyKey; // chat explícito con respuestas del jugador (V8ChatReplies)
         }
     }
 }

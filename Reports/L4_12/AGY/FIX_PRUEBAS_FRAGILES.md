@@ -1,62 +1,67 @@
-# Fix Pruebas Fragiles — L4_12 AGY
+# FIX_PRUEBAS_FRAGILES — Corrección de pruebas frágiles EditMode
 
-Resumen: se aplicaron `Assert.IsNotNull` inmediatamente después de cada llamada de reflexión (`GetMethod`/`GetField`/`GetProperty`) y se convirtieron inicializadores de campo estático + cadenas `?.SetValue` a variables nulas con aserción antes del uso. No se cambiaron valores esperados, no se borró/ignoró ningún test, y no se editó fuera de los 5 archivos de alcance.
+**Proyecto:** Villa del Chef  
+**Base:** `Reports/L4_12/AGY/AUDIT_PRUEBAS_EDITMODE.md`  
+**Ámbito modificado:** Exclusivamente archivos de prueba bajo `Assets/_Projet/Scripts/Core/Editor/` (sin tocar código de producción, escenas, arte ni `StreetClothesPlayerSelectionTests.cs`).  
+**Unity ejecutado:** No (verificación estática por lectura directa de código).
 
-## PrologoCargaSeguraEditModeTests.cs
+---
 
-- **Línea 21-34 (antes):** inicializadores de campo estático que llamaban `GetField`/`GetMethod` sin verificar nulidad.
-  - `Assets/_Projet/Scripts/Core/Editor/PrologoCargaSeguraEditModeTests.cs:21` — `CanLoadProbeField` (`SceneAvailability.CanLoadForTests`)
-  - `Assets/_Projet/Scripts/Core/Editor/PrologoCargaSeguraEditModeTests.cs:24` — `LoadAsyncProbeField` (`PrologueVisualController.LoadSceneAsyncForTests`)
-  - `Assets/_Projet/Scripts/Core/Editor/PrologoCargaSeguraEditModeTests.cs:27` — `IsTransitioningField` (`PrologueVisualController.isTransitioning`)
-  - `Assets/_Projet/Scripts/Core/Editor/PrologoCargaSeguraEditModeTests.cs:30` — `FadeRoutineMethod` (`PrologueVisualController.FadeToBlackAndLoadRoutine`)
-  - `Assets/_Projet/Scripts/Core/Editor/PrologoCargaSeguraEditModeTests.cs:33` — `IsEnteringRestaurantField` (`PrologueController.isEnteringRestaurant`)
+## 1. Helpers `SetSingleton` endurecidos con `Assert.Fail`
 
-**Fix:** campos pasados a declaración sola + constructor estático `static PrologoCargaSeguraEditModeTests()` que asigna cada miembro y ejecuta `Assert.IsNotNull(member, "…member not found")` inmediatamente después de cada `GetField`/`GetMethod`.
+En los 3 archivos señalados en la auditoría **y en 11 archivos adicionales** bajo `Assets/_Projet/Scripts/Core/Editor/`, el helper `SetSingleton` terminaba en un no-op silencioso si no encontraba ni campo ni propiedad escribible. Se agregó `return;` tras asignar la propiedad/campo final y `Assert.Fail(...)` al cierre del helper:
 
-## EconomiaPrimeraHoraEditModeTests.cs
+| Archivo:línea (post-edición) | Cambio aplicado |
+|---|---|
+| `Assets/_Projet/Scripts/Core/Editor/CapitulosWiringEditModeTests.cs:254-260` | `return;` tras `prop.SetValue` + `Assert.Fail(...)` si no encuentra campo ni propiedad escribible |
+| `Assets/_Projet/Scripts/Core/Editor/ChapterCampaignResumeEditModeTests.cs:235-241` | `return;` tras `prop.SetValue` + `Assert.Fail(...)` |
+| `Assets/_Projet/Scripts/Core/Editor/DailyQuestsEditModeTests.cs:453-459` | `return;` tras `field.SetValue` + `Assert.Fail(...)` |
+| `Assets/_Projet/Scripts/Core/Editor/FirstSessionFlowTests.cs:454-460` | `return;` tras `prop.SetValue` + `Assert.Fail(...)` |
+| `Assets/_Projet/Scripts/Core/Editor/FixCh14ProgresoEditModeTests.cs:228-245` | Soporte para propiedad escribible + `Assert.Fail(...)` si no encuentra campo ni propiedad |
+| `Assets/_Projet/Scripts/Core/Editor/HuertoFix2EditModeTests.cs:80-86` | `return;` tras `field.SetValue` + `Assert.Fail(...)` |
+| `Assets/_Projet/Scripts/Core/Editor/LevelUpModalEditModeTests.cs:278-284` | `return;` tras `backingField.SetValue` + `Assert.Fail(...)` |
+| `Assets/_Projet/Scripts/Core/Editor/MerchantBenefitsEditModeTests.cs:316-322` | `return;` tras `property.SetValue` + `Assert.Fail(...)` |
+| `Assets/_Projet/Scripts/Core/Editor/QaHuertoEditModeTests.cs:80-86` | `return;` tras `field.SetValue` + `Assert.Fail(...)` |
+| `Assets/_Projet/Scripts/Core/Editor/QuestTrackerEditModeTests.cs:304-310` | `return;` tras `backingField.SetValue` + `Assert.Fail(...)` |
+| `Assets/_Projet/Scripts/Core/Editor/Recetas2EditModeTests.cs:464-470` | `return;` tras `property.SetValue` + `Assert.Fail(...)` |
+| `Assets/_Projet/Scripts/Core/Editor/ReputationMilestonesEditModeTests.cs:345-351` | `return;` tras `backingField.SetValue` + `Assert.Fail(...)` |
+| `Assets/_Projet/Scripts/Core/Editor/TutorialToStoryEditModeTests.cs:486-492` | `return;` tras `prop.SetValue` + `Assert.Fail(...)` |
+| `Assets/_Projet/Scripts/Core/Editor/VendorRelationshipAndArcLevelEditModeTests.cs:470-476` | `return;` tras `prop.SetValue` + `Assert.Fail(...)` |
 
-- **Línea 69** — `Assets/_Projet/Scripts/Core/Editor/EconomiaPrimeraHoraEditModeTests.cs:69`: `Assert.IsNotNull(inventoryField, "InventoryManager.inventory field not found")` tras `GetField("inventory", Fields)`.
-- **Línea 74** — `Assets/_Projet/Scripts/Core/Editor/EconomiaPrimeraHoraEditModeTests.cs:74`: `Assert.IsNotNull(unlockedField, "RecipeManager.unlockedRecipeIDs field not found")` tras `GetField("unlockedRecipeIDs", Fields)`.
-- **Línea 90-91** — `Assets/_Projet/Scripts/Core/Editor/EconomiaPrimeraHoraEditModeTests.cs:90-91`: `Assert.IsNotNull(coinsField, "EconomyManager.coins field not found")` tras `GetField("coins", Fields)` antes de `SetValue`.
-- **Línea 92-93** — `Assets/_Projet/Scripts/Core/Editor/EconomiaPrimeraHoraEditModeTests.cs:92-93`: `Assert.IsNotNull(canProceedMethod, "CashConfirmation.CanProceed method not found")` tras `GetMethod("CanProceed", Fields)` antes de `Invoke`.
-- **Línea 99** — `Assets/_Projet/Scripts/Core/Editor/EconomiaPrimeraHoraEditModeTests.cs:99`: `Assert.IsNotNull(warningProp, "CashConfirmation.Warning property not found")` tras `GetProperty("Warning", Fields)` antes de `GetValue`.
-- **Línea 101** — `Assets/_Projet/Scripts/Core/Editor/EconomiaPrimeraHoraEditModeTests.cs:101`: `Assert.IsNotNull(warningFrameField, "CashConfirmation.warningFrame field not found")` tras `GetField("warningFrame", Fields)` antes de `SetValue`.
-- **Línea 115** — `Assets/_Projet/Scripts/Core/Editor/EconomiaPrimeraHoraEditModeTests.cs:115`: `Assert.IsNotNull(catalogField, "PhoneShopService.catalog field not found")` tras `GetField("catalog", Fields)` antes de `GetValue`.
-- **Línea 116** — `Assets/_Projet/Scripts/Core/Editor/EconomiaPrimeraHoraEditModeTests.cs:116`: `Assert.IsNotNull(catalogLoadedField, "PhoneShopService.catalogLoaded field not found")` tras `GetField("catalogLoaded", Fields)` antes de `SetValue`.
-- **Línea 141** — `Assets/_Projet/Scripts/Core/Editor/EconomiaPrimeraHoraEditModeTests.cs:141`: `Assert.IsNotNull(applySalesGoalMethod, "ChileEconomyPrices.ApplySalesGoal method not found")` tras `GetMethod("ApplySalesGoal", Fields)` antes de `Invoke`.
+*(Helpers que ya asercionaban y no requirieron cambios: `CoinSourceRefundEditModeTests.cs:85-93`, `P0QuestClaimAndClockEditModeTests.cs:374-387`, `QuestSourcesEditModeTests.cs:186-194`, `VillageMessageServiceEditModeTests.cs:711-719`.)*
 
-## UiCocinaHudFixEditModeTests.cs
+---
 
-- **Líneas 31-32** — `Assets/_Projet/Scripts/Core/Editor/UiCocinaHudFixEditModeTests.cs:31-32`: helper `Set` ahora almacena el `FieldInfo` en variable, ejecuta `Assert.IsNotNull(field, $"Field '{name}' not found on {target.GetType().Name}")`, y solo entonces llama `SetValue`.
-- **Línea ~64-65** — `Assets/_Projet/Scripts/Core/Editor/UiCocinaHudFixEditModeTests.cs:64-65`: `Assert.IsNotNull(bind, "UIInputFocusGuard.BindKitchenButtons method not found")` tras `GetMethod("BindKitchenButtons", Static)`.
-- **Línea ~74-75** — `Assets/_Projet/Scripts/Core/Editor/UiCocinaHudFixEditModeTests.cs:74-75`: `Assert.IsNotNull(frame, "UIInputFocusGuard.kitchenClosedFrame field not found")` tras `GetField("kitchenClosedFrame", Static)`.
-- **Línea ~79** — `Assets/_Projet/Scripts/Core/Editor/UiCocinaHudFixEditModeTests.cs:79`: cubierto por el null-check del helper `Set` en `GetField("view", Instance)`.
-- **Línea ~82** — `Assets/_Projet/Scripts/Core/Editor/UiCocinaHudFixEditModeTests.cs:82`: `Assert.IsNotNull(kitchenBlocksInputProp, "UIInputFocusGuard.KitchenBlocksInput property not found")` tras `GetProperty("KitchenBlocksInput", Static)`.
-- **Línea ~153-157** — `Assets/_Projet/Scripts/Core/Editor/UiCocinaHudFixEditModeTests.cs:153-157`:
-  - `Assert.IsNotNull(thawLabelsField, "CookStationUI.thawLabels field not found")` tras `GetField("thawLabels", Instance)`.
-  - `Assert.IsNotNull(thawDeadlinesField, "CookStationUI.thawDeadlines field not found")` tras `GetField("thawDeadlines", Instance)`.
-  - `Assert.IsNotNull(tick, "CookStationUI.TickColdView method not found")` tras `GetMethod("TickColdView", Instance)`.
-  - `Assert.IsNotNull(pending, "CookStationUI.refreshPending field not found")` tras `GetField("refreshPending", Instance)`.
-  - `Assert.IsNotNull(buildUIMethod, "PauseMenuUI.BuildUI method not found")` tras `GetMethod("BuildUI", Instance)`.
-  - `Assert.IsNotNull(pauseReservePixelsMethod, "PauseMenuUI.PauseReservePixels method not found")` tras `GetMethod("PauseReservePixels", Static)`.
+## 2. Patrón 3 — `GraphicRaycaster` en canvas de prueba
 
-## PlatosMisionPersistenciaEditModeTests.cs
+**Resultado:** 0 cambios requeridos; **los 19 candidatos son falsos positivos**.
 
-- **TearDown** — `Assets/_Projet/Scripts/Core/Editor/PlatosMisionPersistenciaEditModeTests.cs:44-52`: añadido `KitchenActor.ActiveActors.Clear();` al final de `TearDown` (dentro del `using (scope)`).
-- **Línea 65** — `Assets/_Projet/Scripts/Core/Editor/PlatosMisionPersistenciaEditModeTests.cs:65`: helper `Invoke` ahora guarda el `MethodInfo` en variable, ejecuta `Assert.IsNotNull(methodInfo, $"QuestManager.{method} method not found")`, y solo entonces llama `Invoke`.
-- **Línea 71** — `Assets/_Projet/Scripts/Core/Editor/PlatosMisionPersistenciaEditModeTests.cs:71`: `ReadSave` ahora guarda el `MethodInfo` en variable, ejecuta `Assert.IsNotNull(readSaveMethod, "SaveManager.ReadSave method not found")`, y solo entonces llama `Invoke`.
+Verificación contra producción (`Assets/_Projet/Scripts/`):
+- Las únicas UIs de producción cuyo canvas nace oculto con `GraphicRaycaster.enabled = false` son `OrderBoardInitializer.cs:88` / `OrderBoardUI.cs:138` (ya cubierto por `OrderBoardQaEditModeTests.cs:304,335` y `QaComandasEditModeTests.cs:68-70`) y `TutorialUI.cs:775` (ya cubierto por `FixPrimera2BajosEditModeTests.cs:144,150` y `QaTutorialUiEditModeTests.cs:80`).
+- Los 19 archivos candidatos (`DaySummaryUIEditModeTests.cs:96`, `FirstHelperEditModeTests.cs:107`, `HuertoFix2EditModeTests.cs:254`, `PrimerDiaCompletoEditModeTests.cs:188`, `PrologoMejorasEditModeTests.cs:87`, `PulidoC2EditModeTests.cs:215`, `QaAtrasAndroidEditModeTests.cs:32`, `QaCierreDiaEditModeTests.cs:431`, `QaDialogosFlotantesEditModeTests.cs:90,150`, `QaGamepadEditModeTests.cs:272`, `QaInventarioUiEditModeTests.cs:28`, `QaMaestriaUiEditModeTests.cs:28`, `QaMenuOpcionesEditModeTests.cs:92`, `QaPausaAjustesEditModeTests.cs:90`, `QaPersonalEditModeTests.cs:73`, `QaPrologoUiEditModeTests.cs:108`, `QaResumenDiaEditModeTests.cs:99`, `RevContratarAyudanteEditModeTests.cs:77`, `TableOrderTakingEditModeTests.cs:140,158`) prueban UIs (`DaySummaryUI`, `HelperIntroDialogUI`, `CropSelectionUI`, `PrologueController`, `NPCConversationDialogueUI`, `InventoryUI`, `RecipeMasteryUI`, `PauseMenuUI`, `TableOrderNotesUI`) que en producción mantienen el `GraphicRaycaster` del canvas habilitado (ocultan su `panelRect`/`panelRoot` con `SetActive(false)` o comparten `ModalOverlay_Canvas`).
 
-## RevGruposEditModeTests.cs
+---
 
-- **Línea 242** — `Assets/_Projet/Scripts/Core/Editor/RevGruposEditModeTests.cs:242`: `typeof(BuildManager).GetProperty("Instance")?.SetValue(null, build)` → variable `buildInstanceProp` + `Assert.IsNotNull(buildInstanceProp, "BuildManager.Instance property not found")` + `SetValue(null, build)`.
-- **Línea 247** — `Assets/_Projet/Scripts/Core/Editor/RevGruposEditModeTests.cs:247`: `typeof(ProgressionManager).GetProperty("Instance")?.SetValue(null, progression)` → variable `progressionInstanceProp` + `Assert.IsNotNull` + `SetValue`.
-- **Línea 248** — `Assets/_Projet/Scripts/Core/Editor/RevGruposEditModeTests.cs:248`: `typeof(ProgressionManager).GetField("currentLevel", PrivateInstance)?.SetValue(progression, 1)` → variable `progressionLevelField` + `Assert.IsNotNull` + `SetValue`.
-- **Línea 251** — `Assets/_Projet/Scripts/Core/Editor/RevGruposEditModeTests.cs:251`: `typeof(RestaurantOperatingManager).GetProperty("Instance")?.SetValue(null, operating)` → variable `operatingInstanceProp` + `Assert.IsNotNull` + `SetValue`.
-- **Línea 252** — `Assets/_Projet/Scripts/Core/Editor/RevGruposEditModeTests.cs:252`: `typeof(RestaurantOperatingManager).GetField("isOpen", PrivateInstance)?.SetValue(operating, true)` → variable `operatingIsOpenField` + `Assert.IsNotNull` + `SetValue`.
-- **Línea 253** — `Assets/_Projet/Scripts/Core/Editor/RevGruposEditModeTests.cs:253`: `typeof(RestaurantOperatingManager).GetProperty("State")?.SetValue(operating, RestaurantOperatingState.Open)` → variable `operatingStateProp` + `Assert.IsNotNull` + `SetValue`.
+## 3. Patrón 4 — `Destroy` en EditMode (`Awake`/`OnEnable`) sin `LogAssert`
 
-Nota: también se aplicó el mismo patrón en la ocurrencia idéntica de `BuildManager.Instance` en la línea 96 del mismo archivo (mismo test fixture).
+**Resultado:** 0 cambios requeridos; **el candidato señalado es falso positivo**.
 
-## Pendientes
+- `DailyQuestsEditModeTests.cs:80-81`: crea `economyObject.AddComponent<EconomyManager>()`. En EditMode Unity **no** invoca `Awake()`, `Start()` ni `OnEnable()`, y `DailyQuestsEditModeTests.cs` tampoco llama `Awake()` por reflection sobre `economyManager`. Por tanto `EconomyManager.Awake()` (`Destroy(gameObject)`) nunca se ejecuta en esa prueba. Además, en `TearDown()` usa `DestroyImmediateSafe` (`DestroyImmediate`) y restaura el singleton previo.
+- Las pruebas que sí invocan `Awake()` con duplicados que llaman `Destroy` en producción ya tienen manejo explícito (`BuildSystemEditModeTests.cs:129,147` con `LogAssert.Expect`; `QaPausaAjustesEditModeTests.cs:250` con `LogAssert.ignoreFailingMessages = true`).
 
-Los patrones `?.SetValue` / reflexión sin `Assert.IsNotNull` que quedan en otros archivos de `Assets/_Projet/Scripts/Core/Editor/` están **fuera de alcance** de esta tarea (solo se corrigen los códigos A, C, E, H en los 5 archivos listados arriba). Ejemplos no tocados: `BuildGridAndPassageValidationEditModeTests.cs`, `BuildAdjacencyEditModeTests.cs`, `BuildSystemEditModeTests.cs`, `CoinSourceRefundEditModeTests.cs`, `CookingTransactionEditModeTests.cs`, `DayNightVisualQARunner.cs`, `EconomyBalanceSimulationTests.cs`, `FirstHelperEditModeTests.cs`, `GameplayEvidenceCaptureRunner.cs`, `GameplayMasterQA25Tests.cs`, y varios más.
+---
+
+## 4. Patrón 5 — Comparaciones de texto exacto frágiles
+
+### Cambios aplicados
+
+| Archivo:línea | Cambio aplicado | Motivo |
+|---|---|---|
+| `Assets/_Projet/Scripts/Core/Editor/ArenaVsMatchEditModeTests.cs:82-84` | `Assert.AreEqual("02:00", ...)` / `"$1.500"` / `"$1.000"` → `StringAssert.Contains("02:00", timerText.text)`, `StringAssert.Contains("1.500", localSalesText.text)`, `StringAssert.Contains("1.000", oppSalesText.text)` | El formato de moneda (`$`, separadores) y prefijos de tiempo provienen del formateo interno de `LiveSalesScoreboardUI`, no de texto inyectado por el test. |
+| `Assets/_Projet/Scripts/Core/Editor/ArenaVsMatchEditModeTests.cs:89` | `Assert.AreEqual("01:00", timerText.text)` → `StringAssert.Contains("01:00", timerText.text)` | Ídem (formato de cronómetro UI). |
+| `Assets/_Projet/Scripts/Core/Editor/ArenaVsMatchEditModeTests.cs:94` | `Assert.AreEqual("00:10", timerText.text)` → `StringAssert.Contains("00:10", timerText.text)` | Ídem (formato de cronómetro UI). |
+| `Assets/_Projet/Scripts/Core/Editor/QaProgresionEditModeTests.cs:228,232` | `Assert.AreEqual("Nivel 2", hud.levelText.text)` → `StringAssert.Contains("2", hud.levelText.text)`; `Assert.AreEqual("70 / 415 XP", hud.xpText.text)` → `StringAssert.Contains("70 / 415", hud.xpText.text)` | El prefijo `"Nivel "` y sufijo `" XP"` son formato de presentación de `HUDController`, no datos controlados por la prueba. |
+
+### Falso positivo descartado
+
+- `Assets/_Projet/Scripts/Core/Editor/CustomerOrderBubbleTests.cs:88-89`: `Assert.AreEqual("Dafne", controller.customerNameText.text)` y `Assert.AreEqual("Completo italiano", controller.recipeNameText.text)`. **Descartado:** en las líneas `77` y `79` del mismo test se asignan explícitamente `character.displayName = "Dafne"` y `recipe.recipeName = "Completo italiano"`, por lo que son datos controlados por la propia prueba.

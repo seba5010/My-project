@@ -74,8 +74,14 @@ namespace VillaDelChef.UI
             GameEvents.OnQuestReadyToClaim += HandleQuestReadyToClaim;
         }
 
+        private void OnDisable()
+        {
+            EscapeRouter.Unregister(this);
+        }
+
         private void OnDestroy()
         {
+            EscapeRouter.Unregister(this);
             GameEvents.OnQuestProgressMade -= HandleQuestProgressMade;
             GameEvents.OnQuestCompleted -= HandleQuestCompleted;
             GameEvents.OnQuestReadyToClaim -= HandleQuestReadyToClaim;
@@ -263,12 +269,14 @@ namespace VillaDelChef.UI
             EnsureLayoutIntegrity();
             gameObject.SetActive(true);
             if (panelRoot != null) panelRoot.SetActive(true);
+            EscapeRouter.Register(this, Close);
             RefreshAttitudeSelector();
             RefreshQuests();
         }
 
         public void Close()
         {
+            EscapeRouter.Unregister(this);
             if (panelRoot != null) panelRoot.SetActive(false);
             else gameObject.SetActive(false);
         }

@@ -49,6 +49,7 @@ namespace VillaDelChef.Customers
         public int dishesServedCount = 0;
         public bool hasFinishedEating = false;
         private bool isDisbanding;
+        private Coroutine partyLifecycleRoutine;
         private readonly HashSet<CustomerController> servedMembers = new HashSet<CustomerController>();
         private readonly HashSet<CustomerController> seatedMembers = new HashSet<CustomerController>();
         private readonly Dictionary<CustomerController, string> memberSessions = new Dictionary<CustomerController, string>();
@@ -134,7 +135,8 @@ namespace VillaDelChef.Customers
             InitializePartyAffinity();
 
             V8PartyConversationBridge.Attach(this);
-            StartCoroutine(PartyLifecycleRoutine());
+            if (partyLifecycleRoutine != null) StopCoroutine(partyLifecycleRoutine);
+            partyLifecycleRoutine = StartCoroutine(PartyLifecycleRoutine());
         }
 
         private void InitializePartyAffinity()
@@ -246,6 +248,28 @@ namespace VillaDelChef.Customers
             return bestTable;
         }
 
+        /// <summary>Alguien más del grupo ya recibió su plato y todavía está comiendo o pagando.</summary>
+        internal bool AnyoneElseBeingServed(CustomerController member)
+        {
+            if (isDisbanding || hasFinishedEating) return false;
+            foreach (var other in members)
+                if (other != member && IsOriginalMember(other) &&
+                    (other.currentState == CustomerState.Eating || other.currentState == CustomerState.Paying)) return true;
+            return false;
+        }
+
+        /// <summary>Nadie del grupo sigue comiendo o esperando su plato: ya pueden pedir la cuenta juntos.</summary>
+        internal bool EveryoneAskedForBill()
+        {
+            foreach (var other in members)
+                if (IsOriginalMember(other) && other.currentState != CustomerState.Leaving &&
+                    other.Bill == CustomerController.BillStage.None) return false;
+            return true;
+        }
+
+        internal List<CustomerController> MembersWaitingForBill() =>
+            members.FindAll(m => IsOriginalMember(m) && m.Bill == CustomerController.BillStage.Waiting);
+
         public void NotifyMemberServed(CustomerController member = null)
         {
             if (member != null)
@@ -287,6 +311,7 @@ namespace VillaDelChef.Customers
             }
 
             hasFinishedEating = true;
+            if (partyLifecycleRoutine != null) { StopCoroutine(partyLifecycleRoutine); partyLifecycleRoutine = null; }
             ReleaseReservation();
             DetachDepartingMembers();
             if (Application.isPlaying) Destroy(gameObject, 3f);
@@ -319,6 +344,7 @@ namespace VillaDelChef.Customers
         {
             if (isDisbanding) return;
             isDisbanding = true;
+            if (partyLifecycleRoutine != null) { StopCoroutine(partyLifecycleRoutine); partyLifecycleRoutine = null; }
             DetachDepartingMembers();
 
             ReleaseReservation();

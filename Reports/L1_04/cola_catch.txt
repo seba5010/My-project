@@ -1,2 +1,2 @@
-12:42 inicia AUDIT_CATCH_VACIOS intento 1
-12:51 termina AUDIT_CATCH_VACIOS (exit=0)
+05:20 inicia AUDIT_CATCH_SILENCIOSOS intento 1
+05:35 termina AUDIT_CATCH_SILENCIOSOS (exit=0)

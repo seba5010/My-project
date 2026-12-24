@@ -13,15 +13,17 @@ namespace VillaDelChef.Core.Editor
         {
             "alex", "amaro", "andrea", "andres_arica", "bastian", "belial", "benja_bacaba",
             "camilo", "carlos", "conny", "dafne", "dana", "diego_serena", "diego_vallenar",
-            "duvan", "erin", "jorge", "juan", "mario", "maty_hermano", "mauricio", "millaray",
+            "duvan", "erin", "gabriel", "jerry", "jorge", "juan",
+            "luis", "luis_oscar", "mario", "maty_hermano", "mauricio", "millaray",
             "nico", "nikol", "rafa", "seba", "sebas", "tori", "zack"
         };
 
         [Test]
         public void AllFriends_AreSelectableAsPlayer()
         {
-            Assert.That(FriendIds, Has.Length.EqualTo(29));
-            foreach (string characterId in FriendIds)
+            var registeredIds = VillaDelChef.EditorTools.CharacterExtendedAnimationImporter.CharacterIds;
+            Assert.That(FriendIds, Is.SubsetOf(registeredIds));
+            foreach (string characterId in registeredIds)
             {
                 CharacterSO character = Resources.Load<CharacterSO>($"Characters/{characterId}");
                 Assert.That(character, Is.Not.Null, characterId);
@@ -33,11 +35,12 @@ namespace VillaDelChef.Core.Editor
         [Test]
         public void CharactersWithoutChefAnimator_CanEnterUsingStreetClothes()
         {
-            // Los 29 amigos ya tienen uniforme. Simular una ficha futura sin ropa de chef.
+            // Simular una ficha futura sin ropa de chef.
             var character = Object.Instantiate(Resources.Load<CharacterSO>("Characters/camilo"));
             try
             {
                 string characterId = character.characterID;
+                character.selectableAsHelper = false;
                 character.blackChefAnimator = character.whiteChefAnimator = null;
                 character.blackChefPreview = character.whiteChefPreview = null;
                 Assert.That(PrologueController.UsesStreetClothesOnly(character), Is.True, characterId);
@@ -70,11 +73,18 @@ namespace VillaDelChef.Core.Editor
 
         [TestCase("alex")]
         [TestCase("nico")]
+        [TestCase("nikol")]
+        [TestCase("rafa")]
         [TestCase("millaray")]
+        [TestCase("gabriel")]
+        [TestCase("jerry")]
+        [TestCase("luis")]
+        [TestCase("luis_oscar")]
         [TestCase("camilo")]
         [TestCase("seba")]
         [TestCase("sebas")]
         [TestCase("tori")]
+        [TestCase("reinaldo")]
         public void CharacterWithChefOutfit_KeepsStandardConfirmation(string characterId)
         {
             CharacterSO character = Resources.Load<CharacterSO>($"Characters/{characterId}");

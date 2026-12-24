@@ -1,0 +1,1822 @@
+fileFormatVersion: 2
+guid: badc5992f1f50b043a02b45ae484a495
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5555985143928105619
+    second: movimientos_rnchef_reconstructed_antes_audit_0
+  - first:
+      213: 8326380523655901058
+    second: movimientos_rnchef_reconstructed_antes_audit_1
+  - first:
+      213: -6381122781118939083
+    second: movimientos_rnchef_reconstructed_antes_audit_2
+  - first:
+      213: 3697609414707597103
+    second: movimientos_rnchef_reconstructed_antes_audit_3
+  - first:
+      213: 6607607260851699406
+    second: movimientos_rnchef_reconstructed_antes_audit_4
+  - first:
+      213: -1307933689961275909
+    second: movimientos_rnchef_reconstructed_antes_audit_5
+  - first:
+      213: 8439543102762354179
+    second: movimientos_rnchef_reconstructed_antes_audit_6
+  - first:
+      213: 1721723295953310630
+    second: movimientos_rnchef_reconstructed_antes_audit_7
+  - first:
+      213: 4470238214578202247
+    second: movimientos_rnchef_reconstructed_antes_audit_8
+  - first:
+      213: -8576087126319793252
+    second: movimientos_rnchef_reconstructed_antes_audit_9
+  - first:
+      213: 7504409946010626265
+    second: movimientos_rnchef_reconstructed_antes_audit_10
+  - first:
+      213: -4720352155903844959
+    second: movimientos_rnchef_reconstructed_antes_audit_11
+  - first:
+      213: 1648090938493205251
+    second: movimientos_rnchef_reconstructed_antes_audit_12
+  - first:
+      213: 215520226188790133
+    second: movimientos_rnchef_reconstructed_antes_audit_13
+  - first:
+      213: 8383164896861453827
+    second: movimientos_rnchef_reconstructed_antes_audit_14
+  - first:
+      213: 5961400803314681997
+    second: movimientos_rnchef_reconstructed_antes_audit_15
+  - first:
+      213: -3296094903891090580
+    second: movimientos_rnchef_reconstructed_antes_audit_16
+  - first:
+      213: 5273978969742176043
+    second: movimientos_rnchef_reconstructed_antes_audit_17
+  - first:
+      213: 5064239696620265138
+    second: movimientos_rnchef_reconstructed_antes_audit_18
+  - first:
+      213: -6279017428866029427
+    second: movimientos_rnchef_reconstructed_antes_audit_19
+  - first:
+      213: -486725567481079526
+    second: movimientos_rnchef_reconstructed_antes_audit_20
+  - first:
+      213: 7980626289408222172
+    second: movimientos_rnchef_reconstructed_antes_audit_21
+  - first:
+      213: -3838028754264620699
+    second: movimientos_rnchef_reconstructed_antes_audit_22
+  - first:
+      213: 6454348049970006899
+    second: movimientos_rnchef_reconstructed_antes_audit_23
+  - first:
+      213: -6483220368918553728
+    second: movimientos_rnchef_reconstructed_antes_audit_24
+  - first:
+      213: 1587237555314259098
+    second: movimientos_rnchef_reconstructed_antes_audit_25
+  - first:
+      213: -5680555306524298507
+    second: movimientos_rnchef_reconstructed_antes_audit_26
+  - first:
+      213: -8309251521385612715
+    second: movimientos_rnchef_reconstructed_antes_audit_27
+  - first:
+      213: -340429769016824761
+    second: movimientos_rnchef_reconstructed_antes_audit_28
+  - first:
+      213: -1710238816937515085
+    second: movimientos_rnchef_reconstructed_antes_audit_29
+  - first:
+      213: 8049679722228423777
+    second: movimientos_rnchef_reconstructed_antes_audit_30
+  - first:
+      213: 1073209365074956007
+    second: movimientos_rnchef_reconstructed_antes_audit_31
+  - first:
+      213: -1260617000651459965
+    second: movimientos_rnchef_reconstructed_antes_audit_32
+  - first:
+      213: -5544349171378644889
+    second: movimientos_rnchef_reconstructed_antes_audit_33
+  - first:
+      213: -2964136435229679493
+    second: movimientos_rnchef_reconstructed_antes_audit_34
+  - first:
+      213: 2900294842634123010
+    second: movimientos_rnchef_reconstructed_antes_audit_35
+  - first:
+      213: 2103337896370461881
+    second: movimientos_rnchef_reconstructed_antes_audit_36
+  - first:
+      213: 2482695096497011104
+    second: movimientos_rnchef_reconstructed_antes_audit_37
+  - first:
+      213: -3111123264975243180
+    second: movimientos_rnchef_reconstructed_antes_audit_38
+  - first:
+      213: 6537120502219871115
+    second: movimientos_rnchef_reconstructed_antes_audit_39
+  - first:
+      213: -2016070126747444427
+    second: movimientos_rnchef_reconstructed_antes_audit_40
+  - first:
+      213: 1658473114722548684
+    second: movimientos_rnchef_reconstructed_antes_audit_41
+  - first:
+      213: 3915956954490756962
+    second: movimientos_rnchef_reconstructed_antes_audit_42
+  - first:
+      213: 2282044904868506325
+    second: movimientos_rnchef_reconstructed_antes_audit_43
+  - first:
+      213: -4391597614652710716
+    second: movimientos_rnchef_reconstructed_antes_audit_44
+  - first:
+      213: -34197857704816631
+    second: movimientos_rnchef_reconstructed_antes_audit_45
+  - first:
+      213: 414168471201732279
+    second: movimientos_rnchef_reconstructed_antes_audit_46
+  - first:
+      213: -4967711675322794505
+    second: movimientos_rnchef_reconstructed_antes_audit_47
+  - first:
+      213: -7790074140182624272
+    second: movimientos_rnchef_reconstructed_antes_audit_48
+  - first:
+      213: -5089806377337456981
+    second: movimientos_rnchef_reconstructed_antes_audit_49
+  - first:
+      213: -5942562468627196230
+    second: movimientos_rnchef_reconstructed_antes_audit_50
+  - first:
+      213: -6836026027986098134
+    second: movimientos_rnchef_reconstructed_antes_audit_51
+  - first:
+      213: 5311426802811556050
+    second: movimientos_rnchef_reconstructed_antes_audit_52
+  - first:
+      213: -8431431314817551376
+    second: movimientos_rnchef_reconstructed_antes_audit_53
+  - first:
+      213: 6973991954207985403
+    second: movimientos_rnchef_reconstructed_antes_audit_54
+  - first:
+      213: 3923643418011957662
+    second: movimientos_rnchef_reconstructed_antes_audit_55
+  - first:
+      213: 4469269478224619688
+    second: movimientos_rnchef_reconstructed_antes_audit_56
+  - first:
+      213: -1099511056134579490
+    second: movimientos_rnchef_reconstructed_antes_audit_57
+  - first:
+      213: 5758568928520109997
+    second: movimientos_rnchef_reconstructed_antes_audit_58
+  - first:
+      213: -8478918981701094668
+    second: movimientos_rnchef_reconstructed_antes_audit_59
+  - first:
+      213: 1252084020027528963
+    second: movimientos_rnchef_reconstructed_antes_audit_60
+  - first:
+      213: 8908662010534106965
+    second: movimientos_rnchef_reconstructed_antes_audit_61
+  - first:
+      213: -5382285357197596867
+    second: movimientos_rnchef_reconstructed_antes_audit_62
+  - first:
+      213: 4572441084139800759
+    second: movimientos_rnchef_reconstructed_antes_audit_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1926
+        width: 59
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6551dec2fc25e2b0800000000000000
+      internalID: -5555985143928105619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_1
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 1926
+        width: 60
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28fad31a8fe3d8370800000000000000
+      internalID: 8326380523655901058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_2
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1926
+        width: 59
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 530c043a3a2b177a0800000000000000
+      internalID: -6381122781118939083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_3
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1926
+        width: 59
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2f49c10c2c805330800000000000000
+      internalID: 3697609414707597103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_4
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1798
+        width: 59
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece7b5e8bcfe2bb50800000000000000
+      internalID: 6607607260851699406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_5
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 1798
+        width: 59
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfd971c1d3949dde0800000000000000
+      internalID: -1307933689961275909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_6
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1798
+        width: 59
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3068fb2ccb74f1570800000000000000
+      internalID: 8439543102762354179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_7
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1797
+        width: 59
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a3dfc0373ac4e710800000000000000
+      internalID: 1721723295953310630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_8
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1669
+        width: 58
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7866f49c8f9790e30800000000000000
+      internalID: 4470238214578202247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_9
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 1669
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9b78e8523e9bf880800000000000000
+      internalID: -8576087126319793252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_10
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1669
+        width: 58
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d82fd8f515052860800000000000000
+      internalID: 7504409946010626265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_11
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 1669
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ad1a9449b0fd7eb0800000000000000
+      internalID: -4720352155903844959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_12
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1542
+        width: 52
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30b7d620af13fd610800000000000000
+      internalID: 1648090938493205251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_13
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1541
+        width: 51
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57905ebf08eadf200800000000000000
+      internalID: 215520226188790133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_14
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 1542
+        width: 51
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e73face0cf65470800000000000000
+      internalID: 8383164896861453827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_15
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 1542
+        width: 52
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d88cc4d12762bb250800000000000000
+      internalID: 5961400803314681997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_16
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 1414
+        width: 64
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c63a89bf52be142d0800000000000000
+      internalID: -3296094903891090580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_17
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 1414
+        width: 65
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2fec542eefe03940800000000000000
+      internalID: 5273978969742176043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_18
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 1413
+        width: 64
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2be9b7e2c2bc74640800000000000000
+      internalID: 5064239696620265138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_19
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 1414
+        width: 64
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8824f58ae27cd8a0800000000000000
+      internalID: -6279017428866029427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_20
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 1287
+        width: 62
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a199037dcadce39f0800000000000000
+      internalID: -486725567481079526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_21
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 1285
+        width: 60
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd32259b351e0ce60800000000000000
+      internalID: 7980626289408222172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_22
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1285
+        width: 59
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5618258ce259cbac0800000000000000
+      internalID: -3838028754264620699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_23
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 1285
+        width: 60
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37b8237da53729950800000000000000
+      internalID: 6454348049970006899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_24
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1157
+        width: 67
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08b580e8c69f606a0800000000000000
+      internalID: -6483220368918553728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_25
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 1157
+        width: 67
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a947aa2a520070610800000000000000
+      internalID: 1587237555314259098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_26
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1157
+        width: 67
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f2b8abab0d9a21b0800000000000000
+      internalID: -5680555306524298507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_27
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 1157
+        width: 67
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55abf6ef3cb9fac80800000000000000
+      internalID: -8309251521385612715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_28
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1030
+        width: 61
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74ca8c2cdec864bf0800000000000000
+      internalID: -340429769016824761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_29
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1029
+        width: 62
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b7ea537bd20448e0800000000000000
+      internalID: -1710238816937515085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_30
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 1029
+        width: 60
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16c171fee0536bf60800000000000000
+      internalID: 8049679722228423777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_31
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 1030
+        width: 62
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ee4aee3b3ec4ee00800000000000000
+      internalID: 1073209365074956007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_32
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 902
+        width: 59
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 382f9565483618ee0800000000000000
+      internalID: -1260617000651459965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_33
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 902
+        width: 59
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7689e39cdc38e03b0800000000000000
+      internalID: -5544349171378644889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_34
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 902
+        width: 59
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b70a758ed954dd6d0800000000000000
+      internalID: -2964136435229679493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_35
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 902
+        width: 59
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207ba1ffacaef3820800000000000000
+      internalID: 2900294842634123010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_36
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 773
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc57cb3cae803d10800000000000000
+      internalID: 2103337896370461881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_37
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 773
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a9fe40590e447220800000000000000
+      internalID: 2482695096497011104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_38
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 773
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45872babfd113d4d0800000000000000
+      internalID: -3111123264975243180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_39
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 773
+        width: 57
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b831dbc267488ba50800000000000000
+      internalID: 6537120502219871115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_40
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 646
+        width: 61
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b11fcb6ea7504e0800000000000000
+      internalID: -2016070126747444427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_41
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 646
+        width: 61
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccbb298c284140710800000000000000
+      internalID: 1658473114722548684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_42
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 645
+        width: 62
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f542c3a16485630800000000000000
+      internalID: 3915956954490756962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_43
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 646
+        width: 60
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da6d2c00c37baf10800000000000000
+      internalID: 2282044904868506325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_44
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 517
+        width: 65
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c02c26bc39ed03c0800000000000000
+      internalID: -4391597614652710716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_45
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 517
+        width: 65
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 900dc67ca31868ff0800000000000000
+      internalID: -34197857704816631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_46
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 518
+        width: 64
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b6552bb70c6fb500800000000000000
+      internalID: 414168471201732279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_47
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 518
+        width: 64
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fdf2d52d842f0bb0800000000000000
+      internalID: -4967711675322794505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_48
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 390
+        width: 60
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f74574d7d814e390800000000000000
+      internalID: -7790074140182624272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_49
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 389
+        width: 66
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba6784711106d59b0800000000000000
+      internalID: -5089806377337456981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_50
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 389
+        width: 68
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab658e97be6c78da0800000000000000
+      internalID: -5942562468627196230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_51
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 389
+        width: 59
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a28609edb8e8121a0800000000000000
+      internalID: -6836026027986098134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_52
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 261
+        width: 58
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d05218398af5b940800000000000000
+      internalID: 5311426802811556050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_53
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 261
+        width: 58
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f3f13c04e98dfa80800000000000000
+      internalID: -8431431314817551376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_54
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 261
+        width: 50
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfecff88bb898c060800000000000000
+      internalID: 6973991954207985403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_55
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 262
+        width: 60
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e99f6eb76e4937630800000000000000
+      internalID: 3923643418011957662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_56
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 133
+        width: 65
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a8e21749e8060e30800000000000000
+      internalID: 4469269478224619688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_57
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 133
+        width: 64
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edadb781580cdb0f0800000000000000
+      internalID: -1099511056134579490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_58
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 133
+        width: 64
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daffa072eeb8aef40800000000000000
+      internalID: 5758568928520109997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_59
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 134
+        width: 64
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f2b3600c14d45a80800000000000000
+      internalID: -8478918981701094668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_60
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 5
+        width: 65
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3071faa48cb406110800000000000000
+      internalID: 1252084020027528963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_61
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 5
+        width: 66
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55717e106ece1ab70800000000000000
+      internalID: 8908662010534106965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_62
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 5
+        width: 69
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d376374fbf74e45b0800000000000000
+      internalID: -5382285357197596867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_audit_63
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 5
+        width: 71
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b80e80b0f2947f30800000000000000
+      internalID: 4572441084139800759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_rnchef_reconstructed_antes_audit_0: -5555985143928105619
+      movimientos_rnchef_reconstructed_antes_audit_1: 8326380523655901058
+      movimientos_rnchef_reconstructed_antes_audit_10: 7504409946010626265
+      movimientos_rnchef_reconstructed_antes_audit_11: -4720352155903844959
+      movimientos_rnchef_reconstructed_antes_audit_12: 1648090938493205251
+      movimientos_rnchef_reconstructed_antes_audit_13: 215520226188790133
+      movimientos_rnchef_reconstructed_antes_audit_14: 8383164896861453827
+      movimientos_rnchef_reconstructed_antes_audit_15: 5961400803314681997
+      movimientos_rnchef_reconstructed_antes_audit_16: -3296094903891090580
+      movimientos_rnchef_reconstructed_antes_audit_17: 5273978969742176043
+      movimientos_rnchef_reconstructed_antes_audit_18: 5064239696620265138
+      movimientos_rnchef_reconstructed_antes_audit_19: -6279017428866029427
+      movimientos_rnchef_reconstructed_antes_audit_2: -6381122781118939083
+      movimientos_rnchef_reconstructed_antes_audit_20: -486725567481079526
+      movimientos_rnchef_reconstructed_antes_audit_21: 7980626289408222172
+      movimientos_rnchef_reconstructed_antes_audit_22: -3838028754264620699
+      movimientos_rnchef_reconstructed_antes_audit_23: 6454348049970006899
+      movimientos_rnchef_reconstructed_antes_audit_24: -6483220368918553728
+      movimientos_rnchef_reconstructed_antes_audit_25: 1587237555314259098
+      movimientos_rnchef_reconstructed_antes_audit_26: -5680555306524298507
+      movimientos_rnchef_reconstructed_antes_audit_27: -8309251521385612715
+      movimientos_rnchef_reconstructed_antes_audit_28: -340429769016824761
+      movimientos_rnchef_reconstructed_antes_audit_29: -1710238816937515085
+      movimientos_rnchef_reconstructed_antes_audit_3: 3697609414707597103
+      movimientos_rnchef_reconstructed_antes_audit_30: 8049679722228423777
+      movimientos_rnchef_reconstructed_antes_audit_31: 1073209365074956007
+      movimientos_rnchef_reconstructed_antes_audit_32: -1260617000651459965
+      movimientos_rnchef_reconstructed_antes_audit_33: -5544349171378644889
+      movimientos_rnchef_reconstructed_antes_audit_34: -2964136435229679493
+      movimientos_rnchef_reconstructed_antes_audit_35: 2900294842634123010
+      movimientos_rnchef_reconstructed_antes_audit_36: 2103337896370461881
+      movimientos_rnchef_reconstructed_antes_audit_37: 2482695096497011104
+      movimientos_rnchef_reconstructed_antes_audit_38: -3111123264975243180
+      movimientos_rnchef_reconstructed_antes_audit_39: 6537120502219871115
+      movimientos_rnchef_reconstructed_antes_audit_4: 6607607260851699406
+      movimientos_rnchef_reconstructed_antes_audit_40: -2016070126747444427
+      movimientos_rnchef_reconstructed_antes_audit_41: 1658473114722548684
+      movimientos_rnchef_reconstructed_antes_audit_42: 3915956954490756962
+      movimientos_rnchef_reconstructed_antes_audit_43: 2282044904868506325
+      movimientos_rnchef_reconstructed_antes_audit_44: -4391597614652710716
+      movimientos_rnchef_reconstructed_antes_audit_45: -34197857704816631
+      movimientos_rnchef_reconstructed_antes_audit_46: 414168471201732279
+      movimientos_rnchef_reconstructed_antes_audit_47: -4967711675322794505
+      movimientos_rnchef_reconstructed_antes_audit_48: -7790074140182624272
+      movimientos_rnchef_reconstructed_antes_audit_49: -5089806377337456981
+      movimientos_rnchef_reconstructed_antes_audit_5: -1307933689961275909
+      movimientos_rnchef_reconstructed_antes_audit_50: -5942562468627196230
+      movimientos_rnchef_reconstructed_antes_audit_51: -6836026027986098134
+      movimientos_rnchef_reconstructed_antes_audit_52: 5311426802811556050
+      movimientos_rnchef_reconstructed_antes_audit_53: -8431431314817551376
+      movimientos_rnchef_reconstructed_antes_audit_54: 6973991954207985403
+      movimientos_rnchef_reconstructed_antes_audit_55: 3923643418011957662
+      movimientos_rnchef_reconstructed_antes_audit_56: 4469269478224619688
+      movimientos_rnchef_reconstructed_antes_audit_57: -1099511056134579490
+      movimientos_rnchef_reconstructed_antes_audit_58: 5758568928520109997
+      movimientos_rnchef_reconstructed_antes_audit_59: -8478918981701094668
+      movimientos_rnchef_reconstructed_antes_audit_6: 8439543102762354179
+      movimientos_rnchef_reconstructed_antes_audit_60: 1252084020027528963
+      movimientos_rnchef_reconstructed_antes_audit_61: 8908662010534106965
+      movimientos_rnchef_reconstructed_antes_audit_62: -5382285357197596867
+      movimientos_rnchef_reconstructed_antes_audit_63: 4572441084139800759
+      movimientos_rnchef_reconstructed_antes_audit_7: 1721723295953310630
+      movimientos_rnchef_reconstructed_antes_audit_8: 4470238214578202247
+      movimientos_rnchef_reconstructed_antes_audit_9: -8576087126319793252
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

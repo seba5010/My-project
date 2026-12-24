@@ -15,11 +15,11 @@ MonoBehaviour:
   characterID: seba
   displayName: Seba
   selectableAsPlayer: 1
-  selectableAsHelper: 0
+  selectableAsHelper: 1
   canAppearAsCustomer: 1
   normalPreview: {fileID: 21300000, guid: 5fceb43eadf473c04c3fddaa70641549, type: 3}
-  blackChefPreview: {fileID: 2823290622376834213, guid: cbbddaa813902ce4982bf7d38c521125, type: 3}
-  whiteChefPreview: {fileID: 1738759832176682133, guid: 3f6a37ff8a703e048aab25ba5d2014b0, type: 3}
+  blackChefPreview: {fileID: 21300000, guid: 014ff2ecf32c49f7950115d9737ec534, type: 3}
+  whiteChefPreview: {fileID: 21300000, guid: a4a45e46f9a345aa927c8acb9c854a44, type: 3}
   portrait: {fileID: 21300000, guid: 5fceb43eadf473c04c3fddaa70641549, type: 3}
   normalMovementSprites:
   - {fileID: 6660268554678667392, guid: 580bdcdd737b17d45b61bfd509845b67, type: 3}

@@ -1,0 +1,1822 @@
+fileFormatVersion: 2
+guid: 691f7e2da87c2fc449b64de842c933e6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -792593266254649689
+    second: movimientos_rbchef_friends_antes_cabezas_0
+  - first:
+      213: -2184046697137099486
+    second: movimientos_rbchef_friends_antes_cabezas_1
+  - first:
+      213: 6746925206140598683
+    second: movimientos_rbchef_friends_antes_cabezas_2
+  - first:
+      213: 843771472962053767
+    second: movimientos_rbchef_friends_antes_cabezas_3
+  - first:
+      213: 4595044478329207519
+    second: movimientos_rbchef_friends_antes_cabezas_4
+  - first:
+      213: 7192010501994349295
+    second: movimientos_rbchef_friends_antes_cabezas_5
+  - first:
+      213: -7050556852011585098
+    second: movimientos_rbchef_friends_antes_cabezas_6
+  - first:
+      213: 7529765525263551374
+    second: movimientos_rbchef_friends_antes_cabezas_7
+  - first:
+      213: 7539191428009909432
+    second: movimientos_rbchef_friends_antes_cabezas_8
+  - first:
+      213: -7133572818123991615
+    second: movimientos_rbchef_friends_antes_cabezas_9
+  - first:
+      213: 4966057537486106618
+    second: movimientos_rbchef_friends_antes_cabezas_10
+  - first:
+      213: -7099881753951433463
+    second: movimientos_rbchef_friends_antes_cabezas_11
+  - first:
+      213: -7249390764113462405
+    second: movimientos_rbchef_friends_antes_cabezas_12
+  - first:
+      213: 5213978820450246290
+    second: movimientos_rbchef_friends_antes_cabezas_13
+  - first:
+      213: -5745184132184448237
+    second: movimientos_rbchef_friends_antes_cabezas_14
+  - first:
+      213: -2421357013921312583
+    second: movimientos_rbchef_friends_antes_cabezas_15
+  - first:
+      213: 3349478686872614155
+    second: movimientos_rbchef_friends_antes_cabezas_16
+  - first:
+      213: 3600228861233373548
+    second: movimientos_rbchef_friends_antes_cabezas_17
+  - first:
+      213: -2620861323907522882
+    second: movimientos_rbchef_friends_antes_cabezas_18
+  - first:
+      213: 2791205603915671248
+    second: movimientos_rbchef_friends_antes_cabezas_19
+  - first:
+      213: -2522761845689531503
+    second: movimientos_rbchef_friends_antes_cabezas_20
+  - first:
+      213: -2662178742103808721
+    second: movimientos_rbchef_friends_antes_cabezas_21
+  - first:
+      213: -3057815757742612207
+    second: movimientos_rbchef_friends_antes_cabezas_22
+  - first:
+      213: -7448140649830212934
+    second: movimientos_rbchef_friends_antes_cabezas_23
+  - first:
+      213: 2181527365207766682
+    second: movimientos_rbchef_friends_antes_cabezas_24
+  - first:
+      213: 4797085125601804405
+    second: movimientos_rbchef_friends_antes_cabezas_25
+  - first:
+      213: 8432435078835427425
+    second: movimientos_rbchef_friends_antes_cabezas_26
+  - first:
+      213: -2889520654021634689
+    second: movimientos_rbchef_friends_antes_cabezas_27
+  - first:
+      213: -3455700847624442738
+    second: movimientos_rbchef_friends_antes_cabezas_28
+  - first:
+      213: -8047903555319092963
+    second: movimientos_rbchef_friends_antes_cabezas_29
+  - first:
+      213: -1832635310620331486
+    second: movimientos_rbchef_friends_antes_cabezas_30
+  - first:
+      213: 4393444717584876875
+    second: movimientos_rbchef_friends_antes_cabezas_31
+  - first:
+      213: -3595097042791255616
+    second: movimientos_rbchef_friends_antes_cabezas_32
+  - first:
+      213: -1245791014058567641
+    second: movimientos_rbchef_friends_antes_cabezas_33
+  - first:
+      213: -6260198834495750194
+    second: movimientos_rbchef_friends_antes_cabezas_34
+  - first:
+      213: 5093288816000068070
+    second: movimientos_rbchef_friends_antes_cabezas_35
+  - first:
+      213: -2916499530255233887
+    second: movimientos_rbchef_friends_antes_cabezas_36
+  - first:
+      213: 5227449882715658296
+    second: movimientos_rbchef_friends_antes_cabezas_37
+  - first:
+      213: -899760413220176316
+    second: movimientos_rbchef_friends_antes_cabezas_38
+  - first:
+      213: -7259933669257251811
+    second: movimientos_rbchef_friends_antes_cabezas_39
+  - first:
+      213: 1655478495350402274
+    second: movimientos_rbchef_friends_antes_cabezas_40
+  - first:
+      213: -577838579181340451
+    second: movimientos_rbchef_friends_antes_cabezas_41
+  - first:
+      213: -4358933141661152881
+    second: movimientos_rbchef_friends_antes_cabezas_42
+  - first:
+      213: -5777435820290829317
+    second: movimientos_rbchef_friends_antes_cabezas_43
+  - first:
+      213: -2695653318804004428
+    second: movimientos_rbchef_friends_antes_cabezas_44
+  - first:
+      213: 3342890368721715466
+    second: movimientos_rbchef_friends_antes_cabezas_45
+  - first:
+      213: -1100898354624726927
+    second: movimientos_rbchef_friends_antes_cabezas_46
+  - first:
+      213: 2179570773042100756
+    second: movimientos_rbchef_friends_antes_cabezas_47
+  - first:
+      213: 6828515450446547181
+    second: movimientos_rbchef_friends_antes_cabezas_48
+  - first:
+      213: -4802413061747755945
+    second: movimientos_rbchef_friends_antes_cabezas_49
+  - first:
+      213: -5837556902321371207
+    second: movimientos_rbchef_friends_antes_cabezas_50
+  - first:
+      213: 2390490643143151194
+    second: movimientos_rbchef_friends_antes_cabezas_51
+  - first:
+      213: 7028301977503901921
+    second: movimientos_rbchef_friends_antes_cabezas_52
+  - first:
+      213: 2771572619059460790
+    second: movimientos_rbchef_friends_antes_cabezas_53
+  - first:
+      213: -452793401390047612
+    second: movimientos_rbchef_friends_antes_cabezas_54
+  - first:
+      213: -1286465888869771412
+    second: movimientos_rbchef_friends_antes_cabezas_55
+  - first:
+      213: -9094060320596456393
+    second: movimientos_rbchef_friends_antes_cabezas_56
+  - first:
+      213: 1352590767814951201
+    second: movimientos_rbchef_friends_antes_cabezas_57
+  - first:
+      213: -1375395726935145187
+    second: movimientos_rbchef_friends_antes_cabezas_58
+  - first:
+      213: -364572466704516312
+    second: movimientos_rbchef_friends_antes_cabezas_59
+  - first:
+      213: -1099746954948509693
+    second: movimientos_rbchef_friends_antes_cabezas_60
+  - first:
+      213: -6354183054344075443
+    second: movimientos_rbchef_friends_antes_cabezas_61
+  - first:
+      213: -733936983613642024
+    second: movimientos_rbchef_friends_antes_cabezas_62
+  - first:
+      213: 8948795024596662368
+    second: movimientos_rbchef_friends_antes_cabezas_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_0
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1925
+        width: 53
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a66689af942005f0800000000000000
+      internalID: -792593266254649689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_1
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1925
+        width: 53
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22d274cb915b0b1e0800000000000000
+      internalID: -2184046697137099486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_2
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1925
+        width: 55
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b99b32e6ab4e1ad50800000000000000
+      internalID: 6746925206140598683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_3
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 1925
+        width: 52
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 786e2852fada5bb00800000000000000
+      internalID: 843771472962053767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_4
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1797
+        width: 56
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdabee18b90e4cf30800000000000000
+      internalID: 4595044478329207519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_5
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1797
+        width: 54
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe2804852772fc360800000000000000
+      internalID: 7192010501994349295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_6
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 1797
+        width: 53
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1372706e3672e90800000000000000
+      internalID: -7050556852011585098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_7
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 1797
+        width: 55
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b015fc9d91f7860800000000000000
+      internalID: 7529765525263551374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_8
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1669
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bc5330d8a690a860800000000000000
+      internalID: 7539191428009909432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_9
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1669
+        width: 55
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c556543155700d90800000000000000
+      internalID: -7133572818123991615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_10
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1669
+        width: 56
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: affa200e40bfae440800000000000000
+      internalID: 4966057537486106618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_11
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 1669
+        width: 55
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90d827c5927287d90800000000000000
+      internalID: -7099881753951433463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_12
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1541
+        width: 55
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7bf40b428df46b90800000000000000
+      internalID: -7249390764113462405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_13
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1541
+        width: 55
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29ed853cc16cb5840800000000000000
+      internalID: 5213978820450246290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_14
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1541
+        width: 55
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3136fe798710540b0800000000000000
+      internalID: -5745184132184448237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_15
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1541
+        width: 56
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b0d1deef9c956ed0800000000000000
+      internalID: -2421357013921312583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_16
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1413
+        width: 53
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b05b8c19e1dbb7e20800000000000000
+      internalID: 3349478686872614155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_17
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1413
+        width: 53
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c61acef031596f130800000000000000
+      internalID: 3600228861233373548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_18
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1413
+        width: 53
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe9ee60384d0abd0800000000000000
+      internalID: -2620861323907522882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_19
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 1413
+        width: 56
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d6297455ba5cb620800000000000000
+      internalID: 2791205603915671248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_20
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 1285
+        width: 51
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19344cea7795dfcd0800000000000000
+      internalID: -2522761845689531503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_21
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1285
+        width: 56
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f256e44f98a0e0bd0800000000000000
+      internalID: -2662178742103808721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_22
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1285
+        width: 53
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 111e823f4c47095d0800000000000000
+      internalID: -3057815757742612207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_23
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 1285
+        width: 53
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aba19b97a83e2a890800000000000000
+      internalID: -7448140649830212934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_24
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1157
+        width: 52
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a96b0079497564e10800000000000000
+      internalID: 2181527365207766682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_25
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 1157
+        width: 55
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5704ec4718ba29240800000000000000
+      internalID: 4797085125601804405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_26
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1157
+        width: 55
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1685789f607060570800000000000000
+      internalID: 8432435078835427425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_27
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1157
+        width: 55
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f75d2e5464c56e7d0800000000000000
+      internalID: -2889520654021634689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_28
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1029
+        width: 54
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8c245f5362ea00d0800000000000000
+      internalID: -3455700847624442738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_29
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1029
+        width: 54
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d192a962b5a105090800000000000000
+      internalID: -8047903555319092963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_30
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1029
+        width: 55
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22233ab05eb2196e0800000000000000
+      internalID: -1832635310620331486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_31
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1029
+        width: 55
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4586f371b6a8fc30800000000000000
+      internalID: 4393444717584876875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_32
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 901
+        width: 55
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1be578946ab1ec0800000000000000
+      internalID: -3595097042791255616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_33
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 901
+        width: 55
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7285aa65caf06bee0800000000000000
+      internalID: -1245791014058567641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_34
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 901
+        width: 54
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecff096f35e4f19a0800000000000000
+      internalID: -6260198834495750194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_35
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 901
+        width: 53
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e96728513ffea640800000000000000
+      internalID: 5093288816000068070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_36
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 773
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ac0b8721238687d0800000000000000
+      internalID: -2916499530255233887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_37
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 773
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8389c6cd8f1ab8840800000000000000
+      internalID: 5227449882715658296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_38
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 773
+        width: 55
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44e7d0bdba86383f0800000000000000
+      internalID: -899760413220176316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_39
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 773
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d14f507eac88f3b90800000000000000
+      internalID: -7259933669257251811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_40
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 645
+        width: 57
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eca8a0abe079f610800000000000000
+      internalID: 1655478495350402274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_41
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 645
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd8316eafda1bf7f0800000000000000
+      internalID: -577838579181340451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_42
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 645
+        width: 57
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f890c9bf665f183c0800000000000000
+      internalID: -4358933141661152881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_43
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 645
+        width: 60
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf392fa4bbc62dfa0800000000000000
+      internalID: -5777435820290829317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_44
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 517
+        width: 61
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b1a517b69d179ad0800000000000000
+      internalID: -2695653318804004428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_45
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 517
+        width: 59
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a018bb63415546e20800000000000000
+      internalID: 3342890368721715466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_46
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 517
+        width: 58
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178f7ce77c2d8b0f0800000000000000
+      internalID: -1100898354624726927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_47
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 517
+        width: 61
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41a7ff9f1146f3e10800000000000000
+      internalID: 2179570773042100756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_48
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 389
+        width: 59
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de802278f92c3ce50800000000000000
+      internalID: 6828515450446547181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_49
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 389
+        width: 59
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75434ddb3c66a5db0800000000000000
+      internalID: -4802413061747755945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_50
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 389
+        width: 58
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b741011de4dcfea0800000000000000
+      internalID: -5837556902321371207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_51
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 389
+        width: 59
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5e4177139abc2120800000000000000
+      internalID: 2390490643143151194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_52
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 261
+        width: 52
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e8ab47396b898160800000000000000
+      internalID: 7028301977503901921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_53
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 261
+        width: 52
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bafc34dc9a967620800000000000000
+      internalID: 2771572619059460790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_54
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 261
+        width: 54
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48e5189ecca57b9f0800000000000000
+      internalID: -452793401390047612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_55
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 261
+        width: 54
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c67924e071e852ee0800000000000000
+      internalID: -1286465888869771412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_56
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 133
+        width: 59
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73c8fd022586bc180800000000000000
+      internalID: -9094060320596456393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_57
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 133
+        width: 59
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1214512132e55c210800000000000000
+      internalID: 1352590767814951201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_58
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 133
+        width: 58
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d15c07e9fdc99ece0800000000000000
+      internalID: -1375395726935145187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_59
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 133
+        width: 59
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b703be547c0faf0800000000000000
+      internalID: -364572466704516312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_60
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 5
+        width: 60
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3000a7f98f9ecb0f0800000000000000
+      internalID: -1099746954948509693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_61
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 5
+        width: 71
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d47c3009d2861d7a0800000000000000
+      internalID: -6354183054344075443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_62
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 5
+        width: 72
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8daef24b33880d5f0800000000000000
+      internalID: -733936983613642024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_friends_antes_cabezas_63
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 5
+        width: 77
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 068fdd089a1803c70800000000000000
+      internalID: 8948795024596662368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_rbchef_friends_antes_cabezas_0: -792593266254649689
+      movimientos_rbchef_friends_antes_cabezas_1: -2184046697137099486
+      movimientos_rbchef_friends_antes_cabezas_10: 4966057537486106618
+      movimientos_rbchef_friends_antes_cabezas_11: -7099881753951433463
+      movimientos_rbchef_friends_antes_cabezas_12: -7249390764113462405
+      movimientos_rbchef_friends_antes_cabezas_13: 5213978820450246290
+      movimientos_rbchef_friends_antes_cabezas_14: -5745184132184448237
+      movimientos_rbchef_friends_antes_cabezas_15: -2421357013921312583
+      movimientos_rbchef_friends_antes_cabezas_16: 3349478686872614155
+      movimientos_rbchef_friends_antes_cabezas_17: 3600228861233373548
+      movimientos_rbchef_friends_antes_cabezas_18: -2620861323907522882
+      movimientos_rbchef_friends_antes_cabezas_19: 2791205603915671248
+      movimientos_rbchef_friends_antes_cabezas_2: 6746925206140598683
+      movimientos_rbchef_friends_antes_cabezas_20: -2522761845689531503
+      movimientos_rbchef_friends_antes_cabezas_21: -2662178742103808721
+      movimientos_rbchef_friends_antes_cabezas_22: -3057815757742612207
+      movimientos_rbchef_friends_antes_cabezas_23: -7448140649830212934
+      movimientos_rbchef_friends_antes_cabezas_24: 2181527365207766682
+      movimientos_rbchef_friends_antes_cabezas_25: 4797085125601804405
+      movimientos_rbchef_friends_antes_cabezas_26: 8432435078835427425
+      movimientos_rbchef_friends_antes_cabezas_27: -2889520654021634689
+      movimientos_rbchef_friends_antes_cabezas_28: -3455700847624442738
+      movimientos_rbchef_friends_antes_cabezas_29: -8047903555319092963
+      movimientos_rbchef_friends_antes_cabezas_3: 843771472962053767
+      movimientos_rbchef_friends_antes_cabezas_30: -1832635310620331486
+      movimientos_rbchef_friends_antes_cabezas_31: 4393444717584876875
+      movimientos_rbchef_friends_antes_cabezas_32: -3595097042791255616
+      movimientos_rbchef_friends_antes_cabezas_33: -1245791014058567641
+      movimientos_rbchef_friends_antes_cabezas_34: -6260198834495750194
+      movimientos_rbchef_friends_antes_cabezas_35: 5093288816000068070
+      movimientos_rbchef_friends_antes_cabezas_36: -2916499530255233887
+      movimientos_rbchef_friends_antes_cabezas_37: 5227449882715658296
+      movimientos_rbchef_friends_antes_cabezas_38: -899760413220176316
+      movimientos_rbchef_friends_antes_cabezas_39: -7259933669257251811
+      movimientos_rbchef_friends_antes_cabezas_4: 4595044478329207519
+      movimientos_rbchef_friends_antes_cabezas_40: 1655478495350402274
+      movimientos_rbchef_friends_antes_cabezas_41: -577838579181340451
+      movimientos_rbchef_friends_antes_cabezas_42: -4358933141661152881
+      movimientos_rbchef_friends_antes_cabezas_43: -5777435820290829317
+      movimientos_rbchef_friends_antes_cabezas_44: -2695653318804004428
+      movimientos_rbchef_friends_antes_cabezas_45: 3342890368721715466
+      movimientos_rbchef_friends_antes_cabezas_46: -1100898354624726927
+      movimientos_rbchef_friends_antes_cabezas_47: 2179570773042100756
+      movimientos_rbchef_friends_antes_cabezas_48: 6828515450446547181
+      movimientos_rbchef_friends_antes_cabezas_49: -4802413061747755945
+      movimientos_rbchef_friends_antes_cabezas_5: 7192010501994349295
+      movimientos_rbchef_friends_antes_cabezas_50: -5837556902321371207
+      movimientos_rbchef_friends_antes_cabezas_51: 2390490643143151194
+      movimientos_rbchef_friends_antes_cabezas_52: 7028301977503901921
+      movimientos_rbchef_friends_antes_cabezas_53: 2771572619059460790
+      movimientos_rbchef_friends_antes_cabezas_54: -452793401390047612
+      movimientos_rbchef_friends_antes_cabezas_55: -1286465888869771412
+      movimientos_rbchef_friends_antes_cabezas_56: -9094060320596456393
+      movimientos_rbchef_friends_antes_cabezas_57: 1352590767814951201
+      movimientos_rbchef_friends_antes_cabezas_58: -1375395726935145187
+      movimientos_rbchef_friends_antes_cabezas_59: -364572466704516312
+      movimientos_rbchef_friends_antes_cabezas_6: -7050556852011585098
+      movimientos_rbchef_friends_antes_cabezas_60: -1099746954948509693
+      movimientos_rbchef_friends_antes_cabezas_61: -6354183054344075443
+      movimientos_rbchef_friends_antes_cabezas_62: -733936983613642024
+      movimientos_rbchef_friends_antes_cabezas_63: 8948795024596662368
+      movimientos_rbchef_friends_antes_cabezas_7: 7529765525263551374
+      movimientos_rbchef_friends_antes_cabezas_8: 7539191428009909432
+      movimientos_rbchef_friends_antes_cabezas_9: -7133572818123991615
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

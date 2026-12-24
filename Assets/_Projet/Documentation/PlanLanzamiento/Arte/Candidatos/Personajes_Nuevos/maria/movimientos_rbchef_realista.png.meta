@@ -1,0 +1,1822 @@
+fileFormatVersion: 2
+guid: b4a06604fca00204eac760840cd7cc99
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8490138985741153870
+    second: movimientos_rbchef_realista_0
+  - first:
+      213: -9223126562677829202
+    second: movimientos_rbchef_realista_1
+  - first:
+      213: 4087058400083300025
+    second: movimientos_rbchef_realista_2
+  - first:
+      213: 3421238496969251940
+    second: movimientos_rbchef_realista_3
+  - first:
+      213: 8960642968483450115
+    second: movimientos_rbchef_realista_4
+  - first:
+      213: 6942748099145041288
+    second: movimientos_rbchef_realista_5
+  - first:
+      213: -2671122146393974226
+    second: movimientos_rbchef_realista_6
+  - first:
+      213: -6442857661092084021
+    second: movimientos_rbchef_realista_7
+  - first:
+      213: -6948062289444303211
+    second: movimientos_rbchef_realista_8
+  - first:
+      213: 3240986062286661496
+    second: movimientos_rbchef_realista_9
+  - first:
+      213: 2081207043906256015
+    second: movimientos_rbchef_realista_10
+  - first:
+      213: 1322110481609174085
+    second: movimientos_rbchef_realista_11
+  - first:
+      213: 8503517865046015354
+    second: movimientos_rbchef_realista_12
+  - first:
+      213: 1990297045799749552
+    second: movimientos_rbchef_realista_13
+  - first:
+      213: 5641575317426249886
+    second: movimientos_rbchef_realista_14
+  - first:
+      213: 8245503741215929897
+    second: movimientos_rbchef_realista_15
+  - first:
+      213: -1128494562735707276
+    second: movimientos_rbchef_realista_16
+  - first:
+      213: -8591167160944502794
+    second: movimientos_rbchef_realista_17
+  - first:
+      213: -4721099336386090286
+    second: movimientos_rbchef_realista_18
+  - first:
+      213: 8578619564993513110
+    second: movimientos_rbchef_realista_19
+  - first:
+      213: 895403001525961583
+    second: movimientos_rbchef_realista_20
+  - first:
+      213: 5478149871315097525
+    second: movimientos_rbchef_realista_21
+  - first:
+      213: -5576638682483919915
+    second: movimientos_rbchef_realista_22
+  - first:
+      213: -4194427407961062184
+    second: movimientos_rbchef_realista_23
+  - first:
+      213: -4626196472579749921
+    second: movimientos_rbchef_realista_24
+  - first:
+      213: -721996791055911287
+    second: movimientos_rbchef_realista_25
+  - first:
+      213: -1414724876870720124
+    second: movimientos_rbchef_realista_26
+  - first:
+      213: 7588045496663956929
+    second: movimientos_rbchef_realista_27
+  - first:
+      213: -520520693142589374
+    second: movimientos_rbchef_realista_28
+  - first:
+      213: -1180643798003258963
+    second: movimientos_rbchef_realista_29
+  - first:
+      213: 6090352515842818213
+    second: movimientos_rbchef_realista_30
+  - first:
+      213: -2658002406768804992
+    second: movimientos_rbchef_realista_31
+  - first:
+      213: -2520742479139900223
+    second: movimientos_rbchef_realista_32
+  - first:
+      213: -4583219398321988464
+    second: movimientos_rbchef_realista_33
+  - first:
+      213: -1888057490479051117
+    second: movimientos_rbchef_realista_34
+  - first:
+      213: -5429112805394987889
+    second: movimientos_rbchef_realista_35
+  - first:
+      213: 2524213643388236012
+    second: movimientos_rbchef_realista_36
+  - first:
+      213: -653151586319663710
+    second: movimientos_rbchef_realista_37
+  - first:
+      213: -2020266032686281668
+    second: movimientos_rbchef_realista_38
+  - first:
+      213: 2733517477957194364
+    second: movimientos_rbchef_realista_39
+  - first:
+      213: 6066331246108457435
+    second: movimientos_rbchef_realista_40
+  - first:
+      213: 6496337687322430329
+    second: movimientos_rbchef_realista_41
+  - first:
+      213: 4779665038386820954
+    second: movimientos_rbchef_realista_42
+  - first:
+      213: -7557230923189728453
+    second: movimientos_rbchef_realista_43
+  - first:
+      213: 6996975720592125999
+    second: movimientos_rbchef_realista_44
+  - first:
+      213: 227859740769729687
+    second: movimientos_rbchef_realista_45
+  - first:
+      213: 8547352428284629489
+    second: movimientos_rbchef_realista_46
+  - first:
+      213: -7984771300373455243
+    second: movimientos_rbchef_realista_47
+  - first:
+      213: 6360257817582234542
+    second: movimientos_rbchef_realista_48
+  - first:
+      213: -8210628511850305305
+    second: movimientos_rbchef_realista_49
+  - first:
+      213: 5210715102839519714
+    second: movimientos_rbchef_realista_50
+  - first:
+      213: -1597326925172372947
+    second: movimientos_rbchef_realista_51
+  - first:
+      213: 5908268769197391814
+    second: movimientos_rbchef_realista_52
+  - first:
+      213: -5276733983549014263
+    second: movimientos_rbchef_realista_53
+  - first:
+      213: -487315354963146454
+    second: movimientos_rbchef_realista_54
+  - first:
+      213: -8271073965805987594
+    second: movimientos_rbchef_realista_55
+  - first:
+      213: 5901813578642757641
+    second: movimientos_rbchef_realista_56
+  - first:
+      213: -6947842278047089543
+    second: movimientos_rbchef_realista_57
+  - first:
+      213: -1900446390037544854
+    second: movimientos_rbchef_realista_58
+  - first:
+      213: -8929613152323563342
+    second: movimientos_rbchef_realista_59
+  - first:
+      213: -889981523488511139
+    second: movimientos_rbchef_realista_60
+  - first:
+      213: -8721856348398221286
+    second: movimientos_rbchef_realista_61
+  - first:
+      213: -3262336922735249578
+    second: movimientos_rbchef_realista_62
+  - first:
+      213: -5426331385007385588
+    second: movimientos_rbchef_realista_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_0
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 1927
+        width: 41
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46fbc2cc6803d570800000000000000
+      internalID: 8490138985741153870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_1
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 1927
+        width: 41
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea15e19e14fd00080800000000000000
+      internalID: -9223126562677829202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_2
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1927
+        width: 41
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9becd31f5f528b830800000000000000
+      internalID: 4087058400083300025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_3
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1927
+        width: 41
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c5eb7594eaa7f20800000000000000
+      internalID: 3421238496969251940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_4
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 1799
+        width: 39
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30dce87ed499a5c70800000000000000
+      internalID: 8960642968483450115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_5
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 1799
+        width: 39
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8850f86ac98995060800000000000000
+      internalID: 6942748099145041288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_6
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 1799
+        width: 43
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2a12806f844eead0800000000000000
+      internalID: -2671122146393974226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_7
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1799
+        width: 43
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc6c33cc71f5696a0800000000000000
+      internalID: -6442857661092084021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_8
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 1671
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59e82600926839f90800000000000000
+      internalID: -6948062289444303211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_9
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 1671
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 877a694f6ab4afc20800000000000000
+      internalID: 3240986062286661496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_10
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 1671
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8cb21c97cee1ec10800000000000000
+      internalID: 2081207043906256015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_11
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1671
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54ca22a6a74195210800000000000000
+      internalID: 1322110481609174085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_12
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 1543
+        width: 40
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7d7147d170920670800000000000000
+      internalID: 8503517865046015354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_13
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 1543
+        width: 39
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b7476c3e94fe9b10800000000000000
+      internalID: 1990297045799749552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_14
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 1543
+        width: 44
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e90adc06cd6ea4e40800000000000000
+      internalID: 5641575317426249886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_15
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 1543
+        width: 44
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 926745157f9ed6270800000000000000
+      internalID: 8245503741215929897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_16
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 1415
+        width: 37
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47bad299c28c650f0800000000000000
+      internalID: -1128494562735707276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_17
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 1415
+        width: 37
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f7d6ed2cfa06c880800000000000000
+      internalID: -8591167160944502794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_18
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 1415
+        width: 37
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2daef51ca294b7eb0800000000000000
+      internalID: -4721099336386090286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_19
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 1415
+        width: 37
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69687aafa016d0770800000000000000
+      internalID: 8578619564993513110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_20
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1287
+        width: 66
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6306cc294c1d6c00800000000000000
+      internalID: 895403001525961583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_21
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 1287
+        width: 54
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b79612984c460c40800000000000000
+      internalID: 5478149871315097525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_22
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 1287
+        width: 78
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d3f7d12aaccb92b0800000000000000
+      internalID: -5576638682483919915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_23
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 1287
+        width: 36
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d48158de766ac5c0800000000000000
+      internalID: -4194427407961062184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_24
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 1159
+        width: 37
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd708be91d27ccfb0800000000000000
+      internalID: -4626196472579749921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_25
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 1159
+        width: 37
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 986f32c6eb3faf5f0800000000000000
+      internalID: -721996791055911287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_26
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 1159
+        width: 37
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48566335833ed5ce0800000000000000
+      internalID: -1414724876870720124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_27
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 1159
+        width: 37
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cd58201d272e4960800000000000000
+      internalID: 7588045496663956929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_28
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1031
+        width: 66
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240fefaff2db6c8f0800000000000000
+      internalID: -520520693142589374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_29
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 1031
+        width: 54
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da96fb598b28d9fe0800000000000000
+      internalID: -1180643798003258963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_30
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 1031
+        width: 78
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0c7b75857458450800000000000000
+      internalID: 6090352515842818213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_31
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 1031
+        width: 36
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08b796cc4e0ec1bd0800000000000000
+      internalID: -2658002406768804992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_32
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 903
+        width: 45
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c4f0a81216840dd0800000000000000
+      internalID: -2520742479139900223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_33
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 903
+        width: 46
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09c965b7d322560c0800000000000000
+      internalID: -4583219398321988464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_34
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 903
+        width: 45
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39e0b7c37b54cc5e0800000000000000
+      internalID: -1888057490479051117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_35
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 903
+        width: 46
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8448ec0baae7a4b0800000000000000
+      internalID: -5429112805394987889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_36
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 775
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0b95f4feec70320800000000000000
+      internalID: 2524213643388236012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_37
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 775
+        width: 41
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2adfee0c71a8fe6f0800000000000000
+      internalID: -653151586319663710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_38
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 775
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3c42f14fb296f3e0800000000000000
+      internalID: -2020266032686281668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_39
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 775
+        width: 43
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c72d5f4d9a76fe520800000000000000
+      internalID: 2733517477957194364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_40
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 647
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd9b526a020ff2450800000000000000
+      internalID: 6066331246108457435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_41
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 647
+        width: 53
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97b06d125b0a72a50800000000000000
+      internalID: 6496337687322430329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_42
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 647
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5776665708c45240800000000000000
+      internalID: 4779665038386820954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_43
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 647
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3bcda9e3825f1790800000000000000
+      internalID: -7557230923189728453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_44
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 519
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f203de7a8504a1160800000000000000
+      internalID: 6996975720592125999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_45
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 519
+        width: 53
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c313b1a35892300800000000000000
+      internalID: 227859740769729687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_46
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 519
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f15af96fbb4e9670800000000000000
+      internalID: 8547352428284629489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_47
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 519
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57e9184bec4603190800000000000000
+      internalID: -7984771300373455243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_48
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 391
+        width: 38
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eabe3e879cc244850800000000000000
+      internalID: 6360257817582234542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_49
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 391
+        width: 39
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e8e778cedcfd0e80800000000000000
+      internalID: -8210628511850305305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_50
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 391
+        width: 39
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e9338a47cd205840800000000000000
+      internalID: 5210715102839519714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_51
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 391
+        width: 41
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2a0fe2ef9725d9e0800000000000000
+      internalID: -1597326925172372947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_52
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 263
+        width: 46
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf7b8964236ef150800000000000000
+      internalID: 5908268769197391814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_53
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 263
+        width: 45
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90f3458366645c6b0800000000000000
+      internalID: -5276733983549014263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_54
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 263
+        width: 46
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2904dd3445bc39f0800000000000000
+      internalID: -487315354963146454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_55
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 263
+        width: 45
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f81725dc0e373d80800000000000000
+      internalID: -8271073965805987594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_56
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 135
+        width: 40
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 908149d3e2477e150800000000000000
+      internalID: 5901813578642757641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_57
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 135
+        width: 39
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97cff85624e449f90800000000000000
+      internalID: -6947842278047089543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_58
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 135
+        width: 40
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a608327c31240a5e0800000000000000
+      internalID: -1900446390037544854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_59
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 135
+        width: 39
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b0191a2624a31480800000000000000
+      internalID: -8929613152323563342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_60
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 7
+        width: 54
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5b6ecb058626a3f0800000000000000
+      internalID: -889981523488511139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_61
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 7
+        width: 57
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a180dbb8cddb5f680800000000000000
+      internalID: -8721856348398221286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_62
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 7
+        width: 61
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65779b67ad9d9b2d0800000000000000
+      internalID: -3262336922735249578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rbchef_realista_63
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 7
+        width: 58
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c04d413fa5cc1b4b0800000000000000
+      internalID: -5426331385007385588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_rbchef_realista_0: 8490138985741153870
+      movimientos_rbchef_realista_1: -9223126562677829202
+      movimientos_rbchef_realista_10: 2081207043906256015
+      movimientos_rbchef_realista_11: 1322110481609174085
+      movimientos_rbchef_realista_12: 8503517865046015354
+      movimientos_rbchef_realista_13: 1990297045799749552
+      movimientos_rbchef_realista_14: 5641575317426249886
+      movimientos_rbchef_realista_15: 8245503741215929897
+      movimientos_rbchef_realista_16: -1128494562735707276
+      movimientos_rbchef_realista_17: -8591167160944502794
+      movimientos_rbchef_realista_18: -4721099336386090286
+      movimientos_rbchef_realista_19: 8578619564993513110
+      movimientos_rbchef_realista_2: 4087058400083300025
+      movimientos_rbchef_realista_20: 895403001525961583
+      movimientos_rbchef_realista_21: 5478149871315097525
+      movimientos_rbchef_realista_22: -5576638682483919915
+      movimientos_rbchef_realista_23: -4194427407961062184
+      movimientos_rbchef_realista_24: -4626196472579749921
+      movimientos_rbchef_realista_25: -721996791055911287
+      movimientos_rbchef_realista_26: -1414724876870720124
+      movimientos_rbchef_realista_27: 7588045496663956929
+      movimientos_rbchef_realista_28: -520520693142589374
+      movimientos_rbchef_realista_29: -1180643798003258963
+      movimientos_rbchef_realista_3: 3421238496969251940
+      movimientos_rbchef_realista_30: 6090352515842818213
+      movimientos_rbchef_realista_31: -2658002406768804992
+      movimientos_rbchef_realista_32: -2520742479139900223
+      movimientos_rbchef_realista_33: -4583219398321988464
+      movimientos_rbchef_realista_34: -1888057490479051117
+      movimientos_rbchef_realista_35: -5429112805394987889
+      movimientos_rbchef_realista_36: 2524213643388236012
+      movimientos_rbchef_realista_37: -653151586319663710
+      movimientos_rbchef_realista_38: -2020266032686281668
+      movimientos_rbchef_realista_39: 2733517477957194364
+      movimientos_rbchef_realista_4: 8960642968483450115
+      movimientos_rbchef_realista_40: 6066331246108457435
+      movimientos_rbchef_realista_41: 6496337687322430329
+      movimientos_rbchef_realista_42: 4779665038386820954
+      movimientos_rbchef_realista_43: -7557230923189728453
+      movimientos_rbchef_realista_44: 6996975720592125999
+      movimientos_rbchef_realista_45: 227859740769729687
+      movimientos_rbchef_realista_46: 8547352428284629489
+      movimientos_rbchef_realista_47: -7984771300373455243
+      movimientos_rbchef_realista_48: 6360257817582234542
+      movimientos_rbchef_realista_49: -8210628511850305305
+      movimientos_rbchef_realista_5: 6942748099145041288
+      movimientos_rbchef_realista_50: 5210715102839519714
+      movimientos_rbchef_realista_51: -1597326925172372947
+      movimientos_rbchef_realista_52: 5908268769197391814
+      movimientos_rbchef_realista_53: -5276733983549014263
+      movimientos_rbchef_realista_54: -487315354963146454
+      movimientos_rbchef_realista_55: -8271073965805987594
+      movimientos_rbchef_realista_56: 5901813578642757641
+      movimientos_rbchef_realista_57: -6947842278047089543
+      movimientos_rbchef_realista_58: -1900446390037544854
+      movimientos_rbchef_realista_59: -8929613152323563342
+      movimientos_rbchef_realista_6: -2671122146393974226
+      movimientos_rbchef_realista_60: -889981523488511139
+      movimientos_rbchef_realista_61: -8721856348398221286
+      movimientos_rbchef_realista_62: -3262336922735249578
+      movimientos_rbchef_realista_63: -5426331385007385588
+      movimientos_rbchef_realista_7: -6442857661092084021
+      movimientos_rbchef_realista_8: -6948062289444303211
+      movimientos_rbchef_realista_9: 3240986062286661496
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -340,7 +340,7 @@ exp_market:551600;exp_terrace:359100
             {
                 quest.requiredAmount = 25000;
                 if (quest.questID == "quest_earn_coins")
-                    quest.description = "Gana $25.000 CLP atendiendo clientes y ampliando tu menu.";
+                    quest.description = "Gana $25.000 CLP atendiendo clientes y ampliando tu menú.";
             }
             if (quest.questID == "daily_02_earn_5000")
             {
@@ -349,40 +349,57 @@ exp_market:551600;exp_terrace:359100
             }
         }
 
+        /// <summary>
+        /// Referencias vivas a los datos con precio aplicado. En el juego compilado, al cambiar de
+        /// escena Unity descarga los ScriptableObject sin referencias y los relee del disco con el
+        /// precio original (un plato volvía a valer $95). En el editor no ocurre.
+        /// </summary>
+        private static readonly Dictionary<Type, UnityEngine.Object[]> Pinned = new Dictionary<Type, UnityEngine.Object[]>();
+
+        private static T[] LoadPinned<T>(string path) where T : UnityEngine.Object
+        {
+            T[] assets = Resources.LoadAll<T>(path);
+            Pinned[typeof(T)] = assets;
+            return assets;
+        }
+
+        public static bool IsPinned(UnityEngine.Object asset) =>
+            asset != null && Pinned.TryGetValue(asset.GetType(), out var assets) && Array.IndexOf(assets, asset) >= 0;
+
         /// <summary>Idempotente. Ejecutar antes de que las tiendas carguen sus catalogos.</summary>
         public static void ApplyToLoadedResources()
         {
-            foreach (IngredientSO ingredient in Resources.LoadAll<IngredientSO>("Ingredients"))
+            foreach (IngredientSO ingredient in LoadPinned<IngredientSO>("Ingredients"))
             {
                 if (ingredient == null || ingredient.buyPrice <= 0) continue;
                 ingredient.buyPrice = GetIngredientPortionPrice(ingredient.ingredientID, ingredient.buyPrice);
                 ingredient.sellPrice = Mathf.Min(Mathf.Max(0, ingredient.buyPrice / 3), ingredient.buyPrice - 1);
             }
-            foreach (RecipeSO recipe in Resources.LoadAll<RecipeSO>("Recipes"))
+            foreach (RecipeSO recipe in LoadPinned<RecipeSO>("Recipes"))
             {
                 if (recipe != null && recipe.outputIngredient == null) recipe.sellPrice = GetDishPrice(recipe);
             }
-            foreach (FurnitureSO furniture in Resources.LoadAll<FurnitureSO>("Furniture"))
+            foreach (FurnitureSO furniture in LoadPinned<FurnitureSO>("Furniture"))
             {
                 if (furniture == null) continue;
                 furniture.cost = GetFurniturePrice(furniture.furnitureID, furniture.category);
                 furniture.sellPrice = Mathf.Min(furniture.cost / 2, furniture.cost - 1);
             }
-            foreach (CropSO crop in Resources.LoadAll<CropSO>("Crops"))
+            foreach (CropSO crop in LoadPinned<CropSO>("Crops"))
             {
                 if (crop == null) continue;
                 int harvestPrice = crop.harvestIngredient != null ? Mathf.Max(100, crop.harvestIngredient.buyPrice) : 250;
                 crop.seedCost = RoundTo50(Mathf.Max(300, Mathf.CeilToInt((float)harvestPrice * Mathf.Max(1, crop.harvestAmount) * 0.4f)));
             }
-            foreach (ExpansionSO expansion in Resources.LoadAll<ExpansionSO>("Expansions"))
+            foreach (ExpansionSO expansion in LoadPinned<ExpansionSO>("Expansions"))
             {
                 if (expansion == null) continue;
                 if (ExpansionPrices.TryGetValue(expansion.expansionID ?? string.Empty, out int price))
                     expansion.costGold = price;
             }
-            foreach (WorkerSO worker in Resources.LoadAll<WorkerSO>("Workers"))
+            foreach (WorkerSO worker in LoadPinned<WorkerSO>("Workers"))
                 if (worker != null) worker.hireCost = 29300; // Cargo de incorporacion, no sueldo diario.
-            foreach (VendorSO vendor in Resources.LoadAll<VendorSO>("Vendors"))
+            foreach (VendorSO vendor in LoadPinned<VendorSO>("Vendors"))
             {
                 if (vendor == null || vendor.catalog == null) continue;
                 foreach (VendorItemEntry item in vendor.catalog)
@@ -404,7 +421,7 @@ exp_market:551600;exp_terrace:359100
                     }
                 }
             }
-            QuestSO[] quests = Resources.LoadAll<QuestSO>("Quests");
+            QuestSO[] quests = LoadPinned<QuestSO>("Quests");
             foreach (QuestSO quest in quests) ApplySalesGoal(quest);
             // Recompensas por categoria (diaria, comerciante, historia del restaurante),
             // conservando el orden relativo y el piso universal de 8.000 CLP.

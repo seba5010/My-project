@@ -1,0 +1,2 @@
+06:05 inicia AUDIT_ORTOGRAFIA_UI intento 1
+06:35 termina AUDIT_ORTOGRAFIA_UI (exit=1)

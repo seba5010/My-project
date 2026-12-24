@@ -1,0 +1,1097 @@
+{
+    "experimentRecords": [],
+    "discoveredRecipeFragments": [],
+    "nicoCollectedMiracleFragmentIds": [],
+    "nicoThreeCrystalsCollarGranted": false,
+    "v8SocialMemory": [],
+    "saveVersion": 16,
+    "kitchenToolsOwned": [],
+    "kitchenToolUses": [],
+    "kitchenWasteCount": 0,
+    "coins": 250000,
+    "economyPriceVersion": 1,
+    "experience": 0,
+    "level": 1,
+    "reputation": 10,
+    "currentDay": 1,
+    "dayTimeSeconds": 450.0,
+    "gameTimeMinutes": 540,
+    "gameDay": 1,
+    "worldClockInitialized": true,
+    "dailyMenuSpecialRecipeIDs": [],
+    "hasStartedGame": false,
+    "starterItemsGranted": true,
+    "playerName": "",
+    "selectedPlayerCharacterID": "",
+    "selectedChefOutfit": 1,
+    "playerCharacterLocked": false,
+    "prologueCompleted": false,
+    "prologueStep": 0,
+    "selectedHelperCharacterID": "",
+    "helperChefOutfit": 2,
+    "helperIntroTriggered": false,
+    "helperSelectionSkipped": false,
+    "customersServedTotal": 0,
+    "restaurantOpen": false,
+    "merchantRelationships": [],
+    "merchantStoryChapters": [],
+    "playerAttitude": 0,
+    "inventory": [
+        {
+            "itemID": "ing_meat",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_bread",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_cheese",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_strawberry",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_potato",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_tomate_picado",
+            "amount": 4
+        },
+        {
+            "itemID": "ing_cebolla_picada",
+            "amount": 2
+        }
+    ],
+    "phoneShopOrders": [],
+    "phoneChatMessages": [],
+    "phoneCartItems": [],
+    "coldStorageInventory": [],
+    "storedPreparedDishes": [],
+    "perishableTrackers": [],
+    "unlockedRecipes": [],
+    "hasSavedFurnitureLayout": false,
+    "starterLayoutInitialized": false,
+    "starterLayoutVersion": 0,
+    "placedFurniture": [],
+    "pendingFurnitureToPlace": [],
+    "activeCookingStations": [],
+    "deliveryCounterDishes": [],
+    "kitchenCarriedDishes": [],
+    "waitingDiners": [],
+    "tableServings": [],
+    "surfaceSlotHosts": [],
+    "recipeMastery": [],
+    "cropPlots": [
+        {
+            "plotIndex": 3,
+            "gridX": 0,
+            "gridY": 0,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        },
+        {
+            "plotIndex": 4,
+            "gridX": 2,
+            "gridY": 0,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        },
+        {
+            "plotIndex": 5,
+            "gridX": 4,
+            "gridY": 0,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        }
+    ],
+    "quests": [],
+    "pinnedQuestID": "",
+    "dailyQuestsDay": 0,
+    "dailyQuestIDs": [],
+    "dailyCompletedQuestIDs": [],
+    "dailyStreak": 0,
+    "lastDailyStreakDay": 0,
+    "dailyBonusClaimedToday": false,
+    "vendors": [],
+    "applianceJobs": [],
+    "craftingStations": [],
+    "unlockedExpansions": [],
+    "currentSeason": "",
+    "seasonProgress": 0.0,
+    "dayOfSeason": 0,
+    "claimedSeasonalEventRewards": [],
+    "currentSceneName": "",
+    "hasExteriorPosition": false,
+    "exteriorPosX": 0.0,
+    "exteriorPosY": 0.0,
+    "exteriorPosZ": 0.0,
+    "tutorialCompleted": false,
+    "tutorialStep": 0,
+    "lastSaveTimestampSeconds": 1798140194,
+    "targetFrameRate": 60,
+    "musicVolume": 1.0,
+    "sfxVolume": 1.0,
+    "storyEpisodes": [],
+    "storyServiceSchemaVersion": 1,
+    "campaignState": "NotStarted",
+    "campaignObjectives": [
+        {
+            "chapterID": "CH01",
+            "objectiveID": "OBJ_01",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH01",
+            "objectiveID": "OBJ_02",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH02",
+            "objectiveID": "OBJ_03",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH02",
+            "objectiveID": "OBJ_04",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH03",
+            "objectiveID": "OBJ_05",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH03",
+            "objectiveID": "OBJ_06",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH04",
+            "objectiveID": "OBJ_07",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH04",
+            "objectiveID": "OBJ_08",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH05",
+            "objectiveID": "OBJ_09",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH05",
+            "objectiveID": "OBJ_10",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH06",
+            "objectiveID": "OBJ_11",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH06",
+            "objectiveID": "OBJ_12",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH07",
+            "objectiveID": "OBJ_13",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH07",
+            "objectiveID": "OBJ_14",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH08",
+            "objectiveID": "OBJ_15",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH08",
+            "objectiveID": "OBJ_16",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH09",
+            "objectiveID": "OBJ_17",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH09",
+            "objectiveID": "OBJ_18",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH10",
+            "objectiveID": "OBJ_19",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH10",
+            "objectiveID": "OBJ_20",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH11",
+            "objectiveID": "OBJ_21",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH11",
+            "objectiveID": "OBJ_22",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH12",
+            "objectiveID": "OBJ_23",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH12",
+            "objectiveID": "OBJ_24",
+            "current": 0,
+            "isCompleted": false
+        }
+    ],
+    "unlockedMiracles": [],
+    "miraclePoints": 0,
+    "equippedMiracleID": "",
+    "regularCustomers": [],
+    "chefSpecialState": {
+        "selectedRecipeId": "",
+        "selectionDay": 0,
+        "autoHighlightedRecipeIds": []
+    },
+    "miseEnPlacePlan": {
+        "planGeneratedDay": 0,
+        "shiftStartMinutes": 540,
+        "shiftEndMinutes": 1380,
+        "targetRecipeIds": [],
+        "preparableStages": [],
+        "requiredIngredients": [],
+        "missingIngredients": [],
+        "assignedWorkerId": ""
+    },
+    "notebookPages": [],
+    "reviews": [],
+    "villageMessages": [],
+    "restaurantIdentity": {
+        "dominantStyle": 4,
+        "title": "Casona Gastronómica de Vicuña",
+        "unlockedDecorIds": [],
+        "serializedMetrics": []
+    },
+    "workerPolicies": [],
+    "workerBlockReasons": [],
+    "communityShiftCountDay": 0,
+    "communityShiftServedToday": 0,
+    "communityShiftCompletedDay": 0,
+    "radioHeadlines": [],
+    "radioNotifiedFlags": [],
+    "albumPostals": [],
+    "albumNotifiedFlags": [],
+    "calificacionesCliente": [],
+    "calificacionPromedio": -1.0,
+    "campañaCompletada": false,
+    "campañaGlobalCompletada": false,
+    "capitulosDesbloqueados": -1,
+    "categoriasDecoracion": [],
+    "ch01CoinsEarned": -1,
+    "ch01Completed": false,
+    "ch01ServicesServed": -1,
+    "ch02ClientsServed": -1,
+    "ch02RecipesCooked": -1,
+    "ch02Unlocked": false,
+    "ch03Unlocked": true,
+    "ch04Unlocked": false,
+    "ch05Unlocked": false,
+    "ch06Unlocked": false,
+    "ch07Unlocked": false,
+    "ch08Unlocked": false,
+    "ch09Unlocked": true,
+    "ch10Unlocked": false,
+    "ch11Unlocked": false,
+    "ch12Unlocked": false,
+    "ch13Unlocked": false,
+    "ch14Unlocked": false,
+    "ch15Unlocked": false,
+    "ch16Unlocked": false,
+    "ch17Unlocked": false,
+    "ch18Unlocked": false,
+    "ch19Unlocked": false,
+    "ch20Unlocked": false,
+    "ch21Unlocked": false,
+    "ch22Unlocked": false,
+    "ch23Unlocked": false,
+    "ch24Unlocked": false,
+    "clientesUnicosAtendidos": -1,
+    "definicionesLogros": [
+        {
+            "nombreLogro": "Cocinero Novato",
+            "descripcionLogro": "Servir 10 platos",
+            "tipoLogro": 0,
+            "progresoActual": 0,
+            "progresoRequerido": 10,
+            "desbloqueado": false,
+            "recompensaOro": 50,
+            "recompensaXP": 25
+        },
+        {
+            "nombreLogro": "Cocinero Experto",
+            "descripcionLogro": "Servir 50 platos",
+            "tipoLogro": 0,
+            "progresoActual": 0,
+            "progresoRequerido": 50,
+            "desbloqueado": false,
+            "recompensaOro": 200,
+            "recompensaXP": 100
+        },
+        {
+            "nombreLogro": "Maestro Chef",
+            "descripcionLogro": "Servir 100 platos",
+            "tipoLogro": 0,
+            "progresoActual": 0,
+            "progresoRequerido": 100,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        },
+        {
+            "nombreLogro": "Repartidor de Sabores",
+            "descripcionLogro": "Cocinar 5 recetas diferentes",
+            "tipoLogro": 1,
+            "progresoActual": 0,
+            "progresoRequerido": 5,
+            "desbloqueado": false,
+            "recompensaOro": 75,
+            "recompensaXP": 35
+        },
+        {
+            "nombreLogro": "Gourmet",
+            "descripcionLogro": "Cocinar 20 recetas diferentes",
+            "tipoLogro": 1,
+            "progresoActual": 0,
+            "progresoRequerido": 20,
+            "desbloqueado": false,
+            "recompensaOro": 300,
+            "recompensaXP": 150
+        },
+        {
+            "nombreLogro": "Amable Anfitrión",
+            "descripcionLogro": "Atender 20 clientes",
+            "tipoLogro": 2,
+            "progresoActual": 0,
+            "progresoRequerido": 20,
+            "desbloqueado": false,
+            "recompensaOro": 100,
+            "recompensaXP": 50
+        },
+        {
+            "nombreLogro": "Emprendedor",
+            "descripcionLogro": "Atender 100 clientes",
+            "tipoLogro": 2,
+            "progresoActual": 0,
+            "progresoRequerido": 100,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        },
+        {
+            "nombreLogro": "Principiante Empresario",
+            "descripcionLogro": "Ganar 1,000 oro",
+            "tipoLogro": 3,
+            "progresoActual": 0,
+            "progresoRequerido": 1000,
+            "desbloqueado": false,
+            "recompensaOro": 0,
+            "recompensaXP": 100
+        },
+        {
+            "nombreLogro": "Millonario",
+            "descripcionLogro": "Ganar 10,000 oro",
+            "tipoLogro": 3,
+            "progresoActual": 0,
+            "progresoRequerido": 10000,
+            "desbloqueado": false,
+            "recompensaOro": 0,
+            "recompensaXP": 500
+        },
+        {
+            "nombreLogro": "Nivel 5",
+            "descripcionLogro": "Alcanzar el nivel 5",
+            "tipoLogro": 4,
+            "progresoActual": 0,
+            "progresoRequerido": 5,
+            "desbloqueado": false,
+            "recompensaOro": 100,
+            "recompensaXP": 50
+        },
+        {
+            "nombreLogro": "Nivel 25",
+            "descripcionLogro": "Alcanzar el nivel 25",
+            "tipoLogro": 4,
+            "progresoActual": 0,
+            "progresoRequerido": 25,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        },
+        {
+            "nombreLogro": "Principiante",
+            "descripcionLogro": "Completar 5 misiones",
+            "tipoLogro": 5,
+            "progresoActual": 0,
+            "progresoRequerido": 5,
+            "desbloqueado": false,
+            "recompensaOro": 150,
+            "recompensaXP": 75
+        },
+        {
+            "nombreLogro": "Campeón",
+            "descripcionLogro": "Completar 15 misiones",
+            "tipoLogro": 5,
+            "progresoActual": 0,
+            "progresoRequerido": 15,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        },
+        {
+            "nombreLogro": "Critico Amable",
+            "descripcionLogro": "Recibir 5 reseñas positivas",
+            "tipoLogro": 6,
+            "progresoActual": 0,
+            "progresoRequerido": 5,
+            "desbloqueado": false,
+            "recompensaOro": 75,
+            "recompensaXP": 35
+        },
+        {
+            "nombreLogro": "Influencer",
+            "descripcionLogro": "Recibir 20 reseñas positivas",
+            "tipoLogro": 6,
+            "progresoActual": 0,
+            "progresoRequerido": 20,
+            "desbloqueado": false,
+            "recompensaOro": 300,
+            "recompensaXP": 150
+        },
+        {
+            "nombreLogro": "Abastecedor",
+            "descripcionLogro": "Comprar 10 ingredientes diferentes",
+            "tipoLogro": 7,
+            "progresoActual": 0,
+            "progresoRequerido": 10,
+            "desbloqueado": false,
+            "recompensaOro": 100,
+            "recompensaXP": 50
+        },
+        {
+            "nombreLogro": "Gourmet Max",
+            "descripcionLogro": "Comprar 30 ingredientes diferentes",
+            "tipoLogro": 7,
+            "progresoActual": 0,
+            "progresoRequerido": 30,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        }
+    ],
+    "estacionActual": 1,
+    "estrellasFinales": -1,
+    "eventosEstacionalesActivados": 1,
+    "experienciaActual": -1,
+    "experienciaSiguienteNivel": -1,
+    "finalesPosibles": [],
+    "frenzyActivations": -1,
+    "frenzyHistory": [],
+    "goldDuringFrenzy": -1,
+    "helperHistory": [],
+    "helperOrdersServed": -1,
+    "helperServiceTime": -1.0,
+    "helperSkillsIndex": -1,
+    "historialClientes": [],
+    "historialColocaciones": [],
+    "historialElementos": [],
+    "historialEventos": [
+        {
+            "fechaActivacion": "24/12/2026 16:23",
+            "estacion": 1,
+            "eventoNombre": "Fiesta de Mediodía",
+            "completado": false,
+            "recompensaOro": 150
+        }
+    ],
+    "historialGuardados": [],
+    "historialPedidos": [],
+    "historialRecetas": [],
+    "historialReproduccion": [],
+    "historialReseñas": [],
+    "historialServicios": [],
+    "historialTutoriales": [],
+    "hitosDesbloqueados": [],
+    "ingredientesCriticos": [
+        "bread",
+        "tomate_picado"
+    ],
+    "ingredientsInStock": 15,
+    "ingredientStockLevels": 0,
+    "listaMisiones": [],
+    "miniJuegosDisponibles": [
+        {
+            "nombreMiniJuego": "Timing de Fuego",
+            "descripcionMiniJuego": "Detener el temporizador en la zona verde",
+            "tipoMiniJuego": 0,
+            "desbloqueado": false,
+            "puntuacionActual": 0,
+            "puntuacionRequerida": 3,
+            "recompensaOro": 50,
+            "recompensaXP": 25
+        },
+        {
+            "nombreMiniJuego": "Memoria de Ingredientes",
+            "descripcionMiniJuego": "Recuerda la secuencia de ingredientes",
+            "tipoMiniJuego": 1,
+            "desbloqueado": false,
+            "puntuacionActual": 0,
+            "puntuacionRequerida": 3,
+            "recompensaOro": 75,
+            "recompensaXP": 35
+        },
+        {
+            "nombreMiniJuego": "Puzzle de Platos",
+            "descripcionMiniJuego": "Completa el puzzle de la receta",
+            "tipoMiniJuego": 2,
+            "desbloqueado": false,
+            "puntuacionActual": 0,
+            "puntuacionRequerida": 3,
+            "recompensaOro": 100,
+            "recompensaXP": 50
+        },
+        {
+            "nombreMiniJuego": "Cocina Rápida",
+            "descripcionMiniJuego": "Prepara el plato antes de que se queme",
+            "tipoMiniJuego": 3,
+            "desbloqueado": false,
+            "puntuacionActual": 0,
+            "puntuacionRequerida": 3,
+            "recompensaOro": 125,
+            "recompensaXP": 60
+        }
+    ],
+    "nivelActual": -1,
+    "ordersCompletedWithIngredients": 0,
+    "pasosTutorialActual": [],
+    "pedidosEnColaActual": -1,
+    "progresoGeneral": -1.0,
+    "puntuacionFinalTotal": -1,
+    "recetasMaestria5Estrellas": -1,
+    "reputacionEstrellas": -1,
+    "reputacionPuntos": -1,
+    "reseñasNegativas": -1,
+    "reseñasNeutrales": -1,
+    "reseñasPositivas": -1,
+    "stockTotalAcumulado": 31,
+    "suppliersVisited": 3,
+    "tiempoMaximoEspera": -1.0,
+    "tiposPersonalidad": [],
+    "totalClientesAtendidos": -1,
+    "totalClientesServidos": -1,
+    "totalColocacionesFallidas": -1,
+    "totalElementosDecoracion": -1,
+    "totalFrenzyDurationMinutes": -1.0,
+    "totalIngredientesDiferentes": 7,
+    "totalLogrosDesbloqueados": -1,
+    "totalMiniJuegosGanados": -1,
+    "totalMiniJuegosJugados": -1,
+    "totalMisionesActivas": -1,
+    "totalMisionesCompletadas": -1,
+    "totalMueblesColocados": -1,
+    "totalNivelesCompletados": -1,
+    "totalPartidasGuardadas": -1,
+    "totalPedidosProcesados": -1,
+    "totalPistasMusica": -1,
+    "totalPlatosCampaña": -1,
+    "totalPlatosServidos": -1,
+    "totalPropinas": -1,
+    "totalRecetasDesbloqueadas": -1,
+    "totalReseñas": -1,
+    "totalSFX": -1,
+    "totalTutorialesCompletados": -1,
+    "tutorialActualIndex": -1,
+    "ultimaRanuraUsada": -1,
+    "ultimoDiaRegistro": -1,
+    "usarCompresion": false,
+    "versio": 0,
+    "volumenMusica": -1.0,
+    "volumenSFX": -1.0,
+    "completedObjectives": [],
+    "activeMerchants": [],
+    "campanaGlobalCompletada": false,
+    "recipeBookFavorites": [],
+    "serializedMerchantRelationships": [],
+    "serializedMerchantStoryChapters": [],
+    "serializedStoryEpisodes": [],
+    "serializedRegularCustomers": [],
+    "serializedNotebookPages": [],
+    "serializedWorkerPolicies": [],
+    "serializedWorkerBlockReasons": [],
+    "serializedCharacterAffinityScores": [],
+    "serializedClientesPorPersonalidad": [],
+    "serializedElementosPorCategoria": [],
+    "serializedIngredientStockDictionary": [
+        {
+            "key": "ing_meat",
+            "value": 5
+        },
+        {
+            "key": "ing_bread",
+            "value": 5
+        },
+        {
+            "key": "ing_cheese",
+            "value": 5
+        }
+    ],
+    "serializedOcupacionGrilla": [
+        {
+            "key": "celda_0",
+            "value": false
+        },
+        {
+            "key": "celda_1",
+            "value": false
+        },
+        {
+            "key": "celda_2",
+            "value": false
+        },
+        {
+            "key": "celda_3",
+            "value": false
+        },
+        {
+            "key": "celda_4",
+            "value": false
+        },
+        {
+            "key": "celda_5",
+            "value": false
+        },
+        {
+            "key": "celda_6",
+            "value": false
+        },
+        {
+            "key": "celda_7",
+            "value": false
+        },
+        {
+            "key": "celda_8",
+            "value": false
+        },
+        {
+            "key": "celda_9",
+            "value": false
+        },
+        {
+            "key": "celda_10",
+            "value": false
+        },
+        {
+            "key": "celda_11",
+            "value": false
+        },
+        {
+            "key": "celda_12",
+            "value": false
+        },
+        {
+            "key": "celda_13",
+            "value": false
+        },
+        {
+            "key": "celda_14",
+            "value": false
+        },
+        {
+            "key": "celda_15",
+            "value": false
+        },
+        {
+            "key": "celda_16",
+            "value": false
+        },
+        {
+            "key": "celda_17",
+            "value": false
+        },
+        {
+            "key": "celda_18",
+            "value": false
+        },
+        {
+            "key": "celda_19",
+            "value": false
+        },
+        {
+            "key": "celda_20",
+            "value": false
+        },
+        {
+            "key": "celda_21",
+            "value": false
+        },
+        {
+            "key": "celda_22",
+            "value": false
+        },
+        {
+            "key": "celda_23",
+            "value": false
+        },
+        {
+            "key": "celda_24",
+            "value": false
+        },
+        {
+            "key": "celda_25",
+            "value": false
+        },
+        {
+            "key": "celda_26",
+            "value": false
+        },
+        {
+            "key": "celda_27",
+            "value": false
+        },
+        {
+            "key": "celda_28",
+            "value": false
+        },
+        {
+            "key": "celda_29",
+            "value": false
+        },
+        {
+            "key": "celda_30",
+            "value": false
+        },
+        {
+            "key": "celda_31",
+            "value": false
+        },
+        {
+            "key": "celda_32",
+            "value": false
+        },
+        {
+            "key": "celda_33",
+            "value": false
+        },
+        {
+            "key": "celda_34",
+            "value": false
+        },
+        {
+            "key": "celda_35",
+            "value": false
+        },
+        {
+            "key": "celda_36",
+            "value": false
+        },
+        {
+            "key": "celda_37",
+            "value": false
+        },
+        {
+            "key": "celda_38",
+            "value": false
+        },
+        {
+            "key": "celda_39",
+            "value": false
+        },
+        {
+            "key": "celda_40",
+            "value": false
+        },
+        {
+            "key": "celda_41",
+            "value": false
+        },
+        {
+            "key": "celda_42",
+            "value": false
+        },
+        {
+            "key": "celda_43",
+            "value": false
+        },
+        {
+            "key": "celda_44",
+            "value": false
+        },
+        {
+            "key": "celda_45",
+            "value": false
+        },
+        {
+            "key": "celda_46",
+            "value": false
+        },
+        {
+            "key": "celda_47",
+            "value": false
+        },
+        {
+            "key": "celda_48",
+            "value": false
+        },
+        {
+            "key": "celda_49",
+            "value": false
+        },
+        {
+            "key": "celda_50",
+            "value": false
+        },
+        {
+            "key": "celda_51",
+            "value": false
+        },
+        {
+            "key": "celda_52",
+            "value": false
+        },
+        {
+            "key": "celda_53",
+            "value": false
+        },
+        {
+            "key": "celda_54",
+            "value": false
+        },
+        {
+            "key": "celda_55",
+            "value": false
+        },
+        {
+            "key": "celda_56",
+            "value": false
+        },
+        {
+            "key": "celda_57",
+            "value": false
+        },
+        {
+            "key": "celda_58",
+            "value": false
+        },
+        {
+            "key": "celda_59",
+            "value": false
+        },
+        {
+            "key": "celda_60",
+            "value": false
+        },
+        {
+            "key": "celda_61",
+            "value": false
+        },
+        {
+            "key": "celda_62",
+            "value": false
+        },
+        {
+            "key": "celda_63",
+            "value": false
+        },
+        {
+            "key": "celda_64",
+            "value": false
+        },
+        {
+            "key": "celda_65",
+            "value": false
+        },
+        {
+            "key": "celda_66",
+            "value": false
+        },
+        {
+            "key": "celda_67",
+            "value": false
+        },
+        {
+            "key": "celda_68",
+            "value": false
+        },
+        {
+            "key": "celda_69",
+            "value": false
+        },
+        {
+            "key": "celda_70",
+            "value": false
+        },
+        {
+            "key": "celda_71",
+            "value": false
+        },
+        {
+            "key": "celda_72",
+            "value": false
+        },
+        {
+            "key": "celda_73",
+            "value": false
+        },
+        {
+            "key": "celda_74",
+            "value": false
+        },
+        {
+            "key": "celda_75",
+            "value": false
+        },
+        {
+            "key": "celda_76",
+            "value": false
+        },
+        {
+            "key": "celda_77",
+            "value": false
+        },
+        {
+            "key": "celda_78",
+            "value": false
+        },
+        {
+            "key": "celda_79",
+            "value": false
+        },
+        {
+            "key": "celda_80",
+            "value": false
+        },
+        {
+            "key": "celda_81",
+            "value": false
+        },
+        {
+            "key": "celda_82",
+            "value": false
+        },
+        {
+            "key": "celda_83",
+            "value": false
+        },
+        {
+            "key": "celda_84",
+            "value": false
+        },
+        {
+            "key": "celda_85",
+            "value": false
+        },
+        {
+            "key": "celda_86",
+            "value": false
+        },
+        {
+            "key": "celda_87",
+            "value": false
+        },
+        {
+            "key": "celda_88",
+            "value": false
+        },
+        {
+            "key": "celda_89",
+            "value": false
+        },
+        {
+            "key": "celda_90",
+            "value": false
+        },
+        {
+            "key": "celda_91",
+            "value": false
+        },
+        {
+            "key": "celda_92",
+            "value": false
+        },
+        {
+            "key": "celda_93",
+            "value": false
+        },
+        {
+            "key": "celda_94",
+            "value": false
+        },
+        {
+            "key": "celda_95",
+            "value": false
+        },
+        {
+            "key": "celda_96",
+            "value": false
+        },
+        {
+            "key": "celda_97",
+            "value": false
+        },
+        {
+            "key": "celda_98",
+            "value": false
+        },
+        {
+            "key": "celda_99",
+            "value": false
+        }
+    ],
+    "serializedRecetasMetaPorCategoria": [],
+    "serializedRecetasPorCategoria": []
+}

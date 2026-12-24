@@ -110,6 +110,34 @@ namespace VillaDelChef.Characters
             if (feetCollider == null) feetCollider = gameObject.AddComponent<CircleCollider2D>();
             feetCollider.radius = 0.28f;
             feetCollider.offset = new Vector2(0f, -0.20f);
+            IgnoreWorkerCollisions();
+        }
+
+        private void IgnoreWorkerCollisions()
+        {
+            if (feetCollider == null || !feetCollider.isActiveAndEnabled) return;
+            var workerManager = Managers.WorkerManager.Instance;
+            if (workerManager == null || workerManager.activeWorkers == null) return;
+            for (int i = 0; i < workerManager.activeWorkers.Count; i++)
+            {
+                var worker = workerManager.activeWorkers[i];
+                if (worker == null) continue;
+                foreach (var col in worker.GetComponentsInChildren<Collider2D>())
+                {
+                    if (col != null && col.isActiveAndEnabled && col != feetCollider && !col.isTrigger)
+                        Physics2D.IgnoreCollision(feetCollider, col, true);
+                }
+            }
+        }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus) touchMoveInput = Vector2.zero;
+        }
+
+        private void OnApplicationPause(bool pauseStatus)
+        {
+            if (pauseStatus) touchMoveInput = Vector2.zero;
         }
 
         private void OnDestroy()
@@ -158,6 +186,7 @@ namespace VillaDelChef.Characters
                 appearanceController.CalibrateWorldScale();
             }
             RecalibrateFeetCollider();
+            IgnoreWorkerCollisions();
         }
 
         public void RecalibrateFeetCollider()
@@ -206,16 +235,23 @@ namespace VillaDelChef.Characters
             CharacterSO characterSO = null;
             if (!string.IsNullOrEmpty(playerCharID))
             {
-                characterSO = Resources.Load<CharacterSO>($"Characters/{playerCharID}");
+                characterSO = CharacterCatalog.Load(playerCharID);
             }
 
             // Fallback dinámico si no hay guardado previo: seleccionar el primer personaje elegible sin fijar uno forzado
             if (characterSO == null)
             {
-                var allChars = Resources.LoadAll<CharacterSO>("Characters");
-                if (allChars != null && allChars.Length > 0)
+                var playerIds = CharacterCatalog.GetIds(CharacterFilter.Player);
+                string fallbackId = playerIds.Count > 0 ? playerIds[0] : null;
+                if (string.IsNullOrEmpty(fallbackId))
                 {
-                    characterSO = (System.Array.Find(allChars, c => c != null && c.selectableAsPlayer) is var characterSORef && characterSORef != null ? characterSORef : allChars[0]);
+                    var allIds = CharacterCatalog.GetIds(CharacterFilter.All);
+                    if (allIds.Count > 0) fallbackId = allIds[0];
+                }
+
+                if (!string.IsNullOrEmpty(fallbackId))
+                {
+                    characterSO = CharacterCatalog.Load(fallbackId);
                     if (characterSO != null && SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
                     {
                         SaveManager.Instance.SaveData.selectedPlayerCharacterID = characterSO.characterID;
@@ -279,6 +315,7 @@ namespace VillaDelChef.Characters
         private void ResetMovementInputState()
         {
             moveInput = Vector2.zero;
+            touchMoveInput = Vector2.zero;
             velocidadActual = 0f;
             isMoving = false;
         }
@@ -286,6 +323,7 @@ namespace VillaDelChef.Characters
 #if ENABLE_INPUT_SYSTEM
         private void HandleInputDeviceChange(UnityEngine.InputSystem.InputDevice device, UnityEngine.InputSystem.InputDeviceChange change)
         {
+            if (this == null) return;
             if (device is UnityEngine.InputSystem.Gamepad &&
                 (change == UnityEngine.InputSystem.InputDeviceChange.Disconnected ||
                  change == UnityEngine.InputSystem.InputDeviceChange.Removed))
@@ -519,7 +557,7 @@ namespace VillaDelChef.Characters
 
         public void TryInteractWithNearby()
         {
-            if (UIInputFocusGuard.KitchenBlocksInput) return;
+            if (UIInputFocusGuard.BlocksWorldMovementAndCamera) return;
             if (Building.BuildManager.Instance != null && Building.BuildManager.Instance.isBuildMode) return;
             // Radio de interacción de 1.2 unidades alrededor de los pies del personaje
             Vector2 checkPos = (Vector2)transform.position + new Vector2(0f, -0.2f);

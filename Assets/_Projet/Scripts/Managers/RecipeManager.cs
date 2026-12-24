@@ -270,6 +270,7 @@ namespace VillaDelChef.Managers
             {
                 RecipeMasteryManager.Instance.RecordDishPrepared(id);
             }
+            GameEvents.TriggerProductionBatchRecorded(id);
         }
 
         public int GetPreparationCount(string recipeID) => RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetServings(recipeID) : GetCompletedBatches(recipeID);

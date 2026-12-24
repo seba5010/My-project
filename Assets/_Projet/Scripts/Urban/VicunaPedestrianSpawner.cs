@@ -538,7 +538,11 @@ namespace VillaDelChef.URBAN
                 string phrase = PedestrianMusicDialogueCatalog.GetReactionDialogue(Character);
                 int tip = MusicTasteTipPolicy.CalculatePedestrianBonus(charId);
 
-                if (EconomyManager.Instance is var economyManagerRef && economyManagerRef != null) economyManagerRef.RecordServiceIncome(0, 0, tip, 0, charId);
+                if (EconomyManager.Instance is var economyManagerRef && economyManagerRef != null)
+                {
+                    economyManagerRef.RecordServiceIncome(0, 0, tip, 0, charId);
+                    SaveManager.Instance?.RequestSaveSoon("propina_peaton");
+                }
 
                 if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show(phrase, transform.position + Vector3.up * 1.8f, new Color(0.165f, 0.086f, 0.039f));
                 if (FloatingTextManager.Instance is var floatingTextManagerRef2 && floatingTextManagerRef2 != null) floatingTextManagerRef2.ShowSuccess("♫ ¡Le gustó la música! +" + ChileanCurrency.Format(tip), transform.position + Vector3.up * 2.3f);

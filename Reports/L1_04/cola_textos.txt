@@ -1,2 +1,2 @@
-13:37 inicia AUDIT_TEXTOS_LARGOS intento 1
-13:55 termina AUDIT_TEXTOS_LARGOS (exit=0)
+03:44 inicia AUDIT_TEXTOS_UI intento 1
+03:55 termina AUDIT_TEXTOS_UI (exit=0)

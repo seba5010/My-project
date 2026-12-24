@@ -138,6 +138,8 @@ namespace VillaDelChef.UI
             if (recipeNameText != null)
             {
                 recipeNameText.alignment = TextAnchor.MiddleCenter;
+                recipeNameText.horizontalOverflow = HorizontalWrapMode.Wrap;
+                recipeNameText.verticalOverflow = VerticalWrapMode.Overflow;
                 recipeNameText.text = _orderInfo.RecipeName;
                 UIFontHelper.ApplyCozyStyle(recipeNameText, 14, textColorNormal, true);
             }

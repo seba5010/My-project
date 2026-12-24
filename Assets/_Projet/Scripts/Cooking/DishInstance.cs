@@ -108,6 +108,8 @@ namespace VillaDelChef.Cooking
             {
                 dishRenderer.sprite = recipe.finishedDishSprite != null ? recipe.finishedDishSprite : recipe.icon;
                 dishRenderer.sortingOrder = 10;
+                var unlit = VillaDelChef.Environment.DayNightVisualController.SharedUnlitSpriteMaterial;
+                if (unlit != null) dishRenderer.sharedMaterial = unlit;
             }
 
             // Ensure motion animator is active and configured

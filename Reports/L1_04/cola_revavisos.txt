@@ -1,0 +1,2 @@
+04:53 inicia REV_AVISOS_LECTURA intento 1
+05:04 termina REV_AVISOS_LECTURA (exit=0)

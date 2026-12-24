@@ -1,0 +1,2 @@
+08:38 inicia AUDIT_CUADROS_BLANCOS intento 1
+08:59 termina AUDIT_CUADROS_BLANCOS (exit=0)

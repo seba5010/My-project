@@ -75,7 +75,7 @@ namespace VillaDelChef.UI
                 return;
             }
 
-            bool backPressed = EscapeRouter.TryConsume(EscapePriority.Dialog) || UIInputFocusGuard.IsGamepadBackPressed();
+            bool backPressed = EscapeRouter.TryConsume(EscapePriority.Dialog, EscapeRouter.IsBackOrEscapePressedThisFrame());
             if (backPressed)
             {
                 Close();

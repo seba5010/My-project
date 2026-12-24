@@ -43,6 +43,11 @@ namespace VillaDelChef.UI
         private string graceLabel, destination, destinationLabel;
         private Vector3 _lastClampCamPos;
         private float _lastClampCamOrtho = -1f;
+
+        private static void SetTextIfChanged(Text label, string value)
+        {
+            if (label != null && label.text != value) label.text = value;
+        }
         private Vector3 _lastClampStationPos;
         private int _lastClampScreenW = -1;
         private int _lastClampScreenH = -1;
@@ -246,7 +251,8 @@ namespace VillaDelChef.UI
                             events.currentSelectedGameObject.transform.IsChildOf(steps)))
                             events.SetSelectedGameObject(stepButtons[i].gameObject);
                     }
-                    stepGroups[i].alpha=active||complete?1f:0.5f;checks[i].gameObject.SetActive(complete);
+                    if (stepGroups[i].alpha != (active || complete ? 1f : 0.5f)) stepGroups[i].alpha = active || complete ? 1f : 0.5f;
+                    if (checks[i].gameObject.activeSelf != complete) checks[i].gameObject.SetActive(complete);
                     var ring=stepRings[i];
                     Color targetRingColor = active ? K.Gold : complete ? K.Green : new Color(0.68f, 0.7f, 0.64f);
                     if (ring != null && (ring.color != targetRingColor || ring.lowerColor != targetRingColor))
@@ -254,7 +260,8 @@ namespace VillaDelChef.UI
                         ring.color = ring.lowerColor = targetRingColor;
                         ring.SetVerticesDirty();
                     }
-                    stepButtons[i].transform.localScale=Vector3.one*(active?1.15f:0.88f);
+                    Vector3 targetScale = Vector3.one * (active ? 1.15f : 0.88f);
+                    if (stepButtons[i].transform.localScale != targetScale) stepButtons[i].transform.localScale = targetScale;
                     if(active)pointer.anchoredPosition=new Vector2(((RectTransform)stepButtons[i].transform).anchoredPosition.x,-27+Mathf.Sin(Time.unscaledTime*4f)*5);
                 }
                 var reqs = builtRecipe != null ? builtRecipe.requiredIngredients : null;
@@ -268,9 +275,9 @@ namespace VillaDelChef.UI
                         ingredientKey = key;
                         ingredientLabel = $"{ingredientKey.name} ×{ingredientKey.amount}";
                     }
-                    caption.text = ingredientLabel;
+                    SetTextIfChanged(caption, ingredientLabel);
                 }
-                else caption.text = station.FinalAction;
+                else SetTextIfChanged(caption, station.FinalAction);
                 if (canAdvance)
                 {
                     int count = station.PreparationStepCount;
@@ -279,14 +286,20 @@ namespace VillaDelChef.UI
                         promptKey = (current, count);
                         stepPrompt = $"Toca el círculo iluminado · Paso {Mathf.Min(current + 1, count)}/{count}";
                     }
-                    stateText.text = stepPrompt;
+                    SetTextIfChanged(stateText, stepPrompt);
                 }
-                else stateText.text = station.IsPreparingAtStation ? "Preparando…" : "Chef en camino…";
+                else SetTextIfChanged(stateText, station.IsPreparingAtStation ? "Preparando…" : "Chef en camino…");
             }
             else if(ready||burnt)
             {
-                dishIcon.sprite=station.DisplayRecipe!=null?(station.DisplayRecipe.finishedDishSprite!=null?station.DisplayRecipe.finishedDishSprite:station.DisplayRecipe.icon):null;dishIcon.enabled=dishIcon.sprite!=null;
-                dishIcon.color=burnt?new Color(0.23f,0.19f,0.16f):Color.white;
+                Sprite nextDishSprite = station.DisplayRecipe != null
+                    ? (station.DisplayRecipe.finishedDishSprite != null ? station.DisplayRecipe.finishedDishSprite : station.DisplayRecipe.icon)
+                    : null;
+                if (dishIcon.sprite != nextDishSprite) dishIcon.sprite = nextDishSprite;
+                bool showDishIcon = nextDishSprite != null;
+                if (dishIcon.enabled != showDishIcon) dishIcon.enabled = showDishIcon;
+                Color targetDishColor = burnt ? new Color(0.23f, 0.19f, 0.16f) : Color.white;
+                if (dishIcon.color != targetDishColor) dishIcon.color = targetDishColor;
                 var rim=dishAction.targetGraphic as KitchenReferenceGraphic;
                 Color targetRimColor = burnt ? new Color(0.9f, 0.31f, 0.19f) : K.Green;
                 if (rim != null && (rim.color != targetRimColor || rim.lowerColor != targetRimColor))
@@ -296,9 +309,9 @@ namespace VillaDelChef.UI
                 }
                 dishAction.interactable=station.TaskOwner==null;
                 pointer.anchoredPosition=new Vector2(230,-25+Mathf.Sin(Time.unscaledTime*4f)*5);
-                if (burnt) caption.text = "Se estropeó · Toca para limpiar";
+                if (burnt) SetTextIfChanged(caption, "Se estropeó · Toca para limpiar");
                 else if (station.TaskOwner != null)
-                    caption.text = station.TaskOwner.IsHelper ? "Ayudante viene a retirarlo" : "Chef viene a retirarlo";
+                    SetTextIfChanged(caption, station.TaskOwner.IsHelper ? "Ayudante viene a retirarlo" : "Chef viene a retirarlo");
                 else if (station.CanSpoil)
                 {
                     int seconds = Mathf.CeilToInt(Mathf.Max(0, station.GraceSeconds - station.ReadyAge));
@@ -307,7 +320,7 @@ namespace VillaDelChef.UI
                         lastGrace = seconds;
                         graceLabel = $"¡Listo! Retirar en {K.Duration(seconds)}";
                     }
-                    caption.text = graceLabel;
+                    SetTextIfChanged(caption, graceLabel);
                 }
                 else if (station is ApplianceWorkstation appliance)
                 {
@@ -317,14 +330,14 @@ namespace VillaDelChef.UI
                         destination = target;
                         destinationLabel = "¡Listo! Retirar · " + target;
                     }
-                    caption.text = destinationLabel;
+                    SetTextIfChanged(caption, destinationLabel);
                 }
-                else caption.text = station.DisplayRecipe != null && station.DisplayRecipe.outputIngredient != null
-                    ? "¡Listo! Retirar al inventario" : "¡Listo! Toca para llevar al mesón";
+                else SetTextIfChanged(caption, station.DisplayRecipe != null && station.DisplayRecipe.outputIngredient != null
+                    ? "¡Listo! Retirar al inventario" : "¡Listo! Toca para llevar al mesón");
             }
             else
             {
-                caption.text=station.State==StationState.Cleaning?"Limpiando…":"";
+                SetTextIfChanged(caption, station.State == StationState.Cleaning ? "Limpiando…" : "");
                 int seconds = station.State == StationState.Cooking
                     ? Mathf.CeilToInt(Mathf.Max(0, station.Duration - station.Elapsed)) : 2;
                 if (seconds != lastSeconds)

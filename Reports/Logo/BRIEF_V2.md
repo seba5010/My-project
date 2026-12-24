@@ -20,3 +20,6 @@ v3 gustó ("ya está decente"), pero se ve "muy pueblo antiguo". Cambios:
 - Fondo: la CIUDAD como el fondo del menú principal (Assets/_Projet/Art/UI/MainMenu/villa_del_chef_main_menu_background.png): plaza con palmeras y árboles, faroles negros, torre roja de reloj, fachadas coloniales claras, puestos con toldo rayado, cerros al fondo, cielo azul.
 - La mesa de madera se cambia por un mesón de cocina de acero inoxidable (metal) de restaurante.
 - Mantener todo lo demás de v3 (gorro sin cara, cuchara y sartén, los 4 platos, título "Villa del Chef", sello redondo y portada).
+
+## Ronda v5 (dueño, 2026-12-23 20:58)
+Eligió el sello_redondo_2 de v4 (atardecer). Lo único que no le gustó es la CINTA roja de abajo con "Villa del Chef". Mantener todo lo demás idéntico y probar 3 formas distintas de poner el título sin esa cinta.

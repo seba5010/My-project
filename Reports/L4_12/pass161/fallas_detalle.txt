@@ -1,0 +1,14 @@
+VillaDelChef.EditorTests.MaestriaEditModeTests.BonosMaestria_UnoPorCientoCincoMonedas_CuatroEstrellasPropina_NoAplicanAOtrasRecetas
+  Expected: 3205
+  But was:  3200
+
+at VillaDelChef.EditorTests.MaestriaEditModeTests.BonosMaestria_UnoPorCientoCincoMonedas_CuatroEstrellasPropina_NoAplicanAOtrasRecetas () [0x0027c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MaestriaEditModeTests.cs:256
+
+=====
+VillaDelChef.EditorTests.MaestriaEditModeTests.RecetaExperimental_SeGuardaYNoSeRedescubreAlRecargar
+  Expected: YaConocida
+  But was:  InventarioInsuficiente
+
+at VillaDelChef.EditorTests.MaestriaEditModeTests.RecetaExperimental_SeGuardaYNoSeRedescubreAlRecargar () [0x001ab] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MaestriaEditModeTests.cs:299
+
+=====

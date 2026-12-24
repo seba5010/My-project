@@ -1,53 +1,28 @@
-# FIX_R34_MILAGROS · Invocación segura de eventos de milagro
+# Informe FIX_R34_MILAGROS
 
-**Fecha:** 2026-12-23
-**Tarea:** aplicar el informe `Reports/L4_12/AGY/AUDIT_R34_INVOKE.md` a los 3 casos de riesgo ALTO de `MiracleManager`.
-**Regla:** R34 (AGENTS.md) — recorrer `GetInvocationList()`, saltar targets `UnityEngine.Object` destruidos y aislar cada delegado en `try-catch`.
-**Alcance:** cambio mínimo de código; no se ejecutó Unity (lo corre el usuario después).
+## Resumen
+Se corrigieron las 5 invocaciones directas (`?.Invoke`) de eventos estáticos en `Assets/_Projet/Scripts/Managers/MiracleManager.cs` para cumplir con la regla R34 (aislamiento de excepciones por suscriptor mediante `GameEvents.SafeInvokeAction`), manteniendo intactas las firmas públicas de los eventos.
 
----
+## Cambios realizados
 
-## 1. Cambios aplicados
+### 1. `Assets/_Projet/Scripts/Managers/MiracleManager.cs`
+Se reemplazaron las invocaciones directas por `GameEvents.SafeInvokeAction<T>(Action<T> evt, T arg, string name)` (sobrecarga genérica `internal static` ya existente en `VillaDelChef.Core.GameEvents`):
 
-Archivo modificado: `Assets/_Projet/Scripts/Managers/MiracleManager.cs` (único archivo de juego tocado).
+- **Línea 316 (`TryUnlockMiracle`)**: `OnMiraclePointsChanged?.Invoke(currentMiraclePoints)` -> `GameEvents.SafeInvokeAction(OnMiraclePointsChanged, currentMiraclePoints, nameof(OnMiraclePointsChanged))`
+- **Línea 342 (`EvaluateFeatUnlocks`)**: `OnMiracleUnlocked?.Invoke(miracle)` -> `GameEvents.SafeInvokeAction(OnMiracleUnlocked, miracle, nameof(OnMiracleUnlocked))`
+- **Línea 372 (`AddMiraclePoints`)**: `OnMiraclePointsChanged?.Invoke(currentMiraclePoints)` -> `GameEvents.SafeInvokeAction(OnMiraclePointsChanged, currentMiraclePoints, nameof(OnMiraclePointsChanged))`
+- **Línea 440 (`EquipMiracle`)**: `OnMiracleEquipped?.Invoke(miracle)` -> `GameEvents.SafeInvokeAction(OnMiracleEquipped, miracle, nameof(OnMiracleEquipped))`
+- **Línea 450 (`UnequipMiracle`)**: `OnMiracleUnequipped?.Invoke(prevMiracle)` -> `GameEvents.SafeInvokeAction(OnMiracleUnequipped, prevMiracle, nameof(OnMiracleUnequipped))`
 
-En los 3 sitios de riesgo ALTO se sustituyó la invocación directa por el helper existente `GameEvents.SafeInvokeAction` (declarado `internal` en `Assets/_Projet/Scripts/Core/GameEvents.cs:38`, mismo ensamblado de ejecución, ya importado con `using VillaDelChef.Core;`):
+### 2. `Assets/_Projet/Scripts/Core/Editor/MilagrosR34EditModeTests.cs`
+Se creó la suite EditMode `MilagrosR34EditModeTests` con 5 pruebas que ejercitan cada uno de los 5 puntos de emisión por su camino de producción:
+- `OnMiraclePointsChanged_AddMiraclePoints_IsolatesSubscriberException`
+- `OnMiraclePointsChanged_TryUnlockMiracle_IsolatesSubscriberException`
+- `OnMiracleUnlocked_EvaluateFeatUnlocks_IsolatesSubscriberException`
+- `OnMiracleEquipped_EquipMiracle_IsolatesSubscriberException`
+- `OnMiracleUnequipped_UnequipMiracle_IsolatesSubscriberException`
 
-| Línea | Antes | Después |
-|---|---|---|
-| 115 (`Update`, cierre de restaurante) | `OnMiracleDeactivated?.Invoke(ended);` | `GameEvents.SafeInvokeAction(OnMiracleDeactivated, ended, nameof(OnMiracleDeactivated));` |
-| 232 (`TryActivateMiracle`) | `OnMiracleActivated?.Invoke(miracle);` | `GameEvents.SafeInvokeAction(OnMiracleActivated, miracle, nameof(OnMiracleActivated));` |
-| 251 (`DeactivateCurrentMiracle`) | `OnMiracleDeactivated?.Invoke(ended);` | `GameEvents.SafeInvokeAction(OnMiracleDeactivated, ended, nameof(OnMiracleDeactivated));` |
+Cada prueba suscribe un primer manejador que lanza `InvalidOperationException` y un segundo manejador normal, valida el warning registrado por `GameEvents` mediante `LogAssert.Expect(LogType.Warning, ...)` y verifica que el segundo manejador se ejecute con el argumento esperado. En `[TearDown]` se limpian todas las suscripciones dentro de un bloque `try/finally`, no se invoca `Awake()`, y el acceso al campo estático privado `_instance` de `SaveManager` se realiza por reflexión.
 
-`GameEvents.SafeInvoke` (`GameEvents.cs:9-30`) ya implementa exactamente el patrón R34: copia la lista de invocación, omite `d.Target is UnityEngine.Object unityObj && unityObj == null` y captura excepciones por delegado con `Debug.LogWarning`. No se modificó `GameEvents.cs` ni la lógica de milagros (estados, tiempos, multiplicadores, persistencia).
-
-## 2. Revisión de desuscripción en suscriptores
-
-- `Assets/_Projet/Scripts/Characters/CharacterMiracleAura.cs`: se suscribe en `OnEnable` (:84-87) y se da de baja en `OnDisable` (:92-98) de los 4 eventos. **Correcto, sin cambios.**
-- `Assets/_Projet/Scripts/UI/MiracleHUDButton.cs`: se suscribe en `OnEnable` (:72-75) y se da de baja en `OnDisable` (:79-85) de los 4 eventos. **Correcto, sin cambios.**
-
-Nota: Unity siempre invoca `OnDisable` antes de `OnDestroy`, por lo que no hace falta un `OnDestroy` adicional en estos componentes. La protección R34 cubre además el caso de un suscriptor que no alcance a desuscribirse (destrucción/pool).
-
-## 3. Prueba EditMode agregada
-
-Archivo nuevo: `Assets/_Projet/Scripts/Core/Editor/MiracleR34EditModeTests.cs` (categoría `VDC_L3_MIRACLES`).
-
-- `ActivatedAndDeactivated_SkipDestroyedSubscriber_AndReachTheRest`:
-  - Suscribe un `MonoBehaviour` sonda a `OnMiracleActivated` y `OnMiracleDeactivated`, lo destruye con `DestroyImmediate` (sin desuscribirse) y agrega contadores válidos detrás en la lista.
-  - Activa el milagro (`TryActivateMiracle`) y lo termina (`ForceEndActiveForTesting`).
-  - Verifica que la sonda destruida recibe 0 llamadas (su handler accede a `gameObject`, lo que lanzaría `MissingReferenceException` si se invocara) y que los contadores válidos reciben exactamente 1 llamada en cada evento, sin excepción.
-
-## 4. Fuera de alcance (sin tocar)
-
-- Los otros 3 sitios de `MiracleManager` de riesgo BAJO (`OnMiraclePointsChanged` :316 y :372, `OnMiracleUnlocked` :342, `OnMiracleEquipped` :440, `OnMiracleUnequipped` :450) siguen con `?.Invoke`; el informe recomienda migrarlos en otra tarea.
-- `NightVariantController`, `WindowLightController`, `StallVisualStateController`, archivos de recetario o maestría: intactos.
-- No se tocó `SaveData.cs`, fórmulas de precios/tiempos, arte ni escenas.
-
-## 5. Verificación pendiente
-
-- [ ] Ejecutar las suites EditMode en Unity (`MiracleR34EditModeTests`, `MiracleCycleEditModeTests`, `MiracleIntegrationEditModeTests`, `MiracleActorsEditModeTests`) y confirmar 0 fallos.
-- [ ] Revisión visual/autorización antes de cualquier commit (regla del repositorio).
-
-## 6. Pendientes de archivos
-
-Ninguno: el helper necesario ya existía en `GameEvents` y el resto de archivos referidos en la tarea no requirió cambios.
+## Verificación
+- **No ejecutada en Unity / terminal** por restricción explícita de la tarea (sin ejecución de Unity ni comandos de terminal). Los archivos fueron verificados mediante lectura directa tras su edición/creación.

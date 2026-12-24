@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: e3a0f4a0f15cc504981670a979c55a64, type: 3}
   targetID: craft_te
   requiredAmount: 2
-  rewardCoins: 170
+  rewardCoins: 17000
   rewardXP: 50
   rewardReputation: 4
   storySpeakerName: "Tom\xE1s"

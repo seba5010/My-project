@@ -39,7 +39,8 @@ namespace VillaDelChef.Farming
             var save = saveManager != null ? saveManager.CurrentSave : null;
             if (save != null)
             {
-                return save.unlockedExpansions != null && save.unlockedExpansions.Contains(HuertoExpansionId);
+                return save.unlockedExpansions != null &&
+                    save.unlockedExpansions.Exists(id => string.Equals(id, HuertoExpansionId, StringComparison.OrdinalIgnoreCase));
             }
 
             // Sin gestores activos (ej. pruebas unitarias aisladas), permitir uso directo de la parcela.

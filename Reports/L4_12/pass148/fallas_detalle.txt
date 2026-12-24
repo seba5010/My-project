@@ -1,0 +1,5 @@
+VillaDelChef.EditorTests.RutasCocinaEditModeTests.MuebleNuevoEnCocina_AyudanteRecalculaRuta_WorkerYKitchenActor
+  Expected: not null
+  But was:  null
+
+at VillaDelChef.EditorTests.RutasCocinaEditModeTests.MuebleNuevoEnCocina_AyudanteRecalculaRuta_WorkerYKitchenActor () [0x00134] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RutasCocinaEditModeTests.cs:397

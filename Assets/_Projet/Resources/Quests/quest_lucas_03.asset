@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 286a88dd6b5dd3f428e891c97f6d6b59, type: 3}
   targetID: exp_crops
   requiredAmount: 1
-  rewardCoins: 270
+  rewardCoins: 28500
   rewardXP: 75
   rewardReputation: 5
   storySpeakerName: Lucas

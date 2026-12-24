@@ -1,0 +1,134 @@
+== VillaDelChef.Core.Editor.JugabilidadCoherenceEditModeTests.Tutorial_OnlyAdvancesOnSuccessfulPaidService(ServeCustomer,True,False,False)
+  Expected: False
+  But was:  True
+
+at VillaDelChef.Core.Editor.JugabilidadCoherenceEditModeTests.Tutorial_OnlyAdvancesOnSuccessfulPaidService (VillaDelChef.Managers.TutorialStep step, System.Boolean active, System.Boolean satisfied, System.Boolean expected) [0x00000] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\JugabilidadCoherenceEditModeTests.cs:129
+
+== VillaDelChef.Core.Editor.PrimeraSesionFixEditModeTests.Tarea3_MensajePaso0YPaqueteIndicanAppPaquetesYDosMinutos
+  Expected: String containing "Paquete"
+  But was:  "Abre el teléfono en la pestaña de la esquina inferior derecha y compra un ingrediente en la app Tienda."
+
+at VillaDelChef.Core.Editor.PrimeraSesionFixEditModeTests.Tarea3_MensajePaso0YPaqueteIndicanAppPaquetesYDosMinutos () [0x00006] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\PrimeraSesionFixEditModeTests.cs:175
+
+== VillaDelChef.EditorTests.ClientesCicloEditModeTests.Patience_Applies06FactorWhileKitchenWorksOrder
+System.ArgumentException : Set Method not found for 'State'
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.ClientesCicloEditModeTests.Patience_Applies06FactorWhileKitchenWorksOrder () [0x000a7] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\ClientesCicloEditModeTests.cs:222 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMetho
+== VillaDelChef.EditorTests.CoccionFlujoEditModeTests.OrderBoard_MarksSingleOrderReadyOnDishReady_AndRevertsIfBurnt
+  Expected: Pending
+  But was:  Ready
+
+at VillaDelChef.EditorTests.CoccionFlujoEditModeTests.OrderBoard_MarksSingleOrderReadyOnDishReady_AndRevertsIfBurnt () [0x00126] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CoccionFlujoEditModeTests.cs:194
+
+== VillaDelChef.EditorTests.ExpansionesFlujoEditModeTests.ExpansionUI_ClickUnlock_RespectsInsufficientCoins_AndCompletesValidPurchase
+  La compra debe completarse.
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.ExpansionesFlujoEditModeTests.ExpansionUI_ClickUnlock_RespectsInsufficientCoins_AndCompletesValidPurchase () [0x000f6] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\ExpansionesFlujoEditModeTests.cs:169
+
+== VillaDelChef.EditorTests.ExpansionesFlujoEditModeTests.ReloadViaStart_WithAllFourExpansionsSaved_OpensAllRooms_HidesSigns_AndPreventsDoubleCharge
+System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.NullReferenceException : Object reference not set to an instance of an object
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.ExpansionesFlujoEditModeTests.InvokeInstanceMethod (System.Object target, System.String methodName) [0x0004f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\ExpansionesFlujoEditModeTests.cs:429 
+  at VillaDelChef.EditorTests.ExpansionesFlujoEditModeTests.ReloadViaStart_WithAllFourExpansionsSaved_OpensAllRooms_HidesSigns_AndPreventsDoubleCharge () [0x00169] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\ExpansionesFlujoEditModeTests.cs:217 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMetho
+== VillaDelChef.EditorTests.FirstSessionFlowTests.FirstSession_NewSave_TutorialEvents_Story01Claim_ReachesLevel2
+  Un servicio no satisfecho no debe avanzar el paso ServeCustomer.
+  Expected: ServeCustomer
+  But was:  ExplainMarketAndFarming
+
+at VillaDelChef.EditorTests.FirstSessionFlowTests.FirstSession_NewSave_TutorialEvents_Story01Claim_ReachesLevel2 () [0x00200] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FirstSessionFlowTests.cs:217
+
+== VillaDelChef.EditorTests.FixComandasListoEditModeTests.H4_BurntAfterReady_RevertsLinkedOrderEvenWhenDishMissingFromReadySet
+  Field finishedDish not found on CookingStation
+  Expected: not null
+  But was:  null
+
+at VillaDelChef.EditorTests.FixComandasListoEditModeTests.SetPrivateField (System.Object target, System.String fieldName, System.Object value) [0x0000e] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FixComandasListoEditModeTests.cs:151
+at VillaDelChef.EditorTests.FixComandasListoEditModeTests.H4_BurntAfterReady_RevertsLinkedOrderEvenWhenDishMissingFromReadySet () [0x0005d] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FixComandasListoEditModeTests.cs:56
+
+== VillaDelChef.EditorTests.FixTutorialGuiaEditModeTests.ServeCustomer_ExplainsHowToWithdrawDish_MobileAndPC
+  Expected: String containing "toca la estación"
+  But was:  "entrega el plato en la mesa y cobra al cliente para avanzar."
+
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual, System.String message, System.Object[] args) [0x00008] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual) [0x00001] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at VillaDelChef.EditorTests.FixTutorialGuiaEditModeTests.ServeCustomer_ExplainsHowToWithdrawDish_MobileAndPC () [0x00024] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FixTutorialGuiaEditModeTests.cs:171
+
+== VillaDelChef.EditorTests.FixTutorialPaso0EditModeTests.Step0Message_ExplainsDirectoInstantAndPaqueteDelay_AndFits14Pt(640.0f,960.0f)
+  Expected: String containing "Directo"
+  But was:  "Abre el teléfono en la pestaña de la esquina inferior derecha y compra un ingrediente en la app Tienda."
+
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual, System.String message, System.Object[] args) [0x00008] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual) [0x00001] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at VillaDelChef.EditorTests.FixTutorialPaso0EditModeTests.Step0Message_ExplainsDirectoInstantAndPaqueteDelay_AndFits14Pt (System.Single width, System.Single height) [0x00007] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FixTutorialPaso0EditModeTests.cs:114
+
+== VillaDelChef.EditorTests.FixTutorialPaso0EditModeTests.Step0Message_ExplainsDirectoInstantAndPaqueteDelay_AndFits14Pt(1280.0f,720.0f)
+  Expected: String containing "Directo"
+  But was:  "Abre el teléfono en la pestaña de la esquina inferior derecha y compra un ingrediente en la app Tienda."
+
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual, System.String message, System.Object[] args) [0x00008] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual) [0x00001] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at VillaDelChef.EditorTests.FixTutorialPaso0EditModeTests.Step0Message_ExplainsDirectoInstantAndPaqueteDelay_AndFits14Pt (System.Single width, System.Single height) [0x00007] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FixTutorialPaso0EditModeTests.cs:114
+
+== VillaDelChef.EditorTests.FixTutorialPaso0EditModeTests.Step0Message_ExplainsDirectoInstantAndPaqueteDelay_AndFits14Pt(1920.0f,1080.0f)
+  Expected: String containing "Directo"
+  But was:  "Abre el teléfono en la pestaña de la esquina inferior derecha y compra un ingrediente en la app Tienda."
+
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual, System.String message, System.Object[] args) [0x00008] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual) [0x00001] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at VillaDelChef.EditorTests.FixTutorialPaso0EditModeTests.Step0Message_ExplainsDirectoInstantAndPaqueteDelay_AndFits14Pt (System.Single width, System.Single height) [0x00007] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FixTutorialPaso0EditModeTests.cs:114
+
+== VillaDelChef.EditorTests.FixTutorialUxEditModeTests.PrologueSkip_DirectSkipIntro_DoesNotRequireConfirmation
+Unhandled log message: '[Error] [PrologueController] No se puede ingresar al restaurante: SaveData nulo.. Abortando ingreso.'. Use UnityEngine.TestTools.LogAssert.Expect
+VillaDelChef.UI.PrologueController:CompletePrologueAndEnterRestaurant () (at Assets/_Projet/Scripts/UI/PrologueController.cs:1283)
+VillaDelChef.UI.PrologueController:SkipIntro () (at Assets/_Projet/Scripts/UI/PrologueController.cs:893)
+VillaDelChef.EditorTests.FixTutorialUxEditModeTests/<>c__DisplayClass14_0:<PrologueSkip_DirectSkipIntro_DoesNotRequireConfirmation>b__0 () (at Assets/_Projet/Scripts/Core/Editor/FixTutorialUxEditModeTests.cs:181)
+NUnit.Framework.Constraints.ThrowsConstraint/VoidInvocationDescriptor:Invoke ()
+NUnit.Framework.Constraints.ThrowsConstraint/ExceptionInterceptor:Intercept (object)
+NUnit.Framework.Constraints.ThrowsNothingConstraint:ApplyTo (object)
+NUnit.Framework.Assert:That<object> (object,NUnit.Framework.Constraints.IResolveConstraint,string,object[])
+NUnit.Framework.Assert:That (NUnit.Framework.TestDelegate,NUnit.Framework.Constraints.IResolveConstraint,string,object[])
+NUnit.Framework.Assert:DoesNotThrow (NUnit.Framework.TestDelegate,string,object[])
+NUni
+== VillaDelChef.EditorTests.FixTutorialUxEditModeTests.PrologueSkip_SecondPressWithinWindow_ExecutesSkipIntro
+Unhandled log message: '[Error] [PrologueController] No se puede ingresar al restaurante: SaveData nulo.. Abortando ingreso.'. Use UnityEngine.TestTools.LogAssert.Expect
+VillaDelChef.UI.PrologueController:CompletePrologueAndEnterRestaurant () (at Assets/_Projet/Scripts/UI/PrologueController.cs:1283)
+VillaDelChef.UI.PrologueController:SkipIntro () (at Assets/_Projet/Scripts/UI/PrologueController.cs:893)
+VillaDelChef.UI.PrologueController:OnSkipIntroPressed () (at Assets/_Projet/Scripts/UI/PrologueController.cs:801)
+VillaDelChef.EditorTests.FixTutorialUxEditModeTests/<>c__DisplayClass15_0:<PrologueSkip_SecondPressWithinWindow_ExecutesSkipIntro>b__0 () (at Assets/_Projet/Scripts/Core/Editor/FixTutorialUxEditModeTests.cs:199)
+NUnit.Framework.Constraints.ThrowsConstraint/VoidInvocationDescriptor:Invoke ()
+NUnit.Framework.Constraints.ThrowsConstraint/ExceptionInterceptor:Intercept (object)
+NUnit.Framework.Constraints.ThrowsNothingConstraint:ApplyTo (object)
+NUnit.Framework.Assert:That<object> (object,NUnit.Framework.Constraints.IResolveConstraint,string,object[])
+NUnit.Framework.Assert:That (NUnit.Framework.TestDelegate,NUnit.Framework.Constraints.IResolveCo
+== VillaDelChef.EditorTests.Lanz2EditModeTests.TutorialStep0_Message_GuidesToPhoneShop_OnlyWhenCropsLocked
+  Expected: String containing "Directo"
+  But was:  "Abre el teléfono en la pestaña de la esquina inferior derecha y compra un ingrediente en la app Tienda."
+
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual, System.String message, System.Object[] args) [0x00008] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual) [0x00001] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at VillaDelChef.EditorTests.Lanz2EditModeTests.TutorialStep0_Message_GuidesToPhoneShop_OnlyWhenCropsLocked () [0x00020] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\Lanz2EditModeTests.cs:302
+
+== VillaDelChef.EditorTests.QaTutorialTactilEditModeTests.MobileVsPC_InstructionsAndButtonLabels_MatchPlatform
+  Expected: String containing "joystick"
+  But was:  "Si está cerrado, toca CERRADO para abrir. Entrega el plato en la mesa y cobra al cliente para avanzar."
+
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual, System.String message, System.Object[] args) [0x00008] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual) [0x00001] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at VillaDelChef.EditorTests.QaTutorialTactilEditModeTests.MobileVsPC_InstructionsAndButtonLabels_MatchPlatform () [0x00115] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTutorialTactilEditModeTests.cs:190
+
+== VillaDelChef.EditorTests.UatP0RegressionTests.Tutorial_FullFirstServiceFlow_GuidesPlayerEndToEnd_VDC_UAT_051
+  No debe avanzar si el comensal se fue insatisfecho.
+  Expected: False
+  But was:  True
+
+at VillaDelChef.EditorTests.UatP0RegressionTests.Tutorial_FullFirstServiceFlow_GuidesPlayerEndToEnd_VDC_UAT_051 () [0x0007d] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\UatP0RegressionTests.cs:1140
+

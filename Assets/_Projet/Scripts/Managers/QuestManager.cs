@@ -521,9 +521,15 @@ private static int GetQuestSortNumber(string questID)
 
         private static RecipeSO GetQuestRecipe(QuestSO quest)
         {
-            if ((quest.questType != QuestType.CookDishes &&
-                 quest.questType != QuestType.DescubrirRecetaExperimentando) ||
-                string.IsNullOrWhiteSpace(quest.targetID)) return null;
+            if (quest == null || string.IsNullOrWhiteSpace(quest.targetID)) return null;
+            switch (quest.questType)
+            {
+                case QuestType.CookDishes:
+                case QuestType.DescubrirRecetaExperimentando:
+                    break;
+                default:
+                    return null;
+            }
             var recipes = RecipeManager.Instance;
             return recipes != null
                 ? recipes.GetRecipeByID(quest.targetID)
@@ -795,6 +801,14 @@ private static int GetQuestSortNumber(string questID)
             if (quest == null) return false;
 
             if ((quest.questID == "story_01_abrir" || quest.isPartOfArc) && TutorialBlocksOffers()) return false;
+
+            // Con la ciudad bloqueada, las misiones que requieren interacción física en la ciudad
+            // no deben colarse como disponibles en el restaurante.
+            if (!CityAccessConfig.IsCityAccessAllowed(out _))
+            {
+                if (quest.questType == QuestType.UnlockMerchantRecipe ||
+                    quest.questType == QuestType.ImproveMerchantRelationship) return false;
+            }
 
             if (!MeetsLegacyRequirements(quest.questID, playerLevel)) return false;
 
@@ -1497,6 +1511,7 @@ private static int GetQuestSortNumber(string questID)
             // listener de UI lanza una excepción, la misión ya quedó cerrada en el
             // guardado y no puede volver a cobrarse al recargar.
             SyncToSave();
+            SaveManager.Instance?.RequestSaveSoon("cobro_recompensa_mision");
 
             Debug.Log($"[QuestManager] ¡Misión completada: {q.questData.title}!");
             GameEvents.TriggerQuestCompleted(q.questData);
@@ -1876,6 +1891,20 @@ private static int GetQuestSortNumber(string questID)
                 {
                     var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
                     targetProgress = Mathf.Min(RecipeMasteryManager.TotalStarsForSave(save), Mathf.Max(1, q.questData.requiredAmount));
+                }
+                else if (q.questData.questType == QuestType.ReachRecipeStars)
+                {
+                    if (string.IsNullOrEmpty(q.questData.targetID)) continue;
+                    var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+                    targetProgress = Mathf.Min(RecipeMasteryManager.StarsForSave(save, q.questData.targetID), Mathf.Max(1, q.questData.requiredAmount));
+                }
+                else if (q.questData.questType == QuestType.MasterRecipe)
+                {
+                    var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+                    if (!string.IsNullOrEmpty(q.questData.targetID))
+                        targetProgress = RecipeMasteryManager.StarsForSave(save, q.questData.targetID) >= 5 ? 1 : 0;
+                    else
+                        targetProgress = Mathf.Min(RecipeMasteryManager.MasteredCountForSave(save), Mathf.Max(1, q.questData.requiredAmount));
                 }
                 else if (q.questData.questType == QuestType.CompleteMerchantMission)
                 {

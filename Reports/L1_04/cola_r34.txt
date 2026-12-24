@@ -1,0 +1,2 @@
+09:07 inicia AUDIT_R34_EVENTOS intento 1
+09:20 termina AUDIT_R34_EVENTOS (exit=0)

@@ -1,0 +1,9 @@
+VillaDelChef.EditorTests.InventarioRefriEditModeTests.InventoryUI_MutualExclusion_Phone_OrderBoard_And_CookStation
+    InventoryUI no debe abrirse mientras CookStationUI esta visible.
+  Expected: False
+  But was:  True
+
+VillaDelChef.EditorTests.ResumenJornadaEditModeTests.ReglasR27_461_EscapeRouter_Y_ExclusionMutuaConTelefonoYCocina
+    Mostrar el resumen debe cerrar el teléfono (exclusión mutua).
+  Expected: False
+  But was:  True

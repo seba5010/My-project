@@ -33,6 +33,8 @@ namespace VillaDelChef.UI
         [SerializeField] private Text incomeText;
         [SerializeField] private Text customersServedText;
         [SerializeField] private Text tipsText;
+        [SerializeField] private Text musicTipsText;
+        [SerializeField] private Text otherBonusesText;
         [SerializeField] private Text purchaseExpensesText;
         [SerializeField] private Text angryCustomersText;
         [SerializeField] private Text miraclesUsedText;
@@ -61,6 +63,8 @@ namespace VillaDelChef.UI
         public Text IncomeText => incomeText;
         public Text CustomersServedText => customersServedText;
         public Text TipsText => tipsText;
+        public Text MusicTipsText => musicTipsText;
+        public Text OtherBonusesText => otherBonusesText;
         public Text PurchaseExpensesText => purchaseExpensesText;
         public Text AngryCustomersText => angryCustomersText;
         public Text MiraclesUsedText => miraclesUsedText;
@@ -135,12 +139,14 @@ namespace VillaDelChef.UI
 
         private void OnDisable()
         {
+            EscapeRouter.Unregister(this);
             UnsubscribeFromShiftSummary();
             DetachOperatingManager();
         }
 
         private void OnDestroy()
         {
+            EscapeRouter.Unregister(this);
             UnsubscribeFromShiftSummary();
             DetachOperatingManager();
             if (Instance == this)
@@ -261,13 +267,15 @@ namespace VillaDelChef.UI
             incomeText = CreateStatText("IncomeText", bodyRect, 0, 0);
             customersServedText = CreateStatText("CustomersServedText", bodyRect, 1, 0);
             tipsText = CreateStatText("TipsText", bodyRect, 0, 1);
-            purchaseExpensesText = CreateStatText("PurchaseExpensesText", bodyRect, 1, 1);
-            angryCustomersText = CreateStatText("AngryCustomersText", bodyRect, 0, 2);
-            miraclesUsedText = CreateStatText("MiraclesUsedText", bodyRect, 1, 2);
-            servedOrdersText = CreateStatText("ServedOrdersText", bodyRect, 0, 3);
-            averageWaitText = CreateStatText("AverageWaitText", bodyRect, 1, 3);
-            questsProgressedText = CreateStatText("QuestsProgressedText", bodyRect, 0, 4);
-            starsText = CreateStatText("StarsText", bodyRect, 1, 4);
+            musicTipsText = CreateStatText("MusicTipsText", bodyRect, 1, 1);
+            otherBonusesText = CreateStatText("OtherBonusesText", bodyRect, 0, 2);
+            purchaseExpensesText = CreateStatText("PurchaseExpensesText", bodyRect, 1, 2);
+            angryCustomersText = CreateStatText("AngryCustomersText", bodyRect, 0, 3);
+            miraclesUsedText = CreateStatText("MiraclesUsedText", bodyRect, 1, 3);
+            servedOrdersText = CreateStatText("ServedOrdersText", bodyRect, 0, 4);
+            averageWaitText = CreateStatText("AverageWaitText", bodyRect, 1, 4);
+            questsProgressedText = CreateStatText("QuestsProgressedText", bodyRect, 0, 5);
+            starsText = CreateStatText("StarsText", bodyRect, 1, 5);
 
             // Separador sutil antes de la línea "Mañana:"
             GameObject dividerGo = new GameObject("TomorrowDivider", typeof(RectTransform), typeof(Image));
@@ -359,6 +367,15 @@ namespace VillaDelChef.UI
         /// <summary>Muestra el panel inferior actualizado con los contadores actuales del día.</summary>
         public void Show()
         {
+            if (PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput)
+            {
+                PhoneUIController.Instance.ForceClosePhone();
+            }
+            if (CookStationUI.Instance != null && CookStationUI.IsVisible)
+            {
+                CookStationUI.Instance.Close();
+            }
+
             EnsureUI();
             RefreshContent();
 
@@ -375,6 +392,8 @@ namespace VillaDelChef.UI
                 ApplyResponsiveLayout(availableWidth, availableHeight);
                 panelRect.gameObject.SetActive(true);
             }
+
+            EscapeRouter.Register(this, Hide);
 
             if (closeButton != null)
             {
@@ -394,7 +413,7 @@ namespace VillaDelChef.UI
             float bottomY = (narrowOrMobile && !shortLandscape) ? 116f : 16f;
             if (!narrowOrMobile) bottomY = 20f;
 
-            float desiredHeight = singleColumn ? 430f : 320f;
+            float desiredHeight = singleColumn ? 490f : 340f;
             float maxHeight = availableHeight > 0f ? Mathf.Max(220f, availableHeight - bottomY - 16f) : desiredHeight;
             float panelHeight = Mathf.Min(desiredHeight, maxHeight);
 
@@ -406,6 +425,8 @@ namespace VillaDelChef.UI
                 incomeText,
                 customersServedText,
                 tipsText,
+                musicTipsText,
+                otherBonusesText,
                 purchaseExpensesText,
                 angryCustomersText,
                 miraclesUsedText,
@@ -442,6 +463,8 @@ namespace VillaDelChef.UI
         /// <summary>Oculta el panel de resumen del día y su catcher de toque exterior.</summary>
         public void Hide()
         {
+            EscapeRouter.Unregister(this);
+
             if (panelRect != null)
             {
                 panelRect.gameObject.SetActive(false);
@@ -461,6 +484,12 @@ namespace VillaDelChef.UI
             int income = Mathf.Max(0, DayStatsTracker.Income);
             int customersServed = Mathf.Max(0, DayStatsTracker.CustomersServed);
             int tips = Mathf.Max(0, DayStatsTracker.Tips);
+            int musicTips = EconomyManager.Instance != null
+                ? (int)Mathf.Clamp(EconomyManager.Instance.TotalMusicTips, 0, int.MaxValue)
+                : 0;
+            int otherBonuses = EconomyManager.Instance != null
+                ? (int)Mathf.Clamp(EconomyManager.Instance.TotalOtherBonuses, 0, int.MaxValue)
+                : 0;
             int purchaseExpenses = Mathf.Max(0, DayStatsTracker.PurchaseExpenses);
             int angryCustomers = Mathf.Max(0, DayStatsTracker.AngryCustomers);
             int miraclesUsed = Mathf.Max(0, DayStatsTracker.MiraclesUsed);
@@ -478,6 +507,12 @@ namespace VillaDelChef.UI
 
             if (tipsText != null)
                 tipsText.text = $"Propinas: {ChileanCurrency.Format(tips)}";
+
+            if (musicTipsText != null)
+                musicTipsText.text = $"Propina musical: {ChileanCurrency.Format(musicTips)}";
+
+            if (otherBonusesText != null)
+                otherBonusesText.text = $"Bonos: {ChileanCurrency.Format(otherBonuses)}";
 
             if (purchaseExpensesText != null)
                 purchaseExpensesText.text = $"Gastos de compras: {ChileanCurrency.Format(purchaseExpenses)}";
@@ -673,7 +708,7 @@ namespace VillaDelChef.UI
 
             float xMin = spanFullWidth ? 0f : (column == 0 ? 0f : 0.52f);
             float xMax = spanFullWidth ? 1f : (column == 0 ? 0.48f : 1f);
-            float rowHeight = 1f / 5f;
+            float rowHeight = 1f / 6f;
             float yMax = 1f - (row * rowHeight);
             float yMin = yMax - rowHeight;
 

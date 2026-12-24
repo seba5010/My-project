@@ -317,7 +317,10 @@ namespace VillaDelChef.EditorTests
             if (property != null && property.CanWrite)
             {
                 property.SetValue(null, value);
+                return;
             }
+
+            Assert.Fail($"SetSingleton: no se encontró campo ni propiedad escribible '{memberName}' en {type.Name}.");
         }
 
         private static void SetPrivateField(object target, string fieldName, object value)

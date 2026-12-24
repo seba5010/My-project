@@ -76,7 +76,8 @@ namespace VillaDelChef.EditorTools
             AndroidSettings.targetArchitectures = AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64;
             AndroidSettings.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
 
-            var buildOptions = BuildOptions.None;
+            // LZ4HC: comprime los datos sin pérdida (no altera el pixel art).
+            var buildOptions = BuildOptions.CompressWithLz4HC;
             if (isDevelopment)
             {
                 buildOptions |= BuildOptions.Development;

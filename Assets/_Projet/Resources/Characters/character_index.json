@@ -1,0 +1,291 @@
+{
+  "characters": [
+    {
+      "id": "alex",
+      "displayName": "Alex",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "amaro",
+      "displayName": "Amaro",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "amelia",
+      "displayName": "Amelia",
+      "selectableAsPlayer": false,
+      "selectableAsHelper": false,
+      "selectableAsCustomer": false
+    },
+    {
+      "id": "andrea",
+      "displayName": "Andrea",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "andres_arica",
+      "displayName": "Andres Arica",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "bastian",
+      "displayName": "Bastian",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "belial",
+      "displayName": "Belial",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "benja_bacaba",
+      "displayName": "Benja Bacaba",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "bruno",
+      "displayName": "Bruno",
+      "selectableAsPlayer": false,
+      "selectableAsHelper": false,
+      "selectableAsCustomer": false
+    },
+    {
+      "id": "camilo",
+      "displayName": "Camilo",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "carlos",
+      "displayName": "Carlos",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "conny",
+      "displayName": "Conny",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "dafne",
+      "displayName": "Dafne",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "dana",
+      "displayName": "Dana",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "diego_serena",
+      "displayName": "Diego Serena",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "diego_vallenar",
+      "displayName": "Diego Vallenar",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "duvan",
+      "displayName": "Duvan",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "elena",
+      "displayName": "Elena",
+      "selectableAsPlayer": false,
+      "selectableAsHelper": false,
+      "selectableAsCustomer": false
+    },
+    {
+      "id": "erin",
+      "displayName": "Erin",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "gabriel",
+      "displayName": "Gabriel",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "jerry",
+      "displayName": "Jerry",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "jorge",
+      "displayName": "Jorge",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "juan",
+      "displayName": "Juan",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "lucas",
+      "displayName": "Lucas",
+      "selectableAsPlayer": false,
+      "selectableAsHelper": false,
+      "selectableAsCustomer": false
+    },
+    {
+      "id": "luis",
+      "displayName": "Luis",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "luis_oscar",
+      "displayName": "Luis Óscar",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "marina",
+      "displayName": "Marina",
+      "selectableAsPlayer": false,
+      "selectableAsHelper": false,
+      "selectableAsCustomer": false
+    },
+    {
+      "id": "mario",
+      "displayName": "Mario",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "maty_hermano",
+      "displayName": "Maty Hermano",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "mauricio",
+      "displayName": "Mauricio",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "millaray",
+      "displayName": "Millaray",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "nico",
+      "displayName": "Nico",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "nikol",
+      "displayName": "Nikol",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "rafa",
+      "displayName": "Rafa",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "reinaldo",
+      "displayName": "Reinaldo",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "seba",
+      "displayName": "Seba",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "sebas",
+      "displayName": "Sebas",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "sofia",
+      "displayName": "Sofía",
+      "selectableAsPlayer": false,
+      "selectableAsHelper": false,
+      "selectableAsCustomer": false
+    },
+    {
+      "id": "tomas",
+      "displayName": "Tomás",
+      "selectableAsPlayer": false,
+      "selectableAsHelper": false,
+      "selectableAsCustomer": false
+    },
+    {
+      "id": "tori",
+      "displayName": "Tori",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": true,
+      "selectableAsCustomer": true
+    },
+    {
+      "id": "zack",
+      "displayName": "Zack",
+      "selectableAsPlayer": true,
+      "selectableAsHelper": false,
+      "selectableAsCustomer": true
+    }
+  ]
+}

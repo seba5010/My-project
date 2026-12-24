@@ -21,6 +21,7 @@ namespace VillaDelChef.Managers
 
         private HashSet<string> unlockedIDs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private Dictionary<string, ExpansionSign> activeSigns = new Dictionary<string, ExpansionSign>(StringComparer.OrdinalIgnoreCase);
+        private SaveManager boundSaveManager;
 
         private void Awake()
         {
@@ -35,13 +36,54 @@ namespace VillaDelChef.Managers
             }
         }
 
+        private void OnEnable()
+        {
+            if (Instance == this)
+            {
+                BindSaveManager();
+            }
+        }
+
+        private void OnDisable()
+        {
+            UnbindSaveManager();
+        }
+
         private void OnDestroy()
         {
+            UnbindSaveManager();
             if (Instance == this) Instance = null;
+        }
+
+        private void BindSaveManager()
+        {
+            SaveManager save = SaveManager.ExistingInstance ?? SaveManager.Instance;
+            if (boundSaveManager == save) return;
+            UnbindSaveManager();
+            boundSaveManager = save;
+            if (boundSaveManager != null)
+            {
+                boundSaveManager.OnLoadGame += HandleSaveLoaded;
+            }
+        }
+
+        private void UnbindSaveManager()
+        {
+            if (boundSaveManager != null)
+            {
+                boundSaveManager.OnLoadGame -= HandleSaveLoaded;
+                boundSaveManager = null;
+            }
+        }
+
+        private void HandleSaveLoaded(SaveData data)
+        {
+            LoadFromSaveData(data);
         }
 
         private void Start()
         {
+            BindSaveManager();
             ApplyInitialLockState();
             SyncWithSaveData();
         }
@@ -223,6 +265,7 @@ namespace VillaDelChef.Managers
             {
                 SaveManager.Instance.SaveGame();
             }
+            SaveManager.Instance?.RequestSaveSoon("compra_expansion");
 
             Debug.Log($"[ExpansionManager] ¡Expansión '{exp.displayName}' desbloqueada con éxito!");
             return true;
@@ -239,6 +282,7 @@ namespace VillaDelChef.Managers
             if (data == null || data.unlockedExpansions == null) return;
 
             unlockedIDs.Clear();
+            ApplyInitialLockState();
             foreach (var id in data.unlockedExpansions)
             {
                 ExpansionSO exp = allExpansions.Find(e => e != null && string.Equals(e.expansionID, id, StringComparison.OrdinalIgnoreCase));
@@ -257,7 +301,7 @@ namespace VillaDelChef.Managers
 
         private void SyncSceneRoomsAndCamera()
         {
-            var rooms = FindObjectsByType<RestaurantExpansionRoom>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var rooms = FindObjectsByType<RestaurantExpansionRoom>(FindObjectsInactive.Include);
             for (int i = 0; i < rooms.Length; i++)
             {
                 RestaurantExpansionRoom room = rooms[i];
@@ -265,7 +309,7 @@ namespace VillaDelChef.Managers
                 room.ApplyLockState(IsExpansionUnlocked(room.expansionID), notifyCamera: false);
             }
 
-            var roomControllers = FindObjectsByType<ExpansionRoomController>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var roomControllers = FindObjectsByType<ExpansionRoomController>(FindObjectsInactive.Include);
             for (int i = 0; i < roomControllers.Length; i++)
             {
                 ExpansionRoomController ctrl = roomControllers[i];

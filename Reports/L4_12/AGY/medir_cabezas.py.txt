@@ -1,0 +1,99 @@
+from PIL import Image,ImageDraw
+from pathlib import Path
+import numpy as np
+ids='nico nikol rafa tori millaray camilo seba sebas gabriel jerry luis luis_oscar reinaldo mario conny'.split()
+root=Path('Assets/_Projet')
+def path(i,c):return root/f'Generated/CharacterSprites/{i}/movimientos_r{c}_reconstructed.png'
+cs=['normal','nchef','bchef']
+def cell(a,j):
+ x=j%4*128;y=j//4*128
+ return a.crop((x,y,x+128,y+128))
+def grid(rows,name,s=3,b=(32,12,96,91)):
+ w=b[2]-b[0];h=b[3]-b[1]
+ out=Image.new('RGB',(w*len(rows[0]),h*len(rows)),'#929095')
+ for y,row in enumerate(rows):
+  for x,a in enumerate(row):
+   z=a.crop(b);out.paste(z,(w*x,h*y),z)
+ out.resize((out.width*s,out.height*s),0).save('Temp/'+name+'.png')
+
+def orient(j):return 'ffbbllrrfbl rffff'.replace(' ','')[j//4]
+def norm(a,j):return np.array(a,dtype=int)[:,::-1 if orient(j)=='r' else 1]
+def skin(a):
+ r,g,b,m=a.transpose(2,0,1)
+ return (r>145)&(r-g>29)&(g-b>10)&(m>100)
+def jaw(a):
+ s=skin(a)
+ t=np.where(a[:,40:88,3]>90)[0].min()
+ y=t+26
+ while y<76 and (s[y:y+3,36:90].sum(1).max()>=8 or y<t+34):y+=1
+ y-=1
+ x=np.where(s[y-7:y-2].sum(0)>=3)[0]
+ return t,y,(x.min()+x.max())/2 if len(x) else 0
+def shoulder(a,y):
+ x=np.where(((a[:,:,2]>125)&(a[:,:,3]>120))[y+6:y+12].sum(0)>=3)[0]
+ return (x.min()+x.max())/2 if len(x) else 0
+Y,X=np.indices((128,128))
+import csv
+report=Path('Reports/L4_12/AGY')
+def center(mask):
+ v=[]
+ for row in mask:
+  xx=np.flatnonzero(row)
+  if len(xx)>4:v.append((xx[0]+xx[-1])/2)
+ return float(np.median(v)) if v else 63.5
+def measure(a,i,j,c,w):
+ d=orient(j); side=d in 'lr'; chef=i in ids[:5] and c!='normal'
+ t,y,x=jaw(a)
+ alpha=a[:,:,3]>100
+ if not chef or d=='b':
+  t=np.where(alpha[:,53:75])[0][0]
+  y=min(80,t+int((np.where(alpha)[0].max()-t)*.45))
+ if chef and j in [53,54]:y=[76,74,73,72,74][ids.index(i)]
+ if side and chef:
+  # anatomical axis from facial band to base of ear
+  anchor=center(skin(a)[y-10:y-5] & (X[y-10:y-5]>32)&(X[y-10:y-5]<86))
+  neck=anchor+[2,6,3,2,7][ids.index(i)]
+ else:
+  neck=center(alpha[y-16:y-6] & (X[y-16:y-6]>28)&(X[y-16:y-6]<100))
+  if side and i in ['nikol','millaray','sebas','conny']:
+   neck=center(skin(a)[y-12:y-5])+8
+  if side and i in ['seba','tori','reinaldo','luis']:neck+=2
+ band=slice(y+5,y+11)
+ mask=alpha[band]&(X[band]>42)&(X[band]<85)
+ if side and chef and i in ['nikol','millaray']:
+  mask=(w[band,:,2]>120)&(w[band,:,3]>100)&(X[band]>45)&(X[band]<86)
+ shoulder=center(mask)
+ if d=='r':neck,shoulder=127-neck,127-shoulder
+ return neck,shoulder,neck-shoulder,y
+rows=[]
+for i in ids:
+ qa=Path('Temp/QA_V2')/i;qa.mkdir(parents=True,exist_ok=True)
+ strip=Image.new('RGB',(128*8,384),'#96939a')
+ sheets=[]
+ for row,c in enumerate(cs):
+  base=path(i,c)
+  if i in ids[:5] and row:
+   base=root/f'Documentation/PlanLanzamiento/Arte/Candidatos/Personajes_Nuevos/chef_{i}/movimientos_r{c}_reconstructed_antes_cabezas.png'
+  orig=Image.open(base).convert('RGBA')
+  new=Image.open(path(i,c)) if i in ids[:5] and row else orig
+  sheets.append(new)
+  w=Image.open(root/f'Documentation/PlanLanzamiento/Arte/Candidatos/Personajes_Nuevos/chef_{i}/movimientos_rbchef_reconstructed_antes_cabezas.png' if i in ids[:5] else path(i,'bchef')).convert('RGBA')
+  for j in range(64):
+   aa,bb=[norm(cell(z,j),j) for z in [orig,new]]
+   white=norm(cell(w,j),j)
+   old,now=[measure(z,i,j,c,white) for z in [aa,bb]]
+   foot=127-np.where(bb[:,:,3]>0)[0].max()
+   assert np.array_equal(aa[100:],bb[100:])
+   if i in ids[:5] and row and 16<=j<32 and j%8>=4:assert foot==6
+   rows.append([i,'r'+c,j,orient(j),*old,*now,foot,int(np.any(aa!=bb))])
+  for k,j in enumerate([0,8,16,21,24,30,40,53]):
+   a=cell(new,j);strip.paste(a,(128*k,row*128),a)
+  ImageDraw.Draw(strip).line((0,row*128+122,1023,row*128+122),'red')
+ strip.save(qa/f'qa_strip_{i}.png')
+ strip.resize((3072,1152),0).save(qa/'revision_3x.png')
+ grid([[cell(a,j) for j in range(k,k+8)] for a in sheets for k in range(0,64,8)],'QA_V2/'+i+'/cuellos_3x',3,(26,20,102,94))
+for i in ids[:5]:
+ v=np.array([r[4:12] for r in rows if r[0]==i and r[1]!='rnormal' and 16<=r[2]<32])
+ print(i,np.abs(v[:,[2,6]]).mean(0),v[:8,2],v[:8,6])
+with open(report/'desfase_cabezas.csv','w',newline='') as f:
+ z=csv.writer(f);z.writerow('id hoja celda direccion cuello_x_pre hombros_x_pre dx_pre y_pre cuello_x_post hombros_x_post dx_post y_post margen cambio'.split());z.writerows(rows)

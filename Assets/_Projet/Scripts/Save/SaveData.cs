@@ -9,6 +9,41 @@ using VillaDelChef.Narrative;
 
 namespace VillaDelChef.Save
 {
+    /// <summary>Movimiento del Banco 5010: positivo entra al banco, negativo se deposita en la caja.</summary>
+    [System.Serializable]
+    public class BankMovementSaveEntry
+    {
+        public int day;
+        public string label = "";
+        public int amount;
+    }
+
+    /// <summary>Boleta de un cliente: a mano si pagó en efectivo, digital si pagó con tarjeta.</summary>
+    [Serializable]
+    public class ReceiptSaveEntry
+    {
+        public int number;
+        public int day;
+        public string customer = "";
+        public string leader = "";
+        public string groupId = "";
+        public int people = 1;
+        public List<ReceiptLineSaveEntry> lines = new List<ReceiptLineSaveEntry>();
+        public int tip;
+        public int fee;
+        public int total;
+        public bool card;
+    }
+
+    /// <summary>Renglón de la boleta: un plato, cuántos y cuánto suman.</summary>
+    [Serializable]
+    public class ReceiptLineSaveEntry
+    {
+        public string dish = "";
+        public int quantity = 1;
+        public int amount;
+    }
+
     [Serializable]
     public class ChapterObjectiveProgressSave
     {
@@ -378,6 +413,13 @@ namespace VillaDelChef.Save
         // Villa Expansions Unlocked
         public List<string> unlockedExpansions = new List<string>();
 
+        // Caja y Banco 5010 (ficticio): dinero ya ganado que todavía no pasa a las monedas.
+        public int cashPending = 0;
+        public int bankPending = 0;
+        public List<BankMovementSaveEntry> bankMovements = new List<BankMovementSaveEntry>();
+        public int lastReceiptNumber = 0;
+        public List<ReceiptSaveEntry> receipts = new List<ReceiptSaveEntry>();
+
         // Seasons (VDC-SEASONS-001)
         public string currentSeason = "";
         public float seasonProgress = 0f;
@@ -569,6 +611,11 @@ namespace VillaDelChef.Save
             if (vendors == null) vendors = new List<VendorSaveData>();
             if (craftingStations == null) craftingStations = new List<CraftingStationSaveEntry>();
             if (unlockedExpansions == null) unlockedExpansions = new List<string>();
+            if (cashPending < 0) cashPending = 0;
+            if (bankPending < 0) bankPending = 0;
+            if (bankMovements == null) bankMovements = new List<BankMovementSaveEntry>();
+            if (lastReceiptNumber < 0) lastReceiptNumber = 0;
+            if (receipts == null) receipts = new List<ReceiptSaveEntry>();
             if (unlockedRecipes == null) unlockedRecipes = new List<string>();
             if (unlockedMiracles == null) unlockedMiracles = new List<string>();
             if (recipeBookFavorites == null) recipeBookFavorites = new List<string>();

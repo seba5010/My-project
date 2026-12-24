@@ -1,0 +1,2 @@
+02:48 inicia AUDIT_PRUEBAS_OMITIDAS intento 1
+02:53 termina AUDIT_PRUEBAS_OMITIDAS (exit=0)

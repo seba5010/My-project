@@ -1,0 +1,2 @@
+09:50 inicia AUDIT_SERVIR_CLIENTES intento 1
+09:56 termina AUDIT_SERVIR_CLIENTES (exit=1)

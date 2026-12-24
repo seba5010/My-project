@@ -1,0 +1,125 @@
+VillaDelChef.EditorTests.BotonAtrasEditModeTests.ModoConstruccion_ConObjetoEnMano_AtrasCancelaAntesDeSalir
+    Mientras el modo construcción está activo, PauseMenuUI no debe tener prioridad sobre Escape.
+  Expected: True
+  But was:  False
+
+  at VillaDelChef.EditorTests.BotonAtrasEditModeTests.ModoConstruccion_ConObjetoEnMano_AtrasCancelaAntesDeSalir () [0x0005c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\BotonAtrasEditModeTests.cs:144
+
+VillaDelChef.EditorTests.BotonAtrasEditModeTests.PanelesDesactivadosODestruidos_NoQuedanRegistradosEnEscapeRouter
+    OrderBoardUI desactivado debe desregistrarse de EscapeRouter.
+  Expected: 0
+  But was:  1
+
+  at VillaDelChef.EditorTests.BotonAtrasEditModeTests.PanelesDesactivadosODestruidos_NoQuedanRegistradosEnEscapeRouter () [0x0003f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\BotonAtrasEditModeTests.cs:210
+
+VillaDelChef.EditorTests.BotonAtrasEditModeTests.PrologueYMainMenu_AtrasRetrocedePaso_OCierraModal
+  Unhandled log message: '[Error] SceneErrorModal: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+  UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.UI.MainMenuController:HandleBackPressed () (at Assets/_Projet/Scripts/UI/MainMenuController.cs:572)
+System.Reflection.MethodBase:Invoke (object,object[])
+VillaDelChef.EditorTests.BotonAtrasEditModeTests:PrologueYMainMenu_AtrasRetrocedePaso_OCierraModal () (at Assets/_Projet/Scripts/Core/Editor/BotonAtrasEditModeTests.cs:191)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Refl
+VillaDelChef.EditorTests.TutorialToStoryEditModeTests.Shortcuts_RespectTextFocusAndKeepSkipConfirmation
+    Expected: CookFirstDish
+  But was:  HarvestFirstCrop
+
+  at VillaDelChef.EditorTests.TutorialToStoryEditModeTests.Shortcuts_RespectTextFocusAndKeepSkipConfirmation () [0x001ee] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TutorialToStoryEditModeTests.cs:293
+
+VillaDelChef.EditorTests.TutorialUiEditModeTests.BannerRelocatesAroundTopAndBottomTargets_WithoutOverlappingClockPauseOrDock(1080.0f,2400.0f)
+  TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  --TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+VillaDelChef.EditorTests.TutorialUiEditModeTests.BannerRelocatesAroundTopAndBottomTargets_WithoutOverlappingClockPauseOrDock(720.0f,1280.0f)
+  TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  --TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+VillaDelChef.EditorTests.TutorialUiEditModeTests.BannerRelocatesAroundTopAndBottomTargets_WithoutOverlappingClockPauseOrDock(2400.0f,1080.0f)
+  TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  --TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+VillaDelChef.EditorTests.TutorialUiEditModeTests.BannerRelocatesAroundTopAndBottomTargets_WithoutOverlappingClockPauseOrDock(1280.0f,720.0f)
+  TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  --TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+VillaDelChef.EditorTests.TutorialUiEditModeTests.LowScaleFactor_TopAndBottomOffsetsScaleToClearHud
+  TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  --TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+VillaDelChef.EditorTests.TutorialUiEditModeTests.NextAndSkipButtons_ServeCustomerNotSkipped_SkipCompletesAndUnlocksExit
+  TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  --TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+VillaDelChef.EditorTests.TutorialUiEditModeTests.OrderBoardUI_ClosedByDefault_DoesNotBlockHudOrTutorial
+  TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  --TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+VillaDelChef.EditorTests.TutorialUiEditModeTests.RaycastHygiene_R20And461_InnerElementsNonBlocking_ButtonsClickable
+  TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  --TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+VillaDelChef.EditorTests.TutorialUiEditModeTests.SyncPhoneRaycastBlock_DisablesTutorialRaycastsWhilePhoneOpen
+  System.ArgumentException : Set Method not found for 'Instance'
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+    at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Ob
+VillaDelChef.EditorTests.TutorialUiEditModeTests.Texts_Min14Pt_AndNotTruncated_AcrossAllSteps(1080.0f,2400.0f,True)
+  TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  --TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+VillaDelChef.EditorTests.TutorialUiEditModeTests.Texts_Min14Pt_AndNotTruncated_AcrossAllSteps(720.0f,1280.0f,True)
+  TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  --TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+VillaDelChef.EditorTests.TutorialUiEditModeTests.Texts_Min14Pt_AndNotTruncated_AcrossAllSteps(2400.0f,1080.0f,True)
+  TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  --TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+VillaDelChef.EditorTests.TutorialUiEditModeTests.Texts_Min14Pt_AndNotTruncated_AcrossAllSteps(1280.0f,720.0f,True)
+  TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  --TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+VillaDelChef.EditorTests.TutorialUiEditModeTests.Texts_Min14Pt_AndNotTruncated_AcrossAllSteps(1920.0f,1080.0f,False)
+  TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  --TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+VillaDelChef.EditorTools.QaTransicionesEditModeTests.PauseMenuUI_SaveAndReturnToMenu_ResetsTimeScale_SavesAndHandlesMissingMenu
+    SaveAndReturnToMenu debe guardar la partida antes de intentar volver al menú.
+  Expected: True
+  But was:  False
+
+  at VillaDelChef.EditorTools.QaTransicionesEditModeTests.PauseMenuUI_SaveAndReturnToMenu_ResetsTimeScale_SavesAndHandlesMissingMenu () [0x00120] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaTransicionesEditModeTests.cs:237
+
+VillaDelChef.EditorTools.Tests.QaPrimerArranqueEditModeTests.SaveCorruptoOVacio_RecuperaSinExcepcion_YContinuarMinimoArrancaEnRestaurante
+    Expected: True
+  But was:  False
+
+  at VillaDelChef.EditorTools.Tests.QaPrimerArranqueEditModeTests.SaveCorruptoOVacio_RecuperaSinExcepcion_YContinuarMinimoArrancaEnRestaurante () [0x000b9] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaPrimerArranqueEditModeTests.cs:287

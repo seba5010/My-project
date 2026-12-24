@@ -288,22 +288,7 @@ namespace VillaDelChef.UI
             string helperID = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.SaveData?.selectedHelperCharacterID : null);
             if (!string.IsNullOrWhiteSpace(helperID))
             {
-                string trimmed = helperID.Trim();
-                helperSO = Resources.Load<CharacterSO>("Characters/" + trimmed);
-                if (helperSO == null)
-                {
-                    CharacterSO[] all = Resources.LoadAll<CharacterSO>("Characters");
-                    for (int i = 0; i < all.Length; i++)
-                    {
-                        if (all[i] == null) continue;
-                        if (string.Equals(all[i].characterID, trimmed, StringComparison.OrdinalIgnoreCase) ||
-                            string.Equals(all[i].name, trimmed, StringComparison.OrdinalIgnoreCase))
-                        {
-                            helperSO = all[i];
-                            break;
-                        }
-                    }
-                }
+                helperSO = VillaDelChef.Characters.CharacterCatalog.Load(helperID);
             }
         }
 

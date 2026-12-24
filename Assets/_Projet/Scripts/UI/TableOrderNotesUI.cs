@@ -282,6 +282,7 @@ namespace VillaDelChef.UI
                 slips.RemoveAt(i);
             }
 
+            HashSet<RecipeSO> missing = Economy.OrderShopping.Current.blocked;
             var tables = tableCache.GetTables();
             for (int i = 0; i < tables.Count; i++)
             {
@@ -303,16 +304,20 @@ namespace VillaDelChef.UI
                 {
                     foreach (var order in t.pendingDinerOrders)
                     {
-                        if (order != null && !order.isServed && order.recipe != null)
+                        if (order != null && !order.isServed && order.recipe != null &&
+                            order.customer != null && order.customer.isActiveAndEnabled &&
+                            order.customer.currentState != Customers.CustomerState.Leaving &&
+                            order.customer.assignedTable == t)
                         {
                             float ratio = 1f;
-                            if (order.customer != null && order.customer.maxPatience > 0f)
+                            if (order.customer.maxPatience > 0f)
                             {
                                 ratio = Mathf.Clamp01(order.customer.currentPatience / order.customer.maxPatience);
                             }
 
-                            ShowOrder(t, order.recipe, order.isDeliveryReserved
-                                ? OrderSlipStatus.Cooking : OrderSlipStatus.WaitingFood, ratio);
+                            ShowOrder(t, order.recipe, order.isDeliveryReserved ? OrderSlipStatus.Cooking
+                                : missing.Contains(order.recipe) ? OrderSlipStatus.NeedsShopping
+                                : OrderSlipStatus.WaitingFood, ratio);
                         }
                     }
                 }
@@ -512,6 +517,10 @@ namespace VillaDelChef.UI
                     slText.text = "🍳 Cocinando...";
                     slText.color = new Color(0.20f, 0.55f, 0.20f);
                     break;
+                case OrderSlipStatus.NeedsShopping:
+                    slText.text = "🛒 Faltan ingredientes";
+                    slText.color = UIDesignTheme.ColorDanger;
+                    break;
                 case OrderSlipStatus.WaitingFood:
                 default:
                     slText.text = "⏳ Marchando";
@@ -540,7 +549,8 @@ namespace VillaDelChef.UI
             NeedsTaking,
             WaitingFood,
             Cooking,
-            ReadyToServe
+            ReadyToServe,
+            NeedsShopping
         }
 
         public class TableOrderEntry

@@ -34,6 +34,12 @@ namespace VillaDelChef.Network.Modes
 
         public static ArenaVsRuntimeZone LaunchIsolatedArena()
         {
+            if (!ChefVsChefController.IsVsModeUnlocked)
+            {
+                Debug.LogWarning($"[ArenaVsRuntimeZone] Lanzamiento de arena VS bloqueado (R35): {ChefVsChefController.VsLockedReason}");
+                return null;
+            }
+
             if (Instance == null)
             {
                 GameObject host = new GameObject("ArenaVsRuntimeZone");

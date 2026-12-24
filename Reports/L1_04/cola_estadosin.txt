@@ -1,0 +1,2 @@
+07:37 inicia AUDIT_ESTADO_SIN_GUARDAR intento 1
+08:08 termina AUDIT_ESTADO_SIN_GUARDAR (exit=0)

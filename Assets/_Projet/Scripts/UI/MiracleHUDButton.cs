@@ -118,7 +118,9 @@ namespace VillaDelChef.UI
         {
             MiracleManager mgr = MiracleManager.Instance;
             MiracleSO selected = ResolveSelectedMiracle(mgr);
-            bool visible = selected != null;
+            // En modo construir la esquina es de los controles de colocar y rotar.
+            bool building = VillaDelChef.Building.BuildManager.Instance != null && VillaDelChef.Building.BuildManager.Instance.isBuildMode;
+            bool visible = selected != null && !building;
             SetVisible(visible);
             if (!visible)
             {

@@ -65,16 +65,26 @@ namespace VillaDelChef.UI
             }
             else
             {
+                if (menuRoot != null) menuRoot.SetActive(false);
+                if (backdropRoot != null) backdropRoot.SetActive(false);
                 if (Application.isPlaying) Destroy(gameObject);
                 else DestroyImmediate(gameObject);
                 return;
             }
 
             if (menuRoot != null) menuRoot.SetActive(false);
+            if (backdropRoot != null) backdropRoot.SetActive(false);
+        }
+
+        private void OnEnable()
+        {
+            Core.GameEvents.OnBuildModeToggled += HandleBuildModeToggled;
         }
 
         private void OnDestroy()
         {
+            Core.GameEvents.OnBuildModeToggled -= HandleBuildModeToggled;
+            EscapeRouter.Unregister(this);
             // El menú generado cuelga del Canvas, no del controlador.
             if (ownsMenuRoot && menuRoot != null)
             {
@@ -96,27 +106,25 @@ namespace VillaDelChef.UI
 
         private void OnDisable()
         {
-            if (ownsMenuRoot && menuRoot != null) menuRoot.SetActive(false);
-            if (backdropRoot != null) backdropRoot.SetActive(false);
+            Core.GameEvents.OnBuildModeToggled -= HandleBuildModeToggled;
+            Close();
+        }
+
+        private void HandleBuildModeToggled(bool isBuildMode)
+        {
+            if (isBuildMode) Close();
         }
 
         private void Update()
         {
             if (menuRoot == null || !menuRoot.activeInHierarchy) return;
+            if (PauseMenuUI.IsPaused) return;
             if (UIInputFocusGuard.IsTextInputFocused) return;
 
-            if (EscapeRouter.TryConsume(EscapePriority.Panel, IsEscapePressed()))
+            if (EscapeRouter.TryConsume(EscapePriority.Panel, EscapeRouter.IsEscapePressedThisFrame()))
             {
                 Close();
             }
-        }
-
-        private static bool IsEscapePressed()
-        {
-#if ENABLE_INPUT_SYSTEM
-            if (UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame == true) return true;
-#endif
-            return Input.GetKeyDown(KeyCode.Escape);
         }
 
         private void Start()
@@ -140,8 +148,39 @@ namespace VillaDelChef.UI
             buttonsHooked = true;
         }
 
+        public bool IsOpen => menuRoot != null && menuRoot.activeInHierarchy;
+
+        public static bool IsBlockedFromOpening()
+        {
+            if (PauseMenuUI.IsPaused) return true;
+            if (UIInputFocusGuard.KitchenBlocksInput) return true;
+            if (UIInputFocusGuard.IsPhoneBlockingWorld) return true;
+            if (UIInputFocusGuard.IsBuildModeActive) return true;
+            if (HelperIntroDialogUI.Instance != null && HelperIntroDialogUI.Instance.IsModalVisible) return true;
+            TutorialUI tut = TutorialUI.Instance;
+            if (tut != null && tut.isActiveAndEnabled)
+            {
+                GameObject tutRoot = tut.panelRoot != null ? tut.panelRoot : tut.gameObject;
+                if (tutRoot != null && tutRoot.activeInHierarchy) return true;
+            }
+            return false;
+        }
+
+        private static void CloseSiblingHudPanels()
+        {
+            if (InventoryUI.Instance != null && InventoryUI.Instance.IsOpen())
+                InventoryUI.Instance.Close();
+            if (RecipeMasteryUI.Instance != null && RecipeMasteryUI.Instance.IsOpen)
+                RecipeMasteryUI.Instance.Close();
+            if (OrderBoardUI.Instance != null && OrderBoardUI.Instance.panelRoot != null && OrderBoardUI.Instance.panelRoot.activeInHierarchy)
+                OrderBoardUI.Instance.Close();
+            if (QuestUI.Instance != null && QuestUI.Instance.IsOpen())
+                QuestUI.Instance.Close();
+        }
+
         public static void CreateFallbackModal()
         {
+            if (IsBlockedFromOpening()) return;
             if (Instance == null)
             {
                 Canvas canvas = FindInterfaceCanvas();
@@ -156,7 +195,7 @@ namespace VillaDelChef.UI
         public void OpenHelperSelection()
         {
             Open();
-            OpenSelectionPanel();
+            if (IsOpen) OpenSelectionPanel();
         }
 
         public void Toggle()
@@ -173,6 +212,9 @@ namespace VillaDelChef.UI
 
         public void Open()
         {
+            if (!IsOpen && IsBlockedFromOpening()) return;
+            CloseSiblingHudPanels();
+
             if (menuRoot == null)
             {
                 CreateFallbackMenuUI();
@@ -195,6 +237,7 @@ namespace VillaDelChef.UI
             menuRoot.SetActive(true);
             menuRoot.transform.SetAsLastSibling();
             if (closeBtn != null) closeBtn.transform.SetAsLastSibling();
+            EscapeRouter.Register(this, Close);
 
             // Sin ayudante contratado, mostrar inmediatamente los personajes elegibles.
             // Evita abrir una ficha vacía que parece un panel roto.
@@ -204,6 +247,7 @@ namespace VillaDelChef.UI
 
         public void Close()
         {
+            EscapeRouter.Unregister(this);
             if (menuRoot != null) menuRoot.SetActive(false);
             if (backdropRoot != null) backdropRoot.SetActive(false);
         }
@@ -630,8 +674,8 @@ namespace VillaDelChef.UI
             currentHelperNameText.resizeTextMinSize = 14;
             currentHelperNameText.resizeTextMaxSize = UIFontHelper.ScaleFontSize(22);
             RectTransform nRT = nameGO.GetComponent<RectTransform>();
-            nRT.anchoredPosition = new Vector2(80f, 60f);
-            nRT.sizeDelta = new Vector2(300, 44);
+            nRT.anchoredPosition = new Vector2(85f, 75f);
+            nRT.sizeDelta = new Vector2(310, 44);
 
             // Status
             GameObject statGO = new GameObject("Status");
@@ -640,21 +684,23 @@ namespace VillaDelChef.UI
             currentHelperStatusText.text = "";
             UIFontHelper.ApplyCozyStyle(currentHelperStatusText, 15, new Color(0.85f, 0.88f, 0.92f), true);
             currentHelperStatusText.alignment = TextAnchor.MiddleLeft;
+            currentHelperStatusText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            currentHelperStatusText.verticalOverflow = VerticalWrapMode.Overflow;
             RectTransform stRT = statGO.GetComponent<RectTransform>();
-            stRT.anchoredPosition = new Vector2(80f, 10f);
-            stRT.sizeDelta = new Vector2(280, 50);
+            stRT.anchoredPosition = new Vector2(85f, 18f);
+            stRT.sizeDelta = new Vector2(310, 72);
 
             // Change Outfit Buttons
-            changeOutfitBlackBtn = CreateButton(overviewPanel.transform, new Vector2(0f, -50f), new Vector2(130, 40), "Uniforme Negro", new Color(0.2f, 0.2f, 0.2f));
-            changeOutfitWhiteBtn = CreateButton(overviewPanel.transform, new Vector2(140f, -50f), new Vector2(130, 40), "Uniforme Blanco", new Color(0.85f, 0.85f, 0.85f));
+            changeOutfitBlackBtn = CreateButton(overviewPanel.transform, new Vector2(0f, -50f), new Vector2(145, 40), "Uniforme Negro", new Color(0.2f, 0.2f, 0.2f));
+            changeOutfitWhiteBtn = CreateButton(overviewPanel.transform, new Vector2(155f, -50f), new Vector2(145, 40), "Uniforme Blanco", new Color(0.85f, 0.85f, 0.85f));
             Text wTxt = changeOutfitWhiteBtn.GetComponentInChildren<Text>();
             if (wTxt != null) wTxt.color = Color.black;
 
             // Change Helper Btn
-            changeHelperBtn = CreateButton(overviewPanel.transform, new Vector2(-70f, -120f), new Vector2(180, 45), "CAMBIAR AYUDANTE", new Color(0.2f, 0.65f, 0.35f));
+            changeHelperBtn = CreateButton(overviewPanel.transform, new Vector2(-75f, -120f), new Vector2(195, 45), "CAMBIAR AYUDANTE", new Color(0.2f, 0.65f, 0.35f));
 
             // Dismiss Helper Btn
-            dismissHelperBtn = CreateButton(overviewPanel.transform, new Vector2(120f, -120f), new Vector2(160, 45), "RETIRAR", new Color(0.75f, 0.25f, 0.25f));
+            dismissHelperBtn = CreateButton(overviewPanel.transform, new Vector2(130f, -120f), new Vector2(160, 45), "RETIRAR", new Color(0.75f, 0.25f, 0.25f));
 
             // Selection Panel
             selectionPanel = new GameObject("SelectionPanel");
@@ -698,7 +744,7 @@ namespace VillaDelChef.UI
             friendsGridContainer = contentRT;
             friendScroll.content = contentRT;
             GridLayoutGroup glg = gridContent.AddComponent<GridLayoutGroup>();
-            glg.cellSize = new Vector2(114, 134);
+            glg.cellSize = new Vector2(114, 144);
             glg.spacing = new Vector2(8, 8);
             glg.padding = new RectOffset(6, 6, 6, 6);
             glg.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
@@ -785,7 +831,12 @@ namespace VillaDelChef.UI
             t.text = text;
             UIFontHelper.ApplyCozyStyle(t, 14, Color.white, true);
             t.alignment = TextAnchor.MiddleCenter;
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            t.verticalOverflow = VerticalWrapMode.Truncate;
             t.raycastTarget = false;
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = 14;
+            t.resizeTextMaxSize = Mathf.Max(14, UIFontHelper.ScaleFontSize(14));
             RectTransform trt = tGO.GetComponent<RectTransform>();
             trt.anchorMin = Vector2.zero;
             trt.anchorMax = Vector2.one;

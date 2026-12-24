@@ -60,6 +60,13 @@ namespace VillaDelChef.UI
                     RecipeTradingUI.ShowTradingModal();
                 });
 
+            if (!ChefVsChefController.CanPlaytestVs)
+            {
+                AddMultiplayerActionCard("VsCard", "Modo Chef VS Chef (Arena Simétrica)",
+                    "Próximamente", null, default, null);
+                return;
+            }
+
             AddMultiplayerActionCard("VsCard", "Modo Chef VS Chef (Arena Simétrica)",
                 ChefVsChefController.IsVsModeUnlocked
                     ? "Arena VS habilitada para prueba: cocinas espejo aisladas sin alterar tu partida."
@@ -81,7 +88,7 @@ namespace VillaDelChef.UI
         private void AddMultiplayerActionCard(string name, string title, string desc, string btnLabel,
             Color btnColor, UnityEngine.Events.UnityAction onClick)
         {
-            RectTransform card = AddCard(name, 132, ScreenCreamColor);
+            RectTransform card = AddCard(name, onClick == null ? 90 : 132, ScreenCreamColor);
             VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
             vlg.padding = new RectOffset(14, 14, 10, 10);
             vlg.spacing = 6;
@@ -93,6 +100,7 @@ namespace VillaDelChef.UI
             AddLabel(card, title, 16, TextAnchor.MiddleLeft, DarkText, true, 24);
             Text descTxt = AddLabel(card, desc, 13, TextAnchor.UpperLeft, MutedText, false, 36);
             descTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
+            if (onClick == null) return;
 
             RectTransform btnRt = NewUIObject(name + "_Btn", card).GetComponent<RectTransform>();
             LayoutElement ble = btnRt.gameObject.AddComponent<LayoutElement>();

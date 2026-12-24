@@ -1,0 +1,2 @@
+08:09 inicia REV_CIERRE_INVENTARIO intento 1
+08:28 termina REV_CIERRE_INVENTARIO (exit=0)

@@ -21,6 +21,18 @@ namespace VillaDelChef.UI
         public static readonly Color ColorWarning = new Color(0.831f, 0.627f, 0.090f, 1.0f);      // #D4A017 - Advertencia / oro
         public static readonly Color ColorDanger = new Color(0.722f, 0.227f, 0.180f, 1.0f);       // #B83A2E - Cancelar / eliminar / salir
         public static readonly Color ColorTextDark = new Color(0.165f, 0.086f, 0.039f, 1.0f);     // #2A160A - Texto sobre claro
+        /// <summary>
+        /// Color de letra legible según el botón: crema sobre madera, rojo o verde; café sobre
+        /// dorado, pergamino o tarjetas claras. Evita la letra oscura sobre madera oscura.
+        /// </summary>
+        public static Color TextOn(Sprite background)
+        {
+            string name = background != null ? background.name : string.Empty;
+            bool dark = name.Contains("secondary") || name.Contains("danger") || name.Contains("success")
+                || name.Contains("wood_plaque") || name.Contains("pill_wood");
+            return dark ? ColorTextLight : ColorTextDark;
+        }
+
         public static readonly Color ColorTextLight = new Color(1.0f, 0.973f, 0.929f, 1.0f);      // #FFF8ED - Texto sobre madera
         public static readonly Color ColorOverlayDark = new Color(0.071f, 0.035f, 0.016f, 0.45f); // #120904 con alpha 0.45
 

@@ -336,13 +336,23 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
-        public void ServiceSpine_X13_IsCompletelyClear()
+        public void ServiceSpine_DoorExitAndX14_AreClear()
         {
+            // 2026-12-24: las mesas 1 y 3 tienen una silla al este en x=13 (sin sillas
+            // apiladas en un costado). La salida de la puerta (13,7)-(13,8) sigue libre y el
+            // eje continuo del mesero pasa a ser la columna x=14, junto a la circulación central.
+            for (int y = DiningLayoutPlan.KitchenDoorApproach.y; y <= DiningLayoutPlan.KitchenDoorApproach.y + 1; y++)
+            {
+                var approach = new Vector2Int(DiningLayoutPlan.KitchenDoorApproach.x, y);
+                Assert.IsFalse(DiningLayoutPlan.IsOccupiedByFurniture(approach),
+                    $"La salida de la puerta de cocina debe estar libre; {approach} está ocupado.");
+            }
+            int spineX = DiningLayoutPlan.KitchenDoorApproach.x + 1;
             for (int y = DiningLayoutPlan.DiningBounds.yMin; y < DiningLayoutPlan.DiningBounds.yMax; y++)
             {
-                var cell = new Vector2Int(DiningLayoutPlan.KitchenDoorApproach.x, y);
+                var cell = new Vector2Int(spineX, y);
                 Assert.IsFalse(DiningLayoutPlan.IsOccupiedByFurniture(cell),
-                    $"El eje de servicio x=13 del mesero debe estar libre; {cell} está ocupado.");
+                    $"El eje de servicio x={spineX} del mesero debe estar libre; {cell} está ocupado.");
             }
         }
 

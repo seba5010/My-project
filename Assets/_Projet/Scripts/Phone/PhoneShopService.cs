@@ -32,12 +32,18 @@ namespace VillaDelChef.Phone
             public string[] ingredientIDs;
         }
 
-        // Productos que deben llegar frescos porque las recetas exigen su ID base exacto.
+        // Productos que deben llegar frescos porque las recetas/crafteos exigen su ID base exacto
+        // (y su variante congelada descongelaría a otro ID distinto, como ing_carne_vacuno o *_lavado).
         private static readonly HashSet<string> FreshDeliveryIngredientIDs = new HashSet<string>
         {
             "ing_cebolla",
             "ing_choclo",
             "ing_lettuce",
+            "ing_lettuce_cosechada",
+            "ing_meat",
+            "ing_palta",
+            "ing_papa_lavada",
+            "ing_tomate",
             "ing_zapallo"
         };
 
@@ -199,7 +205,7 @@ namespace VillaDelChef.Phone
         /// Mismo criterio efectivo que RecipeManager.GetEffectivePlayerLevel():
         /// máximo entre nivel guardado y ProgressionManager.CurrentLevel (orden de carga no garantizado).
         /// </summary>
-        private static int GetEffectivePlayerLevel()
+        internal static int GetEffectivePlayerLevel()
         {
             int level = 1;
             SaveManager saveManager = SaveManager.ExistingInstance != null ? SaveManager.ExistingInstance : SaveManager.Instance;
@@ -279,7 +285,7 @@ namespace VillaDelChef.Phone
                 message = "Producto no disponible en el catálogo.";
                 return false;
             }
-            if (Data.level < requested.unlockLevel)
+            if (GetEffectivePlayerLevel() < requested.unlockLevel)
             {
                 message = "Este producto se desbloquea en el nivel " + requested.unlockLevel + ".";
                 return false;
@@ -346,6 +352,7 @@ namespace VillaDelChef.Phone
                 message = "Falló el guardado. Se revirtió la compra en memoria; comprueba el archivo de partida.";
                 return false;
             }
+            SaveManager.Instance?.RequestSaveSoon("compra_tienda_directa");
             NotifyDeliveredIngredients(order);
             GameEvents.TriggerPhoneShopPurchased(requested.ingredientID, quantity);
 
@@ -396,11 +403,34 @@ namespace VillaDelChef.Phone
             }
         }
 
-        private bool ExecuteCheckoutCart(PhoneDeliveryMode mode, out string message, List<PhoneShopOrder> createdOrders)
+        /// <summary>
+        /// Compra directa de una lista ya armada (lo que falta para los pedidos en sala), con el mismo
+        /// cobro único y la misma reversión que el carrito, que queda intacto.
+        /// </summary>
+        public bool TryBuyNow(List<PhoneCartLine> lines, out string message)
+        {
+            if (purchaseInProgress)
+            {
+                message = "Ya se está procesando una compra.";
+                return false;
+            }
+            purchaseInProgress = true;
+            try
+            {
+                return ExecuteCheckoutCart(PhoneDeliveryMode.Directo, out message, new List<PhoneShopOrder>(), lines);
+            }
+            finally
+            {
+                purchaseInProgress = false;
+            }
+        }
+
+        private bool ExecuteCheckoutCart(PhoneDeliveryMode mode, out string message, List<PhoneShopOrder> createdOrders,
+            List<PhoneCartLine> ownLines = null)
         {
             if (!EnsureData(out message)) return false;
 
-            List<PhoneCartLine> lines = PhoneCartService.GetLines();
+            List<PhoneCartLine> lines = ownLines ?? PhoneCartService.GetLines();
             if (lines.Count == 0)
             {
                 message = "El carrito está vacío. Agrega productos desde la tienda.";
@@ -418,7 +448,7 @@ namespace VillaDelChef.Phone
                     message = "Hay un producto del carrito que ya no está en el catálogo.";
                     return false;
                 }
-                if (Data.level < requested.unlockLevel)
+                if (GetEffectivePlayerLevel() < requested.unlockLevel)
                 {
                     message = "«" + requested.ingredientName + "» se desbloquea en el nivel " + requested.unlockLevel + ". Quítalo del carrito para continuar.";
                     return false;
@@ -494,18 +524,19 @@ namespace VillaDelChef.Phone
 
             // Respaldo del carrito por si el guardado falla.
             var cartBackup = lines.Select(l => new PhoneCartLine(l.itemID, l.quantity)).ToList();
-            PhoneCartService.Clear();
+            if (ownLines == null) PhoneCartService.Clear();
             save.MarkDirty();
             if (!save.SaveGame())
             {
                 RollbackCheckout(createdOrders, previousCoins);
                 createdOrders.Clear();
-                foreach (PhoneCartLine line in cartBackup) lines.Add(line);
+                if (ownLines == null) foreach (PhoneCartLine line in cartBackup) lines.Add(line);
                 save.MarkDirty();
                 message = "Falló el guardado. Se revirtió la compra completa en memoria; comprueba el archivo de partida.";
                 return false;
             }
 
+            SaveManager.Instance?.RequestSaveSoon("compra_tienda_carrito");
             foreach (PhoneShopOrder deliveredOrder in createdOrders) NotifyDeliveredIngredients(deliveredOrder);
             foreach (PhoneCartLine line in cartBackup)
             {

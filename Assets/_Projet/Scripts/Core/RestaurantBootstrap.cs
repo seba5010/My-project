@@ -151,8 +151,9 @@ namespace VillaDelChef.Core
                 {
                     GameObject regGO = new GameObject("Caja_Registradora_Restaurante");
                     regGO.transform.SetParent(counter.transform, false);
-                    regGO.transform.localPosition = new Vector3(1.1f, 0.45f, 0f);
-                    regGO.transform.localScale = new Vector3(1.1f, 1.1f, 1f);
+                    // Sobre el mesón de acero, a la izquierda del mostrador: no tapa bandejas ni carrito.
+                    regGO.transform.localPosition = new Vector3(-2.4f, 0.98f, 0f);
+                    regGO.transform.localScale = new Vector3(0.45f, 0.45f, 1f);
 
                     SpriteRenderer sr = regGO.AddComponent<SpriteRenderer>();
                     Sprite regSprite = Resources.Load<Sprite>("Furniture/prop_caja_registradora");
@@ -164,6 +165,7 @@ namespace VillaDelChef.Core
 #endif
                     sr.sprite = regSprite;
                     sr.sortingOrder = 8;
+                    regGO.AddComponent<VillaDelChef.Economy.RestaurantPayments>();
                 }
             }
         }
@@ -790,16 +792,23 @@ namespace VillaDelChef.Core
             CharacterSO charSO = null;
             if (!string.IsNullOrEmpty(playerCharID))
             {
-                charSO = Resources.Load<CharacterSO>($"Characters/{playerCharID}");
+                charSO = Characters.CharacterCatalog.Load(playerCharID);
             }
 
             // Fallback dinámico si no hay guardado previo: seleccionar el primer personaje elegible sin fijar uno forzado
             if (charSO == null)
             {
-                var allChars = Resources.LoadAll<CharacterSO>("Characters");
-                if (allChars != null && allChars.Length > 0)
+                var playerIds = Characters.CharacterCatalog.GetIds(Characters.CharacterFilter.Player);
+                string fallbackId = playerIds.Count > 0 ? playerIds[0] : null;
+                if (string.IsNullOrEmpty(fallbackId))
                 {
-                    charSO = (System.Array.Find(allChars, c => c != null && c.selectableAsPlayer) is var characterSORef && characterSORef != null ? characterSORef : allChars[0]);
+                    var allIds = Characters.CharacterCatalog.GetIds(Characters.CharacterFilter.All);
+                    if (allIds.Count > 0) fallbackId = allIds[0];
+                }
+
+                if (!string.IsNullOrEmpty(fallbackId))
+                {
+                    charSO = Characters.CharacterCatalog.Load(fallbackId);
                     if (charSO != null && SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
                     {
                         SaveManager.Instance.SaveData.selectedPlayerCharacterID = charSO.characterID;
@@ -840,6 +849,11 @@ namespace VillaDelChef.Core
                 }
             }
 
+            if (!inCity && Building.GridManager.Instance != null)
+            {
+                Building.GridManager.Instance.EnsureActorOnFreeCell(playerObj.transform);
+            }
+
             if (CameraController2D.Instance != null)
             {
                 CameraController2D.Instance.SetTarget(playerObj.transform, snapImmediately: true);
@@ -873,7 +887,7 @@ namespace VillaDelChef.Core
         {
             if (string.IsNullOrEmpty(objectName)) return;
 
-            Transform[] allTransforms = Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            Transform[] allTransforms = Object.FindObjectsByType<Transform>(FindObjectsInactive.Include);
             for (int i = 0; i < allTransforms.Length; i++)
             {
                 Transform t = allTransforms[i];
@@ -1122,7 +1136,7 @@ namespace VillaDelChef.Core
 
             var workerSO = ScriptableObject.CreateInstance<WorkerSO>();
             workerSO.workerID = "worker_01";
-            workerSO.workerName = "Tomas el Ayudante";
+            workerSO.workerName = "Tomás el Ayudante";
             workerSO.characterSprite = workerSprite;
             workerSO.movementSpeed = 3.5f;
 
@@ -1325,7 +1339,7 @@ namespace VillaDelChef.Core
                 { "shop_amelia",      (new Vector2Int(21, 20), new Vector3(4.59f, 15.87f, 0f)) }
             };
 
-            cachedVendors = FindObjectsByType<VendorBuilding>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            cachedVendors = FindObjectsByType<VendorBuilding>(FindObjectsInactive.Include);
             foreach (VendorBuilding vendor in cachedVendors)
             {
                 if (vendor == null || string.IsNullOrWhiteSpace(vendor.shopID) ||
@@ -1335,7 +1349,7 @@ namespace VillaDelChef.Core
                 vendor.transform.position = target.world;
             }
 
-            cachedPlots = FindObjectsByType<CropPlot>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            cachedPlots = FindObjectsByType<CropPlot>(FindObjectsInactive.Include);
             CropPlot[] plots = cachedPlots
                 .Where(plot => plot != null)
                 .OrderBy(plot => plot.transform.position.x)
@@ -1354,14 +1368,14 @@ namespace VillaDelChef.Core
                 plots[i].UpdateWorldPosition();
             }
 
-            cachedSigns = FindObjectsByType<ExpansionSign>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            cachedSigns = FindObjectsByType<ExpansionSign>(FindObjectsInactive.Include);
             foreach (ExpansionSign sign in cachedSigns)
             {
                 if (sign == null || sign.expansionData == null || sign.expansionData.expansionID != "exp_crops") continue;
                 sign.transform.position = new Vector3(-13f, 7.5f, sign.transform.position.z);
             }
 
-            cachedTransforms = FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            cachedTransforms = FindObjectsByType<Transform>(FindObjectsInactive.Include);
             foreach (Transform roadTile in cachedTransforms)
             {
                 if (roadTile == null) continue;
@@ -1393,7 +1407,7 @@ namespace VillaDelChef.Core
                 RepairCanonicalSceneLayoutAtRuntime(out cachedVendors, out cachedPlots, out cachedSigns, out cachedTransforms);
             }
             // 1. Cooking Stations (incluye MicrowaveStation y Mesa de Preparación)
-            var stations = FindObjectsByType<CookingStation>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            var stations = FindObjectsByType<CookingStation>(FindObjectsInactive.Exclude);
             foreach (var st in stations)
             {
                 if (st != null)
@@ -1562,8 +1576,10 @@ namespace VillaDelChef.Core
                 iconObj.transform.localScale = new Vector3(0.65f, 0.65f, 1f);
                 var iconSr = iconObj.AddComponent<SpriteRenderer>();
                 iconSr.sprite = (Resources.Load<Sprite>("Food/PreparedDishes/rec_pie_manzana") is var spriteRef4 && spriteRef4 != null ? spriteRef4 
-                             : (Resources.Load<Sprite>("Food/PreparedDishes/rec_completo_italiano") is var spriteRef5 && spriteRef5 != null ? spriteRef5
-                             : Resources.Load<Sprite>("Food/rec_pie_manzana")));
+                             : (Resources.Load<Sprite>("Food/InUse/PreparedDishes/rec_completo_italiano") is var spriteRef5 && spriteRef5 != null ? spriteRef5
+                             : (Resources.Load<Sprite>("Food/PreparedDishes/rec_completo_italiano") is var spriteRef6 && spriteRef6 != null ? spriteRef6
+                             : Resources.Load<Sprite>("Food/rec_pie_manzana"))));
+                if (iconSr.sprite == null) iconSr.enabled = false;
                 Sprite fallbackSpecialIcon = iconSr.sprite;
                 iconSr.sortingOrder = 8;
 
@@ -1634,7 +1650,7 @@ namespace VillaDelChef.Core
             }
             else
             {
-                var plots = FindObjectsByType<CropPlot>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                var plots = FindObjectsByType<CropPlot>(FindObjectsInactive.Exclude);
                 foreach (var p in plots)
                 {
                     if (p != null)
@@ -1653,7 +1669,7 @@ namespace VillaDelChef.Core
             }
 
             // 5. Crafting Stations
-            var craftingStations = FindObjectsByType<CraftingStation>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            var craftingStations = FindObjectsByType<CraftingStation>(FindObjectsInactive.Exclude);
             foreach (var cs in craftingStations)
             {
                 if (cs != null)
@@ -1674,7 +1690,7 @@ namespace VillaDelChef.Core
             }
 
             // 6. Vendor Buildings (Puestos Comerciales del Boulevard Exterior)
-            var vendorBuildings = cachedVendors ?? FindObjectsByType<VendorBuilding>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var vendorBuildings = cachedVendors ?? FindObjectsByType<VendorBuilding>(FindObjectsInactive.Include);
             var activeVendorsByShop = new Dictionary<string, VendorBuilding>(System.StringComparer.OrdinalIgnoreCase);
 
             // Primera pasada: los puestos con NPC son la fuente de verdad funcional.
@@ -1769,7 +1785,7 @@ namespace VillaDelChef.Core
             }
 
             // Inicialización de StreetLampController en todos los faroles coloniales
-            var allLamps = cachedTransforms ?? FindObjectsByType<Transform>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            var allLamps = cachedTransforms ?? FindObjectsByType<Transform>(FindObjectsInactive.Exclude);
             foreach (var lamp in allLamps)
             {
                 if (lamp != null && lamp.gameObject.activeInHierarchy &&
@@ -1850,7 +1866,7 @@ namespace VillaDelChef.Core
             }
             else
             {
-                var expansionSigns = FindObjectsByType<ExpansionSign>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                var expansionSigns = FindObjectsByType<ExpansionSign>(FindObjectsInactive.Exclude);
                 foreach (var es in expansionSigns)
                 {
                     if (es != null && ExpansionManager.Instance != null)
@@ -2563,10 +2579,10 @@ namespace VillaDelChef.Core
                 if (GameObject.Find(signName) == null)
                 {
                     string signId = exp.expansionID.Replace("exp_", "");
-                    Sprite signSprite = GetOrFallbackSprite($"Construction/sign_expansion_{signId}.png",
-                                        GetOrFallbackSprite($"Construction/sign_expansion_{exp.expansionID}.png",
-                                        GetOrFallbackSprite("Environment/sign_cartel_casero_standing.png",
-                                        GetOrFallbackSprite("Construction/sign_wood.png", CreatePixelSprite(56, 48, new Color(0.75f, 0.55f, 0.25f), false)))));
+                    Sprite signSprite = GetOrCreateFallbackSprite($"Construction/sign_expansion_{signId}.png", () =>
+                                        GetOrCreateFallbackSprite($"Construction/sign_expansion_{exp.expansionID}.png", () =>
+                                        GetOrCreateFallbackSprite("Environment/sign_cartel_casero_standing.png", () =>
+                                        GetOrCreateFallbackSprite("Construction/sign_wood.png", () => CreatePixelSprite(56, 48, new Color(0.75f, 0.55f, 0.25f), false)))));
                     SpawnExpansionSign(exp, signSprite);
                 }
             }
@@ -2595,7 +2611,7 @@ namespace VillaDelChef.Core
             starGO.transform.SetParent(signGO.transform, false);
             starGO.transform.localPosition = new Vector3(0f, 1.6f, 0f);
             SpriteRenderer starSR = starGO.AddComponent<SpriteRenderer>();
-            starSR.sprite = GetOrFallbackSprite("UI/star.png", CreatePixelSprite(16, 16, new Color(1f, 0.85f, 0.2f), false));
+            starSR.sprite = GetOrCreateFallbackSprite("UI/star.png", () => CreatePixelSprite(16, 16, new Color(1f, 0.85f, 0.2f), false));
             starSR.sortingOrder = 10;
             sign.floatingIcon = starSR;
 

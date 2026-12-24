@@ -204,6 +204,9 @@ namespace VillaDelChef.PlayerInput
         {
             if (targetCamera == null) return;
 
+            // Interpolación de zoom (zoom suave)
+            targetCamera.orthographicSize = Mathf.Lerp(targetCamera.orthographicSize, targetZoom, Time.deltaTime * panDamping);
+
             // Seguimiento suave del personaje objetivo cuando el modo follow está activo
             if (isFollowing && targetToFollow != null)
             {
@@ -217,14 +220,15 @@ namespace VillaDelChef.PlayerInput
 
             // Interpolación de posición (pan suave)
             transform.position = Vector3.Lerp(transform.position, targetPosition, Time.deltaTime * panDamping);
-
-            // Interpolación de zoom (zoom suave)
-            targetCamera.orthographicSize = Mathf.Lerp(targetCamera.orthographicSize, targetZoom, Time.deltaTime * panDamping);
-            if (enVicuna) transform.position = PosicionAcotada(transform.position);
+            if (enVicuna || useCustomBounds) transform.position = PosicionAcotada(transform.position);
         }
 
         private void HandleMouseWheelZoom()
         {
+            if (IsCameraInputBlocked)
+            {
+                return;
+            }
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             {
                 return;
@@ -441,12 +445,17 @@ namespace VillaDelChef.PlayerInput
 
         private void ClampPosition()
         {
-            targetPosition = PosicionAcotada(targetPosition);
+            targetPosition = PosicionAcotada(targetPosition, targetZoom);
         }
 
-        private Vector3 PosicionAcotada(Vector3 targetPosition)
+        private Vector3 PosicionAcotada(Vector3 pos)
         {
             float vertExtent = (targetCamera != null && targetCamera.orthographic) ? targetCamera.orthographicSize : targetZoom;
+            return PosicionAcotada(pos, vertExtent);
+        }
+
+        private Vector3 PosicionAcotada(Vector3 pos, float vertExtent)
+        {
             float aspect = (targetCamera != null && targetCamera.aspect > 0.01f) ? targetCamera.aspect : (16f / 9f);
             float horzExtent = vertExtent * aspect;
 
@@ -457,22 +466,22 @@ namespace VillaDelChef.PlayerInput
 
             if (minX > maxX)
             {
-                targetPosition.x = (minBounds.x + maxBounds.x) * 0.5f;
+                pos.x = (minBounds.x + maxBounds.x) * 0.5f;
             }
             else
             {
-                targetPosition.x = Mathf.Clamp(targetPosition.x, minX, maxX);
+                pos.x = Mathf.Clamp(pos.x, minX, maxX);
             }
 
             if (minY > maxY)
             {
-                targetPosition.y = (minBounds.y + maxBounds.y) * 0.5f;
+                pos.y = (minBounds.y + maxBounds.y) * 0.5f;
             }
             else
             {
-                targetPosition.y = Mathf.Clamp(targetPosition.y, minY, maxY);
+                pos.y = Mathf.Clamp(pos.y, minY, maxY);
             }
-            return targetPosition;
+            return pos;
         }
     }
 }

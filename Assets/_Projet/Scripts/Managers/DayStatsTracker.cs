@@ -305,17 +305,25 @@ namespace VillaDelChef.Managers
 
         private static void HandleOperatingPhaseChanged(RestaurantOperatingState phase)
         {
-            bool wasActiveService = hasObservedPhase &&
-                (lastObservedPhase == RestaurantOperatingState.Open ||
-                 lastObservedPhase == RestaurantOperatingState.Closing);
+            RestaurantOperatingState previousPhase = lastObservedPhase;
+            bool wasObserved = hasObservedPhase;
+            bool wasActiveService = wasObserved &&
+                (previousPhase == RestaurantOperatingState.Open ||
+                 previousPhase == RestaurantOperatingState.Closing);
 
             lastObservedPhase = phase;
             hasObservedPhase = true;
 
             if (phase == RestaurantOperatingState.Open)
             {
+                // Solo una apertura real (Opening -> Open) inicia un servicio nuevo.
+                // RestaurantOperatingManager.Start() publica Open directamente al recargar una
+                // escena con el restaurante ya abierto; ese caso no debe borrar el día en curso.
+                if (wasObserved && previousPhase == RestaurantOperatingState.Opening)
+                {
+                    Reset();
+                }
                 hasOpenedInCurrentService = true;
-                Reset();
             }
             else if (phase == RestaurantOperatingState.Closed && wasActiveService && hasOpenedInCurrentService)
             {

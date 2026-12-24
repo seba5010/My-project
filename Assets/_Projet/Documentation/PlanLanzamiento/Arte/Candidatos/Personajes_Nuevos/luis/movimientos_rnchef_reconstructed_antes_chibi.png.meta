@@ -1,0 +1,1822 @@
+fileFormatVersion: 2
+guid: a47aec1cb5cf8964390a26d5eabf88fd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4079450664561788506
+    second: movimientos_rnchef_reconstructed_antes_chibi_0
+  - first:
+      213: 574167588256888843
+    second: movimientos_rnchef_reconstructed_antes_chibi_1
+  - first:
+      213: 6549484251776768020
+    second: movimientos_rnchef_reconstructed_antes_chibi_2
+  - first:
+      213: 4764396932693254243
+    second: movimientos_rnchef_reconstructed_antes_chibi_3
+  - first:
+      213: -5177568694956008244
+    second: movimientos_rnchef_reconstructed_antes_chibi_4
+  - first:
+      213: 4137858825903851228
+    second: movimientos_rnchef_reconstructed_antes_chibi_5
+  - first:
+      213: -6934054355031851786
+    second: movimientos_rnchef_reconstructed_antes_chibi_6
+  - first:
+      213: 3415539007926293170
+    second: movimientos_rnchef_reconstructed_antes_chibi_7
+  - first:
+      213: -8103380171972749263
+    second: movimientos_rnchef_reconstructed_antes_chibi_8
+  - first:
+      213: 4396506111673939664
+    second: movimientos_rnchef_reconstructed_antes_chibi_9
+  - first:
+      213: 159895059977811860
+    second: movimientos_rnchef_reconstructed_antes_chibi_10
+  - first:
+      213: 8767662983479954452
+    second: movimientos_rnchef_reconstructed_antes_chibi_11
+  - first:
+      213: -64524225260361924
+    second: movimientos_rnchef_reconstructed_antes_chibi_12
+  - first:
+      213: -3386607939764715774
+    second: movimientos_rnchef_reconstructed_antes_chibi_13
+  - first:
+      213: 9039331814855991561
+    second: movimientos_rnchef_reconstructed_antes_chibi_14
+  - first:
+      213: -8140751879823944285
+    second: movimientos_rnchef_reconstructed_antes_chibi_15
+  - first:
+      213: -8525465046551907082
+    second: movimientos_rnchef_reconstructed_antes_chibi_16
+  - first:
+      213: -9159136296219912593
+    second: movimientos_rnchef_reconstructed_antes_chibi_17
+  - first:
+      213: -3343707349345398490
+    second: movimientos_rnchef_reconstructed_antes_chibi_18
+  - first:
+      213: 6081111624996674680
+    second: movimientos_rnchef_reconstructed_antes_chibi_19
+  - first:
+      213: 9173433586498397727
+    second: movimientos_rnchef_reconstructed_antes_chibi_20
+  - first:
+      213: 8487320014558546794
+    second: movimientos_rnchef_reconstructed_antes_chibi_21
+  - first:
+      213: 132708662090612737
+    second: movimientos_rnchef_reconstructed_antes_chibi_22
+  - first:
+      213: 7313571963803373982
+    second: movimientos_rnchef_reconstructed_antes_chibi_23
+  - first:
+      213: 8116782030456790255
+    second: movimientos_rnchef_reconstructed_antes_chibi_24
+  - first:
+      213: 1979406246328993531
+    second: movimientos_rnchef_reconstructed_antes_chibi_25
+  - first:
+      213: -8550386390924552928
+    second: movimientos_rnchef_reconstructed_antes_chibi_26
+  - first:
+      213: -1084253812599654282
+    second: movimientos_rnchef_reconstructed_antes_chibi_27
+  - first:
+      213: -7390542622587284129
+    second: movimientos_rnchef_reconstructed_antes_chibi_28
+  - first:
+      213: -2025069617997761736
+    second: movimientos_rnchef_reconstructed_antes_chibi_29
+  - first:
+      213: -3187385065853056701
+    second: movimientos_rnchef_reconstructed_antes_chibi_30
+  - first:
+      213: 9077093624454958453
+    second: movimientos_rnchef_reconstructed_antes_chibi_31
+  - first:
+      213: 2434765086942505301
+    second: movimientos_rnchef_reconstructed_antes_chibi_32
+  - first:
+      213: 6188274700762554986
+    second: movimientos_rnchef_reconstructed_antes_chibi_33
+  - first:
+      213: 7724121048924270996
+    second: movimientos_rnchef_reconstructed_antes_chibi_34
+  - first:
+      213: 5811773853359625230
+    second: movimientos_rnchef_reconstructed_antes_chibi_35
+  - first:
+      213: -843429122876110776
+    second: movimientos_rnchef_reconstructed_antes_chibi_36
+  - first:
+      213: -7304287208798696677
+    second: movimientos_rnchef_reconstructed_antes_chibi_37
+  - first:
+      213: -8544344306813986883
+    second: movimientos_rnchef_reconstructed_antes_chibi_38
+  - first:
+      213: -1206228662107166899
+    second: movimientos_rnchef_reconstructed_antes_chibi_39
+  - first:
+      213: -8935462266045652985
+    second: movimientos_rnchef_reconstructed_antes_chibi_40
+  - first:
+      213: -6432270938158657357
+    second: movimientos_rnchef_reconstructed_antes_chibi_41
+  - first:
+      213: -3893666110331459178
+    second: movimientos_rnchef_reconstructed_antes_chibi_42
+  - first:
+      213: 4222680445473078390
+    second: movimientos_rnchef_reconstructed_antes_chibi_43
+  - first:
+      213: 6108211040254384966
+    second: movimientos_rnchef_reconstructed_antes_chibi_44
+  - first:
+      213: 8983706817891735154
+    second: movimientos_rnchef_reconstructed_antes_chibi_45
+  - first:
+      213: 5227889251437104682
+    second: movimientos_rnchef_reconstructed_antes_chibi_46
+  - first:
+      213: 3856814170098330199
+    second: movimientos_rnchef_reconstructed_antes_chibi_47
+  - first:
+      213: 8053626093355948492
+    second: movimientos_rnchef_reconstructed_antes_chibi_48
+  - first:
+      213: -3190518928415158167
+    second: movimientos_rnchef_reconstructed_antes_chibi_49
+  - first:
+      213: 6111756788435524289
+    second: movimientos_rnchef_reconstructed_antes_chibi_50
+  - first:
+      213: -6035609928225488787
+    second: movimientos_rnchef_reconstructed_antes_chibi_51
+  - first:
+      213: 4686613722499965144
+    second: movimientos_rnchef_reconstructed_antes_chibi_52
+  - first:
+      213: -4992638160059091908
+    second: movimientos_rnchef_reconstructed_antes_chibi_53
+  - first:
+      213: -8494303045858863356
+    second: movimientos_rnchef_reconstructed_antes_chibi_54
+  - first:
+      213: -2572195906581246093
+    second: movimientos_rnchef_reconstructed_antes_chibi_55
+  - first:
+      213: 1455720869362421358
+    second: movimientos_rnchef_reconstructed_antes_chibi_56
+  - first:
+      213: -4542473009324794478
+    second: movimientos_rnchef_reconstructed_antes_chibi_57
+  - first:
+      213: 1411608038015260193
+    second: movimientos_rnchef_reconstructed_antes_chibi_58
+  - first:
+      213: -7105370579107598465
+    second: movimientos_rnchef_reconstructed_antes_chibi_59
+  - first:
+      213: -8684346471843555045
+    second: movimientos_rnchef_reconstructed_antes_chibi_60
+  - first:
+      213: 8106670176003982313
+    second: movimientos_rnchef_reconstructed_antes_chibi_61
+  - first:
+      213: 4985739957019793124
+    second: movimientos_rnchef_reconstructed_antes_chibi_62
+  - first:
+      213: 6920117930070295606
+    second: movimientos_rnchef_reconstructed_antes_chibi_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_0
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 1925
+        width: 48
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a930140c31e267c0800000000000000
+      internalID: -4079450664561788506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_1
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 1925
+        width: 47
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b083893216ad7f700800000000000000
+      internalID: 574167588256888843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_2
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 1925
+        width: 47
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4185b21f93174ea50800000000000000
+      internalID: 6549484251776768020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_3
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 1925
+        width: 47
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 360642674c98e1240800000000000000
+      internalID: 4764396932693254243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_4
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 1797
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cccd6f034b49528b0800000000000000
+      internalID: -5177568694956008244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_5
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 1797
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd6c6b8cda0ac6930800000000000000
+      internalID: 4137858825903851228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_6
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 1797
+        width: 52
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc73136d4a45cf90800000000000000
+      internalID: -6934054355031851786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_7
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 1797
+        width: 50
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b2dfe3a1ae666f20800000000000000
+      internalID: 3415539007926293170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_8
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 1669
+        width: 47
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 138de99caa20b8f80800000000000000
+      internalID: -8103380171972749263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_9
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 1669
+        width: 46
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d6b82fc307830d30800000000000000
+      internalID: 4396506111673939664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_10
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 1669
+        width: 46
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 497315bb5bf083200800000000000000
+      internalID: 159895059977811860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_11
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 1669
+        width: 46
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41c0aa8c70ffca970800000000000000
+      internalID: 8767662983479954452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_12
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 1541
+        width: 50
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37e2f91f83ca1ff0800000000000000
+      internalID: -64524225260361924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_13
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 1541
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20f7ec4950a5001d0800000000000000
+      internalID: -3386607939764715774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_14
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 1541
+        width: 52
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901e067a468227d70800000000000000
+      internalID: 9039331814855991561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_15
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 1541
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a5108efb4d360f80800000000000000
+      internalID: -8140751879823944285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_16
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1413
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f4b343c5b67fa980800000000000000
+      internalID: -8525465046551907082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_17
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 1413
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f66dc66d01634e080800000000000000
+      internalID: -9159136296219912593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_18
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1413
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6219769a1e3c891d0800000000000000
+      internalID: -3343707349345398490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_19
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1413
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87cdc67cdc2746450800000000000000
+      internalID: 6081111624996674680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_20
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1285
+        width: 61
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f16efd57e359e4f70800000000000000
+      internalID: 9173433586498397727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_21
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 1285
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6b43d2e59409c570800000000000000
+      internalID: 8487320014558546794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_22
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1285
+        width: 69
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 100478633d977d100800000000000000
+      internalID: 132708662090612737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_23
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1285
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9191cdb3f60f7560800000000000000
+      internalID: 7313571963803373982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_24
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1157
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec96ac804a94a070800000000000000
+      internalID: 8116782030456790255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_25
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 1157
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf601a26e73487b10800000000000000
+      internalID: 1979406246328993531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_26
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1157
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0259b9c11ece65980800000000000000
+      internalID: -8550386390924552928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_27
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1157
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67872ade6e4f3f0f0800000000000000
+      internalID: -1084253812599654282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_28
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 1029
+        width: 61
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f551d4b34a48f6990800000000000000
+      internalID: -7390542622587284129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_29
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 1029
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 833bec569e185e3e0800000000000000
+      internalID: -2025069617997761736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_30
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 1029
+        width: 69
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349817b8b2224c3d0800000000000000
+      internalID: -3187385065853056701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_31
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1029
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57dc9961f8058fd70800000000000000
+      internalID: 9077093624454958453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_32
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 901
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5592bb652f50ac120800000000000000
+      internalID: 2434765086942505301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_33
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 901
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a622d7fad0b21e550800000000000000
+      internalID: 6188274700762554986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_34
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 901
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491bf3b7b27913b60800000000000000
+      internalID: 7724121048924270996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_35
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 901
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e04576c078197a050800000000000000
+      internalID: 5811773853359625230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_36
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 773
+        width: 50
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84800c17ea98b44f0800000000000000
+      internalID: -843429122876110776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_37
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 773
+        width: 50
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1bcf1ebb75f1aa90800000000000000
+      internalID: -7304287208798696677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_38
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 773
+        width: 49
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db798b17f146c6980800000000000000
+      internalID: -8544344306813986883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_39
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 773
+        width: 50
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4725353c6d924fe0800000000000000
+      internalID: -1206228662107166899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_40
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 645
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7002170496cdef380800000000000000
+      internalID: -8935462266045652985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_41
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 645
+        width: 57
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b01cff49abfbb6a0800000000000000
+      internalID: -6432270938158657357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_42
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 645
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69967bb5d4be6f9c0800000000000000
+      internalID: -3893666110331459178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_43
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 645
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c39601e79f99a30800000000000000
+      internalID: 4222680445473078390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_44
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 517
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b5b731499b4c450800000000000000
+      internalID: 6108211040254384966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_45
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 517
+        width: 57
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27611bec0c98cac70800000000000000
+      internalID: 8983706817891735154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_46
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 517
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ecdfc53913d8840800000000000000
+      internalID: 5227889251437104682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_47
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 517
+        width: 56
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75a676dad08268530800000000000000
+      internalID: 3856814170098330199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_48
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 389
+        width: 46
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc95c40134a34cf60800000000000000
+      internalID: 8053626093355948492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_49
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 389
+        width: 47
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96097ae40fff8b3d0800000000000000
+      internalID: -3190518928415158167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_50
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 389
+        width: 47
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ca1848ea6251d450800000000000000
+      internalID: 6111756788435524289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_51
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 389
+        width: 47
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d608c419fb43d3ca0800000000000000
+      internalID: -6035609928225488787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_52
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 261
+        width: 67
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d0e41199523a0140800000000000000
+      internalID: 4686613722499965144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_53
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 261
+        width: 58
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c343e99ab0696bab0800000000000000
+      internalID: -4992638160059091908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_54
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 261
+        width: 45
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4075011726c2e1a80800000000000000
+      internalID: -8494303045858863356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_55
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 261
+        width: 43
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37fc2877379bd4cd0800000000000000
+      internalID: -2572195906581246093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_56
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 133
+        width: 46
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6e487efa62c33410800000000000000
+      internalID: 1455720869362421358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_57
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 133
+        width: 46
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29d55657dd4e5f0c0800000000000000
+      internalID: -4542473009324794478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_58
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 133
+        width: 46
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1265cf3180a079310800000000000000
+      internalID: 1411608038015260193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_59
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 133
+        width: 46
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7fa7caaa17a46d90800000000000000
+      internalID: -7105370579107598465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_60
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 5
+        width: 48
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19195f35e00b7780800000000000000
+      internalID: -8684346471843555045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_61
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 5
+        width: 66
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e388f7f29da08070800000000000000
+      internalID: 8106670176003982313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_62
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 5
+        width: 67
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e6d2a84318e03540800000000000000
+      internalID: 4985739957019793124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_reconstructed_antes_chibi_63
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 5
+        width: 68
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 634c6a1d792390060800000000000000
+      internalID: 6920117930070295606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_rnchef_reconstructed_antes_chibi_0: -4079450664561788506
+      movimientos_rnchef_reconstructed_antes_chibi_1: 574167588256888843
+      movimientos_rnchef_reconstructed_antes_chibi_10: 159895059977811860
+      movimientos_rnchef_reconstructed_antes_chibi_11: 8767662983479954452
+      movimientos_rnchef_reconstructed_antes_chibi_12: -64524225260361924
+      movimientos_rnchef_reconstructed_antes_chibi_13: -3386607939764715774
+      movimientos_rnchef_reconstructed_antes_chibi_14: 9039331814855991561
+      movimientos_rnchef_reconstructed_antes_chibi_15: -8140751879823944285
+      movimientos_rnchef_reconstructed_antes_chibi_16: -8525465046551907082
+      movimientos_rnchef_reconstructed_antes_chibi_17: -9159136296219912593
+      movimientos_rnchef_reconstructed_antes_chibi_18: -3343707349345398490
+      movimientos_rnchef_reconstructed_antes_chibi_19: 6081111624996674680
+      movimientos_rnchef_reconstructed_antes_chibi_2: 6549484251776768020
+      movimientos_rnchef_reconstructed_antes_chibi_20: 9173433586498397727
+      movimientos_rnchef_reconstructed_antes_chibi_21: 8487320014558546794
+      movimientos_rnchef_reconstructed_antes_chibi_22: 132708662090612737
+      movimientos_rnchef_reconstructed_antes_chibi_23: 7313571963803373982
+      movimientos_rnchef_reconstructed_antes_chibi_24: 8116782030456790255
+      movimientos_rnchef_reconstructed_antes_chibi_25: 1979406246328993531
+      movimientos_rnchef_reconstructed_antes_chibi_26: -8550386390924552928
+      movimientos_rnchef_reconstructed_antes_chibi_27: -1084253812599654282
+      movimientos_rnchef_reconstructed_antes_chibi_28: -7390542622587284129
+      movimientos_rnchef_reconstructed_antes_chibi_29: -2025069617997761736
+      movimientos_rnchef_reconstructed_antes_chibi_3: 4764396932693254243
+      movimientos_rnchef_reconstructed_antes_chibi_30: -3187385065853056701
+      movimientos_rnchef_reconstructed_antes_chibi_31: 9077093624454958453
+      movimientos_rnchef_reconstructed_antes_chibi_32: 2434765086942505301
+      movimientos_rnchef_reconstructed_antes_chibi_33: 6188274700762554986
+      movimientos_rnchef_reconstructed_antes_chibi_34: 7724121048924270996
+      movimientos_rnchef_reconstructed_antes_chibi_35: 5811773853359625230
+      movimientos_rnchef_reconstructed_antes_chibi_36: -843429122876110776
+      movimientos_rnchef_reconstructed_antes_chibi_37: -7304287208798696677
+      movimientos_rnchef_reconstructed_antes_chibi_38: -8544344306813986883
+      movimientos_rnchef_reconstructed_antes_chibi_39: -1206228662107166899
+      movimientos_rnchef_reconstructed_antes_chibi_4: -5177568694956008244
+      movimientos_rnchef_reconstructed_antes_chibi_40: -8935462266045652985
+      movimientos_rnchef_reconstructed_antes_chibi_41: -6432270938158657357
+      movimientos_rnchef_reconstructed_antes_chibi_42: -3893666110331459178
+      movimientos_rnchef_reconstructed_antes_chibi_43: 4222680445473078390
+      movimientos_rnchef_reconstructed_antes_chibi_44: 6108211040254384966
+      movimientos_rnchef_reconstructed_antes_chibi_45: 8983706817891735154
+      movimientos_rnchef_reconstructed_antes_chibi_46: 5227889251437104682
+      movimientos_rnchef_reconstructed_antes_chibi_47: 3856814170098330199
+      movimientos_rnchef_reconstructed_antes_chibi_48: 8053626093355948492
+      movimientos_rnchef_reconstructed_antes_chibi_49: -3190518928415158167
+      movimientos_rnchef_reconstructed_antes_chibi_5: 4137858825903851228
+      movimientos_rnchef_reconstructed_antes_chibi_50: 6111756788435524289
+      movimientos_rnchef_reconstructed_antes_chibi_51: -6035609928225488787
+      movimientos_rnchef_reconstructed_antes_chibi_52: 4686613722499965144
+      movimientos_rnchef_reconstructed_antes_chibi_53: -4992638160059091908
+      movimientos_rnchef_reconstructed_antes_chibi_54: -8494303045858863356
+      movimientos_rnchef_reconstructed_antes_chibi_55: -2572195906581246093
+      movimientos_rnchef_reconstructed_antes_chibi_56: 1455720869362421358
+      movimientos_rnchef_reconstructed_antes_chibi_57: -4542473009324794478
+      movimientos_rnchef_reconstructed_antes_chibi_58: 1411608038015260193
+      movimientos_rnchef_reconstructed_antes_chibi_59: -7105370579107598465
+      movimientos_rnchef_reconstructed_antes_chibi_6: -6934054355031851786
+      movimientos_rnchef_reconstructed_antes_chibi_60: -8684346471843555045
+      movimientos_rnchef_reconstructed_antes_chibi_61: 8106670176003982313
+      movimientos_rnchef_reconstructed_antes_chibi_62: 4985739957019793124
+      movimientos_rnchef_reconstructed_antes_chibi_63: 6920117930070295606
+      movimientos_rnchef_reconstructed_antes_chibi_7: 3415539007926293170
+      movimientos_rnchef_reconstructed_antes_chibi_8: -8103380171972749263
+      movimientos_rnchef_reconstructed_antes_chibi_9: 4396506111673939664
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

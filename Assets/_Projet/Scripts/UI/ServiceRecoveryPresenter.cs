@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using VillaDelChef.Core;
 using VillaDelChef.Customers;
@@ -73,6 +74,8 @@ namespace VillaDelChef.UI
             {
                 Instance = this;
                 if (Application.isPlaying) DontDestroyOnLoad(gameObject);
+                SceneManager.sceneLoaded -= HandleSceneLoaded;
+                SceneManager.sceneLoaded += HandleSceneLoaded;
             }
             else if (Instance != this)
             {
@@ -103,8 +106,38 @@ namespace VillaDelChef.UI
 
         private void OnDestroy()
         {
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
             UnsubscribeFromEvents();
             if (Instance == this) Instance = null;
+        }
+
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (!scene.IsValid()) return;
+            if (scene.name != "02_Restaurant" && scene.name != "Restaurant")
+            {
+                ResetForSceneExit();
+            }
+        }
+
+        /// <summary>
+        /// Cierra el panel y limpia referencias a objetos de escena al salir del restaurante.
+        /// </summary>
+        public void ResetForSceneExit()
+        {
+            _isOpen = false;
+            _targetAlpha = 0f;
+            if (panelRoot != null) panelRoot.SetActive(false);
+            if (panelCanvasGroup != null)
+            {
+                panelCanvasGroup.alpha = 0f;
+                panelCanvasGroup.blocksRaycasts = false;
+                panelCanvasGroup.interactable = false;
+            }
+            _currentCustomer = null;
+            _currentRecipe = null;
+            _missingIngredientId = null;
+            _currentOptions = null;
         }
 
         private void Update()

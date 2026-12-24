@@ -2,6 +2,7 @@
 // Una sola línea visible a la vez, texto oscuro sobre superficie clara,
 // botones grandes y panel inferior responsive con respeto de safe area.
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -37,6 +38,20 @@ namespace VillaDelChef.Narrative.V8
         private CanvasGroup _panelGroup;
         private int _lastScreenWidth;
         private int _lastScreenHeight;
+
+        // Escritura letra a letra (tocar "Siguiente" mientras escribe completa la línea).
+        public const float TypewriterCharsPerSecond = 48f;
+        private string _fullText = string.Empty;
+        private float _visibleChars;
+        private RectTransform _choiceRow;
+        private readonly List<Button> _choiceButtons = new List<Button>();
+        private static readonly Color ChoiceColor = new Color(1f, 0.93f, 0.74f, 1f);
+
+        public bool IsTyping { get; private set; }
+        public string FullText => _fullText;
+        public bool IsShowingChoices => _choiceRow != null && _choiceRow.gameObject.activeSelf;
+        public int SelectedChoice { get; private set; } = -1;
+        public IReadOnlyList<Button> ChoiceButtons => _choiceButtons;
 
         public GameObject PanelRoot => _panel != null ? _panel.gameObject : null;
         public Image BackgroundImage => _background;
@@ -96,6 +111,7 @@ namespace VillaDelChef.Narrative.V8
 
         private void Update()
         {
+            TickTypewriter(Time.unscaledDeltaTime);
             if (Screen.width == _lastScreenWidth && Screen.height == _lastScreenHeight) return;
             _lastScreenWidth = Screen.width;
             _lastScreenHeight = Screen.height;
@@ -142,7 +158,8 @@ namespace VillaDelChef.Narrative.V8
             _panel.gameObject.SetActive(true);
             _panel.SetAsLastSibling();
             if (_speaker != null) _speaker.text = string.IsNullOrWhiteSpace(speakerName) ? "Comensal" : speakerName;
-            if (_body != null) _body.text = text ?? string.Empty;
+            StartTypewriter(text);
+            HideChoices();
             if (_progress != null)
                 _progress.text = CurrentLineCount > 1 ? CurrentLineIndex + "/" + CurrentLineCount : string.Empty;
 
@@ -169,6 +186,8 @@ namespace VillaDelChef.Narrative.V8
         {
             IsShowing = false;
             AdvanceRequested = false;
+            IsTyping = false;
+            HideChoices();
             if (_panel != null) _panel.gameObject.SetActive(false);
         }
 
@@ -271,13 +290,130 @@ namespace VillaDelChef.Narrative.V8
             _closeButton = NewButton("CloseButton", _panel, "Cerrar", CloseColor, new Vector2(-284f, 14f), new Vector2(96f, 38f));
             _closeButton.onClick.AddListener(OnClose);
 
+            // Fila de respuestas sobre el panel (no tapa el texto ni los botones).
+            _choiceRow = NewRect("ChoiceRow", _panel);
+            _choiceRow.anchorMin = new Vector2(0f, 1f);
+            _choiceRow.anchorMax = new Vector2(1f, 1f);
+            _choiceRow.pivot = new Vector2(0.5f, 0f);
+            _choiceRow.anchoredPosition = new Vector2(0f, 10f);
+            _choiceRow.sizeDelta = new Vector2(0f, 52f);
+            var row = _choiceRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            row.spacing = 10f;
+            row.childAlignment = TextAnchor.MiddleCenter;
+            row.childControlWidth = true;
+            row.childControlHeight = true;
+            row.childForceExpandWidth = true;
+            row.childForceExpandHeight = true;
+            _choiceRow.gameObject.SetActive(false);
+
             _panel.gameObject.SetActive(false);
         }
 
         private void OnNext()
         {
             if (!IsShowing) return;
+            if (IsTyping)
+            {
+                CompleteTyping();
+                return;
+            }
             AdvanceRequested = true;
+        }
+
+        // ── Escritura letra a letra ─────────────────────────────────────────
+        private void StartTypewriter(string text)
+        {
+            _fullText = text ?? string.Empty;
+            _visibleChars = Mathf.Min(1f, _fullText.Length);
+            IsTyping = _fullText.Length > 1;
+            if (_body != null) _body.text = IsTyping ? _fullText.Substring(0, 1) : _fullText;
+        }
+
+        /// <summary>Avanza la escritura; público para poder probarlo sin frames reales.</summary>
+        public void TickTypewriter(float deltaSeconds)
+        {
+            if (!IsTyping || _body == null) return;
+            _visibleChars += Mathf.Max(0f, deltaSeconds) * TypewriterCharsPerSecond;
+            int count = Mathf.Clamp(Mathf.FloorToInt(_visibleChars), 1, _fullText.Length);
+            if (count >= _fullText.Length)
+            {
+                CompleteTyping();
+                return;
+            }
+            _body.text = _fullText.Substring(0, count);
+        }
+
+        public void CompleteTyping()
+        {
+            IsTyping = false;
+            _visibleChars = _fullText.Length;
+            if (_body != null) _body.text = _fullText;
+        }
+
+        // ── Respuestas del jugador ──────────────────────────────────────────
+        public void ShowChoices(IReadOnlyList<string> labels)
+        {
+            BuildIfNeeded();
+            SelectedChoice = -1;
+            if (_choiceRow == null || labels == null || labels.Count == 0) return;
+            CompleteTyping();
+
+            while (_choiceButtons.Count < labels.Count)
+            {
+                int index = _choiceButtons.Count;
+                Button b = NewChoiceButton("Choice" + index, _choiceRow);
+                b.onClick.AddListener(() => OnChoice(index));
+                _choiceButtons.Add(b);
+            }
+            for (int i = 0; i < _choiceButtons.Count; i++)
+            {
+                bool used = i < labels.Count;
+                _choiceButtons[i].gameObject.SetActive(used);
+                if (!used) continue;
+                Text label = _choiceButtons[i].GetComponentInChildren<Text>(true);
+                if (label != null) label.text = labels[i] ?? string.Empty;
+            }
+            _choiceRow.gameObject.SetActive(true);
+            _choiceRow.SetAsLastSibling();
+            if (_nextButton != null) _nextButton.gameObject.SetActive(false);
+        }
+
+        public void HideChoices()
+        {
+            if (_choiceRow != null) _choiceRow.gameObject.SetActive(false);
+        }
+
+        /// <summary>Selecciona una respuesta (botón o prueba).</summary>
+        public void OnChoice(int index)
+        {
+            if (!IsShowingChoices || index < 0 || index >= _choiceButtons.Count) return;
+            SelectedChoice = index;
+            HideChoices();
+        }
+
+        private static Button NewChoiceButton(string name, Transform parent)
+        {
+            RectTransform rect = NewRect(name, parent);
+            var image = rect.gameObject.AddComponent<Image>();
+            image.color = ChoiceColor;
+            image.raycastTarget = true;
+            var outline = rect.gameObject.AddComponent<Outline>();
+            outline.effectColor = BorderColor;
+            outline.effectDistance = new Vector2(2f, -2f);
+            var button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            ColorBlock colors = button.colors;
+            colors.normalColor = ChoiceColor;
+            colors.highlightedColor = Color.Lerp(ChoiceColor, Color.white, 0.3f);
+            colors.pressedColor = Color.Lerp(ChoiceColor, BorderColor, 0.18f);
+            colors.selectedColor = ChoiceColor;
+            button.colors = colors;
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
+            Text text = NewText("Label", rect, 18, TextDark, TextAnchor.MiddleCenter, true);
+            Stretch(text.rectTransform);
+            text.rectTransform.offsetMin = new Vector2(8f, 2f);
+            text.rectTransform.offsetMax = new Vector2(-8f, -2f);
+            return button;
         }
 
         private void OnSkip()

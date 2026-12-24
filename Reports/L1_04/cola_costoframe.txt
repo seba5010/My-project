@@ -1,0 +1,2 @@
+03:56 inicia AUDIT_COSTO_POR_FRAME intento 1
+04:09 termina AUDIT_COSTO_POR_FRAME (exit=0)

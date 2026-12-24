@@ -20,8 +20,10 @@ namespace VillaDelChef.EditorTools
         {
             "alex", "amaro", "andrea", "andres_arica", "bastian", "belial",
             "benja_bacaba", "camilo", "carlos", "conny", "dafne", "dana",
-            "diego_serena", "diego_vallenar", "duvan", "erin", "jorge", "juan",
+            "diego_serena", "diego_vallenar", "duvan", "erin", "gabriel", "jerry", "jorge", "juan",
+            "luis", "luis_oscar",
             "mario", "maty_hermano", "mauricio", "millaray", "nico", "nikol",
+            "reinaldo",
             "rafa", "seba", "sebas", "tori", "zack"
         };
 

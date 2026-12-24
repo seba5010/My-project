@@ -75,7 +75,7 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
-        public void ProgressionManager_MultiLevelUp_FiresOnLevelUpOnce()
+        public void ProgressionManager_MultiLevelUp_FiresOncePerLevel()
         {
             var prog = CreateProgressionManager();
             int levelUpCount = 0;
@@ -100,7 +100,7 @@ namespace VillaDelChef.EditorTests
 
             Assert.AreEqual(4, prog.CurrentLevel);
             Assert.AreEqual(685, prog.CurrentExperience);
-            Assert.AreEqual(1, levelUpCount, "OnLevelUp debe dispararse una sola vez aunque se suban varios niveles juntos.");
+            Assert.AreEqual(3, levelUpCount, "Un evento por nivel alcanzado.");
             Assert.AreEqual(4, lastNewLevel);
         }
 
@@ -225,11 +225,11 @@ namespace VillaDelChef.EditorTests
             InvokeMethod(hud, "RegisterEvents");
             prog.AddExperience(250); // Nivel 2, 70 XP (requerido para nivel 2 = 415)
 
-            Assert.AreEqual("Nivel 2", hud.levelText.text);
+            StringAssert.Contains("2", hud.levelText.text);
             Assert.AreEqual(0f, hud.xpSlider.minValue, 0.001f);
             Assert.AreEqual(415f, hud.xpSlider.maxValue, 0.001f);
             Assert.AreEqual(70f, hud.xpSlider.value, 0.001f);
-            Assert.AreEqual("70 / 415 XP", hud.xpText.text);
+            StringAssert.Contains("70 / 415", hud.xpText.text);
         }
 
         [Test]

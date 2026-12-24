@@ -1,0 +1,54 @@
+VillaDelChef.EditorTests.AyudanteIaEditModeTests.DespedirOCambiarAyudanteAMitadDeTarea_NoDejaEstacionesNiMesasReservadas
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.AyudanteIaEditModeTests.DespedirOCambiarAyudanteAMitadDeTarea_NoDejaEstacionesNiMesasReservadas () [0x00171] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\AyudanteIaEditModeTests.cs:379
+
+----
+VillaDelChef.EditorTests.AyudanteIaEditModeTests.ReleaseReservations_LimpiaCleaningYOrderTaking_YLlamaKitchenActorCancelTask
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.AyudanteIaEditModeTests.ReleaseReservations_LimpiaCleaningYOrderTaking_YLlamaKitchenActorCancelTask () [0x00120] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\AyudanteIaEditModeTests.cs:295
+
+----
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests.CierreConClientesYAyudante_SinEstadosHuerfanos
+Unhandled log message: '[Error] CustomerController: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.Customers.CustomerController:DespawnCustomer () (at Assets/_Projet/Scripts/Customers/CustomerController.cs:3064)
+VillaDelChef.Customers.CustomerController:FinishDeparture () (at Assets/_Projet/Scripts/Customers/CustomerController.cs:3048)
+VillaDelChef.Managers.RestaurantOperatingManager:TickClosing (single) (at Assets/_Projet/Scripts/Managers/RestaurantOperatingManager.cs:126)
+System.Reflection.MethodBase:Invoke (object,object[])
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:CierreConClientesYAyudante_SinEstadosHuerfanos () (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:448)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework
+----
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests.JornadaCompleta_AperturaLlegadaPedidoCoccionEntregaPagoSalidaCierreYResumen
+Unhandled log message: '[Error] CustomerController: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.Customers.CustomerController:DespawnCustomer () (at Assets/_Projet/Scripts/Customers/CustomerController.cs:3064)
+VillaDelChef.Customers.CustomerController:FinishDeparture () (at Assets/_Projet/Scripts/Customers/CustomerController.cs:3048)
+System.Reflection.MethodBase:Invoke (object,object[])
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:InvokeLifecycle (object,string) (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:109)
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:JornadaCompleta_AperturaLlegadaPedidoCoccionEntregaPagoSalidaCierreYResumen () (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:368)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.C
+----
+VillaDelChef.EditorTests.MisionesRecompensasEditModeTests.ClaimInPhoneAndDoubleTapOrReopen_PaysExactGoldAndReputationOnceOnly
+  QuestHUDTrackerUI debe mostrar el toast al cobrar.
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.MisionesRecompensasEditModeTests.ClaimInPhoneAndDoubleTapOrReopen_PaysExactGoldAndReputationOnceOnly () [0x00165] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MisionesRecompensasEditModeTests.cs:273
+
+----

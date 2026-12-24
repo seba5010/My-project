@@ -18,8 +18,8 @@ MonoBehaviour:
   questType: 3
   icon: {fileID: 21300000, guid: d4ae69bc8ec416b419741d145d64ed5e, type: 3}
   targetID: 
-  requiredAmount: 350
-  rewardCoins: 280
+  requiredAmount: 25000
+  rewardCoins: 30000
   rewardXP: 80
   rewardReputation: 6
   storySpeakerName: "Sof\xEDa"

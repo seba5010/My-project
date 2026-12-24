@@ -65,14 +65,26 @@ namespace VillaDelChef.UI
         private Sprite mobilePanelSprite, mobileCardSprite, mobileButtonSprite, mobileSuccessSprite, mobilePrimaryButtonSprite;
         // Cache de personajes y del sprite primario: evita Resources.Load por cliente/abertura.
         private static readonly Dictionary<string, CharacterSO> characterCache = new Dictionary<string, CharacterSO>();
+        private static readonly Dictionary<string, Sprite> ingredientIconCache = new Dictionary<string, Sprite>();
         private float mobileWidth, mobileHeight;
         private string mobileRecipeID;
+        private Vector2 openPlayerPosition;
+        private bool hasOpenPlayerPosition;
+        private Characters.PlayerController cachedPlayer;
+        private Transform cachedPlayerTransform;
+        private KitchenActor cachedDefaultActor;
+        private Transform cachedStationColliderTransform;
+        private Collider2D cachedStationCollider;
+        private bool cachedStationColliderResolved;
+        private bool cachedStationHadCollider;
+        private const float MaxStationDistance = 4.5f;
+        private const float MinPlayerMoveAwayDistance = 2.0f;
 
         private void Awake(){if(_instance==null)_instance=this;else if(_instance!=this)Destroy(this);}
         private void OnEnable(){Core.GameEvents.OnInventoryUpdated+=StockChanged;Core.GameEvents.OnLevelUp+=LevelChanged;Core.GameEvents.OnColdStorageUpdated+=ColdChanged;Core.GameEvents.OnMealIntervalChanged+=MealIntervalChanged;UIFontHelper.OnTextScaleChanged-=HandleTextScaleChanged;UIFontHelper.OnTextScaleChanged+=HandleTextScaleChanged;}
-        private void OnDisable(){Core.GameEvents.OnInventoryUpdated-=StockChanged;Core.GameEvents.OnLevelUp-=LevelChanged;Core.GameEvents.OnColdStorageUpdated-=ColdChanged;Core.GameEvents.OnMealIntervalChanged-=MealIntervalChanged;UIFontHelper.OnTextScaleChanged-=HandleTextScaleChanged;if(view!=null)view.SetActive(false);}
+        private void OnDisable(){Core.GameEvents.OnInventoryUpdated-=StockChanged;Core.GameEvents.OnLevelUp-=LevelChanged;Core.GameEvents.OnColdStorageUpdated-=ColdChanged;Core.GameEvents.OnMealIntervalChanged-=MealIntervalChanged;UIFontHelper.OnTextScaleChanged-=HandleTextScaleChanged;EscapeRouter.Unregister(this);if(view!=null)view.SetActive(false);}
         private void HandleTextScaleChanged(float _){if(view!=null&&view.activeSelf){UIFontHelper.RefreshTrackedTexts();RefreshMobileContent();}}
-        private void OnDestroy(){if(view!=null){if(Application.isPlaying)Destroy(view);else DestroyImmediate(view);}if(_instance==this)_instance=null;}
+        private void OnDestroy(){EscapeRouter.Unregister(this);if(view!=null){if(Application.isPlaying)Destroy(view);else DestroyImmediate(view);}if(_instance==this)_instance=null;}
         private void StockChanged(string id,int amount)=>refreshPending=true;
         private void LevelChanged(int level)=>refreshPending=true;
         private void ColdChanged(){confirmedCount = 0; refreshPending = true;}
@@ -182,7 +194,7 @@ namespace VillaDelChef.UI
                 startLabel = K.Text(start.transform, "StartLabel", 138, 26, 260, 48, "¡Comenzar!", 30, new Color(0.25f, 0.39f, 0.1f), false);
 
                 // Botón físico de Experimentar en la estación (debajo de Efficiency en MasteryPanel para evitar solapamiento)
-                var expBtn = K.Button(artboard, "ExperimentButton", 1125, 576, 220, 48, "🧪 Experimentar", OpenStationExperiment, new Color(0.22f, 0.55f, 0.75f), new Color(0.12f, 0.35f, 0.50f));
+                var expBtn = K.Button(artboard, "ExperimentButton", 1125, 576, 220, 48, "🧪 Experimentar", OpenStationExperiment, new Color(0.22f, 0.55f, 0.75f), new Color(0.12f, 0.35f, 0.50f), textColor: Color.white);
                 UIFontHelper.SetupButton(expBtn);
                 
                 var chooseChefBtn = K.Button(artboard, "ChooseChef", 655, 571, 140, 44, "Chef", () => SelectActor(false), new Color(0.96f, 0.94f, 0.8f), new Color(0.73f, 0.72f, 0.59f));
@@ -303,7 +315,10 @@ namespace VillaDelChef.UI
             // H-16: en Preparing el panel se reabre como vista de progreso; antes solo se admitía Idle.
             bool preparing=station.currentState==StationState.Preparing;
             if(station.currentState!=StationState.Idle&&!preparing)return;
-            gameObject.SetActive(true);EnsureLayoutIntegrity();targetStation=station;targetAppliance=null;operations.Clear();ResetColdView();
+            if (InventoryUI.Instance != null && InventoryUI.Instance.IsOpen()) InventoryUI.Instance.Close();
+            if (DaySummaryUI.Instance != null && DaySummaryUI.Instance.IsVisible) DaySummaryUI.Instance.Hide();
+            if (OrderBoardUI.Instance != null && OrderBoardUI.Instance.panelRoot != null && OrderBoardUI.Instance.panelRoot.activeInHierarchy) OrderBoardUI.Instance.Close();
+            gameObject.SetActive(true);EnsureLayoutIntegrity();targetStation=station;targetAppliance=null;operations.Clear();cachedStationColliderResolved=false;ResetColdView();
             stationTitleText.text=station.stationData!=null?station.stationData.stationName:station.stationType.ToString();
             Sprite appliance=station.stationData!=null?(station.stationData.spriteFront!=null?station.stationData.spriteFront:station.stationData.icon):null;
             if(appliance==null){var renderer=station.GetComponent<SpriteRenderer>();if(renderer!=null)appliance=renderer.sprite;}
@@ -319,7 +334,7 @@ namespace VillaDelChef.UI
             selectedIndex=preparing&&station.currentRecipe!=null?recipes.FindIndex(r=>r!=null&&r.recipeID==station.currentRecipe.recipeID):-1;
             if(selectedIndex<0)selectedIndex=recipes.FindIndex(r=>RecipeManager.Instance!=null&&RecipeManager.Instance.IsRecipeUnlocked(r.recipeID));if(selectedIndex<0)selectedIndex=0;
             selectedRecipe=recipes.Count>0?recipes[selectedIndex]:null;
-            BuildStripItems(appliance);RenderSelectedRecipe();view.SetActive(true);VillaDelChef.UIEnhancement.KitchenVisualOverlayAddon.Show(view, station.stationType);FitToSafeArea();UpdatePortrait();
+            BuildStripItems(appliance);RenderSelectedRecipe();view.SetActive(true);RecordOpenPlayerPosition();EscapeRouter.Register(this,Close);VillaDelChef.UIEnhancement.KitchenVisualOverlayAddon.Show(view, station.stationType);FitToSafeArea();UpdatePortrait();
         }
         /// <summary>
         /// H-16: un toque sobre la estación en preparación reabre el panel, ya que
@@ -334,7 +349,10 @@ namespace VillaDelChef.UI
         public void OpenForAppliance(ApplianceWorkstation appliance)
         {
             if(appliance==null||appliance.State!=StationState.Idle)return;
-            gameObject.SetActive(true);EnsureLayoutIntegrity();targetStation=null;targetAppliance=appliance;operations.Clear();recipes.Clear();
+            if (InventoryUI.Instance != null && InventoryUI.Instance.IsOpen()) InventoryUI.Instance.Close();
+            if (DaySummaryUI.Instance != null && DaySummaryUI.Instance.IsVisible) DaySummaryUI.Instance.Hide();
+            if (OrderBoardUI.Instance != null && OrderBoardUI.Instance.panelRoot != null && OrderBoardUI.Instance.panelRoot.activeInHierarchy) OrderBoardUI.Instance.Close();
+            gameObject.SetActive(true);EnsureLayoutIntegrity();targetStation=null;targetAppliance=appliance;operations.Clear();cachedStationColliderResolved=false;recipes.Clear();
             stationTitleText.text=appliance.Title;stationImage.sprite=appliance.ApplianceSprite;stationImage.enabled=stationImage.sprite!=null;
             ResetColdView();
             var cold = PreservationManager.Instance;
@@ -379,7 +397,7 @@ namespace VillaDelChef.UI
                 return a.unlockLevel.CompareTo(b.unlockLevel);
             });
             selectedIndex=recipes.FindIndex(Unlocked);if(selectedIndex<0)selectedIndex=0;selectedRecipe=recipes.Count>0?recipes[selectedIndex]:null;
-            BuildStripItems(appliance.ApplianceSprite);RenderSelectedRecipe();view.SetActive(true);VillaDelChef.UIEnhancement.KitchenVisualOverlayAddon.Show(view, VillaDelChef.ScriptableObjects.StationType.None, appliance.Title);FitToSafeArea();UpdatePortrait();
+            BuildStripItems(appliance.ApplianceSprite);RenderSelectedRecipe();view.SetActive(true);RecordOpenPlayerPosition();EscapeRouter.Register(this,Close);VillaDelChef.UIEnhancement.KitchenVisualOverlayAddon.Show(view, VillaDelChef.ScriptableObjects.StationType.None, appliance.Title);FitToSafeArea();UpdatePortrait();
         }
         private void ResetColdView()
         {
@@ -434,12 +452,99 @@ namespace VillaDelChef.UI
         private bool Unlocked(RecipeSO recipe)=>targetAppliance!=null&&operations.TryGetValue(recipe,out var op)?targetAppliance.Unlocked(op):RecipeManager.Instance!=null&&RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID);
         private int Stars(RecipeSO recipe)=>targetAppliance!=null&&operations.TryGetValue(recipe,out var op)?targetAppliance.Stars(op):RecipeManager.Instance!=null?RecipeManager.Instance.GetMasteryStars(recipe.recipeID):0;
         private float TimeFor(RecipeSO recipe)=>CookingRules.EffectiveCookTime(recipe.cookTimeSeconds,Stars(recipe));
-        public void Close(){if(view!=null && view.activeSelf){UIInputFocusGuard.KitchenClosed();view.SetActive(false);}targetStation=null;targetAppliance=null;selectedRecipe=null;operations.Clear();}
+        private void RecordOpenPlayerPosition()
+        {
+            var player = Characters.PlayerController.Instance;
+            if (player != null)
+            {
+                openPlayerPosition = player.transform.position;
+                hasOpenPlayerPosition = true;
+            }
+            else
+            {
+                openPlayerPosition = default;
+                hasOpenPlayerPosition = false;
+            }
+        }
+        private Characters.PlayerController ResolveCachedPlayer()
+        {
+            if (cachedPlayer == null)
+            {
+                cachedPlayer = Characters.PlayerController.Instance;
+                cachedPlayerTransform = cachedPlayer != null ? cachedPlayer.transform : null;
+            }
+            else if (cachedPlayerTransform == null)
+            {
+                cachedPlayerTransform = cachedPlayer.transform;
+            }
+            return cachedPlayer;
+        }
+        private Collider2D ResolveStationCollider(Transform stationTr)
+        {
+            if (stationTr == null) return null;
+            bool colliderDestroyed = cachedStationHadCollider && cachedStationCollider == null;
+            if (!cachedStationColliderResolved || cachedStationColliderTransform != stationTr || colliderDestroyed)
+            {
+                cachedStationColliderTransform = stationTr;
+                cachedStationCollider = stationTr.GetComponent<Collider2D>();
+                cachedStationHadCollider = cachedStationCollider != null;
+                cachedStationColliderResolved = true;
+            }
+            return cachedStationCollider;
+        }
+        private KitchenActor ResolveDefaultActorCached()
+        {
+            var selected = KitchenActor.Selected;
+            if (selected != null && selected.isActiveAndEnabled) return selected;
+            if (cachedDefaultActor == null || !cachedDefaultActor.isActiveAndEnabled ||
+                (cachedPlayer != null && cachedPlayerTransform != null && cachedDefaultActor.gameObject != cachedPlayer.gameObject))
+            {
+                cachedDefaultActor = KitchenActor.DefaultActor;
+            }
+            return cachedDefaultActor;
+        }
+        private static float DistanceToStation(Transform stationTr, Vector2 playerPos, Collider2D col)
+        {
+            if (stationTr == null) return float.MaxValue;
+            if (col != null && col.enabled)
+                return Vector2.Distance(playerPos, col.ClosestPoint(playerPos));
+            return Vector2.Distance(playerPos, (Vector2)stationTr.position);
+        }
+        private static Sprite ResolveIngredientIcon(IngredientSO ingredient)
+        {
+            if (ingredient == null) return null;
+            if (ingredient.icon != null) return ingredient.icon;
+            if (string.IsNullOrEmpty(ingredient.ingredientID)) return null;
+            if (ingredientIconCache.TryGetValue(ingredient.ingredientID, out var cached) && cached != null) return cached;
+            var canonical = Resources.Load<IngredientSO>("Ingredients/" + ingredient.ingredientID);
+            var icon = canonical != null ? canonical.icon : null;
+            if (icon != null) ingredientIconCache[ingredient.ingredientID] = icon;
+            return icon;
+        }
+        public void Close(){EscapeRouter.Unregister(this);if(view!=null && view.activeSelf){UIInputFocusGuard.KitchenClosed();view.SetActive(false);}targetStation=null;targetAppliance=null;selectedRecipe=null;operations.Clear();cachedStationColliderResolved=false;}
         private void Update()
         {
             if(view!=null&&view.activeSelf&&UIInputFocusGuard.KitchenBackPressed){Close();return;}
             if(view==null||!view.activeSelf)return;
+            if(UIInputFocusGuard.IsPhoneBlockingWorld){Close();return;}
             if(targetStation==null&&targetAppliance==null){Close();return;}
+            var player = ResolveCachedPlayer();
+            if (player != null)
+            {
+                Transform stationTr = targetStation != null ? targetStation.transform : targetAppliance.transform;
+                if (stationTr != null && cachedPlayerTransform != null)
+                {
+                    Vector2 playerPos = cachedPlayerTransform.position;
+                    Collider2D stationCollider = ResolveStationCollider(stationTr);
+                    bool farFromStation = DistanceToStation(stationTr, playerPos, stationCollider) > MaxStationDistance;
+                    bool movedAway = !hasOpenPlayerPosition || Vector2.Distance(playerPos, openPlayerPosition) > MinPlayerMoveAwayDistance;
+                    if (farFromStation && movedAway)
+                    {
+                        Close();
+                        return;
+                    }
+                }
+            }
             // H-16: el panel de progreso puede permanecer abierto durante la preparación.
             if(targetAppliance!=null?targetAppliance.State!=StationState.Idle:targetStation.currentState!=StationState.Idle&&targetStation.currentState!=StationState.Preparing){Close();return;}
             FitToSafeArea();
@@ -458,9 +563,21 @@ namespace VillaDelChef.UI
                     int index=recipes.FindIndex(r=>r.recipeID==selectedID || (reheatID != null && r.recipeID == reheatID));
                     if(index>=0){selectedIndex=index;selectedRecipe=recipes[index];}
                 }
+                else if (targetStation != null && menuSource != null)
+                {
+                    var prevSelected = selectedRecipe;
+                    int prevIndex = selectedIndex;
+                    SortMenu();
+                    selectedIndex = RecipeMenuOrdering.ResolveSelectionIndex(recipes, prevSelected, prevIndex);
+                    selectedRecipe = selectedIndex >= 0 && selectedIndex < recipes.Count ? recipes[selectedIndex] : null;
+                    if (stripContent != null)
+                    {
+                        BuildStripItems(stationImage != null ? stationImage.sprite : null);
+                    }
+                }
                 RenderSelectedRecipe();
             }
-            var actor = KitchenActor.DefaultActor;
+            var actor = ResolveDefaultActorCached();
             string role = actor != null ? actor.Role : null;
             string status = actor != null ? actor.Status : null;
             if (actorLabel == null || role != lastRole || status != lastStatus)
@@ -586,7 +703,7 @@ namespace VillaDelChef.UI
             return loaded;
         }
         private List<RecipeSO> menuSource;
-        private HashSet<string> favorites;
+        private HashSet<string> favorites = new HashSet<string>();
 
         private void SortMenu()
         {
@@ -612,7 +729,7 @@ namespace VillaDelChef.UI
         private void AddFavorite(RectTransform tile, RecipeSO recipe)
         {
             if (targetAppliance != null || string.IsNullOrEmpty(recipe.recipeID)) return;
-            bool pinned = favorites.Contains(recipe.recipeID);
+            bool pinned = favorites != null && favorites.Contains(recipe.recipeID);
             var disc = K.Shape(tile, "Favorite", tile.sizeDelta.x - 22, 22, 44, 44,
                 KitchenGlyph.Disc, new Color(0.14f, 0.09f, 0.06f, 0.95f));
             disc.raycastTarget = true;
@@ -741,7 +858,7 @@ namespace VillaDelChef.UI
             if(selectedRecipe==null){dishImage.enabled=false;start.interactable=false;startLabel.text="Sin recetas";clock.text="";RefreshMobileContent();return;}
             var recipe=selectedRecipe;bool preparing=targetStation!=null&&targetStation.currentState==StationState.Preparing;
             string preparingName=targetStation!=null&&targetStation.currentRecipe!=null?targetStation.currentRecipe.recipeName:recipe.recipeName;
-            guideText.text=preparing?$"Preparación en curso de {preparingName}. Cierra el panel para tocar los pasos sobre la estación.":$"Vamos a preparar {recipe.recipeName}. Revisa los ingredientes y toca ¡Comenzar!";dishImage.sprite=recipe.finishedDishSprite!=null?recipe.finishedDishSprite:recipe.icon;dishImage.enabled=dishImage.sprite!=null;
+            guideText.text=preparing?$"Preparación en curso de {preparingName}. Cierra el panel para tocar los pasos sobre la estación.":$"{PrepareLine(recipe.recipeName)}. Revisa los ingredientes y toca ¡Comenzar!";dishImage.sprite=recipe.finishedDishSprite!=null?recipe.finishedDishSprite:recipe.icon;dishImage.enabled=dishImage.sprite!=null;
             int count=recipe.requiredIngredients!=null?recipe.requiredIngredients.Count:0;
             // Scroll keeps every ingredient reachable without compressing circles into illegible dots.
             var viewport=K.Rect(ingredients,"IngredientViewport",245,326,400,330);viewport.gameObject.AddComponent<RectMask2D>();
@@ -754,7 +871,7 @@ namespace VillaDelChef.UI
                 int stock=InventoryManager.Instance!=null?InventoryManager.Instance.GetItemCount(req.ingredient.ingredientID):0;bool enough=stock>=req.amount;
                 float y=80+i*IngredientRowHeight;
                 var circle=K.CircleButton(content,"Ingredient_"+i,117,y,140,()=>ShowIngredient(req),enough?new Color(0.48f,0.76f,0.18f):new Color(0.85f,0.32f,0.24f));circle.transition=Selectable.Transition.None;
-                K.Image(circle.transform,"IngredientIcon",70,70,112,112,req.ingredient.icon);
+                K.Image(circle.transform,"IngredientIcon",70,70,112,112,ResolveIngredientIcon(req.ingredient));
                 K.Text(content,"Quantity_"+i,248,y+49,112,45,$"{stock}/{req.amount}",32,enough?new Color(0.59f,0.9f,0.26f):new Color(1,0.58f,0.42f));
                 K.Text(content,"IngredientName_"+i,135,y+86,260,28,req.ingredient.ingredientName,16,K.Cream);
                 if(enough)K.Shape(content,"Check_"+i,188,y+35,51,51,KitchenGlyph.Check,new Color(0.5f,0.85f,0.17f));
@@ -762,7 +879,10 @@ namespace VillaDelChef.UI
                 arrow.rectTransform.localRotation=Quaternion.Euler(0,0,count<=2?(i==0?-22:12):0);
             }
             if(IngredientContentHeight(count)>330)K.Text(ingredients,"MoreIngredients",220,506,350,27,$"{count} ingredientes · Desliza para ver todos",15,K.Cream);
-            K.Text(recipeDetail,"RecipeName",1100,268,350,60,recipe.recipeName,30,K.Cream);
+            var recipeNameText = K.Text(recipeDetail,"RecipeName",1100,268,350,60,recipe.recipeName,30,K.Cream);
+            recipeNameText.resizeTextForBestFit = true;
+            recipeNameText.resizeTextMinSize = 16;
+            recipeNameText.resizeTextMaxSize = recipeNameText.fontSize;
             int stars=Stars(recipe);
             ApplianceOperation selectedOperation=null;if(targetAppliance!=null)operations.TryGetValue(recipe,out selectedOperation);
             bool hasMastery=selectedOperation==null||selectedOperation.kind==ApplianceOperationKind.Craft;
@@ -916,7 +1036,7 @@ namespace VillaDelChef.UI
                 var req=requirement;
                 int stock=InventoryManager.Instance!=null?InventoryManager.Instance.GetItemCount(req.ingredient.ingredientID):0;
                 var row=MobileCard("Ingredient_"+count,76);
-                MobileImage(row,"Icon",10,10,56,56,req.ingredient.icon);
+                MobileImage(row,"Icon",10,10,56,56,ResolveIngredientIcon(req.ingredient));
                 var caption=MobileText(row,"IngredientName",17,true);caption.text=req.ingredient.ingredientName;
                 MobilePlace(caption.rectTransform,80,10,width-216,56);
                 float rowHeight=Mathf.Max(76,Mathf.Ceil(caption.preferredHeight)+20);
@@ -989,6 +1109,29 @@ namespace VillaDelChef.UI
             var size=rect.gameObject.AddComponent<LayoutElement>();size.layoutPriority=1;size.minHeight=height;size.preferredHeight=height;size.flexibleHeight=0;
             return rect;
         }
+        /// <summary>Evita "Vamos a preparar Preparar Chicharrón": hay recetas que ya empiezan con verbo.</summary>
+        private static readonly string[] PrepareVerbs =
+            { "preparar", "amasar", "asar", "cocer", "cortar", "dorar", "guisar", "partir", "freír", "hornear" };
+
+        /// <summary>Nombre del plato sin el verbo de la receta: "Preparar Chicharrón" → "Chicharrón".</summary>
+        public static string DishTitle(string recipeName)
+        {
+            string name = (recipeName ?? string.Empty).Trim();
+            int space = name.IndexOf(' ');
+            if (space <= 0 || System.Array.IndexOf(PrepareVerbs, name.Substring(0, space).ToLowerInvariant()) < 0) return name;
+            name = name.Substring(space + 1).Trim();
+            return name.Length > 0 ? char.ToUpperInvariant(name[0]) + name.Substring(1) : name;
+        }
+
+        public static string PrepareLine(string recipeName)
+        {
+            string name = (recipeName ?? string.Empty).Trim();
+            int space = name.IndexOf(' ');
+            string first = space > 0 ? name.Substring(0, space).ToLowerInvariant() : string.Empty;
+            bool verb = System.Array.IndexOf(PrepareVerbs, first) >= 0;
+            return verb ? "Vamos a " + char.ToLowerInvariant(name[0]) + name.Substring(1) : "Vamos a preparar " + name;
+        }
+
         private Text MobileTextCard(string name,string caption,int size,float minHeight,bool title=false)
         {
             var card=MobileCard(name,minHeight);var text=MobileText(card,"Label",size,title);text.text=caption;
@@ -1001,7 +1144,7 @@ namespace VillaDelChef.UI
         {
             var rect=MobileRect(parent,name,0,0,100,48);var image=MobileSkin(rect,sprite,true);
             var button=rect.gameObject.AddComponent<Button>();button.targetGraphic=image;button.onClick.AddListener(action);
-            var text=MobileText(rect,"Label",16,true);text.text=caption;text.color=UIDesignTheme.ColorTextDark;text.alignment=TextAnchor.MiddleCenter;
+            var text=MobileText(rect,"Label",16,true);text.text=caption;text.color=UIDesignTheme.TextOn(sprite);text.alignment=TextAnchor.MiddleCenter;
             text.rectTransform.anchorMin=Vector2.zero;text.rectTransform.anchorMax=Vector2.one;
             text.rectTransform.offsetMin=new Vector2(10,6);text.rectTransform.offsetMax=new Vector2(-10,-6);
             UIFontHelper.SetupButton(button);return button;

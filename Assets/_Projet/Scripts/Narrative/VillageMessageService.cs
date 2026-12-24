@@ -55,6 +55,7 @@ namespace VillaDelChef.Narrative
         private long _currentDayTracked = -1;
         private SaveManager _boundSaveManager;
         private RestaurantOperatingManager _boundOperatingManager;
+        private bool _hasHydratedFromSave = false;
 
         // Plantillas de mensajes por tipo de remitente y condición
         private readonly Dictionary<string, List<string>> _merchantTemplates = new Dictionary<string, List<string>>();
@@ -95,13 +96,14 @@ namespace VillaDelChef.Narrative
             SaveManager manager = SaveManager.Instance;
             if (_boundSaveManager == manager)
             {
-                if (manager != null && manager.CurrentSave != null && _messages.Count == 0)
+                if (manager != null && manager.CurrentSave != null && !_hasHydratedFromSave && _messages.Count == 0)
                     OnLoadGame(manager.CurrentSave);
                 return;
             }
 
             UnbindSaveLifecycle();
             _boundSaveManager = manager;
+            _hasHydratedFromSave = false;
             if (_boundSaveManager == null) return;
 
             _boundSaveManager.OnSaveGame += OnSaveGame;
@@ -201,6 +203,7 @@ namespace VillaDelChef.Narrative
         private void HandleSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
         {
             RebindOperatingManager();
+            BindSaveLifecycle();
         }
 
         private void RebindOperatingManager()
@@ -846,6 +849,7 @@ namespace VillaDelChef.Narrative
             }
 
             _messages.Clear();
+            _hasHydratedFromSave = true;
             if (data.villageMessages != null)
             {
                 var knownIds = new HashSet<string>();

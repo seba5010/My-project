@@ -1,0 +1,2 @@
+07:22 inicia AUDIT_SALIDA_CIUDAD intento 1
+07:31 termina AUDIT_SALIDA_CIUDAD (exit=0)

@@ -221,6 +221,18 @@ namespace VillaDelChef.Building
             cells[x, y].isWalkable = true;
         }
 
+        public void UnblockDoorwayCell(int x, int y)
+        {
+            if (!IsInsideGrid(x, y)) return;
+            cells[x, y].isStaticObstacle = false;
+            cells[x, y].isWalkable = true;
+            cells[x, y].isUnlocked = true;
+            if (cells[x, y].zone == ZoneType.Exterior)
+            {
+                cells[x, y].zone = ZoneType.Dining;
+            }
+        }
+
         private void BlockStaticWall(int x, int y)
         {
             if (!IsInsideGrid(x, y)) return;
@@ -262,7 +274,7 @@ namespace VillaDelChef.Building
                 {
                     if (!IsInsideGrid(x, y)) return false;
                     GridCell cell = cells[x, y];
-                    if (!cell.isUnlocked) return false;
+                    if (!cell.isUnlocked || cell.isStaticObstacle) return false;
                     if (cell.occupyingObject != null && cell.occupyingObject != ignoreObject)
                     {
                         return false;
@@ -331,7 +343,110 @@ namespace VillaDelChef.Building
         public bool IsWalkable(int x, int y)
         {
             if (!IsInsideGrid(x, y)) return false;
-            return cells[x, y].isWalkable;
+            return cells[x, y].isWalkable && cells[x, y].isUnlocked;
+        }
+
+        /// <summary>
+        /// Verifica si una celda es válida, desbloqueada, transitable y (si se exige) interior.
+        /// La transitabilidad ya la codifica <see cref="GridCell.isWalkable"/>, por lo que una celda
+        /// transitable con objeto no bloqueante (p. ej. puertas) sigue siendo válida para un personaje.
+        /// </summary>
+        public bool IsCellFreeForCharacter(int x, int y, bool requireInterior = true)
+        {
+            if (!IsInsideGrid(x, y) || cells == null) return false;
+            GridCell cell = cells[x, y];
+            if (cell == null || !cell.isUnlocked || cell.isStaticObstacle || !cell.isWalkable) return false;
+            if (requireInterior)
+            {
+                if (cell.zone == ZoneType.Exterior) return false;
+                // La franja heredada de mercado (fuera del edificio en 02_Restaurant) no es interior.
+                if (cell.zone == ZoneType.Market && marketBounds.Contains(new Vector2Int(x, y))) return false;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Busca por BFS la celda libre más cercana a <paramref name="origin"/>.
+        /// </summary>
+        public bool TryFindNearestFreeCell(Vector2Int origin, out Vector2Int freeCell)
+        {
+            if (cells == null)
+            {
+                freeCell = origin;
+                return false;
+            }
+
+            Vector2Int clamped = new Vector2Int(
+                Mathf.Clamp(origin.x, 0, Mathf.Max(0, gridWidth - 1)),
+                Mathf.Clamp(origin.y, 0, Mathf.Max(0, gridHeight - 1)));
+
+            if (TryFindNearestFreeCellPass(clamped, requireInterior: true, out freeCell))
+                return true;
+
+            freeCell = clamped;
+            return false;
+        }
+
+        private bool TryFindNearestFreeCellPass(Vector2Int origin, bool requireInterior, out Vector2Int freeCell)
+        {
+            if (IsCellFreeForCharacter(origin.x, origin.y, requireInterior))
+            {
+                freeCell = origin;
+                return true;
+            }
+
+            Queue<Vector2Int> queue = new Queue<Vector2Int>();
+            HashSet<Vector2Int> visited = new HashSet<Vector2Int>();
+            queue.Enqueue(origin);
+            visited.Add(origin);
+
+            Vector2Int[] dirs = { Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left };
+            int maxIterations = Mathf.Max(1, gridWidth * gridHeight);
+            int iterations = 0;
+
+            while (queue.Count > 0 && iterations++ < maxIterations)
+            {
+                Vector2Int current = queue.Dequeue();
+                for (int i = 0; i < dirs.Length; i++)
+                {
+                    Vector2Int next = current + dirs[i];
+                    if (!IsInsideGrid(next.x, next.y) || visited.Contains(next)) continue;
+                    if (IsCellFreeForCharacter(next.x, next.y, requireInterior))
+                    {
+                        freeCell = next;
+                        return true;
+                    }
+                    visited.Add(next);
+                    queue.Enqueue(next);
+                }
+            }
+
+            freeCell = origin;
+            return false;
+        }
+
+        /// <summary>
+        /// Si el actor está sobre un muro, mueble, celda bloqueada o exterior, lo mueve a la celda libre más cercana.
+        /// </summary>
+        public bool EnsureActorOnFreeCell(Transform actorTransform)
+        {
+            if (actorTransform == null || cells == null) return false;
+            Vector2Int currentCell = WorldToGrid(actorTransform.position);
+            if (IsCellFreeForCharacter(currentCell.x, currentCell.y, requireInterior: true))
+                return false;
+
+            if (!TryFindNearestFreeCell(currentCell, out Vector2Int freeCell))
+                return false;
+
+            Vector3 worldPos = GridToWorld(freeCell);
+            actorTransform.position = worldPos;
+            Rigidbody2D rb = actorTransform.GetComponent<Rigidbody2D>();
+            if (rb != null)
+            {
+                rb.position = worldPos;
+                rb.linearVelocity = Vector2.zero;
+            }
+            return true;
         }
 
         public ZoneType GetZoneAt(int x, int y)

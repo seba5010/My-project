@@ -1,0 +1,2 @@
+06:55 inicia AUDIT_CONGELAR_8 intento 1
+07:17 termina AUDIT_CONGELAR_8 (exit=0)

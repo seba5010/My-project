@@ -1,0 +1,75 @@
+<template>
+  <style>@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Fredoka',sans-serif;font-weight:700}
+.abs{position:absolute}
+.pix{image-rendering:pixelated}
+.stroke{color:#fff4dc;-webkit-text-stroke:16px #3b2418;paint-order:stroke fill;text-shadow:0 10px 0 #24140b;line-height:1}
+
+#root{background:linear-gradient(#6fb7c9,#cfe8d6 70%,#8fb56a 70%,#6f9a4c)}
+</style>
+  <div id="root" data-composition-id="lineup" data-width="1920" data-height="1080" data-duration="6.0" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="lu-group" class="clip abs" data-start="0" data-duration="6.0" data-track-index="0" style="inset:0"><img id="lu0" class="abs pix" src="assets/chibi/seba_cheer.png" style="left:71px;top:250px;width:230px;height:230px;z-index:3"><img id="lu1" class="abs pix" src="assets/chibi/andrea_cheer.png" style="left:243px;top:250px;width:230px;height:230px;z-index:3"><img id="lu2" class="abs pix" src="assets/chibi/juan_cheer.png" style="left:415px;top:250px;width:230px;height:230px;z-index:3"><img id="lu3" class="abs pix" src="assets/chibi/millaray_cheer.png" style="left:587px;top:250px;width:230px;height:230px;z-index:3"><img id="lu4" class="abs pix" src="assets/chibi/nico_cheer.png" style="left:759px;top:250px;width:230px;height:230px;z-index:3"><img id="lu5" class="abs pix" src="assets/chibi/conny_cheer.png" style="left:931px;top:250px;width:230px;height:230px;z-index:3"><img id="lu6" class="abs pix" src="assets/chibi/mario_cheer.png" style="left:1103px;top:250px;width:230px;height:230px;z-index:3"><img id="lu7" class="abs pix" src="assets/chibi/tori_cheer.png" style="left:1275px;top:250px;width:230px;height:230px;z-index:3"><img id="lu8" class="abs pix" src="assets/chibi/rafa_cheer.png" style="left:1447px;top:250px;width:230px;height:230px;z-index:3"><img id="lu9" class="abs pix" src="assets/chibi/dafne_cheer.png" style="left:1619px;top:250px;width:230px;height:230px;z-index:3"><img id="lu10" class="abs pix" src="assets/chibi/camilo_cheer.png" style="left:157px;top:480px;width:230px;height:230px;z-index:2"><img id="lu11" class="abs pix" src="assets/chibi/dana_cheer.png" style="left:329px;top:480px;width:230px;height:230px;z-index:2"><img id="lu12" class="abs pix" src="assets/chibi/carlos_cheer.png" style="left:501px;top:480px;width:230px;height:230px;z-index:2"><img id="lu13" class="abs pix" src="assets/chibi/erin_cheer.png" style="left:673px;top:480px;width:230px;height:230px;z-index:2"><img id="lu14" class="abs pix" src="assets/chibi/zack_cheer.png" style="left:845px;top:480px;width:230px;height:230px;z-index:2"><img id="lu15" class="abs pix" src="assets/chibi/amaro_cheer.png" style="left:1017px;top:480px;width:230px;height:230px;z-index:2"><img id="lu16" class="abs pix" src="assets/chibi/benja_bacaba_cheer.png" style="left:1189px;top:480px;width:230px;height:230px;z-index:2"><img id="lu17" class="abs pix" src="assets/chibi/alex_cheer.png" style="left:1361px;top:480px;width:230px;height:230px;z-index:2"><img id="lu18" class="abs pix" src="assets/chibi/bastian_cheer.png" style="left:1533px;top:480px;width:230px;height:230px;z-index:2"><img id="lu19" class="abs pix" src="assets/chibi/belial_cheer.png" style="left:157px;top:710px;width:230px;height:230px;z-index:1"><img id="lu20" class="abs pix" src="assets/chibi/andres_arica_cheer.png" style="left:329px;top:710px;width:230px;height:230px;z-index:1"><img id="lu21" class="abs pix" src="assets/chibi/diego_serena_cheer.png" style="left:501px;top:710px;width:230px;height:230px;z-index:1"><img id="lu22" class="abs pix" src="assets/chibi/diego_vallenar_cheer.png" style="left:673px;top:710px;width:230px;height:230px;z-index:1"><img id="lu23" class="abs pix" src="assets/chibi/duvan_cheer.png" style="left:845px;top:710px;width:230px;height:230px;z-index:1"><img id="lu24" class="abs pix" src="assets/chibi/jorge_cheer.png" style="left:1017px;top:710px;width:230px;height:230px;z-index:1"><img id="lu25" class="abs pix" src="assets/chibi/maty_hermano_cheer.png" style="left:1189px;top:710px;width:230px;height:230px;z-index:1"><img id="lu26" class="abs pix" src="assets/chibi/mauricio_cheer.png" style="left:1361px;top:710px;width:230px;height:230px;z-index:1"><img id="lu27" class="abs pix" src="assets/chibi/sebas_cheer.png" style="left:1533px;top:710px;width:230px;height:230px;z-index:1"></div>
+    <div id="lu-t" class="clip abs stroke" data-start="0.4" data-duration="5.6" data-track-index="1" style="left:0;top:60px;width:1920px;text-align:center;font-size:140px;z-index:6">¡TODOS A LA COCINA!</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.from("#lu0",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},0.12);
+    tl.to("#lu0",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.6);
+    tl.from("#lu1",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},0.2);
+    tl.to("#lu1",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.85);
+    tl.from("#lu2",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},0.28);
+    tl.to("#lu2",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.6);
+    tl.from("#lu3",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},0.36);
+    tl.to("#lu3",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.85);
+    tl.from("#lu4",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},0.44);
+    tl.to("#lu4",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.6);
+    tl.from("#lu5",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},0.52);
+    tl.to("#lu5",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.85);
+    tl.from("#lu6",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},0.6);
+    tl.to("#lu6",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.6);
+    tl.from("#lu7",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},0.68);
+    tl.to("#lu7",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.85);
+    tl.from("#lu8",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},0.76);
+    tl.to("#lu8",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.6);
+    tl.from("#lu9",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},0.84);
+    tl.to("#lu9",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.85);
+    tl.from("#lu10",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},0.92);
+    tl.to("#lu10",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.6);
+    tl.from("#lu11",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},1.0);
+    tl.to("#lu11",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.85);
+    tl.from("#lu12",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},1.08);
+    tl.to("#lu12",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.6);
+    tl.from("#lu13",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},1.16);
+    tl.to("#lu13",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.85);
+    tl.from("#lu14",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},1.24);
+    tl.to("#lu14",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.6);
+    tl.from("#lu15",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},1.32);
+    tl.to("#lu15",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.85);
+    tl.from("#lu16",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},1.4);
+    tl.to("#lu16",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.6);
+    tl.from("#lu17",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},1.48);
+    tl.to("#lu17",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.85);
+    tl.from("#lu18",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},1.56);
+    tl.to("#lu18",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.6);
+    tl.from("#lu19",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},1.64);
+    tl.to("#lu19",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.85);
+    tl.from("#lu20",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},1.72);
+    tl.to("#lu20",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.6);
+    tl.from("#lu21",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},1.8);
+    tl.to("#lu21",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.85);
+    tl.from("#lu22",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},1.88);
+    tl.to("#lu22",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.6);
+    tl.from("#lu23",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},1.96);
+    tl.to("#lu23",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.85);
+    tl.from("#lu24",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},2.04);
+    tl.to("#lu24",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.6);
+    tl.from("#lu25",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},2.12);
+    tl.to("#lu25",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.85);
+    tl.from("#lu26",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},2.2);
+    tl.to("#lu26",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.6);
+    tl.from("#lu27",{y:420,scale:0.3,duration:0.3,ease:"back.out(2)"},2.28);
+    tl.to("#lu27",{y:-18,duration:0.25,yoyo:true,repeat:6,ease:"sine.inOut"},2.85);
+    tl.from("#lu-t", { y: -200, duration: 0.35, ease: "back.out(2)" }, 0.4);
+    window.__timelines["lineup"] = tl;
+  </script>
+</template>

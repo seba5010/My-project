@@ -104,19 +104,27 @@ namespace VillaDelChef.Cooking
                 return result;
             }
             bool wash=Object.GetComponent<WashStation>()!=null,micro=Object.GetComponent<MicrowaveStation>()!=null,cold=Object.GetComponent<ColdStorageStation>()!=null;
+            var storeCandidates = cold && InventoryManager.Instance != null ? new Dictionary<string, IngredientSO>() : null;
+            IReadOnlyDictionary<string, int> rawStock = storeCandidates != null ? InventoryManager.Instance.GetAllItems() : null;
             foreach(var ing in Resources.LoadAll<IngredientSO>("Ingredients"))
             {
                 if(ing==null)continue;
                 if(wash&&ing.washedVariant!=null&&ing.washedVariant!=ing&&!HasConversion(result,ing,ing.washedVariant))result.Add(Convert("wash",ing,ing.washedVariant,ApplianceOperationKind.Wash,ProductionAction.Wash,3));
                 if((micro||cold&&IsFreezer)&&ing.preservationState==PreservationState.Congelado&&(ing.thawedVariant!=null||ing.previousStage!=null))result.Add(Convert("defrost",ing,(ing.thawedVariant != null ? ing.thawedVariant:ing.previousStage),ApplianceOperationKind.Defrost,ProductionAction.Defrost,micro?1.4f:8));
                 if(cold&&IsFreezer&&ing.preservationState!=PreservationState.Congelado&&ing.frozenVariant!=null&&ing.frozenVariant!=ing&&!HasConversion(result,ing,ing.frozenVariant))result.Add(Convert("freeze",ing,ing.frozenVariant,ApplianceOperationKind.Freeze,ProductionAction.Freeze,8));
-                if(cold&&InventoryManager.Instance!=null&&InventoryManager.Instance.GetItemCount(ing.ingredientID)>0)
-                    result.Add(new ApplianceOperation{id="store:"+ing.ingredientID,name=(IsFreezer?"Congelar y guardar ":"Guardar en frío ")+ing.ingredientName,kind=ApplianceOperationKind.StoreIngredient,action=IsFreezer?ProductionAction.Freeze:ProductionAction.Store,input=ing,output=ing,frozen=IsFreezer,seconds=0,requirements=One(ing)});
+                if(storeCandidates!=null&&InventoryManager.Instance.GetItemCount(ing.ingredientID)>0)
+                {
+                    string norm = InventoryManager.NormalizeItemID(ing.ingredientID);
+                    if(!string.IsNullOrEmpty(norm)&&(!storeCandidates.ContainsKey(norm)||(rawStock!=null&&rawStock.ContainsKey(ing.ingredientID))))
+                        storeCandidates[norm]=ing;
+                }
             }
+            if(storeCandidates!=null)foreach(var ing in storeCandidates.Values)
+                result.Add(new ApplianceOperation{id="store:"+ing.ingredientID,name=(IsFreezer?"Congelar y guardar ":"Guardar en frío ")+ing.ingredientName,kind=ApplianceOperationKind.StoreIngredient,action=IsFreezer?ProductionAction.Freeze:ProductionAction.Store,input=ing,output=ing,frozen=IsFreezer,seconds=0,requirements=One(ing)});
             var preservation=PreservationManager.Instance;
             if(cold&&preservation!=null)foreach(var e in preservation.GetColdStorageItems())
             {
-                if(e==null||e.amount<1||e.isFrozen!=IsFreezer)continue;var ing=Resources.Load<IngredientSO>("Ingredients/"+e.itemID);if(ing==null)continue;
+                if(e==null||e.amount<1||e.isFrozen!=IsFreezer)continue;var ing=PreservationManager.ResolveIngredientByIdOrAlias(e.itemID);if(ing==null)continue;
                 result.Add(new ApplianceOperation{id="retrieve:"+e.itemID+":"+e.isFrozen,name="Retirar "+ing.ingredientName,kind=ApplianceOperationKind.RetrieveIngredient,action=ProductionAction.Retrieve,input=ing,output=ing,frozen=e.isFrozen,seconds=0});
             }
             if(micro&&preservation!=null)

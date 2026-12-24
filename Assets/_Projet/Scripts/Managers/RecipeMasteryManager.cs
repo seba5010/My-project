@@ -174,6 +174,30 @@ namespace VillaDelChef.Managers
             return SumStars(snapshot);
         }
 
+        internal static int StarsForSave(SaveData save, string recipeID)
+        {
+            if (string.IsNullOrEmpty(recipeID)) return 0;
+            if (_instance != null && ReferenceEquals(_instance.loadedSave, save))
+                return _instance.GetStars(recipeID);
+            var snapshot = new Dictionary<string, RecipeMasteryRecord>();
+            ReadRecords(save, snapshot);
+            return snapshot.TryGetValue(recipeID, out var rec) && rec != null ? rec.masteryStars : 0;
+        }
+
+        internal static int MasteredCountForSave(SaveData save)
+        {
+            if (_instance != null && ReferenceEquals(_instance.loadedSave, save))
+                return _instance.GetMasteredRecipesCount();
+            var snapshot = new Dictionary<string, RecipeMasteryRecord>();
+            ReadRecords(save, snapshot);
+            int count = 0;
+            foreach (var kvp in snapshot)
+            {
+                if (kvp.Value != null && kvp.Value.masteryStars >= 5) count++;
+            }
+            return count;
+        }
+
         /// <summary>
         /// Calcula la cantidad de estrellas (0 a 5) basada en los umbrales acumulados canónicos.
         /// </summary>

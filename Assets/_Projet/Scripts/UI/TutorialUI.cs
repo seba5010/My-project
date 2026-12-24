@@ -14,6 +14,17 @@ namespace VillaDelChef.UI
     {
         public static TutorialUI Instance { get; private set; }
 
+        /// <summary>True si el cartel del tutorial está visible en pantalla.</summary>
+        public static bool IsPanelShowing
+        {
+            get
+            {
+                var ui = Instance;
+                if (ui == null || !ui.isActiveAndEnabled || ui.panelRoot == null || !ui.panelRoot.activeInHierarchy) return false;
+                return ui.canvasGroup == null || ui.canvasGroup.alpha > 0.01f;
+            }
+        }
+
         [Header("UI Root & Elements")]
         public GameObject panelRoot;
         public Image panelBackground;
@@ -302,7 +313,7 @@ namespace VillaDelChef.UI
                 rootRT.anchorMin = new Vector2(0.5f, 1f);
                 rootRT.anchorMax = new Vector2(0.5f, 1f);
                 rootRT.pivot = new Vector2(0.5f, 1f);
-                rootRT.anchoredPosition = new Vector2(0f, -145f);
+                rootRT.anchoredPosition = new Vector2(0f, TopClearOffset());
             }
 
             // 1. Marco exterior de madera 9-slice
@@ -646,55 +657,49 @@ namespace VillaDelChef.UI
         }
 
         // Estático: RelocateIfOverlappingTarget corre cada frame con el panel visible
-        // y no debe asignar el arreglo de candidatos en cada llamada.
-        private static readonly (float anchorY, float posY)[] OverlapCandidates =
+        private float TopClearOffset()
         {
-            (1f, -145f),
-            (0f, 96f),
-            (1f, -16f),
-            (0f, 16f)
-        };
+            float scale = tutorialCanvas != null ? tutorialCanvas.scaleFactor : 0f;
+            return scale > 0f && scale < 1f ? -Mathf.Ceil(145f / scale) : -145f;
+        }
+
+        private float BottomClearOffset()
+        {
+            float scale = tutorialCanvas != null ? tutorialCanvas.scaleFactor : 0f;
+            return scale > 0f && scale < 1f ? Mathf.Ceil(96f / scale) : 96f;
+        }
 
         private void RelocateIfOverlappingTarget()
         {
             if (panelRoot == null) return;
             RectTransform rootRT = panelRoot.GetComponent<RectTransform>();
             if (rootRT == null) return;
+            float topOffset = TopClearOffset();
             RectTransform parentRT = rootRT.parent as RectTransform;
             if (parentRT == null)
             {
-                SetPanelAnchor(rootRT, 1f, -145f);
+                SetPanelAnchor(rootRT, 1f, topOffset);
                 return;
             }
-
-            if (!TryGetTargetLocalRect(parentRT, out Rect targetRect))
-            {
-                SetPanelAnchor(rootRT, 1f, -145f);
-                return;
-            }
-
-            Vector2 size = rootRT.rect.size;
-            if (size.x <= 0f || size.y <= 0f)
-            {
-                SetPanelAnchor(rootRT, 1f, -145f);
-                return;
-            }
-
-            // Candidatos en orden: arriba estándar, abajo sobre dock móvil, arriba pegado al borde, abajo pegado al borde.
-            var candidates = OverlapCandidates;
 
             Rect parentRect = parentRT.rect;
-            for (int i = 0; i < candidates.Length; i++)
+            Vector2 size = rootRT.rect.size;
+            // Si falta altura, mantener el panel dentro de su padre siempre que quepa.
+            float travel = Mathf.Max(0f, parentRect.height - size.y);
+            topOffset = Mathf.Max(topOffset, -travel);
+            float bottomOffset = BottomClearOffset();
+
+            // Solo cambiar de borde si se respetan ambas reservas del HUD.
+            if (size.x > 0f && size.y > 0f && travel >= bottomOffset - topOffset &&
+                TryGetTargetLocalRect(parentRT, out Rect targetRect) &&
+                ComputeCandidateLocalRect(parentRect, size, 1f, topOffset).Overlaps(targetRect) &&
+                !ComputeCandidateLocalRect(parentRect, size, 0f, bottomOffset).Overlaps(targetRect))
             {
-                Rect candidateRect = ComputeCandidateLocalRect(parentRect, size, candidates[i].anchorY, candidates[i].posY);
-                if (!candidateRect.Overlaps(targetRect))
-                {
-                    SetPanelAnchor(rootRT, candidates[i].anchorY, candidates[i].posY);
-                    return;
-                }
+                SetPanelAnchor(rootRT, 0f, bottomOffset);
+                return;
             }
 
-            SetPanelAnchor(rootRT, 1f, -145f);
+            SetPanelAnchor(rootRT, 1f, topOffset);
         }
 
         private static void SetPanelAnchor(RectTransform rootRT, float anchorY, float posY)

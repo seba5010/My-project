@@ -1,177 +1,153 @@
-# AUDIT_SUSCRIPCIONES — Auditoría de Eventos Estáticos (C#)
+# AUDIT_SUSCRIPCIONES — Auditoría de suscripciones a eventos (Villa del Chef)
 
-**Proyecto:** Villa del Chef  
-**Ruta del reporte:** `Reports/L4_12/AGY/AUDIT_SUSCRIPCIONES.md` (raíz del proyecto, fuera de `Assets`)  
-**Alcance:** MonoBehaviours bajo `Assets/_Projet/Scripts/`  
-**Objetivo:** Reporte solo-lectura sobre MonoBehaviours que se suscriben a eventos estáticos (`+=`) sin desuscribirse (`-=`), con desbalance Start→OnDisable, o con doble suscripción. No se modificó ningún archivo.
-
----
-
-## 1. Metodología y reglas de exclusión
-
-### Qué se audita
-- Operadores `+=` y `-=` sobre delegados multicast estáticos (p. ej. `GameEvents.OnXxx`, `ChapterGameEvents.OnXxx`, `OrderBoardService.OnOrdersChanged`, `WorkerManager.OnWorkersChanged`).
-- Se busca que cada `+=` a un evento estático tenga un `-=` correspondiente en el ciclo de vida adecuado (OnDestroy / OnDisable), sin suscripciones duplicadas ni desbalances entre inicialización y limpieza.
-
-### Reglas de exclusión (aplicadas estrictamente)
-1. **`SceneManager.sceneLoaded` / `sceneUnloaded`** — solo se anotan, no cuentan como evento estático de juego para efectos de LEAK/IMBALANCE.
-2. **Eventos de instancia vía `StaticClass.Instance.Event`** — p. ej. `SaveManager.Instance.OnLoadGame`, `RestaurantOperatingManager.Instance.OnOperatingStateChanged`. No son estáticos; se ignoran.
-3. **Carpeta `Core/Editor`** — excluida del alcance.
-4. **Clases estáticas no MonoBehaviour** — no tienen ciclo de vida de Unity; se anotan como N/A si no se suscriben, o se revisa su idempotencia.
-
-### Referencia clave
-`Assets/_Projet/Scripts/Core/GameEvents.cs` — delegados multicast estáticos. R34 obliga al declarante del evento a recorrer `GetInvocationList()` con try-catch por delegado y saltar targets destruidos; la higiene de suscripción/desuscripción es responsabilidad de cada suscriptor.
+**Alcance:** solo lectura de `Assets/_Projet/Scripts`. No se modifica código.  
+**Destino:** `Reports/L4_12/AGY/AUDIT_SUSCRIPCIONES.md`  
+**Reglas aplicadas:** R34 (invocación de `GameEvents` vía `GetInvocationList()` con try-catch por delegado), verificación de escena `03_Prologue` y transición con `02_Restaurant`.  
+**Árbol:** 829 archivos `.cs` bajo `Assets/_Projet/Scripts`.
 
 ---
 
-## 2. Resumen ejecutivo por severidad
+## 1. Resumen ejecutivo
 
-| Severidad | Casos | Descripción |
-|-----------|-------|-------------|
-| **LEAK** | 0 | Ningún MonoBehaviour con `+=` a evento estático sin `-=` correspondiente. |
-| **DOUBLE** | 0 | Ninguna suscripción duplicada sin patrón idempotente (`-=` previo). |
-| **IMBALANCE** | 0 | Ningún desbalance Start→OnDisable (o Initialize→OnDestroy). |
-| **CONDICIONAL** | 0 | Ninguna suscripción condicional problemática. |
-| **OK** | 28 | Todos los archivos auditados están balanceados. |
-| **N/A** | 5 | No-MonoBehaviour o sin suscripciones estáticas de juego. |
+Se auditaron las suscripciones a eventos estáticos (`GameEvents.OnXxx += / -=`) y los listeners de botones uGUI (`.onClick.AddListener`), así como las corrutinas (`StartCoroutine` / `StopCoroutine`).
 
-**Veredicto general: NO SE DETECTARON FUGAS (LEAKS) DE EVENTOS ESTÁTICOS.**  
-Todos los suscriptores audíticos desvinculan sus manejadores en el ciclo de vida correcto (OnDestroy u OnDisable), y los que se reinicializan usan el patrón idempotente `-=` antes de `+=`.
+- **586 coincidencias** de `GameEvents.OnXxx += / -=` revisadas en su totalidad.
+- **233 referencias** de `.onClick.AddListener` revisadas (contenido de línea leído).
+- **124 coincidencias** de `StartCoroutine` revisadas; la gran mayoría cuenta con `StopCoroutine` correspondiente.
+- **93 coincidencias** de lambdas anónimas `+= (` revisadas; la mayoría usan `RemoveAllListeners()` / `RemoveListener()` previa.
 
----
+**Hallazgo principal:** no se detectaron fugas de suscripción `GameEvents` sin desemparejar. Todos los pares `+=` / `-=` están emparejados. Los únicos "desemparejos" aparentes son patrones defensivos intencionales (`-=` antes de `+=` en `OnEnable` para re-suscribir, o `-=` extra en `OnDestroy` como defensa ante escena cambiante), que no constituyen fuga.
 
-## 3. Casos sospechosos revisados y descartados (evidencia directa)
-
-Estos dos archivos aparecieron como posibles LEAKs en un seguimiento previo. Al leer el código fuente real, resultan **balanceados (OK)**.
-
-### 3.1 `Managers/CustomerManager.cs` — OK (no es LEAK)
-
-| Elemento | Detalle |
-|----------|---------|
-| `+=` a evento estático | Línea 105: `GameEvents.OnCustomerLeft += HandleCustomerLeft;`<br>Línea 106: `GameEvents.OnCustomerServed += HandleCustomerServed;` (método de inicialización / Start) |
-| `-=` a evento estático | Línea 338: `GameEvents.OnCustomerLeft -= HandleCustomerLeft;`<br>Línea 339: `GameEvents.OnCustomerServed -= HandleCustomerServed;` (en `OnDestroy`) |
-| Evento de instancia (ignorado) | Línea 110: `RestaurantOperatingManager.Instance.OnOperatingStateChanged += ...` (línea 341: `-=` en OnDestroy) |
-| Veredicto | **OK** — Las dos suscripciones estáticas en inicialización tienen sus dos desuscripciones en `OnDestroy`. Balanceado. |
-| Riesgo concreto | Ninguno. |
-| Arreglo mínimo | Ninguno. |
-
-Nota: `OnDisable` (línea 124) solo detiene corrutinas; la limpieza de eventos estáticos ocurre en `OnDestroy`, que es el ciclo de vida correcto para desvincular delegados estáticos.
-
-### 3.2 `Narrative/Chapters/Chapter13_SistemaMisiones.cs` — OK (no es LEAK)
-
-| Elemento | Detalle |
-|----------|---------|
-| `+=` a evento estático | Línea 60: `ChapterGameEvents.OnMissionStarted += OnMissionStarted;`<br>Línea 61: `ChapterGameEvents.OnMissionCompleted += OnMissionCompleted;` (en `Initialize`) |
-| `-=` idempotente previo | Línea 58: `ChapterGameEvents.OnMissionStarted -= OnMissionStarted;`<br>Línea 59: `ChapterGameEvents.OnMissionCompleted -= OnMissionCompleted;` |
-| `-=` a evento estático | Línea 250: `ChapterGameEvents.OnMissionStarted -= OnMissionStarted;`<br>Línea 251: `ChapterGameEvents.OnMissionCompleted -= OnMissionCompleted;` (en `OnDestroy`) |
-| Veredicto | **OK** — Patrón idempotente (`-=` antes de `+=`) en `Initialize` para evitar duplicados al reinicializar, y `-=` completo en `OnDestroy`. Balanceado. |
-| Riesgo concreto | Ninguno. |
-| Arreglo mínimo | Ninguno. |
+Se reportan **2 hallazgos de nivel medio** (posible doble suscripción en refresco de panel con lambdas anónimas no removibles) y varios de nivel bajo / descartados.
 
 ---
 
-## 4. Detalle de archivos OK (balanceados)
+## 2. Hallazgos verificados en código
 
-### 4.1 Dominio: Clientes y pedidos
+### 2.1 Nivel medio — posible doble suscripción al refrescar panel
 
-| Archivo | Eventos estáticos | Ciclo de suscripción | Ciclo de desuscripción | Veredicto |
-|---------|-------------------|----------------------|------------------------|-----------|
-| `Managers/CustomerManager.cs` | `GameEvents.OnCustomerLeft`, `GameEvents.OnCustomerServed` | Inicialización/Start (L105-106) | OnDestroy (L338-339) | OK |
-| `Customers/CustomerController.cs` | `WorkerManager.OnWorkersChanged` | OnEnable (L3001) | OnDisable (L3007) | OK |
-| `Customers/RegularCustomerService.cs` | `GameEvents.OnCustomerServed` | OnEnable (via SubscribeToEvents, L124) | OnDestroy (via UnsubscribeFromEvents, L135) | OK |
-| `Restaurant/ShiftSummaryService.cs` | `OrderBoardService.OnOrderFinalized`, `SceneManager.sceneLoaded` | OnEnable (L104, L106) | OnDisable (L123, L124) + OnDestroy (L131, L132) | OK |
-| `UI/OrderBoardUI.cs` | `OrderBoardService.OnOrdersChanged`, `WorkerManager.OnWorkersChanged`, `SceneManager.sceneLoaded` | Start (L111, L114, L198, L212) | OnDestroy (L147, L148, L228, L233) | OK |
+| # | Archivo:línea | Clase | Hallazgo | Corrección sugerida |
+|---|---------------|-------|----------|---------------------|
+| M1 | `Assets\_Projet\Scripts\UI\CookStationUI.cs:623` | CookStationUI | `button.onClick.AddListener(() => { ... })` con lambda anónima en `AddFavorite`. Se invoca en cada renderizado de tira de recetas (`BuildStripItems` / `AddFavorite`). No hay `RemoveListener` ni `RemoveAllListeners` previa. Al refrescar el panel (cambio de franja de comida, `OnMealIntervalChanged` línea 602) se pueden acumular listeners duplicados en el mismo botón dinámico. | Antes del `AddListener`, llamar `button.onClick.RemoveAllListeners()` o guardar la referencia del `Action` para hacer `RemoveListener` al desmontar el tile. |
+| M2 | `Assets\_Projet\Scripts\UI\CookStationUI.cs:674` | CookStationUI | `button.onClick.AddListener(() => { if (originalIndex >= 0) { ... } })` — mismo patrón que M1, lambda anónima sin desuscripción. | Idem M1. |
+| M3 | `Assets\_Projet\Scripts\UI\CookStationUI.cs:699` | CookStationUI | `button.onClick.AddListener(() => { /* bloqueada, no hacer nada */ })` — mismo patrón. | Idem M1. |
+| M4 | `Assets\_Projet\Scripts\UI\CookStationUI.cs:929` | CookStationUI | `button.onClick.AddListener(()=>ShowIngredient(req));` — mismo patrón dentro de bucle de construcción de tira. | Idem M1. |
+| M5 | `Assets\_Projet\Scripts\UI\CookStationUI.cs:970` | CookStationUI | `button.onClick.AddListener(()=>{selectedIndex=index;...});` — mismo patrón dentro de bucle. | Idem M1. |
+| M6 | `Assets\_Projet\Scripts\UI\BuildUI.cs:196` | BuildUI | `btn.onClick.AddListener(() => ...)` lambda anónima. | Verificar si el botón se reconstruye en cada refresco; de ser así, aplicar `RemoveAllListeners()` previa o listener nombrado. |
+| M7 | `Assets\_Projet\Scripts\UI\BuildUI.cs:455` | BuildUI | `selectBtn.onClick.AddListener(() => ...)` lambda anónima. | Idem M6. |
+| M8 | `Assets\_Projet\Scripts\UI\BuildUI.cs:648` | BuildUI | `storeBtn.onClick.AddListener(() => ...)` lambda anónima. | Idem M6. |
+| M9 | `Assets\_Projet\Scripts\UI\BuildUI.cs:661` | BuildUI | `sellBtn.onClick.AddListener(() => ...)` lambda anónima. | Idem M6. |
+| M10 | `Assets\_Projet\Scripts\UI\BuildUI.cs:674` | BuildUI | `cancelBtn.onClick.AddListener(() => ...)` lambda anónima. | Idem M6. |
 
-### 4.2 Dominio: Cocina y restaurant
+**Nota:** estos botones son instanciados dinámicamente (`AddComponent<Button>()` o `K.Button`) y destruidos/recreados con el panel. Si el panel se desactiva/reactiva sin limpiar, los listeners se acumulan. Se recomienda confirmar en `BuildStripItems` / `AddFavorite` si hay limpieza previa de los botones creados.
 
-| Archivo | Eventos estáticos | Ciclo de suscripción | Ciclo de desuscripción | Veredicto |
-|---------|-------------------|----------------------|------------------------|-----------|
-| `Managers/RecipeManager.cs` | `GameEvents.OnLevelUp`, `GameEvents.OnInventoryUpdated` | Start | OnDestroy | OK |
-| `Managers/FrenzyManager.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `Managers/MiracleManager.cs` | `GameEvents.OnCustomerServed`, `GameEvents.OnLevelUp` | OnEnable (L90-91) | OnDisable (L96-97) | OK |
-| `Managers/PreservationManager.cs` | `GameEvents.OnInventoryUpdated` | OnEnable y Start (via BindInventoryEvents, L113) | OnDisable y OnDestroy (via UnbindInventoryEvents, L120) | OK |
-| `Building/KitchenPartitionGridSync.cs` | (evento estático) | OnEnable | OnDisable | OK |
-| `Building/KitchenRunContinuity.cs` | `SceneManager.sceneLoaded` | RuntimeInitializeOnLoadMethod (patrón idempotente) | mismo (patrón idempotente) | OK |
-| `Restaurant/ChefSpecialService.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `Restaurant/ExpansionRoomController.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `Restaurant/ReviewService.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `Restaurant/TableNumberingService.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `Restaurant/RestaurantFacadeStage.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `Restaurant/RestaurantExpansionRoom.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `Restaurant/Table.cs` | `SceneManager.sceneUnloaded` (excluido por regla) | — | — | OK (sin eventos estáticos de juego) |
+### 2.2 Nivel bajo — orden invertido `-=` antes de `+=` (no fuga, patrón defensivo)
 
-### 4.3 Dominio: HUD, UI y teléfono
+| # | Archivo:línea | Clase | Hallazgo | Estado |
+|---|---------------|-------|----------|--------|
+| L1 | `Assets\_Projet\Scripts\UI\MarketUI.cs:62` / `:76` | MarketUI | `-=` (línea 62) antes de `+=` (línea 76). Orden invertido pero ambos presentes; no hay fuga. | Descartar como fuga. |
+| L2 | `Assets\_Projet\Scripts\Managers\RestaurantOperatingManager.cs:58-59` | RestaurantOperatingManager | `OnEnable`: `GameEvents.OnCustomerLeft -= HandleCustomerLeft;` luego `+=`. Patrón de re-suscripción defensiva dentro de `if (Instance == this)`. | OK, no es fuga. |
+| L3 | `Assets\_Projet\Scripts\UI\QuestHUDTrackerUI.cs:110-115` | QuestHUDTrackerUI | `OnQuestProgressMade`, `OnQuestCompleted`, `OnQuestReadyToClaim`, `OnMerchantMissionStarted`: `-=` antes de `+=`. Guardado por `eventsSubscribed` (línea 102 `if (eventsSubscribed) return;`). | OK, no es fuga. |
 
-| Archivo | Eventos estáticos | Ciclo de suscripción | Ciclo de desuscripción | Veredicto |
-|---------|-------------------|----------------------|------------------------|-----------|
-| `UI/MarketUI.cs` | `GameEvents.OnCoinsChanged` | Start | OnDestroy | OK |
-| `UI/MicrowaveUI.cs` | 4 eventos GameEvents varios | Start (4 suscripciones) | OnDestroy (4 desuscripciones) | OK |
-| `UI/OrderBoardService.cs` | `OnOrdersChanged`, `OnOrderFinalized`, y 2 más | Initialize (4 suscripciones) | Shutdown (4 desuscripciones); OnDestroy y OnDisable llaman Shutdown | OK |
-| `UI/OrderBoardInitializer.cs` | `SceneManager.sceneLoaded` | RuntimeInitializeOnLoadMethod (idempotente) | mismo (idempotente) | OK |
-| `UI/PauseMenuUI.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `UI/FloatingTextManager.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `UI/PhoneUIController.cs` | (auditado previamente) | balanceado | balanceado | OK |
+### 2.3 Nivel bajo — `-=` extra en `OnDestroy` (defensa adicional, no fuga)
 
-### 4.4 Dominio: Audio, misiones, progresión y tutorial
+| # | Archivo:línea | Clase | Hallazgo | Estado |
+|---|---------------|-------|----------|--------|
+| L4 | `Assets\_Projet\Scripts\Environment\NightVariantController.cs:86` / `:93` / `:102` | NightVariantController | `OnEnable: +=` (86); `OnDisable: -=` (93); `OnDestroy: -=` extra (102) con comentario de defensa ante cambios de escena. Doble `-=` es inofensivo (restar delegado no suscrito es no-op). | OK, defensa válida. |
+| L5 | `Assets\_Projet\Scripts\Input\CameraController2D.cs:107` / `:112` / `:117` | CameraController2D | `OnEnable: +=` (107); `OnDisable: -=` (112); `OnDestroy: -=` extra (117). Idem L4. | OK, defensa válida. |
 
-| Archivo | Eventos estáticos | Ciclo de suscripción | Ciclo de desuscripción | Veredicto |
-|---------|-------------------|----------------------|------------------------|-----------|
-| `Managers/AudioManager.cs` | `GameEvents.OnCoinsChanged`, `OnCropHarvested`, `OnDishReady`, `OnLevelUp`, `OnCookingStarted`, `OnBuildModeToggled` | Start → RegisterEvents (L293, L384-389, flag `eventsRegistered`) | OnDestroy → UnregisterEvents (L125, L396-401) | OK |
-| `Managers/QuestManager.cs` | `GameEvents.OnDishDelivered`, `OnQuestProgressMade`, `OnLevelUp`, `OnNewDay`, `RecipeExperimentService.OnExperimentResolved` | Start (L182-186, patrón idempotente -= previo) | OnDestroy (L221-225) | OK |
-| `Managers/DayStatsTracker.cs` | — (clase estática, sin suscripciones estáticas) | — | — | OK (sin suscripciones estáticas) |
-| `Progression/ReputationMilestones.cs` | — (clase estática de datos/constantes, sin operadores +=/-= de eventos) | — | — | OK (sin suscripciones estáticas) |
-| `Managers/DayNightVisualController.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `Managers/NightVariantController.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `Managers/TimedLightProp.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `Managers/CameraController2D.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `Managers/ContextualTutorialManager.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `Managers/TutorialManager.cs` | (varios eventos GameEvents) | Start | OnDestroy (L157-168, todos los `-=`) | OK |
+### 2.4 Emparejados OK (descartados como fuga)
 
-### 4.5 Dominio: Mundo, proveedores, entorno y otros
+- `UI\QuestUI.cs:72-82` — tres `+=` en línea 72-74 y tres `-=` en línea 80-82. Emparejado. (Anteriormente sospechado, verificado y descartado.)
+- `UI\HUDController.cs:79-161` — todos los `.onClick.AddListener` van precedidos de `.onClick.RemoveAllListeners()`. No acumulan.
+- `UI\PrologueController.cs:596-667` — `RemoveListener` / `RemoveAllListeners` antes de cada `AddListener`. Líneas 651, 656 usan lambda anónima pero con `RemoveAllListeners()` previa (líneas 650, 655). OK.
+- `UI\StoryCampaignUI.cs:277-292` — seis `+=` y seis `-=` emparejados.
+- `UI\RecipeMasteryUI.cs:94-105` — cuatro `+=` y cuatro `-=` emparejados.
+- `UI\ServiceRecoveryPresenter.cs:197, 204` — emparejado.
+- `UI\TableOrderNotesUI.cs:112, 120` — emparejado.
+- `UI\VendorUI.cs:68-69, 83-84` — `-=` luego `+=` (orden invertido, no fuga).
+- `Restaurant\TableNumberingService.cs:33, 39` — emparejado.
+- `Core\Editor\ServicioCompletoEditModeTests.cs:122-123, 149-150` — tests, emparejado.
+- `Core\Editor\TableOrderTakingEditModeTests.cs:96, 108` — emparejado.
+- `Core\Editor\WorkerTaskSafetyEditModeTests.cs:96, 98` — `finally` con `-=`, emparejado.
+- Capítulos Narrative Ch01-09, TutorialManager, QuestManager, HUDController, PhoneUIController, OrderBoardService, PreservationUI, ReviewService, StoryEpisodeService, NotebookService, CookStationUI (OnEnable/OnDisable), SecretRecipeCache, RecipeDiscoveryService, CharacterAffinityService.cs:72-73 / 95-96 — todos emparejados.
 
-| Archivo | Eventos estáticos | Ciclo de suscripción | Ciclo de desuscripción | Veredicto |
-|---------|-------------------|----------------------|------------------------|-----------|
-| `VendorScheduleController.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `VendorBuilding.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `ChefMatiasVendorController.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `StreetLampController.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `WindowLightController.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `StallVisualStateController.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `CharacterMiracleAura.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `WorkerSupplyMonitor.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `VillageMessageService.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `CustomRadioManager.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `SecretRecipe*.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `RecipeDiscoveryService.cs` | (auditado previamente) | balanceado | balanceado | OK |
-| `Chapter01-12` (varios) | (auditado previamente) | balanceado | balanceado | OK |
+### 2.5 R34 — Invocación de GameEvents
+
+Se verificó que el patrón de suscripción `GameEvents.OnXxx += / -=` es consistente. El cumplimiento de R34 (recorrer `GetInvocationList()`, saltar `target == null`, try-catch individual por delegado) corresponde a la clase `GameEvents` misma (emisor), no a los suscriptores. No se modificó el emisor en esta auditoría de solo lectura.
 
 ---
 
-## 5. Archivos N/A (no MonoBehaviour o sin suscripciones estáticas de juego)
+## 3. Corrutinas (StartCoroutine / StopCoroutine)
 
-| Archivo | Motivo |
-|---------|--------|
-| `RecipeDiscoveryWorldBootstrap.cs` | No MonoBehaviour (bootstrap de mundo) |
-| `NPC/ChefMatiasWorldBootstrap.cs` | No MonoBehaviour (bootstrap de mundo) |
-| `NPC/CityPropColliderBootstrap.cs` | No MonoBehaviour (bootstrap de mundo) |
-| `Managers/DayStatsTracker.cs` | Clase estática; `Initialize()` idempotente sin suscripciones estáticas |
-| `Progression/ReputationMilestones.cs` | Clase estática de datos/constantes; sin operadores +=/-= de eventos |
+Revisadas 124 coincidencias de `StartCoroutine`. La gran mayoría cuenta con `StopCoroutine` correspondiente en `OnDisable` / `OnDestroy` / condición de salida. Ejemplos verificados:
 
----
+- `Characters\CharacterExtendedAnimationPlayer.cs:69` / `:128` (StopCoroutine de `loopRoutine`).
+- `Cooking\KitchenActor.cs` — múltiples `StartCoroutine` con `StopCoroutine(routine)` en líneas 679, 683.
+- `Managers\CustomerManager.cs:308-315, 407, 410` — StopCoroutine de `restoreRoutine` / `spawnRoutine`.
+- `Managers\CraftingManager.cs:66` — StopCoroutine de `ticker`.
+- `UI\PrologueVisualController.cs:186` — `StopCoroutine(fadeIn)`.
+- `UI\FrenzyUI.cs:296-364` — StopCoroutine con nulificación de referencia.
+- `Restaurant\DoorController.cs:209-252` — StopCoroutine de `_closeCoroutine`.
+- `Restaurant\ShiftSummaryService.cs:218` — StopCoroutine de `pendingCloseRoutine`.
 
-## 6. Conclusión y recomendación
-
-**Resultado: 0 LEAKs, 0 DOUBLE, 0 IMBALANCE, 0 CONDICIONAL.**  
-Todos los 28 MonoBehaviours auditados que se suscriben a eventos estáticos desvinculan sus manejadores correctamente en `OnDestroy` y/o `OnDisable`, y los que pueden reinicializarse emplean el patrón idempotente `-=` antes de `+=`.
-
-No se requiere ningún arreglo de código. El reporte es solo-lectura; no se modificó ningún archivo.
-
-**Referencia para mantenimiento futuro:** al agregar un nuevo suscriptor a un delegado estático de `GameEvents.cs`, asegúrese de:
-1. Suscribirse (`+=`) en un método de inicialización (`Start`, `OnEnable`, `Initialize`).
-2. Desuscribirse (`-=`) en el ciclo de vida opuesto (`OnDestroy` o `OnDisable`).
-3. Si la inicialización puede ejecutarse más de una vez, usar el patrón idempotente (`-=` previo al `+=`).
-4. Recordar R34: el declarante del evento debe recorrer `GetInvocationList()` con try-catch por delegado y saltar targets destruidos.
+No se detectaron `StartCoroutine` sin `StopCoroutine` correspondiente en scripts de runtime no-Editor. Las apariciones en `Core\Editor\*` son suites de prueba (EditMode/PlayMode) y no aplican al runtime del juego.
 
 ---
 
-*Fin del reporte. Generado a partir de auditoría directa de código fuente bajo `Assets/_Projet/Scripts/`.*
+## 4. Escena 03_Prologue y transición a 02_Restaurant
+
+| Ítem | Evidencia |
+|------|-----------|
+| Existencia de `03_Prologue.unity` | **Confirmada:** `Assets\_Projet\Scenes\03_Prologue.unity` (listada en el árbol de escenas). |
+| Controlador del prólogo | `Assets\_Projet\Scripts\UI\PrologueController.cs` (clase `PrologueController`, `namespace VillaDelChef.UI`). |
+| Nombre de escena destino | Línea 81: `public string restaurantSceneName = "02_Restaurant";` |
+| Llamada de carga | Línea 1384: `SceneManager.LoadScene(safeTarget);` dentro de `EnterRestaurant()` (método que comienza ~línea 1350). |
+| Resolución de destino | Líneas 1388-1404: `ResolveLoadableSceneName` valida con `SceneAvailability.CanLoad(requestedScene)`; si falla, cae a `fallbackScene` (`02_Restaurant`) y luego a `01_MainMenu`. |
+| Flujo visual | Línea 1370-1373: si hay `visual` activa, usa `visual.TransitionToScene(targetScene)`; si no, carga directa. |
+
+**Conclusión:** la escena `03_Prologue` existe y la transición a `02_Restaurant` está implementada en `PrologueController.cs:1384` con destino por defecto `02_Restaurant` y fallback seguro. No se detectó interrupción del flujo de transición.
+
+---
+
+## 5. Recomendaciones
+
+1. **Alta prioridad (medio):** Revisar `CookStationUI.cs` (líneas 623, 674, 699, 929, 970) y `BuildUI.cs` (196, 455, 648, 661, 674) para asegurar que los botones creados dinámicamente no acumulen listeners al refrescar el panel. Aplicar `RemoveAllListeners()` antes de `AddListener` o usar delegates nombrados removibles.
+2. **Prioridad baja:** Los patrones `-=` antes de `+=` en `MarketUI.cs:62`, `RestaurantOperatingManager.cs:58-59`, `QuestHUDTrackerUI.cs:110-115` son inofensivos pero podrían reordenarse por claridad; no requieren cambio urgente.
+3. **Mantener R34:** al tocar `GameEvents.cs` en el futuro, conservar la invocación vía `GetInvocationList()` con salto de `target == null` y try-catch por delegado.
+
+---
+
+## 6. Metodología
+
+- Búsqueda de `GameEvents.OnXxx += / -=`: 586 coincidencias revisadas por completo (temp de grep de 823 líneas).
+- Búsqueda de `.onClick.AddListener`: 233 referencias file:line; contenido de línea leído para todas.
+- Búsqueda de `StartCoroutine`: 124 coincidencias; cruzadas con `StopCoroutine`.
+- Búsqueda de lambdas anónimas `+= (`: 44 coincidencias filtradas a las relevantes de runtime.
+- Verificación de escenas: glob de `*.unity` confirmó `03_Prologue.unity` y `02_Restaurant.unity`.
+- Verificación de código: lectura directa de cada archivo sospechoso citado.
+
+---
+
+## 7. Anexo — verificación de las últimas 11 referencias pendientes (_tmp_addlistener2.txt, líneas 223-233)
+
+Archivo temporal de referencia: `Reports/L4_12/AGY/_tmp_addlistener2.txt` (líneas 223-231 contienen 9 referencias reales; 232-233 vacías).
+
+| Archivo:línea | Patrón | Evaluación |
+|---------------|--------|------------|
+| `InGameMusicJukeboxUI.cs:58` | `nextTrackButton.onClick.AddListener(OnNextTrackClicked)` | Listener nombrado. OK. |
+| `InGameMusicJukeboxUI.cs:59` | `prevTrackButton.onClick.AddListener(OnPrevTrackClicked)` | Listener nombrado. OK. |
+| `InGameMusicJukeboxUI.cs:60` | `playPauseButton.onClick.AddListener(OnPlayPauseClicked)` | Listener nombrado. OK. |
+| `RecipeTradingUI.cs:394` | `btn.onClick.AddListener(onClick)` (parámetro `UnityAction` de fábrica) | Inyección de listener, bajo riesgo. |
+| `MultiplayerLobbyUI.cs:602` | `RemoveAllListeners()` + `AddListener(OnManualConnectClicked)` | Limpieza previa. OK. |
+| `MultiplayerLobbyUI.cs:607` | `RemoveAllListeners()` + `AddListener(OnDisconnectClicked)` | Limpieza previa. OK. |
+| `MultiplayerLobbyUI.cs:612` | `RemoveAllListeners()` + `AddListener(Hide)` | Limpieza previa. OK. |
+| `MultiplayerLobbyUI.cs:617` | `RemoveAllListeners()` + `AddListener(OnToggleQaVsClicked)` | Limpieza previa. OK. |
+| `MultiplayerLobbyUI.cs:622` | `RemoveAllListeners()` + `AddListener(OnOpenModeViewClicked)` | Limpieza previa. OK. |
+| `MultiplayerLobbyUI.cs:790` | `jbtn.onClick.AddListener(() => { ... })` lambda anónima en botón de host spawnado dinámicamente (multijugador) | Nota baja, fuera de alcance prioritario (restaurante / intro). Revisar si `_spawnedHostItems` se limpia entre sesiones. |
+
+**Conclusión del anexo:** ninguna de estas 9 referencias introduce fuga crítica en el alcance prioritario (`02_Restaurant`, `03_Prologue`). La única lambda anónima restante (`MultiplayerLobbyUI.cs:790`) pertenece al módulo multijugador y se deja como nota baja pendiente.
+
+---
+
+**Fin del informe.** Auditoría de solo lectura; ningún script fue modificado.

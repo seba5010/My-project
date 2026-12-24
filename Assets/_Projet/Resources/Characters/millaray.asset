@@ -15,7 +15,7 @@ MonoBehaviour:
   characterID: millaray
   displayName: Millaray
   selectableAsPlayer: 1
-  selectableAsHelper: 0
+  selectableAsHelper: 1
   canAppearAsCustomer: 1
   normalPreview: {fileID: 21300000, guid: 3e79c50d55a1defbd6764e5ab44b481d, type: 3}
   blackChefPreview: {fileID: 21300000, guid: b55fc1421a380ede6ab1112ac124c012, type: 3}

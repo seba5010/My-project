@@ -255,25 +255,8 @@ namespace VillaDelChef.Tests.Editor
                 Assert.AreEqual(1f, phoneTab.anchorMin.x, "phoneTab should be anchored to the right (x=1).");
                 Assert.AreEqual(0f, phoneTab.anchorMin.y, "phoneTab should be anchored to the bottom (y=0).");
 
-                // In 1920x1080 desktop layout:
-                // ActionDock is vertically centered on the right
-                var actionDock = hudGO.transform.Find("RestaurantActionDock") as RectTransform;
-                Assert.IsNotNull(actionDock, "ActionDock should exist in HUD presentation.");
-
-                // Check vertical separation in desktop layout
-                // actionDock is anchored at top (0, 1), so anchoredPosition.y is negative offset from top.
-                // In desktop mode, bottom of actionDock from screen bottom: 1080 + y - height
-                float dockBottomFromScreenBottom = 1080f + actionDock.anchoredPosition.y - actionDock.rect.height;
-                float phoneTabTop = phoneTab.anchoredPosition.y + phoneTab.rect.height; // 22 + 62 = 84f
-                Assert.Greater(dockBottomFromScreenBottom, phoneTabTop + 50f, "ActionDock bottom must be well above phoneTab top in desktop mode.");
-
-                // In stacked mobile layout (1080 x 1920):
-                var layoutMethod = typeof(RestaurantHUDPresentation).GetMethod("ApplyLayoutForSize", NonPublicFlags);
-                layoutMethod.Invoke(pres, new object[] { 1080f, 1920f });
-
-                // In mobile layout, actionDock is at bottom, but its width stops before phoneTabReserve (250px)
-                float dockRight = actionDock.anchoredPosition.x + actionDock.rect.width;
-                Assert.LessOrEqual(dockRight, 1080f - 240f, "Action dock in mobile layout must reserve space for phoneTab.");
+                Assert.IsFalse(btn1.gameObject.activeSelf, "Construir se abre desde el teléfono.");
+                Assert.IsFalse(btn2.gameObject.activeSelf, "Inventario se abre desde el teléfono.");
             }
             finally
             {

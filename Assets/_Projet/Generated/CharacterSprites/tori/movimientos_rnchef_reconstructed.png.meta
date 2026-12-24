@@ -195,12 +195,6 @@ TextureImporter:
       213: 6673347131872219036
     second: movimientos_rnchef_reconstructed_63
   - first:
-      213: 202226763608605822
-    second: movimientos_rnchef_reconstructed_64
-  - first:
-      213: 7736272351980043628
-    second: movimientos_rnchef_reconstructed_65
-  - first:
       213: 2823290622376834213
     second: movimientos_rnchef_reconstructed_00
   - first:
@@ -315,7 +309,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -328,7 +322,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -341,7 +335,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -354,7 +348,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -1858,8 +1852,6 @@ TextureImporter:
       movimientos_rnchef_reconstructed_61: 874182694602310794
       movimientos_rnchef_reconstructed_62: -2822160910823298440
       movimientos_rnchef_reconstructed_63: 6673347131872219036
-      movimientos_rnchef_reconstructed_64: 202226763608605822
-      movimientos_rnchef_reconstructed_65: 7736272351980043628
       movimientos_rnchef_reconstructed_7: 2415985467055987124
       movimientos_rnchef_reconstructed_8: 2438176426158381274
       movimientos_rnchef_reconstructed_9: 89512728639171740

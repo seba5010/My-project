@@ -55,7 +55,7 @@ namespace VillaDelChef.UI
         private void RenderMockupShelves()
         {
             var all = GetDishMenuRecipes();
-            AddInfoText("SECCIONES DEL RECETARIO · VILLA DEL CHEF", 42);
+            AddInfoText("SECCIONES DEL RECETARIO", 42);
             var shelves = new []
             {
                 new [] { "Todas", "Todas las recetas" },

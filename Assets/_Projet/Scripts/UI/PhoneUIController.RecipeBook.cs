@@ -314,12 +314,12 @@ namespace VillaDelChef.UI
                 if (ProductionProfiles.IsCraftApplianceStation(recipe.requiredStation))
                 {
                     AddInfoText("Se prepara en el electrodoméstico " + DishStationName(recipe.requiredStation) +
-                        "\nTiempo estimado: " + recipe.cookTimeSeconds.ToString("0.#") + " s", 78);
+                        "\n" + RecipeTimeText(recipe), 100);
                 }
                 else
                 {
                     AddInfoText("Estación: " + DishStationName(recipe.requiredStation) +
-                        "\nTiempo estimado: " + recipe.cookTimeSeconds.ToString("0.#") + " s", 78);
+                        "\n" + RecipeTimeText(recipe), 100);
                 }
                 string stationRequirement = MissingStationRequirement(recipe);
                 if (!string.IsNullOrEmpty(stationRequirement)) AddInfoText(stationRequirement, 42);

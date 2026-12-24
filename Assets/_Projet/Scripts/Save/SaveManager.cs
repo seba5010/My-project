@@ -77,6 +77,8 @@ namespace VillaDelChef.Save
         public static Func<string, bool> EnsureDirectoryForTests;
         public static bool ForceIgnoreBatchModeForTests;
         private string saveFilePath;
+        private bool pendingPrimaryCopy;
+        private bool pendingBackupCopy;
         private SaveData currentSaveData;
 
         public virtual SaveData CurrentSave { get => currentSaveData; set => currentSaveData = value; }
@@ -89,9 +91,33 @@ namespace VillaDelChef.Save
         public bool isSaveDirty = false;
         private Coroutine autosaveCoroutine;
 
+        private const float SaveSoonDebounceSeconds = 1.5f;
+        private bool saveSoonPending;
+        private float saveSoonRemainingSeconds;
+        private string lastSaveSoonReason;
+
         public virtual void MarkDirty()
         {
             isSaveDirty = true;
+        }
+
+        /// <summary>
+        /// Solicita un guardado diferido con antirrebote (1.5 s en tiempo no escalado
+        /// desde la última solicitud) tras eventos críticos como el cobro de un plato.
+        /// Respeta las mismas condiciones que el autoguardado.
+        /// </summary>
+        public virtual void RequestSaveSoon(string motivo)
+        {
+            if (_applicationQuitting) return;
+            var save = CurrentSave;
+            if (save == null || !save.hasStartedGame) return;
+
+            MarkDirty();
+            lastSaveSoonReason = motivo;
+            saveSoonPending = true;
+            saveSoonRemainingSeconds = SaveSoonDebounceSeconds;
+            // Durante carga/transición TickSaveSoon difiere la escritura, pero conserva
+            // la solicitud para persistir al terminar la carga o en el siguiente tick.
         }
 
         /// <summary>
@@ -261,6 +287,8 @@ namespace VillaDelChef.Save
             // No guardar desde OnDestroy: la ruta de cierre ya llama SaveGame en
             // OnApplicationQuit y los tests usan rutas de guardado aisladas.
             UnregisterEventHooks();
+            saveSoonPending = false;
+            saveSoonRemainingSeconds = 0f;
             if (_instance != this) return;
             if (autosaveCoroutine != null)
             {
@@ -342,6 +370,47 @@ namespace VillaDelChef.Save
             }
         }
 
+        private void Update()
+        {
+            TickSaveSoon(Time.unscaledDeltaTime);
+        }
+
+        protected void TickSaveSoon(float unscaledDeltaTime)
+        {
+            if (!saveSoonPending) return;
+            if (_applicationQuitting)
+            {
+                saveSoonPending = false;
+                saveSoonRemainingSeconds = 0f;
+                return;
+            }
+
+            // Diferir mientras carga/transición: no descartar la solicitud.
+            if (IsLoadingSession) return;
+
+            if (unscaledDeltaTime > 0f)
+            {
+                saveSoonRemainingSeconds -= unscaledDeltaTime;
+            }
+
+            if (saveSoonRemainingSeconds > 0f) return;
+
+            saveSoonPending = false;
+            saveSoonRemainingSeconds = 0f;
+
+            var save = CurrentSave;
+            if (save == null || !save.hasStartedGame) return;
+
+            // Evitar guardado redundante si otro flujo ya persistió y limpió el dirty.
+            if (!isSaveDirty) return;
+
+            bool ok = SaveGame();
+            if (ok)
+            {
+                isSaveDirty = false;
+            }
+        }
+
         private System.Collections.IEnumerator AutosaveLoop()
         {
             while (true)
@@ -361,17 +430,50 @@ namespace VillaDelChef.Save
         private long kitchenPauseTimestamp;
         private readonly AppInterruption interruption = new AppInterruption();
         private bool loadingData;
+        protected virtual bool IsLoadingSession => LoadingSession;
         private bool LoadingSession =>
             loadingData || VillaDelChef.NPC.ShopTransitionManager.IsTransitioning ||
             (UI.PrologueController.Instance != null && UI.PrologueController.Instance.IsEnteringRestaurant) ||
             (Managers.CustomerManager.Instance != null && Managers.CustomerManager.Instance.IsRestoringWaitingDiners);
+
+        private bool ShouldSkipBackgroundOrEditModeSave()
+        {
+            if (Application.isBatchMode && !ForceIgnoreBatchModeForTests) return true;
+            return !Application.isPlaying && !HasIsolatedSaveForTests();
+        }
+
+        private bool HasIsolatedSaveForTests()
+        {
+            // SaveGame prioriza la ruta de instancia. Ignorar batch no aísla el archivo.
+            try
+            {
+                string path = saveFilePath;
+                if (string.IsNullOrEmpty(path))
+                {
+                    if (string.IsNullOrEmpty(saveFilePathOverride) && PersistentDataPathProviderForTests == null)
+                        return false;
+                    path = ResolveSaveFilePath();
+                }
+                if (string.IsNullOrEmpty(path)) return false;
+                string realSavePath = Path.GetFullPath(Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME));
+                string currentPath = Path.GetFullPath(path);
+                if (string.Equals(currentPath, realSavePath, StringComparison.OrdinalIgnoreCase)) return false;
+                // Fijar la ruta validada si el proveedor cambia entre llamadas.
+                saveFilePath = currentPath;
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
 
         private void OnApplicationPause(bool pauseStatus)
         {
             interruption.SetPause(pauseStatus);
             if (pauseStatus)
             {
-                if (Application.isBatchMode && !ForceIgnoreBatchModeForTests) return;
+                if (ShouldSkipBackgroundOrEditModeSave()) return;
                 kitchenPauseTimestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
                 if (VillaDelChef.Building.BuildManager.Instance is var buildMgr && buildMgr != null && buildMgr.IsMovingExistingObject)
                 {
@@ -406,7 +508,7 @@ namespace VillaDelChef.Save
         private void SaveOnBackground()
         {
             if (_applicationQuitting) return;
-            if (Application.isBatchMode && !ForceIgnoreBatchModeForTests) return;
+            if (ShouldSkipBackgroundOrEditModeSave()) return;
             SaveLifecycleSnapshot();
         }
 
@@ -419,12 +521,16 @@ namespace VillaDelChef.Save
         // CurrentSave admite cambios directos sin MarkDirty. Solo serializar para
         // comparar cuando el evento parece duplicado y ya hay una escritura.
         private string lastSavedJson;
-        private bool MatchesLastSave() =>
-            lastSavedJson != null && lastSavedJson == JsonUtility.ToJson(currentSaveData, true);
+        private bool MatchesLastSave()
+        {
+            SaveData save = CurrentSave;
+            return lastSavedJson != null && save != null && lastSavedJson == JsonUtility.ToJson(save, true);
+        }
 
         private void SaveLifecycleSnapshot()
         {
-            if (currentSaveData == null || !currentSaveData.hasStartedGame) return;
+            SaveData save = CurrentSave;
+            if (save == null || !save.hasStartedGame) return;
             interruption.SaveOnce(Time.frameCount, LoadingSession, isSaveDirty, SaveGame, MatchesLastSave);
         }
 
@@ -440,7 +546,8 @@ namespace VillaDelChef.Save
         {
             try
             {
-                if (!batchMode && !_applicationQuitting) SaveLifecycleSnapshot();
+                if (!batchMode && !_applicationQuitting && (Application.isPlaying || HasIsolatedSaveForTests()))
+                    SaveLifecycleSnapshot();
             }
             finally
             {
@@ -580,7 +687,7 @@ namespace VillaDelChef.Save
                 catch (Exception ex)
                 {
                     Debug.LogWarning($"[SaveManager] Error loading primary save data: {ex.Message}. Attempting backup restore.");
-                    TryPreserveCorruptSave(saveFilePath);
+                    pendingPrimaryCopy = !TryPreserveCorruptSave(saveFilePath);
                 }
             }
 
@@ -608,7 +715,7 @@ namespace VillaDelChef.Save
                 catch (Exception ex)
                 {
                     Debug.LogWarning($"[SaveManager] Error loading backup save data: {ex.Message}.");
-                    TryPreserveCorruptSave(backupPath);
+                    pendingBackupCopy = !TryPreserveCorruptSave(backupPath);
                 }
             }
 
@@ -951,6 +1058,13 @@ namespace VillaDelChef.Save
         private void TryUpdateBackup()
         {
             if (RestoredFromBackup || !File.Exists(saveFilePath)) return;
+            if (pendingBackupCopy)
+            {
+                pendingBackupCopy = !TryPreserveCorruptSave(saveFilePath + ".bak");
+                if (pendingBackupCopy) return;
+            }
+
+            string backupPath = saveFilePath + ".bak";
             try
             {
                 // El principal pudo cambiar desde la carga. Validar antes de rotarlo
@@ -958,15 +1072,30 @@ namespace VillaDelChef.Save
                 using (var reader = new StreamReader(saveFilePath))
                 {
                     string json = reader.ReadToEnd();
-                    if (!HasSavedStats(json)) ReadSave(json);
+                    try
+                    {
+                        if (!HasSavedStats(json)) ReadSave(json);
+                    }
+                    catch (Exception validationEx)
+                    {
+                        Debug.LogWarning($"[SaveManager] No se pudo actualizar el backup: principal inválido ({validationEx.Message})");
+                        QuarantineInvalidBackup(backupPath);
+                        return;
+                    }
 
                     // El respaldo se publica igual que el principal: una copia
                     // interrumpida nunca debe dejar el .bak truncado encima del
                     // respaldo anterior.
-                    string backupPath = saveFilePath + ".bak";
                     string backupTempPath = backupPath + ".tmp";
-                    File.Copy(saveFilePath, backupTempPath, true);
-                    CommitTempSave(backupTempPath, backupPath);
+                    try
+                    {
+                        File.Copy(saveFilePath, backupTempPath, true);
+                        CommitTempSave(backupTempPath, backupPath);
+                    }
+                    finally
+                    {
+                        try { if (File.Exists(backupTempPath)) File.Delete(backupTempPath); } catch { }
+                    }
                 }
             }
             catch (Exception ex)
@@ -975,9 +1104,8 @@ namespace VillaDelChef.Save
             }
         }
 
-        private static void TryPreserveCorruptSave(string sourcePath)
+        private static bool TryPreserveCorruptSave(string sourcePath)
         {
-            if (string.IsNullOrEmpty(sourcePath) || !File.Exists(sourcePath)) return;
             try
             {
                 string timestamp = DateTime.UtcNow.ToString("yyyyMMdd-HHmmss");
@@ -992,11 +1120,22 @@ namespace VillaDelChef.Save
                 Debug.LogWarning($"[SaveManager] Copia forense del save rechazado: {corruptPath}");
 
                 TryPruneCorruptCopies(sourcePath, corruptPath);
+                return true;
             }
+            catch (FileNotFoundException) { return true; }
             catch (Exception ex)
             {
                 Debug.LogWarning($"[SaveManager] No se pudo preservar copia forense de '{sourcePath}': {ex.Message}");
+                return false;
             }
+        }
+
+        // También protege la escritura automática de una partida nueva o migrada.
+        private bool CanReplacePrimary()
+        {
+            if (pendingPrimaryCopy)
+                pendingPrimaryCopy = !TryPreserveCorruptSave(saveFilePath);
+            return !pendingPrimaryCopy;
         }
 
         private static void TryPruneCorruptCopies(string sourcePath, string freshPath)
@@ -1045,6 +1184,53 @@ namespace VillaDelChef.Save
             }
         }
 
+        private static void QuarantineInvalidBackup(string backupPath)
+        {
+            if (string.IsNullOrEmpty(backupPath) || !File.Exists(backupPath)) return;
+
+            string json;
+            try
+            {
+                json = File.ReadAllText(backupPath);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[SaveManager] No se pudo leer el respaldo para validarlo '{backupPath}': {ex.Message}");
+                return;
+            }
+
+            try
+            {
+                ReadSave(json);
+                return;
+            }
+            catch (Exception)
+            {
+                // Respaldo inválido/corrupto.
+            }
+
+            if (!HasCorruptCopy(backupPath) && !TryPreserveCorruptSave(backupPath)) return;
+
+            try { if (File.Exists(backupPath)) File.Delete(backupPath); }
+            catch (Exception ex) { Debug.LogWarning($"[SaveManager] No se pudo retirar respaldo inválido '{backupPath}': {ex.Message}"); }
+        }
+
+        private static bool HasCorruptCopy(string sourcePath)
+        {
+            try
+            {
+                string directory = Path.GetDirectoryName(sourcePath);
+                string fileName = Path.GetFileName(sourcePath);
+                if (string.IsNullOrEmpty(directory) || string.IsNullOrEmpty(fileName)) return false;
+                string[] files = Directory.GetFiles(directory, fileName + ".corrupt-*");
+                return files != null && files.Length > 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         private void BackupPreMigrationSave(int previousVersion)
         {
             if (string.IsNullOrEmpty(saveFilePath) || !File.Exists(saveFilePath)) return;
@@ -1067,6 +1253,7 @@ namespace VillaDelChef.Save
             if (data == null || string.IsNullOrEmpty(saveFilePath)) return;
 
             data.lastSaveTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            if (!CanReplacePrimary()) return;
             string tempPath = saveFilePath + ".tmp";
 
             try
@@ -1096,65 +1283,33 @@ namespace VillaDelChef.Save
             }
         }
 
-        /// <summary>
-        /// Publica el archivo temporal sobre su destino. File.Replace es atómico cuando
-        /// la plataforma lo soporta; si no, se usa un renombrado en el mismo directorio
-        /// (también atómico) en lugar de File.Copy, que podría dejar el destino a medias
-        /// si el proceso muere durante la copia.
-        /// </summary>
+#if UNITY_ANDROID && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("libc", EntryPoint = "rename", SetLastError = true)]
+        private static extern int RenameSave(string source, string destination);
+#endif
+
+        // Ambos archivos están en el mismo directorio. Nunca retirar el destino
+        // antes de publicar el temporal, ni siquiera si falla el reemplazo.
         private static void CommitTempSave(string tempPath, string targetPath)
         {
-            if (File.Exists(targetPath))
+            if (!File.Exists(targetPath))
             {
-                try
-                {
-                    File.Replace(tempPath, targetPath, null, true);
-                    return;
-                }
-                catch (PlatformNotSupportedException)
-                {
-                    // Algunas plataformas móviles no implementan File.Replace.
-                }
-                catch (Exception replaceEx)
-                {
-                    Debug.LogWarning($"[SaveManager] File.Replace no soportado o con error sobre '{targetPath}': {replaceEx.Message}. Se reintenta con renombrado atómico.");
-                }
-
-                // Fallback seguro: mover el actual a .old, mover el nuevo a destino y
-                // luego borrar .old. Si el paso final falla, restaurar el .old para no
-                // perder el save anterior.
-                string oldPath = targetPath + ".old";
-                try
-                {
-                    if (File.Exists(oldPath)) File.Delete(oldPath);
-                }
-                catch { }
-
-                File.Move(targetPath, oldPath);
-                try
-                {
-                    File.Move(tempPath, targetPath);
-                }
-                catch
-                {
-                    try
-                    {
-                        if (!File.Exists(targetPath) && File.Exists(oldPath))
-                            File.Move(oldPath, targetPath);
-                    }
-                    catch { }
-                    throw;
-                }
-
-                try
-                {
-                    if (File.Exists(oldPath)) File.Delete(oldPath);
-                }
-                catch { }
+                File.Move(tempPath, targetPath);
                 return;
             }
-
-            File.Move(tempPath, targetPath);
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try
+            {
+                File.Replace(tempPath, targetPath, null, true);
+            }
+            catch (Exception ex) when (ex is NotSupportedException || ex is IOException)
+            {
+                if (RenameSave(tempPath, targetPath) != 0)
+                    throw new IOException($"rename falló para '{targetPath}' (errno {System.Runtime.InteropServices.Marshal.GetLastWin32Error()}).", ex);
+            }
+#else
+            File.Replace(tempPath, targetPath, null, true);
+#endif
         }
 
         private void NormalizeCollections(SaveData data)
@@ -1259,6 +1414,7 @@ namespace VillaDelChef.Save
                     return false;
                 }
             }
+            if (!CanReplacePrimary()) return false;
             string tempPath = saveFilePath + ".tmp";
 
             try
@@ -1310,20 +1466,14 @@ namespace VillaDelChef.Save
             // Un guardado urbano antiguo puede carecer de la marca de prólogo completado.
             bool started = currentSaveData != null && currentSaveData.hasStartedGame;
             string scene = currentSaveData?.currentSceneName;
-            bool redirect = started && IsNonRestaurantGameplayScene(scene) &&
-                            !CityAccessConfig.IsCityAccessAllowed(out _);
+            // R37: incluso con la ciudad abierta, los guardados urbanos vuelven por la puerta.
+            bool redirect = started && IsNonRestaurantGameplayScene(scene);
             VillaDelChef.NPC.ShopTransitionManager.PendingInteriorEntry = redirect;
             if (redirect) return "02_Restaurant";
 
-            if (!started || !currentSaveData.prologueCompleted)
-            {
-                return SceneAvailability.GetInitialGameplayScene();
-            }
+            if ((!started || !currentSaveData.prologueCompleted) && SceneAvailability.CanLoad("03_Prologue"))
+                return "03_Prologue";
 
-            if (string.Equals(scene, "05_Vicuna", StringComparison.OrdinalIgnoreCase) &&
-                SceneAvailability.CanLoad("05_Vicuna")) return "05_Vicuna";
-
-            // Las tiendas no se reanudan directamente, incluso con la ciudad abierta.
             return "02_Restaurant";
         }
 
@@ -1341,6 +1491,8 @@ namespace VillaDelChef.Save
                 "VillaDelChef_Tip_ChefMatias"
             };
             foreach (string key in tutorialKeys) PlayerPrefs.DeleteKey(key);
+            PlayerPrefs.DeleteKey("VDC_MusicVolume");
+            PlayerPrefs.DeleteKey("VDC_SfxVolume");
             PlayerPrefs.Save();
         }
 
@@ -1402,6 +1554,10 @@ namespace VillaDelChef.Save
             if (VillaDelChef.Managers.PreservationManager.Instance != null)
             {
                 VillaDelChef.Managers.PreservationManager.Instance.ResetForNewGame();
+            }
+            if (VillaDelChef.Managers.WorldClockManager.Instance is var worldClock && worldClock != null)
+            {
+                worldClock.ReloadFromSave();
             }
             SaveGame();
         }

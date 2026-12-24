@@ -267,7 +267,7 @@ namespace VillaDelChef.UI
                 unlockConditionText.text = unlocked
                     ? "✅ Historia disponible"
                     : $"🔒 {unlockReason}";
-                UIFontHelper.ApplyCozyStyle(unlockConditionText, 13, unlocked ? Color.green : Color.gray, false);
+                UIFontHelper.ApplyCozyStyle(unlockConditionText, 14, unlocked ? Color.green : Color.gray, false);
             }
 
             // Arte del plato

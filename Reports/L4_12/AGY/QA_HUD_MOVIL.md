@@ -1,62 +1,40 @@
-# QA_HUD_MOVIL — Auditoría HUD del Restaurante y Teléfono (Móvil 2400x1080, 1280x720 y PC)
+# Auditoría QA_HUD_MOVIL (R11 y R28)
 
-**Fecha:** 2026-12-22  
-**Agente:** Antigravity (Gemini Hydrogen Medium)  
-**Alcance:** Revisión de `HUDController.cs` y `PhoneUIController.cs` (con verificación de lectura sobre `RestaurantHUDPresentation.cs`, `PauseMenuUI.cs`, `DayNightClockUI.cs`, `MobileTouchControlsUI.cs`, `UIFontHelper.cs`, `CityAccessConfig.cs`, `PhoneUIController.Mapa.cs` y suites EditMode). Sin ejecutar Unity ni comandos `git`.
-
----
-
-## 1. Hallazgos por Criterio (`archivo:linea`)
-
-### 1.1 Dock de acciones sin botón `TIENDA` (R11) — CONFORME
-- `Assets/_Projet/Scripts/UI/HUDController.cs:68,123,234-247`: `HideLegacyMarketButton()` desactiva `marketButton` (`marketButton.gameObject.SetActive(false)`) y `questButton` (`questButton.gameObject.SetActive(false)`), ejecutándose tanto en `Awake()` como en `Start()`.
-- `Assets/_Projet/Scripts/UI/RestaurantHUDPresentation.cs:75-85,163-168`: `RestaurantActionDock` solo agrupa `buildModeButton`, `storageButton` (si no es nulo) e `inventoryButton`, manteniendo `marketButton` y `questButton` desactivados (en concordancia con `FIX_PASS83`/`FIX_PASS84`).
-
-### 1.2 Pestaña del teléfono abajo a la derecha nunca tapada (R11) — CONFORME
-- `Assets/_Projet/Scripts/UI/PhoneUIController.cs:830-831,1019`: `PhoneTab` (`215x62`) se ancla en la esquina inferior derecha (`(-24f, 22f)`) dentro de `PhoneCanvas_Root` (`sortingOrder = 850`, superior al HUD en `100`).
-- `Assets/_Projet/Scripts/UI/PhoneUIController.cs:465-497`: `ApplySafeArea()` ajusta `phoneTab.anchoredPosition = new Vector2(-24f - right, 22f + bottom)` y reserva `phoneBottom >= 110f` para que el chasis del teléfono (`SlidingSmartphone`) quede por encima de `PhoneTab`.
-- `Assets/_Projet/Scripts/UI/RestaurantHUDPresentation.cs:135,175-199`: En móvil (`2400x1080` y `1280x720`), `phoneTabReserve = 250f * canvas.scaleFactor` reserva el margen derecho para `PhoneTab` y centra `RestaurantActionDock` en `isMobile` sin invadir la esquina inferior derecha.
-- `Assets/_Projet/Scripts/UI/MobileTouchControlsUI.cs:294-298`: El botón de acción táctil se ubica en `(-46f, 100f)`, por encima de `PhoneTab` (`y: 22..84`).
-
-### 1.3 Botón `PAUSA` sin solaparse con el reloj (R28) — CONFORME
-- `Assets/_Projet/Scripts/UI/PauseMenuUI.cs:23-27`: `PauseReservePixels` reserva `(104f + 16f) * scale`.
-- `Assets/_Projet/Scripts/UI/RestaurantHUDPresentation.cs:142,160`: `LayoutClock(clockX, 8, clockWidth)` calcula `clockX = width - margin - pauseReserve - clockWidth`, evitando cualquier solapamiento con `PAUSA` tanto en `2400x1080` y `1280x720` como en PC.
-- `Assets/_Projet/Scripts/UI/HUDController.cs:185-202`: Instala/sincroniza `DayNightClockUI` dentro de `TopBar` y cede el layout a `RestaurantHUDPresentation`.
-
-### 1.4 Joystick y botón de acción solo en táctil y ocultos en PC (R28) — CONFORME
-- `Assets/_Projet/Scripts/UI/HUDController.cs:216-217`: `MobileTouchControlsUI.EnsureInstalled(mainCanvas)`.
-- `Assets/_Projet/Scripts/UI/MobileTouchControlsUI.cs:50-58,76-78,99-115`: `IsMobilePlatform()` valida `Application.isMobilePlatform || SystemInfo.deviceType == DeviceType.Handheld`; en PC, tanto `Awake()` como `EnsureInstalled()` mantienen los controles táctiles desactivados (`SetActive(false)`).
-
-### 1.5 Fuentes no divididas por escala y mínimo 14 pt (R28) — CONFORME
-- `Assets/_Projet/Scripts/UI/UIFontHelper.cs:55-62`: `ScaleFontSize(baseSize, minSize = 14)` nunca divide por el factor de escala y garantiza `Mathf.Max(baseSize, Mathf.Max(floor, scaled))`.
-- `Assets/_Projet/Scripts/UI/HUDController.cs:259-262,478,629,679,724,772`: Todos los textos usan tamaños entre `14` y `17 pt` mediante `UIFontHelper.ApplyCozyStyle`.
-- `Assets/_Projet/Scripts/UI/PhoneUIController.cs:870,1702,2150,2171,3553,3574`: `AddLabel` y `AddFullText` aplican `UIFontHelper.ScaleFontSize(Mathf.Max(15, size), 15)`, y las asignaciones directas (`phoneTabText = 20`, `label = 14`, `nameTxt = 15`, `priceTxt = 15`) cumplen el mínimo de `14 pt`.
-
-### 1.6 Canvas o fondos con `raycastTarget` activos que bloqueen el HUD (4.6.1) — CONFORME
-- `Assets/_Projet/Scripts/UI/HUDController.cs:253,468,483,633,683,728,779`: `TopBar`, `notificationPanel` (`HUDNotificationBanner`) y todas las etiquetas de botones mantienen `raycastTarget = false`.
-- `Assets/_Projet/Scripts/UI/PhoneUIController.cs:733-748,816-825,895-900,973,990`: `shopShade` permanece `SetActive(false)` salvo cuando `currentView == View.Tienda && panelGroup.blocksRaycasts && panel.gameObject.activeInHierarchy`; `SlidingSmartphone` permanece `SetActive(false)` cuando está cerrado con `panelGroup.blocksRaycasts = false`; y las etiquetas, badges, notch, toast y marco (`AuthoredBezel`) tienen `raycastTarget = false`.
-
-### 1.7 Textos del teléfono que mencionan la ciudad o el mapa con `CityAccessConfig` bloqueada — BUG CORREGIDO
-- **Verificado sin cambios requeridos (preservado):**
-  - `Assets/_Projet/Scripts/UI/PhoneUIController.cs:213-250,316-328,794-797`: `mapTab` mantiene intacto el filtro `VillaDelChef.Core.CityAccessConfig.IsCityAccessAllowed(out _)`.
-  - `Assets/_Projet/Scripts/UI/PhoneUIController.cs:1295`: La baldosa `"Mapa"` en `Row1_Apps` de `ShowHome()` se preserva porque `PhoneLauncherHomeEditModeTests.ShowHome_Renders16UniformTiles_In4x4Order_AndRespectsR27NullSpriteGuard` exige exactamente 16 baldosas en 4x4 incluyendo `Tile_Mapa`, y `ShowMapa()` en `PhoneUIController.Mapa.cs:156-168` ya muestra el mensaje neutro `"El mapa de la ciudad estará disponible próximamente."` cuando `CityAccessConfig` bloquea la ciudad.
-- **Hallazgos reales corregidos en `Assets/_Projet/Scripts/UI/PhoneUIController.cs`:**
-  1. `Assets/_Projet/Scripts/UI/PhoneUIController.cs:2917-2924` (subpestaña `Amigos` en `ShowChat`): mostraba ubicaciones urbanas (`"Plaza Central"`, `"Avenida Las Delicias"`, `"Puesto de Verduras"`, `"Taller de la Villa"`, `"Puesto de Carnes"`, `"Muelle Local"`, `"Panadería de la Villa"`) aun cuando `CityAccessConfig.IsCityAccessAllowed(out _)` devolvía `false`.
-  2. `Assets/_Projet/Scripts/UI/PhoneUIController.cs:3014-3015` (`ShowContactDefaultGreeting` para `"bruno"`): mencionaba `"en el puesto"` y `"en la ciudad"` aun con la ciudad bloqueada.
-  3. `Assets/_Projet/Scripts/UI/PhoneUIController.cs:3031` (`ShowContactDefaultGreeting` rama `else`): mencionaba `"La Plaza Gabriela Mistral"` aun con la ciudad bloqueada.
+**Fecha:** 2026-12-24  
+**Alcance:** Auditoría en código del HUD del restaurante (`HUDController`, `RestaurantHUDPresentation`, `MobileTouchControlsUI`, `PauseMenuUI`, `OrderCardUI`, `TableOrderNotesUI`, `UIFontHelper`) contra las reglas **R11** y **R28** de `AGENTS.md`, sin ejecutar Unity.
 
 ---
 
-## 2. Correcciones Aplicadas
+## 1. Hallazgos por Requisito
 
-- **`Assets/_Projet/Scripts/UI/PhoneUIController.cs`**:
-  - En `ShowChat()` (directorio `Amigos`), se evalúa `VillaDelChef.Core.CityAccessConfig.IsCityAccessAllowed(out _)` para mostrar ubicaciones compatibles con el lanzamiento en restaurante (`"Restaurante y Jardín"`, `"Villa del Chef"`, `"Tienda Online"`, `"Taller de Carpintería"`, `"Envío de Mariscos"`, `"Panadería Artesanal"`) cuando la ciudad está bloqueada, manteniendo los textos urbanos originales cuando está abierta.
-  - En `ShowContactDefaultGreeting()`, se evalúa `CityAccessConfig.IsCityAccessAllowed(out _)` para adaptar los saludos de respaldo de `"bruno"` (`"listos en la tienda"` / `"va a hacer historia"`) y de la rama `else` (`"El restaurante se llena de vida con el aroma de tus recetas."`) cuando la ciudad está bloqueada.
-- **`Assets/_Projet/Scripts/UI/HUDController.cs`**: Sin modificaciones (todos los puntos auditados resultaron conformes).
+| Requisito | Estado | Evidencia en Código |
+| :--- | :--- | :--- |
+| **Sin botón TIENDA en el HUD (R11)** | ✅ Cumple | `HUDController.HideLegacyMarketButton()` y `RestaurantHUDPresentation.Configure()` / `ApplyLayoutForSize()` desactivan `hud.marketButton` con `SetActive(false)`. |
+| **Dock de 3 botones en fila inferior de 56 px sin tapar `phoneTab` (R11 / R28)** | ⚠️ Observación documentada | `RestaurantHUDPresentation.ApplyLayoutForSize()` coloca `actionDock` en una sola fila inferior de `56f` px (`height - margin - 56f`, `dockWidth = Min(460f, width - leftReserve - phoneTabReserve)`), reservando `250f * scale` para `phoneTab` y `176f * scale` para el joystick. **Nota de canon:** `AGENTS.md` R11 lista `CONSTRUIR`, `INVENTARIO` y `MISIONES`, pero en el código actual (`RestaurantHUDPresentation.cs` y `HUDController.cs`) `hud.questButton` (`MISIONES`) se desactiva intencionalmente (`SetActive(false)`) por `P0_R14_QUEST_SINGLE_ACCESS` (misiones únicamente en teléfono y tracker superior derecho), dejando el dock con 3 botones: `CONSTRUIR` (`buildModeButton`), `ALMACÉN` (`storageButton`) e `INVENTARIO` (`inventoryButton`). No se alteró para no romper `P0PlayModeRuntimeUat`, `HudAspectRatioSafeAreaEditModeTests` ni `MobileLayoutEditModeTests`. |
+| **Joystick abajo-izquierda y botón de acción abajo-derecha SOLO en móvil/táctil; `SetActive(false)` en PC (R28.1)** | ✅ Cumple | `MobileTouchControlsUI.Awake()` ejecuta `if (!IsMobilePlatform()) { gameObject.SetActive(false); return; }` y `EnsureInstalled()` invoca `HideInstalledControls()` devolviendo `null` en PC. En móvil, `joystickBase` ancla en `(0, 0)` con posición `(36, 36)` y `actionButtonRect` ancla en `(1, 0)` con posición `(-46, 100)`. |
+| **Barra superior centra `ABIERTO`, `PERSONAL` y `MAESTRÍA` y `PAUSA` no se solapa con reloj (R28.2)** | ✅ Cumple | `RestaurantHUDPresentation.ApplyLayoutForSize()` calcula `controlsX = (width - opsWidth) * 0.5f` en modo horizontal (y `margin` con ancho repartido en 3 columnas iguales en modo apilado), y posiciona `clockX = width - margin - pauseReserve - clockWidth` usando `PauseMenuUI.PauseReservePixels(scale)` (`(104f + 16f) * scale`). En `4:3` escritorio muy estrecho (`1152x864`), `controlsX` se desplaza a `418` para no solaparse con `LevelProgress`/`RestaurantWallet`, manteniendo 0 solapamiento con el reloj y `PAUSA`. |
+| **Barras de paciencia de comandas ancladas en `Vector2.zero` (R28.3)** | ✅ Cumple | `OrderCardUI.UpdatePatienceDisplay()` fija `anchorMin = Vector2.zero`, `anchorMax = Vector2.zero`, `pivot = Vector2.zero`, `anchoredPosition = Vector2.zero`. `TableOrderNotesUI.CreateSlip()` y `BindSlip()` fijan `anchorMin = Vector2.zero`, `anchorMax = Vector2.zero`, `pivot = Vector2.zero`. |
+| **Textos sin división por factor de escala (R28.4)** | ✅ Cumple | `RestaurantHUDPresentation.Style()` calcula `Mathf.Max(14, Mathf.RoundToInt(pixels * fontMultiplier))` (`1.25f` en móvil, `1.0f` en PC) sin dividir por `canvas.scaleFactor`. `UIFontHelper.ScaleFontSize()` aplica `Mathf.Max(baseSize, Mathf.Max(floor, scaled))` con `VDC_TextScale >= 1.0f`. |
+| **Cambios de orientación y resoluciones `16:9`, `19.5:9` y `4:3`** | ✅ Cumple | `RestaurantHUDPresentation.LateUpdate()` detecta cambios en `Screen.safeArea`, `Screen.width`, `Screen.height`, `canvas.scaleFactor` y `PauseReservePixels`, recalculando `ApplyLayout()`. Se verificó la matemática de layout para `16:9` (`1920x1080`, `1080x1920`), `19.5:9` (`2340x1080`, `1080x2340`), `20:9` (`2400x1080`, `1080x2400`) y `4:3` (`2048x1536`, `1536x2048`, `1024x768`, `768x1024`). |
 
 ---
 
-## 3. Verificación
+## 2. Cambios Realizados
 
-- Unity EditMode/PlayMode: **NOT_RUN** (prohibición explícita de ejecutar Unity en esta sesión).
-- Se verificó por lectura estática que no se modificó `mapTab`, `PhoneUIController.Mapa.cs`, `PhoneUIController.RecipeBook.cs`, `SaveData`, fórmulas, escenas ni arte.
+No se detectaron bugs de producción que requirieran modificar `RestaurantHUDPresentation.cs`, `HUDController.cs`, `MobileTouchControlsUI.cs`, `OrderCardUI.cs` ni `TableOrderNotesUI.cs`. Tampoco se tocaron `SaveData.cs`, `SaveManager.cs`, `QuestSO.cs`, arte, escenas ni fórmulas de economía.
+
+Se actualizó únicamente la suite de pruebas en [HudMovilEditModeTests.cs](file:///D:/escritorio/juego%20creado/My%20project/Assets/_Projet/Scripts/Core/Editor/HudMovilEditModeTests.cs):
+- **`SetUp` y `TearDown` endurecidos:** limpieza previa de singletons (`SaveManager`, `MobileTouchControlsUI`, `QuestHUDTrackerUI`, `DayNightClockUI`, `HUDController`, `TableOrderNotesUI`, `QuestUI`) con `DestroyImmediate` antes de `Awake()`, y `TearDown` protegido con bloque `try / finally`.
+- **Cobertura ampliada de resoluciones y orientación:** casos `[TestCase]` para `16:9`, `19.5:9`, `20:9` y `4:3` (vertical y horizontal), prueba `TouchControls_DeactivatedWithSetActiveFalse_OnPC`, y prueba `HUD_OrientationChange_RecomputesLayoutCleanly` para rotaciones sucesivas.
+
+---
+
+## 3. Verificación de Compilación (`precompila.py`)
+
+Se ejecutó `python Reports/Dispatch/precompila.py` tras la edición final:
+- `Assembly-CSharp`: **0 errores**
+- `Assembly-CSharp-Editor`: **0 errores**
+- `Jugador-PC`: **0 errores**
+- `Jugador-Android`: **0 errores**
+
+*(Nota: Unity no fue ejecutado conforme a la restricción de la tarea; los EditMode tests quedan listos para ejecución en batchmode).*

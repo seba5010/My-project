@@ -1,0 +1,7 @@
+VillaDelChef.Core.Editor.PausaOpcionesEditModeTests.SaveAndReturnToMenu_WhenSceneUnavailable_ResetsStateAndOnDestroyReleasesPause
+  Expected: 1.0f
+  But was:  0.0f
+
+at VillaDelChef.Core.Editor.PausaOpcionesEditModeTests.SaveAndReturnToMenu_WhenSceneUnavailable_ResetsStateAndOnDestroyReleasesPause () [0x0009b] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\PausaOpcionesEditModeTests.cs:380
+
+=====

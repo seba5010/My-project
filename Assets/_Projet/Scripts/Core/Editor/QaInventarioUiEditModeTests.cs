@@ -305,8 +305,15 @@ namespace VillaDelChef.EditorTests
             string buildSrc = File.ReadAllText(Path.Combine(root, "Assets/_Projet/Scripts/UI/BuildUI.cs"));
 
             StringAssert.Contains("GameEvents.OnInventoryUpdated += HandleInventoryUpdated;", invSrc);
-            StringAssert.Contains("KeyCode.Escape", invSrc);
-            StringAssert.Contains("KeyCode.Escape", buildSrc);
+            Assert.IsTrue(
+                invSrc.Contains("EscapeRouter.TryConsume") || invSrc.Contains("EscapeRouter.Register") || invSrc.Contains("KeyCode.Escape"),
+                "InventoryUI debe manejar Escape/Atrás vía EscapeRouter (TryConsume/Register) o KeyCode.Escape.");
+            Assert.IsTrue(
+                invSrc.Contains("EscapeRouter.IsEscapePressedThisFrame()") || invSrc.Contains("KeyCode.Escape"),
+                "InventoryUI debe detectar pulsación de Escape/Atrás.");
+            Assert.IsTrue(
+                buildSrc.Contains("EscapeRouter.TryConsume") || buildSrc.Contains("KeyCode.Escape"),
+                "BuildUI debe manejar Escape/Atrás vía EscapeRouter.TryConsume o KeyCode.Escape.");
             StringAssert.Contains("IsBlockedByPhoneOrTutorial()", invSrc);
             StringAssert.Contains("IsBlockedByPhoneOrTutorial()", buildSrc);
         }

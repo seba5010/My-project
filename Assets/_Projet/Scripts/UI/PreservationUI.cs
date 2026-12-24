@@ -344,7 +344,7 @@ namespace VillaDelChef.UI
             GameObject card = new GameObject("Card_" + title, typeof(RectTransform), typeof(Image));
             card.transform.SetParent(contentContainer, false);
             var cardRT = card.GetComponent<RectTransform>();
-            cardRT.sizeDelta = new Vector2(500, 68);
+            cardRT.sizeDelta = new Vector2(500, 88);
 
             var cardImg = card.GetComponent<Image>();
             cardImg.color = new Color(0.98f, 0.95f, 0.88f, 0.98f);
@@ -371,29 +371,44 @@ namespace VillaDelChef.UI
             var textRT = textCol.GetComponent<RectTransform>();
             textRT.anchorMin = new Vector2(0f, 0f);
             textRT.anchorMax = new Vector2(1f, 1f);
-            textRT.offsetMin = new Vector2(75, 5);
-            textRT.offsetMax = new Vector2(-170, -5);
+            textRT.offsetMin = new Vector2(75, 6);
+            textRT.offsetMax = new Vector2(-170, -6);
 
             GameObject titleObj = new GameObject("Title", typeof(RectTransform), typeof(Text));
             titleObj.transform.SetParent(textCol.transform, false);
+            var titleRT = titleObj.GetComponent<RectTransform>();
+            titleRT.anchorMin = new Vector2(0f, 0.5f);
+            titleRT.anchorMax = new Vector2(1f, 1f);
+            titleRT.offsetMin = new Vector2(0f, 2f);
+            titleRT.offsetMax = new Vector2(0f, -2f);
             var titleT = titleObj.GetComponent<Text>();
             titleT.font = font;
-            titleT.fontSize = 15;
+            titleT.fontSize = UIFontHelper.ScaleFontSize(15, 14);
             titleT.fontStyle = FontStyle.Bold;
             titleT.color = new Color(0.18f, 0.12f, 0.08f);
             titleT.text = title;
-            titleObj.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 12);
-            titleObj.GetComponent<RectTransform>().sizeDelta = new Vector2(250, 24);
+            titleT.alignment = TextAnchor.LowerLeft;
+            titleT.horizontalOverflow = HorizontalWrapMode.Wrap;
+            titleT.verticalOverflow = VerticalWrapMode.Overflow;
+            titleT.resizeTextForBestFit = true;
+            titleT.resizeTextMinSize = 14;
+            titleT.resizeTextMaxSize = UIFontHelper.ScaleFontSize(15, 14);
 
             GameObject detailObj = new GameObject("Detail", typeof(RectTransform), typeof(Text));
             detailObj.transform.SetParent(textCol.transform, false);
+            var detailRT = detailObj.GetComponent<RectTransform>();
+            detailRT.anchorMin = new Vector2(0f, 0f);
+            detailRT.anchorMax = new Vector2(1f, 0.5f);
+            detailRT.offsetMin = new Vector2(0f, 2f);
+            detailRT.offsetMax = new Vector2(0f, -2f);
             var detailT = detailObj.GetComponent<Text>();
             detailT.font = font;
-            detailT.fontSize = 11;
+            detailT.fontSize = UIFontHelper.ScaleFontSize(14, 14);
             detailT.color = new Color(0.32f, 0.26f, 0.20f);
             detailT.text = detail;
-            detailObj.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -12);
-            detailObj.GetComponent<RectTransform>().sizeDelta = new Vector2(250, 22);
+            detailT.alignment = TextAnchor.UpperLeft;
+            detailT.horizontalOverflow = HorizontalWrapMode.Wrap;
+            detailT.verticalOverflow = VerticalWrapMode.Overflow;
 
             // Action Button
             if (onClick != null)
@@ -404,7 +419,7 @@ namespace VillaDelChef.UI
                 btnRT.anchorMin = new Vector2(1f, 0.5f);
                 btnRT.anchorMax = new Vector2(1f, 0.5f);
                 btnRT.anchoredPosition = new Vector2(-80, 0);
-                btnRT.sizeDelta = new Vector2(140, 42);
+                btnRT.sizeDelta = new Vector2(140, 44);
 
                 var btnImage = btnObj.GetComponent<Image>();
                 btnImage.color = Color.Lerp(btnColor, Color.white, 0.78f);
@@ -414,14 +429,23 @@ namespace VillaDelChef.UI
 
                 GameObject btnTxtObj = new GameObject("Text", typeof(RectTransform), typeof(Text));
                 btnTxtObj.transform.SetParent(btnObj.transform, false);
-                var btnTxt = btnTxtObj.GetComponent<Text>();
+                var btnTxtRT = btnTxtObj.GetComponent<RectTransform>();
+                btnTxtRT.anchorMin = Vector2.zero;
+                btnTxtRT.anchorMax = Vector2.one;
+                btnTxtRT.offsetMin = new Vector2(6f, 2f);
+                btnTxtRT.offsetMax = new Vector2(-6f, -2f);
+                var btnTxt = btnTxtRT.GetComponent<Text>();
                 btnTxt.font = font;
-                btnTxt.fontSize = 12;
+                btnTxt.fontSize = UIFontHelper.ScaleFontSize(14, 14);
                 btnTxt.fontStyle = FontStyle.Bold;
                 btnTxt.alignment = TextAnchor.MiddleCenter;
                 btnTxt.color = new Color(0.16f, 0.12f, 0.09f);
                 btnTxt.text = btnLabel;
-                btnTxtObj.GetComponent<RectTransform>().sizeDelta = new Vector2(130, 38);
+                btnTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
+                btnTxt.verticalOverflow = VerticalWrapMode.Overflow;
+                btnTxt.resizeTextForBestFit = true;
+                btnTxt.resizeTextMinSize = 14;
+                btnTxt.resizeTextMaxSize = UIFontHelper.ScaleFontSize(14, 14);
             }
         }
 
@@ -434,11 +458,13 @@ namespace VillaDelChef.UI
             emptyObj.transform.SetParent(contentContainer, false);
             var txt = emptyObj.GetComponent<Text>();
             txt.font = font;
-            txt.fontSize = 14;
+            txt.fontSize = UIFontHelper.ScaleFontSize(14, 14);
             txt.alignment = TextAnchor.MiddleCenter;
             txt.color = new Color(0.8f, 0.75f, 0.7f, 0.9f);
             txt.text = msg;
-            emptyObj.GetComponent<RectTransform>().sizeDelta = new Vector2(460, 100);
+            txt.horizontalOverflow = HorizontalWrapMode.Wrap;
+            txt.verticalOverflow = VerticalWrapMode.Overflow;
+            emptyObj.GetComponent<RectTransform>().sizeDelta = new Vector2(460, 110);
         }
 
         private void EnsureUIHierarchy()
@@ -468,7 +494,7 @@ namespace VillaDelChef.UI
             titleObj.transform.SetParent(panelRoot.transform, false);
             titleText = titleObj.GetComponent<Text>();
             titleText.font = font;
-            titleText.fontSize = 20;
+            titleText.fontSize = UIFontHelper.ScaleFontSize(20, 14);
             titleText.fontStyle = FontStyle.Bold;
             titleText.alignment = TextAnchor.MiddleCenter;
             titleText.color = new Color(1f, 0.9f, 0.5f);
@@ -477,22 +503,26 @@ namespace VillaDelChef.UI
             titleRT.anchorMin = new Vector2(0.5f, 1f);
             titleRT.anchorMax = new Vector2(0.5f, 1f);
             titleRT.anchoredPosition = new Vector2(0, -32);
-            titleRT.sizeDelta = new Vector2(480, 32);
+            titleRT.sizeDelta = new Vector2(500, 34);
+            UIFontHelper.RegisterScaledText(titleText, 20, 14);
 
             // Subtitle
             GameObject subObj = new GameObject("HeaderSubtitle", typeof(RectTransform), typeof(Text));
             subObj.transform.SetParent(panelRoot.transform, false);
             subtitleText = subObj.GetComponent<Text>();
             subtitleText.font = font;
-            subtitleText.fontSize = 12;
+            subtitleText.fontSize = UIFontHelper.ScaleFontSize(14, 14);
             subtitleText.alignment = TextAnchor.MiddleCenter;
             subtitleText.color = new Color(0.85f, 0.85f, 0.85f);
             subtitleText.text = "Gestiona la frescura de tus ingredientes y evita que se descompongan.";
+            subtitleText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            subtitleText.verticalOverflow = VerticalWrapMode.Overflow;
             var subRT = subObj.GetComponent<RectTransform>();
             subRT.anchorMin = new Vector2(0.5f, 1f);
             subRT.anchorMax = new Vector2(0.5f, 1f);
-            subRT.anchoredPosition = new Vector2(0, -65);
-            subRT.sizeDelta = new Vector2(500, 32);
+            subRT.anchoredPosition = new Vector2(0, -70);
+            subRT.sizeDelta = new Vector2(500, 40);
+            UIFontHelper.RegisterScaledText(subtitleText, 14, 14);
 
             // Tab bar
             GameObject tabBar = new GameObject("TabBar", typeof(RectTransform));
@@ -500,8 +530,8 @@ namespace VillaDelChef.UI
             var tabRT = tabBar.GetComponent<RectTransform>();
             tabRT.anchorMin = new Vector2(0.5f, 1f);
             tabRT.anchorMax = new Vector2(0.5f, 1f);
-            tabRT.anchoredPosition = new Vector2(0, -105);
-            tabRT.sizeDelta = new Vector2(510, 36);
+            tabRT.anchoredPosition = new Vector2(0, -114);
+            tabRT.sizeDelta = new Vector2(510, 38);
 
             btnTabLavado = CreateTabButton(tabBar.transform, "💧 Fregadero (Lavar)", new Vector2(-170, 0), () => OpenTab(PreservationTab.Lavado));
             btnTabCongelador = CreateTabButton(tabBar.transform, "❄️ Congelador (Frío)", new Vector2(0, 0), () => OpenTab(PreservationTab.Congelador));
@@ -514,7 +544,7 @@ namespace VillaDelChef.UI
             scrollRT.anchorMin = new Vector2(0f, 0f);
             scrollRT.anchorMax = new Vector2(1f, 1f);
             scrollRT.offsetMin = new Vector2(20, 60);
-            scrollRT.offsetMax = new Vector2(-20, -135);
+            scrollRT.offsetMax = new Vector2(-20, -142);
 
             GameObject containerObj = new GameObject("Container", typeof(RectTransform), typeof(VerticalLayoutGroup));
             containerObj.transform.SetParent(scrollObj.transform, false);
@@ -531,6 +561,8 @@ namespace VillaDelChef.UI
             contRT.pivot = new Vector2(0.5f, 1f);
             contRT.offsetMin = Vector2.zero;
             contRT.offsetMax = Vector2.zero;
+
+            UIScrollHelper.EnsureScrollRectSetup(contentContainer, isGrid: false);
 
             // Close Button
             GameObject closeObj = new GameObject("CloseButton", typeof(RectTransform), typeof(Image), typeof(Button));
@@ -549,12 +581,13 @@ namespace VillaDelChef.UI
             closeTxt.transform.SetParent(closeObj.transform, false);
             var ct = closeTxt.GetComponent<Text>();
             ct.font = font;
-            ct.fontSize = 14;
+            ct.fontSize = UIFontHelper.ScaleFontSize(14, 14);
             ct.fontStyle = FontStyle.Bold;
             ct.alignment = TextAnchor.MiddleCenter;
             ct.color = Color.white;
             ct.text = "Cerrar Estación";
             closeTxt.GetComponent<RectTransform>().sizeDelta = new Vector2(160, 34);
+            UIFontHelper.RegisterScaledText(ct, 14, 14);
         }
 
         private Button CreateTabButton(Transform parent, string label, Vector2 pos, System.Action onClick)
@@ -565,7 +598,7 @@ namespace VillaDelChef.UI
             btnObj.transform.SetParent(parent, false);
             var rt = btnObj.GetComponent<RectTransform>();
             rt.anchoredPosition = pos;
-            rt.sizeDelta = new Vector2(160, 32);
+            rt.sizeDelta = new Vector2(160, 38);
 
             btnObj.GetComponent<Image>().color = new Color(0.25f, 0.2f, 0.17f);
             var btn = btnObj.GetComponent<Button>();
@@ -573,14 +606,23 @@ namespace VillaDelChef.UI
 
             GameObject txtObj = new GameObject("Text", typeof(RectTransform), typeof(Text));
             txtObj.transform.SetParent(btnObj.transform, false);
+            var txtRT = txtObj.GetComponent<RectTransform>();
+            txtRT.anchorMin = Vector2.zero;
+            txtRT.anchorMax = Vector2.one;
+            txtRT.offsetMin = new Vector2(4f, 2f);
+            txtRT.offsetMax = new Vector2(-4f, -2f);
             var txt = txtObj.GetComponent<Text>();
             txt.font = font;
-            txt.fontSize = 11;
+            txt.fontSize = UIFontHelper.ScaleFontSize(14, 14);
             txt.fontStyle = FontStyle.Bold;
             txt.alignment = TextAnchor.MiddleCenter;
             txt.color = new Color(1f, 0.95f, 0.85f);
             txt.text = label;
-            txtObj.GetComponent<RectTransform>().sizeDelta = new Vector2(150, 30);
+            txt.horizontalOverflow = HorizontalWrapMode.Wrap;
+            txt.verticalOverflow = VerticalWrapMode.Overflow;
+            txt.resizeTextForBestFit = true;
+            txt.resizeTextMinSize = 14;
+            txt.resizeTextMaxSize = UIFontHelper.ScaleFontSize(14, 14);
 
             return btn;
         }

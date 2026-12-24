@@ -1,57 +1,41 @@
-# QA_PERSONAL — Auditoría Pantalla PERSONAL (`StaffMenuUI`)
+# Informe QA_PERSONAL — Contratación y Gestión de Personal (`02_Restaurant`)
 
-**Fecha:** 2026-12-22  
-**Alcance permitido:** Edición exclusiva de `Assets/_Projet/Scripts/UI/StaffMenuUI.cs` + pruebas EditMode (`Assets/_Projet/Scripts/Core/Editor/QaPersonalEditModeTests.cs`).  
-**Ejecución de Unity:** `NOT_RUN` (prohibición explícita en la sesión).
+## 1. Alcance Revisado
+Se auditó el flujo completo de contratación, relevo, despido, uniformes, exclusión de dummies y elegibilidad de clientes en `02_Restaurant`:
+- Botón `PERSONAL` en HUD (`Assets/_Projet/Scripts/UI/HUDController.cs`, `Assets/_Projet/Scripts/UI/RestaurantHUDPresentation.cs`) y acceso desde el teléfono (`Assets/_Projet/Scripts/UI/PhoneUIController.Apps.cs`).
+- Menú de personal (`Assets/_Projet/Scripts/UI/StaffMenuUI.cs`) e invitación/contratación (`Assets/_Projet/Scripts/UI/HelperIntroDialogUI.cs`).
+- Gestor de trabajadores y ciclo de vida en cocina (`Assets/_Projet/Scripts/Managers/WorkerManager.cs`, `Assets/_Projet/Scripts/Workers/WorkerController.cs`, `Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs`).
+- Pool de clientes y exclusiones (`Assets/_Projet/Scripts/Managers/CustomerManager.cs`).
+- Uniformes y validación de elenco (`Assets/_Projet/Scripts/ScriptableObjects/CharacterSO.cs`, `Assets/_Projet/Scripts/Characters/CharacterAppearanceController.cs`, `Assets/_Projet/Scripts/Save/SaveData_Chapters.cs`).
 
----
+## 2. Lista de Bugs Encontrados
+No se encontraron bugs confirmados en la lógica actual de runtime tras la inspección del código:
+1. **Cobro al contratar ayudante**: `HelperIntroDialogUI.TryHireHelper` y `StaffMenuUI.OnConfirmSelectionClicked` no cobran oro ni duplican cobros al contratar un ayudante del elenco (`Friends`). El campo `WorkerSO.hireCost` únicamente se inicializa en `ChileEconomyPrices.ApplyToLoadedResources` sobre assets heredados de `Resources/Workers` y no se descuenta en la contratación de ayudantes.
+2. **Sueldos diarios**: No existe un sistema de descuento automático de sueldos diarios sobre el saldo del jugador (`DayStatsTracker`, `WorldClockManager`, `RestaurantOperatingManager`), por lo que no se producen descuentos dobles ni saldos negativos por nómina.
+3. **Despedir o cambiar de ayudante (reservas y duplicados)**:
+   - `StaffMenuUI.OnDismissHelperClicked` limpia `selectedHelperCharacterID` y llama a `WorkerManager.Instance.ReconcileHelper`.
+   - `WorkerManager.ApplyHelper` recorre `activeWorkers` en orden inverso, elimina referencias nulas/duplicadas y llama a `DespawnWorker` sobre el ayudante saliente.
+   - `WorkerManager.DespawnWorker` invoca `worker.ReleaseReservations()` (liberando `currentlyReservedDish`, `currentlyReservedDinerOrder`, `currentlyReservedTable`, `carryingDish`, tareas de `KitchenActor` y estaciones de `CookingStation`), remueve el trabajador de `activeWorkers`, libera `runtimeHelperData` y destruye el `GameObject`.
+4. **Elenco oficial (`Resources/Characters`), cero dummies y cocina vacía sin contrato**:
+   - `SaveData.ResolveHelper` exige un `CharacterSO` válido en `Resources/Characters` con `selectableAsHelper` y al menos un uniforme de chef completo, excluyendo al protagonista.
+   - `WorkerManager.SpawnWorker` rechaza cualquier `WorkerSO` que no coincida con `worker_{helper.characterID}`.
+   - `WorkerManager.ReconcileHelper` despawnea todos los workers cuando `helper == null`.
+   - `RestaurantBootstrap.DisableRestaurantSceneDummyWorkers` desactiva dummies de escena (`Worker_Tomas`, `Worker_Helper` no gestionados).
+5. **Exclusión del pool de clientes y reincorporación del ayudante anterior**:
+   - `CustomerManager.GetExcludedDinerIdentities` excluye tanto al protagonista (`selectedPlayerCharacterID` y su `CharacterSO`) como al ayudante activo (`save.ResolveHelper()`), aplicándose en `GetEligibleFriendIds`, `GetEligibleFriends`, `SelectEligibleFriendAppearance`, `TrySpawnCustomerParty` y `RestoreDinersAtTables`.
+   - Al cambiar o despedir al ayudante, `save.ResolveHelper()` deja de incluir al ayudante anterior, por lo que vuelve a ser elegible como cliente de inmediato.
+6. **Uniformes de chef del ayudante**:
+   - `HelperIntroDialogUI.TryHireHelper`, `StaffMenuUI.SetCurrentHelperOutfit` y `WorkerManager.ReconcileHelper` restringen los uniformes a `CharacterOutfit.ChefWhite` y `CharacterOutfit.ChefBlack` validando `HasCompleteOutfit`, y `CharacterAppearanceController.ApplyCharacter` aplica el `AnimatorController` y sprite correspondientes.
 
-## 1. Hallazgos Verificados en Código
+## 3. Archivos Cambiados / Creados
+- **Creado**: `Assets/_Projet/Scripts/Core/Editor/PersonalEditModeTests.cs` (nuevas pruebas EditMode).
+- **Creado**: `Reports/L4_12/AGY/QA_PERSONAL.md` (este informe).
+- No se modificaron scripts de runtime, escenas, arte, `SaveData.cs`, `SaveManager.cs`, `QuestSO.cs` ni fórmulas de economía.
 
-### H1 — Botón `X` (`closeBtn`) oculto cuando se abre el panel de selección
-- **Ubicación original:** `Assets/_Projet/Scripts/UI/StaffMenuUI.cs:489` y `OpenSelectionPanel()` (`262-267`).
-- **Problema:** `closeBtn` se creaba como hijo de `overviewPanel` en lugar de `menuRoot`. Al abrir el menú sin ayudante contratado (`Open()` -> `OpenSelectionPanel()`) o al pulsar `CAMBIAR AYUDANTE`, `overviewPanel.SetActive(false)` ocultaba el botón `X`, dejando el panel de selección sin cierre por botón.
-- **Corrección:** Reubicado `closeBtn` como hijo directo de `root.transform` (`menuRoot`) en la esquina superior derecha (`(300, 188)`), llamando a `closeBtn.transform.SetAsLastSibling()` en `Open()`, `OpenOverviewPanel()` y `OpenSelectionPanel()`.
-
-### H2 — Ausencia de cierre por toque afuera (backdrop) y por tecla `ESC`
-- **Ubicación original:** `Assets/_Projet/Scripts/UI/StaffMenuUI.cs:117-136` (`Open()` / `Close()`) y ausencia de `Update()` / `OnDisable()` / `OnDestroy()`.
-- **Problema:** No existía un backdrop de pantalla completa detrás de `menuRoot`, por lo que tocar fuera del modal no lo cerraba y dejaba pasar clics al mundo/HUD. Tampoco existía manejo de `KeyCode.Escape` / `Keyboard.current.escapeKey`.
-- **Corrección:** Agregado `EnsureBackdrop()` (`StaffMenu_Backdrop` con `Image` atenuador + `Button` conectado a `Close()`), activado detrás de `menuRoot` en `Open()` y desactivado en `Close()` y `OnDisable()` para no dejar bloqueadores de raycast; agregado `Update()` con cierre por `ESC` (respetando `UIInputFocusGuard.IsTextInputFocused`) y `OnDestroy()` para limpieza segura del singleton y backdrop.
-
-### H3 — Lista de elegibles no validaba uniforme de chef completo
-- **Ubicación original:** `Assets/_Projet/Scripts/UI/StaffMenuUI.cs:269-289` (`LoadEligibleFriends()`).
-- **Problema:** Filtraba protagonista (`playerID`), ayudante actual (`currentHelperID`) y `selectableAsHelper`, pero no validaba `HasCompleteOutfit(ChefWhite) || HasCompleteOutfit(ChefBlack)` (a diferencia de `HelperIntroDialogUI.GetEligibleHelperFriends()`).
-- **Corrección:** `LoadEligibleFriends()` ahora reutiliza directamente `HelperIntroDialogUI.GetEligibleHelperFriends()` (que excluye protagonista, valida `selectableAsHelper`, exige uniforme completo de chef y ordena por `characterID`), excluyendo además a `currentHelperID`.
-
-### H4 — Tarjetas de amigos con fuentes `< 14 pt` y riesgo de recorte de nombres
-- **Ubicación original:** `Assets/_Projet/Scripts/UI/StaffMenuUI.cs:317` (`PopulateFriendsGrid()`), `525` (`GridLayoutGroup`), `546` (`selectionNameText`), y `Assets/_Projet/Scripts/UI/CharacterCardUI.cs:138-141, 189, 200` (12 pt / 10 pt).
-- **Problema:** `CharacterCardUI.CreateProceduralCard` genera `nameText` en 12 pt y `statusText` en 10 pt, y las celdas `100x110` recortaban nombres largos con fuentes >= 14 pt. `selectionNameText` (`160x30`) también era estrecho para nombres compuestos.
-- **Corrección:** En `StaffMenuUI.cs` (sin tocar `CharacterCardUI.cs`), agregado `ConfigureCardLegibility(cardGO)` para garantizar `fontSize >= 14`, `resizeTextForBestFit = true` (`min = 14`), `PreviewImage.enabled = (sprite != null)` (R27) y anchors holgados; ampliado el modal fallback a `680x450` (escalado por `LateUpdate()` en móvil apaisado y PC), viewport `380x268` con `RectMask2D` y fondo sutil `raycastTarget = true`, celdas `114x134`, y `selectionNameText` de `210x44` sin solapamiento entre botones de uniforme y `CONFIRMAR`.
-
-### H5 — Limpieza en EditMode (`Awake` y `PopulateFriendsGrid`)
-- **Ubicación original:** `Assets/_Projet/Scripts/UI/StaffMenuUI.cs:57, 310`.
-- **Problema:** `Destroy(...)` directo en `Awake()` y `PopulateFriendsGrid()` falla en pruebas EditMode.
-- **Corrección:** Uso de `Application.isPlaying ? Destroy(...) : DestroyImmediate(...)`.
-
----
-
-## 2. Verificación de Flujos y Reglas
-
-1. **Contratar, despedir y reemplazar (`HelperIntroDialogUI.TryHireHelper` y `WorkerManager`):**
-   - `OnConfirmSelectionClicked()` (`StaffMenuUI.cs`) valida protagonista, `selectableAsHelper`, uniforme completo y que el amigo no sea comensal activo (`CustomerManager.IsFriendCurrentlyCustomer`), y llama a `HelperIntroDialogUI.TryHireHelper(pendingSelectedFriend, pendingSelectedOutfit)` (`allowReplace: true`).
-   - `TryHireHelper` actualiza `SaveData`, llama a `WorkerManager.Instance.ReconcileHelper(data)` y guarda (`SaveGame()`).
-   - `WorkerManager.ReconcileHelper` -> `ApplyHelper` -> `DespawnWorker` llama a `worker.ReleaseReservations()` (R19: libera reservas de mesa y cancela tarea en `KitchenActor`) antes de destruir al trabajador anterior, garantizando un único ayudante activo sin duplicados ni reservas huérfanas.
-   - `OnDismissHelperClicked()` limpia `selectedHelperCharacterID`, llama a `WorkerManager.Instance.ReconcileHelper` y guarda.
-2. **Omisión de invitación inicial:**
-   - Si el jugador rechazó la invitación (`helperIntroTriggered = true`, `helperSelectionSkipped = true`), `StaffMenuUI.Open()` abre directamente `SelectionPanel` y `TryHireHelper` contrata al ayudante limpiando `helperSelectionSkipped = false`.
-3. **Costos y sueldos:**
-   - Verificado en `HelperIntroDialogUI.TryHireHelper`, `WorkerManager.cs` y búsqueda global de `SpendCoins`/`RemoveCoins`: contratar un amigo como ayudante cuesta `0` monedas y no cobra sueldo diario (el campo `WorkerSO.hireCost` en `ChileEconomyPrices.cs:384` no se descuenta en el sistema actual). `StaffMenuUI` no muestra cargos ficticios, manteniendo coherencia total (`0` mostrado = `0` cobrado).
-
----
-
-## 3. Pruebas EditMode Agregadas
-
-Archivo nuevo: `Assets/_Projet/Scripts/Core/Editor/QaPersonalEditModeTests.cs` (`[Category("VDC_QA_PERSONAL")]`):
-- `OpenAndClose_XAndBackdropWorkInBothModes_WithoutLeavingBlockers`
-- `EligibleList_ExcludesProtagonist_RequiresChefUniform_UsesRectMask2D_AndMin14PtFonts`
-- `HireReplaceAndDismiss_WhenIntroWasSkipped_KeepSingleWorkerAndNoOrphans`
+## 4. Pruebas Agregadas
+Archivo: `Assets/_Projet/Scripts/Core/Editor/PersonalEditModeTests.cs` (categoría `[Category("L4_12_QA_PERSONAL")]`).
+Nota: Unity no fue ejecutado por restricción explícita de la tarea; las pruebas quedaron escritas y listas para ejecutarse en EditMode Test Runner.
+- `HireHelper_DoesNotDoubleChargeOrRequireNegativeBalance_AndInstantiatesSingleCastHelper`: verifica contratación con `MockSaveManager` (sin escritura en disco ni cobro doble), creación de un único `WorkerController` del elenco real y asignación de uniforme.
+- `ReconcileHelper_WithoutHiredHelper_LeavesNoNpcInKitchen_AndRejectsDummies`: verifica desactivación de `Worker_Tomas`, rechazo de `SpawnWorker` con `WorkerSO` dummy y limpieza total sin ayudante contratado.
+- `ChangeAndDismissHelper_DespawnsPreviousWorker_ReleasesReservations_AndRestoresCustomerEligibility`: verifica relevo y despido vía `StaffMenuUI`, destrucción del ayudante previo sin duplicados, liberación de reservas de mesa y plato, exclusión de jugador/ayudante activo en `CustomerManager.GetEligibleFriendIds` y retorno del ayudante anterior/despedido al pool de clientes.
+- `HelperChefOutfits_RejectNormalOutfit_AndSwitchBetweenBlackAndWhite`: verifica rechazo de `CharacterOutfit.Normal` y cambio entre `ChefWhite` y `ChefBlack`.

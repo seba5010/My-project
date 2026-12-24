@@ -85,6 +85,22 @@ namespace VillaDelChef.Characters
                 spriteRenderer.sprite = character.GetIdleSprite(appliedOutfit);
             }
 
+            // Respaldo final anti-invisibilidad: si no hay frame de reposo ni Animator válido, usar preview o molde Chibi.
+            if (spriteRenderer != null && spriteRenderer.sprite == null)
+            {
+                spriteRenderer.sprite = character.GetPreviewSprite(appliedOutfit, allowCrossOutfitFallback);
+                if (spriteRenderer.sprite == null && allowCrossOutfitFallback)
+                {
+                    var mold = VillaDelChef.Core.ChibiMoldProvider.GetMoldActionFrames(
+                        VillaDelChef.Core.CharacterAction.Idle,
+                        VillaDelChef.Core.CharacterDirection.Down);
+                    if (mold != null && mold.Length > 0)
+                    {
+                        spriteRenderer.sprite = mold[0];
+                    }
+                }
+            }
+
             CalibrateWorldScale();
         }
 

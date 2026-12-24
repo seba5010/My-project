@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: e3a0f4a0f15cc504981670a979c55a64, type: 3}
   targetID: rec_pan_amasado
   requiredAmount: 1
-  rewardCoins: 110
+  rewardCoins: 10000
   rewardXP: 35
   rewardReputation: 3
   storySpeakerName: "Tom\xE1s"

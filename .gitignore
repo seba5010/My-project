@@ -144,3 +144,12 @@ video de introduccion/motor_video/hf_trailer/assets/audio/
 video de introduccion/motor_video/hf_trailer/.hyperframes/
 video de introduccion/motor_video/hf_trailer/node_modules/
 
+
+# Respaldo privado previo al formateo (partidas, memoria y conversaciones): nunca al repositorio público
+/Respaldo_PC_*/
+
+# Videos intermedios y cachés del motor de video (algunos superan los 100 MB que acepta GitHub)
+video de introduccion/**/renders/
+video de introduccion/**/.transcode-cache/
+video de introduccion/**/.hyperframes/
+video de introduccion/tiktok_intro/assets/clips/*.mp4

@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: dfc7a2ffad7f6744a94b20189f4fc040, type: 3}
   targetID: craft_congelar_vacuno
   requiredAmount: 1
-  rewardCoins: 170
+  rewardCoins: 17000
   rewardXP: 50
   rewardReputation: 4
   storySpeakerName: Bruno

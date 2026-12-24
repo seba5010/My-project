@@ -96,6 +96,28 @@ namespace VillaDelChef.Cooking
             if (observer.cookingVFX == null) observer.cookingVFX = cookingFX;
         }
 
+        private SpriteRenderer ResolveStationRenderer()
+        {
+            Transform kitchenVisual = transform.Find("KitchenVisual");
+            if (kitchenVisual != null)
+            {
+                var visualSR = kitchenVisual.GetComponent<SpriteRenderer>();
+                if (visualSR != null && visualSR.enabled) return visualSR;
+            }
+            var rootSR = GetComponent<SpriteRenderer>();
+            if (rootSR != null && rootSR.enabled) return rootSR;
+            foreach (var sr in GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                if (sr == null) continue;
+                string n = sr.gameObject.name;
+                if (n == "Station_CookingFX" || n == "LightHalo" || n == "Station_NightEmber" ||
+                    n == "ReadyIndicator" || n.StartsWith("Cooking_") || n.StartsWith("Dish_"))
+                    continue;
+                return sr;
+            }
+            return rootSR;
+        }
+
         public void EnsureCookingFX()
         {
             if (cookingFX == null)
@@ -121,12 +143,12 @@ namespace VillaDelChef.Cooking
                     // Los objetos de cocina NUNCA deben ser opacados por halos de luz frontales cuando están encendidos.
                     // El resplandor ambiental de cocción se renderiza estrictamente DETRÁS del mueble (sortingOrder - 1),
                     // proyectando una suave calidez sobre la pared/suelo sin tapar el pixel art del mueble ni la comida.
-                    SpriteRenderer stationRenderer = GetComponent<SpriteRenderer>();
+                    SpriteRenderer stationRenderer = ResolveStationRenderer();
                     if (stationRenderer != null) sr.sortingLayerID = stationRenderer.sortingLayerID;
-                    sr.sortingOrder = (stationRenderer != null ? stationRenderer.sortingOrder : 2) - 1;
+                    sr.sortingOrder = stationRenderer != null ? stationRenderer.sortingOrder - 1 : -1;
                     sr.color = new Color(1f, 0.78f, 0.38f, 0.35f);
-                    Shader unlit = (Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") is var shaderRef && shaderRef != null ? shaderRef : Shader.Find("Sprites/Default"));
-                    if (unlit != null) sr.sharedMaterial = new Material(unlit) { hideFlags = HideFlags.HideAndDontSave };
+                    var unlit = VillaDelChef.Environment.DayNightVisualController.SharedUnlitSpriteMaterial;
+                    if (unlit != null) sr.sharedMaterial = unlit;
 
                     cookingFX = fxObj;
                 }
@@ -135,14 +157,22 @@ namespace VillaDelChef.Cooking
             {
                 // Auto-corrección para instancias pre-existentes: asegurar que el halo siempre esté detrás y no sea opaco
                 var fxSR = cookingFXRenderer = cookingFX.GetComponent<SpriteRenderer>();
-                SpriteRenderer stationRenderer = GetComponent<SpriteRenderer>();
-                if (fxSR != null && stationRenderer != null)
+                SpriteRenderer stationRenderer = ResolveStationRenderer();
+                if (fxSR != null)
                 {
-                    fxSR.sortingLayerID = stationRenderer.sortingLayerID;
-                    int behindOrder = stationRenderer.sortingOrder - 1;
-                    if (fxSR.sortingOrder >= stationRenderer.sortingOrder)
+                    if (stationRenderer != null)
                     {
-                        fxSR.sortingOrder = behindOrder;
+                        fxSR.sortingLayerID = stationRenderer.sortingLayerID;
+                        fxSR.sortingOrder = stationRenderer.sortingOrder - 1;
+                    }
+                    else if (fxSR.sortingOrder >= 0)
+                    {
+                        fxSR.sortingOrder = -1;
+                    }
+                    var unlit = VillaDelChef.Environment.DayNightVisualController.SharedUnlitSpriteMaterial;
+                    if (unlit != null && fxSR.sharedMaterial != unlit)
+                    {
+                        fxSR.sharedMaterial = unlit;
                     }
                     if (fxSR.color.a > 0.45f)
                     {
@@ -199,6 +229,7 @@ namespace VillaDelChef.Cooking
 
         private void Update()
         {
+            if (Time.timeScale <= 0f) return;
             if (currentState == StationState.Cooking)
             {
                 if (Time.unscaledTime >= _nextCookSpeedRefreshTime)
@@ -474,6 +505,8 @@ namespace VillaDelChef.Cooking
             }
             var sr = cookingFoodVisualGO.AddComponent<SpriteRenderer>();
             sr.sprite = recipe.cookingPhaseSprite != null ? recipe.cookingPhaseSprite : recipe.icon;
+            var unlitFood = VillaDelChef.Environment.DayNightVisualController.SharedUnlitSpriteMaterial;
+            if (unlitFood != null) sr.sharedMaterial = unlitFood;
             // La comida debe renderizarse por encima del cuerpo de la estación (cocción = 9 cuando usa host, R10 halo siempre detrás)
             if (usedSocket)
             {

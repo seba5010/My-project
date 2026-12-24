@@ -130,8 +130,11 @@ namespace VillaDelChef.EditorTests
             room.unlockedInteriorGroup = unlockedGroup;
             room.hiddenWhileLocked = new[] { hiddenRenderer };
 
+            var sealRenderer = CreateChild(blocker.transform, "ClosedDoorVisual").AddComponent<SpriteRenderer>();
+
             room.ApplyLockState(false, notifyCamera: false);
             Assert.IsFalse(room.IsUnlocked, "La sala debe quedar bloqueada.");
+            Assert.IsFalse(sealRenderer.enabled, "El sello no debe dibujar un letrero vacio sobre el muro.");
             Assert.IsTrue(blocker.activeSelf, "El muro sellado debe estar activo mientras está bloqueada.");
             Assert.IsFalse(openDoor.activeSelf, "La puerta abierta debe estar oculta mientras está bloqueada.");
             Assert.IsFalse(trigger.enabled, "El trigger de paso debe estar deshabilitado mientras está bloqueada.");

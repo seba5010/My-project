@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
+  m_Name: reinaldo
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSO
+  characterID: reinaldo
+  displayName: Reinaldo
+  selectableAsPlayer: 1
+  selectableAsHelper: 1
+  canAppearAsCustomer: 1
+  normalPreview: {fileID: 21300000, guid: 25e71103e2664234a5f96642ecf5f53b, type: 3}
+  blackChefPreview: {fileID: 21300000, guid: 0a904cda3f2d4378b3bc9ca5f203746c, type: 3}
+  whiteChefPreview: {fileID: 21300000, guid: f6abed4c4377433384d8e5d626cc09d8, type: 3}
+  portrait: {fileID: 21300000, guid: 25e71103e2664234a5f96642ecf5f53b, type: 3}
+  normalMovementSprites:
+  - {fileID: 6660268554678667392, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 700420754253375620, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -318447063816780045, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 166926740029603588, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -5833639309932895482, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -7914753805842658870, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 1231432187729513559, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -4142884541934742323, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -8369732926021676793, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -8996189772498366516, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 287599679648985329, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 3032860653231609120, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 1295635356655983945, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 2360185616781811416, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 8235344103824182443, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -1886516443767199817, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 6657068971400932354, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -1326102790741887645, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -6886062660260306599, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 280695148352529989, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -4097046689594216652, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -3860525225209298313, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -3731488521699769605, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 721286384080084234, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 6037745657212043804, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -7246830571827078830, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 8836973353767687557, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 5361808661072113933, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -4391755414555357524, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -7922052564828584093, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -8807395357827863228, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 3492959037297534313, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 4244694664384022092, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 8909940281116664546, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 656991638971628724, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 1870338480057017025, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -1522735204854374828, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 1183391517606985974, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -2019332509626461957, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 7017936315550621433, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -643458334181874975, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 1295226597117700796, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 5565862218272814946, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 5428444492157019982, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 3404409166374582109, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 5238156678897073492, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -4226209758914151919, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -8417001462973720908, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -5577339552585041979, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 7547796050215829257, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -170394632947971567, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 8283239744968215205, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 5952655221258871315, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 9194376949102264525, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 5896888728653122517, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -6553086026573399859, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 4842537943932527522, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -9194432506341090474, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 6518886236691188479, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 2960045690335871997, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -5617626770665420282, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: -5708740997561259905, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 2895607020331348616, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  - {fileID: 136541002881889074, guid: 532f6df05c7a43b792e8f9b7219b3263, type: 3}
+  enableChibiMoldFallback: 0
+  usesCustomLayout: 0
+  customActionSequences: []
+  extractionProfile: {fileID: 11400000, guid: 27966b1593ac4927a6cc3ccc6f3b971f, type: 2}
+  normalAnimator: {fileID: 9100000, guid: 410a4015055f480ab3c009c917922c7f, type: 2}
+  blackChefAnimator: {fileID: 9100000, guid: a685425b20724f439316f845d5406dea, type: 2}
+  whiteChefAnimator: {fileID: 9100000, guid: 272f8829f33c4cbbb77e880d11ce265e, type: 2}
+  description: 'Chef y amigo de la villa: Reinaldo.'
+  selectionVoiceClip: {fileID: 0}
+  celebrateVoiceClip: {fileID: 0}
+  hasStoryArc: 0
+  currentStoryChapter: 0
+  isMerchant: 0
+  merchantType: 0
+  relationshipLevel: 0
+  preferredAttitude: 0
+  preferredMusicGenres: []
+  relatedQuests: []
+  dialogueModifiers: {fileID: 0}

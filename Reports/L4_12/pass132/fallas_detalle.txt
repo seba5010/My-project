@@ -1,0 +1,73 @@
+VillaDelChef.EditorTests.CamaraInteriorEditModeTests.AspectosMultiples_VistaMasAnchaQueEdificio_CentraSinTemblar(0.5625f)
+  TearDown :   Campo estatico no encontrado: PhoneUIController.<Instance>k__BackingField
+  Expected: not null
+  But was:  null
+
+  at VillaDelChef.EditorTests.CamaraInteriorEditModeTests.SetStaticField (System.Type type, System.String fieldName, System.Object value) [0x0000c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CamaraInteriorEditModeTests.cs:333
+at VillaDelChef.EditorTests.CamaraInteriorE
+VillaDelChef.EditorTests.CamaraInteriorEditModeTests.AspectosMultiples_VistaMasAnchaQueEdificio_CentraSinTemblar(2.222222f)
+  TearDown :   Campo estatico no encontrado: PhoneUIController.<Instance>k__BackingField
+  Expected: not null
+  But was:  null
+
+  at VillaDelChef.EditorTests.CamaraInteriorEditModeTests.SetStaticField (System.Type type, System.String fieldName, System.Object value) [0x0000c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CamaraInteriorEditModeTests.cs:333
+at VillaDelChef.EditorTests.CamaraInteriorE
+VillaDelChef.EditorTests.CamaraInteriorEditModeTests.AspectosMultiples_VistaMasAnchaQueEdificio_CentraSinTemblar(1.777778f)
+  TearDown :   Campo estatico no encontrado: PhoneUIController.<Instance>k__BackingField
+  Expected: not null
+  But was:  null
+
+  at VillaDelChef.EditorTests.CamaraInteriorEditModeTests.SetStaticField (System.Type type, System.String fieldName, System.Object value) [0x0000c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CamaraInteriorEditModeTests.cs:333
+at VillaDelChef.EditorTests.CamaraInteriorE
+VillaDelChef.EditorTests.CamaraInteriorEditModeTests.Expansiones_AlComprarYAlCargarPartida_AmplianLimitesDeCamara
+  TearDown :   Campo estatico no encontrado: PhoneUIController.<Instance>k__BackingField
+  Expected: not null
+  But was:  null
+
+  at VillaDelChef.EditorTests.CamaraInteriorEditModeTests.SetStaticField (System.Type type, System.String fieldName, System.Object value) [0x0000c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CamaraInteriorEditModeTests.cs:333
+at VillaDelChef.EditorTests.CamaraInteriorE
+VillaDelChef.EditorTests.CamaraInteriorEditModeTests.ModalesAbiertos_TelefonoCocinaInventarioYPausa_BloqueanZoomYPaneo
+    Campo estatico no encontrado: PhoneUIController.<Instance>k__BackingField
+  Expected: not null
+  But was:  null
+
+TearDown :   Campo estatico no encontrado: PhoneUIController.<Instance>k__BackingField
+  Expected: not null
+  But was:  null
+
+  at VillaDelChef.EditorTests.CamaraInteriorEditModeTests.SetStaticField (System.Type type, System.String fieldName, System.Object value) [0x0000c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CamaraInteriorEditModeTests.cs:333
+at VillaDelChef.EditorTests.CamaraInteriorE
+VillaDelChef.EditorTests.CamaraInteriorEditModeTests.PaneoManualYSeguimiento_NoPeleaAlSoltarYReanudaCoherentemente
+  TearDown :   Campo estatico no encontrado: PhoneUIController.<Instance>k__BackingField
+  Expected: not null
+  But was:  null
+
+  at VillaDelChef.EditorTests.CamaraInteriorEditModeTests.SetStaticField (System.Type type, System.String fieldName, System.Object value) [0x0000c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CamaraInteriorEditModeTests.cs:333
+at VillaDelChef.EditorTests.CamaraInteriorE
+VillaDelChef.EditorTests.CamaraInteriorEditModeTests.R32_ToqueIniciadoSobreUI_NoMueveCamaraNiDesacoplaSeguimiento
+  TearDown :   Campo estatico no encontrado: PhoneUIController.<Instance>k__BackingField
+  Expected: not null
+  But was:  null
+
+  at VillaDelChef.EditorTests.CamaraInteriorEditModeTests.SetStaticField (System.Type type, System.String fieldName, System.Object value) [0x0000c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CamaraInteriorEditModeTests.cs:333
+at VillaDelChef.EditorTests.CamaraInteriorE
+VillaDelChef.EditorTests.CamaraInteriorEditModeTests.R37_SetupInteriorFollowCamera_ConfiguraSeguimientoYZoomPorDefecto
+  TearDown :   Campo estatico no encontrado: PhoneUIController.<Instance>k__BackingField
+  Expected: not null
+  But was:  null
+
+  at VillaDelChef.EditorTests.CamaraInteriorEditModeTests.SetStaticField (System.Type type, System.String fieldName, System.Object value) [0x0000c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CamaraInteriorEditModeTests.cs:333
+at VillaDelChef.EditorTests.CamaraInteriorE
+VillaDelChef.EditorTests.CamaraInteriorEditModeTests.Zoom_RespetaMinMaxYRecalculaLimitesSinQuedarDesplazado
+  TearDown :   Campo estatico no encontrado: PhoneUIController.<Instance>k__BackingField
+  Expected: not null
+  But was:  null
+
+  at VillaDelChef.EditorTests.CamaraInteriorEditModeTests.SetStaticField (System.Type type, System.String fieldName, System.Object value) [0x0000c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CamaraInteriorEditModeTests.cs:333
+at VillaDelChef.EditorTests.CamaraInteriorE
+VillaDelChef.EditorTests.PosicionesInicioEditModeTests.Customers_EntranceAndExitAreDoubleDoorsThreshold_AndNarrowPassageIsNavigable
+    Sin ruta disponible debe retornar null de forma limpia.
+  Expected: null
+  But was:  < (16, 14), (16, 13), (15, 13), (14, 13), (13, 13), (13, 12), (13, 11), (14, 11), (15, 11) >
+
+  at VillaDelChef.EditorTests.PosicionesInicioEditModeTests.Customers_EntranceAndExitAreDoubleDoorsThreshold_AndNarrowPassageIsNavigable () [0x00175] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\PosicionesInicioEditModeTests.cs:264

@@ -32,12 +32,21 @@ namespace VillaDelChef.EditorTools.Tests
         private string tempSavePath;
         private Func<string, bool> previousCanLoadForTests;
         private SaveManager previousSaveManager;
+        private const string FirstSessionMemoryKey = "VDC.FirstSession.Memory";
+        private const string ServiceMemoryKey = "VDC.Service.Memory";
+        private bool previousFirstSessionMemory;
+        private bool previousServiceMemory;
         private readonly List<GameObject> createdObjects = new List<GameObject>();
         private readonly List<UnityEngine.Object> createdAssets = new List<UnityEngine.Object>();
 
         [SetUp]
         public void SetUp()
         {
+            previousFirstSessionMemory = UnityEditor.SessionState.GetBool(FirstSessionMemoryKey, false);
+            previousServiceMemory = UnityEditor.SessionState.GetBool(ServiceMemoryKey, false);
+            UnityEditor.SessionState.SetBool(FirstSessionMemoryKey, false);
+            UnityEditor.SessionState.SetBool(ServiceMemoryKey, false);
+
             previousCanLoadForTests = (Func<string, bool>)CanLoadProbeField.GetValue(null);
             previousSaveManager = SaveManager.ExistingInstance;
 
@@ -53,6 +62,8 @@ namespace VillaDelChef.EditorTools.Tests
         {
             CanLoadProbeField.SetValue(null, previousCanLoadForTests);
             SaveManager.ClearSaveFilePathForTests();
+            UnityEditor.SessionState.SetBool(FirstSessionMemoryKey, previousFirstSessionMemory);
+            UnityEditor.SessionState.SetBool(ServiceMemoryKey, previousServiceMemory);
             ShopTransitionManager.ResetTransitionStateForTests();
 
             for (int i = createdObjects.Count - 1; i >= 0; i--)

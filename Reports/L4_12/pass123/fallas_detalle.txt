@@ -1,0 +1,81 @@
+== VillaDelChef.EditorTests.AudioPausaEditModeTests.DuplicateAudioManager_OnSharedObject_DisarmsDuplicateSources
+Unhandled log message: '[Error] DuplicateManagersHost: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.Managers.AudioManager:Awake () (at Assets/_Projet/Scripts/Managers/AudioManager.cs:143)
+System.Reflection.MethodBase:Invoke (object,object[])
+VillaDelChef.EditorTests.AudioPausaEditModeTests:InvokeMethod (object,string,object[]) (at Assets/_Projet/Scripts/Core/Editor/AudioPausaEditModeTests.cs:108)
+VillaDelChef.EditorTests.AudioPausaEditModeTests:DuplicateAudioManager_OnSharedObject_DisarmsDuplicateSources () (at Assets/_Projet/Scripts
+
+== VillaDelChef.EditorTests.EconomiaDecisionesEditModeTests.Paciencia_SeMultiplicaPor0_6_MientrasLaCocinaTrabajaElPedido
+  Cuando la cocina trabaja el pedido del cliente, la paciencia debe decaer al 60%.
+  Expected: 29.309999986886979d +/- 9.9999997473787516E-05d
+  But was:  28.850000381469727d
+
+at VillaDelChef.EditorTests.EconomiaDecisionesEditModeTests.Paciencia_SeMultiplicaPor0_6_MientrasLaCocinaTrabajaElPedido () [0x000c0] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\EconomiaDecisionesEditModeTests.cs:140
+
+
+== VillaDelChef.EditorTests.FixTactilEditModeTests.CameraController2D_HandleMouseWheelZoom_BlockedWhenPhoneOpen
+System.ArgumentException : Set Method not found for 'Instance'
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Ob
+
+== VillaDelChef.EditorTests.FixTactilEditModeTests.MobileTouchControlsUI_HiddenOnPC_R28
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+--TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+
+== VillaDelChef.EditorTests.FixTactilEditModeTests.MobileTouchControlsUI_OnApplicationFocusFalse_AndPauseTrue_ResetsJoystickAndPlayerInput
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+--TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+
+== VillaDelChef.EditorTests.FixTactilEditModeTests.PlayerController_TryInteractWithNearby_BlockedWhenPhoneOpen
+System.ArgumentException : Set Method not found for 'Instance'
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Ob
+
+== VillaDelChef.EditorTests.FixTactilEditModeTests.TouchInputManager_HandleTap_BlockedWhenPhoneOpen
+System.ArgumentException : Set Method not found for 'Instance'
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Ob
+
+== VillaDelChef.EditorTests.FixTactilEditModeTests.TouchInputManager_OnApplicationFocusFalse_AndPauseTrue_ResetsTouchState
+TearDown : System.ArgumentException : Set Method not found for 'Instance'
+--TearDown
+  at System.Reflection.RuntimePropertyInfo.SetValue (System.Object obj, System.Object value, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] index, System.Globalization.CultureInfo culture) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue (System.Object obj, System.Object value, System.Object[] index) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.PropertyInfo.SetValue
+
+== VillaDelChef.EditorTests.TutorialCompletoEditModeTests.PartidaNuevaHastaSalida(False)
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.TutorialCompletoEditModeTests.CheckFinalState () [0x00095] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TutorialCompletoEditModeTests.cs:230
+at VillaDelChef.EditorTests.TutorialCompletoEditModeTests.PartidaNuevaHastaSalida (System.Boolean resume) [0x000a7] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TutorialCompletoEditModeTests.cs:207
+
+
+== VillaDelChef.EditorTests.TutorialCompletoEditModeTests.PartidaNuevaHastaSalida(True)
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.TutorialCompletoEditModeTests.Check (VillaDelChef.Managers.TutorialStep expected) [0x00096] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TutorialCompletoEditModeTests.cs:133
+at VillaDelChef.EditorTests.TutorialCompletoEditModeTests.CheckFinalState () [0x00000] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TutorialCompletoEditModeTests.cs:219
+at VillaDelChef.EditorTests.TutorialCompletoEditModeTests.PartidaNu
+
+== VillaDelChef.EditorTests.TutorialCompletoEditModeTests.SaltarDesdePartidaNuevaDejaElMismoEstado
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.TutorialCompletoEditModeTests.CheckFinalState () [0x00095] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TutorialCompletoEditModeTests.cs:230
+at VillaDelChef.EditorTests.TutorialCompletoEditModeTests.SaltarDesdePartidaNuevaDejaElMismoEstado () [0x0000b] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TutorialCompletoEditModeTests.cs:214

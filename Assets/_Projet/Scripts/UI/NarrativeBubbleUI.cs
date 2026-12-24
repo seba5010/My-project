@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using VillaDelChef.StoryEpisodes;
 using VillaDelChef.Customers;
 
@@ -33,6 +34,7 @@ namespace VillaDelChef.UI
         public int baseFontSize = 28;
         public const float MaxBubbleTextScale = 1.20f;
         public const int MaxWorldFontSize = 36;
+        public const int MaxQueueSize = 12;
         public Color textColor = new Color(0.12f, 0.08f, 0.04f, 1f);
         public Color backgroundColor = new Color(0.98f, 0.95f, 0.88f, 0.95f); // Pergamino
         public Color borderColor = new Color(0.35f, 0.22f, 0.12f, 1f);        // Madera
@@ -55,6 +57,8 @@ namespace VillaDelChef.UI
                 Instance = this;
                 if (Application.isPlaying) DontDestroyOnLoad(gameObject);
                 InitializePool();
+                SceneManager.sceneLoaded -= HandleSceneLoaded;
+                SceneManager.sceneLoaded += HandleSceneLoaded;
                 UIFontHelper.OnTextScaleChanged -= HandleTextScaleChanged;
                 UIFontHelper.OnTextScaleChanged += HandleTextScaleChanged;
             }
@@ -68,6 +72,7 @@ namespace VillaDelChef.UI
         {
             if (Instance == this)
             {
+                SceneManager.sceneLoaded -= HandleSceneLoaded;
                 UIFontHelper.OnTextScaleChanged -= HandleTextScaleChanged;
             }
             StopAllCoroutines();
@@ -76,6 +81,11 @@ namespace VillaDelChef.UI
             _pool.Clear();
             _pooledBubbles.Clear();
             if (Instance == this) Instance = null;
+        }
+
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            ClearAll();
         }
 
         private void InitializePool()
@@ -181,12 +191,7 @@ namespace VillaDelChef.UI
                 timestamp = Time.time
             };
 
-            _messageQueue.Enqueue(message);
-            
-            if (!_isProcessingQueue)
-            {
-                StartCoroutine(ProcessQueue());
-            }
+            EnqueueMessage(message);
         }
 
         /// <summary>
@@ -208,9 +213,19 @@ namespace VillaDelChef.UI
                 timestamp = Time.time
             };
 
+            EnqueueMessage(message);
+        }
+
+        private void EnqueueMessage(NarrativeMessage message)
+        {
+            while (_messageQueue.Count >= MaxQueueSize)
+            {
+                _messageQueue.Dequeue();
+            }
+
             _messageQueue.Enqueue(message);
-            
-            if (!_isProcessingQueue)
+
+            if (!_isProcessingQueue && Application.isPlaying && isActiveAndEnabled)
             {
                 StartCoroutine(ProcessQueue());
             }
@@ -243,7 +258,7 @@ namespace VillaDelChef.UI
             if (bubbleGO == null) yield break;
 
             // Configurar texto
-            var textMesh = bubbleGO.GetComponentInChildren<TextMesh>();
+            var textMesh = bubbleGO.GetComponentInChildren<TextMesh>(true);
             if (textMesh != null)
             {
                 textMesh.fontSize = GetScaledWorldFontSize();
@@ -285,10 +300,13 @@ namespace VillaDelChef.UI
                 float elapsed = 0f;
                 while (elapsed < fadeInDuration)
                 {
-                    elapsed += Time.unscaledDeltaTime;
-                    float alpha = Mathf.Lerp(0f, 1f, elapsed / fadeInDuration);
-                    canvasGroup.alpha = alpha;
-                    SetBubbleAlpha(bubbleGO, alpha);
+                    if (!PauseMenuUI.IsPaused && Time.timeScale > 0.001f)
+                    {
+                        elapsed += Time.unscaledDeltaTime;
+                        float alpha = Mathf.Lerp(0f, 1f, elapsed / fadeInDuration);
+                        canvasGroup.alpha = alpha;
+                        SetBubbleAlpha(bubbleGO, alpha);
+                    }
                     yield return null;
                 }
                 canvasGroup.alpha = 1f;
@@ -308,15 +326,18 @@ namespace VillaDelChef.UI
                     break;
                 }
 
-                timer += Time.unscaledDeltaTime;
-                
-                // Seguir al cliente si se movió
-                if (!message.useWorldPosition && message.customer != null)
+                if (!PauseMenuUI.IsPaused && Time.timeScale > 0.001f)
                 {
-                    Vector3 newPos = ResolveBubbleTargetPosition(message);
-                    int activeIdx = _activeBubbles.IndexOf(activeBubble);
-                    if (activeIdx > 0) newPos.y += activeIdx * Mathf.Max(verticalSpacing, 1.05f);
-                    bubbleGO.transform.position = Vector3.Lerp(bubbleGO.transform.position, newPos, Time.unscaledDeltaTime * 5f);
+                    timer += Time.unscaledDeltaTime;
+
+                    // Seguir al cliente si se movió
+                    if (!message.useWorldPosition && message.customer != null)
+                    {
+                        Vector3 newPos = ResolveBubbleTargetPosition(message);
+                        int activeIdx = _activeBubbles.IndexOf(activeBubble);
+                        if (activeIdx > 0) newPos.y += activeIdx * Mathf.Max(verticalSpacing, 1.05f);
+                        bubbleGO.transform.position = Vector3.Lerp(bubbleGO.transform.position, newPos, Time.unscaledDeltaTime * 5f);
+                    }
                 }
                 
                 yield return null;
@@ -328,10 +349,13 @@ namespace VillaDelChef.UI
                 float elapsed = 0f;
                 while (elapsed < fadeOutDuration)
                 {
-                    elapsed += Time.unscaledDeltaTime;
-                    float alpha = Mathf.Lerp(1f, 0f, elapsed / fadeOutDuration);
-                    canvasGroup.alpha = alpha;
-                    SetBubbleAlpha(bubbleGO, alpha);
+                    if (!PauseMenuUI.IsPaused && Time.timeScale > 0.001f)
+                    {
+                        elapsed += Time.unscaledDeltaTime;
+                        float alpha = Mathf.Lerp(1f, 0f, elapsed / fadeOutDuration);
+                        canvasGroup.alpha = alpha;
+                        SetBubbleAlpha(bubbleGO, alpha);
+                    }
                     yield return null;
                 }
                 canvasGroup.alpha = 0f;

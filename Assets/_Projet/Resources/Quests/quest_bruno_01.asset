@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: dfc7a2ffad7f6744a94b20189f4fc040, type: 3}
   targetID: ing_carne_vacuno
   requiredAmount: 2
-  rewardCoins: 120
+  rewardCoins: 12000
   rewardXP: 35
   rewardReputation: 3
   storySpeakerName: Bruno

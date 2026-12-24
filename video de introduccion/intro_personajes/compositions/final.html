@@ -1,0 +1,25 @@
+<template>
+  <style>@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Fredoka',sans-serif;font-weight:700}
+.abs{position:absolute}
+.pix{image-rendering:pixelated}
+.stroke{color:#fff4dc;-webkit-text-stroke:16px #3b2418;paint-order:stroke fill;text-shadow:0 10px 0 #24140b;line-height:1}
+
+#root{background:radial-gradient(circle at 50% 42%,#5a3420,#140c08 72%)}
+</style>
+  <div id="root" data-composition-id="final" data-width="1920" data-height="1080" data-duration="8.125" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="fn-rays" class="clip abs" data-start="0" data-duration="8.125" data-track-index="0" style="left:-540px;top:-1000px;width:3000px;height:3000px;opacity:.16;background:repeating-conic-gradient(#f2b33d 0deg 8deg,transparent 8deg 22.5deg)"></div>
+    <img id="fn-logo" class="clip abs" src="assets/art/logo.png" data-start="0" data-duration="8.125" data-track-index="1" style="left:690px;top:70px;width:540px;height:540px;border-radius:50%;z-index:2">
+    <div id="fn-t" class="clip abs stroke" data-start="1.0" data-duration="7.125" data-track-index="2" style="left:0;top:660px;width:1920px;text-align:center;font-size:150px;z-index:3">PRÓXIMAMENTE</div>
+    <div id="fn-s" class="clip abs" data-start="1.5" data-duration="6.625" data-track-index="3" style="left:0;top:850px;width:1920px;text-align:center;font-size:64px;color:#f2b33d;z-index:3">Android · PC</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#fn-rays", { rotation: -35, duration: 8.125, ease: "none" }, 0);
+    tl.from("#fn-logo", { scale: 0.1, rotation: 30, duration: 0.5, ease: "back.out(2)" }, 0);
+    tl.from("#fn-t", { y: 120, opacity: 0, duration: 0.35, ease: "power3.out" }, 1.0);
+    tl.from("#fn-s", { opacity: 0, duration: 0.4, ease: "none" }, 1.5);
+    tl.to("#fn-logo", { scale: 1.04, duration: 0.25, yoyo: true, repeat: 12, ease: "sine.inOut" }, 2.0);
+    window.__timelines["final"] = tl;
+  </script>
+</template>

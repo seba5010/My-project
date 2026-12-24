@@ -166,18 +166,20 @@ namespace VillaDelChef.UI
             {
                 if (AudioManager.Instance is var audioManagerRef3 && audioManagerRef3 != null) audioManagerRef3.PlayButtonClick();
                 Application.targetFrameRate = 30;
-                if ((VillaDelChef.Save.SaveManager.Instance is var saveManagerRef5 && saveManagerRef5 != null ? saveManagerRef5.CurrentSave : null) != null)
+                if ((VillaDelChef.Save.SaveManager.Instance is var saveManagerRef5 && saveManagerRef5 != null ? saveManagerRef5 : null) != null)
                 {
-                    VillaDelChef.Save.SaveManager.Instance.CurrentSave.targetFrameRate = 30;
+                    if (saveManagerRef5.CurrentSave != null) saveManagerRef5.CurrentSave.targetFrameRate = 30;
+                    saveManagerRef5.MarkDirty();
                 }
             });
             if (fpsToggle60Button != null) fpsToggle60Button.onClick.AddListener(() =>
             {
                 if (AudioManager.Instance is var audioManagerRef4 && audioManagerRef4 != null) audioManagerRef4.PlayButtonClick();
                 Application.targetFrameRate = 60;
-                if ((VillaDelChef.Save.SaveManager.Instance is var saveManagerRef6 && saveManagerRef6 != null ? saveManagerRef6.CurrentSave : null) != null)
+                if ((VillaDelChef.Save.SaveManager.Instance is var saveManagerRef6 && saveManagerRef6 != null ? saveManagerRef6 : null) != null)
                 {
-                    VillaDelChef.Save.SaveManager.Instance.CurrentSave.targetFrameRate = 60;
+                    if (saveManagerRef6.CurrentSave != null) saveManagerRef6.CurrentSave.targetFrameRate = 60;
+                    saveManagerRef6.MarkDirty();
                 }
             });
 
@@ -208,6 +210,12 @@ namespace VillaDelChef.UI
         /// </summary>
         private void ConfigureFullscreenSelector()
         {
+            bool isMobile = Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer;
+            if (isMobile)
+            {
+                if (fullscreenToggleButton != null) fullscreenToggleButton.gameObject.SetActive(false);
+                return;
+            }
             EnsureFullscreenSelector();
             if (fullscreenToggleButton == null) return;
             fullscreenToggleButton.onClick.RemoveListener(ToggleFullscreenMode);
@@ -253,8 +261,22 @@ namespace VillaDelChef.UI
         private void ToggleFullscreenMode()
         {
             if (AudioManager.Instance is var audioManagerRef5 && audioManagerRef5 != null) audioManagerRef5.PlayButtonClick();
-            Screen.fullScreenMode = NextFullscreenMode(Screen.fullScreenMode);
-            if (Screen.fullScreenMode == FullScreenMode.Windowed) Screen.SetResolution(1280, 720, false);
+            FullScreenMode nextMode = NextFullscreenMode(Screen.fullScreenMode);
+            if (nextMode == FullScreenMode.Windowed)
+            {
+                Screen.fullScreenMode = FullScreenMode.Windowed;
+                Screen.SetResolution(1280, 720, false);
+            }
+            else
+            {
+                // Use currentResolution (display the window is on) instead of Display.main
+                // to avoid wrong resolution on multi-monitor setups and editor quirks.
+                Resolution native = Screen.currentResolution;
+                if (native.width > 0 && native.height > 0)
+                    Screen.SetResolution(native.width, native.height, FullScreenMode.FullScreenWindow);
+                else
+                    Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+            }
             RefreshFullscreenSelectorLabel();
         }
 
@@ -396,8 +418,48 @@ namespace VillaDelChef.UI
             if (sceneTransitionRunning) return;
             string targetScene = SceneAvailability.GetInitialGameplayScene();
             if (!CanLoadScene(targetScene)) return;
-            if (VillaDelChef.Save.SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.StartNewGame();
+            if (VillaDelChef.Save.SaveManager.Instance is var saveManagerRef && saveManagerRef != null)
+            {
+                saveManagerRef.StartNewGame();
+                if (saveManagerRef.CurrentSave != null)
+                {
+                    if (musicVolumeSlider != null) musicVolumeSlider.SetValueWithoutNotify(saveManagerRef.CurrentSave.musicVolume);
+                    if (sfxVolumeSlider != null) sfxVolumeSlider.SetValueWithoutNotify(saveManagerRef.CurrentSave.sfxVolume);
+                }
+            }
+            ResetStaticAndNoticeStateForNewGame();
             RequestScene(targetScene);
+        }
+
+        /// <summary>
+        /// Limpia contadores estáticos, pilas de entrada/Escape, órdenes y colas de avisos
+        /// de sesiones anteriores antes de cargar una nueva partida.
+        /// </summary>
+        private static void ResetStaticAndNoticeStateForNewGame()
+        {
+            DayStatsTracker.DetachOperatingManager();
+            DayStatsTracker.Reset();
+            DayStatsTracker.ClearDayHistory();
+
+            EscapeRouter.ResetForTests();
+            UIInputFocusGuard.ReleaseTextFocus();
+
+            if (OrderBoardService.Instance != null)
+            {
+                OrderBoardService.Instance.ClearAllOrders();
+            }
+            if (HUDController.Instance != null)
+            {
+                HUDController.Instance.ClearNotificationQueue();
+            }
+            if (QuestHUDTrackerUI.Instance != null)
+            {
+                QuestHUDTrackerUI.Instance.HideRewardToast();
+            }
+            if (NarrativeBubbleUI.Instance != null)
+            {
+                NarrativeBubbleUI.Instance.ClearAll();
+            }
         }
 
         private bool CanLoadScene(string sceneName)
@@ -524,7 +586,8 @@ namespace VillaDelChef.UI
             okBtn.onClick.AddListener(() =>
             {
                 if (sceneErrorModal == modalGO) sceneErrorModal = null;
-                Destroy(modalGO);
+                if (Application.isPlaying) Destroy(modalGO);
+                else DestroyImmediate(modalGO);
                 SelectDefaultMainButton();
             });
             SelectUiButton(okBtn);
@@ -543,6 +606,15 @@ namespace VillaDelChef.UI
         {
             if (sceneTransitionRunning) return;
 
+            if (sceneErrorModal != null && sceneErrorModal.activeSelf)
+            {
+                GameObject modal = sceneErrorModal;
+                sceneErrorModal = null;
+                if (Application.isPlaying) Destroy(modal);
+                else DestroyImmediate(modal);
+                SelectDefaultMainButton();
+                return;
+            }
             if (optionsPanel != null && optionsPanel.activeSelf)
             {
                 OnCloseOptionsClicked();
@@ -696,7 +768,8 @@ namespace VillaDelChef.UI
             cfmBtn.onClick.AddListener(() =>
             {
                 if (confirmNewGamePanel == modalGO) confirmNewGamePanel = null;
-                Destroy(modalGO);
+                if (Application.isPlaying) Destroy(modalGO);
+                else DestroyImmediate(modalGO);
                 StartNewGameAndLoad();
             });
 
@@ -720,7 +793,8 @@ namespace VillaDelChef.UI
             cclBtn.onClick.AddListener(() =>
             {
                 if (confirmNewGamePanel == modalGO) confirmNewGamePanel = null;
-                Destroy(modalGO);
+                if (Application.isPlaying) Destroy(modalGO);
+                else DestroyImmediate(modalGO);
                 SelectDefaultMainButton();
             });
 

@@ -80,7 +80,10 @@ namespace VillaDelChef.EditorTests
             if (field != null)
             {
                 field.SetValue(null, value);
+                return;
             }
+
+            Assert.Fail($"SetSingleton: no se encontró propiedad ni campo '{memberName}' en {type.Name}.");
         }
 
         private FarmingManager CreateFarmingManager()

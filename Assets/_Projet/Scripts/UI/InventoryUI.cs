@@ -55,6 +55,12 @@ namespace VillaDelChef.UI
             }
         }
 
+        private void OnEnable()
+        {
+            GameEvents.OnInventoryUpdated -= HandleInventoryUpdated;
+            GameEvents.OnInventoryUpdated += HandleInventoryUpdated;
+        }
+
         private void Start()
         {
             EnsureLayoutIntegrity();
@@ -65,16 +71,20 @@ namespace VillaDelChef.UI
                 closeButton.onClick.AddListener(Close);
             }
 
+            GameEvents.OnInventoryUpdated -= HandleInventoryUpdated;
             GameEvents.OnInventoryUpdated += HandleInventoryUpdated;
         }
 
         private void OnDisable()
         {
+            GameEvents.OnInventoryUpdated -= HandleInventoryUpdated;
+            EscapeRouter.Unregister(this);
             SetBackdropActive(false);
         }
 
         private void OnDestroy()
         {
+            EscapeRouter.Unregister(this);
             GameEvents.OnInventoryUpdated -= HandleInventoryUpdated;
             if (ownsBackdrop && backdropRoot != null)
             {
@@ -96,10 +106,7 @@ namespace VillaDelChef.UI
 
         private static bool IsEscapePressed()
         {
-#if ENABLE_INPUT_SYSTEM
-            if (UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame == true) return true;
-#endif
-            return Input.GetKeyDown(KeyCode.Escape);
+            return EscapeRouter.IsEscapePressedThisFrame() || UIInputFocusGuard.IsGamepadBackPressed();
         }
 
         public static bool IsBlockedByPhoneOrTutorial()
@@ -382,7 +389,11 @@ namespace VillaDelChef.UI
 
         public void Open()
         {
-            if (!IsOpen() && IsBlockedByPhoneOrTutorial()) return;
+            if (!IsOpen() && (IsBlockedByPhoneOrTutorial() || CookStationUI.IsVisible)) return;
+            if (OrderBoardUI.Instance != null && OrderBoardUI.Instance.panelRoot != null && OrderBoardUI.Instance.panelRoot.activeInHierarchy)
+            {
+                OrderBoardUI.Instance.Close();
+            }
             EnsureLayoutIntegrity();
             gameObject.SetActive(true);
             if (panelRoot != null) panelRoot.SetActive(true);
@@ -394,11 +405,13 @@ namespace VillaDelChef.UI
                 root.SetAsLastSibling();
             }
             if (closeButton != null) closeButton.transform.SetAsLastSibling();
+            EscapeRouter.Register(this, Close);
             RefreshInventory();
         }
 
         public void Close()
         {
+            EscapeRouter.Unregister(this);
             SetBackdropActive(false);
             if (panelRoot != null) panelRoot.SetActive(false);
             else gameObject.SetActive(false);
@@ -429,13 +442,27 @@ namespace VillaDelChef.UI
 
             if (currentTab == InventoryTab.Ingredientes)
             {
-                // Load all known ingredients
+                // Load all known ingredients (deduplicated by normalized ID to avoid alias duplicates like ing_meat / ing_carne_vacuno)
                 IngredientSO[] allIngredients = Resources.LoadAll<IngredientSO>("Ingredients");
                 if (InventoryManager.Instance != null && allIngredients != null)
                 {
+                    IReadOnlyDictionary<string, int> rawItems = InventoryManager.Instance.GetAllItems();
+                    var selectedByNorm = new Dictionary<string, IngredientSO>();
                     foreach (var ing in allIngredients)
                     {
-                        if (ing == null) continue;
+                        if (ing == null || string.IsNullOrWhiteSpace(ing.ingredientID)) continue;
+                        string norm = InventoryManager.NormalizeItemID(ing.ingredientID);
+                        if (string.IsNullOrEmpty(norm)) continue;
+                        if (InventoryManager.Instance.GetItemCount(ing.ingredientID) <= 0) continue;
+
+                        if (!selectedByNorm.ContainsKey(norm) || (rawItems != null && rawItems.ContainsKey(ing.ingredientID)))
+                        {
+                            selectedByNorm[norm] = ing;
+                        }
+                    }
+
+                    foreach (var ing in selectedByNorm.Values)
+                    {
                         int count = InventoryManager.Instance.GetItemCount(ing.ingredientID);
                         if (count > 0)
                         {

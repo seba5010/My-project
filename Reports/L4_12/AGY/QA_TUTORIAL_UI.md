@@ -1,56 +1,60 @@
-# QA_TUTORIAL_UI — Auditoría de Interfaz del Tutorial (Móvil Apaisado y PC)
+# Informe QA_TUTORIAL_UI — Auditoría de Interfaz del Tutorial
 
-**Fecha:** 2026-12-22  
-**Agente:** Antigravity (Gemini Hydrogen Medium)  
-**Alcance:**
-- `Assets/_Projet/Scripts/UI/TutorialUI.cs` (editado)
-- `Assets/_Projet/Scripts/UI/TutorialTargetIndicator.cs` (editado)
-- `Assets/_Projet/Scripts/Managers/ContextualTutorialManager.cs` (editado)
-- `Assets/_Projet/Scripts/Managers/TutorialManager.cs` (solo lectura)
-- `Assets/_Projet/Scripts/Core/Editor/QaTutorialUiEditModeTests.cs` (nuevo, pruebas EditMode)
+**Fecha**: 2026-12-24
+**Alcance**: Auditoría en código de `TutorialUI` y su relación con `TutorialManager`, `HUDController` (`RestaurantHUDPresentation`), `PhoneUIController`, `CookStationUI`, `OrderBoardUI`, `TutorialTargetIndicator` y `RestaurantExitDoorTrigger` frente a las reglas **R20** y **§4.6.1** de `AGENTS.md`.
 
 ---
 
-## 1. Matriz de Verificación
+## 1. Resumen Ejecutivo
 
-| Criterio | Estado | Evidencia / Corrección |
-| :--- | :--- | :--- |
-| Higiene de raycasts (pergamino, retrato, textos con `raycastTarget = false`; `NextBtn` y `SkipBtn` con `raycastTarget = true`) | PASS | `TutorialUI.cs:290,318,350,352,369,387,404,456,529` (`false`) y `428,496` (`true`). |
-| Sin fondos con raycast activos al cerrar | CORREGIDO | `TutorialUI.cs:225-235` (`HideTutorialPanel`) y `:475,481` ahora desactivan `canvasGroup.blocksRaycasts`, `canvasGroup.interactable`, `canvasGroup.alpha = 0`, `tutorialRaycaster.enabled = false` y `panelRoot`. |
-| Panel no tapa el objeto que el paso pide tocar (reubicación si hay solapamiento) | CORREGIDO | `TutorialUI.cs:95,620,623-710,842` (`RelocateIfOverlappingTarget`) consulta el objetivo activo en `TutorialTargetIndicator` y reubica el panel si solapa el botón UI o el objeto en pantalla. |
-| Indicador apunta al objeto correcto y se oculta si no existe | CORREGIDO | `TutorialTargetIndicator.cs:116,270-286,357-389`: oculta si `currentTarget` es nulo/desactivado (`!activeInHierarchy`), si `statusArrow` pierde su padre activo, o si `hud.openCloseButton` está inactivo; resuelve `arrowRenderer != null` al crear la flecha UI. |
-| Fuentes mínimo 14 pt y textos sin cortar en 2400x1080, 1280x720 y PC | CORREGIDO | Fuentes base: 20 pt (`speakerNameText`), 15 pt (`stepBadgeText`, `nextButtonText`, `skipButtonText`), 18 pt (`instructionText`). `TutorialUI.cs:595-607` calcula dinámicamente `speakerHeight`, `badgeHeight` y `top` con `preferredHeight` para evitar recortes con escala grande. |
-| Botón Saltar pide confirmación o es claro | PASS | `TutorialUI.cs:41-43,538-565,720-738`: doble pulsación con etiqueta `"¿Seguro? ✕"` y ventana de 3 s. |
-| Tutorial contextual no se superpone con principal, ayudante ni teléfono | CORREGIDO | `ContextualTutorialManager.cs:43-88,118-163`: `CanShowContextualBanner()` bloquea banners mientras esté activo `TutorialManager`/`TutorialUI`, `HelperIntroDialogUI.IsModalVisible` o `PhoneUIController.BlocksWorldInput`, y encola el tip pendiente sin marcar `PlayerPrefs` hasta que se despeje la pantalla. |
+- **Higiene de Raycasts (R20 y §4.6.1)**: Conforme. `panelBackground`, `innerParchment`, `avatarImage`, `avatarFrame`, `speakerNameText`, `stepBadgeText`, `instructionText` y las etiquetas de `NextBtn`/`SkipBtn` tienen `raycastTarget = false`. Solo `NextBtn` y `SkipBtn` mantienen `raycastTarget = true` y permanecen al frente (`SetAsLastSibling()`). Al ocultarse (`HideTutorialPanel`), se desactivan `panelRoot`, `tutorialRaycaster`, `canvasGroup.blocksRaycasts` y `canvasGroup.interactable`.
+- **Relación con otros Canvas/Overlays**:
+  - `PhoneUIController` (`sortingOrder = 850` > `TutorialSortingOrder = 300`): mientras el teléfono está abierto (`BlocksWorldInput`), `TutorialUI.SyncPhoneRaycastBlock()` deshabilita `tutorialRaycaster` y el `CanvasGroup` del banner.
+  - `CookStationUI` (`sortingOrder = 10000` > `300`): inicia desactivado (`view.SetActive(false)`), cierra con toque exterior/`✕` (`SetAsLastSibling()`) y bloquea atajos del tutorial mientras está abierto (`UIInputFocusGuard.KitchenBlocksInput`).
+  - `OrderBoardUI` (`sortingOrder = 200` < `300`): inicia cerrado (`ApplyClosedVisualState()` desactiva `panelRoot`, `backdropRoot`, `workersPanelRoot` y `GraphicRaycaster`).
+- **Corrección mínima aplicada**:
+  - Se detectó un bug en `TutorialUI.cs` (`EnsureVisualHierarchy` y `RelocateIfOverlappingTarget`) cuando `tutorialCanvas.scaleFactor < 1f` (p. ej. móvil vertical `720x1280` sobre scaler `1920x1080`, `scaleFactor ≈ 0.666`): los desplazamientos fijos `-145f` (arriba) y `96f` (abajo) no escalaban con `1 / scaleFactor`, pudiendo invadir `TopBar` (`140 / scale`) o `actionDock` (`68 / scale`). Se añadieron `TopClearOffset()` y `BottomClearOffset()` sin asignaciones por frame.
 
 ---
 
-## 2. Hallazgos Detallados (`archivo:línea`) y Correcciones
+## 2. Verificación por Punto
 
-1. **Solapamiento entre `TutorialUI` y el objeto/botón objetivo (`TutorialUI.cs:275-282, 566-619`)**
-   - **Hallazgo:** `TutorialUI` fijaba el panel en `anchoredPosition = (0, -145)` sin verificar si cubría el botón del HUD (`openCloseButton`), el teléfono (`PhoneTab`/`Tile_Tienda`) o el objeto del mundo en pantallas apaisadas (2400x1080, 1280x720) o con texto grande.
-   - **Corrección:** Se agregó `RelocateIfOverlappingTarget()` (`TutorialUI.cs:623-710`) invocado tras `LayoutPanel()`, `ShowStep()` y en `Update()`. Prueba alternativas (arriba estándar, abajo sobre dock móvil, arriba pegado al borde, abajo pegado al borde) hasta encontrar una sin solapamiento.
+### a) No bloqueo de objetivos en cada paso (móvil vertical y horizontal)
+- `TutorialUI` usa `panelBackground.raycastTarget = false` e `innerParchment.raycastTarget = false`, evitando bloquear toques en el mundo fuera de `NextBtn` y `SkipBtn`.
+- `TutorialUI.RelocateIfOverlappingTarget()` consulta `TutorialTargetIndicator.Instance` (tanto objetivos UI como `PhoneTab`, `Tile_Tienda`, `openCloseButton`, como objetivos de mundo proyectados a pantalla: `CropPlot`, `CookingStation`, `Table`) y reubica el banner entre `(1f, TopClearOffset())` y `(0f, BottomClearOffset())`.
+- En móvil vertical (`1080x2400`, `720x1280`) y horizontal (`2400x1080`, `1280x720`), el banner se adapta con `PanelWidth()` y modo `compact` cuando `layoutWidth < 800f`.
 
-2. **Posible recorte de `speakerNameText` / `stepBadgeText` con escala tipográfica grande (`TutorialUI.cs:584-590`)**
-   - **Hallazgo:** Las alturas de `speakerNameText` y `stepBadgeText` estaban fijas en `34f`/`50f`, pudiendo recortar texto si `UIFontHelper.LargeTextScale` incrementa `preferredHeight`.
-   - **Corrección:** `TutorialUI.cs:595-607` calcula `speakerHeight` y `badgeHeight` con `Mathf.Ceil(preferredHeight) + 4f` y ajusta `top` acorde.
+### b) `NextBtn`, `SkipBtn`, `ServeCustomer` y bloqueo de salida a la ciudad
+- `NextBtn` invoca `TutorialManager.NextStepFromButton()`:
+  - Avanza los pasos informativos/guiados (`HarvestFirstCrop`, `CookFirstDish`, `ExplainMarketAndFarming`, `ExplainQuestsAndFinish`).
+  - **No** salta `TutorialStep.ServeCustomer` (refresca el mensaje guía; solo el cobro satisfactorio acredita el servicio).
+- `SkipBtn` implementa confirmación en 2 pulsaciones (`SkipConfirmationSeconds = 3f`) e invoca `TutorialManager.SkipTutorial()` -> `CompleteTutorial()`:
+  - Marca `isTutorialActive = false`, `currentStep = TutorialStep.Completed`, guarda `SaveData.tutorialCompleted = true` / `tutorialStep = 5` y `PlayerPrefs`, y oculta el panel (`OnTutorialFinished` -> `HideTutorialPanel()`). No deja el tutorial a medias.
+- `RestaurantExitDoorTrigger.IsExitAllowedByTutorial()` bloquea la salida a Vicuña mientras el tutorial esté activo/incompleto y la desbloquea al completarse o saltarse (sujeto a `CityAccessConfig`).
 
-3. **Cierre sin limpiar `CanvasGroup` y `GraphicRaycaster` (`TutorialUI.cs:222-226, 461-471`)**
-   - **Hallazgo:** `HideTutorialPanel()` y el callback de `NextBtn` desactivaban `panelRoot` pero no reseteaban `canvasGroup.blocksRaycasts`/`interactable`/`alpha` ni `tutorialRaycaster.enabled`.
-   - **Corrección:** `TutorialUI.cs:225-235` deshabilita explícitamente `canvasGroup` y `tutorialRaycaster`, y `ShowTutorialPanel()` (`:209-222`) los rehabilita; `NextBtn` reutiliza `HideTutorialPanel()`.
+### c) Sin superposición con reloj, botón PAUSA ni dock de 3 botones
+- `RestaurantHUDPresentation` ubica `TopBar` (y `DayNightClockUI`) en los primeros `140px` (apilado/móvil) u `82px` (escritorio) superiores, y `PauseMenuUI` ubica `PauseButton` en `(-16, -16)` tamaño `104x44` (`sortingOrder = 5000`).
+- `actionDock` (3 botones en móvil/apilado) ocupa los `68px` inferiores (`56px + 12px` margen), respetando la reserva de `PhoneTab` (`215x62` en `(-24, 22)`).
+- `TutorialUI` en `(1f, TopClearOffset())` queda por debajo de `TopBar`, reloj y `PAUSA`, y en `(0f, BottomClearOffset())` queda por encima de `actionDock` y `PhoneTab`.
 
-4. **Indicador con objetivo desactivado o padre UI inactivo (`TutorialTargetIndicator.cs:100-108, 241-258`)**
-   - **Hallazgo:** `Update()` no ocultaba el indicador si `currentTarget` seguía existiendo pero pasaba a `!activeInHierarchy`, ni si `statusArrow.parent` se desactivaba. `RefreshServiceTarget()` tampoco verificaba `hud.openCloseButton.gameObject.activeInHierarchy` ni `arrowRenderer != null`.
-   - **Corrección:** Guardas en `TutorialTargetIndicator.cs:116,124,270-286` y métodos de consulta `HasActiveTarget`, `TryGetActiveWorldTargetPosition`, `TryGetActiveUITarget` (`:357-389`).
-
-5. **Superposición de `ContextualTutorialManager` con tutorial principal, ayudante y teléfono (`ContextualTutorialManager.cs:66-138`)**
-   - **Hallazgo:** `TriggerExperimentTutorial`, `TriggerDiscoveryTutorial`, `TriggerMasteryTutorial`, `TriggerLevelTutorial` y `TriggerChefMatiasTutorial` mostraban `FloatingTextManager` y marcaban `PlayerPrefs` inmediatamente, incluso durante el tutorial principal (`CookFirstDish`/`ServeCustomer`), el diálogo de ayudante (`HelperIntroDialogUI`) o con el teléfono abierto (`PhoneUIController`).
-   - **Corrección:** `ContextualTutorialManager.cs:43-88` añade `CanShowContextualBanner()` y `TryShowOrQueueBanner()` para diferir el banner y el guardado en `PlayerPrefs` hasta que no haya tutorial principal ni modales activos.
+### d) Tipografía >= 14 pt sin truncamiento
+- `speakerNameText` = 20 pt, `stepBadgeText` = 15 pt, `instructionText` = 18 pt, `nextButtonText` = 15 pt, `skipButtonText` = 15 pt.
+- `LayoutPanel()` calcula dinámicamente la altura vertical del banner a partir de `preferredHeight` de cada bloque de texto, evitando truncamiento en móvil vertical (`1080x2400`, `720x1280`), móvil horizontal (`2400x1080`, `1280x720`) y PC (`1920x1080`).
 
 ---
 
-## 3. Verificación
+## 3. Archivos Modificados / Creados
 
-- **Pruebas EditMode creadas:** `Assets/_Projet/Scripts/Core/Editor/QaTutorialUiEditModeTests.cs` (`[Category("VDC_QA_TUTORIAL_UI")]`, 5 casos).
-- **Unity EditMode/PlayMode:** `NOT_RUN` (prohibición explícita de ejecutar Unity en esta sesión).
-- **Balance de llaves estático:** `PASS` (`diff = 0` en los 4 archivos C#).
+- [TutorialUI.cs](file:///D:/escritorio/juego%20creado/My%20project/Assets/_Projet/Scripts/UI/TutorialUI.cs): `TopClearOffset()` y `BottomClearOffset()` para respetar `TopBar` y `actionDock` incluso cuando `tutorialCanvas.scaleFactor < 1f`.
+- [TutorialUiEditModeTests.cs](file:///D:/escritorio/juego%20creado/My%20project/Assets/_Projet/Scripts/Core/Editor/TutorialUiEditModeTests.cs): suite EditMode con `MockSaveManager`, sin `DontDestroyOnLoad`, sin `while`, y acceso por reflexión a miembros privados.
+
+---
+
+## 4. Verificación
+
+- `python Reports/Dispatch/precompila.py` ejecutado tras los últimos cambios:
+  - `Assembly-CSharp: 0 errores (7 archivos nuevos)`
+  - `Assembly-CSharp-Editor: 0 errores (153 archivos nuevos)`
+  - `Jugador-PC: 0 errores (7 archivos nuevos)`
+  - `Jugador-Android: 0 errores (7 archivos nuevos)`
+- **Nota**: No se ejecutó Unity ni el runner de pruebas EditMode en Unity (prohibido por instrucción de tarea); la verificación de la nueva suite se realizó mediante compilación con `precompila.py` e inspección estática.

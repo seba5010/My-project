@@ -252,7 +252,8 @@ namespace VillaDelChef.Building
         private void UpdatePot()
         {
             var state = stove != null ? stove.State : appliance != null ? appliance.State : StationState.Idle;
-            pot.sprite = potFrames[PotFrame(state, Time.time)];
+            var next = potFrames[PotFrame(state, Time.time)];
+            if (pot.sprite != next) pot.sprite = next;
         }
 
         public static bool IsLegacyUtensil(string propName) =>
@@ -305,7 +306,7 @@ namespace VillaDelChef.Building
             }
 
             if (source == null) source = GetComponent<SpriteRenderer>();
-            if (source == null) source = GetComponentsInChildren<SpriteRenderer>().Length > 0 ? GetComponentsInChildren<SpriteRenderer>()[0] : null;
+            if (source == null) source = GetComponentInChildren<SpriteRenderer>();
             if (source == null || source.sprite == null) return;
 
             int rotation = gridObject != null ? gridObject.rotationDegrees : previewRotation;
@@ -393,7 +394,7 @@ namespace VillaDelChef.Building
             if (data == null) return;
             if (!data.useKitchenModules) { if (source != null) source.enabled = true; if (visual != null) visual.enabled = false; if (support != null) support.enabled = false; return; }
             if (source == null) source = GetComponent<SpriteRenderer>();
-            if (source == null) source = GetComponentsInChildren<SpriteRenderer>().Length > 0 ? GetComponentsInChildren<SpriteRenderer>()[0] : null;
+            if (source == null) source = GetComponentInChildren<SpriteRenderer>();
             if (source == null || source.sprite == null) return;
             if (visualRoot == null)
             {

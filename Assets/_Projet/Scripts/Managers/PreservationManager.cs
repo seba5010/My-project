@@ -158,7 +158,7 @@ namespace VillaDelChef.Managers
 
         private void Update()
         {
-            if (!enableSpoilage) return;
+            if (!enableSpoilage || Time.timeScale <= 0f) return;
 
             checkTimer += Time.deltaTime;
             if (checkTimer >= checkIntervalSeconds)
@@ -186,16 +186,42 @@ namespace VillaDelChef.Managers
             {
                 if (save.coldStorageInventory != null)
                 {
-                    coldStorage.AddRange(save.coldStorageInventory);
+                    foreach (var entry in save.coldStorageInventory)
+                    {
+                        if (entry == null || string.IsNullOrWhiteSpace(entry.itemID) || entry.amount <= 0) continue;
+                        string norm = InventoryManager.NormalizeItemID(entry.itemID);
+                        if (string.IsNullOrEmpty(norm)) continue;
+                        var existing = coldStorage.Find(e => InventoryManager.NormalizeItemID(e.itemID) == norm && e.isFrozen == entry.isFrozen);
+                        if (existing != null)
+                        {
+                            long sum = (long)existing.amount + entry.amount;
+                            existing.amount = sum > int.MaxValue ? int.MaxValue : (int)sum;
+                            if (entry.freshnessTimerSeconds > existing.freshnessTimerSeconds)
+                                existing.freshnessTimerSeconds = entry.freshnessTimerSeconds;
+                        }
+                        else
+                        {
+                            // La misma partida puede cargarse desde OnLoadGame y Start.
+                            // Fusionar sobre una copia evita sumar dos veces los duplicados.
+                            coldStorage.Add(new ColdStorageItemEntry
+                            {
+                                itemID = entry.itemID,
+                                amount = entry.amount,
+                                isFrozen = entry.isFrozen,
+                                storedTimestampSeconds = entry.storedTimestampSeconds,
+                                freshnessTimerSeconds = entry.freshnessTimerSeconds
+                            });
+                        }
+                    }
                 }
 
                 if (save.storedPreparedDishes != null)
                 {
-                    storedDishes.AddRange(save.storedPreparedDishes);
-                    long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-                    foreach (StoredPreparedDishEntry entry in storedDishes)
+                    foreach (StoredPreparedDishEntry entry in save.storedPreparedDishes)
                     {
-                        EvaluatePreparedDishState(entry, now);
+                        if (entry == null) continue;
+                        storedDishes.Add(entry);
+                        EvaluatePreparedDishState(entry, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
                     }
                 }
 
@@ -212,8 +238,16 @@ namespace VillaDelChef.Managers
             }
         }
 
+        private static bool WouldLoseLastDish(string id, int amount)
+        {
+            var economy = Economy.EconomyManager.Instance;
+            return economy != null && !Economy.OperatingCashConfirmation.CanSupplyDish(economy.Coins, id, amount)
+                && Economy.OperatingCashConfirmation.CanSupplyDish(economy.Coins);
+        }
+
         private void ApplyOfflineSpoilage()
         {
+            if (!enableSpoilage) return;
             if (SaveManager.Instance == null || SaveManager.Instance.CurrentSave == null) return;
             long offlineSeconds = SaveManager.Instance.OfflineSecondsElapsed;
             if (offlineSeconds <= 60) return; // Ignore very small offline gaps
@@ -233,8 +267,10 @@ namespace VillaDelChef.Managers
                         float effectiveDecay = offlineSeconds * ambientSpoilageMultiplier;
                         if (effectiveDecay >= ing.shelfLifeSeconds)
                         {
-                            int spoilAmount = Mathf.Min(pair.Value, 2);
-                            InventoryManager.Instance.RemoveItem(pair.Key, spoilAmount);
+                            int spoilAmount = Mathf.Min(pair.Value, Mathf.Min(2, maxSpoilOffline - spoiledCount));
+                            if (spoilAmount <= 0) break;
+                            while (spoilAmount > 0 && WouldLoseLastDish(pair.Key, spoilAmount)) spoilAmount--;
+                            if (spoilAmount == 0 || !InventoryManager.Instance.RemoveItem(pair.Key, spoilAmount)) continue;
                             InventoryManager.Instance.AddItem(spoiledFoodID, spoilAmount);
                             spoiledCount += spoilAmount;
                             if (spoiledCount >= maxSpoilOffline) break;
@@ -254,7 +290,7 @@ namespace VillaDelChef.Managers
 
         private void TickAmbientSpoilage(float deltaSeconds)
         {
-            if (InventoryManager.Instance == null) return;
+            if (deltaSeconds <= 0f || InventoryManager.Instance == null) return;
 
             PruneDepletedPerishableTimers();
 
@@ -306,6 +342,7 @@ namespace VillaDelChef.Managers
                 {
                     activePerishableTimers[spoilID] = 0f;
                     int amountToSpoil = 1; // Spoil 1 unit per cycle
+                    if (WouldLoseLastDish(spoilID, amountToSpoil)) continue;
                     if (InventoryManager.Instance.RemoveItem(spoilID, amountToSpoil))
                     {
                         InventoryManager.Instance.AddItem(spoiledFoodID, amountToSpoil);
@@ -351,6 +388,7 @@ namespace VillaDelChef.Managers
                 return false;
             }
 
+            if (InventoryManager.Instance.GetItemCount(targetWashed.ingredientID) > int.MaxValue - amount) return false;
             if (InventoryManager.Instance.RemoveItem(rawIngredientID, amount))
             {
                 InventoryManager.Instance.AddItem(targetWashed.ingredientID, amount);
@@ -384,6 +422,7 @@ namespace VillaDelChef.Managers
             IngredientSO targetFrozen = ing.frozenVariant;
             if (targetFrozen != null)
             {
+                if (InventoryManager.Instance.GetItemCount(targetFrozen.ingredientID) > int.MaxValue - amount) return false;
                 // Convert directly to frozen item variant
                 if (InventoryManager.Instance.RemoveItem(ingredientID, amount))
                 {
@@ -420,6 +459,7 @@ namespace VillaDelChef.Managers
 
             IngredientSO targetThawed = (frozenIng.thawedVariant != null ? frozenIng.thawedVariant : frozenIng.previousStage);
             if (targetThawed == null) return false;
+            if (InventoryManager.Instance.GetItemCount(targetThawed.ingredientID) > int.MaxValue - amount) return false;
 
             if (InventoryManager.Instance.RemoveItem(frozenIngredientID, amount))
             {
@@ -435,15 +475,26 @@ namespace VillaDelChef.Managers
             return false;
         }
 
+        // Los contadores usan la clave real del inventario, no el alias solicitado.
+        private static string InventoryKeyFor(InventoryManager inventory, string itemID)
+        {
+            string norm = InventoryManager.NormalizeItemID(itemID);
+            foreach (string key in inventory.GetAllItems().Keys)
+                if (InventoryManager.NormalizeItemID(key) == norm) return key;
+            return itemID;
+        }
+
         public bool StoreInColdStorage(string itemID, int amount = 1, bool asFrozen = true)
         {
             if (string.IsNullOrEmpty(itemID) || amount <= 0) return false;
+            string norm = InventoryManager.NormalizeItemID(itemID);
+            if (string.IsNullOrEmpty(norm)) return false;
             if (InventoryManager.Instance == null || InventoryManager.Instance.GetItemCount(itemID) < amount)
             {
                 return false;
             }
 
-            var existing = coldStorage.Find(e => e.itemID == itemID && e.isFrozen == asFrozen);
+            var existing = coldStorage.Find(e => InventoryManager.NormalizeItemID(e.itemID) == norm && e.isFrozen == asFrozen);
             if (existing != null && existing.amount > int.MaxValue - amount)
             {
                 return false;
@@ -451,6 +502,7 @@ namespace VillaDelChef.Managers
 
             // Capturar antes de RemoveItem: al retirar del inventario puede dispararse
             // OnInventoryUpdated y podar el contador compartido si el stock ambiental llega a 0.
+            itemID = InventoryKeyFor(InventoryManager.Instance, itemID);
             float timerAge = activePerishableTimers.TryGetValue(itemID, out float t) ? t : 0f;
             if (InventoryManager.Instance.RemoveItem(itemID, amount))
             {
@@ -487,10 +539,33 @@ namespace VillaDelChef.Managers
 
         public bool RetrieveFromColdStorage(string itemID, int amount = 1)
         {
-            if (string.IsNullOrEmpty(itemID) || amount <= 0) return false;
+            if (string.IsNullOrEmpty(itemID) || amount <= 0 || InventoryManager.Instance == null) return false;
+            string norm = InventoryManager.NormalizeItemID(itemID);
+            if (string.IsNullOrEmpty(norm)) return false;
 
-            var existing = coldStorage.Find(e => e.itemID == itemID && e.amount >= amount);
-            if (!TryRetrieveFromColdEntry(existing, amount)) return false;
+            int totalAvailable = 0;
+            var matching = new List<ColdStorageItemEntry>();
+            foreach (var entry in coldStorage)
+            {
+                if (entry == null || entry.amount <= 0) continue;
+                if (InventoryManager.NormalizeItemID(entry.itemID) != norm) continue;
+                matching.Add(entry);
+                totalAvailable = totalAvailable > int.MaxValue - entry.amount ? int.MaxValue : totalAvailable + entry.amount;
+            }
+            if (totalAvailable < amount) return false;
+
+            var inventory = InventoryManager.Instance;
+            if (inventory.GetItemCount(itemID) > int.MaxValue - amount) return false;
+
+            int remaining = amount;
+            foreach (var entry in matching)
+            {
+                if (remaining <= 0) break;
+                int take = Mathf.Min(entry.amount, remaining);
+                if (take <= 0) continue;
+                if (!TryRetrieveFromColdEntry(entry, take)) return false;
+                remaining -= take;
+            }
 
             if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"📦 Retirado del Refrigerador", Vector3.up * 1.2f, Color.white);
             return true;
@@ -518,14 +593,9 @@ namespace VillaDelChef.Managers
             // El frío no reinicia el contador: al retirar se conserva la antigüedad
             // guardada del lote frío. Si el contador compartido actual es menor (p.ej.
             // fue reseteado por caducidad de otra unidad ambiental), se usa la mayor.
-            if (activePerishableTimers.TryGetValue(entry.itemID, out float currentAge))
-            {
-                if (coldAge > currentAge) activePerishableTimers[entry.itemID] = coldAge;
-            }
-            else
-            {
-                activePerishableTimers[entry.itemID] = coldAge;
-            }
+            string key = InventoryKeyFor(inventory, entry.itemID);
+            if (!activePerishableTimers.TryGetValue(key, out float currentAge) || coldAge > currentAge)
+                activePerishableTimers[key] = coldAge;
 
             SyncToSave();
             GameEvents.TriggerColdStorageUpdated();
@@ -541,6 +611,7 @@ namespace VillaDelChef.Managers
                 return false;
             }
 
+            if (InventoryManager.Instance.GetItemCount(organicFertilizerID) > int.MaxValue - 1) return false;
             if (InventoryManager.Instance.RemoveItem(spoiledFoodID, spoiledRequired))
             {
                 InventoryManager.Instance.AddItem(organicFertilizerID, 1);
@@ -789,6 +860,7 @@ namespace VillaDelChef.Managers
                 }
             }
             if (targetThawed == null) return false;
+            if (InventoryManager.Instance.GetItemCount(targetThawed.ingredientID) > int.MaxValue - amount) return false;
 
             if (InventoryManager.Instance.RemoveItem(frozenIngredientID, amount))
             {
@@ -811,11 +883,13 @@ namespace VillaDelChef.Managers
             // CanReheatPreparedDish rechaza congelados y descongelación incompleta.
             storedDishes.Remove(entry);SyncToSave();if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();GameEvents.TriggerColdStorageUpdated();return true;
         }
-        public bool HasColdItem(string id,bool frozen,int amount)=>coldStorage.Exists(e=>e.itemID==id&&e.isFrozen==frozen&&e.amount>=amount);
+        public bool HasColdItem(string id,bool frozen,int amount){string norm=InventoryManager.NormalizeItemID(id);return !string.IsNullOrEmpty(norm)&&coldStorage.Exists(e=>InventoryManager.NormalizeItemID(e.itemID)==norm&&e.isFrozen==frozen&&e.amount>=amount);}
         public bool RetrieveColdItemForProduction(string id,bool frozen,int amount)
         {
             if(InventoryManager.Instance==null||amount<=0)return false;
-            var e=coldStorage.Find(x=>x.itemID==id&&x.isFrozen==frozen&&x.amount>=amount);
+            string norm=InventoryManager.NormalizeItemID(id);
+            if(string.IsNullOrEmpty(norm))return false;
+            var e=coldStorage.Find(x=>InventoryManager.NormalizeItemID(x.itemID)==norm&&x.isFrozen==frozen&&x.amount>=amount);
             if(!TryRetrieveFromColdEntry(e,amount))return false;
             if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
             return true;
@@ -829,11 +903,23 @@ namespace VillaDelChef.Managers
             SyncToSave();if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
         }
 
-        private IngredientSO FindIngredient(string itemID)
+        internal static IngredientSO ResolveIngredientByIdOrAlias(string itemID)
         {
             if (string.IsNullOrEmpty(itemID)) return null;
-            return Resources.Load<IngredientSO>($"Ingredients/{itemID}");
+            IngredientSO direct = Resources.Load<IngredientSO>($"Ingredients/{itemID}");
+            if (direct != null) return direct;
+
+            string norm = InventoryManager.NormalizeItemID(itemID);
+            if (string.IsNullOrEmpty(norm)) return null;
+            foreach (IngredientSO candidate in Resources.LoadAll<IngredientSO>("Ingredients"))
+            {
+                if (candidate != null && InventoryManager.NormalizeItemID(candidate.ingredientID) == norm)
+                    return candidate;
+            }
+            return null;
         }
+
+        private IngredientSO FindIngredient(string itemID) => ResolveIngredientByIdOrAlias(itemID);
 
         /// <summary>
         /// ¿El identificador sigue existiendo, sea en inventario o conservado en frío?
@@ -842,7 +928,9 @@ namespace VillaDelChef.Managers
         private bool IsPerishableStillTracked(string itemID)
         {
             if (InventoryManager.Instance != null && InventoryManager.Instance.GetItemCount(itemID) > 0) return true;
-            return coldStorage.Exists(entry => entry.itemID == itemID && entry.amount > 0);
+            string norm = InventoryManager.NormalizeItemID(itemID);
+            if (string.IsNullOrEmpty(norm)) return false;
+            return coldStorage.Exists(entry => InventoryManager.NormalizeItemID(entry.itemID) == norm && entry.amount > 0);
         }
 
         /// <summary>

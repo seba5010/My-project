@@ -328,7 +328,7 @@ namespace VillaDelChef.Phone
                         "- .ogg (Audio Ogg Vorbis)\n\n" +
                         "INSTRUCCIONES:\n" +
                         "1. Copia o arrastra tus archivos de música (.mp3, .wav, .ogg) a esta carpeta.\n" +
-                        "2. En el juego, abre el Telefono -> MUSICA -> RADIO PERSONALIZADA.\n" +
+                        "2. En el juego, abre el Teléfono -> MÚSICA -> RADIO PERSONALIZADA.\n" +
                         "3. Toca el boton 'REESCANEAR CARPETA'.\n" +
                         "4. ¡Selecciona cualquier pista o presiona Reproducir para escuchar tu música!\n\n" +
                         "Ubicacion actual:\n" + musicDirectoryPath + "\n" +
@@ -811,7 +811,7 @@ namespace VillaDelChef.Phone
 
         private void PauseGameBGM()
         {
-            AudioManager audio = AudioManager.Instance;
+            AudioManager audio = AudioManager.ExistingInstance;
             if (audio != null && audio.musicSource != null && audio.musicSource.isPlaying)
             {
                 audio.musicSource.Pause();

@@ -1,0 +1,13 @@
+VillaDelChef.EditorTests.MesasGruposEditModeTests.LimiteClientes_Nivel1y2_CuentaIntegrantesDeGrupo
+    ProgressionManager.currentXP no existe
+  Expected: not null
+  But was:  null
+
+VillaDelChef.EditorTests.SaveMigrationEditModeTests.Quit_KeepsManagerAvailableDuringFinalSync
+    Expected: True
+  But was:  False
+
+VillaDelChef.EditorTests.SegundoPlanoEditModeTests.SaveManager_PauseAndFocusLost_SavesOnce
+    OnApplicationPause(true) seguido de OnApplicationFocus(false) debe guardar una sola vez.
+  Expected: 1
+  But was:  0

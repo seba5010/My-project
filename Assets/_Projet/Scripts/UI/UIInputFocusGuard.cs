@@ -201,11 +201,18 @@ namespace VillaDelChef.UI
             EscapeRouter.ConsumeEscape();
         }
 
+        internal static void ResetForTests()
+        {
+            escapeHandledFrame = -1;
+            kitchenClosedFrame = -1;
+        }
+
         internal static bool KitchenBackPressed
         {
             get
             {
                 if (kitchenClosedFrame == Time.frameCount || EscapeRouter.WasConsumedThisFrame) return false;
+                if (EscapeRouter.HasHigherPriorityModalOpen(EscapePriority.Kitchen)) return false;
 #if ENABLE_INPUT_SYSTEM
                 if (UnityEngine.InputSystem.Gamepad.current?.buttonEast.wasPressedThisFrame == true ||
                     UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame == true) return true;
@@ -246,7 +253,7 @@ namespace VillaDelChef.UI
         {
 #if ENABLE_INPUT_SYSTEM
             var pad = UnityEngine.InputSystem.Gamepad.current;
-            if (pad == null || !(EventSystem.current.currentInputModule is StandaloneInputModule)) return;
+            if (current == null || pad == null || EventSystem.current == null || !(EventSystem.current.currentInputModule is StandaloneInputModule)) return;
             var nav = current.navigation;
             var next = pad.dpad.left.wasPressedThisFrame ? nav.selectOnLeft :
                 pad.dpad.right.wasPressedThisFrame ? nav.selectOnRight :
@@ -297,7 +304,7 @@ namespace VillaDelChef.UI
         public static bool HandleEscapeForTextFocus()
         {
             if (escapeHandledFrame == Time.frameCount || EscapeRouter.WasConsumedThisFrame) return true;
-            if (!EscapeRouter.IsEscapePressedThisFrame() || !IsTextInputFocused) return false;
+            if (!IsTextInputFocused || !EscapeRouter.IsBackOrEscapePressedThisFrame()) return false;
 
             ReleaseTextFocus();
             escapeHandledFrame = Time.frameCount;

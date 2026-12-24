@@ -1,0 +1,1822 @@
+fileFormatVersion: 2
+guid: 669caea34a9abe041b1f567a26cb1021
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2706087838972076640
+    second: movimientos_extended_reconstructed_realista_0
+  - first:
+      213: -7304693723998001191
+    second: movimientos_extended_reconstructed_realista_1
+  - first:
+      213: 4755489692524620473
+    second: movimientos_extended_reconstructed_realista_2
+  - first:
+      213: -4227719105876331497
+    second: movimientos_extended_reconstructed_realista_3
+  - first:
+      213: 2151363141178207797
+    second: movimientos_extended_reconstructed_realista_4
+  - first:
+      213: 5879640863613709554
+    second: movimientos_extended_reconstructed_realista_5
+  - first:
+      213: 7223955572881949075
+    second: movimientos_extended_reconstructed_realista_6
+  - first:
+      213: 2374191536716547895
+    second: movimientos_extended_reconstructed_realista_7
+  - first:
+      213: -6771890798912228968
+    second: movimientos_extended_reconstructed_realista_8
+  - first:
+      213: -6882872293848596515
+    second: movimientos_extended_reconstructed_realista_9
+  - first:
+      213: 3590649734078404039
+    second: movimientos_extended_reconstructed_realista_10
+  - first:
+      213: -550862480034865561
+    second: movimientos_extended_reconstructed_realista_11
+  - first:
+      213: -3946591190002823739
+    second: movimientos_extended_reconstructed_realista_12
+  - first:
+      213: 4355669027924491895
+    second: movimientos_extended_reconstructed_realista_13
+  - first:
+      213: 7866229744450795974
+    second: movimientos_extended_reconstructed_realista_14
+  - first:
+      213: -7974458158413437457
+    second: movimientos_extended_reconstructed_realista_15
+  - first:
+      213: -1003263675610162757
+    second: movimientos_extended_reconstructed_realista_16
+  - first:
+      213: 7200559727637282459
+    second: movimientos_extended_reconstructed_realista_17
+  - first:
+      213: 7487111474279270137
+    second: movimientos_extended_reconstructed_realista_18
+  - first:
+      213: 4273112966290051116
+    second: movimientos_extended_reconstructed_realista_19
+  - first:
+      213: -7968916010548672270
+    second: movimientos_extended_reconstructed_realista_20
+  - first:
+      213: -3331860142719043656
+    second: movimientos_extended_reconstructed_realista_21
+  - first:
+      213: 6479789972649050288
+    second: movimientos_extended_reconstructed_realista_22
+  - first:
+      213: 7150167107953941409
+    second: movimientos_extended_reconstructed_realista_23
+  - first:
+      213: 384675338078499598
+    second: movimientos_extended_reconstructed_realista_24
+  - first:
+      213: 5907620012150731574
+    second: movimientos_extended_reconstructed_realista_25
+  - first:
+      213: -7598901090316013524
+    second: movimientos_extended_reconstructed_realista_26
+  - first:
+      213: 4007803346970782283
+    second: movimientos_extended_reconstructed_realista_27
+  - first:
+      213: 2792085565058438623
+    second: movimientos_extended_reconstructed_realista_28
+  - first:
+      213: 3216963929572171724
+    second: movimientos_extended_reconstructed_realista_29
+  - first:
+      213: -5238289113868917627
+    second: movimientos_extended_reconstructed_realista_30
+  - first:
+      213: 7765236326322433135
+    second: movimientos_extended_reconstructed_realista_31
+  - first:
+      213: -8737965142878416572
+    second: movimientos_extended_reconstructed_realista_32
+  - first:
+      213: -2656823144760248886
+    second: movimientos_extended_reconstructed_realista_33
+  - first:
+      213: -1063801067920116759
+    second: movimientos_extended_reconstructed_realista_34
+  - first:
+      213: 3190749461200611772
+    second: movimientos_extended_reconstructed_realista_35
+  - first:
+      213: 236034869848545773
+    second: movimientos_extended_reconstructed_realista_36
+  - first:
+      213: 1603318929616538206
+    second: movimientos_extended_reconstructed_realista_37
+  - first:
+      213: 6748915424899897961
+    second: movimientos_extended_reconstructed_realista_38
+  - first:
+      213: 7948383521508143964
+    second: movimientos_extended_reconstructed_realista_39
+  - first:
+      213: -5809600615331775664
+    second: movimientos_extended_reconstructed_realista_40
+  - first:
+      213: 8895969288389672836
+    second: movimientos_extended_reconstructed_realista_41
+  - first:
+      213: 812465917172811421
+    second: movimientos_extended_reconstructed_realista_42
+  - first:
+      213: -5009842311327614551
+    second: movimientos_extended_reconstructed_realista_43
+  - first:
+      213: -5324382072939345997
+    second: movimientos_extended_reconstructed_realista_44
+  - first:
+      213: -2300442396210201212
+    second: movimientos_extended_reconstructed_realista_45
+  - first:
+      213: -4703908137951745991
+    second: movimientos_extended_reconstructed_realista_46
+  - first:
+      213: -6841519510690183947
+    second: movimientos_extended_reconstructed_realista_47
+  - first:
+      213: -7124326001436999264
+    second: movimientos_extended_reconstructed_realista_48
+  - first:
+      213: 6594070082224830702
+    second: movimientos_extended_reconstructed_realista_49
+  - first:
+      213: 145696727170655074
+    second: movimientos_extended_reconstructed_realista_50
+  - first:
+      213: -7438039046966683585
+    second: movimientos_extended_reconstructed_realista_51
+  - first:
+      213: 7453594371656016247
+    second: movimientos_extended_reconstructed_realista_52
+  - first:
+      213: -721518589490039746
+    second: movimientos_extended_reconstructed_realista_53
+  - first:
+      213: 2223263516910975236
+    second: movimientos_extended_reconstructed_realista_54
+  - first:
+      213: 900247350327117661
+    second: movimientos_extended_reconstructed_realista_55
+  - first:
+      213: 587781464451200990
+    second: movimientos_extended_reconstructed_realista_56
+  - first:
+      213: -2031592452586988807
+    second: movimientos_extended_reconstructed_realista_57
+  - first:
+      213: 2101077951645334209
+    second: movimientos_extended_reconstructed_realista_58
+  - first:
+      213: -539579820737263767
+    second: movimientos_extended_reconstructed_realista_59
+  - first:
+      213: 3955475754084582832
+    second: movimientos_extended_reconstructed_realista_60
+  - first:
+      213: -8156040129779918412
+    second: movimientos_extended_reconstructed_realista_61
+  - first:
+      213: 6298147885515635119
+    second: movimientos_extended_reconstructed_realista_62
+  - first:
+      213: 5991249141265647600
+    second: movimientos_extended_reconstructed_realista_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_0
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 1925
+        width: 35
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad901ba27b027ad0800000000000000
+      internalID: -2706087838972076640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_1
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 1925
+        width: 35
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d7e21c82c380aa90800000000000000
+      internalID: -7304693723998001191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_2
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 1925
+        width: 35
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ba26fffda4eef140800000000000000
+      internalID: 4755489692524620473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_3
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 1925
+        width: 35
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 714fb146fdf1455c0800000000000000
+      internalID: -4227719105876331497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_4
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 1797
+        width: 35
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53eabc4e06d2bdd10800000000000000
+      internalID: 2151363141178207797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_5
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 1797
+        width: 35
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fce09ab63ea89150800000000000000
+      internalID: 5879640863613709554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_6
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 1797
+        width: 35
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39105d2c155a04460800000000000000
+      internalID: 7223955572881949075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_7
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 1797
+        width: 35
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7378ab6af92d2f020800000000000000
+      internalID: 2374191536716547895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_8
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 1669
+        width: 47
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 891b91982396502a0800000000000000
+      internalID: -6771890798912228968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_9
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 1669
+        width: 47
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddfb6c2ad102b70a0800000000000000
+      internalID: -6882872293848596515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_10
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 1669
+        width: 47
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c51898b8ec84d130800000000000000
+      internalID: 3590649734078404039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_11
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 1669
+        width: 47
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e5e653e71fa58f0800000000000000
+      internalID: -550862480034865561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_12
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 1541
+        width: 47
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd023ef834ea39c0800000000000000
+      internalID: -3946591190002823739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_13
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 1541
+        width: 47
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e3c9057e1727c30800000000000000
+      internalID: 4355669027924491895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_14
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 1541
+        width: 47
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9f99786467a2d60800000000000000
+      internalID: 7866229744450795974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_15
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 1541
+        width: 47
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe52d8f2e88055190800000000000000
+      internalID: -7974458158413437457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_16
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 1413
+        width: 33
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb91437a001b312f0800000000000000
+      internalID: -1003263675610162757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_17
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 1423
+        width: 60
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ebdcd0ce68de360800000000000000
+      internalID: 7200559727637282459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_18
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1435
+        width: 59
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f6ca2aa73097e760800000000000000
+      internalID: 7487111474279270137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_19
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 1413
+        width: 37
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2095d85a952d4b30800000000000000
+      internalID: 4273112966290051116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_20
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 1285
+        width: 34
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f8c25a0c19b86190800000000000000
+      internalID: -7968916010548672270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_21
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 1295
+        width: 37
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b7f2f76adad2c1d0800000000000000
+      internalID: -3331860142719043656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_22
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 1307
+        width: 38
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b082e216a6dce950800000000000000
+      internalID: 6479789972649050288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_23
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 1285
+        width: 38
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1abd64af91f7a3360800000000000000
+      internalID: 7150167107953941409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_24
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 1157
+        width: 32
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03b5009e24a65500800000000000000
+      internalID: 384675338078499598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_25
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 1167
+        width: 61
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 633bb34e9151cf150800000000000000
+      internalID: 5907620012150731574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_26
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1179
+        width: 59
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c20b26418b74b8690800000000000000
+      internalID: -7598901090316013524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_27
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 1157
+        width: 34
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4aa0d9e8e39e9730800000000000000
+      internalID: 4007803346970782283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_28
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 1029
+        width: 32
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd5ddcf370b7fb620800000000000000
+      internalID: 2792085565058438623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_29
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 1039
+        width: 61
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccfd46556a3f4ac20800000000000000
+      internalID: 3216963929572171724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_30
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1051
+        width: 59
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5842c09fdcbdd47b0800000000000000
+      internalID: -5238289113868917627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_31
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 1029
+        width: 34
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6c686bfb49a3cb60800000000000000
+      internalID: 7765236326322433135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_32
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 901
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4419cfe8ff28cb680800000000000000
+      internalID: -8737965142878416572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_33
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 901
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac577812d61112bd0800000000000000
+      internalID: -2656823144760248886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_34
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 901
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e3b0f2a09e9c31f0800000000000000
+      internalID: -1063801067920116759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_35
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 901
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb9a12acab1d74c20800000000000000
+      internalID: 3190749461200611772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_36
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 773
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de99deba670964300800000000000000
+      internalID: 236034869848545773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_37
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 773
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a047d5212204610800000000000000
+      internalID: 1603318929616538206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_38
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 773
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96a105852d6f8ad50800000000000000
+      internalID: 6748915424899897961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_39
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 773
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c53bf0253b45e4e60800000000000000
+      internalID: 7948383521508143964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_40
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 645
+        width: 43
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05b324c5507206fa0800000000000000
+      internalID: -5809600615331775664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_41
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 645
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48f30475fe4d47b70800000000000000
+      internalID: 8895969288389672836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_42
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 645
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9682317275764b00800000000000000
+      internalID: 812465917172811421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_43
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 645
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a9789c06f6797ab0800000000000000
+      internalID: -5009842311327614551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_44
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 517
+        width: 43
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b70ef5e6befb16b0800000000000000
+      internalID: -5324382072939345997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_45
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 517
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48d74a334df2310e0800000000000000
+      internalID: -2300442396210201212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_46
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 517
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 938215d887c58beb0800000000000000
+      internalID: -4703908137951745991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_47
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 517
+        width: 42
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f44861c04a0e01a0800000000000000
+      internalID: -6841519510690183947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_48
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 389
+        width: 65
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1c44c7f3f412d90800000000000000
+      internalID: -7124326001436999264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_49
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 389
+        width: 61
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee8ba0b8dc7d28b50800000000000000
+      internalID: 6594070082224830702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_50
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 389
+        width: 65
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 263a1f3c66e950200800000000000000
+      internalID: 145696727170655074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_51
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 389
+        width: 68
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f38d01c25e6c6c890800000000000000
+      internalID: -7438039046966683585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_52
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 261
+        width: 66
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7716866179c707760800000000000000
+      internalID: 7453594371656016247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_53
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 261
+        width: 63
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34fa966aa6acf5f0800000000000000
+      internalID: -721518589490039746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_54
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 261
+        width: 65
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4097097a36e9ade10800000000000000
+      internalID: 2223263516910975236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_55
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 261
+        width: 68
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d570c3602325e7c00800000000000000
+      internalID: 900247350327117661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_56
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 133
+        width: 58
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed73c22b028382800800000000000000
+      internalID: 587781464451200990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_57
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 133
+        width: 55
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fa103f9d655ec3e0800000000000000
+      internalID: -2031592452586988807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_58
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 133
+        width: 57
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cab939d347882d10800000000000000
+      internalID: 2101077951645334209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_59
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 133
+        width: 60
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9678cf803070388f0800000000000000
+      internalID: -539579820737263767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_60
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 5
+        width: 58
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b5c1e7cd3ca4e630800000000000000
+      internalID: 3955475754084582832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_61
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 5
+        width: 55
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b913aae6bcefce80800000000000000
+      internalID: -8156040129779918412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_62
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 5
+        width: 57
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa979030224876750800000000000000
+      internalID: 6298147885515635119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_realista_63
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 5
+        width: 60
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f7c00ad951352350800000000000000
+      internalID: 5991249141265647600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_extended_reconstructed_realista_0: -2706087838972076640
+      movimientos_extended_reconstructed_realista_1: -7304693723998001191
+      movimientos_extended_reconstructed_realista_10: 3590649734078404039
+      movimientos_extended_reconstructed_realista_11: -550862480034865561
+      movimientos_extended_reconstructed_realista_12: -3946591190002823739
+      movimientos_extended_reconstructed_realista_13: 4355669027924491895
+      movimientos_extended_reconstructed_realista_14: 7866229744450795974
+      movimientos_extended_reconstructed_realista_15: -7974458158413437457
+      movimientos_extended_reconstructed_realista_16: -1003263675610162757
+      movimientos_extended_reconstructed_realista_17: 7200559727637282459
+      movimientos_extended_reconstructed_realista_18: 7487111474279270137
+      movimientos_extended_reconstructed_realista_19: 4273112966290051116
+      movimientos_extended_reconstructed_realista_2: 4755489692524620473
+      movimientos_extended_reconstructed_realista_20: -7968916010548672270
+      movimientos_extended_reconstructed_realista_21: -3331860142719043656
+      movimientos_extended_reconstructed_realista_22: 6479789972649050288
+      movimientos_extended_reconstructed_realista_23: 7150167107953941409
+      movimientos_extended_reconstructed_realista_24: 384675338078499598
+      movimientos_extended_reconstructed_realista_25: 5907620012150731574
+      movimientos_extended_reconstructed_realista_26: -7598901090316013524
+      movimientos_extended_reconstructed_realista_27: 4007803346970782283
+      movimientos_extended_reconstructed_realista_28: 2792085565058438623
+      movimientos_extended_reconstructed_realista_29: 3216963929572171724
+      movimientos_extended_reconstructed_realista_3: -4227719105876331497
+      movimientos_extended_reconstructed_realista_30: -5238289113868917627
+      movimientos_extended_reconstructed_realista_31: 7765236326322433135
+      movimientos_extended_reconstructed_realista_32: -8737965142878416572
+      movimientos_extended_reconstructed_realista_33: -2656823144760248886
+      movimientos_extended_reconstructed_realista_34: -1063801067920116759
+      movimientos_extended_reconstructed_realista_35: 3190749461200611772
+      movimientos_extended_reconstructed_realista_36: 236034869848545773
+      movimientos_extended_reconstructed_realista_37: 1603318929616538206
+      movimientos_extended_reconstructed_realista_38: 6748915424899897961
+      movimientos_extended_reconstructed_realista_39: 7948383521508143964
+      movimientos_extended_reconstructed_realista_4: 2151363141178207797
+      movimientos_extended_reconstructed_realista_40: -5809600615331775664
+      movimientos_extended_reconstructed_realista_41: 8895969288389672836
+      movimientos_extended_reconstructed_realista_42: 812465917172811421
+      movimientos_extended_reconstructed_realista_43: -5009842311327614551
+      movimientos_extended_reconstructed_realista_44: -5324382072939345997
+      movimientos_extended_reconstructed_realista_45: -2300442396210201212
+      movimientos_extended_reconstructed_realista_46: -4703908137951745991
+      movimientos_extended_reconstructed_realista_47: -6841519510690183947
+      movimientos_extended_reconstructed_realista_48: -7124326001436999264
+      movimientos_extended_reconstructed_realista_49: 6594070082224830702
+      movimientos_extended_reconstructed_realista_5: 5879640863613709554
+      movimientos_extended_reconstructed_realista_50: 145696727170655074
+      movimientos_extended_reconstructed_realista_51: -7438039046966683585
+      movimientos_extended_reconstructed_realista_52: 7453594371656016247
+      movimientos_extended_reconstructed_realista_53: -721518589490039746
+      movimientos_extended_reconstructed_realista_54: 2223263516910975236
+      movimientos_extended_reconstructed_realista_55: 900247350327117661
+      movimientos_extended_reconstructed_realista_56: 587781464451200990
+      movimientos_extended_reconstructed_realista_57: -2031592452586988807
+      movimientos_extended_reconstructed_realista_58: 2101077951645334209
+      movimientos_extended_reconstructed_realista_59: -539579820737263767
+      movimientos_extended_reconstructed_realista_6: 7223955572881949075
+      movimientos_extended_reconstructed_realista_60: 3955475754084582832
+      movimientos_extended_reconstructed_realista_61: -8156040129779918412
+      movimientos_extended_reconstructed_realista_62: 6298147885515635119
+      movimientos_extended_reconstructed_realista_63: 5991249141265647600
+      movimientos_extended_reconstructed_realista_7: 2374191536716547895
+      movimientos_extended_reconstructed_realista_8: -6771890798912228968
+      movimientos_extended_reconstructed_realista_9: -6882872293848596515
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

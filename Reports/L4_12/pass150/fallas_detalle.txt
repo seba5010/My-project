@@ -1,0 +1,77 @@
+VillaDelChef.EditorTests.InventarioDespensaEditModeTests.ColdStorage_StoreAndRetrieveSplitBatchesAndAliases_PreservesExactCount
+SetUp : System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: Test_PreservationManager. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+--SetUp
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.InventarioDespensaEditModeTests.InvokeLifecycle (System.Object target, System.String methodName) [0x0004f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\InventarioDespensaEditModeTests.cs:271 
+  at VillaDelChef.EditorTests.InventarioDespensaEditModeTests.SetUp () [0x00132] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\InventarioDespensaEditModeTests.cs:69 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Glob
+=====
+VillaDelChef.EditorTests.InventarioDespensaEditModeTests.DeliveryCounter_StoreLeftoverDishInColdStorage_MovesWithoutDuplicating
+SetUp : System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: Test_PreservationManager. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+--SetUp
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.InventarioDespensaEditModeTests.InvokeLifecycle (System.Object target, System.String methodName) [0x0004f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\InventarioDespensaEditModeTests.cs:271 
+  at VillaDelChef.EditorTests.InventarioDespensaEditModeTests.SetUp () [0x00132] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\InventarioDespensaEditModeTests.cs:69 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Glob
+=====
+VillaDelChef.EditorTests.InventarioDespensaEditModeTests.InventoryManager_AliasIdsAndNegativeQuantities_StackWithoutNegatives
+SetUp : System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: Test_PreservationManager. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+--SetUp
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.InventarioDespensaEditModeTests.InvokeLifecycle (System.Object target, System.String methodName) [0x0004f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\InventarioDespensaEditModeTests.cs:271 
+  at VillaDelChef.EditorTests.InventarioDespensaEditModeTests.SetUp () [0x00132] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\InventarioDespensaEditModeTests.cs:69 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Glob
+=====
+VillaDelChef.EditorTests.InventarioDespensaEditModeTests.InventoryManager_ConsumeIngredients_IsAtomicWhenAnyRequirementMissing
+SetUp : System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: Test_PreservationManager. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+--SetUp
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.InventarioDespensaEditModeTests.InvokeLifecycle (System.Object target, System.String methodName) [0x0004f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\InventarioDespensaEditModeTests.cs:271 
+  at VillaDelChef.EditorTests.InventarioDespensaEditModeTests.SetUp () [0x00132] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\InventarioDespensaEditModeTests.cs:69 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Glob
+=====
+VillaDelChef.EditorTests.InventarioDespensaEditModeTests.InventoryUI_OnEnableBeforeStart_RefreshesOnInventoryUpdate_AndHidesNullIconR27
+SetUp : System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: Test_PreservationManager. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+--SetUp
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.InventarioDespensaEditModeTests.InvokeLifecycle (System.Object target, System.String methodName) [0x0004f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\InventarioDespensaEditModeTests.cs:271 
+  at VillaDelChef.EditorTests.InventarioDespensaEditModeTests.SetUp () [0x00132] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\InventarioDespensaEditModeTests.cs:69 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Glob
+=====
+VillaDelChef.EditorTests.InventarioDespensaEditModeTests.PreservationManager_LoadSaveWithNullStoredDish_DoesNotThrow
+SetUp : System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: Test_PreservationManager. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+--SetUp
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.InventarioDespensaEditModeTests.InvokeLifecycle (System.Object target, System.String methodName) [0x0004f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\InventarioDespensaEditModeTests.cs:271 
+  at VillaDelChef.EditorTests.InventarioDespensaEditModeTests.SetUp () [0x00132] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\InventarioDespensaEditModeTests.cs:69 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Glob
+=====
+VillaDelChef.EditorTests.InventarioDespensaEditModeTests.PreservationManager_WashAndFreeze_DoNotLoseSourceOnTargetSaturation
+SetUp : System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: Test_PreservationManager. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+--SetUp
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.InventarioDespensaEditModeTests.InvokeLifecycle (System.Object target, System.String methodName) [0x0004f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\InventarioDespensaEditModeTests.cs:271 
+  at VillaDelChef.EditorTests.InventarioDespensaEditModeTests.SetUp () [0x00132] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\InventarioDespensaEditModeTests.cs:69 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Glob
+=====

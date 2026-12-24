@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using VillaDelChef.Building;
 using VillaDelChef.Characters;
@@ -32,6 +33,7 @@ namespace VillaDelChef.Workers
         private Image portrait;
         private Text label;
         private Coroutine hideRoutine;
+        private Coroutine periodicRoutine;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
@@ -44,12 +46,42 @@ namespace VillaDelChef.Workers
 
         private void OnEnable()
         {
+            GameEvents.OnInventoryUpdated -= InventoryChanged;
             GameEvents.OnInventoryUpdated += InventoryChanged;
-            StartCoroutine(PeriodicCheck());
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+            SceneManager.sceneLoaded += HandleSceneLoaded;
+            if (periodicRoutine != null) StopCoroutine(periodicRoutine);
+            periodicRoutine = StartCoroutine(PeriodicCheck());
         }
         private void OnDisable()
         {
             GameEvents.OnInventoryUpdated -= InventoryChanged;
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+            if (periodicRoutine != null)
+            {
+                StopCoroutine(periodicRoutine);
+                periodicRoutine = null;
+            }
+            if (hideRoutine != null)
+            {
+                StopCoroutine(hideRoutine);
+                hideRoutine = null;
+            }
+        }
+
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.name != "02_Restaurant" && scene.name != "Restaurant")
+            {
+                if (hideRoutine != null)
+                {
+                    StopCoroutine(hideRoutine);
+                    hideRoutine = null;
+                }
+                if (overlay != null) overlay.SetActive(false);
+                alreadyReported.Clear();
+                nextAllowedMessage = 0f;
+            }
         }
 
         private IEnumerator PeriodicCheck()

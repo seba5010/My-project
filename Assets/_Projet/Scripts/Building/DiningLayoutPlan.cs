@@ -171,34 +171,36 @@ namespace VillaDelChef.Building
 
         /// <summary>
         /// 4 sillas por mesa (capacidad de table_wood = 4; 16 en total, el máximo del
-        /// arranque): en la banda exterior (oeste de las mesas oeste, este de las este) y
-        /// en la banda que mira al muro más cercano (sur de la fila sur, norte de la fila
-        /// norte). El lado que da al pasillo central queda libre para que el mesero sirva.
+        /// arranque): dos en la banda que mira al muro más cercano (sur de la fila sur,
+        /// norte de la fila norte) y UNA a cada costado (oeste y este), en la fila más
+        /// cercana a ese muro. Antes había dos sillas apiladas en un mismo costado y los
+        /// comensales sentados se montaban uno sobre otro (partida del dueño 2026-12-24).
+        /// El lado que da al pasillo entre filas de mesas queda libre para que el mesero sirva.
         /// Ninguna silla toca los muros (1 casilla de holgura) ni la fila de entrada.
         /// </summary>
         public static readonly ChairSpec[] Chairs =
         {
-            // Mesa 1 (11,9) 2x2 suroeste: sillas al oeste y al sur.
+            // Mesa 1 (11,9) 2x2 suroeste: una silla al oeste, una al este y dos al sur.
             new ChairSpec("chair_1_w1", "table_1", 10, 9, ChairSide.West),
-            new ChairSpec("chair_1_w2", "table_1", 10, 10, ChairSide.West),
+            new ChairSpec("chair_1_e1", "table_1", 13, 9, ChairSide.East),
             new ChairSpec("chair_1_s1", "table_1", 11, 8, ChairSide.South),
             new ChairSpec("chair_1_s2", "table_1", 12, 8, ChairSide.South),
 
-            // Mesa 2 (19,9) 2x2 sureste: sillas al este y al sur.
+            // Mesa 2 (19,9) 2x2 sureste: una silla al este, una al oeste y dos al sur.
             new ChairSpec("chair_2_e1", "table_2", 21, 9, ChairSide.East),
-            new ChairSpec("chair_2_e2", "table_2", 21, 10, ChairSide.East),
+            new ChairSpec("chair_2_w1", "table_2", 18, 9, ChairSide.West),
             new ChairSpec("chair_2_s1", "table_2", 19, 8, ChairSide.South),
             new ChairSpec("chair_2_s2", "table_2", 20, 8, ChairSide.South),
 
-            // Mesa 3 (11,12) 2x2 noroeste: sillas al oeste y al norte.
-            new ChairSpec("chair_3_w1", "table_3", 10, 12, ChairSide.West),
-            new ChairSpec("chair_3_w2", "table_3", 10, 13, ChairSide.West),
+            // Mesa 3 (11,12) 2x2 noroeste: una silla al oeste, una al este y dos al norte.
+            new ChairSpec("chair_3_w1", "table_3", 10, 13, ChairSide.West),
+            new ChairSpec("chair_3_e1", "table_3", 13, 13, ChairSide.East),
             new ChairSpec("chair_3_n1", "table_3", 11, 14, ChairSide.North),
             new ChairSpec("chair_3_n2", "table_3", 12, 14, ChairSide.North),
 
-            // Mesa 4 (19,12) 2x2 noreste: sillas al este y al norte.
-            new ChairSpec("chair_4_e1", "table_4", 21, 12, ChairSide.East),
-            new ChairSpec("chair_4_e2", "table_4", 21, 13, ChairSide.East),
+            // Mesa 4 (19,12) 2x2 noreste: una silla al este, una al oeste y dos al norte.
+            new ChairSpec("chair_4_e1", "table_4", 21, 13, ChairSide.East),
+            new ChairSpec("chair_4_w1", "table_4", 18, 13, ChairSide.West),
             new ChairSpec("chair_4_n1", "table_4", 19, 14, ChairSide.North),
             new ChairSpec("chair_4_n2", "table_4", 20, 14, ChairSide.North)
         };

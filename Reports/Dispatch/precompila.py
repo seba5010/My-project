@@ -57,6 +57,8 @@ def player(lines, android):
             ds = [d for d in defs.split(';') if d and not d.startswith('UNITY_EDITOR')]
             if android:
                 ds = [d for d in ds if not d.startswith('UNITY_STANDALONE')] + ['UNITY_ANDROID']
+            else:
+                ds.append('DEVELOPMENT_BUILD')  # el build de PC es de desarrollo; Android cubre la version final
             l = pre + ':' + ';'.join(ds)
         res.append(l)
     return res

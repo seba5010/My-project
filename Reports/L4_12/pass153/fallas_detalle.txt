@@ -1,0 +1,59 @@
+VillaDelChef.EditorTests.HuertoEditModeTests.AllSixPlots_ZeroToFive_PlantGrowFertilizeHarvest_AndSaveRoundTrip
+Unhandled log message: '[Error] Coroutine couldn't be started because the the game object 'QA_CropPlot_0' is inactive!'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+VillaDelChef.Utilities.WorldObjectJuice:Punch (single,single) (at Assets/_Projet/Scripts/Utilities/WorldObjectJuice.cs:61)
+VillaDelChef.Utilities.WorldObjectJuice:PlayTouchFeedback (UnityEngine.Transform,bool,single) (at Assets/_Projet/Scripts/Utilities/WorldObjectJuice.cs:135)
+VillaDelChef.Farming.CropPlot:Plant (VillaDelChef.ScriptableObjects.CropSO) (at Assets/_Projet/Scripts/Farming/CropPlot.cs:262)
+VillaDelChef.EditorTests.HuertoEditModeTests:AllSixPlots_ZeroToFive_PlantGrowFertilizeHarvest_AndSaveRoundTrip () (at Assets/_Projet/Scripts/Core/Editor/HuertoEditModeTests.cs:139)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITe
+=====
+VillaDelChef.EditorTests.HuertoEditModeTests.FarmingManager_OnDisableAndDestroy_CleansSingletonAndEventsSafely
+  FarmingManager.Instance debe quedar null tras destruirse al cambiar de escena.
+  Expected: null
+  But was:  <null>
+
+at VillaDelChef.EditorTests.HuertoEditModeTests.FarmingManager_OnDisableAndDestroy_CleansSingletonAndEventsSafely () [0x00052] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\HuertoEditModeTests.cs:346
+
+=====
+VillaDelChef.EditorTests.HuertoEditModeTests.Harvest_DeliversExactIdAndAmount_AndDoubleTapDoesNotDuplicate
+Unhandled log message: '[Error] Coroutine couldn't be started because the the game object 'QA_CropPlot_0' is inactive!'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+VillaDelChef.Utilities.WorldObjectJuice:Punch (single,single) (at Assets/_Projet/Scripts/Utilities/WorldObjectJuice.cs:61)
+VillaDelChef.Utilities.WorldObjectJuice:PlayTouchFeedback (UnityEngine.Transform,bool,single) (at Assets/_Projet/Scripts/Utilities/WorldObjectJuice.cs:135)
+VillaDelChef.Farming.CropPlot:Plant (VillaDelChef.ScriptableObjects.CropSO) (at Assets/_Projet/Scripts/Farming/CropPlot.cs:262)
+VillaDelChef.EditorTests.HuertoEditModeTests:Harvest_DeliversExactIdAndAmount_AndDoubleTapDoesNotDuplicate () (at Assets/_Projet/Scripts/Core/Editor/HuertoEditModeTests.cs:185)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestEx
+=====
+VillaDelChef.EditorTests.HuertoEditModeTests.SeedsNotCharged_WhenPlantFails
+Unhandled log message: '[Error] Coroutine couldn't be started because the the game object 'QA_CropPlot_0' is inactive!'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+VillaDelChef.Utilities.WorldObjectJuice:Punch (single,single) (at Assets/_Projet/Scripts/Utilities/WorldObjectJuice.cs:61)
+VillaDelChef.Utilities.WorldObjectJuice:PlayTouchFeedback (UnityEngine.Transform,bool,single) (at Assets/_Projet/Scripts/Utilities/WorldObjectJuice.cs:135)
+VillaDelChef.Farming.CropPlot:Plant (VillaDelChef.ScriptableObjects.CropSO) (at Assets/_Projet/Scripts/Farming/CropPlot.cs:262)
+VillaDelChef.EditorTests.HuertoEditModeTests:SeedsNotCharged_WhenPlantFails () (at Assets/_Projet/Scripts/Core/Editor/HuertoEditModeTests.cs:278)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)
+UnityEditor.Edi
+=====
+VillaDelChef.EditorTests.HuertoEditModeTests.StationHorno_LockedBeforeExpCrops_UnlockedAndInCatalogAfterPurchase
+  BuildUI debe incluir station_horno en el filtro Cocina cuando exp_crops está desbloqueado.
+  Expected: 1
+  But was:  33
+
+at VillaDelChef.EditorTests.HuertoEditModeTests.StationHorno_LockedBeforeExpCrops_UnlockedAndInCatalogAfterPurchase () [0x00145] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\HuertoEditModeTests.cs:329
+
+=====

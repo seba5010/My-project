@@ -229,49 +229,6 @@ namespace VillaDelChef.EditorTests
         }
 
         // ------------------------------------------------------------------
-        // 4.4 Almacén de reserva lejos del joystick y de la pestaña del teléfono
-        // ------------------------------------------------------------------
-
-        [TestCase(Width20x9, Height1080)]
-        [TestCase(PortraitWidth, PortraitHeight)]
-        public void FallbackStorageButton_AnchorsClearOfJoystickPhoneTabActionAndDock(float width, float height)
-        {
-            MobileTouchControlsUI.simulateMobileInEditor = true;
-            HudRig rig = BuildHud(width, height, includeStorageButton: false);
-            Assert.IsNull(rig.Hud.storageButton, "La escena simulada no trae botón de almacén: debe crearse el de reserva.");
-
-            MobileTouchControlsUI controls = MobileTouchControlsUI.EnsureInstalled(rig.Canvas);
-            Assert.IsNotNull(controls, "En móvil simulado deben instalarse los controles táctiles.");
-            controls.transform.SetParent(rig.Root, false);
-            controls.ResetToDefaultPosition();
-
-            RectTransform phoneTab = CreateProxy(rig.Root, "PhoneTabProxy",
-                new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-24f, 22f), new Vector2(215f, 62f));
-            RectTransform dock = rig.Root.Find("RestaurantActionDock") as RectTransform;
-            Assert.IsNotNull(dock, "El dock de acciones debe existir.");
-
-            InvokePrivateMethod(rig.Hud, "CreateFallbackStorageButton");
-            Assert.IsNotNull(rig.Hud.storageButton, "El botón de almacén de reserva debe crearse.");
-            RectTransform buttonRect = (RectTransform)rig.Hud.storageButton.transform;
-            Assert.AreEqual(new Vector2(0.5f, 0f), buttonRect.anchorMin,
-                "El almacén de reserva debe anclarse abajo al centro, lejos del joystick.");
-            Assert.AreEqual(new Vector2(0.5f, 0f), buttonRect.anchorMax,
-                "El almacén de reserva debe anclarse abajo al centro, lejos del joystick.");
-
-            Rect button = GetWorldRect(buttonRect);
-            AssertNoOverlap("Almacén de reserva", button, "Joystick", GetWorldRect(controls.joystickBase));
-            AssertNoOverlap("Almacén de reserva", button, "Pestaña del teléfono", GetWorldRect(phoneTab));
-            AssertNoOverlap("Almacén de reserva", button, "Botón de acción", GetWorldRect(controls.actionButtonRect));
-            AssertNoOverlap("Almacén de reserva", button, "Dock", GetWorldRect(dock));
-
-            foreach (Text text in buttonRect.GetComponentsInChildren<Text>(true))
-            {
-                Assert.GreaterOrEqual(text.fontSize, TableOrderNotesUI.MinFontSize,
-                    "La etiqueta del almacén de reserva debe ser legible (>= 14 pt).");
-            }
-        }
-
-        // ------------------------------------------------------------------
         // Helpers de construcción
         // ------------------------------------------------------------------
 

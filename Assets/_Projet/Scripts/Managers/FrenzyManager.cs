@@ -38,7 +38,9 @@ namespace VillaDelChef.Managers
         private float periodicTimer = 0f;
 
         public static bool IsFrenzyActive => Instance != null && Instance.isFrenzyActive;
-        public static bool CanTriggerFrenzy => RestaurantOperatingManager.Instance != null && RestaurantOperatingManager.Instance.IsOpen;
+        // Durante el tutorial el ritmo es lento y guiado: sin frenesí (partida del dueño 2026-12-24).
+        public static bool CanTriggerFrenzy => RestaurantOperatingManager.Instance != null && RestaurantOperatingManager.Instance.IsOpen
+            && !TutorialManager.IsTutorialInProgress;
         public static float CookingSpeedMultiplier => (Instance != null && Instance.isFrenzyActive) ? Instance.cookingSpeedMultiplier : 1.0f;
         public static float WorkerSpeedMultiplier => (Instance != null && Instance.isFrenzyActive) ? Instance.workerSpeedMultiplier : 1.0f;
         public static float CustomerSpawnIntervalMultiplier => (Instance != null && Instance.isFrenzyActive) ? Instance.customerSpawnIntervalMultiplier : 1.0f;

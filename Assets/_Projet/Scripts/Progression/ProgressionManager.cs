@@ -87,11 +87,7 @@ namespace VillaDelChef.Progression
         private void HydrateFromSave(SaveData save)
         {
             currentLevel = Mathf.Clamp(save.level, 1, MaxLevel);
-            currentExperience = Mathf.Max(0, save.experience);
-            if (currentLevel >= MaxLevel)
-            {
-                currentExperience = Mathf.Min(currentExperience, GetExperienceRequiredForLevel(MaxLevel));
-            }
+            currentExperience = currentLevel >= MaxLevel ? 0 : Mathf.Max(0, save.experience);
             GameEvents.TriggerExperienceChanged(currentExperience, currentLevel);
         }
 
@@ -120,27 +116,30 @@ namespace VillaDelChef.Progression
             if (amount <= 0) return;
 
             float miracleXP = Managers.MiracleManager.Instance != null ? Managers.MiracleManager.Instance.GetActiveMultiplier("xp") : 1f;
-            int effectiveAmount = Mathf.RoundToInt(amount * miracleXP);
+            long effectiveAmount = Mathf.Approximately(miracleXP, 1f)
+                ? amount
+                : (long)System.Math.Round(System.Math.Min((double)amount * miracleXP, int.MaxValue));
             if (effectiveAmount <= 0) return;
 
             if (currentLevel >= MaxLevel)
             {
                 currentLevel = MaxLevel;
-                int maxCap = GetExperienceRequiredForLevel(MaxLevel);
-                if (currentExperience >= maxCap) return;
-                currentExperience = Mathf.Min(currentExperience + effectiveAmount, maxCap);
-                SyncToSave();
-                GameEvents.TriggerExperienceChanged(currentExperience, currentLevel);
+                if (currentExperience != 0)
+                {
+                    currentExperience = 0;
+                    SyncToSave();
+                    GameEvents.TriggerExperienceChanged(currentExperience, currentLevel);
+                }
                 return;
             }
 
-            currentExperience += effectiveAmount;
+            long totalExperience = (long)Mathf.Max(0, currentExperience) + effectiveAmount;
             int startLevel = currentLevel;
             int xpRequired = GetExperienceRequiredForLevel(currentLevel);
 
-            while (currentLevel < MaxLevel && currentExperience >= xpRequired)
+            while (currentLevel < MaxLevel && totalExperience >= xpRequired)
             {
-                currentExperience -= xpRequired;
+                totalExperience -= xpRequired;
                 currentLevel++;
                 xpRequired = GetExperienceRequiredForLevel(currentLevel);
             }
@@ -148,23 +147,26 @@ namespace VillaDelChef.Progression
             if (currentLevel >= MaxLevel)
             {
                 currentLevel = MaxLevel;
-                currentExperience = Mathf.Min(currentExperience, GetExperienceRequiredForLevel(MaxLevel));
+                currentExperience = 0;
+            }
+            else
+            {
+                currentExperience = (int)System.Math.Min(totalExperience, int.MaxValue);
             }
 
             SyncToSave();
 
-            if (currentLevel > startLevel)
-            {
-                OnLevelUp();
-            }
+            int reachedLevel = currentLevel;
+            for (int level = startLevel + 1; level <= reachedLevel; level++)
+                OnLevelUp(level);
 
             GameEvents.TriggerExperienceChanged(currentExperience, currentLevel);
         }
 
-        private void OnLevelUp()
+        private void OnLevelUp(int level)
         {
-            Debug.Log($"[ProgressionManager] LEVEL UP! You reached Level {currentLevel}!");
-            GameEvents.TriggerLevelUp(currentLevel);
+            Debug.Log($"[ProgressionManager] LEVEL UP! You reached Level {level}!");
+            GameEvents.TriggerLevelUp(level);
         }
     }
 }

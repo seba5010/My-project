@@ -1,0 +1,32 @@
+== VillaDelChef.EditorTests.AperturaDiaEditModeTests.QuestManager_OnNewDay_RefreshesDailyQuests
+  RecipeManager.<Instance>k__BackingField no encontrado.
+  Expected: not null
+  But was:  null
+
+at VillaDelChef.EditorTests.AperturaDiaEditModeTests.BindStatic[T] (T value, System.String fieldName) [0x0001e] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\AperturaDiaEditModeTests.cs:102
+at VillaDelChef.EditorTests.AperturaDiaEditModeTests.QuestManager_OnNewDay_RefreshesDailyQuests () [0x00000] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\AperturaDiaEditModeTests.cs:342
+
+
+== VillaDelChef.EditorTests.AperturaDiaEditModeTests.WorldClockManager_AdvanceGameMinute_ChangesDayOnceAtMidnight
+  RecipeManager.<Instance>k__BackingField no encontrado.
+  Expected: not null
+  But was:  null
+
+at VillaDelChef.EditorTests.AperturaDiaEditModeTests.BindStatic[T] (T value, System.String fieldName) [0x0001e] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\AperturaDiaEditModeTests.cs:102
+at VillaDelChef.EditorTests.AperturaDiaEditModeTests.WorldClockManager_AdvanceGameMinute_ChangesDayOnceAtMidnight () [0x00006] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\AperturaDiaEditModeTests.cs:256
+
+
+== VillaDelChef.EditorTests.EconomiaDecisionesEditModeTests.Paciencia_SeMultiplicaPor0_6_MientrasLaCocinaTrabajaElPedido
+  Cuando la cocina trabaja el pedido del cliente, la paciencia debe decaer al 60% del decaimiento base.
+  Expected: 0.60000002384185791d +/- 9.9999997473787516E-05d
+  But was:  1.0d
+
+at VillaDelChef.EditorTests.EconomiaDecisionesEditModeTests.Paciencia_SeMultiplicaPor0_6_MientrasLaCocinaTrabajaElPedido () [0x000cc] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\EconomiaDecisionesEditModeTests.cs:145
+
+
+== VillaDelChef.EditorTests.ListenersUiEditModeTests.Catalogo_TrasCuatroRefrescos_UnFiltroYUnaAccionPorTarjeta
+  Expected: not null
+  But was:  null
+
+at VillaDelChef.EditorTests.ListenersUiEditModeTests.Single (UnityEngine.UI.Button button) [0x00000] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\ListenersUiEditModeTests.cs:83
+at VillaDelChef.EditorTests.ListenersUiEditModeTests.Catalogo_TrasCuatroRefrescos_UnFiltroYUnaAccionPorTarjeta () [0x00103] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\ListenersUiEditModeTests.cs:152

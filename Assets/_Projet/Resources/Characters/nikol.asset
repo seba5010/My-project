@@ -15,7 +15,7 @@ MonoBehaviour:
   characterID: nikol
   displayName: Nikol
   selectableAsPlayer: 1
-  selectableAsHelper: 0
+  selectableAsHelper: 1
   canAppearAsCustomer: 1
   normalPreview: {fileID: 21300000, guid: 757f051cc356395988381f00005b9847, type: 3}
   blackChefPreview: {fileID: 21300000, guid: 81f7fcc9cb3afcce0c0e0bc7bf926ba7, type: 3}

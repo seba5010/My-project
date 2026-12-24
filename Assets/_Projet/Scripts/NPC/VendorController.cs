@@ -276,13 +276,22 @@ namespace VillaDelChef.NPC
         /// Una entrada es comprable si tiene precio válido y, cuando representa un
         /// ingrediente, ese ingrediente no está descompuesto ni bloqueado. UAT-043.
         /// </summary>
+        private static bool IsRecipeAlreadyUnlocked(string recipeID)
+        {
+            if (string.IsNullOrEmpty(recipeID)) return false;
+            if (RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(recipeID))
+                return true;
+            var save = Save.SaveManager.Instance != null ? Save.SaveManager.Instance.CurrentSave : null;
+            return save != null && save.unlockedRecipes != null && save.unlockedRecipes.Contains(recipeID);
+        }
+
         public bool IsCatalogEntryPurchasable(VendorItemEntry item)
         {
             if (item == null || item.buyPrice <= 0 || !VillaDelChef.Building.BuildManager.CanPurchaseFurniture(item.itemID)) return false;
             if (!item.isInventoryItem)
             {
                 var recipe = (Resources.Load<RecipeSO>($"Recipes/{item.itemID}") is var recipeSORef && recipeSORef != null ? recipeSORef : (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(item.itemID) : null));
-                if (recipe != null && RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID))
+                if (recipe != null && IsRecipeAlreadyUnlocked(recipe.recipeID))
                 {
                     return false; // Ya adquirida permanentemente
                 }
@@ -345,7 +354,15 @@ namespace VillaDelChef.NPC
                 recipeToDeliver = (Resources.Load<RecipeSO>($"Recipes/{item.itemID}") is var recipeSORef && recipeSORef != null ? recipeSORef 
                                : (RecipeManager.Instance is var recipeManagerRef && recipeManagerRef != null ? recipeManagerRef.GetRecipeByID(item.itemID) : null));
 
-                if (recipeToDeliver == null)
+                if (recipeToDeliver != null)
+                {
+                    if (RecipeManager.Instance == null && (Save.SaveManager.Instance == null || Save.SaveManager.Instance.CurrentSave == null))
+                    {
+                        Debug.LogWarning($"[VendorController] RecipeManager y SaveData no disponibles para entregar '{item.itemID}'. Compra cancelada sin cobro.");
+                        return false;
+                    }
+                }
+                else
                 {
                     furnToDeliver = ResolvePlaceableFurniture(item.itemID);
                     if (furnToDeliver == null || string.IsNullOrEmpty(furnToDeliver.furnitureID))
@@ -412,6 +429,19 @@ namespace VillaDelChef.NPC
                     {
                         RecipeManager.Instance.UnlockRecipe(recipeToDeliver.recipeID);
                     }
+                    else if (Save.SaveManager.Instance != null && Save.SaveManager.Instance.CurrentSave != null)
+                    {
+                        var unlocked = Save.SaveManager.Instance.CurrentSave.unlockedRecipes;
+                        if (unlocked == null)
+                        {
+                            unlocked = new List<string>();
+                            Save.SaveManager.Instance.CurrentSave.unlockedRecipes = unlocked;
+                        }
+                        if (!unlocked.Contains(recipeToDeliver.recipeID))
+                        {
+                            unlocked.Add(recipeToDeliver.recipeID);
+                        }
+                    }
                     stockMap[item.itemID] = 0;
                     if (UI.FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"¡Receta Aprendida: {recipeToDeliver.recipeName}!", transform.position + Vector3.up * 1f, Color.yellow);
                 }
@@ -446,6 +476,7 @@ namespace VillaDelChef.NPC
 
             SaveToCurrentSave();
             if (Save.SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
+            if (recipeToDeliver != null) Save.SaveManager.Instance?.RequestSaveSoon("desbloqueo_receta_pagado");
             GameEvents.TriggerQuestProgressMade(QuestType.CollectIngredients, item.itemID, amount);
             Debug.Log($"[VendorController] Comprado {amount}x {item.displayName} por {totalCost} monedas. Stock restante: {stockMap[item.itemID]}");
             return true;

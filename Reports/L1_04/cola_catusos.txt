@@ -1,0 +1,2 @@
+00:50 inicia AUDIT_CATALOGO_USOS intento 1
+01:03 termina AUDIT_CATALOGO_USOS (exit=0)

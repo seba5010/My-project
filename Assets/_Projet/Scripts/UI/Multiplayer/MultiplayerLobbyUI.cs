@@ -113,7 +113,7 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void Update()
         {
-            if (lobbyRoot != null && lobbyRoot.activeSelf && Input.GetKeyDown(KeyCode.Escape))
+            if (lobbyRoot != null && lobbyRoot.activeSelf && EscapeRouter.TryConsume(EscapePriority.Panel))
             {
                 Hide();
             }
@@ -613,6 +613,7 @@ namespace VillaDelChef.UI.Multiplayer
             }
             if (qaVsToggleButton != null)
             {
+                qaVsToggleButton.gameObject.SetActive(VillaDelChef.Network.Modes.ChefVsChefController.CanPlaytestVs);
                 qaVsToggleButton.onClick.RemoveAllListeners();
                 qaVsToggleButton.onClick.AddListener(OnToggleQaVsClicked);
             }
@@ -627,12 +628,14 @@ namespace VillaDelChef.UI.Multiplayer
         {
             EnsureUIHierarchy();
             if (lobbyRoot != null) lobbyRoot.SetActive(true);
+            EscapeRouter.Register(this, Hide);
             UpdateStatus("Selecciona un modo para jugar con otro chef en tu red local.");
             SelectMode(MultiplayerGameMode.Coop);
         }
 
         public void Hide()
         {
+            EscapeRouter.Unregister(this);
             if (lobbyRoot != null) lobbyRoot.SetActive(false);
             if (LanDiscoveryBeacon.Instance is var lanDiscoveryBeaconRef && lanDiscoveryBeaconRef != null) lanDiscoveryBeaconRef.StopListening();
         }
@@ -888,6 +891,7 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void OnDestroy()
         {
+            EscapeRouter.Unregister(this);
             if (LanDiscoveryBeacon.Instance != null)
             {
                 LanDiscoveryBeacon.Instance.OnHostsUpdated -= RefreshHostsList;

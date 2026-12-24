@@ -9,7 +9,9 @@ namespace VillaDelChef.Core
 
         public static string GetInitialGameplayScene()
         {
-            return CanLoad(Prologue) ? Prologue : ShopTransitionManager.RestaurantSceneName;
+            if (CanLoad(Prologue)) return Prologue;
+            Debug.LogWarning($"[SceneAvailability] La escena '{Prologue}' no está disponible en Build Settings. Cayendo a '{ShopTransitionManager.RestaurantSceneName}'.");
+            return ShopTransitionManager.RestaurantSceneName;
         }
 
 #if UNITY_EDITOR

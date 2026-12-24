@@ -1,0 +1,2 @@
+01:33 inicia REV_CONSTRUCCION intento 1
+01:46 termina REV_CONSTRUCCION (exit=0)

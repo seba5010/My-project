@@ -462,6 +462,9 @@ namespace VillaDelChef.EditorTests
             GameObject controllerGO = new GameObject("Test_DayNight_Gradient");
             GameObject camGO = new GameObject("Test_DayNight_Cam");
             DayNightVisualController controller = null;
+            // Al aire libre: dentro de 02_Restaurant el fondo es negro (R37) y otra prueba pudo dejar esa escena abierta.
+            var outdoors = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(camGO, outdoors);
             try
             {
                 Camera cam = camGO.AddComponent<Camera>();
@@ -540,6 +543,7 @@ namespace VillaDelChef.EditorTests
                 }
                 Object.DestroyImmediate(camGO);
                 Object.DestroyImmediate(controllerGO);
+                UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(outdoors);
             }
         }
 
@@ -774,8 +778,8 @@ namespace VillaDelChef.EditorTests
 
             try
             {
-                var hideMethod = typeof(HUDController).GetMethod("HideLegacyMarketButton",
-                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                var hideMethod = typeof(HUDController).GetMethod("HidePhoneOnlyButtons",
+                    System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
                 Assert.IsNotNull(hideMethod);
                 hideMethod.Invoke(hud, null);
 

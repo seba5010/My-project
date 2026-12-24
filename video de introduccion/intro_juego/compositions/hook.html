@@ -1,0 +1,21 @@
+<template>
+  <style>@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Fredoka',sans-serif;font-weight:700}
+.abs{position:absolute}
+.pix{image-rendering:pixelated}
+.stroke{color:#fff4dc;-webkit-text-stroke:16px #3b2418;paint-order:stroke fill;text-shadow:0 10px 0 #24140b;line-height:1}
+#root{background:radial-gradient(circle at 50% 45%,#5a3420,#140c08 70%)}</style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080" data-duration="4.045" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+    <div id="hk-rays" class="clip abs" data-start="0" data-duration="4.045" data-track-index="0" style="left:-540px;top:-960px;width:3000px;height:3000px;opacity:.18;background:repeating-conic-gradient(#f2b33d 0deg 8deg,transparent 8deg 22.5deg)"></div>
+    <img id="hk-logo" class="clip abs" src="assets/art/logo.png" data-start="0" data-duration="4.045" data-track-index="1" style="left:610px;top:50px;width:700px;height:700px;border-radius:50%">
+    <div id="hk-t" class="clip abs stroke" data-start="2.045" data-duration="2.0" data-track-index="2" style="left:0;top:830px;width:1920px;text-align:center;font-size:120px">¡BIENVENIDO A TU COCINA!</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#hk-rays",{rotation:40,duration:4.045,ease:"none"},0);
+    tl.from("#hk-logo",{scale:.2,rotation:-25,duration:.45,ease:"back.out(2.2)"},.03);
+    tl.to("#hk-logo",{scale:1.04,duration:.25,yoyo:true,repeat:5,ease:"sine.inOut"},0.545);
+    tl.from("#hk-t",{y:200,scale:.6,duration:.3,ease:"back.out(2)"},2.045);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

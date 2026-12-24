@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 286a88dd6b5dd3f428e891c97f6d6b59, type: 3}
   targetID: kitchen_worktop
   requiredAmount: 1
-  rewardCoins: 190
+  rewardCoins: 20000
   rewardXP: 55
   rewardReputation: 4
   storySpeakerName: Lucas

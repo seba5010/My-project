@@ -37,18 +37,22 @@ namespace VillaDelChef.UI
         private Managers.RestaurantOperatingManager boundOperatingManager;
         private RestaurantHUDPresentation presentation;
         private float _operatingManagerRetry;
-        private bool storageButtonIsFallback;
 
         // Canal de notificaciones no bloqueante (R14 / VDC-L4-07). Vive arriba al centro,
         // debajo de la barra superior y del tracker de misiones, nunca encima de ellos.
         public const string MiracleTaughtPrefKey = "VDC_MiracleTaught";
+        public const int MaxQueuedNotifications = 8;
         private GameObject notificationPanel;
         private Text notificationText;
         private RectTransform notificationRect;
         private float notificationTopOffset = 98f;
         private float notificationRemaining;
+        private string currentNotificationMessage = string.Empty;
+        private readonly System.Collections.Generic.Queue<(string message, float duration)> notificationQueue =
+            new System.Collections.Generic.Queue<(string message, float duration)>();
 
         public string LastNotificationMessage { get; private set; } = string.Empty;
+        public int QueuedNotificationCount => notificationQueue.Count;
         public bool IsNotificationVisible => notificationPanel != null && notificationPanel.activeSelf;
 
         private void Awake()
@@ -65,51 +69,13 @@ namespace VillaDelChef.UI
 
             // Ocultar el botón legado antes del primer frame: el comercio canónico
             // ocurre en los puestos de la villa o en la tienda del teléfono.
-            HideLegacyMarketButton();
+            HidePhoneOnlyButtons();
         }
 
         private void Start()
         {
             RegisterEvents();
 
-            if (buildModeButton != null)
-            {
-                bool allowBuild = BuildManager.IsBuildModeAllowedInActiveScene();
-                buildModeButton.gameObject.SetActive(allowBuild);
-                buildModeButton.onClick.RemoveAllListeners();
-                buildModeButton.onClick.AddListener(OnBuildButtonClicked);
-            }
-            if (storageButton != null)
-            {
-                storageButton.onClick.RemoveAllListeners();
-                storageButton.onClick.AddListener(OnStorageButtonClicked);
-            }
-            if (inventoryButton != null)
-            {
-                inventoryButton.onClick.RemoveAllListeners();
-                inventoryButton.onClick.AddListener(() =>
-                {
-                    if (InventoryUI.Instance != null)
-                    {
-                        if (!InventoryUI.Instance.IsOpen() && InventoryUI.IsBlockedByPhoneOrTutorial()) return;
-                        InventoryUI.Instance.Toggle();
-                    }
-                    else if (inventoryPanel != null)
-                    {
-                        var inv = (inventoryPanel.GetComponent<InventoryUI>() is var inventoryUIRef && inventoryUIRef != null ? inventoryUIRef : inventoryPanel.GetComponentInChildren<InventoryUI>(true));
-                        if (inv != null)
-                        {
-                            if (!inv.IsOpen() && InventoryUI.IsBlockedByPhoneOrTutorial()) return;
-                            inv.Toggle();
-                        }
-                        else
-                        {
-                            if (!inventoryPanel.activeSelf && InventoryUI.IsBlockedByPhoneOrTutorial()) return;
-                            inventoryPanel.SetActive(!inventoryPanel.activeSelf);
-                        }
-                    }
-                });
-            }
             if (questButton != null)
             {
                 questButton.onClick.RemoveAllListeners();
@@ -129,7 +95,7 @@ namespace VillaDelChef.UI
                     }
                 });
             }
-            HideLegacyMarketButton();
+            HidePhoneOnlyButtons();
 
             if (openCloseButton != null)
             {
@@ -160,8 +126,8 @@ namespace VillaDelChef.UI
                 masteryButton.onClick.RemoveAllListeners();
                 masteryButton.onClick.AddListener(() =>
                 {
-                    RecipeMasteryUI mastery = (RecipeMasteryUI.Instance is var recipeMasteryUIRef && recipeMasteryUIRef != null ? recipeMasteryUIRef : RecipeMasteryUI.CreateFallbackModal());
-                    if (mastery != null) mastery.Toggle();
+                    if (RecipeMasteryUI.Instance != null) RecipeMasteryUI.Instance.Toggle();
+                    else RecipeMasteryUI.CreateFallbackModal();
                 });
             }
             else
@@ -211,15 +177,11 @@ namespace VillaDelChef.UI
             // responsive pueda colocarlos debajo de la barra superior en el mismo frame.
             TableOrderNotesUI.EnsureInstalled(this);
             QuestHUDTrackerUI.EnsureInstalled(this);
+            MissingIngredientsBarUI.EnsureInstalled(this);
 
             presentation = GetComponent<RestaurantHUDPresentation>();
             if (presentation == null) presentation = gameObject.AddComponent<RestaurantHUDPresentation>();
             presentation.Configure(this, DayNightClockUI.Instance);
-
-            if (storageButton == null)
-            {
-                CreateFallbackStorageButton();
-            }
 
             Canvas mainCanvas = (GetComponentInParent<Canvas>() is var canvasRef && canvasRef != null ? canvasRef : GetComponent<Canvas>());
             MobileTouchControlsUI.EnsureInstalled(mainCanvas);
@@ -239,7 +201,7 @@ namespace VillaDelChef.UI
             if (presentation != null) presentation.RefreshLayout();
         }
 
-        private void HideLegacyMarketButton()
+        public void HidePhoneOnlyButtons()
         {
             // Campos conservados solo por compatibilidad con escenas serializadas antiguas.
             // Ni el botón TIENDA ni el botón MISIONES se muestran en el HUD canónico:
@@ -253,6 +215,10 @@ namespace VillaDelChef.UI
             {
                 questButton.gameObject.SetActive(false);
             }
+            // Construir, Almacén e Inventario viven en el teléfono (2026-12-24).
+            if (buildModeButton != null) buildModeButton.gameObject.SetActive(false);
+            if (storageButton != null) storageButton.gameObject.SetActive(false);
+            if (inventoryButton != null) inventoryButton.gameObject.SetActive(false);
         }
 
         private void ApplyCozyHUDStyle()
@@ -269,9 +235,6 @@ namespace VillaDelChef.UI
             if (reputationText != null) UIFontHelper.ApplyCozyStyle(reputationText, 16, new Color(1f, 0.85f, 0.50f), true);
             if (xpText != null) UIFontHelper.ApplyCozyStyle(xpText, 14, new Color(0.92f, 0.94f, 0.96f), true);
 
-            UIFontHelper.SetupButton(buildModeButton, 1.06f, 0.94f);
-            UIFontHelper.SetupButton(storageButton, 1.06f, 0.94f);
-            UIFontHelper.SetupButton(inventoryButton, 1.06f, 0.94f);
             UIFontHelper.SetupButton(questButton, 1.06f, 0.94f);
             UIFontHelper.SetupButton(marketButton, 1.06f, 0.94f);
             UIFontHelper.SetupButton(openCloseButton, 1.06f, 0.94f);
@@ -319,12 +282,22 @@ namespace VillaDelChef.UI
                 }
             }
 
-            if (notificationRemaining > 0f)
+            bool isPaused = PauseMenuUI.IsPaused || Time.timeScale <= 0.001f;
+            if (!isPaused && notificationRemaining > 0f)
             {
                 notificationRemaining -= Time.unscaledDeltaTime;
-                if (notificationRemaining <= 0f && notificationPanel != null)
+                if (notificationRemaining <= 0f)
                 {
-                    notificationPanel.SetActive(false);
+                    if (notificationQueue.Count > 0)
+                    {
+                        var next = notificationQueue.Dequeue();
+                        DisplayNotificationImmediate(next.message, next.duration);
+                    }
+                    else if (notificationPanel != null)
+                    {
+                        currentNotificationMessage = string.Empty;
+                        notificationPanel.SetActive(false);
+                    }
                 }
             }
 
@@ -339,7 +312,7 @@ namespace VillaDelChef.UI
 
             if (UIInputFocusGuard.IsPhoneBlockingWorld)
             {
-                if (backPressed)
+                if (backPressed && EscapeRouter.TryConsume(EscapePriority.Phone, true))
                 {
                     if (!UIInputFocusGuard.ReleaseTextFocus())
                     {
@@ -354,7 +327,7 @@ namespace VillaDelChef.UI
             {
                 UIInputFocusGuard.EnsureModalSelection(staffRoot);
                 UIInputFocusGuard.HandleDpadNavigation(staffRoot);
-                if (backPressed && !UIInputFocusGuard.ReleaseTextFocus())
+                if (backPressed && EscapeRouter.TryConsume(EscapePriority.Panel, true))
                 {
                     StaffMenuUI.Instance?.Close();
                 }
@@ -368,7 +341,7 @@ namespace VillaDelChef.UI
                     : RecipeMasteryUI.Instance.gameObject;
                 UIInputFocusGuard.EnsureModalSelection(masteryRoot);
                 UIInputFocusGuard.HandleDpadNavigation(masteryRoot);
-                if (backPressed && !UIInputFocusGuard.ReleaseTextFocus())
+                if (backPressed && EscapeRouter.TryConsume(EscapePriority.Panel, true))
                 {
                     RecipeMasteryUI.Instance.Close();
                 }
@@ -382,7 +355,7 @@ namespace VillaDelChef.UI
                     : InventoryUI.Instance.gameObject;
                 UIInputFocusGuard.EnsureModalSelection(invRoot);
                 UIInputFocusGuard.HandleDpadNavigation(invRoot);
-                if (backPressed && !UIInputFocusGuard.ReleaseTextFocus())
+                if (backPressed && EscapeRouter.TryConsume(EscapePriority.Panel, true))
                 {
                     InventoryUI.Instance.Close();
                 }
@@ -393,7 +366,7 @@ namespace VillaDelChef.UI
             {
                 UIInputFocusGuard.EnsureModalSelection(OrderBoardUI.Instance.panelRoot);
                 UIInputFocusGuard.HandleDpadNavigation(OrderBoardUI.Instance.panelRoot);
-                if (backPressed && !UIInputFocusGuard.ReleaseTextFocus())
+                if (backPressed && EscapeRouter.TryConsume(EscapePriority.Panel, true))
                 {
                     OrderBoardUI.Instance.Close();
                 }
@@ -404,27 +377,8 @@ namespace VillaDelChef.UI
             {
                 UIInputFocusGuard.EnsureModalSelection(BuildUI.Instance.panelRoot);
                 UIInputFocusGuard.HandleDpadNavigation(BuildUI.Instance.panelRoot);
-                if (backPressed && !UIInputFocusGuard.ReleaseTextFocus())
-                {
-                    BuildManager.Instance?.SetBuildMode(false);
-                }
+                if (backPressed) BuildManager.Instance?.ProcessEscapeInBuildMode(true);
             }
-        }
-
-        private Rect _lastFallbackSafeArea;
-        private int _lastFallbackScreenWidth = -1;
-        private int _lastFallbackScreenHeight = -1;
-        private RectTransform _lastFallbackRect;
-
-        private void LateUpdate()
-        {
-            if (!storageButtonIsFallback || storageButton == null) return;
-            RectTransform rt = storageButton.transform as RectTransform;
-            if (rt == null) return;
-            if (_lastFallbackRect == rt && _lastFallbackSafeArea == Screen.safeArea &&
-                _lastFallbackScreenWidth == Screen.width && _lastFallbackScreenHeight == Screen.height)
-                return;
-            ApplyFallbackStorageButtonLayout(rt);
         }
 
         private void OnDestroy()
@@ -438,8 +392,22 @@ namespace VillaDelChef.UI
             if (boundOperatingManager != null)
                 boundOperatingManager.OnOperatingPhaseChanged -= UpdateOperatingStateDisplay;
 
+            notificationQueue.Clear();
+            currentNotificationMessage = string.Empty;
+
             if (Instance == this)
                 Instance = null;
+        }
+
+        /// <summary>
+        /// Limpia la cola de avisos pendientes y oculta el banner actual (ej. al iniciar nueva partida).
+        /// </summary>
+        public void ClearNotificationQueue()
+        {
+            notificationQueue.Clear();
+            currentNotificationMessage = string.Empty;
+            notificationRemaining = 0f;
+            if (notificationPanel != null) notificationPanel.SetActive(false);
         }
 
         /// <summary>
@@ -475,6 +443,30 @@ namespace VillaDelChef.UI
             if (string.IsNullOrWhiteSpace(message)) return;
             EnsureNotificationBanner();
             LastNotificationMessage = message;
+
+            if (IsNotificationVisible)
+            {
+                if (string.Equals(currentNotificationMessage, message, System.StringComparison.Ordinal))
+                    return;
+                foreach (var queued in notificationQueue)
+                {
+                    if (string.Equals(queued.message, message, System.StringComparison.Ordinal))
+                        return;
+                }
+                while (notificationQueue.Count >= MaxQueuedNotifications)
+                {
+                    notificationQueue.Dequeue();
+                }
+                notificationQueue.Enqueue((message, duration));
+                return;
+            }
+
+            DisplayNotificationImmediate(message, duration);
+        }
+
+        private void DisplayNotificationImmediate(string message, float duration)
+        {
+            currentNotificationMessage = message;
             if (notificationText != null)
                 notificationText.text = message;
             if (notificationPanel != null)
@@ -551,6 +543,7 @@ namespace VillaDelChef.UI
                 CanvasScaler scaler = canvasObj.GetComponent<CanvasScaler>();
                 scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
                 scaler.referenceResolution = new Vector2(1280f, 720f);
+                scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
                 scaler.matchWidthOrHeight = 0.5f;
                 parentTransform = canvasObj.transform;
             }
@@ -671,7 +664,7 @@ namespace VillaDelChef.UI
                     case Managers.RestaurantOperatingState.Closing: openCloseText.text = "CERRANDO"; break;
                     default: openCloseText.text = "CERRADO"; break;
                 }
-                openCloseText.color = UIDesignTheme.ColorTextDark;
+                openCloseText.color = UIDesignTheme.ColorTextLight;
             }
 
             RestaurantHUDPresentation presentation = GetComponent<RestaurantHUDPresentation>();
@@ -815,8 +808,8 @@ namespace VillaDelChef.UI
             masteryButton.targetGraphic = img;
             masteryButton.onClick.AddListener(() =>
             {
-                RecipeMasteryUI mastery = (RecipeMasteryUI.Instance is var recipeMasteryUIRef && recipeMasteryUIRef != null ? recipeMasteryUIRef : RecipeMasteryUI.CreateFallbackModal());
-                if (mastery != null) mastery.Toggle();
+                if (RecipeMasteryUI.Instance != null) RecipeMasteryUI.Instance.Toggle();
+                else RecipeMasteryUI.CreateFallbackModal();
             });
 
             GameObject textGO = new GameObject("Label");
@@ -837,7 +830,7 @@ namespace VillaDelChef.UI
             UIFontHelper.SetupButton(masteryButton, 1.06f, 0.94f);
         }
 
-        public void OnStorageButtonClicked()
+        public void OpenStorage()
         {
             if (InventoryUI.IsBlockedByPhoneOrTutorial()) return;
             BuildManager manager = (BuildManager.Instance is var buildManagerRef && buildManagerRef != null ? buildManagerRef
@@ -850,63 +843,6 @@ namespace VillaDelChef.UI
             }
             if (buildPanel != null) buildPanel.SetActive(true);
             if (buildUI != null) buildUI.OpenStorageTab();
-        }
-
-        private void CreateFallbackStorageButton()
-        {
-            Canvas canvas = GetComponentInParent<Canvas>();
-            if (canvas == null) return;
-
-            GameObject btnGO = new GameObject("Btn_AlmacenHUD");
-            btnGO.transform.SetParent(canvas.transform, false);
-
-            RectTransform rt = btnGO.AddComponent<RectTransform>();
-            ApplyFallbackStorageButtonLayout(rt);
-
-            Image img = btnGO.AddComponent<Image>();
-            img.color = new Color(0.20f, 0.45f, 0.35f, 0.95f);
-
-            storageButton = btnGO.AddComponent<Button>();
-            storageButton.targetGraphic = img;
-
-            GameObject textGO = new GameObject("Label");
-            textGO.transform.SetParent(btnGO.transform, false);
-            RectTransform trt = textGO.AddComponent<RectTransform>();
-            trt.anchorMin = Vector2.zero;
-            trt.anchorMax = Vector2.one;
-            trt.offsetMin = Vector2.zero;
-            trt.offsetMax = Vector2.zero;
-            Text t = textGO.AddComponent<Text>();
-            t.text = "ALMACÉN";
-            UIFontHelper.ApplyCozyStyle(t, 14, Color.white, true);
-            t.alignment = TextAnchor.MiddleCenter;
-            t.raycastTarget = false;
-
-            storageButton.onClick.AddListener(OnStorageButtonClicked);
-            UIFontHelper.SetupButton(storageButton, 1.05f, 0.95f);
-            storageButtonIsFallback = true;
-
-            // Fallback standalone (no pertenece al dock de acciones): se ancla abajo al
-            // centro, libre del joystick, la pestaña del teléfono, el botón de acción y el dock.
-            // No se llama RefreshResponsiveLayout() porque la presentación responsive lo absorbería
-            // al dock y reanclaría a (0,1), rompiendo la posición canónica del fallback.
-            ApplyFallbackStorageButtonLayout(rt);
-        }
-
-        private void ApplyFallbackStorageButtonLayout(RectTransform rt)
-        {
-            if (rt == null) return;
-            _lastFallbackRect = rt;
-            _lastFallbackSafeArea = Screen.safeArea;
-            _lastFallbackScreenWidth = Screen.width;
-            _lastFallbackScreenHeight = Screen.height;
-            // Zona libre sobre el dock inferior central: no pisa el joystick (abajo
-            // izquierda), el botón de acción ni la pestaña del teléfono (abajo derecha).
-            rt.anchorMin = new Vector2(0.5f, 0f);
-            rt.anchorMax = new Vector2(0.5f, 0f);
-            rt.pivot = new Vector2(0.5f, 0f);
-            rt.anchoredPosition = new Vector2(0f, 80f);
-            rt.sizeDelta = new Vector2(100f, 48f);
         }
 
         private void UpdateCoins(int coins)
@@ -923,6 +859,21 @@ namespace VillaDelChef.UI
         {
             if (levelText != null) levelText.text = $"Nivel {currentLevel}";
 
+            if (currentLevel >= Progression.ProgressionManager.MaxLevel)
+            {
+                if (xpSlider != null)
+                {
+                    xpSlider.minValue = 0;
+                    xpSlider.maxValue = 1;
+                    xpSlider.value = 1;
+                }
+                if (xpText != null)
+                {
+                    xpText.text = "NIVEL MÁX.";
+                }
+                return;
+            }
+
             int requiredXP = Progression.ProgressionManager.Instance != null ?
                 Progression.ProgressionManager.Instance.GetExperienceRequiredForLevel(currentLevel) : 100;
 
@@ -930,7 +881,7 @@ namespace VillaDelChef.UI
             {
                 xpSlider.minValue = 0;
                 xpSlider.maxValue = requiredXP;
-                xpSlider.value = currentXP;
+                xpSlider.value = Mathf.Clamp(currentXP, 0, requiredXP);
             }
             if (xpText != null)
             {
@@ -938,7 +889,16 @@ namespace VillaDelChef.UI
             }
         }
 
-        private void OnBuildButtonClicked()
+        public void ToggleInventory()
+        {
+            InventoryUI inventory = InventoryUI.Instance;
+            if (inventory == null && inventoryPanel != null)
+                inventory = inventoryPanel.GetComponentInChildren<InventoryUI>(true);
+            if (inventory == null || (!inventory.IsOpen() && InventoryUI.IsBlockedByPhoneOrTutorial())) return;
+            inventory.Toggle();
+        }
+
+        public void OpenBuildMode()
         {
             if (!BuildManager.IsBuildModeAllowedInActiveScene())
             {

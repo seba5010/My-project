@@ -32,6 +32,10 @@ namespace VillaDelChef.Workers
 
     public class WorkerController : MonoBehaviour
     {
+        private static readonly WaitForSeconds Wait1000ms = new WaitForSeconds(1.0f);
+        private static readonly WaitForSeconds Wait800ms = new WaitForSeconds(0.8f);
+        private static readonly WaitForSeconds Wait300ms = new WaitForSeconds(0.3f);
+
         /// <summary>
         /// Cuando es false (por defecto, UAT-008 / VDC-L4-07), el ayudante no muestra
         /// globos ni textos flotantes sobre su cabeza; los avisos relevantes van al HUD del jugador.
@@ -76,9 +80,11 @@ namespace VillaDelChef.Workers
         // Instrucción de espera reutilizable: `new WaitForFixedUpdate()` por paso físico generaba
         // basura en cada frame de cada ayudante caminando (QA_RENDIMIENTO_FRAME).
         private static readonly WaitForFixedUpdate _waitForFixedUpdate = new WaitForFixedUpdate();
+        private readonly MovementStuckTracker _stuckTracker = new MovementStuckTracker();
         private DishInstance currentlyReservedDish;
         internal bool OwnsDishReservation(DishInstance dish) => dish != null && currentlyReservedDish == dish;
         private Table currentlyReservedTable;
+        private Table currentlyReservedDeliveryTable;
         private CustomerController currentlyTargetedCustomer;
         private Table.DinerOrderInfo currentlyReservedDinerOrder;
         private bool kitchenControlled;
@@ -198,6 +204,37 @@ namespace VillaDelChef.Workers
             feet.radius = 0.24f / scale;
             feet.offset = new Vector2(0f, -0.16f / scale);
             feet.isTrigger = false;
+            IgnoreStaffCollisions(feet);
+        }
+
+        private static void IgnoreStaffCollisions(Collider2D own)
+        {
+            if (own == null || !own.isActiveAndEnabled) return;
+
+            var player = Characters.PlayerController.Instance;
+            if (player != null) IgnoreAgainst(own, player);
+
+            var workerManager = WorkerManager.Instance;
+            if (workerManager != null && workerManager.activeWorkers != null)
+            {
+                var workers = workerManager.activeWorkers;
+                for (int i = 0; i < workers.Count; i++)
+                {
+                    var other = workers[i];
+                    if (other != null && other.gameObject != own.gameObject)
+                        IgnoreAgainst(own, other);
+                }
+            }
+        }
+
+        private static void IgnoreAgainst(Collider2D own, Component other)
+        {
+            if (other == null) return;
+            foreach (var col in other.GetComponentsInChildren<Collider2D>())
+            {
+                if (col != null && col.isActiveAndEnabled && col != own && !col.isTrigger)
+                    Physics2D.IgnoreCollision(own, col, true);
+            }
         }
 
         private void OnDisable()
@@ -226,35 +263,48 @@ namespace VillaDelChef.Workers
             currentlyTargetedCustomer = null;
             // Si el pedido se abandonó antes del pickup, conservar el plato reservado
             // solo cuando ya no lo necesita otra comanda activa de la misma receta.
-            if (currentlyReservedDish != null)
+            var reservedDish = currentlyReservedDish;
+            var reservedOrder = currentlyReservedDinerOrder;
+            var reservedDeliveryTable = currentlyReservedDeliveryTable;
+            currentlyReservedDish = null;
+            currentlyReservedDinerOrder = null;
+            currentlyReservedDeliveryTable = null;
+
+            bool orderAbandoned = reservedDish != null && reservedOrder != null &&
+                !reservedOrder.isServed &&
+                !IsDeliveryOrderStillValid(reservedDeliveryTable, reservedOrder);
+
+            if (reservedDish != null) reservedDish.isReserved = false;
+            if (reservedOrder != null) reservedOrder.isDeliveryReserved = false;
+
+            if (orderAbandoned && reservedDish != null && DeliveryCounter.Instance != null &&
+                DeliveryCounter.Instance.readyDishes.Contains(reservedDish) &&
+                !DeliveryCounter.Instance.IsRecipeStillNeeded(reservedDish.recipeData) &&
+                PreservationManager.Instance != null && reservedDish.CanBeStored())
             {
-                bool orderAbandoned = currentlyReservedDinerOrder != null &&
-                    !currentlyReservedDinerOrder.isServed &&
-                    !IsDeliveryOrderStillValid(currentlyReservedTable, currentlyReservedDinerOrder);
-                var orphanDish = currentlyReservedDish;
-                currentlyReservedDish.isReserved = false;
-                if (orderAbandoned && orphanDish != null && DeliveryCounter.Instance != null &&
-                    DeliveryCounter.Instance.readyDishes.Contains(orphanDish) &&
-                    !DeliveryCounter.Instance.IsRecipeStillNeeded(orphanDish.recipeData) &&
-                    PreservationManager.Instance != null && orphanDish.CanBeStored())
-                {
-                    PreservationManager.Instance.StorePreparedDish(orphanDish, false);
-                }
-                currentlyReservedDish = null;
-            }
-            if (currentlyReservedDinerOrder != null)
-            {
-                currentlyReservedDinerOrder.isDeliveryReserved = false;
-                currentlyReservedDinerOrder = null;
+                PreservationManager.Instance.StorePreparedDish(reservedDish, false);
             }
             ReleaseTableReservation();
             var kitchenActor = GetComponent<KitchenActor>();
-            if (kitchenActor != null && (kitchenActor.IsBusy || kitchenControlled || kitchenActor.CarriedDish != null))
+            if (kitchenActor != null)
             {
-                kitchenActor.CancelTask();
-                // CancelTask normalmente transfiere la carga a carryingDish.
-                if (!RuntimeLifecycle.IsQuitting && kitchenActor.CarriedDish != null)
-                    kitchenActor.ReturnCarriedDish(DeliveryCounter.Instance);
+                if (kitchenActor.IsBusy || kitchenControlled || kitchenActor.CarriedDish != null)
+                {
+                    kitchenActor.CancelTask();
+                    // CancelTask normalmente transfiere la carga a carryingDish.
+                    if (!RuntimeLifecycle.IsQuitting && kitchenActor.CarriedDish != null)
+                        kitchenActor.ReturnCarriedDish(DeliveryCounter.Instance);
+                }
+
+                // Si una estación quedó reservada por este actor fuera de KitchenActor.Begin, liberarla también.
+                for (int i = CookingStation.allActiveStations.Count - 1; i >= 0; i--)
+                {
+                    var station = CookingStation.allActiveStations[i];
+                    if (station != null && station.TaskOwner == kitchenActor)
+                    {
+                        station.ReleaseTask(kitchenActor);
+                    }
+                }
             }
             kitchenControlled = false;
             if (carryingDish != null && !RuntimeLifecycle.IsQuitting && !DiscardExpiredDish())
@@ -333,6 +383,8 @@ namespace VillaDelChef.Workers
             {
                 idleGridPos = GridManager.Instance != null ? GridManager.Instance.WorldToGrid(transform.position) : new Vector2Int(16, 4);
             }
+
+            IgnoreStaffCollisions(GetComponent<CircleCollider2D>());
         }
 
         /// <summary>
@@ -437,33 +489,59 @@ namespace VillaDelChef.Workers
             else if (currentState == WorkerState.Idle) CheckForWork();
         }
 
+        public enum WorkerTaskKind
+        {
+            None,
+            DeliverDish,
+            CollectStation,
+            CollectAppliance,
+            MiseEnPlace,
+            TakeOrder,
+            CleanTable,
+            CookOrder,
+            AutonomousPrep
+        }
+
+        /// <summary>
+        /// Decisión pura de prioridad de tareas del ayudante (extraída para pruebas EditMode).
+        /// Garantiza que entregar platos listos al cliente tenga prioridad sobre limpiar mesas o preparar.
+        /// </summary>
+        public static WorkerTaskKind DecideNextTaskKind(
+            float deliveryWeight,
+            float cookingWeight,
+            float cleaningWeight,
+            float prepWeight,
+            float orderTakingWeight,
+            bool canDeliver,
+            bool canCollectStation,
+            bool canCollectAppliance,
+            bool canRunMiseEnPlace,
+            bool canTakeOrder,
+            bool canClean,
+            bool canCook,
+            bool canPrep)
+        {
+            if (deliveryWeight > 0f && canDeliver) return WorkerTaskKind.DeliverDish;
+            if ((cookingWeight > 0f || prepWeight > 0f) && canCollectStation) return WorkerTaskKind.CollectStation;
+            if ((cookingWeight > 0f || prepWeight > 0f) && canCollectAppliance) return WorkerTaskKind.CollectAppliance;
+            if (canRunMiseEnPlace) return WorkerTaskKind.MiseEnPlace;
+            if (orderTakingWeight > 0f && canTakeOrder) return WorkerTaskKind.TakeOrder;
+            if (cleaningWeight > 0f && canClean) return WorkerTaskKind.CleanTable;
+            if (cookingWeight > 0f && canCook) return WorkerTaskKind.CookOrder;
+            if (prepWeight > 0f && canPrep) return WorkerTaskKind.AutonomousPrep;
+            return WorkerTaskKind.None;
+        }
+
         private void CheckForWork()
         {
             // Reset block reason at start of each check
             ReportBlockReason(BlockReason.None);
 
-            // PRIORITY 0: Mise en Place Plan - Ejecutar tareas del plan de preparación anticipada
-            // El plan tiene prioridad máxima cuando está activo y hay etapas pendientes
-            if (MiseEnPlacePlanner.Instance != null && MiseEnPlacePlanner.Instance.IsExecuting)
+            if (RestaurantOperatingManager.Instance != null &&
+                (RestaurantOperatingManager.Instance.State == RestaurantOperatingState.Closed ||
+                 RestaurantOperatingManager.Instance.IsForcingClosingExits))
             {
-                var plan = MiseEnPlacePlanner.Instance.CurrentPlan;
-                if (plan != null && plan.IsValid && plan.preparableStages != null && plan.preparableStages.Count > 0)
-                {
-                    // Verificar si el ayudante asignado coincide con este trabajador
-                    if (string.IsNullOrEmpty(plan.assignedWorkerId) || plan.assignedWorkerId == (workerData != null ? workerData.workerID : null))
-                    {
-                        // Intentar ejecutar la siguiente etapa del plan
-                        if (TryExecuteNextMiseEnPlaceStage())
-                        {
-                            return;
-                        }
-                        else
-                        {
-                            ReportBlockReason(BlockReason.MiseEnPlaceBlocked, "Sin etapas ejecutables");
-                            return;
-                        }
-                    }
-                }
+                return;
             }
 
             // Obtener pesos de política (defaults si no hay política)
@@ -474,74 +552,59 @@ namespace VillaDelChef.Workers
             float orderTakingWeight = _policyWeights.TryGetValue("OrderTaking", out float otw) ? otw : 0.35f;
 
             bool preferReady = (workerPolicy != null ? workerPolicy.preferReadyDishes : true);
-            bool preferUrgent = (workerPolicy != null ? workerPolicy.preferUrgentOrders : true);
 
-            // PRIORITY 1: Entregar platos listos (peso deliveryWeight)
+            // PRIORITY 1: Entregar platos listos (siempre antes que limpiar o preparar para evitar que se enfríen)
             if (deliveryWeight > 0f)
             {
-                // Verificar que DeliveryCounter exista antes de intentar usarlo
                 if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.readyDishes.Count > 0)
                 {
                     if (FindMatchingOrderAndDish(out Table waitingTable, out DishInstance matchingDish, out Table.DinerOrderInfo matchingDiner))
                     {
-                        // Si preferUrgent, verificar si hay órdenes más urgentes
-                        if (preferUrgent && HasMoreUrgentOrder(waitingTable, matchingDiner))
+                        matchingDish.isReserved = true;
+                        currentlyReservedDish = matchingDish;
+                        currentlyReservedDeliveryTable = waitingTable;
+                        if (matchingDiner != null)
                         {
-                            ReportBlockReason(BlockReason.WaitingForWorker, "Orden más urgente pendiente");
+                            matchingDiner.isDeliveryReserved = true;
+                            currentlyReservedDinerOrder = matchingDiner;
                         }
-                        else
+                        if (!StartTask(DeliveryTaskRoutine(waitingTable, matchingDish, matchingDiner)))
                         {
-                            matchingDish.isReserved = true;
-                            currentlyReservedDish = matchingDish;
-                            if (matchingDiner != null)
-                            {
-                                matchingDiner.isDeliveryReserved = true;
-                                currentlyReservedDinerOrder = matchingDiner;
-                            }
-                            if (!StartTask(DeliveryTaskRoutine(waitingTable, matchingDish, matchingDiner)))
-                            {
-                                if (currentlyReservedDinerOrder != null) currentlyReservedDinerOrder.isDeliveryReserved = false;
-                                currentlyReservedDinerOrder = null;
-                                if (currentlyReservedDish != null) currentlyReservedDish.isReserved = false;
-                                currentlyReservedDish = null;
-                            }
-                            return;
+                            if (currentlyReservedDinerOrder != null) currentlyReservedDinerOrder.isDeliveryReserved = false;
+                            currentlyReservedDinerOrder = null;
+                            currentlyReservedDeliveryTable = null;
+                            if (currentlyReservedDish != null) currentlyReservedDish.isReserved = false;
+                            currentlyReservedDish = null;
                         }
+                        return;
                     }
                     else if (preferReady)
                     {
-                        // Hay platos listos pero no coinciden con órdenes - reportar
                         ReportBlockReason(BlockReason.NoWaitingOrders, "Platos listos sin orden coincidente");
                     }
                 }
                 else if (DeliveryCounter.Instance == null)
                 {
-                    // Caso límite: DeliveryCounter no instanciado - reembolsar ingredientes y publicar evento
                     Debug.LogWarning($"[WorkerController] {(workerData != null ? workerData.workerID : null)}: DeliveryCounter.Instance es nulo, reembolsando ingredientes...");
                     ReportBlockReason(BlockReason.NoStationAvailable, "DeliveryCounter no instanciado - reembolso automático");
                     if (VillaDelChef.Economy.EconomyManager.Instance != null)
                     {
                         GameEvents.TriggerCoinsChanged(VillaDelChef.Economy.EconomyManager.Instance.Coins);
                     }
-                    // Liberar cualquier reserva activa
                     if (currentlyReservedDish != null)
                     {
                         currentlyReservedDish.isReserved = false;
                         currentlyReservedDish = null;
                     }
                 }
-                else
+                else if (preferReady)
                 {
-                    // DeliveryCounter existe pero no tiene platos listos
-                    if (preferReady)
-                    {
-                        ReportBlockReason(BlockReason.NoWaitingOrders, "Platos listos sin orden coincidente");
-                    }
+                    ReportBlockReason(BlockReason.NoWaitingOrders, "Platos listos sin orden coincidente");
                 }
             }
 
             // PRIORITY 2: Recoger resultados de estaciones (peso cookingWeight + prepWeight)
-            if ((cookingWeight > 0f || prepWeight > 0f))
+            if (cookingWeight > 0f || prepWeight > 0f)
             {
                 CookingStation readyStation = FindStationWithReadyDish();
                 if (readyStation != null &&
@@ -580,6 +643,23 @@ namespace VillaDelChef.Workers
                     else
                     {
                         ReportBlockReason(BlockReason.CounterFull, "Mostrador lleno para recoger electrodoméstico");
+                    }
+                }
+            }
+
+            // PRIORITY 2.2: Mise en Place Plan - Ejecutar etapas si hay alguna disponible; si no, continuar con el resto
+            if (MiseEnPlacePlanner.Instance != null && MiseEnPlacePlanner.Instance.IsExecuting)
+            {
+                var plan = MiseEnPlacePlanner.Instance.CurrentPlan;
+                if (plan != null && plan.IsValid && plan.preparableStages != null && plan.preparableStages.Count > 0)
+                {
+                    if (string.IsNullOrEmpty(plan.assignedWorkerId) || plan.assignedWorkerId == (workerData != null ? workerData.workerID : null))
+                    {
+                        if (TryExecuteNextMiseEnPlaceStage())
+                        {
+                            return;
+                        }
+                        ReportBlockReason(BlockReason.MiseEnPlaceBlocked, "Sin etapas ejecutables");
                     }
                 }
             }
@@ -1007,23 +1087,8 @@ namespace VillaDelChef.Workers
             {
                 if (recipe == null) continue;
 
-                // Si ya está listo en el mostrador, no es necesario volver a cocinarlo
-                if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.FindMatchingDish(recipe) != null) continue;
-
-                // Si ya se está cocinando o preparando en alguna estación, esperar a que termine
-                bool alreadyCooking = false;
-                foreach (var st in CookingStation.allActiveStations)
-                {
-                    if (st != null && (st.currentState == StationState.Cooking || st.currentState == StationState.Preparing || st.currentState == StationState.DishReady))
-                    {
-                        if (st.currentRecipe != null && st.currentRecipe.recipeID == recipe.recipeID)
-                        {
-                            alreadyCooking = true;
-                            break;
-                        }
-                    }
-                }
-                if (alreadyCooking) continue;
+                // Un plato en marcha por cada cliente que lo pidió: ni de menos ni de más.
+                if (WorkerProductionPlanner.IsOrderCovered(recipe, waitingRecipes)) continue;
 
                 // Buscar una estación libre que pueda cocinar esta receta
                 foreach (var st in CookingStation.allActiveStations)
@@ -1043,21 +1108,38 @@ namespace VillaDelChef.Workers
             return false;
         }
 
+        private static IEnumerable<Table> EnumerateActiveTables()
+        {
+            var seen = new HashSet<Table>();
+            if (BuildManager.Instance != null && BuildManager.Instance.activeFurniture != null)
+            {
+                foreach (var obj in BuildManager.Instance.activeFurniture)
+                {
+                    if (obj is Table table && table != null && table.isActiveAndEnabled && seen.Add(table))
+                        yield return table;
+                }
+            }
+            foreach (var table in Table.ActiveTables)
+            {
+                if (table != null && table.isActiveAndEnabled && seen.Add(table))
+                    yield return table;
+            }
+        }
+
         private bool FindMatchingOrderAndDish(out Table matchingTable, out DishInstance matchingDish, out Table.DinerOrderInfo matchingDiner)
         {
             matchingTable = null;
             matchingDish = null;
             matchingDiner = null;
 
-            if (BuildManager.Instance == null || DeliveryCounter.Instance == null) return false;
+            if (DeliveryCounter.Instance == null) return false;
 
             Table.DinerOrderInfo bestOrder = null;
             Table bestTable = null;
             DishInstance bestDish = null;
-            foreach (var obj in BuildManager.Instance.activeFurniture)
+            foreach (var table in EnumerateActiveTables())
             {
-                Table table = obj as Table;
-                if (table != null && table.isActiveAndEnabled && (table.tableState == TableState.WaitingFood || table.tableState == TableState.Occupied || table.tableState == TableState.Eating))
+                if (table.tableState == TableState.WaitingFood || table.tableState == TableState.Occupied || table.tableState == TableState.Eating)
                 {
                     if (table.pendingDinerOrders != null && table.pendingDinerOrders.Count > 0)
                     {
@@ -1097,12 +1179,10 @@ namespace VillaDelChef.Workers
 
         private Table FindDirtyTable()
         {
-            if (BuildManager.Instance == null) return null;
-
-            foreach (var obj in BuildManager.Instance.activeFurniture)
+            foreach (var table in EnumerateActiveTables())
             {
-                Table table = obj as Table;
-                if (table != null && table.isActiveAndEnabled && (table.tableState == TableState.Dirty || table.needsCleaning) && !table.isCleaningReserved)
+                if ((table.tableState == TableState.Dirty || table.needsCleaning) &&
+                    table.tableState != TableState.Cleaning && !table.isCleaningReserved)
                 {
                     return table;
                 }
@@ -1134,7 +1214,7 @@ namespace VillaDelChef.Workers
             carryingDish = counter.TakeReservedDish(targetDish, this);
             if (carryingDish == null) yield break;
 
-            if (animator != null && animator.enabled)
+            if (animator != null && animator.enabled && animator.runtimeAnimatorController != null)
             {
                 animator.SetTrigger("Pickup");
                 animator.SetBool("IsCarrying", true);
@@ -1156,6 +1236,7 @@ namespace VillaDelChef.Workers
             {
                 if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
                 currentlyReservedDinerOrder = null;
+                currentlyReservedDeliveryTable = null;
                 yield return ReturnDishRoutine();
                 yield break;
             }
@@ -1171,8 +1252,9 @@ namespace VillaDelChef.Workers
                     targetDinerOrder.isDeliveryReserved = false;
                 }
                 currentlyReservedDinerOrder = null;
+                currentlyReservedDeliveryTable = null;
 
-                if (animator != null && animator.enabled)
+                if (animator != null && animator.enabled && animator.runtimeAnimatorController != null)
                 {
                     animator.SetTrigger("Serve");
                     animator.SetBool("IsCarrying", false);
@@ -1186,6 +1268,7 @@ namespace VillaDelChef.Workers
                 // Safely return to counter / wait for counter space
                 if (currentlyReservedDinerOrder != null) currentlyReservedDinerOrder.isDeliveryReserved = false;
                 currentlyReservedDinerOrder = null;
+                currentlyReservedDeliveryTable = null;
                 Debug.LogWarning("[WorkerController] Cliente no disponible o pedido inválido. Liberando reserva y conservando el plato preparado.");
                 if (!TryPreserveCarriedDish())
                     yield return ReturnDishRoutine();
@@ -1239,7 +1322,7 @@ namespace VillaDelChef.Workers
                     break;
                 }
                 currentState = WorkerState.WaitingCounterSpace;
-                yield return new WaitForSeconds(1.0f);
+                yield return Wait1000ms;
                 currentState = WorkerState.ReturningDish;
             }
 
@@ -1277,7 +1360,7 @@ namespace VillaDelChef.Workers
             expired.isReserved = false;
             expired.MarkExpired();
             DestroyCarriedDishObject(expired);
-            if (animator != null && animator.enabled) animator.SetBool("IsCarrying", false);
+            if (animator != null && animator.enabled && animator.runtimeAnimatorController != null) animator.SetBool("IsCarrying", false);
             if (Save.SaveManager.ExistingInstance != null) Save.SaveManager.ExistingInstance.MarkDirty();
             return true;
         }
@@ -1294,7 +1377,7 @@ namespace VillaDelChef.Workers
             if (!stored) return false;
 
             carryingDish = null;
-            if (animator != null && animator.enabled) animator.SetBool("IsCarrying", false);
+            if (animator != null && animator.enabled && animator.runtimeAnimatorController != null) animator.SetBool("IsCarrying", false);
             return true;
         }
 
@@ -1378,9 +1461,9 @@ namespace VillaDelChef.Workers
             // Cleaning in progress once reached
             targetTable.StartCleaning();
             currentState = WorkerState.Cleaning;
-            if (animator != null && animator.enabled) animator.SetBool("IsThinking", true);
+            if (animator != null && animator.enabled && animator.runtimeAnimatorController != null) animator.SetBool("IsThinking", true);
             yield return new WaitForSeconds(cleanDuration);
-            if (animator != null && animator.enabled) animator.SetBool("IsThinking", false);
+            if (animator != null && animator.enabled && animator.runtimeAnimatorController != null) animator.SetBool("IsThinking", false);
 
             // El jugador pudo limpiar y recibir a otro cliente durante la espera.
             if (targetTable != null && targetTable.isActiveAndEnabled && targetTable == currentlyReservedTable &&
@@ -1413,7 +1496,7 @@ namespace VillaDelChef.Workers
             }
 
             // Fallback defensivo para contextos sin WorkerManager (p. ej. pruebas aisladas).
-            var sceneWorkers = UnityEngine.Object.FindObjectsByType<WorkerController>(FindObjectsSortMode.None);
+            var sceneWorkers = UnityEngine.Object.FindObjectsByType<WorkerController>();
             for (int i = 0; i < sceneWorkers.Length; i++)
             {
                 if (sceneWorkers[i] != null)
@@ -1481,15 +1564,30 @@ namespace VillaDelChef.Workers
                 }
             }
 
+            // Sin comandas por tomar: llevar la cuenta a quien ya lleva un rato llamando.
+            foreach (var table in Table.ActiveTables)
+            {
+                if (table == null || !table.isActiveAndEnabled || table.isCleaningReserved || table.isOrderTakingReserved ||
+                    table.HasPlayerFocus) continue;
+                var payer = table.GetCustomerWaitingForBill();
+                if (payer == null || payer.HasPlayerFocus || payer.BillWaited < CustomerController.BillHelperDelaySeconds) continue;
+                targetTable = table;
+                targetCustomer = payer;
+                return true;
+            }
+
             return false;
         }
+
+        private static bool NeedsAttention(CustomerController customer) =>
+            customer.currentState == CustomerState.WaitingForOrderTaking || customer.BillRequested;
 
         public bool TryReserveOrderTaking(Table table, CustomerController customer)
         {
             if (!isActiveAndEnabled || !IsAvailableForKitchenCommand || table == null || !table.isActiveAndEnabled ||
                 customer == null || !customer.isActiveAndEnabled ||
                 table.isOrderTakingReserved || table.isCleaningReserved || customer.assignedTable != table ||
-                customer.currentState != CustomerState.WaitingForOrderTaking)
+                !NeedsAttention(customer))
                 return false;
 
             table.isOrderTakingReserved = true;
@@ -1511,11 +1609,11 @@ namespace VillaDelChef.Workers
             if (CanTakeOrder(targetTable, targetCustomer))
             {
                 currentState = WorkerState.TakingOrder;
-                if (animator != null && animator.enabled) animator.SetBool("IsThinking", true);
-                yield return new WaitForSeconds(0.8f);
-                if (animator != null && animator.enabled) animator.SetBool("IsThinking", false);
+                if (animator != null && animator.enabled && animator.runtimeAnimatorController != null) animator.SetBool("IsThinking", true);
+                yield return Wait800ms;
+                if (animator != null && animator.enabled && animator.runtimeAnimatorController != null) animator.SetBool("IsThinking", false);
 
-                if (CanTakeOrder(targetTable, targetCustomer))
+                if (CanTakeOrder(targetTable, targetCustomer) && !targetCustomer.DeliverBill(false))
                     targetCustomer.ConfirmOrderTaken(this);
             }
             ReleaseTableReservation();
@@ -1529,8 +1627,7 @@ namespace VillaDelChef.Workers
         {
             return table != null && table.isActiveAndEnabled && customer != null && customer.isActiveAndEnabled &&
                    customer.assignedTable == table && table.isOrderTakingReserved &&
-                   !table.HasPlayerFocus && !customer.HasPlayerFocus &&
-                   customer.currentState == CustomerState.WaitingForOrderTaking;
+                   !table.HasPlayerFocus && !customer.HasPlayerFocus && NeedsAttention(customer);
         }
 
         // La ruta solo conoce coordenadas. Comprobar el destino antes de cada
@@ -1568,9 +1665,11 @@ namespace VillaDelChef.Workers
             EnsureNavigationPhysics();
             Rigidbody2D rb = GetComponent<Rigidbody2D>();
             if (rb != null) rb.simulated = true;
+            _stuckTracker.Reset();
 
             const int maxReplans = 3;
-            for (int replan = 0; replan <= maxReplans; replan++)
+            int replan = 0;
+            while (replan <= maxReplans)
             {
                 if (GridManager.Instance == null)
                 {
@@ -1597,6 +1696,7 @@ namespace VillaDelChef.Workers
                 }
 
                 bool layoutChanged = false;
+                bool watchdogRecalculate = false;
                 for (int i = 0; i < path.Count; i++)
                 {
                     Vector2Int step = path[i];
@@ -1634,6 +1734,25 @@ namespace VillaDelChef.Workers
                                 yield break;
                             }
 
+                            float gameDeltaTime = Time.timeScale > 0f ? Time.fixedDeltaTime : 0f;
+                            StuckDecision stuckDecision = _stuckTracker.Step(rb.position, gameDeltaTime);
+                            if (stuckDecision == StuckDecision.Recalculate)
+                            {
+                                ReportBlockReason(BlockReason.PathBlocked, $"Sin avance >0.2u en 6s hacia {targetGrid}; recalculando ruta");
+                                layoutChanged = true;
+                                watchdogRecalculate = true;
+                                break;
+                            }
+                            if (stuckDecision == StuckDecision.GiveUp)
+                            {
+                                Debug.LogWarning($"[WorkerController] Atasco persistente hacia {targetGrid} tras recálculo; cancelando tarea con ReleaseReservations.");
+                                ReportBlockReason(BlockReason.PathBlocked, targetGrid.ToString());
+                                SetWalkVisual(0f);
+                                onComplete?.Invoke(false);
+                                if (activeTaskRoutine == null) ReleaseReservations();
+                                yield break;
+                            }
+
                             // Una oscilacion por colisiones no es avance hacia la casilla.
                             float distance = Vector2.Distance(rb.position, targetWorld);
                             stalledFor += Time.fixedDeltaTime;
@@ -1654,6 +1773,31 @@ namespace VillaDelChef.Workers
                         {
                             transform.position = Vector3.MoveTowards(transform.position, targetWorld, actualSpeed * Time.deltaTime);
                             yield return null;
+                            if (GridManager.Instance == null)
+                            {
+                                SetWalkVisual(0f);
+                                onComplete?.Invoke(false);
+                                yield break;
+                            }
+
+                            float gameDeltaTime = Time.timeScale > 0f ? Time.deltaTime : 0f;
+                            StuckDecision stuckDecision = _stuckTracker.Step(transform.position, gameDeltaTime);
+                            if (stuckDecision == StuckDecision.Recalculate)
+                            {
+                                ReportBlockReason(BlockReason.PathBlocked, $"Sin avance >0.2u en 6s hacia {targetGrid}; recalculando ruta");
+                                layoutChanged = true;
+                                watchdogRecalculate = true;
+                                break;
+                            }
+                            if (stuckDecision == StuckDecision.GiveUp)
+                            {
+                                Debug.LogWarning($"[WorkerController] Atasco persistente hacia {targetGrid} tras recálculo; cancelando tarea con ReleaseReservations.");
+                                ReportBlockReason(BlockReason.PathBlocked, targetGrid.ToString());
+                                SetWalkVisual(0f);
+                                onComplete?.Invoke(false);
+                                if (activeTaskRoutine == null) ReleaseReservations();
+                                yield break;
+                            }
                         }
 
                         SetWalkVisual(1f, moveDir);
@@ -1675,9 +1819,10 @@ namespace VillaDelChef.Workers
                     yield break;
                 }
 
+                if (!watchdogRecalculate) replan++;
                 // Espera temporal para que obstáculos dinámicos (clientes/ayudantes) despejen el paso
                 SetWalkVisual(0f);
-                yield return new WaitForSeconds(0.3f);
+                yield return Wait300ms;
             }
 
             Debug.LogWarning($"[WorkerController] Ruta bloqueada permanentemente hasta {targetGrid}; tarea cancelada de forma segura sin teletransporte.");

@@ -305,7 +305,7 @@ namespace VillaDelChef.Network
                         SpawnOrUpdateRemoteChef(handshake.playerName, handshake.characterId, handshake.outfit);
                         if (ActiveMode == MultiplayerGameMode.ChefVsChef && Role == NetworkRole.Host)
                         {
-                            if (ChefVsChefController.Instance is var chefVsChefControllerRef && chefVsChefControllerRef != null) chefVsChefControllerRef.StartMatch();
+                            if (ChefVsChefController.Instance is var chefVsChefControllerRef && chefVsChefControllerRef != null) chefVsChefControllerRef.TryStartMatch(out _);
                         }
                     }
                     break;

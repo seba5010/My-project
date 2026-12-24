@@ -29,10 +29,19 @@ namespace VillaDelChef.EditorTools
         private string tempSavePath;
         private float previousTimeScale;
         private bool previousForceIgnoreBatchMode;
+        private const string FirstSessionMemoryKey = "VDC.FirstSession.Memory";
+        private const string ServiceMemoryKey = "VDC.Service.Memory";
+        private bool previousFirstSessionMemory;
+        private bool previousServiceMemory;
 
         [SetUp]
         public void SetUp()
         {
+            previousFirstSessionMemory = UnityEditor.SessionState.GetBool(FirstSessionMemoryKey, false);
+            previousServiceMemory = UnityEditor.SessionState.GetBool(ServiceMemoryKey, false);
+            UnityEditor.SessionState.SetBool(FirstSessionMemoryKey, false);
+            UnityEditor.SessionState.SetBool(ServiceMemoryKey, false);
+
             previousTimeScale = Time.timeScale;
             Time.timeScale = 1f;
             AudioManager.MenuPaused = false;
@@ -74,6 +83,8 @@ namespace VillaDelChef.EditorTools
             if (radioHost != null) UnityEngine.Object.DestroyImmediate(radioHost);
 
             SaveManager.ClearSaveFilePathForTests();
+            UnityEditor.SessionState.SetBool(FirstSessionMemoryKey, previousFirstSessionMemory);
+            UnityEditor.SessionState.SetBool(ServiceMemoryKey, previousServiceMemory);
             TryDeleteFile(tempSavePath);
             TryDeleteFile(tempSavePath + ".bak");
             TryDeleteFile(tempSavePath + ".tmp");

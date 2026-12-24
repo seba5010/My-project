@@ -2936,3 +2936,21 @@ Pendientes:
 Tests:
 - Unity EditMode/PlayMode: `NOT_RUN` (prohibición explícita de ejecutar Unity en esta sesión).
 - Verificación estática en `QaExpansionesEditModeTests.cs`: `braces_diff=0` (`open=45`, `close=45`), `GetInstanceID=0`, `[Ignore]=0`: `PASS`.
+
+
+### 2026-12-24 - CLAUDE (Opus 5.6): CIERRE ANTES DE FORMATEAR EL PC
+
+**Estado.** Pasada 171: 3.072 pruebas EditMode, 3.064 correctas, 0 fallas, 8 omitidas. Compilación para PC correcta, 0 errores. La partida automática de esa pasada (tour7) se detuvo a medias por pedido del dueño: **los cambios del parche 7 no se han revisado en capturas**.
+
+**Hecho hoy.**
+- Franja "Faltan ingredientes" con compra en un toque (`Economy/OrderShopping.cs`, `UI/MissingIngredientsBarUI.cs`). Medido en 300 s antes del parche 7: 9 clientes servidos, 0 perdidos.
+- Boletas a mano y digital, Banco 5010, la cuenta en la mesa, menús solo en el teléfono, video de apertura.
+- Parche 7: globo de habla del cliente (`Customers/CustomerSpeechPanel.cs`), "Eligiendo…" mientras decide, invitación del ayudante con silueta recortada, textos flotantes largos más chicos y dentro de cámara, aviso de nivel que se cierra a los 8 s. Pruebas en `Core/Editor/DetallesVisualesEditModeTests.cs`.
+
+**Pendiente.**
+1. Aplicar el parche 8 (escrito, sin aplicar): recetario del teléfono sin secciones vacías y con los 76 platos clasificados; texto de la pestaña TELÉFONO. Está en `Respaldo_PC_2026-12-24/trabajo_claude/tiempos/parche8.py` (solo en el disco local).
+2. Repetir pruebas, compilación y partida automática, y revisar las capturas del parche 7.
+3. Agregar el capítulo de boletas y pagos al Documento Maestro: script `trabajo_claude/docm/agregar_capitulo_v2.py`, sin ejecutar.
+4. Cola de arte de Codex: `Reports/Dispatch/agy_tareas_respaldo/cola_codex.md` (luis, nikol, yisus, constructor, mano levantada, íconos).
+
+**Escena de la ciudad.** `05_Vicuna.unity` pesa 216 MB y GitHub no la acepta: la versión actual va comprimida en `Respaldo_Escenas/`, con instrucciones en su LEEME.

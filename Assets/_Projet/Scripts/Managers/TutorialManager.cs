@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Core;
 using VillaDelChef.Economy;
 using VillaDelChef.Inventory;
+using VillaDelChef.Phone;
 using VillaDelChef.Progression;
 using VillaDelChef.Save;
 
@@ -37,10 +39,44 @@ namespace VillaDelChef.Managers
         public TutorialStep currentStep = TutorialStep.HarvestFirstCrop;
         public bool isTutorialActive = true;
 
+        // Pausa de lectura (partida del dueño 2026-12-24): mientras el cartel de un paso nuevo espera
+        // Siguiente, la paciencia de los clientes, el reloj y la llegada de clientes quedan detenidos.
+        private int awaitingAcknowledgeStep = -1;
+        private int lastAcknowledgedStep = -1;
+
+        /// <summary>True mientras el tutorial sigue en curso (sin completar ni saltar).</summary>
+        public static bool IsTutorialInProgress
+        {
+            get
+            {
+                var tm = _instance;
+                return tm != null && tm.isTutorialActive && tm.currentStep < TutorialStep.Completed;
+            }
+        }
+
+        /// <summary>True mientras el cartel de un paso nuevo del tutorial espera que el jugador pulse Siguiente.</summary>
+        public static bool IsAwaitingAcknowledge
+        {
+            get
+            {
+                var tm = _instance;
+                if (tm == null || !tm.isTutorialActive || tm.currentStep >= TutorialStep.Completed) return false;
+                if (tm.awaitingAcknowledgeStep != (int)tm.currentStep) return false;
+                return VillaDelChef.UI.TutorialUI.IsPanelShowing;
+            }
+        }
+
+        /// <summary>Marca como leído el cartel actual y reanuda el tiempo del juego.</summary>
+        public void AcknowledgeCurrentStep()
+        {
+            lastAcknowledgedStep = (int)currentStep;
+            awaitingAcknowledgeStep = -1;
+        }
+
         // Nombre provisional heredado, pendiente de confirmación del propietario.
         public const string MentorName = "Don Mateo";
         public const string HarvestCropMessage = "¡Bienvenido a Villa del Chef! Comencemos cosechando tu primer ingrediente fresco en la parcela de cultivo.";
-        public const string HarvestPhoneShopMessage = "Abre la app Tienda en el teléfono y compra un ingrediente. Para el tutorial conviene la entrega Directo porque llega al instante; Paquete tarda 2 minutos y se retira en la app Paquetes.";
+        public const string HarvestPhoneShopMessage = "Abre el teléfono en la pestaña de la esquina inferior derecha y compra en la app Tienda. Directo llega al instante; Paquete tarda 2 minutos y retíralo en la app Paquetes.";
 
         /// <summary>
         /// LANZ2: mensaje del paso 0 según el huerto. Sin exp_crops se guía a comprar por
@@ -92,6 +128,10 @@ namespace VillaDelChef.Managers
             }
 
             if (!isTutorialActive) return;
+            if (currentStep == TutorialStep.HarvestFirstCrop)
+            {
+                CaptureStep0Baseline(save);
+            }
             TutorialStep resolvedStep = ResolveEffectiveStep(currentStep);
             if (resolvedStep != currentStep)
             {
@@ -106,6 +146,24 @@ namespace VillaDelChef.Managers
         private bool cookedDishBeforeStep;
         private bool servedCustomerBeforeStep;
         private RestaurantOperatingManager subscribedOperatingManager;
+        private bool step0BaselineCaptured;
+        private bool step0StockBaselineCaptured;
+        private bool pendingStep0InventoryCheck;
+        private readonly HashSet<string> baselineDeliveredOrderIds = new HashSet<string>(StringComparer.Ordinal);
+        private readonly HashSet<PhoneShopOrder> baselineDeliveredOrders = new HashSet<PhoneShopOrder>();
+        private readonly Dictionary<string, int> baselineStockByNormalizedId = new Dictionary<string, int>(StringComparer.Ordinal);
+
+        private void Update()
+        {
+            if (pendingStep0InventoryCheck && isTutorialActive && currentStep == TutorialStep.HarvestFirstCrop)
+            {
+                if (InventoryManager.Instance != null)
+                {
+                    pendingStep0InventoryCheck = false;
+                    TryCompletePhonePurchaseStepFromStock();
+                }
+            }
+        }
 
         private void OnEnable()
         {
@@ -191,7 +249,7 @@ namespace VillaDelChef.Managers
 
         public static bool ShouldAdvanceAfterPaidService(TutorialStep step, bool active, bool satisfied)
         {
-            return active && satisfied && step == TutorialStep.ServeCustomer;
+            return active && step == TutorialStep.ServeCustomer && satisfied;
         }
 
         /// <summary>
@@ -204,11 +262,75 @@ namespace VillaDelChef.Managers
         }
 
         /// <summary>
-        /// Detecta si el jugador ya recibió una compra de la tienda del teléfono y aún tiene stock.
+        /// Toma un marcador de órdenes entregadas y stock al iniciar el paso 0,
+        /// para no contar órdenes antiguas ni el pack inicial.
+        /// </summary>
+        private void CaptureStep0Baseline(SaveData save)
+        {
+            baselineDeliveredOrderIds.Clear();
+            baselineDeliveredOrders.Clear();
+            baselineStockByNormalizedId.Clear();
+            step0BaselineCaptured = true;
+
+            if (save != null && save.phoneShopOrders != null)
+            {
+                for (int i = 0; i < save.phoneShopOrders.Count; i++)
+                {
+                    var order = save.phoneShopOrders[i];
+                    if (order == null || order.status != PhoneOrderStatus.Entregado) continue;
+                    baselineDeliveredOrders.Add(order);
+                    if (!string.IsNullOrWhiteSpace(order.orderID))
+                    {
+                        baselineDeliveredOrderIds.Add(order.orderID);
+                    }
+                }
+            }
+
+            CaptureStep0StockBaseline(InventoryManager.Instance);
+        }
+
+        private void CaptureStep0StockBaseline(InventoryManager inv)
+        {
+            baselineStockByNormalizedId.Clear();
+            if (inv == null)
+            {
+                step0StockBaselineCaptured = false;
+                pendingStep0InventoryCheck = true;
+                return;
+            }
+
+            foreach (var pair in inv.GetAllItems())
+            {
+                if (pair.Value <= 0) continue;
+                string key = InventoryManager.NormalizeItemID(pair.Key);
+                if (string.IsNullOrEmpty(key)) continue;
+                baselineStockByNormalizedId.TryGetValue(key, out int existing);
+                baselineStockByNormalizedId[key] = existing + pair.Value;
+            }
+            step0StockBaselineCaptured = true;
+            pendingStep0InventoryCheck = false;
+        }
+
+        private bool IsBaselineDeliveredOrder(PhoneShopOrder order)
+        {
+            if (order == null) return false;
+            if (baselineDeliveredOrders.Contains(order)) return true;
+            return !string.IsNullOrWhiteSpace(order.orderID) && baselineDeliveredOrderIds.Contains(order.orderID);
+        }
+
+        /// <summary>
+        /// Detecta si el jugador recibió una compra de la tienda del teléfono DURANTE el tutorial
+        /// y aún tiene el stock correspondiente por encima del marcador inicial.
         /// </summary>
         public static bool HasDeliveredPhonePurchaseWithStock()
         {
+            return Instance != null && Instance.HasDeliveredPhonePurchaseWithStockForSession();
+        }
+
+        private bool HasDeliveredPhonePurchaseWithStockForSession()
+        {
             if (QuestManager.IsCropsExpansionUnlocked()) return false;
+            if (!step0BaselineCaptured) return false;
             var inv = InventoryManager.Instance;
             var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
             if (inv == null || save == null || save.phoneShopOrders == null) return false;
@@ -217,17 +339,31 @@ namespace VillaDelChef.Managers
             {
                 var order = save.phoneShopOrders[i];
                 if (order == null ||
-                    order.status != VillaDelChef.Phone.PhoneOrderStatus.Entregado ||
+                    order.status != PhoneOrderStatus.Entregado ||
                     order.quantity <= 0 ||
-                    string.IsNullOrWhiteSpace(order.itemID))
+                    string.IsNullOrWhiteSpace(order.itemID) ||
+                    IsBaselineDeliveredOrder(order))
                 {
                     continue;
                 }
 
-                if (inv.GetItemCount(order.itemID) > 0)
+                string normKey = InventoryManager.NormalizeItemID(order.itemID);
+                int baselineStock = 0;
+                if (step0StockBaselineCaptured && !string.IsNullOrEmpty(normKey))
+                {
+                    baselineStockByNormalizedId.TryGetValue(normKey, out baselineStock);
+                }
+
+                int currentStock = inv.GetItemCount(order.itemID);
+                if (currentStock > 0 && currentStock >= baselineStock + order.quantity)
                 {
                     return true;
                 }
+            }
+
+            if (!step0StockBaselineCaptured)
+            {
+                CaptureStep0StockBaseline(inv);
             }
             return false;
         }
@@ -235,7 +371,7 @@ namespace VillaDelChef.Managers
         public bool TryCompletePhonePurchaseStepFromStock()
         {
             if (!isTutorialActive || currentStep != TutorialStep.HarvestFirstCrop) return false;
-            if (!HasDeliveredPhonePurchaseWithStock()) return false;
+            if (!HasDeliveredPhonePurchaseWithStockForSession()) return false;
             AdvanceStep(TutorialStep.CookFirstDish);
             return true;
         }
@@ -350,6 +486,13 @@ namespace VillaDelChef.Managers
         public void NextStepFromButton()
         {
             if (!isTutorialActive) return;
+            AcknowledgeCurrentStep();
+            if (currentStep == TutorialStep.ServeCustomer)
+            {
+                // Siguiente recuerda la guía, solo el cobro satisfactorio acredita el servicio.
+                TriggerCurrentStepMessage();
+                return;
+            }
             if (currentStep < TutorialStep.Completed)
             {
                 AdvanceStep(currentStep + 1);
@@ -371,6 +514,10 @@ namespace VillaDelChef.Managers
             if (enabled && gameObject.activeInHierarchy) SubscribeOperatingManager();
 
             string message = GetMessageForStep(currentStep);
+            if (currentStep < TutorialStep.Completed && lastAcknowledgedStep != (int)currentStep)
+            {
+                awaitingAcknowledgeStep = (int)currentStep;
+            }
             OnTutorialStepChanged?.Invoke(currentStep, message);
         }
 
@@ -387,7 +534,7 @@ namespace VillaDelChef.Managers
                         return GetBurntDishMessage(isMobile);
                     return isMobile
                         ? "¡Excelente! Ahora toca la Cocina a Gas (o usa el joystick y el botón de acción) para preparar tu primer platillo."
-                        : "¡Excelente! Ahora haz clic en la Cocina a Gas (o acércate con WASD y pulsa E) para preparar tu primer platillo.";
+                        : "¡Excelente! Ahora haz clic en la Cocina a Gas (o acércate con W, A, S, D y pulsa E) para preparar tu primer platillo.";
                 case TutorialStep.ServeCustomer:
                     var restaurant = RestaurantOperatingManager.Instance;
                     bool isClosed = restaurant == null ||
@@ -398,13 +545,9 @@ namespace VillaDelChef.Managers
                         : "";
                     if (HasBurntDishOnStation())
                         return opening + GetBurntDishMessage(isMobile);
-                    string tableAction = isMobile
-                        ? "Toca la mesa (o usa el joystick y el botón de acción) para tomar el pedido."
-                        : "Haz clic en la mesa (o acércate con WASD y pulsa E) para tomar el pedido.";
-                    string withdrawAction = isMobile
-                        ? " Cuando el plato esté listo, toca la estación para retirarlo y sírvelo en la mesa; al cobrar avanzarás."
-                        : " Cuando el plato esté listo, haz clic en la estación (o pulsa E) para retirarlo y sírvelo en la mesa; al cobrar avanzarás.";
-                    return opening + tableAction + withdrawAction;
+                    return isMobile
+                        ? opening + "Usa el joystick, toca la estación para retirar el plato, llévalo a la mesa y cobra al cliente contento."
+                        : opening + "Muévete con W, A, S, D; haz clic en la estación o pulsa E para retirar el plato, llévalo a la mesa y cobra al cliente contento.";
                 case TutorialStep.ExplainMarketAndFarming:
                     string openPhoneHint = isMobile
                         ? "Abre el teléfono tocando la pestaña de la esquina inferior derecha"
@@ -422,6 +565,7 @@ namespace VillaDelChef.Managers
         private void CompleteTutorial()
         {
             if (!isTutorialActive && currentStep == TutorialStep.Completed) return;
+            AcknowledgeCurrentStep();
             isTutorialActive = false;
             currentStep = TutorialStep.Completed;
 

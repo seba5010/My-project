@@ -1,0 +1,2 @@
+07:18 inicia REV_SIN_SALIDA_LECTURA intento 1
+07:22 termina REV_SIN_SALIDA_LECTURA (exit=0)

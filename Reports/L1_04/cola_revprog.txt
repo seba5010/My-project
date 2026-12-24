@@ -1,0 +1,2 @@
+01:46 inicia REV_PROGRESION intento 1
+01:52 termina REV_PROGRESION (exit=0)

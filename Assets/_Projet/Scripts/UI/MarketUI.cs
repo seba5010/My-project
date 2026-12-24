@@ -201,8 +201,8 @@ namespace VillaDelChef.UI
                 tRt.anchorMin = new Vector2(0.05f, 1f);
                 tRt.anchorMax = new Vector2(0.95f, 1f);
                 tRt.pivot = new Vector2(0.5f, 1f);
-                tRt.anchoredPosition = new Vector2(0f, -68f);
-                tRt.sizeDelta = new Vector2(0f, 36f);
+                tRt.anchoredPosition = new Vector2(0f, -64f);
+                tRt.sizeDelta = new Vector2(0f, 44f);
 
                 HorizontalLayoutGroup hlg = tabsGO.GetComponent<HorizontalLayoutGroup>();
                 hlg.spacing = 8;
@@ -238,13 +238,18 @@ namespace VillaDelChef.UI
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.anchorMin = Vector2.zero;
             trt.anchorMax = Vector2.one;
-            trt.offsetMin = Vector2.zero;
-            trt.offsetMax = Vector2.zero;
+            trt.offsetMin = new Vector2(4f, 2f);
+            trt.offsetMax = new Vector2(-4f, -2f);
 
             Text t = textGO.GetComponent<Text>();
             t.text = label;
-            UIFontHelper.ApplyCozyStyle(t, 13, new Color(0.18f, 0.12f, 0.08f), true);
+            UIFontHelper.ApplyCozyStyle(t, 14, new Color(0.18f, 0.12f, 0.08f), true);
             t.alignment = TextAnchor.MiddleCenter;
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            t.verticalOverflow = VerticalWrapMode.Truncate;
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = 14;
+            t.resizeTextMaxSize = Mathf.Max(14, UIFontHelper.ScaleFontSize(14));
             t.raycastTarget = false;
         }
 

@@ -1,0 +1,135 @@
+VillaDelChef.EditorTests.GamepadEditModeTests.SimulatedGamepad_ButtonB_RoutesBackViaEscapeRouter_AndDoesNotOpenPause
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.GamepadEditModeTests.SimulatedGamepad_ButtonB_RoutesBackViaEscapeRouter_AndDoesNotOpenPause () [0x00041] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\GamepadEditModeTests.cs:155
+
+----
+VillaDelChef.EditorTests.GamepadEditModeTests.SimulatedGamepad_LeftStick_AppliesDeadzoneAndMovesPlayer_UnlessModalBlocks
+TearDown : Unhandled log message: '[Exception] MissingReferenceException: The object of type 'VillaDelChef.Characters.PlayerController' has been destroyed but you are still trying to access it.
+Your script should either check if it is null or you should not destroy the object.'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) (at <0e80f59860fa45278948cc6ebb8e9196>:0)
+UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) (at <0e80f59860fa45278948cc6ebb8e9196>:0)
+UnityEngine.Component.GetComponentFastPath (System.Type type) (at <0e80f59860fa45278948cc6ebb8e9196>:0)
+UnityEngine.Component.GetComponent[T] () (at <0e80f59860fa45278948cc6ebb8e9196>:0)
+VillaDelChef.Characters.PlayerController.UpdateAnimation (UnityEngine.Vector2 dir) (at Assets/_Projet/Scripts/Characters/PlayerController.cs:500)
+VillaDelChef.Characters.PlayerController.HandleInputDeviceChange (UnityEngine.InputSystem.InputDevice device, UnityEngine.InputSystem.InputDeviceChange change) (at Assets/_Projet/Scripts/Characters/PlayerController.cs:311)
+UnityEngine.InputSystem.Utilities.DelegateHelpers.InvokeCallbacksSafe[TValue1,TValue2] (UnityEngine.InputSystem.Utilities.CallbackArray`1[System.Action`2[TValue1,TValue2]]& callbacks, TValue1 argument1, TValue2 argument2, Unity.Profiling.ProfilerMarker marker, System.String callbackName, System.Object context) (at ./Library/PackageCache/com.un
+----
+VillaDelChef.EditorTests.GamepadEditModeTests.SimulatedGamepad_StartAndNorth_OpenPauseAndTogglePhone
+  Expected: True
+  But was:  False
+
+TearDown : Unhandled log message: '[Exception] MissingReferenceException: The object of type 'VillaDelChef.Characters.PlayerController' has been destroyed but you are still trying to access it.
+Your script should either check if it is null or you should not destroy the object.'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) (at <0e80f59860fa45278948cc6ebb8e9196>:0)
+UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) (at <0e80f59860fa45278948cc6ebb8e9196>:0)
+UnityEngine.Component.GetComponentFastPath (System.Type type) (at <0e80f59860fa45278948cc6ebb8e9196>:0)
+UnityEngine.Component.GetComponent[T] () (at <0e80f59860fa45278948cc6ebb8e9196>:0)
+VillaDelChef.Characters.PlayerController.UpdateAnimation (UnityEngine.Vector2 dir) (at Assets/_Projet/Scripts/Characters/PlayerController.cs:500)
+VillaDelChef.Characters.PlayerController.HandleInputDeviceChange (UnityEngine.InputSystem.InputDevice device, UnityEngine.InputSystem.InputDeviceChange change) (at Assets/_Projet/Scripts/Characters/PlayerController.cs:311)
+UnityEngine.InputSystem.Utilities.DelegateHelpers.InvokeCallbacksSafe[TValue1,TValue2] (UnityEngine.InputSystem.Utilities.CallbackArray`1[System.Action`2[TValue1,TValue2]]& callbacks, TValue1 argument1, TValue2 argument2, Unity.Profiling.ProfilerMarker marker, System.String callbackName, System.Object context) (at ./Library/PackageCache/com.un
+----
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests.CierreConClientesYAyudante_SinEstadosHuerfanos
+SetUp : Unhandled log message: '[Error] GridManager: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.Building.GridManager:Awake () (at Assets/_Projet/Scripts/Building/GridManager.cs:71)
+System.Reflection.MethodBase:Invoke (object,object[])
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:InvokeLifecycle (object,string) (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:92)
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:SetUp () (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:127)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+
+----
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests.EstadisticasDelDia_CuadranConOroGanadoYPropinas
+SetUp : Unhandled log message: '[Error] GridManager: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.Building.GridManager:Awake () (at Assets/_Projet/Scripts/Building/GridManager.cs:71)
+System.Reflection.MethodBase:Invoke (object,object[])
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:InvokeLifecycle (object,string) (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:92)
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:SetUp () (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:127)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+
+----
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests.JornadaCompleta_AperturaLlegadaPedidoCoccionEntregaPagoSalidaCierreYResumen
+SetUp : Unhandled log message: '[Error] GridManager: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.Building.GridManager:Awake () (at Assets/_Projet/Scripts/Building/GridManager.cs:71)
+System.Reflection.MethodBase:Invoke (object,object[])
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:InvokeLifecycle (object,string) (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:92)
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:SetUp () (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:127)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+
+----
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests.Nivel1y2_LimiteMaximoDosClientesSimultaneos
+SetUp : Unhandled log message: '[Error] GridManager: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.Building.GridManager:Awake () (at Assets/_Projet/Scripts/Building/GridManager.cs:71)
+System.Reflection.MethodBase:Invoke (object,object[])
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:InvokeLifecycle (object,string) (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:92)
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:SetUp () (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:127)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+
+----
+VillaDelChef.EditorTests.MueblesGuardadoEditModeTests.MountedCounterAppliances_CafeteraMicroondasMolino_SaveAndReloadOnSameWorktopWithoutFloorOrDuplicates
+  Expected: not null
+  But was:  null
+
+at VillaDelChef.EditorTests.MueblesGuardadoEditModeTests.MountedCounterAppliances_CafeteraMicroondasMolino_SaveAndReloadOnSameWorktopWithoutFloorOrDuplicates () [0x00093] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MueblesGuardadoEditModeTests.cs:257
+
+----
+VillaDelChef.EditorTests.MueblesGuardadoEditModeTests.PlaceMoveRotate90_180_270_RoundTripPreservesGridAndVisualFlipXWithoutTransformRotation
+  La celda origen debe registrar la mesa.
+  Expected: not null
+  But was:  null
+
+at VillaDelChef.EditorTests.MueblesGuardadoEditModeTests.PlaceMoveRotate90_180_270_RoundTripPreservesGridAndVisualFlipXWithoutTransformRotation () [0x00051] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MueblesGuardadoEditModeTests.cs:183
+
+----
+VillaDelChef.EditorTests.MueblesGuardadoEditModeTests.ReloadedTableAndChairs_RelinkAccordingTo46AndPreserveCapacity
+  Expected: not null
+  But was:  null
+
+at VillaDelChef.EditorTests.MueblesGuardadoEditModeTests.ReloadedTableAndChairs_RelinkAccordingTo46AndPreserveCapacity () [0x000d6] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MueblesGuardadoEditModeTests.cs:366
+
+----
+VillaDelChef.EditorTests.MueblesGuardadoEditModeTests.SellFurniture_ReflectsInSaveAndDoesNotReappearOnReload
+  Expected: not null
+  But was:  null
+
+at VillaDelChef.EditorTests.MueblesGuardadoEditModeTests.SellFurniture_ReflectsInSaveAndDoesNotReappearOnReload () [0x0003c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MueblesGuardadoEditModeTests.cs:231
+
+----
+VillaDelChef.EditorTests.MueblesGuardadoEditModeTests.SellRefund_MatchesFormulaAndDoesNotChangeAfterReload
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.MueblesGuardadoEditModeTests.SellRefund_MatchesFormulaAndDoesNotChangeAfterReload () [0x00028] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MueblesGuardadoEditModeTests.cs:396
+
+----
+VillaDelChef.EditorTests.MueblesGuardadoEditModeTests.SellWorktopWithMountedAppliance_RemainsBlockedAndLeavesNoPhantomCells
+  Expected: not null
+  But was:  null
+
+at VillaDelChef.EditorTests.MueblesGuardadoEditModeTests.SellWorktopWithMountedAppliance_RemainsBlockedAndLeavesNoPhantomCells () [0x00040] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MueblesGuardadoEditModeTests.cs:323
+
+----

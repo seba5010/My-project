@@ -15,11 +15,11 @@ MonoBehaviour:
   characterID: camilo
   displayName: Camilo
   selectableAsPlayer: 1
-  selectableAsHelper: 0
+  selectableAsHelper: 1
   canAppearAsCustomer: 1
   normalPreview: {fileID: 21300000, guid: 5683c4a0e62d9810bbb1b3cf9dd4ca9f, type: 3}
-  blackChefPreview: {fileID: 2823290622376834213, guid: 788de1687ba3719409fde4dab7ccdd11, type: 3}
-  whiteChefPreview: {fileID: 1738759832176682133, guid: 49703bbb536735646bdf554f0ec3eebe, type: 3}
+  blackChefPreview: {fileID: 21300000, guid: 9194d69da35a4f77a456389bb83e7639, type: 3}
+  whiteChefPreview: {fileID: 21300000, guid: 7a9a6f17489d4675ad85ddb1b1cdfe86, type: 3}
   portrait: {fileID: 21300000, guid: 5683c4a0e62d9810bbb1b3cf9dd4ca9f, type: 3}
   normalMovementSprites:
   - {fileID: 6660268554678667392, guid: 0377a2f3055f92343b6a9c6d6c181b84, type: 3}

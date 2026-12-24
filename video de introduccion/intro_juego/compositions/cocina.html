@@ -1,0 +1,40 @@
+<template>
+  <style>@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Fredoka',sans-serif;font-weight:700}
+.abs{position:absolute}
+.pix{image-rendering:pixelated}
+.stroke{color:#fff4dc;-webkit-text-stroke:16px #3b2418;paint-order:stroke fill;text-shadow:0 10px 0 #24140b;line-height:1}
+#root{background:#140c08}</style>
+  <div id="root" data-composition-id="cocina" data-width="1920" data-height="1080" data-duration="7.83" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+    <div id="kc" class="clip abs" data-start="0" data-duration="7.83" data-track-index="0" style="inset:0"><img id="kc-img" class="abs pix" src="assets/art/cocina.png" style="left:0;top:0;width:1920px;height:1080px;transform-origin:0 0"></div>
+    <img id="kc-c0" class="clip abs pix" data-start="0.0" data-duration="1.83" data-track-index="1" src="assets/chibi/chef_front.png" style="left:860px;top:640px;width:400px;height:400px">
+    <div id="kc-p0" class="clip abs" data-start="0.0" data-duration="1.83" data-track-index="2" style="left:0;border-left:none;border-radius:0 44px 44px 0;padding:0 80px 0 100px;bottom:70px;height:200px;display:flex;align-items:center;background:#3b2418;border-top:6px solid #f2b33d;border-bottom:6px solid #f2b33d;color:#fff4dc;font-size:140px;box-shadow:0 10px 0 rgba(0,0,0,.35)"><span style="color:#f2b33d;margin-right:36px">1</span>LAVA</div>
+    <img id="kc-c1" class="clip abs pix" data-start="1.83" data-duration="2.0" data-track-index="1" src="assets/chibi/chef_front.png" style="left:1420px;top:640px;width:400px;height:400px">
+    <div id="kc-p1" class="clip abs" data-start="1.83" data-duration="2.0" data-track-index="2" style="left:0;border-left:none;border-radius:0 44px 44px 0;padding:0 80px 0 100px;bottom:70px;height:200px;display:flex;align-items:center;background:#3b2418;border-top:6px solid #f2b33d;border-bottom:6px solid #f2b33d;color:#fff4dc;font-size:140px;box-shadow:0 10px 0 rgba(0,0,0,.35)"><span style="color:#f2b33d;margin-right:36px">2</span>PICA</div>
+    <img id="kc-c2" class="clip abs pix" data-start="3.83" data-duration="2.0" data-track-index="1" src="assets/chibi/chef_cheer.png" style="left:1330px;top:95px;width:400px;height:400px">
+    <div id="kc-p2" class="clip abs" data-start="3.83" data-duration="2.0" data-track-index="2" style="left:0;border-left:none;border-radius:0 44px 44px 0;padding:0 80px 0 100px;top:70px;height:200px;display:flex;align-items:center;background:#3b2418;border-top:6px solid #f2b33d;border-bottom:6px solid #f2b33d;color:#fff4dc;font-size:140px;box-shadow:0 10px 0 rgba(0,0,0,.35)"><span style="color:#f2b33d;margin-right:36px">3</span>COCINA</div>
+    <img id="kc-c3" class="clip abs pix" data-start="5.83" data-duration="2.0" data-track-index="1" src="assets/chibi/chef_plate.png" style="left:560px;top:95px;width:400px;height:400px">
+    <div id="kc-p3" class="clip abs" data-start="5.83" data-duration="2.0" data-track-index="2" style="right:0;border-right:none;border-radius:44px 0 0 44px;padding:0 100px 0 80px;top:70px;height:200px;display:flex;align-items:center;background:#3b2418;border-top:6px solid #f2b33d;border-bottom:6px solid #f2b33d;color:#fff4dc;font-size:140px;box-shadow:0 10px 0 rgba(0,0,0,.35)"><span style="color:#f2b33d;margin-right:36px">4</span>¡SIRVE!</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#kc-img",{scale:1,x:0,y:0},0);
+    tl.to("#kc-img",{scale:2,x:0,y:-204,duration:.4,ease:"power3.inOut"},0);
+    tl.from("#kc-c0",{scale:0,transformOrigin:"50% 100%",duration:.3,ease:"back.out(2)"},0.2);
+    tl.to("#kc-c0",{y:-28,duration:.25,yoyo:true,repeat:3,ease:"sine.inOut"},0.6);
+    tl.from("#kc-p0",{x:-900,duration:.28,ease:"power3.out"},0.12);
+    tl.to("#kc-img",{scale:2,x:-724,y:-204,duration:.4,ease:"power3.inOut"},1.71);
+    tl.from("#kc-c1",{scale:0,transformOrigin:"50% 100%",duration:.3,ease:"back.out(2)"},2.03);
+    tl.to("#kc-c1",{y:-28,duration:.25,yoyo:true,repeat:3,ease:"sine.inOut"},2.43);
+    tl.from("#kc-p1",{x:-900,duration:.28,ease:"power3.out"},1.95);
+    tl.to("#kc-img",{scale:2,x:0,y:-1080,duration:.4,ease:"power3.inOut"},3.71);
+    tl.from("#kc-c2",{scale:0,transformOrigin:"50% 100%",duration:.3,ease:"back.out(2)"},4.03);
+    tl.to("#kc-c2",{y:-28,duration:.25,yoyo:true,repeat:3,ease:"sine.inOut"},4.43);
+    tl.from("#kc-p2",{x:-900,duration:.28,ease:"power3.out"},3.95);
+    tl.to("#kc-img",{scale:2,x:-1920,y:-1080,duration:.4,ease:"power3.inOut"},5.71);
+    tl.from("#kc-c3",{scale:0,transformOrigin:"50% 100%",duration:.3,ease:"back.out(2)"},6.03);
+    tl.to("#kc-c3",{y:-28,duration:.25,yoyo:true,repeat:3,ease:"sine.inOut"},6.43);
+    tl.from("#kc-p3",{x:900,duration:.28,ease:"power3.out"},5.95);
+    window.__timelines["cocina"] = tl;
+  </script>
+</template>

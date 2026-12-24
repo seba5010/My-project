@@ -173,6 +173,26 @@ namespace VillaDelChef.UI.MainMenu
 
         #region Cozy 9-Sliced Sprites Loading & Fallbacks
 
+        private readonly List<Sprite> generatedSprites = new List<Sprite>();
+
+        private Sprite RememberGenerated(Sprite sprite)
+        {
+            generatedSprites.Add(sprite);
+            return sprite;
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var sprite in generatedSprites)
+            {
+                if (sprite == null) continue;
+                var texture = sprite.texture;
+                if (Application.isPlaying) { Destroy(sprite); Destroy(texture); }
+                else { DestroyImmediate(sprite); DestroyImmediate(texture); }
+            }
+            generatedSprites.Clear();
+        }
+
         private void LoadCozySprites()
         {
             // Intentar cargar desde Resources (generados en Assets/_Projet/Resources/UI/)
@@ -212,7 +232,7 @@ namespace VillaDelChef.UI.MainMenu
                 new Color(0.09f, 0.18f, 0.05f)));
         }
 
-        private static Sprite CreateWoodPanelSprite()
+        private Sprite CreateWoodPanelSprite()
         {
             int w = 48, h = 48, r = 7;
             Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
@@ -299,10 +319,10 @@ namespace VillaDelChef.UI.MainMenu
 
             tex.SetPixels(pixels);
             tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 32f, 0, SpriteMeshType.FullRect, new Vector4(14, 14, 14, 14));
+            return RememberGenerated(Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 32f, 0, SpriteMeshType.FullRect, new Vector4(14, 14, 14, 14)));
         }
 
-        private static Sprite CreateParchmentSprite()
+        private Sprite CreateParchmentSprite()
         {
             int w = 48, h = 48, r = 6;
             Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
@@ -353,10 +373,10 @@ namespace VillaDelChef.UI.MainMenu
 
             tex.SetPixels(pixels);
             tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 32f, 0, SpriteMeshType.FullRect, new Vector4(12, 12, 12, 12));
+            return RememberGenerated(Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 32f, 0, SpriteMeshType.FullRect, new Vector4(12, 12, 12, 12)));
         }
 
-        private static Sprite CreateButtonSprite(Color colTop, Color colBot, Color colHi, Color colSh, Color colBorder)
+        private Sprite CreateButtonSprite(Color colTop, Color colBot, Color colHi, Color colSh, Color colBorder)
         {
             int w = 40, h = 40, r = 8;
             Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
@@ -408,7 +428,7 @@ namespace VillaDelChef.UI.MainMenu
 
             tex.SetPixels(pixels);
             tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 32f, 0, SpriteMeshType.FullRect, new Vector4(12, 12, 12, 12));
+            return RememberGenerated(Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 32f, 0, SpriteMeshType.FullRect, new Vector4(12, 12, 12, 12)));
         }
 
         #endregion

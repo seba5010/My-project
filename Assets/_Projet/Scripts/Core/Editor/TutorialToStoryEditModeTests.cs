@@ -461,6 +461,7 @@ namespace VillaDelChef.EditorTests
             ClearSingleton(typeof(QuestManager), "Instance");
             ClearSingleton(typeof(ProgressionManager), "Instance");
             ClearSingleton(typeof(SaveManager), "_instance");
+            EscapeRouter.ResetForTests();
             SaveManager.ClearSaveFilePathForTests();
         }
 
@@ -487,7 +488,10 @@ namespace VillaDelChef.EditorTests
             if (prop != null && prop.CanWrite)
             {
                 prop.SetValue(null, value);
+                return;
             }
+
+            Assert.Fail($"SetSingleton: no se encontró campo ni propiedad escribible '{memberName}' en {type.Name}.");
         }
 
         private static void ClearSingleton(Type type, string memberName)

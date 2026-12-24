@@ -22,19 +22,29 @@ namespace VillaDelChef.Core.Editor
         [TestCase("camilo")]
         [TestCase("seba")]
         [TestCase("sebas")]
+        [TestCase("gabriel")]
+        [TestCase("jerry")]
+        [TestCase("luis")]
+        [TestCase("luis_oscar")]
+        [TestCase("nico")]
+        [TestCase("nikol")]
+        [TestCase("rafa")]
         [TestCase("tori")]
-        public void PrologueOffersBothUniformsWithCorrectSerializedPreviews(string id)
+        [TestCase("millaray")]
+        public void FriendsWithUniforms_HaveBothPortraitsAndAllSocialRoles(string id)
         {
             var character = Resources.Load<CharacterSO>($"Characters/{id}");
             Assert.That(character, Is.Not.Null);
-            Assert.That(character.selectableAsPlayer, Is.True);
-            Assert.That(character.selectableAsHelper, Is.False);
+            Assert.That(character.selectableAsPlayer && character.selectableAsHelper &&
+                character.canAppearAsCustomer, Is.True);
             Assert.That(PrologueController.UsesStreetClothesOnly(character), Is.False);
             Assert.That(character.HasCompleteOutfit(CharacterOutfit.ChefBlack), Is.True);
             Assert.That(character.HasCompleteOutfit(CharacterOutfit.ChefWhite), Is.True);
-            AssertIdle(character.blackChefPreview, id, "rnchef");
-            if (id != "tori") AssertIdle(character.whiteChefPreview, id, "rbchef");
-            else Assert.That(character.whiteChefPreview != null, Is.True);
+            string prefix = $"Assets/_Projet/Art/Characters/Friends/{id}/{id}_";
+            Assert.That(AssetDatabase.GetAssetPath(character.blackChefPreview), Is.EqualTo(prefix + "rnchef.png"));
+            Assert.That(AssetDatabase.GetAssetPath(character.whiteChefPreview), Is.EqualTo(prefix + "rbchef.png"));
+            Assert.That(character.GetPreviewSprite(CharacterOutfit.ChefBlack, false),
+                Is.SameAs(character.blackChefPreview));
             Assert.That(character.GetPreviewSprite(CharacterOutfit.ChefWhite, false),
                 Is.SameAs(character.whiteChefPreview));
         }

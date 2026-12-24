@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Core;
 
@@ -8,6 +9,8 @@ namespace VillaDelChef.ScriptableObjects
         menuName = "VillaDelChef/Characters/Extended Animation Set")]
     public sealed class CharacterExtendedAnimationSetSO : ScriptableObject
     {
+        private static readonly HashSet<CharacterExtendedAnimationSetSO> InvalidFrameLengthWarnings = new HashSet<CharacterExtendedAnimationSetSO>();
+
         [SerializeField] private string characterID;
         [SerializeField] private Texture2D sourceSheet;
         [SerializeField] private Sprite[] frames = new Sprite[0];
@@ -21,7 +24,16 @@ namespace VillaDelChef.ScriptableObjects
         public Sprite[] GetFrames(CharacterExtendedAction action, CharacterDirection direction)
         {
             if (frames == null || frames.Length != CharacterExtendedAnimationUtility.TotalFrames)
+            {
+                if (frames != null && InvalidFrameLengthWarnings.Add(this))
+                {
+                    Debug.LogWarning(
+                        $"[CharacterExtendedAnimationSetSO] '{name}' (characterID='{characterID}') tiene {frames.Length} frames; se esperaban {CharacterExtendedAnimationUtility.TotalFrames}.",
+                        this);
+                }
+
                 return new Sprite[0];
+            }
 
             int start = CharacterExtendedAnimationUtility.GetStartFrame(action, direction);
             return new[] { frames[start], frames[start + 1], frames[start + 2], frames[start + 3] };

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Core;
 using VillaDelChef.ScriptableObjects;
@@ -12,6 +13,8 @@ namespace VillaDelChef.Characters
     [DisallowMultipleComponent]
     public sealed class CharacterExtendedAnimationPlayer : MonoBehaviour
     {
+        private static readonly HashSet<string> MissingExtendedWarnings = new HashSet<string>();
+
         private SpriteRenderer targetRenderer;
         private Animator targetAnimator;
         private CharacterExtendedAnimationSetSO animationSet;
@@ -30,6 +33,14 @@ namespace VillaDelChef.Characters
                 ? null
                 : Resources.Load<CharacterExtendedAnimationSetSO>(
                     "CharacterExtendedAnimations/" + characterId);
+
+            if (!string.IsNullOrWhiteSpace(characterId) && animationSet == null &&
+                MissingExtendedWarnings.Add(characterId))
+            {
+                Debug.LogWarning(
+                    $"[CharacterExtendedAnimationPlayer] No se encontró hoja Extended para el personaje '{characterId}'. " +
+                    "Se omite la animación extendida para este personaje.");
+            }
         }
 
         public IEnumerator PlayOneShot(

@@ -1,0 +1,2 @@
+06:48 inicia AUDIT_TAMANO_BUILD intento 1
+06:54 termina AUDIT_TAMANO_BUILD (exit=0)

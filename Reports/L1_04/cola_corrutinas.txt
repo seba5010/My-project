@@ -1,0 +1,2 @@
+04:10 inicia AUDIT_CORRUTINAS intento 1
+04:27 termina AUDIT_CORRUTINAS (exit=0)

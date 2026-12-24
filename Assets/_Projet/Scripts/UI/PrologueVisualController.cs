@@ -377,11 +377,7 @@ namespace VillaDelChef.UI
         {
             if (prologueController == null) return;
 
-            var canvas = prologueController.GetComponentInParent<Canvas>();
-            float scale = canvas != null && canvas.scaleFactor > 0.01f
-                ? canvas.scaleFactor
-                : (Screen.height > 0 ? Mathf.Min(Screen.width / 1920f, Screen.height / 1080f) : 1f);
-            int minRefFontSize = Mathf.Max(24, Mathf.CeilToInt(16f / Mathf.Max(0.5f, scale)));
+            int minRefFontSize = UIFontHelper.ScaleFontSize(24, 24);
 
             ApplyTypographyToHierarchy(prologueController.gameObject, minRefFontSize);
         }
@@ -547,7 +543,7 @@ namespace VillaDelChef.UI
 
             while (elapsed < duration)
             {
-                elapsed += Time.deltaTime;
+                elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
                 ApplyOpeningScale(panelRT, t);
                 cg.alpha = Mathf.Lerp(0f, 1f, t);

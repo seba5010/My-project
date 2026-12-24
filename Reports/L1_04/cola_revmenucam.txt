@@ -1,0 +1,2 @@
+05:05 inicia REV_MENU_Y_CAMARA_LECTURA intento 1
+05:12 termina REV_MENU_Y_CAMARA_LECTURA (exit=0)

@@ -129,6 +129,27 @@ namespace VillaDelChef.Building
             }
         }
 
+        private void Update()
+        {
+            ProcessEscapeInBuildMode();
+        }
+
+        internal bool ProcessEscapeInBuildMode(bool? escapePressedOverride = null)
+        {
+            if (!isBuildMode) return false;
+            if (!UI.EscapeRouter.TryConsume(UI.EscapePriority.Panel, escapePressedOverride)) return false;
+
+            if (selectedFurniture != null || IsMovingExistingObject)
+            {
+                CancelSelection();
+            }
+            else
+            {
+                SetBuildMode(false);
+            }
+            return true;
+        }
+
         private void OnDestroy()
         {
             if (buildGridOverlay != null)
@@ -391,7 +412,7 @@ namespace VillaDelChef.Building
             }
         }
 
-        public bool BlocksRestrictedPassage(int startX, int startY, int sizeX, int sizeY)
+        public bool BlocksRestrictedPassage(int startX, int startY, int sizeX, int sizeY, bool allowDoorways = false)
         {
             var grid = GridManager.Instance;
             if (grid == null) return false;
@@ -401,7 +422,7 @@ namespace VillaDelChef.Building
                 for (int y = startY; y < startY + sizeY; y++)
                 {
                     if (IsKitchenCentralCorridorCell(grid, x, y)) return true;
-                    if (IsDiningDoorwayCell(x, y)) return true;
+                    if (!allowDoorways && IsDiningDoorwayCell(x, y)) return true;
                 }
             }
             return false;
@@ -444,6 +465,64 @@ namespace VillaDelChef.Building
                 }
             }
             return false;
+        }
+
+        /// <summary>
+        /// R18 / R37: Nada puede colocarse fuera de la huella del restaurante (ZoneType.Exterior),
+        /// salvo puertas en el vano de acceso. La franja comercial por defecto (marketBounds) también
+        /// queda fuera del edificio, salvo muebles que declaren explícitamente ZoneType.Market.
+        /// Las celdas de expansión Market desbloqueadas quedan fuera de marketBounds y se validan por
+        /// allowedZones/isUnlocked en las comprobaciones normales.
+        /// </summary>
+        internal static bool IsFurnitureAllowedInBuildingFootprint(GridManager grid, FurnitureSO furniture, Vector2Int origin, int sizeX, int sizeY)
+        {
+            if (grid == null) return true;
+            bool isDoor = KitchenModuleRules.IsDoor(furniture);
+            bool allowsMarket = furniture != null && furniture.allowedZones != null && furniture.allowedZones.Contains(ZoneType.Market);
+            for (int x = origin.x; x < origin.x + sizeX; x++)
+            {
+                for (int y = origin.y; y < origin.y + sizeY; y++)
+                {
+                    ZoneType zone = grid.GetZoneAt(x, y);
+                    if (zone == ZoneType.Exterior)
+                    {
+                        if (isDoor && IsDiningDoorwayCell(x, y)) continue;
+                        return false;
+                    }
+                    if (zone == ZoneType.Market && !allowsMarket && grid.marketBounds.Contains(new Vector2Int(x, y)))
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+        internal static bool HasCustomerInFootprint(GridManager grid, int startX, int startY, int sizeX, int sizeY)
+        {
+            if (grid == null) return false;
+            var customers = Object.FindObjectsByType<VillaDelChef.Customers.CustomerController>(FindObjectsInactive.Exclude);
+            for (int i = 0; i < customers.Length; i++)
+            {
+                var customer = customers[i];
+                if (customer == null || !customer.isActiveAndEnabled) continue;
+
+                Vector2Int worldCell = grid.WorldToGrid(customer.transform.position);
+                if (IsCellInsideFootprint(worldCell, startX, startY, sizeX, sizeY)) return true;
+
+                if (customer.assignedChair != null &&
+                    IsCellInsideFootprint(customer.assignedChair.gridPosition, startX, startY, sizeX, sizeY))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool IsCellInsideFootprint(Vector2Int cell, int startX, int startY, int sizeX, int sizeY)
+        {
+            return cell.x >= startX && cell.x < startX + sizeX &&
+                   cell.y >= startY && cell.y < startY + sizeY;
         }
 
         public static bool CanPurchaseFurniture(string id, bool cropsUnlocked) =>
@@ -724,7 +803,7 @@ namespace VillaDelChef.Building
         public void StartMovingObject(GridObject obj)
         {
             if (!IsBuildModeAllowedInActiveScene()) return;
-            if (obj == null || obj.RemovalPending || !obj.playerMovable || obj.furnitureData == null) return;
+            if (obj == null || obj == movingObject || obj.RemovalPending || !obj.playerMovable || obj.furnitureData == null) return;
 
             var appliance = obj.GetComponent<VillaDelChef.Cooking.ApplianceWorkstation>();
             if ((appliance != null && appliance.BlocksBuilding) ||
@@ -754,6 +833,7 @@ namespace VillaDelChef.Building
             DetachOccupantsBeforeRemoval(obj);
 
             if (!isBuildMode) SetBuildMode(true);
+            if (movingObject != null) CancelSelection();
 
             movingTableOriginalChairs.Clear();
 
@@ -824,30 +904,7 @@ namespace VillaDelChef.Building
 
             ghostPreviewInstance.transform.position = GridManager.Instance.GridToWorld(gridPos, sizeX, sizeY);
 
-            bool isFloor = selectedFurniture.category == FurnitureCategory.Piso;
-            bool isDoor = KitchenModuleRules.IsDoor(selectedFurniture);
-            bool areaAvailable = isFloor
-                ? IsFloorPlacementAreaValid(gridPos, sizeX, sizeY)
-                : GridManager.Instance.IsAreaAvailable(gridPos.x, gridPos.y, sizeX, sizeY, movingObject);
-            bool zoneAllowed = GridManager.Instance.IsAreaInAllowedZones(gridPos.x, gridPos.y, sizeX, sizeY, selectedFurniture.allowedZones);
-            bool isAreaUnlocked = GridManager.Instance.IsAreaUnlocked(gridPos.x, gridPos.y, sizeX, sizeY);
-            bool blocksPassage = !isFloor && !isDoor && BlocksRestrictedPassage(gridPos.x, gridPos.y, sizeX, sizeY);
-            // Mesas y sillas nunca en el vacío exterior de 02_Restaurant (R37), aunque su SO
-            // no declare allowedZones. Las habitaciones de expansión tienen zona propia.
-            bool seatZoneAllowed = !IsSeatFurniture(selectedFurniture)
-                || !FootprintTouchesOutsideBuilding(GridManager.Instance, gridPos, sizeX, sizeY);
-            isCurrentPosValid = areaAvailable && zoneAllowed && isAreaUnlocked && !blocksPassage && seatZoneAllowed;
-
-            // El fantasma también se pinta rojo si la colocación cortaría una ruta crítica
-            // (mesa, estación, puerta de cocina o entrada) o si el dibujo invadiría al vecino.
-            if (isCurrentPosValid && !isFloor && !isDoor)
-            {
-                isCurrentPosValid = IsNavigationSafeForPlacement(gridPos.x, gridPos.y, sizeX, sizeY);
-            }
-            if (isCurrentPosValid && !isFloor && !isDoor)
-            {
-                isCurrentPosValid = !GhostWouldVisuallyCollide(gridPos, sizeX, sizeY);
-            }
+            isCurrentPosValid = ValidatePlacementAt(gridPos, selectedFurniture, currentRotation, movingObject);
 
             // Update ghost tint / color
             SpriteRenderer[] renderers = ghostPreviewInstance.GetComponentsInChildren<SpriteRenderer>();
@@ -856,6 +913,44 @@ namespace VillaDelChef.Building
             {
                 r.color = tintColor;
             }
+        }
+
+        private bool ValidatePlacementAt(Vector2Int gridPos, FurnitureSO furniture, int rotation, GridObject ignoreObject)
+        {
+            if (furniture == null || GridManager.Instance == null) return false;
+
+            int sizeX = (rotation % 180 == 0) ? furniture.GridWidth : furniture.GridDepth;
+            int sizeY = (rotation % 180 == 0) ? furniture.GridDepth : furniture.GridWidth;
+
+            bool isFloor = furniture.category == FurnitureCategory.Piso;
+            bool isDoor = KitchenModuleRules.IsDoor(furniture);
+            bool areaAvailable = isFloor
+                ? IsFloorPlacementAreaValid(gridPos, sizeX, sizeY)
+                : GridManager.Instance.IsAreaAvailable(gridPos.x, gridPos.y, sizeX, sizeY, ignoreObject);
+            bool zoneAllowed = GridManager.Instance.IsAreaInAllowedZones(gridPos.x, gridPos.y, sizeX, sizeY, furniture.allowedZones);
+            bool isAreaUnlocked = GridManager.Instance.IsAreaUnlocked(gridPos.x, gridPos.y, sizeX, sizeY);
+            bool blocksPassage = !isFloor && BlocksRestrictedPassage(gridPos.x, gridPos.y, sizeX, sizeY, allowDoorways: isDoor);
+            // R18 / R37: Ningún mueble ni piso puede colocarse en el vacío exterior de 02_Restaurant,
+            // y mesas/sillas tampoco en Market aunque su SO no declare allowedZones.
+            bool insideBuildingFootprint = IsFurnitureAllowedInBuildingFootprint(GridManager.Instance, furniture, gridPos, sizeX, sizeY);
+            bool seatZoneAllowed = !IsSeatFurniture(furniture)
+                || !FootprintTouchesOutsideBuilding(GridManager.Instance, gridPos, sizeX, sizeY);
+            bool customerInFootprint = !isFloor && HasCustomerInFootprint(GridManager.Instance, gridPos.x, gridPos.y, sizeX, sizeY);
+
+            bool valid = areaAvailable && zoneAllowed && isAreaUnlocked && !blocksPassage
+                && insideBuildingFootprint && seatZoneAllowed && !customerInFootprint;
+
+            // El fantasma también se pinta rojo si la colocación cortaría una ruta crítica
+            // (mesa, estación, puerta de cocina o entrada) o si el dibujo invadiría al vecino.
+            if (valid && !isFloor && !isDoor)
+            {
+                valid = IsNavigationSafeForPlacement(gridPos.x, gridPos.y, sizeX, sizeY);
+            }
+            if (valid && !isFloor && !isDoor)
+            {
+                valid = !GhostWouldVisuallyCollide(gridPos, sizeX, sizeY);
+            }
+            return valid;
         }
 
         private readonly OperatingCashConfirmation cashConfirmation = new OperatingCashConfirmation();
@@ -877,7 +972,7 @@ namespace VillaDelChef.Building
                 return true;
 
             warnedCell = currentHoverGrid;
-            string message = cashConfirmation.Warning + " Repite la colocación en la misma casilla para confirmar.";
+            string message = cashConfirmation.Warning + (cashConfirmation.Blocked ? "" : " Repite la colocación en la misma casilla para confirmar.");
             if (!UI.HUDController.NotifyPlayer(message, duration) && UI.FloatingTextManager.Instance != null)
                 UI.FloatingTextManager.Instance.ShowWarning(message, GridManager.Instance.GridToWorld(currentHoverGrid, 1, 1));
             return false;
@@ -889,12 +984,26 @@ namespace VillaDelChef.Building
             if (selectedFurniture == null) return false;
             if (!isCurrentPosValid) return false;
             if(KitchenModuleRules.IsCounterAppliance(selectedFurniture))return TryPlaceCountertop();
+            if (!ValidatePlacementAt(currentHoverGrid, selectedFurniture, currentRotation, movingObject)) return false;
 
             int sizeX = (currentRotation % 180 == 0) ? selectedFurniture.GridWidth : selectedFurniture.GridDepth;
             int sizeY = (currentRotation % 180 == 0) ? selectedFurniture.GridDepth : selectedFurniture.GridWidth;
 
+            if (selectedFurniture.category != FurnitureCategory.Piso &&
+                HasCustomerInFootprint(GridManager.Instance, currentHoverGrid.x, currentHoverGrid.y, sizeX, sizeY))
+            {
+                return false;
+            }
+
+            bool isDoorPlace = KitchenModuleRules.IsDoor(selectedFurniture);
+            if (selectedFurniture.category != FurnitureCategory.Piso &&
+                BlocksRestrictedPassage(currentHoverGrid.x, currentHoverGrid.y, sizeX, sizeY, allowDoorways: isDoorPlace))
+            {
+                return false;
+            }
+
             // Verify navigation safety: do not block critical restaurant pathways (floors and doors never block)
-            if (selectedFurniture.category != FurnitureCategory.Piso && !KitchenModuleRules.IsDoor(selectedFurniture) && !ValidateNavigationSafety(currentHoverGrid.x, currentHoverGrid.y, sizeX, sizeY))
+            if (selectedFurniture.category != FurnitureCategory.Piso && !isDoorPlace && !ValidateNavigationSafety(currentHoverGrid.x, currentHoverGrid.y, sizeX, sizeY))
             {
                 Debug.LogWarning("[BuildManager] Este objeto bloquearía el paso.");
                 if (GridManager.Instance != null)
@@ -1006,6 +1115,7 @@ namespace VillaDelChef.Building
                 }
 
                 if (Save.SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();
+                if (!wasMovingObject && !isPlacingPending) Save.SaveManager.Instance?.RequestSaveSoon("compra_mueble");
                 RefreshKitchenJoins();
                 GameEvents.TriggerFurniturePlaced(selectedFurniture, currentHoverGrid);
                 GameEvents.TriggerQuestProgressMade(QuestType.BuyFurniture, selectedFurniture.furnitureID, 1);
@@ -1024,9 +1134,30 @@ namespace VillaDelChef.Building
             }
         }
 
+        private bool LastServiceStation(GridObject obj)
+        {
+            bool Stove(GridObject item) => item is VillaDelChef.Cooking.CookingStation stove
+                && stove.stationType == StationType.Cocina;
+            bool Fridge(GridObject item) => item is VillaDelChef.Preservation.ColdStorageStation cold
+                && cold.furnitureData != null && cold.furnitureData.furnitureID != "station_congelador"
+                && IsRefrigerator(cold);
+            bool HasOther(System.Func<GridObject, bool> matches) => activeFurniture.Exists(other =>
+                other != null && other != obj && !other.RemovalPending && !other.IsBeingDestroyed
+                && other.isActiveAndEnabled && matches(other));
+
+            string label = obj is VillaDelChef.Restaurant.DeliveryCounter ? "un mostrador de entrega"
+                : Stove(obj) && !HasOther(Stove) ? "una cocina"
+                : Fridge(obj) && !HasOther(Fridge) ? "un refrigerador" : null;
+            if (label == null) return false;
+            if (UI.FloatingTextManager.Instance != null)
+                UI.FloatingTextManager.Instance.ShowWarning($"Conserva {label} para el servicio.", obj.transform.position + Vector3.up);
+            return true;
+        }
+
         public bool SellObject(GridObject obj)
         {
             if (obj == null || obj.RemovalPending || obj.furnitureData == null) return false;
+            if (LastServiceStation(obj)) return false;
 
             if (obj is KitchenWorkSurface worktop)
             {
@@ -1067,7 +1198,8 @@ namespace VillaDelChef.Building
             List<VillaDelChef.Restaurant.Chair> releasedChairs = null;
             if (obj is VillaDelChef.Restaurant.Table tbl)
             {
-                if (tbl.chairs.Count > 0) releasedChairs = new List<VillaDelChef.Restaurant.Chair>(tbl.chairs);
+                var linked = movingObject == obj ? movingTableOriginalChairs : tbl.chairs;
+                if (linked.Count > 0) releasedChairs = new List<VillaDelChef.Restaurant.Chair>(linked);
                 tbl.UnlinkAllChairs();
             }
             else if (obj is VillaDelChef.Restaurant.Chair chr && chr.attachedTable != null)
@@ -1090,7 +1222,22 @@ namespace VillaDelChef.Building
             activeFurniture.Remove(obj);
             RefreshKitchenJoins();
             obj.UnregisterFromGrid();
+
+            if (movingObject == obj)
+            {
+                restoreSupports.Clear();
+                movingTableOriginalChairs.Clear();
+                movingObject = null;
+                selectedFurniture = null;
+                if (ghostPreviewInstance != null)
+                {
+                    DestroyBuildObject(ghostPreviewInstance);
+                    ghostPreviewInstance = null;
+                }
+            }
+
             GameEvents.TriggerFurnitureSold(obj.furnitureData);
+            Save.SaveManager.Instance?.RequestSaveSoon("venta_mueble");
             DestroyBuildObject(obj.gameObject);
             ReevaluateReleasedChairs(releasedChairs);
             return true;
@@ -1115,6 +1262,7 @@ namespace VillaDelChef.Building
         public bool StoreObject(GridObject obj)
         {
             if (obj == null || obj.RemovalPending || obj.furnitureData == null) return false;
+            if (LastServiceStation(obj)) return false;
 
             var appliance = obj.GetComponent<VillaDelChef.Cooking.ApplianceWorkstation>();
             if ((appliance != null && appliance.BlocksBuilding) ||
@@ -1304,6 +1452,7 @@ namespace VillaDelChef.Building
 
             movingTableOriginalChairs.Clear();
             selectedFurniture = null;
+            isCurrentPosValid = false;
             if (ghostPreviewInstance != null)
             {
                 DestroyBuildObject(ghostPreviewInstance);
@@ -1703,6 +1852,7 @@ namespace VillaDelChef.Building
                 VillaDelChef.Restaurant.Table.RestoreAllTablesFromSave(data);
                 VillaDelChef.Restaurant.FurnitureSocketHost.RestoreAllSurfaceSlotsFromSave(data);
                 RefreshKitchenJoins();
+                EnsurePlayerOnFreeCellAfterRestore();
                 return;
             }
 
@@ -1720,12 +1870,14 @@ namespace VillaDelChef.Building
                     VillaDelChef.Restaurant.Table.RestoreAllTablesFromSave(data);
                     VillaDelChef.Restaurant.FurnitureSocketHost.RestoreAllSurfaceSlotsFromSave(data);
                     RefreshKitchenJoins();
+                    EnsurePlayerOnFreeCellAfterRestore();
                     return;
                 }
                 snapshotCaptureBlocked = false;
                 furnitureLayoutInitialized = true;
                 DestroyActiveFurnitureForRestore();
                 data.starterLayoutInitialized = true;
+                EnsurePlayerOnFreeCellAfterRestore();
                 return;
             }
 
@@ -1818,6 +1970,7 @@ namespace VillaDelChef.Building
             furnitureLayoutInitialized = true;
             VillaDelChef.Restaurant.Table.RestoreAllTablesFromSave(data);
             VillaDelChef.Restaurant.FurnitureSocketHost.RestoreAllSurfaceSlotsFromSave(data);
+            EnsurePlayerOnFreeCellAfterRestore();
         }
 
         private void LinkAllTablesToAdjacentChairs()
@@ -1974,7 +2127,7 @@ namespace VillaDelChef.Building
             }
             movingObject=null;if(pending)ConsumePendingFurniture(selectedFurniture.furnitureID);
             RefreshKitchenJoins();
-            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();GameEvents.TriggerFurniturePlaced(selectedFurniture,host.gridPosition);
+            if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.MarkDirty();if (purchase) Save.SaveManager.Instance?.RequestSaveSoon("compra_mueble_meson");GameEvents.TriggerFurniturePlaced(selectedFurniture,host.gridPosition);
             GameEvents.TriggerQuestProgressMade(QuestType.BuyFurniture,selectedFurniture.furnitureID,1);
             CancelSelection();if (UI.BuildUI.Instance is var buildUIRef && buildUIRef != null) buildUIRef.PopulateCatalog();return true;
         }
@@ -2330,12 +2483,37 @@ namespace VillaDelChef.Building
             var grid = GridManager.Instance;
             if (grid == null) return;
             GameObject player = (GameObject.Find("PlayerAvatar_Chef") is var gameObjectRef && gameObjectRef != null ? gameObjectRef : GameObject.Find("PlayerAvatar"));
+            if (player == null)
+            {
+                var pc = VillaDelChef.Characters.PlayerController.Instance;
+                if (pc != null) player = pc.gameObject;
+            }
             if (player == null) return;
             Vector2Int cell = grid.WorldToGrid(player.transform.position);
             if (grid.IsInsideKitchen(cell.x, cell.y))
             {
                 player.transform.position = KitchenLayoutPlan.PlayerSpawnWorld;
                 Debug.Log("[BuildManager] Jugador reubicado al pasillo libre de la cocina inicial.");
+            }
+            if (grid.EnsureActorOnFreeCell(player.transform))
+            {
+                Debug.Log("[BuildManager] Jugador reubicado a la celda libre más cercana tras el layout inicial.");
+            }
+        }
+
+        private static void EnsurePlayerOnFreeCellAfterRestore()
+        {
+            var grid = GridManager.Instance;
+            if (grid == null) return;
+            GameObject player = (GameObject.Find("PlayerAvatar_Chef") is var gameObjectRef && gameObjectRef != null ? gameObjectRef : GameObject.Find("PlayerAvatar"));
+            if (player == null)
+            {
+                var pc = VillaDelChef.Characters.PlayerController.Instance;
+                if (pc != null) player = pc.gameObject;
+            }
+            if (player != null && grid.EnsureActorOnFreeCell(player.transform))
+            {
+                Debug.Log("[BuildManager] Jugador reubicado a la celda libre más cercana tras restaurar mobiliario guardado.");
             }
         }
 
@@ -2748,8 +2926,13 @@ namespace VillaDelChef.Building
             {
                 if (obj == null || obj == movingObject || obj.IsBeingDestroyed) continue;
                 if (obj.furnitureData == null || obj.furnitureData.category != FurnitureCategory.Piso) continue;
-                if (obj.gridPosition.x >= origin.x && obj.gridPosition.x < origin.x + sizeX &&
-                    obj.gridPosition.y >= origin.y && obj.gridPosition.y < origin.y + sizeY)
+                int objSizeX = Mathf.Max(1, obj.CurrentSizeX);
+                int objSizeY = Mathf.Max(1, obj.CurrentSizeY);
+                bool overlaps = origin.x < obj.gridPosition.x + objSizeX &&
+                                origin.x + sizeX > obj.gridPosition.x &&
+                                origin.y < obj.gridPosition.y + objSizeY &&
+                                origin.y + sizeY > obj.gridPosition.y;
+                if (overlaps)
                 {
                     return false;
                 }

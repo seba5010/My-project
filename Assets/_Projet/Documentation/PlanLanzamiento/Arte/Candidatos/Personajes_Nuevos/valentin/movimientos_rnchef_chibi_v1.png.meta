@@ -1,0 +1,1978 @@
+fileFormatVersion: 2
+guid: 4267858b4c6ac7143a4ebbae8c458e22
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3121436615503116527
+    second: movimientos_rnchef_chibi_v1_0
+  - first:
+      213: 6437382028616683512
+    second: movimientos_rnchef_chibi_v1_1
+  - first:
+      213: -6399232571547570288
+    second: movimientos_rnchef_chibi_v1_2
+  - first:
+      213: -7776300852455438783
+    second: movimientos_rnchef_chibi_v1_3
+  - first:
+      213: 6755181179120384242
+    second: movimientos_rnchef_chibi_v1_4
+  - first:
+      213: 8824089623771388072
+    second: movimientos_rnchef_chibi_v1_5
+  - first:
+      213: 764518149222954851
+    second: movimientos_rnchef_chibi_v1_6
+  - first:
+      213: 1983706184045112752
+    second: movimientos_rnchef_chibi_v1_7
+  - first:
+      213: 4284657328312396775
+    second: movimientos_rnchef_chibi_v1_8
+  - first:
+      213: -300700206579979250
+    second: movimientos_rnchef_chibi_v1_9
+  - first:
+      213: -4251967351197373396
+    second: movimientos_rnchef_chibi_v1_10
+  - first:
+      213: -1469317664823352749
+    second: movimientos_rnchef_chibi_v1_11
+  - first:
+      213: -667601355315663600
+    second: movimientos_rnchef_chibi_v1_12
+  - first:
+      213: 4787529887274232398
+    second: movimientos_rnchef_chibi_v1_13
+  - first:
+      213: 3606055660778857579
+    second: movimientos_rnchef_chibi_v1_14
+  - first:
+      213: 5647789815849918633
+    second: movimientos_rnchef_chibi_v1_15
+  - first:
+      213: -5493008778668477882
+    second: movimientos_rnchef_chibi_v1_16
+  - first:
+      213: -5417692906146049171
+    second: movimientos_rnchef_chibi_v1_17
+  - first:
+      213: -804737763483561097
+    second: movimientos_rnchef_chibi_v1_18
+  - first:
+      213: 4981026994920254077
+    second: movimientos_rnchef_chibi_v1_19
+  - first:
+      213: 8071681527313920023
+    second: movimientos_rnchef_chibi_v1_20
+  - first:
+      213: -434753764267251662
+    second: movimientos_rnchef_chibi_v1_21
+  - first:
+      213: -680696478715613106
+    second: movimientos_rnchef_chibi_v1_22
+  - first:
+      213: -3581657856326386856
+    second: movimientos_rnchef_chibi_v1_23
+  - first:
+      213: -9169308310324729288
+    second: movimientos_rnchef_chibi_v1_24
+  - first:
+      213: 8894813215713119898
+    second: movimientos_rnchef_chibi_v1_25
+  - first:
+      213: -6527378714535940114
+    second: movimientos_rnchef_chibi_v1_26
+  - first:
+      213: -775355603781942448
+    second: movimientos_rnchef_chibi_v1_27
+  - first:
+      213: -8914320352542770084
+    second: movimientos_rnchef_chibi_v1_28
+  - first:
+      213: -5001959379890825291
+    second: movimientos_rnchef_chibi_v1_29
+  - first:
+      213: 531676780092063460
+    second: movimientos_rnchef_chibi_v1_30
+  - first:
+      213: -551125248476160143
+    second: movimientos_rnchef_chibi_v1_31
+  - first:
+      213: 2840593329796674127
+    second: movimientos_rnchef_chibi_v1_32
+  - first:
+      213: -3229268118853290535
+    second: movimientos_rnchef_chibi_v1_33
+  - first:
+      213: -2387086228476049282
+    second: movimientos_rnchef_chibi_v1_34
+  - first:
+      213: 553926352263800103
+    second: movimientos_rnchef_chibi_v1_35
+  - first:
+      213: -1471545595621537991
+    second: movimientos_rnchef_chibi_v1_36
+  - first:
+      213: -3525659391509841077
+    second: movimientos_rnchef_chibi_v1_37
+  - first:
+      213: -7117312996650935689
+    second: movimientos_rnchef_chibi_v1_38
+  - first:
+      213: 5172879753143665869
+    second: movimientos_rnchef_chibi_v1_39
+  - first:
+      213: 7474182145425079411
+    second: movimientos_rnchef_chibi_v1_40
+  - first:
+      213: -2748405768631183342
+    second: movimientos_rnchef_chibi_v1_41
+  - first:
+      213: 7976718005886278157
+    second: movimientos_rnchef_chibi_v1_42
+  - first:
+      213: -7427992088625999511
+    second: movimientos_rnchef_chibi_v1_43
+  - first:
+      213: 9199813337278510561
+    second: movimientos_rnchef_chibi_v1_44
+  - first:
+      213: 4226687265701059968
+    second: movimientos_rnchef_chibi_v1_45
+  - first:
+      213: 9020501579935011375
+    second: movimientos_rnchef_chibi_v1_46
+  - first:
+      213: 1595401082103697380
+    second: movimientos_rnchef_chibi_v1_47
+  - first:
+      213: 3523488710709725573
+    second: movimientos_rnchef_chibi_v1_48
+  - first:
+      213: 4997126770767653095
+    second: movimientos_rnchef_chibi_v1_49
+  - first:
+      213: -3905987088023838154
+    second: movimientos_rnchef_chibi_v1_50
+  - first:
+      213: 4051802556454838009
+    second: movimientos_rnchef_chibi_v1_51
+  - first:
+      213: -7827425979528389495
+    second: movimientos_rnchef_chibi_v1_52
+  - first:
+      213: -4995596766308248494
+    second: movimientos_rnchef_chibi_v1_53
+  - first:
+      213: 6071186416616738179
+    second: movimientos_rnchef_chibi_v1_54
+  - first:
+      213: 7049234602864348888
+    second: movimientos_rnchef_chibi_v1_55
+  - first:
+      213: -5770120571071119111
+    second: movimientos_rnchef_chibi_v1_56
+  - first:
+      213: -8677632208984009702
+    second: movimientos_rnchef_chibi_v1_57
+  - first:
+      213: 8758033686052162272
+    second: movimientos_rnchef_chibi_v1_58
+  - first:
+      213: -3458230258348747228
+    second: movimientos_rnchef_chibi_v1_59
+  - first:
+      213: -374238083238653109
+    second: movimientos_rnchef_chibi_v1_60
+  - first:
+      213: 1374956834392837762
+    second: movimientos_rnchef_chibi_v1_61
+  - first:
+      213: -4893153305852024529
+    second: movimientos_rnchef_chibi_v1_62
+  - first:
+      213: -6443485315130636501
+    second: movimientos_rnchef_chibi_v1_63
+  - first:
+      213: 2264789665682758556
+    second: movimientos_rnchef_chibi_v1_64
+  - first:
+      213: -9177811110632767069
+    second: movimientos_rnchef_chibi_v1_65
+  - first:
+      213: -3078069073263943717
+    second: movimientos_rnchef_chibi_v1_66
+  - first:
+      213: -3336756177003721644
+    second: movimientos_rnchef_chibi_v1_67
+  - first:
+      213: 4907246131305078274
+    second: movimientos_rnchef_chibi_v1_68
+  - first:
+      213: 9072484306258888733
+    second: movimientos_rnchef_chibi_v1_69
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1925
+        width: 61
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1170a00bfed6ea4d0800000000000000
+      internalID: -3121436615503116527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 1925
+        width: 63
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ff4e2b29dc265950800000000000000
+      internalID: 6437382028616683512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_2
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1925
+        width: 60
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09f2cc971eb5137a0800000000000000
+      internalID: -6399232571547570288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_3
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1925
+        width: 61
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14683d64397051490800000000000000
+      internalID: -7776300852455438783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_4
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1797
+        width: 60
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f8ffdeed793fbd50800000000000000
+      internalID: 6755181179120384242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_5
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 1797
+        width: 60
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a89a13c2c6757a70800000000000000
+      internalID: 8824089623771388072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_6
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 1797
+        width: 64
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367f5c4c43d1c9a00800000000000000
+      internalID: 764518149222954851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_7
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1797
+        width: 63
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bd21c6a34a878b10800000000000000
+      internalID: 1983706184045112752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_8
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1669
+        width: 60
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eba5569329267b30800000000000000
+      internalID: 4284657328312396775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_9
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 1669
+        width: 60
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ce9ea51c2b3dbf0800000000000000
+      internalID: -300700206579979250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_10
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1669
+        width: 60
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2c6253d83afdf4c0800000000000000
+      internalID: -4251967351197373396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_11
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1669
+        width: 61
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3526ffd5e5feb9be0800000000000000
+      internalID: -1469317664823352749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_12
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1541
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01d27dcba143cb6f0800000000000000
+      internalID: -667601355315663600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_13
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 1541
+        width: 60
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4aeb8a2119b07240800000000000000
+      internalID: 4787529887274232398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_14
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 1541
+        width: 63
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b64a20d84884b0230800000000000000
+      internalID: 3606055660778857579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_15
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1541
+        width: 63
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a0adcb0aeaf06e40800000000000000
+      internalID: 5647789815849918633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_16
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1413
+        width: 57
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 642fc577e99e4c3b0800000000000000
+      internalID: -5493008778668477882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_17
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 1413
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d63d20b810d70d4b0800000000000000
+      internalID: -5417692906146049171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_18
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1413
+        width: 57
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 773583e844ff4d4f0800000000000000
+      internalID: -804737763483561097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_19
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1413
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a6ad849a9202540800000000000000
+      internalID: 4981026994920254077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_20
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1285
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 710f0af559f540070800000000000000
+      internalID: 8071681527313920023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_21
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 1285
+        width: 67
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 238261c31c177f9f0800000000000000
+      internalID: -434753764267251662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_22
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 1285
+        width: 67
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e40fb4ab82ead86f0800000000000000
+      internalID: -680696478715613106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_23
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 1285
+        width: 66
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85bbda6f7256b4ec0800000000000000
+      internalID: -3581657856326386856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_24
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1157
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83aae0f3ca210c080800000000000000
+      internalID: -9169308310324729288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_25
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 1157
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9ec7023e79b07b70800000000000000
+      internalID: 8894813215713119898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_26
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1157
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eefa3a584a71a65a0800000000000000
+      internalID: -6527378714535940114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_27
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 1157
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05308f5bf226d35f0800000000000000
+      internalID: -775355603781942448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_28
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1029
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5c37a49ed8f94480800000000000000
+      internalID: -8914320352542770084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_29
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 1029
+        width: 67
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b79cac0278759ab0800000000000000
+      internalID: -5001959379890825291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_30
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 1029
+        width: 67
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eef5bce635e06700800000000000000
+      internalID: 531676780092063460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_31
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 1029
+        width: 66
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17f54d9a1820a58f0800000000000000
+      internalID: -551125248476160143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_32
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 901
+        width: 71
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f42ffd55590db6720800000000000000
+      internalID: 2840593329796674127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_33
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 901
+        width: 70
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5714b51c55f23d0800000000000000
+      internalID: -3229268118853290535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_34
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 901
+        width: 70
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e784577f8bd5fded0800000000000000
+      internalID: -2387086228476049282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_35
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 901
+        width: 68
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72569622511ffa700800000000000000
+      internalID: 553926352263800103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_36
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 773
+        width: 60
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937003ec315049be0800000000000000
+      internalID: -1471545595621537991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_37
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 773
+        width: 62
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4b39029677521fc0800000000000000
+      internalID: -3525659391509841077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_38
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 773
+        width: 60
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a9957e9893a3d90800000000000000
+      internalID: -7117312996650935689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_39
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 773
+        width: 61
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc440f77ab2c9c740800000000000000
+      internalID: 5172879753143665869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_40
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 645
+        width: 65
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37cf0a4bf01a9b760800000000000000
+      internalID: 7474182145425079411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_41
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 727
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2189a1ed383bbd9d0800000000000000
+      internalID: -2748405768631183342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_42
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 645
+        width: 70
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a505e83cef2be60800000000000000
+      internalID: 7976718005886278157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_43
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 645
+        width: 65
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9611903fc887ae890800000000000000
+      internalID: -7427992088625999511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_44
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 727
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e5f260dc7d4caf70800000000000000
+      internalID: 9199813337278510561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_45
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 645
+        width: 64
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08d57c89ca538aa30800000000000000
+      internalID: 4226687265701059968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_46
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 517
+        width: 66
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2250efe4624f2d70800000000000000
+      internalID: 9020501579935011375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_47
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 517
+        width: 71
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ef8015d4d0042610800000000000000
+      internalID: 1595401082103697380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_48
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 604
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589c3fb6052f5e030800000000000000
+      internalID: 3523488710709725573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_49
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 517
+        width: 66
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e86335725c595540800000000000000
+      internalID: 4997126770767653095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_50
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 517
+        width: 64
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 632a31130752bc9c0800000000000000
+      internalID: -3905987088023838154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_51
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 389
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fe928d25f4ea3830800000000000000
+      internalID: 4051802556454838009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_52
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 389
+        width: 56
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98cdb880b856f5390800000000000000
+      internalID: -7827425979528389495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_53
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 455
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2545b1775331caab0800000000000000
+      internalID: -4995596766308248494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_54
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 389
+        width: 62
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38d0e9f11ef214450800000000000000
+      internalID: 6071186416616738179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_55
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 461
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8de0f1ad589e3d160800000000000000
+      internalID: 7049234602864348888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_56
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 389
+        width: 68
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0c12a79e96cefa0800000000000000
+      internalID: -5770120571071119111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_57
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 261
+        width: 71
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1415046b7bd29780800000000000000
+      internalID: -8677632208984009702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_58
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 261
+        width: 70
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea4b044c39ca8970800000000000000
+      internalID: 8758033686052162272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_59
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 261
+        width: 68
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4269d9b07e5e100d0800000000000000
+      internalID: -3458230258348747228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_60
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 261
+        width: 69
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b43132332707ecaf0800000000000000
+      internalID: -374238083238653109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_61
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 133
+        width: 62
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e0b7fb4f3d41310800000000000000
+      internalID: 1374956834392837762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_62
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 133
+        width: 62
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f29692d4ef6081cb0800000000000000
+      internalID: -4893153305852024529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_63
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 215
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b274134be342496a0800000000000000
+      internalID: -6443485315130636501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_64
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 133
+        width: 61
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9b1ff993362e6f10800000000000000
+      internalID: 2264789665682758556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_65
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 133
+        width: 62
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a1c917cb6dd1a080800000000000000
+      internalID: -9177811110632767069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_66
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 5
+        width: 94
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf9cf57c708845d0800000000000000
+      internalID: -3078069073263943717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_67
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 5
+        width: 99
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45c4a979fe571b1d0800000000000000
+      internalID: -3336756177003721644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_68
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 5
+        width: 104
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20e59d15b5a0a1440800000000000000
+      internalID: 4907246131305078274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnchef_chibi_v1_69
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 5
+        width: 100
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d180ed09860f7ed70800000000000000
+      internalID: 9072484306258888733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_rnchef_chibi_v1_0: -3121436615503116527
+      movimientos_rnchef_chibi_v1_1: 6437382028616683512
+      movimientos_rnchef_chibi_v1_10: -4251967351197373396
+      movimientos_rnchef_chibi_v1_11: -1469317664823352749
+      movimientos_rnchef_chibi_v1_12: -667601355315663600
+      movimientos_rnchef_chibi_v1_13: 4787529887274232398
+      movimientos_rnchef_chibi_v1_14: 3606055660778857579
+      movimientos_rnchef_chibi_v1_15: 5647789815849918633
+      movimientos_rnchef_chibi_v1_16: -5493008778668477882
+      movimientos_rnchef_chibi_v1_17: -5417692906146049171
+      movimientos_rnchef_chibi_v1_18: -804737763483561097
+      movimientos_rnchef_chibi_v1_19: 4981026994920254077
+      movimientos_rnchef_chibi_v1_2: -6399232571547570288
+      movimientos_rnchef_chibi_v1_20: 8071681527313920023
+      movimientos_rnchef_chibi_v1_21: -434753764267251662
+      movimientos_rnchef_chibi_v1_22: -680696478715613106
+      movimientos_rnchef_chibi_v1_23: -3581657856326386856
+      movimientos_rnchef_chibi_v1_24: -9169308310324729288
+      movimientos_rnchef_chibi_v1_25: 8894813215713119898
+      movimientos_rnchef_chibi_v1_26: -6527378714535940114
+      movimientos_rnchef_chibi_v1_27: -775355603781942448
+      movimientos_rnchef_chibi_v1_28: -8914320352542770084
+      movimientos_rnchef_chibi_v1_29: -5001959379890825291
+      movimientos_rnchef_chibi_v1_3: -7776300852455438783
+      movimientos_rnchef_chibi_v1_30: 531676780092063460
+      movimientos_rnchef_chibi_v1_31: -551125248476160143
+      movimientos_rnchef_chibi_v1_32: 2840593329796674127
+      movimientos_rnchef_chibi_v1_33: -3229268118853290535
+      movimientos_rnchef_chibi_v1_34: -2387086228476049282
+      movimientos_rnchef_chibi_v1_35: 553926352263800103
+      movimientos_rnchef_chibi_v1_36: -1471545595621537991
+      movimientos_rnchef_chibi_v1_37: -3525659391509841077
+      movimientos_rnchef_chibi_v1_38: -7117312996650935689
+      movimientos_rnchef_chibi_v1_39: 5172879753143665869
+      movimientos_rnchef_chibi_v1_4: 6755181179120384242
+      movimientos_rnchef_chibi_v1_40: 7474182145425079411
+      movimientos_rnchef_chibi_v1_41: -2748405768631183342
+      movimientos_rnchef_chibi_v1_42: 7976718005886278157
+      movimientos_rnchef_chibi_v1_43: -7427992088625999511
+      movimientos_rnchef_chibi_v1_44: 9199813337278510561
+      movimientos_rnchef_chibi_v1_45: 4226687265701059968
+      movimientos_rnchef_chibi_v1_46: 9020501579935011375
+      movimientos_rnchef_chibi_v1_47: 1595401082103697380
+      movimientos_rnchef_chibi_v1_48: 3523488710709725573
+      movimientos_rnchef_chibi_v1_49: 4997126770767653095
+      movimientos_rnchef_chibi_v1_5: 8824089623771388072
+      movimientos_rnchef_chibi_v1_50: -3905987088023838154
+      movimientos_rnchef_chibi_v1_51: 4051802556454838009
+      movimientos_rnchef_chibi_v1_52: -7827425979528389495
+      movimientos_rnchef_chibi_v1_53: -4995596766308248494
+      movimientos_rnchef_chibi_v1_54: 6071186416616738179
+      movimientos_rnchef_chibi_v1_55: 7049234602864348888
+      movimientos_rnchef_chibi_v1_56: -5770120571071119111
+      movimientos_rnchef_chibi_v1_57: -8677632208984009702
+      movimientos_rnchef_chibi_v1_58: 8758033686052162272
+      movimientos_rnchef_chibi_v1_59: -3458230258348747228
+      movimientos_rnchef_chibi_v1_6: 764518149222954851
+      movimientos_rnchef_chibi_v1_60: -374238083238653109
+      movimientos_rnchef_chibi_v1_61: 1374956834392837762
+      movimientos_rnchef_chibi_v1_62: -4893153305852024529
+      movimientos_rnchef_chibi_v1_63: -6443485315130636501
+      movimientos_rnchef_chibi_v1_64: 2264789665682758556
+      movimientos_rnchef_chibi_v1_65: -9177811110632767069
+      movimientos_rnchef_chibi_v1_66: -3078069073263943717
+      movimientos_rnchef_chibi_v1_67: -3336756177003721644
+      movimientos_rnchef_chibi_v1_68: 4907246131305078274
+      movimientos_rnchef_chibi_v1_69: 9072484306258888733
+      movimientos_rnchef_chibi_v1_7: 1983706184045112752
+      movimientos_rnchef_chibi_v1_8: 4284657328312396775
+      movimientos_rnchef_chibi_v1_9: -300700206579979250
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

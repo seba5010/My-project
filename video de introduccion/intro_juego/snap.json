@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "outputDir": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\intro_juego\\.hyperframes\\artifacts\\snapshots\\61709cd8-0e84-41b5-9b08-63ef6fb68636",
+  "frames": [
+    {
+      "path": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\intro_juego\\.hyperframes\\artifacts\\snapshots\\61709cd8-0e84-41b5-9b08-63ef6fb68636\\frame-00-at-3s.png",
+      "time": 3
+    },
+    {
+      "path": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\intro_juego\\.hyperframes\\artifacts\\snapshots\\61709cd8-0e84-41b5-9b08-63ef6fb68636\\frame-01-at-5.2s.png",
+      "time": 5.2
+    },
+    {
+      "path": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\intro_juego\\.hyperframes\\artifacts\\snapshots\\61709cd8-0e84-41b5-9b08-63ef6fb68636\\frame-02-at-7.2s.png",
+      "time": 7.2
+    },
+    {
+      "path": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\intro_juego\\.hyperframes\\artifacts\\snapshots\\61709cd8-0e84-41b5-9b08-63ef6fb68636\\frame-03-at-9.2s.png",
+      "time": 9.2
+    },
+    {
+      "path": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\intro_juego\\.hyperframes\\artifacts\\snapshots\\61709cd8-0e84-41b5-9b08-63ef6fb68636\\frame-04-at-11.2s.png",
+      "time": 11.2
+    },
+    {
+      "path": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\intro_juego\\.hyperframes\\artifacts\\snapshots\\61709cd8-0e84-41b5-9b08-63ef6fb68636\\frame-05-at-12.6s.png",
+      "time": 12.6
+    },
+    {
+      "path": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\intro_juego\\.hyperframes\\artifacts\\snapshots\\61709cd8-0e84-41b5-9b08-63ef6fb68636\\frame-06-at-25.3s.png",
+      "time": 25.3
+    },
+    {
+      "path": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\intro_juego\\.hyperframes\\artifacts\\snapshots\\61709cd8-0e84-41b5-9b08-63ef6fb68636\\frame-07-at-41.8s.png",
+      "time": 41.8
+    },
+    {
+      "path": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\intro_juego\\.hyperframes\\artifacts\\snapshots\\61709cd8-0e84-41b5-9b08-63ef6fb68636\\frame-08-at-44.5s.png",
+      "time": 44.5
+    },
+    {
+      "path": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\intro_juego\\.hyperframes\\artifacts\\snapshots\\61709cd8-0e84-41b5-9b08-63ef6fb68636\\frame-09-at-45.625s.png",
+      "time": 45.625
+    }
+  ],
+  "contactSheets": [
+    "D:\\escritorio\\juego creado\\My project\\video de introduccion\\intro_juego\\.hyperframes\\artifacts\\snapshots\\61709cd8-0e84-41b5-9b08-63ef6fb68636\\contact-sheet-1.jpg",
+    "D:\\escritorio\\juego creado\\My project\\video de introduccion\\intro_juego\\.hyperframes\\artifacts\\snapshots\\61709cd8-0e84-41b5-9b08-63ef6fb68636\\contact-sheet-2.jpg"
+  ],
+  "_meta": {
+    "version": "0.10.69",
+    "latestVersion": "0.10.69",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-24T17:46:56.286Z",
+    "skillsOutdated": 6,
+    "skillsMissing": 0,
+    "updateNotice": "For the user: 6 installed HyperFrames skills are out of date (this run is HyperFrames CLI 0.10.69). To update them, run: npx hyperframes update"
+  }
+}

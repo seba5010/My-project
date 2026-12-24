@@ -1,0 +1,70 @@
+VillaDelChef.EditorTests.QaInventarioUiEditModeTests.InventoryAndBuild_HandleEscapeAndEventDrivenRefreshInSource
+    Expected: String containing "KeyCode.Escape"
+  But was:  "using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using VillaDelChef.Building;
+using VillaDelChef.Core;
+using VillaDelChef.Inventory;
+using VillaDelChef.Managers;
+using VillaDelChef.ScriptableObjects;
+
+namespace VillaDelChef.UI
+{
+    public class InventoryUI : MonoBehaviour
+    {
+        private static InventoryUI _instance;
+        public static InventoryUI Instance
+        {
+            get
+            {
+     
+VillaDelChef.EditorTests.TutorialUiEditModeTests.BannerRelocatesAroundTopAndBottomTargets_WithoutOverlappingClockPauseOrDock(1080.0f,2400.0f)
+  Miembro estático no encontrado: SaveManager.instance
+TearDown : Miembro estático no encontrado: SaveManager.instance
+VillaDelChef.EditorTests.TutorialUiEditModeTests.BannerRelocatesAroundTopAndBottomTargets_WithoutOverlappingClockPauseOrDock(720.0f,1280.0f)
+  Miembro estático no encontrado: SaveManager.instance
+TearDown : Miembro estático no encontrado: SaveManager.instance
+VillaDelChef.EditorTests.TutorialUiEditModeTests.BannerRelocatesAroundTopAndBottomTargets_WithoutOverlappingClockPauseOrDock(2400.0f,1080.0f)
+  Miembro estático no encontrado: SaveManager.instance
+TearDown : Miembro estático no encontrado: SaveManager.instance
+VillaDelChef.EditorTests.TutorialUiEditModeTests.BannerRelocatesAroundTopAndBottomTargets_WithoutOverlappingClockPauseOrDock(1280.0f,720.0f)
+  Miembro estático no encontrado: SaveManager.instance
+TearDown : Miembro estático no encontrado: SaveManager.instance
+VillaDelChef.EditorTests.TutorialUiEditModeTests.LowScaleFactor_TopAndBottomOffsetsScaleToClearHud
+  Miembro estático no encontrado: SaveManager.instance
+TearDown : Miembro estático no encontrado: SaveManager.instance
+VillaDelChef.EditorTests.TutorialUiEditModeTests.NextAndSkipButtons_ServeCustomerNotSkipped_SkipCompletesAndUnlocksExit
+  Miembro estático no encontrado: SaveManager.instance
+TearDown : Miembro estático no encontrado: SaveManager.instance
+VillaDelChef.EditorTests.TutorialUiEditModeTests.OrderBoardUI_ClosedByDefault_DoesNotBlockHudOrTutorial
+  TearDown : Miembro estático no encontrado: SaveManager.instance
+VillaDelChef.EditorTests.TutorialUiEditModeTests.RaycastHygiene_R20And461_InnerElementsNonBlocking_ButtonsClickable
+  Miembro estático no encontrado: SaveManager.instance
+TearDown : Miembro estático no encontrado: SaveManager.instance
+VillaDelChef.EditorTests.TutorialUiEditModeTests.SyncPhoneRaycastBlock_DisablesTutorialRaycastsWhilePhoneOpen
+  Miembro estático no encontrado: SaveManager.instance
+TearDown : Miembro estático no encontrado: SaveManager.instance
+VillaDelChef.EditorTests.TutorialUiEditModeTests.Texts_Min14Pt_AndNotTruncated_AcrossAllSteps(1080.0f,2400.0f,True)
+  Miembro estático no encontrado: SaveManager.instance
+TearDown : Miembro estático no encontrado: SaveManager.instance
+VillaDelChef.EditorTests.TutorialUiEditModeTests.Texts_Min14Pt_AndNotTruncated_AcrossAllSteps(720.0f,1280.0f,True)
+  Miembro estático no encontrado: SaveManager.instance
+TearDown : Miembro estático no encontrado: SaveManager.instance
+VillaDelChef.EditorTests.TutorialUiEditModeTests.Texts_Min14Pt_AndNotTruncated_AcrossAllSteps(2400.0f,1080.0f,True)
+  Miembro estático no encontrado: SaveManager.instance
+TearDown : Miembro estático no encontrado: SaveManager.instance
+VillaDelChef.EditorTests.TutorialUiEditModeTests.Texts_Min14Pt_AndNotTruncated_AcrossAllSteps(1280.0f,720.0f,True)
+  Miembro estático no encontrado: SaveManager.instance
+TearDown : Miembro estático no encontrado: SaveManager.instance
+VillaDelChef.EditorTests.TutorialUiEditModeTests.Texts_Min14Pt_AndNotTruncated_AcrossAllSteps(1920.0f,1080.0f,False)
+  Miembro estático no encontrado: SaveManager.instance
+TearDown : Miembro estático no encontrado: SaveManager.instance
+VillaDelChef.EditorTools.QaTransicionesEditModeTests.PauseMenuUI_SaveAndReturnToMenu_ResetsTimeScale_SavesAndHandlesMissingMenu
+    SaveAndReturnToMenu debe guardar la partida antes de intentar volver al menú.
+  Expected: True
+  But was:  False
+
+VillaDelChef.EditorTools.Tests.QaPrimerArranqueEditModeTests.SaveCorruptoOVacio_RecuperaSinExcepcion_YContinuarMinimoArrancaEnRestaurante
+    Expected: True
+  But was:  False

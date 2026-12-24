@@ -176,7 +176,7 @@ namespace VillaDelChef.Discovery
 
         public ExperimentEvaluation TryExperiment(IList<IngredientRequirement> selection, CookingMethod technique)
         {
-            if (processing || Time.unscaledTime < nextAllowedAttemptTime)
+            if (processing)
                 return new ExperimentEvaluation(ExperimentOutcome.InventarioInsuficiente, null, "Ya se está procesando otro experimento.");
             processing = true;
             try

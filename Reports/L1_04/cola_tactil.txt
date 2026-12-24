@@ -1,0 +1,2 @@
+02:06 inicia AUDIT_TACTIL intento 1
+02:16 termina AUDIT_TACTIL (exit=0)

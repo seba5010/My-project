@@ -140,7 +140,7 @@ namespace VillaDelChef.EditorTests
             Assert.IsTrue(File.Exists(phonePath));
             string src = File.ReadAllText(phonePath);
 
-            StringAssert.Contains("EscapeRouter.TryConsume(EscapePriority.Phone)", src);
+            StringAssert.Contains("EscapeRouter.TryConsume(EscapePriority.Phone", src);
             StringAssert.Contains("else if (currentView != View.Inicio) ShowHome();", src);
             StringAssert.Contains("else TogglePhone();", src);
         }

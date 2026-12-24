@@ -1,0 +1,3208 @@
+{
+    "experimentRecords": [],
+    "discoveredRecipeFragments": [],
+    "nicoCollectedMiracleFragmentIds": [],
+    "nicoThreeCrystalsCollarGranted": false,
+    "v8SocialMemory": [],
+    "saveVersion": 16,
+    "kitchenToolsOwned": [
+        "baking_set",
+        "chef_knife",
+        "colander",
+        "cutting_board",
+        "frying_pan",
+        "grater_peeler",
+        "hand_whisk",
+        "kitchen_scale",
+        "ladle",
+        "lidded_pot",
+        "measuring_set",
+        "mixing_bowls",
+        "rolling_pin",
+        "spatula_spoon",
+        "tongs"
+    ],
+    "kitchenToolUses": [],
+    "kitchenWasteCount": 0,
+    "coins": 269600,
+    "economyPriceVersion": 1,
+    "experience": 25,
+    "level": 1,
+    "reputation": 10,
+    "currentDay": 1,
+    "dayTimeSeconds": 486.6666564941406,
+    "gameTimeMinutes": 584,
+    "gameDay": 1,
+    "worldClockInitialized": true,
+    "dailyMenuSpecialRecipeIDs": [
+        "rec_pan_amasado",
+        "rec_hallulla"
+    ],
+    "hasStartedGame": false,
+    "starterItemsGranted": true,
+    "playerName": "",
+    "selectedPlayerCharacterID": "alex",
+    "selectedChefOutfit": 1,
+    "playerCharacterLocked": false,
+    "prologueCompleted": false,
+    "prologueStep": 0,
+    "selectedHelperCharacterID": "",
+    "helperChefOutfit": 2,
+    "helperIntroTriggered": false,
+    "helperSelectionSkipped": false,
+    "customersServedTotal": 0,
+    "restaurantOpen": true,
+    "merchantRelationships": [
+        {
+            "key": "elena",
+            "value": 0
+        },
+        {
+            "key": "bruno",
+            "value": 0
+        },
+        {
+            "key": "tomas",
+            "value": 0
+        },
+        {
+            "key": "marina",
+            "value": 0
+        },
+        {
+            "key": "amelia",
+            "value": 0
+        },
+        {
+            "key": "lucas",
+            "value": 0
+        },
+        {
+            "key": "sofia",
+            "value": 0
+        }
+    ],
+    "merchantStoryChapters": [
+        {
+            "key": "elena",
+            "value": 0
+        },
+        {
+            "key": "bruno",
+            "value": 0
+        },
+        {
+            "key": "tomas",
+            "value": 0
+        },
+        {
+            "key": "marina",
+            "value": 0
+        },
+        {
+            "key": "amelia",
+            "value": 0
+        },
+        {
+            "key": "lucas",
+            "value": 0
+        },
+        {
+            "key": "sofia",
+            "value": 0
+        }
+    ],
+    "playerAttitude": 0,
+    "inventory": [
+        {
+            "itemID": "ing_meat",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_bread",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_cheese",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_strawberry",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_potato",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_tomate_picado",
+            "amount": 4
+        },
+        {
+            "itemID": "ing_cebolla_picada",
+            "amount": 2
+        }
+    ],
+    "phoneShopOrders": [],
+    "phoneChatMessages": [],
+    "phoneCartItems": [],
+    "coldStorageInventory": [],
+    "storedPreparedDishes": [],
+    "perishableTrackers": [
+        {
+            "itemID": "ing_meat",
+            "freshnessTimerSeconds": 40.08576965332031,
+            "lastUpdateTimestampSeconds": 1798142882
+        },
+        {
+            "itemID": "ing_strawberry",
+            "freshnessTimerSeconds": 40.08576965332031,
+            "lastUpdateTimestampSeconds": 1798142882
+        },
+        {
+            "itemID": "ing_potato",
+            "freshnessTimerSeconds": 40.08576965332031,
+            "lastUpdateTimestampSeconds": 1798142882
+        },
+        {
+            "itemID": "ing_tomate_picado",
+            "freshnessTimerSeconds": 40.08576965332031,
+            "lastUpdateTimestampSeconds": 1798142882
+        },
+        {
+            "itemID": "ing_cebolla_picada",
+            "freshnessTimerSeconds": 40.08576965332031,
+            "lastUpdateTimestampSeconds": 1798142882
+        }
+    ],
+    "unlockedRecipes": [
+        "prep_asar_ing_carne_cerdo",
+        "prep_asar_ing_carne_pollo",
+        "prep_asar_ing_carne_vacuno",
+        "prep_asar_ing_cebolla",
+        "prep_asar_ing_choclo",
+        "prep_asar_ing_choclo_lavado",
+        "prep_asar_ing_meat",
+        "prep_asar_ing_potato",
+        "prep_asar_ing_salmon",
+        "prep_asar_ing_vienesa",
+        "prep_cocer_ing_carne_cerdo",
+        "prep_cocer_ing_carne_pollo",
+        "prep_cocer_ing_carne_vacuno",
+        "prep_cocer_ing_choclo",
+        "prep_cocer_ing_choclo_lavado",
+        "prep_cocer_ing_egg",
+        "prep_cocer_ing_meat",
+        "prep_cocer_ing_potato",
+        "prep_cocer_ing_salmon",
+        "prep_cocer_ing_vienesa",
+        "prep_elaborar_craft_caldo",
+        "prep_elaborar_craft_pino",
+        "prep_freir_ing_carne_cerdo",
+        "prep_freir_ing_carne_pollo",
+        "prep_freir_ing_carne_vacuno",
+        "prep_freir_ing_cebolla",
+        "prep_freir_ing_egg",
+        "prep_freir_ing_meat",
+        "prep_freir_ing_potato",
+        "prep_freir_ing_salmon",
+        "prep_freir_ing_vienesa",
+        "rec_bebida_frutilla",
+        "rec_bebida_mandarina",
+        "rec_bebida_manzana",
+        "rec_cafe",
+        "rec_completo_italiano",
+        "rec_ensalada_chilena",
+        "rec_fries",
+        "rec_hallulla",
+        "rec_lemon_pie",
+        "rec_pan_amasado",
+        "rec_pizza",
+        "rec_queque_chocolate",
+        "rec_ramen",
+        "rec_steak",
+        "rec_strawberry_cake",
+        "rec_sushi",
+        "rec_tacos",
+        "rec_te",
+        "rec_tostadas",
+        "rec_waffle"
+    ],
+    "hasSavedFurnitureLayout": true,
+    "starterLayoutInitialized": true,
+    "starterLayoutVersion": 1,
+    "placedFurniture": [
+        {
+            "furnitureID": "stove_01",
+            "gridX": 9,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "a1c4e8fb70d44134b0a90e1698d601ec",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "grill_01",
+            "gridX": 12,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "ffce8053eee04697a12b08d9b208c5d7",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_refrigerador",
+            "gridX": 19,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "17816f7f667f4a089469ac0f3de798c9",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_fregadero",
+            "gridX": 9,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "249ab1c4d1e54dd39130a021292ce1b3",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "counter_delivery",
+            "gridX": 20,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "9224332339e342d98e0041220f672f6e",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "table_wood",
+            "gridX": 11,
+            "gridY": 12,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "c1880ba36ecb415598c56c49d8ebab33",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 10,
+            "gridY": 13,
+            "rotationDegrees": 90,
+            "isDirty": false,
+            "instanceID": "4c28c7a35bca42fcb189cb9bfa7b4734",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 11,
+            "gridY": 14,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "63d0f0dfa40245449b0fcfb2d48eef3a",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 12,
+            "gridY": 14,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "29d214213a894f14ac5f41c4b5576d82",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 13,
+            "gridY": 13,
+            "rotationDegrees": 270,
+            "isDirty": false,
+            "instanceID": "0725f5dee24749a386386d5a58e86ec6",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "table_wood",
+            "gridX": 19,
+            "gridY": 12,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "b085a85df5784ceba1897879412b761d",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 21,
+            "gridY": 13,
+            "rotationDegrees": 270,
+            "isDirty": false,
+            "instanceID": "56bbf14df3c74e3389593282f42445a3",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 19,
+            "gridY": 14,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "99e64c9cf6b3406a8eee2ee78c036e99",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 20,
+            "gridY": 14,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "b1d2b4651e0546eb96c14999121c9399",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 18,
+            "gridY": 13,
+            "rotationDegrees": 90,
+            "isDirty": false,
+            "instanceID": "5e961432c245479283352a343ea7c256",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "table_wood",
+            "gridX": 11,
+            "gridY": 9,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "04ded903f7964e3190766dafc8d326e9",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 10,
+            "gridY": 9,
+            "rotationDegrees": 90,
+            "isDirty": false,
+            "instanceID": "9c29048f108f4496a7bbc6db1307bb4e",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 11,
+            "gridY": 8,
+            "rotationDegrees": 180,
+            "isDirty": false,
+            "instanceID": "8b1af8d03d9843be81c0537763f8fdb3",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 12,
+            "gridY": 8,
+            "rotationDegrees": 180,
+            "isDirty": false,
+            "instanceID": "6e9bab0148e64b72886a11d1eba1376b",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 13,
+            "gridY": 9,
+            "rotationDegrees": 270,
+            "isDirty": false,
+            "instanceID": "f7210b148a604208bc11442dec6a11eb",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "table_wood",
+            "gridX": 19,
+            "gridY": 9,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "c081b03dda9043ac90b0351264e671f9",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 21,
+            "gridY": 9,
+            "rotationDegrees": 270,
+            "isDirty": false,
+            "instanceID": "3ed697d2861d4587a8b5d3d153bc74f4",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 19,
+            "gridY": 8,
+            "rotationDegrees": 180,
+            "isDirty": false,
+            "instanceID": "91ba7c14e608461ca90973719b779fef",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 20,
+            "gridY": 8,
+            "rotationDegrees": 180,
+            "isDirty": false,
+            "instanceID": "9757eda37d0843c2b0fe837778a59368",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 18,
+            "gridY": 9,
+            "rotationDegrees": 90,
+            "isDirty": false,
+            "instanceID": "3aec641cca0e45a2a00ff644d8ec40df",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 4,
+            "gridY": 0,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "8a3bac5878304a01956637415ad267fb",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 18,
+            "gridY": 17,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "5357a79c1c6d4b23891cbdefbd48e570",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 8,
+            "gridY": 17,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "9662a3cda61442d7a58ad4b1c8069701",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 0,
+            "gridY": 0,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "bbcc692d9d9a4d158bb8b1225b7b101a",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 2,
+            "gridY": 0,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "d63b7f521d9441268f7dc87c280ca64a",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 13,
+            "gridY": 17,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "dc84f80a326749178214ccab80d35a4e",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_procesador",
+            "gridX": 11,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "b32f1a94bf6944d995c5f38620b4588e",
+            "surfaceHostID": "r15_1x1_5af274f8129a4b54a94564fdd5e0ec18",
+            "surfaceSlot": 0
+        },
+        {
+            "furnitureID": "station_mesaamasado",
+            "gridX": 14,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "62815b6850284990b34a966a18c156a7",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_molino",
+            "gridX": 21,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "115d28b2e40449b78134a9de56f47bd7",
+            "surfaceHostID": "r15_1x1_35ded888c741459d9095eb34ac52daa1",
+            "surfaceSlot": 0
+        },
+        {
+            "furnitureID": "plant_potted",
+            "gridX": 8,
+            "gridY": 15,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "3c7d059ca64946279f9000f45615158d",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "plant_potted",
+            "gridX": 22,
+            "gridY": 7,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "2e4c56f9a77643b78616e6347ae6f702",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "kitchen_worktop",
+            "gridX": 16,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "c9364da1b493436696b21ac3a32c62c0",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "kitchen_worktop",
+            "gridX": 16,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "a7bcc5c273244f29b90e164d53df2fe5",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "plant_potted",
+            "gridX": 8,
+            "gridY": 7,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "427530fa72d3481d90266159b280578a",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "plant_potted",
+            "gridX": 23,
+            "gridY": 15,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "769be00597ea44b99f6448573f6a8505",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_freidora",
+            "gridX": 11,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "101e34f5ab0d49cfb6335b51a4cd9f5c",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "kitchen_worktop_compact",
+            "gridX": 14,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "0f18db8a9ce74df0871040155cf6ecce",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_horno_industrial",
+            "gridX": 15,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "85ee3137c06348aaa865c3153aa80dfc",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "kitchen_worktop",
+            "gridX": 17,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "d46d411f45024f748dc3776e00ed1e2b",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_congelador",
+            "gridX": 18,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "8b779523a46c464cbf1569871a196439",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_microondas",
+            "gridX": 22,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "62e04d4fc5fd4e288f3ffbe8c36467b2",
+            "surfaceHostID": "r15_1x1_50bbd9a918e6432592fac8b18f6bf4cf",
+            "surfaceSlot": 0
+        },
+        {
+            "furnitureID": "kitchen_worktop",
+            "gridX": 11,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "r15_1x1_5af274f8129a4b54a94564fdd5e0ec18",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "kitchen_worktop",
+            "gridX": 21,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "r15_1x1_35ded888c741459d9095eb34ac52daa1",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "kitchen_worktop",
+            "gridX": 22,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "r15_1x1_50bbd9a918e6432592fac8b18f6bf4cf",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        }
+    ],
+    "pendingFurnitureToPlace": [],
+    "activeCookingStations": [],
+    "deliveryCounterDishes": [],
+    "kitchenCarriedDishes": [],
+    "waitingDiners": [],
+    "tableServings": [],
+    "surfaceSlotHosts": [],
+    "recipeMastery": [],
+    "cropPlots": [
+        {
+            "plotIndex": 3,
+            "gridX": 0,
+            "gridY": 0,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        },
+        {
+            "plotIndex": 4,
+            "gridX": 2,
+            "gridY": 0,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        },
+        {
+            "plotIndex": 5,
+            "gridX": 4,
+            "gridY": 0,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        },
+        {
+            "plotIndex": 2,
+            "gridX": 18,
+            "gridY": 17,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        },
+        {
+            "plotIndex": 0,
+            "gridX": 8,
+            "gridY": 17,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        },
+        {
+            "plotIndex": 1,
+            "gridX": 13,
+            "gridY": 17,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        }
+    ],
+    "quests": [
+        {
+            "questID": "daily_01_serve_3",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "daily_02_earn_5000",
+            "currentProgress": 10235,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "daily_03_cook_completo",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_amelia_kitchen",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_serve_burgers",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "story_01_abrir",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        }
+    ],
+    "pinnedQuestID": "",
+    "dailyQuestsDay": 1,
+    "dailyQuestIDs": [
+        "daily_02_earn_5000",
+        "daily_03_cook_completo",
+        "daily_01_serve_3"
+    ],
+    "dailyCompletedQuestIDs": [],
+    "dailyStreak": 0,
+    "lastDailyStreakDay": 0,
+    "dailyBonusClaimedToday": false,
+    "vendors": [],
+    "applianceJobs": [],
+    "craftingStations": [
+        {
+            "instanceID": "62815b6850284990b34a966a18c156a7",
+            "stationID": "craft_station_0",
+            "stationType": "MesaAmasado",
+            "totalDuration": 0.0,
+            "gridX": 14,
+            "gridY": 5,
+            "currentCraftID": "",
+            "remainingTime": 0.0,
+            "isReadyToCollect": false,
+            "isBurnt": false,
+            "readyElapsed": 0.0,
+            "collectionGraceSeconds": 60.0,
+            "craftFinishTimestampSeconds": 0,
+            "craftStartTimestampSeconds": 0
+        },
+        {
+            "instanceID": "b32f1a94bf6944d995c5f38620b4588e",
+            "stationID": "craft_station_1",
+            "stationType": "Procesador",
+            "totalDuration": 0.0,
+            "gridX": 11,
+            "gridY": 5,
+            "currentCraftID": "",
+            "remainingTime": 0.0,
+            "isReadyToCollect": false,
+            "isBurnt": false,
+            "readyElapsed": 0.0,
+            "collectionGraceSeconds": 60.0,
+            "craftFinishTimestampSeconds": 0,
+            "craftStartTimestampSeconds": 0
+        },
+        {
+            "instanceID": "115d28b2e40449b78134a9de56f47bd7",
+            "stationID": "craft_station_2",
+            "stationType": "Molino",
+            "totalDuration": 0.0,
+            "gridX": 21,
+            "gridY": 5,
+            "currentCraftID": "",
+            "remainingTime": 0.0,
+            "isReadyToCollect": false,
+            "isBurnt": false,
+            "readyElapsed": 0.0,
+            "collectionGraceSeconds": 60.0,
+            "craftFinishTimestampSeconds": 0,
+            "craftStartTimestampSeconds": 0
+        }
+    ],
+    "unlockedExpansions": [],
+    "cashPending": 0,
+    "bankPending": 5635,
+    "bankMovements": [
+        {
+            "day": 1,
+            "label": "Pago de Seba",
+            "amount": 5635
+        }
+    ],
+    "lastReceiptNumber": 2,
+    "receipts": [
+        {
+            "number": 2,
+            "day": 1,
+            "customer": "Seba",
+            "leader": "Seba",
+            "groupId": "",
+            "people": 1,
+            "lines": [
+                {
+                    "dish": "Cazuela",
+                    "quantity": 1,
+                    "amount": 5250
+                }
+            ],
+            "tip": 500,
+            "fee": 115,
+            "total": 5750,
+            "card": true
+        },
+        {
+            "number": 1,
+            "day": 1,
+            "customer": "Millaray y Seba",
+            "leader": "Millaray",
+            "groupId": "qa",
+            "people": 2,
+            "lines": [
+                {
+                    "dish": "Completo italiano",
+                    "quantity": 1,
+                    "amount": 3050
+                },
+                {
+                    "dish": "Ensalada Chilena Fresca",
+                    "quantity": 1,
+                    "amount": 950
+                }
+            ],
+            "tip": 400,
+            "fee": 0,
+            "total": 4400,
+            "card": false
+        }
+    ],
+    "currentSeason": "",
+    "seasonProgress": 0.0,
+    "dayOfSeason": 0,
+    "claimedSeasonalEventRewards": [],
+    "currentSceneName": "",
+    "hasExteriorPosition": false,
+    "exteriorPosX": 0.0,
+    "exteriorPosY": 0.0,
+    "exteriorPosZ": 0.0,
+    "tutorialCompleted": true,
+    "tutorialStep": 5,
+    "lastSaveTimestampSeconds": 1798142882,
+    "targetFrameRate": 60,
+    "musicVolume": 1.0,
+    "sfxVolume": 1.0,
+    "storyEpisodes": [
+        {
+            "key": "vdc_story_001",
+            "value": {
+                "story_id": "vdc_story_001",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_002",
+            "value": {
+                "story_id": "vdc_story_002",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_003",
+            "value": {
+                "story_id": "vdc_story_003",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_004",
+            "value": {
+                "story_id": "vdc_story_004",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_005",
+            "value": {
+                "story_id": "vdc_story_005",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_006",
+            "value": {
+                "story_id": "vdc_story_006",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_007",
+            "value": {
+                "story_id": "vdc_story_007",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_008",
+            "value": {
+                "story_id": "vdc_story_008",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_009",
+            "value": {
+                "story_id": "vdc_story_009",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_010",
+            "value": {
+                "story_id": "vdc_story_010",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_011",
+            "value": {
+                "story_id": "vdc_story_011",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_012",
+            "value": {
+                "story_id": "vdc_story_012",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_013",
+            "value": {
+                "story_id": "vdc_story_013",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_014",
+            "value": {
+                "story_id": "vdc_story_014",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_015",
+            "value": {
+                "story_id": "vdc_story_015",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_016",
+            "value": {
+                "story_id": "vdc_story_016",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_017",
+            "value": {
+                "story_id": "vdc_story_017",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_018",
+            "value": {
+                "story_id": "vdc_story_018",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_019",
+            "value": {
+                "story_id": "vdc_story_019",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_020",
+            "value": {
+                "story_id": "vdc_story_020",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_021",
+            "value": {
+                "story_id": "vdc_story_021",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_022",
+            "value": {
+                "story_id": "vdc_story_022",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_023",
+            "value": {
+                "story_id": "vdc_story_023",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_024",
+            "value": {
+                "story_id": "vdc_story_024",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_025",
+            "value": {
+                "story_id": "vdc_story_025",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_026",
+            "value": {
+                "story_id": "vdc_story_026",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_027",
+            "value": {
+                "story_id": "vdc_story_027",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_028",
+            "value": {
+                "story_id": "vdc_story_028",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_029",
+            "value": {
+                "story_id": "vdc_story_029",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_030",
+            "value": {
+                "story_id": "vdc_story_030",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_031",
+            "value": {
+                "story_id": "vdc_story_031",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_032",
+            "value": {
+                "story_id": "vdc_story_032",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_033",
+            "value": {
+                "story_id": "vdc_story_033",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_034",
+            "value": {
+                "story_id": "vdc_story_034",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_035",
+            "value": {
+                "story_id": "vdc_story_035",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_036",
+            "value": {
+                "story_id": "vdc_story_036",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_037",
+            "value": {
+                "story_id": "vdc_story_037",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_038",
+            "value": {
+                "story_id": "vdc_story_038",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_039",
+            "value": {
+                "story_id": "vdc_story_039",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_040",
+            "value": {
+                "story_id": "vdc_story_040",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        }
+    ],
+    "storyServiceSchemaVersion": 1,
+    "campaignState": "NotStarted",
+    "campaignObjectives": [
+        {
+            "chapterID": "CH01",
+            "objectiveID": "OBJ_01",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH01",
+            "objectiveID": "OBJ_02",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH02",
+            "objectiveID": "OBJ_03",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH02",
+            "objectiveID": "OBJ_04",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH03",
+            "objectiveID": "OBJ_05",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH03",
+            "objectiveID": "OBJ_06",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH04",
+            "objectiveID": "OBJ_07",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH04",
+            "objectiveID": "OBJ_08",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH05",
+            "objectiveID": "OBJ_09",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH05",
+            "objectiveID": "OBJ_10",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH06",
+            "objectiveID": "OBJ_11",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH06",
+            "objectiveID": "OBJ_12",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH07",
+            "objectiveID": "OBJ_13",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH07",
+            "objectiveID": "OBJ_14",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH08",
+            "objectiveID": "OBJ_15",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH08",
+            "objectiveID": "OBJ_16",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH09",
+            "objectiveID": "OBJ_17",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH09",
+            "objectiveID": "OBJ_18",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH10",
+            "objectiveID": "OBJ_19",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH10",
+            "objectiveID": "OBJ_20",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH11",
+            "objectiveID": "OBJ_21",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH11",
+            "objectiveID": "OBJ_22",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH12",
+            "objectiveID": "OBJ_23",
+            "current": 0,
+            "isCompleted": false
+        },
+        {
+            "chapterID": "CH12",
+            "objectiveID": "OBJ_24",
+            "current": 0,
+            "isCompleted": false
+        }
+    ],
+    "unlockedMiracles": [
+        "milagro_enfoque_total"
+    ],
+    "miraclePoints": 0,
+    "equippedMiracleID": "milagro_enfoque_total",
+    "regularCustomers": [],
+    "chefSpecialState": {
+        "selectedRecipeId": "",
+        "selectionDay": 0,
+        "autoHighlightedRecipeIds": []
+    },
+    "miseEnPlacePlan": {
+        "planGeneratedDay": 0,
+        "shiftStartMinutes": 540,
+        "shiftEndMinutes": 1380,
+        "targetRecipeIds": [],
+        "preparableStages": [],
+        "requiredIngredients": [],
+        "missingIngredients": [],
+        "assignedWorkerId": ""
+    },
+    "notebookPages": [],
+    "reviews": [],
+    "villageMessages": [],
+    "restaurantIdentity": {
+        "dominantStyle": 4,
+        "title": "Casona Gastronómica de Vicuña",
+        "unlockedDecorIds": [],
+        "serializedMetrics": []
+    },
+    "workerPolicies": [],
+    "workerBlockReasons": [],
+    "communityShiftCountDay": 0,
+    "communityShiftServedToday": 0,
+    "communityShiftCompletedDay": 0,
+    "radioHeadlines": [],
+    "radioNotifiedFlags": [],
+    "albumPostals": [],
+    "albumNotifiedFlags": [],
+    "calificacionesCliente": [],
+    "calificacionPromedio": -1.0,
+    "campañaCompletada": false,
+    "campañaGlobalCompletada": false,
+    "capitulosDesbloqueados": -1,
+    "categoriasDecoracion": [],
+    "ch01CoinsEarned": -1,
+    "ch01Completed": false,
+    "ch01ServicesServed": -1,
+    "ch02ClientsServed": -1,
+    "ch02RecipesCooked": -1,
+    "ch02Unlocked": false,
+    "ch03Unlocked": true,
+    "ch04Unlocked": false,
+    "ch05Unlocked": false,
+    "ch06Unlocked": false,
+    "ch07Unlocked": false,
+    "ch08Unlocked": false,
+    "ch09Unlocked": true,
+    "ch10Unlocked": false,
+    "ch11Unlocked": false,
+    "ch12Unlocked": false,
+    "ch13Unlocked": false,
+    "ch14Unlocked": false,
+    "ch15Unlocked": false,
+    "ch16Unlocked": false,
+    "ch17Unlocked": false,
+    "ch18Unlocked": false,
+    "ch19Unlocked": false,
+    "ch20Unlocked": false,
+    "ch21Unlocked": false,
+    "ch22Unlocked": false,
+    "ch23Unlocked": false,
+    "ch24Unlocked": false,
+    "clientesUnicosAtendidos": -1,
+    "definicionesLogros": [
+        {
+            "nombreLogro": "Cocinero Novato",
+            "descripcionLogro": "Servir 10 platos",
+            "tipoLogro": 0,
+            "progresoActual": 0,
+            "progresoRequerido": 10,
+            "desbloqueado": false,
+            "recompensaOro": 50,
+            "recompensaXP": 25
+        },
+        {
+            "nombreLogro": "Cocinero Experto",
+            "descripcionLogro": "Servir 50 platos",
+            "tipoLogro": 0,
+            "progresoActual": 0,
+            "progresoRequerido": 50,
+            "desbloqueado": false,
+            "recompensaOro": 200,
+            "recompensaXP": 100
+        },
+        {
+            "nombreLogro": "Maestro Chef",
+            "descripcionLogro": "Servir 100 platos",
+            "tipoLogro": 0,
+            "progresoActual": 0,
+            "progresoRequerido": 100,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        },
+        {
+            "nombreLogro": "Repartidor de Sabores",
+            "descripcionLogro": "Cocinar 5 recetas diferentes",
+            "tipoLogro": 1,
+            "progresoActual": 0,
+            "progresoRequerido": 5,
+            "desbloqueado": false,
+            "recompensaOro": 75,
+            "recompensaXP": 35
+        },
+        {
+            "nombreLogro": "Gourmet",
+            "descripcionLogro": "Cocinar 20 recetas diferentes",
+            "tipoLogro": 1,
+            "progresoActual": 0,
+            "progresoRequerido": 20,
+            "desbloqueado": false,
+            "recompensaOro": 300,
+            "recompensaXP": 150
+        },
+        {
+            "nombreLogro": "Amable Anfitrión",
+            "descripcionLogro": "Atender 20 clientes",
+            "tipoLogro": 2,
+            "progresoActual": 0,
+            "progresoRequerido": 20,
+            "desbloqueado": false,
+            "recompensaOro": 100,
+            "recompensaXP": 50
+        },
+        {
+            "nombreLogro": "Emprendedor",
+            "descripcionLogro": "Atender 100 clientes",
+            "tipoLogro": 2,
+            "progresoActual": 0,
+            "progresoRequerido": 100,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        },
+        {
+            "nombreLogro": "Principiante Empresario",
+            "descripcionLogro": "Ganar 1,000 oro",
+            "tipoLogro": 3,
+            "progresoActual": 0,
+            "progresoRequerido": 1000,
+            "desbloqueado": false,
+            "recompensaOro": 0,
+            "recompensaXP": 100
+        },
+        {
+            "nombreLogro": "Millonario",
+            "descripcionLogro": "Ganar 10,000 oro",
+            "tipoLogro": 3,
+            "progresoActual": 0,
+            "progresoRequerido": 10000,
+            "desbloqueado": false,
+            "recompensaOro": 0,
+            "recompensaXP": 500
+        },
+        {
+            "nombreLogro": "Nivel 5",
+            "descripcionLogro": "Alcanzar el nivel 5",
+            "tipoLogro": 4,
+            "progresoActual": 0,
+            "progresoRequerido": 5,
+            "desbloqueado": false,
+            "recompensaOro": 100,
+            "recompensaXP": 50
+        },
+        {
+            "nombreLogro": "Nivel 25",
+            "descripcionLogro": "Alcanzar el nivel 25",
+            "tipoLogro": 4,
+            "progresoActual": 0,
+            "progresoRequerido": 25,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        },
+        {
+            "nombreLogro": "Principiante",
+            "descripcionLogro": "Completar 5 misiones",
+            "tipoLogro": 5,
+            "progresoActual": 0,
+            "progresoRequerido": 5,
+            "desbloqueado": false,
+            "recompensaOro": 150,
+            "recompensaXP": 75
+        },
+        {
+            "nombreLogro": "Campeón",
+            "descripcionLogro": "Completar 15 misiones",
+            "tipoLogro": 5,
+            "progresoActual": 0,
+            "progresoRequerido": 15,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        },
+        {
+            "nombreLogro": "Critico Amable",
+            "descripcionLogro": "Recibir 5 reseñas positivas",
+            "tipoLogro": 6,
+            "progresoActual": 0,
+            "progresoRequerido": 5,
+            "desbloqueado": false,
+            "recompensaOro": 75,
+            "recompensaXP": 35
+        },
+        {
+            "nombreLogro": "Influencer",
+            "descripcionLogro": "Recibir 20 reseñas positivas",
+            "tipoLogro": 6,
+            "progresoActual": 0,
+            "progresoRequerido": 20,
+            "desbloqueado": false,
+            "recompensaOro": 300,
+            "recompensaXP": 150
+        },
+        {
+            "nombreLogro": "Abastecedor",
+            "descripcionLogro": "Comprar 10 ingredientes diferentes",
+            "tipoLogro": 7,
+            "progresoActual": 0,
+            "progresoRequerido": 10,
+            "desbloqueado": false,
+            "recompensaOro": 100,
+            "recompensaXP": 50
+        },
+        {
+            "nombreLogro": "Gourmet Max",
+            "descripcionLogro": "Comprar 30 ingredientes diferentes",
+            "tipoLogro": 7,
+            "progresoActual": 0,
+            "progresoRequerido": 30,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        }
+    ],
+    "estacionActual": 1,
+    "estrellasFinales": -1,
+    "eventosEstacionalesActivados": 1,
+    "experienciaActual": -1,
+    "experienciaSiguienteNivel": -1,
+    "finalesPosibles": [],
+    "frenzyActivations": -1,
+    "frenzyHistory": [],
+    "goldDuringFrenzy": -1,
+    "helperHistory": [],
+    "helperOrdersServed": -1,
+    "helperServiceTime": -1.0,
+    "helperSkillsIndex": -1,
+    "historialClientes": [],
+    "historialColocaciones": [],
+    "historialElementos": [],
+    "historialEventos": [
+        {
+            "fechaActivacion": "24/12/2026 17:07",
+            "estacion": 1,
+            "eventoNombre": "Fiesta de Mediodía",
+            "completado": false,
+            "recompensaOro": 150
+        }
+    ],
+    "historialGuardados": [],
+    "historialPedidos": [],
+    "historialRecetas": [],
+    "historialReproduccion": [],
+    "historialReseñas": [],
+    "historialServicios": [],
+    "historialTutoriales": [],
+    "hitosDesbloqueados": [],
+    "ingredientesCriticos": [
+        "bread",
+        "tomate_picado"
+    ],
+    "ingredientsInStock": 15,
+    "ingredientStockLevels": 0,
+    "listaMisiones": [
+        {
+            "instanceID": 1099511652834
+        },
+        {
+            "instanceID": 1099511652835
+        },
+        {
+            "instanceID": 1099511652836
+        },
+        {
+            "instanceID": 3298534909124
+        }
+    ],
+    "miniJuegosDisponibles": [
+        {
+            "nombreMiniJuego": "Timing de Fuego",
+            "descripcionMiniJuego": "Detener el temporizador en la zona verde",
+            "tipoMiniJuego": 0,
+            "desbloqueado": false,
+            "puntuacionActual": 0,
+            "puntuacionRequerida": 3,
+            "recompensaOro": 50,
+            "recompensaXP": 25
+        },
+        {
+            "nombreMiniJuego": "Memoria de Ingredientes",
+            "descripcionMiniJuego": "Recuerda la secuencia de ingredientes",
+            "tipoMiniJuego": 1,
+            "desbloqueado": false,
+            "puntuacionActual": 0,
+            "puntuacionRequerida": 3,
+            "recompensaOro": 75,
+            "recompensaXP": 35
+        },
+        {
+            "nombreMiniJuego": "Puzzle de Platos",
+            "descripcionMiniJuego": "Completa el puzzle de la receta",
+            "tipoMiniJuego": 2,
+            "desbloqueado": false,
+            "puntuacionActual": 0,
+            "puntuacionRequerida": 3,
+            "recompensaOro": 100,
+            "recompensaXP": 50
+        },
+        {
+            "nombreMiniJuego": "Cocina Rápida",
+            "descripcionMiniJuego": "Prepara el plato antes de que se queme",
+            "tipoMiniJuego": 3,
+            "desbloqueado": false,
+            "puntuacionActual": 0,
+            "puntuacionRequerida": 3,
+            "recompensaOro": 125,
+            "recompensaXP": 60
+        }
+    ],
+    "nivelActual": -1,
+    "ordersCompletedWithIngredients": 0,
+    "pasosTutorialActual": [],
+    "pedidosEnColaActual": -1,
+    "progresoGeneral": -1.0,
+    "puntuacionFinalTotal": -1,
+    "recetasMaestria5Estrellas": -1,
+    "reputacionEstrellas": -1,
+    "reputacionPuntos": -1,
+    "reseñasNegativas": -1,
+    "reseñasNeutrales": -1,
+    "reseñasPositivas": -1,
+    "stockTotalAcumulado": 31,
+    "suppliersVisited": 3,
+    "tiempoMaximoEspera": -1.0,
+    "tiposPersonalidad": [],
+    "totalClientesAtendidos": -1,
+    "totalClientesServidos": -1,
+    "totalColocacionesFallidas": -1,
+    "totalElementosDecoracion": -1,
+    "totalFrenzyDurationMinutes": -1.0,
+    "totalIngredientesDiferentes": 7,
+    "totalLogrosDesbloqueados": -1,
+    "totalMiniJuegosGanados": -1,
+    "totalMiniJuegosJugados": -1,
+    "totalMisionesActivas": 4,
+    "totalMisionesCompletadas": 0,
+    "totalMueblesColocados": -1,
+    "totalNivelesCompletados": -1,
+    "totalPartidasGuardadas": -1,
+    "totalPedidosProcesados": -1,
+    "totalPistasMusica": -1,
+    "totalPlatosCampaña": -1,
+    "totalPlatosServidos": -1,
+    "totalPropinas": -1,
+    "totalRecetasDesbloqueadas": -1,
+    "totalReseñas": -1,
+    "totalSFX": -1,
+    "totalTutorialesCompletados": -1,
+    "tutorialActualIndex": -1,
+    "ultimaRanuraUsada": -1,
+    "ultimoDiaRegistro": -1,
+    "usarCompresion": false,
+    "versio": 0,
+    "volumenMusica": -1.0,
+    "volumenSFX": -1.0,
+    "completedObjectives": [],
+    "activeMerchants": [],
+    "campanaGlobalCompletada": false,
+    "recipeBookFavorites": [],
+    "serializedMerchantRelationships": [
+        {
+            "key": "elena",
+            "value": 0
+        },
+        {
+            "key": "bruno",
+            "value": 0
+        },
+        {
+            "key": "tomas",
+            "value": 0
+        },
+        {
+            "key": "marina",
+            "value": 0
+        },
+        {
+            "key": "amelia",
+            "value": 0
+        },
+        {
+            "key": "lucas",
+            "value": 0
+        },
+        {
+            "key": "sofia",
+            "value": 0
+        }
+    ],
+    "serializedMerchantStoryChapters": [
+        {
+            "key": "elena",
+            "value": 0
+        },
+        {
+            "key": "bruno",
+            "value": 0
+        },
+        {
+            "key": "tomas",
+            "value": 0
+        },
+        {
+            "key": "marina",
+            "value": 0
+        },
+        {
+            "key": "amelia",
+            "value": 0
+        },
+        {
+            "key": "lucas",
+            "value": 0
+        },
+        {
+            "key": "sofia",
+            "value": 0
+        }
+    ],
+    "serializedStoryEpisodes": [
+        {
+            "key": "vdc_story_001",
+            "value": {
+                "story_id": "vdc_story_001",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_002",
+            "value": {
+                "story_id": "vdc_story_002",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_003",
+            "value": {
+                "story_id": "vdc_story_003",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_004",
+            "value": {
+                "story_id": "vdc_story_004",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_005",
+            "value": {
+                "story_id": "vdc_story_005",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_006",
+            "value": {
+                "story_id": "vdc_story_006",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_007",
+            "value": {
+                "story_id": "vdc_story_007",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_008",
+            "value": {
+                "story_id": "vdc_story_008",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_009",
+            "value": {
+                "story_id": "vdc_story_009",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_010",
+            "value": {
+                "story_id": "vdc_story_010",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_011",
+            "value": {
+                "story_id": "vdc_story_011",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_012",
+            "value": {
+                "story_id": "vdc_story_012",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_013",
+            "value": {
+                "story_id": "vdc_story_013",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_014",
+            "value": {
+                "story_id": "vdc_story_014",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_015",
+            "value": {
+                "story_id": "vdc_story_015",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_016",
+            "value": {
+                "story_id": "vdc_story_016",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_017",
+            "value": {
+                "story_id": "vdc_story_017",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_018",
+            "value": {
+                "story_id": "vdc_story_018",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_019",
+            "value": {
+                "story_id": "vdc_story_019",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_020",
+            "value": {
+                "story_id": "vdc_story_020",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_021",
+            "value": {
+                "story_id": "vdc_story_021",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_022",
+            "value": {
+                "story_id": "vdc_story_022",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_023",
+            "value": {
+                "story_id": "vdc_story_023",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_024",
+            "value": {
+                "story_id": "vdc_story_024",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_025",
+            "value": {
+                "story_id": "vdc_story_025",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_026",
+            "value": {
+                "story_id": "vdc_story_026",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_027",
+            "value": {
+                "story_id": "vdc_story_027",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_028",
+            "value": {
+                "story_id": "vdc_story_028",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_029",
+            "value": {
+                "story_id": "vdc_story_029",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_030",
+            "value": {
+                "story_id": "vdc_story_030",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_031",
+            "value": {
+                "story_id": "vdc_story_031",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_032",
+            "value": {
+                "story_id": "vdc_story_032",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_033",
+            "value": {
+                "story_id": "vdc_story_033",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_034",
+            "value": {
+                "story_id": "vdc_story_034",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_035",
+            "value": {
+                "story_id": "vdc_story_035",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_036",
+            "value": {
+                "story_id": "vdc_story_036",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_037",
+            "value": {
+                "story_id": "vdc_story_037",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_038",
+            "value": {
+                "story_id": "vdc_story_038",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_039",
+            "value": {
+                "story_id": "vdc_story_039",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        },
+        {
+            "key": "vdc_story_040",
+            "value": {
+                "story_id": "vdc_story_040",
+                "version": 1,
+                "status": 0,
+                "current_order_id": "",
+                "rewardClaimed": false,
+                "startedTimestampSeconds": 0,
+                "completedTimestampSeconds": 0,
+                "currentDialogueIndex": 0,
+                "flagKeys": [],
+                "flagValues": []
+            }
+        }
+    ],
+    "serializedRegularCustomers": [],
+    "serializedNotebookPages": [],
+    "serializedWorkerPolicies": [],
+    "serializedWorkerBlockReasons": [],
+    "serializedCharacterAffinityScores": [],
+    "serializedClientesPorPersonalidad": [],
+    "serializedElementosPorCategoria": [],
+    "serializedIngredientStockDictionary": [
+        {
+            "key": "ing_meat",
+            "value": 5
+        },
+        {
+            "key": "ing_bread",
+            "value": 5
+        },
+        {
+            "key": "ing_cheese",
+            "value": 5
+        }
+    ],
+    "serializedOcupacionGrilla": [
+        {
+            "key": "celda_0",
+            "value": false
+        },
+        {
+            "key": "celda_1",
+            "value": false
+        },
+        {
+            "key": "celda_2",
+            "value": false
+        },
+        {
+            "key": "celda_3",
+            "value": false
+        },
+        {
+            "key": "celda_4",
+            "value": false
+        },
+        {
+            "key": "celda_5",
+            "value": false
+        },
+        {
+            "key": "celda_6",
+            "value": false
+        },
+        {
+            "key": "celda_7",
+            "value": false
+        },
+        {
+            "key": "celda_8",
+            "value": false
+        },
+        {
+            "key": "celda_9",
+            "value": false
+        },
+        {
+            "key": "celda_10",
+            "value": false
+        },
+        {
+            "key": "celda_11",
+            "value": false
+        },
+        {
+            "key": "celda_12",
+            "value": false
+        },
+        {
+            "key": "celda_13",
+            "value": false
+        },
+        {
+            "key": "celda_14",
+            "value": false
+        },
+        {
+            "key": "celda_15",
+            "value": false
+        },
+        {
+            "key": "celda_16",
+            "value": false
+        },
+        {
+            "key": "celda_17",
+            "value": false
+        },
+        {
+            "key": "celda_18",
+            "value": false
+        },
+        {
+            "key": "celda_19",
+            "value": false
+        },
+        {
+            "key": "celda_20",
+            "value": false
+        },
+        {
+            "key": "celda_21",
+            "value": false
+        },
+        {
+            "key": "celda_22",
+            "value": false
+        },
+        {
+            "key": "celda_23",
+            "value": false
+        },
+        {
+            "key": "celda_24",
+            "value": false
+        },
+        {
+            "key": "celda_25",
+            "value": false
+        },
+        {
+            "key": "celda_26",
+            "value": false
+        },
+        {
+            "key": "celda_27",
+            "value": false
+        },
+        {
+            "key": "celda_28",
+            "value": false
+        },
+        {
+            "key": "celda_29",
+            "value": false
+        },
+        {
+            "key": "celda_30",
+            "value": false
+        },
+        {
+            "key": "celda_31",
+            "value": false
+        },
+        {
+            "key": "celda_32",
+            "value": false
+        },
+        {
+            "key": "celda_33",
+            "value": false
+        },
+        {
+            "key": "celda_34",
+            "value": false
+        },
+        {
+            "key": "celda_35",
+            "value": false
+        },
+        {
+            "key": "celda_36",
+            "value": false
+        },
+        {
+            "key": "celda_37",
+            "value": false
+        },
+        {
+            "key": "celda_38",
+            "value": false
+        },
+        {
+            "key": "celda_39",
+            "value": false
+        },
+        {
+            "key": "celda_40",
+            "value": false
+        },
+        {
+            "key": "celda_41",
+            "value": false
+        },
+        {
+            "key": "celda_42",
+            "value": false
+        },
+        {
+            "key": "celda_43",
+            "value": false
+        },
+        {
+            "key": "celda_44",
+            "value": false
+        },
+        {
+            "key": "celda_45",
+            "value": false
+        },
+        {
+            "key": "celda_46",
+            "value": false
+        },
+        {
+            "key": "celda_47",
+            "value": false
+        },
+        {
+            "key": "celda_48",
+            "value": false
+        },
+        {
+            "key": "celda_49",
+            "value": false
+        },
+        {
+            "key": "celda_50",
+            "value": false
+        },
+        {
+            "key": "celda_51",
+            "value": false
+        },
+        {
+            "key": "celda_52",
+            "value": false
+        },
+        {
+            "key": "celda_53",
+            "value": false
+        },
+        {
+            "key": "celda_54",
+            "value": false
+        },
+        {
+            "key": "celda_55",
+            "value": false
+        },
+        {
+            "key": "celda_56",
+            "value": false
+        },
+        {
+            "key": "celda_57",
+            "value": false
+        },
+        {
+            "key": "celda_58",
+            "value": false
+        },
+        {
+            "key": "celda_59",
+            "value": false
+        },
+        {
+            "key": "celda_60",
+            "value": false
+        },
+        {
+            "key": "celda_61",
+            "value": false
+        },
+        {
+            "key": "celda_62",
+            "value": false
+        },
+        {
+            "key": "celda_63",
+            "value": false
+        },
+        {
+            "key": "celda_64",
+            "value": false
+        },
+        {
+            "key": "celda_65",
+            "value": false
+        },
+        {
+            "key": "celda_66",
+            "value": false
+        },
+        {
+            "key": "celda_67",
+            "value": false
+        },
+        {
+            "key": "celda_68",
+            "value": false
+        },
+        {
+            "key": "celda_69",
+            "value": false
+        },
+        {
+            "key": "celda_70",
+            "value": false
+        },
+        {
+            "key": "celda_71",
+            "value": false
+        },
+        {
+            "key": "celda_72",
+            "value": false
+        },
+        {
+            "key": "celda_73",
+            "value": false
+        },
+        {
+            "key": "celda_74",
+            "value": false
+        },
+        {
+            "key": "celda_75",
+            "value": false
+        },
+        {
+            "key": "celda_76",
+            "value": false
+        },
+        {
+            "key": "celda_77",
+            "value": false
+        },
+        {
+            "key": "celda_78",
+            "value": false
+        },
+        {
+            "key": "celda_79",
+            "value": false
+        },
+        {
+            "key": "celda_80",
+            "value": false
+        },
+        {
+            "key": "celda_81",
+            "value": false
+        },
+        {
+            "key": "celda_82",
+            "value": false
+        },
+        {
+            "key": "celda_83",
+            "value": false
+        },
+        {
+            "key": "celda_84",
+            "value": false
+        },
+        {
+            "key": "celda_85",
+            "value": false
+        },
+        {
+            "key": "celda_86",
+            "value": false
+        },
+        {
+            "key": "celda_87",
+            "value": false
+        },
+        {
+            "key": "celda_88",
+            "value": false
+        },
+        {
+            "key": "celda_89",
+            "value": false
+        },
+        {
+            "key": "celda_90",
+            "value": false
+        },
+        {
+            "key": "celda_91",
+            "value": false
+        },
+        {
+            "key": "celda_92",
+            "value": false
+        },
+        {
+            "key": "celda_93",
+            "value": false
+        },
+        {
+            "key": "celda_94",
+            "value": false
+        },
+        {
+            "key": "celda_95",
+            "value": false
+        },
+        {
+            "key": "celda_96",
+            "value": false
+        },
+        {
+            "key": "celda_97",
+            "value": false
+        },
+        {
+            "key": "celda_98",
+            "value": false
+        },
+        {
+            "key": "celda_99",
+            "value": false
+        }
+    ],
+    "serializedRecetasMetaPorCategoria": [],
+    "serializedRecetasPorCategoria": []
+}

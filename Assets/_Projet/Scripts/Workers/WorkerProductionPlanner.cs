@@ -50,7 +50,7 @@ namespace VillaDelChef.Workers
             foreach (var recipe in waitingRecipes)
             {
                 if (recipe == null || !ProductionRecipeValidation.Valid(recipe)) continue;
-                if (IsDishAlreadyHandled(recipe)) continue;
+                if (IsOrderCovered(recipe, waitingRecipes)) continue;
 
                 // Ruta A: elaborar el plato del pedido en un electrodoméstico (bebidas, panes, café...).
                 if (TryCraftDish(actor, recipe, 0, new HashSet<string>())) return true;
@@ -311,10 +311,24 @@ namespace VillaDelChef.Workers
 
         // --- Consultas de estado ----------------------------------------------------------------
 
-        private static bool IsDishAlreadyHandled(RecipeSO dish)
+        /// <summary>Los platos listos o en marcha alcanzan para todos los que pidieron esta receta.</summary>
+        internal static bool IsOrderCovered(RecipeSO dish, List<RecipeSO> waitingRecipes)
         {
+            int requested = 0;
+            foreach (var recipe in waitingRecipes)
+                if (recipe != null && recipe.recipeID == dish.recipeID) requested++;
+            return CountDishesInProgress(dish) >= Mathf.Max(1, requested);
+        }
+
+        internal static int CountDishesInProgress(RecipeSO dish)
+        {
+            int count = 0;
             var counter = DeliveryCounter.Instance;
-            if (counter != null && counter.FindMatchingDish(dish) != null) return true;
+            if (counter != null) count += counter.CountServable(dish);
+            // Entre la cocina y el mesón el plato va en las manos: también cuenta.
+            foreach (var actor in KitchenActor.ActiveActors)
+                if (actor != null && actor.CarriedDish != null && actor.CarriedDish.targetCustomer == null &&
+                    actor.CarriedDish.recipeData != null && actor.CarriedDish.recipeData.recipeID == dish.recipeID) count++;
 
             if (CookingStation.allActiveStations != null)
             {
@@ -322,7 +336,7 @@ namespace VillaDelChef.Workers
                 {
                     if (station == null || station.currentRecipe == null || station.currentRecipe.recipeID != dish.recipeID) continue;
                     if (station.currentState == StationState.Preparing || station.currentState == StationState.Cooking ||
-                        station.currentState == StationState.DishReady) return true;
+                        station.currentState == StationState.DishReady) count++;
                 }
             }
 
@@ -332,10 +346,10 @@ namespace VillaDelChef.Workers
                 {
                     if (appliance == null || appliance.State == StationState.Idle || appliance.State == StationState.Burnt) continue;
                     var operation = appliance.CurrentOperation;
-                    if (operation != null && operation.dishRecipe != null && operation.dishRecipe.recipeID == dish.recipeID) return true;
+                    if (operation != null && operation.dishRecipe != null && operation.dishRecipe.recipeID == dish.recipeID) count++;
                 }
             }
-            return false;
+            return count;
         }
 
         private static bool IsOutputAlreadyInProduction(string ingredientId)

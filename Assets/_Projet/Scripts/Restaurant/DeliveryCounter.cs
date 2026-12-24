@@ -410,6 +410,16 @@ namespace VillaDelChef.Restaurant
 #endif
         }
 
+        /// <summary>Platos libres y en buen estado de esta receta sobre el mesón.</summary>
+        public int CountServable(RecipeSO recipe)
+        {
+            if (recipe == null) return 0;
+            int count = 0;
+            foreach (var dish in readyDishes)
+                if (CanServeRecipe(dish, recipe)) count++;
+            return count;
+        }
+
         public DishInstance FindMatchingDish(RecipeSO recipe)
         {
             if (recipe == null || readyDishes.Count == 0) return null;

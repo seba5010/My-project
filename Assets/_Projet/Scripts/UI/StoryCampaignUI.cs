@@ -235,8 +235,14 @@ namespace VillaDelChef.UI
             SubscribeToEvents();
         }
 
+        private void OnDisable()
+        {
+            EscapeRouter.Unregister(this);
+        }
+
         private void OnDestroy()
         {
+            EscapeRouter.Unregister(this);
             UnsubscribeFromEvents();
             if (Instance == this) Instance = null;
         }
@@ -459,6 +465,7 @@ namespace VillaDelChef.UI
                 panelCanvasGroup.interactable = true;
             }
 
+            EscapeRouter.Register(this, Close);
             // Asegurar que esté al frente
             if (panelRoot != null)
             {
@@ -481,6 +488,7 @@ namespace VillaDelChef.UI
 
             _isOpen = false;
             _targetAlpha = 0f;
+            EscapeRouter.Unregister(this);
 
             if (panelCanvasGroup != null)
             {
@@ -820,7 +828,7 @@ namespace VillaDelChef.UI
             metricsText = metricsText.TrimEnd(' ', '|');
 
             progressIdentityMetricsText.text = metricsText;
-            UIFontHelper.ApplyCozyStyle(progressIdentityMetricsText, 13, new Color(0.3f, 0.25f, 0.2f), false);
+            UIFontHelper.ApplyCozyStyle(progressIdentityMetricsText, 14, new Color(0.3f, 0.25f, 0.2f), false);
             progressIdentityMetricsText.supportRichText = true;
 
             // Decoraciones desbloqueadas
@@ -837,8 +845,11 @@ namespace VillaDelChef.UI
 
                 Text decorText = decorGO.AddComponent<Text>();
                 decorText.text = decorId.Replace("decor_", "").Replace("_", " ").ToUpper();
-                UIFontHelper.ApplyCozyStyle(decorText, 12, UIDesignTheme.ColorTextDark, false);
+                UIFontHelper.ApplyCozyStyle(decorText, 14, UIDesignTheme.ColorTextDark, false);
                 decorText.alignment = TextAnchor.MiddleCenter;
+                decorText.resizeTextForBestFit = true;
+                decorText.resizeTextMinSize = 14;
+                decorText.resizeTextMaxSize = UIFontHelper.ScaleFontSize(14);
                 decorText.raycastTarget = false;
 
                 var layout = decorGO.AddComponent<LayoutElement>();
@@ -939,7 +950,7 @@ namespace VillaDelChef.UI
             descGO.transform.SetParent(itemGO.transform, false);
             Text descText = descGO.AddComponent<Text>();
             descText.text = description;
-            UIFontHelper.ApplyCozyStyle(descText, 13, locked ? new Color(0.6f, 0.6f, 0.6f) : new Color(0.3f, 0.25f, 0.2f), false);
+            UIFontHelper.ApplyCozyStyle(descText, 14, locked ? new Color(0.6f, 0.6f, 0.6f) : new Color(0.3f, 0.25f, 0.2f), false);
             descText.alignment = TextAnchor.UpperLeft;
             descText.raycastTarget = false;
 
@@ -1075,7 +1086,7 @@ namespace VillaDelChef.UI
                 detailUnlockConditionText.text = unlocked
                     ? "✅ Historia disponible"
                     : $"🔒 {unlockReason}";
-                UIFontHelper.ApplyCozyStyle(detailUnlockConditionText, 13, unlocked ? Color.green : Color.gray, false);
+                UIFontHelper.ApplyCozyStyle(detailUnlockConditionText, 14, unlocked ? Color.green : Color.gray, false);
             }
 
             // Arte del plato
@@ -1187,7 +1198,7 @@ namespace VillaDelChef.UI
                 if (storyActText != null)
                 {
                     storyActText.text = $"Acto {_episode.act} • Cap. {_episode.chapter_index}";
-                    UIFontHelper.ApplyCozyStyle(storyActText, 13, new Color(0.4f, 0.35f, 0.3f), false);
+                    UIFontHelper.ApplyCozyStyle(storyActText, 14, new Color(0.4f, 0.35f, 0.3f), false);
                 }
 
                 // Receta

@@ -98,9 +98,9 @@ namespace VillaDelChef.EditorTools
             Assert.AreEqual(before, JsonUtility.ToJson(manager.CurrentSave));
         }
 
-        [TestCase("05_Vicuna", "05_Vicuna")]
-        [TestCase("04_ShopInterior", "02_Restaurant")]
-        public void ContinuarAbierta_ConservaDestinoOriginalSinForzarPuerta(string scene, string expected)
+        [TestCase("05_Vicuna")]
+        [TestCase("04_ShopInterior")]
+        public void ContinuarAbierta_R37RedirigeALaPuerta(string scene)
         {
             manager.CurrentSave = new SaveData
             {
@@ -108,8 +108,9 @@ namespace VillaDelChef.EditorTools
             };
             Assert.AreEqual("02_Restaurant", manager.GetTargetGameplayScene());
             config.mode = CityAccessMode.Abierta;
-            Assert.AreEqual(expected, manager.GetTargetGameplayScene());
-            Assert.IsFalse(ShopTransitionManager.ConsumePendingSpawnPosition("02_Restaurant", out _));
+            Assert.AreEqual("02_Restaurant", manager.GetTargetGameplayScene());
+            Assert.IsTrue(ShopTransitionManager.ConsumePendingSpawnPosition("02_Restaurant", out var spawn));
+            Assert.AreEqual(ShopTransitionManager.DefaultRestaurantInteriorSpawn, spawn);
         }
 
         [Test]

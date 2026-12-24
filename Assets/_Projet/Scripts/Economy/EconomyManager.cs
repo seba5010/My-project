@@ -186,7 +186,9 @@ namespace VillaDelChef.Economy
         private void Start()
         {
             BindSaveManager();
-            LoadFromSaveData(SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null);
+            // Al recargar una escena el manager se recrea y debe hidratar la billetera desde el save,
+            // pero sin borrar los contadores del día en curso ni la contabilidad de la sesión.
+            ApplySaveData(SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null, resetDaySession: false);
         }
 
         private void BindSaveManager()
@@ -217,12 +219,21 @@ namespace VillaDelChef.Economy
 
         private void LoadFromSaveData(SaveData save)
         {
+            ApplySaveData(save, resetDaySession: true);
+        }
+
+        private void ApplySaveData(SaveData save, bool resetDaySession)
+        {
             if (save != null)
             {
                 coins = Mathf.Max(0, save.coins);
                 reputation = Mathf.Max(0, save.reputation);
             }
-            ResetAccounting();
+            if (resetDaySession)
+            {
+                ResetAccounting();
+                VillaDelChef.Managers.DayStatsTracker.Reset();
+            }
             lastSpendSource = CoinSpendSource.Otro;
             lastSpendAmount = 0;
             GameEvents.TriggerCoinsChanged(coins);
@@ -287,6 +298,37 @@ namespace VillaDelChef.Economy
             RaiseCoinsEarned(dishSale, CoinSource.Venta);
             RaiseCoinsEarned(regularTip + musicTip, CoinSource.Propina);
             RaiseCoinsEarned(otherBonuses, CoinSource.Otro);
+        }
+
+        /// <summary>
+        /// Registra un servicio cuyo dinero todavía no llega a la caja (efectivo por cobrar o tarjeta):
+        /// contabilidad, estadísticas del día y misiones avanzan ahora; el saldo cambia recién en
+        /// <see cref="SettleDeferredIncome"/>. Devuelve el total registrado.
+        /// </summary>
+        public int RecordDeferredServiceIncome(int dishSale, int regularTip, int musicTip, int otherBonuses)
+        {
+            dishSale = Mathf.Max(0, dishSale);
+            regularTip = Mathf.Clamp(regularTip, 0, int.MaxValue - dishSale);
+            musicTip = Mathf.Clamp(musicTip, 0, int.MaxValue - dishSale - regularTip);
+            otherBonuses = Mathf.Clamp(otherBonuses, 0, int.MaxValue - dishSale - regularTip - musicTip);
+            totalDishSales += dishSale;
+            totalRegularTips += regularTip;
+            totalMusicTips += musicTip;
+            totalOtherBonuses += otherBonuses;
+
+            int total = dishSale + regularTip + musicTip + otherBonuses;
+            RaiseCoinsEarned(dishSale, CoinSource.Venta);
+            RaiseCoinsEarned(regularTip + musicTip, CoinSource.Propina);
+            RaiseCoinsEarned(otherBonuses, CoinSource.Otro);
+            if (total > 0)
+                GameEvents.TriggerQuestProgressMade(ScriptableObjects.QuestType.EarnCoins, "", total);
+            return total;
+        }
+
+        /// <summary>Acredita dinero ya contabilizado, sin contarlo dos veces en el día ni en misiones.</summary>
+        public void SettleDeferredIncome(int amount)
+        {
+            CreditCoins(amount, CoinSource.Reembolso, broadcastEarned: false);
         }
 
         /// <summary>
@@ -355,6 +397,7 @@ namespace VillaDelChef.Economy
                 SaveManager.Instance.CurrentSave.reputation = reputation;
             }
             ResetAccounting();
+            VillaDelChef.Managers.DayStatsTracker.Reset();
             lastSpendSource = CoinSpendSource.Otro;
             lastSpendAmount = 0;
             GameEvents.TriggerReputationChanged(reputation);

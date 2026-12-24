@@ -1,0 +1,2 @@
+21:41 inicia AUDIT_SELECTOR_ELENCO intento 1
+21:56 termina AUDIT_SELECTOR_ELENCO (exit=0)

@@ -1,0 +1,1822 @@
+fileFormatVersion: 2
+guid: 080103592bbb3d44cad6777b6161b087
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3723908232775105487
+    second: movimientos_extended_reconstructed_v3_cuello_largo_0
+  - first:
+      213: -8469382544144522176
+    second: movimientos_extended_reconstructed_v3_cuello_largo_1
+  - first:
+      213: 4634437204943057354
+    second: movimientos_extended_reconstructed_v3_cuello_largo_2
+  - first:
+      213: -5597314880304940581
+    second: movimientos_extended_reconstructed_v3_cuello_largo_3
+  - first:
+      213: 8648374101779049032
+    second: movimientos_extended_reconstructed_v3_cuello_largo_4
+  - first:
+      213: -4357479053326611102
+    second: movimientos_extended_reconstructed_v3_cuello_largo_5
+  - first:
+      213: 444563145553312678
+    second: movimientos_extended_reconstructed_v3_cuello_largo_6
+  - first:
+      213: -163144902893695110
+    second: movimientos_extended_reconstructed_v3_cuello_largo_7
+  - first:
+      213: -4460486773856746386
+    second: movimientos_extended_reconstructed_v3_cuello_largo_8
+  - first:
+      213: 956363853575559018
+    second: movimientos_extended_reconstructed_v3_cuello_largo_9
+  - first:
+      213: 3527493927481702002
+    second: movimientos_extended_reconstructed_v3_cuello_largo_10
+  - first:
+      213: 8917301877283310059
+    second: movimientos_extended_reconstructed_v3_cuello_largo_11
+  - first:
+      213: 9147814648502742250
+    second: movimientos_extended_reconstructed_v3_cuello_largo_12
+  - first:
+      213: 2471418194438642487
+    second: movimientos_extended_reconstructed_v3_cuello_largo_13
+  - first:
+      213: -3593157921946684800
+    second: movimientos_extended_reconstructed_v3_cuello_largo_14
+  - first:
+      213: -3670977277315902956
+    second: movimientos_extended_reconstructed_v3_cuello_largo_15
+  - first:
+      213: 1748206710990221776
+    second: movimientos_extended_reconstructed_v3_cuello_largo_16
+  - first:
+      213: 531965926269392157
+    second: movimientos_extended_reconstructed_v3_cuello_largo_17
+  - first:
+      213: 4511871629720901248
+    second: movimientos_extended_reconstructed_v3_cuello_largo_18
+  - first:
+      213: -1203649255897316002
+    second: movimientos_extended_reconstructed_v3_cuello_largo_19
+  - first:
+      213: -8000505691994523849
+    second: movimientos_extended_reconstructed_v3_cuello_largo_20
+  - first:
+      213: -5790221557881779754
+    second: movimientos_extended_reconstructed_v3_cuello_largo_21
+  - first:
+      213: 1277233531207979259
+    second: movimientos_extended_reconstructed_v3_cuello_largo_22
+  - first:
+      213: 5553725766998395239
+    second: movimientos_extended_reconstructed_v3_cuello_largo_23
+  - first:
+      213: 9105206764528335076
+    second: movimientos_extended_reconstructed_v3_cuello_largo_24
+  - first:
+      213: -5528690622222421409
+    second: movimientos_extended_reconstructed_v3_cuello_largo_25
+  - first:
+      213: 6112323298282360486
+    second: movimientos_extended_reconstructed_v3_cuello_largo_26
+  - first:
+      213: -1470311377221574104
+    second: movimientos_extended_reconstructed_v3_cuello_largo_27
+  - first:
+      213: 7835622289705925208
+    second: movimientos_extended_reconstructed_v3_cuello_largo_28
+  - first:
+      213: -5456439222938411326
+    second: movimientos_extended_reconstructed_v3_cuello_largo_29
+  - first:
+      213: 2806449058652533556
+    second: movimientos_extended_reconstructed_v3_cuello_largo_30
+  - first:
+      213: -7489741775734557757
+    second: movimientos_extended_reconstructed_v3_cuello_largo_31
+  - first:
+      213: 7460269354465329161
+    second: movimientos_extended_reconstructed_v3_cuello_largo_32
+  - first:
+      213: -4207163313407817712
+    second: movimientos_extended_reconstructed_v3_cuello_largo_33
+  - first:
+      213: 3329371077960899184
+    second: movimientos_extended_reconstructed_v3_cuello_largo_34
+  - first:
+      213: 1949264723205325698
+    second: movimientos_extended_reconstructed_v3_cuello_largo_35
+  - first:
+      213: -62765833209002065
+    second: movimientos_extended_reconstructed_v3_cuello_largo_36
+  - first:
+      213: -4250321292067357011
+    second: movimientos_extended_reconstructed_v3_cuello_largo_37
+  - first:
+      213: 5140327644693230071
+    second: movimientos_extended_reconstructed_v3_cuello_largo_38
+  - first:
+      213: 9040311674339456653
+    second: movimientos_extended_reconstructed_v3_cuello_largo_39
+  - first:
+      213: -9122251888320283691
+    second: movimientos_extended_reconstructed_v3_cuello_largo_40
+  - first:
+      213: -5224213337897183302
+    second: movimientos_extended_reconstructed_v3_cuello_largo_41
+  - first:
+      213: -5368828356248240112
+    second: movimientos_extended_reconstructed_v3_cuello_largo_42
+  - first:
+      213: 7737013322709195325
+    second: movimientos_extended_reconstructed_v3_cuello_largo_43
+  - first:
+      213: 7894073187796390648
+    second: movimientos_extended_reconstructed_v3_cuello_largo_44
+  - first:
+      213: -2634286417355087194
+    second: movimientos_extended_reconstructed_v3_cuello_largo_45
+  - first:
+      213: 1481690483636678372
+    second: movimientos_extended_reconstructed_v3_cuello_largo_46
+  - first:
+      213: -7123436342559849714
+    second: movimientos_extended_reconstructed_v3_cuello_largo_47
+  - first:
+      213: 767395926514663988
+    second: movimientos_extended_reconstructed_v3_cuello_largo_48
+  - first:
+      213: 6736340742666116101
+    second: movimientos_extended_reconstructed_v3_cuello_largo_49
+  - first:
+      213: -3779392158710787023
+    second: movimientos_extended_reconstructed_v3_cuello_largo_50
+  - first:
+      213: 5635692508551176714
+    second: movimientos_extended_reconstructed_v3_cuello_largo_51
+  - first:
+      213: 2822173238114927848
+    second: movimientos_extended_reconstructed_v3_cuello_largo_52
+  - first:
+      213: 4180435855899084366
+    second: movimientos_extended_reconstructed_v3_cuello_largo_53
+  - first:
+      213: 7342987400063412181
+    second: movimientos_extended_reconstructed_v3_cuello_largo_54
+  - first:
+      213: -6975269081394301405
+    second: movimientos_extended_reconstructed_v3_cuello_largo_55
+  - first:
+      213: -1298589207070001424
+    second: movimientos_extended_reconstructed_v3_cuello_largo_56
+  - first:
+      213: -5131927592185277950
+    second: movimientos_extended_reconstructed_v3_cuello_largo_57
+  - first:
+      213: 7868323742406404753
+    second: movimientos_extended_reconstructed_v3_cuello_largo_58
+  - first:
+      213: 262619940918622591
+    second: movimientos_extended_reconstructed_v3_cuello_largo_59
+  - first:
+      213: 6407040605689194206
+    second: movimientos_extended_reconstructed_v3_cuello_largo_60
+  - first:
+      213: 5837775094292858675
+    second: movimientos_extended_reconstructed_v3_cuello_largo_61
+  - first:
+      213: -1062794957374660197
+    second: movimientos_extended_reconstructed_v3_cuello_largo_62
+  - first:
+      213: 8291027315227455110
+    second: movimientos_extended_reconstructed_v3_cuello_largo_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_0
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1925
+        width: 54
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcb76bebecafda330800000000000000
+      internalID: 3723908232775105487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_1
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 1925
+        width: 58
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0442f55e275b67a80800000000000000
+      internalID: -8469382544144522176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_2
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1925
+        width: 56
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac13c766514d05040800000000000000
+      internalID: 4634437204943057354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_3
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 1925
+        width: 54
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd97a6fa5c75252b0800000000000000
+      internalID: -5597314880304940581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_4
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1797
+        width: 57
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84a6a3dac62350870800000000000000
+      internalID: 8648374101779049032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_5
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1797
+        width: 54
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26d034e43ef1783c0800000000000000
+      internalID: -4357479053326611102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_6
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1797
+        width: 55
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab7fe253d76b2600800000000000000
+      internalID: 444563145553312678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_7
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 1797
+        width: 55
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f0b1043946cbdf0800000000000000
+      internalID: -163144902893695110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_8
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1669
+        width: 56
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e64c0fe69ea2912c0800000000000000
+      internalID: -4460486773856746386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_9
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 1669
+        width: 59
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6715689bdfa54d00800000000000000
+      internalID: 956363853575559018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_10
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1669
+        width: 57
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 276f4ee990d24f030800000000000000
+      internalID: 3527493927481702002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_11
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1669
+        width: 57
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be9456ebfce90cb70800000000000000
+      internalID: 8917301877283310059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_12
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1541
+        width: 57
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aecee13a4f093fe70800000000000000
+      internalID: 9147814648502742250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_13
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 1541
+        width: 60
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73bd3f2f0cd3c4220800000000000000
+      internalID: 2471418194438642487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_14
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 1541
+        width: 59
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 082bc7848e9822ec0800000000000000
+      internalID: -3593157921946684800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_15
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1541
+        width: 59
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4121e0fad911e0dc0800000000000000
+      internalID: -3670977277315902956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_16
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 1413
+        width: 75
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d1b682cdb0e24810800000000000000
+      internalID: 1748206710990221776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_17
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 1423
+        width: 84
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1516e3013ce16700800000000000000
+      internalID: 531965926269392157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_18
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 1435
+        width: 81
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0865da1a7536d9e30800000000000000
+      internalID: 4511871629720901248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_19
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 1413
+        width: 71
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e55c3140167cb4fe0800000000000000
+      internalID: -1203649255897316002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_20
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 1285
+        width: 78
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 737fc2d267e78f090800000000000000
+      internalID: -8000505691994523849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_21
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 1295
+        width: 90
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d9c5a7cb2005afa0800000000000000
+      internalID: -5790221557881779754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_22
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 1307
+        width: 90
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf09eda2125a9b110800000000000000
+      internalID: 1277233531207979259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_23
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 1285
+        width: 71
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7698fd1092cc21d40800000000000000
+      internalID: 5553725766998395239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_24
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 1157
+        width: 80
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e8f1369f413c5e70800000000000000
+      internalID: 9105206764528335076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_25
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 1167
+        width: 75
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f52366ddb252643b0800000000000000
+      internalID: -5528690622222421409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_26
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 1179
+        width: 72
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aec672c7a553d450800000000000000
+      internalID: 6112323298282360486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_27
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 1157
+        width: 80
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8222e7ba797689be0800000000000000
+      internalID: -1470311377221574104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_28
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 1029
+        width: 76
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85afd0425f8bdbc60800000000000000
+      internalID: 7835622289705925208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_29
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 1039
+        width: 72
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ce5f3aaf65d644b0800000000000000
+      internalID: -5456439222938411326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_30
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 1051
+        width: 76
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 433b635bc8282f620800000000000000
+      internalID: 2806449058652533556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_31
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 1029
+        width: 76
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c330fd89871f0890800000000000000
+      internalID: -7489741775734557757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_32
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 901
+        width: 54
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90083a1a373388760800000000000000
+      internalID: 7460269354465329161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_33
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 901
+        width: 53
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0188548c1472d95c0800000000000000
+      internalID: -4207163313407817712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_34
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 901
+        width: 52
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07a915b0b5d443e20800000000000000
+      internalID: 3329371077960899184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_35
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 901
+        width: 54
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2838ad720fd2d0b10800000000000000
+      internalID: 1949264723205325698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_36
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 773
+        width: 61
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7cb87aec2012ff0800000000000000
+      internalID: -62765833209002065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_37
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 773
+        width: 61
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daebb05dd43d305c0800000000000000
+      internalID: -4250321292067357011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_38
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 773
+        width: 59
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f17f0b12cc165740800000000000000
+      internalID: 5140327644693230071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_39
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 773
+        width: 62
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d86f1d7f193a57d70800000000000000
+      internalID: 9040311674339456653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_40
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 645
+        width: 62
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5db78054d30476180800000000000000
+      internalID: -9122251888320283691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_41
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 645
+        width: 59
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab7d7c3f5addf77b0800000000000000
+      internalID: -5224213337897183302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_42
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 645
+        width: 59
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01087c52e071e75b0800000000000000
+      internalID: -5368828356248240112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_43
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 645
+        width: 59
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3adb82ef946f5b60800000000000000
+      internalID: 7737013322709195325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_44
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 517
+        width: 63
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f21a8d5db16d8d60800000000000000
+      internalID: 7894073187796390648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_45
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 517
+        width: 62
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a2e9e0e572217bd0800000000000000
+      internalID: -2634286417355087194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_46
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 517
+        width: 62
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eead3005a5009410800000000000000
+      internalID: 1481690483636678372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_47
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 517
+        width: 61
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03cc955368742d90800000000000000
+      internalID: -7123436342559849714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_48
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 389
+        width: 71
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4320df1878656aa00800000000000000
+      internalID: 767395926514663988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_49
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 389
+        width: 71
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50cda9cf63a4c7d50800000000000000
+      internalID: 6736340742666116101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_50
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 389
+        width: 75
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13495211bd6ec8bc0800000000000000
+      internalID: -3779392158710787023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_51
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 389
+        width: 72
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a02e5833a70063e40800000000000000
+      internalID: 5635692508551176714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_52
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 261
+        width: 72
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e444788b9f5a2720800000000000000
+      internalID: 2822173238114927848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_53
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 261
+        width: 78
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46cb251344e30a30800000000000000
+      internalID: 4180435855899084366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_54
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 261
+        width: 83
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d7e2f2b22887e560800000000000000
+      internalID: 7342987400063412181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_55
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 261
+        width: 72
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3263abe1abdd23f90800000000000000
+      internalID: -6975269081394301405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_56
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 133
+        width: 73
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f6bf631ffb7afde0800000000000000
+      internalID: -1298589207070001424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_57
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 133
+        width: 73
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20255c68b0bb7c8b0800000000000000
+      internalID: -5131927592185277950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_58
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 133
+        width: 73
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ae7eb61c6e13d60800000000000000
+      internalID: 7868323742406404753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_59
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 133
+        width: 74
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f797361e17305a300800000000000000
+      internalID: 262619940918622591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_60
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 5
+        width: 75
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed6ab932c716ae850800000000000000
+      internalID: 6407040605689194206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_61
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 5
+        width: 75
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337c2f5b481f30150800000000000000
+      internalID: 5837775094292858675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_62
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 5
+        width: 75
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b916b900e913041f0800000000000000
+      internalID: -1062794957374660197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_extended_reconstructed_v3_cuello_largo_63
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 5
+        width: 75
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68e613b5a65af0370800000000000000
+      internalID: 8291027315227455110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_extended_reconstructed_v3_cuello_largo_0: 3723908232775105487
+      movimientos_extended_reconstructed_v3_cuello_largo_1: -8469382544144522176
+      movimientos_extended_reconstructed_v3_cuello_largo_10: 3527493927481702002
+      movimientos_extended_reconstructed_v3_cuello_largo_11: 8917301877283310059
+      movimientos_extended_reconstructed_v3_cuello_largo_12: 9147814648502742250
+      movimientos_extended_reconstructed_v3_cuello_largo_13: 2471418194438642487
+      movimientos_extended_reconstructed_v3_cuello_largo_14: -3593157921946684800
+      movimientos_extended_reconstructed_v3_cuello_largo_15: -3670977277315902956
+      movimientos_extended_reconstructed_v3_cuello_largo_16: 1748206710990221776
+      movimientos_extended_reconstructed_v3_cuello_largo_17: 531965926269392157
+      movimientos_extended_reconstructed_v3_cuello_largo_18: 4511871629720901248
+      movimientos_extended_reconstructed_v3_cuello_largo_19: -1203649255897316002
+      movimientos_extended_reconstructed_v3_cuello_largo_2: 4634437204943057354
+      movimientos_extended_reconstructed_v3_cuello_largo_20: -8000505691994523849
+      movimientos_extended_reconstructed_v3_cuello_largo_21: -5790221557881779754
+      movimientos_extended_reconstructed_v3_cuello_largo_22: 1277233531207979259
+      movimientos_extended_reconstructed_v3_cuello_largo_23: 5553725766998395239
+      movimientos_extended_reconstructed_v3_cuello_largo_24: 9105206764528335076
+      movimientos_extended_reconstructed_v3_cuello_largo_25: -5528690622222421409
+      movimientos_extended_reconstructed_v3_cuello_largo_26: 6112323298282360486
+      movimientos_extended_reconstructed_v3_cuello_largo_27: -1470311377221574104
+      movimientos_extended_reconstructed_v3_cuello_largo_28: 7835622289705925208
+      movimientos_extended_reconstructed_v3_cuello_largo_29: -5456439222938411326
+      movimientos_extended_reconstructed_v3_cuello_largo_3: -5597314880304940581
+      movimientos_extended_reconstructed_v3_cuello_largo_30: 2806449058652533556
+      movimientos_extended_reconstructed_v3_cuello_largo_31: -7489741775734557757
+      movimientos_extended_reconstructed_v3_cuello_largo_32: 7460269354465329161
+      movimientos_extended_reconstructed_v3_cuello_largo_33: -4207163313407817712
+      movimientos_extended_reconstructed_v3_cuello_largo_34: 3329371077960899184
+      movimientos_extended_reconstructed_v3_cuello_largo_35: 1949264723205325698
+      movimientos_extended_reconstructed_v3_cuello_largo_36: -62765833209002065
+      movimientos_extended_reconstructed_v3_cuello_largo_37: -4250321292067357011
+      movimientos_extended_reconstructed_v3_cuello_largo_38: 5140327644693230071
+      movimientos_extended_reconstructed_v3_cuello_largo_39: 9040311674339456653
+      movimientos_extended_reconstructed_v3_cuello_largo_4: 8648374101779049032
+      movimientos_extended_reconstructed_v3_cuello_largo_40: -9122251888320283691
+      movimientos_extended_reconstructed_v3_cuello_largo_41: -5224213337897183302
+      movimientos_extended_reconstructed_v3_cuello_largo_42: -5368828356248240112
+      movimientos_extended_reconstructed_v3_cuello_largo_43: 7737013322709195325
+      movimientos_extended_reconstructed_v3_cuello_largo_44: 7894073187796390648
+      movimientos_extended_reconstructed_v3_cuello_largo_45: -2634286417355087194
+      movimientos_extended_reconstructed_v3_cuello_largo_46: 1481690483636678372
+      movimientos_extended_reconstructed_v3_cuello_largo_47: -7123436342559849714
+      movimientos_extended_reconstructed_v3_cuello_largo_48: 767395926514663988
+      movimientos_extended_reconstructed_v3_cuello_largo_49: 6736340742666116101
+      movimientos_extended_reconstructed_v3_cuello_largo_5: -4357479053326611102
+      movimientos_extended_reconstructed_v3_cuello_largo_50: -3779392158710787023
+      movimientos_extended_reconstructed_v3_cuello_largo_51: 5635692508551176714
+      movimientos_extended_reconstructed_v3_cuello_largo_52: 2822173238114927848
+      movimientos_extended_reconstructed_v3_cuello_largo_53: 4180435855899084366
+      movimientos_extended_reconstructed_v3_cuello_largo_54: 7342987400063412181
+      movimientos_extended_reconstructed_v3_cuello_largo_55: -6975269081394301405
+      movimientos_extended_reconstructed_v3_cuello_largo_56: -1298589207070001424
+      movimientos_extended_reconstructed_v3_cuello_largo_57: -5131927592185277950
+      movimientos_extended_reconstructed_v3_cuello_largo_58: 7868323742406404753
+      movimientos_extended_reconstructed_v3_cuello_largo_59: 262619940918622591
+      movimientos_extended_reconstructed_v3_cuello_largo_6: 444563145553312678
+      movimientos_extended_reconstructed_v3_cuello_largo_60: 6407040605689194206
+      movimientos_extended_reconstructed_v3_cuello_largo_61: 5837775094292858675
+      movimientos_extended_reconstructed_v3_cuello_largo_62: -1062794957374660197
+      movimientos_extended_reconstructed_v3_cuello_largo_63: 8291027315227455110
+      movimientos_extended_reconstructed_v3_cuello_largo_7: -163144902893695110
+      movimientos_extended_reconstructed_v3_cuello_largo_8: -4460486773856746386
+      movimientos_extended_reconstructed_v3_cuello_largo_9: 956363853575559018
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

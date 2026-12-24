@@ -1,0 +1,2 @@
+21:58 inicia AUDIT_MEMORIA_ELENCO intento 1
+22:08 termina AUDIT_MEMORIA_ELENCO (exit=0)

@@ -150,7 +150,7 @@ namespace VillaDelChef.Phone
                     reason = "Hay un producto que ya no está en el catálogo.";
                     return false;
                 }
-                if (data.level < item.unlockLevel)
+                if (PhoneShopService.GetEffectivePlayerLevel() < item.unlockLevel)
                 {
                     reason = "«" + item.ingredientName + "» se desbloquea en el nivel " + item.unlockLevel + ".";
                     return false;

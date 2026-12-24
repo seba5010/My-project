@@ -24,6 +24,7 @@ namespace VillaDelChef.Managers
         public static event Action OnWorkersChanged;
 
         private SaveManager subscribedSave;
+        private RestaurantOperatingManager subscribedOperatingManager;
         private WorkerSO runtimeHelperData;
 
         private void Awake()
@@ -42,6 +43,12 @@ namespace VillaDelChef.Managers
         private void Start()
         {
             if (Instance != this) return;
+            subscribedOperatingManager = RestaurantOperatingManager.Instance;
+            if (subscribedOperatingManager != null)
+            {
+                subscribedOperatingManager.OnOperatingPhaseChanged -= HandleOperatingPhaseChanged;
+                subscribedOperatingManager.OnOperatingPhaseChanged += HandleOperatingPhaseChanged;
+            }
             // SaveManager puede haber cargado en Awake, incluso antes de entrar al restaurante.
             subscribedSave = SaveManager.Instance;
             if (subscribedSave == null) return;
@@ -52,6 +59,11 @@ namespace VillaDelChef.Managers
 
         private void OnDestroy()
         {
+            if (subscribedOperatingManager != null)
+            {
+                subscribedOperatingManager.OnOperatingPhaseChanged -= HandleOperatingPhaseChanged;
+                subscribedOperatingManager = null;
+            }
             if (subscribedSave != null)
             {
                 subscribedSave.OnLoadGame -= OnLoadGame;
@@ -59,6 +71,23 @@ namespace VillaDelChef.Managers
             }
             ReleaseHelperData();
             if (Instance == this) Instance = null;
+        }
+
+        public void HandleOperatingPhaseChanged(RestaurantOperatingState phase)
+        {
+            if (phase == RestaurantOperatingState.Closed)
+            {
+                ReleaseAllWorkerReservations();
+            }
+        }
+
+        public void ReleaseAllWorkerReservations()
+        {
+            for (int i = 0; i < activeWorkers.Count; i++)
+            {
+                if (activeWorkers[i] != null)
+                    activeWorkers[i].ReleaseReservations();
+            }
         }
 
         private void ReleaseHelperData()

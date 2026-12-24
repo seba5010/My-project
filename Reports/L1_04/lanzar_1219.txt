@@ -1174,3 +1174,557 @@ agy_expansiones fin 17:28
 lanzando pass113 17:28
 agy_logov4 fin 17:35
 lanzando agy_textosagy 17:35
+lanzando agy_fix113 20:48
+lanzando dsh_pruebasem 20:49
+lanzando pingice 20:49
+pingice fin 20:49 exit=0
+lanzando textosice2 20:50
+lanzando sonidos 20:50
+sonidos fin 20:50 exit=0
+agy_fix113 fin 20:53
+lanzando agy_tutpaso0b 20:54
+agy_tutpaso0b fin 20:57
+lanzando agy_logov5 20:57
+agy_logov5 fin 21:00
+dsh_pruebasem fin 21:09
+textosice2 fin 21:15 exit=0
+lanzando sonidosice 21:16
+lanzando agy_pruebasfrag 21:17
+lanzando dsh_poolelenco 21:17
+agy_pruebasfrag fin 21:20
+lanzando agy_retratostres 21:21
+lanzando pass114 21:22
+agy_retratostres fin 21:26
+sonidosice fin 21:26 exit=0
+lanzando agy_retratosyisus 21:26
+lanzando revpersonajes 21:27
+agy_retratosyisus fin 21:31
+lanzando pass115 21:38
+dsh_poolelenco fin 21:40
+lanzando dsh_selector 21:41
+revpersonajes fin 21:48 exit=0
+dsh_selector fin 21:56
+lanzando grillaayud 21:57
+lanzando dsh_memoria 21:58
+grillaayud fin 22:03 exit=0
+lanzando tarjetas 22:04
+dsh_memoria fin 22:08
+tarjetas fin 22:08 exit=0
+lanzando tarjetas2 22:09
+lanzando agy_laminaelenco 22:09
+agy_laminaelenco fin 22:11
+tarjetas2 fin 22:17 exit=0
+lanzando agy_laminavm 22:18
+lanzando dsh_revgrilla 22:19
+lanzando carrusel 22:19
+agy_laminavm fin 22:20
+carrusel fin 22:24 exit=0
+lanzando pass116 22:25
+lanzando contactos 22:25
+lanzando agy_laminaluife 22:26
+agy_laminaluife fin 22:27
+contactos fin 22:30 exit=0
+dsh_revgrilla fin 22:30
+lanzando agy_auditsprites 22:39
+lanzando charso 22:55
+lanzando dsh_flujocli 22:55
+agy_auditsprites fin 22:57
+charso fin 23:01 exit=0
+lanzando recetas 23:01
+dsh_flujocli fin 23:10
+recetas fin 23:11 exit=0
+lanzando agy_lazy 00:14
+lanzando extaviso 00:14
+lanzando dsh_poolcli 00:14
+extaviso fin 00:17 exit=0
+agy_lazy fin 00:18
+lanzando atras 00:19
+lanzando agy_liberar 00:20
+agy_liberar fin 00:24
+lanzando agy_rend 00:25
+atras fin 00:27 exit=0
+lanzando sfx 00:27
+agy_rend fin 00:28
+lanzando agy_revatras 00:29
+dsh_poolcli fin 00:29
+lanzando dsh_cobro 00:30
+agy_revatras fin 00:31
+lanzando agy_poolt 00:32
+agy_poolt fin 00:34
+lanzando agy_pantallas 00:35
+sfx fin 00:36 exit=0
+lanzando pulirsfx 00:36
+agy_pantallas fin 00:38
+dsh_cobro fin 00:38
+lanzando pass117 00:39
+lanzando dsh_revpant 00:39
+lanzando agy_guardar 00:39
+agy_guardar fin 00:42
+pulirsfx fin 00:42 exit=0
+lanzando agy_obsoletas 00:42
+lanzando revguardar 00:43
+agy_obsoletas fin 00:45
+lanzando agy_introlazy 00:47
+revguardar fin 00:49 exit=0
+dsh_revpant fin 00:49
+agy_introlazy fin 00:50
+lanzando safearea 00:50
+lanzando dsh_catusos 00:50
+lanzando pass118 00:50
+lanzando agy_compras 00:51
+agy_compras fin 00:54
+lanzando agy_atasco 00:55
+safearea fin 00:55 exit=0
+lanzando pausaapp 00:56
+agy_atasco fin 00:59
+lanzando agy_expflujo 01:00
+pausaapp fin 01:00 exit=0
+lanzando revatasco 01:01
+dsh_catusos fin 01:03
+lanzando dsh_primeros 01:03
+agy_expflujo fin 01:04
+lanzando agy_ayudante 01:04
+agy_ayudante fin 01:08
+lanzando agy_coccion 01:09
+revatasco fin 01:10 exit=0
+lanzando pass119 01:10
+lanzando revayud 01:10
+agy_coccion fin 01:14
+lanzando agy_fix119 01:15
+dsh_primeros fin 01:16
+lanzando dsh_comandas 01:16
+agy_fix119 fin 01:17
+revayud fin 01:17 exit=0
+lanzando tutux 01:18
+lanzando agy_clientes 01:18
+agy_clientes fin 01:21
+lanzando agy_tienda 01:22
+tutux fin 01:25 exit=0
+dsh_comandas fin 01:25
+agy_tienda fin 01:25
+lanzando fixcomandas 01:26
+lanzando dsh_revcli 01:26
+lanzando agy_constr 01:26
+agy_constr fin 01:30
+lanzando agy_inv 01:31
+dsh_revcli fin 01:33
+lanzando dsh_revconstr 01:33
+fixcomandas fin 01:34 exit=0
+lanzando pass120 01:34
+lanzando revtienda 01:34
+agy_inv fin 01:35
+lanzando agy_progr 01:36
+revtienda fin 01:39 exit=0
+agy_progr fin 01:39
+lanzando fix120tut 01:40
+lanzando agy_fix120 01:40
+dsh_revconstr fin 01:46
+lanzando dsh_revprog 01:46
+agy_fix120 fin 01:48
+lanzando agy_laminavm3 01:49
+agy_laminavm3 fin 01:49
+lanzando agy_telapps 01:50
+dsh_revprog fin 01:52
+lanzando dsh_jornada 01:52
+fix120tut fin 01:54 exit=0
+agy_telapps fin 01:54
+lanzando pass121 01:57
+lanzando agy_lam_luife_luis 01:58
+lanzando guardado_iv 01:58
+agy_lam_luife_luis fin 02:00
+lanzando agy_menu_opc 02:00
+agy_menu_opc fin 02:04
+lanzando agy_fix121 02:04
+guardado_iv fin 02:05 exit=0
+dsh_jornada fin 02:05
+lanzando rev_menu 02:05
+lanzando dsh_tactil 02:06
+agy_fix121 fin 02:08
+lanzando agy_lam_yisus 02:09
+rev_menu fin 02:11 exit=0
+agy_lam_yisus fin 02:11
+lanzando pass122 02:12
+lanzando agy_audio_pausa 02:12
+lanzando economia 02:12
+dsh_tactil fin 02:16
+lanzando dsh_suscrip 02:17
+agy_audio_pausa fin 02:17
+lanzando agy_fix_tactil 02:17
+economia fin 02:19 exit=0
+lanzando fix122 02:20
+agy_fix_tactil fin 02:21
+lanzando agy_hud_movil 02:21
+fix122 fin 02:25 exit=0
+agy_hud_movil fin 02:25
+lanzando pass123 02:25
+lanzando rev_cierre 02:25
+lanzando agy_apertura 02:26
+dsh_suscrip fin 02:28
+lanzando dsh_alcance 02:29
+agy_apertura fin 02:31
+lanzando agy_fix123agy 02:32
+agy_fix123agy fin 02:33
+lanzando agy_inf_apertura 02:34
+rev_cierre fin 02:35 exit=0
+agy_inf_apertura fin 02:35
+lanzando fix123pac 02:35
+lanzando pass124 02:36
+lanzando agy_recetas_maes 02:36
+dsh_alcance fin 02:37
+lanzando dsh_textos 02:37
+fix123pac fin 02:40 exit=0
+lanzando rev_recup 02:41
+agy_recetas_maes fin 02:42
+lanzando agy_ayudante 02:43
+dsh_textos fin 02:46
+agy_ayudante fin 02:47
+lanzando dsh_omitidas 02:48
+lanzando agy_fix124agy 02:48
+rev_recup fin 02:48 exit=0
+lanzando rev_alcance 02:49
+agy_fix124agy fin 02:49
+lanzando pass125 02:50
+lanzando agy_personal 02:50
+dsh_omitidas fin 02:53
+lanzando dsh_refesc 02:53
+rev_alcance fin 02:55 exit=0
+agy_personal fin 02:55
+lanzando vs_bypass 02:56
+lanzando agy_t3rec 02:56
+agy_t3rec fin 02:57
+lanzando agy_reputacion 02:58
+agy_reputacion fin 03:01
+vs_bypass fin 03:02 exit=0
+lanzando agy_pizarra 03:02
+lanzando rev_reput 03:03
+agy_pizarra fin 03:06
+lanzando agy_cocina_ui 03:07
+dsh_refesc fin 03:07
+rev_reput fin 03:08 exit=0
+lanzando dsh_refesc 03:08
+lanzando rev_pizarra 03:09
+agy_cocina_ui fin 03:11
+pass125 colgada (bucle infinito RecetasMaestria T2 linea 178), detenida 03:12
+lanzando agy_bucle 03:12
+agy_bucle fin 03:14
+lanzando pass125b 03:15
+lanzando agy_reglas_constr 03:15
+rev_pizarra fin 03:18 exit=0
+lanzando rev_cocina 03:19
+agy_reglas_constr fin 03:19
+lanzando agy_p125b 03:22
+lanzando agy_p125b 03:22
+lanzando p125b_tests 03:22
+lanzando p125b_tests 03:22
+rev_cocina fin 03:26 exit=0
+lanzando rev_constr 03:26
+lanzando rev_constr 03:26
+agy_p125b fin 03:26
+lanzando agy_inv_refri 03:27
+p125b_tests fin 03:29 exit=0
+lanzando pass126 03:30
+lanzando mesas 03:30
+lanzando mesas 03:30
+agy_inv_refri fin 03:31
+lanzando agy_resumen 03:32
+rev_constr fin 03:35 exit=0
+agy_resumen fin 03:35
+lanzando agy_p126 03:36
+lanzando rev_resumen 03:36
+lanzando rev_resumen 03:36
+rev_resumen fin 03:38 exit=0
+agy_p126 fin 03:40
+dsh_refesc fin 03:40
+lanzando rev_resumen (reintento) 03:40
+lanzando rev_resumen 03:40
+lanzando pass127 03:41
+lanzando agy_fuentes 03:41
+lanzando dsh_textos 03:44
+rev_resumen fin 03:44 exit=0
+agy_fuentes fin 03:45
+lanzando agy_segplano 03:45
+agy_segplano fin 03:50
+lanzando agy_p127 03:50
+agy_p127 fin 03:52
+lanzando pass128 03:53
+lanzando agy_tutui 03:53
+dsh_textos fin 03:55
+mesas fin 03:55 exit=0
+lanzando rev_resumen (3) 03:56
+lanzando rev_resumen 03:56
+lanzando dsh_costoframe 03:56
+agy_tutui fin 03:57
+lanzando agy_p128 03:58
+rev_resumen fin 03:58 exit=0
+lanzando p128_mesas (deepseek) 03:59
+lanzando p128_mesas 03:59
+agy_p128 fin 04:00
+p128_mesas fin 04:00 exit=0
+lanzando pass129 04:01
+lanzando rev_resumen (deepseek) 04:01
+lanzando rev_resumen 04:01
+lanzando agy_atras 04:02
+agy_atras fin 04:06
+lanzando agy_p129 04:07
+agy_p129 fin 04:08
+lanzando pass130 04:08
+lanzando agy_recorte 04:08
+dsh_costoframe fin 04:09
+rev_resumen fin 04:09 exit=0
+lanzando costoframe_fix (deepseek) 04:10
+lanzando costoframe_fix 04:10
+lanzando dsh_corrutinas 04:10
+costoframe_fix fin 04:12 exit=0
+agy_recorte fin 04:13
+lanzando p130_guardado (deepseek) 04:13
+lanzando p130_guardado 04:13
+lanzando agy_p130 04:13
+p130_guardado fin 04:16 exit=0
+lanzando rev_inv (deepseek) 04:17
+lanzando rev_inv 04:17
+agy_p130 fin 04:19
+lanzando pass131 04:20
+lanzando agy_camara 04:20
+agy_camara fin 04:23
+lanzando agy_posini 04:24
+rev_inv fin 04:26 exit=0
+lanzando tel_pizarra (deepseek) 04:27
+lanzando tel_pizarra 04:27
+dsh_corrutinas fin 04:27
+lanzando dsh_rutasres 04:28
+agy_posini fin 04:29
+lanzando pass132 04:30
+lanzando agy_avisos 04:30
+tel_pizarra fin 04:30 exit=0
+lanzando corrutinas_fix (deepseek) 04:31
+lanzando corrutinas_fix 04:31
+agy_avisos fin 04:34
+lanzando agy_animators 04:34
+corrutinas_fix fin 04:36 exit=0
+agy_animators fin 04:37
+lanzando rev_posini (deepseek) 04:37
+lanzando rev_posini 04:37
+lanzando pass133 04:37
+lanzando agy_menupart 04:37
+agy_menupart fin 04:42
+rev_posini fin 04:42 exit=0
+lanzando agy_huerto 04:43
+lanzando pass134 04:43
+lanzando rev_avisos (deepseek) 04:43
+lanzando rev_avisos 04:43
+agy_huerto fin 04:46
+rev_avisos fin 04:47 exit=0
+lanzando agy_taller 04:47
+lanzando rev_avisos (mimo) 04:48
+lanzando rev_avisos 04:48
+rev_avisos fin 04:48 exit=0
+dsh_rutasres fin 04:53
+lanzando dsh_revavisos 04:53
+agy_taller fin 04:54
+lanzando agy_p134 04:55
+agy_p134 fin 04:58
+lanzando pass135 04:59
+lanzando agy_rutas 04:59
+agy_rutas fin 05:01
+lanzando agy_sonidos 05:02
+dsh_revavisos fin 05:04
+lanzando dsh_revmenucam 05:05
+agy_sonidos fin 05:05
+lanzando agy_revtaller 05:05
+agy_revtaller fin 05:09
+lanzando pass136 05:09
+lanzando agy_muebles 05:10
+dsh_revmenucam fin 05:12
+lanzando dsh_revtaller 05:12
+agy_muebles fin 05:14
+lanzando agy_p136 05:15
+agy_p136 fin 05:19
+dsh_revtaller fin 05:19
+lanzando pass137 05:20
+lanzando dsh_catch 05:20
+lanzando agy_gamepad 05:20
+agy_gamepad fin 05:23
+lanzando agy_jornada 05:25
+agy_jornada fin 05:30
+lanzando agy_rendimiento 05:30
+dsh_catch fin 05:35
+lanzando dsh_revgamepad 05:35
+agy_rendimiento fin 05:36
+lanzando pass138 05:37
+lanzando agy_arranque 05:37
+agy_arranque fin 05:43
+lanzando agy_fix138 05:43
+agy_fix138 fin 05:50
+lanzando pass139 05:51
+lanzando agy_expansiones 05:51
+dsh_revgamepad fin 05:51
+lanzando dsh_revarranque 05:52
+agy_expansiones fin 05:54
+lanzando agy_misiones 05:54
+dsh_revarranque fin 05:57
+lanzando dsh_android 05:57
+agy_misiones fin 05:59
+lanzando agy_fix139 05:59
+agy_fix139 fin 06:02
+lanzando pass140 06:02
+lanzando agy_hudmovil 06:02
+dsh_android fin 06:04
+lanzando dsh_ortografia 06:05
+agy_hudmovil fin 06:05
+lanzando agy_ayudante 06:06
+agy_ayudante fin 06:10
+lanzando agy_fix140 06:10
+agy_fix140 fin 06:16
+lanzando pass141 06:17
+lanzando agy_recetas 06:17
+agy_recetas fin 06:25
+lanzando agy_fix141 06:26
+agy_fix141 fin 06:29
+lanzando pass142 06:30
+lanzando agy_frio 06:30
+agy_frio fin 06:34
+lanzando agy_frioinf 06:35
+agy_frioinf fin 06:35
+dsh_ortografia fin 06:35
+lanzando dsh_mesascarne 06:36
+dsh_mesascarne fin 06:39
+lanzando dsh_tutorialpasos 06:40
+dsh_tutorialpasos fin 06:47
+lanzando dsh_tamano 06:48
+reintento agy_frioinf 06:50
+lanzando agy_frioinf 06:50
+agy_frioinf fin 06:53
+lanzando pass143 06:54
+lanzando agy_tienda 06:54
+dsh_tamano fin 06:54
+lanzando dsh_congelar8 06:55
+agy_tienda fin 06:57
+lanzando agy_coccion 06:58
+agy_coccion fin 07:01
+lanzando agy_fix143 07:02
+agy_fix143 fin 07:04
+lanzando pass144 07:04
+lanzando agy_personajes 07:05
+agy_personajes fin 07:11
+lanzando agy_fix144 07:12
+agy_fix144 fin 07:16
+dsh_congelar8 fin 07:17
+lanzando dsh_sinsalida 07:18
+dsh_sinsalida fin 07:22
+lanzando dsh_salidaciudad 07:22
+lanzando pass145 07:23
+lanzando agy_rutas 07:23
+agy_rutas fin 07:27
+lanzando agy_rutascocina 07:28
+dsh_salidaciudad fin 07:31
+lanzando dsh_revrutas 07:32
+agy_rutascocina fin 07:32
+lanzando agy_fix145 07:33
+agy_fix145 fin 07:35
+lanzando pass146 07:35
+lanzando agy_limpieza 07:35
+dsh_revrutas fin 07:36
+lanzando dsh_estadosin 07:37
+agy_limpieza fin 07:40
+lanzando agy_fix146 07:41
+agy_fix146 fin 07:43
+lanzando pass147 07:44
+lanzando agy_comandas 07:44
+agy_comandas fin 07:48
+lanzando agy_fix147 07:49
+agy_fix147 fin 07:50
+lanzando pass148 07:51
+lanzando agy_cierre_dia 07:53
+agy_cierre_dia fin 07:57
+lanzando pass149 07:58
+lanzando agy_inventario 07:58
+agy_inventario fin 08:02
+lanzando agy_fix149 08:03
+agy_fix149 fin 08:03
+lanzando pass150 08:05
+lanzando agy_menu 08:05
+dsh_estadosin fin 08:08
+lanzando dsh_revcierre 08:09
+agy_menu fin 08:11
+lanzando agy_fix150 08:11
+agy_fix150 fin 08:12
+lanzando pass151 08:13
+lanzando agy_guardar 08:13
+agy_guardar fin 08:17
+lanzando pass152 08:19
+lanzando agy_huerto 08:19
+agy_huerto fin 08:23
+lanzando pass153 08:24
+lanzando agy_personal 08:24
+dsh_revcierre fin 08:28
+lanzando dsh_revguardar 08:29
+agy_personal fin 08:29
+lanzando agy_fix153 08:30
+agy_fix153 fin 08:32
+lanzando pass154 08:33
+lanzando agy_construir 08:33
+agy_construir fin 08:33
+lanzando agy_construir 08:35
+dsh_revguardar fin 08:37
+agy_construir fin 08:38
+lanzando dsh_blancos 08:38
+lanzando pass155 08:39
+lanzando agy_pausa 08:39
+agy_pausa fin 08:39
+lanzando agy_pausa2 08:40
+agy_pausa2 fin 08:40
+lanzando agy_pausa2 08:41
+agy_pausa2 fin 08:44
+lanzando agy_fixpausa 08:46
+agy_fixpausa fin 08:46
+dsh_blancos fin 08:59
+lanzando pass156 09:00
+lanzando dsh_revpausa 09:00
+lanzando agy_grupos 09:00
+agy_grupos fin 09:03
+lanzando agy_niveles 09:04
+dsh_revpausa fin 09:06
+lanzando dsh_r34 09:07
+agy_niveles fin 09:07
+lanzando pass157 09:08
+lanzando agy_prologoflujo 09:08
+agy_prologoflujo fin 09:11
+lanzando agy_tactil 09:12
+agy_tactil fin 09:15
+lanzando agy_fix157 09:15
+agy_fix157 fin 09:16
+lanzando pass158 09:17
+lanzando agy_pedidos 09:17
+dsh_r34 fin 09:20
+lanzando dsh_revtactil 09:21
+agy_pedidos fin 09:22
+lanzando agy_fix158 09:23
+agy_fix158 fin 09:24
+lanzando agy_r34milagros 09:25
+lanzando pass159 09:25
+agy_r34milagros fin 09:26
+lanzando agy_noche 09:27
+agy_noche fin 09:30
+lanzando agy_fix159 09:30
+dsh_revtactil fin 09:30
+lanzando dsh_revnoche 09:31
+agy_fix159 fin 09:32
+lanzando pass160 09:33
+lanzando agy_maestria 09:33
+agy_maestria fin 09:37
+lanzando pass161 09:38
+lanzando agy_fregadero 09:38
+agy_fregadero fin 09:38
+dsh_revnoche fin 09:39
+lanzando agy_fregadero2 09:39
+lanzando dsh_revmisiones 09:39
+agy_fregadero2 fin 09:39
+lanzando agy_fregadero2 09:40
+agy_fregadero2 fin 09:42
+lanzando agy_fix161 09:43
+agy_fix161 fin 09:43
+dsh_revmisiones fin 09:49
+lanzando dsh_servir 09:50
+dsh_servir fin 09:56
+lanzando dsh_diagexp 10:17
+lanzando pass162 10:49

@@ -20,6 +20,12 @@ namespace VillaDelChef.UI
         public Button claimButton;
 
         private int pendingLevel;
+        private int pendingCoinsTotal;
+        private readonly List<int> pendingLevels = new List<int>();
+        private int openedFrame = -1;
+        /// <summary>Se retira solo: quedaba tapando las comandas hasta que alguien lo cerraba.</summary>
+        private const float VisibleSeconds = 8f;
+        private float shownSeconds;
 
         // En 02_Restaurant el propio objeto con este componente empieza inactivo.
         public static void Install(QuestHUDTrackerUI tracker)
@@ -40,6 +46,7 @@ namespace VillaDelChef.UI
             Instance = this;
             if (panelRoot == null) panelRoot = gameObject;
             ConfigureLayout();
+            GameEvents.OnLevelUp -= HandleLevelUp;
             GameEvents.OnLevelUp += HandleLevelUp;
             Close();
         }
@@ -135,6 +142,28 @@ namespace VillaDelChef.UI
 
         public static string Describe(int level, IEnumerable<RecipeSO> recipes, System.Func<string, bool> unlocked)
         {
+            return Describe(new[] { level }, recipes, unlocked);
+        }
+
+        public static string Describe(IReadOnlyList<int> levels, IEnumerable<RecipeSO> recipes, System.Func<string, bool> unlocked)
+        {
+            int maxLevel = 0;
+            var levelSet = new HashSet<int>();
+            if (levels != null)
+            {
+                for (int i = 0; i < levels.Count; i++)
+                {
+                    int lvl = levels[i];
+                    if (lvl > maxLevel) maxLevel = lvl;
+                    levelSet.Add(lvl);
+                }
+            }
+            if (maxLevel <= 0)
+            {
+                maxLevel = 1;
+                levelSet.Add(1);
+            }
+
             var current = new List<string>();
             var next = new List<string>();
             if (recipes != null)
@@ -144,13 +173,15 @@ namespace VillaDelChef.UI
                     if (recipe == null || recipe.hiddenInV1 || recipe.discoveryMode != RecipeDiscoveryMode.Automatico ||
                         string.IsNullOrWhiteSpace(recipe.recipeName)) continue;
                     bool known = unlocked != null && unlocked(recipe.recipeID);
-                    if (recipe.unlockLevel == level && known) current.Add(recipe.recipeName);
-                    if (recipe.unlockLevel == level + 1 && !known) next.Add(recipe.recipeName);
+                    if (levelSet.Contains(recipe.unlockLevel) && known) current.Add(recipe.recipeName);
+                    if (maxLevel < Progression.ProgressionManager.MaxLevel && recipe.unlockLevel == maxLevel + 1 && !known) next.Add(recipe.recipeName);
                 }
             }
             string now = current.Count > 0 ? Summary(current) : "bonificación de nivel";
-            string soon = next.Count > 0 ? Summary(next) : ChileanCurrency.Format((level + 1) * 5000) + " de bonificación";
-            return $"Desbloqueaste: {now}\nEn nivel {level + 1}: {soon}";
+            if (maxLevel >= Progression.ProgressionManager.MaxLevel)
+                return $"Desbloqueaste: {now}\n¡Has alcanzado el nivel máximo!";
+            string soon = next.Count > 0 ? Summary(next) : ChileanCurrency.Format((maxLevel + 1) * 5000) + " de bonificación";
+            return $"Desbloqueaste: {now}\nEn nivel {maxLevel + 1}: {soon}";
         }
 
         private static string Summary(List<string> names)
@@ -164,9 +195,23 @@ namespace VillaDelChef.UI
             int coins = newLevel * 5000;
             if (EconomyManager.Instance != null) EconomyManager.Instance.AddCoins(coins, CoinSource.Recompensa);
             // AudioManager ya escucha OnLevelUp. RecipeManager puede recibirlo después de esta vista.
-            pendingLevel = newLevel;
-            if (levelNumberText != null) levelNumberText.text = $"¡NIVEL {newLevel}!";
-            if (rewardText != null) rewardText.text = $"+{ChileanCurrency.Format(coins)} de bonificación";
+            if (!pendingLevels.Contains(newLevel))
+            {
+                pendingLevels.Add(newLevel);
+                pendingLevels.Sort();
+            }
+            pendingCoinsTotal += coins;
+            pendingLevel = pendingLevels[pendingLevels.Count - 1];
+            openedFrame = Time.frameCount;
+            shownSeconds = 0f;
+            if (levelNumberText != null)
+            {
+                levelNumberText.text = pendingLevels.Count > 1
+                    ? $"¡NIVELES {pendingLevels[0]}–{pendingLevel}!"
+                    : $"¡NIVEL {newLevel}!";
+            }
+            if (rewardText != null)
+                rewardText.text = $"+{ChileanCurrency.Format(pendingCoinsTotal)} de bonificación";
             panelRoot.SetActive(true);
             panelRoot.transform.SetAsLastSibling();
             if (claimButton != null) claimButton.transform.SetAsLastSibling();
@@ -177,9 +222,15 @@ namespace VillaDelChef.UI
             if (!panelRoot.activeInHierarchy) return;
             PositionPanel();
             ApplyPendingDescription();
-            if (EscapeRouter.TryConsume(EscapePriority.Dialog) ||
+            if (!PauseMenuUI.IsPaused && (shownSeconds += Time.unscaledDeltaTime) >= VisibleSeconds)
+            {
+                Close();
+                return;
+            }
+            if (!PauseMenuUI.IsPaused && Time.frameCount > openedFrame &&
+                (EscapeRouter.TryConsume(EscapePriority.Dialog) ||
                 (Input.GetMouseButtonDown(0) && !RectTransformUtility.RectangleContainsScreenPoint(
-                    (RectTransform)panelRoot.transform, Input.mousePosition))) Close();
+                    (RectTransform)panelRoot.transform, Input.mousePosition)))) Close();
         }
 
         /// <summary>
@@ -191,13 +242,16 @@ namespace VillaDelChef.UI
             if (pendingLevel <= 0 || descriptionText == null) return;
             var manager = RecipeManager.Instance;
             descriptionText.text = manager != null
-                ? Describe(pendingLevel, manager.allRecipes, manager.IsRecipeUnlocked)
-                : Describe(pendingLevel, null, null);
+                ? Describe(pendingLevels, manager.allRecipes, manager.IsRecipeUnlocked)
+                : Describe(pendingLevels, null, null);
             pendingLevel = 0;
         }
 
         public void Close()
         {
+            pendingLevel = 0;
+            pendingCoinsTotal = 0;
+            pendingLevels.Clear();
             if (panelRoot != null) panelRoot.SetActive(false);
         }
     }

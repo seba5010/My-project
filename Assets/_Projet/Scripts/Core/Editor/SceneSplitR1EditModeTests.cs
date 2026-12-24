@@ -268,7 +268,7 @@ namespace VillaDelChef.EditorTests
                 Assert.AreEqual("02_Restaurant", sm.GetTargetGameplayScene(),
                     "Un save antiguo sin campos de escena debe arrancar en 02_Restaurant.");
 
-                // Save nuevo con currentSceneName = 05_Vicuna -> carga 05_Vicuna
+                // Save nuevo con currentSceneName = 05_Vicuna -> restaurante por R37
                 legacy.currentSceneName = "05_Vicuna";
                 legacy.hasExteriorPosition = true;
                 legacy.exteriorPosX = 12.5f;
@@ -283,7 +283,7 @@ namespace VillaDelChef.EditorTests
                     Assert.AreEqual(12.5f, legacy.exteriorPosX);
                     Assert.AreEqual(18f, legacy.exteriorPosY);
                     config.mode = VillaDelChef.Core.CityAccessMode.Abierta;
-                    Assert.AreEqual("05_Vicuna", sm.GetTargetGameplayScene());
+                    Assert.AreEqual("02_Restaurant", sm.GetTargetGameplayScene());
                 }
                 finally
                 {

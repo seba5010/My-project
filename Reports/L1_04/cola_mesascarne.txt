@@ -1,0 +1,2 @@
+06:36 inicia REV_MESAS_AYUDANTE_CARNE intento 1
+06:39 termina REV_MESAS_AYUDANTE_CARNE (exit=0)

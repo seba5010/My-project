@@ -1,0 +1,30 @@
+VillaDelChef.EditorTests.CierreDiaEditModeTests.DaySummaryUI_ShowsOnSecondShiftOfSameDay_AndStatsDoNotDuplicate
+System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: QA_WorldClockManager. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.CierreDiaEditModeTests.InvokeMethod (System.Object target, System.String methodName, System.Object[] args) [0x00034] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CierreDiaEditModeTests.cs:450 
+  at VillaDelChef.EditorTests.CierreDiaEditModeTests.CreateClockManager (System.Int32 day, System.Int32 minutesOfDay) [0x0001d] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CierreDiaEditModeTests.cs:180 
+  at VillaDelChef.EditorTests.CierreDiaEditModeTests.DaySummaryUI_ShowsOnSecondShiftOfSameDay_AndStatsDoNotDuplicate () [0x00000] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CierreDiaEditModeTests.cs:293 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) 
+=====
+VillaDelChef.EditorTests.CierreDiaEditModeTests.WorldClockManager_MidnightCrossing_AdvancesDay_SyncsSave_AndFiresNewDay
+System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: QA_WorldClockManager. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.CierreDiaEditModeTests.InvokeMethod (System.Object target, System.String methodName, System.Object[] args) [0x00034] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CierreDiaEditModeTests.cs:450 
+  at VillaDelChef.EditorTests.CierreDiaEditModeTests.CreateClockManager (System.Int32 day, System.Int32 minutesOfDay) [0x0001d] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CierreDiaEditModeTests.cs:180 
+  at VillaDelChef.EditorTests.CierreDiaEditModeTests.WorldClockManager_MidnightCrossing_AdvancesDay_SyncsSave_AndFiresNewDay () [0x00006] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CierreDiaEditModeTests.cs:333 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo c
+=====
+VillaDelChef.EditorTests.QaResumenDiaEditModeTests.Resumen_ApareceUnaSolaVezPorDia_YNoApareceSiLocalNoAbrio
+  El resumen debe aparecer una sola vez por día.
+  Expected: False
+  But was:  True
+
+at VillaDelChef.EditorTests.QaResumenDiaEditModeTests.Resumen_ApareceUnaSolaVezPorDia_YNoApareceSiLocalNoAbrio () [0x000c7] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaResumenDiaEditModeTests.cs:242
+
+=====

@@ -19,6 +19,24 @@ namespace VillaDelChef.Building
 
         private Vector3 initialIconPos;
         private bool isPurchased = false;
+        private bool hiddenForPhoneChannel;
+
+        /// <summary>
+        /// Partida del dueño 2026-12-24: las expansiones se compran desde la sección Expansiones
+        /// del teléfono; los carteles de pie ya no se muestran en el comedor. El objeto se
+        /// conserva (registro en ExpansionManager y arte intactos), solo se ocultan su render
+        /// y su colisión al entrar en Play.
+        /// </summary>
+        public static bool HideSignsInPlayMode = true;
+
+        public bool IsHiddenForPhoneChannel => hiddenForPhoneChannel;
+
+        public void HideForPhoneChannel()
+        {
+            hiddenForPhoneChannel = true;
+            foreach (var r in GetComponentsInChildren<Renderer>(true)) r.enabled = false;
+            foreach (var c in GetComponentsInChildren<Collider2D>(true)) c.enabled = false;
+        }
 
         private void Start()
         {
@@ -36,6 +54,8 @@ namespace VillaDelChef.Building
             {
                 ExpansionManager.Instance.RegisterSign(this);
             }
+
+            if (Application.isPlaying && HideSignsInPlayMode) HideForPhoneChannel();
         }
 
         private void Update()
@@ -56,7 +76,7 @@ namespace VillaDelChef.Building
         {
             get
             {
-                if (isPurchased) return false;
+                if (isPurchased || hiddenForPhoneChannel) return false;
                 if (expansionData == null) return true;
                 // Compuerta única del catálogo: no abrir la UI de compra de expansiones
                 // que todavía no están a la venta (ej. exp_kitchen sin sala interior).

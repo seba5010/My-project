@@ -72,7 +72,8 @@ namespace VillaDelChef.Restaurant
 
             var saveManagerRef = Save.SaveManager.ExistingInstance;
             var save = saveManagerRef != null ? saveManagerRef.CurrentSave : null;
-            if (save != null && save.unlockedExpansions != null && save.unlockedExpansions.Contains(expansionID))
+            if (save != null && save.unlockedExpansions != null &&
+                save.unlockedExpansions.Exists(id => string.Equals(id, expansionID, StringComparison.OrdinalIgnoreCase)))
                 return true;
 
             // Si existen gestores en runtime, ellos son la fuente de verdad (evita puerta abierta sin comprar).
@@ -100,7 +101,13 @@ namespace VillaDelChef.Restaurant
                 if (visual != null) visual.enabled = unlocked;
 
             if (lockedDoorBlocker != null)
+            {
                 lockedDoorBlocker.SetActive(!unlocked);
+                // El muro del restaurante ya cubre el vano: el sello solo aporta la colisión.
+                // Su dibujo sobresalía del muro y se veía como un letrero vacío.
+                foreach (var seal in lockedDoorBlocker.GetComponentsInChildren<SpriteRenderer>(true))
+                    seal.enabled = false;
+            }
 
             if (openDoorVisual != null)
                 openDoorVisual.SetActive(unlocked);
@@ -114,9 +121,42 @@ namespace VillaDelChef.Restaurant
             if (unlockedInteriorGroup != null)
                 unlockedInteriorGroup.SetActive(unlocked);
 
+            if (unlocked)
+            {
+                UnblockDoorwayGridCells();
+            }
+
             if (notifyCamera && CameraController2D.Instance != null)
             {
                 CameraController2D.Instance.RefreshInteriorRoomBounds();
+            }
+        }
+
+        private void UnblockDoorwayGridCells()
+        {
+            if (GridManager.Instance == null || openDoorTrigger == null) return;
+
+            Vector3 worldCenter = openDoorTrigger.transform.TransformPoint(openDoorTrigger.offset);
+            Vector3 lossy = openDoorTrigger.transform.lossyScale;
+            Vector2 halfSize = new Vector2(
+                Mathf.Abs(openDoorTrigger.size.x * lossy.x) * 0.5f,
+                Mathf.Abs(openDoorTrigger.size.y * lossy.y) * 0.5f);
+
+            if (halfSize.x <= 0.01f || halfSize.y <= 0.01f) return;
+
+            Vector2Int minCell = GridManager.Instance.WorldToGrid(new Vector3(worldCenter.x - halfSize.x, worldCenter.y - halfSize.y, 0f));
+            Vector2Int maxCell = GridManager.Instance.WorldToGrid(new Vector3(worldCenter.x + halfSize.x, worldCenter.y + halfSize.y, 0f));
+
+            for (int x = minCell.x; x <= maxCell.x; x++)
+            {
+                for (int y = minCell.y; y <= maxCell.y; y++)
+                {
+                    GridCell cell = GridManager.Instance.GetCell(x, y);
+                    if (cell != null && cell.isStaticObstacle && cell.occupyingObject == null)
+                    {
+                        GridManager.Instance.UnblockDoorwayCell(x, y);
+                    }
+                }
             }
         }
 

@@ -42,6 +42,9 @@ namespace VillaDelChef.Core
 
             yield return new WaitForSecondsRealtime(splashDelay);
 
+            // Video de apertura: elenco y cocina base (se salta con un toque).
+            yield return OpeningIntroPlayer.PlayIfAvailable();
+
             string targetScene = ResolveNextSceneName();
             if (string.IsNullOrEmpty(targetScene))
             {
@@ -77,6 +80,11 @@ namespace VillaDelChef.Core
             var canvas = canvasGO.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 6000;
+            var scaler = canvasGO.GetComponent<UnityEngine.UI.CanvasScaler>();
+            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.screenMatchMode = UnityEngine.UI.CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            scaler.matchWidthOrHeight = 0.5f;
 
             var panelGO = new GameObject("Notice", typeof(RectTransform), typeof(UnityEngine.UI.Image));
             panelGO.transform.SetParent(canvasGO.transform, false);

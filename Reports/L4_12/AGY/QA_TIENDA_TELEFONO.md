@@ -1,43 +1,51 @@
-# QA_TIENDA_TELEFONO — Revisión de la Tienda del Teléfono
+# QA_TIENDA_TELEFONO — Auditoría de Tienda del Teléfono (R11 y R27)
 
-**Fecha**: 2026-12-23  
-**Ámbito**: `PhoneUIController.ShowShop`, `ShowCart`, `ExecutePurchase`, `ExecuteCartCheckout` y servicios asociados (`PhoneShopService`, `PhoneCartService`, `PhoneShopModels`, `PhoneMerchantPricing`, `PhoneParcelPickup`, `AudioManager`).  
-**Restricciones aplicadas**: No se ejecutó Unity; no se modificaron `.asset`, `SaveData`, precios, fórmulas de economía, arte, escenas ni archivos excluidos (`CustomerController`, `Table`, `DeliveryCounter`, `CookingStation`, `CustomerManager`, `WorkerManager`, `CharacterSO`, `QuestManager`, `SaveData`).
+**Fecha:** 2026-12-24  
+**Ámbito:** `PhoneUIController.ShowShop`, `PhoneShopService`, `PhoneCartService`, `PhoneShopModels` y `TiendaTelefonoEditModeTests.cs`  
+**Restricciones respetadas:** Sin ejecución de Unity, sin comandos git destructivos/commit/push, sin tocar `SaveData.cs`, `SaveManager.cs`, `QuestSO.cs`, arte, escenas, precios ni fórmulas.
 
 ---
 
 ## 1. Resumen Ejecutivo
 
-La tienda del teléfono (`PhoneUIController.ShowShop` y `ShowCart` en `Assets/_Projet/Scripts/UI/PhoneUIController.cs`) y sus servicios (`PhoneShopService.cs`, `PhoneCartService.cs`, `PhoneShopModels.cs`) cumplen con la regla 11 y el contrato R27 de `AGENTS.md`. No se detectaron bugs funcionales reales en el código de producción; se amplió la suite de pruebas EditMode `Assets/_Projet/Scripts/Core/Editor/QaTiendaTelefonoEditModeTests.cs` (8 pruebas) para cubrir los 6 puntos de verificación solicitados sin llamar métodos `internal` desde el ensamblado Editor.
+Se auditó el flujo completo de la Tienda Online del teléfono (`PhoneUIController.ShowShop`, `PhoneShopService`, `PhoneCartService` y `PhoneShopModels`) frente a la regla **R11** y el contrato uGUI **R27** de `AGENTS.md`.
 
-> **Nota de economía vigente (Chile 2026)**: `PhoneShopPricing.ParcelFlatFee` es `1500` (`$1.500`) en lugar del valor histórico `+5` mencionado en documentación previa; no se modificó por restricción de no alterar precios ni fórmulas de economía.
+- **Bugs de producción encontrados:** **0** (la lógica de filtros, stock en tarjeta destacada, selector de cantidades, recargos, doble cobro, carrito multilínea, `AudioManager.PlayCoin`, persistencia/reclamo único de paquetes, bloqueo por nivel y R27 ya se encuentra correctamente implementada).
+- **Mejoras en pruebas (`Assets/_Projet/Scripts/Core/Editor/TiendaTelefonoEditModeTests.cs`):**
+  - `ResetSingletons()` ahora destruye instancias previas con `DestroyImmediate` antes de crear/activar los singletons de prueba.
+  - `TearDown()` envuelto en bloque `try { ... } finally { ... }` para garantizar limpieza de singletons, archivos temporales y verificación de integridad del save real.
+  - Añadidos 3 casos nuevos de prueba (`NivelMayorBloqueado_RechazadoEnCompraDirectaYCarrito`, `SelectorCantidadUI_NoBajaDeUnoYNoCobraSiFaltaOro`, `TodasCategoriasR11YContratosR27_PresentesYSinProductosHuerfanos`).
+- **Precompilación (`python Reports/Dispatch/precompila.py`):** **0 errores** en los 4 ensamblados (`Assembly-CSharp`, `Assembly-CSharp-Editor`, `Jugador-PC`, `Jugador-Android`).
 
 ---
 
-## 2. Verificación de los 6 Puntos QA
+## 2. Matriz de Verificación en Código
 
-| # | Requisito QA | Estado | Evidencia en Código |
+| # | Requisito Auditado | Estado | Evidencia en Código |
 |---|---|---|---|
-| 1 | Filtros por categoría muestran solo productos de esa categoría y sin cuadros blancos (R27) | OK | `PhoneUIController.ShowShop` (`CategoryRow`) + `FilterProducts` + `MatchesCategory` filtran `ProductGrid` por `Todos`, `Verduras`, `Carnes`, `Despensa`, `Condimentos` y `Procesados`. `ApplyShopIcon` usa fallback `Resources.Load<IngredientSO>("Ingredients/" + item.ingredientID)` y establece `image.enabled = icon != null;` para evitar cuadros blancos. |
-| 2 | Selector de cantidad (`1`, `5`, `10`, `+`, `-`) no permite cantidades negativas ni comprar sin dinero suficiente | OK | `RenderSelectedProductCard` (`QtyRow`): `-` usa `Mathf.Max(1, quantity - 1)` (nunca `0` ni negativo), `+` usa `Mathf.Min(PhoneShopPricing.MaxQuantity, quantity + 1)`, y los chips `1`, `5`, `10` fijan esos valores. `ExecuteOrder` y `ExecuteCheckoutCart` validan `EconomyManager.Instance.HasCoins(cost)` antes de cobrar. |
-| 3 | Entrega `Directo` cobra `+25%` y `Paquete Buzón` cobra cargo fijo una sola vez por pedido y el stock llega a la despensa una sola vez | OK | `PhoneShopPricing.TryGetTotal` aplica `DirectSurchargePercent = 25` en `Directo` y `ParcelFlatFee = 1500` en `Paquete`. En carrito multilínea (`PhoneCartService.TryGetTotals` y `PhoneShopService.ExecuteCheckoutCart`), `ParcelFlatFee` se descuenta en líneas posteriores a la primera (`sum > 0` / `specs.Count > 0`) cobrándose una sola vez por pedido. El stock en `Paquete` solo ingresa al retirar con `TryClaim`, que cambia `status = Entregado` y rechaza reclamos repetidos; en `Directo`, `purchaseLockUntil` (0.35 s) y `purchaseInProgress` evitan doble entrega. |
-| 4 | Carrito multilínea cobra el total correcto, se vacía tras comprar y no cobra si la compra falla | OK | `PhoneCartService.TryGetTotals` y `PhoneShopService.ExecuteCheckoutCart` comparten el mismo cálculo por línea y descuento único de `ParcelFlatFee`. Al completar, `PhoneCartService.Clear()` vacía el carrito. Si falla `HasCoins`, `AddItem` o `SaveGame()`, `RollbackCheckout` revierte monedas, inventario, órdenes y restaura el carrito sin cobrar. |
-| 5 | Stock actual mostrado coincide con el inventario | OK | `PhoneUIController.GetProductStock(item, CountInPantry, out isColdChain)` consulta `InventoryManager.Instance.GetItemCount` (sumando variante congelada si aplica cadena de frío) y lo muestra en `ProdCard_*` (`Tienes: X`) y `SelectedProductCard` (`Despensa: X un.`). |
-| 6 | Suena `AudioManager.PlayCoin` al comprar | OK | `PhoneUIController.ExecutePurchase` (línea 2381) y `PhoneUIController.ExecuteCartCheckout` (línea 2597) invocan `AudioManager.Instance.PlayCoin()` únicamente cuando la compra/checkout resulta exitosa (`ok == true`). |
+| 1 | **Filtros R11 (`Todos`, `Verduras`, `Carnes`, `Despensa`, `Condimentos`, `Procesados`) y cero productos sin categoría** | **PASS** | `PhoneUIController.ShowShop` (L1873-1878) crea las 6 píldoras. `MatchesCategory` (L2337-2416) clasifica los ingredientes y excluye procesados/aderezos/conservas de `Verduras` y `Carnes`. Verificación estática sobre los **131** `IngredientSO` comprables en `Assets/_Projet/Resources/Ingredients/`: **0** sin categoría. |
+| 2 | **Tarjeta destacada muestra stock actual de despensa y se actualiza al comprar** | **PASS** | `RenderSelectedProductCard` (L1942-1994) consulta `GetProductStock(item, CountInPantry, out bool isColdChain)` y muestra `"Despensa: X un."` o `"Sin stock en despensa"`. Al confirmar compra directa, `ExecutePurchase` (L2439-2441) invoca `ShowShop()`, re-renderizando la tarjeta con el stock actualizado. |
+| 3 | **Selector de cantidad (`-`, `1`, `5`, `10`, `+`) no permite `<= 0` ni exceder el oro disponible al comprar** | **PASS** | `-` usa `Mathf.Max(1, quantity - 1)` (L2019); `+` usa `Mathf.Min(PhoneShopPricing.MaxQuantity, quantity + 1)` (L2032); los chips `1`, `5`, `10` son positivos. Cuando `coins < total`, el botón pasa a `ShopStyle.LowBalance` (L2068) y `PhoneShopService.ExecuteOrder` (L299-303) rechaza con `EconomyManager.Instance.HasCoins(cost)` sin cobrar ni entregar. `PhoneShopPricing.TryGetTotal` y `PhoneCartService.Add` rechazan cantidades `<= 0` o `> MaxQuantity` (20). |
+| 4 | **Entrega `Directo` (+25%) y `Paquete` (+tarifa fija según código actual)** | **PASS** | En `PhoneShopModels.cs`: `DirectSurchargePercent = 25` (`(subtotal * 25 + 99) / 100`, L76-78) y `ParcelFlatFee = 1500` (L61; cifra vigente de economía CLP 2026 en código, no modificada; `AGENTS.md` R11 conserva la referencia histórica `+5🪙`). |
+| 5 | **Comprar directo y agregar al carrito no cobran dos veces** | **PASS** | `ExecutePurchase` aplica lock temporal `purchaseLockUntil` (0.35 s, L2432-2433) y `PhoneShopService.TryOrder` usa `purchaseInProgress` (L269-282). El botón `+ Al Carrito` solo llama a `PhoneCartService.Add` (L2072), que no interactúa con `EconomyManager`. `ExecuteCartCheckout` usa `checkoutLockUntil` (0.5 s) y `TryCheckoutCart` usa `purchaseInProgress` (L384-397). |
+| 6 | **Carrito multilínea suma bien, se vacía al pagar y no cobra si falta oro** | **PASS** | `PhoneCartService.TryGetTotals` (L125-175) y `PhoneShopService.ExecuteCheckoutCart` (L410-446) aplican `ParcelFlatFee` una sola vez por carrito (descontándolo en líneas adicionales). Si `!HasCoins((int)total)`, aborta sin cobrar ni limpiar. Tras éxito, `PhoneCartService.Clear()` (L492) vacía el carrito; si `SaveGame()` falla, revierte monedas, inventario, pedidos y carrito (`RollbackCheckout`). |
+| 7 | **Suena `AudioManager.PlayCoin`** | **PASS** | `ExecutePurchase` (L2439) y `ExecuteCartCheckout` (L2655) ejecutan `audioManagerRef.PlayCoin()` cuando la compra tiene éxito. |
+| 8 | **Paquetes del buzón llegan una sola vez al inventario y sobreviven a guardar/recargar** | **PASS** | `ExecuteOrder` con `PhoneDeliveryMode.Paquete` persiste `PhoneShopOrder` con `status = EnCamino` y `availableAtUtc = now + 120` en `Data.phoneShopOrders` sin agregar al inventario. `TryClaim` -> `ExecuteClaim` (L624-662) verifica `status == ListoParaRetirar`, agrega al inventario, cambia a `Entregado` y guarda; reclamos posteriores retornan `false`. |
+| 9 | **Productos con nivel de desbloqueo mayor no se pueden comprar** | **PASS** | `RebuildVisibleCatalog` (L118) oculta ítems sin stock cuyo `unlockLevel > effectiveLevel`. `ExecuteOrder` (L291), `ExecuteCheckoutCart` (L420) y `PhoneCartService.TryGetTotals` (L149) bloquean la compra si `GetEffectivePlayerLevel() < item.unlockLevel`. |
+| 10 | **Sin cuadros blancos ni textos cortados (R27)** | **PASS** | `ApplyShopIcon` (L2182-2194) consulta `Ingredients/{id}` como fallback y asigna `image.enabled = icon != null` (evita cuadros blancos). `PhoneUIController` agrega `RectMask2D` en `screenArea` (L999) y `viewport` (L1010). `ProductGrid` usa `cellSize.x = 280` (92% = 257.6 px >= 250 px) con `resizeTextForBestFit = true`, y `SelectedProductCard` fija `NameCol.minWidth = 250` con `FitShopText`. |
 
 ---
 
-## 3. Pruebas EditMode (`QaTiendaTelefonoEditModeTests.cs`)
+## 3. Verificación de Compilación
 
-Archivo: `Assets/_Projet/Scripts/Core/Editor/QaTiendaTelefonoEditModeTests.cs` (`[Category("QA_TIENDA_TELEFONO")]`):
+Comando ejecutado después de la última edición en `Assets/_Projet/Scripts/Core/Editor/TiendaTelefonoEditModeTests.cs`:
 
-1. `FiltrosPorCategoria_MuestranLas6PildorasYFiltranCorrectamente` (incluye verificación de `ProductGrid` al pulsar `Pill_Verduras` y `Image.enabled == false` en `ProdCard_*/Icon` sin sprite).
-2. `TarjetaSeleccionada_MuestraStockEnDespensaYSelectorCantidad` (incluye tope inferior `1` en `-` y rechazo sin dinero suficiente en `TryOrder`).
-3. `EntregaDirectoVsPaquete_CompraInmediataYCobroExacto` (incluye rechazo de segundo `TryClaim` para garantizar llegada única a despensa).
-4. `CarritoVariasLineas_CobroUnicoYRechazoSinDinero`
-5. `DobleToqueUI_NoDuplicaCobroNiEntrega`
-6. `RecargaPartida_ConservaInventarioDirectoYPaquetePendiente`
-7. `PreciosChilenos_IconosSinCuadrosBlancosR27_YTextosLegibles`
-8. `AudioPlayCoin_SuenaAlComprarYNoSiFalla`
+```text
+python Reports/Dispatch/precompila.py
+```
 
-**Nota de verificación**: No se ejecutó Unity en esta sesión por instrucción explícita; las pruebas usan APIs públicas y reflexión para miembros privados/internos. La compilación y ejecución en Unity Test Runner quedan pendientes de correrse en el editor.
+Resultado:
+- `Assembly-CSharp`: **0 errores**
+- `Assembly-CSharp-Editor`: **0 errores**
+- `Jugador-PC`: **0 errores**
+- `Jugador-Android`: **0 errores**

@@ -1,0 +1,166 @@
+VillaDelChef.EditorTests.CadenaFrioEditModeTests.AllPurchasableIngredients_PhoneDeliveryAndThaw_PreservesOriginalIngredientID
+SetUp : System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: CadenaFrioTest_Preservation. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+--SetUp
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.CadenaFrioEditModeTests.InvokeLifecycle (System.Object target, System.String methodName) [0x00018] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CadenaFrioEditModeTests.cs:226 
+  at VillaDelChef.EditorTests.CadenaFrioEditModeTests.SetUp () [0x00064] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CadenaFrioEditModeTests.cs:35 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+--InvalidOperationException
+  at (wrapper managed-to-native) UnityEngine.Object.DontDestroyOnLoad_Injected(intptr)
+  at UnityEngine.Object.DontDestroy
+----
+VillaDelChef.EditorTests.CadenaFrioEditModeTests.AllVendorInventoryItems_ExistInIngredientsCatalog
+SetUp : System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: CadenaFrioTest_Preservation. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+--SetUp
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.CadenaFrioEditModeTests.InvokeLifecycle (System.Object target, System.String methodName) [0x00018] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CadenaFrioEditModeTests.cs:226 
+  at VillaDelChef.EditorTests.CadenaFrioEditModeTests.SetUp () [0x00064] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CadenaFrioEditModeTests.cs:35 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+--InvalidOperationException
+  at (wrapper managed-to-native) UnityEngine.Object.DontDestroyOnLoad_Injected(intptr)
+  at UnityEngine.Object.DontDestroy
+----
+VillaDelChef.EditorTests.CadenaFrioEditModeTests.FreshDeliveryIngredients_ReturnExactBaseID
+SetUp : System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: CadenaFrioTest_Preservation. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+--SetUp
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.CadenaFrioEditModeTests.InvokeLifecycle (System.Object target, System.String methodName) [0x00018] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CadenaFrioEditModeTests.cs:226 
+  at VillaDelChef.EditorTests.CadenaFrioEditModeTests.SetUp () [0x00064] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CadenaFrioEditModeTests.cs:35 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+--InvalidOperationException
+  at (wrapper managed-to-native) UnityEngine.Object.DontDestroyOnLoad_Injected(intptr)
+  at UnityEngine.Object.DontDestroy
+----
+VillaDelChef.EditorTests.CadenaFrioEditModeTests.PreservationManager_ColdStorage_StoreAndRetrieve_PreservesExactIDAndQuantity
+SetUp : System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: CadenaFrioTest_Preservation. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+--SetUp
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.CadenaFrioEditModeTests.InvokeLifecycle (System.Object target, System.String methodName) [0x00018] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CadenaFrioEditModeTests.cs:226 
+  at VillaDelChef.EditorTests.CadenaFrioEditModeTests.SetUp () [0x00064] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CadenaFrioEditModeTests.cs:35 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+--InvalidOperationException
+  at (wrapper managed-to-native) UnityEngine.Object.DontDestroyOnLoad_Injected(intptr)
+  at UnityEngine.Object.DontDestroy
+----
+VillaDelChef.EditorTests.CadenaFrioEditModeTests.PreservationManager_FreezeAndThawRoundTrip_PreservesIDAndQuantity
+SetUp : System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: CadenaFrioTest_Preservation. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+--SetUp
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.CadenaFrioEditModeTests.InvokeLifecycle (System.Object target, System.String methodName) [0x00018] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CadenaFrioEditModeTests.cs:226 
+  at VillaDelChef.EditorTests.CadenaFrioEditModeTests.SetUp () [0x00064] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CadenaFrioEditModeTests.cs:35 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+--InvalidOperationException
+  at (wrapper managed-to-native) UnityEngine.Object.DontDestroyOnLoad_Injected(intptr)
+  at UnityEngine.Object.DontDestroy
+----
+VillaDelChef.EditorTests.CadenaFrioEditModeTests.PreservationManager_FrozenIngredient_DoesNotSpoilDuringTick
+SetUp : System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: CadenaFrioTest_Preservation. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+--SetUp
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.CadenaFrioEditModeTests.InvokeLifecycle (System.Object target, System.String methodName) [0x00018] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CadenaFrioEditModeTests.cs:226 
+  at VillaDelChef.EditorTests.CadenaFrioEditModeTests.SetUp () [0x00064] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CadenaFrioEditModeTests.cs:35 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+--InvalidOperationException
+  at (wrapper managed-to-native) UnityEngine.Object.DontDestroyOnLoad_Injected(intptr)
+  at UnityEngine.Object.DontDestroy
+----
+VillaDelChef.EditorTests.CadenaFrioEditModeTests.PreservationManager_WashIngredient_PreservesQuantityAndProducesWashedVariant
+SetUp : System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.InvalidOperationException : The following game object is invoking the DontDestroyOnLoad method: CadenaFrioTest_Preservation. Notice that DontDestroyOnLoad can only be used in play mode and, as such, cannot be part of an editor script.
+--SetUp
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.EditorTests.CadenaFrioEditModeTests.InvokeLifecycle (System.Object target, System.String methodName) [0x00018] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CadenaFrioEditModeTests.cs:226 
+  at VillaDelChef.EditorTests.CadenaFrioEditModeTests.SetUp () [0x00064] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CadenaFrioEditModeTests.cs:35 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+--InvalidOperationException
+  at (wrapper managed-to-native) UnityEngine.Object.DontDestroyOnLoad_Injected(intptr)
+  at UnityEngine.Object.DontDestroy
+----
+VillaDelChef.EditorTests.CicloServicioCompletoEditModeTests.Servicio_CobraPrecioDeRecetaAntesDelEventoYProgramaGuardado
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.CicloServicioCompletoEditModeTests.Servicio_CobraPrecioDeRecetaAntesDelEventoYProgramaGuardado () [0x000e8] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CicloServicioCompletoEditModeTests.cs:228
+
+----
+VillaDelChef.EditorTests.JornadaSimuladaEditModeTests.Jornada_DosCobrosUnAbandonoYCierreConSalidaAtascada(1)
+  Expected: 2
+  But was:  0
+
+at VillaDelChef.EditorTests.JornadaSimuladaEditModeTests.Jornada_DosCobrosUnAbandonoYCierreConSalidaAtascada (System.Int32 level) [0x0020c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\JornadaSimuladaEditModeTests.cs:213
+
+----
+VillaDelChef.EditorTests.JornadaSimuladaEditModeTests.Jornada_DosCobrosUnAbandonoYCierreConSalidaAtascada(2)
+  Expected: 2
+  But was:  0
+
+at VillaDelChef.EditorTests.JornadaSimuladaEditModeTests.Jornada_DosCobrosUnAbandonoYCierreConSalidaAtascada (System.Int32 level) [0x0020c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\JornadaSimuladaEditModeTests.cs:213
+
+----
+VillaDelChef.EditorTests.Lanz2EditModeTests.TutorialStep0_DirectOrderUsesDeliveredId("ing_tomate","ing_tomate_congelado",False)
+  Expected: 1
+  But was:  0
+
+at VillaDelChef.EditorTests.Lanz2EditModeTests.TutorialStep0_DirectOrderUsesDeliveredId (System.String requested, System.String delivered, System.Boolean cart) [0x000a3] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\Lanz2EditModeTests.cs:173
+
+----
+VillaDelChef.EditorTests.Lanz2EditModeTests.TutorialStep0_DirectOrderUsesDeliveredId("ing_tomate","ing_tomate_congelado",True)
+  Expected: 1
+  But was:  0
+
+at VillaDelChef.EditorTests.Lanz2EditModeTests.TutorialStep0_DirectOrderUsesDeliveredId (System.String requested, System.String delivered, System.Boolean cart) [0x000a3] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\Lanz2EditModeTests.cs:173
+
+----
+VillaDelChef.EditorTests.Lanz2EditModeTests.TutorialStep0_PackagePurchase_AdvancesOnlyWhenParcelClaimed(False)
+  Expected: 2
+  But was:  1
+
+at VillaDelChef.EditorTests.Lanz2EditModeTests.TutorialStep0_PackagePurchase_AdvancesOnlyWhenParcelClaimed (System.Boolean cart) [0x000f1] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\Lanz2EditModeTests.cs:234
+
+----
+VillaDelChef.EditorTests.Lanz2EditModeTests.TutorialStep0_PackagePurchase_AdvancesOnlyWhenParcelClaimed(True)
+  Expected: 2
+  But was:  1
+
+at VillaDelChef.EditorTests.Lanz2EditModeTests.TutorialStep0_PackagePurchase_AdvancesOnlyWhenParcelClaimed (System.Boolean cart) [0x000f1] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\Lanz2EditModeTests.cs:234
+
+----
+VillaDelChef.EditorTests.TiendaTelefonoEditModeTests.SelectorCantidadUI_NoBajaDeUnoYNoCobraSiFaltaOro
+UnityEngine.MissingReferenceException : The object of type 'UnityEngine.RectTransform' has been destroyed but you are still trying to access it.
+Your script should either check if it is null or you should not destroy the object.
+  at UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) [0x00065] in <0e80f59860fa45278948cc6ebb8e9196>:0 
+  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x0000a] in <0e80f59860fa45278948cc6ebb8e9196>:0 
+  at UnityEngine.Transform.FindRelativeTransformWithPath (System.String path, System.Boolean isActiveOnly) [0x00006] in <0e80f59860fa45278948cc6ebb8e9196>:0 
+  at UnityEngine.Transform.Find (System.String n) [0x0000e] in <0e80f59860fa45278948cc6ebb8e9196>:0 
+  at VillaDelChef.EditorTests.TiendaTelefonoEditModeTests.SelectorCantidadUI_NoBajaDeUnoYNoCobraSiFaltaOro () [0x000bd] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TiendaTelefonoEditModeTests.cs:339 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+----
+VillaDelChef.EditorTests.TiendaTelefonoEditModeTests.TodasCategoriasR11YContratosR27_PresentesYSinProductosHuerfanos
+  R27: Se requiere RectMask2D en contenedor con scroll.
+  Expected: greater than or equal to 1
+  But was:  0
+
+at VillaDelChef.EditorTests.TiendaTelefonoEditModeTests.TodasCategoriasR11YContratosR27_PresentesYSinProductosHuerfanos () [0x000a7] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TiendaTelefonoEditModeTests.cs:370
+
+----

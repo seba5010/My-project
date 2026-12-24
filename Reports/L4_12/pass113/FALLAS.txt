@@ -1,0 +1,98 @@
+PRUEBA: VillaDelChef.Core.Editor.QaFlujoCocinarEditModeTests.Cooking_TransitionsCookingToReadyToBurnt_AndPauseStopsTime
+MENSAJE: En pausa (timeScale = 0) el tiempo de cocción no debe avanzar.
+  Expected: 0.0d +/- 9.9999997473787516E-05d
+  But was:  0.012448795139789581d
+PILA: at VillaDelChef.Core.Editor.QaFlujoCocinarEditModeTests.Cooking_TransitionsCookingToReadyToBurnt_AndPauseStopsTime () [0x00105] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaFlujoCocinarEditModeTests.cs:221
+-----
+PRUEBA: VillaDelChef.Core.Editor.QaFlujoCocinarEditModeTests.CookStationUI_MobileView_DoesNotCoverCloseButton_AndAllTextsAtLeast14Pt
+MENSAJE: System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.NullReferenceException : Object reference not set to an instance of an object
+PILA: at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at VillaDelChef.Core.Editor.QaFlujoCocinarEditModeTests.InvokeMethod (System.Object target, System.String methodName, System.Object[] args) [0x00034] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaFlujoCocinarEditModeTests.cs:68 
+  at VillaDelChef.Core.Editor.QaFlujoCocinarEditModeTests.CookStationUI_MobileView_DoesNotCoverCloseButton_AndAllTextsAtLeast14Pt () [0x0011c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaFlujoCocinarE
+-----
+PRUEBA: VillaDelChef.Core.Editor.TableCustomerTapParityEditModeTests.PickKitchenCollider_DoesNotPreferHelperOverActionableTable
+MENSAJE: Precondición: el actor de prueba debe comportarse como ayudante.
+  Expected: True
+  But was:  False
+PILA: at VillaDelChef.Core.Editor.TableCustomerTapParityEditModeTests.PickKitchenCollider_DoesNotPreferHelperOverActionableTable () [0x000d8] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TableCustomerTapParityEditModeTests.cs:356
+-----
+PRUEBA: VillaDelChef.Core.Editor.TableCustomerTapParityEditModeTests.Table_Interact_DoesNotInterruptCleaningInProgress
+MENSAJE: La mesa debe seguir marcada como sucia mientras la limpieza está en curso.
+  Expected: True
+  But was:  False
+PILA: at VillaDelChef.Core.Editor.TableCustomerTapParityEditModeTests.Table_Interact_DoesNotInterruptCleaningInProgress () [0x00068] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TableCustomerTapParityEditModeTests.cs:139
+-----
+PRUEBA: VillaDelChef.EditorTests.FixTutorialGuiaEditModeTests.BurntDishDuringTutorial_ExplainsCookingAnotherAndIngredients_AndRefreshesOnEvent(Bloqueada,True)
+MENSAJE: Expected: String containing "quemó"
+  But was:  "toca la mesa (o usa el joystick y el botón de acción) para tomar el pedido. cuando el plato esté listo, toca la estación para retirarlo y sírvelo en la mesa; al cobrar avanzarás."
+PILA: at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual, System.String message, System.Object[] args) [0x00008] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual) [0x00001] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at VillaDelChef.EditorTests.FixTutorialGuiaEditModeTests.BurntDishDuringTutorial_ExplainsCookingAnotherAndIngredients_AndRefreshesOnEvent (VillaDelChef.Core.CityAccessMode mode, System.Boolean isMobile) [0x000ad] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FixTutorialGuiaEditModeTests.cs:254
+-----
+PRUEBA: VillaDelChef.EditorTests.FixTutorialGuiaEditModeTests.BurntDishDuringTutorial_ExplainsCookingAnotherAndIngredients_AndRefreshesOnEvent(Abierta,False)
+MENSAJE: Expected: String containing "quemó"
+  But was:  "haz clic en la mesa (o acércate con wasd y pulsa e) para tomar el pedido. cuando el plato esté listo, haz clic en la estación (o pulsa e) para retirarlo y sírvelo en la mesa; al cobrar avanzarás."
+PILA: at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual, System.String message, System.Object[] args) [0x00008] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual) [0x00001] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at VillaDelChef.EditorTests.FixTutorialGuiaEditModeTests.BurntDishDuringTutorial_ExplainsCookingAnotherAndIngredients_AndRefreshesOnEvent (VillaDelChef.Core.CityAccessMode mode, System.Boolean isMobile) [0x000ad] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FixTutorialGuiaEditModeTests.cs:254
+-----
+PRUEBA: VillaDelChef.EditorTests.FixTutorialGuiaEditModeTests.ServeCustomer_IndicatorPointsToCookingStation_WhenDishIsReady
+MENSAJE: System.NullReferenceException : Object reference not set to an instance of an object
+PILA: at VillaDelChef.UI.TutorialTargetIndicator.RefreshServiceTarget () [0x002ed] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\UI\TutorialTargetIndicator.cs:191 
+  at VillaDelChef.UI.TutorialTargetIndicator.UpdateTargetForStep (VillaDelChef.Managers.TutorialStep step) [0x001e9] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\UI\TutorialTargetIndicator.cs:596 
+  at VillaDelChef.EditorTests.FixTutorialGuiaEditModeTests.ServeCustomer_IndicatorPointsToCookingStation_WhenDishIsReady () [0x000b2] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FixTutorialGuiaEditModeTests.cs:198 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeA
+-----
+PRUEBA: VillaDelChef.EditorTests.FixTutorialGuiaEditModeTests.ServeCustomer_RefreshesBannerOnOperatingStateChange_AndUnsubscribesOnDisable
+MENSAJE: Después de OnDisable no debe seguir recibiendo cambios de RestaurantOperatingManager.
+  Expected: 3
+  But was:  4
+PILA: at VillaDelChef.EditorTests.FixTutorialGuiaEditModeTests.ServeCustomer_RefreshesBannerOnOperatingStateChange_AndUnsubscribesOnDisable () [0x0010d] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FixTutorialGuiaEditModeTests.cs:152
+-----
+PRUEBA: VillaDelChef.EditorTests.FixTutorialGuiaEditModeTests.TutorialUI_TextsAtLeast14Pt_AndHighlightsHaveRaycastTargetFalse
+MENSAJE: System.NullReferenceException : Object reference not set to an instance of an object
+PILA: at VillaDelChef.EditorTests.FixTutorialGuiaEditModeTests.TutorialUI_TextsAtLeast14Pt_AndHighlightsHaveRaycastTargetFalse () [0x0007b] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\FixTutorialGuiaEditModeTests.cs:269 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0
+-----
+PRUEBA: VillaDelChef.EditorTests.QaExpansionesEditModeTests.HuertoSixPlots_BlockedBeforePurchase_AndAllSixWorkAfterUnlockingExpCrops
+MENSAJE: Unhandled log message: '[Error] QaExpansiones_Inventory: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+PILA: UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.Inventory.InventoryManager:Awake () (at Assets/_Projet/Scripts/Inventory/InventoryManager.cs:30)
+System.Reflection.MethodBase:Invoke (object,object[])
+VillaDelChef.EditorTests.QaExpansionesEditModeTests:InvokeInstanceMethod (object,string) (at Assets/_Projet/Scripts/Core/Editor/QaExpansionesEditModeTests.cs:712)
+VillaDelChef.EditorTests.QaExpansionesEditModeTests:HuertoSixPlots_BlockedBeforePurchase_AndAllSixWorkAfterUnlockingExpCrops () (at Assets/_Projet/Scripts/Core/Editor/QaExpansionesEditModeTests.cs:435)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecuti
+-----
+PRUEBA: VillaDelChef.EditorTests.QaRecetarioMaestriaEditModeTests.NumerosEnPantalla_CoincidenConLoGuardadoTrasCargar
+MENSAJE: Servicios a Clientes: <color=#88CCFF>8</color> / 15 para la próxima estrella  <color=#A0AAB8>| Estación: <color=#FFDD44>★★☆</color> (10 tandas)</color>
+Bono Activo: <color=#FFDD44>Conocedor (-5% Tiempo)</color>
+  Expected: True
+  But was:  False
+PILA: at VillaDelChef.EditorTests.QaRecetarioMaestriaEditModeTests.NumerosEnPantalla_CoincidenConLoGuardadoTrasCargar () [0x0012b] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaRecetarioMaestriaEditModeTests.cs:243
+-----
+PRUEBA: VillaDelChef.EditorTests.QaRecetarioMaestriaEditModeTests.RecetaDesbloqueadaAlSubirDeNivel_ApareceSinReiniciar
+MENSAJE: Expected: True
+  But was:  False
+PILA: at VillaDelChef.EditorTests.QaRecetarioMaestriaEditModeTests.RecetaDesbloqueadaAlSubirDeNivel_ApareceSinReiniciar () [0x000b5] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaRecetarioMaestriaEditModeTests.cs:276
+-----
+PRUEBA: VillaDelChef.EditorTests.QaRecetarioMaestriaEditModeTests.TextosMovil_Minimo14PtYAlturasSuficientesSinTruncar
+MENSAJE: Unhandled log message: '[Error] MasteryCard_rec_largo: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+PILA: UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.UI.RecipeMasteryUI:RefreshUI () (at Assets/_Projet/Scripts/UI/RecipeMasteryUI.cs:500)
+VillaDelChef.UI.RecipeMasteryUI:SwitchTab (VillaDelChef.UI.RecipeMasteryUI/MasteryTab) (at Assets/_Projet/Scripts/UI/RecipeMasteryUI.cs:427)
+VillaDelChef.EditorTests.QaRecetarioMaestriaEditModeTests:TextosMovil_Minimo14PtYAlturasSuficientesSinTruncar () (at Assets/_Projet/Scripts/Core/Editor/QaRecetarioMaestriaEditModeTests.cs:305)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.In
+-----

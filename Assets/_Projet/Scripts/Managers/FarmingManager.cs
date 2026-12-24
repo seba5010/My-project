@@ -18,6 +18,10 @@ namespace VillaDelChef.Managers
         [Header("Active Plots in World")]
         public List<CropPlot> activePlots = new List<CropPlot>();
 
+        private readonly HarvestBridge harvestBridge = new HarvestBridge();
+        private Coroutine tickCoroutine;
+        private bool hasStarted;
+
         private void Awake()
         {
             if (Instance == null)
@@ -30,8 +34,26 @@ namespace VillaDelChef.Managers
             }
         }
 
+        private void OnEnable()
+        {
+            if (hasStarted)
+            {
+                StartTickRoutine();
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (tickCoroutine != null)
+            {
+                StopCoroutine(tickCoroutine);
+                tickCoroutine = null;
+            }
+        }
+
         private void Start()
         {
+            hasStarted = true;
             if (allCrops == null || allCrops.Count == 0)
             {
                 allCrops = new List<CropSO>(Resources.LoadAll<CropSO>("Crops"));
@@ -47,11 +69,18 @@ namespace VillaDelChef.Managers
             GameEvents.OnCropHarvested += HandleCropHarvested;
             GameEvents.OnCropFertilized += HandleCropFertilized;
 
-            StartCoroutine(CentralizedFarmingTickRoutine());
+            StartTickRoutine();
+        }
+
+        private void StartTickRoutine()
+        {
+            if (tickCoroutine == null)
+            {
+                tickCoroutine = StartCoroutine(CentralizedFarmingTickRoutine());
+            }
         }
 
         private void HandleCropPlanted(object plot, CropSO crop) => SavePlotStates();
-        private readonly HarvestBridge harvestBridge = new HarvestBridge();
 
         private void HandleCropHarvested(object plot, CropSO crop, int amount)
         {
@@ -197,11 +226,13 @@ namespace VillaDelChef.Managers
 
             // FIX_HUERTO2: Buscar primero por plotIndex único para que parcelas con gridPosition (0,0)
             // en escena (ej. índices 3..5) recuperen cada una su cultivo; usar gridX/gridY solo como
-            // respaldo cuando el plotIndex no aparece en saves antiguos.
+            // respaldo para saves antiguos con coordenadas no nulas, evitando robar datos de otra parcela activa.
             var data = savedPlots.Find(p => p != null && p.plotIndex == plot.plotIndex);
-            if (data == null)
+            if (data == null && (plot.gridPosition.x != 0 || plot.gridPosition.y != 0))
             {
-                data = savedPlots.Find(p => p != null && p.gridX == plot.gridPosition.x && p.gridY == plot.gridPosition.y);
+                data = savedPlots.Find(p => p != null &&
+                    p.gridX == plot.gridPosition.x && p.gridY == plot.gridPosition.y &&
+                    !activePlots.Exists(ap => ap != null && ap != plot && ap.plotIndex == p.plotIndex));
             }
 
             if (data != null && data.isPlanted && !string.IsNullOrEmpty(data.cropID))
@@ -211,6 +242,10 @@ namespace VillaDelChef.Managers
                 {
                     plot.RestoreState(crop, data.plantTimestampSeconds, data.isFertilized);
                 }
+            }
+            else if (data != null && !data.isPlanted)
+            {
+                plot.RestoreState(null, 0, false);
             }
         }
     }

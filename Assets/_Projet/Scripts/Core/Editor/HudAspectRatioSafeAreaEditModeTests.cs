@@ -100,7 +100,6 @@ namespace VillaDelChef.EditorTests
             Rect mastery = GetWorldRect((RectTransform)rig.Hud.masteryButton.transform);
             Rect clock = GetWorldRect((RectTransform)rig.Clock.transform);
             Rect pause = GetWorldRect(rig.PauseRect);
-            Rect dock = GetWorldRect((RectTransform)rig.Hud.transform.Find("RestaurantActionDock"));
             Rect phoneTab = GetWorldRect(rig.PhoneTabRect);
             Rect tracker = GetWorldRect(rig.Tracker.trackerCard);
             Rect notes = GetWorldRect(rig.Notes.rootRect);
@@ -114,7 +113,6 @@ namespace VillaDelChef.EditorTests
             AssertInsideSafeArea(label, "MAESTRÍA", mastery, safe);
             AssertInsideSafeArea(label, "Reloj", clock, safe);
             AssertInsideSafeArea(label, "PAUSA", pause, safe);
-            AssertInsideSafeArea(label, "Dock", dock, safe);
             AssertInsideSafeArea(label, "Pestaña Teléfono", phoneTab, safe);
             AssertInsideSafeArea(label, "Tracker Misiones", tracker, safe);
             AssertInsideSafeArea(label, "Comandas", notes, safe);
@@ -133,30 +131,18 @@ namespace VillaDelChef.EditorTests
             AssertNoOverlap(label, "PAUSA", pause, "Tracker Misiones", tracker);
             AssertNoOverlap(label, "Tracker Misiones", tracker, "Comandas", notes);
 
-            // 4. Dock de 3 botones (R11: sin TIENDA ni MISIONES en el dock)
+            // 4. Sin botones al costado: TIENDA, MISIONES, CONSTRUIR, ALMACÉN e INVENTARIO van en el teléfono
             Assert.IsTrue(rig.Hud.marketButton == null || !rig.Hud.marketButton.gameObject.activeSelf,
                 $"{label}: el botón TIENDA no debe mostrarse en el HUD (R11).");
             Assert.IsTrue(rig.Hud.questButton == null || !rig.Hud.questButton.gameObject.activeSelf,
                 $"{label}: el botón MISIONES no debe mostrarse en el dock (R14).");
 
-            AssertNoOverlap(label, "Dock", dock, "Pestaña Teléfono", phoneTab);
+            // Construir, Almacén e Inventario viven en el teléfono: no ocupan pantalla.
+            foreach (Button side in new[] { rig.Hud.buildModeButton, rig.Hud.storageButton, rig.Hud.inventoryButton })
+                Assert.IsFalse(side.gameObject.activeSelf, $"{label}: '{side.name}' no debe verse en el HUD.");
 
             if (isMobile)
             {
-                // R11/R28: dock en una única fila inferior de 56 px en móvil
-                Assert.AreEqual(56f, dock.height, 1f, $"{label}: el dock móvil debe medir 56 px de alto.");
-                Button[] row = { rig.Hud.buildModeButton, rig.Hud.storageButton, rig.Hud.inventoryButton };
-                float rowY = ((RectTransform)row[0].transform).anchoredPosition.y;
-                float prevX = float.NegativeInfinity;
-                for (int i = 0; i < row.Length; i++)
-                {
-                    Assert.IsNotNull(row[i], $"{label}: el dock debe tener 3 botones.");
-                    var brt = (RectTransform)row[i].transform;
-                    Assert.AreEqual(rowY, brt.anchoredPosition.y, 0.01f, $"{label}: fila única en dock móvil.");
-                    Assert.Greater(brt.anchoredPosition.x, prevX, $"{label}: orden del dock.");
-                    prevX = brt.anchoredPosition.x;
-                }
-
                 // R28.1: controles táctiles activos en móvil y dentro de safe area
                 Assert.IsNotNull(rig.TouchControls, $"{label}: controles táctiles requeridos en móvil.");
                 Assert.IsTrue(rig.TouchControls.gameObject.activeSelf, $"{label}: controles táctiles activos en móvil.");
@@ -166,18 +152,13 @@ namespace VillaDelChef.EditorTests
 
                 AssertInsideSafeArea(label, "Joystick", joystick, safe);
                 AssertInsideSafeArea(label, "Botón Acción", action, safe);
-                AssertNoOverlap(label, "Joystick", joystick, "Dock", dock);
                 AssertNoOverlap(label, "Joystick", joystick, "Pestaña Teléfono", phoneTab);
-                AssertNoOverlap(label, "Botón Acción", action, "Dock", dock);
                 AssertNoOverlap(label, "Botón Acción", action, "Pestaña Teléfono", phoneTab);
                 AssertNoOverlap(label, "Joystick", joystick, "Botón Acción", action);
             }
             else
             {
                 Assert.AreEqual(82f, topBar.height, 1f, label);
-                Assert.AreEqual(144f, dock.width, 1f, label);
-                Assert.AreEqual(168f, dock.height, 1f, label);
-                Assert.AreEqual(safe.xMax - 12f, dock.xMax, 1f, label);
                 Assert.IsNull(rig.TouchControls, $"{label}: en PC no deben instalarse controles táctiles (R28.1).");
             }
 

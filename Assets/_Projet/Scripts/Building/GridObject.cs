@@ -222,12 +222,17 @@ namespace VillaDelChef.Building
                 bool unlocked = GridManager.Instance.IsAreaUnlocked(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY);
                 bool allowed = furnitureData == null || GridManager.Instance.IsAreaInAllowedZones(
                     gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY, furnitureData.allowedZones);
-                bool blocksPassage = !isFloor && !KitchenModuleRules.IsDoor(furnitureData) && BuildManager.Instance != null
-                    && BuildManager.Instance.BlocksRestrictedPassage(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY);
+                bool isDoor = KitchenModuleRules.IsDoor(furnitureData);
+                bool blocksPassage = !isFloor && BuildManager.Instance != null
+                    && BuildManager.Instance.BlocksRestrictedPassage(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY, allowDoorways: isDoor);
+                bool outsideBuilding = !BuildManager.IsFurnitureAllowedInBuildingFootprint(
+                    GridManager.Instance, furnitureData, gridPosition, CurrentSizeX, CurrentSizeY);
                 bool seatOutside = furnitureData != null
                     && (furnitureData.category == FurnitureCategory.Mesa || furnitureData.category == FurnitureCategory.Silla)
                     && BuildManager.FootprintTouchesOutsideBuilding(GridManager.Instance, gridPosition, CurrentSizeX, CurrentSizeY);
-                if (!available || !unlocked || !allowed || blocksPassage || seatOutside)
+                bool customerInFootprint = !isFloor && BuildManager.Instance != null
+                    && BuildManager.HasCustomerInFootprint(GridManager.Instance, gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY);
+                if (!available || !unlocked || !allowed || blocksPassage || outsideBuilding || seatOutside || customerInFootprint)
                 {
                     rotationDegrees = previousRotation;
                     RegisterWithGrid();

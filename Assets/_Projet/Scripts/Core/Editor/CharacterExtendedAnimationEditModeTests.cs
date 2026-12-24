@@ -43,7 +43,10 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void AllExtendedSheets_HaveCanonicalImportSettingsAnd64Sprites()
         {
-            Assert.That(CharacterExtendedAnimationImporter.CharacterIds, Has.Length.EqualTo(29));
+            var selectableIds = Resources.LoadAll<CharacterSO>("Characters")
+                .Where(character => character.selectableAsPlayer)
+                .Select(character => character.characterID);
+            Assert.That(CharacterExtendedAnimationImporter.CharacterIds, Is.EquivalentTo(selectableIds));
             foreach (string characterId in CharacterExtendedAnimationImporter.CharacterIds)
             {
                 string sheetPath =

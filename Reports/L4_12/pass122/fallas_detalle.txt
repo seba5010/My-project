@@ -1,0 +1,6 @@
+== VillaDelChef.EditorTests.CicloServicioCompletoEditModeTests.Servicio_CobraPrecioDeRecetaAntesDelEventoYProgramaGuardado
+  Expected: same as null
+  But was:  <null>
+
+at VillaDelChef.EditorTests.CicloServicioCompletoEditModeTests.CheckOrder (VillaDelChef.UI.OrderBoardService+OrderState state, VillaDelChef.Cooking.DishInstance expected) [0x0003a] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CicloServicioCompletoEditModeTests.cs:153
+at VillaDelChef.EditorTests.CicloServicioCompletoEditModeTests.Servicio_CobraPrecioDeRecetaAntesDelEventoYProgramaGuardado () [0x0015f] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CicloServicioCompletoEditModeTests.cs:213

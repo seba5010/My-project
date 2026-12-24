@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: ee6c73322811186489feada1fee4e065, type: 3}
   targetID: craft_salsa_tartara
   requiredAmount: 1
-  rewardCoins: 180
+  rewardCoins: 18500
   rewardXP: 55
   rewardReputation: 4
   storySpeakerName: Marina

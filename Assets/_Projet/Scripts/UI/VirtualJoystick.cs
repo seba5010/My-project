@@ -42,6 +42,12 @@ namespace VillaDelChef.UI
                 return;
             }
 
+            if (!MobileTouchControlsUI.IsMobilePlatform())
+            {
+                gameObject.SetActive(false);
+                return;
+            }
+
             if (backgroundRT == null) backgroundRT = GetComponent<RectTransform>();
             if (targetCanvas == null) targetCanvas = GetComponentInParent<Canvas>();
             canvasGroup = GetComponent<CanvasGroup>();
@@ -58,6 +64,57 @@ namespace VillaDelChef.UI
             }
         }
 
+        private void OnEnable()
+        {
+            if (!MobileTouchControlsUI.IsMobilePlatform())
+            {
+                gameObject.SetActive(false);
+            }
+        }
+
+        private void OnDisable()
+        {
+            ResetJoystick();
+        }
+
+        private void Update()
+        {
+            if (UIInputFocusGuard.BlocksWorldMovementAndCamera &&
+                (inputVector.sqrMagnitude > 0f || (handleRT != null && handleRT.anchoredPosition.sqrMagnitude > 0f)))
+            {
+                ResetJoystick();
+            }
+        }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus) ResetJoystick();
+        }
+
+        private void OnApplicationPause(bool pauseStatus)
+        {
+            if (pauseStatus) ResetJoystick();
+        }
+
+        private void ResetJoystick()
+        {
+            inputVector = Vector2.zero;
+            if (handleRT != null)
+            {
+                handleRT.anchoredPosition = Vector2.zero;
+            }
+
+            if (PlayerController.Instance != null)
+            {
+                PlayerController.Instance.SetTouchInput(Vector2.zero);
+            }
+
+            if (hideOnRelease && canvasGroup != null)
+            {
+                canvasGroup.alpha = 0.35f;
+            }
+        }
+
         private void OnDestroy()
         {
             if (Instance == this) Instance = null;
@@ -65,6 +122,11 @@ namespace VillaDelChef.UI
 
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (UIInputFocusGuard.BlocksWorldMovementAndCamera)
+            {
+                ResetJoystick();
+                return;
+            }
             if (hideOnRelease && canvasGroup != null)
             {
                 canvasGroup.alpha = 0.85f;
@@ -74,6 +136,11 @@ namespace VillaDelChef.UI
 
         public void OnDrag(PointerEventData eventData)
         {
+            if (UIInputFocusGuard.BlocksWorldMovementAndCamera)
+            {
+                ResetJoystick();
+                return;
+            }
             if (backgroundRT == null || handleRT == null) return;
 
             Camera cam = targetCanvas != null && targetCanvas.renderMode == RenderMode.ScreenSpaceCamera ? targetCanvas.worldCamera : null;
@@ -99,21 +166,7 @@ namespace VillaDelChef.UI
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            inputVector = Vector2.zero;
-            if (handleRT != null)
-            {
-                handleRT.anchoredPosition = Vector2.zero;
-            }
-
-            if (PlayerController.Instance != null)
-            {
-                PlayerController.Instance.SetTouchInput(Vector2.zero);
-            }
-
-            if (hideOnRelease && canvasGroup != null)
-            {
-                canvasGroup.alpha = 0.35f;
-            }
+            ResetJoystick();
         }
     }
 }

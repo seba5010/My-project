@@ -18,6 +18,9 @@ namespace VillaDelChef.Cooking
     // Exclusive command channel shared by chef and helpers. Existing waiter AI stays in place.
     public class KitchenActor : MonoBehaviour
     {
+        private static readonly WaitForSeconds Wait450ms = new WaitForSeconds(0.45f);
+        private static readonly WaitForSeconds Wait350ms = new WaitForSeconds(0.35f);
+
         public static readonly List<KitchenActor> ActiveActors = new List<KitchenActor>();
         private static readonly HashSet<KitchenActor> suspendedCarriers = new HashSet<KitchenActor>();
         // Instrucción de espera reutilizable: `new WaitForFixedUpdate()` por paso físico generaba
@@ -189,7 +192,7 @@ namespace VillaDelChef.Cooking
                     // Si el actor es el ayudante (IA), avanza los pasos automáticamente de forma natural
                     if (worker != null && station.IsPreparingAtStation)
                     {
-                        yield return new WaitForSeconds(0.45f);
+                        yield return Wait450ms;
                         if (station != null && station.currentState == StationState.Preparing)
                         {
                             station.AdvancePreparation(station.PreparationStep);
@@ -203,11 +206,97 @@ namespace VillaDelChef.Cooking
             }
             finally { FinishTask(); }
         }
+        // Tareas que el jugador pidió mientras el chef estaba ocupado. Se hacen en orden al terminar.
+        private const int MaxQueuedTasks = 3;
+        private readonly List<GridObject> queuedTasks = new List<GridObject>();
+        internal int QueuedTaskCount => queuedTasks.Count;
+
+        private bool Enqueue(GridObject target)
+        {
+            if (worker != null || target == null) return false;
+            if (queuedTasks.Contains(target)) return true;
+            if (queuedTasks.Count >= MaxQueuedTasks) return false;
+            queuedTasks.Add(target);
+            return true;
+        }
+
+        private bool EnqueueWithNotice(GridObject target)
+        {
+            if (!Enqueue(target)) return false;
+            if (FloatingTextManager.Instance is var notice && notice != null)
+                notice.Show("Anotado: sigue esto", target.transform.position + Vector3.up, Color.white);
+            return true;
+        }
+
+        private void RunQueuedTasks()
+        {
+            while (!IsBusy && queuedTasks.Count > 0)
+            {
+                if (!isActiveAndEnabled || CarriedDish != null || (BuildManager.Instance != null && BuildManager.Instance.isBuildMode))
+                {
+                    queuedTasks.Clear();
+                    return;
+                }
+                GridObject next = queuedTasks[0];
+                queuedTasks.RemoveAt(0);
+                if (next == null || !next.isActiveAndEnabled) continue;
+                if (next is Table table)
+                {
+                    if (TryFindReadyOrder(table, DeliveryCounter.Instance, out _, out _)) RequestServeTable(table);
+                }
+                else if (next is CookingStation cooked)
+                {
+                    if (cooked.currentState == StationState.DishReady) TryRequestCollect(cooked, out _);
+                }
+                else if (next.TryGetComponent(out ApplianceWorkstation prepared) && prepared.State == StationState.DishReady)
+                    RequestApplianceCollect(prepared);
+            }
+        }
+
+        private static bool TableWaitsFor(Table table, RecipeSO recipe)
+        {
+            if (table == null || recipe == null || table.pendingDinerOrders == null) return false;
+            foreach (var order in table.pendingDinerOrders)
+                if (order != null && !order.isServed && !order.isDeliveryReserved && order.recipe != null &&
+                    order.recipe.recipeID == recipe.recipeID && order.customer != null &&
+                    order.customer.currentState == CustomerState.WaitingForFood) return true;
+            return false;
+        }
+
+        /// <summary>Con el chef ocupado, anota servir esta mesa si su plato ya viene o está en el mesón.</summary>
+        public bool TryQueueServe(Table table)
+        {
+            if (!IsBusy || worker != null || table == null || !table.isActiveAndEnabled) return false;
+            bool onTheWay = TableWaitsFor(table, CarriedDish != null ? CarriedDish.recipeData : null) ||
+                station != null && station.currentState == StationState.DishReady && TableWaitsFor(table, station.currentRecipe);
+            if (!onTheWay && !TryFindReadyOrder(table, DeliveryCounter.Instance, out _, out _)) return false;
+            return EnqueueWithNotice(table);
+        }
+
+        /// <summary>Un toque en el cliente: retira su plato terminado de la cocina y luego se lo sirve.</summary>
+        public bool RequestCollectAndServe(Table table, RecipeSO recipe)
+        {
+            if (worker != null || table == null || recipe == null || !TableWaitsFor(table, recipe)) return false;
+            foreach (var cooked in CookingStation.activeStations)
+            {
+                if (cooked == null || !cooked.isActiveAndEnabled || cooked.currentState != StationState.DishReady ||
+                    cooked.TaskOwner != null || cooked.currentRecipe == null || cooked.currentRecipe.outputIngredient != null ||
+                    cooked.currentRecipe.recipeID != recipe.recipeID) continue;
+                if (IsBusy) return Enqueue(cooked) && EnqueueWithNotice(table);
+                if (!TryRequestCollect(cooked, out _)) continue;
+                Enqueue(table);
+                return true;
+            }
+            return false;
+        }
+
         public bool RequestCollect(CookingStation target) => TryRequestCollect(target, out _);
 
         public bool TryRequestCollect(CookingStation target, out string reason)
         {
             reason = null;
+            if (IsBusy && target != null && target != station && target.currentState == StationState.DishReady &&
+                target.TaskOwner == null && EnqueueWithNotice(target)) return true;
             var counter = DeliveryCounter.Instance;
             if (target == null || !CanReach(target)) { reason = "Sin acceso a la estación"; return false; }
             if (!Available || !Begin(target)) { reason = "Personaje ocupado"; return false; }
@@ -238,7 +327,7 @@ namespace VillaDelChef.Cooking
                     {
                         ShowIngredientCarry(recipe.outputIngredient.icon);
                         Trigger("Pickup");if(worker==null){ if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.ShowSuccess($"+{recipe.outputAmount} {recipe.outputIngredient.ingredientName} · Inventario",transform.position+Vector3.up); }
-                        yield return new WaitForSeconds(0.35f);
+                        yield return Wait350ms;
                     }
                     else if(station!=null&&station.currentState==StationState.DishReady)
                         Warn("Inventario lleno. Libera espacio y vuelve a recoger");
@@ -473,7 +562,7 @@ namespace VillaDelChef.Cooking
                     if(idle>90||!AtInteractionPoint(appliance.Object)||(BuildManager.Instance!=null&&BuildManager.Instance.isBuildMode))yield break;
                     if(worker!=null)
                     {
-                        yield return new WaitForSeconds(0.45f);
+                        yield return Wait450ms;
                         if(appliance!=null&&appliance.State==StationState.Preparing)
                             appliance.AdvancePreparation(appliance.PreparationStep);
                         continue;
@@ -494,6 +583,7 @@ namespace VillaDelChef.Cooking
         public bool RequestApplianceCollect(ApplianceWorkstation target)
         {
             var op=target!=null?target.CurrentOperation:null;
+            if(IsBusy&&op!=null&&target!=appliance&&target.State==StationState.DishReady&&target.TaskOwner==null&&EnqueueWithNotice(target.Object))return true;
             if(target==null||op==null||!CanReach(target.Object)||!Begin(null))return false;appliance=target;
             if(op.IsDish)
             {
@@ -522,7 +612,7 @@ namespace VillaDelChef.Cooking
                 {
                     ShowIngredientCarry(op.Icon);
                     if(worker==null){ if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.ShowSuccess($"+{op.amount} {op.name} · Inventario",transform.position+Vector3.up); }
-                    yield return new WaitForSeconds(0.35f);
+                    yield return Wait350ms;
                 }
                 else if(appliance!=null&&appliance.State==StationState.DishReady)
                     Warn("Inventario lleno. Libera espacio y vuelve a recoger");
@@ -681,6 +771,7 @@ namespace VillaDelChef.Cooking
                 return;
             }
             if (routine != null) StopCoroutine(routine);
+            queuedTasks.Clear();
             routine = null; FinishTask();
         }
         private void FinishTask()
@@ -771,28 +862,61 @@ namespace VillaDelChef.Cooking
             if (animator == null) animator = GetComponent<Animator>();
             if (target == null || grid == null) yield break;
             var originalCell = target.gridPosition;
-            var path = GridPathfinding.FindPath(grid.WorldToGrid(transform.position), target);
-            if (path == null) yield break;
-            foreach (var cell in path)
+            const int maxReplans = 3;
+            for (int replan = 0; replan <= maxReplans; replan++)
             {
-                Vector3 dest = grid.GridToWorld(cell);
-                float timeout = 0;
-                while (Vector2.Distance(transform.position, dest) > 0.06f)
+                if (target == null || grid == null || target.gridPosition != originalCell)
                 {
-                    if (target == null || target.gridPosition != originalCell || !grid.IsWalkable(cell.x, cell.y) ||
-                        BuildManager.Instance != null && BuildManager.Instance.isBuildMode || timeout > 8f) yield break;
-                    Vector2 direction = ((Vector2)dest - (Vector2)transform.position).normalized;
-                    Face(direction); SetFloat("Speed", 1f);
-                    float speed = player != null ? player.moveSpeed : worker != null && worker.workerData != null ? worker.workerData.movementSpeed : 3.2f;
-                    if (worker != null) speed *= FrenzyManager.WorkerSpeedMultiplier;
-                    yield return _waitForFixedUpdate;
-                    Vector2 next = Vector2.MoveTowards(transform.position, dest, Mathf.Max(0.1f, speed) * Time.fixedDeltaTime);
-                    if (body != null && body.simulated) body.MovePosition(next); else transform.position = new Vector3(next.x, next.y, transform.position.z);
-                    timeout += Time.fixedDeltaTime;
+                    SetFloat("Speed", 0f);
+                    yield break;
+                }
+
+                var path = GridPathfinding.FindPath(grid.WorldToGrid(transform.position), target);
+                if (path == null)
+                {
+                    SetFloat("Speed", 0f);
+                    yield break;
+                }
+
+                bool needsReplan = false;
+                foreach (var cell in path)
+                {
+                    Vector3 dest = grid.GridToWorld(cell);
+                    float timeout = 0;
+                    while (Vector2.Distance(transform.position, dest) > 0.06f)
+                    {
+                        if (target == null || target.gridPosition != originalCell ||
+                            (BuildManager.Instance != null && BuildManager.Instance.isBuildMode) || timeout > 8f)
+                        {
+                            SetFloat("Speed", 0f);
+                            yield break;
+                        }
+                        if (!grid.IsWalkable(cell.x, cell.y))
+                        {
+                            needsReplan = true;
+                            break;
+                        }
+                        Vector2 direction = ((Vector2)dest - (Vector2)transform.position).normalized;
+                        Face(direction); SetFloat("Speed", 1f);
+                        float speed = player != null ? player.moveSpeed : worker != null && worker.workerData != null ? worker.workerData.movementSpeed : 3.2f;
+                        if (worker != null) speed *= FrenzyManager.WorkerSpeedMultiplier;
+                        yield return _waitForFixedUpdate;
+                        Vector2 next = Vector2.MoveTowards(transform.position, dest, Mathf.Max(0.1f, speed) * Time.fixedDeltaTime);
+                        if (body != null && body.simulated) body.MovePosition(next); else transform.position = new Vector3(next.x, next.y, transform.position.z);
+                        timeout += Time.fixedDeltaTime;
+                    }
+                    if (needsReplan) break;
+                }
+
+                if (!needsReplan)
+                {
+                    SetFloat("Speed", 0f);
+                    walkSucceeded = AtInteractionPoint(target);
+                    if (target != null) Face(target.transform.position - transform.position);
+                    yield break;
                 }
             }
-            SetFloat("Speed", 0f); walkSucceeded = AtInteractionPoint(target);
-            if (target != null) Face(target.transform.position - transform.position);
+            SetFloat("Speed", 0f);
         }
         private void Update()
         {
@@ -801,6 +925,7 @@ namespace VillaDelChef.Cooking
             {
                 CancelTask();
             }
+            if (queuedTasks.Count > 0) RunQueuedTasks();
         }
         private void LateUpdate()
         {

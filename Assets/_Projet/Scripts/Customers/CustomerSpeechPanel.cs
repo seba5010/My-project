@@ -1,0 +1,136 @@
+using System.Text;
+using UnityEngine;
+
+namespace VillaDelChef.Customers
+{
+    /// <summary>
+    /// Globo de habla sobre la cabeza del comensal. Reparte el texto en líneas, crece con él
+    /// y se queda dentro de la cámara, sin que la barra superior lo corte.
+    /// </summary>
+    [RequireComponent(typeof(TextMesh))]
+    public sealed class CustomerSpeechPanel : MonoBehaviour
+    {
+        /// <summary>Nombre histórico del objeto: el reciclado de clientes lo busca así.</summary>
+        public const string ObjectName = "NarrativeDialogueText";
+        private const int CharsPerLine = 28;
+        private const float PaddingX = 0.36f, PaddingY = 0.26f;
+        /// <summary>Franja superior de la pantalla ocupada por la barra del HUD (80 de 1080 píxeles).</summary>
+        private const float HudShare = 0.085f;
+
+        private static Sprite backSprite;
+        private TextMesh label;
+        private MeshRenderer labelRenderer;
+        private SpriteRenderer back;
+        private Vector2 size;
+
+        public string Text => label != null ? label.text : string.Empty;
+        public SpriteRenderer Back => back;
+        public MeshRenderer LabelRenderer => labelRenderer;
+
+        public static CustomerSpeechPanel For(GameObject bubble)
+        {
+            Transform found = bubble.transform.Find(ObjectName);
+            GameObject go = found != null ? found.gameObject : new GameObject(ObjectName);
+            if (found == null) go.transform.SetParent(bubble.transform, false);
+            var panel = go.GetComponent<CustomerSpeechPanel>();
+            if (panel == null) panel = go.AddComponent<CustomerSpeechPanel>();
+            panel.Build();
+            return panel;
+        }
+
+        private void Build()
+        {
+            if (back != null) return;
+            label = GetComponent<TextMesh>();
+            labelRenderer = GetComponent<MeshRenderer>();
+            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            labelRenderer.sharedMaterial = label.font.material;
+            label.fontSize = 32;
+            label.characterSize = 0.08f;
+            label.alignment = TextAlignment.Center;
+            label.anchor = TextAnchor.MiddleCenter;
+            label.color = new Color(0.15f, 0.1f, 0.05f);
+            label.richText = true;
+
+            var panel = new GameObject("Panel");
+            panel.transform.SetParent(transform, false);
+            back = panel.AddComponent<SpriteRenderer>();
+            back.sprite = BackSprite();
+            back.drawMode = SpriteDrawMode.Sliced;
+        }
+
+        /// <summary>El corte en nueve partes necesita la malla rectangular; el importado trae la ajustada.</summary>
+        private static Sprite BackSprite()
+        {
+            if (backSprite != null) return backSprite;
+            var source = Resources.Load<Sprite>("UI/Phone/ui_chat_bubble_in_9slice");
+            if (source == null) return null;
+            Rect area = source.packed && source.packingMode == SpritePackingMode.Rectangle ? source.textureRect : source.rect;
+            backSprite = Sprite.Create(source.texture, area, new Vector2(0.5f, 0.5f), source.pixelsPerUnit * 2f,
+                0, SpriteMeshType.FullRect, source.border);
+            backSprite.name = source.name + "_rect";
+            backSprite.hideFlags = HideFlags.DontSave;
+            return backSprite;
+        }
+
+        public void Show(string text, int sortingLayer, int order)
+        {
+            gameObject.SetActive(true);
+            label.text = Wrap(text, CharsPerLine);
+            Sort(sortingLayer, order);
+
+            float scale = 1f / Mathf.Max(0.0001f, Mathf.Abs(transform.parent.lossyScale.y));
+            transform.localScale = new Vector3(scale, scale, 1f);
+            Vector2 bounds = labelRenderer.bounds.size;
+            size = new Vector2(Mathf.Max(0.8f, bounds.x + PaddingX), Mathf.Max(0.5f, bounds.y + PaddingY));
+            back.size = size;
+        }
+
+        public void Sort(int sortingLayer, int order)
+        {
+            back.sortingLayerID = labelRenderer.sortingLayerID = sortingLayer;
+            back.sortingOrder = order;
+            labelRenderer.sortingOrder = order + 1;
+        }
+
+        /// <summary>Apoya el globo en <paramref name="feet"/> (punto del mundo sobre la cabeza) y lo mete en cámara.</summary>
+        public void Place(Vector3 feet)
+        {
+            var centre = new Vector3(feet.x, feet.y + size.y * 0.5f, feet.z);
+            transform.position = KeepInView(Camera.main, centre, size * 0.5f, feet);
+        }
+
+        /// <summary>Solo corrige lo que ya se ve: un comensal fuera de cámara no aparece pegado al borde.</summary>
+        public static Vector3 KeepInView(Camera camera, Vector3 centre, Vector2 half, Vector3 anchor)
+        {
+            if (camera == null || !camera.orthographic) return centre;
+            float halfHeight = camera.orthographicSize, halfWidth = halfHeight * camera.aspect;
+            Vector3 eye = camera.transform.position;
+            if (Mathf.Abs(anchor.x - eye.x) > halfWidth || Mathf.Abs(anchor.y - eye.y) > halfHeight) return centre;
+            float roomX = Mathf.Max(0f, halfWidth - half.x - 0.1f);
+            float top = eye.y + halfHeight * (1f - 2f * HudShare) - half.y;
+            float bottom = eye.y - halfHeight + half.y + 0.1f;
+            centre.x = Mathf.Clamp(centre.x, eye.x - roomX, eye.x + roomX);
+            centre.y = Mathf.Max(bottom, Mathf.Min(centre.y, top));
+            return centre;
+        }
+
+        public static string Wrap(string text, int width)
+        {
+            var result = new StringBuilder();
+            foreach (string paragraph in text.Trim().Split('\n'))
+            {
+                int column = 0;
+                foreach (string word in paragraph.Split(new[] { ' ', '\r' }, System.StringSplitOptions.RemoveEmptyEntries))
+                {
+                    if (column > 0 && column + 1 + word.Length > width) { result.Append('\n'); column = 0; }
+                    else if (column > 0) { result.Append(' '); column++; }
+                    result.Append(word);
+                    column += word.Length;
+                }
+                result.Append('\n');
+            }
+            return result.ToString().TrimEnd('\n');
+        }
+    }
+}

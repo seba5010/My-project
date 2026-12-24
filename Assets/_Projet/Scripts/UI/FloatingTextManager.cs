@@ -15,8 +15,6 @@ namespace VillaDelChef.UI
         public static FloatingTextManager Instance { get; private set; }
 
         private const int MaxActiveTexts = 16;
-        private const float OverlapHorizontalRadius = 1.6f;
-        private const float OverlapVerticalRadius = 0.45f;
         private const float StackVerticalStep = 0.48f;
 
         public GameObject floatingTextPrefab;
@@ -176,7 +174,10 @@ namespace VillaDelChef.UI
                 PruneInactiveTexts();
             }
 
-            Vector3 spawnPos = ResolveNonOverlappingPosition(new Vector3(worldPosition.x, worldPosition.y + 0.3f, 0f));
+            Vector2 half = FloatingText.MeasureHalf(text);
+            Vector3 spawnPos = new Vector3(worldPosition.x, worldPosition.y + 0.3f, 0f);
+            spawnPos = Customers.CustomerSpeechPanel.KeepInView(Camera.main, spawnPos, half, spawnPos);
+            spawnPos = ResolveNonOverlappingPosition(spawnPos, half);
             GameObject obj = null;
 
             if (ObjectPoolManager.Instance != null)
@@ -209,7 +210,6 @@ namespace VillaDelChef.UI
                 if (worldCanvas != null)
                 {
                     obj.transform.SetParent(worldCanvas.transform, true);
-                    obj.transform.localScale = Vector3.one * 0.05f; // Escala adecuada para WorldSpace con PPU 16
                 }
 
                 FloatingText ft = obj.GetComponent<FloatingText>();
@@ -232,7 +232,7 @@ namespace VillaDelChef.UI
             }
         }
 
-        private Vector3 ResolveNonOverlappingPosition(Vector3 basePos)
+        private Vector3 ResolveNonOverlappingPosition(Vector3 basePos, Vector2 half)
         {
             Vector3 candidate = basePos;
             for (int step = 0; step < 8; step++)
@@ -243,8 +243,8 @@ namespace VillaDelChef.UI
                     FloatingText other = activeTexts[i];
                     if (other == null || !other.gameObject.activeInHierarchy) continue;
                     Vector3 pos = other.transform.position;
-                    if (Mathf.Abs(pos.x - candidate.x) < OverlapHorizontalRadius &&
-                        Mathf.Abs(pos.y - candidate.y) < OverlapVerticalRadius)
+                    if (Mathf.Abs(pos.x - candidate.x) < half.x + other.HalfSize.x &&
+                        Mathf.Abs(pos.y - candidate.y) < half.y + other.HalfSize.y)
                     {
                         overlaps = true;
                         break;

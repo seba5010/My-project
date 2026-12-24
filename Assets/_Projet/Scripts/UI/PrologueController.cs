@@ -52,6 +52,7 @@ namespace VillaDelChef.UI
         [Header("2. Character Selection (rnormal)")]
         public Image characterPreviewImage;
         public Text characterNameText;
+        public Text characterPositionText;
         public Text characterLoreText;
         public Button prevCharacterBtn;
         public Button nextCharacterBtn;
@@ -80,6 +81,7 @@ namespace VillaDelChef.UI
         public string restaurantSceneName = "02_Restaurant";
 
         private List<CharacterSO> availableCharacters = new List<CharacterSO>();
+        private readonly List<string> availableCharacterIds = new List<string>();
         private int currentCharacterIndex = 0;
         private int currentStep = 0;
         private string validatedPlayerName = "Chef";
@@ -90,6 +92,10 @@ namespace VillaDelChef.UI
         private int lastAdvanceFrame = -1;
         private PrologueVisualController visual;
         private Text entryErrorText;
+        private bool skipConfirmationArmed;
+        private float skipConfirmationDeadline;
+        internal const float SkipConfirmationSeconds = 3f;
+        internal const string SkipConfirmLabel = "¿Seguro?";
 #if UNITY_EDITOR
         private System.Action<string> transitionForTests;
 #endif
@@ -129,6 +135,8 @@ namespace VillaDelChef.UI
 
         private void Start()
         {
+            Time.timeScale = 1f;
+            AudioManager.MenuPaused = false;
             var manager = SaveManager.Instance;
             var save = manager != null ? manager.SaveData : null;
             if (save != null && save.prologueCompleted)
@@ -161,12 +169,14 @@ namespace VillaDelChef.UI
 
                 if (!string.IsNullOrEmpty(save.selectedPlayerCharacterID))
                 {
-                    for (int i = 0; i < availableCharacters.Count; i++)
+                    int carouselCount = GetCarouselCount();
+                    for (int i = 0; i < carouselCount; i++)
                     {
-                        if (availableCharacters[i].characterID.Equals(save.selectedPlayerCharacterID, System.StringComparison.OrdinalIgnoreCase))
+                        if (string.Equals(GetCarouselCharacterId(i), save.selectedPlayerCharacterID, System.StringComparison.OrdinalIgnoreCase))
                         {
                             currentCharacterIndex = i;
-                            selectedCharacter = availableCharacters[i];
+                            PreloadCarouselWindow(i);
+                            selectedCharacter = EnsureCarouselCharacterLoaded(i);
                             break;
                         }
                     }
@@ -203,14 +213,24 @@ namespace VillaDelChef.UI
         private void Update()
         {
             if (isEnteringRestaurant) return;
-            if (UIInputFocusGuard.IsTextInputFocused && currentStep == 1) return;
             if (Time.frameCount == lastAdvanceFrame) return;
 
             if (EscapeRouter.IsEscapePressedThisFrame())
             {
+                if (UIInputFocusGuard.IsTextInputFocused && currentStep == 1)
+                {
+                    UIInputFocusGuard.ReleaseTextFocus();
+                }
                 lastAdvanceFrame = Time.frameCount;
                 HandleBackPressed();
                 return;
+            }
+
+            if (UIInputFocusGuard.IsTextInputFocused && currentStep == 1) return;
+
+            if (skipConfirmationArmed && Time.unscaledTime >= skipConfirmationDeadline)
+            {
+                ResetSkipConfirmation();
             }
 
             bool skipPressed = false;
@@ -223,7 +243,7 @@ namespace VillaDelChef.UI
             if (skipPressed)
             {
                 lastAdvanceFrame = Time.frameCount;
-                SkipIntro();
+                OnSkipIntroPressed();
                 return;
             }
 
@@ -308,6 +328,9 @@ namespace VillaDelChef.UI
                     if (SceneAvailability.CanLoad("01_MainMenu"))
                     {
                         PlayButtonClickSFX();
+                        UIInputFocusGuard.ReleaseTextFocus();
+                        Time.timeScale = 1f;
+                        AudioManager.MenuPaused = false;
                         // LoadScene termina en el siguiente frame. Bloquear Saltar.
                         isEnteringRestaurant = true;
                         TransitionToTargetScene("01_MainMenu", immediate: true);
@@ -452,17 +475,20 @@ namespace VillaDelChef.UI
         private void LoadAvailableCharacters()
         {
             availableCharacters.Clear();
-            var loaded = Resources.LoadAll<CharacterSO>("Characters");
-            foreach (var ch in loaded)
+            availableCharacterIds.Clear();
+
+            var playerIds = VillaDelChef.Characters.CharacterCatalog.GetIds(VillaDelChef.Characters.CharacterFilter.Player);
+            var save = SaveManager.ExistingInstance?.SaveData;
+            bool resumeJuan = save != null && save.playerCharacterLocked &&
+                string.Equals(save.selectedPlayerCharacterID, "juan", System.StringComparison.OrdinalIgnoreCase);
+            for (int i = 0; i < playerIds.Count; i++)
             {
-                if (ch != null && ch.selectableAsPlayer && ch.HasCompleteOutfit(CharacterOutfit.Normal))
-                {
-                    availableCharacters.Add(ch);
-                }
-                else if (ch != null && ch.selectableAsPlayer)
-                {
-                    Debug.LogError($"[PrologueController] Se omitio '{ch.characterID}' del selector porque su preview o animator Normal no esta completo.");
-                }
+                string id = playerIds[i];
+                if (string.IsNullOrEmpty(id)) continue;
+                // Conservar la identidad de partidas antiguas sin ofrecer a Juan en partidas nuevas.
+                if (!resumeJuan && string.Equals(id, "juan", System.StringComparison.OrdinalIgnoreCase)) continue;
+                availableCharacterIds.Add(id);
+                availableCharacters.Add(null);
             }
 
             // Fallback si no hay ScriptableObjects aún creados en tiempo de ejecución
@@ -472,7 +498,139 @@ namespace VillaDelChef.UI
                 var fallback = ScriptableObject.CreateInstance<CharacterSO>();
                 fallback.characterID = "alex";
                 fallback.displayName = "Alex";
+                availableCharacterIds.Add(fallback.characterID);
                 availableCharacters.Add(fallback);
+            }
+            else
+            {
+                PreloadCarouselWindow(currentCharacterIndex);
+            }
+        }
+
+        private int GetCarouselCount()
+        {
+            int charCount = availableCharacters != null ? availableCharacters.Count : 0;
+            int idCount = availableCharacterIds != null ? availableCharacterIds.Count : 0;
+            return Mathf.Max(charCount, idCount);
+        }
+
+        private string GetCarouselCharacterId(int index)
+        {
+            if (index < 0) return null;
+            if (availableCharacterIds != null && index < availableCharacterIds.Count &&
+                !string.IsNullOrEmpty(availableCharacterIds[index]))
+            {
+                return availableCharacterIds[index];
+            }
+            if (availableCharacters != null && index < availableCharacters.Count &&
+                availableCharacters[index] != null &&
+                !string.IsNullOrEmpty(availableCharacters[index].characterID))
+            {
+                return availableCharacters[index].characterID;
+            }
+            return null;
+        }
+
+        public static bool IsCarouselCharacterComplete(CharacterSO character)
+        {
+            return character != null &&
+                   character.selectableAsPlayer &&
+                   character.HasCompleteOutfit(CharacterOutfit.Normal);
+        }
+
+        private CharacterSO EnsureCarouselCharacterLoaded(int index)
+        {
+            int count = GetCarouselCount();
+            if (count == 0) return null;
+            int safeIndex = WrapCharacterIndex(index, count);
+            if (availableCharacters == null) availableCharacters = new List<CharacterSO>();
+            if (safeIndex < availableCharacters.Count && availableCharacters[safeIndex] != null)
+            {
+                bool hasCatalogId = availableCharacterIds != null &&
+                                    safeIndex < availableCharacterIds.Count &&
+                                    !string.IsNullOrEmpty(availableCharacterIds[safeIndex]);
+                // Si el slot fue poblado manualmente sin ID en catálogo (p. ej. fallback o tests),
+                // conservar la referencia para que UpdateCharacterDisplay pueda mostrarlo o diagnosticar su preview.
+                if (!hasCatalogId || IsCarouselCharacterComplete(availableCharacters[safeIndex]))
+                {
+                    return availableCharacters[safeIndex];
+                }
+                availableCharacters[safeIndex] = null;
+            }
+            if (safeIndex < 0 || safeIndex >= availableCharacterIds.Count) return null;
+
+            string id = availableCharacterIds[safeIndex];
+            if (string.IsNullOrEmpty(id)) return null;
+            CharacterSO ch = VillaDelChef.Characters.CharacterCatalog.Load(id);
+            if (!IsCarouselCharacterComplete(ch))
+            {
+                if (ch != null)
+                {
+                    Debug.LogError($"[PrologueController] Se omitio '{ch.characterID}' del selector porque su preview o animator Normal no esta completo.");
+                }
+                availableCharacterIds.RemoveAt(safeIndex);
+                if (safeIndex < availableCharacters.Count)
+                {
+                    availableCharacters.RemoveAt(safeIndex);
+                }
+                if (availableCharacterIds.Count > 0)
+                {
+                    currentCharacterIndex = WrapCharacterIndex(safeIndex, availableCharacterIds.Count);
+                    return EnsureCarouselCharacterLoaded(currentCharacterIndex);
+                }
+                return null;
+            }
+            while (availableCharacters.Count <= safeIndex)
+            {
+                availableCharacters.Add(null);
+            }
+            availableCharacters[safeIndex] = ch;
+            return ch;
+        }
+
+        private void PreloadCarouselWindow(int centerIndex)
+        {
+            int count = GetCarouselCount();
+            if (count == 0) return;
+
+            int center = WrapCharacterIndex(centerIndex, count);
+            int prev = WrapCharacterIndex(center - 1, count);
+            int next = WrapCharacterIndex(center + 1, count);
+
+            EnsureCarouselCharacterLoaded(center);
+            if (prev != center) EnsureCarouselCharacterLoaded(prev);
+            if (next != center && next != prev) EnsureCarouselCharacterLoaded(next);
+
+            var keepIds = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+            string centerId = GetCarouselCharacterId(center);
+            string prevId = GetCarouselCharacterId(prev);
+            string nextId = GetCarouselCharacterId(next);
+            if (!string.IsNullOrEmpty(centerId)) keepIds.Add(centerId);
+            if (!string.IsNullOrEmpty(prevId)) keepIds.Add(prevId);
+            if (!string.IsNullOrEmpty(nextId)) keepIds.Add(nextId);
+            if (selectedCharacter != null && !string.IsNullOrEmpty(selectedCharacter.characterID))
+            {
+                keepIds.Add(selectedCharacter.characterID);
+            }
+
+            bool releasedAny = false;
+            int charCount = availableCharacters != null ? availableCharacters.Count : 0;
+            for (int i = 0; i < count; i++)
+            {
+                if (i == center || i == prev || i == next) continue;
+                // Solo descargar slots respaldados por ID en catalogo; si availableCharacters fue poblado
+                // manualmente sin availableCharacterIds, anularlo destruiria la referencia sin forma de recargar.
+                if (i < charCount && availableCharacters[i] != null &&
+                    i < availableCharacterIds.Count && !string.IsNullOrEmpty(availableCharacterIds[i]))
+                {
+                    availableCharacters[i] = null;
+                    releasedAny = true;
+                }
+            }
+
+            if (releasedAny || VillaDelChef.Characters.CharacterCatalog.CachedCount > keepIds.Count)
+            {
+                VillaDelChef.Characters.CharacterCatalog.ReleaseAllExcept(keepIds);
             }
         }
 
@@ -481,7 +639,8 @@ namespace VillaDelChef.UI
             if (skipIntroBtn != null)
             {
                 skipIntroBtn.onClick.RemoveListener(SkipIntro);
-                skipIntroBtn.onClick.AddListener(SkipIntro);
+                skipIntroBtn.onClick.RemoveListener(OnSkipIntroPressed);
+                skipIntroBtn.onClick.AddListener(OnSkipIntroPressed);
             }
             if (mentorContinueBtn != null)
             {
@@ -576,6 +735,7 @@ namespace VillaDelChef.UI
             // El primer paso puede venir de una redirección fallida en Start.
             if (entryErrorText != null && lastAdvanceFrame >= 0)
                 entryErrorText.transform.parent.gameObject.SetActive(false);
+            ResetSkipConfirmation();
             currentStep = step;
             lastAdvanceFrame = Time.frameCount;
 
@@ -663,9 +823,49 @@ namespace VillaDelChef.UI
         // ==========================================
         // SALTAR INTRO (SIEMPRE VISIBLE)
         // ==========================================
+        /// <summary>
+        /// Manejador de botón/teclado/mando con doble confirmación para evitar saltos accidentales.
+        /// SkipIntro() permanece como salto directo para pruebas existentes.
+        /// </summary>
+        public void OnSkipIntroPressed()
+        {
+            if (isEnteringRestaurant) return;
+            if (!skipConfirmationArmed)
+            {
+                ArmSkipConfirmation();
+                return;
+            }
+
+            if (Time.unscaledTime > skipConfirmationDeadline)
+            {
+                ArmSkipConfirmation();
+                return;
+            }
+
+            ResetSkipConfirmation();
+            SkipIntro();
+        }
+
+        private void ArmSkipConfirmation()
+        {
+            skipConfirmationArmed = true;
+            skipConfirmationDeadline = Time.unscaledTime + SkipConfirmationSeconds;
+            SetButtonText(skipIntroBtn, SkipConfirmLabel);
+        }
+
+        internal void ResetSkipConfirmation()
+        {
+            skipConfirmationArmed = false;
+            SetButtonText(skipIntroBtn, "Saltar intro");
+        }
+
         public void SkipIntro()
         {
             if (isEnteringRestaurant) return;
+            ResetSkipConfirmation();
+            UIInputFocusGuard.ReleaseTextFocus();
+            Time.timeScale = 1f;
+            AudioManager.MenuPaused = false;
             if (skipIntroBtn != null) skipIntroBtn.interactable = false;
             PlayButtonClickSFX();
 
@@ -682,19 +882,31 @@ namespace VillaDelChef.UI
                 }
             }
 
-            if (availableCharacters.Count == 0)
+            if (GetCarouselCount() == 0)
             {
                 LoadAvailableCharacters();
             }
 
             var save = SaveManager.Instance != null ? SaveManager.Instance.SaveData : null;
+            bool locked = save != null && save.playerCharacterLocked;
+            if (locked && selectedCharacter != null &&
+                !string.Equals(selectedCharacter.characterID, save.selectedPlayerCharacterID, System.StringComparison.OrdinalIgnoreCase))
+            {
+                selectedCharacter = null;
+            }
+
             if (!HasPlayableOutfit(selectedCharacter))
             {
-                for (int i = 0; i < availableCharacters.Count; i++)
+                int count = GetCarouselCount();
+                for (int i = 0; i < count; i++)
                 {
-                    var candidate = availableCharacters[i];
+                    string candidateId = GetCarouselCharacterId(i);
+                    if (locked &&
+                        !string.Equals(candidateId, save.selectedPlayerCharacterID, System.StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    var candidate = EnsureCarouselCharacterLoaded(i);
                     if (candidate == null) continue;
-                    if (save != null && save.playerCharacterLocked &&
+                    if (locked &&
                         !string.Equals(candidate.characterID, save.selectedPlayerCharacterID, System.StringComparison.OrdinalIgnoreCase))
                         continue;
                     if (HasPlayableOutfit(candidate))
@@ -816,27 +1028,66 @@ namespace VillaDelChef.UI
         // ==========================================
         // PASO 2: PERSONAJE (Preview rnormal)
         // ==========================================
+        public static int WrapCharacterIndex(int index, int count)
+        {
+            if (count <= 0) return 0;
+            return ((index % count) + count) % count;
+        }
+
+        public static string FormatCharacterPosition(int indexZeroBased, int count)
+        {
+            if (count <= 0) return "0 / 0";
+            int safeIndex = WrapCharacterIndex(indexZeroBased, count);
+            return $"{safeIndex + 1} / {count}";
+        }
+
         private void OnPrevCharacter()
         {
-            if (availableCharacters.Count == 0) return;
+            int count = GetCarouselCount();
+            if (count == 0) return;
             PlayButtonClickSFX();
-            currentCharacterIndex = (currentCharacterIndex - 1 + availableCharacters.Count) % availableCharacters.Count;
+            currentCharacterIndex = WrapCharacterIndex(currentCharacterIndex - 1, count);
             UpdateCharacterDisplay();
         }
 
         private void OnNextCharacter()
         {
-            if (availableCharacters.Count == 0) return;
+            int count = GetCarouselCount();
+            if (count == 0) return;
             PlayButtonClickSFX();
-            currentCharacterIndex = (currentCharacterIndex + 1) % availableCharacters.Count;
+            currentCharacterIndex = WrapCharacterIndex(currentCharacterIndex + 1, count);
             UpdateCharacterDisplay();
         }
 
         private void UpdateCharacterDisplay()
         {
-            if (availableCharacters.Count == 0) return;
-            var ch = availableCharacters[currentCharacterIndex];
+            int count = GetCarouselCount();
+            if (count == 0)
+            {
+                if (characterPositionText != null) characterPositionText.text = FormatCharacterPosition(0, 0);
+                if (characterPreviewImage != null)
+                {
+                    characterPreviewImage.sprite = null;
+                    characterPreviewImage.enabled = false;
+                }
+                return;
+            }
+
+            currentCharacterIndex = WrapCharacterIndex(currentCharacterIndex, count);
+            PreloadCarouselWindow(currentCharacterIndex);
+            var ch = EnsureCarouselCharacterLoaded(currentCharacterIndex);
+            if (ch == null)
+            {
+                if (characterPositionText != null) characterPositionText.text = FormatCharacterPosition(currentCharacterIndex, count);
+                if (characterPreviewImage != null)
+                {
+                    characterPreviewImage.sprite = null;
+                    characterPreviewImage.enabled = false;
+                }
+                return;
+            }
             if (characterNameText != null) characterNameText.text = ch.displayName;
+            if (characterPositionText != null) characterPositionText.text = FormatCharacterPosition(currentCharacterIndex, count);
             if (characterLoreText != null) characterLoreText.text = string.IsNullOrEmpty(ch.description) ? "Un cocinero con ganas de aprender." : ch.description;
 
             // Regla oficial: En el selector se muestra la ropa normal (rnormal) sin fallback a chef
@@ -846,6 +1097,7 @@ namespace VillaDelChef.UI
                 characterPreviewImage.sprite = preview;
                 characterPreviewImage.preserveAspect = true;
                 characterPreviewImage.color = Color.white;
+                // R27: nunca dejar una Image con sprite null habilitada (cuadro blanco).
                 characterPreviewImage.enabled = preview != null;
 
                 if (preview == null)
@@ -857,9 +1109,10 @@ namespace VillaDelChef.UI
 
         private void OnSelectCharacterClicked()
         {
-            if (availableCharacters.Count == 0) return;
+            if (GetCarouselCount() == 0) return;
             PlayButtonClickSFX();
-            selectedCharacter = availableCharacters[currentCharacterIndex];
+            selectedCharacter = EnsureCarouselCharacterLoaded(currentCharacterIndex);
+            if (!IsCarouselCharacterComplete(selectedCharacter)) return;
 
             if (confirmPromptText != null)
             {
@@ -1082,6 +1335,9 @@ namespace VillaDelChef.UI
             }
 
             isEnteringRestaurant = true;
+            UIInputFocusGuard.ReleaseTextFocus();
+            Time.timeScale = 1f;
+            AudioManager.MenuPaused = false;
             if (enterRestaurantBtn != null) enterRestaurantBtn.interactable = false;
             if (backFromWelcomeBtn != null) backFromWelcomeBtn.interactable = false;
             if (skipIntroBtn != null) skipIntroBtn.interactable = false;
@@ -1293,8 +1549,74 @@ namespace VillaDelChef.UI
                 UIFontHelper.ApplyCozyStyle(outfitErrorText, 24, UIDesignTheme.ColorDanger, false);
             }
 
+            EnsureCharacterPositionText();
+
             EnforceTouchButtonSizes();
             ConfigureButtonNavigation();
+        }
+
+        private void EnsureCharacterPositionText()
+        {
+            if (characterPositionText != null)
+            {
+                EnforceCharacterPositionTextStyle();
+                return;
+            }
+
+            Transform parent = null;
+            Vector2 anchorMin = new Vector2(0.5f, 1f);
+            Vector2 anchorMax = new Vector2(0.5f, 1f);
+            Vector2 pivot = new Vector2(0.5f, 1f);
+            Vector2 anchoredPosition = new Vector2(0f, -120f);
+            Vector2 size = new Vector2(160f, 30f);
+            TextAnchor alignment = TextAnchor.MiddleCenter;
+
+            if (characterNameText != null)
+            {
+                parent = characterNameText.transform.parent;
+                RectTransform nameRt = characterNameText.rectTransform;
+                anchorMin = nameRt.anchorMin;
+                anchorMax = nameRt.anchorMax;
+                pivot = nameRt.pivot;
+                // En la misma línea del nombre, a la derecha: debajo del nombre se montaba sobre la descripción (feedback del dueño 2026-12-24).
+                float nameWidth = Mathf.Max(300f, nameRt.sizeDelta.x);
+                anchoredPosition = nameRt.anchoredPosition + new Vector2(nameWidth * 0.5f - 20f, 0f);
+                size = new Vector2(90f, Mathf.Max(30f, nameRt.sizeDelta.y));
+                alignment = TextAnchor.MiddleRight;
+            }
+            else if (characterSelectPanel != null)
+            {
+                parent = characterSelectPanel.transform;
+            }
+
+            if (parent == null) return;
+
+            var go = new GameObject("CharacterPositionText", typeof(RectTransform), typeof(Text));
+            go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = anchorMin;
+            rt.anchorMax = anchorMax;
+            rt.pivot = pivot;
+            rt.anchoredPosition = anchoredPosition;
+            rt.sizeDelta = size;
+
+            characterPositionText = go.GetComponent<Text>();
+            characterPositionText.alignment = alignment;
+            characterPositionText.raycastTarget = false;
+            UIFontHelper.ApplyCozyStyle(characterPositionText, 18, Color.white, true);
+            EnforceCharacterPositionTextStyle();
+
+            if (characterNameText != null)
+            {
+                go.transform.SetSiblingIndex(characterNameText.transform.GetSiblingIndex() + 1);
+            }
+        }
+
+        private void EnforceCharacterPositionTextStyle()
+        {
+            if (characterPositionText == null) return;
+            if (characterPositionText.fontSize < 16) characterPositionText.fontSize = 16;
+            characterPositionText.raycastTarget = false;
         }
 
         private void BuildMentorIntroPanel()
@@ -1332,6 +1654,7 @@ namespace VillaDelChef.UI
             mentorPortraitImage = portraitGO.GetComponent<Image>();
             mentorPortraitImage.raycastTarget = false;
             mentorPortraitImage.preserveAspect = true;
+            mentorPortraitImage.enabled = false; // R27: se habilita en UpdateMentorIntroDisplay cuando hay sprite.
 
             var titleGO = new GameObject("Title", typeof(RectTransform), typeof(Text));
             titleGO.transform.SetParent(mentorIntroPanel.transform, false);

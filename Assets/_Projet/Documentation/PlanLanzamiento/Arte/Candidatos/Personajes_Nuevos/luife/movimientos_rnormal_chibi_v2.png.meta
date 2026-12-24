@@ -1,0 +1,1900 @@
+fileFormatVersion: 2
+guid: f83eab4254a72c0419b5e242220e4255
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8258978631544076710
+    second: movimientos_rnormal_chibi_v2_0
+  - first:
+      213: -6833142821663700276
+    second: movimientos_rnormal_chibi_v2_1
+  - first:
+      213: -6610630783237287713
+    second: movimientos_rnormal_chibi_v2_2
+  - first:
+      213: 2543549293934396193
+    second: movimientos_rnormal_chibi_v2_3
+  - first:
+      213: 4646943381498899196
+    second: movimientos_rnormal_chibi_v2_4
+  - first:
+      213: -5248536720873824197
+    second: movimientos_rnormal_chibi_v2_5
+  - first:
+      213: 4174306228629167983
+    second: movimientos_rnormal_chibi_v2_6
+  - first:
+      213: 9044348258008834622
+    second: movimientos_rnormal_chibi_v2_7
+  - first:
+      213: 6797183712841939095
+    second: movimientos_rnormal_chibi_v2_8
+  - first:
+      213: 7470247294926173207
+    second: movimientos_rnormal_chibi_v2_9
+  - first:
+      213: 1587154840584018147
+    second: movimientos_rnormal_chibi_v2_10
+  - first:
+      213: 410130306054649373
+    second: movimientos_rnormal_chibi_v2_11
+  - first:
+      213: -8621608505755202525
+    second: movimientos_rnormal_chibi_v2_12
+  - first:
+      213: 4427352884463161790
+    second: movimientos_rnormal_chibi_v2_13
+  - first:
+      213: 1218567741889135169
+    second: movimientos_rnormal_chibi_v2_14
+  - first:
+      213: 2959429643784982710
+    second: movimientos_rnormal_chibi_v2_15
+  - first:
+      213: 8070170682082453465
+    second: movimientos_rnormal_chibi_v2_16
+  - first:
+      213: 351659617099505827
+    second: movimientos_rnormal_chibi_v2_17
+  - first:
+      213: -4462217598427771149
+    second: movimientos_rnormal_chibi_v2_18
+  - first:
+      213: -3414243634181629944
+    second: movimientos_rnormal_chibi_v2_19
+  - first:
+      213: 96611749125007931
+    second: movimientos_rnormal_chibi_v2_20
+  - first:
+      213: -8339263740422549494
+    second: movimientos_rnormal_chibi_v2_21
+  - first:
+      213: 1355408670370051817
+    second: movimientos_rnormal_chibi_v2_22
+  - first:
+      213: -6386504247590006450
+    second: movimientos_rnormal_chibi_v2_23
+  - first:
+      213: -7888323837413285650
+    second: movimientos_rnormal_chibi_v2_24
+  - first:
+      213: 5955436042597586269
+    second: movimientos_rnormal_chibi_v2_25
+  - first:
+      213: -1917564820988871841
+    second: movimientos_rnormal_chibi_v2_26
+  - first:
+      213: -665495308891046162
+    second: movimientos_rnormal_chibi_v2_27
+  - first:
+      213: 3688433288026674794
+    second: movimientos_rnormal_chibi_v2_28
+  - first:
+      213: 4528692490766498575
+    second: movimientos_rnormal_chibi_v2_29
+  - first:
+      213: 1726797917827488509
+    second: movimientos_rnormal_chibi_v2_30
+  - first:
+      213: 1212845792756962000
+    second: movimientos_rnormal_chibi_v2_31
+  - first:
+      213: 7964060497378550925
+    second: movimientos_rnormal_chibi_v2_32
+  - first:
+      213: -5434471067304710648
+    second: movimientos_rnormal_chibi_v2_33
+  - first:
+      213: 6082859315276107457
+    second: movimientos_rnormal_chibi_v2_34
+  - first:
+      213: 3560782241088496927
+    second: movimientos_rnormal_chibi_v2_35
+  - first:
+      213: 7430183183949866954
+    second: movimientos_rnormal_chibi_v2_36
+  - first:
+      213: -3030388250507881602
+    second: movimientos_rnormal_chibi_v2_37
+  - first:
+      213: 9206770585201146741
+    second: movimientos_rnormal_chibi_v2_38
+  - first:
+      213: -7455208389594560543
+    second: movimientos_rnormal_chibi_v2_39
+  - first:
+      213: 7568605873531810990
+    second: movimientos_rnormal_chibi_v2_40
+  - first:
+      213: 3588635433995673127
+    second: movimientos_rnormal_chibi_v2_41
+  - first:
+      213: -4524190551237657943
+    second: movimientos_rnormal_chibi_v2_42
+  - first:
+      213: -7907276062409179265
+    second: movimientos_rnormal_chibi_v2_43
+  - first:
+      213: 5687912647984969068
+    second: movimientos_rnormal_chibi_v2_44
+  - first:
+      213: -5600873205660557758
+    second: movimientos_rnormal_chibi_v2_45
+  - first:
+      213: -3960728985397219744
+    second: movimientos_rnormal_chibi_v2_46
+  - first:
+      213: -7351199682724417256
+    second: movimientos_rnormal_chibi_v2_47
+  - first:
+      213: 2500950015553699204
+    second: movimientos_rnormal_chibi_v2_48
+  - first:
+      213: -890331856991808428
+    second: movimientos_rnormal_chibi_v2_49
+  - first:
+      213: 2486636568326951915
+    second: movimientos_rnormal_chibi_v2_50
+  - first:
+      213: 826146059788855114
+    second: movimientos_rnormal_chibi_v2_51
+  - first:
+      213: 8390892199562898966
+    second: movimientos_rnormal_chibi_v2_52
+  - first:
+      213: 1047368214658810989
+    second: movimientos_rnormal_chibi_v2_53
+  - first:
+      213: -4194007921182604187
+    second: movimientos_rnormal_chibi_v2_54
+  - first:
+      213: -4568764280921581509
+    second: movimientos_rnormal_chibi_v2_55
+  - first:
+      213: 6182053354953024286
+    second: movimientos_rnormal_chibi_v2_56
+  - first:
+      213: 6912210312602348415
+    second: movimientos_rnormal_chibi_v2_57
+  - first:
+      213: 9221825979042118744
+    second: movimientos_rnormal_chibi_v2_58
+  - first:
+      213: -9171578199601344423
+    second: movimientos_rnormal_chibi_v2_59
+  - first:
+      213: -5481195949678147300
+    second: movimientos_rnormal_chibi_v2_60
+  - first:
+      213: -5132711000038016939
+    second: movimientos_rnormal_chibi_v2_61
+  - first:
+      213: -8944418220288750194
+    second: movimientos_rnormal_chibi_v2_62
+  - first:
+      213: -6281906233133353328
+    second: movimientos_rnormal_chibi_v2_63
+  - first:
+      213: 8747447984204578858
+    second: movimientos_rnormal_chibi_v2_64
+  - first:
+      213: -8867636740679782968
+    second: movimientos_rnormal_chibi_v2_65
+  - first:
+      213: -9125006116716466729
+    second: movimientos_rnormal_chibi_v2_66
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_0
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1925
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a56064b41b6326d80800000000000000
+      internalID: -8258978631544076710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_1
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 1925
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca8937aecccb21a0800000000000000
+      internalID: -6833142821663700276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_2
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1925
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd011e7c3525244a0800000000000000
+      internalID: -6610630783237287713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_3
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1925
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 123c7a54b908c4320800000000000000
+      internalID: 2543549293934396193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_4
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1797
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfa289982624d7040800000000000000
+      internalID: 4646943381498899196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_5
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1797
+        width: 55
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b30e8b909a37927b0800000000000000
+      internalID: -5248536720873824197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_6
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 1797
+        width: 63
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6f5425066d1ee930800000000000000
+      internalID: 4174306228629167983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_7
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1797
+        width: 62
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e322a8752daf38d70800000000000000
+      internalID: 9044348258008834622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_8
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1669
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 798b305e292745e50800000000000000
+      internalID: 6797183712841939095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_9
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1669
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 714b56ee556aba760800000000000000
+      internalID: 7470247294926173207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_10
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1669
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e85d8c1be4b60610800000000000000
+      internalID: 1587154840584018147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_11
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 1669
+        width: 55
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d167204275311b500800000000000000
+      internalID: 410130306054649373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_12
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1541
+        width: 54
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32c89f54eb4e95880800000000000000
+      internalID: -8621608505755202525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_13
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1541
+        width: 54
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb15ab5cdfd117d30800000000000000
+      internalID: 4427352884463161790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_14
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1541
+        width: 61
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1424d0ea7e839e010800000000000000
+      internalID: 1218567741889135169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_15
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1541
+        width: 61
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b0909fc491021920800000000000000
+      internalID: 2959429643784982710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_16
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1413
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d7eb4e4a710fff60800000000000000
+      internalID: 8070170682082453465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_17
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 1413
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a0e01ffe8851e400800000000000000
+      internalID: 351659617099505827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_18
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1413
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fe473f6cb40312c0800000000000000
+      internalID: -4462217598427771149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_19
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1413
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80817ff018b2e90d0800000000000000
+      internalID: -3414243634181629944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_20
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1285
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3aa9bbbfdb375100800000000000000
+      internalID: 96611749125007931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_21
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 1285
+        width: 68
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0091d7bfcbf44c80800000000000000
+      internalID: -8339263740422549494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_22
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 1285
+        width: 72
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e634e221016fc210800000000000000
+      internalID: 1355408670370051817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_23
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 1285
+        width: 71
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e41dfd559349e57a0800000000000000
+      internalID: -6386504247590006450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_24
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1157
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee02cb5934b078290800000000000000
+      internalID: -7888323837413285650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_25
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1157
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5556990785f5a250800000000000000
+      internalID: 5955436042597586269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_26
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 1157
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5b3c2b74f07365e0800000000000000
+      internalID: -1917564820988871841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_27
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 1157
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eee3cd1ea8fa3c6f0800000000000000
+      internalID: -665495308891046162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_28
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1029
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a665e868882ff2330800000000000000
+      internalID: 3688433288026674794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_29
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 1029
+        width: 68
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0bbd1983d529de30800000000000000
+      internalID: 4528692490766498575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_30
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 1029
+        width: 72
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfaddfaae81d6f710800000000000000
+      internalID: 1726797917827488509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_31
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 1029
+        width: 71
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d21b9492d4e4d010800000000000000
+      internalID: 1212845792756962000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_32
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 901
+        width: 67
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8428f3b3d6068e60800000000000000
+      internalID: 7964060497378550925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_33
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 901
+        width: 68
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80e2a2b7b51e494b0800000000000000
+      internalID: -5434471067304710648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_34
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 901
+        width: 68
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce45b1a158aa6450800000000000000
+      internalID: 6082859315276107457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_35
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 901
+        width: 68
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f15699a15907a6130800000000000000
+      internalID: 3560782241088496927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_36
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 773
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac7a96f2d305d1760800000000000000
+      internalID: 7430183183949866954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_37
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 773
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e73d5fc11f5e1f5d0800000000000000
+      internalID: -3030388250507881602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_38
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 773
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57bfd63511505cf70800000000000000
+      internalID: 9206770585201146741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_39
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 773
+        width: 60
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e744b31877c98890800000000000000
+      internalID: -7455208389594560543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_40
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 645
+        width: 63
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea47cc811f6190960800000000000000
+      internalID: 7568605873531810990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_41
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 645
+        width: 65
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72e11bfe9e46dc130800000000000000
+      internalID: 3588635433995673127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_42
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 645
+        width: 62
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aafc41f9a8d631c0800000000000000
+      internalID: -4524190551237657943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_43
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 645
+        width: 61
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7fb627d056b34290800000000000000
+      internalID: -7907276062409179265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_44
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 517
+        width: 63
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c657890ea668fee40800000000000000
+      internalID: 5687912647984969068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_45
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 517
+        width: 65
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24e59908e73b542b0800000000000000
+      internalID: -5600873205660557758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_46
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 517
+        width: 62
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e2ecdf8f9a809c0800000000000000
+      internalID: -3960728985397219744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_47
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 517
+        width: 60
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8113f3e36da4bf990800000000000000
+      internalID: -7351199682724417256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_48
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 389
+        width: 54
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48df51ed9c825b220800000000000000
+      internalID: 2500950015553699204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_49
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 389
+        width: 56
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4541acba4e7e4a3f0800000000000000
+      internalID: -890331856991808428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_50
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 389
+        width: 55
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be3df9cb8ce428220800000000000000
+      internalID: 2486636568326951915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_51
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 389
+        width: 54
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a47ad4ad67f077b00800000000000000
+      internalID: 826146059788855114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_52
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 261
+        width: 68
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61eea87afff627470800000000000000
+      internalID: 8390892199562898966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_53
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 261
+        width: 66
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6406cf87dff88e00800000000000000
+      internalID: 1047368214658810989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_54
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 261
+        width: 66
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5648cb83404ebc5c0800000000000000
+      internalID: -4194007921182604187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_55
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 261
+        width: 67
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b381d25c71d7890c0800000000000000
+      internalID: -4568764280921581509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_56
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 133
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e13ac7cb5c01bc550800000000000000
+      internalID: 6182053354953024286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_57
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 133
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7b647728aa1def50800000000000000
+      internalID: 6912210312602348415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_58
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 133
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c364d5ed18aff70800000000000000
+      internalID: 9221825979042118744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_59
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 133
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9509b07783208b080800000000000000
+      internalID: -9171578199601344423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_60
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 5
+        width: 93
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19cf1b0351eee3b0800000000000000
+      internalID: -5481195949678147300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_61
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 97
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5587efb2a82f4c8b0800000000000000
+      internalID: -5132711000038016939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_62
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 5
+        width: 96
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d4829a40b0fd380800000000000000
+      internalID: -8944418220288750194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_63
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09636cd509f22d8a0800000000000000
+      internalID: -6281906233133353328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_64
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 5
+        width: 97
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2088bd789d256970800000000000000
+      internalID: 8747447984204578858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_65
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 5
+        width: 96
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd249afd53dfe480800000000000000
+      internalID: -8867636740679782968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_rnormal_chibi_v2_66
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 83
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dd29df78477d5180800000000000000
+      internalID: -9125006116716466729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_rnormal_chibi_v2_0: -8258978631544076710
+      movimientos_rnormal_chibi_v2_1: -6833142821663700276
+      movimientos_rnormal_chibi_v2_10: 1587154840584018147
+      movimientos_rnormal_chibi_v2_11: 410130306054649373
+      movimientos_rnormal_chibi_v2_12: -8621608505755202525
+      movimientos_rnormal_chibi_v2_13: 4427352884463161790
+      movimientos_rnormal_chibi_v2_14: 1218567741889135169
+      movimientos_rnormal_chibi_v2_15: 2959429643784982710
+      movimientos_rnormal_chibi_v2_16: 8070170682082453465
+      movimientos_rnormal_chibi_v2_17: 351659617099505827
+      movimientos_rnormal_chibi_v2_18: -4462217598427771149
+      movimientos_rnormal_chibi_v2_19: -3414243634181629944
+      movimientos_rnormal_chibi_v2_2: -6610630783237287713
+      movimientos_rnormal_chibi_v2_20: 96611749125007931
+      movimientos_rnormal_chibi_v2_21: -8339263740422549494
+      movimientos_rnormal_chibi_v2_22: 1355408670370051817
+      movimientos_rnormal_chibi_v2_23: -6386504247590006450
+      movimientos_rnormal_chibi_v2_24: -7888323837413285650
+      movimientos_rnormal_chibi_v2_25: 5955436042597586269
+      movimientos_rnormal_chibi_v2_26: -1917564820988871841
+      movimientos_rnormal_chibi_v2_27: -665495308891046162
+      movimientos_rnormal_chibi_v2_28: 3688433288026674794
+      movimientos_rnormal_chibi_v2_29: 4528692490766498575
+      movimientos_rnormal_chibi_v2_3: 2543549293934396193
+      movimientos_rnormal_chibi_v2_30: 1726797917827488509
+      movimientos_rnormal_chibi_v2_31: 1212845792756962000
+      movimientos_rnormal_chibi_v2_32: 7964060497378550925
+      movimientos_rnormal_chibi_v2_33: -5434471067304710648
+      movimientos_rnormal_chibi_v2_34: 6082859315276107457
+      movimientos_rnormal_chibi_v2_35: 3560782241088496927
+      movimientos_rnormal_chibi_v2_36: 7430183183949866954
+      movimientos_rnormal_chibi_v2_37: -3030388250507881602
+      movimientos_rnormal_chibi_v2_38: 9206770585201146741
+      movimientos_rnormal_chibi_v2_39: -7455208389594560543
+      movimientos_rnormal_chibi_v2_4: 4646943381498899196
+      movimientos_rnormal_chibi_v2_40: 7568605873531810990
+      movimientos_rnormal_chibi_v2_41: 3588635433995673127
+      movimientos_rnormal_chibi_v2_42: -4524190551237657943
+      movimientos_rnormal_chibi_v2_43: -7907276062409179265
+      movimientos_rnormal_chibi_v2_44: 5687912647984969068
+      movimientos_rnormal_chibi_v2_45: -5600873205660557758
+      movimientos_rnormal_chibi_v2_46: -3960728985397219744
+      movimientos_rnormal_chibi_v2_47: -7351199682724417256
+      movimientos_rnormal_chibi_v2_48: 2500950015553699204
+      movimientos_rnormal_chibi_v2_49: -890331856991808428
+      movimientos_rnormal_chibi_v2_5: -5248536720873824197
+      movimientos_rnormal_chibi_v2_50: 2486636568326951915
+      movimientos_rnormal_chibi_v2_51: 826146059788855114
+      movimientos_rnormal_chibi_v2_52: 8390892199562898966
+      movimientos_rnormal_chibi_v2_53: 1047368214658810989
+      movimientos_rnormal_chibi_v2_54: -4194007921182604187
+      movimientos_rnormal_chibi_v2_55: -4568764280921581509
+      movimientos_rnormal_chibi_v2_56: 6182053354953024286
+      movimientos_rnormal_chibi_v2_57: 6912210312602348415
+      movimientos_rnormal_chibi_v2_58: 9221825979042118744
+      movimientos_rnormal_chibi_v2_59: -9171578199601344423
+      movimientos_rnormal_chibi_v2_6: 4174306228629167983
+      movimientos_rnormal_chibi_v2_60: -5481195949678147300
+      movimientos_rnormal_chibi_v2_61: -5132711000038016939
+      movimientos_rnormal_chibi_v2_62: -8944418220288750194
+      movimientos_rnormal_chibi_v2_63: -6281906233133353328
+      movimientos_rnormal_chibi_v2_64: 8747447984204578858
+      movimientos_rnormal_chibi_v2_65: -8867636740679782968
+      movimientos_rnormal_chibi_v2_66: -9125006116716466729
+      movimientos_rnormal_chibi_v2_7: 9044348258008834622
+      movimientos_rnormal_chibi_v2_8: 6797183712841939095
+      movimientos_rnormal_chibi_v2_9: 7470247294926173207
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

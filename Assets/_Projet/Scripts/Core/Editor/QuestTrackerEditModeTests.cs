@@ -304,7 +304,10 @@ namespace VillaDelChef.EditorTests
             if (backingField != null)
             {
                 backingField.SetValue(null, value);
+                return;
             }
+
+            Assert.Fail($"SetSingleton: no se encontró campo ni propiedad escribible '{memberName}' en {type.Name}.");
         }
     }
 }

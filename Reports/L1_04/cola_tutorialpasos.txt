@@ -1,0 +1,2 @@
+06:40 inicia AUDIT_TUTORIAL_PASOS intento 1
+06:47 termina AUDIT_TUTORIAL_PASOS (exit=0)

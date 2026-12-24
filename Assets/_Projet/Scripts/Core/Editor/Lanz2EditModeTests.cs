@@ -147,8 +147,8 @@ namespace VillaDelChef.EditorTests
             return CreateTutorialAtHarvestStep();
         }
 
-        [TestCase("ing_tomate", "ing_tomate_congelado", false)]
-        [TestCase("ing_tomate", "ing_tomate_congelado", true)]
+        [TestCase("ing_tomate", "ing_tomate", false)]
+        [TestCase("ing_tomate", "ing_tomate", true)]
         [TestCase("ing_lettuce", "ing_lettuce", false)]
         public void TutorialStep0_DirectOrderUsesDeliveredId(string requested, string delivered, bool cart)
         {
@@ -231,7 +231,7 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual(TutorialStep.HarvestFirstCrop, manager.currentStep);
             order.availableAtUtc = 0;
             Assert.IsTrue(shop.TryClaim(order.orderID, out string message), message);
-            Assert.AreEqual(2, inventory.GetItemCount("ing_tomate_congelado"));
+            Assert.AreEqual(2, inventory.GetItemCount("ing_tomate"));
             Assert.AreEqual(TutorialStep.CookFirstDish, manager.currentStep);
         }
 

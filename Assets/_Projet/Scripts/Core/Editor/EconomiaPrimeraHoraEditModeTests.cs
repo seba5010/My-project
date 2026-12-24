@@ -119,6 +119,12 @@ namespace VillaDelChef.EditorTests
             Assert.IsFalse(Confirm(0), "La confirmación anterior ya se consumió.");
             recipes.allRecipes[1].requiredIngredients[0].ingredient.buyPrice = 100;
             Assert.IsTrue(Confirm(1), "En empate basta con tener una opción.");
+            stock.Clear();
+            Assert.IsFalse(Confirm(0));
+            warningFrameField.SetValue(guard, Time.frameCount - 1);
+            Assert.IsFalse(Confirm(0), "Repetir la compra no permite dejar la despensa y la caja vacías.");
+            stock["prueba_a"] = 1;
+            Assert.IsTrue(Confirm(0), "Reponer un plato permite gastar el saldo.");
         }
 
         [TestCase(PhoneDeliveryMode.Directo)]

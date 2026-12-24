@@ -1,0 +1,35 @@
+== VillaDelChef.EditorTests.CoccionFlujoEditModeTests.OrderBoard_MarksSingleOrderReadyOnDishReady_AndRevertsIfBurnt
+  Expected: Pending
+  But was:  Ready
+
+at VillaDelChef.EditorTests.CoccionFlujoEditModeTests.OrderBoard_MarksSingleOrderReadyOnDishReady_AndRevertsIfBurnt () [0x00126] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CoccionFlujoEditModeTests.cs:194
+
+
+== VillaDelChef.EditorTests.MainMenuAmbientDebugTests.Menu_SoleCalibrationMatchesSourceIncludingPendingSheets
+  camilo frame 23
+  Expected: 6
+  But was:  5
+
+at VillaDelChef.EditorTests.MainMenuAmbientDebugTests.Menu_SoleCalibrationMatchesSourceIncludingPendingSheets () [0x0013d] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MainMenuAmbientDebugTests.cs:193
+
+
+== VillaDelChef.EditorTests.MainMenuAmbientDebugTests.Menu_UsesCompleteDirectionalFramesOnThePavement
+  Expected: 6
+  But was:  5
+
+at VillaDelChef.EditorTests.MainMenuAmbientDebugTests.CheckPixels (UnityEngine.Texture2D sheet, UnityEngine.UI.Image image, UnityEngine.RectTransform feet, System.Int32 index) [0x000bc] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MainMenuAmbientDebugTests.cs:214
+at VillaDelChef.EditorTests.MainMenuAmbientDebugTests.Menu_UsesCompleteDirectionalFramesOnThePavement () [0x00549] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MainMenuAmbientDebugTests.cs:130
+
+
+== VillaDelChef.EditorTests.ProgresionMisionesFlujoEditModeTests.DailyQuests_NewDay_ResetsProgressAndBonusFlag
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.ProgresionMisionesFlujoEditModeTests.DailyQuests_NewDay_ResetsProgressAndBonusFlag () [0x000dd] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\ProgresionMisionesFlujoEditModeTests.cs:218
+
+
+== VillaDelChef.EditorTests.TelefonoAppsEditModeTests.Navigation_OpenSwitchApps_BackAndEscapeRouter_NeverLeavesOldAppUnderneath
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.TelefonoAppsEditModeTests.Navigation_OpenSwitchApps_BackAndEscapeRouter_NeverLeavesOldAppUnderneath () [0x00182] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TelefonoAppsEditModeTests.cs:119

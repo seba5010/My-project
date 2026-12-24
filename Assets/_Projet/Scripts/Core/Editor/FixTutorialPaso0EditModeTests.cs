@@ -14,10 +14,10 @@ using VillaDelChef.UI;
 namespace VillaDelChef.EditorTests
 {
     /// <summary>
-    /// Pruebas EditMode para FIX_TUTORIAL_PASO0:
-    /// verifica guía visual en phoneTab y Tile_Tienda sin bloquear raycasts,
-    /// texto claro Directo vs Paquete con fuente >= 14 pt sin recorte en PC y móvil,
-    /// y autocompletado del paso 0 si ya existe compra entregada con stock.
+    /// Pruebas EditMode para FIX_TUTORIAL_PASO0 y FIX_TUTPASO0_B:
+    /// verifica guía visual en phoneTab y Tile_Tienda sin bloquear raycasts y su apagado,
+    /// texto claro Directo vs Paquete con fuente >= 14 pt sin recorte en móvil y escritorio,
+    /// aislamiento de órdenes viejas / pack inicial y reintento si InventoryManager es null en Start.
     /// </summary>
     [Category("VDC_FIX_TUTORIAL_PASO0")]
     public class FixTutorialPaso0EditModeTests
@@ -47,6 +47,8 @@ namespace VillaDelChef.EditorTests
         private InventoryManager previousInventoryManager;
         private TutorialManager previousTutorialManager;
         private QuestManager previousQuestManager;
+        private ExpansionManager previousExpansionManager;
+        private PhoneUIController previousPhoneController;
         private bool previousMemoryMode;
         private bool hadTutorialPref;
         private int originalTutorialPref;
@@ -65,6 +67,8 @@ namespace VillaDelChef.EditorTests
             previousInventoryManager = InventoryManager.Instance;
             previousTutorialManager = TutorialManager.Instance;
             previousQuestManager = QuestManager.Instance;
+            previousExpansionManager = ExpansionManager.Instance;
+            previousPhoneController = PhoneUIController.Instance;
         }
 
         [TearDown]
@@ -81,11 +85,12 @@ namespace VillaDelChef.EditorTests
 
             SetStatic(typeof(TutorialUI), "Instance", null);
             SetStatic(typeof(TutorialTargetIndicator), "Instance", null);
-            SetStatic(typeof(PhoneUIController), "Instance", null);
+            SetStatic(typeof(PhoneUIController), "active", previousPhoneController);
             SetStatic(typeof(TutorialManager), "_instance", previousTutorialManager);
             SetStatic(typeof(InventoryManager), "Instance", previousInventoryManager);
             SetStatic(typeof(SaveManager), "_instance", previousSaveManager);
             SetStatic(typeof(QuestManager), "Instance", previousQuestManager);
+            SetStatic(typeof(ExpansionManager), "Instance", previousExpansionManager);
 
             if (hadTutorialPref) PlayerPrefs.SetInt(TutorialPrefKey, originalTutorialPref);
             else PlayerPrefs.DeleteKey(TutorialPrefKey);
@@ -100,9 +105,9 @@ namespace VillaDelChef.EditorTests
             return go;
         }
 
+        [TestCase(640f, 960f)]
         [TestCase(1280f, 720f)]
         [TestCase(1920f, 1080f)]
-        [TestCase(2400f, 1080f)]
         public void Step0Message_ExplainsDirectoInstantAndPaqueteDelay_AndFits14Pt(float width, float height)
         {
             string msg = TutorialManager.GetHarvestStepMessage(false);
@@ -128,10 +133,14 @@ namespace VillaDelChef.EditorTests
             Assert.GreaterOrEqual(ui.stepBadgeText.fontSize, 14);
             Assert.GreaterOrEqual(ui.instructionText.rectTransform.rect.height, ui.instructionText.preferredHeight,
                 $"Texto del paso 0 recortado en {width}x{height}.");
+
+            RectTransform panelRT = panelGO.GetComponent<RectTransform>();
+            Assert.LessOrEqual(panelRT.rect.width, width, $"El panel excede el ancho en {width}x{height}.");
+            Assert.LessOrEqual(panelRT.rect.height, height, $"El panel excede el alto en {width}x{height}.");
         }
 
         [Test]
-        public void Step0TargetIndicator_HighlightsPhoneTabAndTiendaTile_WithoutBlockingRaycasts()
+        public void Step0TargetIndicator_HighlightsPhoneTabAndTiendaTile_AndHidesWhenInactiveOrNullManager()
         {
             GameObject questGO = Track(new GameObject("Paso0_QuestManager"));
             QuestManager qm = questGO.AddComponent<QuestManager>();
@@ -139,15 +148,26 @@ namespace VillaDelChef.EditorTests
 
             GameObject saveGO = Track(new GameObject("Paso0_MockSave"));
             MockSaveManager saveMgr = saveGO.AddComponent<MockSaveManager>();
-            saveMgr.CurrentSave = new SaveData();
+            saveMgr.CurrentSave = new SaveData
+            {
+                tutorialCompleted = false,
+                tutorialStep = (int)TutorialStep.HarvestFirstCrop
+            };
             SetStatic(typeof(SaveManager), "_instance", saveMgr);
+
+            GameObject tmGO = Track(new GameObject("Paso0_TM"));
+            TutorialManager tm = tmGO.AddComponent<TutorialManager>();
+            InvokeMethod(tm, "Awake");
+            SetStatic(typeof(TutorialManager), "_instance", tm);
+            tm.isTutorialActive = true;
+            tm.currentStep = TutorialStep.HarvestFirstCrop;
 
             GameObject phoneCanvasGO = Track(new GameObject("Paso0_PhoneCanvas", typeof(RectTransform), typeof(Canvas)));
             RectTransform canvasRT = phoneCanvasGO.GetComponent<RectTransform>();
 
             GameObject phoneGO = Track(new GameObject("Paso0_PhoneController"));
             PhoneUIController phone = phoneGO.AddComponent<PhoneUIController>();
-            SetStatic(typeof(PhoneUIController), "Instance", phone);
+            SetStatic(typeof(PhoneUIController), "active", phone);
 
             GameObject tabGO = Track(new GameObject("PhoneTab", typeof(RectTransform), typeof(Image), typeof(Button)));
             tabGO.transform.SetParent(canvasRT, false);
@@ -184,36 +204,49 @@ namespace VillaDelChef.EditorTests
             Assert.IsNotNull(indicator.ActiveUIPulseHighlight, "Debe existir pulso visible sobre Tile_Tienda.");
             Assert.IsFalse(indicator.ActiveUIArrow.GetComponent<Image>().raycastTarget);
             Assert.IsFalse(indicator.ActiveUIPulseHighlight.GetComponent<Image>().raycastTarget);
+
+            // Al salir del paso 0 debe ocultarse el resaltado.
+            tm.currentStep = TutorialStep.CookFirstDish;
+            InvokeMethod(indicator, "RefreshPhoneTarget");
+            Assert.IsNull(indicator.ActiveUIArrow, "Al avanzar de paso, la flecha del teléfono debe ocultarse.");
+            Assert.IsNull(indicator.ActiveUIPulseHighlight, "Al avanzar de paso, el pulso del teléfono debe ocultarse.");
+
+            // Al desactivar el tutorial debe ocultarse el resaltado.
+            tm.currentStep = TutorialStep.HarvestFirstCrop;
+            indicator.UpdateTargetForStep(TutorialStep.HarvestFirstCrop);
+            Assert.IsNotNull(indicator.ActiveUIArrow);
+            tm.isTutorialActive = false;
+            InvokeMethod(indicator, "RefreshPhoneTarget");
+            Assert.IsNull(indicator.ActiveUIArrow, "Si el tutorial está inactivo, la flecha debe ocultarse.");
+            Assert.IsNull(indicator.ActiveUIPulseHighlight, "Si el tutorial está inactivo, el pulso debe ocultarse.");
+
+            // B2: si TutorialManager.Instance pasa a ser null mientras guidingPhone está activo, debe apagarse.
+            tm.isTutorialActive = true;
+            indicator.UpdateTargetForStep(TutorialStep.HarvestFirstCrop);
+            Assert.IsNotNull(indicator.ActiveUIArrow);
+            SetStatic(typeof(TutorialManager), "_instance", null);
+            UnityEngine.Object.DestroyImmediate(tmGO);
+            InvokeMethod(indicator, "RefreshPhoneTarget");
+            Assert.IsNull(indicator.ActiveUIArrow, "Con TutorialManager.Instance == null, la flecha debe ocultarse.");
+            Assert.IsNull(indicator.ActiveUIPulseHighlight, "Con TutorialManager.Instance == null, el pulso debe ocultarse.");
         }
 
         [Test]
-        public void Step0_AutoCompletes_WhenDeliveredPhonePurchaseStockAlreadyExists()
+        public void Step0_DoesNotAutoComplete_WithOldDeliveredOrderAndStarterPack()
         {
             SetupTutorialContext(out MockSaveManager saveMgr, out InventoryManager inv, out TutorialManager tm);
 
+            // Pack inicial + orden vieja ya entregada antes de iniciar el paso 0 (caso B1).
+            inv.AddItem("ing_meat", 5);
+            inv.AddItem("ing_tomate_picado", 4);
             saveMgr.CurrentSave.phoneShopOrders.Add(new PhoneShopOrder
             {
-                orderID = "ord_1",
-                itemID = "ing_tomate",
+                orderID = "ord_old_meat",
+                itemID = "ing_meat",
                 quantity = 2,
                 deliveryMode = PhoneDeliveryMode.Directo,
                 status = PhoneOrderStatus.Entregado
             });
-            inv.AddItem("ing_tomate", 2);
-
-            InvokeMethod(tm, "Start");
-
-            Assert.AreEqual(TutorialStep.CookFirstDish, tm.currentStep,
-                "Si ya existe una compra entregada con stock al llegar al paso 0, debe avanzar a CookFirstDish.");
-        }
-
-        [Test]
-        public void Step0_DoesNotAutoComplete_WithStarterPackOnly_OrInTransitParcel_OrZeroStock()
-        {
-            SetupTutorialContext(out MockSaveManager saveMgr, out InventoryManager inv, out TutorialManager tm);
-
-            inv.AddItem("ing_tomate_picado", 4);
-            inv.AddItem("ing_cebolla_picada", 2);
             saveMgr.CurrentSave.phoneShopOrders.Add(new PhoneShopOrder
             {
                 orderID = "ord_transit",
@@ -222,22 +255,111 @@ namespace VillaDelChef.EditorTests
                 deliveryMode = PhoneDeliveryMode.Paquete,
                 status = PhoneOrderStatus.EnCamino
             });
+
+            InvokeMethod(tm, "Awake");
+            InvokeMethod(tm, "Start");
+
+            Assert.IsFalse(TutorialManager.HasDeliveredPhonePurchaseWithStock(),
+                "Órdenes viejas y pack inicial no deben autocompletar el paso 0.");
+            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tm.currentStep,
+                "Debe mantenerse en el paso 0 cuando la orden entregada es previa al tutorial.");
+
+            // Incluso si aparece una orden nueva del mismo ítem sin incremento real de stock, no debe usar el pack inicial.
             saveMgr.CurrentSave.phoneShopOrders.Add(new PhoneShopOrder
             {
-                orderID = "ord_empty",
-                itemID = "ing_choclo",
+                orderID = "ord_no_stock_gain",
+                itemID = "ing_meat",
+                quantity = 2,
+                deliveryMode = PhoneDeliveryMode.Directo,
+                status = PhoneOrderStatus.Entregado
+            });
+            Assert.IsFalse(tm.TryCompletePhonePurchaseStepFromStock(),
+                "Sin incremento real sobre el stock inicial, no debe contar el pack inicial.");
+            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tm.currentStep);
+        }
+
+        [Test]
+        public void Step0_CompletesViaTryComplete_OnlyWhenNewPurchaseDeliveredDuringTutorial()
+        {
+            SetupTutorialContext(out MockSaveManager saveMgr, out InventoryManager inv, out TutorialManager tm);
+
+            inv.AddItem("ing_meat", 5);
+            InvokeMethod(tm, "Awake");
+            InvokeMethod(tm, "Start");
+            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tm.currentStep);
+
+            // Compra entregada durante el tutorial con incremento real de stock.
+            saveMgr.CurrentSave.phoneShopOrders.Add(new PhoneShopOrder
+            {
+                orderID = "ord_tutorial_1",
+                itemID = "ing_meat",
+                quantity = 2,
+                deliveryMode = PhoneDeliveryMode.Directo,
+                status = PhoneOrderStatus.Entregado
+            });
+            inv.AddItem("ing_meat", 2);
+
+            Assert.IsTrue(tm.TryCompletePhonePurchaseStepFromStock(),
+                "Una compra entregada durante el tutorial con stock adicional debe completar el paso 0.");
+            Assert.AreEqual(TutorialStep.CookFirstDish, tm.currentStep);
+        }
+
+        [Test]
+        public void Step0_RetriesInventoryCheck_WhenInventoryManagerIsNullInStart()
+        {
+            GameObject saveGO = Track(new GameObject("Paso0_Save_LateInv"));
+            MockSaveManager saveMgr = saveGO.AddComponent<MockSaveManager>();
+            saveMgr.CurrentSave = new SaveData
+            {
+                tutorialCompleted = false,
+                tutorialStep = (int)TutorialStep.HarvestFirstCrop
+            };
+            saveMgr.CurrentSave.phoneShopOrders.Add(new PhoneShopOrder
+            {
+                orderID = "ord_old",
+                itemID = "ing_meat",
                 quantity = 1,
                 deliveryMode = PhoneDeliveryMode.Directo,
                 status = PhoneOrderStatus.Entregado
             });
+            SetStatic(typeof(SaveManager), "_instance", saveMgr);
 
-            Assert.IsFalse(TutorialManager.HasDeliveredPhonePurchaseWithStock(),
-                "No debe contar el starter pack, paquetes en camino ni órdenes con stock 0.");
+            GameObject questGO = Track(new GameObject("Paso0_Quest_LateInv"));
+            QuestManager qm = questGO.AddComponent<QuestManager>();
+            SetStatic(typeof(QuestManager), "Instance", qm);
 
+            SetStatic(typeof(InventoryManager), "Instance", null);
+
+            GameObject tmGO = Track(new GameObject("Paso0_TM_LateInv"));
+            TutorialManager tm = tmGO.AddComponent<TutorialManager>();
+            SetStatic(typeof(TutorialManager), "_instance", tm);
+            InvokeMethod(tm, "Awake");
             InvokeMethod(tm, "Start");
 
-            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tm.currentStep,
-                "Sin compra entregada con stock real, debe mantenerse en el paso 0.");
+            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tm.currentStep);
+
+            // Aparece InventoryManager después de Start con el pack inicial: el reintento no debe autocompletar por ord_old.
+            GameObject invGO = Track(new GameObject("Paso0_Inv_Late"));
+            InventoryManager inv = invGO.AddComponent<InventoryManager>();
+            SetStatic(typeof(InventoryManager), "Instance", inv);
+            inv.AddItem("ing_meat", 5);
+
+            InvokeMethod(tm, "Update");
+            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tm.currentStep);
+
+            // Compra nueva entregada después de aparecer InventoryManager.
+            saveMgr.CurrentSave.phoneShopOrders.Add(new PhoneShopOrder
+            {
+                orderID = "ord_late_new",
+                itemID = "ing_tomate",
+                quantity = 2,
+                deliveryMode = PhoneDeliveryMode.Directo,
+                status = PhoneOrderStatus.Entregado
+            });
+            inv.AddItem("ing_tomate", 2);
+
+            Assert.IsTrue(tm.TryCompletePhonePurchaseStepFromStock());
+            Assert.AreEqual(TutorialStep.CookFirstDish, tm.currentStep);
         }
 
         private void SetupTutorialContext(out MockSaveManager saveMgr, out InventoryManager inv, out TutorialManager tm)
@@ -270,7 +392,8 @@ namespace VillaDelChef.EditorTests
             FieldInfo field = type.GetField(memberName, flags);
             if (field != null) { field.SetValue(null, value); return; }
             PropertyInfo prop = type.GetProperty(memberName, flags);
-            if (prop != null && prop.CanWrite) prop.SetValue(null, value);
+            if (prop != null && prop.CanWrite) { prop.SetValue(null, value); return; }
+            Assert.Fail($"Static member {type.Name}.{memberName} not found or not writable.");
         }
 
         private static void SetPrivateField(object target, string fieldName, object value)

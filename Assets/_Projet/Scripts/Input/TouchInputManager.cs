@@ -47,6 +47,8 @@ namespace VillaDelChef.PlayerInput
 
         private Camera mainCamera;
         private bool isLegacyInputAvailable = true;
+        private GameObject _cachedGhostPreview;
+        private readonly System.Collections.Generic.List<SpriteRenderer> _cachedGhostRenderers = new System.Collections.Generic.List<SpriteRenderer>(8);
 
         private void Awake()
         {
@@ -93,6 +95,26 @@ namespace VillaDelChef.PlayerInput
             return false;
         }
 
+        private void ResetInputOnFocusLoss()
+        {
+            CancelTouch();
+            pinchBlocked = false;
+            isMousePanDragging = false;
+            mouseStartedOnUI = false;
+            // Ignorar el arrastre o la suelta residual hasta el siguiente clic.
+            mousePressConsumed = true;
+        }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus) ResetInputOnFocusLoss();
+        }
+
+        private void OnApplicationPause(bool pauseStatus)
+        {
+            if (pauseStatus) ResetInputOnFocusLoss();
+        }
+
         private void CancelTouch()
         {
             singleTouchActive = false;
@@ -121,10 +143,15 @@ namespace VillaDelChef.PlayerInput
             const float pad = 0.25f;
             if (build.ghostPreviewInstance != null)
             {
-                var renderers = build.ghostPreviewInstance.GetComponentsInChildren<SpriteRenderer>();
-                for (int i = 0; i < renderers.Length; i++)
+                if (_cachedGhostPreview != build.ghostPreviewInstance)
                 {
-                    var sr = renderers[i];
+                    _cachedGhostPreview = build.ghostPreviewInstance;
+                    _cachedGhostRenderers.Clear();
+                    _cachedGhostPreview.GetComponentsInChildren(false, _cachedGhostRenderers);
+                }
+                for (int i = 0; i < _cachedGhostRenderers.Count; i++)
+                {
+                    var sr = _cachedGhostRenderers[i];
                     if (sr == null || !sr.enabled) continue;
                     Bounds b = sr.bounds;
                     if (worldPos.x >= b.min.x - pad && worldPos.x <= b.max.x + pad &&
@@ -139,6 +166,11 @@ namespace VillaDelChef.PlayerInput
                 {
                     return true;
                 }
+            }
+            else if (_cachedGhostPreview != null)
+            {
+                _cachedGhostPreview = null;
+                _cachedGhostRenderers.Clear();
             }
 
             return false;
@@ -224,7 +256,11 @@ namespace VillaDelChef.PlayerInput
                         (active0.press.wasPressedThisFrame && IsTouchOverDraggedFurniture(first)) ||
                         (active1.press.wasPressedThisFrame && IsTouchOverDraggedFurniture(second));
                     singleTouchActive = false;
-                    if (pinchBlocked) return;
+                    if (pinchBlocked)
+                    {
+                        prevNewInputPinchDistance = -1f;
+                        return;
+                    }
 
                     float distance = Vector2.Distance(first, second);
                     if (prevNewInputPinchDistance > 0f && CameraController2D.Instance != null)
@@ -233,6 +269,7 @@ namespace VillaDelChef.PlayerInput
                     return;
                 }
 
+                prevNewInputPinchDistance = -1f;
                 var pos = active0.position.ReadValue();
                 var phase = active0.phase.ReadValue() switch
                 {
@@ -386,6 +423,7 @@ namespace VillaDelChef.PlayerInput
                     (second.phase == TouchPhase.Began && IsTouchOverDraggedFurniture(second.position));
                 singleTouchActive = false;
                 if (pinchBlocked || first.phase >= TouchPhase.Ended || second.phase >= TouchPhase.Ended) return;
+                if (first.phase == TouchPhase.Began || second.phase == TouchPhase.Began) return;
 
                 float previous = Vector2.Distance(first.position - first.deltaPosition, second.position - second.deltaPosition);
                 float current = Vector2.Distance(first.position, second.position);
@@ -624,7 +662,7 @@ namespace VillaDelChef.PlayerInput
         }
         private void HandleTap(Vector2 screenPos)
         {
-            if (UIInputFocusGuard.KitchenBlocksInput) return;
+            if (IsWorldGestureBlocked()) return;
             Vector3 worldPos = mainCamera.ScreenToWorldPoint(screenPos);
             Vector2 worldPos2D = new Vector2(worldPos.x, worldPos.y);
 

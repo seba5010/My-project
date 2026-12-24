@@ -22,6 +22,7 @@ namespace VillaDelChef.UI
         public const float MaxCardWidth = 440f;
         public const float CardHeight = 132f;
         public const float RewardToastDurationSeconds = 2.5f;
+        public const int MaxQueuedToasts = 8;
         private const float ToastHeight = 64f;
         private const float HorizontalMargin = 16f;
         private const int MinFontSize = 14;
@@ -46,6 +47,9 @@ namespace VillaDelChef.UI
         private float topOffset = 98f;
         private Coroutine toastHideCoroutine;
         private bool eventsSubscribed;
+        private readonly System.Collections.Generic.Queue<string> rewardToastQueue = new System.Collections.Generic.Queue<string>();
+
+        public int QueuedToastCount => rewardToastQueue.Count;
 
         public bool IsVisible =>
             trackerCard != null &&
@@ -87,13 +91,14 @@ namespace VillaDelChef.UI
         private void OnDisable()
         {
             UnsubscribeFromEvents();
-            StopToastCoroutine();
+            HideRewardToast();
         }
 
         private void OnDestroy()
         {
             UnsubscribeFromEvents();
             StopToastCoroutine();
+            rewardToastQueue.Clear();
             if (Instance == this) Instance = null;
         }
 
@@ -238,6 +243,8 @@ namespace VillaDelChef.UI
             bImg.sprite = (Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") is var spriteRef2 && spriteRef2 != null ? spriteRef2
                        : Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice"));
             if (bImg.sprite != null) bImg.type = Image.Type.Sliced;
+            bImg.fillCenter = false; // solo el marco: el centro tapaba el pergamino
+            bImg.pixelsPerUnitMultiplier = 3.5f; // marco fino
             bImg.color = new Color(0.60f, 0.42f, 0.28f, 0.90f);
             bImg.raycastTarget = false;
             borderGO.transform.SetAsFirstSibling();
@@ -264,8 +271,8 @@ namespace VillaDelChef.UI
             headRt.anchorMin = new Vector2(0f, 1f);
             headRt.anchorMax = new Vector2(1f, 1f);
             headRt.pivot = new Vector2(0f, 1f);
-            headRt.offsetMin = new Vector2(44f, -30f);
-            headRt.offsetMax = new Vector2(-12f, -8f);
+            headRt.offsetMin = new Vector2(44f, -36f);
+            headRt.offsetMax = new Vector2(-12f, -14f);
             headerText = headGO.GetComponent<Text>();
             headerText.text = "MISIÓN ACTIVA";
             UIFontHelper.ApplyCozyStyle(headerText, MinFontSize, new Color(0.72f, 0.42f, 0.08f), true);
@@ -279,8 +286,8 @@ namespace VillaDelChef.UI
             titleRt.anchorMin = new Vector2(0f, 1f);
             titleRt.anchorMax = new Vector2(1f, 1f);
             titleRt.pivot = new Vector2(0f, 1f);
-            titleRt.offsetMin = new Vector2(44f, -56f);
-            titleRt.offsetMax = new Vector2(-12f, -30f);
+            titleRt.offsetMin = new Vector2(44f, -60f);
+            titleRt.offsetMax = new Vector2(-12f, -34f);
             titleText = titleGO.GetComponent<Text>();
             UIFontHelper.ApplyCozyStyle(titleText, 16, new Color(0.18f, 0.12f, 0.08f), false);
             UIFontHelper.ApplyShadow(titleText, new Color(0.95f, 0.90f, 0.82f, 0.80f), new Vector2(1f, -1f));
@@ -427,6 +434,8 @@ namespace VillaDelChef.UI
             bImg.sprite = (Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") is var spriteRef2 && spriteRef2 != null ? spriteRef2
                        : Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice"));
             if (bImg.sprite != null) bImg.type = Image.Type.Sliced;
+            bImg.fillCenter = false; // solo el marco: el centro tapaba el pergamino
+            bImg.pixelsPerUnitMultiplier = 3.5f; // marco fino
             bImg.color = new Color(0.82f, 0.56f, 0.14f, 0.95f);
             bImg.raycastTarget = false;
             borderGO.transform.SetAsFirstSibling();
@@ -606,20 +615,11 @@ namespace VillaDelChef.UI
             EnsureLayout();
 
             string questTitle = string.IsNullOrEmpty(quest.title) ? "Misión" : quest.title;
-            if (rewardToastText != null)
-            {
-                rewardToastText.text = $"+{ChileanCurrency.Format(quest.rewardCoins)} oro   +{quest.rewardXP} XP\nMisión completada: {TruncateShortDescription(questTitle, 32)}";
-            }
-
-            SetCanvasGroupVisible(rewardToastCanvasGroup, true, interactive: false);
+            string message = $"+{ChileanCurrency.Format(quest.rewardCoins)} oro   +{quest.rewardXP} XP\nMisión completada: {TruncateShortDescription(questTitle, 32)}";
 
             if (AudioManager.Instance is var audioManagerRef && audioManagerRef != null) audioManagerRef.PlayCoin();
 
-            StopToastCoroutine();
-            if (Application.isPlaying && isActiveAndEnabled)
-            {
-                toastHideCoroutine = StartCoroutine(HideRewardToastAfterDelay(RewardToastDurationSeconds));
-            }
+            EnqueueOrShowRewardToast(message);
         }
 
         /// <summary>
@@ -632,7 +632,31 @@ namespace VillaDelChef.UI
             EnsureLayout();
             if (rewardToastText == null) return false;
 
-            rewardToastText.text = message;
+            EnqueueOrShowRewardToast(message);
+            return true;
+        }
+
+        private void EnqueueOrShowRewardToast(string message)
+        {
+            if (IsRewardToastVisible)
+            {
+                while (rewardToastQueue.Count >= MaxQueuedToasts)
+                {
+                    rewardToastQueue.Dequeue();
+                }
+                rewardToastQueue.Enqueue(message);
+                return;
+            }
+
+            DisplayRewardToastImmediate(message);
+        }
+
+        private void DisplayRewardToastImmediate(string message)
+        {
+            if (rewardToastText != null)
+            {
+                rewardToastText.text = message;
+            }
             SetCanvasGroupVisible(rewardToastCanvasGroup, true, interactive: false);
 
             StopToastCoroutine();
@@ -640,18 +664,39 @@ namespace VillaDelChef.UI
             {
                 toastHideCoroutine = StartCoroutine(HideRewardToastAfterDelay(RewardToastDurationSeconds));
             }
-            return true;
         }
 
         public void HideRewardToast()
         {
             StopToastCoroutine();
+            rewardToastQueue.Clear();
             SetCanvasGroupVisible(rewardToastCanvasGroup, false, interactive: false);
         }
 
         private IEnumerator HideRewardToastAfterDelay(float seconds)
         {
-            yield return new WaitForSecondsRealtime(seconds);
+            float remaining = seconds;
+            while (remaining > 0f)
+            {
+                if (!PauseMenuUI.IsPaused && Time.timeScale > 0.001f)
+                {
+                    remaining -= Time.unscaledDeltaTime;
+                }
+                yield return null;
+            }
+
+            if (rewardToastQueue.Count > 0)
+            {
+                string nextMessage = rewardToastQueue.Dequeue();
+                if (rewardToastText != null)
+                {
+                    rewardToastText.text = nextMessage;
+                }
+                SetCanvasGroupVisible(rewardToastCanvasGroup, true, interactive: false);
+                toastHideCoroutine = StartCoroutine(HideRewardToastAfterDelay(RewardToastDurationSeconds));
+                yield break;
+            }
+
             SetCanvasGroupVisible(rewardToastCanvasGroup, false, interactive: false);
             toastHideCoroutine = null;
         }

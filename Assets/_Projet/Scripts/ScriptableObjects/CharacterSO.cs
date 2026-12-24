@@ -220,21 +220,7 @@ namespace VillaDelChef.ScriptableObjects
         /// </summary>
         public static CharacterSO ResolveByID(string id)
         {
-            if (string.IsNullOrWhiteSpace(id)) return null;
-
-            string normalizedID = id.Trim();
-            CharacterSO direct = Resources.Load<CharacterSO>($"Characters/{normalizedID}");
-            if (direct != null) return direct;
-
-            foreach (CharacterSO candidate in Resources.LoadAll<CharacterSO>("Characters"))
-            {
-                if (candidate == null) continue;
-                if (string.Equals(candidate.characterID, normalizedID, StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(candidate.name, normalizedID, StringComparison.OrdinalIgnoreCase))
-                    return candidate;
-            }
-
-            return null;
+            return VillaDelChef.Characters.CharacterCatalog.Load(id);
         }
 
         public bool HasValidWalkAndIdle() => HasValidWalkAndIdle(out _);
@@ -651,6 +637,7 @@ namespace VillaDelChef.ScriptableObjects
             {
                 var renderer = sample.AddComponent<SpriteRenderer>();
                 renderer.enabled = false;
+                sample.AddComponent<Animator>(); // fuera del editor, un clip no Legacy lo exige
                 clip.SampleAnimation(sample, 0f);
                 var frame = renderer.sprite;
                 return frame != null && frame.name.StartsWith(sheetPrefix, StringComparison.Ordinal)

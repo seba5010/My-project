@@ -1,0 +1,46 @@
+VillaDelChef.EditorTests.RutasClientesEditModeTests.Clientes_IgnoranColisionesConAyudanteYOtroCliente
+  Clientes no deben empujarse entre si
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.RutasClientesEditModeTests.Clientes_IgnoranColisionesConAyudanteYOtroCliente () [0x000b6] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RutasClientesEditModeTests.cs:216
+
+----
+VillaDelChef.EditorTests.RutasClientesEditModeTests.MesaOcupada_SiSeRemueve_ClienteNoQuedaFlotandoYSeRetira
+Expected log did not appear: [Error] Regex: Destroy may not be called from edit mode!
+
+----
+VillaDelChef.EditorTests.RutasClientesEditModeTests.SinRutaPosible_ClienteNoSeQuedaCongelado_TieneSalidaDeEmergencia
+Expected log did not appear: [Error] Regex: Destroy may not be called from edit mode!
+
+----
+VillaDelChef.EditorTests.RutasCocinaEditModeTests.Ayudante_LlegaACadaEstacion16x6PorCasillaDeAccesoSinAtravesarMuebles
+  La ruta hacia kitchen_worktop no debe ser vacía desde (16, 4)
+  Expected: not <empty>
+  But was:  <empty>
+
+at VillaDelChef.EditorTests.RutasCocinaEditModeTests.Ayudante_LlegaACadaEstacion16x6PorCasillaDeAccesoSinAtravesarMuebles () [0x0005c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RutasCocinaEditModeTests.cs:218
+
+----
+VillaDelChef.EditorTests.RutasCocinaEditModeTests.Ayudante_NoSeQuedaAtascadoEnPuertaVaiven_13_6_NiEnPasilloCentral
+  Expected: not null
+  But was:  null
+
+at VillaDelChef.EditorTests.RutasCocinaEditModeTests.Ayudante_NoSeQuedaAtascadoEnPuertaVaiven_13_6_NiEnPasilloCentral () [0x00056] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RutasCocinaEditModeTests.cs:248
+
+----
+VillaDelChef.EditorTests.RutasCocinaEditModeTests.JugadorYAyudante_NoSeBloqueanMutuamenteEnPasillo
+  Expected: not null
+  But was:  null
+
+at VillaDelChef.EditorTests.RutasCocinaEditModeTests.JugadorYAyudante_NoSeBloqueanMutuamenteEnPasillo () [0x00018] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RutasCocinaEditModeTests.cs:288
+
+----
+VillaDelChef.EditorTests.RutasCocinaEditModeTests.MuebleNuevoEnCocina_AyudanteRecalculaRuta_WorkerYKitchenActor
+  WorkerController debe recalcular la ruta cuando se coloca un mueble nuevo
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.RutasCocinaEditModeTests.MuebleNuevoEnCocina_AyudanteRecalculaRuta_WorkerYKitchenActor () [0x00168] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RutasCocinaEditModeTests.cs:372
+
+----

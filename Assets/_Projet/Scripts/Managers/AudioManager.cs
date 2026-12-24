@@ -6,6 +6,20 @@ using VillaDelChef.Cooking;
 
 namespace VillaDelChef.Managers
 {
+    public enum ServiceSfx
+    {
+        CustomerArrived,
+        CustomerSeated,
+        DishBurnt,
+        DishServed,
+        TipReceived,
+        CustomerLeftHappy,
+        CustomerLeftAngry,
+        ParcelArrived,
+        RestaurantOpened,
+        RestaurantClosed
+    }
+
     public class AudioManager : MonoBehaviour
     {
         private static AudioManager _instance;
@@ -72,6 +86,18 @@ namespace VillaDelChef.Managers
         public AudioClip nightFallClip;        // Caída noche: grillos/buho
         public AudioClip nightDeepClip;        // Noche profunda: ambiente
 
+        [Header("Audio Clips - Service SFX (opcionales, fallback Resources/SFX/sfx_{nombre})")]
+        public AudioClip sfxCustomerArrived;
+        public AudioClip sfxCustomerSeated;
+        public AudioClip sfxDishBurnt;
+        public AudioClip sfxDishServed;
+        public AudioClip sfxTipReceived;
+        public AudioClip sfxCustomerLeftHappy;
+        public AudioClip sfxCustomerLeftAngry;
+        public AudioClip sfxParcelArrived;
+        public AudioClip sfxRestaurantOpened;
+        public AudioClip sfxRestaurantClosed;
+
         private void Awake()
         {
             if (_instance == null)
@@ -108,25 +134,76 @@ namespace VillaDelChef.Managers
                     _instance.PlayMusic(this.backgroundMusic);
                 }
 
+                StopOwnedDuplicateSources();
+
                 bool isSharedObject = (transform.parent != null) || (GetComponents<MonoBehaviour>().Length > 1);
-                if (isSharedObject)
+                if (isSharedObject || ContainsActiveSource(_instance.musicSource) ||
+                    ContainsActiveSource(_instance.sfxSource) || ContainsActiveSource(_instance.pitchedSfxSource))
                 {
-                    Destroy(this);
+                    if (Application.isPlaying) Destroy(this);
+                    else DestroyImmediate(this);
                 }
                 else
                 {
-                    Destroy(gameObject);
+                    if (Application.isPlaying) Destroy(gameObject);
+                    else DestroyImmediate(gameObject);
                 }
+            }
+        }
+
+        private bool ContainsActiveSource(AudioSource source) =>
+            source != null && source.transform.IsChildOf(transform);
+
+        private bool CanCleanSource(AudioSource source) =>
+            source != null && (_instance == null || _instance == this ||
+                (source != _instance.musicSource && source != _instance.sfxSource &&
+                 source != _instance.pitchedSfxSource));
+
+        private void StopOwnedDuplicateSources()
+        {
+            if (_instance == this) return;
+            StopAndDisarmSource(musicSource);
+            StopAndDisarmSource(sfxSource);
+            StopAndDisarmSource(pitchedSfxSource);
+        }
+
+        private void StopAndDisarmSource(AudioSource source)
+        {
+            if (!CanCleanSource(source)) return;
+            source.playOnAwake = false;
+            source.Stop();
+            source.clip = null;
+        }
+
+        private void CleanupAudioSourcesOnDestroy()
+        {
+            if (CanCleanSource(musicSource))
+            {
+                musicSource.Stop();
+                musicSource.clip = null;
+            }
+            if (CanCleanSource(sfxSource))
+            {
+                sfxSource.Stop();
+            }
+            if (CanCleanSource(pitchedSfxSource))
+            {
+                pitchedSfxSource.Stop();
+                if (Application.isPlaying) Destroy(pitchedSfxSource);
+                else DestroyImmediate(pitchedSfxSource);
+                pitchedSfxSource = null;
             }
         }
 
         private void OnDestroy()
         {
             UnregisterEvents();
+            CleanupAudioSourcesOnDestroy();
             if (_instance != this) return;
             _instance = null;
             backgroundSuspended = false;
             MenuPaused = false;
+            serviceSfxResourceCache.Clear();
             var radio = VillaDelChef.Phone.CustomRadioManager.Instance;
             if (radio != null)
             {
@@ -395,6 +472,11 @@ namespace VillaDelChef.Managers
             GameEvents.OnLevelUp += HandleLevelUpSFX;
             GameEvents.OnCookingStarted += HandleCookingStartedSFX;
             GameEvents.OnBuildModeToggled += HandleBuildModeToggledSFX;
+            GameEvents.OnCustomerArrived += HandleCustomerArrivedSFX;
+            GameEvents.OnDishBurnt += HandleDishBurntSFX;
+            GameEvents.OnDishDelivered += HandleDishDeliveredSFX;
+            GameEvents.OnCustomerServed += HandleCustomerServedSFX;
+            GameEvents.OnPhoneShopParcelClaimed += HandlePhoneShopParcelClaimedSFX;
             eventsRegistered = true;
         }
 
@@ -407,6 +489,11 @@ namespace VillaDelChef.Managers
             GameEvents.OnLevelUp -= HandleLevelUpSFX;
             GameEvents.OnCookingStarted -= HandleCookingStartedSFX;
             GameEvents.OnBuildModeToggled -= HandleBuildModeToggledSFX;
+            GameEvents.OnCustomerArrived -= HandleCustomerArrivedSFX;
+            GameEvents.OnDishBurnt -= HandleDishBurntSFX;
+            GameEvents.OnDishDelivered -= HandleDishDeliveredSFX;
+            GameEvents.OnCustomerServed -= HandleCustomerServedSFX;
+            GameEvents.OnPhoneShopParcelClaimed -= HandlePhoneShopParcelClaimedSFX;
             eventsRegistered = false;
         }
 
@@ -419,6 +506,23 @@ namespace VillaDelChef.Managers
         private void HandleLevelUpSFX(int lvl) => PlayLevelUp();
         private void HandleCookingStartedSFX(object st, VillaDelChef.ScriptableObjects.RecipeSO rec) => PlayCookingForStation(st as CookingStation);
         private void HandleBuildModeToggledSFX(bool bm) => PlaySFX(buttonClickSFX);
+        private void HandleCustomerArrivedSFX(object customer) => PlayServiceSfx(ServiceSfx.CustomerArrived);
+        private void HandleDishBurntSFX(object station) => PlayServiceSfx(ServiceSfx.DishBurnt);
+        private void HandleDishDeliveredSFX(object dishInstance, object table) => PlayServiceSfx(ServiceSfx.DishServed);
+        private void HandleCustomerServedSFX(object customer, bool satisfied)
+        {
+            if (satisfied)
+            {
+                // Propina/cobro feliz: se disparan en el servicio satisfactorio (pago).
+                PlayServiceSfx(ServiceSfx.TipReceived);
+                PlayServiceSfx(ServiceSfx.CustomerLeftHappy);
+            }
+            else
+            {
+                PlayServiceSfx(ServiceSfx.CustomerLeftAngry);
+            }
+        }
+        private void HandlePhoneShopParcelClaimedSFX(string itemID, int quantity) => PlayServiceSfx(ServiceSfx.ParcelArrived);
 
         public void PlaySFX(AudioClip clip, float volume = 1f)
         {
@@ -583,6 +687,78 @@ namespace VillaDelChef.Managers
                     saveManager.CurrentSave.sfxVolume = volume;
                 }
                 saveManager.MarkDirty();
+            }
+        }
+
+        public static string GetServiceSfxResourceName(ServiceSfx tipo)
+        {
+            switch (tipo)
+            {
+                case ServiceSfx.CustomerArrived: return "sfx_customer_arrived";
+                case ServiceSfx.CustomerSeated: return "sfx_customer_seated";
+                case ServiceSfx.DishBurnt: return "sfx_dish_burnt";
+                case ServiceSfx.DishServed: return "sfx_dish_served";
+                case ServiceSfx.TipReceived: return "sfx_tip_received";
+                case ServiceSfx.CustomerLeftHappy: return "sfx_customer_left_happy";
+                case ServiceSfx.CustomerLeftAngry: return "sfx_customer_left_angry";
+                case ServiceSfx.ParcelArrived: return "sfx_parcel_arrived";
+                case ServiceSfx.RestaurantOpened: return "sfx_restaurant_opened";
+                case ServiceSfx.RestaurantClosed: return "sfx_restaurant_closed";
+                default: return null;
+            }
+        }
+
+        private readonly Dictionary<ServiceSfx, AudioClip> serviceSfxResourceCache = new Dictionary<ServiceSfx, AudioClip>();
+        public int ServiceSfxResourceLoadCount { get; private set; }
+
+        public void PlayServiceSfx(ServiceSfx tipo)
+        {
+            if (PlaybackPaused) return;
+            AudioClip clip = GetServiceSfxClip(tipo);
+            if (clip == null)
+            {
+                clip = GetCachedServiceSfxResource(tipo);
+            }
+
+            if (clip == null) return;
+            PlaySFX(clip);
+        }
+
+        private AudioClip GetCachedServiceSfxResource(ServiceSfx tipo)
+        {
+            if (serviceSfxResourceCache.TryGetValue(tipo, out AudioClip cached))
+            {
+                return cached;
+            }
+
+            AudioClip loaded = null;
+            string resourceName = GetServiceSfxResourceName(tipo);
+            if (!string.IsNullOrEmpty(resourceName))
+            {
+                ServiceSfxResourceLoadCount++;
+                loaded = Resources.Load<AudioClip>("Audio/SFX/" + resourceName);
+            }
+
+            // Cachea también los ausentes (null) para no repetir Resources.Load.
+            serviceSfxResourceCache[tipo] = loaded;
+            return loaded;
+        }
+
+        private AudioClip GetServiceSfxClip(ServiceSfx tipo)
+        {
+            switch (tipo)
+            {
+                case ServiceSfx.CustomerArrived: return sfxCustomerArrived;
+                case ServiceSfx.CustomerSeated: return sfxCustomerSeated;
+                case ServiceSfx.DishBurnt: return sfxDishBurnt;
+                case ServiceSfx.DishServed: return sfxDishServed;
+                case ServiceSfx.TipReceived: return sfxTipReceived;
+                case ServiceSfx.CustomerLeftHappy: return sfxCustomerLeftHappy;
+                case ServiceSfx.CustomerLeftAngry: return sfxCustomerLeftAngry;
+                case ServiceSfx.ParcelArrived: return sfxParcelArrived;
+                case ServiceSfx.RestaurantOpened: return sfxRestaurantOpened;
+                case ServiceSfx.RestaurantClosed: return sfxRestaurantClosed;
+                default: return null;
             }
         }
 

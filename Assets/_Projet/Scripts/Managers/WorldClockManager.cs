@@ -2,9 +2,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using VillaDelChef.Core;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
+using VillaDelChef.UI;
 
 namespace VillaDelChef.Managers
 {
@@ -60,6 +62,7 @@ namespace VillaDelChef.Managers
         public List<string> dailyMenuSpecials = new List<string>();
 
         private float minuteTimer = 0f;
+        private SaveManager boundSaveManager;
 
         private void Awake()
         {
@@ -74,17 +77,75 @@ namespace VillaDelChef.Managers
             }
         }
 
+        private void OnEnable()
+        {
+            if (Instance == this)
+            {
+                BindSaveManager();
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (boundSaveManager != null)
+            {
+                boundSaveManager.OnLoadGame -= HandleSaveLoaded;
+                boundSaveManager = null;
+            }
+        }
+
         private void OnDestroy()
         {
+            if (boundSaveManager != null)
+            {
+                boundSaveManager.OnLoadGame -= HandleSaveLoaded;
+                boundSaveManager = null;
+            }
             if (Instance == this) Instance = null;
         }
 
         private void Start()
         {
+            BindSaveManager();
+            ReloadFromSave();
+            StartCoroutine(InitializeMenuSpecials());
+        }
+
+        private void BindSaveManager()
+        {
+            var save = SaveManager.Instance;
+            if (save == boundSaveManager) return;
+            if (boundSaveManager != null) boundSaveManager.OnLoadGame -= HandleSaveLoaded;
+            boundSaveManager = save;
+            if (boundSaveManager != null) boundSaveManager.OnLoadGame += HandleSaveLoaded;
+        }
+
+        private void HandleSaveLoaded(SaveData _)
+        {
+            ReloadFromSave();
+        }
+
+        public void ReloadFromSave()
+        {
+            isClockPaused = false;
+            minuteTimer = 0f;
             LoadClockFromSave();
             EvaluateInterval(suppressEvents: true);
             GameEvents.TriggerClockTick(CurrentHour, CurrentMinute, CurrentIntervalName);
-            StartCoroutine(InitializeMenuSpecials());
+        }
+
+        public bool ShouldTickClock()
+        {
+            if (isClockPaused || PauseMenuUI.IsPaused || Time.timeScale <= 0f || realSecondsPerGameMinute <= 0f ||
+                VillaDelChef.Managers.TutorialManager.IsAwaitingAcknowledge)
+            {
+                return false;
+            }
+
+            string activeScene = SceneManager.GetActiveScene().name;
+            return !string.Equals(activeScene, "00_Boot", StringComparison.OrdinalIgnoreCase) &&
+                   !string.Equals(activeScene, "01_MainMenu", StringComparison.OrdinalIgnoreCase) &&
+                   !string.Equals(activeScene, "03_Prologue", StringComparison.OrdinalIgnoreCase);
         }
 
         private IEnumerator InitializeMenuSpecials()
@@ -95,7 +156,7 @@ namespace VillaDelChef.Managers
 
         private void Update()
         {
-            if (isClockPaused) return;
+            if (!ShouldTickClock()) return;
 
             minuteTimer += Time.deltaTime;
             if (minuteTimer >= realSecondsPerGameMinute)
@@ -306,11 +367,14 @@ namespace VillaDelChef.Managers
             {
                 dailyMenuSpecials = new List<string>(save.dailyMenuSpecialRecipeIDs);
             }
+            else
+            {
+                dailyMenuSpecials = new List<string>();
+            }
 
             // Migración en memoria: a partir de ahora el reloj ya tiene un valor
             // explícito y una partida guardada a medianoche se restaurará como 00:00.
-            save.worldClockInitialized = true;
-            SyncToSave();
+            if (!save.worldClockInitialized) SyncToSave();
         }
 
         /// <summary>

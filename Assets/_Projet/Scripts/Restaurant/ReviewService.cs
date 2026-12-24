@@ -61,15 +61,27 @@ namespace VillaDelChef.Restaurant
             }
         }
 
+        private SaveManager boundSaveManager;
+
         private void Start()
         {
             SubscribeToEvents();
-            HydrateFromSave();
+            boundSaveManager = SaveManager.Instance;
+            if (boundSaveManager == null) return;
+            boundSaveManager.OnLoadGame += OnLoadGame;
+            boundSaveManager.OnSaveGame += OnSaveGame;
+            OnLoadGame(boundSaveManager.CurrentSave);
         }
 
         private void OnDestroy()
         {
             UnsubscribeFromEvents();
+            if (boundSaveManager != null)
+            {
+                boundSaveManager.OnLoadGame -= OnLoadGame;
+                boundSaveManager.OnSaveGame -= OnSaveGame;
+            }
+            if (Instance == this) Instance = null;
         }
 
         private void SubscribeToEvents()
@@ -97,19 +109,13 @@ namespace VillaDelChef.Restaurant
             }
         }
 
-        private void HydrateFromSave()
+        private void HydrateFromSave(SaveData save)
         {
-            var save = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
-            if (save == null) return;
+            _reviews = save.reviews == null ? new List<Review>() : new List<Review>(save.reviews);
+            _reviews.RemoveAll(review => review == null);
+            _reviews.Sort((a, b) => b.dayGenerated.CompareTo(a.dayGenerated));
 
-            if (save.reviews != null)
-            {
-                _reviews = new List<Review>(save.reviews);
-                // Ordenar por día descendente (más recientes primero)
-                _reviews.Sort((a, b) => b.dayGenerated.CompareTo(a.dayGenerated));
-            }
-
-            long currentDay = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : 1;
+            long currentDay = save.gameDay > 0 ? save.gameDay : CurrentDay;
             _currentDayTracked = currentDay;
             _reviewsGeneratedToday = 0;
             foreach (var r in _reviews)
@@ -163,6 +169,7 @@ namespace VillaDelChef.Restaurant
         private void OnCustomerLeftHandler(object customerObj)
         {
             if (customerObj is not CustomerController customer) return;
+            if (customer.HadEatenMeal) return;
             if (customer.characterAppearance == null) return;
 
             long currentDay = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : 1;
@@ -480,7 +487,7 @@ namespace VillaDelChef.Restaurant
                 }
             }
 
-            HydrateFromSave();
+            HydrateFromSave(data);
         }
     }
 }

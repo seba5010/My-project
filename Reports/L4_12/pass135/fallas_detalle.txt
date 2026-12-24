@@ -1,0 +1,63 @@
+VillaDelChef.Core.Editor.TallerTerrazaEditModeTests.Taller_CraftingStations_RequireExpCrafting_ToPurchaseUseAndPlaceInTaller
+    Expected: True
+  But was:  False
+
+  at VillaDelChef.Core.Editor.TallerTerrazaEditModeTests.Taller_CraftingStations_RequireExpCrafting_ToPurchaseUseAndPlaceInTaller () [0x0011b] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TallerTerrazaEditModeTests.cs:173
+
+VillaDelChef.Core.Editor.TallerTerrazaEditModeTests.Terraza_BlocksBeforePurchase_CountsTablesAndOpensAStarRouteAfterPurchase
+    Antes de comprar exp_terrace, A* no debe poder cruzar Wall_Top_Left hacia la terraza.
+  Expected: null
+  But was:  < (10, 15), (11, 15), (12, 15), (13, 15), (14, 15), (14, 16), (14, 17), (14, 18), (14, 19), (14, 20)... >
+
+  at VillaDelChef.Core.Editor.TallerTerrazaEditModeTests.Terraza_BlocksBeforePurchase_CountsTablesAndOpensAStarRouteAfterPurchase () [0x000c5] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TallerTerrazaEditModeTests.cs:310
+
+VillaDelChef.EditorTests.BuildAdjacencyEditModeTests.CountertopAppliances_ShareWorktopCell_InsteadOfFloor
+    'station_molino' debe montarse sobre el mesón.
+  Expected: True
+  But was:  False
+
+  at VillaDelChef.EditorTests.BuildAdjacencyEditModeTests.CountertopAppliances_ShareWorktopCell_InsteadOfFloor () [0x000e6] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\BuildAdjacencyEditModeTests.cs:370
+
+VillaDelChef.EditorTests.BuildAdjacencyEditModeTests.MicrowaveAndCoffeeMaker_RequireSurface_ReleaseAndRemount
+    Expected: True
+  But was:  False
+
+  at VillaDelChef.EditorTests.BuildAdjacencyEditModeTests.MicrowaveAndCoffeeMaker_RequireSurface_ReleaseAndRemount () [0x000bc] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\BuildAdjacencyEditModeTests.cs:231
+
+VillaDelChef.EditorTests.BuildSystemEditModeTests.T9_CountertopWithMountedAppliance_BlocksSale
+    Expected: True
+  But was:  False
+
+  at VillaDelChef.EditorTests.BuildSystemEditModeTests.T9_CountertopWithMountedAppliance_BlocksSale () [0x000f6] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\BuildSystemEditModeTests.cs:488
+
+VillaDelChef.EditorTests.HuertoInteriorEditModeTests.CompraHuerto_HabilitaSeisParcelas_YNoDuplicaAlRecargar
+    Expected: True
+  But was:  False
+
+  at VillaDelChef.EditorTests.HuertoInteriorEditModeTests.CompraHuerto_HabilitaSeisParcelas_YNoDuplicaAlRecargar () [0x00097] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\HuertoInteriorEditModeTests.cs:217
+
+VillaDelChef.EditorTests.HuertoInteriorEditModeTests.HornoALena_DisponibleEnCatalogoSoloConExpCropsComprada
+  UnityEngine.MissingReferenceException : The object of type 'UnityEngine.Transform' has been destroyed but you are still trying to access it.
+Your script should either check if it is null or you should not destroy the object.
+    at UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) [0x00065] in <0e80f59860fa45278948cc6ebb8e9196>:0 
+  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x0000a] in <0e80f59860
+VillaDelChef.EditorTests.MenuPartidasEditModeTests.C_NewGame_Confirmed_ResetsSaveDataStaticManagersAndNoticeQueues
+    Expected: 1
+  But was:  0
+
+  at VillaDelChef.EditorTests.MenuPartidasEditModeTests.C_NewGame_Confirmed_ResetsSaveDataStaticManagersAndNoticeQueues () [0x00163] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MenuPartidasEditModeTests.cs:306
+
+VillaDelChef.EditorTests.QaDatosRecetasEditModeTests.T5_Recetas_EstacionExisteYTieneCaminoInicialODesbloqueo
+    Problemas de estacion o camino de desbloqueo:
+rec_bebida_frutilla: la estacion Juguera no esta en cocina inicial ni tiene mueble comprable/desbloqueable
+rec_bebida_mandarina: la estacion Juguera no esta en cocina inicial ni tiene mueble comprable/desbloqueable
+rec_bebida_manzana: la estacion Juguera no esta en cocina inicial ni tiene mueble comprable/desbloqueable
+rec_cafe: la estacion Cafetera 
+  at VillaDelChef.EditorTests.QaDatosRecetasEditModeTests.T5_Recetas_EstacionExisteYTieneCaminoInicialODesbloqueo () [0x00139] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\QaDatosRecetasEditModeTests.cs:214
+
+VillaDelChef.Tests.Editor.KitchenContinuityEditModeTests.InitialRecipes_HaveAStationAndAllOvenRecipesWorkOnIndustrial
+    rec_bebida_frutilla
+  Expected: True
+  But was:  False
+
+  at VillaDelChef.Tests.Editor.KitchenContinuityEditModeTests.InitialRecipes_HaveAStationAndAllOvenRecipesWorkOnIndustrial () [0x001f4] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\KitchenContinuityEditModeTests.cs:538

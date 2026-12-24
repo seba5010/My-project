@@ -1,0 +1,2 @@
+05:35 inicia REV_GAMEPAD_LECTURA intento 1
+05:51 termina REV_GAMEPAD_LECTURA (exit=0)

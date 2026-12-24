@@ -302,7 +302,7 @@ namespace VillaDelChef.UI
                 bRT.anchorMin = new Vector2(0f, 1f);
                 bRT.anchorMax = new Vector2(0f, 1f);
                 bRT.pivot = new Vector2(0f, 1f);
-                bRT.sizeDelta = new Vector2(350f, 66f);
+                bRT.sizeDelta = new Vector2(414f, 86f);
                 bRT.anchoredPosition = new Vector2(370f, -12f);
                 Image bImg = bubbleTr.GetComponent<Image>();
                 bImg.sprite = (Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") is var spriteRef4 && spriteRef4 != null ? spriteRef4
@@ -325,15 +325,37 @@ namespace VillaDelChef.UI
             }
             if (dialogueText != null)
             {
-                UIFontHelper.ApplyCozyStyle(dialogueText, 13, new Color(0.96f, 0.94f, 0.88f), false);
+                UIFontHelper.ApplyCozyStyle(dialogueText, 14, new Color(0.96f, 0.94f, 0.88f), false);
+                // Los saludos de varios parrafos se desplazan sin cubrir el temporizador.
+                var viewport = bubbleTr.Find("GreetingViewport")?.GetComponent<ScrollRect>();
+                if (viewport == null)
+                {
+                    var view = new GameObject("GreetingViewport", typeof(RectTransform), typeof(RectMask2D), typeof(ScrollRect));
+                    view.transform.SetParent(bubbleTr, false);
+                    viewport = view.GetComponent<ScrollRect>();
+                }
+                var viewRT = (RectTransform)viewport.transform;
+                viewRT.anchorMin = viewRT.anchorMax = viewRT.pivot = Vector2.up;
+                viewRT.anchoredPosition = new Vector2(10f, -4f);
+                viewRT.sizeDelta = new Vector2(394f, 58f);
                 RectTransform dRT = dialogueText.rectTransform;
-                dRT.anchorMin = new Vector2(0f, 1f);
-                dRT.anchorMax = new Vector2(0f, 1f);
-                dRT.pivot = new Vector2(0f, 1f);
-                dRT.anchoredPosition = new Vector2(380f, -16f);
-                dRT.sizeDelta = new Vector2(330f, 32f);
-                dialogueText.alignment = TextAnchor.MiddleLeft;
-                dialogueText.raycastTarget = false;
+                dRT.SetParent(viewRT, false);
+                dRT.anchorMin = dRT.pivot = Vector2.up;
+                dRT.anchorMax = Vector2.one;
+                dRT.sizeDelta = dRT.anchoredPosition = Vector2.zero;
+                dialogueText.alignment = TextAnchor.UpperLeft;
+                dialogueText.horizontalOverflow = HorizontalWrapMode.Wrap;
+                dialogueText.verticalOverflow = VerticalWrapMode.Overflow;
+                dialogueText.resizeTextForBestFit = false;
+                dialogueText.raycastTarget = true;
+                var fitter = dialogueText.GetComponent<ContentSizeFitter>();
+                if (fitter == null) fitter = dialogueText.gameObject.AddComponent<ContentSizeFitter>();
+                fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+                viewport.horizontal = false;
+                viewport.movementType = ScrollRect.MovementType.Clamped;
+                viewport.scrollSensitivity = 20f;
+                viewport.content = dRT;
+                viewport.StopMovement();
             }
 
             if (restockTimerText == null)
@@ -349,14 +371,15 @@ namespace VillaDelChef.UI
             }
             if (restockTimerText != null)
             {
-                UIFontHelper.ApplyCozyStyle(restockTimerText, 12, new Color(1f, 0.82f, 0.35f), true);
+                UIFontHelper.ApplyCozyStyle(restockTimerText, 14, new Color(1f, 0.82f, 0.35f), true);
                 RectTransform tRT = restockTimerText.rectTransform;
                 tRT.anchorMin = new Vector2(0f, 1f);
                 tRT.anchorMax = new Vector2(0f, 1f);
                 tRT.pivot = new Vector2(0f, 1f);
-                tRT.anchoredPosition = new Vector2(380f, -48f);
-                tRT.sizeDelta = new Vector2(330f, 22f);
+                tRT.anchoredPosition = new Vector2(380f, -74f);
+                tRT.sizeDelta = new Vector2(394f, 22f);
                 restockTimerText.alignment = TextAnchor.MiddleLeft;
+                FitVendorLabel(restockTimerText);
                 restockTimerText.raycastTarget = false;
             }
 
@@ -379,12 +402,12 @@ namespace VillaDelChef.UI
                 bRT.anchorMin = new Vector2(0f, 1f);
                 bRT.anchorMax = new Vector2(0f, 1f);
                 bRT.pivot = new Vector2(0f, 1f);
-                bRT.anchoredPosition = new Vector2(105f, -74f);
-                bRT.sizeDelta = new Vector2(580f, 38f);
+                bRT.anchoredPosition = new Vector2(105f, -102f);
+                bRT.sizeDelta = new Vector2(710f, 48f);
                 merchantBondText.alignment = TextAnchor.MiddleLeft;
                 merchantBondText.raycastTarget = false;
-                UIFontHelper.ApplyCozyStyle(merchantBondText, 13, new Color(1f, 0.72f, 0.82f), true);
-                merchantBondText.raycastTarget = false;
+                UIFontHelper.ApplyCozyStyle(merchantBondText, 14, new Color(1f, 0.72f, 0.82f), true);
+                FitVendorLabel(merchantBondText);
             }
 
             // 5. Scroll View below header (con máscara y margen para no solapar texto)
@@ -402,7 +425,7 @@ namespace VillaDelChef.UI
             if (sRT != null)
             {
                 sRT.anchorMin = new Vector2(0.025f, 0.03f);
-                sRT.anchorMax = new Vector2(0.975f, 0.76f);
+                sRT.anchorMax = new Vector2(0.975f, 0.72f);
                 sRT.offsetMin = Vector2.zero;
                 sRT.offsetMax = Vector2.zero;
             }
@@ -467,14 +490,22 @@ namespace VillaDelChef.UI
                     {
                         int currentDay = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : 1;
                         int daysLeft = 7 - ((currentDay - 1) % 7);
-                        restockTimerText.text = $"Rotación de recetas: faltan {daysLeft} días";
+                        if (daysLeft != lastRestockDaysLeft)
+                        {
+                            lastRestockDaysLeft = daysLeft;
+                            restockTimerText.text = $"Rotación de recetas: faltan {daysLeft} días";
+                        }
                     }
                     else
                     {
                         long remaining = currentVendor.GetRemainingRestockSeconds();
-                        long minutes = remaining / 60;
-                        long seconds = remaining % 60;
-                        restockTimerText.text = $"Reabastecimiento en: {minutes:D2}:{seconds:D2}";
+                        if (remaining != lastRestockSeconds)
+                        {
+                            lastRestockSeconds = remaining;
+                            long minutes = remaining / 60;
+                            long seconds = remaining % 60;
+                            restockTimerText.text = $"Reabastecimiento en: {minutes:D2}:{seconds:D2}";
+                        }
                     }
                 }
             }
@@ -489,6 +520,9 @@ namespace VillaDelChef.UI
             return gameObject.activeInHierarchy;
         }
 
+        private int lastRestockDaysLeft = -1;
+        private long lastRestockSeconds = long.MinValue;
+
         public void OpenForNPC(NPCController npc)
         {
             if (npc == null || npc.npcData == null) return;
@@ -501,6 +535,8 @@ namespace VillaDelChef.UI
 
             currentNPC = npc;
             currentVendor = npc.vendorController;
+            lastRestockDaysLeft = -1;
+            lastRestockSeconds = long.MinValue;
             if (currentVendor == null && npc.npcData.vendorData != null)
             {
                 currentVendor = npc.gameObject.AddComponent<VendorController>();
@@ -521,6 +557,8 @@ namespace VillaDelChef.UI
             currentNPC = null;
             currentVendor = null;
             currentMerchantID = "";
+            lastRestockDaysLeft = -1;
+            lastRestockSeconds = long.MinValue;
         }
 
         /// <summary>
@@ -693,6 +731,15 @@ namespace VillaDelChef.UI
         /// Aceptar), misión en curso con progreso, o requisito pendiente (orden/actitud).
         /// No se dibuja nada si el comerciante no tiene arco o ya lo completó.
         /// </summary>
+        private static void FitVendorLabel(Text label)
+        {
+            label.horizontalOverflow = HorizontalWrapMode.Wrap;
+            label.verticalOverflow = VerticalWrapMode.Truncate;
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = 14;
+            label.resizeTextMaxSize = Mathf.Max(14, label.fontSize);
+        }
+
         private void CreateMerchantMissionCard()
         {
             if (string.IsNullOrEmpty(currentMerchantID) || QuestManager.Instance == null) return;
@@ -757,7 +804,7 @@ namespace VillaDelChef.UI
             Text detailT = detailObj.GetComponent<Text>();
             detailT.text = detail;
             Color detailColor = lockedByLevel ? new Color(1f, 0.84f, 0.42f) : new Color(0.90f, 0.90f, 0.95f);
-            UIFontHelper.ApplyCozyStyle(detailT, 12, detailColor, true);
+            UIFontHelper.ApplyCozyStyle(detailT, 14, detailColor, true);
             RectTransform detailRt = detailObj.GetComponent<RectTransform>();
             detailRt.anchorMin = new Vector2(0f, 0f);
             detailRt.anchorMax = new Vector2(0f, 0f);
@@ -766,6 +813,11 @@ namespace VillaDelChef.UI
             detailRt.anchoredPosition = new Vector2(14f, 8f);
             detailT.alignment = TextAnchor.UpperLeft;
             detailT.raycastTarget = false;
+            detailT.horizontalOverflow = HorizontalWrapMode.Wrap;
+            float detailHeight = Mathf.Max(52f, Mathf.Ceil(detailT.preferredHeight) + 2f);
+            detailRt.sizeDelta = new Vector2(350f, detailHeight);
+            mle.minHeight = mle.preferredHeight = detailHeight + 44f;
+            rt.sizeDelta = new Vector2(500f, mle.preferredHeight);
 
             if (canAccept)
             {
@@ -1093,7 +1145,7 @@ namespace VillaDelChef.UI
             GameObject stockObj = new GameObject("Stock", typeof(RectTransform), typeof(Text));
             stockObj.transform.SetParent(card.transform, false);
             Text stockT = stockObj.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(stockT, 13, new Color(0.42f, 0.32f, 0.22f), false);
+            UIFontHelper.ApplyCozyStyle(stockT, 14, new Color(0.42f, 0.32f, 0.22f), false);
             RectTransform stockRt = stockObj.GetComponent<RectTransform>();
             stockRt.anchorMin = new Vector2(0, 0.5f);
             stockRt.anchorMax = new Vector2(0, 0.5f);
@@ -1101,6 +1153,7 @@ namespace VillaDelChef.UI
             stockRt.sizeDelta = new Vector2(400, 22);
             stockRt.anchoredPosition = new Vector2(86, -14);
             stockT.alignment = TextAnchor.MiddleLeft;
+            FitVendorLabel(stockT);
             stockT.raycastTarget = false;
 
             // Price (dorado/ámbar con sombra)

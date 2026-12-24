@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEngine;
 using VillaDelChef.Core;
 using VillaDelChef.Customers;
+using VillaDelChef.Managers;
 using VillaDelChef.Restaurant;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.Cooking;
@@ -21,11 +22,13 @@ namespace VillaDelChef.UI
 
         // Estado interno de pedidos activos
         private readonly Dictionary<string, ActiveOrderInfo> _activeOrders = new Dictionary<string, ActiveOrderInfo>();
+        private readonly HashSet<DishInstance> _readyDishes = new HashSet<DishInstance>();
         private readonly List<string> _keysToRemoveScratch = new List<string>();
         private readonly List<OrderOutcome> _outcomesScratch = new List<OrderOutcome>();
         private bool _isDispatchingOutcomes;
         private readonly object _lock = new object();
         private bool subscribed;
+        private RestaurantOperatingManager boundOperatingManager;
 
         // Eventos para notificar a la UI
         public static event Action OnOrdersChanged;
@@ -61,8 +64,12 @@ namespace VillaDelChef.UI
             GameEvents.OnCustomerOrdered += OnCustomerOrderedHandler;
             GameEvents.OnCustomerServed += OnCustomerServedHandler;
             GameEvents.OnCustomerLeft += OnCustomerLeftHandler;
+            GameEvents.OnDishReady += OnDishReadyHandler;
+            GameEvents.OnDishBurnt += OnDishBurntHandler;
+            GameEvents.OnDishDelivered += OnDishDeliveredHandler;
             UnityEngine.SceneManagement.SceneManager.sceneLoaded += HandleSceneLoaded;
             subscribed = true;
+            AttachOperatingManager(RestaurantOperatingManager.Instance);
 
             // ResumeWaiting puede haber registrado la comanda antes de que existiera el servicio.
             bool restored = false;
@@ -85,18 +92,87 @@ namespace VillaDelChef.UI
             GameEvents.OnCustomerOrdered -= OnCustomerOrderedHandler;
             GameEvents.OnCustomerServed -= OnCustomerServedHandler;
             GameEvents.OnCustomerLeft -= OnCustomerLeftHandler;
+            GameEvents.OnDishReady -= OnDishReadyHandler;
+            GameEvents.OnDishBurnt -= OnDishBurntHandler;
+            GameEvents.OnDishDelivered -= OnDishDeliveredHandler;
             UnityEngine.SceneManagement.SceneManager.sceneLoaded -= HandleSceneLoaded;
+            DetachOperatingManager();
+            lock (_lock) _readyDishes.Clear();
             subscribed = false;
+        }
+
+        public void AttachOperatingManager(RestaurantOperatingManager manager)
+        {
+            if (manager == null || manager == boundOperatingManager) return;
+            DetachOperatingManager();
+            boundOperatingManager = manager;
+            boundOperatingManager.OnOperatingPhaseChanged += HandleOperatingPhaseChanged;
+        }
+
+        public void DetachOperatingManager()
+        {
+            if (boundOperatingManager != null)
+            {
+                boundOperatingManager.OnOperatingPhaseChanged -= HandleOperatingPhaseChanged;
+                boundOperatingManager = null;
+            }
+        }
+
+        private void HandleOperatingPhaseChanged(RestaurantOperatingState phase)
+        {
+            if (phase == RestaurantOperatingState.Closed)
+            {
+                CancelAllOrdersForClosing();
+            }
+        }
+
+        /// <summary>
+        /// Cancela y limpia cualquier comanda pendiente al cerrarse por completo el restaurante.
+        /// </summary>
+        public void CancelAllOrdersForClosing()
+        {
+            List<OrderOutcome> outcomes = null;
+            bool changed;
+            lock (_lock)
+            {
+                changed = _activeOrders.Count > 0 || _readyDishes.Count > 0;
+                foreach (ActiveOrderInfo orderInfo in _activeOrders.Values)
+                {
+                    if (orderInfo == null) continue;
+                    if (orderInfo.state != OrderState.Delivered && orderInfo.state != OrderState.Cancelled)
+                    {
+                        orderInfo.state = OrderState.Cancelled;
+                        orderInfo.lastUpdateTime = Time.time;
+                        (outcomes ??= new List<OrderOutcome>()).Add(CreateOutcome(orderInfo, false));
+                    }
+                    orderInfo.readyDish = null;
+                }
+                _activeOrders.Clear();
+                _readyDishes.Clear();
+            }
+
+            if (outcomes != null)
+            {
+                for (int i = 0; i < outcomes.Count; i++)
+                {
+                    NotifyOrderFinalized(outcomes[i]);
+                }
+            }
+            if (changed) NotifyOrdersChanged();
         }
 
         private void HandleSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
         {
-            if (Save.SaveManager.IsNonRestaurantGameplayScene(scene.name))
+            if (Save.SaveManager.IsNonRestaurantGameplayScene(scene.name) ||
+                string.Equals(scene.name, "00_Boot", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(scene.name, "01_MainMenu", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(scene.name, "03_Prologue", StringComparison.OrdinalIgnoreCase))
             {
                 ClearAllOrders();
             }
             else
             {
+                AttachOperatingManager(RestaurantOperatingManager.Instance);
                 PurgeStaleOrders();
             }
         }
@@ -111,6 +187,7 @@ namespace VillaDelChef.UI
             {
                 changed = _activeOrders.Count > 0;
                 _activeOrders.Clear();
+                _readyDishes.Clear();
             }
             if (changed) NotifyOrdersChanged();
         }
@@ -121,6 +198,7 @@ namespace VillaDelChef.UI
         public int PurgeStaleOrders()
         {
             int removed = 0;
+            bool changed = false;
             lock (_lock)
             {
                 _keysToRemoveScratch.Clear();
@@ -134,11 +212,47 @@ namespace VillaDelChef.UI
                 }
                 for (int i = 0; i < _keysToRemoveScratch.Count; i++)
                 {
-                    if (_activeOrders.Remove(_keysToRemoveScratch[i])) removed++;
+                    string key = _keysToRemoveScratch[i];
+                    if (_activeOrders.TryGetValue(key, out ActiveOrderInfo stale) && stale != null && stale.readyDish != null)
+                    {
+                        _readyDishes.Remove(stale.readyDish);
+                        stale.readyDish = null;
+                    }
+                    if (_activeOrders.Remove(key)) removed++;
                 }
                 _keysToRemoveScratch.Clear();
+
+                foreach (ActiveOrderInfo info in _activeOrders.Values)
+                {
+                    if (info == null) continue;
+                    if (info.state == OrderState.Ready)
+                    {
+                        DishInstance ready = info.readyDish;
+                        bool dishMissing = ready == null;
+                        bool dishReserved = !dishMissing && ready.isReserved;
+                        bool dishUnsafe = !dishMissing && (!ready.isCooked || !ready.IsSafeToServe());
+                        if (dishMissing || dishReserved || dishUnsafe)
+                        {
+                            if (!ReferenceEquals(ready, null)) _readyDishes.Remove(ready);
+                            info.readyDish = null;
+                            info.state = OrderState.Pending;
+                            info.lastUpdateTime = Time.time;
+                            changed = true;
+                        }
+                    }
+                    else if (!ReferenceEquals(info.readyDish, null) && (info.state == OrderState.Delivered || info.state == OrderState.Cancelled))
+                    {
+                        _readyDishes.Remove(info.readyDish);
+                        info.readyDish = null;
+                        changed = true;
+                    }
+                }
+
+                int before = _readyDishes.Count;
+                _readyDishes.RemoveWhere(d => d == null);
+                if (_readyDishes.Count != before) changed = true;
             }
-            if (removed > 0) NotifyOrdersChanged();
+            if (removed > 0 || changed) NotifyOrdersChanged();
             return removed;
         }
 
@@ -170,6 +284,7 @@ namespace VillaDelChef.UI
             if (customerObj is CustomerController customer)
             {
                 List<OrderOutcome> outcomes = new List<OrderOutcome>();
+                List<DishInstance> releasedDishes = null;
                 lock (_lock)
                 {
                     foreach (var orderInfo in _activeOrders.Values)
@@ -179,16 +294,27 @@ namespace VillaDelChef.UI
                             orderInfo.state != OrderState.Delivered &&
                             orderInfo.state != OrderState.Cancelled)
                         {
+                            DishInstance ready = orderInfo.readyDish;
+                            if (!ReferenceEquals(ready, null))
+                            {
+                                _readyDishes.Remove(ready);
+                                (releasedDishes ??= new List<DishInstance>()).Add(ready);
+                            }
+                            orderInfo.readyDish = null;
                             orderInfo.state = satisfied ? OrderState.Delivered : OrderState.Cancelled;
                             orderInfo.lastUpdateTime = Time.time;
                             outcomes.Add(CreateOutcome(orderInfo, satisfied));
                         }
                     }
+
+                    ReassignReleasedCounterDishes(releasedDishes);
                 }
                 foreach (OrderOutcome outcome in outcomes) NotifyOrderFinalized(outcome);
                 NotifyOrdersChanged();
             }
         }
+
+        internal void CancelForClosing(CustomerController customer) => OnCustomerLeftHandler(customer);
 
         private void OnCustomerLeftHandler(object customerObj)
         {
@@ -198,6 +324,7 @@ namespace VillaDelChef.UI
                 List<OrderOutcome> outcomes = usingScratch ? _outcomesScratch : new List<OrderOutcome>();
                 if (usingScratch) outcomes.Clear();
 
+                List<DishInstance> releasedDishes = null;
                 lock (_lock)
                 {
                     _keysToRemoveScratch.Clear();
@@ -214,6 +341,13 @@ namespace VillaDelChef.UI
                     {
                         string key = _keysToRemoveScratch[i];
                         ActiveOrderInfo orderInfo = _activeOrders[key];
+                        DishInstance ready = orderInfo.readyDish;
+                        if (!ReferenceEquals(ready, null))
+                        {
+                            _readyDishes.Remove(ready);
+                            (releasedDishes ??= new List<DishInstance>()).Add(ready);
+                        }
+                        orderInfo.readyDish = null;
                         if (orderInfo.state != OrderState.Delivered && orderInfo.state != OrderState.Cancelled)
                         {
                             orderInfo.state = OrderState.Cancelled;
@@ -223,6 +357,8 @@ namespace VillaDelChef.UI
                         _activeOrders.Remove(key);
                     }
                     _keysToRemoveScratch.Clear();
+
+                    ReassignReleasedCounterDishes(releasedDishes);
                 }
 
                 if (usingScratch) _isDispatchingOutcomes = true;
@@ -245,6 +381,189 @@ namespace VillaDelChef.UI
             }
         }
 
+        private void OnDishReadyHandler(object dishObj)
+        {
+            if (!(dishObj is DishInstance dish) || dish == null) return;
+
+            bool changed = false;
+            lock (_lock)
+            {
+                changed = TryAssignReadyDishToBestOrder(dish);
+            }
+            if (changed) NotifyOrdersChanged();
+        }
+
+        private void OnDishDeliveredHandler(object dishObj, object tableObj)
+        {
+            DishInstance deliveredDish = dishObj as DishInstance;
+            List<DishInstance> releasedDishes = null;
+            bool changed = false;
+
+            lock (_lock)
+            {
+                if (deliveredDish != null)
+                {
+                    _readyDishes.Remove(deliveredDish);
+                }
+
+                foreach (ActiveOrderInfo orderInfo in _activeOrders.Values)
+                {
+                    if (orderInfo == null || orderInfo.state == OrderState.Delivered || orderInfo.state == OrderState.Cancelled)
+                        continue;
+
+                    Table.DinerOrderInfo ticket = FindTicket(orderInfo);
+                    bool ticketServed = ticket == null || ticket.isServed;
+
+                    if (deliveredDish != null && orderInfo.readyDish == deliveredDish)
+                    {
+                        orderInfo.readyDish = null;
+                        if (!ticketServed)
+                        {
+                            orderInfo.state = ticket.isDeliveryReserved ? OrderState.Cooking : OrderState.Pending;
+                            orderInfo.lastUpdateTime = Time.time;
+                        }
+                        changed = true;
+                    }
+                    else if (ticketServed && orderInfo.readyDish != null)
+                    {
+                        DishInstance orphanReady = orderInfo.readyDish;
+                        _readyDishes.Remove(orphanReady);
+                        orderInfo.readyDish = null;
+                        (releasedDishes ??= new List<DishInstance>()).Add(orphanReady);
+                        changed = true;
+                    }
+                    else if (ticketServed)
+                    {
+                        changed = true;
+                    }
+                }
+
+                if (ReassignReleasedCounterDishes(releasedDishes))
+                {
+                    changed = true;
+                }
+            }
+
+            if (changed) NotifyOrdersChanged();
+        }
+
+        private bool ReassignReleasedCounterDishes(List<DishInstance> releasedDishes)
+        {
+            if (releasedDishes == null || releasedDishes.Count == 0) return false;
+            DeliveryCounter counter = DeliveryCounter.Instance;
+            if (counter == null || counter.readyDishes == null) return false;
+
+            bool reassigned = false;
+            for (int i = 0; i < releasedDishes.Count; i++)
+            {
+                DishInstance candidate = releasedDishes[i];
+                if (candidate != null && counter.readyDishes.Contains(candidate))
+                {
+                    if (TryAssignReadyDishToBestOrder(candidate))
+                    {
+                        reassigned = true;
+                    }
+                }
+            }
+            return reassigned;
+        }
+
+        private bool TryAssignReadyDishToBestOrder(DishInstance dish)
+        {
+            if (dish == null || dish.recipeData == null) return false;
+            if (!dish.isCooked || dish.isReserved || !dish.IsSafeToServe()) return false;
+
+            string recipeId = dish.recipeData.recipeID;
+            if (string.IsNullOrEmpty(recipeId)) return false;
+            if (_readyDishes.Contains(dish)) return false;
+
+            ActiveOrderInfo bestOrder = null;
+            foreach (ActiveOrderInfo orderInfo in _activeOrders.Values)
+            {
+                if (orderInfo == null || orderInfo.recipe == null) continue;
+                if (orderInfo.recipe.recipeID != recipeId) continue;
+                if (orderInfo.state == OrderState.Delivered || orderInfo.state == OrderState.Cancelled || orderInfo.state == OrderState.Ready) continue;
+
+                Table.DinerOrderInfo ticket = FindTicket(orderInfo);
+                if (ticket == null || ticket.isServed || ticket.isDeliveryReserved) continue;
+
+                if (bestOrder == null || CompareByUrgency(orderInfo, bestOrder) < 0)
+                {
+                    bestOrder = orderInfo;
+                }
+            }
+
+            if (bestOrder == null) return false;
+
+            _readyDishes.Add(dish);
+            bestOrder.readyDish = dish;
+            bestOrder.state = OrderState.Ready;
+            bestOrder.lastUpdateTime = Time.time;
+            return true;
+        }
+
+        private void OnDishBurntHandler(object stationObj)
+        {
+            if (!(stationObj is CookingStation station) || station == null || station.currentRecipe == null) return;
+            DishInstance burntDish = station.FinishedDish;
+
+            string recipeId = station.currentRecipe.recipeID;
+            if (string.IsNullOrEmpty(recipeId)) return;
+
+            bool changed = false;
+            lock (_lock)
+            {
+                bool wasTracked = burntDish != null && _readyDishes.Remove(burntDish);
+
+                ActiveOrderInfo linked = null;
+                if (burntDish != null)
+                {
+                    foreach (ActiveOrderInfo orderInfo in _activeOrders.Values)
+                    {
+                        if (orderInfo == null || orderInfo.state != OrderState.Ready) continue;
+                        if (orderInfo.readyDish == burntDish)
+                        {
+                            linked = orderInfo;
+                            break;
+                        }
+                    }
+                }
+
+                if (linked != null)
+                {
+                    DishInstance ready = linked.readyDish;
+                    if (!ReferenceEquals(ready, null)) _readyDishes.Remove(ready);
+                    linked.readyDish = null;
+                    linked.state = OrderState.Pending;
+                    linked.lastUpdateTime = Time.time;
+                    changed = true;
+                }
+                else if (wasTracked || burntDish == null)
+                {
+                    // Fallback: plato rastreado sin vínculo explícito o FinishedDish nulo al quemarse.
+                    foreach (ActiveOrderInfo orderInfo in _activeOrders.Values)
+                    {
+                        if (orderInfo == null || orderInfo.recipe == null) continue;
+                        if (orderInfo.recipe.recipeID != recipeId) continue;
+                        if (orderInfo.state != OrderState.Ready) continue;
+                        if (burntDish == null && orderInfo.readyDish != null && orderInfo.readyDish.isCooked && orderInfo.readyDish.IsSafeToServe()) continue;
+
+                        Table.DinerOrderInfo ticket = FindTicket(orderInfo);
+                        if (ticket == null || ticket.isServed || ticket.isDeliveryReserved) continue;
+
+                        DishInstance ready = orderInfo.readyDish;
+                        if (!ReferenceEquals(ready, null)) _readyDishes.Remove(ready);
+                        orderInfo.readyDish = null;
+                        orderInfo.state = OrderState.Pending;
+                        orderInfo.lastUpdateTime = Time.time;
+                        changed = true;
+                        break;
+                    }
+                }
+            }
+            if (changed) NotifyOrdersChanged();
+        }
+
         // ==================== PUBLIC API ====================
 
         /// <summary>
@@ -262,6 +581,23 @@ namespace VillaDelChef.UI
                 {
                     if (order == null) continue;
                     if (order.state == OrderState.Delivered || order.state == OrderState.Cancelled) continue;
+
+                    // H3/H6: si un plato listo fue reservado por el ayudante o ya no es seguro, revertir la comanda.
+                    if (order.state == OrderState.Ready)
+                    {
+                        DishInstance ready = order.readyDish;
+                        bool dishMissing = ready == null;
+                        bool dishReserved = !dishMissing && ready.isReserved;
+                        bool dishUnsafe = !dishMissing && (!ready.isCooked || !ready.IsSafeToServe());
+                        if (dishMissing || dishReserved || dishUnsafe)
+                        {
+                            if (!ReferenceEquals(ready, null)) _readyDishes.Remove(ready);
+                            order.readyDish = null;
+                            order.state = OrderState.Pending;
+                            order.lastUpdateTime = Time.time;
+                        }
+                    }
+
                     // El plato ya servido sale de cocina, pero el pago aún debe emitir el resultado.
                     Table.DinerOrderInfo ticket = FindTicket(order);
                     if (ticket == null || ticket.isServed) continue;
@@ -357,6 +693,7 @@ namespace VillaDelChef.UI
         {
             if (dinerOrder.isServed || dinerOrder.customer == null || dinerOrder.recipe == null) return;
 
+            dinerOrder.customer.EnsureCustomerSessionId();
             string key = GetOrderKey(table, dinerOrder.customer, dinerOrder.recipe);
             lock (_lock)
             {
@@ -561,6 +898,7 @@ namespace VillaDelChef.UI
             public float maxPatience;         // Paciencia máxima del cliente
             public Sprite finishedDishSprite; // Sprite del plato terminado
             public string episodeOrderId;     // ID de episodio narrativo si aplica
+            [System.NonSerialized] public DishInstance readyDish; // Plato listo que habilita esta comanda
 
             // Propiedades computadas para UI
             public int TableNumber => table != null ? Mathf.Abs((table.gridPosition.x * 397) ^ table.gridPosition.y) : 0;

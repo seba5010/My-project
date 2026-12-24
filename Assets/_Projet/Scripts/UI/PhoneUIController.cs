@@ -47,7 +47,7 @@ namespace VillaDelChef.UI
             }
         }
 
-        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes, Recetario, RecetaPagina, RecetarioLaboratorio, Misiones, Multijugador, Mapa, Milagros, MiDia, Personal, Album, Ajustes }
+        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes, Recetario, RecetaPagina, RecetarioLaboratorio, Misiones, Multijugador, Mapa, Milagros, MiDia, Personal, Album, Ajustes, Expansiones, Banco, Boletas, Boleta }
         public enum ShopCategory { Todos = 0, Verduras = 1, Carnes = 2, Despensa = 3, Condimentos = 4, Procesados = 5, Semillas = 6, Decoracion = 7 }
         public enum ChatSubtab { Conversaciones, Amigos }
 
@@ -294,6 +294,7 @@ namespace VillaDelChef.UI
             GameEvents.OnBuildModeToggled += HandleBuildModeToggled;
             GameEvents.OnCoinsChanged += HandleGoldChanged;
             GameEvents.OnReputationChanged += HandleReputationChanged;
+            QuestManager.OnQuestsChanged += HandleQuestsChanged;
             if (IsBuildModeBlocked)
             {
                 HandleBuildModeToggled(true);
@@ -302,12 +303,20 @@ namespace VillaDelChef.UI
 
         private void OnDisable()
         {
+            EscapeRouter.Unregister(this);
+            if (opened) ForceClosePhone();
             if (shopShade != null) shopShade.SetActive(false);
             GameEvents.OnClockTick -= HandleClockTick;
             GameEvents.OnCoinsChanged -= HandleGoldChanged;
             GameEvents.OnReputationChanged -= HandleReputationChanged;
+            QuestManager.OnQuestsChanged -= HandleQuestsChanged;
             DisconnectMusicHub();
             GameEvents.OnBuildModeToggled -= HandleBuildModeToggled;
+        }
+
+        private void HandleQuestsChanged()
+        {
+            RefreshBadge();
         }
 
         private void HandleBuildModeToggled(bool isBuildMode)
@@ -344,12 +353,28 @@ namespace VillaDelChef.UI
 
         public void ForceClosePhone()
         {
+            EscapeRouter.Unregister(this);
             opened = false;
             revealProgress = 0f;
             screenFade = 0f;
             if (contentGroup != null) contentGroup.alpha = 0f;
             ApplyPhoneReveal();
             if (panel != null) panel.gameObject.SetActive(false);
+        }
+
+        private void HandleBackButtonClose()
+        {
+            if (!opened) return;
+            if (AlbumUI.IsVisible)
+            {
+                EscapeRouter.Register(this, HandleBackButtonClose);
+                return;
+            }
+            NavigateBack();
+            if (opened)
+            {
+                EscapeRouter.Register(this, HandleBackButtonClose);
+            }
         }
 
         private void HandleClockTick(int hour, int minute, string intervalName)
@@ -369,6 +394,7 @@ namespace VillaDelChef.UI
 
         private void OnDestroy()
         {
+            EscapeRouter.Unregister(this);
             DisconnectMusicHub();
             if (active == this) active = null;
             if (phoneCanvas != null) RemoveUIObject(phoneCanvas.gameObject);
@@ -519,6 +545,8 @@ namespace VillaDelChef.UI
         {
             if (panel == null) return;
 
+            EnsurePhoneTabVisibleSelfHeal();
+
             bool safeAreaChanged = lastSafeArea != Screen.safeArea || lastScreenSize.x != Screen.width || lastScreenSize.y != Screen.height ||
                 (phoneCanvas != null && !Mathf.Approximately(lastCanvasScale, phoneCanvas.scaleFactor));
             if (safeAreaChanged)
@@ -543,10 +571,25 @@ namespace VillaDelChef.UI
             }
 
             bool textInputFocused = UIInputFocusGuard.IsTextInputFocused;
-            if (!textInputFocused && !IsBuildModeBlocked && Input.GetKeyDown(KeyCode.P)) TogglePhone();
-            if (opened && !AlbumUI.IsVisible && EscapeRouter.TryConsume(EscapePriority.Phone))
+            if (!textInputFocused && !IsBuildModeBlocked && !PauseMenuUI.IsPaused && Input.GetKeyDown(KeyCode.P)) TogglePhone();
+            if (VillaDelChef.Characters.PlayerController.Instance == null &&
+                UIInputFocusGuard.IsGamepadNorthPressed() &&
+                !textInputFocused &&
+                !IsBuildModeBlocked &&
+                !UIInputFocusGuard.KitchenBlocksInput &&
+                !UIInputFocusGuard.IsModalBlockingWorld &&
+                Time.timeScale > 0f)
             {
-                NavigateBack();
+                TogglePhone();
+            }
+            if (opened && !AlbumUI.IsVisible && !PauseMenuUI.IsPaused)
+            {
+                UIInputFocusGuard.EnsureModalSelection(panel.gameObject);
+                UIInputFocusGuard.HandleDpadNavigation(panel.gameObject);
+                if (EscapeRouter.TryConsume(EscapePriority.Phone, EscapeRouter.IsBackOrEscapePressedThisFrame()))
+                {
+                    NavigateBack();
+                }
             }
 
             if (opened)
@@ -767,6 +810,42 @@ namespace VillaDelChef.UI
             return (LoadSprite("UI/Phone/icon_app_" + appId) is var spriteRef && spriteRef != null ? spriteRef : fallback);
         }
 
+        private float nextPhoneTabHealCheck;
+        private bool phoneTabHealLogged;
+
+        /// <summary>
+        /// Auto-reparación (partida del dueño 2026-12-24): la pestaña del teléfono desapareció tras
+        /// abrir y cerrar Misiones. Fuera del modo construcción la pestaña debe estar siempre visible;
+        /// si algo la apaga se restaura y se deja constancia en el log para hallar la causa.
+        /// </summary>
+        internal bool EnsurePhoneTabVisibleSelfHeal(bool force = false)
+        {
+            if (!force)
+            {
+                if (Time.unscaledTime < nextPhoneTabHealCheck) return false;
+                nextPhoneTabHealCheck = Time.unscaledTime + 0.5f;
+            }
+            if (phoneTab == null || phoneCanvas == null || IsBuildModeBlocked) return false;
+
+            var reasons = new System.Text.StringBuilder();
+            if (!phoneCanvas.gameObject.activeSelf) { phoneCanvas.gameObject.SetActive(true); reasons.Append(" canvasInactivo"); }
+            if (!phoneCanvas.enabled) { phoneCanvas.enabled = true; reasons.Append(" canvasDeshabilitado"); }
+            if (!phoneTab.gameObject.activeSelf) { phoneTab.gameObject.SetActive(true); reasons.Append(" pestañaInactiva"); }
+            if (phoneTab.localScale.x < 0.5f || phoneTab.localScale.y < 0.5f) { phoneTab.localScale = Vector3.one; reasons.Append(" escalaColapsada"); }
+            var tabGroup = phoneTab.GetComponent<CanvasGroup>();
+            if (tabGroup != null && tabGroup.alpha < 0.5f) { tabGroup.alpha = 1f; tabGroup.blocksRaycasts = true; tabGroup.interactable = true; reasons.Append(" alphaCero"); }
+            var tabImage = phoneTab.GetComponent<Image>();
+            if (tabImage != null && !tabImage.enabled) { tabImage.enabled = true; reasons.Append(" imagenApagada"); }
+
+            if (reasons.Length == 0) return false;
+            if (!phoneTabHealLogged)
+            {
+                phoneTabHealLogged = true;
+                Debug.LogWarning($"[PhoneUIController] Pestaña del teléfono restaurada:{reasons} (vista={currentView}, abierto={opened}).");
+            }
+            return true;
+        }
+
         private void ApplyPhoneReveal()
         {
             if (panel == null || panelGroup == null) return;
@@ -910,10 +989,10 @@ namespace VillaDelChef.UI
             phoneTabText.text = "TELÉFONO";
             phoneTabText.fontSize = 20;
             phoneTabText.alignment = TextAnchor.MiddleLeft;
-            phoneTabText.color = new Color(0.18f, 0.12f, 0.08f, 1f); // Texto oscuro cálido
+            phoneTabText.color = new Color(1.00f, 0.86f, 0.45f, 1f); // Dorado sobre madera oscura
             phoneTabText.fontStyle = FontStyle.Bold;
             phoneTabText.raycastTarget = false;
-            AddTextShadow(phoneTabText, new Color(0.95f, 0.90f, 0.82f, 0.80f), new Vector2(1f, -1f));
+            AddTextShadow(phoneTabText, new Color(0.10f, 0.05f, 0.02f, 0.85f), new Vector2(1f, -1f));
 
             // Badge Numérico Rojo de Notificaciones en esquina superior derecha del botón HUD
             phoneTabBadgeObj = NewUIObject("BadgeContainer", phoneTab);
@@ -1201,37 +1280,57 @@ namespace VillaDelChef.UI
 
         public void TogglePhone()
         {
-            if (IsBuildModeBlocked) return;
+            if (IsBuildModeBlocked || PauseMenuUI.IsPaused) return;
             if (panel == null || phoneTab == null) EnsureUIBuilt();
             if (panel == null) return;
             opened = !opened;
             if (opened)
             {
+                if (CookStationUI.Instance != null && CookStationUI.IsVisible) CookStationUI.Instance.Close();
+                if (DaySummaryUI.Instance != null && DaySummaryUI.Instance.IsVisible) DaySummaryUI.Instance.Hide();
+                if (InventoryUI.Instance != null && InventoryUI.Instance.IsOpen()) InventoryUI.Instance.Close();
+                if (OrderBoardUI.Instance != null) OrderBoardUI.Instance.Close();
+                if (StaffMenuUI.Instance != null) StaffMenuUI.Instance.Close();
                 panel.gameObject.SetActive(true);
                 RefreshBadge();
                 RefreshClockDisplay();
                 pendingScreenLayout = true;
+                EscapeRouter.Register(this, HandleBackButtonClose);
+            }
+            else
+            {
+                EscapeRouter.Unregister(this);
             }
             ApplyPhoneReveal();
         }
 
         public void OpenToView(View view)
         {
-            if (IsBuildModeBlocked) return;
+            if (IsBuildModeBlocked || PauseMenuUI.IsPaused) return;
             if (panel == null || phoneTab == null) EnsureUIBuilt();
             if (panel == null) return;
             if (!opened)
             {
+                if (CookStationUI.Instance != null && CookStationUI.IsVisible) CookStationUI.Instance.Close();
+                if (DaySummaryUI.Instance != null && DaySummaryUI.Instance.IsVisible) DaySummaryUI.Instance.Hide();
+                if (InventoryUI.Instance != null && InventoryUI.Instance.IsOpen()) InventoryUI.Instance.Close();
+                if (OrderBoardUI.Instance != null) OrderBoardUI.Instance.Close();
+                if (StaffMenuUI.Instance != null) StaffMenuUI.Instance.Close();
                 opened = true;
                 panel.gameObject.SetActive(true);
                 RefreshBadge();
                 pendingScreenLayout = true;
+                EscapeRouter.Register(this, HandleBackButtonClose);
             }
             ApplyPhoneReveal();
             RefreshClockDisplay();
             switch (view)
             {
                 case View.Misiones: ShowMissions(); break;
+                case View.Expansiones: ShowExpansions(); break;
+                case View.Banco: ShowBank(); break;
+                case View.Boletas:
+                case View.Boleta: ShowReceipts(); break;
                 case View.Tienda: ShowShop(); break;
                 case View.Recetario: ShowRecipeBook(); break;
                 case View.Paquetes: ShowPaquetes(); break;
@@ -1257,6 +1356,14 @@ namespace VillaDelChef.UI
             else if (currentView == View.Recetario || currentView == View.Misiones || currentView == View.Multijugador || currentView == View.Mapa || currentView == View.Milagros) ShowHome();
             else if (currentView == View.Carrito || currentView == View.CarritoResultado) ShowShop();
             else if (currentView == View.CartaDetalle) ShowDishMenu();
+            else if (currentView == View.Boleta) ShowReceipts();
+            else if (currentView == View.Boletas) ShowBank();
+            else if (currentView == View.Mensajes && screenContent != null)
+            {
+                PhoneMessageUI msgUi = screenContent.GetComponentInChildren<PhoneMessageUI>(true);
+                if (msgUi != null && msgUi.TryNavigateBack()) return;
+                ShowHome();
+            }
             else if (currentView != View.Inicio) ShowHome();
             else TogglePhone();
         }
@@ -1309,15 +1416,15 @@ namespace VillaDelChef.UI
             // 1. Widget principal: Próximo objetivo (reutiliza QuestHUDTrackerUI) + Clima / Estación / Evento
             BuildNextObjectiveWidget();
 
-            // 2. Grilla 4x4 uniforme con 16 aplicaciones
-            RectTransform gridContainer = AddCard("AppGridContainer", 464);
+            // 2. Menús del restaurante (Row0) y grilla 4x4 uniforme con 16 aplicaciones
+            RectTransform gridContainer = AddCard("AppGridContainer", 5 * AppRowHeight + 4 * 6 + 20);
             VerticalLayoutGroup gvlg = gridContainer.gameObject.AddComponent<VerticalLayoutGroup>();
             gvlg.childAlignment = TextAnchor.MiddleCenter;
             gvlg.childControlWidth = true;
             gvlg.childControlHeight = true;
             gvlg.childForceExpandWidth = true;
             gvlg.childForceExpandHeight = false;
-            gvlg.spacing = 8;
+            gvlg.spacing = 6;
             gvlg.padding = new RectOffset(10, 10, 10, 10);
 
             int readyParcels = Shop != null ? Shop.ReadyParcelCount() : 0;
@@ -1334,6 +1441,13 @@ namespace VillaDelChef.UI
             LoadRecipeBookResources();
             LoadMissionsResources();
             LoadMilagrosResources();
+
+            // Fila 0: lo que antes eran botones al costado de la pantalla, más el banco
+            RectTransform row0 = CreateAppGridRow(gridContainer, "Row0_Apps");
+            CreateAppTile(row0, "Construir", LoadAppIcon("build", null), OpenBuildFromPhone, 0);
+            CreateAppTile(row0, "Inventario", LoadAppIcon("inventory", null), OpenInventoryFromPhone, 0);
+            CreateAppTile(row0, "Almacén", LoadAppIcon("storage", null), OpenStorageFromPhone, 0);
+            CreateAppTile(row0, "Banco", LoadAppIcon("bank", null), ShowBank, 0);
 
             // Fila 1: Tienda, Paquetes, Radio Elqui, Mapa
             RectTransform row1 = CreateAppGridRow(gridContainer, "Row1_Apps");
@@ -1362,7 +1476,12 @@ namespace VillaDelChef.UI
             CreateAppTile(row4, "Mi perfil", LoadAppIcon("profile", iconProfile), ShowProfile, 0);
             CreateAppTile(row4, "Multijugador", LoadAppIcon("multiplayer", fallbackMpIcon), ShowMultijugador, 0);
             CreateAppTile(row4, "Ajustes", LoadAppIcon("settings", null), ShowAjustes, 0);
+
+            // Sección Expansiones (fuera de la grilla 4x4): reemplaza los carteles del comedor.
+            BuildExpansionsHomeBanner();
         }
+
+        private const float AppRowHeight = 92f;
 
         private RectTransform CreateAppGridRow(RectTransform parent, string rowName)
         {
@@ -1375,8 +1494,8 @@ namespace VillaDelChef.UI
             hlg.childForceExpandHeight = true;
             hlg.spacing = 8;
             LayoutElement le = row.gameObject.AddComponent<LayoutElement>();
-            le.minHeight = 104;
-            le.preferredHeight = 104;
+            le.minHeight = AppRowHeight;
+            le.preferredHeight = AppRowHeight;
             return row;
         }
 
@@ -1599,7 +1718,7 @@ namespace VillaDelChef.UI
             }
             else AddFullText(hero, "Sin imagen registrada para este plato", 18, TextAnchor.MiddleCenter, MutedText);
             AddInfoText(DishName(recipe), 56);
-            AddInfoText("Precio de venta: " + ChileanCurrency.Format(recipe.sellPrice) + "\nTiempo de preparaci\u00f3n: " + recipe.cookTimeSeconds.ToString("0.#") + " s", 70);
+            AddInfoText("Precio de venta: " + ChileanCurrency.Format(recipe.sellPrice) + "\n" + RecipeTimeText(recipe), 92);
             if (ProductionProfiles.IsCraftApplianceStation(recipe.requiredStation))
                 AddInfoText(DishCategoryName(recipe.category) + " | Electrodoméstico: " + DishStationName(recipe.requiredStation), 46);
             else
@@ -1705,8 +1824,8 @@ namespace VillaDelChef.UI
             caption = (caption ?? "").Trim();
             RectTransform tile = NewUIObject("Tile_" + caption, parent).GetComponent<RectTransform>();
             LayoutElement tle = tile.gameObject.AddComponent<LayoutElement>();
-            tle.minHeight = 102;
-            tle.preferredHeight = 102;
+            tle.minHeight = AppRowHeight - 2f;
+            tle.preferredHeight = AppRowHeight - 2f;
             if (forcedWidth > 0)
             {
                 tle.minWidth = forcedWidth;
@@ -1724,8 +1843,8 @@ namespace VillaDelChef.UI
 
             // Icono central (nunca Image con sprite null visible — R27)
             RectTransform irt = NewUIObject("Icon", tile).GetComponent<RectTransform>();
-            irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.66f);
-            irt.sizeDelta = new Vector2(46, 46);
+            irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.68f);
+            irt.sizeDelta = new Vector2(44, 44);
             Image img = irt.gameObject.AddComponent<Image>();
             ApplySprite(img, icon, Color.white);
             img.enabled = icon != null;
@@ -1742,19 +1861,19 @@ namespace VillaDelChef.UI
             // Etiqueta de la app (anclada abajo, tipografía legible >= 14 pt según R28.4)
             RectTransform ltr = NewUIObject("Label", tile).GetComponent<RectTransform>();
             ltr.anchorMin = new Vector2(0, 0);
-            ltr.anchorMax = new Vector2(1, 0.36f);
-            ltr.offsetMin = new Vector2(2, 3);
+            ltr.anchorMax = new Vector2(1, 0.43f);
+            ltr.offsetMin = new Vector2(2, 13); // por encima del borde inferior de la tarjeta
             ltr.offsetMax = new Vector2(-2, 0);
             Text label = ltr.gameObject.AddComponent<Text>();
             label.font = uiFont;
             label.text = caption;
-            label.fontSize = 14;
+            label.fontSize = UIFontHelper.ScaleFontSize(14, 14);
             label.alignment = TextAnchor.MiddleCenter;
             label.color = DarkText;
-            label.fontStyle = FontStyle.Bold;
             label.horizontalOverflow = HorizontalWrapMode.Wrap;
             label.verticalOverflow = VerticalWrapMode.Truncate;
             label.raycastTarget = false;
+            UIFontHelper.RegisterScaledText(label, 14, 14);
 
             // Badge numérico rojo si existen notificaciones
             if (badgeCount > 0)
@@ -2127,8 +2246,9 @@ namespace VillaDelChef.UI
 
         private static void ApplyShopIcon(Image image, IngredientSO item)
         {
-            Sprite icon = item.icon;
-            if (icon == null && !string.IsNullOrEmpty(item.ingredientID))
+            if (image == null) return;
+            Sprite icon = item != null ? item.icon : null;
+            if (icon == null && item != null && !string.IsNullOrEmpty(item.ingredientID))
             {
                 var canonical = Resources.Load<IngredientSO>("Ingredients/" + item.ingredientID);
                 if (canonical != null) icon = canonical.icon;
@@ -2667,7 +2787,7 @@ namespace VillaDelChef.UI
                 evlg.padding = new RectOffset(16, 16, 16, 16);
 
                 AddLabel(emptyCard, "No tienes pedidos en camino.", 17, TextAnchor.MiddleCenter, DarkText, true, 28);
-                AddLabel(emptyCard, "Compra en la Tienda Online y tus ingredientes llegarán en paquete.", 14, TextAnchor.MiddleCenter, MutedText, false, 22);
+                AddLabel(emptyCard, "Compra en la Tienda Online y tus ingredientes llegarán en paquete.", 14, TextAnchor.MiddleCenter, MutedText, false, 48);
 
                 CreateButton("Ir a la Tienda Online", EmeraldGreen, ShowShop, 48);
             }
@@ -2734,11 +2854,16 @@ namespace VillaDelChef.UI
             {
                 CreateSmallPillButton(actionsRow, "Abrir / Recoger Paquete", () =>
                 {
-                    if (Shop != null && Shop.TryClaim(order.orderID, out string msg))
+                    string msg = "La tienda no está disponible.";
+                    if (Shop != null && Shop.TryClaim(order.orderID, out msg))
                     {
                         SetStatus(msg);
                         RefreshBadge();
                         ShowPaquetes();
+                    }
+                    else
+                    {
+                        SetStatus(msg);
                     }
                 }, EmeraldGreen, 40f);
             }
@@ -3616,7 +3741,8 @@ namespace VillaDelChef.UI
             text.verticalOverflow = VerticalWrapMode.Truncate;
             text.alignment = align;
             text.color = color;
-            text.fontStyle = bold || size <= 18 ? FontStyle.Bold : FontStyle.Normal;
+            // La fuente ya es semibold: la negrita sintética de Unity la emborrona en tamaños chicos.
+            text.fontStyle = bold && size > 18 ? FontStyle.Bold : FontStyle.Normal;
             text.raycastTarget = false;
             return text;
         }
@@ -3637,7 +3763,8 @@ namespace VillaDelChef.UI
             text.verticalOverflow = VerticalWrapMode.Truncate;
             text.alignment = align;
             text.color = color;
-            text.fontStyle = bold || size <= 18 ? FontStyle.Bold : FontStyle.Normal;
+            // La fuente ya es semibold: la negrita sintética de Unity la emborrona en tamaños chicos.
+            text.fontStyle = bold && size > 18 ? FontStyle.Bold : FontStyle.Normal;
             text.raycastTarget = false;
             return text;
         }

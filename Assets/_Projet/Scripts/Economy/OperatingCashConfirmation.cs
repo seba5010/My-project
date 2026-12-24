@@ -14,17 +14,27 @@ namespace VillaDelChef.Economy
         private Object pending;
         private int pendingCost, pendingBalance, warningFrame;
         private float expiresAt;
+        public bool Blocked { get; private set; }
         public string Warning { get; private set; }
 
         public void Clear()
         {
             pending = null;
+            Blocked = false;
             Warning = null;
         }
 
         public bool CanProceed(Object purchase, int cost, int coins, float duration = float.PositiveInfinity)
         {
             int balance = coins - cost;
+            Blocked = false;
+            if (cost > 0 && balance >= 0 && balance < CashFloor && !CanSupplyDish(balance))
+            {
+                Clear();
+                Blocked = true;
+                Warning = "Antes de comprar, reserva ingredientes o dinero para preparar un plato.";
+                return false;
+            }
             if (cost > 0 && balance >= 0 && balance < CashFloor && MissingCheapestDish())
             {
                 if (pending != purchase || pendingCost != cost || pendingBalance != balance ||
@@ -43,6 +53,48 @@ namespace VillaDelChef.Economy
             }
             Clear();
             return true;
+        }
+
+        // Simula la retirada sin modificar inventario ni emitir eventos.
+        internal static bool CanSupplyDish(int coins, string removed = null, int amount = 0)
+        {
+            var recipes = RecipeManager.Instance;
+            var inventory = InventoryManager.Instance;
+            if (recipes == null || inventory == null) return true;
+            bool found = false;
+            string lost = removed == null ? null : InventoryManager.NormalizeItemID(removed);
+            foreach (var recipe in recipes.allRecipes)
+            {
+                if (!ProductionRecipeValidation.Valid(recipe) ||
+                    !recipes.IsRecipeOrderable(recipe, includePreparedCounter: false)) continue;
+                found = true;
+                var needs = new System.Collections.Generic.Dictionary<string, int>();
+                foreach (var line in recipe.requiredIngredients)
+                {
+                    string id = InventoryManager.NormalizeItemID(line.ingredient.ingredientID);
+                    needs.TryGetValue(id, out int count);
+                    needs[id] = count + line.amount;
+                }
+                long total = 0;
+                foreach (var line in recipe.requiredIngredients)
+                {
+                    string id = InventoryManager.NormalizeItemID(line.ingredient.ingredientID);
+                    if (!needs.TryGetValue(id, out int count)) continue;
+                    needs.Remove(id);
+                    int missing = count - inventory.GetItemCount(id) + (id == lost ? amount : 0);
+                    if (missing <= 0) continue;
+                    if (!line.ingredient.IsPurchasable ||
+                        !PhoneShopPricing.TryGetTotal(PhoneMerchantPricing.GetEffectiveUnitPrice(line.ingredient),
+                            missing, PhoneDeliveryMode.Directo, out int price))
+                    {
+                        total = long.MaxValue;
+                        break;
+                    }
+                    total += price;
+                }
+                if (total <= coins) return true;
+            }
+            return !found;
         }
 
         private static bool MissingCheapestDish()

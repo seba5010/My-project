@@ -15,7 +15,7 @@ MonoBehaviour:
   characterID: rafa
   displayName: Rafa
   selectableAsPlayer: 1
-  selectableAsHelper: 0
+  selectableAsHelper: 1
   canAppearAsCustomer: 1
   normalPreview: {fileID: 21300000, guid: e9aeaba4a3c96ce4f40754b7ad5fdd43, type: 3}
   blackChefPreview: {fileID: 21300000, guid: f358c738f1f6daae609a061bd65cb16e, type: 3}

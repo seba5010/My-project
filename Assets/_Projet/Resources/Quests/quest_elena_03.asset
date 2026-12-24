@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: d52341647e1e5685bea8b1d40ad0447e, type: 3}
   targetID: ing_apple
   requiredAmount: 3
-  rewardCoins: 240
+  rewardCoins: 23500
   rewardXP: 65
   rewardReputation: 5
   storySpeakerName: Elena

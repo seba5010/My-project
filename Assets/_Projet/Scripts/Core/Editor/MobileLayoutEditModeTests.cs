@@ -216,7 +216,7 @@ namespace VillaDelChef.EditorTests
         // ------------------------------------------------------------------
 
         [Test]
-        public void Mobile20x9_Dock_IsSingleBottomRow_ClearOfPhoneTabJoystickAndAction()
+        public void Mobile20x9_TouchControls_AreClearOfPhoneTab()
         {
             MobileTouchControlsUI.simulateMobileInEditor = true;
             HudRig rig = BuildHud(Width20x9, Height);
@@ -236,57 +236,12 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual(new Vector2(1f, 0f), controls.actionButtonRect.anchorMax, "Botón de acción abajo-derecha (R28.1).");
             Assert.AreEqual(new Vector2(1f, 0f), controls.actionButtonRect.pivot, "Botón de acción abajo-derecha (R28.1).");
 
-            RectTransform dock = rig.Root.Find("RestaurantActionDock") as RectTransform;
-            Assert.IsNotNull(dock, "El dock de acciones debe existir.");
-
-            Rect root = GetWorldRect(rig.Root);
-            Rect dockRect = GetWorldRect(dock);
             Rect joystick = GetWorldRect(controls.joystickBase);
             Rect action = GetWorldRect(controls.actionButtonRect);
             Rect phone = GetWorldRect(phoneTab);
 
-            AssertNoOverlap("Dock", dockRect, "Pestaña del teléfono", phone);
-            AssertNoOverlap("Dock", dockRect, "Joystick", joystick);
             AssertNoOverlap("Joystick", joystick, "Pestaña del teléfono", phone);
             AssertNoOverlap("Botón de acción", action, "Pestaña del teléfono", phone);
-            AssertNoOverlap("Botón de acción", action, "Dock", dockRect);
-
-            Assert.LessOrEqual(dockRect.yMax, root.yMin + 80f,
-                "El dock móvil debe ser una fila inferior de 56 px.");
-
-            Button[] row = { rig.Hud.buildModeButton, rig.Hud.storageButton, rig.Hud.inventoryButton };
-            float rowY = ((RectTransform)row[0].transform).anchoredPosition.y;
-            float previousX = float.NegativeInfinity;
-            foreach (Button button in row)
-            {
-                Assert.IsNotNull(button, "El dock debe tener sus 3 botones.");
-                var rect = (RectTransform)button.transform;
-                Assert.AreEqual(rowY, rect.anchoredPosition.y, 0.01f,
-                    "Los 3 botones del dock deben compartir la misma fila.");
-                Assert.Greater(rect.anchoredPosition.x, previousX,
-                    "El orden del dock debe ser CONSTRUIR, ALMACÉN, INVENTARIO.");
-                previousX = rect.anchoredPosition.x;
-            }
-        }
-
-        [Test]
-        public void Desktop16x9_Dock_StaysWithinRightMargin_AndClearOfPhoneTab()
-        {
-            HudRig rig = BuildHud(Width16x9, Height);
-            RectTransform phoneTab = CreateProxy(rig.Root, "PhoneTabProxy",
-                new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-24f, 22f), new Vector2(215f, 62f));
-            RectTransform dock = rig.Root.Find("RestaurantActionDock") as RectTransform;
-            Assert.IsNotNull(dock, "El dock de acciones debe existir.");
-
-            Rect root = GetWorldRect(rig.Root);
-            Rect dockRect = GetWorldRect(dock);
-            Rect phone = GetWorldRect(phoneTab);
-
-            AssertNoOverlap("Dock PC", dockRect, "Pestaña del teléfono", phone);
-            Assert.LessOrEqual(dockRect.xMax, root.xMax - 12f + 0.5f,
-                "El dock de escritorio debe respetar el margen derecho.");
-            Assert.Greater(dockRect.yMin, phone.yMax,
-                "En escritorio el dock vertical debe quedar por encima de la pestaña del teléfono.");
         }
 
         [Test]
@@ -490,11 +445,6 @@ namespace VillaDelChef.EditorTests
             if (topBar != null) texts.AddRange(topBar.GetComponentsInChildren<Text>(true));
             if (rig.Tracker != null) texts.AddRange(rig.Tracker.GetComponentsInChildren<Text>(true));
 
-            Button[] dockButtons = { rig.Hud.buildModeButton, rig.Hud.storageButton, rig.Hud.inventoryButton };
-            foreach (Button button in dockButtons)
-            {
-                if (button != null) texts.AddRange(button.GetComponentsInChildren<Text>(true));
-            }
             return texts;
         }
 

@@ -115,8 +115,10 @@ namespace VillaDelChef.Discovery
                     // LANZ2: la ciudad está cerrada, así que las hojas 2 y 3 se esconden en el
                     // comedor (X: -8..7, Y: -5..3), pegadas a los muros oeste y este, lejos de
                     // mesas/sillas y del pasillo central. Nunca en la cocina 16x6 (R15).
-                    specs.Add(CreateAtrilSpec("Spot_Atril_Comedor", new Vector3(-7.0f, 2.75f, 0f)));
-                    specs.Add(CreateTarroSpec("Spot_Tarro_Despensa", new Vector3(7.0f, -2.0f, 0f)));
+                    // Partida del dueño 2026-12-24: el atril y el tarro son de la cadena de misiones
+                    // de Elena; quedan ocultos hasta que esa misión se acepte.
+                    specs.Add(CreateAtrilSpec("Spot_Atril_Comedor", new Vector3(-7.0f, 2.75f, 0f), RestaurantCluesActivationQuestID));
+                    specs.Add(CreateTarroSpec("Spot_Tarro_Despensa", new Vector3(7.0f, -2.0f, 0f), RestaurantCluesActivationQuestID));
                 }
             }
             else
@@ -130,22 +132,25 @@ namespace VillaDelChef.Discovery
             return specs;
         }
 
-        private static SpotSpec CreateAtrilSpec(string name, Vector3 position)
+        /// <summary>Misión que hace visibles las hojas 2 y 3 escondidas en el comedor.</summary>
+        public const string RestaurantCluesActivationQuestID = "quest_elena_01";
+
+        private static SpotSpec CreateAtrilSpec(string name, Vector3 position, string activationQuestID = null)
         {
             return new SpotSpec(name, position, WorldSpotScale,
                 "RecipeDiscovery/Clues/clue_02_atril_elena",
                 "RecipeDiscovery/World/obj_atril_recetas",
                 "rec_pastel_choclo_abuela", "pastel_abue_02",
-                "Atril del mercado", "Consulta el atril cercano al puesto de Elena.", "Segunda hoja recuperada.", null);
+                "Atril del mercado", "Consulta el atril cercano al puesto de Elena.", "Segunda hoja recuperada.", activationQuestID);
         }
 
-        private static SpotSpec CreateTarroSpec(string name, Vector3 position)
+        private static SpotSpec CreateTarroSpec(string name, Vector3 position, string activationQuestID = null)
         {
             return new SpotSpec(name, position, WorldSpotScale,
                 "RecipeDiscovery/Clues/clue_03_tarro_elena",
                 "RecipeDiscovery/World/obj_tarro_recetas",
                 "rec_pastel_choclo_abuela", "pastel_abue_03",
-                "Tarro de recetas", "Un tarro del mercado guarda notas de cocina elquina.", "Tercera hoja recuperada.", null);
+                "Tarro de recetas", "Un tarro del mercado guarda notas de cocina elquina.", "Tercera hoja recuperada.", activationQuestID);
         }
 
         /// <summary>Fragmentos ya presentes en escena (serializados o creados en esta sesión).</summary>

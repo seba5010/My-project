@@ -228,7 +228,20 @@ namespace VillaDelChef.EditorTests
         private static void SetSingleton(Type type, string fieldName, object value)
         {
             var field = type.GetField(fieldName, BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
-            if (field != null) field.SetValue(null, value);
+            if (field != null)
+            {
+                field.SetValue(null, value);
+                return;
+            }
+
+            var prop = type.GetProperty(fieldName, BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
+            if (prop != null && prop.CanWrite)
+            {
+                prop.SetValue(null, value);
+                return;
+            }
+
+            Assert.Fail($"SetSingleton: no se encontró campo ni propiedad escribible '{fieldName}' en {type.Name}.");
         }
 
         private static void ClearSingleton(Type type, string fieldName)

@@ -1,0 +1,17 @@
+VillaDelChef.Core.Editor.Tests.TactilEditModeTests.PellizcoZoom_AlLevantarUnDedo_NoSaltaNiInvierte
+  Separar dedos (delta positivo) debe acercar (reducir orthographicSize).
+  Expected: less than 0.0f
+  But was:  3.5f
+
+at VillaDelChef.Core.Editor.Tests.TactilEditModeTests.PellizcoZoom_AlLevantarUnDedo_NoSaltaNiInvierte () [0x000ad] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TactilEditModeTests.cs:281
+
+=====
+VillaDelChef.Tests.EditMode.PrologoFlujoEditModeTests.ContinuarPartidaExistente_ConPrologoCompletado_VaDirectoARestaurante
+  Expected string length 13 but was 11. Strings differ at index 1.
+  Expected: "02_Restaurant"
+  But was:  "03_Prologue"
+  ------------^
+
+at VillaDelChef.Tests.EditMode.PrologoFlujoEditModeTests.ContinuarPartidaExistente_ConPrologoCompletado_VaDirectoARestaurante () [0x00070] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\PrologoFlujoEditModeTests.cs:265
+
+=====

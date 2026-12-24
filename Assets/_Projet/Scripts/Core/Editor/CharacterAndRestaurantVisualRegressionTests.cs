@@ -121,7 +121,7 @@ namespace VillaDelChef.Core.Editor
                 Assert.That(character.normalMovementSprites[0], Is.Not.Null, character.characterID);
             }
 
-            Assert.That(selectableCount, Is.EqualTo(29));
+            Assert.That(selectableCount, Is.EqualTo(VillaDelChef.EditorTools.CharacterExtendedAnimationImporter.CharacterIds.Length));
         }
 
         [Test]
@@ -156,7 +156,16 @@ namespace VillaDelChef.Core.Editor
                 controller.ShowStep(2);
                 var characters = available.GetValue(controller) as List<CharacterSO>;
                 Assert.That(characters, Is.Not.Null);
-                Assert.That(characters, Has.Count.EqualTo(29));
+                var playerIds = VillaDelChef.Characters.CharacterCatalog.GetIds(VillaDelChef.Characters.CharacterFilter.Player);
+                int expectedCount = 0;
+                for (int i = 0; i < playerIds.Count; i++)
+                {
+                    if (!string.IsNullOrEmpty(playerIds[i]) && !string.Equals(playerIds[i], "juan", System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        expectedCount++;
+                    }
+                }
+                Assert.That(characters, Has.Count.EqualTo(expectedCount));
 
                 for (int index = 0; index < characters.Count; index++)
                 {

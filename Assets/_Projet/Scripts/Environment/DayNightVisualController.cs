@@ -56,6 +56,7 @@ namespace VillaDelChef.Environment
         private float cachedTime = -1f;
         private bool hasCompletedInitialDiscovery;
         private bool visibilityDirty = false;
+        private bool ambientOverlayLookupDone;
         // Hallazgo 8: el fallback de Update solo se evalúa cada 0.5 s y recalcula
         // los visuales únicamente cuando cambió la franja horaria.
         private DayNightVisualState lastAppliedState;
@@ -63,7 +64,8 @@ namespace VillaDelChef.Environment
         private float fallbackVisualsElapsed;
         private const float FallbackVisualsInterval = 0.5f;
         private static Material gameplayUnlitMaterial;
-        public Material unlitSpriteMaterial
+        public Material unlitSpriteMaterial => SharedUnlitSpriteMaterial;
+        internal static Material SharedUnlitSpriteMaterial
         {
             get
             {
@@ -204,8 +206,9 @@ namespace VillaDelChef.Environment
         /// </summary>
         public void EnsureAmbientOverlay()
         {
-            if (ambientOverlayImage == null)
+            if (ambientOverlayImage == null && !ambientOverlayLookupDone)
             {
+                ambientOverlayLookupDone = true;
                 GameObject existing = GameObject.Find("DayNight_AmbientOverlay");
                 if (existing != null) ambientOverlayImage = existing.GetComponent<Image>();
             }
@@ -445,22 +448,22 @@ namespace VillaDelChef.Environment
                     candleSR.sortingOrder = (tableSR != null ? tableSR.sortingOrder : 4) + 2;
 
                     TimedLightProp prop = candleGO.AddComponent<TimedLightProp>();
-                    prop.litSprite = (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit") is var spriteRef && spriteRef != null ? spriteRef
-                                  : Resources.Load<Sprite>("Decorations/prop_candle_table_lit"));
-                    prop.unlitSprite = (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_unlit") is var spriteRef2 && spriteRef2 != null ? spriteRef2
-                                    : Resources.Load<Sprite>("Decorations/prop_candle_table_unlit"));
+                    prop.litSprite = (Resources.Load<Sprite>("Decorations/prop_candle_table_lit") is var spriteRef && spriteRef != null ? spriteRef
+                                  : Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit"));
+                    prop.unlitSprite = (Resources.Load<Sprite>("Decorations/prop_candle_table_unlit") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                                    : Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_unlit"));
 
                     // Secuencia de 4 frames de animación de fuego en pixel art para las velas
                     prop.litAnimationFrames = new Sprite[]
                     {
-                        (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_0") is var spriteRef3 && spriteRef3 != null ? spriteRef3
-                            : (Resources.Load<Sprite>("Decorations/prop_candle_table_lit_0") is var spriteRef11 && spriteRef11 != null ? spriteRef11 : prop.litSprite)),
-                        (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_1") is var spriteRef4 && spriteRef4 != null ? spriteRef4
-                            : Resources.Load<Sprite>("Decorations/prop_candle_table_lit_1")),
-                        (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_2") is var spriteRef5 && spriteRef5 != null ? spriteRef5
-                            : Resources.Load<Sprite>("Decorations/prop_candle_table_lit_2")),
-                        (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_3") is var spriteRef6 && spriteRef6 != null ? spriteRef6
-                            : Resources.Load<Sprite>("Decorations/prop_candle_table_lit_3"))
+                        (Resources.Load<Sprite>("Decorations/prop_candle_table_lit_0") is var spriteRef3 && spriteRef3 != null ? spriteRef3
+                            : (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_0") is var spriteRef11 && spriteRef11 != null ? spriteRef11 : prop.litSprite)),
+                        (Resources.Load<Sprite>("Decorations/prop_candle_table_lit_1") is var spriteRef4 && spriteRef4 != null ? spriteRef4
+                            : Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_1")),
+                        (Resources.Load<Sprite>("Decorations/prop_candle_table_lit_2") is var spriteRef5 && spriteRef5 != null ? spriteRef5
+                            : Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_2")),
+                        (Resources.Load<Sprite>("Decorations/prop_candle_table_lit_3") is var spriteRef6 && spriteRef6 != null ? spriteRef6
+                            : Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_3"))
                     };
                     prop.animationFps = 6.5f;
 
@@ -481,14 +484,14 @@ namespace VillaDelChef.Environment
                         {
                             existingProp.litAnimationFrames = new Sprite[]
                             {
-                                (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_0") is var spriteRef7 && spriteRef7 != null ? spriteRef7
-                                    : (Resources.Load<Sprite>("Decorations/prop_candle_table_lit_0") is var spriteRef12 && spriteRef12 != null ? spriteRef12 : existingProp.litSprite)),
-                                (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_1") is var spriteRef8 && spriteRef8 != null ? spriteRef8
-                                    : Resources.Load<Sprite>("Decorations/prop_candle_table_lit_1")),
-                                (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_2") is var spriteRef9 && spriteRef9 != null ? spriteRef9
-                                    : Resources.Load<Sprite>("Decorations/prop_candle_table_lit_2")),
-                                (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_3") is var spriteRef10 && spriteRef10 != null ? spriteRef10
-                                    : Resources.Load<Sprite>("Decorations/prop_candle_table_lit_3"))
+                                (Resources.Load<Sprite>("Decorations/prop_candle_table_lit_0") is var spriteRef7 && spriteRef7 != null ? spriteRef7
+                                    : (Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_0") is var spriteRef12 && spriteRef12 != null ? spriteRef12 : existingProp.litSprite)),
+                                (Resources.Load<Sprite>("Decorations/prop_candle_table_lit_1") is var spriteRef8 && spriteRef8 != null ? spriteRef8
+                                    : Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_1")),
+                                (Resources.Load<Sprite>("Decorations/prop_candle_table_lit_2") is var spriteRef9 && spriteRef9 != null ? spriteRef9
+                                    : Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_2")),
+                                (Resources.Load<Sprite>("Decorations/prop_candle_table_lit_3") is var spriteRef10 && spriteRef10 != null ? spriteRef10
+                                    : Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_3"))
                             };
                             existingProp.animationFps = 6.5f;
                         }
@@ -535,19 +538,30 @@ namespace VillaDelChef.Environment
         {
             // Luz cálida decorativa en la entrada del restaurante
             GameObject entrance = (GameObject.Find("Entrance_DoubleDoors") is var gameObjectRef && gameObjectRef != null ? gameObjectRef : GameObject.Find("Entrance_Archway"));
-            if (entrance != null && entrance.transform.Find("Entrance_WarmLight") == null)
+            if (entrance != null)
             {
-                GameObject lightGO = new GameObject("Entrance_WarmLight");
-                lightGO.transform.SetParent(entrance.transform, false);
-                lightGO.transform.localPosition = new Vector3(0f, 0.5f, 0f);
-                SpriteRenderer sr = lightGO.AddComponent<SpriteRenderer>();
-                sr.sprite = (Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial") is var spriteRef && spriteRef != null ? spriteRef
-                         : Resources.Load<Sprite>("Decorations/light_halo_warm"));
-                sr.color = new Color(1f, 0.88f, 0.55f, 0.40f);
-                sr.sortingOrder = -35;
-                lightGO.transform.localScale = Vector3.one * 2.2f;
-                ApplyUnlit(sr);
+                Transform existing = entrance.transform.Find("Entrance_WarmLight");
+                GameObject lightGO;
+                if (existing == null)
+                {
+                    lightGO = new GameObject("Entrance_WarmLight");
+                    lightGO.transform.SetParent(entrance.transform, false);
+                    lightGO.transform.localPosition = new Vector3(0f, 0.5f, 0f);
+                    SpriteRenderer sr = lightGO.AddComponent<SpriteRenderer>();
+                    sr.sprite = (Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial") is var spriteRef && spriteRef != null ? spriteRef
+                             : Resources.Load<Sprite>("Decorations/light_halo_warm"));
+                    sr.color = new Color(1f, 0.88f, 0.55f, 0.40f);
+                    sr.sortingOrder = -35;
+                    lightGO.transform.localScale = Vector3.one * 2.2f;
+                    ApplyUnlit(sr);
+                }
+                else
+                {
+                    lightGO = existing.gameObject;
+                }
                 if (!nightLights.Contains(lightGO)) nightLights.Add(lightGO);
+                bool glowActive = IsDecorativeLightActive(GetCurrentHour());
+                if (lightGO.activeSelf != glowActive) lightGO.SetActive(glowActive);
             }
         }
 
@@ -568,6 +582,15 @@ namespace VillaDelChef.Environment
             return DayPhaseSchedule.AreLightsOn(hour);
         }
 
+        /// <summary>
+        /// R37: el restaurante es un interior y fuera de sus muros todo es negro; el cielo solo se pinta al aire libre.
+        /// </summary>
+        public static void PaintSky(Camera camera, Color sky)
+        {
+            if (camera == null) return;
+            camera.backgroundColor = camera.gameObject.scene.name == "02_Restaurant" ? Color.black : sky;
+        }
+
         public void UpdateDayNightVisuals(bool force, float hourOverride = -1f)
         {
             float hour = hourOverride >= 0f ? hourOverride : GetCurrentHour();
@@ -576,7 +599,7 @@ namespace VillaDelChef.Environment
             cachedTime = hour;
 
             EvaluatePalette(hour, out Color sky, out Color backgroundTint);
-            if (targetCamera != null) targetCamera.backgroundColor = sky;
+            PaintSky(targetCamera, sky);
             ApplyBackgroundTint(backgroundTint);
             EnsureAmbientOverlay();
 
@@ -584,6 +607,16 @@ namespace VillaDelChef.Environment
             foreach (StreetLampController lamp in StreetLampController.ActiveLamps)
             {
                 if (lamp != null) lamp.SetNightGlow(glowActive);
+            }
+            for (int i = nightLights.Count - 1; i >= 0; i--)
+            {
+                GameObject lightGO = nightLights[i];
+                if (lightGO == null)
+                {
+                    nightLights.RemoveAt(i);
+                    continue;
+                }
+                if (lightGO.activeSelf != glowActive) lightGO.SetActive(glowActive);
             }
 
             DayNightVisualState currentState = GetVisualState(hour);

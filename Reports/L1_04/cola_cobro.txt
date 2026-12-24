@@ -1,0 +1,2 @@
+00:30 inicia AUDIT_GUARDADO_COBRO intento 1
+00:38 termina AUDIT_GUARDADO_COBRO (exit=0)

@@ -344,10 +344,15 @@ namespace VillaDelChef.NPC
             }
 
             if (accessWarning != null) return;
-            accessWarning = new GameObject("CityAccessWarning", typeof(Canvas));
+            accessWarning = new GameObject("CityAccessWarning", typeof(Canvas), typeof(UnityEngine.UI.CanvasScaler));
             var canvas = accessWarning.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 32000;
+            var scaler = accessWarning.GetComponent<UnityEngine.UI.CanvasScaler>();
+            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.screenMatchMode = UnityEngine.UI.CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            scaler.matchWidthOrHeight = 0.5f;
             var label = new GameObject("Message", typeof(UnityEngine.UI.Text)).GetComponent<UnityEngine.UI.Text>();
             label.transform.SetParent(accessWarning.transform, false);
             label.rectTransform.anchorMin = new Vector2(0.05f, 0.60f);

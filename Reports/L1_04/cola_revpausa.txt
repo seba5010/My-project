@@ -1,0 +1,2 @@
+09:00 inicia REV_PAUSA_CONSTRUIR intento 1
+09:06 termina REV_PAUSA_CONSTRUIR (exit=0)

@@ -3,6 +3,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using VillaDelChef.Save;
+using VillaDelChef.Core;
 using VillaDelChef.NPC;
 
 namespace VillaDelChef.UI
@@ -60,6 +61,7 @@ namespace VillaDelChef.UI
         private bool isPaused;
         private bool isReturningToMenu;
         private Button saveMenuButton;
+        [SerializeField] private bool autoPauseOnEditorFocusLoss = false;
 
         private Sprite woodPanelSprite;
         private Sprite parchmentSprite;
@@ -117,6 +119,57 @@ namespace VillaDelChef.UI
             ReleasePause();
         }
 
+        private void OnApplicationPause(bool pauseStatus)
+        {
+            if (!pauseStatus) return;
+            TryAutoPauseForAppInterruption();
+        }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (hasFocus) return;
+#if DEVELOPMENT_BUILD && !UNITY_EDITOR
+            if (QaLaunchOptions.Active) return; // el recorrido corre con la ventana detrás
+#endif
+            TryAutoPauseForAppInterruption();
+        }
+
+        private void TryAutoPauseForAppInterruption()
+        {
+            bool shouldPause = ShouldAutoPauseOnAppInterruption(
+                appLostFocusOrPaused: true,
+                activeSceneName: SceneManager.GetActiveScene().name,
+                alreadyPaused: isPaused,
+                timeAlreadyPaused: Time.timeScale <= 0f,
+                isEditorRuntime: Application.isEditor,
+                allowInEditor: autoPauseOnEditorFocusLoss);
+
+            if (shouldPause)
+                Pause();
+        }
+
+        /// <summary>
+        /// Decide si una interrupción de app (perder foco / ir a segundo plano) debe
+        /// abrir la pausa. Extraído para pruebas EditMode. Solo aplica en 02_Restaurant,
+        /// nunca cuando ya hay pausa/modal que detiene el juego, y en Editor solo si se
+        /// habilita explícitamente (evita pausar al cambiar de ventana durante pruebas).
+        /// </summary>
+        public static bool ShouldAutoPauseOnAppInterruption(
+            bool appLostFocusOrPaused,
+            string activeSceneName,
+            bool alreadyPaused,
+            bool timeAlreadyPaused,
+            bool isEditorRuntime,
+            bool allowInEditor)
+        {
+            if (!appLostFocusOrPaused) return false;
+            if (alreadyPaused) return false;
+            if (timeAlreadyPaused) return false;
+            if (isEditorRuntime && !allowInEditor) return false;
+
+            return string.Equals(activeSceneName, RestaurantSceneName, System.StringComparison.Ordinal);
+        }
+
         private void Update()
         {
             bool phoneOpen = PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput;
@@ -142,8 +195,8 @@ namespace VillaDelChef.UI
             if (UIInputFocusGuard.HandleEscapeForTextFocus()) return;
             if (UIInputFocusGuard.IsTextInputFocused) return;
 
-            // El teléfono posee Escape mientras está abierto y bloquea el mundo.
-            if (phoneOpen) return;
+            // El teléfono posee Escape mientras está abierto y bloquea el mundo (salvo si la pausa ya está abierta encima).
+            if (phoneOpen && !isPaused) return;
 
             // Atajo de escritorio para recuperar la ventana incluso si la pausa está cerrada.
             if ((Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt)) &&
@@ -188,15 +241,10 @@ namespace VillaDelChef.UI
                 return false;
             }
 
-            bool escTriggered = !EscapeRouter.WasConsumedThisFrame &&
-                (escapePressedOverride ?? EscapeRouter.IsEscapePressedThisFrame());
-            if (escTriggered)
+            if (EscapeRouter.WasConsumedThisFrame) return false;
+            if (backPressed || startPressed || (escapePressedOverride ?? EscapeRouter.IsEscapePressedThisFrame()))
             {
                 EscapeRouter.ConsumeEscape();
-            }
-
-            if (escTriggered || startPressed)
-            {
                 // Si el modo de edición de controles táctiles está activo, Escape lo cancela y vuelve a ajustes táctiles
                 if (MobileTouchControlsUI.Instance != null && MobileTouchControlsUI.Instance.isEditMode)
                 {
@@ -212,24 +260,6 @@ namespace VillaDelChef.UI
                 }
 
                 TogglePause();
-                return true;
-            }
-
-            if (backPressed)
-            {
-                if (MobileTouchControlsUI.Instance != null && MobileTouchControlsUI.Instance.isEditMode)
-                {
-                    MobileTouchControlsUI.Instance.EndEditMode(false);
-                    return true;
-                }
-
-                if (touchSettingsModalRoot != null && touchSettingsModalRoot.activeSelf)
-                {
-                    CloseTouchSettingsModal();
-                    return true;
-                }
-
-                Resume();
                 return true;
             }
 
@@ -250,6 +280,7 @@ namespace VillaDelChef.UI
 
         private void BuildUI()
         {
+            if (pauseButton != null) return;
             var canvasObj = new GameObject("PauseCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasObj.transform.SetParent(transform, false);
             canvas = canvasObj.GetComponent<Canvas>();
@@ -259,6 +290,7 @@ namespace VillaDelChef.UI
             var scaler = canvasObj.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
             scaler.matchWidthOrHeight = 0.5f;
 
             woodPanelSprite = (Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") is var spriteRef && spriteRef != null ? spriteRef
@@ -273,7 +305,8 @@ namespace VillaDelChef.UI
             // Botón visible para táctil/ratón posicionado en la esquina superior derecha
             var safe = new GameObject("PauseSafeArea", typeof(RectTransform));
             safe.transform.SetParent(canvasObj.transform, false);
-            safe.AddComponent<SafeAreaFitter>();
+            if (safe.GetComponent<SafeAreaFitter>() == null)
+                safe.AddComponent<SafeAreaFitter>();
             pauseButton = CreateButton(safe.transform, "PauseButton", "PAUSA", new Vector2(1f, 1f),
                 new Vector2(-PauseInset, -PauseInset), new Vector2(PauseWidth, 44f), btnSecondarySprite, new Color(0.20f, 0.16f, 0.12f, 0.88f),
                 TogglePause, 16);
@@ -705,7 +738,7 @@ namespace VillaDelChef.UI
             button.onClick.AddListener(onClick);
             UIFontHelper.SetupButton(button, 1.04f, 0.96f);
 
-            var text = CreateText(go.transform, "Label", label, fontSize, TextAnchor.MiddleCenter, UIDesignTheme.ColorTextDark);
+            var text = CreateText(go.transform, "Label", label, fontSize, TextAnchor.MiddleCenter, UIDesignTheme.TextOn(sprite));
             var textRect = text.rectTransform;
             textRect.anchorMin = Vector2.zero;
             textRect.anchorMax = Vector2.one;
@@ -741,7 +774,7 @@ namespace VillaDelChef.UI
             button.onClick.AddListener(onClick);
             UIFontHelper.SetupButton(button, 1.03f, 0.97f);
 
-            Text text = CreateText(go.transform, "Label", label, 19, TextAnchor.MiddleCenter, UIDesignTheme.ColorTextDark);
+            Text text = CreateText(go.transform, "Label", label, 19, TextAnchor.MiddleCenter, UIDesignTheme.TextOn(sprite));
             var textRect = text.rectTransform;
             textRect.anchorMin = Vector2.zero;
             textRect.anchorMax = Vector2.one;
@@ -870,9 +903,24 @@ namespace VillaDelChef.UI
             else Pause();
         }
 
+        private static void CloseBlockingModalsBeforePause()
+        {
+            if (CookStationUI.Instance != null && CookStationUI.IsVisible)
+                CookStationUI.Instance.Close();
+            if (InventoryUI.Instance != null && InventoryUI.Instance.IsOpen())
+                InventoryUI.Instance.Close();
+            if (Building.BuildManager.Instance != null && Building.BuildManager.Instance.isBuildMode)
+                Building.BuildManager.Instance.SetBuildMode(false);
+            else if (VillaDelChef.UI.BuildUI.Instance != null && VillaDelChef.UI.BuildUI.Instance.panelRoot != null && VillaDelChef.UI.BuildUI.Instance.panelRoot.activeSelf)
+                VillaDelChef.UI.BuildUI.Instance.panelRoot.SetActive(false);
+            if (PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput)
+                PhoneUIController.Instance.ForceClosePhone();
+        }
+
         private void Pause()
         {
             if (isPaused) return;
+            CloseBlockingModalsBeforePause();
             isPaused = true;
             Time.timeScale = 0f;
             // La radio ignora el listener y recibe la pausa también por separado.
@@ -949,6 +997,10 @@ namespace VillaDelChef.UI
             var radio = Phone.CustomRadioManager.Instance;
             if (radio != null) radio.StopRadio();
 
+            EscapeRouter.ClearBackStack();
+            UIInputFocusGuard.ReleaseTextFocus();
+            Managers.DayStatsTracker.DetachOperatingManager();
+
             ReleasePause();
             Time.timeScale = 1f;
             SceneManager.LoadScene(MainMenuSceneName);
@@ -958,7 +1010,13 @@ namespace VillaDelChef.UI
         {
             if (Screen.fullScreenMode == FullScreenMode.Windowed)
             {
-                Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+                // Use currentResolution (display the window is on) instead of Display.main
+                // to avoid wrong resolution on multi-monitor setups and editor quirks.
+                Resolution native = Screen.currentResolution;
+                if (native.width > 0 && native.height > 0)
+                    Screen.SetResolution(native.width, native.height, FullScreenMode.FullScreenWindow);
+                else
+                    Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
             }
             else
             {

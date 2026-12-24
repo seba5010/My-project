@@ -1,0 +1,2 @@
+00:39 inicia REV_PANTALLAS_ANDROID intento 1
+00:49 termina REV_PANTALLAS_ANDROID (exit=0)

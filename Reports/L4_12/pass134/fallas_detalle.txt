@@ -1,0 +1,46 @@
+VillaDelChef.EditorTests.HuertoFix2EditModeTests.Requirement2_RestorePlotFromSave_PrioritizesPlotIndexForRow2AtZeroZero_AndFallsBackToGridForOldSaves
+    Save viejo sin coincidencia de plotIndex debe usar respaldo gridX/gridY.
+  Expected: < (VillaDelChef.ScriptableObjects.CropSO)>
+  But was:  null
+
+  at VillaDelChef.EditorTests.HuertoFix2EditModeTests.Requirement2_RestorePlotFromSave_PrioritizesPlotIndexForRow2AtZeroZero_AndFallsBackToGridForOldSaves () [0x0024c] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\HuertoFix2EditModeTests.cs:212
+
+VillaDelChef.EditorTests.MenuPartidasEditModeTests.A1_ContinueButton_VisibleAndInteractable_OnlyWhenCanContinueGame
+    Con partida iniciada, Continuar debe estar visible.
+  Expected: True
+  But was:  False
+
+  at VillaDelChef.EditorTests.MenuPartidasEditModeTests.A1_ContinueButton_VisibleAndInteractable_OnlyWhenCanContinueGame () [0x00084] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MenuPartidasEditModeTests.cs:205
+
+VillaDelChef.EditorTests.MenuPartidasEditModeTests.A2_ContinueButton_LoadsPrologueOrRestaurant_AccordingToProgress
+    Expected: 1
+  But was:  0
+
+  at VillaDelChef.EditorTests.MenuPartidasEditModeTests.A2_ContinueButton_LoadsPrologueOrRestaurant_AccordingToProgress () [0x0003a] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MenuPartidasEditModeTests.cs:219
+
+VillaDelChef.EditorTests.MenuPartidasEditModeTests.B_NewGame_WithExistingSave_RequestsConfirmation_AndCancelPreservesSave
+    Con partida existente, Nueva partida debe abrir confirmación.
+  Expected: True
+  But was:  False
+
+  at VillaDelChef.EditorTests.MenuPartidasEditModeTests.B_NewGame_WithExistingSave_RequestsConfirmation_AndCancelPreservesSave () [0x00052] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MenuPartidasEditModeTests.cs:255
+
+VillaDelChef.EditorTests.MenuPartidasEditModeTests.C_NewGame_Confirmed_ResetsSaveDataStaticManagersAndNoticeQueues
+    Expected: 1
+  But was:  0
+
+  at VillaDelChef.EditorTests.MenuPartidasEditModeTests.C_NewGame_Confirmed_ResetsSaveDataStaticManagersAndNoticeQueues () [0x00163] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MenuPartidasEditModeTests.cs:303
+
+VillaDelChef.EditorTests.MenuPartidasEditModeTests.D_DoubleClick_ContinueOrNewGame_LoadsSceneOnlyOnce
+    Pulsar dos veces rápido Continuar solo debe cargar una vez.
+  Expected: 1
+  But was:  0
+
+  at VillaDelChef.EditorTests.MenuPartidasEditModeTests.D_DoubleClick_ContinueOrNewGame_LoadsSceneOnlyOnce () [0x00045] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MenuPartidasEditModeTests.cs:355
+
+VillaDelChef.EditorTests.MenuPartidasEditModeTests.E_UI_MinFontSize14_NoWhiteSquares_AndCoherentBackButton
+    Debe crear modal de confirmación de respaldo.
+  Expected: not null
+  But was:  null
+
+  at VillaDelChef.EditorTests.MenuPartidasEditModeTests.E_UI_MinFontSize14_NoWhiteSquares_AndCoherentBackButton () [0x0003e] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\MenuPartidasEditModeTests.cs:378

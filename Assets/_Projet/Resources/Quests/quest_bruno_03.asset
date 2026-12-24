@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: dfc7a2ffad7f6744a94b20189f4fc040, type: 3}
   targetID: rec_churrasco_italiano
   requiredAmount: 1
-  rewardCoins: 260
+  rewardCoins: 27000
   rewardXP: 70
   rewardReputation: 5
   storySpeakerName: Bruno

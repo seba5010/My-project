@@ -1,0 +1,2 @@
+01:16 inicia REV_COMANDAS_LISTO intento 1
+01:25 termina REV_COMANDAS_LISTO (exit=0)

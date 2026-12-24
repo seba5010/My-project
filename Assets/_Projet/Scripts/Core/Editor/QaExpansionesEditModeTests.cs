@@ -431,7 +431,7 @@ namespace VillaDelChef.EditorTests
             var invGO = new GameObject("QaExpansiones_Inventory");
             createdObjects.Add(invGO);
             var inventory = invGO.AddComponent<InventoryManager>();
-            SetStaticMember(typeof(InventoryManager), "Instance", inventory);
+            SetStaticMember(typeof(InventoryManager), "Instance", null);
             InvokeInstanceMethod(inventory, "Awake");
             InvokeInstanceMethod(inventory, "Start");
 

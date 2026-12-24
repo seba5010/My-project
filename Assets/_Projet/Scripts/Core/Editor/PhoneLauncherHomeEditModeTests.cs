@@ -143,6 +143,11 @@ namespace VillaDelChef.EditorTests
                 new[] { "Tile_Milagros", "Tile_Mi perfil", "Tile_Multijugador", "Tile_Ajustes" }
             };
 
+            Transform menus = grid.Find("Row0_Apps");
+            Assert.IsNotNull(menus, "Los menús del restaurante van en la primera fila.");
+            CollectionAssert.AreEqual(new[] { "Tile_Construir", "Tile_Inventario", "Tile_Almacén", "Tile_Banco" },
+                new[] { menus.GetChild(0).name, menus.GetChild(1).name, menus.GetChild(2).name, menus.GetChild(3).name });
+
             int totalTiles = 0;
             for (int r = 0; r < expectedRows.Length; r++)
             {

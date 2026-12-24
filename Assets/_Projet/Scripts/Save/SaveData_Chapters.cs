@@ -75,6 +75,9 @@ namespace VillaDelChef.Save
             var helper = CharacterSO.ResolveByID(selectedHelperCharacterID);
             if (helper == null || !helper.selectableAsHelper || string.IsNullOrWhiteSpace(helper.characterID))
                 return null;
+            // Ayudante deshabilitado temporalmente (luis, nikol): la partida queda sin ayudante.
+            if (VillaDelChef.Characters.TemporarilyDisabledCharacters.IsDisabled(helper.characterID))
+                return null;
 
             if (!helper.HasCompleteOutfit(CharacterOutfit.ChefWhite) &&
                 !helper.HasCompleteOutfit(CharacterOutfit.ChefBlack)) return null;

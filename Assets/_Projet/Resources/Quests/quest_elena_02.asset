@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: d52341647e1e5685bea8b1d40ad0447e, type: 3}
   targetID: rec_ensalada_chilena
   requiredAmount: 1
-  rewardCoins: 160
+  rewardCoins: 15000
   rewardXP: 45
   rewardReputation: 4
   storySpeakerName: Elena

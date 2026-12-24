@@ -87,15 +87,15 @@ namespace VillaDelChef.Managers
             {
                 return;
             }
+            if (VillaDelChef.Restaurant.ReviewService.Instance == null)
+                new GameObject("ReviewService").AddComponent<VillaDelChef.Restaurant.ReviewService>();
+
             if (availableCustomerTypes == null || availableCustomerTypes.Count == 0)
             {
                 availableCustomerTypes = new List<CustomerSO>(Resources.LoadAll<CustomerSO>("Customers"));
             }
 
-            if (availableFriends == null || availableFriends.Count == 0)
-            {
-                availableFriends = new List<CharacterSO>(Resources.LoadAll<CharacterSO>("Characters"));
-            }
+            // Carga perezosa: si availableFriends no fue asignado manualmente, se resuelve bajo demanda desde CharacterCatalog.
 
             if (ObjectPoolManager.Instance != null && customerPrefab != null)
             {
@@ -108,6 +108,7 @@ namespace VillaDelChef.Managers
             if (RestaurantOperatingManager.Instance != null)
             {
                 RestaurantOperatingManager.Instance.OnOperatingStateChanged += HandleOperatingStateChanged;
+                RestaurantOperatingManager.Instance.OnOperatingPhaseChanged += HandleOperatingPhaseChanged;
                 if (RestaurantOperatingManager.Instance.IsOpen) openedAt = Time.time;
             }
 
@@ -215,9 +216,15 @@ namespace VillaDelChef.Managers
                     var chair = table.chairs.Find(c => c != null && !c.isOccupied &&
                         c.gridPosition == new Vector2Int(entry.chairX, entry.chairY));
                     var type = availableCustomerTypes.Find(c => c != null && c.customerID == entry.customerID);
-                    var friend = availableFriends.Find(c => c != null &&
-                        (string.Equals(c.characterID, entry.characterID, System.StringComparison.OrdinalIgnoreCase) ||
-                         string.Equals(c.name, entry.characterID, System.StringComparison.OrdinalIgnoreCase)));
+                    var friend = availableFriends != null
+                        ? availableFriends.Find(c => c != null &&
+                            (string.Equals(c.characterID, entry.characterID, System.StringComparison.OrdinalIgnoreCase) ||
+                             string.Equals(c.name, entry.characterID, System.StringComparison.OrdinalIgnoreCase)))
+                        : null;
+                    if (friend == null)
+                    {
+                        friend = VillaDelChef.Characters.CharacterCatalog.Load(entry.characterID);
+                    }
                     var recipe = RecipeManager.Instance != null ? RecipeManager.Instance.GetRecipeByID(entry.recipeID) : null;
                     if (chair == null || type == null || !IsEligibleCustomerAppearance(friend) || recipe == null) continue;
                     // Revalidar con la identidad canónica resuelta: un save antiguo puede
@@ -287,7 +294,14 @@ namespace VillaDelChef.Managers
 
         private void HandleOperatingStateChanged(bool isOpen)
         {
-            if (!isOpen) return;
+            if (!isOpen)
+            {
+                if (ActiveCustomerCount == 0)
+                {
+                    TrimUnusedCharacterCache(force: true);
+                }
+                return;
+            }
 
             // Al reabrir, reiniciar la espera para que un temporizador residual no
             // dispare una llegada inmediata.
@@ -305,6 +319,14 @@ namespace VillaDelChef.Managers
             spawnRoutine = StartCoroutine(SpawnLoop());
         }
 
+        private void HandleOperatingPhaseChanged(RestaurantOperatingState phase)
+        {
+            if (phase == RestaurantOperatingState.Closed)
+            {
+                TrimUnusedCharacterCache(force: true);
+            }
+        }
+
         [Header("Progression Thresholds")]
         [SerializeField] private int helperIntroCustomersRequired = 3;
         public int HelperIntroCustomersRequired => helperIntroCustomersRequired;
@@ -318,6 +340,12 @@ namespace VillaDelChef.Managers
             if (activeCustomers == null || activeCustomers.Count == 0) return;
 
             var snapshot = new List<CustomerController>(activeCustomers);
+            var releasedIds = new List<string>(snapshot.Count);
+            for (int i = 0; i < snapshot.Count; i++)
+            {
+                string id = GetCustomerCharacterId(snapshot[i]);
+                if (!string.IsNullOrEmpty(id)) releasedIds.Add(id);
+            }
             activeCustomers.Clear();
 
             // Liberar reservas de grupos antes de despawnear miembros para no dejar mesas
@@ -352,6 +380,20 @@ namespace VillaDelChef.Managers
                     customer.gameObject.SetActive(false);
                 }
             }
+
+            if (!RuntimeLifecycle.IsQuitting && releasedIds.Count > 0)
+            {
+                HashSet<string> protectedIds = CollectProtectedCharacterIds();
+                for (int i = 0; i < releasedIds.Count; i++)
+                {
+                    string id = releasedIds[i];
+                    if (!protectedIds.Contains(id))
+                    {
+                        VillaDelChef.Characters.CharacterCatalog.Release(id);
+                    }
+                }
+                VillaDelChef.Characters.CharacterCatalog.TrimUnused(protectedIds, force: false);
+            }
         }
 
         private void OnDestroy()
@@ -359,7 +401,10 @@ namespace VillaDelChef.Managers
             GameEvents.OnCustomerLeft -= HandleCustomerLeft;
             GameEvents.OnCustomerServed -= HandleCustomerServed;
             if (RestaurantOperatingManager.Instance != null)
+            {
                 RestaurantOperatingManager.Instance.OnOperatingStateChanged -= HandleOperatingStateChanged;
+                RestaurantOperatingManager.Instance.OnOperatingPhaseChanged -= HandleOperatingPhaseChanged;
+            }
             if (restoreRoutine != null)
             {
                 StopCoroutine(restoreRoutine);
@@ -375,29 +420,30 @@ namespace VillaDelChef.Managers
 
         private void HandleCustomerServed(object customerObj, bool satisfied)
         {
-            if (satisfied && Save.SaveManager.Instance != null && Save.SaveManager.Instance.SaveData != null)
+            if (!satisfied) return;
+            var manager = Save.SaveManager.Instance;
+            if (manager == null || manager.SaveData == null) return;
+
+            var saveData = manager.SaveData;
+            saveData.customersServedTotal++;
+            var hired = UI.HelperIntroDialogUI.HasHiredHelper(saveData);
+            if (hired && !saveData.helperIntroTriggered)
             {
-                var saveData = Save.SaveManager.Instance.SaveData;
-                saveData.customersServedTotal++;
-                if (UI.HelperIntroDialogUI.HasHiredHelper(saveData))
-                {
-                    if (!saveData.helperIntroTriggered)
-                    {
-                        saveData.helperIntroTriggered = true;
-                        saveData.helperSelectionSkipped = false;
-                    }
-                    Save.SaveManager.Instance.SaveGame();
-                    return;
-                }
-
-                Save.SaveManager.Instance.SaveGame();
-
-                if (saveData.customersServedTotal >= helperIntroCustomersRequired &&
-                    !saveData.helperIntroTriggered)
-                {
-                    UI.HelperIntroDialogUI.ShowIfAvailable();
-                }
+                saveData.helperIntroTriggered = true;
+                saveData.helperSelectionSkipped = false;
+                manager.SaveGame();
+                return;
             }
+
+            bool invite = !hired && !saveData.helperIntroTriggered &&
+                          saveData.customersServedTotal >= helperIntroCustomersRequired;
+            manager.MarkDirty();
+            if (invite && saveData.customersServedTotal == helperIntroCustomersRequired)
+                manager.SaveGame();
+            else
+                manager.RequestSaveSoon("cliente_atendido");
+
+            if (invite) UI.HelperIntroDialogUI.ShowIfAvailable();
         }
 
         /// <summary>
@@ -435,6 +481,8 @@ namespace VillaDelChef.Managers
                 float clockWaitFactor = Mathf.Clamp(1f / Mathf.Max(0.1f, clockInflow), 0.5f, 2.5f);
                 float waitTime = Random.Range(minSpawnInterval, maxSpawnInterval) * repMultiplier * frenzyMult * clockWaitFactor;
                 yield return new WaitForSeconds(waitTime);
+                // Pausa de lectura del tutorial: no llegan clientes nuevos mientras el cartel espera Siguiente.
+                while (VillaDelChef.Managers.TutorialManager.IsAwaitingAcknowledge) yield return null;
 
                 bool isOpen = RestaurantOperatingManager.Instance != null && RestaurantOperatingManager.Instance.IsOpen;
                 if (!isOpen && RestaurantOperatingManager.Instance == null)
@@ -509,8 +557,26 @@ namespace VillaDelChef.Managers
 
         public CharacterSO SelectEligibleFriendAppearance()
         {
-            var eligible = GetEligibleFriends();
-            return eligible.Count > 0 ? eligible[Random.Range(0, eligible.Count)] : null;
+            if (availableFriends != null && availableFriends.Count > 0)
+            {
+                var eligible = GetEligibleFriends();
+                return eligible.Count > 0 ? eligible[Random.Range(0, eligible.Count)] : null;
+            }
+
+            var candidateIds = GetEligibleFriendIds();
+            while (candidateIds.Count > 0)
+            {
+                int idx = Random.Range(0, candidateIds.Count);
+                string id = candidateIds[idx];
+                candidateIds.RemoveAt(idx);
+
+                CharacterSO ch = VillaDelChef.Characters.CharacterCatalog.Load(id);
+                if (IsEligibleCustomerAppearance(ch) && !IsFriendCurrentlyCustomer(ch.characterID))
+                {
+                    return ch;
+                }
+            }
+            return null;
         }
 
         // Las llegadas y la carga de comandas deben excluir las mismas identidades.
@@ -545,22 +611,49 @@ namespace VillaDelChef.Managers
             return character.GetAnimator(CharacterOutfit.Normal, false) != null;
         }
 
-        private List<CharacterSO> GetEligibleFriends()
+        private List<string> GetEligibleFriendIds()
         {
-            if (availableFriends == null || availableFriends.Count == 0)
-            {
-                availableFriends = new List<CharacterSO>(Resources.LoadAll<CharacterSO>("Characters"));
-            }
-
-            var eligible = new List<CharacterSO>();
-            if (availableFriends == null || availableFriends.Count == 0) return eligible;
+            var ids = VillaDelChef.Characters.CharacterCatalog.GetIds(VillaDelChef.Characters.CharacterFilter.Customer);
+            var eligibleIds = new List<string>(ids.Count);
+            if (ids.Count == 0) return eligibleIds;
 
             var manager = Save.SaveManager.Instance;
             var excluded = GetExcludedDinerIdentities(manager != null ? manager.CurrentSave : null);
+            var seen = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
 
-            var identities = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
-            foreach (var c in availableFriends)
+            foreach (var id in ids)
             {
+                if (string.IsNullOrEmpty(id)) continue;
+                if (excluded.Contains(id)) continue;
+                if (IsFriendCurrentlyCustomer(id) || !seen.Add(id)) continue;
+                eligibleIds.Add(id);
+            }
+            return eligibleIds;
+        }
+
+        private List<CharacterSO> GetEligibleFriends()
+        {
+            var eligible = new List<CharacterSO>();
+            var manager = Save.SaveManager.Instance;
+            var excluded = GetExcludedDinerIdentities(manager != null ? manager.CurrentSave : null);
+            var identities = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+
+            if (availableFriends != null && availableFriends.Count > 0)
+            {
+                foreach (var c in availableFriends)
+                {
+                    if (!IsEligibleCustomerAppearance(c)) continue;
+                    if (VillaDelChef.Characters.TemporarilyDisabledCharacters.IsDisabled(c.characterID)) continue;
+                    if (excluded.Contains(c.characterID)) continue;
+                    if (IsFriendCurrentlyCustomer(c.characterID) || !identities.Add(c.characterID)) continue;
+                    eligible.Add(c);
+                }
+                return eligible;
+            }
+
+            foreach (var id in GetEligibleFriendIds())
+            {
+                var c = VillaDelChef.Characters.CharacterCatalog.Load(id);
                 if (!IsEligibleCustomerAppearance(c)) continue;
                 if (excluded.Contains(c.characterID)) continue;
                 if (IsFriendCurrentlyCustomer(c.characterID) || !identities.Add(c.characterID)) continue;
@@ -679,60 +772,117 @@ namespace VillaDelChef.Managers
                 partySize > CustomerPartyController.MaxPartySize ||
                 !CanAdmitCustomers(partySize) ||
                 !EnsureCustomerTypes()) return false;
-            var friends = GetEligibleFriends();
-            if (friends.Count < partySize) return false;
-
             var selectedFriends = new List<CharacterSO>();
 
-            // AFINIDAD_ROMANCE: para grupos de 2, priorizar parejas Enamorados o Pareja
-            // (afinidad >= 90) para que cenan juntas. Se elige el par con mayor afinidad.
-            int enamoredIdxA = -1, enamoredIdxB = -1;
-            if (partySize == 2 && friends.Count >= 2 && VillaDelChef.Save.CharacterAffinityService.Instance != null)
+            if (availableFriends != null && availableFriends.Count > 0)
             {
-                var affinity = VillaDelChef.Save.CharacterAffinityService.Instance;
-                int bestScore = int.MinValue;
-                for (int i = 0; i < friends.Count; i++)
+                var friends = GetEligibleFriends();
+                if (friends.Count < partySize) return false;
+
+                // AFINIDAD_ROMANCE: para grupos de 2, priorizar parejas Enamorados o Pareja
+                // (afinidad >= 90) para que cenan juntas. Se elige el par con mayor afinidad.
+                int enamoredIdxA = -1, enamoredIdxB = -1;
+                if (partySize == 2 && friends.Count >= 2 && VillaDelChef.Save.CharacterAffinityService.Instance != null)
                 {
-                    var fa = friends[i];
-                    if (fa == null || string.IsNullOrEmpty(fa.characterID)) continue;
-                    for (int j = i + 1; j < friends.Count; j++)
+                    var affinity = VillaDelChef.Save.CharacterAffinityService.Instance;
+                    int bestScore = int.MinValue;
+                    for (int i = 0; i < friends.Count; i++)
                     {
-                        var fb = friends[j];
-                        if (fb == null || string.IsNullOrEmpty(fb.characterID)) continue;
-                        int score = affinity.GetAffinity(fa.characterID, fb.characterID);
-                        // Stage Enamorados (90..99) o Pareja (100).
-                        if (score >= 90 && score > bestScore)
+                        var fa = friends[i];
+                        if (fa == null || string.IsNullOrEmpty(fa.characterID)) continue;
+                        for (int j = i + 1; j < friends.Count; j++)
                         {
-                            bestScore = score;
-                            enamoredIdxA = i;
-                            enamoredIdxB = j;
+                            var fb = friends[j];
+                            if (fb == null || string.IsNullOrEmpty(fb.characterID)) continue;
+                            int score = affinity.GetAffinity(fa.characterID, fb.characterID);
+                            // Stage Enamorados (90..99) o Pareja (100).
+                            if (score >= 90 && score > bestScore)
+                            {
+                                bestScore = score;
+                                enamoredIdxA = i;
+                                enamoredIdxB = j;
+                            }
                         }
                     }
                 }
-            }
 
-            if (enamoredIdxA >= 0 && enamoredIdxB >= 0)
-            {
-                selectedFriends.Add(friends[enamoredIdxA]);
-                selectedFriends.Add(friends[enamoredIdxB]);
-                // Remover el índice mayor primero para no invalidar el menor.
-                if (enamoredIdxB > enamoredIdxA)
+                if (enamoredIdxA >= 0 && enamoredIdxB >= 0)
                 {
-                    friends.RemoveAt(enamoredIdxB);
-                    friends.RemoveAt(enamoredIdxA);
+                    selectedFriends.Add(friends[enamoredIdxA]);
+                    selectedFriends.Add(friends[enamoredIdxB]);
+                    // Remover el índice mayor primero para no invalidar el menor.
+                    if (enamoredIdxB > enamoredIdxA)
+                    {
+                        friends.RemoveAt(enamoredIdxB);
+                        friends.RemoveAt(enamoredIdxA);
+                    }
+                    else
+                    {
+                        friends.RemoveAt(enamoredIdxA);
+                        friends.RemoveAt(enamoredIdxB);
+                    }
                 }
-                else
+
+                for (int i = selectedFriends.Count; i < partySize; i++)
                 {
-                    friends.RemoveAt(enamoredIdxA);
-                    friends.RemoveAt(enamoredIdxB);
+                    int index = Random.Range(0, friends.Count);
+                    selectedFriends.Add(friends[index]);
+                    friends.RemoveAt(index);
                 }
             }
-
-            for (int i = selectedFriends.Count; i < partySize; i++)
+            else
             {
-                int index = Random.Range(0, friends.Count);
-                selectedFriends.Add(friends[index]);
-                friends.RemoveAt(index);
+                var candidateIds = GetEligibleFriendIds();
+                if (candidateIds.Count < partySize) return false;
+
+                if (partySize == 2 && candidateIds.Count >= 2 && VillaDelChef.Save.CharacterAffinityService.Instance != null)
+                {
+                    var affinity = VillaDelChef.Save.CharacterAffinityService.Instance;
+                    int bestScore = int.MinValue;
+                    string bestA = null, bestB = null;
+                    for (int i = 0; i < candidateIds.Count; i++)
+                    {
+                        for (int j = i + 1; j < candidateIds.Count; j++)
+                        {
+                            int score = affinity.GetAffinity(candidateIds[i], candidateIds[j]);
+                            if (score >= 90 && score > bestScore)
+                            {
+                                bestScore = score;
+                                bestA = candidateIds[i];
+                                bestB = candidateIds[j];
+                            }
+                        }
+                    }
+
+                    if (bestA != null && bestB != null)
+                    {
+                        var fa = VillaDelChef.Characters.CharacterCatalog.Load(bestA);
+                        var fb = VillaDelChef.Characters.CharacterCatalog.Load(bestB);
+                        if (IsEligibleCustomerAppearance(fa) && IsEligibleCustomerAppearance(fb) &&
+                            !IsFriendCurrentlyCustomer(fa.characterID) && !IsFriendCurrentlyCustomer(fb.characterID))
+                        {
+                            selectedFriends.Add(fa);
+                            selectedFriends.Add(fb);
+                            candidateIds.Remove(bestA);
+                            candidateIds.Remove(bestB);
+                        }
+                    }
+                }
+
+                while (selectedFriends.Count < partySize && candidateIds.Count > 0)
+                {
+                    int index = Random.Range(0, candidateIds.Count);
+                    string id = candidateIds[index];
+                    candidateIds.RemoveAt(index);
+
+                    var ch = VillaDelChef.Characters.CharacterCatalog.Load(id);
+                    if (IsEligibleCustomerAppearance(ch) && !IsFriendCurrentlyCustomer(ch.characterID))
+                    {
+                        selectedFriends.Add(ch);
+                    }
+                }
+
+                if (selectedFriends.Count < partySize) return false;
             }
 
             var selectedTypes = SelectPartyTypes(selectedFriends);
@@ -778,8 +928,122 @@ namespace VillaDelChef.Managers
             CustomerController c = customerObj as CustomerController;
             if (c != null)
             {
+                string releasedId = GetCustomerCharacterId(c);
                 activeCustomers.Remove(c);
+                ReleaseCustomerCharacterIfUnused(releasedId);
             }
+        }
+
+        public void NotifyCustomerRemoved(CustomerController customer, string releasedCharacterId)
+        {
+            if (customer != null)
+            {
+                activeCustomers.Remove(customer);
+            }
+            ReleaseCustomerCharacterIfUnused(releasedCharacterId);
+        }
+
+        public void ReleaseCustomerCharacterIfUnused(string characterId, bool forceTrim = false)
+        {
+            HashSet<string> protectedIds = CollectProtectedCharacterIds();
+            if (!string.IsNullOrWhiteSpace(characterId))
+            {
+                string normalized = characterId.Trim();
+                if (!protectedIds.Contains(normalized))
+                {
+                    VillaDelChef.Characters.CharacterCatalog.Release(normalized);
+                }
+            }
+            VillaDelChef.Characters.CharacterCatalog.TrimUnused(protectedIds, force: forceTrim);
+        }
+
+        public bool TrimUnusedCharacterCache(bool force = false)
+        {
+            HashSet<string> protectedIds = CollectProtectedCharacterIds();
+            return VillaDelChef.Characters.CharacterCatalog.TrimUnused(protectedIds, force: force);
+        }
+
+        public HashSet<string> CollectProtectedCharacterIds()
+        {
+            var protectedIds = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+
+            if (activeCustomers != null)
+            {
+                for (int i = 0; i < activeCustomers.Count; i++)
+                {
+                    CustomerController active = activeCustomers[i];
+                    if (active == null || !active.gameObject.activeInHierarchy) continue;
+                    AddCharacterIdentity(protectedIds, active.characterAppearance);
+                }
+            }
+
+            var saveManager = Save.SaveManager.Instance;
+            Save.SaveData save = saveManager != null ? saveManager.CurrentSave : null;
+            if (save != null)
+            {
+                if (!string.IsNullOrWhiteSpace(save.selectedPlayerCharacterID))
+                {
+                    protectedIds.Add(save.selectedPlayerCharacterID.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(save.selectedHelperCharacterID))
+                {
+                    protectedIds.Add(save.selectedHelperCharacterID.Trim());
+                }
+            }
+
+            var player = VillaDelChef.Characters.PlayerController.Instance;
+            if (player != null)
+            {
+                var playerAppearance = player.GetComponent<VillaDelChef.Characters.CharacterAppearanceController>();
+                if (playerAppearance != null)
+                {
+                    AddCharacterIdentity(protectedIds, playerAppearance.CurrentCharacter);
+                }
+            }
+
+            var workerManager = WorkerManager.Instance;
+            if (workerManager != null && workerManager.activeWorkers != null)
+            {
+                for (int i = 0; i < workerManager.activeWorkers.Count; i++)
+                {
+                    var worker = workerManager.activeWorkers[i];
+                    if (worker == null || !worker.isActiveAndEnabled) continue;
+
+                    var workerAppearance = worker.GetComponent<VillaDelChef.Characters.CharacterAppearanceController>();
+                    if (workerAppearance != null)
+                    {
+                        AddCharacterIdentity(protectedIds, workerAppearance.CurrentCharacter);
+                    }
+
+                    if (worker.workerData != null && !string.IsNullOrWhiteSpace(worker.workerData.workerID))
+                    {
+                        string workerId = worker.workerData.workerID.Trim();
+                        const string WorkerPrefix = "worker_";
+                        if (workerId.StartsWith(WorkerPrefix, System.StringComparison.OrdinalIgnoreCase))
+                        {
+                            string charId = workerId.Substring(WorkerPrefix.Length).Trim();
+                            if (!string.IsNullOrEmpty(charId)) protectedIds.Add(charId);
+                        }
+                    }
+                }
+            }
+
+            return protectedIds;
+        }
+
+        private static string GetCustomerCharacterId(CustomerController customer)
+        {
+            if (customer == null || customer.characterAppearance == null) return null;
+            return !string.IsNullOrWhiteSpace(customer.characterAppearance.characterID)
+                ? customer.characterAppearance.characterID.Trim()
+                : customer.characterAppearance.name;
+        }
+
+        private static void AddCharacterIdentity(HashSet<string> ids, CharacterSO character)
+        {
+            if (ids == null || character == null) return;
+            if (!string.IsNullOrWhiteSpace(character.characterID)) ids.Add(character.characterID.Trim());
+            if (!string.IsNullOrWhiteSpace(character.name)) ids.Add(character.name.Trim());
         }
 
         private List<CustomerSO> SelectPartyTypes(List<CharacterSO> selectedFriends)

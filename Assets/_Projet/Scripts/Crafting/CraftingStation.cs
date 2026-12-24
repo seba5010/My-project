@@ -244,14 +244,16 @@ namespace VillaDelChef.Crafting
         internal bool CollectCraftedItemImmediate()
         {
             if (currentState != CraftingState.ReadyToCollect || currentRecipe == null || currentRecipe.outputKind!=CraftOutputKind.Ingredient || InventoryManager.Instance==null) return false;
+            IngredientSO result = currentRecipe.resultIngredient;
+            int amount = currentRecipe.resultAmount;
+            if (result == null || amount <= 0 || string.IsNullOrWhiteSpace(result.ingredientID)) return false;
+            if (InventoryManager.Instance.GetItemCount(result.ingredientID) > int.MaxValue - amount) return false;
 
             // F09: Guardar variables locales y resetear estado a Idle PRIMERO,
             // antes de que cualquier listener o guardado síncrono pueda duplicar la recolección
             CraftingRecipeSO recipe = currentRecipe;
-            int amount = recipe.resultAmount;
             string recipeName = recipe.recipeName;
             int xp = recipe.experienceReward;
-            IngredientSO result = recipe.resultIngredient;
             string craftId = recipe.craftID;
 
             currentRecipe = null;
@@ -262,9 +264,9 @@ namespace VillaDelChef.Crafting
             craftFinishTimestampUTC = 0;
             UpdateVisuals();
 
-            if (InventoryManager.Instance != null && result != null)
+            if (!InventoryManager.Instance.AddItem(result.ingredientID, amount, out int added) || added != amount)
             {
-                InventoryManager.Instance.AddItem(result.ingredientID, amount);
+                if (added > 0) InventoryManager.Instance.RemoveItem(result.ingredientID, added);
             }
 
             if (ProgressionManager.Instance != null && xp > 0)

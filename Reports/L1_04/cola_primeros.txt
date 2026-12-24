@@ -1,0 +1,2 @@
+01:03 inicia AUDIT_PRIMEROS_10_MIN intento 1
+01:16 termina AUDIT_PRIMEROS_10_MIN (exit=0)

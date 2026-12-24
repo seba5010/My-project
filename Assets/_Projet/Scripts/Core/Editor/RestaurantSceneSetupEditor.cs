@@ -2332,7 +2332,7 @@ namespace VillaDelChef.EditorTools
                 var wc = workerGO.AddComponent<Workers.WorkerController>();
                 wc.workerData = Resources.Load<WorkerSO>("Workers/worker_tomas") ?? ScriptableObject.CreateInstance<WorkerSO>();
                 wc.workerData.workerID = "worker_tomas";
-                wc.workerData.workerName = "Tomas el Ayudante";
+                wc.workerData.workerName = "Tomás el Ayudante";
                 wc.workerData.characterSprite = workerSprite;
                 workerGO.AddComponent<Characters.CharacterAppearanceController>();
             }

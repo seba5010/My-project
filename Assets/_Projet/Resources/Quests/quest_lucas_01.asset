@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 286a88dd6b5dd3f428e891c97f6d6b59, type: 3}
   targetID: table_bistro_small
   requiredAmount: 1
-  rewardCoins: 130
+  rewardCoins: 13500
   rewardXP: 40
   rewardReputation: 3
   storySpeakerName: Lucas

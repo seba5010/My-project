@@ -56,6 +56,7 @@ namespace VillaDelChef.Narrative.V8
         public bool SpeakersAreNearAndVisible;
         public bool IsGameplayBlocked;
         public string EventSessionId; // orderId, partyId o sesión ambiental; jamás un nombre de persona.
+        public string DishName;       // opcional: plato pedido, para personalizar las respuestas del chat.
     }
 
     public sealed class V8SpokenTurn

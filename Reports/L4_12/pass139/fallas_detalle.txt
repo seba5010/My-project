@@ -1,0 +1,99 @@
+VillaDelChef.EditorTests.ArranqueEscenasEditModeTests.AudioManager_SecondInstance_DestroysDuplicateAndKeepsSingleInstance
+  Expected: same as <null>
+  But was:  <AudioManager (VillaDelChef.Managers.AudioManager)>
+
+at VillaDelChef.EditorTests.ArranqueEscenasEditModeTests.AudioManager_SecondInstance_DestroysDuplicateAndKeepsSingleInstance () [0x0004b] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\ArranqueEscenasEditModeTests.cs:112
+
+----
+VillaDelChef.EditorTests.ArranqueEscenasEditModeTests.EconomyManager_SecondInstance_DestroysDuplicate
+Unhandled log message: '[Error] EconomyManager_Second: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.Economy.EconomyManager:Awake () (at Assets/_Projet/Scripts/Economy/EconomyManager.cs:166)
+System.Reflection.MethodBase:Invoke (object,object[])
+VillaDelChef.EditorTests.ArranqueEscenasEditModeTests:InvokeLifecycle (object,string,object[]) (at Assets/_Projet/Scripts/Core/Editor/ArranqueEscenasEditModeTests.cs:49)
+VillaDelChef.EditorTests.ArranqueEscenasEditModeTests:EconomyManager_SecondInstance_DestroysDuplicate () (at Assets/_Projet/Scripts/Core/Editor/ArranqueEscenasEditModeTests.cs:125)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+
+----
+VillaDelChef.EditorTests.GamepadEditModeTests.SimulatedGamepad_ButtonB_RoutesBackViaEscapeRouter_AndDoesNotOpenPause
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.GamepadEditModeTests.SimulatedGamepad_ButtonB_RoutesBackViaEscapeRouter_AndDoesNotOpenPause () [0x00041] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\GamepadEditModeTests.cs:165
+
+----
+VillaDelChef.EditorTests.GamepadEditModeTests.SimulatedGamepad_StartAndNorth_OpenPauseAndTogglePhone
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.GamepadEditModeTests.SimulatedGamepad_StartAndNorth_OpenPauseAndTogglePhone () [0x000a2] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\GamepadEditModeTests.cs:196
+
+----
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests.CierreConClientesYAyudante_SinEstadosHuerfanos
+SetUp : Unhandled log message: '[Error] InventoryManager: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.Inventory.InventoryManager:Awake () (at Assets/_Projet/Scripts/Inventory/InventoryManager.cs:30)
+System.Reflection.MethodBase:Invoke (object,object[])
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:InvokeLifecycle (object,string) (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:92)
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:SetUp () (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:140)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+
+----
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests.EstadisticasDelDia_CuadranConOroGanadoYPropinas
+SetUp : Unhandled log message: '[Error] InventoryManager: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.Inventory.InventoryManager:Awake () (at Assets/_Projet/Scripts/Inventory/InventoryManager.cs:30)
+System.Reflection.MethodBase:Invoke (object,object[])
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:InvokeLifecycle (object,string) (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:92)
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:SetUp () (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:140)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+
+----
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests.JornadaCompleta_AperturaLlegadaPedidoCoccionEntregaPagoSalidaCierreYResumen
+SetUp : Unhandled log message: '[Error] InventoryManager: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.Inventory.InventoryManager:Awake () (at Assets/_Projet/Scripts/Inventory/InventoryManager.cs:30)
+System.Reflection.MethodBase:Invoke (object,object[])
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:InvokeLifecycle (object,string) (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:92)
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:SetUp () (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:140)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+
+----
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests.Nivel1y2_LimiteMaximoDosClientesSimultaneos
+SetUp : Unhandled log message: '[Error] InventoryManager: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Object:Destroy (UnityEngine.Object)
+VillaDelChef.Inventory.InventoryManager:Awake () (at Assets/_Projet/Scripts/Inventory/InventoryManager.cs:30)
+System.Reflection.MethodBase:Invoke (object,object[])
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:InvokeLifecycle (object,string) (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:92)
+VillaDelChef.EditorTests.JornadaCompletaEditModeTests:SetUp () (at Assets/_Projet/Scripts/Core/Editor/JornadaCompletaEditModeTests.cs:140)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+
+----

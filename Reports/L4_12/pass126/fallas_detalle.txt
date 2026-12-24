@@ -1,0 +1,26 @@
+VillaDelChef.EditorTests.InventarioRefriEditModeTests.InventoryUI_MutualExclusion_Phone_OrderBoard_And_CookStation
+    OrderBoardUI debe cerrarse al abrir InventoryUI.
+  Expected: False
+  But was:  True
+
+VillaDelChef.EditorTests.PanelPersonalEditModeTests.CloseByEscapeRouter_Dimmer_AndOnDisable_NeverLeavesHudBlocker
+    OnDisable debe cerrar menuRoot.
+  Expected: False
+  But was:  True
+
+VillaDelChef.EditorTests.PanelPersonalEditModeTests.Coexistence_BlockedByPauseBuildPhoneKitchen_AndClosesSiblingHudPanels
+    Activar modo construcción debe cerrar StaffMenuUI.
+  Expected: False
+  But was:  True
+
+VillaDelChef.EditorTests.RecetasMaestriaEditModeTests.T3_ClientMenu_HidesApplianceRecipesWithoutAppliance_AndShowsWhenPlaced
+    Expected: True
+  But was:  False
+
+VillaDelChef.EditorTests.ReglasConstruccionEditModeTests.MovingAndSelling_LeaveNoPhantomOccupiedCells
+    Expected: not null
+  But was:  null
+
+VillaDelChef.EditorTests.ReglasConstruccionEditModeTests.Section46_ChairsLinkToNearestTableUpToCapacity_AndUnlinkOnMoveOrSell
+    Expected: not null
+  But was:  null

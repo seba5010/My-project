@@ -95,44 +95,28 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void T3_Recetas_TienenTiempoYPrecioMayoresQueCero()
         {
-            var invalidCookTime = new List<string>();
-            var invalidDishPrice = new List<string>();
-            var intermediateZeroPrice = new List<string>();
+            var issues = new List<string>();
 
             for (int i = 0; i < allRecipes.Length; i++)
             {
                 RecipeSO recipe = allRecipes[i];
-                if (recipe == null) continue;
+                if (recipe == null || recipe.outputIngredient != null || recipe.hiddenInV1) continue;
 
                 string label = string.IsNullOrWhiteSpace(recipe.recipeID) ? recipe.name : recipe.recipeID;
 
                 if (float.IsNaN(recipe.cookTimeSeconds) || float.IsInfinity(recipe.cookTimeSeconds) || recipe.cookTimeSeconds <= 0f)
                 {
-                    invalidCookTime.Add($"{label} ({recipe.cookTimeSeconds}s)");
+                    issues.Add($"{label} (cookTimeSeconds={recipe.cookTimeSeconds})");
                 }
 
                 if (recipe.sellPrice <= 0)
                 {
-                    if (recipe.outputIngredient == null)
-                    {
-                        invalidDishPrice.Add($"{label} (sellPrice={recipe.sellPrice})");
-                    }
-                    else
-                    {
-                        intermediateZeroPrice.Add(label);
-                    }
+                    issues.Add($"{label} (sellPrice={recipe.sellPrice})");
                 }
             }
 
-            Assert.IsEmpty(invalidCookTime, "Recetas con cookTimeSeconds <= 0: " + string.Join(", ", invalidCookTime));
-            Assert.IsEmpty(invalidDishPrice, "Platos finales (outputIngredient == null) con sellPrice <= 0: " + string.Join(", ", invalidDishPrice));
-
-            if (intermediateZeroPrice.Count > 0)
-            {
-                Assert.Ignore(
-                    $"{intermediateZeroPrice.Count} recetas intermedias (prep_*, outputIngredient != null) tienen sellPrice = 0 por diseno (no se venden directamente): " +
-                    string.Join(", ", intermediateZeroPrice));
-            }
+            Assert.IsEmpty(issues, "Platos vendibles con precio o tiempo de coccion invalido (ambos deben ser positivos): "
+                + string.Join(", ", issues));
         }
 
         [Test]

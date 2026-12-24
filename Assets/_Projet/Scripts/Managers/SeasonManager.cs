@@ -306,7 +306,7 @@ namespace VillaDelChef.Managers
             Camera mainCam = VillaDelChef.Core.MainCameraCache.Get();
             if (mainCam != null)
             {
-                mainCam.backgroundColor = currentSeason.skyColor;
+                VillaDelChef.Environment.DayNightVisualController.PaintSky(mainCam, currentSeason.skyColor);
             }
 
             // Configurar luz direccional

@@ -313,7 +313,7 @@ namespace VillaDelChef.Managers
 
             currentMiraclePoints -= miracle.miraclePointsCost;
             unlockedMiracles.Add(miracleID);
-            OnMiraclePointsChanged?.Invoke(currentMiraclePoints);
+            GameEvents.SafeInvokeAction(OnMiraclePointsChanged, currentMiraclePoints, nameof(OnMiraclePointsChanged));
             SaveMiracleData();
             Debug.Log($"[MiracleManager] Milagro desbloqueado: {miracle.miracleName}");
             return true;
@@ -339,7 +339,7 @@ namespace VillaDelChef.Managers
                 unlockedMiracles.Add(miracle.miracleID);
                 newlyUnlocked.Add(miracle.miracleID);
                 Debug.Log($"[MiracleManager] Milagro desbloqueado por hazaña: {miracle.miracleName}");
-                OnMiracleUnlocked?.Invoke(miracle);
+                GameEvents.SafeInvokeAction(OnMiracleUnlocked, miracle, nameof(OnMiracleUnlocked));
             }
 
             if (newlyUnlocked.Count > 0)
@@ -369,7 +369,7 @@ namespace VillaDelChef.Managers
         public void AddMiraclePoints(int amount)
         {
             currentMiraclePoints += amount;
-            OnMiraclePointsChanged?.Invoke(currentMiraclePoints);
+            GameEvents.SafeInvokeAction(OnMiraclePointsChanged, currentMiraclePoints, nameof(OnMiraclePointsChanged));
             SaveMiracleData();
         }
 
@@ -437,7 +437,7 @@ namespace VillaDelChef.Managers
 
             equippedMiracleID = miracleID;
             SaveMiracleData();
-            OnMiracleEquipped?.Invoke(miracle);
+            GameEvents.SafeInvokeAction(OnMiracleEquipped, miracle, nameof(OnMiracleEquipped));
             return true;
         }
 
@@ -447,7 +447,7 @@ namespace VillaDelChef.Managers
             var prevMiracle = FindMiracle(equippedMiracleID);
             equippedMiracleID = "";
             SaveMiracleData();
-            if (prevMiracle != null) OnMiracleUnequipped?.Invoke(prevMiracle);
+            if (prevMiracle != null) GameEvents.SafeInvokeAction(OnMiracleUnequipped, prevMiracle, nameof(OnMiracleUnequipped));
         }
 
         public MiracleSO GetEquippedMiracle() => FindMiracle(equippedMiracleID);

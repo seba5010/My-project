@@ -1,0 +1,7 @@
+VillaDelChef.EditorTests.CoccionEstadosEditModeTests.GuardarYRecargar_ConEstacionCocinandoYLista_NoDuplicaNiPierdePlato
+  Expected: 1
+  But was:  0
+
+at VillaDelChef.EditorTests.CoccionEstadosEditModeTests.GuardarYRecargar_ConEstacionCocinandoYLista_NoDuplicaNiPierdePlato () [0x00183] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\CoccionEstadosEditModeTests.cs:423
+
+----

@@ -235,11 +235,8 @@ namespace VillaDelChef.Environment
                                        : Resources.Load<Sprite>("Decorations/light_halo_warm"));
                 }
 
-                Shader unlit = (Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") is var shaderRef && shaderRef != null ? shaderRef : Shader.Find("Sprites/Default"));
-                if (unlit != null)
-                {
-                    haloRenderer.sharedMaterial = new Material(unlit) { hideFlags = HideFlags.HideAndDontSave };
-                }
+                var unlit = VillaDelChef.Environment.DayNightVisualController.SharedUnlitSpriteMaterial;
+                if (unlit != null) haloRenderer.sharedMaterial = unlit;
                 _haloVisualConfigured = true;
             }
 

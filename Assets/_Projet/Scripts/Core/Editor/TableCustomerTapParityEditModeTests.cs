@@ -129,6 +129,7 @@ namespace VillaDelChef.Core.Editor
         {
             _table.currentCustomer = _customer;
             _customer.currentState = CustomerState.WaitingForOrderTaking;
+            _table.needsCleaning = true;
             _table.StartCleaning();
             _table.SetPlayerFocus(20f);
 
@@ -348,8 +349,8 @@ namespace VillaDelChef.Core.Editor
             helperCollider.size = new Vector2(0.2f, 0.2f);
             _spawnedObjects.Add(helperGO);
 
-            // Forzar IsHelper=true sin inicializar WorkerController real.
-            object fakeWorker = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(WorkerController));
+            // Forzar IsHelper=true con WorkerController real (Awake/Start no corren en EditMode).
+            var fakeWorker = helperGO.AddComponent<WorkerController>();
             SetPrivateField(helperActor, "worker", fakeWorker);
             PropertyInfo isHelperProp = typeof(KitchenActor).GetProperty("IsHelper", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
             Assert.NotNull(isHelperProp, "KitchenActor.IsHelper debe existir.");

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using VillaDelChef.Core;
+using VillaDelChef.Economy;
 using VillaDelChef.Save;
 
 namespace VillaDelChef.Managers
@@ -19,15 +20,22 @@ namespace VillaDelChef.Managers
         [Header("State")]
         [SerializeField] private bool isOpen = false;
 
+        [SerializeField, Min(1f)] private float closingMinutes = 20f;
+        [SerializeField, Min(1f)] private float exitGraceSeconds = 15f;
+        private float closingElapsed;
+        private bool exitsRequested;
+
         private int lastPersistFrame = -1;
         private bool serviceCloseCompleted;
         private bool awaitingWaitingDinersRestore;
         private float awaitingWaitingDinersRestoreSince = -1f;
+        private SaveManager boundSaveManager;
         public const float WaitingDinersRestoreTimeoutSeconds = 10f;
 
         public bool IsOpen => isOpen;
         public RestaurantOperatingState State { get; private set; } = RestaurantOperatingState.Closed;
         public bool IsAwaitingWaitingDinersRestore => awaitingWaitingDinersRestore;
+        public bool IsForcingClosingExits => exitsRequested;
 
         public event Action<bool> OnOperatingStateChanged;
         public event Action<RestaurantOperatingState> OnOperatingPhaseChanged;
@@ -52,30 +60,65 @@ namespace VillaDelChef.Managers
             {
                 GameEvents.OnCustomerLeft -= HandleCustomerLeft;
                 GameEvents.OnCustomerLeft += HandleCustomerLeft;
+                BindSaveManager();
             }
         }
 
         private void OnDisable()
         {
             GameEvents.OnCustomerLeft -= HandleCustomerLeft;
+            UnbindSaveManager();
         }
 
         private void OnDestroy()
         {
+            UnbindSaveManager();
             if (Instance == this) Instance = null;
+        }
+
+        private void BindSaveManager()
+        {
+            SaveManager save = SaveManager.ExistingInstance ?? SaveManager.Instance;
+            if (boundSaveManager == save) return;
+            UnbindSaveManager();
+            boundSaveManager = save;
+            if (boundSaveManager != null)
+            {
+                boundSaveManager.OnLoadGame += HandleSaveLoaded;
+            }
+        }
+
+        private void UnbindSaveManager()
+        {
+            if (boundSaveManager != null)
+            {
+                boundSaveManager.OnLoadGame -= HandleSaveLoaded;
+                boundSaveManager = null;
+            }
+        }
+
+        private void HandleSaveLoaded(SaveData data)
+        {
+            RestoreFromSave(data);
         }
 
         private void Start()
         {
-            // Cargar estado inicial desde SaveManager si está disponible
-            bool hasPendingWaitingDiners = false;
-            if (SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
-            {
-                isOpen = SaveManager.Instance.SaveData.restaurantOpen;
-                hasPendingWaitingDiners = !isOpen
-                    && SaveManager.Instance.SaveData.waitingDiners != null
-                    && SaveManager.Instance.SaveData.waitingDiners.Count > 0;
-            }
+            BindSaveManager();
+            SaveData data = boundSaveManager != null ? boundSaveManager.SaveData : (SaveManager.Instance != null ? SaveManager.Instance.SaveData : null);
+            RestoreFromSave(data);
+        }
+
+        public void RestoreFromSave(SaveData data)
+        {
+            closingElapsed = 0f;
+            exitsRequested = false;
+            serviceCloseCompleted = false;
+            isOpen = data != null && data.restaurantOpen;
+            bool hasPendingWaitingDiners = !isOpen
+                && data != null
+                && data.waitingDiners != null
+                && data.waitingDiners.Count > 0;
 
             // Si el save trae comensales pendientes de restaurar, arrancar en Closing
             // para no publicar Closed antes de que CustomerManager los recupere.
@@ -90,6 +133,38 @@ namespace VillaDelChef.Managers
 
         private void LateUpdate()
         {
+            TickClosing(Time.deltaTime);
+        }
+
+        private void TickClosing(float seconds)
+        {
+            if (State != RestaurantOperatingState.Closing) return;
+            var customers = CustomerManager.Instance;
+            if (HasActiveCustomers && !customers.IsRestoringWaitingDiners)
+            {
+                // Acumular minutos incluso al cambiar la velocidad del reloj. La salida
+                // usa segundos de simulacion para dar tiempo a recorrer el comedor.
+                var clock = WorldClockManager.Instance;
+                float secondsPerMinute = clock != null && clock.realSecondsPerGameMinute > 0f
+                    ? clock.realSecondsPerGameMinute : WorldClockManager.RealSecondsPerGameMinuteDefault;
+                closingElapsed += exitsRequested ? seconds : seconds / secondsPerMinute;
+                float limit = exitsRequested ? exitGraceSeconds : closingMinutes;
+                if (closingElapsed >= limit)
+                {
+                    bool force = exitsRequested;
+                    closingElapsed = 0f;
+                    exitsRequested = true;
+                    WorkerManager.Instance?.ReleaseAllWorkerReservations();
+                    // OnCustomerLeft modifica la lista y puede completar el cierre.
+                    foreach (var customer in customers.activeCustomers.ToArray())
+                    {
+                        if (State != RestaurantOperatingState.Closing) break;
+                        if (customer == null || !customer.gameObject.activeInHierarchy) continue;
+                        if (force) customer.FinishDeparture();
+                        else customer.RequestClosingExit();
+                    }
+                }
+            }
             // CustomerManager may remove the departing diner after our event callback.
             // Recheck at the end of the frame without interrupting any customer routine.
             CompleteCloseIfEmpty();
@@ -105,6 +180,8 @@ namespace VillaDelChef.Managers
             SetOperatingPhase(RestaurantOperatingState.Opening);
             if (State != RestaurantOperatingState.Opening) return;
             SetOperatingPhase(RestaurantOperatingState.Open);
+            EconomyManager.Instance?.ResetAccounting();
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayServiceSfx(ServiceSfx.RestaurantOpened);
             Debug.Log("[RestaurantOperatingManager] <color=green>¡El restaurante ahora está ABIERTO!</color>");
         }
 
@@ -121,6 +198,7 @@ namespace VillaDelChef.Managers
             awaitingWaitingDinersRestore = false;
             awaitingWaitingDinersRestoreSince = -1f;
             SetOperatingPhase(HasActiveCustomers ? RestaurantOperatingState.Closing : RestaurantOperatingState.Closed);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayServiceSfx(ServiceSfx.RestaurantClosed);
             Debug.Log("[RestaurantOperatingManager] <color=yellow>El restaurante dejó de admitir clientes. Los comensales actuales completarán su ciclo.</color>");
         }
 
@@ -199,6 +277,8 @@ namespace VillaDelChef.Managers
             if (State == phase) return;
             bool nextIsOpen = phase == RestaurantOperatingState.Open;
             bool admissionChanged = isOpen != nextIsOpen;
+            closingElapsed = 0f;
+            exitsRequested = false;
             State = phase;
             if (phase == RestaurantOperatingState.Closed) serviceCloseCompleted = true;
             isOpen = nextIsOpen;

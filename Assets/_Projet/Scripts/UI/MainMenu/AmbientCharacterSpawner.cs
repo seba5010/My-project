@@ -170,9 +170,12 @@ namespace VillaDelChef.UI.MainMenu
         private void LoadAvailableFriends()
         {
             availableFriends.Clear();
-            var all = Resources.LoadAll<CharacterSO>("Characters");
-            foreach (var ch in all)
+            var ids = VillaDelChef.Characters.CharacterCatalog.GetIds(VillaDelChef.Characters.CharacterFilter.All);
+            foreach (var id in ids)
             {
+                if (string.IsNullOrEmpty(id) || string.Equals(id, "juan", System.StringComparison.OrdinalIgnoreCase)) continue;
+                if (VillaDelChef.Characters.TemporarilyDisabledCharacters.IsDisabled(id)) continue; // luis/nikol en revisión (2026-12-24)
+                var ch = VillaDelChef.Characters.CharacterCatalog.Load(id);
                 if (ch == null || ch.characterID == "juan") continue;
 
                 // Tarea A y B: Personajes elegibles para ambientación (canónicos 64 o personalizados verificados)

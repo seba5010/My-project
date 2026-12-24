@@ -83,6 +83,28 @@ namespace VillaDelChef.UI
             LoadPreferences();
         }
 
+        private void OnEnable()
+        {
+            if (!IsMobilePlatform())
+            {
+                gameObject.SetActive(false);
+            }
+        }
+
+        private void OnDisable()
+        {
+            ResetJoystickState();
+        }
+
+        private void Update()
+        {
+            if (UIInputFocusGuard.BlocksWorldMovementAndCamera &&
+                (inputVector.sqrMagnitude > 0f || (joystickKnob != null && joystickKnob.anchoredPosition.sqrMagnitude > 0f)))
+            {
+                ResetJoystickState();
+            }
+        }
+
         private void OnDestroy()
         {
             if (Instance == this) Instance = null;
@@ -129,7 +151,7 @@ namespace VillaDelChef.UI
             StretchToParent(rect);
 
             // Si no hay contenedor de safe area en la escena, el propio root se ajusta.
-            if (safeParent == null)
+            if (safeParent == null && go.GetComponent<SafeAreaFitter>() == null)
             {
                 go.AddComponent<SafeAreaFitter>();
             }
@@ -658,6 +680,16 @@ namespace VillaDelChef.UI
         {
             if (isEditMode) return;
             ResetJoystickState();
+        }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus) ResetJoystickState();
+        }
+
+        private void OnApplicationPause(bool pauseStatus)
+        {
+            if (pauseStatus) ResetJoystickState();
         }
 
         private void ResetJoystickState()

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using VillaDelChef.Core;
 using VillaDelChef.UI;
 
@@ -43,6 +44,30 @@ namespace VillaDelChef.Managers
             if (Instance != null && Instance != this) { Destroy(gameObject); return; }
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+            SceneManager.sceneLoaded += HandleSceneLoaded;
+        }
+
+        private void OnDestroy()
+        {
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+            if (Instance == this) Instance = null;
+        }
+
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (IsNonGameplayMenuOrIntroScene(scene.name))
+            {
+                pendingBanners.Clear();
+                pendingKeys.Clear();
+            }
+        }
+
+        public static bool IsNonGameplayMenuOrIntroScene(string sceneName)
+        {
+            return string.Equals(sceneName, "00_Boot", System.StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(sceneName, "01_MainMenu", System.StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(sceneName, "03_Prologue", System.StringComparison.OrdinalIgnoreCase);
         }
 
         private void Update()
@@ -63,6 +88,7 @@ namespace VillaDelChef.Managers
 
         public static bool CanShowContextualBanner()
         {
+            if (IsNonGameplayMenuOrIntroScene(SceneManager.GetActiveScene().name)) return false;
             if (TutorialManager.Instance != null && TutorialManager.Instance.isTutorialActive) return false;
             if (TutorialUI.Instance != null && TutorialUI.Instance.panelRoot != null && TutorialUI.Instance.panelRoot.activeInHierarchy) return false;
             if (HelperIntroDialogUI.Instance != null && HelperIntroDialogUI.Instance.IsModalVisible) return false;

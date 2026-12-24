@@ -1,0 +1,20 @@
+VillaDelChef.EditorTests.LimpiezaMesasEditModeTests.TodasLasMesasSuciasYSinAyudante_ClientesEsperanOSeVanSinTrabarseEnPuerta
+Expected log did not appear: [Error] Regex: Destroy may not be called from edit mode! Use DestroyImmediate instead\.
+
+----
+VillaDelChef.EditorTests.RutasCocinaEditModeTests.Ayudante_NoSeQuedaAtascadoEnPuertaVaiven_13_6_NiEnPasilloCentral
+  El ayudante debe completar el cruce del pasillo central y la puerta (13,6)
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.RutasCocinaEditModeTests.Ayudante_NoSeQuedaAtascadoEnPuertaVaiven_13_6_NiEnPasilloCentral () [0x00214] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RutasCocinaEditModeTests.cs:287
+
+----
+VillaDelChef.EditorTests.RutasCocinaEditModeTests.MuebleNuevoEnCocina_AyudanteRecalculaRuta_WorkerYKitchenActor
+  WorkerController debe recalcular la ruta cuando se coloca un mueble nuevo
+  Expected: True
+  But was:  False
+
+at VillaDelChef.EditorTests.RutasCocinaEditModeTests.MuebleNuevoEnCocina_AyudanteRecalculaRuta_WorkerYKitchenActor () [0x001c6] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\RutasCocinaEditModeTests.cs:399
+
+----

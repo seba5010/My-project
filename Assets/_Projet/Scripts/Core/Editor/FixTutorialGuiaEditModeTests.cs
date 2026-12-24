@@ -31,6 +31,7 @@ namespace VillaDelChef.EditorTests
         private TutorialTargetIndicator previousIndicator;
         private HUDController previousHud;
         private TutorialUI previousTutorialUI;
+        private List<CookingStation> previousStations;
 
         [SetUp]
         public void SetUp()
@@ -41,6 +42,8 @@ namespace VillaDelChef.EditorTests
             previousIndicator = TutorialTargetIndicator.Instance;
             previousHud = HUDController.Instance;
             previousTutorialUI = TutorialUI.Instance;
+            previousStations = CookingStation.allActiveStations;
+            CookingStation.allActiveStations = new List<CookingStation>();
         }
 
         [TearDown]
@@ -54,6 +57,7 @@ namespace VillaDelChef.EditorTests
                 if (spawnedObjects[i] != null) Object.DestroyImmediate(spawnedObjects[i]);
             }
             spawnedObjects.Clear();
+            CookingStation.allActiveStations = previousStations;
 
             for (int i = spawnedAssets.Count - 1; i >= 0; i--)
             {
@@ -148,6 +152,8 @@ namespace VillaDelChef.EditorTests
             StringAssert.DoesNotContain("CERRADO", receivedMessages[2]);
 
             tm.gameObject.SetActive(false); // Dispara OnDisable
+            typeof(TutorialManager).GetMethod("OnDisable", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.Invoke(tm, null);
             op.CloseRestaurant();
             Assert.AreEqual(3, receivedMessages.Count,
                 "Después de OnDisable no debe seguir recibiendo cambios de RestaurantOperatingManager.");
@@ -180,20 +186,25 @@ namespace VillaDelChef.EditorTests
         {
             CreateOperatingManager(RestaurantOperatingState.Open, true);
 
+            SetStaticProperty(typeof(TutorialTargetIndicator), "Instance", null);
             var indGO = TrackGO(new GameObject("Test_Indicator"));
             var indicator = indGO.AddComponent<TutorialTargetIndicator>();
+            typeof(TutorialTargetIndicator).GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.Invoke(indicator, null);
             SetStaticProperty(typeof(TutorialTargetIndicator), "Instance", indicator);
 
             var stationGO = TrackGO(new GameObject("Test_CookingStation"));
             stationGO.transform.position = new Vector3(4f, 2f, 0f);
             var station = stationGO.AddComponent<CookingStation>();
+            typeof(CookingStation).GetMethod("OnEnable", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.Invoke(station, null);
             var recipe = TrackAsset(ScriptableObject.CreateInstance<RecipeSO>());
             recipe.recipeID = "rec_test_dish";
             recipe.outputIngredient = null;
 
-            typeof(CookingStation).GetField("currentRecipe", BindingFlags.Instance | BindingFlags.NonPublic)
-                ?.SetValue(station, recipe);
+            station.currentRecipe = recipe;
             station.currentState = StationState.DishReady;
+            CollectionAssert.Contains(CookingStation.allActiveStations, station);
 
             indicator.UpdateTargetForStep(TutorialStep.ServeCustomer);
 
@@ -244,6 +255,8 @@ namespace VillaDelChef.EditorTests
 
             var stationGO = TrackGO(new GameObject("Test_BurntStation"));
             var station = stationGO.AddComponent<CookingStation>();
+            typeof(CookingStation).GetMethod("OnEnable", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.Invoke(station, null);
             station.currentState = StationState.Burnt;
 
             string received = null;
@@ -260,10 +273,13 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void TutorialUI_TextsAtLeast14Pt_AndHighlightsHaveRaycastTargetFalse()
         {
+            SetStaticProperty(typeof(TutorialUI), "Instance", null);
             var canvasGO = TrackGO(new GameObject("Test_Canvas", typeof(RectTransform), typeof(Canvas)));
             var panelGO = new GameObject("Test_TutorialUI", typeof(RectTransform));
             panelGO.transform.SetParent(canvasGO.transform, false);
             var ui = panelGO.AddComponent<TutorialUI>();
+            typeof(TutorialUI).GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.Invoke(ui, null);
             SetStaticProperty(typeof(TutorialUI), "Instance", ui);
 
             Assert.GreaterOrEqual(ui.speakerNameText.fontSize, 14);
@@ -272,8 +288,11 @@ namespace VillaDelChef.EditorTests
             Assert.GreaterOrEqual(ui.nextButton.GetComponentInChildren<Text>().fontSize, 14);
             Assert.GreaterOrEqual(ui.skipButtonText.fontSize, 14);
 
+            SetStaticProperty(typeof(TutorialTargetIndicator), "Instance", null);
             var indGO = TrackGO(new GameObject("Test_Indicator_UI"));
             var indicator = indGO.AddComponent<TutorialTargetIndicator>();
+            typeof(TutorialTargetIndicator).GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.Invoke(indicator, null);
             SetStaticProperty(typeof(TutorialTargetIndicator), "Instance", indicator);
 
             var hudGO = TrackGO(new GameObject("Test_HUD", typeof(RectTransform), typeof(Canvas)));

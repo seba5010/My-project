@@ -70,6 +70,7 @@ namespace VillaDelChef.UI
             VillaDelChef.Core.GameEvents.OnExpansionUnlocked += RefreshExpansion;
             VillaDelChef.Core.GameEvents.OnBuildModeToggled += HandleBuildModeToggled;
             VillaDelChef.Core.GameEvents.OnCoinsChanged += HandleCoinsChanged;
+            VillaDelChef.Core.GameEvents.OnLevelUp += HandleLevelUp;
             SyncCatalogPlacementCollapse();
         }
 
@@ -78,9 +79,19 @@ namespace VillaDelChef.UI
             VillaDelChef.Core.GameEvents.OnExpansionUnlocked -= RefreshExpansion;
             VillaDelChef.Core.GameEvents.OnBuildModeToggled -= HandleBuildModeToggled;
             VillaDelChef.Core.GameEvents.OnCoinsChanged -= HandleCoinsChanged;
+            VillaDelChef.Core.GameEvents.OnLevelUp -= HandleLevelUp;
             if (contextualBar != null && contextualBar.activeSelf)
             {
                 contextualBar.SetActive(false);
+            }
+        }
+
+        private void HandleLevelUp(int _)
+        {
+            bool open = panelRoot != null ? panelRoot.activeInHierarchy : gameObject.activeInHierarchy;
+            if (open && itemsContainer != null)
+            {
+                PopulateCatalog();
             }
         }
 
@@ -321,8 +332,10 @@ namespace VillaDelChef.UI
                 lastPopulatedFilter = currentFilter;
             }
 
-            foreach (Transform child in itemsContainer)
+            // DestroyImmediate compacta la lista de hijos al eliminar cada tarjeta.
+            for (int i = itemsContainer.childCount - 1; i >= 0; i--)
             {
+                var child = itemsContainer.GetChild(i);
                 if (Application.isPlaying)
                     Destroy(child.gameObject);
                 else
@@ -507,9 +520,17 @@ namespace VillaDelChef.UI
         private void Update()
         {
             bool open = panelRoot != null ? panelRoot.activeInHierarchy : gameObject.activeInHierarchy;
-            if (open && EscapeRouter.TryConsume(EscapePriority.Panel, IsEscapePressed()))
+            if (open && EscapeRouter.TryConsume(EscapePriority.Panel))
             {
-                OnCloseClicked();
+                var bm = BuildManager.Instance;
+                if (bm != null && bm.isBuildMode && (bm.selectedFurniture != null || bm.IsMovingExistingObject))
+                {
+                    bm.CancelSelection();
+                }
+                else
+                {
+                    OnCloseClicked();
+                }
                 return;
             }
             if (!open && (BuildManager.Instance == null || !BuildManager.Instance.isBuildMode))
@@ -586,10 +607,7 @@ namespace VillaDelChef.UI
 
         private static bool IsEscapePressed()
         {
-#if ENABLE_INPUT_SYSTEM
-            if (UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame == true) return true;
-#endif
-            return Input.GetKeyDown(KeyCode.Escape);
+            return EscapeRouter.IsEscapePressedThisFrame();
         }
 
         private GameObject contextualBar;

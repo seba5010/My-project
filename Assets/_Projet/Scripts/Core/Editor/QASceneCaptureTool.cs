@@ -158,9 +158,31 @@ namespace VillaDelChef.EditorTools
             return fallback;
         }
 
-        private static void Shot(string file, Vector3 center, float orthoSize)
+        /// <summary>
+        /// Imágenes limpias para el video de apertura y revisión del comedor: cocina base en 4K
+        /// sin carteles de expansión ni jugador (en Play tampoco se ven). No guarda la escena.
+        /// </summary>
+        public static void CaptureIntroShots()
         {
-            const int w = 1920, h = 1080;
+            Directory.CreateDirectory(OutDir);
+            EditorSceneManager.OpenScene("Assets/_Projet/Scenes/02_Restaurant.unity", OpenSceneMode.Single);
+            foreach (ExpansionSign sign in Object.FindObjectsByType<ExpansionSign>(FindObjectsInactive.Include))
+                sign.gameObject.SetActive(false);
+            foreach (var player in Object.FindObjectsByType<VillaDelChef.Characters.PlayerController>(FindObjectsInactive.Include))
+                player.gameObject.SetActive(false);
+
+            KitchenRunContinuity.Install(force: true);
+            foreach (GridObject gridObject in Object.FindObjectsByType<GridObject>(FindObjectsInactive.Exclude))
+            {
+                if (gridObject != null && gridObject.furnitureData != null) KitchenFurniturePresentation.Ensure(gridObject);
+            }
+            Shot("intro_cocina_4k", new Vector3(0f, -7.6f, 0f), 4.5f, 3840, 2160);
+            Shot("intro_restaurante", new Vector3(0f, -3.2f, 0f), 8.6f);
+            Shot("intro_comedor_sillas", new Vector3(0f, -0.4f, 0f), 5f);
+        }
+
+        private static void Shot(string file, Vector3 center, float orthoSize, int w = 1920, int h = 1080)
+        {
             var go = new GameObject("QA_TempCamera");
             try
             {

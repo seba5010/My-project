@@ -58,7 +58,8 @@ namespace VillaDelChef.Restaurant
                 else
                 {
                     var save = Save.SaveManager.ExistingInstance != null ? Save.SaveManager.ExistingInstance.CurrentSave : null;
-                    if (save != null && save.unlockedExpansions != null && save.unlockedExpansions.Contains(expansionId))
+                    if (save != null && save.unlockedExpansions != null &&
+                        save.unlockedExpansions.Exists(id => string.Equals(id, expansionId, StringComparison.OrdinalIgnoreCase)))
                     {
                         unlocked = true;
                     }

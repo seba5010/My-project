@@ -97,7 +97,7 @@ namespace VillaDelChef.UI
                 return;
             }
 
-            bool backPressed = EscapeRouter.TryConsume(EscapePriority.Dialog) || UIInputFocusGuard.IsGamepadBackPressed();
+            bool backPressed = EscapeRouter.TryConsume(EscapePriority.Dialog, EscapeRouter.IsBackOrEscapePressedThisFrame());
             if (!backPressed) return;
 
             if (selectionPanel != null && selectionPanel.activeSelf && invitePanel != null && invitePanel != selectionPanel)
@@ -171,6 +171,7 @@ namespace VillaDelChef.UI
 
             if (Instance != null)
             {
+                if (Instance.IsModalVisible) return;
                 Instance.OpenInviteModal();
             }
             else
@@ -267,15 +268,23 @@ namespace VillaDelChef.UI
         public static List<CharacterSO> GetEligibleHelperFriends()
         {
             var eligible = new List<CharacterSO>();
-            var allCharacters = Resources.LoadAll<CharacterSO>("Characters");
-            if (allCharacters == null || allCharacters.Length == 0) return eligible;
+            var helperIds = VillaDelChef.Characters.CharacterCatalog.GetIds(VillaDelChef.Characters.CharacterFilter.Helper);
+            if (helperIds == null || helperIds.Count == 0) return eligible;
 
             string playerID = SaveManager.Instance != null && SaveManager.Instance.SaveData != null
                 ? SaveManager.Instance.SaveData.selectedPlayerCharacterID
                 : "";
 
-            foreach (var ch in allCharacters)
+            foreach (var id in helperIds)
             {
+                if (string.IsNullOrEmpty(id)) continue;
+                if (!string.IsNullOrEmpty(playerID) &&
+                    string.Equals(id, playerID, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                var ch = VillaDelChef.Characters.CharacterCatalog.Load(id);
                 if (ch == null || string.IsNullOrEmpty(ch.characterID)) continue;
                 if (!string.IsNullOrEmpty(playerID) &&
                     string.Equals(ch.characterID, playerID, StringComparison.OrdinalIgnoreCase))
@@ -329,9 +338,9 @@ namespace VillaDelChef.UI
         {
             if (candidateSilhouetteImage == null) return;
 
-            Sprite silhouetteSprite = candidate != null
-                ? ((candidate.GetPreviewSprite(CharacterOutfit.Normal, allowCrossOutfitFallback: false) is var spriteRef && spriteRef != null ? spriteRef : candidate.portrait))
-                : null;
+            // Las láminas de vista previa y los retratos tienen fondo opaco: teñidos de negro son un
+            // rectángulo. El cuadro de reposo está recortado y sí dibuja la silueta.
+            Sprite silhouetteSprite = candidate != null ? candidate.GetIdleSprite(CharacterOutfit.Normal) : null;
 
             candidateSilhouetteImage.sprite = silhouetteSprite;
             candidateSilhouetteImage.color = SilhouetteTintColor;
@@ -457,7 +466,85 @@ namespace VillaDelChef.UI
 
             availableFriends.AddRange(GetEligibleHelperFriends());
 
+            EnsureScrollableGrid();
             PopulateGrid();
+        }
+
+        private void EnsureScrollableGrid()
+        {
+            if (characterGridContainer == null) return;
+
+            RectTransform contentRT = characterGridContainer as RectTransform;
+            if (contentRT == null) return;
+
+            // Ya está contenido por un ScrollRect con máscara (instancia de escena o llamada previa).
+            ScrollRect existingScroll = contentRT.GetComponentInParent<ScrollRect>();
+            if (existingScroll != null)
+            {
+                RectTransform viewportRT = existingScroll.viewport != null
+                    ? existingScroll.viewport
+                    : existingScroll.GetComponent<RectTransform>();
+                if (viewportRT != null && viewportRT.GetComponent<RectMask2D>() == null)
+                {
+                    viewportRT.gameObject.AddComponent<RectMask2D>();
+                }
+                return;
+            }
+
+            Transform originalParent = contentRT.parent;
+            if (originalParent == null) return;
+            int siblingIndex = contentRT.GetSiblingIndex();
+
+            // Viewport: envuelve el contenedor original para preservar referencias y tamaño de tarjetas.
+            GameObject viewportGO = new GameObject("FriendsScrollViewport", typeof(RectTransform), typeof(Image), typeof(RectMask2D), typeof(ScrollRect));
+            viewportGO.transform.SetParent(originalParent, false);
+            viewportGO.transform.SetSiblingIndex(siblingIndex);
+
+            RectTransform viewportRTNew = viewportGO.GetComponent<RectTransform>();
+            viewportRTNew.anchorMin = contentRT.anchorMin;
+            viewportRTNew.anchorMax = contentRT.anchorMax;
+            viewportRTNew.pivot = contentRT.pivot;
+            viewportRTNew.anchoredPosition = contentRT.anchoredPosition;
+            viewportRTNew.sizeDelta = contentRT.sizeDelta;
+            viewportRTNew.localScale = contentRT.localScale;
+            viewportRTNew.localRotation = contentRT.localRotation;
+
+            Image viewportBg = viewportGO.GetComponent<Image>();
+            viewportBg.color = new Color(0f, 0f, 0f, 0.001f);
+            viewportBg.raycastTarget = true;
+
+            contentRT.SetParent(viewportRTNew, false);
+            contentRT.anchorMin = new Vector2(0f, 1f);
+            contentRT.anchorMax = new Vector2(1f, 1f);
+            contentRT.pivot = new Vector2(0.5f, 1f);
+            contentRT.anchoredPosition = Vector2.zero;
+            contentRT.sizeDelta = new Vector2(0f, contentRT.sizeDelta.y);
+
+            if (contentRT.GetComponent<GridLayoutGroup>() == null)
+            {
+                GridLayoutGroup grid = contentRT.gameObject.AddComponent<GridLayoutGroup>();
+                grid.cellSize = new Vector2(100f, 130f); // coincide con CharacterCardUI.CreateProceduralCard
+                grid.spacing = new Vector2(8f, 8f);
+                grid.padding = new RectOffset(6, 6, 6, 6);
+                grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+                grid.constraintCount = 3;
+                grid.childAlignment = TextAnchor.UpperCenter;
+            }
+
+            if (contentRT.GetComponent<ContentSizeFitter>() == null)
+            {
+                ContentSizeFitter fitter = contentRT.gameObject.AddComponent<ContentSizeFitter>();
+                fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+                fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            }
+
+            ScrollRect scrollRect = viewportGO.GetComponent<ScrollRect>();
+            scrollRect.viewport = viewportRTNew;
+            scrollRect.content = contentRT;
+            scrollRect.horizontal = false;
+            scrollRect.vertical = true;
+            scrollRect.movementType = ScrollRect.MovementType.Clamped;
+            scrollRect.scrollSensitivity = 30f;
         }
 
         private void PopulateGrid()
@@ -600,7 +687,11 @@ namespace VillaDelChef.UI
             var manager = SaveManager.Instance;
             var data = manager != null ? manager.CurrentSave : null;
             if (data == null || candidate == null || !candidate.selectableAsHelper ||
-                string.IsNullOrWhiteSpace(candidate.characterID) || !candidate.HasCompleteOutfit(outfit) ||
+                string.IsNullOrWhiteSpace(candidate.characterID) ||
+                (outfit != CharacterOutfit.ChefWhite && outfit != CharacterOutfit.ChefBlack) ||
+                !candidate.HasCompleteOutfit(outfit) ||
+                (!string.IsNullOrWhiteSpace(data.selectedPlayerCharacterID) &&
+                 string.Equals(candidate.characterID, data.selectedPlayerCharacterID, StringComparison.OrdinalIgnoreCase)) ||
                 candidate == CharacterSO.ResolveByID(data.selectedPlayerCharacterID) ||
                 (CustomerManager.Instance != null && CustomerManager.Instance.IsFriendCurrentlyCustomer(candidate.characterID)))
                 return false;
@@ -624,6 +715,7 @@ namespace VillaDelChef.UI
             if (!data.helperHistory.Contains(candidate.characterID)) data.helperHistory.Add(candidate.characterID);
             if (WorkerManager.Instance != null) WorkerManager.Instance.ReconcileHelper(data);
             manager.SaveGame();
+            SaveManager.Instance?.RequestSaveSoon("contratar_ayudante");
             return true;
         }
 
@@ -634,6 +726,14 @@ namespace VillaDelChef.UI
                 string.IsNullOrWhiteSpace(helperCharacter.characterID) || !helperCharacter.HasCompleteOutfit(outfit)) return;
             var manager = SaveManager.ExistingInstance;
             WorkerManager.Instance.ApplyHelper(helperCharacter, outfit, manager != null ? manager.CurrentSave : null);
+        }
+
+        /// <summary>Usa el arte de la interfaz y, si falta, un color liso.</summary>
+        private static void Skin(Image image, string path, Color fallback)
+        {
+            image.sprite = Resources.Load<Sprite>(path);
+            image.type = Image.Type.Sliced;
+            image.color = image.sprite != null ? Color.white : fallback;
         }
 
         private static void CreateFallbackModal()
@@ -650,13 +750,13 @@ namespace VillaDelChef.UI
             dialog.invitePanel = root;
 
             RectTransform rt = root.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0.5f, 0.5f);
-            rt.anchorMax = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = new Vector2(640f, 400f);
-            rt.anchoredPosition = Vector2.zero;
+            // Bajo la barra superior y a la izquierda: la sala y la cocina quedan a la vista.
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
+            rt.sizeDelta = new Vector2(560f, 272f);
+            rt.anchoredPosition = new Vector2(16f, -96f);
 
             Image bg = root.AddComponent<Image>();
-            bg.color = new Color(0.12f, 0.14f, 0.18f, 0.98f);
+            Skin(bg, "UI/Panels/ui_parchment_9slice", new Color(0.96f, 0.90f, 0.76f));
 
             // Silueta negra del candidato (GDD §11)
             GameObject silGO = new GameObject("CandidateSilhouette", typeof(RectTransform));
@@ -670,30 +770,30 @@ namespace VillaDelChef.UI
             silRT.anchorMin = new Vector2(0f, 0.5f);
             silRT.anchorMax = new Vector2(0f, 0.5f);
             silRT.pivot = new Vector2(0.5f, 0.5f);
-            silRT.anchoredPosition = new Vector2(95f, 20f);
-            silRT.sizeDelta = new Vector2(120f, 170f);
+            silRT.anchoredPosition = new Vector2(92f, 0f);
+            silRT.sizeDelta = new Vector2(200f, 200f);
             dialog.candidateSilhouetteImage = silImg;
 
             // Título del diálogo con el desconocido
             GameObject titleGO = new GameObject("InviteTitle", typeof(RectTransform));
             titleGO.transform.SetParent(root.transform, false);
             Text titleTxt = titleGO.AddComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(titleTxt, 20, new Color(1f, 0.90f, 0.62f), true);
+            UIFontHelper.ApplyCozyStyle(titleTxt, 22, new Color(0.45f, 0.20f, 0.08f), false);
             titleTxt.alignment = TextAnchor.MiddleLeft;
             titleTxt.raycastTarget = false;
             titleTxt.resizeTextForBestFit = true;
             titleTxt.resizeTextMinSize = 16;
             titleTxt.resizeTextMaxSize = Mathf.Max(16, titleTxt.fontSize);
             RectTransform titleRT = titleGO.GetComponent<RectTransform>();
-            titleRT.anchoredPosition = new Vector2(75f, 112f);
-            titleRT.sizeDelta = new Vector2(420f, 56f);
+            titleRT.anchoredPosition = new Vector2(82f, 98f);
+            titleRT.sizeDelta = new Vector2(350f, 36f);
             dialog.inviteTitleText = titleTxt;
 
             // Diálogo corto con el desconocido
             GameObject bodyGO = new GameObject("InviteBody", typeof(RectTransform));
             bodyGO.transform.SetParent(root.transform, false);
             Text bodyTxt = bodyGO.AddComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(bodyTxt, 16, Color.white, false);
+            UIFontHelper.ApplyCozyStyle(bodyTxt, 18, new Color(0.20f, 0.12f, 0.08f), false);
             bodyTxt.alignment = TextAnchor.UpperLeft;
             bodyTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
             bodyTxt.raycastTarget = false;
@@ -701,20 +801,20 @@ namespace VillaDelChef.UI
             bodyTxt.resizeTextMinSize = 16;
             bodyTxt.resizeTextMaxSize = Mathf.Max(16, bodyTxt.fontSize);
             RectTransform bodyRT = bodyGO.GetComponent<RectTransform>();
-            bodyRT.anchoredPosition = new Vector2(75f, 6f);
-            bodyRT.sizeDelta = new Vector2(420f, 150f);
+            bodyRT.anchoredPosition = new Vector2(82f, 18f);
+            bodyRT.sizeDelta = new Vector2(350f, 112f);
             dialog.inviteBodyText = bodyTxt;
 
             // Botón Aceptar
             GameObject acceptGO = new GameObject("AcceptBtn", typeof(RectTransform));
             acceptGO.transform.SetParent(root.transform, false);
             Image aBg = acceptGO.AddComponent<Image>();
-            aBg.color = new Color(0.20f, 0.62f, 0.34f);
+            Skin(aBg, "UI/Buttons/ui_button_success_9slice", new Color(0.20f, 0.62f, 0.34f));
             Button aBtn = acceptGO.AddComponent<Button>();
             UIFontHelper.SetupButton(aBtn, 1.06f, 0.94f);
             RectTransform aRT = acceptGO.GetComponent<RectTransform>();
-            aRT.anchoredPosition = new Vector2(130f, -130f);
-            aRT.sizeDelta = new Vector2(200f, 56f);
+            aRT.anchoredPosition = new Vector2(172f, -84f);
+            aRT.sizeDelta = new Vector2(168f, 54f);
             dialog.chooseHelperButton = aBtn;
 
             GameObject aTextGO = new GameObject("Label", typeof(RectTransform));
@@ -733,12 +833,12 @@ namespace VillaDelChef.UI
             GameObject rejectGO = new GameObject("RejectBtn", typeof(RectTransform));
             rejectGO.transform.SetParent(root.transform, false);
             Image rBg = rejectGO.AddComponent<Image>();
-            rBg.color = new Color(0.45f, 0.48f, 0.52f);
+            Skin(rBg, "UI/Buttons/ui_button_secondary_9slice", new Color(0.45f, 0.48f, 0.52f));
             Button rBtn = rejectGO.AddComponent<Button>();
             UIFontHelper.SetupButton(rBtn, 1.06f, 0.94f);
             RectTransform rRT = rejectGO.GetComponent<RectTransform>();
-            rRT.anchoredPosition = new Vector2(-130f, -130f);
-            rRT.sizeDelta = new Vector2(200f, 56f);
+            rRT.anchoredPosition = new Vector2(-8f, -84f);
+            rRT.sizeDelta = new Vector2(168f, 54f);
             dialog.notNowButton = rBtn;
 
             GameObject rTextGO = new GameObject("Label", typeof(RectTransform));

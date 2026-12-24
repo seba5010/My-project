@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: d4ae69bc8ec416b419741d145d64ed5e, type: 3}
   targetID: craft_chimichurri
   requiredAmount: 1
-  rewardCoins: 180
+  rewardCoins: 18500
   rewardXP: 55
   rewardReputation: 4
   storySpeakerName: "Sof\xEDa"

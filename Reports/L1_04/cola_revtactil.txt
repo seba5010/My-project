@@ -1,0 +1,2 @@
+09:21 inicia REV_TACTIL_PROLOGO intento 1
+09:30 termina REV_TACTIL_PROLOGO (exit=0)

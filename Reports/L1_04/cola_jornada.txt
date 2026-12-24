@@ -1,0 +1,2 @@
+01:52 inicia AUDIT_JORNADA intento 1
+02:05 termina AUDIT_JORNADA (exit=0)

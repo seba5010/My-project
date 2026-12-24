@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 501f931011674cf43b96ef4c7c066b87, type: 3}
   targetID: rec_cazuela_pollo
   requiredAmount: 1
-  rewardCoins: 200
+  rewardCoins: 22000
   rewardXP: 60
   rewardReputation: 4
   storySpeakerName: Amelia

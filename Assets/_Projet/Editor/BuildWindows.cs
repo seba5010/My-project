@@ -73,7 +73,8 @@ namespace VillaDelChef.EditorTools
                 locationPathName = executablePath,
                 target = BuildTarget.StandaloneWindows64,
                 targetGroup = BuildTargetGroup.Standalone,
-                options = isRelease ? BuildOptions.None : BuildOptions.Development
+                // LZ4HC: comprime los datos sin pérdida (no altera el pixel art).
+                options = BuildOptions.CompressWithLz4HC | (isRelease ? BuildOptions.None : BuildOptions.Development)
             };
 
             string buildProfileName = isRelease ? "Release 1.0 (Sin depuración)" : "Development";

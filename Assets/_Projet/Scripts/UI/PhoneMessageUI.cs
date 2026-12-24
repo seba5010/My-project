@@ -197,6 +197,17 @@ namespace VillaDelChef.UI
             ApplyResponsiveVisibility();
         }
 
+        /// <summary>
+        /// Si está mostrando el detalle de un mensaje en diseño compacto, vuelve a la lista
+        /// y devuelve true para que PhoneUIController no salga de la app Mensajes.
+        /// </summary>
+        public bool TryNavigateBack()
+        {
+            if (!_compactDetail) return false;
+            ShowMessageList();
+            return true;
+        }
+
         private void OnRectTransformDimensionsChange()
         {
             if (!_initialized) return;
@@ -653,13 +664,14 @@ namespace VillaDelChef.UI
             };
 
             AddFullText(senderRow, roleIconChar + " " + msg.senderFictionalName, 14, TextAnchor.MiddleLeft, DarkText, true, font: _uiFont);
-            var dayText = AddFullText(senderRow, "Día " + msg.dayGenerated, 12, TextAnchor.MiddleRight, MutedText, font: _uiFont);
+            var dayText = AddFullText(senderRow, "Día " + msg.dayGenerated, 14, TextAnchor.MiddleRight, MutedText, font: _uiFont);
             var dayLe = dayText.transform.parent.gameObject.AddComponent<LayoutElement>();
             dayLe.flexibleWidth = 1;
 
             // Preview del texto (1 línea)
-            string preview = msg.text.Length > 50 ? msg.text.Substring(0, 47) + "..." : msg.text;
-            var previewText = AddFullText(contentCol, preview, 13, TextAnchor.UpperLeft, msg.isRead ? MutedText : DarkText, font: _uiFont);
+            string safeText = msg.text ?? string.Empty;
+            string preview = safeText.Length > 50 ? safeText.Substring(0, 47) + "..." : safeText;
+            var previewText = AddFullText(contentCol, preview, 14, TextAnchor.UpperLeft, msg.isRead ? MutedText : DarkText, font: _uiFont);
         }
 
         private void SelectMessage(VillageMessage msg)
@@ -828,16 +840,20 @@ namespace VillaDelChef.UI
             var txt = go.AddComponent<Text>();
             txt.font = (font != null ? font : _uiFont);
             txt.text = text;
-            txt.fontSize = fontSize;
+            int baseSize = Mathf.Max(14, fontSize);
+            txt.fontSize = UIFontHelper.ScaleFontSize(baseSize, 14);
             txt.alignment = alignment;
             txt.color = color;
             txt.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
             txt.raycastTarget = false;
+            txt.horizontalOverflow = HorizontalWrapMode.Wrap;
+            txt.verticalOverflow = VerticalWrapMode.Overflow;
             if (minHeight > 0)
             {
                 var le = go.AddComponent<LayoutElement>();
                 le.minHeight = minHeight;
             }
+            UIFontHelper.RegisterScaledText(txt, baseSize, 14);
             return txt;
         }
 
@@ -847,13 +863,15 @@ namespace VillaDelChef.UI
             var txt = go.AddComponent<Text>();
             txt.font = (font != null ? font : _uiFont);
             txt.text = text;
-            txt.fontSize = fontSize;
+            int baseSize = Mathf.Max(14, fontSize);
+            txt.fontSize = UIFontHelper.ScaleFontSize(baseSize, 14);
             txt.alignment = alignment;
             txt.color = color;
             txt.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
             txt.raycastTarget = false;
             txt.horizontalOverflow = HorizontalWrapMode.Wrap;
             txt.verticalOverflow = VerticalWrapMode.Overflow;
+            UIFontHelper.RegisterScaledText(txt, baseSize, 14);
             return txt;
         }
 

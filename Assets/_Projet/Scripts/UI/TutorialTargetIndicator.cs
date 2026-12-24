@@ -19,6 +19,7 @@ namespace VillaDelChef.UI
         private Vector3 manualTargetPosition;
         private bool hasManualTarget;
         private SpriteRenderer arrowRenderer;
+        private Sprite generatedArrow;
         private static string DefaultLabel => MobileTouchControlsUI.IsMobilePlatform() ? "¡TOCA AQUÍ!" : "¡CLIC / E!";
         private TextMesh labelTextMesh;
         private GameObject indicatorRoot;
@@ -80,7 +81,7 @@ namespace VillaDelChef.UI
                     for (int y = 0; y < 24; y++)
                         tex.SetPixel(x, y, new Color(1f, 0.85f, 0.2f, 1f));
                 tex.Apply();
-                arrowRenderer.sprite = Sprite.Create(tex, new Rect(0, 0, 16, 24), new Vector2(0.5f, 0f), 32f);
+                arrowRenderer.sprite = generatedArrow = Sprite.Create(tex, new Rect(0, 0, 16, 24), new Vector2(0.5f, 0f), 32f);
             }
 
             // Etiqueta flotante "¡Toca Aquí!"
@@ -215,9 +216,14 @@ namespace VillaDelChef.UI
                 return;
             }
 
-            if (TutorialManager.Instance != null &&
-                (!TutorialManager.Instance.isTutorialActive ||
-                 TutorialManager.Instance.currentStep != TutorialStep.HarvestFirstCrop))
+            var tm = TutorialManager.Instance;
+            if (tm == null || !tm.isTutorialActive || tm.currentStep != TutorialStep.HarvestFirstCrop)
+            {
+                Hide();
+                return;
+            }
+
+            if (tm.TryCompletePhonePurchaseStepFromStock())
             {
                 Hide();
                 return;
@@ -513,6 +519,12 @@ namespace VillaDelChef.UI
 
         private void OnDestroy()
         {
+            if (generatedArrow != null)
+            {
+                var texture = generatedArrow.texture;
+                if (Application.isPlaying) { Destroy(generatedArrow); Destroy(texture); }
+                else { DestroyImmediate(generatedArrow); DestroyImmediate(texture); }
+            }
             ResumeCameraFollowingIfFocused();
             if (statusArrow != null)
             {

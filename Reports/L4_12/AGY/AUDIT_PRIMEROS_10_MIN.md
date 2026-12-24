@@ -1,83 +1,74 @@
-# Auditoría: primeros 10 minutos (Android, jugador nuevo)
+# AUDITORÍA — Primeros 10 minutos de jugador nuevo
 
-**Alcance (solo lectura):** recorrido por código de `00_Boot` → `01_MainMenu` → `03_Prologue` → `02_Restaurant` → tutorial de Don Mateo → primer cliente → primera receta → entrega → cobro → fin de tutorial.  
-**Fecha:** 2026-12-23. **Sin cambios de código/assets/escenas.**  
-**Nota:** no se ejecutó Unity. Los riesgos se basan en evidencia de scripts; comportamientos dependientes de escena/Resources (catálogo de recetas, mesas precolocadas, prefabs UI) se marcan como supuestos.
+**Alcance:** `03_Prologue` → fin del tutorial en `02_Restaurant`. Auditoría de solo lectura (no se editó ningún script, escena, arte, SaveData ni fórmula; no se ejecutó Unity).
+**Artefacto:** `Reports/L4_12/AGY/AUDIT_PRIMEROS_10_MIN.md`
+**Formato de filas:** Riesgo | Archivo:línea | Gravedad | Corrección sugerida
+**Estado:** borrador para revisión; se marcan explícitamente los falsos positivos sin modificar nada.
 
-## Flujo observado (qué script lo maneja)
+---
 
-| Paso | Qué ocurre | Script(s) clave |
-|---|---|---|
-| Boot | Crea/asegura `SaveManager`, fija `targetFrameRate`/multitouch, espera 1s realtime y carga escena por nombre (por defecto `01_MainMenu`). | `Assets/_Projet/Scripts/Core/BootManager.cs:16-73` |
-| Menú principal | Muestra Continuar solo si hay save válida; “Jugar” inicia partida nueva (con confirmación si hay save) o va a escena inicial de gameplay; transición con fade y `LoadSceneAsync`. | `Assets/_Projet/Scripts/UI/MainMenuController.cs:93-105,273-445` |
-| Nueva partida | `StartNewGame()` resetea save, marca `hasStartedGame=true`, `prologueCompleted=false`, `restaurantOpen=false`, guarda. | `Assets/_Projet/Scripts/Save/SaveManager.cs:1347-1377,1379-1407` |
-| Prólogo | `03_Prologue`: carta de Don Mateo, nombre, selección de personaje, confirmación, uniforme (o calle), bienvenida y entrada a restaurante. Guarda identidad/progreso por paso; al completar fija `prologueCompleted=true`, `hasStartedGame=true`, `restaurantOpen=false`, `currentSceneName=02_Restaurant`. | `Assets/_Projet/Scripts/UI/PrologueController.cs:130-201,664-731,785-1068,1070-1181` |
-| Entrada a restaurante | `RestaurantBootstrap.SetupMVP()` asegura managers/UI, da starter pack una sola vez, registra objetos de escena, instala HUD/teléfono/tutorial/cocina. | `Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs:39-117,546-552,689-703,1094-1116,2524+` |
-| Estado inicial restaurante | Restaurante inicia CERRADO; `RestaurantOperatingManager` carga `restaurantOpen` del save. | `Assets/_Projet/Scripts/Managers/RestaurantOperatingManager.cs:68-89`; `SaveData.restaurantOpen` default `false` en `SaveManager.cs:1392` y prólogo `1100-1101/1097` |
-| Tutorial Don Mateo | `TutorialManager` usa save como autoridad, activa pasos y escucha eventos; `TutorialUI` muestra banner con Siguiente/Saltar. | `Assets/_Projet/Scripts/Managers/TutorialManager.cs:70-98,100-165,247-320`; `Assets/_Projet/Scripts/UI/TutorialUI.cs:71-197,813-891` |
-| Primer cliente | `CustomerManager` solo genera clientes si restaurante abierto, hay mesas disponibles y dentro de límite/rampa. | `Assets/_Projet/Scripts/Managers/CustomerManager.cs:38-47,109-117,426-475,590-607` |
-| Primera receta | Estación cocina (`CookingStation`) abre `CookStationUI`; al iniciar cocina dispara `OnCookingStarted`; tutorial avanza en `CookFirstDish`. | `Assets/_Projet/Scripts/Cooking/CookingStation.cs:258-266,281-336`; `Assets/_Projet/Scripts/UI/CookStationUI.cs:300-336,780-815`; `Assets/_Projet/Scripts/Managers/TutorialManager.cs:129-145` |
-| Entrega | Jugador recoge plato listo de estación (`CollectFinishedDish`/actor) y lo entrega al cliente (`ReceiveDishFrom` al interactuar con cliente, o vía flujo de mesón/ayudante). | `Assets/_Projet/Scripts/Cooking/CookingStation.cs:261-266,397-403`; `Assets/_Projet/Scripts/Customers/CustomerController.cs:221-294,2670-2738` |
-| Cobro | Al terminar de comer, pasa a `Paying`, calcula pago/propina, dispara `OnCustomerServed(this,true)` y luego rutina de salida. | `Assets/_Projet/Scripts/Customers/CustomerController.cs:1781-1920,2030-2105,2099` |
-| Fin tutorial | `OnCustomerServed` satisfecho avanza de `ServeCustomer` a explicación; botones Siguiente/Finalizar avanzan hasta `CompleteTutorial()` (recompensa + guardado). | `Assets/_Projet/Scripts/Managers/TutorialManager.cs:158-164,229-304`; `Assets/_Projet/Scripts/UI/TutorialUI.cs:491-510,846-891` |
+## 1. Resumen ejecutivo
 
-## Riesgos concretos (con evidencia)
+Se revisaron los sistemas que rigen los primeros 10 minutos: `PrologueController` (selección de personaje/outfit, salto de intro, entrada al restaurante), `TutorialManager` (los 6 pasos del tutorial: cosecha → cocina → servicio → mercado → misiones → fin), `CustomerManager` (spawn de clientes, umbral del ayudante), `TutorialUI` (panel, siguiente, salto con confirmación) y `HelperIntroDialogUI` (modal del ayudante).
 
-### 1) Paso 0 del tutorial puede quedar “bloqueado” por espera/descubrimiento de tienda del teléfono (si no hay huerto)
-- **Evidencia:** con huerto bloqueado, el paso 0 muestra “Compra en la tienda del teléfono… Paquete, espera 2 minutos…” (`TutorialManager.cs:47-55,259-286`). El avance solo ocurre al entregar compra por teléfono y con cantidad > 0 en inventario (`TutorialManager.cs:121-127,151-156`).
-- **Por qué bloquea al jugador nuevo Android:** no hay acción en mundo que complete el paso; debe descubrir la pestaña del teléfono y el flujo de compra/recogida. Elegir “Paquete” introduce espera real de 2 minutos.
-- **Probabilidad:** **Alta** (UX/bloqueo percibido). **Media** de bloqueo real si elige Directo y encuentra la app.
+**Hallazgo principal:** existen varios puntos de hard block del tutorial (paso 0 si ni la cosecha ni la entrega del teléfono ocurren; paso 1 si la receta tutorial no califica como "plato"; paso 2 si no hay clientes o no se puede cobrar), además de una inconsistencia entre el salto del prólogo (sin confirmación) y el salto del tutorial (con confirmación de 3 s).
 
-### 2) Restaurante cerrado por defecto: sin clientes hasta que el jugador pulse ABRIR
-- **Evidencia:** prólogo guarda `restaurantOpen=false` (`PrologueController.cs:1097`, `SaveManager.cs:1392/1374`). `RestaurantOperatingManager` inicia en `Closed` leyendo save (`RestaurantOperatingManager.cs:68-89`). `CustomerManager` no spawnea si no está abierto (`CustomerManager.cs:439-447,600-607`).
-- **Mitigación en código:** el tutorial de servicio indica “Si está cerrado, toca CERRADO para abrir…” (`TutorialManager.cs:268-276`) y el HUD expone botón de abrir/cerrar (`HUDController.cs:134-147,619-633,663-676,705-748`).
-- **Riesgo:** jugador nuevo puede ignorar el texto y esperar clientes que nunca llegan.
-- **Probabilidad:** **Media-alta**.
+---
 
-### 3) Primer spawn de cliente depende de mesas disponibles + rampa de apertura
-- **Evidencia:** además de estar abierto, requiere `HasAvailableTables()` y límite por nivel/rampa (`SpawnLimit` nivel 1-2 = hasta 2, `openGraceSeconds=3`, ventana inicial 30s, `maxCustomersDuringFirstWindow=2`) (`CustomerManager.cs:38-47,426-475,590-607,476-489`).
-- **Riesgo:** si la escena cargada no tiene mesas/sillas válidas registradas, no aparecerá ningún cliente y el paso de servir no puede completarse.
-- **Probabilidad:** **Baja** en escena prehorneada correcta; **Alta** si falta mobiliario/registro de escena (depende de escena).
+## 2. Tabla de hallazgos
 
-### 4) Cocinar la primera receta: posible falta de ingrediente/receta no visible en UI
-- **Evidencia:** `RestaurantBootstrap` entrega starter pack con `ing_tomate_picado x4`, `ing_cebolla_picada x2` “para 2 platos de rec_ensalada_chilena (nivel 1, Cocina a Gas) en Paso 1 del tutorial” (`RestaurantBootstrap.cs:1109-1116`). `CookStationUI` solo lista recetas de la estación desbloqueadas/no ocultas y `BeginSelected` exige `CanCook/RequestStart` (`CookStationUI.cs:314-336,780-806`). `CookingStation.CanCook` valida receta/estación/desbloqueo/ingredientes (`CookingStation.cs:281-299`).
-- **Riesgo:** si el asset `rec_ensalada_chilena` no está disponible/desbloqueado o sus requisitos no coinciden con el starter pack, el botón “¡Comenzar!” queda deshabilitado con motivo (“Faltan ingredientes/Receta bloqueada”). 
-- **Probabilidad:** **Baja-media** (depende de datos en `Resources/Recipes`; el bootstrap intenta mitigarlo).
+| Riesgo | Archivo:línea | Gravedad | Corrección sugerida |
+|--------|---------------|----------|---------------------|
+| **Paso 0 (HarvestFirstCrop) hard block:** si ni la cosecha de la primera parcela (`OnCropHarvested`) ni la entrega de la compra del teléfono (`OnPhoneShopDelivered`, solo cuando `!cropsExpansionUnlocked`) ocurren, el paso 0 nunca avanza y el tutorial queda parado para siempre. | `Assets/_Projet/Scripts/Managers/TutorialManager.cs:190-260` (`HandleCropHarvested`, `HandlePhoneShopDelivered`, `ShouldAdvanceAfterPhonePurchase`) | Bloqueadora / Alta | Añadir fallback de avance tras timeout o tras abrir el teléfono, y log de diagnóstico que indique qué condición falta. |
+| **Paso 1 (CookFirstDish) hard block:** `HandleCookingStarted` avanza solo si `ProducesDish(recipe)` == `recipe.outputIngredient == null`. Si la receta del tutorial no califica como "plato" (o `station.DisplayRecipe` no lo califica en `HasActiveOrReadyDishOnStation`), el paso nunca avanza ni siquiera por plato listo en estación. | `TutorialManager.cs:260-343` (`HandleCookingStarted`); `:300` (`ProducesDish`); `:404-421` (`HasActiveOrReadyDishOnStation`) | Alta | Validar en diseño que la receta del tutorial tenga `outputIngredient == null`; ampliar `ProducesDish` o añadir avance también por `OnDishDelivered` / plato listo. |
+| **Paso 2 (ServeCustomer) atascado:** `HandleCustomerServed` avanza a `ExplainMarketAndFarming` solo al cobrar con `satisfied == true`. Si no hay clientes, no se puede entregar o no se puede cobrar, el jugador se queda parado. `servedCustomerBeforeStep` solo aplica si ya se atendió un cliente antes de entrar al paso. | `TutorialManager.cs:345-352` (`HandleCustomerServed`); `:386-402` (`ResolveEffectiveStep`) | Alta | Garantizar spawn de al menos un cliente en el paso ServeCustomer; considerar avanzar también al entregar el plato; mensaje que indique "entrega y cobra para avanzar". |
+| **Transición Prólogo → `02_Restaurant`:** `CompletePrologueAndEnterRestaurant()` delega en `TransitionToTargetScene` / `SceneAvailability.CanLoad`; si la escena no está en Build Settings falla, se resetea el estado de reintento y se muestra un banner de error (pantalla bloqueada hasta corregir los Build Settings). | `Assets/_Projet/Scripts/UI/PrologueController.cs:845-846` (llamada a `CompletePrologueAndEnterRestaurant` y comprobación de `!isEnteringRestaurant`); delega en `TransitionToTargetScene` / `SceneAvailability` (lín. no verificadas esta sesión) | Media-Alta | Verificar que `02_Restaurant` esté registrada en Build Settings; añadir fallback `SceneManager.LoadScene("02_Restaurant")` si el resolvedor falla. |
+| **Helper intro puede no mostrarse nunca:** si el jugador contrata a un ayudante antes de atender 3 clientes, `CustomerManager.HandleCustomerServed` pone `helperIntroTriggered = true` y retorna **sin** llamar `ShowIfAvailable()`; el tutorial del ayudante se salta silenciosamente. | `Assets/_Projet/Scripts/Customers/CustomerManager.cs:328` (`helperIntroCustomersRequired = 3`); `:418-443` (`HandleCustomerServed`) | Media | Llamar `ShowIfAvailable()` también al contratar un ayudante, o marcar `helperIntroTriggered` solo tras mostrar el modal. |
+| **Helper intro dobles / nunca:** `ShowIfAvailable()` re-chequea `helperIntroTriggered || helperSelectionSkipped`; si los flags se desincronizan entre `CustomerManager` y el dialog, el modal puede no mostrarse o mostrarse dos veces. | `Assets/_Projet/Scripts/Customers/CustomerManager.cs:418-443`; `Assets/_Projet/Scripts/UI/HelperIntroDialogUI.cs` (`ShowIfAvailable`, `TryMarkHelperIntroSeenIfAlreadyHired`) | Media | Centralizar la decisión de mostrar en una sola fuente de verdad y resetear flags tras mostrar/ocultar. |
+| **Salto del prólogo sin confirmación:** `PrologueController.SkipIntro()` se ejecuta al primer clic / tap / tecla (JoystickButton7 o botón Start del mando) y el botón "Saltar intro" está **siempre visible**; un toque accidental salta todo el prólogo (nombre, personaje, outfit, bienvenida de Don Mateo). | `PrologueController.cs:770-847` (`SkipIntro`); `:220-231` (input de salto en `Update`); `:1367-1368`, `:1800` (botón "Saltar intro") | Media | Añadir doble confirmación ("¿Seguro? ✕") o mover el botón fuera del flujo táctil principal; diferenciar salto de prólogo vs. salto de tutorial. |
+| **Texto confuso paso 0:** cuando `cropsExpansionUnlocked == false`, el mensaje apunta a comprar en el teléfono (`HarvestPhoneShopMessage`) sin indicar dónde está el teléfono ni los pasos para comprar. | `TutorialManager.cs` (`GetMessageForStep`, caso `HarvestFirstCrop`, rango `:430-521`) | Baja-Media | Añadir pista visual de ubicación del teléfono y micro-pasos de compra (abrir tienda → seleccionar → comprar → entregar). |
+| **Texto confuso paso ServeCustomer:** GetMessageForStep indica "al cobrar avanzarás", pero el avance ocurre solo al cobrar con cliente satisfecho, no al entregar el plato; el jugador puede entregar y creer que está atascado. | `TutorialManager.cs:345-352`; `GetMessageForStep` caso `ServeCustomer` (rango `:511-521`) | Baja | Reescribir: "Entrega el plato y luego cóbralo para avanzar al siguiente paso". |
+| **Inconsistencia entre saltos:** `TutorialUI` usa doble confirmación de 3 s (`SkipConfirmationSeconds=3f`, `ArmSkipConfirmation`, `SkipConfirmLabel="¿Seguro? ✕"`) para el panel del tutorial, pero `PrologueController.SkipIntro` salta sin confirmación. | `TutorialUI.cs:1-300` y `:501-700` (salto con confirmación); `PrologueController.cs:770-847` (salto sin confirmación) | Baja | Unificar comportamiento de salto o documentar explícitamente la diferencia en el UX. |
+| **Recompensa de final de tutorial:** `CompleteTutorial()` otorga 15000 monedas (`CoinSource.Recompensa`) y 25 XP (`prog.AddExperience(25)`) y recarga misiones; es un ajuste de balance, no un bloqueo, pero conviene revisarlo si la economía temprana se siente desbalanceada. | `TutorialManager.cs:524-540` (`CompleteTutorial`, `:531-535`) | Baja (observación) | Validar contra la economía de los primeros 10 minutos; no es requisito de este auditoría de lectura. |
 
-### 5) Interacción táctil para tomar pedido/servir puede ser ambigua
-- **Evidencia:** el tutorial dice “Toca la mesa…” para tomar pedido y luego servir en mesa (`TutorialManager.cs:268-276`). La lógica de tomar pedido/entregar plato en interacción directa está en `CustomerController.Interact()` (confirma pedido, entrega si lleva plato compatible, o pide servir desde mostrador) (`CustomerController.cs:221-294,2750-2812`).
-- **Riesgo:** en móvil, tocar la mesa puede no ser el mismo objetivo táctil que tocar el cliente (según colisionadores/orden de raycast). El jugador puede entender que “no responde”.
-- **Probabilidad:** **Media**.
+---
 
-### 6) Flujo de entrega tiene varias condiciones y puede percibirse como que “no agarra” el plato
-- **Evidencia:** para entregar directo, el cliente debe estar `WaitingForFood` y el actor debe llevar el plato correcto y seguro (`CustomerController.cs:250-274,2672-2738`). Si el plato está en mostrador, el cliente intenta despachar servicio (`2672-294`). Recoger de estación lista usa `KitchenActor.DefaultActor.TryRequestCollect` (`CookingStation.cs:397-403`).
-- **Riesgo:** jugador nuevo puede cocinar pero no recoger/transportar/entregar en el orden esperado (especialmente en táctil, con selección de actor por defecto). 
-- **Probabilidad:** **Media**.
+## 3. Falsos positivos (marcados explícitamente, sin cambios)
 
-### 7) El tutorial no termina automáticamente tras cobrar: requiere pulsar Siguiente/Finalizar
-- **Evidencia:** cobrar dispara `OnCustomerServed(true)` y el tutorial avanza a pasos explicativos (`CustomerController.cs:2099`; `TutorialManager.cs:158-164,179-195`). Completar tutorial real ocurre con `NextStepFromButton()`/`SkipTutorial()` (`TutorialManager.cs:229-245`) y la UI muestra botones Siguiente/Finalizar (`TutorialUI.cs:491-510,846-863`).
-- **Riesgo:** jugador cree que terminó al cobrar, pero quedan pasos/manual y la recompensa de tutorial no se otorga hasta completar.
-- **Probabilidad:** **Media**.
+| # | Afirmación revisada | Veredicto | Evidencia |
+|---|---------------------|-----------|-----------|
+| FP-1 | "`SkipIntro` del prólogo tiene doble confirmación de 3 s (`ArmSkipConfirmation` + deadline)." | **Falso positivo.** La doble confirmación de 3 s pertenece a `TutorialUI.cs` (salto del panel tutorial dentro del restaurante). `PrologueController.SkipIntro()` (`PrologueController.cs:770-847`) se ejecuta al primer clic/tap/Start sin confirmación. | `TutorialUI.cs` (`SkipConfirmationSeconds=3f`, `ArmSkipConfirmation`, `SkipConfirmLabel="¿Seguro? ✕"`); `PrologueController.cs:770-847` sin confirmación. |
+| FP-2 | "El botón de salto del tutorial puede dispararse dos veces y avanzar dos pasos." | **Falso positivo.** `TutorialUI` desarma la confirmación tras ejecutar (`ResetSkipConfirmation`) y oculta el panel (`HideTutorialPanel`); `TutorialManager.SkipTutorial()` llama `CompleteTutorial()` que deja `isTutorialActive = false`, por lo que pulsaciones posteriores son ignoradas. | `TutorialUI.cs` (`HandleTutorialFinished`, `Next` button); `TutorialManager.cs` (`SkipTutorial`, `:510-519` aprox; `CompleteTutorial`, `:524-540`). |
+| FP-3 | "`CustomerManager.HandleCustomerServed` avanza el paso del tutorial `ServeCustomer`." | **Falso positivo.** El avance del tutorial en `ServeCustomer` está en `TutorialManager.HandleCustomerServed` (`TutorialManager.cs:345-352`); `CustomerManager.HandleCustomerServed` (`CustomerManager.cs:418-443`) solo lleva el contador de clientes atendidos y gestiona el helper intro. | `TutorialManager.cs:345-352`; `CustomerManager.cs:418-443`. |
+| FP-4 | "`servedCustomerBeforeStep` provoca un doble avance al entrar al paso `ServeCustomer`." | **Falso positivo.** `ResolveEffectiveStep` aplica `servedCustomerBeforeStep` solo una vez al entrar al paso (`TutorialManager.cs:397-399`); `AdvanceStep` rechaza cualquier `nextStep <= currentStep` (`TutorialManager.cs:371`). | `TutorialManager.cs:369-402`. |
 
-### 8) Botones/overlays de UI pueden tapar interacción del mundo en móvil
-- **Evidencia:** `TutorialUI` usa `CanvasGroup.blocksRaycasts/interactable` activo cuando visible y solo los desactiva al ocultarse o cuando el teléfono bloquea (`TutorialUI.cs:214-247`). `CookStationUI` marca foco de cocina al abrir/cierra con `UIInputFocusGuard.KitchenClosed()` (`CookStationUI.cs:322,382,437`).
-- **Riesgo:** paneles abiertos (cocina/tutorial/teléfono/HUD) pueden impedir taps sobre estación/cliente si el jugador no entiende que debe cerrar. En tutorial, el banner intenta no bloquear mundo excepto sus controles, pero sigue siendo superficie activa.
-- **Probabilidad:** **Media-baja**.
+---
 
-### 9) Carga de prólogo/escena con fallback: en fallo extremo devuelve al jugador a menú/error
-- **Evidencia:** `PrologueVisualController` intenta `LoadSceneAsync` con fallback a `02_Restaurant`/`01_MainMenu`; si todo falla restaura overlay y botón (`PrologueVisualController.cs:260-324`). `PrologueController` también hace fallback de carga inmediata (`PrologueController.cs:1155-1200`).
-- **Riesgo:** no es corrupción, pero sí bloqueo de progreso (vuelve a intentar o cae a menú). Más visible en instalaciones con Build Settings incompletas.
-- **Probabilidad:** **Baja** en build correcto.
+## 4. Textos confusos / UX (no bloqueantes, recopilados)
 
-## Comprobaciones sin hallazgo bloqueante claro
+| Texto | Archivo:línea | Problema | Sugerencia |
+|-------|---------------|----------|------------|
+| Paso 0 apunta a compra en el teléfono si `!cropsExpansionUnlocked` | `TutorialManager.cs:430-521` (`GetMessageForStep`) | No dice dónde está el teléfono ni cómo comprar. | Añadir ubicación y pasos de compra. |
+| ServeCustomer: "al cobrar avanzarás" | `TutorialManager.cs:511-521` (`GetMessageForStep`) | El avance es al cobrar con cliente satisfecho, no al entregar. | "Entrega el plato y luego cóbralo para avanzar". |
+| Paso 4 outfit sin atuendo disponible | `PrologueController.cs:827-831` | Mensaje obliga a "pulsar Volver" sin decir por qué faltan atuendos. | Explicar que se necesita un outfit de chef o normal completo. |
+| Paso final (ExplainQuestsAndFinish): "busca «Abrir las puertas» en Misiones del teléfono…" | `TutorialManager.cs:511-521` | Referencia a misión del teléfono que puede no estar clara para un jugador nuevo. | Añadir pista de dónde está la app Misiones en el teléfono. |
+| Salto móvil: "Saltar ✕"; PC: "Saltar\nRetroceso / LB"; confirmación: "¿Seguro? ✕" | `TutorialUI.cs` (`SkipLabel`, `SkipConfirmLabel`) | Consistencia aceptable; el ✕ móvil puede no ser obvio en todos los dispositivos. | Considerar icono universal de cierre. |
 
-- **Boot:** hay fallback si escena destino no está en build (`BootManager.cs:56-102`).
-- **Prólogo mobile:** maneja back/Escape y reintento de entrada; evita doble transición (`PrologueController.cs:203-317,1070-1114`).
-- **Cobro:** se ejecuta por rutina de cliente y dispara `OnCustomerServed(true)` (`CustomerController.cs:1911-2105`), que es la condición que espera el tutorial (`TutorialManager.cs:158-164`).
-- **Starter pack:** existe entrega única de ingredientes iniciales para arranque de tutorial (`RestaurantBootstrap.cs:1094-1116`).
+---
 
-## Recomendación de validación manual (cuando corras Unity)
-1. Partida nueva en Android: confirmar que paso 0 del tutorial apunta a una acción realizable sin huerto (compra teléfono directa + recogida en Paquetes).
-2. Verificar que el botón `CERRADO/ABIERTO` sea visible y entendible sobre el HUD táctil.
-3. Confirmar que tocar mesa y tocar cliente ambos permiten tomar pedido en móvil (o ajustar texto del tutorial).
-4. Completar una ensalada chilena en Cocina a Gas con starter pack y comprobar que “Siguiente/Finalizar” queda claramente visible tras el cobro.
+## 5. Metodología y archivos revisados
+
+**Árbol de archivos consultado (solo lectura):**
+- `Assets/_Projet/Scripts/UI/PrologueController.cs` (1820 líneas): `Update` con input de salto (líneas 207-269), `HookUIEvents` (583-607), `SkipIntro` (770-847), `HasPlayableOutfit` (849-852), `EnsureEnhancedUIElements` y textos del botón (1361-1376, 1800-1802), paso 0 de mentor (857+).
+- `Assets/_Projet/Scripts/Managers/TutorialManager.cs` (558 líneas): `Start`/`HandleOperatingStateChanged` (1-190), `HandleCropHarvested`/`HandlePhoneShopDelivered` (190-260), `HandleCookingStarted`/`ProducesDish`/`ShouldAdvanceAfterPhonePurchase` (260-343), `HandleCustomerServed`/`ResolveEffectiveStep`/`HasActiveOrReadyDishOnStation` (344-421), `HasBurntDishOnStation`/`GetBurntDishMessage`/`NextStepFromButton`/`SkipTutorial`/`TriggerCurrentStepMessage`/`GetMessageForStep` (430-519), `CompleteTutorial`/`SaveProgress` (524-558).
+- `Assets/_Projet/Scripts/Customers/CustomerManager.cs`: campos de spawn (`helperIntroCustomersRequired = 3` en la línea 328), `HandleOperatingStateChanged`, `HandleCustomerServed` (418-443), `SpawnLoop`/`SpawnCustomer`/`TrySpawnCustomerParty` (478-839 aprox), `ReleaseAllActiveCustomersToPool`.
+- `Assets/_Projet/Scripts/UI/TutorialUI.cs` (893 líneas): jerarquía visual, botón Siguiente → `NextStepFromButton`, salto con confirmación de 3 s, `HandleTutorialFinished`, `GetStepTitle` (líneas 880-892).
+- `Assets/_Projet/Scripts/UI/HelperIntroDialogUI.cs`: `ShowIfAvailable`, `TryMarkHelperIntroSeenIfAlreadyHired`, `HasHiredHelper`.
+- Tests de Editor (solo lectura, sin ejecución): `PrologueIntegrationTest.cs`, `HelperIntroDialogEditModeTests.cs` (stub vacío), `TutorialTargetIndicatorEditModeTests.cs`, `QaTutorialUiEditModeTests.cs`.
+
+**Notas de cobertura:** no se leyó el cuerpo completo de `CustomerManager.SpawnLoop` (~478-739) ni la definición de `CanAdmitCustomers`; esos no afectan los hallazgos de bloqueo del tutorial, que depende de eventos explícitos (`OnCropHarvested`, `OnPhoneShopDelivered`, `OnCookingStarted`, `OnCustomerServed`) y no del spawneo aleatorio.
+
+**Estado del directorio de salida:** `Reports/L4_12/` existía; `Reports/L4_12/AGY/` se creó con este artefacto.
+
+---
+*Fin del reporte. Auditoría de solo lectura: no se modificó ningún archivo del proyecto.*

@@ -1,0 +1,23 @@
+VillaDelChef.Core.Editor.TallerTerrazaEditModeTests.Taller_BaseAppliancesRemainAvailable_AndExpCraftingUnlocksRoomAndAStarRoute
+    Expected: True
+  But was:  False
+
+  at VillaDelChef.Core.Editor.TallerTerrazaEditModeTests.Taller_BaseAppliancesRemainAvailable_AndExpCraftingUnlocksRoomAndAStarRoute () [0x00186] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TallerTerrazaEditModeTests.cs:180
+
+VillaDelChef.Core.Editor.TallerTerrazaEditModeTests.Terraza_BlocksBeforePurchase_CountsTablesAndOpensAStarRouteAfterPurchase
+    Expected: True
+  But was:  False
+
+  at VillaDelChef.Core.Editor.TallerTerrazaEditModeTests.Terraza_BlocksBeforePurchase_CountsTablesAndOpensAStarRouteAfterPurchase () [0x00102] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\TallerTerrazaEditModeTests.cs:314
+
+VillaDelChef.EditorTests.HuertoInteriorEditModeTests.CompraHuerto_HabilitaSeisParcelas_YNoDuplicaAlRecargar
+    Expected: True
+  But was:  False
+
+  at VillaDelChef.EditorTests.HuertoInteriorEditModeTests.CompraHuerto_HabilitaSeisParcelas_YNoDuplicaAlRecargar () [0x000ac] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\HuertoInteriorEditModeTests.cs:220
+
+VillaDelChef.EditorTests.HuertoInteriorEditModeTests.HornoALena_DisponibleEnCatalogoSoloConExpCropsComprada
+    Expected: True
+  But was:  False
+
+  at VillaDelChef.EditorTests.HuertoInteriorEditModeTests.HornoALena_DisponibleEnCatalogoSoloConExpCropsComprada () [0x001a8] in D:\escritorio\juego creado\My project\Assets\_Projet\Scripts\Core\Editor\HuertoInteriorEditModeTests.cs:451

@@ -141,6 +141,7 @@ namespace VillaDelChef.Restaurant
             CustomerController waitingFood = null;
             CustomerController deciding = null;
             CustomerController eating = null;
+            CustomerController bill = null;
 
             KitchenActor actor = KitchenActor.DefaultActor;
             DishInstance carried = (actor != null && !actor.IsBusy) ? actor.CarriedDish : null;
@@ -179,6 +180,7 @@ namespace VillaDelChef.Restaurant
                         if (deciding == null) deciding = c;
                         break;
                     case CustomerState.Eating:
+                        if (bill == null && c.BillRequested) bill = c;
                         if (eating == null) eating = c;
                         break;
                 }
@@ -203,7 +205,7 @@ namespace VillaDelChef.Restaurant
                 }
             }
 
-            return waitingFoodMatch ?? waitingOrder ?? waitingFoodReadyOnCounter ?? waitingFood ?? deciding ?? eating;
+            return waitingFoodMatch ?? waitingOrder ?? waitingFoodReadyOnCounter ?? bill ?? waitingFood ?? deciding ?? eating;
         }
 
         [Header("Chairs & Capacity")]
@@ -724,6 +726,15 @@ namespace VillaDelChef.Restaurant
         {
             if (chair == null) return false;
             chairs.RemoveAll(c => c == null);
+            if (chair.attachedTable != null && chair.attachedTable != this)
+            {
+                if (chair.attachedTable.chairs != null && chair.attachedTable.chairs.Contains(chair))
+                {
+                    chairs.Remove(chair);
+                    return false;
+                }
+                chair.attachedTable = null;
+            }
             if (chairs.Contains(chair))
             {
                 // Una silla ya serializada en la lista debe re-orientarse hacia la
@@ -857,8 +868,16 @@ namespace VillaDelChef.Restaurant
 
             chairs.RemoveAll(c => c == null);
             // Las mesas precargadas pueden estar completas antes de escanear la grilla.
-            foreach (var seat in chairs)
+            // Nunca apropiarse de una silla que ya pertenece activamente a otra mesa.
+            for (int i = chairs.Count - 1; i >= 0; i--)
             {
+                Chair seat = chairs[i];
+                if (seat.attachedTable != null && seat.attachedTable != this &&
+                    seat.attachedTable.chairs != null && seat.attachedTable.chairs.Contains(seat))
+                {
+                    chairs.RemoveAt(i);
+                    continue;
+                }
                 seat.attachedTable = this;
                 seat.UpdateChairFacing(this);
             }
@@ -949,6 +968,17 @@ namespace VillaDelChef.Restaurant
                 return currentCustomer;
             }
             return null;
+        }
+
+        /// <summary>Quien llama para pagar en esta mesa, o null si nadie espera la cuenta.</summary>
+        public CustomerController GetCustomerWaitingForBill()
+        {
+            if (currentParty != null && currentParty.members != null)
+            {
+                foreach (var member in currentParty.members)
+                    if (member != null && member.BillRequested) return member;
+            }
+            return currentCustomer != null && currentCustomer.BillRequested ? currentCustomer : null;
         }
 
         public bool TakePendingOrderManual()
@@ -1061,6 +1091,10 @@ namespace VillaDelChef.Restaurant
                 {
                     pendingDinerOrders.RemoveAll(order => order.customer != null && party.members.Contains(order.customer));
                 }
+                if (currentCustomer != null && (party == null || (party.members != null && party.members.Contains(currentCustomer)) || currentCustomer.partyController == party))
+                {
+                    currentCustomer = null;
+                }
                 currentParty = null;
                 isReserved = false;
                 isOrderTakingReserved = false;
@@ -1079,6 +1113,10 @@ namespace VillaDelChef.Restaurant
                     }
                     else
                     {
+                        // La mesa vuelve a quedar libre sin servicio pendiente: limpiar también
+                        // reservas transitorias para no bloquear reasignación (ej. reserva de limpieza huérfana).
+                        isCleaningReserved = false;
+                        currentCustomer = null;
                         tableState = unservedOrdersRemain ? TableState.WaitingFood : TableState.Available;
                     }
                 }
@@ -1112,8 +1150,9 @@ namespace VillaDelChef.Restaurant
         /// </summary>
         public void CancelCustomerReservation(CustomerController customer)
         {
-            RemoveDinerOrder(customer);
+            if (currentParty != null) return;
             if (currentCustomer != null && currentCustomer != customer) return;
+            RemoveDinerOrder(customer);
             isOrderTakingReserved = false;
             // REGLA CRÍTICA FASE 7.0.2: Si la mesa está sucia o en limpieza, NUNCA convertirla a Available accidentalmente
             if (tableState == TableState.Dirty || tableState == TableState.Cleaning || needsCleaning)
@@ -1780,6 +1819,7 @@ namespace VillaDelChef.Restaurant
         {
             tableState = TableState.Dirty;
             needsCleaning = true;
+            isReserved = false;
             isCleaningReserved = false;
             isOrderTakingReserved = false;
             currentCustomer = null;
@@ -1849,6 +1889,10 @@ namespace VillaDelChef.Restaurant
             isCleaningReserved = false;
             needsCleaning = false;
             tableState = TableState.Available;
+            foreach (var chair in chairs)
+            {
+                if (chair != null) chair.SetOccupied(false);
+            }
             ClearPlayerFocus();
             var finishSaveManager = Save.SaveManager.ExistingInstance;
             if (finishSaveManager != null) finishSaveManager.MarkDirty();
@@ -2221,6 +2265,17 @@ namespace VillaDelChef.Restaurant
         {
             UnregisterActiveTable(this);
             IsBeingDestroyed = true;
+            if (gameObject.scene.isLoaded)
+            {
+                if (currentParty != null && currentParty.isActiveAndEnabled)
+                {
+                    currentParty.DisbandPartyAndLeave();
+                }
+                else if (currentCustomer != null && currentCustomer.isActiveAndEnabled)
+                {
+                    currentCustomer.NotifySeatRemoved();
+                }
+            }
             ClearAllPlacedDishes();
             UnlinkAllChairs(reparent: false);
             base.OnDestroy();

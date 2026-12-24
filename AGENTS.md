@@ -103,9 +103,11 @@
     - **Canales Oficiales y Exclusivos de Comercio**:
       1. *Comercio Físico en la Villa*: Compras directas e interacciones narrativas con comerciantes locales en sus puestos y tiendas de la plaza/villa (`MarketUI`, `NPC_Merchant`).
       2. *Comercio Digital en el Teléfono (`PhoneUIController.ShowShop`)*: Catálogo digital integral con filtrado semántico por categorías (`Todos`, `Verduras`, `Carnes`, `Despensa`, `Condimentos`, `Procesados`), tarjeta de producto seleccionada destacada en la parte superior con stock actual en despensa, selector de cantidad (`-`, `1`, `5`, `10`, `+`), modalidades de entrega clara (`Directo +25%` vs `Paquete Buzón +5🪙`), y opciones de compra inmediata o adición al carrito multilínea con feedback sonoro de monedas (`AudioManager.PlayCoin`).
-    - **Disposición Limpia del HUD Móvil**:
-      - El dock de acciones del restaurante cuenta estrictamente con 3 botones esenciales: `CONSTRUIR`, `INVENTARIO` y `MISIONES`.
-      - En vista apilada móvil, los 3 botones se ordenan en una única fila horizontal inferior de 56 px, liberando completamente el espacio superior y garantizando que la pestaña cápsula de acceso al teléfono (`phoneTab` en la esquina inferior derecha) jamás quede obstruida ni solapada.
+    - **HUD sin botones al costado (enmienda del propietario 2026-12-24)**:
+      - `CONSTRUIR`, `INVENTARIO` y `ALMACÉN` se abren **solo desde el teléfono** (primera fila del inicio, junto a `BANCO`). Queda eliminado el dock de acciones (`RestaurantActionDock`), en PC y en móvil.
+      - La barra superior se mantiene igual: nivel, dinero, reputación, `ABIERTO/CERRADO`, `PERSONAL`, `MAESTRÍA`, reloj y `PAUSA`.
+      - En pantalla solo quedan además la pestaña `TELÉFONO`, el objetivo, las comandas y el botón `COBRAR` mientras haya efectivo pendiente.
+    - **Pagos y boletas (2026-12-24)**: efectivo con boleta a mano y tarjeta con boleta digital del ficticio **Banco 5010**; una boleta por mesa con un renglón por plato. Al terminar de comer el cliente **pide la cuenta** (globo); el jugador lo toca, la boleta se escribe en 3 a 5 s, paga y se va. Si nadie va, a los 5 s puede ir el ayudante y a los 20 s deja el pago en la caja, sin castigo. Detalle en el capítulo 64 del Documento Maestro.
 12. **Canon de Interfaz de Misiones: Prohibición de Modales Centrales Intrusivos y Doble Canal Esquina/Teléfono [R14] (DIRECTIVA EXPRESA)**:
     - **DIRECTIVA TAXATIVA DEL USUARIO**: Queda estrictamente prohibido colocar modales o ventanas de misiones (`QuestModal`, etc.) anclados en el centro absoluto de la pantalla (`anchorMin = anchorMax = 0.5`) que tapen u ocluyan la vista del restaurante, la cocina o los comensales.
     - **Arquitectura de Doble Canal para Misiones**:

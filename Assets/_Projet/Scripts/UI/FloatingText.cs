@@ -9,6 +9,12 @@ namespace VillaDelChef.UI
         public Text textComponent;
         public float moveSpeed = 1.2f;
         public float duration = 1.2f;
+        /// <summary>Mitad del tamaño en el mundo, para no encimar textos ni cortarlos en el borde.</summary>
+        public Vector2 HalfSize { get; private set; } = new Vector2(0.8f, 0.225f);
+
+        private const int LongTextLength = 14;
+        private const float ShortScale = 0.032f, LongScale = 0.02f;
+        private const float LongWrapPixels = 330f, CharPixels = 11.5f, LinePixels = 25f;
 
         private float timer = 0f;
         private Color initialColor = Color.white;
@@ -16,7 +22,11 @@ namespace VillaDelChef.UI
 
         public void Setup(string text, Color color)
         {
-            duration = Mathf.Clamp(duration, 0.4f, 1.2f);
+            bool isLong = IsLong(text);
+            // Un número se lee de un vistazo; una frase necesita un poco más.
+            duration = isLong ? 2f : Mathf.Clamp(duration, 0.4f, 1.2f);
+            HalfSize = MeasureHalf(text);
+            transform.localScale = Vector3.one * (isLong ? LongScale : ShortScale);
             if (textComponent == null) textComponent = GetComponentInChildren<Text>();
             if (textComponent != null)
             {
@@ -25,8 +35,21 @@ namespace VillaDelChef.UI
                 textComponent.color = color;
                 initialColor = color;
                 textComponent.raycastTarget = false;
+                textComponent.horizontalOverflow = isLong ? HorizontalWrapMode.Wrap : HorizontalWrapMode.Overflow;
+                textComponent.rectTransform.sizeDelta = isLong
+                    ? new Vector2(LongWrapPixels, LinePixels * Lines(text)) : new Vector2(3f, 1f);
             }
             timer = 0f;
+        }
+
+        private static bool IsLong(string text) => text != null && text.Length > LongTextLength;
+        private static int Lines(string text) => Mathf.CeilToInt(text.Length * CharPixels / LongWrapPixels);
+
+        /// <summary>Medio ancho y medio alto aproximados, conocidos antes de crear el objeto.</summary>
+        public static Vector2 MeasureHalf(string text)
+        {
+            if (!IsLong(text)) return new Vector2(0.8f, 0.225f);
+            return new Vector2(Mathf.Min(LongWrapPixels, text.Length * CharPixels), LinePixels * Lines(text)) * (LongScale * 0.5f);
         }
 
         public void OnSpawnFromPool()
@@ -70,6 +93,8 @@ namespace VillaDelChef.UI
 
         private void Update()
         {
+            if (PauseMenuUI.IsPaused || Time.timeScale <= 0.001f) return;
+
             float dt = Time.unscaledDeltaTime;
             transform.position += Vector3.up * moveSpeed * dt;
             timer += dt;
@@ -77,7 +102,7 @@ namespace VillaDelChef.UI
             if (textComponent != null)
             {
                 float progress = duration > 0.001f ? timer / duration : 1f;
-                float alpha = Mathf.Lerp(1f, 0f, progress);
+                float alpha = Mathf.InverseLerp(1f, 0.55f, progress); // nítido la primera mitad
                 textComponent.color = new Color(initialColor.r, initialColor.g, initialColor.b, alpha);
             }
 

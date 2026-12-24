@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: ee6c73322811186489feada1fee4e065, type: 3}
   targetID: ing_salmon
   requiredAmount: 2
-  rewardCoins: 120
+  rewardCoins: 12000
   rewardXP: 40
   rewardReputation: 3
   storySpeakerName: Marina

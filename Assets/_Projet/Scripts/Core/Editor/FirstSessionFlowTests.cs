@@ -29,7 +29,7 @@ namespace VillaDelChef.EditorTests
         /// Mock polimórfico de SaveManager en memoria según R19 de AGENTS.md.
         /// Mantiene base.currentSaveData en null para garantizar cero escritura a disco.
         /// </summary>
-        private class MockSaveManager : SaveManager
+        internal class MockSaveManager : SaveManager
         {
             private SaveData mockData = new SaveData();
             public int MarkDirtyCallCount { get; private set; }
@@ -403,7 +403,7 @@ namespace VillaDelChef.EditorTests
             }
         }
 
-        private static SaveData CreateFreshNewGameSave()
+        internal static SaveData CreateFreshNewGameSave()
         {
             return new SaveData
             {
@@ -429,7 +429,7 @@ namespace VillaDelChef.EditorTests
             }
         }
 
-        private static T GetSingleton<T>(Type type, string memberName) where T : class
+        internal static T GetSingleton<T>(Type type, string memberName) where T : class
         {
             const BindingFlags flags = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
             FieldInfo field = type.GetField(memberName, flags);
@@ -441,7 +441,7 @@ namespace VillaDelChef.EditorTests
             return null;
         }
 
-        private static void SetSingleton(Type type, string memberName, object value)
+        internal static void SetSingleton(Type type, string memberName, object value)
         {
             const BindingFlags flags = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
             FieldInfo field = type.GetField(memberName, flags);
@@ -455,7 +455,10 @@ namespace VillaDelChef.EditorTests
             if (prop != null && prop.CanWrite)
             {
                 prop.SetValue(null, value);
+                return;
             }
+
+            Assert.Fail($"SetSingleton: no se encontró campo ni propiedad escribible '{memberName}' en {type.Name}.");
         }
 
         private static void InvokePrivate(object target, string methodName, params object[] args)

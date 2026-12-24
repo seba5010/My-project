@@ -72,6 +72,8 @@ namespace VillaDelChef.UI
         // paciencia visible no se vea congelada sin reconstruir la UI cada frame.
         private const float CardRefreshInterval = 0.25f;
         private float _cardRefreshTimer;
+        private int _lastWorkerCount = -1;
+        private string _workerCountLabel;
 
         private void Awake()
         {
@@ -86,18 +88,7 @@ namespace VillaDelChef.UI
                 return;
             }
 
-            if (panelRoot != null) panelRoot.SetActive(false);
-            if (backdropRoot != null) backdropRoot.SetActive(false);
-            if (workersPanelRoot != null) workersPanelRoot.SetActive(false);
-            if (panelCanvasGroup == null && panelRoot != null) panelCanvasGroup = panelRoot.GetComponent<CanvasGroup>();
-            if (panelCanvasGroup == null && panelRoot != null) panelCanvasGroup = panelRoot.AddComponent<CanvasGroup>();
-            if (panelCanvasGroup != null)
-            {
-                panelCanvasGroup.alpha = 0f;
-                panelCanvasGroup.blocksRaycasts = false;
-                panelCanvasGroup.interactable = false;
-            }
-            SetCanvasRaycasterEnabled(false);
+            ApplyClosedVisualState();
 
             SetupCloseButton();
         }
@@ -106,6 +97,7 @@ namespace VillaDelChef.UI
         {
             // En la ruta programática, closeButton se asigna después de AddComponent,
             // por lo que Awake se ejecutó antes de que existiera la referencia.
+            if (!_isOpen) ApplyClosedVisualState();
             SetupCloseButton();
             EnsureScrollMasks();
             SubscribeToService();
@@ -118,32 +110,46 @@ namespace VillaDelChef.UI
         {
             if (SaveManager.IsNonRestaurantGameplayScene(scene.name))
             {
+                EscapeRouter.Unregister(this);
                 _isOpen = false;
                 _targetAlpha = 0f;
-                if (panelCanvasGroup != null)
-                {
-                    panelCanvasGroup.alpha = 0f;
-                    panelCanvasGroup.blocksRaycasts = false;
-                    panelCanvasGroup.interactable = false;
-                }
-                if (panelRoot != null) panelRoot.SetActive(false);
-                if (backdropRoot != null) backdropRoot.SetActive(false);
-                if (workersPanelRoot != null) workersPanelRoot.SetActive(false);
-                SetCanvasRaycasterEnabled(false);
+                ApplyClosedVisualState();
             }
+        }
+
+        private void ApplyClosedVisualState()
+        {
+            if (panelRoot != null) panelRoot.SetActive(false);
+            if (backdropRoot != null) backdropRoot.SetActive(false);
+            if (workersPanelRoot != null) workersPanelRoot.SetActive(false);
+            if (panelCanvasGroup == null && panelRoot != null) panelCanvasGroup = panelRoot.GetComponent<CanvasGroup>();
+            if (panelCanvasGroup == null && panelRoot != null) panelCanvasGroup = panelRoot.AddComponent<CanvasGroup>();
+            if (panelCanvasGroup != null)
+            {
+                panelCanvasGroup.alpha = 0f;
+                panelCanvasGroup.blocksRaycasts = false;
+                panelCanvasGroup.interactable = false;
+            }
+            SetCanvasRaycasterEnabled(false);
         }
 
         private void SetCanvasRaycasterEnabled(bool enabled)
         {
-            var raycaster = GetComponent<GraphicRaycaster>();
+            var raycaster = GetComponent<GraphicRaycaster>() ?? GetComponentInParent<GraphicRaycaster>(true);
             if (raycaster != null)
             {
                 raycaster.enabled = enabled;
             }
         }
 
+        private void OnDisable()
+        {
+            EscapeRouter.Unregister(this);
+        }
+
         private void OnDestroy()
         {
+            EscapeRouter.Unregister(this);
             UnityEngine.SceneManagement.SceneManager.sceneLoaded -= HandleSceneLoaded;
             UnsubscribeFromService();
             if (Instance == this) Instance = null;
@@ -166,8 +172,8 @@ namespace VillaDelChef.UI
                 }
             }
 
-            // Cerrar con ESC
-            if (_isOpen && EscapeRouter.TryConsume(EscapePriority.Panel))
+            // Cerrar con ESC o botón B del gamepad
+            if (_isOpen && EscapeRouter.TryConsume(EscapePriority.Panel, EscapeRouter.IsBackOrEscapePressedThisFrame()))
             {
                 Close();
             }
@@ -319,6 +325,7 @@ namespace VillaDelChef.UI
         public void Open()
         {
             if (_isOpen) return;
+            if (InventoryUI.Instance != null && InventoryUI.Instance.IsOpen()) InventoryUI.Instance.Close();
 
             _isOpen = true;
             _targetAlpha = 1f;
@@ -343,6 +350,7 @@ namespace VillaDelChef.UI
                 }
             }
 
+            EscapeRouter.Register(this, Close);
             RebuildOrderList();
             RebuildWorkerList();
             
@@ -372,10 +380,15 @@ namespace VillaDelChef.UI
         /// </summary>
         public void Close()
         {
-            if (!_isOpen) return;
+            if (!_isOpen)
+            {
+                ApplyClosedVisualState();
+                return;
+            }
             
             _isOpen = false;
             _targetAlpha = 0f;
+            EscapeRouter.Unregister(this);
             
             if (backdropRoot != null)
                 backdropRoot.SetActive(false);
@@ -474,6 +487,35 @@ namespace VillaDelChef.UI
 
         private void RefreshAllCards()
         {
+            if (OrderBoardService.Instance != null)
+            {
+                var orders = OrderBoardService.Instance.GetActiveOrders();
+                bool needsRebuild = orders.Count != _activeCards.Count;
+                if (!needsRebuild)
+                {
+                    for (int i = 0; i < orders.Count; i++)
+                    {
+                        var card = _activeCards[i];
+                        var info = card != null ? card.OrderInfo : null;
+                        if (info == null || info.orderId != orders[i].orderId || info.state != orders[i].state || info.finishedDishSprite != orders[i].finishedDishSprite)
+                        {
+                            needsRebuild = true;
+                            break;
+                        }
+                    }
+                }
+                if (needsRebuild)
+                {
+                    // Preservar posición de scroll: este rebuild lo dispara el refresco periódico (0.25s),
+                    // no una acción explícita del usuario. RebuildOrderList() hace scroll al inicio.
+                    float savedScrollPos = scrollRect != null ? scrollRect.verticalNormalizedPosition : 1f;
+                    RebuildOrderList();
+                    if (scrollRect != null)
+                        scrollRect.verticalNormalizedPosition = savedScrollPos;
+                    return;
+                }
+            }
+
             foreach (var card in _activeCards)
             {
                 if (card != null)
@@ -623,9 +665,14 @@ namespace VillaDelChef.UI
             if (workersCountText != null)
             {
                 int activeCount = _activeWorkerCards.Count;
-                string countText = $"{activeCount} ayudante{(activeCount != 1 ? "s" : "")} activo{(activeCount != 1 ? "s" : "")}";
-                if (workersCountText.text != countText)
-                    workersCountText.text = countText;
+                if (_lastWorkerCount != activeCount)
+                {
+                    _lastWorkerCount = activeCount;
+                    _workerCountLabel = activeCount == 1 ? "1 ayudante activo" : $"{activeCount} ayudantes activos";
+                }
+                // El estado vacio tambien escribe en esta etiqueta.
+                if (workersCountText.text != _workerCountLabel)
+                    workersCountText.text = _workerCountLabel;
             }
         }
 
@@ -683,12 +730,13 @@ public class WorkerCardUI : MonoBehaviour
 
     private WorkerController _worker;
     private OrderBoardUI _boardUI;
-    private string _lastNameText;
+    private string _lastWorkerName;
+    private string _lastPolicyName;
     private bool _hasLastState;
     private WorkerState _lastState;
     private bool _hasLastBlockReason;
     private BlockReason _lastBlockReason;
-    private string _lastReasonText;
+    private string _lastBlockContext;
     private WorkerPolicySO _lastPolicy;
 
     public void Initialize(WorkerController worker, OrderBoardUI boardUI)
@@ -784,12 +832,13 @@ public class WorkerCardUI : MonoBehaviour
         if (workerNameText != null)
         {
             string policyName = (_worker.workerPolicy != null ? _worker.workerPolicy.policyName : null) ?? "Equilibrado";
-            string nameText = $"{(_worker.workerData != null ? _worker.workerData.workerName : null) ?? "Ayudante"} [{policyName}]";
-            if (_lastNameText != nameText)
+            string workerName = (_worker.workerData != null ? _worker.workerData.workerName : null) ?? "Ayudante";
+            if (_lastWorkerName != workerName || _lastPolicyName != policyName)
             {
-                _lastNameText = nameText;
+                _lastWorkerName = workerName;
+                _lastPolicyName = policyName;
                 workerNameText.alignment = TextAnchor.MiddleLeft;
-                workerNameText.text = nameText;
+                workerNameText.text = $"{workerName} [{policyName}]";
                 UIFontHelper.ApplyCozyStyle(workerNameText, 15, textColorNormal, true);
             }
         }
@@ -811,14 +860,14 @@ public class WorkerCardUI : MonoBehaviour
         if (blockReasonText != null)
         {
             BlockReason blockReason = _worker.currentBlockReason;
-            string reasonText = _worker.GetBlockReasonText();
-            if (!_hasLastBlockReason || _lastBlockReason != blockReason || _lastReasonText != reasonText)
+            string context = _worker.currentBlockContext;
+            if (!_hasLastBlockReason || _lastBlockReason != blockReason || _lastBlockContext != context)
             {
                 _hasLastBlockReason = true;
                 _lastBlockReason = blockReason;
-                _lastReasonText = reasonText;
+                _lastBlockContext = context;
                 blockReasonText.alignment = TextAnchor.MiddleLeft;
-                blockReasonText.text = reasonText;
+                blockReasonText.text = _worker.GetBlockReasonText();
 
                 Color reasonColor = blockReason == BlockReason.None ? textColorNormal : textColorWarning;
                 UIFontHelper.ApplyCozyStyle(blockReasonText, 14, reasonColor, false);

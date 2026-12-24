@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Networking;
 using TMPro;
 using VillaDelChef.Narrative;
 using VillaDelChef.Core;
@@ -51,7 +52,9 @@ namespace VillaDelChef.UI
 
         private void Start()
         {
+            if (_isInitialized) return;
             Initialize();
+            if (panelRoot != null && panelRoot.activeInHierarchy) RefreshUI();
         }
 
         private static AlbumUI visibleAlbum;
@@ -75,6 +78,7 @@ namespace VillaDelChef.UI
 
         private void CloseModal()
         {
+            fullImage.Clear();
             if (activeModal == null) return;
             activeModal.SetActive(false);
             if (Application.isPlaying) Destroy(activeModal);
@@ -84,7 +88,7 @@ namespace VillaDelChef.UI
 
         private void Update()
         {
-            HandleBack();
+            HandleBack(EscapeRouter.IsBackOrEscapePressedThisFrame());
             // Detectar cambio de aspect ratio (rotación, resize)
             float currentAspect = (float)Screen.width / Screen.height;
             if (Mathf.Abs(currentAspect - _lastAspectRatio) > 0.01f)
@@ -99,12 +103,13 @@ namespace VillaDelChef.UI
             UIFontHelper.OnTextScaleChanged -= HandleTextScaleChanged;
             UIFontHelper.OnTextScaleChanged += HandleTextScaleChanged;
             RefreshTmpTextScales();
-            if (_isInitialized) RefreshUI();
+            if (_isInitialized && panelRoot != null && panelRoot.activeInHierarchy) RefreshUI();
         }
 
         private void OnDisable()
         {
             UIFontHelper.OnTextScaleChanged -= HandleTextScaleChanged;
+            thumbnails.Clear();
         }
 
         private void HandleTextScaleChanged(float _)
@@ -196,7 +201,6 @@ namespace VillaDelChef.UI
             UpdateGridColumns();
             _lastAspectRatio = (float)Screen.width / Screen.height;
             _isInitialized = true;
-            RefreshUI();
         }
 
         private void UpdateGridColumns()
@@ -237,6 +241,7 @@ namespace VillaDelChef.UI
         public void Hide()
         {
             CloseModal();
+            ClearItems();
             if (visibleAlbum == this) visibleAlbum = null;
             if (panelRoot != null) panelRoot.SetActive(false);
         }
@@ -289,6 +294,7 @@ namespace VillaDelChef.UI
 
         private void ClearItems()
         {
+            thumbnails.Clear();
             foreach (var item in _spawnedItems)
             {
                 if (item != null)
@@ -345,7 +351,7 @@ namespace VillaDelChef.UI
                 {
                     imgThumbnail.enabled = imgThumbnail.sprite != null;
                     // Cargar texture desde archivo (async en producción, sync aquí para simplicidad)
-                    StartCoroutine(LoadThumbnail(imgThumbnail, postal.screenshotPath));
+                    thumbnails.Load(imgThumbnail, postal.screenshotPath, this, true);
                 }
                 else
                 {
@@ -391,42 +397,87 @@ namespace VillaDelChef.UI
             }
         }
 
-        private System.Collections.IEnumerator LoadThumbnail(Image target, string path)
+        // La vista ampliada puede seguir abierta durante una actualizacion de la grilla.
+        private sealed class PostalImages
         {
-            if (!FileExists(path))
+            private readonly HashSet<UnityWebRequest> pending = new HashSet<UnityWebRequest>();
+            private readonly List<Sprite> owned = new List<Sprite>();
+
+            public void Load(Image target, string path, AlbumUI album, bool thumbnail)
             {
-                target.sprite = GetPlaceholderSprite("default");
-                target.enabled = target.sprite != null;
-                yield break;
+                var request = UnityWebRequestTexture.GetTexture("file://" + path.Replace('\\', '/'), true);
+                pending.Add(request);
+                request.SendWebRequest().completed += _ =>
+                {
+                    if (!pending.Remove(request)) return; // Cancelada al cerrar.
+                    using (request)
+                    {
+                        if (request.result == UnityWebRequest.Result.Success)
+                        {
+                            var texture = DownloadHandlerTexture.GetContent(request);
+                            if (target == null)
+                            {
+                                if (texture != null) Destroy(texture);
+                                return;
+                            }
+                            if (texture != null)
+                            {
+                                var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
+                                    new Vector2(0.5f, 0.5f), 100f);
+                                owned.Add(sprite);
+                                target.sprite = sprite;
+                                if (thumbnail) target.color = Color.white;
+                                target.enabled = true;
+                            }
+                        }
+                        else if (target != null)
+                        {
+                            if (thumbnail)
+                            {
+                                Debug.LogWarning($"[AlbumUI] Error cargando thumbnail: {request.error}");
+                                target.sprite = album.GetPlaceholderSprite("default");
+                            }
+                            target.enabled = thumbnail && target.sprite != null;
+                        }
+                    }
+                };
             }
 
-            // Usar UnityWebRequest para cargar texture desde archivo local
-            string url = "file://" + path.Replace('\\', '/');
-            using (var uwr = UnityEngine.Networking.UnityWebRequestTexture.GetTexture(url))
+            public void Clear()
             {
-                yield return uwr.SendWebRequest();
-
-                if (uwr.result == UnityEngine.Networking.UnityWebRequest.Result.Success)
+                if (pending.Count > 0)
                 {
-                    var texture = UnityEngine.Networking.DownloadHandlerTexture.GetContent(uwr);
-                    if (texture != null && target != null)
+                    var cancelled = new List<UnityWebRequest>(pending);
+                    pending.Clear();
+                    foreach (var request in cancelled)
                     {
-                        var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
-                        target.sprite = sprite;
-                        target.color = Color.white;
-                        target.enabled = true;
+                        request.Abort();
+                        request.Dispose();
                     }
                 }
-                else
-                {
-                    Debug.LogWarning($"[AlbumUI] Error cargando thumbnail: {uwr.error}");
-                    if (target != null)
-                    {
-                        target.sprite = GetPlaceholderSprite("default");
-                        target.enabled = target.sprite != null;
-                    }
-                }
+                foreach (var sprite in owned) ReleaseImage(sprite);
+                owned.Clear();
             }
+        }
+
+        private readonly PostalImages thumbnails = new PostalImages();
+        private readonly PostalImages fullImage = new PostalImages();
+        private Sprite defaultPlaceholder;
+
+        private static void ReleaseImage(Sprite sprite)
+        {
+            if (sprite == null) return;
+            var texture = sprite.texture;
+            if (Application.isPlaying) { Destroy(sprite); Destroy(texture); }
+            else { DestroyImmediate(sprite); DestroyImmediate(texture); }
+        }
+
+        private void OnDestroy()
+        {
+            thumbnails.Clear();
+            fullImage.Clear();
+            ReleaseImage(defaultPlaceholder);
+            if (visibleAlbum == this) visibleAlbum = null;
         }
 
         private bool FileExists(string path)
@@ -454,6 +505,7 @@ namespace VillaDelChef.UI
 
         private Sprite CreateDefaultPlaceholder()
         {
+            if (defaultPlaceholder != null) return defaultPlaceholder;
             // Crear texture procedural simple
             var tex = new Texture2D(64, 64, TextureFormat.RGBA32, false);
             tex.filterMode = FilterMode.Point;
@@ -462,7 +514,7 @@ namespace VillaDelChef.UI
                 for (int y = 0; y < 64; y++)
                     tex.SetPixel(x, y, baseColor);
             tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, 64, 64), new Vector2(0.5f, 0.5f), 16f);
+            return defaultPlaceholder = Sprite.Create(tex, new Rect(0, 0, 64, 64), new Vector2(0.5f, 0.5f), 16f);
         }
 
         private Color GetStyleColor(string identityStyle)
@@ -721,6 +773,7 @@ namespace VillaDelChef.UI
             var checkImg = checkmark.AddComponent<Image>();
             checkImg.color = Color.white;
             checkImg.sprite = Resources.Load<Sprite>("UI/Sprites/toggle_check");
+            if (checkImg.sprite == null) checkImg.enabled = false;
             toggleComp.graphic = checkImg;
 
             var labelGo = new GameObject("Label");
@@ -820,7 +873,7 @@ namespace VillaDelChef.UI
                 var imgLayout = imgGo.AddComponent<LayoutElement>();
                 imgLayout.minHeight = 300;
                 imgLayout.preferredHeight = 300;
-                StartCoroutine(LoadFullImage(img, postal.screenshotPath));
+                fullImage.Load(img, postal.screenshotPath, this, false);
             }
             else
             {
@@ -866,38 +919,6 @@ namespace VillaDelChef.UI
             AddModalCloseButton(panel.transform);
         }
 
-        private System.Collections.IEnumerator LoadFullImage(Image target, string path)
-        {
-            if (!FileExists(path)) yield break;
-
-            string url = "file://" + path.Replace('\\', '/');
-            using (var uwr = UnityEngine.Networking.UnityWebRequestTexture.GetTexture(url))
-            {
-                yield return uwr.SendWebRequest();
-
-                if (uwr.result == UnityEngine.Networking.UnityWebRequest.Result.Success)
-                {
-                    var texture = UnityEngine.Networking.DownloadHandlerTexture.GetContent(uwr);
-                    if (texture != null && target != null)
-                    {
-                        var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
-                        target.sprite = sprite;
-                        target.enabled = true;
-                    }
-                    else if (target != null)
-                    {
-                        target.enabled = false;
-                    }
-                }
-                else
-                {
-                    if (target != null)
-                    {
-                        target.enabled = false;
-                    }
-                }
-            }
-        }
 
         // ==================== STATIC PREFAB CREATOR (Editor Helper) ====================
 

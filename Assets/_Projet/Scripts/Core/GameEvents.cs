@@ -209,6 +209,9 @@ namespace VillaDelChef.Core
         public static event Action<string, int> OnRecipeMasteryUpgraded;
         public static void TriggerRecipeMasteryUpgraded(string recipeID, int newStars) => SafeInvokeAction(OnRecipeMasteryUpgraded, recipeID, newStars, nameof(OnRecipeMasteryUpgraded));
 
+        public static event Action<string> OnProductionBatchRecorded;
+        public static void TriggerProductionBatchRecorded(string recipeID) => SafeInvokeAction(OnProductionBatchRecorded, recipeID, nameof(OnProductionBatchRecorded));
+
         // World Clock & Day-Night System
         public static event Action<int, int, string> OnClockTick;
         public static void TriggerClockTick(int hour, int minute, string intervalName) => SafeInvokeAction(OnClockTick, hour, minute, intervalName, nameof(OnClockTick));

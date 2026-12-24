@@ -88,7 +88,8 @@ namespace VillaDelChef.UI
             canvasGO.AddComponent<GraphicRaycaster>().enabled = false;
 
             // SafeAreaFitter para responsive
-            var safeAreaFitter = canvasGO.AddComponent<SafeAreaFitter>();
+            if (canvasGO.GetComponent<SafeAreaFitter>() == null)
+                canvasGO.AddComponent<SafeAreaFitter>();
 
             // Panel raíz
             GameObject panelRoot = new GameObject("PanelRoot");
@@ -388,9 +389,9 @@ namespace VillaDelChef.UI
             leftVlg.childForceExpandHeight = false;
             leftVlg.spacing = 4;
             var leftLayout = leftCol.AddComponent<LayoutElement>();
-            leftLayout.flexibleWidth = 0.5f;
-            leftLayout.minWidth = 110;
-            leftLayout.preferredWidth = 130;
+            leftLayout.flexibleWidth = 0.4f;
+            leftLayout.minWidth = 96;
+            leftLayout.preferredWidth = 112;
 
             // Mesa
             GameObject tableGO = new GameObject("TableNumberText");
@@ -427,8 +428,8 @@ namespace VillaDelChef.UI
             centerVlg.childForceExpandHeight = false;
             centerVlg.spacing = 4;
             var centerLayout = centerCol.AddComponent<LayoutElement>();
-            centerLayout.minWidth = 160;
-            centerLayout.preferredWidth = 190;
+            centerLayout.minWidth = 180;
+            centerLayout.preferredWidth = 240;
             centerLayout.flexibleWidth = 1f;
 
             // Sprite plato
@@ -457,11 +458,14 @@ namespace VillaDelChef.UI
             recipeText.color = UIDesignTheme.ColorTextDark;
             UIFontHelper.ApplyCozyStyle(recipeText, 14, UIDesignTheme.ColorTextDark, true);
             recipeText.horizontalOverflow = HorizontalWrapMode.Wrap;
-            recipeText.verticalOverflow = VerticalWrapMode.Truncate;
-            recipeText.resizeTextForBestFit = false;
+            recipeText.verticalOverflow = VerticalWrapMode.Overflow;
+            recipeText.resizeTextForBestFit = true;
+            recipeText.resizeTextMinSize = 14;
+            recipeText.resizeTextMaxSize = UIFontHelper.ScaleFontSize(14, 14);
             var recipeLayout = recipeGO.AddComponent<LayoutElement>();
             recipeLayout.minHeight = 36f;
-            recipeLayout.preferredHeight = 40f;
+            recipeLayout.preferredHeight = 44f;
+            recipeLayout.flexibleWidth = 1f;
 
             // Columna derecha: Estado + Timer + Prioridad + Botón Ver mesa
             GameObject rightCol = new GameObject("RightColumn");

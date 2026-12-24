@@ -1,0 +1,2 @@
+21:17 inicia AUDIT_POOL_ELENCO intento 1
+21:40 termina AUDIT_POOL_ELENCO (exit=0)
