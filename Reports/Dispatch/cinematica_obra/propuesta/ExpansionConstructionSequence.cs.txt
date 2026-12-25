@@ -1,0 +1,735 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using VillaDelChef.Characters;
+using VillaDelChef.Environment;
+using VillaDelChef.Managers;
+using VillaDelChef.PlayerInput;
+using VillaDelChef.Restaurant;
+
+namespace VillaDelChef.UI
+{
+    /// <summary>
+    /// Cinemática de obra al comprar una expansión (pedido del dueño 2026-12-25): el juego se detiene,
+    /// la cámara viaja a la zona, el piso, los muros y los muebles aparecen por partes con la luz de la
+    /// hora del juego, y al final se ve la zona abierta en su lugar. Solo es presentación: la compra ya
+    /// quedó aplicada y guardada por ExpansionManager, así que saltarla o cerrar el juego no pierde nada.
+    /// Todo se calcula a partir del tiempo transcurrido (Evaluate); por eso adelantar es cambiar el tiempo.
+    /// </summary>
+    public sealed class ExpansionConstructionSequence : MonoBehaviour
+    {
+        public const string BuilderPortraitPath = "Characters/npc_constructor_portrait";
+        /// <summary>Tira del constructor: 4 columnas x 3 filas de 128 px (camina a la derecha, martilla, celebra).</summary>
+        public const string BuilderSheetPath = "Characters/npc_constructor_obra";
+
+        public const float TravelEnd = 0.9f;
+        public const float FloorStart = 1.2f, FloorEnd = 3.6f;
+        public const float WallStart = 2.8f, WallEnd = 5.2f;
+        public const float PropsStart = 5.0f, PropsEnd = 6.8f;
+        public const float OpenAt = 7.2f;
+        public const float ShowEnd = 9.6f;
+        public const float Total = 10.4f;
+        private const float BannerOnlySeconds = 4.5f;
+        private const float HammerEvery = 0.48f;
+
+        private static ExpansionConstructionSequence current;
+        private static Sprite pixelSprite;
+        private static Sprite puffSprite;
+
+        public static bool IsPlaying => current != null && current.room != null;
+        public static float Elapsed => current != null ? current.elapsed : 0f;
+
+        private sealed class Piece
+        {
+            public Renderer Renderer;
+            public Vector3 Scale;
+            public float At;
+        }
+
+        private sealed class Tile
+        {
+            public SpriteRenderer Cover;
+            public float At;
+            public bool Dusty;
+        }
+
+        private sealed class Puff
+        {
+            public SpriteRenderer Renderer;
+            public float Age = 99f;
+            public Vector3 Velocity;
+        }
+
+        private RestaurantExpansionRoom room;
+        private string expansionName;
+        private DayNightVisualState light;
+        private float elapsed;
+        private float previousElapsed;
+        private bool frozeTime;
+        private bool restored;
+
+        private CanvasGroup group;
+        private Text titleText;
+        private Text hintText;
+        private Image progressFill;
+        private Image tint;
+        private RectTransform topBar, bottomBar;
+
+        private readonly List<Canvas> hiddenCanvases = new List<Canvas>();
+        private readonly List<Piece> pieces = new List<Piece>();
+        private readonly HashSet<Renderer> known = new HashSet<Renderer>();
+        private readonly List<Tile> tiles = new List<Tile>();
+        private readonly List<SpriteRenderer> chalk = new List<SpriteRenderer>();
+        private readonly List<Puff> puffs = new List<Puff>();
+        private readonly List<SpriteRenderer> lamps = new List<SpriteRenderer>();
+        private Renderer[] doorRenderers = new Renderer[0];
+        private Transform world;
+        private Vector3 doorPosition;
+
+        private SpriteRenderer builder;
+        private Sprite[] builderFrames;
+
+        private CameraController2D cameraController;
+        private Camera cam;
+        private Vector3 cameraFrom, cameraTo;
+        private float zoomFrom, zoomTo;
+
+        public static void Play(ExpansionSO exp)
+        {
+            if (exp == null || !Application.isPlaying) return;
+            if (current != null)
+            {
+                current.Restore();
+                Destroy(current.gameObject);
+            }
+            var go = new GameObject("ExpansionConstructionSequence");
+            current = go.AddComponent<ExpansionConstructionSequence>();
+            current.Begin(string.IsNullOrEmpty(exp.displayName) ? "la expansión" : exp.displayName, FindRoom(exp.expansionID));
+            current.StartCoroutine(current.Run());
+        }
+
+        public static RestaurantExpansionRoom FindRoom(string expansionId)
+        {
+            if (string.IsNullOrEmpty(expansionId)) return null;
+            foreach (var candidate in FindObjectsByType<RestaurantExpansionRoom>(FindObjectsInactive.Exclude))
+                if (string.Equals(candidate.expansionID, expansionId, System.StringComparison.OrdinalIgnoreCase) &&
+                    candidate.RoomBounds.width > 0f && candidate.RoomBounds.height > 0f) return candidate;
+            return null;
+        }
+
+        /// <summary>Frase y luz de la obra según la hora del juego.</summary>
+        public static string TitleFor(DayNightVisualState state)
+        {
+            switch (state)
+            {
+                case DayNightVisualState.Dawn: return "Con la primera luz parte la obra";
+                case DayNightVisualState.Sunset: return "La obra sigue mientras cae el sol";
+                case DayNightVisualState.Night: return "Turno de noche: ¡focos encendidos!";
+                case DayNightVisualState.Midnight: return "Obra de madrugada: ¡focos encendidos!";
+                default: return "¡Manos a la obra!";
+            }
+        }
+
+        public static Color TintFor(DayNightVisualState state)
+        {
+            switch (state)
+            {
+                case DayNightVisualState.Dawn: return new Color(0.98f, 0.72f, 0.62f, 0.16f);
+                case DayNightVisualState.Sunset: return new Color(0.96f, 0.47f, 0.16f, 0.20f);
+                case DayNightVisualState.Night: return new Color(0.09f, 0.12f, 0.34f, 0.40f);
+                case DayNightVisualState.Midnight: return new Color(0.05f, 0.07f, 0.24f, 0.50f);
+                default: return new Color(1f, 0.97f, 0.86f, 0.04f);
+            }
+        }
+
+        private static bool UsesLamps(DayNightVisualState state) =>
+            state == DayNightVisualState.Night || state == DayNightVisualState.Midnight;
+
+        internal void Begin(string displayName, RestaurantExpansionRoom target)
+        {
+            expansionName = displayName;
+            room = target;
+            var clock = WorldClockManager.Instance;
+            light = DayNightVisualController.GetVisualState(clock != null ? clock.CurrentHour + clock.CurrentMinute / 60f : 12f);
+            BuildInterface();
+            if (room == null) return;
+
+            HideOtherCanvases();
+            frozeTime = !PauseMenuUI.IsPaused;
+            if (frozeTime) Time.timeScale = 0f;
+            BuildWorld();
+            FrameCamera();
+            Evaluate(0f);
+        }
+
+        private void OnDestroy()
+        {
+            Restore();
+            if (current == this) current = null;
+        }
+
+        /// <summary>Deja todo como estaba, se haya visto entera, saltado o interrumpido.</summary>
+        internal void Restore()
+        {
+            if (restored) return;
+            restored = true;
+            foreach (var piece in pieces)
+            {
+                if (piece.Renderer == null) continue;
+                piece.Renderer.forceRenderingOff = false;
+                piece.Renderer.transform.localScale = piece.Scale;
+            }
+            foreach (var door in doorRenderers)
+                if (door != null) door.forceRenderingOff = false;
+            if (world != null) Dispose(world.gameObject);
+            foreach (var canvas in hiddenCanvases)
+                if (canvas != null) canvas.enabled = true;
+            hiddenCanvases.Clear();
+            if (cam != null)
+            {
+                cam.transform.position = cameraFrom;
+                cam.orthographicSize = zoomFrom;
+            }
+            if (cameraController != null) cameraController.enabled = true;
+            // Si la pausa del jugador se abrió entre medio, ella es la dueña del tiempo.
+            if (frozeTime && !PauseMenuUI.IsPaused) Time.timeScale = 1f;
+        }
+
+        private static void Dispose(GameObject go)
+        {
+            if (Application.isPlaying) Destroy(go);
+            else DestroyImmediate(go);
+        }
+
+        private void HideOtherCanvases()
+        {
+            foreach (var canvas in FindObjectsByType<Canvas>(FindObjectsInactive.Exclude))
+            {
+                if (!canvas.enabled || !canvas.isRootCanvas || canvas.renderMode == RenderMode.WorldSpace ||
+                    canvas.gameObject == gameObject) continue;
+                canvas.enabled = false;
+                hiddenCanvases.Add(canvas);
+            }
+        }
+
+        // ---------- Escena ----------
+
+        private void BuildWorld()
+        {
+            world = new GameObject("ObraExpansion").transform;
+            doorPosition = room.openDoorVisual != null ? room.openDoorVisual.transform.position : room.transform.position;
+            if (room.openDoorVisual != null) doorRenderers = room.openDoorVisual.GetComponentsInChildren<Renderer>(false);
+            CollectPieces();
+            CoverRoom();
+            DrawChalk();
+            for (int i = 0; i < 26; i++)
+                puffs.Add(new Puff { Renderer = NewSprite("Polvo", PuffSprite, Vector3.zero, 40, Color.clear) });
+            if (UsesLamps(light)) HangLamps();
+            LoadBuilder();
+        }
+
+        /// <summary>Muebles, plantas y parcelas de la zona. El piso y los muros se destapan por cuadros.</summary>
+        private void CollectPieces()
+        {
+            Rect bounds = room.RoomBounds;
+            var found = new List<Renderer>();
+            foreach (var renderer in FindObjectsByType<Renderer>(FindObjectsInactive.Exclude))
+            {
+                if (!renderer.enabled || known.Contains(renderer) || renderer.transform.IsChildOf(world)) continue;
+                if (System.Array.IndexOf(doorRenderers, renderer) >= 0) continue;
+                if (renderer.sortingOrder < WallOrder || IsWall(renderer) || !bounds.Contains((Vector2)renderer.bounds.center)) continue;
+                if (renderer.GetComponentInParent<PlayerController>() != null) continue;
+                found.Add(renderer);
+            }
+            found.Sort((a, b) => DoorDistance(a.bounds.center).CompareTo(DoorDistance(b.bounds.center)));
+            for (int i = 0; i < found.Count; i++)
+            {
+                known.Add(found[i]);
+                pieces.Add(new Piece
+                {
+                    Renderer = found[i],
+                    Scale = found[i].transform.localScale,
+                    At = Mathf.Lerp(PropsStart, PropsEnd - 0.35f, found.Count < 2 ? 0f : i / (found.Count - 1f))
+                });
+            }
+        }
+
+        private const int WallOrder = -20;
+        private static bool IsWall(Renderer renderer) => renderer.name.Contains("_Wall_");
+        private float DoorDistance(Vector3 position) => Vector2.Distance(position, doorPosition);
+
+        private void CoverRoom()
+        {
+            Rect bounds = room.RoomBounds;
+            Color outside = MainCamera != null ? MainCamera.backgroundColor : Color.black;
+            outside.a = 1f;
+            AddCovers(bounds, -24, FloorStart, FloorEnd, outside);
+            foreach (var renderer in room.GetComponentsInChildren<SpriteRenderer>(false))
+            {
+                if (!renderer.enabled || !IsWall(renderer)) continue;
+                Bounds b = renderer.bounds;
+                AddCovers(Rect.MinMaxRect(b.min.x, b.min.y, b.max.x, b.max.y), -16, WallStart, WallEnd, outside);
+            }
+        }
+
+        private void AddCovers(Rect area, int order, float start, float end, Color color)
+        {
+            int columns = Mathf.Max(1, Mathf.CeilToInt(area.width - 0.01f));
+            int rows = Mathf.Max(1, Mathf.CeilToInt(area.height - 0.01f));
+            var size = new Vector2(area.width / columns, area.height / rows);
+            float farthest = 0.01f;
+            foreach (var corner in new[] { area.min, area.max, new Vector2(area.xMin, area.yMax), new Vector2(area.xMax, area.yMin) })
+                farthest = Mathf.Max(farthest, DoorDistance(corner));
+            for (int x = 0; x < columns; x++)
+            for (int y = 0; y < rows; y++)
+            {
+                var center = new Vector3(area.xMin + (x + 0.5f) * size.x, area.yMin + (y + 0.5f) * size.y, 0f);
+                var cover = NewSprite("Tapa", PixelSprite, center, order, color);
+                cover.transform.localScale = new Vector3(size.x + 0.02f, size.y + 0.02f, 1f);
+                float wave = Mathf.Clamp01(DoorDistance(center) / farthest);
+                // Un desorden fijo por casilla: parece trabajo a mano y no una cortina.
+                float jitter = Mathf.Repeat(x * 0.37f + y * 0.61f, 1f) * 0.25f;
+                tiles.Add(new Tile { Cover = cover, At = Mathf.Lerp(start, end - 0.45f, wave) + jitter, Dusty = (x * 3 + y * 5) % 4 == 0 });
+            }
+        }
+
+        /// <summary>Trazado de tiza: marca en el suelo dónde irá la zona antes de construir.</summary>
+        private void DrawChalk()
+        {
+            Rect r = room.RoomBounds;
+            r = Rect.MinMaxRect(r.xMin + 0.15f, r.yMin + 0.15f, r.xMax - 0.15f, r.yMax - 0.15f);
+            var corners = new[] { new Vector2(r.xMin, r.yMin), new Vector2(r.xMax, r.yMin), new Vector2(r.xMax, r.yMax), new Vector2(r.xMin, r.yMax) };
+            for (int side = 0; side < 4; side++)
+            {
+                Vector2 from = corners[side], to = corners[(side + 1) % 4];
+                int dashes = Mathf.Max(2, Mathf.RoundToInt(Vector2.Distance(from, to) / 0.6f));
+                for (int i = 0; i < dashes; i++)
+                {
+                    var dash = NewSprite("Tiza", PixelSprite, Vector2.Lerp(from, to, (i + 0.5f) / dashes), -23, Color.clear);
+                    dash.transform.localScale = side % 2 == 0 ? new Vector3(0.375f, 0.0625f, 1f) : new Vector3(0.0625f, 0.375f, 1f);
+                    chalk.Add(dash);
+                }
+            }
+        }
+
+        private void HangLamps()
+        {
+            Rect r = room.RoomBounds;
+            var bulb = Resources.Load<Sprite>("Decorations/prop_hanging_bulb_lit");
+            var halo = Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial");
+            foreach (float side in new[] { 0.22f, 0.78f })
+            {
+                var position = new Vector3(Mathf.Lerp(r.xMin, r.xMax, side), r.yMax - 1.4f, 0f);
+                if (halo != null)
+                {
+                    // Detrás de muros y muebles: ilumina el suelo sin tapar lo que se construye.
+                    var glow = NewSprite("Foco_Luz", halo, position + Vector3.down, -22, new Color(1f, 0.82f, 0.48f, 0.75f));
+                    glow.transform.localScale = Vector3.one * (5.5f / Mathf.Max(0.1f, halo.bounds.size.x));
+                    lamps.Add(glow);
+                }
+                if (bulb != null) lamps.Add(NewSprite("Foco", bulb, position, 41, Color.white));
+            }
+        }
+
+        private void LoadBuilder()
+        {
+            var frames = Resources.LoadAll<Sprite>(BuilderSheetPath);
+            if (frames == null || frames.Length != 12) return; // aún sin arte: la obra se ve igual, sin personaje
+            System.Array.Sort(frames, (a, b) => a.rect.y != b.rect.y ? b.rect.y.CompareTo(a.rect.y) : a.rect.x.CompareTo(b.rect.x));
+            builderFrames = frames;
+            builder = NewSprite("MaestroConstructor", frames[0], doorPosition, 30, Color.white);
+            var player = PlayerController.Instance != null ? PlayerController.Instance.GetComponentInChildren<SpriteRenderer>() : null;
+            float height = player != null && player.sprite != null ? player.sprite.bounds.size.y * player.transform.lossyScale.y : 2.4f;
+            builder.transform.localScale = Vector3.one * (height / Mathf.Max(0.1f, frames[0].bounds.size.y));
+        }
+
+        private SpriteRenderer NewSprite(string objectName, Sprite sprite, Vector3 position, int order, Color color)
+        {
+            var go = new GameObject(objectName);
+            go.transform.SetParent(world, false);
+            go.transform.position = position;
+            var renderer = go.AddComponent<SpriteRenderer>();
+            renderer.sprite = sprite;
+            renderer.sortingOrder = order;
+            renderer.color = color;
+            var unlit = DayNightVisualController.SharedUnlitSpriteMaterial;
+            if (unlit != null) renderer.sharedMaterial = unlit;
+            return renderer;
+        }
+
+        private static Sprite PixelSprite
+        {
+            get
+            {
+                if (pixelSprite == null) pixelSprite = MakeSprite(1, 1f, (x, y) => Color.white);
+                return pixelSprite;
+            }
+        }
+
+        private static Sprite PuffSprite
+        {
+            get
+            {
+                if (puffSprite == null)
+                    puffSprite = MakeSprite(16, 16f, (x, y) =>
+                    {
+                        // Tres bolas de polvo juntas, con luz arriba a la izquierda y sombra abajo.
+                        float best = Mathf.Max(6f - Vector2.Distance(new Vector2(x, y), new Vector2(7.5f, 8.5f)),
+                            Mathf.Max(4f - Vector2.Distance(new Vector2(x, y), new Vector2(3.5f, 5.5f)),
+                                      4f - Vector2.Distance(new Vector2(x, y), new Vector2(11.5f, 5.5f))));
+                        if (best <= 0f) return Color.clear;
+                        float shade = (y - x) / 16f;
+                        if (best < 1f) return new Color(0.63f, 0.53f, 0.41f, 0.75f);
+                        if (shade > 0.15f) return new Color(0.97f, 0.92f, 0.82f, 1f);
+                        return shade > -0.2f ? new Color(0.89f, 0.81f, 0.68f, 1f) : new Color(0.77f, 0.67f, 0.53f, 1f);
+                    });
+                return puffSprite;
+            }
+        }
+
+        private static Sprite MakeSprite(int size, float pixelsPerUnit, System.Func<int, int, Color> paint)
+        {
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
+            for (int x = 0; x < size; x++)
+            for (int y = 0; y < size; y++) texture.SetPixel(x, y, paint(x, y));
+            texture.Apply(false, false);
+            var sprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), pixelsPerUnit);
+            sprite.hideFlags = HideFlags.HideAndDontSave;
+            return sprite;
+        }
+
+        // ---------- Cámara ----------
+
+        private static Camera MainCamera => Core.MainCameraCache.Get();
+
+        private void FrameCamera()
+        {
+            cameraController = CameraController2D.Instance;
+            cam = cameraController != null && cameraController.targetCamera != null ? cameraController.targetCamera : MainCamera;
+            if (cam == null) return;
+            if (cameraController != null) cameraController.enabled = false;
+            cameraFrom = cam.transform.position;
+            zoomFrom = cam.orthographicSize;
+            zoomTo = ZoomFor(room.RoomBounds, cam.aspect);
+            // El letrero ocupa la parte de abajo: la zona queda centrada en lo que se ve.
+            cameraTo = new Vector3(room.RoomBounds.center.x, room.RoomBounds.center.y - zoomTo * 0.16f, cameraFrom.z);
+        }
+
+        /// <summary>Acercamiento que muestra la zona completa por encima del letrero, en cualquier pantalla.</summary>
+        public static float ZoomFor(Rect bounds, float aspect) =>
+            Mathf.Max(4.5f, bounds.height * 0.5f / 0.72f, (bounds.width * 0.5f + 0.8f) / Mathf.Max(0.3f, aspect));
+
+        // ---------- Letrero ----------
+
+        private void BuildInterface()
+        {
+            var canvas = gameObject.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 860; // sobre el teléfono (850), bajo los modales críticos
+            var scaler = gameObject.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.5f;
+            group = gameObject.AddComponent<CanvasGroup>();
+            group.alpha = 0f;
+            group.blocksRaycasts = room != null;
+            group.interactable = room != null;
+
+            if (room != null)
+            {
+                gameObject.AddComponent<GraphicRaycaster>();
+                tint = NewImage("LuzDelDia", transform, TintFor(light));
+                Stretch(tint.rectTransform);
+                tint.raycastTarget = true; // toda la pantalla: tocar adelanta y nada llega al restaurante
+                var skip = tint.gameObject.AddComponent<Button>();
+                skip.transition = Selectable.Transition.None;
+                skip.onClick.AddListener(Skip);
+                topBar = Bar("FranjaArriba", 1f);
+                bottomBar = Bar("FranjaAbajo", 0f);
+            }
+
+            var band = NewImage("Band", transform, Color.white);
+            var brt = band.rectTransform;
+            brt.anchorMin = brt.anchorMax = brt.pivot = new Vector2(0.5f, 0f);
+            brt.anchoredPosition = new Vector2(0f, room != null ? 40f : 110f);
+            brt.sizeDelta = new Vector2(760f, 132f);
+            Sprite parchment = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice");
+            if (parchment != null) { band.sprite = parchment; band.type = Image.Type.Sliced; }
+            else band.color = new Color(0.98f, 0.93f, 0.82f, 0.97f);
+
+            float textLeft = 28f;
+            Sprite portrait = Resources.Load<Sprite>(BuilderPortraitPath);
+            if (portrait != null)
+            {
+                var face = NewImage("BuilderPortrait", band.transform, Color.white);
+                var prt = face.rectTransform;
+                prt.anchorMin = prt.anchorMax = prt.pivot = new Vector2(0f, 0.5f);
+                prt.anchoredPosition = new Vector2(16f, 0f);
+                prt.sizeDelta = new Vector2(104f, 104f);
+                face.sprite = portrait;
+                face.preserveAspect = true;
+                textLeft = 132f;
+            }
+
+            titleText = CreateText(band.transform, "Title", TitleFor(light), 26, new Vector2(textLeft, -14f), new Vector2(-28f, -54f));
+            hintText = CreateText(band.transform, "Subtitle",
+                room != null ? $"Construyendo: {expansionName} · Toca para adelantar" : $"Construyendo: {expansionName}", 18,
+                new Vector2(textLeft, -56f), new Vector2(-28f, -88f));
+
+            var background = NewImage("ProgressBg", band.transform, new Color(0.36f, 0.24f, 0.14f, 0.85f));
+            var bgRt = background.rectTransform;
+            bgRt.anchorMin = new Vector2(0f, 0f);
+            bgRt.anchorMax = new Vector2(1f, 0f);
+            bgRt.pivot = new Vector2(0.5f, 0f);
+            bgRt.offsetMin = new Vector2(textLeft, 18f);
+            bgRt.offsetMax = new Vector2(-28f, 34f);
+            progressFill = NewImage("ProgressFill", background.transform, new Color(0.95f, 0.66f, 0.20f, 1f));
+            var frt = progressFill.rectTransform;
+            frt.anchorMin = Vector2.zero;
+            frt.anchorMax = new Vector2(0f, 1f);
+            frt.offsetMin = new Vector2(2f, 2f);
+            frt.offsetMax = new Vector2(-2f, -2f);
+        }
+
+        private static Image NewImage(string objectName, Transform parent, Color color)
+        {
+            var go = new GameObject(objectName, typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var image = go.GetComponent<Image>();
+            image.color = color;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        private static void Stretch(RectTransform rt)
+        {
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+        }
+
+        private RectTransform Bar(string objectName, float edge)
+        {
+            var rt = NewImage(objectName, transform, Color.black).rectTransform;
+            rt.anchorMin = new Vector2(0f, edge);
+            rt.anchorMax = new Vector2(1f, edge);
+            rt.pivot = new Vector2(0.5f, edge);
+            rt.sizeDelta = Vector2.zero;
+            return rt;
+        }
+
+        private static Text CreateText(Transform parent, string name, string content, int size, Vector2 topLeft, Vector2 bottomRight)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Text));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform;
+            rt.anchorMin = new Vector2(0f, 1f);
+            rt.anchorMax = new Vector2(1f, 1f);
+            rt.pivot = new Vector2(0.5f, 1f);
+            rt.offsetMin = new Vector2(topLeft.x, bottomRight.y);
+            rt.offsetMax = new Vector2(bottomRight.x, topLeft.y);
+            var text = go.GetComponent<Text>();
+            text.text = content;
+            text.raycastTarget = false;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.horizontalOverflow = HorizontalWrapMode.Wrap;
+            text.verticalOverflow = VerticalWrapMode.Truncate;
+            UIFontHelper.ApplyCozyStyle(text, size, new Color(0.20f, 0.12f, 0.08f), false);
+            text.resizeTextForBestFit = true;
+            text.resizeTextMinSize = 14;
+            text.resizeTextMaxSize = size;
+            return text;
+        }
+
+        // ---------- Tiempo ----------
+
+        /// <summary>Primer toque: salta a la zona terminada. Segundo toque: vuelve al juego.</summary>
+        public void Skip()
+        {
+            if (room == null || elapsed < 0.6f) return; // el toque de "Construir" no cuenta
+            elapsed = elapsed < OpenAt ? OpenAt - 0.02f : Mathf.Max(elapsed, ShowEnd);
+        }
+
+        private IEnumerator Run()
+        {
+            if (room == null)
+            {
+                while (elapsed < BannerOnlySeconds)
+                {
+                    elapsed += Time.unscaledDeltaTime;
+                    group.alpha = Mathf.Clamp01(Mathf.Min(elapsed / 0.25f, (BannerOnlySeconds - elapsed) / 0.35f));
+                    SetProgress(elapsed / (BannerOnlySeconds - 0.6f));
+                    if (elapsed >= BannerOnlySeconds - 1.2f) titleText.text = $"¡{expansionName} lista!";
+                    yield return null;
+                }
+                Destroy(gameObject);
+                yield break;
+            }
+
+            if (PhoneUIController.Instance != null) PhoneUIController.Instance.ForceClosePhone();
+            int frame = 0;
+            while (elapsed < Total && room != null)
+            {
+                yield return null;
+                if (PauseMenuUI.IsPaused) break;
+                // Algunas estaciones de la zona nacen un cuadro después de abrirla.
+                if (++frame <= 3) CollectPieces();
+                if (EscapeRouter.IsBackOrEscapePressedThisFrame() && !EscapeRouter.WasConsumedThisFrame)
+                {
+                    EscapeRouter.ConsumeEscape();
+                    Skip();
+                }
+                // Tope por cuadro: un tirón del teléfono no se come media cinemática.
+                elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                Evaluate(elapsed);
+                PlaySounds(previousElapsed, elapsed);
+                previousElapsed = elapsed;
+            }
+            Restore();
+            Destroy(gameObject);
+        }
+
+        internal void Evaluate(float t)
+        {
+            elapsed = t;
+            float travel = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / TravelEnd));
+            float back = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(ShowEnd, Total, t));
+            float shown = Mathf.Min(travel, 1f - back);
+
+            group.alpha = Mathf.Clamp01(Mathf.Min(t / 0.25f, (Total - t) / 0.35f));
+            topBar.sizeDelta = bottomBar.sizeDelta = new Vector2(0f, 84f * shown);
+            float open = Mathf.InverseLerp(OpenAt, OpenAt + 0.5f, t);
+            Color hour = TintFor(light);
+            hour.a *= shown * Mathf.Lerp(1f, 0.35f, open); // la zona terminada se ve clara
+            tint.color = hour;
+            SetProgress(Mathf.InverseLerp(TravelEnd, OpenAt, t));
+            if (t >= OpenAt)
+            {
+                titleText.text = $"¡{expansionName}!";
+                hintText.text = "Zona desbloqueada. Ya puedes entrar.";
+            }
+
+            if (cam != null)
+            {
+                float hit = t > FloorStart && t < PropsEnd ? 1f - Mathf.Repeat(t - FloorStart, HammerEvery) / HammerEvery : 0f;
+                var shake = new Vector3(0f, -0.045f * hit * hit * hit, 0f);
+                cam.transform.position = Vector3.Lerp(cameraFrom, cameraTo, shown) + shake;
+                cam.orthographicSize = Mathf.Lerp(zoomFrom, zoomTo * Mathf.Lerp(1f, 1.1f, Mathf.SmoothStep(0f, 1f, open)), shown);
+            }
+
+            float dt = Mathf.Clamp(t - previousElapsed, 0f, 0.05f);
+            foreach (var tile in tiles)
+            {
+                if (tile.Cover == null) continue;
+                bool wasThere = tile.Cover.enabled;
+                float gone = Mathf.InverseLerp(tile.At, tile.At + 0.16f, t);
+                tile.Cover.enabled = gone < 1f;
+                Color c = tile.Cover.color; c.a = 1f - gone; tile.Cover.color = c;
+                if (wasThere && gone >= 1f && tile.Dusty) Dust(tile.Cover.transform.position, 0.8f);
+            }
+            for (int i = 0; i < chalk.Count; i++)
+            {
+                float drawn = Mathf.InverseLerp(0f, 0.08f, t - Mathf.Lerp(TravelEnd - 0.3f, FloorStart + 0.2f, i / (float)chalk.Count));
+                chalk[i].color = new Color(1f, 0.94f, 0.74f, 0.95f * drawn * (1f - Mathf.InverseLerp(FloorEnd - 0.6f, FloorEnd, t)));
+            }
+            foreach (var piece in pieces)
+            {
+                if (piece.Renderer == null) continue;
+                bool wasHidden = piece.Renderer.forceRenderingOff;
+                piece.Renderer.forceRenderingOff = t < piece.At;
+                float k = Mathf.Clamp01((t - piece.At) / 0.34f);
+                piece.Renderer.transform.localScale = Vector3.Scale(piece.Scale, new Vector3(PopWide(k), PopTall(k), 1f));
+                if (wasHidden && t >= piece.At) Dust(piece.Renderer.bounds.center + Vector3.down * piece.Renderer.bounds.extents.y, 1f);
+            }
+            foreach (var door in doorRenderers)
+            {
+                if (door == null) continue;
+                bool wasHidden = door.forceRenderingOff;
+                door.forceRenderingOff = t < OpenAt;
+                if (wasHidden && t >= OpenAt)
+                    for (int i = 0; i < 6; i++) Dust(doorPosition + new Vector3((i - 2.5f) * 0.35f, -0.6f, 0f), 1.2f);
+            }
+            foreach (var puff in puffs)
+            {
+                if (puff.Renderer == null) continue;
+                puff.Age += dt;
+                float life = puff.Age / 0.6f;
+                puff.Renderer.enabled = life < 1f;
+                if (life >= 1f) continue;
+                puff.Renderer.transform.position += puff.Velocity * dt;
+                puff.Renderer.color = new Color(1f, 1f, 1f, 0.85f * (1f - life * life));
+            }
+            float lampFade = 1f - Mathf.InverseLerp(ShowEnd, Total, t);
+            foreach (var lamp in lamps)
+            {
+                Color c = lamp.color;
+                c.a = (lamp.sortingOrder < 0 ? 0.75f : 1f) * lampFade * Mathf.Clamp01((t - TravelEnd) / 0.2f);
+                lamp.color = c;
+            }
+            MoveBuilder(t);
+        }
+
+        // Rebote de los muebles al caer: se estiran, se aplastan y terminan exactos en su tamaño.
+        private static float PopTall(float k) => k >= 1f ? 1f : Mathf.Max(0.05f, 1f + Mathf.Sin(k * Mathf.PI * 2f) * 0.18f * (1f - k) - (1f - k) * (1f - k) * 0.55f);
+        private static float PopWide(float k) => k >= 1f ? 1f : 1f - Mathf.Sin(k * Mathf.PI * 2f) * 0.10f * (1f - k);
+
+        private void MoveBuilder(float t)
+        {
+            if (builder == null || builderFrames == null) return;
+            Rect r = room.RoomBounds;
+            var spots = new[]
+            {
+                (Vector2)doorPosition,
+                new Vector2(Mathf.Lerp(r.xMin, r.xMax, 0.5f), Mathf.Lerp(r.yMin, r.yMax, 0.35f)),
+                new Vector2(Mathf.Lerp(r.xMin, r.xMax, 0.3f), Mathf.Lerp(r.yMin, r.yMax, 0.55f)),
+                new Vector2(Mathf.Lerp(r.xMin, r.xMax, 0.7f), Mathf.Lerp(r.yMin, r.yMax, 0.25f))
+            };
+            const float stay = 2.0f, walk = 0.6f;
+            float work = Mathf.Max(0f, t - TravelEnd);
+            int leg = Mathf.Min((int)(work / stay), spots.Length - 2);
+            float into = work - leg * stay;
+            Vector2 from = spots[leg], to = spots[leg + 1];
+            bool walking = into < walk;
+            builder.transform.position = Vector2.Lerp(from, to, Mathf.Clamp01(into / walk));
+            builder.flipX = walking && to.x < from.x;
+            int row = t >= OpenAt ? 2 : walking ? 0 : 1;
+            float phase = row == 1 ? Mathf.Repeat(t - FloorStart, HammerEvery) / HammerEvery : Mathf.Repeat(t * 2f, 1f);
+            builder.sprite = builderFrames[row * 4 + Mathf.Min(3, (int)(phase * 4f))];
+            builder.color = new Color(1f, 1f, 1f, 1f - Mathf.InverseLerp(ShowEnd, Total, t));
+        }
+
+        private void Dust(Vector3 position, float size)
+        {
+            Puff oldest = null;
+            foreach (var puff in puffs)
+                if (puff.Renderer != null && (oldest == null || puff.Age > oldest.Age)) oldest = puff;
+            if (oldest == null) return;
+            oldest.Age = 0f;
+            oldest.Renderer.enabled = true;
+            oldest.Renderer.transform.position = position;
+            oldest.Renderer.transform.localScale = Vector3.one * size;
+            float side = Mathf.Repeat(position.x * 0.73f + position.y * 0.41f, 1f) - 0.5f;
+            oldest.Velocity = new Vector3(side, 0.7f, 0f);
+        }
+
+        private void PlaySounds(float before, float now)
+        {
+            var audio = AudioManager.ExistingInstance;
+            if (audio == null) return;
+            bool Crossed(float at) => before < at && now >= at;
+            if (now > FloorStart && now < PropsEnd && (int)((before - FloorStart) / HammerEvery) != (int)((now - FloorStart) / HammerEvery))
+                audio.PlayTouchPop(0.55f, Random.Range(0.70f, 0.90f));
+            if (Crossed(OpenAt)) audio.PlayDoorOpen();
+            if (Crossed(OpenAt + 0.25f)) audio.PlayLevelUp();
+        }
+
+        private void SetProgress(float value)
+        {
+            var rt = progressFill.rectTransform;
+            rt.anchorMax = new Vector2(Mathf.Clamp01(value), 1f);
+            progressFill.enabled = value > 0.01f;
+        }
+    }
+}

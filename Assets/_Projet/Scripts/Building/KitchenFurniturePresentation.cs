@@ -114,6 +114,7 @@ namespace VillaDelChef.Building
         private Color snapColor;
         private int snapSortLayer;
         private int snapSortOrder;
+        private int snapHostOrder;
         private bool snapShowPreview;
         private Vector2Int snapPreviewSize;
         private Vector3 snapPreviewOffset;
@@ -317,7 +318,7 @@ namespace VillaDelChef.Building
             float cell = GridManager.Instance != null ? GridManager.Instance.cellSize : 1f;
 
             if (hasSnapshot && visualRoot != null && visual != null && visual.enabled &&
-                snapData == data && snapRotation == rotation && snapHost == host && snapHostRot == hostRot && snapSlot == slot &&
+                snapData == data && snapRotation == rotation && snapHost == host && snapHostRot == hostRot && snapSlot == slot && snapHostOrder == HostOrder(host) &&
                 snapLossyScale == lossy && snapSprite == source.sprite && snapFlipX == source.flipX && snapFlipY == source.flipY &&
                 snapColor == source.color && snapSortLayer == source.sortingLayerID && snapSortOrder == source.sortingOrder &&
                 snapShowPreview == showPreviewSurface && snapPreviewSize == previewSurfaceSize && snapPreviewOffset == previewSurfaceOffset &&
@@ -333,6 +334,7 @@ namespace VillaDelChef.Building
             snapRotation = rotation;
             snapHost = host;
             snapHostRot = hostRot;
+            snapHostOrder = HostOrder(host);
             snapSlot = slot;
             snapLossyScale = lossy;
             snapSprite = source.sprite;
@@ -382,6 +384,15 @@ namespace VillaDelChef.Building
             Place(ref prepLip, "CantoAcero", new Rect(0, 29, 8, 3), 29);
         }
 
+        private static int HostOrder(GridObject host)
+        {
+            if (host == null) return int.MinValue / 2;
+            var presentation = host.GetComponent<KitchenFurniturePresentation>();
+            var renderer = presentation != null && presentation.visual != null
+                ? presentation.visual : host.GetComponentInChildren<SpriteRenderer>();
+            return renderer != null ? renderer.sortingOrder : int.MinValue / 2;
+        }
+
         private void HidePrepBoard()
         {
             if (prepBoard != null) prepBoard.enabled = false;
@@ -412,6 +423,10 @@ namespace VillaDelChef.Building
             visual.sortingLayerID = source.sortingLayerID; visual.sortingOrder = source.sortingOrder + (top ? 1 : 0); visual.sharedMaterial = source.sharedMaterial;
             if (mounted && gridObject != null && gridObject.SurfaceHost != null && gridObject.SurfaceHost.rotationDegrees % 180 != 0)
                 visual.sortingOrder += gridObject.SurfaceHost.Capacity - 1 - gridObject.SurfaceSlot;
+            // El mesón creado por código se dibuja en 10 y el aparato de la escena en 3: sin esto
+            // el molino y el procesador quedaban detrás de la cubierta. +2 deja abajo la tabla.
+            if (mounted && gridObject != null && gridObject.SurfaceHost != null)
+                visual.sortingOrder = Mathf.Max(visual.sortingOrder, HostOrder(gridObject.SurfaceHost) + 2);
             Vector2 moduleSize = KitchenModuleRules.ComputeModuleSize(data, VisibleBounds(source.sprite), width, cell, mounted);
             if (mounted && gridObject != null && gridObject.SurfaceHost != null && gridObject.SurfaceHost.Capacity > 1)
             {

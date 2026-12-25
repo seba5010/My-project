@@ -316,7 +316,8 @@ namespace VillaDelChef.UI
                 actionButtonRect.anchorMin = new Vector2(1f, 0f);
                 actionButtonRect.anchorMax = new Vector2(1f, 0f);
                 actionButtonRect.pivot = new Vector2(1f, 0f);
-                actionButtonRect.anchoredPosition = new Vector2(-46f, 100f);
+                // Encima del botón del teléfono (18 + 132) con un respiro de 12.
+                actionButtonRect.anchoredPosition = new Vector2(-40f, PhoneUIController.TabBottom + PhoneUIController.TabHeight + 12f);
                 actionButtonRect.sizeDelta = new Vector2(80f, 80f);
 
                 Image btnImg = btnGO.GetComponent<Image>();

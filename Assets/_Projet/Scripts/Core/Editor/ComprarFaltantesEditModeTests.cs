@@ -131,6 +131,45 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void SiFaltaUnUtensilio_LaFranjaLoDice_SinOfrecerCompra()
+        {
+            var go = new GameObject("Franja", typeof(RectTransform));
+            created.Add(go);
+            var bar = go.AddComponent<MissingIngredientsBarUI>();
+            if (go.transform.childCount == 0)
+                typeof(MissingIngredientsBarUI).GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(bar, null);
+            var panel = go.transform.Find("Panel");
+            var plan = new OrderShopping.Plan();
+            var recipe = Recipe("rec_completo_italiano");
+            plan.blocked.Add(recipe);
+            plan.unavailable.Add(recipe.requiredIngredients[0].ingredient);
+
+            bar.Show(plan, 10f);
+            bar.Show(plan, 11.1f);
+            Assert.IsTrue(panel.gameObject.activeSelf, "antes el cliente esperaba sin explicación");
+            StringAssert.Contains("utensilio", panel.Find("Title").GetComponent<UnityEngine.UI.Text>().text);
+            Assert.IsFalse(panel.Find("Btn_Comprar").gameObject.activeSelf);
+
+            var normal = OrderShopping.Build(new[] { recipe }, Empty(1));
+            bar.Show(normal, 12f);
+            Assert.IsTrue(panel.Find("Btn_Comprar").gameObject.activeSelf);
+        }
+
+        [Test]
+        public void ComprarPapas_AvisaQueLleganCongeladas()
+        {
+            var shop = new GameObject("Tienda").AddComponent<PhoneShopService>();
+            created.Add(shop.gameObject);
+            var potato = Resources.LoadAll<IngredientSO>("Ingredients").First(i => i.ingredientID == "ing_potato");
+            var bread = Resources.LoadAll<IngredientSO>("Ingredients").First(i => i.ingredientID == "ing_bread");
+            var plan = new OrderShopping.Plan();
+            plan.items.Add(new OrderShopping.Item { ingredient = bread, amount = 1 });
+            StringAssert.Contains("A cocinar", MissingIngredientsBarUI.PurchaseMessage(plan, shop));
+            plan.items.Add(new OrderShopping.Item { ingredient = potato, amount = 1 });
+            StringAssert.Contains("microondas", MissingIngredientsBarUI.PurchaseMessage(plan, shop));
+        }
+
+        [Test]
         public void FueraDelRestaurante_ElFondoEsNegro_YAlAireLibreHayCielo()
         {
             Scene scene = EditorSceneManager.NewPreviewScene();

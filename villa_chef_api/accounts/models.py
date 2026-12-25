@@ -11,7 +11,7 @@ class Player(models.Model):
     last_seen_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return self.user.username
+        return self.display_name or f'Player#{self.pk}'
 
 
 class Device(models.Model):
@@ -25,4 +25,4 @@ class Device(models.Model):
         unique_together = (('player', 'device_id'),)
 
     def __str__(self):
-        return self.device_id
+        return f'Device#{self.pk}'

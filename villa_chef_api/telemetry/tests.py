@@ -233,3 +233,16 @@ class TelemetryThrottlingTests(TelemetryTestCase):
             ERRORS_URL, {'errors': [self.make_error(message='err-extra')]}, format='json'
         )
         self.assertEqual(resp.status_code, 429, resp.content)
+
+    def test_authenticated_errors_returns_429_after_rate_limit(self):
+        """30 errores/min (usuario autenticado): la 31ª petición a /errors debe devolver 429."""
+        cache.clear()
+        for i in range(30):
+            resp = self.auth_client.post(
+                ERRORS_URL, {'errors': [self.make_error(message=f'err-auth-{i}')]}, format='json'
+            )
+            self.assertIn(resp.status_code, (201, 429), resp.content)
+        resp = self.auth_client.post(
+            ERRORS_URL, {'errors': [self.make_error(message='err-auth-extra')]}, format='json'
+        )
+        self.assertEqual(resp.status_code, 429, resp.content)

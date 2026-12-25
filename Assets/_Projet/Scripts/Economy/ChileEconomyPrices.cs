@@ -114,7 +114,7 @@ floor_marble_carrara:30000;floor_planks_pine:14000;floor_terracotta:15000;
 floor_wood_oak:17000;floor_wood_walnut:19000;grill_01:100000;
 kitchen_dish_rack:21000;kitchen_drawer_cabinet:36000;
 kitchen_ingredient_containers:16000;kitchen_spice_shelf:19000;
-kitchen_waste_bin:23000;kitchen_worktop:36000;station_batidora:36000;
+kitchen_waste_bin:23000;mesa_caja:36000;kitchen_worktop:36000;station_batidora:36000;
 station_cafetera:90000;station_congelador:100000;station_fregadero:95000;
 station_freidora:92000;station_hervidor:23000;station_horno:100000;
 station_horno_stone:105000;station_juguera:36000;station_marmitadulce:36000;

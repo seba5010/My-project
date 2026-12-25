@@ -252,6 +252,7 @@
 29. **Canon de Equidad, Aislamiento y Gating en el Modo Chef VS Chef [R35] (DIRECTIVA EXPRESA)**:
     - **DIRECTIVA EXPRESA DEL USUARIO**: El modo versus opera bajo la regla de "el que venda más gana", pero **permanece estrictamente bloqueado (`ChefVsChefController.IsVsModeUnlocked = false`) hasta que la jugabilidad base esté 100% certificada**.
     - En la arena de competencia (`ArenaVsLayoutBuilder`, `ArenaVsSandboxInventory`), ambos jugadores reciben una dotación simétrica idéntica de estaciones, recetas e ingredientes en memoria sandbox. La partida individual de guardado está 100% protegida y aislada.
+    - **Enmienda del propietario (2026-12-25)**: el VS es un "junta 3 platillos" de 90 segundos donde gana quien vende más; si terminan con 5 % de diferencia o menos, los chefs pelean a puños (piedra, papel o tijera por rondas). Se juega contra la máquina, por Wi-Fi o por internet con código de sala. Reemplaza a la arena de cocinas espejo. Sigue bloqueado para el público. Detalle: capítulo 66 del Documento Maestro.
 30. **Canon de Métodos de Juego Tripartitos (PC, Táctil y Gamepad) [R36] (DIRECTIVA EXPRESA)**:
     - Villa del Chef ofrece paridad de control en PC (WASD/flechas + click/E/Enter), Táctil Móvil (Joystick Virtual en cuadrante inferior izquierdo + tap contextual) y Gamepad (stick analógico 360° + botón A para interactuar + botón Y para teléfono).
     - Todo control de cámara y movimiento respeta `UIInputFocusGuard` y el bloqueo de interfaz del teléfono para evitar zooms o movimientos inadvertidos al manipular menús.

@@ -178,6 +178,7 @@ namespace VillaDelChef.Building
             // that legacy/continue decisions see everything exactly once.
             yield return null;
             InitializeFurnitureLayout();
+            if (furnitureLayoutInitialized) EnsureCashDesk();
         }
 
         /// <summary>
@@ -251,6 +252,59 @@ namespace VillaDelChef.Building
             }
 
             Debug.Log("[BuildManager] Cocina inicial organizada una sola vez. El jugador conserva el control total del layout.");
+        }
+
+        /// <summary>Mesón del comedor donde vive la caja registradora. Viene incluido: no se compra ni se vende.</summary>
+        public const string CashDeskID = "mesa_caja";
+
+        public static bool IsCashDesk(GridObject obj) =>
+            obj != null && obj.furnitureData != null && obj.furnitureData.furnitureID == CashDeskID;
+
+        /// <summary>
+        /// Deja un mesón de caja en el comedor (pedido del dueño 2026-12-25: la caja no va en la cocina).
+        /// Las partidas antiguas lo reciben en el primer lugar libre; si no cabe, la caja sigue en el despacho.
+        /// </summary>
+        public GridObject EnsureCashDesk()
+        {
+            GridObject desk = activeFurniture.Find(o => IsCashDesk(o) && !o.IsBeingDestroyed && !o.RemovalPending);
+            if (desk == null)
+            {
+                var data = Resources.Load<FurnitureSO>("Furniture/" + CashDeskID);
+                if (data != null && GridManager.Instance != null && TryFindCashDeskCell(data, out Vector2Int cell))
+                {
+                    desk = CreateFunctionalFurniture(data);
+                    desk.name = "Mesa_Caja";
+                    desk.instanceID = System.Guid.NewGuid().ToString("N");
+                    activeFurniture.Add(desk);
+                    desk.Setup(data, cell, 0);
+                    EnsurePlayerOnFreeCellAfterRestore();
+                    if (Save.SaveManager.Instance != null) Save.SaveManager.Instance.MarkDirty();
+                }
+            }
+            Core.RestaurantBootstrap.EnsureRestaurantCashRegister();
+            return desk;
+        }
+
+        private bool TryFindCashDeskCell(FurnitureSO data, out Vector2Int cell)
+        {
+            var grid = GridManager.Instance;
+            bool Fits(Vector2Int c) =>
+                grid.IsAreaAvailable(c.x, c.y, data.GridWidth, data.GridDepth) &&
+                grid.IsAreaUnlocked(c.x, c.y, data.GridWidth, data.GridDepth) &&
+                grid.IsAreaInAllowedZones(c.x, c.y, data.GridWidth, data.GridDepth, data.allowedZones) &&
+                !DiningLayoutPlan.EntranceThreshold.Overlaps(new RectInt(c, new Vector2Int(data.GridWidth, data.GridDepth))) &&
+                ValidateNavigationSafety(c.x, c.y, data.GridWidth, data.GridDepth);
+
+            cell = DiningLayoutPlan.CashDeskCell;
+            if (Fits(cell)) return true;
+            RectInt room = DiningLayoutPlan.DiningBounds;
+            for (int y = room.yMin; y < room.yMax; y++)
+                for (int x = room.xMin; x <= room.xMax - data.GridWidth; x++)
+                {
+                    cell = new Vector2Int(x, y);
+                    if (Fits(cell)) return true;
+                }
+            return false;
         }
 
         /// <summary>
@@ -526,7 +580,7 @@ namespace VillaDelChef.Building
         }
 
         public static bool CanPurchaseFurniture(string id, bool cropsUnlocked) =>
-            cropsUnlocked || (id != "station_horno" && id != "station_horno_stone");
+            id != CashDeskID && (cropsUnlocked || (id != "station_horno" && id != "station_horno_stone"));
 
         public static bool CanPurchaseFurniture(string id) =>
             CanPurchaseFurniture(id, Managers.ExpansionManager.Instance != null &&
@@ -868,6 +922,7 @@ namespace VillaDelChef.Building
 
         public void RotateSelection()
         {
+            if (IsCashDesk(movingObject)) return; // el mesón de la caja solo tiene vista de frente
             cashConfirmation.Clear();
             currentRotation = (currentRotation + 90) % 360;
             if (ghostPreviewInstance != null)
@@ -1146,6 +1201,7 @@ namespace VillaDelChef.Building
                 && other.isActiveAndEnabled && matches(other));
 
             string label = obj is VillaDelChef.Restaurant.DeliveryCounter ? "un mostrador de entrega"
+                : IsCashDesk(obj) ? "la caja"
                 : Stove(obj) && !HasOther(Stove) ? "una cocina"
                 : Fridge(obj) && !HasOther(Fridge) ? "un refrigerador" : null;
             if (label == null) return false;
@@ -1680,6 +1736,12 @@ namespace VillaDelChef.Building
                         else
                         {
                             col.isTrigger = false;
+                            if (data.furnitureID == CashDeskID)
+                            {
+                                // Solo la base estorba el paso; la cubierta sobresale hacia arriba.
+                                col.size = new Vector2(1.9f, 0.7f);
+                                col.offset = new Vector2(0f, -0.1f);
+                            }
                         }
                     }
                     break;
@@ -1731,6 +1793,9 @@ namespace VillaDelChef.Building
                 // RestaurantBootstrap and restore paths can discover the same component.
                 // A repeated reference must never become a second saved piece of furniture.
                 if (!serializedObjects.Add(item)) continue;
+                // La estación de preparación comparte el GameObject del mesón: guardarla crearía
+                // un segundo mesón encima del primero al volver a cargar.
+                if (item is VillaDelChef.Cooking.CookingStation && item.GetComponent<KitchenWorkSurface>() != null) continue;
 
                 // Auto-resolver furnitureData si es nulo para objetos de escena
                 if (item.furnitureData == null)
@@ -2018,6 +2083,9 @@ namespace VillaDelChef.Building
             var result = new List<PlacedFurnitureData>();
             if (source == null) return result;
 
+            source = source.ToList();
+            var usedHosts = new HashSet<string>(source.Where(e => e != null && !string.IsNullOrEmpty(e.surfaceHostID)).Select(e => e.surfaceHostID));
+            var worktopCells = new HashSet<Vector2Int>();
             var instanceIDs = new HashSet<string>();
             var legacyPlacements = new HashSet<string>();
             foreach (PlacedFurnitureData entry in source)
@@ -2037,6 +2105,10 @@ namespace VillaDelChef.Building
                                           ":" + entry.rotationDegrees + ":" + surfaceKey;
                     if (!legacyPlacements.Add(placementKey)) continue;
                 }
+
+                // Partidas guardadas con el mesón de preparación repetido en la misma casilla.
+                if (entry.furnitureID == "kitchen_worktop" && !worktopCells.Add(new Vector2Int(entry.gridX, entry.gridY)) &&
+                    !usedHosts.Contains(entry.instanceID ?? "")) continue;
 
                 result.Add(entry);
             }

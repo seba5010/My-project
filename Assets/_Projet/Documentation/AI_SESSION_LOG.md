@@ -2954,3 +2954,76 @@ Tests:
 4. Cola de arte de Codex: `Reports/Dispatch/agy_tareas_respaldo/cola_codex.md` (luis, nikol, yisus, constructor, mano levantada, íconos).
 
 **Escena de la ciudad.** `05_Vicuna.unity` pesa 216 MB y GitHub no la acepta: la versión actual va comprimida en `Respaldo_Escenas/`, con instrucciones en su LEEME.
+
+
+### 2026-12-25 — Video de Navidad, segunda versión (Claude y Antigravity)
+
+**Pedido del dueño.** Gorro de Seba por delante, gorro para todos, animación de los personajes nuevos y que aparezcan en el video.
+
+**Hecho.** Todo está en `video de introduccion/navidad/` y trabaja con copias: no se modificó ningún sprite del juego.
+- Claude: gorros (`crear_gente.py`), saludo de gabriel, jerry, luis_oscar, reinaldo, luis y nikol (`crear_nuevos.py`), ubicación de 33 personas detrás de Seba (`construir.py`).
+- Antigravity (Gemini 4 Hydrogen medio): pose de brazos en alto de los 7 comerciantes (`crear_comerciantes.py`) y revisión final de 10 cuadros. Claude corrigió un bucle infinito (`Image.fromarray` entrega una imagen de solo lectura) y ajustó ángulos, hombros y algunos polígonos.
+
+**Resultado.** Versiones 2026 y 2027, 31 s, 1920×1080, 30 cuadros por segundo; comprobación sin errores. Los comerciantes salen solo en la foto final porque no tienen dibujo de cuerpo grande.
+
+**Observación para el juego.** En la hoja Extended de Seba, el tercer cuadro del salto a la derecha mira a la izquierda. En el video se corrigió en la copia; en el juego sigue pendiente.
+
+**Tercera versión del video de Navidad (2026-12-25, Claude).** Por pedido del dueño: manos más chicas según el cuerpo (`crear_manos.py`, 31 personajes; la mano ahora se balancea desde la muñeca) y Seba habla: celular más abajo, cara completada en la copia y seis formas de boca que siguen las sílabas del texto. Sin voz IA. Los dibujos originales no se tocaron.
+
+### 2026-12-25 — Claude — Video de Navidad v4 (solo 2026)
+- El dueño notó que la piel del lado derecho de la cara de Seba sobresalía. En `crear_manos.py` la mejilla y la mandíbula ahora siguen el borde original y se cierran hacia el mentón; también se alineó la nariz, se quitó un resto de cuello y se rellenaron huecos transparentes en ojos y logo del gorro. Solo afecta la copia del video, no el arte original.
+- Render nuevo solo de 2026, por pedido del dueño. La versión 2027 sigue con la cara anterior. Sin commit ni push.
+
+### 2026-12-25 — Claude — Video de Navidad v5 (solo 2026)
+- El dueño notó brazos desproporcionados en Luis Óscar y Luis. Usaban un brazo prestado sin ajustar; ahora `crear_nuevos.py` (`a_medida`) conserva el hombro, la manga y el brazo de cada uno y levanta solo el antebrazo desde su codo, a su escala y con su tono de piel. Se aplicó también a Jerry, Gabriel y Maty. Arte original intacto. Sin commit ni push.
+
+### 2026-12-25 — Claude y Antigravity — Mesa de la caja, muebles, sillas, compra y venta
+
+**Pedidos del dueño.** Sacar la caja de la cocina y ponerla en una mesa bonita; aparatos que quedaban detrás del mesón; clientes que no calzan con la silla; compra y venta sin cabos sueltos; video de Navidad vertical.
+
+**Hecho.**
+- Mesa de la caja (`mesa_caja`): diseño de Antigravity (`Reports/Dispatch/mesa_caja/`), integración de Claude. Va en el comedor, casilla (15,7). Se mueve en Construir; no se compra, vende ni guarda. Las partidas antiguas la reciben en un lugar libre.
+- Procesador y molino se dibujan delante de su mesón (`KitchenFurniturePresentation.HostOrder`). Se quitó un mesón repetido que podía venir en la partida guardada.
+- Sillas: posición de sentado por orientación y capas según el lado de la mesa (`Chair.cs`). El cliente se levanta antes de caminar.
+- Compra y venta: carrito, entregas, recetario sin secciones vacías y aviso de la tienda que se cortaba.
+- Construir mostraba dos botones ALMACÉN, uno sobre otro: queda la pestaña.
+- El globo del cliente ya no queda debajo del objetivo ni de las comandas (`CustomerSpeechPanel.StepAside`). "Eligiendo…" se salía de la nube: ahora dice "¿Qué pido?" en dos líneas.
+- Documento Maestro: capítulos 64 y 65. El original está en `_Drop_Archive/respaldo_word_maestro_2026-12-17/`.
+- Video vertical: `video de introduccion/navidad_vertical/`.
+
+**Comprobación.** Pasada 175: 3.085 pruebas, 3.077 aprobadas, 0 fallidas, 8 omitidas (audio real). Compilación de PC correcta. Partida automática `tour11`: 6 servidos, 0 perdidos, sin excepciones. Versión copiada a `D:\escritorio\Villa del Chef`.
+
+**Sin ver en captura.** La nube "¿Qué pido?" y un cliente sentado en las sillas de arriba o de abajo de la mesa.
+
+**Pendiente.**
+1. Codex: auditoría de todas las hojas de movimiento (tarea J de `cola_codex.md`, va primero). Duvan y otros siete tienen la fila de sentado mal dibujada.
+2. El aviso verde "¡Comanda tomada a mano!" tapa por un momento la frase del cliente.
+3. Sin commit ni push.
+
+### 2026-12-25 — codex (sesión actual) — Aviso de comanda fuera del globo + animación de mano levantada (lista para arte)
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs`: aviso de comanda movido a la mesa (o al lado del cliente si no hay mesa) para no tapar globo/frase; mensaje manual acortado a "¡Comanda a mano! +10 % de propina" (sin cambiar el bono); helper estático `GetOrderNoticePosition`; conexión mínima de `RaiseHandAnimation` (bind, inicio al pedir la cuenta, parada al atender, limpieza en salida/reset).
+- `Assets/_Projet/Scripts/Characters/RaiseHandAnimation.cs` (NUEVO): carga `Resources/Characters/RaiseHand/{id}_levanta_mano` (4 frames 128x128 ordenados por X), reproduce subida (0-1-2-3) y saludo entre 2-3 mientras espera, baja al atender y restaura sprite/animador exactos; sin dibujo no hace nada y no repite la búsqueda; limpieza en `OnDisable`/`OnDestroy`/`ForceRestore`.
+- `Assets/_Projet/Scripts/Core/Editor/ManoLevantadaEditModeTests.cs` (NUEVO): sin dibujo no cambia sprite ni repite búsqueda; con 4 sprites de prueba avanza y restaura original/animador; aviso de comanda queda sobre la mesa y fuera de la zona del globo.
+
+**Supuestos:** la posición segura se calculó sobre la mesa asignada (`+0.25y`) con fallback al lado del cliente; el arte futuro debe respetar la ruta/nombre `Characters/RaiseHand/{characterID}_levanta_mano` y 4 frames de 128x128.
+
+**No verificado:** no se ejecutó Unity ni compilación/tests (sesión sin ejecución de motor). Tampoco se verificó visualmente en Play Mode ni con arte real (aún no existe). No se hizo `git` de escritura ni se tocaron arte/.meta/escenas/ProjectSettings/SaveData/QuestSO.
+
+
+### 2026-12-25 (tarde) — Claude — Pausa total por formateo del PC
+**Punto de entrada para retomar: `REANUDAR_AQUI.md` en la raíz del proyecto.**
+
+**Hecho desde la entrada anterior de Claude.**
+- Chef VS Chef pasó a "junta 3 platillos" con pelea de desempate: `Junta3Logica`, `PeleaLogica`, `Junta3UI`, `ChefVsChefController`. Regla R35 enmendada y capítulo 66 del Documento Maestro.
+- Juego por internet con código de sala: `BackendConfig`, `OnlineRelayTransport`, `MultiplayerManager`, `MultiplayerLobbyUI` y la app Multijugador del teléfono.
+- Servidor: salas en Rust (`villa_chef_api/salas_rs`) dentro de Django (`matches`). Base de Claude, revisión y seguridad de Antigravity (`Reports/L5_MP/BACKEND_AGY.md`).
+- Animaciones de quieto corregidas (410 clips `Idle_*`), panel de objetivo y botón del teléfono nuevos, ocho canciones nuevas.
+- Constructor: el dueño eligió la opción C. Investigación de la ciudad: fichas 01 a 76.
+- Pruebas nuevas `VsJunta3EditModeTests` y partida automática `-qaVs` en `QaLaunchOptions`.
+
+**Comprobación.** `precompila.py`: 0 errores en editor, PC y Android. Rust 12/12. Django 73/75, con las dos comprobaciones malas corregidas y las 6 de `matches` aprobadas.
+
+**Sin comprobar.** Nada de esto se abrió en Unity: faltan la pasada 177, las capturas y la partida entre dos equipos.
+
+**Subido a GitHub** por pedido del dueño. Respaldo privado, fuera de git, en `Respaldo_PC_2026-12-25/`.

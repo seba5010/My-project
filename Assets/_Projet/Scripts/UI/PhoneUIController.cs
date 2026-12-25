@@ -120,6 +120,11 @@ namespace VillaDelChef.UI
         // Dimensiones Canónicas del Smartphone (Proporción Óptima de Pantalla Completa Móvil)
         public const float PanelWidth = 480f;
         public const float PanelHeight = 960f;
+
+        // Botón del teléfono en el HUD. Al abrirse, el teléfono sale desde detrás de su placa.
+        public const float TabWidth = 113f;
+        public const float TabHeight = 132f;
+        public const float TabBottom = 18f;
         private float openOffset = -24f;
         private float bottomOffset = 110f;
 
@@ -128,7 +133,6 @@ namespace VillaDelChef.UI
         private Font titleFont;
         private Sprite phoneChassis;
         private Sprite hudTabSprite;
-        private Sprite hudPhoneIcon;
         private Sprite cardSprite;
         private Sprite buttonSurface;
         private RectTransform closeButton;
@@ -417,9 +421,8 @@ namespace VillaDelChef.UI
             titleFont = UIFontHelper.GetCozyFont();
 
             phoneChassis = Resources.Load<Sprite>("UI/Phone/phone_chassis_frame");
-            hudTabSprite = (Resources.Load<Sprite>("UI/Phone/phone_hud_tab") is var spriteRef && spriteRef != null ? spriteRef
-                           : Resources.Load<Sprite>("UI/HUD/ui_badge_pill_wood"));
-            hudPhoneIcon = Resources.Load<Sprite>("UI/Icons/ui_icon_phone_hud_3d");
+            hudTabSprite = (Resources.Load<Sprite>("UI/Phone/phone_hud_boton") is var spriteRef && spriteRef != null ? spriteRef
+                           : Resources.Load<Sprite>("UI/Phone/phone_hud_tab"));
             cardSprite = Resources.Load<Sprite>("UI/Phone/ui_phone_card_9slice");
             pillActiveSprite = Resources.Load<Sprite>("UI/Phone/ui_phone_pill_active_9slice");
             pillInactiveSprite = Resources.Load<Sprite>("UI/Phone/ui_phone_pill_inactive_9slice");
@@ -502,7 +505,7 @@ namespace VillaDelChef.UI
             // Fit the entire chassis within the safe area in canvas units.
             float availableWidth = Mathf.Max(1f, safe.width / scale - 48f);
             float tabFit = Mathf.Clamp(availableWidth / 215f, 0.7f, 1f);
-            float phoneBottom = Mathf.Max(110f, 22f + 62f * tabFit + 16f);
+            float phoneBottom = 110f;
             float availableHeight = Mathf.Max(1f, safe.height / scale - phoneBottom - 24f);
             float fit = Mathf.Min(1f, Mathf.Min(availableWidth / PanelWidth, availableHeight / PanelHeight));
             panel.localScale = new Vector3(fit, fit, 1f);
@@ -512,7 +515,7 @@ namespace VillaDelChef.UI
             lastScreenSize = new Vector2Int(Screen.width, Screen.height);
             lastCanvasScale = scale;
             ApplyPhoneReveal();
-            phoneTab.anchoredPosition = new Vector2(-24f - right, 22f + bottom);
+            phoneTab.anchoredPosition = new Vector2(-24f - right, TabBottom + bottom);
             phoneTab.localScale = new Vector3(tabFit, tabFit, 1f);
             // Mantener la cápsula visible intacta incluso al reducirla por el área segura.
             EnsureTouchHeight(phoneTab.GetComponent<Image>(), phoneTab.rect.height * tabFit, tabFit);
@@ -521,8 +524,8 @@ namespace VillaDelChef.UI
             if (mapTab != null)
             {
                 bool isMobile = MobileTouchControlsUI.IsMobilePlatform();
-                float mapX = isMobile ? -140f - right : -24f - right;
-                float mapY = isMobile ? 102f + bottom : 94f + bottom;
+                float mapX = isMobile ? -24f - TabWidth - 12f - right : -24f - right;
+                float mapY = TabBottom + (isMobile ? 0f : TabHeight * tabFit + 8f) + bottom;
                 mapTab.anchoredPosition = new Vector2(mapX, mapY);
                 mapTab.localScale = new Vector3(tabFit, tabFit, 1f);
                 EnsureTouchHeight(mapTab.GetComponent<Image>(), mapTab.rect.height * tabFit, tabFit);
@@ -946,12 +949,14 @@ namespace VillaDelChef.UI
             shadeBtn.transition = Selectable.Transition.None;
             shadeBtn.onClick.AddListener(TogglePhone);
 
-            // 1. Acceso Rápido: Botón Cápsula en esquina inferior derecha (Mockup 2 Panel 1)
+            // 1. Acceso Rápido: medallón ilustrado con placa "TELÉFONO" (rediseño 2026-12-25)
             phoneTab = NewUIObject("PhoneTab", phoneCanvas.transform).GetComponent<RectTransform>();
-            AnchorBottomRight(phoneTab, 215f, 62f, new Vector2(-24f, 22f));
+            AnchorBottomRight(phoneTab, TabWidth, TabHeight, new Vector2(-24f, TabBottom));
 
             Image tabImg = phoneTab.gameObject.AddComponent<Image>();
             ApplySprite(tabImg, hudTabSprite, hudTabSprite != null ? Color.white : new Color(0.24f, 0.16f, 0.10f, 1f));
+            tabImg.type = Image.Type.Simple;
+            tabImg.preserveAspect = true;
             tabImg.raycastTarget = true;
             Button tabBtn = phoneTab.gameObject.AddComponent<Button>();
             tabBtn.targetGraphic = tabImg;
@@ -960,39 +965,23 @@ namespace VillaDelChef.UI
             JuicyButton tabJuice = phoneTab.gameObject.AddComponent<JuicyButton>();
             tabJuice.Configure(1.04f, 0.95f, true);
 
-            // Contenedor Horizontal para Icono + Texto
-            HorizontalLayoutGroup tabHlg = phoneTab.gameObject.AddComponent<HorizontalLayoutGroup>();
-            tabHlg.childAlignment = TextAnchor.MiddleCenter;
-            tabHlg.childControlWidth = false;
-            tabHlg.childControlHeight = false;
-            tabHlg.childForceExpandWidth = false;
-            tabHlg.childForceExpandHeight = false;
-            tabHlg.spacing = 10f;
-            tabHlg.padding = new RectOffset(16, 16, 8, 8);
-
-            // Icono 3D de Teléfono Iluminado (derecha o izquierda según mockup)
-            if (hudPhoneIcon != null)
-            {
-                RectTransform tabIconRt = NewUIObject("PhoneIcon3D", phoneTab).GetComponent<RectTransform>();
-                tabIconRt.sizeDelta = new Vector2(40, 40);
-                Image tabIconImg = tabIconRt.gameObject.AddComponent<Image>();
-                ApplySprite(tabIconImg, hudPhoneIcon, Color.white);
-                tabIconImg.preserveAspect = true;
-                tabIconImg.raycastTarget = false;
-            }
-
-            // Texto "TELÉFONO" en Fredoka-Bold Dorado con Sombra
+            // Texto "TELÉFONO" centrado en la placa de madera del pie
             RectTransform tabTxtRt = NewUIObject("TabLabel", phoneTab).GetComponent<RectTransform>();
-            tabTxtRt.sizeDelta = new Vector2(120, 44);
+            tabTxtRt.anchorMin = new Vector2(0f, 0f);
+            tabTxtRt.anchorMax = new Vector2(1f, 0f);
+            tabTxtRt.pivot = new Vector2(0.5f, 0f);
+            tabTxtRt.offsetMin = new Vector2(15f, 2f);
+            tabTxtRt.offsetMax = new Vector2(-15f, 26f);
             phoneTabText = tabTxtRt.gameObject.AddComponent<Text>();
-            phoneTabText.font = uiFont;
+            phoneTabText.font = titleFont != null ? titleFont : uiFont;
             phoneTabText.text = "TELÉFONO";
-            phoneTabText.fontSize = 20;
-            phoneTabText.alignment = TextAnchor.MiddleLeft;
-            phoneTabText.color = new Color(1.00f, 0.86f, 0.45f, 1f); // Dorado sobre madera oscura
-            phoneTabText.fontStyle = FontStyle.Bold;
+            phoneTabText.fontSize = 15;
+            phoneTabText.alignment = TextAnchor.MiddleCenter;
+            phoneTabText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            phoneTabText.verticalOverflow = VerticalWrapMode.Overflow;
+            phoneTabText.color = new Color(1.00f, 0.90f, 0.62f, 1f); // Crema dorado sobre madera oscura
             phoneTabText.raycastTarget = false;
-            AddTextShadow(phoneTabText, new Color(0.10f, 0.05f, 0.02f, 0.85f), new Vector2(1f, -1f));
+            AddTextShadow(phoneTabText, new Color(0.10f, 0.05f, 0.02f, 0.90f), new Vector2(1f, -1f));
 
             // Badge Numérico Rojo de Notificaciones en esquina superior derecha del botón HUD
             phoneTabBadgeObj = NewUIObject("BadgeContainer", phoneTab);
@@ -1000,8 +989,8 @@ namespace VillaDelChef.UI
             phoneTabBadgeObj.AddComponent<LayoutElement>().ignoreLayout = true;
             bRt.anchorMin = bRt.anchorMax = new Vector2(1f, 1f);
             bRt.pivot = new Vector2(1f, 1f);
-            bRt.anchoredPosition = new Vector2(8f, 8f);
-            bRt.sizeDelta = new Vector2(26, 26);
+            bRt.anchoredPosition = new Vector2(2f, -4f);
+            bRt.sizeDelta = new Vector2(28, 28);
             Image bImg = phoneTabBadgeObj.AddComponent<Image>();
             bImg.color = new Color(0.99f, 0.84f, 0.76f, 1f);
             bImg.raycastTarget = false;
@@ -1946,7 +1935,7 @@ namespace VillaDelChef.UI
             }
             else
             {
-                AddInfoText("💡 Toca cualquier producto del catálogo abajo para seleccionarlo, ver stock y comprar.", 38);
+                AddInfoText("💡 Toca un producto para ver cuánto tienes y comprarlo.", 60);
             }
 
             // Sección D — Catálogo de Productos Filtrado por Categoría
@@ -2511,6 +2500,8 @@ namespace VillaDelChef.UI
         {
             BeginScreen(View.Carrito, "CARRITO DE COMPRAS");
             EnsureShop();
+            if (shop != null && PhoneCartService.RemoveMissing(shop.GetCatalog()) > 0)
+                SetStatus("Quitamos del carrito un producto que ya no se vende.");
 
             List<PhoneCartLine> lines = PhoneCartService.GetLines();
             if (lines.Count == 0)
@@ -2689,7 +2680,7 @@ namespace VillaDelChef.UI
 
             CreateSmallPillButton(qtyRow, "+", () =>
             {
-                PhoneCartService.SetQuantity(item.ingredientID, line.quantity + 1, out _);
+                if (!PhoneCartService.SetQuantity(item.ingredientID, line.quantity + 1, out string limitMsg)) SetStatus(limitMsg);
                 ShowCart();
             }, EmeraldGreen, 36f);
 
@@ -2736,7 +2727,8 @@ namespace VillaDelChef.UI
 
             AddInfoText(lastCheckoutMode == PhoneDeliveryMode.Paquete
                 ? "Tu pedido quedó confirmado. Recógelo en la app Paquetes del teléfono en 2 minutos."
-                : "Tu compra quedó confirmada. Los productos ya están en tu inventario (revisa la cadena de frío).", 52);
+                : "Tu compra quedó confirmada. Los productos ya están en tu inventario."
+                    + PhoneShopService.FrozenNotice(lastCheckoutOrders.Select(o => o.itemName), lastCheckoutOrders.Select(o => o.itemID)), 72);
 
             RectTransform receipt = AddCard("ReceiptCard", 78 + lastCheckoutOrders.Count * 24);
             VerticalLayoutGroup rvlg = receipt.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -2794,6 +2786,18 @@ namespace VillaDelChef.UI
             else
             {
                 long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                int readyCount = activeOrders.Count(o => o.availableAtUtc <= now);
+                if (readyCount > 1)
+                {
+                    CreateButton("Recoger los " + readyCount + " paquetes listos", EmeraldGreen, () =>
+                    {
+                        string msg = "La tienda no está disponible.";
+                        if (Shop != null) Shop.TryClaimAllReady(out msg);
+                        SetStatus(msg);
+                        RefreshBadge();
+                        ShowPaquetes();
+                    }, 50);
+                }
                 foreach (PhoneShopOrder order in activeOrders)
                 {
                     CreateOrderCard(order, now);
@@ -3778,6 +3782,10 @@ namespace VillaDelChef.UI
 
             Text label = AddLabel(row, text, 18, TextAnchor.MiddleCenter, DarkText, true, height - 8);
             label.horizontalOverflow = HorizontalWrapMode.Wrap;
+            // Un aviso largo se achica un poco antes que perder la última línea.
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = Mathf.Min(14, label.fontSize);
+            label.resizeTextMaxSize = label.fontSize;
         }
 
         private static void ApplyButtonColors(Button b)

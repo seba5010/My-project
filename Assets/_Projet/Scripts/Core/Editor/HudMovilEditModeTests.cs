@@ -325,7 +325,7 @@ namespace VillaDelChef.EditorTests
                 new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-16f, -16f), new Vector2(104f, 44f));
 
             RectTransform phoneTab = CreateProxy(screenRoot, "PhoneTabProxy",
-                new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-24f, 22f), new Vector2(215f, 62f));
+                new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-24f, PhoneUIController.TabBottom), new Vector2(PhoneUIController.TabWidth, PhoneUIController.TabHeight));
 
             MobileTouchControlsUI touchControls = MobileTouchControlsUI.EnsureInstalled(canvas);
             if (isMobile && touchControls != null)

@@ -90,6 +90,17 @@ namespace VillaDelChef.Customers
         private const float UnknownOrderSeconds = 24f;
 
         /// <summary>
+        /// Posición del aviso de comanda: sobre la mesa asignada (o al lado del cliente)
+        /// para no tapar el globo ni la frase sobre la cabeza.
+        /// </summary>
+        public static Vector3 GetOrderNoticePosition(Vector3 customerPos, Vector3? tablePos)
+        {
+            if (tablePos.HasValue)
+                return tablePos.Value + Vector3.up * 0.25f;
+            return customerPos + Vector3.right * 0.75f + Vector3.up * 0.2f;
+        }
+
+        /// <summary>
         /// Holgura sobre el tiempo real del pedido. El carácter del cliente sigue pesando en
         /// platos largos: el impaciente da poco margen y el generoso bastante.
         /// </summary>
@@ -184,6 +195,7 @@ namespace VillaDelChef.Customers
             billByPlayer = byPlayer;
             billSeconds = seconds;
             billStartedAt = Time.time;
+            raiseHandAnimation?.RequestStop();
         }
 
         private IEnumerator RequestBillRoutine()
@@ -227,6 +239,7 @@ namespace VillaDelChef.Customers
                 orderBubble.SetActive(true);
                 RefreshOrderBubblePresentation();
             }
+            if (raiseHandAnimation != null) raiseHandAnimation.TryBegin();
             if (orderIconRenderer == null) return;
             float cycle = Mathf.Repeat(age, 2f);
             orderIconRenderer.transform.localRotation = Quaternion.Euler(0f, 0f,
@@ -253,6 +266,7 @@ namespace VillaDelChef.Customers
 
         private void HideBillBubble()
         {
+            if (raiseHandAnimation != null) raiseHandAnimation.ForceRestore();
             if (orderIconRenderer != null) orderIconRenderer.transform.localRotation = Quaternion.identity;
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
@@ -264,6 +278,7 @@ namespace VillaDelChef.Customers
             BillWaited = 0f;
             billByPlayer = false;
             billByCard = null;
+            if (raiseHandAnimation != null) raiseHandAnimation.ForceRestore();
             if (orderIconRenderer != null) orderIconRenderer.transform.localRotation = Quaternion.identity;
         }
 
@@ -283,6 +298,7 @@ namespace VillaDelChef.Customers
         public Characters.CharacterAppearanceController appearanceController;
         private Animator animator;
         private Characters.CharacterExtendedAnimationPlayer extendedAnimationPlayer;
+        private Characters.RaiseHandAnimation raiseHandAnimation;
         private CharacterDirection seatedDirection = CharacterDirection.Down;
 
         [Header("Party Membership")]
@@ -1182,10 +1198,15 @@ namespace VillaDelChef.Customers
                     Transform recipeTransform = recipeNameText.transform;
                     recipeTransform.localScale = new Vector3(inverse, inverse, 1f);
                     recipeNameText.characterSize = OrderRecipeWorldCharacterSize;
+                    // Centro del cuerpo de la nube: abajo quedan los globitos de la cola.
                     recipeTransform.localPosition = new Vector3(
                         bubbleLocalCenter.x,
-                        bubbleLocalCenter.y - bubbleLocalSize.y * 0.08f,
+                        bubbleLocalCenter.y + bubbleLocalSize.y * 0.12f,
                         0f);
+                    var recipeRenderer = recipeNameText.GetComponent<MeshRenderer>();
+                    float room = bubbleLocalSize.x * bubbleLossy * 0.78f;
+                    float width = recipeRenderer != null ? recipeRenderer.bounds.size.x : 0f;
+                    if (width > room && room > 0f) recipeNameText.characterSize *= room / width;
                 }
             }
         }
@@ -1269,8 +1290,8 @@ namespace VillaDelChef.Customers
             if (recipeNameText != null)
             {
                 recipeNameText.text = (currentState == CustomerState.WaitingForOrderTaking)
-                    ? "¡Tomar Pedido!"
-                    : currentState == CustomerState.DecidingOrder ? "Eligiendo…"
+                    ? "¡Tomar\npedido!"
+                    : currentState == CustomerState.DecidingOrder ? "¿Qué\npido?"
                     : (orderedDish != null ? orderedDish.recipeName : string.Empty);
             }
             UpdateBubbleContentVisibility();
@@ -1447,6 +1468,7 @@ namespace VillaDelChef.Customers
             currentState = CustomerState.Entering;
             assignedTable = null;
             assignedChair = null;
+            standUpPosition = null;
             orderedDish = null;
             personalDish = null;
             currentPath = null;
@@ -1661,6 +1683,9 @@ namespace VillaDelChef.Customers
                     extendedAnimationPlayer = gameObject.AddComponent<Characters.CharacterExtendedAnimationPlayer>();
                 }
                 extendedAnimationPlayer.Bind(characterAppearance.characterID, characterRenderer, animator);
+                raiseHandAnimation = GetComponent<Characters.RaiseHandAnimation>();
+                if (raiseHandAnimation == null) raiseHandAnimation = gameObject.AddComponent<Characters.RaiseHandAnimation>();
+                raiseHandAnimation.Bind(characterAppearance.characterID, characterRenderer, animator);
             }
             else
             {
@@ -1791,6 +1816,24 @@ namespace VillaDelChef.Customers
             yield return StartCoroutine(OrderAndEatRoutine(isParty: false));
         }
 
+        // Lugar desde el que se levanta: sentado, el cuerpo baja y puede quedar dentro de la mesa.
+        private Vector3? standUpPosition;
+
+        private void SitOnAssignedChair()
+        {
+            if (assignedChair == null) return;
+            standUpPosition = assignedChair.transform.position;
+            transform.position = assignedChair.GetSitPosition();
+        }
+
+        private void StandUpFromChair(Rigidbody2D body)
+        {
+            if (!standUpPosition.HasValue) return;
+            transform.position = standUpPosition.Value;
+            if (body != null) body.position = standUpPosition.Value;
+            standUpPosition = null;
+        }
+
         private void SeatAtAssignedChair()
         {
             // Seated diners are kinematic with a trigger collider: the chair
@@ -1804,7 +1847,7 @@ namespace VillaDelChef.Customers
             }
             CircleCollider2D seatedCol = GetComponent<CircleCollider2D>();
             if (seatedCol != null) seatedCol.isTrigger = true;
-            if (assignedChair != null) transform.position = assignedChair.GetSitPosition();
+            SitOnAssignedChair();
             if (AudioManager.Instance != null) AudioManager.Instance.PlayServiceSfx(ServiceSfx.CustomerSeated);
         }
 
@@ -1849,7 +1892,7 @@ namespace VillaDelChef.Customers
             }
             CircleCollider2D partyCol = GetComponent<CircleCollider2D>();
             if (partyCol != null) partyCol.isTrigger = true;
-            if (assignedChair != null) transform.position = assignedChair.GetSitPosition();
+            SitOnAssignedChair();
             yield return StartCoroutine(PlaySitAnimationForAssignedChair());
             if (partyController != null) partyController.NotifyMemberSeated(this);
 
@@ -3120,6 +3163,9 @@ namespace VillaDelChef.Customers
             currentState = CustomerState.WaitingForFood;
 
             string orderedDishName = orderedDish != null ? orderedDish.recipeName : string.Empty;
+            // Aviso en la mesa (no sobre la cabeza) para no tapar el globo ni la frase del cliente.
+            Vector3 orderNoticePos = GetOrderNoticePosition(transform.position,
+                assignedTable != null ? (Vector3?)assignedTable.transform.position : null);
 
             if (isAutoTimeout)
             {
@@ -3127,7 +3173,7 @@ namespace VillaDelChef.Customers
                 var autoConfirmFloatingText = FloatingTextManager.Instance;
                 if (autoConfirmFloatingText != null)
                 {
-                    autoConfirmFloatingText.Show($"📝 Comanda auto-confirmada: {orderedDishName}", transform.position + Vector3.up * 1.0f, Color.white);
+                    autoConfirmFloatingText.Show($"📝 Comanda auto-confirmada: {orderedDishName}", orderNoticePos, Color.white);
                 }
             }
             else if (worker != null)
@@ -3138,7 +3184,7 @@ namespace VillaDelChef.Customers
                 var workerOrderFloatingText = FloatingTextManager.Instance;
                 if (workerOrderFloatingText != null)
                 {
-                    workerOrderFloatingText.ShowSuccess($"📝 Comanda tomada por {wName}: {orderedDishName}", transform.position + Vector3.up * 1.0f);
+                    workerOrderFloatingText.ShowSuccess($"📝 Comanda tomada por {wName}: {orderedDishName}", orderNoticePos);
                 }
             }
             else
@@ -3150,7 +3196,7 @@ namespace VillaDelChef.Customers
                 var manualOrderFloatingText = FloatingTextManager.Instance;
                 if (manualOrderFloatingText != null)
                 {
-                    manualOrderFloatingText.ShowSuccess($"📝 ¡Comanda tomada a mano!: {orderedDishName} (+10% propina bonus)", transform.position + Vector3.up * 1.0f);
+                    manualOrderFloatingText.ShowSuccess("¡Comanda a mano! +10 % de propina", orderNoticePos);
                 }
             }
 
@@ -3211,6 +3257,7 @@ namespace VillaDelChef.Customers
             bool hadEaten = currentState == CustomerState.Paying || currentState == CustomerState.Eating;
             if (hadEaten) HadEatenMeal = true;
             currentState = CustomerState.Leaving;
+            if (raiseHandAnimation != null) raiseHandAnimation.ForceRestore();
             if (extendedAnimationPlayer != null) extendedAnimationPlayer.StopAndRestoreAnimator();
             ExitSeatedPose();
             CircleCollider2D leavingCol = GetComponent<CircleCollider2D>();
@@ -3549,6 +3596,7 @@ namespace VillaDelChef.Customers
             EnsureNavigationPhysics();
             Rigidbody2D rigidbody = GetComponent<Rigidbody2D>();
             rigidbody.simulated = true;
+            StandUpFromChair(rigidbody);
             _stuckTracker.Reset();
             int replans = 0;
             bool succeeded = false;

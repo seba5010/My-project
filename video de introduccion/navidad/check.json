@@ -1,0 +1,1014 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 56,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#agi6\" for y between 5.00s and 5.16s.",
+        "selector": "#agi6",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\arbol.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching img entries with the same source/start/duration (src=\"assets/art/rafaga.png\", data-start=\"\", data-duration=\"\").",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\frontal.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s00i\" runs from 2.32s to 12.32s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s00i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.32s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s01i\" runs from 2.32s to 12.32s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s01i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.32s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s01b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s01b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s02i\" runs from 2.32s to 12.32s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s02i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.32s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s03i\" runs from 2.32s to 12.32s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s03i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.32s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s03b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s03b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s05i\" runs from 1.96s to 12.96s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s05i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.96s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s05b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s05b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s06i\" runs from 2.19s to 12.19s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s06i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.19s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s07i\" runs from 2.41s to 12.41s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s07i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.41s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s07b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s07b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s08i\" runs from 2.2s to 12.2s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s08i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.2s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s09i\" runs from 2.42s to 12.42s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s09i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.42s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s09b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s09b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s10i\" runs from 3.03s to 13.03s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s10i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 13.03s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s11i\" runs from 3.03s to 13.03s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s11i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 13.03s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s11b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s11b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s12i\" runs from 2.59s to 12.59s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s12i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.59s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s13i\" runs from 2.59s to 12.59s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s13i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.59s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s13b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s13b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s14i\" runs from 2.68s to 12.68s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s14i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.68s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s15i\" runs from 2.9s to 12.9s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s15i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.9s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s15b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s15b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s16i\" runs from 2.69s to 12.69s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s16i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.69s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s17i\" runs from 2.92s to 12.92s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s17i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.92s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s17b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s17b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s20i\" runs from 3.63s to 12.63s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s20i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.63s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s21i\" runs from 3.63s to 12.63s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s21i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.63s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s21b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s21b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s22i\" runs from 3.18s to 12.18s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s22i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.18s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s23i\" runs from 3.18s to 12.18s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s23i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.18s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s23b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s23b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s24i\" runs from 3.16s to 12.16s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s24i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.16s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s25i\" runs from 3.39s to 12.39s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s25i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.39s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s25b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s25b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s26i\" runs from 3.18s to 12.18s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s26i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.18s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s27i\" runs from 3.4s to 12.4s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s27i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.4s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s27b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s27b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s28i\" runs from 3.63s to 12.63s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s28i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.63s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s-sebai\" runs from 0.75s to 12.75s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s-sebai",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.75s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP set on \"#t0_1i\" runs from 12.27s to 12.27s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#t0_1i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.27s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP set on \"#t0_4i\" runs from 12.27s to 12.27s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#t0_4i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.27s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP set on \"#t0_7i\" runs from 12.27s to 12.27s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#t0_7i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.27s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP set on \"#t1_0i\" runs from 12.27s to 12.27s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#t1_0i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.27s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP set on \"#t1_3i\" runs from 12.27s to 12.27s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#t1_3i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.27s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP set on \"#t1_6i\" runs from 12.27s to 12.27s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#t1_6i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.27s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP set on \"#t1_9i\" runs from 12.27s to 12.27s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#t1_9i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.27s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP set on \"#t2_2i\" runs from 12.27s to 12.27s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#t2_2i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.27s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP set on \"#t2_5i\" runs from 12.27s to 12.27s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#t2_5i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.27s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP set on \"#t2_8i\" runs from 12.27s to 12.27s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#t2_8i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.27s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP set on \"#t3_1i\" runs from 12.27s to 12.27s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#t3_1i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.27s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP set on \"#t3_4i\" runs from 12.27s to 12.27s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#t3_4i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.27s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP set on \"#t3_7i\" runs from 12.27s to 12.27s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#t3_7i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.27s."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 1184 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 5
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 31,
+    "samples": [
+      1.722,
+      5.167,
+      8.611,
+      12.056,
+      15.5,
+      18.944,
+      22.389,
+      25.833,
+      29.278,
+      30.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.722,
+      8.611,
+      15.5,
+      22.389,
+      29.278
+    ],
+    "checked": 0,
+    "passed": 0
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 248
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "a6790890-d1e4-4d7b-bab3-ec8d60fac220",
+    "revision": null,
+    "report": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad\\.hyperframes\\artifacts\\checks\\a6790890-d1e4-4d7b-bab3-ec8d60fac220.json",
+    "attribution": "inputs-changed"
+  },
+  "_meta": {
+    "version": "0.10.46",
+    "latestVersion": "0.10.70",
+    "updateAvailable": true,
+    "checkedAt": "2026-12-25T04:17:19.847Z",
+    "skillsOutdated": 0,
+    "skillsMissing": 0
+  }
+}

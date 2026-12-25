@@ -38,6 +38,7 @@ namespace VillaDelChef.Economy
                 {
                     var text = new System.Text.StringBuilder();
                     foreach (Item item in items) text.Append(item.ingredient.ingredientID).Append(':').Append(item.amount).Append(';');
+                    foreach (IngredientSO item in unavailable) text.Append('!').Append(item.ingredientID).Append(';');
                     return text.ToString();
                 }
             }

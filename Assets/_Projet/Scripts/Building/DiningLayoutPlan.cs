@@ -37,6 +37,12 @@ namespace VillaDelChef.Building
         /// <summary>Umbral del lado comedor de la puerta de cocina (world (-2.5, -5.0)).</summary>
         public static readonly Vector2Int KitchenDoorApproach = new Vector2Int(13, 7);
 
+        /// <summary>
+        /// Mesón de la caja (2x1): contra el muro sur, junto a la puerta de cocina. Queda a la vista
+        /// al centro, sin tocar el umbral (13,7), la salida (14,7) ni las sillas de las mesas.
+        /// </summary>
+        public static readonly Vector2Int CashDeskCell = new Vector2Int(15, 7);
+
         /// <summary>Fila interior del vano de Entrance_DoubleDoors (x = 14..17, y = 15).</summary>
         public static readonly RectInt EntranceThreshold = new RectInt(14, 15, 4, 1);
 

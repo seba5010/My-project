@@ -1,0 +1,23 @@
+IMPORTANTE: en este modo NO tienes consola. No intentes ejecutar comandos, compilar ni correr pruebas (si lo haces, todo el trabajo se cancela). Usa solo tus herramientas de leer, buscar y escribir archivos. El director compila, corre las pruebas y te devuelve los errores.
+
+El dueno del juego te puso A CARGO del servidor (Django) y de su parte en Rust. Todo vive en villa_chef_api/. Ya hay una primera base escrita por el director; ahora es tuya: revisala a fondo, corrigela y terminala.
+
+LEE PRIMERO
+- Reports/Dispatch/dsh/MP_CONTRATO.txt : mensajes entre el juego y el servidor. OJO: los mensajes 'result' y 'final' quedaron FUERA, no los implementes. El resto del contrato NO se cambia, porque el cliente de Unity ya esta escrito (Assets/_Projet/Scripts/Network/Transport/OnlineRelayTransport.cs, solo lectura).
+- villa_chef_api/salas_rs/ : modulo Rust con PyO3. src/salas.rs tiene las reglas (salas, codigos, limites, reenvio) sin red ni Python; src/lib.rs las expone a Python como salas_rs.Gestor.
+- villa_chef_api/matches/ : consumers.py (Django valida el pase JWT y Rust decide), routing.py, tests.py.
+- villa_chef_api/villa_chef_api/settings.py y asgi.py, accounts/, telemetry/, progress/, AUDITORIA_SEGURIDAD.md, README_BACKEND.md.
+
+TAREAS
+1. Revisa salas_rs y matches buscando errores reales: salas que queden colgadas, carreras entre corrutinas al enviar, jugador que se va mientras el otro entra, envio a una conexion ya cerrada, limites. Corrige lo que encuentres y agrega la prueba que lo demuestra (cargo test en src/salas.rs, o matches/tests.py). No agregues dependencias nuevas de Rust.
+2. Seguridad: revisa los hallazgos H-01 a H-14 de AUDITORIA_SEGURIDAD.md contra el codigo ACTUAL (varios ya se arreglaron). Corrige los de severidad alta que sigan abiertos con el cambio mas chico posible y SIN romper el contrato que usa el juego: POST /api/v1/auth/guest recibe {'device_id': '...'} y devuelve 'access'. El device_id que manda el juego es un GUID al azar que se guarda en el equipo, asi que funciona como secreto: no inventes otro sistema, solo exige un largo minimo razonable y no lo muestres en registros ni respuestas. Marca en la auditoria el estado de cada hallazgo.
+3. Despliegue: crea villa_chef_api/requirements.txt (Django 5.2.20, djangorestframework 3.18.3, djangorestframework-simplejwt 5.5.1, channels 4.3.2, daphne 4.2.3, y las demas que el codigo importe) y villa_chef_api/Dockerfile de dos etapas: la primera compila salas_rs con maturin, la segunda corre daphne con un solo proceso y un usuario sin privilegios. La base de datos por variables de entorno (Postgres si estan definidas, SQLite si no).
+4. Actualiza README_BACKEND.md: como iniciarlo en Windows, como correr las dos clases de pruebas y como publicarlo, en espanol claro y corto.
+
+REGLAS
+- Codigo simple y corto: nada de capas ni opciones que hoy no se usen. Comentarios solo cuando expliquen un porque.
+- PROHIBIDO: usar git, borrar archivos, instalar paquetes, escribir claves o contrasenas, tocar db.sqlite3, tocar cualquier cosa fuera de villa_chef_api/ y del informe.
+- Las 63 pruebas de Django que ya existen deben seguir pasando. No las cambies para que pasen.
+- No digas que algo compila o pasa: no puedes comprobarlo. Di 'pendiente de compilar'.
+
+AL TERMINAR escribe Reports/L5_MP/BACKEND_AGY.md con: errores que encontraste y como los arreglaste (archivo y linea), estado de cada hallazgo de seguridad, archivos creados y lo que el director tiene que comprobar.

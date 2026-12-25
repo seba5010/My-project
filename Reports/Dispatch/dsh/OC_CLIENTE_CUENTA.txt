@@ -1,0 +1,19 @@
+TAREA de programación.
+
+## Goal
+Dos mejoras de la atención de clientes en Assets/_Projet/Scripts.
+
+## 1. Aviso verde que tapa al cliente
+Customers/CustomerController.cs, donde se toma la comanda (cerca de la línea 3150): los textos '¡Comanda tomada a mano!...', 'Comanda tomada por...' y 'Comanda auto-confirmada...' salen a 1.0 sobre el cliente y tapan el globo con su frase (Customers/CustomerSpeechPanel.cs). Haz que salgan sobre la mesa asignada, por debajo o al lado del cliente, sin tapar globo ni frase, y acorta el de comanda a mano a: '¡Comanda a mano! +10 % de propina'. No cambies el bono.
+
+## 2. Mano levantada para pedir la cuenta
+En RequestBillRoutine / ShowBillBubble el cliente ya pide la cuenta con un globo. Deja lista la animación para cuando exista el dibujo:
+- Archivo nuevo Characters/RaiseHandAnimation.cs: carga Resources 'Characters/RaiseHand/{id}_levanta_mano' (tira de 4 cuadros de 128x128 cortada en sprites, id del CharacterSO), los ordena por su posición en x y los muestra en el SpriteRenderer del cliente sentado: sube (0,1,2,3), se queda agitando entre 2 y 3, y baja al atender. Al terminar deja el sprite y el animador exactamente como estaban.
+- Si no hay dibujo para ese personaje, no hace nada (sigue solo el globo) y no repite la búsqueda cada cuadro.
+- Conéctalo en CustomerController con el mínimo de líneas, respetando cómo se maneja la pose sentada (CharacterExtendedAnimationPlayer.cs). Debe limpiarse si el cliente se va, se destruye o la mesa se guarda.
+
+## 3. Pruebas
+Archivo nuevo Core/Editor/ManoLevantadaEditModeTests.cs (NUnit, mismo estilo que CuentaMesaEditModeTests.cs): sin dibujo no cambia el sprite; con 4 sprites de prueba avanza y al terminar restaura el original; el aviso de comanda queda fuera del globo.
+
+REGLAS: responde en español. Lee primero AGENTS.md. PROHIBIDO: git de escritura, borrar o mover archivos, instalar paquetes, ejecutar Unity, tocar arte (.png), .meta, escenas, ProjectSettings, QuestSO.cs, SaveData.cs, SaveManager.cs, precios o fórmulas de balance. No edites UI/ExpansionConstructionSequence.cs, PhoneUIController*.cs ni QaLaunchOptions.cs: Claude trabaja en ellos. El juego tiene que compilar siempre (Unity 6000.6, C# 9): verifica con búsqueda que cada tipo, método y campo que uses existe de verdad. Al terminar entrega solo un informe corto: archivos tocados, qué hace cada cambio y qué no pudiste comprobar.
+Agrega tu entrada al final de Assets/_Projet/Documentation/AI_SESSION_LOG.md.

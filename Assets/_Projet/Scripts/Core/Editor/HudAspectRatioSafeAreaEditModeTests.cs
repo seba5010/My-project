@@ -282,8 +282,8 @@ namespace VillaDelChef.EditorTests
             float bottomUnits = notchBottom / scale;
             RectTransform phoneTab = CreateProxy(screenRoot, "PhoneTabProxy",
                 new Vector2(1f, 0f), new Vector2(1f, 0f),
-                new Vector2(-24f - rightUnits, 22f + bottomUnits),
-                new Vector2(215f, 62f));
+                new Vector2(-24f - rightUnits, PhoneUIController.TabBottom + bottomUnits),
+                new Vector2(PhoneUIController.TabWidth, PhoneUIController.TabHeight));
             phoneTab.localScale = new Vector3(tabFit, tabFit, 1f);
 
             MobileTouchControlsUI touchControls = MobileTouchControlsUI.EnsureInstalled(canvas);

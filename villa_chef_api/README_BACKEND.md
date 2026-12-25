@@ -1,194 +1,115 @@
-# Villa del Chef — Backend Django (README_BACKEND.md)
+# Villa del Chef — Backend Django + Rust
 
-Proyecto: `D:\escritorio\juego creado\My project\villa_chef_api`
+Backend de Villa del Chef (`villa_chef_api/`) con Django 5.2, DRF, SimpleJWT, Channels/Daphne y el módulo Rust `salas_rs` (PyO3) para las salas multijugador en tiempo real.
 
-Backend Django 5.2 con Django REST Framework y `djangorestframework-simplejwt`.
-Sirve la API `api/v1/` consumida por el cliente móvil (Unity/Android/iOS) de Villa del Chef.
+| App / módulo | Función | Rutas principales |
+|--------------|---------|-------------------|
+| `accounts` | Pase de invitado, Google OAuth y refresh JWT | `POST /api/v1/auth/guest`, `auth/google`, `auth/refresh` |
+| `remote_config` | Flags públicos de arranque | `GET /api/v1/config` |
+| `saves` | Guardado en la nube (hasta 2 MB, 5 revisiones) | `GET/PUT/POST /api/v1/save`, `save/meta`, `save/history` |
+| `telemetry` | Eventos (JWT) y errores agrupados (público con límite) | `POST /api/v1/telemetry/events`, `telemetry/errors` |
+| `progress` | Ranking público y WebSocket de ranking en vivo | `GET /api/v1/public/leaderboard`, `characters`, `summary`; `ws/ranking/` |
+| `matches` + `salas_rs` | Relay WebSocket de partidas (2 chefs por sala) | `ws/match/?token=ACCESS_JWT` |
+| `web` | Portada pública | `GET /` |
+
+> **Importante:** Las salas y conexiones de `ws/match/` viven en la memoria de **un solo proceso** Python/Daphne. No escales a varios workers sin mover ese estado a un almacén compartido.
 
 ---
 
-## 1. Levantar el servidor local
+## 1. Iniciarlo en Windows (PowerShell)
 
-Desde la carpeta del proyecto Django (`villa_chef_api/`), con el entorno virtual activado:
+Desde `villa_chef_api/`:
 
 ```powershell
-# Windows (PowerShell)
+# 1. Activar entorno virtual
 .\.venv\Scripts\Activate.ps1
+
+# 2. Compilar e instalar el módulo Rust salas_rs dentro del venv
+cd salas_rs
+maturin develop
+cd ..
+
+# 3. Variables para desarrollo local (DEBUG viene en False por defecto)
+$env:DEBUG = "True"
+
+# 4. Aplicar migraciones y levantar el servidor (HTTP + WebSocket con Daphne)
+python manage.py migrate
 python manage.py runserver
 ```
 
-Sin activar el venv (invocando el intérprete directamente):
+El servidor escucha en `http://127.0.0.1:8000/`.
 
+---
+
+## 2. Correr las dos clases de pruebas
+
+### Pruebas de Rust (`salas_rs`)
 ```powershell
-.\.venv\Scripts\python.exe manage.py runserver
+cd salas_rs
+cargo test
 ```
 
-El servidor queda escuchando en `http://127.0.0.1:8000/`.
-
-### Comandos útiles
-
-| Comando | Qué hace |
-|---------|----------|
-| `python manage.py check` | Verifica que la configuración está bien (0 problemas esperados) |
-| `python manage.py makemigrations accounts remote_config` | Genera migraciones al crear modelos nuevos |
-| `python manage.py migrate` | Aplica migraciones a la base de datos (SQLite por defecto: `db.sqlite3`) |
-| `python manage.py test` | Ejecuta todos los tests de todas las apps |
-| `python manage.py test accounts remote_config` | Ejecuta solo los tests de estas dos apps |
-| `python manage.py createsuperuser` | Crea un superusuario para entrar al admin de Django (`/admin`) |
-
----
-
-## 2. Variables de entorno
-
-Se leen desde `os.environ` (no se usa `.env` automático; cárgalas tú antes de correr el servidor o agrégalas al entorno de despliegue).
-
-| Variable | Valor por defecto | Descripción |
-|----------|-------------------|-------------|
-| `DJANGO_SECRET_KEY` | *(obligatorio en producción)* | Clave secreta de Django |
-| `DEBUG` | `True` | Modo depuración |
-| `GOOGLE_CLIENT_IDS` | `""` | Lista separada por comas de Client IDs de Google OAuth (Android/Web/iOS). Si está vacía, `audience=None` al verificar el `id_token` |
-| `DATABASE_URL` | *(no usada)* | Postgres está comentado en `settings.py`; se usa SQLite por defecto |
-
-Ejemplo en PowerShell:
-
-```powershell
-$env:DJANGO_SECRET_KEY = "tu-clave-secreta-aqui"
-$env:DEBUG = "True"
-$env:GOOGLE_CLIENT_IDS = "TU_CLIENT_ID.apps.googleusercontent.com"
-.\.venv\Scripts\python.exe manage.py runserver
-```
-
----
-
-## 3. Endpoints implementados (Paso 2)
-
-Todas las rutas están bajo `api/v1/` (ver `villa_chef_api/urls.py`).
-
-### `POST /api/v1/auth/guest`
-
-Autenticación de invitado anónima vinculada a un dispositivo. Crea (o reutiliza) el usuario `guest:<device_id>`, su `Player` y el registro `Device`, y devuelve tokens JWT.
-
-**Request**
-```json
-{ "device_id": "abc123-def456" }
-```
-
-**Respuesta (200)**
-```json
-{ "access": "<access_token>", "refresh": "<refresh_token>" }
-```
-
-**Respuesta (400)** cuando falta `device_id`:
-```json
-{ "error": { "code": "device_id_requerido", "detail": "Falta device_id" } }
-```
-
-### `POST /api/v1/auth/google`
-
-Verifica un `id_token` de Google OAuth, vincula `google_sub` al invitado del mismo `device_id` y devuelve tokens.
-
-**Request**
-```json
-{ "id_token": "<google_id_token>", "device_id": "abc123-def456" }
-```
-
-**Respuesta (200)** igual que guest: `{ access, refresh }`.
-
-**Respuestas de error**
-- 400 `{ "error": { "code": "campos_requeridos", ... } }` si faltan `id_token` o `device_id`.
-- 401 `{ "error": { "code": "id_token_invalido", ... } }` si el token no se verifica o no tiene `sub`.
-
-### `POST /api/v1/auth/refresh`
-
-Refresca el access token usando el refresh token (vista `TokenRefreshView` de simplejwt).
-
-**Request**
-```json
-{ "refresh": "<refresh_token>" }
-```
-
-**Respuesta (200)**
-```json
-{ "access": "<nuevo_access_token>" }
-```
-
-### `GET /api/v1/config`
-
-Configuración remota (singleton). **Sin autenticación** (`AllowAny`): la lee el cliente al arrancar para saber si mostrar el modo VS, mensaje de mantenimiento y versión mínima del cliente.
-
-**Respuesta (200)**
-```json
-{
-  "vs_mode_enabled": false,
-  "maintenance_message": "",
-  "min_client_version": "0.1.0"
-}
-```
-
-La fila se fuerza a `pk=1` (`RemoteConfig.load()` usa `get_or_create`), por lo que siempre existe una sola fila y `RemoteConfig.objects.count()` es siempre 1.
-
----
-
-## 4. Modelos implementados
-
-### `accounts` (`accounts/models.py`)
-- **Player**: 1:1 con `User`; `google_sub`, `display_name`, `created_at`, `last_seen_at`.
-- **Device**: FK a `Player`; `device_id`, `platform`, `app_version`, `last_seen_at`; `unique_together(player, device_id)`.
-
-### `remote_config` (`remote_config/models.py`)
-- **RemoteConfig**: singleton (`pk=1` forzado en `save`, `load()` con `get_or_create`); `vs_mode_enabled`, `maintenance_message`, `min_client_version`, `updated_at`.
-
-Ambos modelos están registrados en el admin (`accounts/admin.py`, `remote_config/admin.py`).
-
----
-
-## 5. Pruebas automatizadas
-
-`accounts/tests.py` y `remote_config/tests.py` usan `django.test.TestCase` y cubren:
-
-- **accounts**: creación/reutilización de invitado, `device_id` faltante (400), Google con vinculación al invitado, `id_token` faltante (400) e inválido (401), refresh token válido.
-- **remote_config**: valores por defecto de `GET /config`, comportamiento singleton (una sola fila), valores modificados en BD.
-
-Ejecutar:
-
-```powershell
-.\.venv\Scripts\python.exe manage.py test accounts remote_config
-```
-
-Resultado esperado: `OK` (10 tests). Para correr toda la suite:
-
+### Pruebas de Django (`accounts`, `remote_config`, `saves`, `telemetry`, `progress`, `web`, `matches`)
+Con el `.venv` activo (y `salas_rs` ya compilado con `maturin develop`):
 ```powershell
 .\.venv\Scripts\python.exe manage.py test
 ```
 
 ---
 
-## 6. Admin de Django
+## 3. Variables de entorno
 
-Crear superusuario para entrar en `http://127.0.0.1:8000/admin`:
+| Variable | Por defecto | Uso |
+|----------|-------------|-----|
+| `DJANGO_SECRET_KEY` | *(obligatoria si `DEBUG=False`)* | Clave de firma de Django y JWT |
+| `DEBUG` | `False` | `True` solo en desarrollo local |
+| `DJANGO_ALLOWED_HOSTS` | `""` | Dominios permitidos separados por coma |
+| `DJANGO_CORS_ALLOWED_ORIGINS` | `""` | Orígenes CORS permitidos separados por coma (en `DEBUG` sin valor se permiten todos) |
+| `GOOGLE_CLIENT_IDS` | `""` | Client IDs de Google OAuth separados por coma (obligatorio fuera de `DEBUG`) |
+| `DJANGO_DB_NAME` | *(sin definir)* | Si se define (o `DJANGO_DB_HOST`), usa PostgreSQL; si no, SQLite (`db.sqlite3`) |
+| `DJANGO_DB_HOST` | `localhost` | Host de PostgreSQL |
+| `DJANGO_DB_PORT` | `5432` | Puerto de PostgreSQL |
+| `DJANGO_DB_USER` | `villa_chef` | Usuario de PostgreSQL |
+| `DJANGO_DB_PASSWORD` | `""` | Contraseña de PostgreSQL |
+| `DJANGO_DB_ENGINE` | `django.db.backends.postgresql` | Motor de base de datos cuando se usa Postgres |
+
+---
+
+## 4. Publicarlo con Docker
+
+El `Dockerfile` usa dos etapas: primero compila `salas_rs` con `maturin`, luego arma una imagen Python mínima que ejecuta **Daphne con un solo proceso** y un usuario sin privilegios (`app`).
 
 ```powershell
-.\.venv\Scripts\python.exe manage.py createsuperuser
+# Construir imagen (desde villa_chef_api/)
+docker build -t villa-chef-api .
+
+# Ejecutar migraciones en producción (usando Postgres por variables de entorno)
+docker run --rm `
+  -e DJANGO_SECRET_KEY="CAMBIAR_POR_CLAVE_LARGA" `
+  -e DJANGO_ALLOWED_HOSTS="api.ejemplo.com" `
+  -e DJANGO_DB_NAME="villa_chef" `
+  -e DJANGO_DB_HOST="db.ejemplo.com" `
+  -e DJANGO_DB_USER="villa_chef" `
+  -e DJANGO_DB_PASSWORD="CAMBIAR_POR_CLAVE_BD" `
+  villa-chef-api python manage.py migrate
+
+# Levantar el servidor en el puerto 8000 (un solo proceso)
+docker run -d --name villa-chef-api -p 8000:8000 `
+  -e DJANGO_SECRET_KEY="CAMBIAR_POR_CLAVE_LARGA" `
+  -e DJANGO_ALLOWED_HOSTS="api.ejemplo.com" `
+  -e DJANGO_CORS_ALLOWED_ORIGINS="https://ejemplo.com" `
+  -e GOOGLE_CLIENT_IDS="TU_CLIENT_ID.apps.googleusercontent.com" `
+  -e DJANGO_DB_NAME="villa_chef" `
+  -e DJANGO_DB_HOST="db.ejemplo.com" `
+  -e DJANGO_DB_USER="villa_chef" `
+  -e DJANGO_DB_PASSWORD="CAMBIAR_POR_CLAVE_BD" `
+  villa-chef-api
 ```
 
-Desde el admin se gestionan `Player`, `Device` y `RemoteConfig`.
+Si no defines `DJANGO_DB_NAME` ni `DJANGO_DB_HOST`, usará SQLite dentro del contenedor (útil solo para pruebas rápidas, no para producción).
 
 ---
 
-## 7. Estructura de apps
+## 5. Estado de seguridad
 
-| App | Estado | URLs |
-|-----|--------|------|
-| `accounts` | Implementado | `auth/guest`, `auth/google`, `auth/refresh` |
-| `remote_config` | Implementado | `config` (GET) |
-| `saves` | Pendiente (urls vacías) | — |
-| `telemetry` | Pendiente (urls vacías) | — |
-| `progress` | Pendiente (urls vacías) | — |
-
-Todas incluidas bajo `path('api/v1/', include(...))` en `villa_chef_api/urls.py`.
-
----
-
-## 8. Base de datos
-
-Por defecto SQLite (`db.sqlite3` en la raíz del proyecto Django). Hay una configuración de Postgres comentada en `settings.py` activable con variables de entorno (`DATABASE_URL` o variables individuales `DB_*`) si se requiere en producción.
+Revisa [AUDITORIA_SEGURIDAD.md](AUDITORIA_SEGURIDAD.md) para el detalle y estado de cada hallazgo (H-01 a H-14).

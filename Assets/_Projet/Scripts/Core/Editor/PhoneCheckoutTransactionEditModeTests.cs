@@ -276,6 +276,61 @@ namespace VillaDelChef.EditorTests
             Assert.IsFalse(GetField<bool>(controller, "opened"));
         }
 
+        [Test]
+        public void T20_HistorialDeEntregas_NoCreceSinFin_YConservaLosPaquetesPendientes()
+        {
+            List<PhoneShopOrder> orders = saveManager.CurrentSave.phoneShopOrders;
+            orders.Add(new PhoneShopOrder { orderID = "pendiente", itemID = salt.ingredientID, quantity = 1,
+                deliveryMode = PhoneDeliveryMode.Paquete, status = PhoneOrderStatus.EnCamino, availableAtUtc = long.MaxValue });
+            for (int i = 0; i < PhoneShopService.DeliveredHistoryLimit + 10; i++)
+                orders.Add(new PhoneShopOrder { orderID = "vieja" + i, itemID = salt.ingredientID, quantity = 1, status = PhoneOrderStatus.Entregado });
+
+            Assert.IsTrue(shopService.TryOrder(flour, 1, PhoneDeliveryMode.Directo, out string message), message);
+
+            Assert.AreEqual(PhoneShopService.DeliveredHistoryLimit, orders.Count(o => o.status == PhoneOrderStatus.Entregado));
+            Assert.IsTrue(orders.Any(o => o.orderID == "pendiente"), "un paquete pagado nunca se borra");
+            Assert.IsTrue(orders.Any(o => o.itemID == flour.ingredientID), "la compra nueva queda en el historial");
+            Assert.IsFalse(orders.Any(o => o.orderID == "vieja0"), "se borra lo más antiguo");
+        }
+
+        [Test]
+        public void T21_ProductoQueYaNoSeVende_SaleDelCarrito_YElRestoSePuedePagar()
+        {
+            saveManager.CurrentSave.phoneCartItems.Add(new PhoneCartLine("test_descontinuado", 2));
+            Assert.IsTrue(PhoneCartService.Add(flour, 1, out _));
+            Assert.AreEqual(0, PhoneCartService.RemoveMissing(new List<IngredientSO>()), "con la tienda cargando no se borra nada");
+            Assert.AreEqual(1, PhoneCartService.RemoveMissing(shopService.GetCatalog()));
+            Assert.AreEqual(1, PhoneCartService.Count());
+            Assert.IsTrue(shopService.TryCheckoutCart(PhoneDeliveryMode.Directo, out string message, out _), message);
+        }
+
+        [Test]
+        public void T22_RecogerTodo_EntregaCadaPaqueteUnaSolaVez()
+        {
+            SetCoins(5000);
+            Assert.IsTrue(PhoneCartService.Add(flour, 2, out _));
+            Assert.IsTrue(PhoneCartService.Add(salt, 3, out _));
+            Assert.IsTrue(shopService.TryCheckoutCart(PhoneDeliveryMode.Paquete, out string message, out List<PhoneShopOrder> orders), message);
+            Assert.IsFalse(shopService.TryClaimAllReady(out _), "aún van en camino");
+            foreach (PhoneShopOrder order in orders) order.availableAtUtc = 0;
+
+            Assert.IsTrue(shopService.TryClaimAllReady(out message), message);
+            Assert.IsFalse(shopService.TryClaimAllReady(out _));
+            Assert.AreEqual(2, inventoryManager.GetItemCount(flour.ingredientID));
+            Assert.AreEqual(3, inventoryManager.GetItemCount(salt.ingredientID));
+            Assert.AreEqual(0, shopService.ReadyParcelCount());
+        }
+
+        [Test]
+        public void T23_AvisoDeCongelados_SoloCuandoAlgoLlegoCongelado()
+        {
+            Assert.IsEmpty(PhoneShopService.FrozenNotice(new[] { "Harina" }, new[] { "ing_flour" }));
+            string notice = PhoneShopService.FrozenNotice(new[] { "Harina", "Papa congelada" }, new[] { "ing_flour", "ing_papa_congelada" });
+            StringAssert.Contains("microondas", notice);
+            StringAssert.Contains("Papa congelada", notice);
+            StringAssert.DoesNotContain("Harina", notice);
+        }
+
         private IngredientSO CreateIngredient(string id, string displayName, int price)
         {
             IngredientSO ingredient = Track(ScriptableObject.CreateInstance<IngredientSO>());

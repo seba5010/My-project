@@ -135,10 +135,6 @@ namespace VillaDelChef.UI
                 closeButton.onClick.AddListener(OnCloseClicked);
                 UIFontHelper.SetupButton(closeButton);
             }
-            if (storageButton == null && rotateButton != null)
-            {
-                CreateFallbackStorageButton();
-            }
             if (storageButton != null)
             {
                 storageButton.onClick.RemoveListener(OpenStorageTab);
@@ -147,6 +143,13 @@ namespace VillaDelChef.UI
             }
             
             SetupCategoryTabs();
+            // La primera pestaña ya abre el almacén: el botón de respaldo solo hace falta sin pestañas.
+            if (storageButton == null && rotateButton != null && tabsContainer == null)
+            {
+                CreateFallbackStorageButton();
+                storageButton.onClick.AddListener(OpenStorageTab);
+                UIFontHelper.SetupButton(storageButton);
+            }
             PopulateCatalog();
             if (closeButton != null) closeButton.transform.SetAsLastSibling();
         }

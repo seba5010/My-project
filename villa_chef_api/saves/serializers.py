@@ -28,7 +28,7 @@ class SaveUploadSerializer(serializers.Serializer):
     level = serializers.IntegerField()
     day = serializers.IntegerField()
     client_updated_at = RawJsonValueField(required=False, allow_null=True)
-    data_gzip_b64 = serializers.CharField(allow_blank=False)
+    data_gzip_b64 = serializers.CharField(allow_blank=False, max_length=3_000_000)
 
 
 def build_meta(revision: SaveRevision | None) -> dict:

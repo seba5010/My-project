@@ -20,12 +20,21 @@ namespace VillaDelChef.UI
         public static QuestHUDTrackerUI Instance { get; private set; }
 
         public const float MaxCardWidth = 440f;
-        public const float CardHeight = 132f;
+        public const float CardHeight = 172f;
         public const float RewardToastDurationSeconds = 2.5f;
         public const int MaxQueuedToasts = 8;
         private const float ToastHeight = 64f;
         private const float HorizontalMargin = 16f;
         private const int MinFontSize = 14;
+
+        // Rediseño 2026-12-25: marco de nogal con medallón, cinta roja y textos más grandes.
+        private const float MedallionSize = 100f;
+        private const float MedallionLeft = 24f;
+        private const float NarrowCardWidth = 380f; // por debajo se oculta el medallón
+        private const float RightInset = 30f;
+        private const float ViewButtonWidth = 104f;
+        private RectTransform medallion;
+        private RectTransform ribbon;
 
         [Header("UI References")]
         public RectTransform trackerCard;
@@ -214,10 +223,10 @@ namespace VillaDelChef.UI
             SetCanvasGroupVisible(trackerCanvasGroup, false);
 
             var bg = cardGO.GetComponent<Image>();
-            bg.sprite = (Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice") is var spriteRef && spriteRef != null ? spriteRef
-                     : Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice"));
+            Sprite frame = Resources.Load<Sprite>("UI/HUD/hud_objetivo_panel_9slice");
+            bg.sprite = frame != null ? frame : Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice");
             if (bg.sprite != null) bg.type = Image.Type.Sliced;
-            bg.color = new Color(0.98f, 0.96f, 0.92f, 0.96f);
+            bg.color = Color.white;
             bg.raycastTarget = false;
 
             // Conserva Button en TrackerCard para compatibilidad; la interacción táctil
@@ -231,52 +240,45 @@ namespace VillaDelChef.UI
             // El toque se canaliza por el botón explícito "Misiones".
             bg.raycastTarget = false;
 
-            // Borde ornamental de madera
+            // Marco de respaldo: el panel nuevo ya trae la madera tallada; solo se ve si falta su sprite.
             var borderGO = new GameObject("WoodBorder", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             borderGO.transform.SetParent(trackerCard, false);
-            var bRt = (RectTransform)borderGO.transform;
-            bRt.anchorMin = Vector2.zero;
-            bRt.anchorMax = Vector2.one;
-            bRt.offsetMin = new Vector2(-2f, -2f);
-            bRt.offsetMax = new Vector2(2f, 2f);
+            Stretch((RectTransform)borderGO.transform);
             var bImg = borderGO.GetComponent<Image>();
-            bImg.sprite = (Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") is var spriteRef2 && spriteRef2 != null ? spriteRef2
-                       : Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice"));
-            if (bImg.sprite != null) bImg.type = Image.Type.Sliced;
-            bImg.fillCenter = false; // solo el marco: el centro tapaba el pergamino
-            bImg.pixelsPerUnitMultiplier = 3.5f; // marco fino
-            bImg.color = new Color(0.60f, 0.42f, 0.28f, 0.90f);
             bImg.raycastTarget = false;
+            if (frame == null) bImg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            bImg.type = Image.Type.Sliced;
+            bImg.fillCenter = false;
+            bImg.pixelsPerUnitMultiplier = 3.5f;
+            bImg.enabled = bImg.sprite != null;
             borderGO.transform.SetAsFirstSibling();
 
-            // Icono de pergamino
-            var iconGO = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
-            iconGO.transform.SetParent(trackerCard, false);
-            var iconRt = (RectTransform)iconGO.transform;
-            iconRt.anchorMin = new Vector2(0f, 1f);
-            iconRt.anchorMax = new Vector2(0f, 1f);
-            iconRt.pivot = new Vector2(0f, 1f);
-            iconRt.sizeDelta = new Vector2(28f, 28f);
-            iconRt.anchoredPosition = new Vector2(12f, -12f);
-            var iconText = iconGO.GetComponent<Text>();
-            iconText.text = "📜";
-            UIFontHelper.ApplyCozyStyle(iconText, 20, new Color(0.30f, 0.20f, 0.12f), false);
-            iconText.alignment = TextAnchor.MiddleCenter;
-            iconText.raycastTarget = false;
+            // Medallón de bronce con la campana de servicio
+            medallion = CreateSpriteImage("Medallion", "UI/HUD/hud_objetivo_medallon", false);
+            medallion.anchorMin = medallion.anchorMax = new Vector2(0f, 0.5f);
+            medallion.pivot = new Vector2(0f, 0.5f);
+            medallion.sizeDelta = new Vector2(MedallionSize, MedallionSize);
+            medallion.anchoredPosition = new Vector2(MedallionLeft, -2f);
+
+            // Cinta roja del encabezado, montada sobre el borde superior
+            ribbon = CreateSpriteImage("Ribbon", "UI/HUD/hud_objetivo_cinta_9slice", true);
+            ribbon.anchorMin = new Vector2(0f, 1f);
+            ribbon.anchorMax = new Vector2(1f, 1f);
+            ribbon.pivot = new Vector2(0.5f, 1f);
 
             // Header "HISTORIA" / "MISIÓN ACTIVA" / "¡RECOMPENSA LISTA!"
             var headGO = new GameObject("Header", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text), typeof(Shadow));
-            headGO.transform.SetParent(trackerCard, false);
+            headGO.transform.SetParent(ribbon, false);
             var headRt = (RectTransform)headGO.transform;
-            headRt.anchorMin = new Vector2(0f, 1f);
-            headRt.anchorMax = new Vector2(1f, 1f);
-            headRt.pivot = new Vector2(0f, 1f);
-            headRt.offsetMin = new Vector2(44f, -36f);
-            headRt.offsetMax = new Vector2(-12f, -14f);
+            headRt.anchorMin = Vector2.zero;
+            headRt.anchorMax = Vector2.one;
+            headRt.offsetMin = new Vector2(27f, 3f);
+            headRt.offsetMax = new Vector2(-27f, -2f);
             headerText = headGO.GetComponent<Text>();
             headerText.text = "MISIÓN ACTIVA";
-            UIFontHelper.ApplyCozyStyle(headerText, MinFontSize, new Color(0.72f, 0.42f, 0.08f), true);
-            headerText.alignment = TextAnchor.MiddleLeft;
+            UIFontHelper.ApplyCozyStyle(headerText, 16, HeaderColor, true);
+            headerText.alignment = TextAnchor.MiddleCenter;
+            FitText(headerText, 16);
             headerText.raycastTarget = false;
 
             // Título de la Misión
@@ -286,10 +288,11 @@ namespace VillaDelChef.UI
             titleRt.anchorMin = new Vector2(0f, 1f);
             titleRt.anchorMax = new Vector2(1f, 1f);
             titleRt.pivot = new Vector2(0f, 1f);
-            titleRt.offsetMin = new Vector2(44f, -60f);
-            titleRt.offsetMax = new Vector2(-12f, -34f);
+            titleRt.offsetMin = new Vector2(ContentLeft, -66f);
+            titleRt.offsetMax = new Vector2(-RightInset, -36f);
             titleText = titleGO.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(titleText, 16, new Color(0.18f, 0.12f, 0.08f), false);
+            UIFontHelper.ApplyCozyStyle(titleText, 20, new Color(0.30f, 0.13f, 0.06f), false);
+            FitText(titleText, 20);
             UIFontHelper.ApplyShadow(titleText, new Color(0.95f, 0.90f, 0.82f, 0.80f), new Vector2(1f, -1f));
             titleText.alignment = TextAnchor.MiddleLeft;
             titleText.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -304,11 +307,12 @@ namespace VillaDelChef.UI
             progRt.anchorMin = new Vector2(0f, 1f);
             progRt.anchorMax = new Vector2(1f, 1f);
             progRt.pivot = new Vector2(0f, 1f);
-            progRt.offsetMin = new Vector2(44f, -91f);
-            progRt.offsetMax = new Vector2(-12f, -56f);
+            progRt.offsetMin = new Vector2(ContentLeft, -108f);
+            progRt.offsetMax = new Vector2(-RightInset, -66f);
             progressText = progGO.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(progressText, MinFontSize, new Color(0.28f, 0.20f, 0.14f), false);
-            progressText.alignment = TextAnchor.MiddleLeft;
+            UIFontHelper.ApplyCozyStyle(progressText, 16, new Color(0.28f, 0.19f, 0.12f), false);
+            FitText(progressText, 16);
+            progressText.alignment = TextAnchor.UpperLeft;
             progressText.horizontalOverflow = HorizontalWrapMode.Wrap;
             // R28.4: la descripción puede envolver a 2 líneas al escalar; no truncar.
             progressText.verticalOverflow = VerticalWrapMode.Overflow;
@@ -321,8 +325,8 @@ namespace VillaDelChef.UI
             sRt.anchorMin = Vector2.zero;
             sRt.anchorMax = Vector2.zero;
             sRt.pivot = Vector2.zero;
-            sRt.anchoredPosition = new Vector2(44f, 16f);
-            sRt.sizeDelta = new Vector2(222f, 14f);
+            sRt.anchoredPosition = new Vector2(ContentLeft, 29f);
+            sRt.sizeDelta = new Vector2(150f, 20f);
 
             progressBar = sliderGO.GetComponent<Slider>();
             progressBar.interactable = false;
@@ -336,7 +340,9 @@ namespace VillaDelChef.UI
             bgRt.pivot = Vector2.zero;
             bgRt.offsetMin = bgRt.offsetMax = Vector2.zero;
             var bImg2 = bgBarGO.GetComponent<Image>();
-            bImg2.color = new Color(0.82f, 0.78f, 0.72f);
+            bImg2.sprite = Resources.Load<Sprite>("UI/HUD/ui_xp_bar_bg");
+            if (bImg2.sprite != null) bImg2.type = Image.Type.Sliced;
+            bImg2.color = bImg2.sprite != null ? Color.white : new Color(0.82f, 0.78f, 0.72f);
             bImg2.raycastTarget = false;
 
             var fillArea = new GameObject("FillArea", typeof(RectTransform));
@@ -345,7 +351,8 @@ namespace VillaDelChef.UI
             faRt.anchorMin = Vector2.zero;
             faRt.anchorMax = Vector2.one;
             faRt.pivot = Vector2.zero;
-            faRt.offsetMin = faRt.offsetMax = Vector2.zero;
+            faRt.offsetMin = new Vector2(3f, 3f);
+            faRt.offsetMax = new Vector2(-3f, -3f);
 
             var fillGO = new GameObject("Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             fillGO.transform.SetParent(fillArea.transform, false);
@@ -355,7 +362,7 @@ namespace VillaDelChef.UI
             fRt.pivot = Vector2.zero;
             fRt.offsetMin = fRt.offsetMax = Vector2.zero;
             progressFill = fillGO.GetComponent<Image>();
-            progressFill.color = new Color(0.22f, 0.68f, 0.32f);
+            progressFill.color = new Color(0.30f, 0.74f, 0.36f);
             progressFill.raycastTarget = false;
 
             progressBar.fillRect = fRt;
@@ -369,13 +376,13 @@ namespace VillaDelChef.UI
             viewRt.anchorMin = new Vector2(1f, 0f);
             viewRt.anchorMax = new Vector2(1f, 0f);
             viewRt.pivot = new Vector2(1f, 0f);
-            viewRt.anchoredPosition = new Vector2(-12f, 10f);
-            viewRt.sizeDelta = new Vector2(90f, 30f);
+            viewRt.anchoredPosition = new Vector2(-RightInset, 21f);
+            viewRt.sizeDelta = new Vector2(ViewButtonWidth, 38f);
 
             var viewImg = viewBtnGO.GetComponent<Image>();
-            viewImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_wood_9slice");
+            viewImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice");
             if (viewImg.sprite != null) viewImg.type = Image.Type.Sliced;
-            viewImg.color = new Color(0.24f, 0.56f, 0.28f, 0.98f);
+            viewImg.color = viewImg.sprite != null ? Color.white : new Color(0.24f, 0.56f, 0.28f, 0.98f);
             viewImg.raycastTarget = true;
 
             viewButton = viewBtnGO.GetComponent<Button>();
@@ -392,9 +399,43 @@ namespace VillaDelChef.UI
             viewTextRt.offsetMax = Vector2.zero;
             viewButtonText = viewTextGO.GetComponent<Text>();
             viewButtonText.text = "Misiones";
-            UIFontHelper.ApplyCozyStyle(viewButtonText, MinFontSize, Color.white, true);
+            UIFontHelper.ApplyCozyStyle(viewButtonText, 16, Color.white, true);
+            FitText(viewButtonText, 16);
             viewButtonText.alignment = TextAnchor.MiddleCenter;
             viewButtonText.raycastTarget = false;
+        }
+
+        private static readonly Color HeaderColor = new Color(1.00f, 0.93f, 0.74f);
+        private static readonly Color HeaderReadyColor = new Color(1.00f, 0.82f, 0.30f);
+
+        private const float ContentLeft = MedallionLeft + MedallionSize + 12f;
+
+        private RectTransform CreateSpriteImage(string name, string resource, bool sliced)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            go.transform.SetParent(trackerCard, false);
+            var image = go.GetComponent<Image>();
+            image.sprite = Resources.Load<Sprite>(resource);
+            image.enabled = image.sprite != null; // R27: nunca un cuadro blanco
+            image.raycastTarget = false;
+            if (sliced) image.type = Image.Type.Sliced;
+            else image.preserveAspect = true;
+            return (RectTransform)go.transform;
+        }
+
+        private static void Stretch(RectTransform rect)
+        {
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+        }
+
+        /// <summary>El texto se achica hasta el mínimo legible (14 pt) antes de salirse del panel.</summary>
+        private static void FitText(Text text, int baseSize)
+        {
+            text.resizeTextForBestFit = true;
+            text.resizeTextMinSize = MinFontSize;
+            text.resizeTextMaxSize = Mathf.Max(baseSize, UIFontHelper.ScaleFontSize(baseSize));
         }
 
         private void BuildRewardToast()
@@ -502,6 +543,18 @@ namespace VillaDelChef.UI
                 trackerCard.anchoredPosition = new Vector2(-HorizontalMargin, -this.topOffset);
             }
 
+            // En tarjetas angostas el medallón cede su lugar al texto.
+            bool narrow = cardWidth < NarrowCardWidth;
+            float left = narrow ? 30f : ContentLeft;
+            if (medallion != null) medallion.gameObject.SetActive(!narrow);
+            if (ribbon != null)
+            {
+                ribbon.offsetMin = new Vector2(left - 14f, -29f);
+                ribbon.offsetMax = new Vector2(-RightInset + 8f, 3f);
+            }
+            SetLeft(titleText, left);
+            SetLeft(progressText, left);
+
             if (progressBar != null)
             {
                 var sRt = progressBar.GetComponent<RectTransform>();
@@ -510,9 +563,9 @@ namespace VillaDelChef.UI
                     sRt.anchorMin = Vector2.zero;
                     sRt.anchorMax = Vector2.zero;
                     sRt.pivot = Vector2.zero;
-                    sRt.anchoredPosition = new Vector2(44f, 16f);
-                    float barWidth = Mathf.Max(80f, cardWidth - 44f - 114f);
-                    sRt.sizeDelta = new Vector2(barWidth, 14f);
+                    sRt.anchoredPosition = new Vector2(left, 29f);
+                    float barWidth = Mathf.Max(70f, cardWidth - left - RightInset - ViewButtonWidth - 12f);
+                    sRt.sizeDelta = new Vector2(barWidth, 20f);
                 }
             }
 
@@ -524,6 +577,13 @@ namespace VillaDelChef.UI
                 rewardToastPanel.sizeDelta = new Vector2(cardWidth, ToastHeight);
                 rewardToastPanel.anchoredPosition = new Vector2(-HorizontalMargin, -(this.topOffset + CardHeight + 8f));
             }
+        }
+
+        private static void SetLeft(Text text, float left)
+        {
+            if (text == null) return;
+            RectTransform rect = text.rectTransform;
+            rect.offsetMin = new Vector2(left, rect.offsetMin.y);
         }
 
         public void RefreshDisplay()
@@ -558,8 +618,8 @@ namespace VillaDelChef.UI
                 string headerLabel = readyToClaim ? "PRÓXIMO OBJETIVO · COBRAR" : "PRÓXIMO OBJETIVO";
                 headerText.text = headerLabel + " · " + BuildReputationBadge();
                 headerText.color = readyToClaim
-                    ? new Color(0.85f, 0.55f, 0.08f)
-                    : new Color(0.72f, 0.42f, 0.08f);
+                    ? HeaderReadyColor
+                    : HeaderColor;
             }
 
             if (progressText != null)
@@ -577,7 +637,7 @@ namespace VillaDelChef.UI
                     {
                         description += " · " + target;
                     }
-                    description = TruncateShortDescription(description, 52);
+                    description = TruncateShortDescription(description, 64);
                     progressText.text = $"{description}  <b><color=#1B5E20>({current}/{required})</color></b>";
                 }
             }
@@ -591,7 +651,7 @@ namespace VillaDelChef.UI
             {
                 progressFill.color = (readyToClaim || ratio >= 1f)
                     ? new Color(0.96f, 0.74f, 0.18f) // Dorado completo
-                    : new Color(0.22f, 0.68f, 0.32f); // Verde progreso
+                    : new Color(0.30f, 0.74f, 0.36f); // Verde progreso
             }
         }
 

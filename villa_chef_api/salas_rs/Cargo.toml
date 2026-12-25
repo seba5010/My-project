@@ -1,0 +1,19 @@
+[package]
+name = "salas_rs"
+version = "0.1.0"
+edition = "2021"
+description = "Salas de partida de Villa del Chef: codigos, limites y reenvio de mensajes."
+
+[lib]
+name = "salas_rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+getrandom = "0.3"
+pyo3 = { version = "0.27", features = ["abi3-py310"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+strip = true

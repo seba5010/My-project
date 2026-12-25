@@ -86,7 +86,12 @@ namespace VillaDelChef.UI
                 dish = recipe.recipeName;
                 break;
             }
-            title.text = plan.blocked.Count > 1 ? $"Faltan ingredientes para {plan.blocked.Count} platos" : "Falta para " + dish;
+            bool canBuy = plan.items.Count > 0;
+            title.text = !canBuy ? $"Falta un utensilio para preparar {plan.unavailable[0].ingredientName} ({dish})"
+                : plan.blocked.Count > 1 ? $"Faltan ingredientes para {plan.blocked.Count} platos" : "Falta para " + dish;
+            title.rectTransform.sizeDelta = new Vector2(canBuy ? 330f : 560f, 28f);
+            buyText.transform.parent.gameObject.SetActive(canBuy);
+            bulkText.transform.parent.gameObject.SetActive(canBuy);
             for (int i = 0; i < MaxIcons; i++)
             {
                 bool used = i < plan.items.Count;
@@ -114,11 +119,23 @@ namespace VillaDelChef.UI
             if (bought)
             {
                 if (Managers.AudioManager.Instance != null) Managers.AudioManager.Instance.PlayCoin();
-                message = "¡Listo! Los ingredientes ya están en la despensa. A cocinar.";
+                message = PurchaseMessage(plan, Phone.PhoneShopService.Instance);
                 panel.SetActive(false);
                 signature = string.Empty;
             }
             HUDController.NotifyPlayer(message, 3.5f);
+        }
+
+        /// <summary>Dice la verdad de cómo llegó la compra: lo congelado pasa antes por el microondas.</summary>
+        public static string PurchaseMessage(OrderShopping.Plan plan, Phone.PhoneShopService shop)
+        {
+            string frozen = string.Empty;
+            if (shop != null)
+            {
+                var delivered = plan.items.ConvertAll(i => shop.GetFrozenDeliveryVariant(i.ingredient) ?? i.ingredient);
+                frozen = Phone.PhoneShopService.FrozenNotice(delivered.ConvertAll(i => i.ingredientName), delivered.ConvertAll(i => i.ingredientID));
+            }
+            return "¡Listo! Los ingredientes ya están en la despensa." + (frozen.Length > 0 ? frozen : " A cocinar.");
         }
 
         private void Dismiss()

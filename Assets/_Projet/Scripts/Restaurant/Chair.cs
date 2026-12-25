@@ -67,7 +67,39 @@ namespace VillaDelChef.Restaurant
 
         public Vector3 GetSitPosition()
         {
-            return sitPosition != null ? sitPosition.position : transform.position;
+            // Un ancla puesta a mano manda; la de fábrica está en el centro de la silla.
+            if (sitPosition != null && sitPosition.localPosition != Vector3.zero) return sitPosition.position;
+            return furnitureData != null ? transform.position + SitOffset(rotationDegrees) : transform.position;
+        }
+
+        /// <summary>
+        /// Baja al comensal para que apoye la cadera en el asiento y los pies cerca del suelo.
+        /// Medido con las hojas Sit de amaro, conny, millaray y mario sobre chair_wood; antes los
+        /// pies quedaban encima del asiento.
+        /// </summary>
+        public static Vector3 SitOffset(int rotation)
+        {
+            switch (((rotation % 360) + 360) % 360)
+            {
+                case 0: return new Vector3(0f, -0.28f, 0f);
+                case 90: return new Vector3(0.03f, -0.38f, 0f);
+                case 180: return new Vector3(0f, -0.12f, 0f);
+                default: return new Vector3(-0.03f, -0.38f, 0f);
+            }
+        }
+
+        /// <summary>
+        /// Capas alrededor de la mesa: silla norte, comensal norte (mesa - 1), mesa, comensal sur
+        /// (mesa + 4) y silla sur con su respaldo delante. Los muebles creados por código nacen
+        /// todos en la misma capa y la silla norte tapaba al cliente.
+        /// </summary>
+        private void ApplyTableDepth(Table table)
+        {
+            var own = GetComponentInChildren<SpriteRenderer>();
+            var surface = table.GetComponent<SpriteRenderer>();
+            if (own == null || surface == null) return;
+            own.sortingLayerID = surface.sortingLayerID;
+            own.sortingOrder = surface.sortingOrder + (rotationDegrees == 0 ? -2 : rotationDegrees == 180 ? 5 : 0);
         }
 
         public void SetOccupied(bool occupied)
@@ -103,6 +135,7 @@ namespace VillaDelChef.Restaurant
             }
 
             ApplyRotationVisuals(targetRotation);
+            ApplyTableDepth(table);
             if (GridManager.Instance != null) UpdateWorldPosition();
         }
 

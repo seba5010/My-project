@@ -20,8 +20,7 @@ namespace VillaDelChef.Network.Modes
         public string CharacterId { get; private set; } = "camilo";
 
         private Vector3 _targetPosition;
-        private Vector2 _lastMoveVector;
-        private bool _isCooking;
+        private Animator _animator;
         private string _currentDishId;
 
         private void Awake()
@@ -73,12 +72,13 @@ namespace VillaDelChef.Network.Modes
                 nameTagText.text = $"★ {PlayerName}";
             }
 
-            // Cargar sprite inicial de referencia del personaje
-            var charSo = Resources.Load<CharacterSO>($"Characters/{CharacterId}");
-            if (charSo != null && characterRenderer != null)
-            {
-                characterRenderer.sprite = charSo.normalPreview;
-            }
+            var charSo = Characters.CharacterCatalog.Load(CharacterId);
+            if (charSo == null || characterRenderer == null) return;
+            var traje = Enum.TryParse(outfit, true, out CharacterOutfit pedido) ? pedido : CharacterOutfit.ChefWhite;
+            var apariencia = characterRenderer.GetComponent<Characters.CharacterAppearanceController>();
+            if (apariencia == null) apariencia = characterRenderer.gameObject.AddComponent<Characters.CharacterAppearanceController>();
+            apariencia.ApplyCharacter(charSo, traje);
+            _animator = characterRenderer.GetComponent<Animator>();
         }
 
         public void ApplyTransformSync(TransformSyncPayload payload)
@@ -86,14 +86,6 @@ namespace VillaDelChef.Network.Modes
             if (payload == null) return;
 
             _targetPosition = new Vector3(payload.posX, payload.posY, 0);
-            _lastMoveVector = new Vector2(payload.moveX, payload.moveY);
-            _isCooking = payload.isCooking;
-
-            // Voltear sprite según dirección horizontal
-            if (characterRenderer != null && Mathf.Abs(payload.moveX) > 0.05f)
-            {
-                characterRenderer.flipX = payload.moveX < 0;
-            }
 
             // Sincronizar plato transportado
             if (_currentDishId != payload.heldDishId)
@@ -105,8 +97,17 @@ namespace VillaDelChef.Network.Modes
 
         private void Update()
         {
-            // Interpolación suave de posición (Dead-Reckoning ligero)
+            Vector3 falta = _targetPosition - transform.position;
+            bool camina = falta.sqrMagnitude > 0.0009f;
+            // Por la red llega 12 veces por segundo.
             transform.position = Vector3.Lerp(transform.position, _targetPosition, Time.deltaTime * 14f);
+            if (characterRenderer != null) characterRenderer.sortingOrder = Characters.PlayerController.GetDepthSortingOrder(transform.position.y);
+            if (_animator == null || !_animator.isActiveAndEnabled || _animator.runtimeAnimatorController == null) return;
+            _animator.SetFloat("Speed", camina ? 1f : 0f);
+            if (!camina) return;
+            bool horizontal = Mathf.Abs(falta.x) >= Mathf.Abs(falta.y);
+            _animator.SetFloat("MoveX", horizontal ? Mathf.Sign(falta.x) : 0f);
+            _animator.SetFloat("MoveY", horizontal ? 0f : Mathf.Sign(falta.y));
         }
 
         private void UpdateHeldDishVisual(string recipeId)

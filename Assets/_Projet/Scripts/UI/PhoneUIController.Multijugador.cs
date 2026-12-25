@@ -11,7 +11,7 @@ namespace VillaDelChef.UI
     {
         public void ShowMultijugador()
         {
-            BeginScreen(View.Multijugador, "MULTIJUGADOR P2P");
+            BeginScreen(View.Multijugador, "MULTIJUGADOR");
 
             MultiplayerManager mgr = MultiplayerManager.Instance;
             bool connected = mgr != null && mgr.IsConnected;
@@ -28,24 +28,24 @@ namespace VillaDelChef.UI
             svlg.childForceExpandWidth = true;
             svlg.childForceExpandHeight = false;
 
-            string connState = connected ? "<color=#2E7D32><b>CONECTADO P2P</b></color>" : "<color=#7A5533>Listo para Wi-Fi / LAN</color>";
-            AddLabel(statusCard, $"Red Local: {connState}", 17, TextAnchor.MiddleLeft, DarkText, true, 24);
-            AddLabel(statusCard, $"Rol: {roleLabel}  |  Modo: {modeLabel}", 14, TextAnchor.MiddleLeft, MutedText, false, 22);
+            string connState = connected ? "<color=#2E7D32><b>jugando con otro chef</b></color>" : "<color=#7A5533>sin sala abierta</color>";
+            AddLabel(statusCard, $"Estado: {connState}", 17, TextAnchor.MiddleLeft, DarkText, true, 24);
+            AddLabel(statusCard, $"{roleLabel}  |  Modo: {modeLabel}", 14, TextAnchor.MiddleLeft, MutedText, false, 22);
             AddLabel(statusCard, $"Modo Chef VS Chef: {(ChefVsChefController.IsVsModeUnlocked ? "Disponible (prueba)" : "Próximamente")}",
                 14, TextAnchor.MiddleLeft, GoldenTitle, true, 22);
 
             // 2. Botón principal para abrir el Lobby P2P completo
-            AddMultiplayerActionCard("LobbyCard", "Lobby Multijugador Local (P2P)",
-                "Crear sala Wi-Fi, descubrir anfitriones LAN o conectar por IP.",
-                "ABRIR LOBBY P2P", new Color(0.22f, 0.48f, 0.68f), () =>
+            AddMultiplayerActionCard("LobbyCard", "Jugar con otro chef",
+                "Crea una sala por internet y pasa el código, o jueguen en el mismo Wi-Fi.",
+                "ABRIR SALAS", new Color(0.22f, 0.48f, 0.68f), () =>
                 {
                     ClosePhone();
                     MultiplayerLobbyUI.ShowLobby();
                 });
 
             // 3. Modos dedicados con acceso directo
-            AddMultiplayerActionCard("CoopCard", "Modo Cooperativo (Fusión de Cocinas)",
-                "Abre el panel de sesión cooperativa y fusión del ala oeste.",
+            AddMultiplayerActionCard("CoopCard", "Modo cooperativo",
+                "Cocina junto a otro chef en el mismo restaurante.",
                 "PANEL COOPERATIVO", new Color(0.20f, 0.50f, 0.28f), () =>
                 {
                     ClosePhone();
@@ -62,16 +62,16 @@ namespace VillaDelChef.UI
 
             if (!ChefVsChefController.CanPlaytestVs)
             {
-                AddMultiplayerActionCard("VsCard", "Modo Chef VS Chef (Arena Simétrica)",
+                AddMultiplayerActionCard("VsCard", "Chef VS Chef",
                     "Próximamente", null, default, null);
                 return;
             }
 
-            AddMultiplayerActionCard("VsCard", "Modo Chef VS Chef (Arena Simétrica)",
+            AddMultiplayerActionCard("VsCard", "Chef VS Chef",
                 ChefVsChefController.IsVsModeUnlocked
-                    ? "Arena VS habilitada para prueba: cocinas espejo aisladas sin alterar tu partida."
+                    ? "Junta 3 platillos y vende más que tu rival. Si empatan, ¡a los puños!"
                     : "Se habilitará en una actualización futura.",
-                ChefVsChefController.IsVsModeUnlocked ? "INICIAR ARENA VS" : "ACTIVAR PRUEBA VS",
+                ChefVsChefController.IsVsModeUnlocked ? "PRACTICAR" : "ACTIVAR PRUEBA VS",
                 new Color(0.62f, 0.24f, 0.22f), () =>
                 {
                     if (!ChefVsChefController.IsVsModeUnlocked)
@@ -81,7 +81,7 @@ namespace VillaDelChef.UI
                         return;
                     }
                     ClosePhone();
-                    ArenaVsRuntimeZone.LaunchIsolatedArena();
+                    Junta3UI.Practicar();
                 });
         }
 
@@ -135,7 +135,7 @@ namespace VillaDelChef.UI
             switch (role)
             {
                 case NetworkRole.Host: return "Anfitrión";
-                case NetworkRole.Client: return "Cliente";
+                case NetworkRole.Client: return "Invitado";
                 default: return "Sin sesión";
             }
         }

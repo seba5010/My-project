@@ -108,7 +108,7 @@ namespace VillaDelChef.UI.Multiplayer
             panelRoot = modal;
 
             // Cabecera
-            CreateText(modal.transform, "Title", "INTERCAMBIO DE RECETAS DEL VALLE (P2P)", 20,
+            CreateText(modal.transform, "Title", "INTERCAMBIO DE RECETAS", 20,
                 new Color(1f, 0.91f, 0.55f), true, new Vector2(0f, 226f), new Vector2(580f, 34f));
 
             closeButton = CreateButton(modal.transform, "CloseBtn", "X", new Vector2(1f, 1f),

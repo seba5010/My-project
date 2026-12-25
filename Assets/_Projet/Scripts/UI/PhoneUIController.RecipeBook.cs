@@ -74,7 +74,7 @@ namespace VillaDelChef.UI
             List<RecipeSO> all = RecipeManager.ExcludeHiddenInV1(GetDishMenuRecipes());
             int learned = all.Count(IsBookRecipeUnlocked);
             int secret = all.Count(r => !IsBookRecipeUnlocked(r) && IsBookSecret(r));
-            AddInfoText($"{learned} conocidas  |  {secret} secretos pendientes  |  {Favorites().Count} favoritas", 50);
+            AddInfoText($"{learned} conocidas · {secret} secretas · {Favorites().Count} favoritas", 50);
 
             RectTransform filters = AddCard("BookFilters", 108);
             GridLayoutGroup grid = filters.gameObject.AddComponent<GridLayoutGroup>();

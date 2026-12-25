@@ -131,8 +131,11 @@ namespace VillaDelChef.Core
             }
         }
 
+        /// <summary>Centro de la caja respecto del centro de la casilla del mesón (32 px por unidad).</summary>
+        public static readonly Vector3 CashRegisterOnDesk = new Vector3(-0.40625f, 1.0f, 0f);
+
         /// <summary>
-        /// Asegura la presencia física de la Caja Registradora oficial en el mostrador del restaurante
+        /// Asegura la presencia física de la Caja Registradora oficial en su mesón del comedor
         /// (Regla R22), garantizando el equipamiento completo de cobranza en el servicio gastronómico.
         /// </summary>
         public static void EnsureRestaurantCashRegister()
@@ -144,16 +147,31 @@ namespace VillaDelChef.Core
                 if (counterGO != null) counter = counterGO.GetComponent<DeliveryCounter>();
             }
 
-            if (counter != null)
+            // La caja vive en su mesón del comedor. Mientras no exista, se apoya en el despacho.
+            var build = VillaDelChef.Building.BuildManager.Instance;
+            var desk = build != null ? build.activeFurniture.Find(o =>
+                VillaDelChef.Building.BuildManager.IsCashDesk(o) && !o.IsBeingDestroyed) : null;
+            Transform owner = desk != null ? desk.transform : counter != null ? counter.transform : null;
+
+            if (owner != null)
             {
-                Transform existingReg = counter.transform.Find("Caja_Registradora_Restaurante");
-                if (existingReg == null)
+                const string registerName = "Caja_Registradora_Restaurante";
+                Transform existingReg = owner.Find(registerName);
+                if (existingReg == null && desk != null && counter != null)
                 {
-                    GameObject regGO = new GameObject("Caja_Registradora_Restaurante");
-                    regGO.transform.SetParent(counter.transform, false);
-                    // Sobre el mesón de acero, a la izquierda del mostrador: no tapa bandejas ni carrito.
-                    regGO.transform.localPosition = new Vector3(-2.4f, 0.98f, 0f);
-                    regGO.transform.localScale = new Vector3(0.45f, 0.45f, 1f);
+                    existingReg = counter.transform.Find(registerName);
+                    if (existingReg != null) existingReg.SetParent(owner, false);
+                }
+                // Centro del sprite: sobre la cubierta del mesón, o en el borde frontal del acero.
+                Vector3 place = desk != null ? CashRegisterOnDesk : new Vector3(-2.4f, 1.0f, 0f);
+                if (existingReg != null) existingReg.localPosition = place;
+                else
+                {
+                    GameObject regGO = new GameObject(registerName);
+                    regGO.transform.SetParent(owner, false);
+                    regGO.transform.localPosition = place;
+                    // Imagen de 32 px a 16 por unidad: a la mitad queda a la misma escala que los muebles.
+                    regGO.transform.localScale = new Vector3(0.5f, 0.5f, 1f);
 
                     SpriteRenderer sr = regGO.AddComponent<SpriteRenderer>();
                     Sprite regSprite = Resources.Load<Sprite>("Furniture/prop_caja_registradora");
@@ -164,7 +182,7 @@ namespace VillaDelChef.Core
                     }
 #endif
                     sr.sprite = regSprite;
-                    sr.sortingOrder = 8;
+                    sr.sortingOrder = 12; // sobre el mesón (10) y bajo los personajes que pasan delante
                     regGO.AddComponent<VillaDelChef.Economy.RestaurantPayments>();
                 }
             }

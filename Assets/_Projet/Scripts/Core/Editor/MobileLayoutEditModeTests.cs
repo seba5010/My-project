@@ -227,7 +227,7 @@ namespace VillaDelChef.EditorTests
             controls.ResetToDefaultPosition();
 
             RectTransform phoneTab = CreateProxy(rig.Root, "PhoneTabProxy",
-                new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-24f, 22f), new Vector2(215f, 62f));
+                new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-24f, PhoneUIController.TabBottom), new Vector2(PhoneUIController.TabWidth, PhoneUIController.TabHeight));
 
             Assert.AreEqual(Vector2.zero, controls.joystickBase.anchorMin, "Joystick abajo-izquierda (R28.1).");
             Assert.AreEqual(Vector2.zero, controls.joystickBase.anchorMax, "Joystick abajo-izquierda (R28.1).");

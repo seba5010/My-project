@@ -1,0 +1,17 @@
+CONTRATO DE MENSAJES (WebSocket, JSON plano, un objeto por mensaje)
+URL: ws://HOST/ws/match/?token=ACCESS_JWT  (el token sale de POST /api/v1/auth/guest). Sin token valido: cerrar con codigo 4401.
+Campos posibles: t, mode, code, name, peer, d, err, detail, v, sales, dishes, peer_sales, peer_dishes, winner.
+Cliente a servidor:
+ {"t":"create","mode":"ChefVsChef","name":"Seba","v":1}   mode en: Coop, ChefVsChef, RecipeTrading
+ {"t":"join","code":"ABC234","name":"Ana","v":1}
+ {"t":"pkt","d":"<texto JSON opaco>"}     se reenvia tal cual solo al otro jugador
+ {"t":"result","sales":1200,"dishes":9}   solo ChefVsChef, una vez por jugador
+ {"t":"leave"}   {"t":"ping"}
+Servidor a cliente:
+ {"t":"created","code":"ABC234","mode":"ChefVsChef"}
+ {"t":"joined","code":"ABC234","mode":"ChefVsChef","peer":"Seba"}   al que entra
+ {"t":"peer_joined","peer":"Ana"}   al anfitrion
+ {"t":"peer_left"}   {"t":"pkt","d":"..."}   {"t":"pong"}
+ {"t":"final","winner":"me|peer|draw","sales":n,"dishes":n,"peer_sales":n,"peer_dishes":n}   a cada uno desde su punto de vista
+ {"t":"error","err":"sala_no_existe|sala_llena|version|mensaje_grande|muy_rapido|ya_en_sala|sin_sala|dato_invalido","detail":"texto en espanol"}
+Reglas: sala de 2 jugadores; codigo de 6 caracteres sin 0 O 1 I L; mensaje maximo 70000 bytes; maximo 60 mensajes por segundo por jugador (si se pasa, error muy_rapido y se descarta); nombre recortado a 24 caracteres; gana quien vende mas y, si empatan, quien sirvio mas platos.

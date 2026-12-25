@@ -113,6 +113,18 @@ namespace VillaDelChef.Phone
             return true;
         }
 
+        /// <summary>
+        /// Quita las líneas de productos que ya no se venden: no se podían ver ni borrar y dejaban
+        /// el carrito imposible de pagar. Devuelve cuántas quitó.
+        /// </summary>
+        public static int RemoveMissing(IReadOnlyList<IngredientSO> catalog)
+        {
+            if (catalog == null || catalog.Count == 0) return 0; // tienda aún cargando
+            int removed = GetLines().RemoveAll(l => !catalog.Any(i => i != null && i.ingredientID == l.itemID));
+            if (removed > 0) MarkDirty();
+            return removed;
+        }
+
         public static void Clear()
         {
             GetLines().Clear();

@@ -67,4 +67,4 @@ class SaveRevision(models.Model):
         cls.objects.filter(user=user).exclude(pk__in=keep).delete()
 
     def __str__(self) -> str:
-        return f'{self.user} — revisión {self.revision}'
+        return f'user#{self.user_id} — revisión {self.revision}'

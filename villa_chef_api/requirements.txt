@@ -1,0 +1,9 @@
+Django==5.2.20
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+channels==4.3.2
+daphne==4.2.3
+django-cors-headers>=4.4
+google-auth>=2.35
+requests>=2.32
+psycopg[binary]>=3.2

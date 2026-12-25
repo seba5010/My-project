@@ -102,7 +102,7 @@ namespace VillaDelChef.UI.Multiplayer
             bg.raycastTarget = false;
             panelRoot = card;
 
-            titleText = CreateText(card.transform, "Title", "COCINA COOPERATIVA P2P", 15,
+            titleText = CreateText(card.transform, "Title", "COCINA COOPERATIVA", 15,
                 new Color(1f, 0.93f, 0.65f), true, new Vector2(0f, 44f), new Vector2(286f, 24f));
             guestStatusText = CreateText(card.transform, "GuestStatus", "Esperando Chef Invitado...", 13,
                 Color.white, false, new Vector2(0f, 18f), new Vector2(286f, 22f));
@@ -153,7 +153,7 @@ namespace VillaDelChef.UI.Multiplayer
                 }
                 else
                 {
-                    guestStatusText.text = "Sala cooperativa lista (P2P)";
+                    guestStatusText.text = "Sala cooperativa lista";
                 }
             }
 

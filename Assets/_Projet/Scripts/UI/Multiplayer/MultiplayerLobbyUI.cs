@@ -38,6 +38,9 @@ namespace VillaDelChef.UI.Multiplayer
 
         [Header("Status & Lists")]
         [SerializeField] private Text statusText;
+        [SerializeField] private Button createOnlineButton;
+        [SerializeField] private Button joinOnlineButton;
+        [SerializeField] private InputField onlineCodeInput;
         [SerializeField] private Transform hostListContainer;
         [SerializeField] private GameObject hostItemPrefab;
 
@@ -108,11 +111,18 @@ namespace VillaDelChef.UI.Multiplayer
             {
                 MultiplayerManager.Instance.OnSessionStarted += HandleSessionStarted;
                 MultiplayerManager.Instance.OnSessionEnded += HandleSessionEnded;
+                MultiplayerManager.Instance.OnOnlineRoomCreated += HandleOnlineRoom;
+                MultiplayerManager.Instance.OnOnlineError += HandleOnlineError;
             }
         }
 
         private void Update()
         {
+            if (Junta3UI.Abierta)
+            {
+                if (lobbyRoot != null && lobbyRoot.activeSelf) Hide(); // empezó la partida
+                return;
+            }
             if (lobbyRoot != null && lobbyRoot.activeSelf && EscapeRouter.TryConsume(EscapePriority.Panel))
             {
                 Hide();
@@ -236,7 +246,7 @@ namespace VillaDelChef.UI.Multiplayer
                 hRt.sizeDelta = new Vector2(0f, 36f);
                 hRt.anchoredPosition = new Vector2(0f, -12f);
                 Text hTxt = hGO.GetComponent<Text>();
-                hTxt.text = "[ONLINE] LOBBY MULTIJUGADOR LOCAL (P2P)";
+                hTxt.text = "JUGAR CON OTRO CHEF";
                 UIFontHelper.ApplyCozyStyle(hTxt, 20, new Color(1f, 0.88f, 0.28f), true);
                 hTxt.alignment = TextAnchor.MiddleCenter;
             }
@@ -292,8 +302,8 @@ namespace VillaDelChef.UI.Multiplayer
                 subRt.sizeDelta = new Vector2(-40f, 22f);
                 subRt.anchoredPosition = new Vector2(0f, -48f);
                 Text subTxt = subGO.GetComponent<Text>();
-                subTxt.text = "Juega en la misma red Wi-Fi o punto de acceso local sin necesidad de internet.";
-                UIFontHelper.ApplyCozyStyle(subTxt, 12, new Color(0.80f, 0.85f, 0.90f), true);
+                subTxt.text = "Crea una sala y pásale el código a tu amigo, o jueguen en el mismo Wi-Fi.";
+                UIFontHelper.ApplyCozyStyle(subTxt, 14, new Color(0.80f, 0.85f, 0.90f), true);
                 subTxt.alignment = TextAnchor.MiddleCenter;
             }
 
@@ -318,12 +328,34 @@ namespace VillaDelChef.UI.Multiplayer
                 hlg.childForceExpandWidth = true;
                 hlg.childForceExpandHeight = true;
 
-                coopModeButton = CreateModeTabButton(tabsGO.transform, "TabCoop", "[COOP] COOPERATIVO", new Color(0.20f, 0.42f, 0.25f));
-                chefVsChefModeButton = CreateModeTabButton(tabsGO.transform, "TabVs", "[VS] CHEF VS CHEF", new Color(0.45f, 0.22f, 0.22f));
-                tradeModeButton = CreateModeTabButton(tabsGO.transform, "TabTrade", "[RECETAS] INTERCAMBIO", new Color(0.35f, 0.25f, 0.48f));
+                coopModeButton = CreateModeTabButton(tabsGO.transform, "TabCoop", "COOPERATIVO", new Color(0.20f, 0.42f, 0.25f));
+                chefVsChefModeButton = CreateModeTabButton(tabsGO.transform, "TabVs", "CHEF VS CHEF", new Color(0.45f, 0.22f, 0.22f));
+                tradeModeButton = CreateModeTabButton(tabsGO.transform, "TabTrade", "INTERCAMBIO", new Color(0.35f, 0.25f, 0.48f));
             }
 
-            // 7. Fila de Acciones: Crear Sala, Buscar en Wi-Fi, IP Manual
+            // 7. Fila por internet: crear sala con código o entrar con el código de un amigo
+            if (winGO.transform.Find("OnlineRow") == null)
+            {
+                GameObject onGO = new GameObject("OnlineRow", typeof(RectTransform));
+                onGO.transform.SetParent(winGO.transform, false);
+                RectTransform onRt = onGO.GetComponent<RectTransform>();
+                onRt.anchorMin = new Vector2(0f, 1f);
+                onRt.anchorMax = new Vector2(1f, 1f);
+                onRt.pivot = new Vector2(0.5f, 1f);
+                onRt.sizeDelta = new Vector2(-36f, 38f);
+                onRt.anchoredPosition = new Vector2(0f, -116f);
+
+                createOnlineButton = CreateActionButton(onGO.transform, "CreateOnlineBtn", "Crear sala por internet",
+                    new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
+                    Vector2.zero, new Vector2(350f, 36f), new Color(0.24f, 0.54f, 0.28f));
+                onlineCodeInput = CreateInput(onGO.transform, "OnlineCodeInput", "Código de tu amigo");
+                onlineCodeInput.characterLimit = 9;
+                joinOnlineButton = CreateActionButton(onGO.transform, "JoinOnlineBtn", "Entrar",
+                    new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f),
+                    Vector2.zero, new Vector2(105f, 36f), new Color(0.72f, 0.50f, 0.18f));
+            }
+
+            // 7b. Fila por Wi-Fi: crear, buscar o entrar por IP
             Transform actTrans = winGO.transform.Find("ActionRow");
             if (actTrans == null)
             {
@@ -334,54 +366,20 @@ namespace VillaDelChef.UI.Multiplayer
                 actRt.anchorMax = new Vector2(1f, 1f);
                 actRt.pivot = new Vector2(0.5f, 1f);
                 actRt.sizeDelta = new Vector2(-36f, 38f);
-                actRt.anchoredPosition = new Vector2(0f, -116f);
+                actRt.anchoredPosition = new Vector2(0f, -162f);
 
                 // Botón Crear Sala
-                createRoomButton = CreateActionButton(actGO.transform, "CreateRoomBtn", "[HOST] Crear Sala",
+                createRoomButton = CreateActionButton(actGO.transform, "CreateRoomBtn", "Crear por Wi-Fi",
                     new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
-                    new Vector2(85f, 0f), new Vector2(170f, 36f), new Color(0.24f, 0.54f, 0.28f));
+                    new Vector2(0f, 0f), new Vector2(170f, 36f), new Color(0.24f, 0.54f, 0.28f));
 
                 // Botón Buscar Salas LAN
-                searchLanRoomsButton = CreateActionButton(actGO.transform, "SearchLanBtn", "[LAN] Buscar en Red",
+                searchLanRoomsButton = CreateActionButton(actGO.transform, "SearchLanBtn", "Buscar por Wi-Fi",
                     new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
-                    new Vector2(265f, 0f), new Vector2(170f, 36f), new Color(0.22f, 0.40f, 0.62f));
+                    new Vector2(180f, 0f), new Vector2(170f, 36f), new Color(0.22f, 0.40f, 0.62f));
 
                 // Campo Input de IP manual
-                GameObject ipGO = new GameObject("IpInput", typeof(RectTransform), typeof(Image), typeof(InputField));
-                ipGO.transform.SetParent(actGO.transform, false);
-                RectTransform ipRt = ipGO.GetComponent<RectTransform>();
-                ipRt.anchorMin = new Vector2(1f, 0.5f);
-                ipRt.anchorMax = new Vector2(1f, 0.5f);
-                ipRt.pivot = new Vector2(1f, 0.5f);
-                ipRt.anchoredPosition = new Vector2(-115f, 0f);
-                ipRt.sizeDelta = new Vector2(220f, 36f);
-
-                Image ipBg = ipGO.GetComponent<Image>();
-                ipBg.color = new Color(0.08f, 0.09f, 0.12f, 0.95f);
-
-                GameObject placeholderGO = new GameObject("Placeholder", typeof(RectTransform), typeof(Text));
-                placeholderGO.transform.SetParent(ipGO.transform, false);
-                RectTransform phRt = placeholderGO.GetComponent<RectTransform>();
-                phRt.anchorMin = Vector2.zero; phRt.anchorMax = Vector2.one;
-                phRt.offsetMin = new Vector2(10, 4); phRt.offsetMax = new Vector2(-10, -4);
-                Text phText = placeholderGO.GetComponent<Text>();
-                phText.text = "IP Manual (127.0.0.1)";
-                UIFontHelper.ApplyCozyStyle(phText, 13, new Color(0.6f, 0.6f, 0.65f), false);
-                phText.alignment = TextAnchor.MiddleLeft;
-
-                GameObject ipTextGO = new GameObject("Text", typeof(RectTransform), typeof(Text));
-                ipTextGO.transform.SetParent(ipGO.transform, false);
-                RectTransform iptRt = ipTextGO.GetComponent<RectTransform>();
-                iptRt.anchorMin = Vector2.zero; iptRt.anchorMax = Vector2.one;
-                iptRt.offsetMin = new Vector2(10, 4); iptRt.offsetMax = new Vector2(-10, -4);
-                Text ipText = ipTextGO.GetComponent<Text>();
-                UIFontHelper.ApplyCozyStyle(ipText, 14, Color.white, true);
-                ipText.alignment = TextAnchor.MiddleLeft;
-
-                manualIpInput = ipGO.GetComponent<InputField>();
-                manualIpInput.textComponent = ipText;
-                manualIpInput.placeholder = phText;
-                manualIpInput.text = "127.0.0.1";
+                manualIpInput = CreateInput(actGO.transform, "IpInput", "IP del otro equipo");
 
                 // Botón Conectar IP Manual
                 manualConnectButton = CreateActionButton(actGO.transform, "ManualConnectBtn", "Conectar",
@@ -400,7 +398,7 @@ namespace VillaDelChef.UI.Multiplayer
                 stRt.anchorMax = new Vector2(1f, 1f);
                 stRt.pivot = new Vector2(0.5f, 1f);
                 stRt.sizeDelta = new Vector2(-36f, 32f);
-                stRt.anchoredPosition = new Vector2(0f, -162f);
+                stRt.anchoredPosition = new Vector2(0f, -208f);
 
                 Image stImg = stGO.GetComponent<Image>();
                 stImg.color = new Color(0.08f, 0.09f, 0.13f, 0.90f);
@@ -428,9 +426,9 @@ namespace VillaDelChef.UI.Multiplayer
                 lhRt.anchorMax = new Vector2(1f, 1f);
                 lhRt.pivot = new Vector2(0f, 1f);
                 lhRt.sizeDelta = new Vector2(-36f, 22f);
-                lhRt.anchoredPosition = new Vector2(18f, -202f);
+                lhRt.anchoredPosition = new Vector2(18f, -248f);
                 Text lhTxt = lhGO.GetComponent<Text>();
-                lhTxt.text = "Salas Encontradas en la Red Local:";
+                lhTxt.text = "Salas en tu Wi-Fi:";
                 UIFontHelper.ApplyCozyStyle(lhTxt, 13, new Color(1f, 0.88f, 0.40f), true);
                 lhTxt.alignment = TextAnchor.MiddleLeft;
                 lhTxt.raycastTarget = false;
@@ -446,7 +444,7 @@ namespace VillaDelChef.UI.Multiplayer
                 scRt.anchorMin = Vector2.zero;
                 scRt.anchorMax = Vector2.one;
                 scRt.offsetMin = new Vector2(18f, 54f);
-                scRt.offsetMax = new Vector2(-18f, -230f);
+                scRt.offsetMax = new Vector2(-18f, -276f);
 
                 ScrollRect sr = scGO.GetComponent<ScrollRect>();
                 sr.horizontal = false;
@@ -497,16 +495,16 @@ namespace VillaDelChef.UI.Multiplayer
                 footRt.sizeDelta = new Vector2(-36f, 36f);
                 footRt.anchoredPosition = new Vector2(0f, 12f);
 
-                qaVsToggleButton = CreateActionButton(footGO.transform, "QaVsToggleBtn", "QA Playtest VS: OFF",
+                qaVsToggleButton = CreateActionButton(footGO.transform, "QaVsToggleBtn", "Probar VS: no",
                     new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
                     new Vector2(0f, 0f), new Vector2(195f, 32f), new Color(0.32f, 0.28f, 0.18f));
                 _qaVsToggleText = qaVsToggleButton.GetComponentInChildren<Text>();
 
-                openModeViewButton = CreateActionButton(footGO.transform, "OpenModeViewBtn", "Abrir Panel Modo",
+                openModeViewButton = CreateActionButton(footGO.transform, "OpenModeViewBtn", "Abrir este modo",
                     new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                     new Vector2(10f, 0f), new Vector2(170f, 32f), new Color(0.22f, 0.44f, 0.56f));
 
-                disconnectButton = CreateActionButton(footGO.transform, "DisconnectBtn", "Desconectar Sesión",
+                disconnectButton = CreateActionButton(footGO.transform, "DisconnectBtn", "Salir de la sala",
                     new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f),
                     new Vector2(0f, 0f), new Vector2(170f, 32f), new Color(0.55f, 0.20f, 0.20f));
             }
@@ -514,6 +512,39 @@ namespace VillaDelChef.UI.Multiplayer
             if (closeButton != null) closeButton.transform.SetAsLastSibling();
             RefreshVsLockPresentation();
             RegisterListeners();
+        }
+
+        private InputField CreateInput(Transform parent, string name, string placeholder)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(InputField));
+            go.transform.SetParent(parent, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 0.5f);
+            rt.anchoredPosition = new Vector2(-115f, 0f);
+            rt.sizeDelta = new Vector2(220f, 36f);
+            go.GetComponent<Image>().color = new Color(0.08f, 0.09f, 0.12f, 0.95f);
+
+            InputField input = go.GetComponent<InputField>();
+            input.placeholder = CreateInputText(go.transform, "Placeholder", placeholder, new Color(0.6f, 0.6f, 0.65f), false);
+            input.textComponent = CreateInputText(go.transform, "Text", "", Color.white, true);
+            input.textComponent.supportRichText = false;
+            return input;
+        }
+
+        private static Text CreateInputText(Transform parent, string name, string value, Color color, bool bold)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform), typeof(Text));
+            go.transform.SetParent(parent, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = new Vector2(10f, 4f);
+            rt.offsetMax = new Vector2(-10f, -4f);
+            Text text = go.GetComponent<Text>();
+            text.text = value;
+            UIFontHelper.ApplyCozyStyle(text, 14, color, bold);
+            text.alignment = TextAnchor.MiddleLeft;
+            return text;
         }
 
         private Button CreateModeTabButton(Transform parent, string name, string label, Color color)
@@ -591,6 +622,16 @@ namespace VillaDelChef.UI.Multiplayer
                 createRoomButton.onClick.RemoveAllListeners();
                 createRoomButton.onClick.AddListener(OnCreateRoomClicked);
             }
+            if (createOnlineButton != null)
+            {
+                createOnlineButton.onClick.RemoveAllListeners();
+                createOnlineButton.onClick.AddListener(OnCreateOnlineClicked);
+            }
+            if (joinOnlineButton != null)
+            {
+                joinOnlineButton.onClick.RemoveAllListeners();
+                joinOnlineButton.onClick.AddListener(OnJoinOnlineClicked);
+            }
             if (searchLanRoomsButton != null)
             {
                 searchLanRoomsButton.onClick.RemoveAllListeners();
@@ -629,7 +670,7 @@ namespace VillaDelChef.UI.Multiplayer
             EnsureUIHierarchy();
             if (lobbyRoot != null) lobbyRoot.SetActive(true);
             EscapeRouter.Register(this, Hide);
-            UpdateStatus("Selecciona un modo para jugar con otro chef en tu red local.");
+            UpdateStatus("Elige un modo y crea una sala.");
             SelectMode(MultiplayerGameMode.Coop);
         }
 
@@ -649,7 +690,7 @@ namespace VillaDelChef.UI.Multiplayer
             }
 
             _selectedMode = mode;
-            UpdateStatus($"Modo seleccionado: <b>{mode}</b>");
+            UpdateStatus($"Modo elegido: <b>{NombreModo(mode)}</b>");
 
             // Actualizar realce visual de las pestañas
             if (coopModeButton != null)
@@ -683,45 +724,75 @@ namespace VillaDelChef.UI.Multiplayer
                 roomName = $"Restaurante de {Save.SaveManager.Instance.CurrentSave.playerName}";
             }
 
-            UpdateStatus($"Creando sala P2P ({_selectedMode})...");
             bool success = MultiplayerManager.Instance.HostSession(roomName, _selectedMode, 7777);
             if (success)
             {
-                UpdateStatus($"<color=#55FF55>¡Sala creada exitosamente!</color> Transmitiendo en red Wi-Fi local. Esperando compañero...");
+                UpdateStatus($"<color=#55FF55>Sala creada en tu Wi-Fi.</color> Esperando al otro chef...");
             }
             else
             {
-                UpdateStatus("<color=#FF6666>Error al crear la sala en el puerto 7777. Verifica tu conexión Wi-Fi.</color>");
+                UpdateStatus("<color=#FF6666>No se pudo crear la sala. Revisa tu conexión Wi-Fi.</color>");
             }
         }
 
         private void OnSearchLanClicked()
         {
-            UpdateStatus("Buscando salas activas en tu red local Wi-Fi (UDP broadcast)...");
+            UpdateStatus("Buscando salas en tu Wi-Fi...");
             if (LanDiscoveryBeacon.Instance is var lanDiscoveryBeaconRef && lanDiscoveryBeaconRef != null) lanDiscoveryBeaconRef.StartListening();
         }
 
+        private void OnCreateOnlineClicked()
+        {
+            if (_selectedMode == MultiplayerGameMode.ChefVsChef && !VillaDelChef.Network.Modes.ChefVsChefController.IsVsModeUnlocked)
+            {
+                UpdateStatus($"<color=orange>{VillaDelChef.Network.Modes.ChefVsChefController.VsLockedReason}</color>");
+                return;
+            }
+            UpdateStatus("Creando la sala...");
+            MultiplayerManager.Instance.HostOnline(_selectedMode);
+        }
+
+        private void OnJoinOnlineClicked()
+        {
+            string codigo = onlineCodeInput != null ? onlineCodeInput.text.Trim() : "";
+            if (codigo.Length == 0)
+            {
+                UpdateStatus("Escribe el código que te pasó tu amigo.");
+                return;
+            }
+            UpdateStatus("Entrando a la sala...");
+            MultiplayerManager.Instance.JoinOnline(codigo);
+        }
+
+        private void HandleOnlineRoom(string codigo) =>
+            UpdateStatus($"Código de la sala: <color=#FFE066><b>{codigo}</b></color>. Pásaselo a tu amigo.");
+
+        private void HandleOnlineError(string motivo) => UpdateStatus($"<color=#FF9090>{motivo}</color>");
+
         private void OnManualConnectClicked()
         {
-            string ip = manualIpInput != null ? manualIpInput.text.Trim() : "127.0.0.1";
-            if (string.IsNullOrEmpty(ip)) ip = "127.0.0.1";
+            string ip = manualIpInput != null ? manualIpInput.text.Trim() : "";
+            if (ip.Length == 0)
+            {
+                UpdateStatus("Escribe la IP del otro equipo, o usa Buscar por Wi-Fi.");
+                return;
+            }
 
-            UpdateStatus($"Conectando a {ip}:7777...");
             bool success = MultiplayerManager.Instance.JoinSession(ip, 7777, _selectedMode);
             if (success)
             {
-                UpdateStatus($"<color=#55FF55>¡Conectado exitosamente con {ip}!</color>");
+                UpdateStatus($"<color=#55FF55>Conectando con {ip}...</color>");
             }
             else
             {
-                UpdateStatus($"<color=#FF6666>No se pudo conectar a {ip}. Verifica que el anfitrión haya creado su sala.</color>");
+                UpdateStatus($"<color=#FF6666>No se pudo entrar a {ip}. Revisa que el otro chef haya creado la sala.</color>");
             }
         }
 
         private void OnDisconnectClicked()
         {
             if (MultiplayerManager.Instance is var multiplayerManagerRef && multiplayerManagerRef != null) multiplayerManagerRef.DisconnectSession();
-            UpdateStatus("Desconectado de la sesión multijugador.");
+            UpdateStatus("Saliste de la sala.");
         }
 
         private void RefreshHostsList(List<DiscoveredHost> hosts)
@@ -734,11 +805,11 @@ namespace VillaDelChef.UI.Multiplayer
 
             if (hosts == null || hosts.Count == 0)
             {
-                UpdateStatus("Escaneando red local... (0 salas encontradas por ahora)");
+                UpdateStatus("Todavía no hay salas en tu Wi-Fi.");
                 return;
             }
 
-            UpdateStatus($"<color=#55FF55>¡{hosts.Count} sala(s) encontrada(s) en tu red local!</color>");
+            UpdateStatus($"<color=#55FF55>Salas encontradas: {hosts.Count}</color>");
 
             if (hostListContainer == null) return;
 
@@ -759,7 +830,7 @@ namespace VillaDelChef.UI.Multiplayer
                 irt.offsetMin = new Vector2(14f, 4f);
                 irt.offsetMax = new Vector2(-120f, -4f);
                 Text itxt = infoGO.GetComponent<Text>();
-                itxt.text = $"<b>{host.hostName}</b>  <color=#88CCFF>[{host.gameMode}]</color>  <color=#A0AAB8>{host.ipAddress}:{host.port}</color>";
+                itxt.text = $"<b>{host.hostName}</b>  <color=#88CCFF>{(Enum.TryParse(host.gameMode, true, out MultiplayerGameMode modo) ? NombreModo(modo) : "")}</color>  <color=#A0AAB8>{host.ipAddress}:{host.port}</color>";
                 UIFontHelper.ApplyCozyStyle(itxt, 13, Color.white, true);
                 itxt.alignment = TextAnchor.MiddleLeft;
 
@@ -803,7 +874,13 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void HandleSessionStarted(NetworkRole role, MultiplayerGameMode mode)
         {
-            UpdateStatus($"<color=#55FF55>En partida activa: Rol {role} | Modo {mode}</color>");
+            if (mode == MultiplayerGameMode.ChefVsChef)
+            {
+                // La partida se abre sola cuando los dos chefs están dentro.
+                if (!Junta3UI.Abierta && !MultiplayerManager.Instance.EsOnline) UpdateStatus("Sala lista. Esperando al otro chef...");
+                return;
+            }
+            UpdateStatus($"<color=#55FF55>Están jugando: {NombreModo(mode)}</color>");
             OpenViewForMode(mode);
         }
 
@@ -843,8 +920,14 @@ namespace VillaDelChef.UI.Multiplayer
                 case MultiplayerGameMode.ChefVsChef:
                     if (VillaDelChef.Network.Modes.ChefVsChefController.IsVsModeUnlocked)
                     {
+                        // Con una sala abierta se espera al rival; sin sala, se practica contra la máquina.
+                        if (MultiplayerManager.Instance != null && MultiplayerManager.Instance.Role != NetworkRole.None)
+                        {
+                            UpdateStatus("Ya tienes una sala abierta. Esperando al otro chef...");
+                            return;
+                        }
                         Hide();
-                        VillaDelChef.Network.Modes.ArenaVsRuntimeZone.LaunchIsolatedArena();
+                        Junta3UI.Practicar();
                     }
                     break;
             }
@@ -858,12 +941,12 @@ namespace VillaDelChef.UI.Multiplayer
                 Text lbl = chefVsChefModeButton.GetComponentInChildren<Text>();
                 if (lbl != null)
                 {
-                    lbl.text = unlocked ? "[VS] CHEF VS CHEF [QA]" : "[VS] CHEF VS CHEF [BLOQ]";
+                    lbl.text = unlocked ? "CHEF VS CHEF" : "CHEF VS CHEF (PRONTO)";
                 }
             }
             if (_qaVsToggleText != null)
             {
-                _qaVsToggleText.text = unlocked ? "QA Playtest VS: ON" : "QA Playtest VS: OFF";
+                _qaVsToggleText.text = unlocked ? "Probar VS: sí" : "Probar VS: no";
             }
             if (qaVsToggleButton != null)
             {
@@ -875,9 +958,20 @@ namespace VillaDelChef.UI.Multiplayer
             }
         }
 
+        private static string NombreModo(MultiplayerGameMode mode)
+        {
+            switch (mode)
+            {
+                case MultiplayerGameMode.Coop: return "Cooperativo";
+                case MultiplayerGameMode.ChefVsChef: return "Chef VS Chef";
+                case MultiplayerGameMode.RecipeTrading: return "Intercambio de recetas";
+                default: return "Individual";
+            }
+        }
+
         private void HandleSessionEnded()
         {
-            UpdateStatus("Sesión multijugador finalizada.");
+            UpdateStatus("La sala se cerró.");
         }
 
         private void UpdateStatus(string message)
@@ -895,6 +989,13 @@ namespace VillaDelChef.UI.Multiplayer
             if (LanDiscoveryBeacon.Instance != null)
             {
                 LanDiscoveryBeacon.Instance.OnHostsUpdated -= RefreshHostsList;
+            }
+            if (MultiplayerManager.Instance != null)
+            {
+                MultiplayerManager.Instance.OnSessionStarted -= HandleSessionStarted;
+                MultiplayerManager.Instance.OnSessionEnded -= HandleSessionEnded;
+                MultiplayerManager.Instance.OnOnlineRoomCreated -= HandleOnlineRoom;
+                MultiplayerManager.Instance.OnOnlineError -= HandleOnlineError;
             }
         }
     }

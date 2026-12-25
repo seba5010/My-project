@@ -1,0 +1,21 @@
+<template>
+  <style>@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Fredoka',sans-serif;font-weight:700;background:#0c1030}
+.abs{position:absolute}
+.pix{image-rendering:pixelated}
+.nv{position:absolute;left:0;width:1920px;background-repeat:repeat;background-size:1920px 1080px;image-rendering:pixelated}
+#root{background:transparent!important}</style>
+  <div id="root" data-composition-id="frontal" data-duration="31.0" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+    <div id="ncx" class="abs" style="inset:0;z-index:2;opacity:0.38"><div id="nc" class="nv" style="left:-120px;width:2160px;top:-7289px;height:8369px;background-image:url(assets/art/nieve_cerca.png)"></div></div>
+    <img id="rf0" class="abs pix" src="assets/art/rafaga.png" style="left:-4400px;top:0;width:4400px;height:1080px;z-index:5">
+    <img id="rf1" class="abs pix" src="assets/art/rafaga.png" style="left:-4400px;top:0;width:4400px;height:1080px;z-index:5">
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#nc",{y:0},{y:7289,duration:31.0,ease:"none"},0);
+    tl.fromTo("#ncx",{x:-46},{x:46,duration:3.1,yoyo:true,repeat:9,ease:"sine.inOut"},0);
+    tl.fromTo("#rf0",{x:0},{x:6320,duration:0.9,ease:"none",immediateRender:false},6.55);
+    tl.fromTo("#rf1",{x:0},{x:6320,duration:0.9,ease:"none",immediateRender:false},18.55);
+    window.__timelines["frontal"] = tl;
+  </script>
+</template>

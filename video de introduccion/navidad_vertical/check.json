@@ -1,0 +1,1734 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 53,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#agi6\" for y between 5.00s and 5.16s.",
+        "selector": "#agi6",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\arbol.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching img entries with the same source/start/duration (src=\"assets/art/rafaga.png\", data-start=\"\", data-duration=\"\").",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\frontal.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s00i\" runs from 3.63s to 12.63s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s00i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.63s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s01i\" runs from 3.64s to 12.64s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s01i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.64s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s01b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s01b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s02i\" runs from 3.65s to 12.65s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s02i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.65s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s03i\" runs from 3.67s to 12.67s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s03i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.67s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s03b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s03b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s04i\" runs from 3.22s to 12.22s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s04i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.22s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s05i\" runs from 3.43s to 12.43s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s05i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.43s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s05b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s05b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s06i\" runs from 3.63s to 12.63s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s06i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.63s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s07i\" runs from 3.84s to 12.84s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s07i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.84s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s07b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s07b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s08i\" runs from 3.62s to 12.62s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s08i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.62s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s10i\" runs from 3.31s to 12.31s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s10i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.31s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s10b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s10b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s11i\" runs from 3.32s to 12.32s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s11i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.32s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s12i\" runs from 3.33s to 12.33s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s12i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.33s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s12b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s12b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s13i\" runs from 2.99s to 12.99s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s13i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.99s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s14i\" runs from 3.19s to 12.19s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s14i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.19s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s14b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s14b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s15i\" runs from 3.4s to 12.4s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s15i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.4s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s16i\" runs from 3.59s to 12.59s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s16i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.59s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s16b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s16b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s20i\" runs from 2.87s to 12.87s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s20i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.87s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s21i\" runs from 2.87s to 12.87s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s21i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.87s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s21b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s21b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s22i\" runs from 2.87s to 12.87s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s22i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.87s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s23i\" runs from 2.98s to 12.98s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s23i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.98s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s23b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s23b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s24i\" runs from 2.76s to 12.76s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s24i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.76s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s25i\" runs from 2.98s to 12.98s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s25i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.98s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s25b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s25b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s30i\" runs from 2.67s to 12.67s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s30i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.67s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s31i\" runs from 2.68s to 12.68s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s31i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.68s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s31b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s31b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s32i\" runs from 2.25s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s32i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s33i\" runs from 2.39s to 12.39s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s33i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.39s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s33b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s33b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s34i\" runs from 2.58s to 12.58s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s34i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.58s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s35i\" runs from 2.8s to 12.8s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s35i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.8s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s35b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s35b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s40i\" runs from 2.1s to 12.1s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s40i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.1s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s41i\" runs from 2.07s to 12.07s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s41i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.07s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s41b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s41b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s42i\" runs from 2.15s to 12.15s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s42i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.15s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s43i\" runs from 2.36s to 12.36s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s43i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.36s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s43b\" runs from 3.75s to 12.25s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s43b",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.25s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s44i\" runs from 2.12s to 12.12s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s44i",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.12s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#s-sebai\" runs from 0.75s to 12.75s, past the composition's 12s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s-sebai",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\saludo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 12s, or extend the composition's data-duration to at least 12.75s."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 1159 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\compositions\\todos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 5
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 23,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 30.967,
+        "selector": "#tt1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 177.42000000000002,
+          "y": 134,
+          "width": 120.16,
+          "height": 196
+        },
+        "rect": {
+          "left": 177.42000000000002,
+          "top": 134,
+          "right": 297.58,
+          "bottom": 330,
+          "width": 120.16,
+          "height": 196
+        },
+        "message": "Rotating element's bounding-box center drifts 620px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 30.967,
+        "lastSeen": 30.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 30.967,
+        "selector": "#tt2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 297.58,
+          "y": 134,
+          "width": 118.2,
+          "height": 196
+        },
+        "rect": {
+          "left": 297.58,
+          "top": 134,
+          "right": 415.78000000000003,
+          "bottom": 330,
+          "width": 118.2,
+          "height": 196
+        },
+        "message": "Rotating element's bounding-box center drifts 620px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 30.967,
+        "lastSeen": 30.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 30.967,
+        "selector": "#tt3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 415.785,
+          "y": 134,
+          "width": 111.53,
+          "height": 196
+        },
+        "rect": {
+          "left": 415.785,
+          "top": 134,
+          "right": 527.315,
+          "bottom": 330,
+          "width": 111.53,
+          "height": 196
+        },
+        "message": "Rotating element's bounding-box center drifts 620px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 30.967,
+        "lastSeen": 30.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 30.967,
+        "selector": "#tt4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 527.3100000000001,
+          "y": 134,
+          "width": 46.86,
+          "height": 196
+        },
+        "rect": {
+          "left": 527.3100000000001,
+          "top": 134,
+          "right": 574.17,
+          "bottom": 330,
+          "width": 46.86,
+          "height": 196
+        },
+        "message": "Rotating element's bounding-box center drifts 620px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 30.967,
+        "lastSeen": 30.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 30.967,
+        "selector": "#tt7",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 218.82999999999998,
+          "y": 330,
+          "width": 139.36,
+          "height": 196
+        },
+        "rect": {
+          "left": 218.82999999999998,
+          "top": 330,
+          "right": 358.19,
+          "bottom": 526,
+          "width": 139.36,
+          "height": 196
+        },
+        "message": "Rotating element's bounding-box center drifts 620px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 30.967,
+        "lastSeen": 30.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 30.967,
+        "selector": "#tt9",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 500.89000000000004,
+          "y": 330,
+          "width": 46.86,
+          "height": 196
+        },
+        "rect": {
+          "left": 500.89000000000004,
+          "top": 330,
+          "right": 547.75,
+          "bottom": 526,
+          "width": 46.86,
+          "height": 196
+        },
+        "message": "Rotating element's bounding-box center drifts 620px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 30.967,
+        "lastSeen": 30.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 30.967,
+        "selector": "#tt11",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 676.1400000000001,
+          "y": 330,
+          "width": 139.36,
+          "height": 196
+        },
+        "rect": {
+          "left": 676.1400000000001,
+          "top": 330,
+          "right": 815.5,
+          "bottom": 526,
+          "width": 139.36,
+          "height": 196
+        },
+        "message": "Rotating element's bounding-box center drifts 620px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 30.967,
+        "lastSeen": 30.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 30.967,
+        "selector": "#tt12",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 815.5050000000001,
+          "y": 330,
+          "width": 128.39,
+          "height": 196
+        },
+        "rect": {
+          "left": 815.5050000000001,
+          "top": 330,
+          "right": 943.895,
+          "bottom": 526,
+          "width": 128.39,
+          "height": 196
+        },
+        "message": "Rotating element's bounding-box center drifts 620px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 30.967,
+        "lastSeen": 30.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 30.967,
+        "selector": "#tt13",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 943.8950000000001,
+          "y": 330,
+          "width": 48.61,
+          "height": 196
+        },
+        "rect": {
+          "left": 943.8950000000001,
+          "top": 330,
+          "right": 992.505,
+          "bottom": 526,
+          "width": 48.61,
+          "height": 196
+        },
+        "message": "Rotating element's bounding-box center drifts 620px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 30.967,
+        "lastSeen": 30.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.967
+        ]
+      },
+      {
+        "selector": "#g1 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/saludo.html",
+        "bbox": {
+          "x": 168,
+          "y": 149.5,
+          "width": 109.41,
+          "height": 61
+        },
+        "time": 8.611,
+        "rect": {
+          "left": 168,
+          "top": 149.5,
+          "right": 277.41,
+          "bottom": 210.5,
+          "width": 109.41,
+          "height": 61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Seba",
+        "message": "<div> \"Seba\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.611,
+        "lastSeen": 12.056,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          8.611,
+          12.056
+        ]
+      },
+      {
+        "selector": "#g1t > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/saludo.html",
+        "bbox": {
+          "x": 165.06,
+          "y": 209.84,
+          "width": 391.69,
+          "height": 143
+        },
+        "time": 8.611,
+        "rect": {
+          "left": 165.06,
+          "top": 209.84,
+          "right": 556.75,
+          "bottom": 352.84,
+          "width": 391.69,
+          "height": 143
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡ F e l i z N",
+        "message": "<div> \"¡ F e l i z N\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.611,
+        "lastSeen": 12.056,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          8.611,
+          12.056
+        ]
+      },
+      {
+        "selector": "#g2 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/saludo.html",
+        "bbox": {
+          "x": 168,
+          "y": 149.5,
+          "width": 109.41,
+          "height": 61
+        },
+        "time": 15.5,
+        "rect": {
+          "left": 168,
+          "top": 149.5,
+          "right": 277.41,
+          "bottom": 210.5,
+          "width": 109.41,
+          "height": 61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Seba",
+        "message": "<div> \"Seba\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15.5,
+        "lastSeen": 18.944,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          15.5,
+          18.944
+        ]
+      },
+      {
+        "selector": "#g2t > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/saludo.html",
+        "bbox": {
+          "x": 136.2,
+          "y": 219.38,
+          "width": 807.6,
+          "height": 117
+        },
+        "time": 15.5,
+        "rect": {
+          "left": 136.2,
+          "top": 219.38,
+          "right": 943.8,
+          "bottom": 336.38,
+          "width": 807.6,
+          "height": 117
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "L e s d e s e o l o m e j o r",
+        "message": "<div> \"L e s d e s e o l o m e j o r\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15.5,
+        "lastSeen": 18.944,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          15.5,
+          18.944
+        ]
+      },
+      {
+        "selector": "#tt0",
+        "dataAttributes": {},
+        "sourceFile": "compositions/todos.html",
+        "bbox": {
+          "x": 128.61,
+          "y": 113,
+          "width": 48.81,
+          "height": 237
+        },
+        "time": 22.389,
+        "rect": {
+          "left": 128.61,
+          "top": 113,
+          "right": 177.42,
+          "bottom": 350,
+          "width": 48.81,
+          "height": 237
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡",
+        "message": "<span> \"¡\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.389,
+        "lastSeen": 30.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.389,
+          25.833,
+          30.967
+        ]
+      },
+      {
+        "selector": "#tt1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/todos.html",
+        "bbox": {
+          "x": 177.42,
+          "y": 113,
+          "width": 120.16,
+          "height": 237
+        },
+        "time": 22.389,
+        "rect": {
+          "left": 177.42,
+          "top": 113,
+          "right": 297.58,
+          "bottom": 350,
+          "width": 120.16,
+          "height": 237
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "F",
+        "message": "<span> \"F\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.389,
+        "lastSeen": 30.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.389,
+          25.833,
+          30.967
+        ]
+      },
+      {
+        "selector": "#tt2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/todos.html",
+        "bbox": {
+          "x": 297.58,
+          "y": 113,
+          "width": 118.2,
+          "height": 237
+        },
+        "time": 22.389,
+        "rect": {
+          "left": 297.58,
+          "top": 113,
+          "right": 415.78,
+          "bottom": 350,
+          "width": 118.2,
+          "height": 237
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "E",
+        "message": "<span> \"E\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.389,
+        "lastSeen": 30.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.389,
+          25.833,
+          30.967
+        ]
+      },
+      {
+        "selector": "#tt3",
+        "dataAttributes": {},
+        "sourceFile": "compositions/todos.html",
+        "bbox": {
+          "x": 415.78,
+          "y": 113,
+          "width": 111.53,
+          "height": 237
+        },
+        "time": 22.389,
+        "rect": {
+          "left": 415.78,
+          "top": 113,
+          "right": 527.31,
+          "bottom": 350,
+          "width": 111.53,
+          "height": 237
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "L",
+        "message": "<span> \"L\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.389,
+        "lastSeen": 30.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.389,
+          25.833,
+          30.967
+        ]
+      },
+      {
+        "selector": "#tt4",
+        "dataAttributes": {},
+        "sourceFile": "compositions/todos.html",
+        "bbox": {
+          "x": 527.31,
+          "y": 113,
+          "width": 46.86,
+          "height": 237
+        },
+        "time": 22.389,
+        "rect": {
+          "left": 527.31,
+          "top": 113,
+          "right": 574.17,
+          "bottom": 350,
+          "width": 46.86,
+          "height": 237
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "I",
+        "message": "<span> \"I\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.389,
+        "lastSeen": 30.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.389,
+          25.833,
+          30.967
+        ]
+      },
+      {
+        "selector": "#tt5",
+        "dataAttributes": {},
+        "sourceFile": "compositions/todos.html",
+        "bbox": {
+          "x": 574.17,
+          "y": 113,
+          "width": 117.22,
+          "height": 237
+        },
+        "time": 22.389,
+        "rect": {
+          "left": 574.17,
+          "top": 113,
+          "right": 691.39,
+          "bottom": 350,
+          "width": 117.22,
+          "height": 237
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Z",
+        "message": "<span> \"Z\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.389,
+        "lastSeen": 30.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.389,
+          25.833,
+          30.967
+        ]
+      },
+      {
+        "selector": "#tt6",
+        "dataAttributes": {},
+        "sourceFile": "compositions/todos.html",
+        "bbox": {
+          "x": 87.5,
+          "y": 309,
+          "width": 131.33,
+          "height": 237
+        },
+        "time": 22.389,
+        "rect": {
+          "left": 87.5,
+          "top": 309,
+          "right": 218.83,
+          "bottom": 546,
+          "width": 131.33,
+          "height": 237
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "N",
+        "message": "<span> \"N\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.389,
+        "lastSeen": 30.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.389,
+          25.833,
+          30.967
+        ]
+      },
+      {
+        "selector": "#tt12",
+        "dataAttributes": {},
+        "sourceFile": "compositions/todos.html",
+        "bbox": {
+          "x": 815.5,
+          "y": 309,
+          "width": 128.39,
+          "height": 237
+        },
+        "time": 22.389,
+        "rect": {
+          "left": 815.5,
+          "top": 309,
+          "right": 943.89,
+          "bottom": 546,
+          "width": 128.39,
+          "height": 237
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "D",
+        "message": "<span> \"D\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.389,
+        "lastSeen": 30.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.389,
+          25.833,
+          30.967
+        ]
+      },
+      {
+        "selector": "#tt13",
+        "dataAttributes": {},
+        "sourceFile": "compositions/todos.html",
+        "bbox": {
+          "x": 943.89,
+          "y": 309,
+          "width": 48.61,
+          "height": 237
+        },
+        "time": 22.389,
+        "rect": {
+          "left": 943.89,
+          "top": 309,
+          "right": 992.5,
+          "bottom": 546,
+          "width": 48.61,
+          "height": 237
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "!",
+        "message": "<span> \"!\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.389,
+        "lastSeen": 30.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.389,
+          25.833,
+          30.967
+        ]
+      },
+      {
+        "selector": "#t-subi",
+        "dataAttributes": {},
+        "sourceFile": "compositions/todos.html",
+        "bbox": {
+          "x": 108.53,
+          "y": 566,
+          "width": 862.94,
+          "height": 75
+        },
+        "time": 22.389,
+        "rect": {
+          "left": 108.53,
+          "top": 566,
+          "right": 971.47,
+          "bottom": 641,
+          "width": 862.94,
+          "height": 75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Les deseamos lo mejor en 2026",
+        "message": "<div> \"Les deseamos lo mejor en 2026\" is outside the safe area: TikTok (left and right edges), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.389,
+        "lastSeen": 30.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.389,
+          25.833,
+          30.967
+        ]
+      }
+    ],
+    "duration": 31,
+    "samples": [
+      1.722,
+      5.167,
+      8.611,
+      12.056,
+      15.5,
+      18.944,
+      22.389,
+      25.833,
+      29.278,
+      30.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 23,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.722,
+      8.611,
+      15.5,
+      22.389,
+      29.278
+    ],
+    "checked": 0,
+    "passed": 0
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 is covered by #a-ini: an opaque element over the canvas hides every other clip, and the first frame is the thumbnail on social players. Move it below the content; see canvas_covered.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 248
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "22535a59-ed86-45b4-9aa5-9a21ba68077e",
+    "revision": "ea50c0b8-6fa9-48c5-a158-e92568b587a0",
+    "report": "D:\\escritorio\\juego creado\\My project\\video de introduccion\\navidad_vertical\\.hyperframes\\artifacts\\checks\\22535a59-ed86-45b4-9aa5-9a21ba68077e.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.46",
+    "latestVersion": "0.10.71",
+    "updateAvailable": true,
+    "checkedAt": "2026-12-25T11:38:25.890Z",
+    "skillsOutdated": 0,
+    "skillsMissing": 0
+  }
+}

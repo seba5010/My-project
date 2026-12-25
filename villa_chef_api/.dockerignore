@@ -1,0 +1,8 @@
+.venv/
+db.sqlite3
+salas_rs/target/
+__pycache__/
+*.pyc
+.env
+media/
+staticfiles/

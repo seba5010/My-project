@@ -261,6 +261,30 @@ namespace VillaDelChef.UI
             rootRect.sizeDelta = new Vector2(widgetWidth, widgetHeight);
         }
 
+        /// <summary>Zona de la pantalla, en píxeles, que ocupan la cabecera y las comandas visibles.</summary>
+        public bool TryGetScreenRect(out Rect area)
+        {
+            float used = HeaderHeight + Mathf.Min(orderCount, MaxVisibleSlips) * (SlipHeight + SlipSpacing);
+            return TryGetScreenRect(rootRect, used, out area);
+        }
+
+        /// <summary>Rectángulo en píxeles de un panel del HUD, contando solo <paramref name="usedHeight"/> desde arriba.</summary>
+        public static bool TryGetScreenRect(RectTransform panel, float usedHeight, out Rect area)
+        {
+            area = default;
+            if (panel == null || !panel.gameObject.activeInHierarchy) return false;
+            Canvas canvas = panel.GetComponentInParent<Canvas>();
+            if (canvas == null) return false;
+            canvas = canvas.rootCanvas;
+            Camera view = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            Rect local = panel.rect;
+            float height = Mathf.Min(usedHeight, local.height);
+            Vector2 low = RectTransformUtility.WorldToScreenPoint(view, panel.TransformPoint(new Vector3(local.xMin, local.yMax - height)));
+            Vector2 high = RectTransformUtility.WorldToScreenPoint(view, panel.TransformPoint(new Vector3(local.xMax, local.yMax)));
+            area = Rect.MinMaxRect(low.x, low.y, high.x, high.y);
+            return area.width > 1f && area.height > 1f;
+        }
+
         /// <summary>
         /// Cuenta todas las comandas y reutiliza las fichas visibles de la esquina superior derecha.
         /// </summary>

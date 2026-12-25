@@ -13,20 +13,26 @@ namespace VillaDelChef.UI
     {
         private string mockupShelf = "Todas";
 
+        // Una sola lectura: antes se recargaban los perfiles por cada receta de cada sección.
+        private static Dictionary<string, RecipeBookPresentationSO> bookProfiles;
+
         private RecipeBookPresentationSO FindBookProfile(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;
-            return Resources.LoadAll<RecipeBookPresentationSO>("RecipeBook/Presentation")
-                .FirstOrDefault(x => x != null && x.recipeID == id);
+            if (bookProfiles == null || bookProfiles.Values.Any(x => x == null))
+            {
+                bookProfiles = new Dictionary<string, RecipeBookPresentationSO>();
+                foreach (var profile in Resources.LoadAll<RecipeBookPresentationSO>("RecipeBook/Presentation"))
+                    if (profile != null && !string.IsNullOrEmpty(profile.recipeID)) bookProfiles[profile.recipeID] = profile;
+            }
+            return bookProfiles.TryGetValue(id, out var found) ? found : null;
         }
 
         private RecipeBookShelf BookSectionOf(RecipeSO recipe)
         {
             if (recipe == null) return RecipeBookShelf.Otras;
             var profile = FindBookProfile(recipe.recipeID);
-            if (profile != null) return profile.shelf;
-            // Solo Postre está definido inequívocamente en el esquema original.
-            return recipe.category == RecipeCategory.Postre ? RecipeBookShelf.Postres : RecipeBookShelf.Otras;
+            return profile != null ? profile.shelf : RecipeBookPresentationSO.DefaultShelf(recipe);
         }
 
         private void PickBookShelf(string shelf)
@@ -36,53 +42,43 @@ namespace VillaDelChef.UI
             ShowRecipeBook();
         }
 
-        private IEnumerable<RecipeSO> FilterMockupBookShelves(IEnumerable<RecipeSO> recipes)
+        private IEnumerable<RecipeSO> FilterMockupBookShelves(IEnumerable<RecipeSO> recipes) =>
+            FilterMockupBookShelvesFor(mockupShelf, recipes);
+
+        private static readonly string[][] BookShelves =
         {
-            if (mockupShelf == "Todas") return recipes;
-            if (mockupShelf == "Secretas") return recipes.Where(IsBookSecret);
-            if (mockupShelf == "Experimentaciones")
-            {
-                var tries = (SaveManager.Instance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave?.experimentRecords : null);
-                HashSet<string> tried = tries == null ? new HashSet<string>() :
-                    new HashSet<string>(tries.Where(x => x != null).Select(x => x.recipeID));
-                return recipes.Where(r => tried.Contains(r.recipeID));
-            }
-            if (Enum.TryParse(mockupShelf, out RecipeBookShelf selected))
-                return recipes.Where(r => BookSectionOf(r) == selected);
-            return recipes;
-        }
+            new[] { "Todas", "Todas" },
+            new[] { "Tradicionales", "Tradicionales" },
+            new[] { "Mar", "Del mar" },
+            new[] { "Postres", "Postres y bebidas" },
+            new[] { "Internacionales", "Internacionales" },
+            new[] { "Otras", "Otras" },
+            new[] { "Secretas", "Secretas" },
+            new[] { "Experimentaciones", "Mis pruebas" },
+        };
 
         private void RenderMockupShelves()
         {
             var all = GetDishMenuRecipes();
-            AddInfoText("SECCIONES DEL RECETARIO", 42);
-            var shelves = new []
+            // Una sección sin recetas no se ofrece, salvo que sea la abierta.
+            var visible = BookShelves
+                .Select(shelf => (code: shelf[0], caption: shelf[1], count: FilterMockupBookShelvesFor(shelf[0], all).Count()))
+                .Where(shelf => shelf.count > 0 || shelf.code == mockupShelf).ToList();
+            AddInfoText("SECCIONES", 42);
+            int rows = Mathf.CeilToInt(visible.Count / 2f);
+            RectTransform board = AddCard("BookShelves", rows * 51 + 4);
+            GridLayoutGroup grid = board.gameObject.AddComponent<GridLayoutGroup>();
+            grid.cellSize = new Vector2(188, 43);
+            grid.spacing = new Vector2(8, 8);
+            grid.padding = new RectOffset(10, 6, 6, 6);
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = 2;
+            foreach (var shelf in visible)
             {
-                new [] { "Todas", "Todas las recetas" },
-                new [] { "Tradicionales", "Platos tradicionales" },
-                new [] { "Mar", "Comida del mar" },
-                new [] { "Postres", "Postres y bebidas" },
-                new [] { "Internacionales", "Comida internacional" },
-                new [] { "Secretas", "Recetas secretas" },
-                new [] { "Experimentaciones", "Mis experimentaciones" },
-                new [] { "Otras", "Otras preparaciones" },
-            };
-            foreach (string[] section in shelves)
-            {
-                string code = section[0], caption = section[1];
-                int count = FilterMockupBookShelvesFor(code, all).Count();
-                RectTransform panel = AddCard("BookShelf_" + code, 50,
-                    mockupShelf == code ? new Color(0.90f, .72f, .44f, 1f) : ScreenCreamColor);
-                Text label = AddFullText(panel, caption + "   " + count, 17,
-                    TextAnchor.MiddleCenter, DarkText, true);
-                label.raycastTarget = false;
-                var btn = panel.gameObject.AddComponent<Button>();
-                btn.targetGraphic = panel.GetComponent<Image>();
-                ApplyButtonColors(btn);
-                btn.onClick.AddListener(() => PickBookShelf(code));
+                bool open = mockupShelf == shelf.code;
+                CreateSmallPillButton(board, $"{shelf.caption} · {shelf.count}", () => PickBookShelf(shelf.code),
+                    open ? WarmAmber : new Color(.68f, .58f, .48f, 1f), 42, open);
             }
-            AddInfoText("Sección: " + mockupShelf + " · " +
-                FilterMockupBookShelves(all).Count() + " recetas", 42);
         }
 
         private IEnumerable<RecipeSO> FilterMockupBookShelvesFor(string shelf, IEnumerable<RecipeSO> recipes)

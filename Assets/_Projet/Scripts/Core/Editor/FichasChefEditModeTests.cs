@@ -53,7 +53,8 @@ namespace VillaDelChef.Core.Editor
         {
             Assert.That(sprite != null, Is.True, $"{id} {code}");
             string sheet = $"movimientos_{code}_reconstructed";
-            Assert.That(sprite.name, Is.EqualTo(sheet + "_00"));
+            // El reposo usa el cuadro más parado de la fila frontal (00 a 03), no siempre el primero.
+            Assert.That(sprite.name, Does.Match("^" + sheet + "_0[0-3]$"));
             Assert.That(AssetDatabase.GetAssetPath(sprite),
                 Is.EqualTo($"Assets/_Projet/Generated/CharacterSprites/{id}/{sheet}.png"));
         }

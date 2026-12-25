@@ -65,3 +65,33 @@ Al terminar de comer el cliente pide la cuenta (`CustomerController.RequestBillR
   última pose de `Sit` de su hoja `movimientos_extended_reconstructed.png`. Archivo aparte `{id}_levanta_mano.png` (512x128). No modificar las hojas existentes.
 - Empezar con UNO (conny) como muestra y mandarlo a revisión antes de hacer el resto.
 - Dejar candidatos en Reports, sin instalar.
+
+## J. AUDITORÍA DE TODAS LAS HOJAS DE PERSONAJES (pedido del dueño 2026-12-25)
+"audita todos los spreadsheets con codex cuando vuelva". Va PRIMERO en la cola, antes de A.
+Alcance: las 34 hojas de cada personaje (normal, chef blanco, chef negro) y las `Extended/movimientos_extended_reconstructed.png`
+(Sit filas 0-3, Jump 4-7, Eat 8-11, Talk 12-15; orden frente, espalda, izquierda, derecha; celda 128x128).
+1. Mirar cada dirección a 128 px por pose y anotar en `Reports/L4_12/CODEX/AUDITORIA_HOJAS.md`: dirección equivocada, doble frente, corte, cabeza despegada,
+   salto de escala entre cuadros, pies fuera de la base, objeto dibujado que no corresponde, no chibi.
+2. Fallas de la fila Sit ya encontradas por Claude (hoja de contacto `D:/tmp_render_vdc/sit_all.png`):
+   - luis_oscar: en cuclillas en las 4 direcciones (la captura que mandó el dueño). Es el más urgente.
+   - luis: en cuclillas o piernas cruzadas. jerry y gabriel: sentados en el suelo con piernas cruzadas.
+   - duvan: izquierda y derecha están DE PIE. reinaldo: trae una silla plegable dibujada dentro del sprite.
+   - seba: izquierda de pie o en otra escala (la derecha está bien). nikol: pies recogidos de lado.
+   - Confirmar de lado: juan, carlos, sebas (piernas muy bajas).
+   - seba, salto a la derecha: el tercer cuadro mira a la izquierda.
+3. Molde correcto de Sit: amaro, andrea, conny, mauricio, millaray, mario, maty_hermano. Cadera a media altura, muslos hacia adelante, pies juntos abajo;
+   el juego dibuja la silla aparte (nunca dentro del sprite) y baja al personaje 0,28 a 0,38 unidades (`Chair.SitOffset`), así que NO compensar altura en el dibujo.
+4. Corregir solo las filas malas, en chibi, conservando el original con sufijo `_antes_auditoria`. Tira de QA por personaje y aprobación del dueño antes de instalar.
+5. FILAS DE REPOSO (F0, F2, F4, F6) CON PASOS (aviso del dueño 2026-12-25: "cuando me quedo quieto sale en movimiento").
+   Claude dejó los clips Idle_* fijos en el cuadro más parado (no tocó las hojas). Lámina: `Reports/L4_12/AGENTES/personajes_quietos.png`.
+   Falta REDIBUJAR porque en estas filas ningún cuadro está parado (el personaje queda congelado a medio paso):
+   - amaro chef negro y blanco: F4 y F6. benja_bacaba chef negro y blanco: F4 y F6. carlos chef blanco: F4 y F6; chef negro: F6; normal: F4 (y piernas cortadas en F2, F4, F6).
+   - marina: F2. andrea chef blanco: F2. erin normal, negro y blanco: F2. amelia: F2.
+   - Dudosas, confirmar: bastian chef F4/F6, andres_arica chef blanco F4/F6, duvan F4/F6, belial chef negro F4/F6, juan chef negro F2.
+6. UNIFORME BLANCO MAL PINTADO (una franja blanca plana encima de la ropa, bordes cortados): diego_serena, erin, mario y maty_hermano chef blanco (todas las filas);
+   además filas de cocinar F10 de benja_bacaba, carlos, bastian y andres_arica chef blanco. Rehacer el uniforme como el de seba o jorge.
+
+## K. HOJAS DE PELEA DE CADA CHEF (pedido del dueño 2026-12-25, va al final de la cola)
+Para el desempate de Chef VS Chef. Versión chibi, con uniforme de chef, mirando a la derecha, celdas de 128x128 y pies en la misma línea que las hojas actuales.
+Poses: guardia, golpe rápido, golpe fuerte, cubrirse, recibir, caer y ganar. Tono cómico, con nubes de harina y sin sangre.
+Hacer primero un solo chef y pedir la aprobación del dueño antes del resto. El juego usa las poses existentes hasta entonces.

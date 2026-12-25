@@ -97,7 +97,39 @@ namespace VillaDelChef.Customers
         public void Place(Vector3 feet)
         {
             var centre = new Vector3(feet.x, feet.y + size.y * 0.5f, feet.z);
-            transform.position = KeepInView(Camera.main, centre, size * 0.5f, feet);
+            Camera view = Camera.main;
+            Vector2 half = size * 0.5f;
+            centre = KeepInView(view, centre, half, feet);
+            if (view != null && view.orthographic)
+            {
+                var goal = UI.QuestHUDTrackerUI.Instance;
+                if (goal != null && goal.trackerCard != null &&
+                    UI.TableOrderNotesUI.TryGetScreenRect(goal.trackerCard, float.MaxValue, out Rect goalArea))
+                    centre = StepAside(centre, half, ToWorld(view, goalArea));
+                var notes = UI.TableOrderNotesUI.Instance;
+                if (notes != null && notes.TryGetScreenRect(out Rect notesArea))
+                    centre = StepAside(centre, half, ToWorld(view, notesArea));
+            }
+            transform.position = centre;
+        }
+
+        private static Rect ToWorld(Camera view, Rect pixels)
+        {
+            Vector3 low = view.ScreenToWorldPoint(new Vector3(pixels.xMin, pixels.yMin));
+            Vector3 high = view.ScreenToWorldPoint(new Vector3(pixels.xMax, pixels.yMax));
+            return Rect.MinMaxRect(low.x, low.y, high.x, high.y);
+        }
+
+        /// <summary>
+        /// Si un panel de la derecha taparía el globo, lo corre a la izquierda hasta dejarlo legible.
+        /// Sin contacto con el panel no se mueve.
+        /// </summary>
+        public static Vector3 StepAside(Vector3 centre, Vector2 half, Rect panel)
+        {
+            bool covered = centre.x + half.x > panel.xMin && centre.x - half.x < panel.xMax &&
+                centre.y + half.y > panel.yMin && centre.y - half.y < panel.yMax;
+            if (covered) centre.x = panel.xMin - half.x - 0.1f;
+            return centre;
         }
 
         /// <summary>Solo corrige lo que ya se ve: un comensal fuera de cámara no aparece pegado al borde.</summary>

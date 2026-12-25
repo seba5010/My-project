@@ -68,7 +68,7 @@ namespace VillaDelChef.Core.Editor
             var customer = Track("QA_Cliente", typeof(SpriteRenderer), typeof(CustomerController)).GetComponent<CustomerController>();
             customer.currentState = CustomerState.DecidingOrder;
             customer.RefreshOrderBubblePresentation();
-            Assert.AreEqual("Eligiendo…", customer.recipeNameText.text);
+            Assert.AreEqual("¿Qué\npido?", customer.recipeNameText.text);
             Assert.True(customer.recipeNameText.gameObject.activeSelf);
         }
 
@@ -113,6 +113,37 @@ namespace VillaDelChef.Core.Editor
                 Assert.LessOrEqual(text.duration, 1.2f);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void GloboDelComensal_NoQuedaDebajoDeLasComandas()
+        {
+            var panel = Rect.MinMaxRect(6f, 2f, 8.5f, 4f);
+            var half = new Vector2(1.5f, 0.4f);
+            Vector3 moved = CustomerSpeechPanel.StepAside(new Vector3(6.5f, 2.2f, 0f), half, panel);
+            Assert.Less(moved.x + half.x, panel.xMin);
+            Assert.AreEqual(2.2f, moved.y);
+            var free = new Vector3(0f, 2.2f, 0f);
+            Assert.AreEqual(free, CustomerSpeechPanel.StepAside(free, half, panel));
+            var below = new Vector3(6.5f, 0f, 0f);
+            Assert.AreEqual(below, CustomerSpeechPanel.StepAside(below, half, panel));
+        }
+
+        [Test]
+        public void Construir_TieneUnSoloBotonDeAlmacen()
+        {
+            var panel = Track("QA_Construir", typeof(RectTransform));
+            var ui = Track("QA_BuildUI", typeof(BuildUI)).GetComponent<BuildUI>();
+            ui.panelRoot = panel;
+            ui.catalogItems = new List<FurnitureSO> { ScriptableObject.CreateInstance<FurnitureSO>() };
+            var rotate = new GameObject("Rotar", typeof(RectTransform), typeof(Image), typeof(Button));
+            rotate.transform.SetParent(panel.transform, false);
+            ui.rotateButton = rotate.GetComponent<Button>();
+            typeof(BuildUI).GetMethod("Start", Private).Invoke(ui, null);
+            int count = 0;
+            foreach (var text in panel.GetComponentsInChildren<Text>(true))
+                if (text.text.Contains("ALMACÉN")) count++;
+            Assert.AreEqual(1, count);
         }
 
         [Test]

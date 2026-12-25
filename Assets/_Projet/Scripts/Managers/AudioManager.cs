@@ -131,7 +131,8 @@ namespace VillaDelChef.Managers
                 if (this.backgroundMusic != null && this.backgroundMusic != _instance.backgroundMusic)
                 {
                     _instance.backgroundMusic = this.backgroundMusic;
-                    _instance.PlayMusic(this.backgroundMusic);
+                    // Con lista de canciones, cambiar de escena no corta la que está sonando.
+                    if (!_instance.HasPlaylist) _instance.PlayMusic(this.backgroundMusic);
                 }
 
                 StopOwnedDuplicateSources();
@@ -409,6 +410,11 @@ namespace VillaDelChef.Managers
         public void EnsureMusicPlaying()
         {
             if (MusicBlocked) return;
+            if (HasPlaylist)
+            {
+                if (musicSource != null && !musicSource.isPlaying) PlayNextSong();
+                return;
+            }
             if (musicSource != null && backgroundMusic != null && !musicSource.isPlaying)
             {
                 musicSource.clip = backgroundMusic;
@@ -424,10 +430,72 @@ namespace VillaDelChef.Managers
             if (clip != null)
             {
                 if (musicSource.clip == clip && musicSource.isPlaying) return;
+                playlistSongActive = false;
                 musicSource.clip = clip;
                 musicSource.loop = true;
                 musicSource.Play();
             }
+        }
+
+        // ── Lista de canciones del restaurante (2026-12-25) ─────────────────────────
+        // Antes sonaba un único bucle de 12 s sin fin. Ahora se turnan canciones completas
+        // de Resources/Music/Restaurante, barajadas y con un respiro entre una y otra.
+        private const string PlaylistFolder = "Music/Restaurante";
+        private const float SilenceBetweenSongs = 4f;
+
+        private AudioClip[] playlist;
+        private readonly List<int> songBag = new List<int>();
+        private int lastSong = -1;
+        private bool playlistSongActive;
+        private float silenceElapsed;
+
+        internal bool HasPlaylist
+        {
+            get
+            {
+                if (playlist == null) playlist = Resources.LoadAll<AudioClip>(PlaylistFolder);
+                return playlist.Length > 0;
+            }
+        }
+
+        /// <summary>Saca la siguiente canción de la bolsa; no repite hasta haber pasado todas.</summary>
+        internal static int DrawSong(List<int> bag, int count, int last)
+        {
+            if (count <= 0) return -1;
+            if (bag.Count == 0)
+            {
+                for (int i = 0; i < count; i++) bag.Add(i);
+            }
+            int pick = Random.Range(0, bag.Count);
+            // Al rellenar la bolsa, evita que la primera sea la que acaba de sonar.
+            if (bag[pick] == last && bag.Count > 1) pick = (pick + 1) % bag.Count;
+            int song = bag[pick];
+            bag.RemoveAt(pick);
+            return song;
+        }
+
+        private void PlayNextSong()
+        {
+            lastSong = DrawSong(songBag, playlist.Length, lastSong);
+            musicSource.clip = playlist[lastSong];
+            musicSource.loop = false;
+            musicSource.Play();
+            playlistSongActive = true;
+            silenceElapsed = 0f;
+        }
+
+        private void Update()
+        {
+            if (!playlistSongActive || musicSource == null) return;
+            if (musicSource.isPlaying)
+            {
+                silenceElapsed = 0f;
+                return;
+            }
+            // Una canción pausada (radio, menú) conserva su posición; una terminada vuelve a 0.
+            if (MusicBlocked || musicSource.timeSamples > 0) return;
+            silenceElapsed += Time.unscaledDeltaTime;
+            if (silenceElapsed >= SilenceBetweenSongs) PlayNextSong();
         }
 
         public void PauseMusic()

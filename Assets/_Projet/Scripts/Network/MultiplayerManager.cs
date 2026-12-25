@@ -6,6 +6,8 @@ using VillaDelChef.Network.Modes;
 using VillaDelChef.Network.Protocol;
 using VillaDelChef.Network.Transport;
 using VillaDelChef.Save;
+using VillaDelChef.ScriptableObjects;
+using VillaDelChef.UI.Multiplayer;
 
 namespace VillaDelChef.Network
 {
@@ -25,7 +27,7 @@ namespace VillaDelChef.Network
     }
 
     /// <summary>
-    /// Administrador maestro del multijugador P2P de Villa del Chef.
+    /// Administrador maestro del multijugador de Villa del Chef, por Wi-Fi o por internet.
     /// Orquesta servidor, cliente, descubrimiento por beacon LAN, sincronización de chefs
     /// y delegación a los controladores de modo (Cooperativo, Chef VS Chef y Recipe Trading).
     /// </summary>
@@ -56,18 +58,25 @@ namespace VillaDelChef.Network
 
         public NetworkRole Role { get; private set; } = NetworkRole.None;
         public MultiplayerGameMode ActiveMode { get; private set; } = MultiplayerGameMode.SinglePlayer;
-        public bool IsConnected => Role != NetworkRole.None && (_server != null && _server.IsRunning || _client != null && _client.IsConnected);
+        public bool IsConnected => Role != NetworkRole.None && (_server != null && _server.IsRunning || _client != null && _client.IsConnected || _online != null && _online.HayRival);
+        public bool EsOnline => _online != null;
+        /// <summary>Código de la sala por internet; vacío si no hay.</summary>
+        public string OnlineCode => _online != null ? _online.Codigo : "";
 
         public event Action<NetworkRole, MultiplayerGameMode> OnSessionStarted;
         public event Action OnSessionEnded;
         public event Action<string> OnRemotePlayerJoined;
         public event Action<string> OnRemotePlayerLeft;
+        public event Action<string> OnOnlineRoomCreated;
+        public event Action<string> OnOnlineError;
 
         [Header("Prefabs & References")]
         [SerializeField] private RemoteChefActor remoteChefPrefab;
 
         private P2PNetworkServer _server;
         private P2PNetworkClient _client;
+        private OnlineRelayTransport _online;
+        private HandshakePayload _remoto;
         private RemoteChefActor _spawnedRemoteChef;
 
         private float _lastTransformSyncTime;
@@ -181,8 +190,79 @@ namespace VillaDelChef.Network
             return true;
         }
 
+        /// <summary>Abre una sala por internet. El código llega en OnOnlineRoomCreated.</summary>
+        public void HostOnline(MultiplayerGameMode mode)
+        {
+            AbrirOnline();
+            Role = NetworkRole.Host;
+            ActiveMode = mode;
+            PrepararControladores();
+            _online.CrearSala(mode.ToString(), NombreLocal());
+        }
+
+        /// <summary>Entra a la sala de otro chef. El modo lo decide quien creó la sala.</summary>
+        public void JoinOnline(string code)
+        {
+            AbrirOnline();
+            Role = NetworkRole.Client;
+            PrepararControladores();
+            _online.UnirseASala(code, NombreLocal());
+        }
+
+        private void AbrirOnline()
+        {
+            DisconnectSession();
+            var online = new OnlineRelayTransport();
+            _online = online;
+            online.SalaCreada += codigo => { if (_online == online) OnOnlineRoomCreated?.Invoke(codigo); };
+            online.Unido += (modo, rival) =>
+            {
+                if (_online != online) return;
+                ActiveMode = Enum.TryParse(modo, out MultiplayerGameMode recibido) ? recibido : MultiplayerGameMode.SinglePlayer;
+                EntrarOnline(rival);
+            };
+            online.RivalEntro += rival => { if (_online == online) EntrarOnline(rival); };
+            online.PaqueteRecibido += paquete => { if (_online == online) ProcessPacket(paquete); };
+            online.RivalSalio += () => { if (_online == online) TerminarOnline("El otro chef salió de la sala."); };
+            online.Cerrado += () => { if (_online == online) TerminarOnline(null); };
+            online.Fallo += texto => { if (_online == online) TerminarOnline(texto); };
+        }
+
+        private void EntrarOnline(string rival)
+        {
+            HandleClientConnected();
+            OnRemotePlayerJoined?.Invoke(rival);
+            OnSessionStarted?.Invoke(Role, ActiveMode);
+        }
+
+        private void TerminarOnline(string motivo)
+        {
+            DisconnectSession();
+            if (!string.IsNullOrEmpty(motivo)) OnOnlineError?.Invoke(motivo);
+        }
+
+        private void PrepararControladores()
+        {
+            if (ChefVsChefController.Instance != null) ChefVsChefController.Instance.Initialize(SendPacket);
+            if (RecipeTradingController.Instance == null) return;
+            RecipeTradingController.Instance.Initialize(SendPacket);
+            if (ActiveMode == MultiplayerGameMode.RecipeTrading) RecipeTradingController.Instance.StartTradeSession();
+        }
+
+        private static string NombreLocal()
+        {
+            string nombre = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave?.playerName : null;
+            return string.IsNullOrEmpty(nombre) ? "Chef" : nombre;
+        }
+
         public void DisconnectSession()
         {
+            var online = _online;
+            _online = null; // primero, para que sus avisos de cierre ya no cuenten
+            online?.Cerrar();
+            _remoto = null;
+            if (Junta3UI.Activa != null) Junta3UI.Activa.RivalSeFue();
+
             if (LanDiscoveryBeacon.Instance is var lanDiscoveryBeaconRef && lanDiscoveryBeaconRef != null) lanDiscoveryBeaconRef.StopBroadcasting();
             if (LanDiscoveryBeacon.Instance is var lanDiscoveryBeaconRef2 && lanDiscoveryBeaconRef2 != null) lanDiscoveryBeaconRef2.StopListening();
 
@@ -224,6 +304,10 @@ namespace VillaDelChef.Network
             {
                 _client.Send(packet);
             }
+            else if (_online != null)
+            {
+                _online.Enviar(packet);
+            }
         }
 
         private void HandleServerClientConnected(string clientId)
@@ -244,6 +328,7 @@ namespace VillaDelChef.Network
                 Destroy(_spawnedRemoteChef.gameObject);
                 _spawnedRemoteChef = null;
             }
+            if (Junta3UI.Activa != null) Junta3UI.Activa.RivalSeFue();
             OnRemotePlayerLeft?.Invoke(clientId);
         }
 
@@ -267,14 +352,13 @@ namespace VillaDelChef.Network
 
         private void SendHandshake()
         {
-            string pName = (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null) ? SaveManager.Instance.CurrentSave.playerName : "Chef";
-            string cId = (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null) ? SaveManager.Instance.CurrentSave.selectedPlayerCharacterID : "camilo";
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
 
             var payload = new HandshakePayload
             {
-                playerName = pName,
-                characterId = cId,
-                outfit = "ChefWhite",
+                playerName = NombreLocal(),
+                characterId = save != null ? save.selectedPlayerCharacterID : "camilo",
+                outfit = Characters.PlayerController.ResolveSavedOutfit(save).ToString(),
                 gameMode = ActiveMode.ToString(),
                 protocolVersion = 1
             };
@@ -302,12 +386,23 @@ namespace VillaDelChef.Network
                     var handshake = packet.GetPayload<HandshakePayload>();
                     if (handshake != null)
                     {
-                        SpawnOrUpdateRemoteChef(handshake.playerName, handshake.characterId, handshake.outfit);
-                        if (ActiveMode == MultiplayerGameMode.ChefVsChef && Role == NetworkRole.Host)
-                        {
-                            if (ChefVsChefController.Instance is var chefVsChefControllerRef && chefVsChefControllerRef != null) chefVsChefControllerRef.TryStartMatch(out _);
-                        }
+                        _remoto = handshake;
+                        if (ActiveMode != MultiplayerGameMode.ChefVsChef) SpawnOrUpdateRemoteChef(handshake.playerName, handshake.characterId, handshake.outfit);
+                        else if (Role == NetworkRole.Host) EmpezarVs();
                     }
+                    break;
+
+                case NetworkPacketType.ChefVsChefStart:
+                    var inicio = packet.GetPayload<ChefVsChefStartPayload>();
+                    if (inicio != null && ActiveMode == MultiplayerGameMode.ChefVsChef && Role == NetworkRole.Client) AbrirVs(inicio.seed);
+                    break;
+
+                case NetworkPacketType.ChefVsChefSwap:
+                    if (Junta3UI.Activa != null) Junta3UI.Activa.JugadaRival(packet.GetPayload<ChefVsChefSwapPayload>());
+                    break;
+
+                case NetworkPacketType.ChefVsChefPunch:
+                    if (Junta3UI.Activa != null) Junta3UI.Activa.GolpeRival(packet.GetPayload<ChefVsChefPunchPayload>());
                     break;
 
                 case NetworkPacketType.PlayerTransformSync:
@@ -351,6 +446,30 @@ namespace VillaDelChef.Network
             }
         }
 
+        /// <summary>El anfitrión reparte la semilla: los dos tableros parten iguales.</summary>
+        private void EmpezarVs()
+        {
+            int semilla = UnityEngine.Random.Range(1, int.MaxValue);
+            if (!AbrirVs(semilla)) return;
+            SendPacket(new NetworkPacket(NetworkPacketType.ChefVsChefStart, "Local", new ChefVsChefStartPayload { seed = semilla }));
+        }
+
+        private bool AbrirVs(int semilla)
+        {
+            var vs = ChefVsChefController.Instance;
+            if (vs == null || vs.State == ChefVsChefState.InMatch || !vs.TryStartMatch(out _)) return false;
+            if (!Application.isPlaying) return true; // pruebas sin pantalla
+            var rival = new Junta3UI.Rival();
+            if (_remoto != null)
+            {
+                rival.Nombre = string.IsNullOrEmpty(_remoto.playerName) ? "Chef" : _remoto.playerName;
+                rival.Personaje = _remoto.characterId;
+                if (Enum.TryParse(_remoto.outfit, true, out CharacterOutfit traje)) rival.Traje = traje;
+            }
+            Junta3UI.AbrirConRival(vs, semilla, Role == NetworkRole.Host, rival);
+            return true;
+        }
+
         private void SpawnOrUpdateRemoteChef(string pName, string cId, string outfit)
         {
             if (_spawnedRemoteChef == null)
@@ -367,7 +486,7 @@ namespace VillaDelChef.Network
 
         private void LateUpdate()
         {
-            if (!IsConnected) return;
+            if (!IsConnected || ActiveMode == MultiplayerGameMode.ChefVsChef) return;
 
             // Sincronizar transformación del jugador local (12 ticks por segundo)
             if (Time.time - _lastTransformSyncTime > 0.083f)

@@ -17,7 +17,10 @@ namespace VillaDelChef.Network.Protocol
         MusicSyncNotification = 7,
         PingPong = 8,
         Disconnect = 9,
-        CoopKitchenLayoutSync = 10
+        CoopKitchenLayoutSync = 10,
+        ChefVsChefStart = 11,
+        ChefVsChefSwap = 12,
+        ChefVsChefPunch = 13
     }
 
     [Serializable]
@@ -88,6 +91,27 @@ namespace VillaDelChef.Network.Protocol
         public float satisfactionAverage;
         public bool isMatchOver;
         public string winnerId;
+    }
+
+    /// <summary>El anfitrión reparte la semilla para que los dos reciban los mismos pedidos.</summary>
+    [Serializable]
+    public class ChefVsChefStartPayload
+    {
+        public int seed;
+    }
+
+    /// <summary>Una jugada del tablero; el otro equipo la repite para mostrar cómo va el rival.</summary>
+    [Serializable]
+    public class ChefVsChefSwapPayload
+    {
+        public int x1, y1, x2, y2;
+    }
+
+    [Serializable]
+    public class ChefVsChefPunchPayload
+    {
+        public int round;
+        public int move;
     }
 
     [Serializable]

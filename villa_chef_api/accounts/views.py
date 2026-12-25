@@ -1,6 +1,8 @@
 import os
 
+from django.conf import settings
 from django.contrib.auth.models import User
+from django.db import IntegrityError
 from google.auth.transport.requests import Request
 from google.oauth2.id_token import verify_oauth2_token
 from rest_framework import status
@@ -11,6 +13,21 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from .models import Device, Player
+
+GOOGLE_ISSUERS = ('accounts.google.com', 'https://accounts.google.com')
+MAX_DEVICE_ID_LENGTH = 128
+
+
+def _validar_device_id(raw):
+    if not isinstance(raw, str):
+        return None
+    limpio = raw.strip()
+    min_len = getattr(settings, 'DEVICE_ID_MIN_LENGTH', 16)
+    if not (min_len <= len(limpio) <= MAX_DEVICE_ID_LENGTH):
+        return None
+    if any(c.isspace() or ord(c) < 32 for c in limpio):
+        return None
+    return limpio
 
 
 def _google_client_ids():
@@ -63,10 +80,16 @@ class GuestAuthView(APIView):
     throttle_classes = [GuestAuthThrottle]
 
     def post(self, request):
-        device_id = request.data.get('device_id')
-        if not device_id:
+        raw = request.data.get('device_id')
+        if not raw:
             return Response(
                 {'error': {'code': 'device_id_requerido', 'detail': 'Falta device_id'}},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        device_id = _validar_device_id(raw)
+        if device_id is None:
+            return Response(
+                {'error': {'code': 'device_id_invalido', 'detail': 'device_id demasiado corto o inválido'}},
                 status=status.HTTP_400_BAD_REQUEST,
             )
         user = _get_or_create_guest(device_id)
@@ -81,19 +104,30 @@ class GoogleAuthView(APIView):
 
     def post(self, request):
         id_token = request.data.get('id_token')
-        device_id = request.data.get('device_id')
-        if not id_token or not device_id:
+        raw_device_id = request.data.get('device_id')
+        if not id_token or not raw_device_id:
             return Response(
                 {'error': {'code': 'campos_requeridos', 'detail': 'Faltan id_token o device_id'}},
                 status=status.HTTP_400_BAD_REQUEST,
             )
+        client_ids = _google_client_ids()
+        if not client_ids and not settings.DEBUG:
+            return Response(
+                {'error': {'code': 'id_token_invalido', 'detail': 'GOOGLE_CLIENT_IDS no configurado'}},
+                status=status.HTTP_401_UNAUTHORIZED,
+            )
         try:
             token_info = verify_oauth2_token(
-                id_token, Request(), audience=_google_client_ids() or None
+                id_token, Request(), audience=client_ids or None
             )
         except Exception:
             return Response(
                 {'error': {'code': 'id_token_invalido', 'detail': 'No se pudo verificar el id_token'}},
+                status=status.HTTP_401_UNAUTHORIZED,
+            )
+        if token_info.get('iss') not in GOOGLE_ISSUERS:
+            return Response(
+                {'error': {'code': 'id_token_invalido', 'detail': 'Emisor del id_token inválido'}},
                 status=status.HTTP_401_UNAUTHORIZED,
             )
         sub = token_info.get('sub')
@@ -102,9 +136,32 @@ class GoogleAuthView(APIView):
                 {'error': {'code': 'id_token_invalido', 'detail': 'id_token sin sub'}},
                 status=status.HTTP_401_UNAUTHORIZED,
             )
+        device_id = _validar_device_id(raw_device_id)
+        if device_id is None:
+            return Response(
+                {'error': {'code': 'device_id_invalido', 'detail': 'device_id demasiado corto o inválido'}},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        existing = Player.objects.select_related('user').filter(google_sub=sub).first()
+        if existing is not None:
+            if not Device.objects.filter(device_id=device_id).exclude(player=existing).exists():
+                Device.objects.get_or_create(player=existing, device_id=device_id, defaults={})
+            return Response(_tokens_for_user(existing.user), status=status.HTTP_200_OK)
+
         user = _get_or_create_guest(device_id)
         player = user.player
+        if player.google_sub and player.google_sub != sub:
+            return Response(
+                {'error': {'code': 'cuenta_ya_vinculada', 'detail': 'Este dispositivo ya está vinculado a otra cuenta de Google'}},
+                status=status.HTTP_409_CONFLICT,
+            )
         player.google_sub = sub
-        player.save(update_fields=['google_sub', 'last_seen_at'])
+        try:
+            player.save(update_fields=['google_sub', 'last_seen_at'])
+        except IntegrityError:
+            return Response(
+                {'error': {'code': 'cuenta_ya_vinculada', 'detail': 'No se pudo vincular la cuenta de Google'}},
+                status=status.HTTP_409_CONFLICT,
+            )
         Device.objects.get_or_create(player=player, device_id=device_id, defaults={})
         return Response(_tokens_for_user(user), status=status.HTTP_200_OK)

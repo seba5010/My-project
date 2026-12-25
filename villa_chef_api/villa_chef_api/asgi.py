@@ -1,4 +1,4 @@
-"""ASGI: HTTP (Django) + WebSocket (Channels) para el ranking en vivo."""
+"""ASGI: HTTP (Django) + WebSocket (Channels) para el ranking y las partidas."""
 
 import os
 
@@ -10,9 +10,10 @@ django_asgi_app = get_asgi_application()
 
 from channels.routing import ProtocolTypeRouter, URLRouter  # noqa: E402
 
-from progress.routing import websocket_urlpatterns  # noqa: E402
+from matches.routing import websocket_urlpatterns as partidas  # noqa: E402
+from progress.routing import websocket_urlpatterns as ranking  # noqa: E402
 
 application = ProtocolTypeRouter({
     'http': django_asgi_app,
-    'websocket': URLRouter(websocket_urlpatterns),
+    'websocket': URLRouter(ranking + partidas),
 })

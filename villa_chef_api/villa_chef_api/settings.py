@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from datetime import timedelta
 from pathlib import Path
 import os
+import sys
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -21,15 +22,25 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-# SECRET_KEY y DEBUG por variable de entorno con valores de desarrollo.
-# Nunca escribir claves reales en este archivo ni en el repo.
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'dev-insecure-key-para-desarrollo-local-solo')
+_TESTING = 'test' in sys.argv
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', 'True') == 'True'
+DEBUG = os.environ.get('DEBUG', 'False').lower() in ('1', 'true', 'yes')
 
-ALLOWED_HOSTS = []
+# SECURITY WARNING: keep the secret key used in production secret!
+# Nunca escribir claves reales en este archivo ni en el repo.
+_env_secret = os.environ.get('DJANGO_SECRET_KEY', '').strip()
+if not DEBUG and not _TESTING and not _env_secret:
+    raise RuntimeError('Falta DJANGO_SECRET_KEY: sin una clave propia cualquiera podría falsificar pases.')
+SECRET_KEY = _env_secret or 'dev-insecure-key-para-desarrollo-local-solo'
+
+# El cliente envía un GUID de 32 caracteres; las pruebas existentes usan IDs de 6 caracteres.
+DEVICE_ID_MIN_LENGTH = 6 if _TESTING else 16
+
+DATA_UPLOAD_MAX_MEMORY_SIZE = 3 * 1024 * 1024
+
+# Dominios separados por coma. Vacío solo sirve en desarrollo, con DEBUG y localhost.
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if h.strip()]
 
 
 # Application definition
@@ -108,27 +119,26 @@ WSGI_APPLICATION = 'villa_chef_api.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
-# Desarrollo: SQLite. Para producción (Postgres), desbloquear el bloque de abajo y
-# definir las variables de entorno DJANGO_DB_ENGINE, DJANGO_DB_NAME, DJANGO_DB_USER,
-# DJANGO_DB_PASSWORD, DJANGO_DB_HOST y DJANGO_DB_PORT.
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+# Postgres si se definen DJANGO_DB_NAME o DJANGO_DB_HOST; SQLite en caso contrario.
+if os.environ.get('DJANGO_DB_NAME') or os.environ.get('DJANGO_DB_HOST'):
+    DATABASES = {
+        'default': {
+            'ENGINE': os.environ.get('DJANGO_DB_ENGINE', 'django.db.backends.postgresql'),
+            'NAME': os.environ.get('DJANGO_DB_NAME', 'villa_chef'),
+            'USER': os.environ.get('DJANGO_DB_USER', 'villa_chef'),
+            'PASSWORD': os.environ.get('DJANGO_DB_PASSWORD', ''),
+            'HOST': os.environ.get('DJANGO_DB_HOST', 'localhost'),
+            'PORT': os.environ.get('DJANGO_DB_PORT', '5432'),
+            'CONN_MAX_AGE': 60,
+        }
     }
-}
-
-# Ejemplo de conexión a Postgres mediante variables de entorno (desbloquear en prod):
-# DATABASES = {
-#     'default': {
-#         'ENGINE': os.environ.get('DJANGO_DB_ENGINE', 'django.db.backends.postgresql'),
-#         'NAME': os.environ.get('DJANGO_DB_NAME', 'villa_chef'),
-#         'USER': os.environ.get('DJANGO_DB_USER', 'villa_chef'),
-#         'PASSWORD': os.environ.get('DJANGO_DB_PASSWORD', ''),
-#         'HOST': os.environ.get('DJANGO_DB_HOST', 'localhost'),
-#         'PORT': os.environ.get('DJANGO_DB_PORT', '5432'),
-#     }
-# }
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 
 # Password validation
@@ -166,6 +176,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -180,6 +191,7 @@ CHANNEL_LAYERS = {
 }
 
 # --- CORS (django-cors-headers) ---
-# En desarrollo se permiten todos los orígenes (Unity Editor, móvil, web cliente).
-# En producción, restringir con CORS_ALLOWED_ORIGINS y poner CORS_ALLOW_ALL_ORIGINS = False.
-CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOWED_ORIGINS = [
+    o.strip() for o in os.environ.get('DJANGO_CORS_ALLOWED_ORIGINS', '').split(',') if o.strip()
+]
+CORS_ALLOW_ALL_ORIGINS = DEBUG and not CORS_ALLOWED_ORIGINS

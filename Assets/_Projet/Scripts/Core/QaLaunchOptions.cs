@@ -48,6 +48,11 @@ namespace VillaDelChef.Core
                     jumped = true;
                     SceneManager.LoadScene(scene);
                 }
+                if (jumped && active == "02_Restaurant" && !string.IsNullOrEmpty(Arg("-qaVs")))
+                {
+                    yield return PartidaVs(dir);
+                    break;
+                }
                 if (jumped && active == "02_Restaurant" && Arg("-qaTour") == "1")
                 {
                     yield return Tour(dir);
@@ -55,6 +60,87 @@ namespace VillaDelChef.Core
                 }
             }
             Application.Quit();
+        }
+
+        /// <summary>
+        /// Juega sola una partida de Chef VS Chef. -qaVs practica | crear | entrar.
+        /// Con -qaCodigo "archivo" quien crea la sala deja ahí el código y quien entra lo lee.
+        /// </summary>
+        private static IEnumerator PartidaVs(string dir)
+        {
+            int n = 0;
+            void Foto(string name) => ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"vs_{n++:00}_{name}.png"));
+            string papel = Arg("-qaVs"), archivo = Arg("-qaCodigo");
+            Network.Modes.ChefVsChefController.QaPlaytestUnlockEnabled = true;
+            yield return new WaitForSecondsRealtime(3f);
+            TutorialManager.Instance.SkipTutorial();
+            yield return new WaitForSecondsRealtime(1f);
+            var phone = FindAnyObjectByType<PhoneUIController>(FindObjectsInactive.Include);
+            phone.TogglePhone();
+            phone.ShowMultijugador();
+            yield return new WaitForSecondsRealtime(1f);
+            Foto("telefono");
+            yield return null;
+            phone.TogglePhone();
+
+            if (papel == "practica") UI.Multiplayer.Junta3UI.Practicar();
+            else
+            {
+                UI.Multiplayer.MultiplayerLobbyUI.ShowLobby();
+                yield return new WaitForSecondsRealtime(1f);
+                Tocar("TabVs");
+                if (papel == "crear")
+                {
+                    var red = Network.MultiplayerManager.Instance;
+                    Tocar("CreateOnlineBtn");
+                    for (float t = 0f; t < 20f && string.IsNullOrEmpty(red.OnlineCode); t += Time.unscaledDeltaTime) yield return null;
+                    Debug.Log($"[QA vs] sala {(string.IsNullOrEmpty(red.OnlineCode) ? "NO creada" : "creada")}");
+                    if (!string.IsNullOrEmpty(red.OnlineCode)) File.WriteAllText(archivo, red.OnlineCode);
+                }
+                else
+                {
+                    for (float t = 0f; t < 60f && !File.Exists(archivo); t += Time.unscaledDeltaTime) yield return null;
+                    yield return new WaitForSecondsRealtime(1f);
+                    GameObject.Find("OnlineCodeInput").GetComponent<UnityEngine.UI.InputField>().text = File.ReadAllText(archivo);
+                    Foto("codigo");
+                    yield return null;
+                    Tocar("JoinOnlineBtn");
+                }
+                yield return new WaitForSecondsRealtime(0.5f);
+                Foto("sala");
+                for (float t = 0f; t < 60f && !UI.Multiplayer.Junta3UI.Abierta; t += Time.unscaledDeltaTime) yield return null;
+            }
+
+            var vs = Network.Modes.ChefVsChefController.Instance;
+            Debug.Log($"[QA vs] partida {(UI.Multiplayer.Junta3UI.Abierta ? "abierta" : "NO abierta")} como {papel}");
+            if (!UI.Multiplayer.Junta3UI.Abierta) yield break;
+            // Con la misma semilla y las mismas jugadas las ventas quedan iguales: obliga a pelear.
+            int jugadas = 0;
+            float proxima = 0f, foto = 2f, limite = Time.realtimeSinceStartup + 220f;
+            while (GameObject.Find("Junta3_Canvas/Resultado") == null && Time.realtimeSinceStartup < limite)
+            {
+                if (Time.realtimeSinceStartup > proxima)
+                {
+                    proxima = Time.realtimeSinceStartup + 1.2f;
+                    if (jugadas < 12 && UI.Multiplayer.Junta3UI.Activa != null && UI.Multiplayer.Junta3UI.Activa.JugarSola()) jugadas++;
+                    Tocar(papel == "entrar" ? "Cubrirse" : "Fuerte");
+                }
+                foto -= Time.unscaledDeltaTime;
+                if (foto <= 0f) { foto = vs.State == Network.Modes.ChefVsChefState.InMatch ? 14f : 1.1f; Foto("partida"); }
+                yield return null;
+            }
+            yield return new WaitForSecondsRealtime(1f);
+            Foto("final");
+            yield return null;
+            Debug.Log($"[QA vs] {papel}: jugadas {jugadas}, ventas {vs.LocalSalesCoins} contra {vs.OpponentSalesCoins}, desempate {vs.HayDesempate}, gana {vs.WinnerId}");
+            yield return new WaitForSecondsRealtime(1.5f);
+        }
+
+        private static void Tocar(string boton)
+        {
+            var go = GameObject.Find(boton);
+            var button = go != null ? go.GetComponent<UnityEngine.UI.Button>() : null;
+            if (button != null && button.interactable) button.onClick.Invoke();
         }
 
         /// <summary>Recorre los menús del restaurante, abre el local y deja jugar unos segundos.</summary>
@@ -118,6 +204,8 @@ namespace VillaDelChef.Core
             var orders = new Dictionary<string, float>();
             float serviceStart = Time.time, nextShot = 0f, nextTap = 0f;
             int served = 0, lost = 0;
+            var seatedSeen = new HashSet<string>();
+            bool rightSpeechSeen = false;
             void Left(Customers.CustomerController customer)
             {
                 if (!orders.TryGetValue(customer.CustomerSessionId, out float since)) return;
@@ -165,6 +253,25 @@ namespace VillaDelChef.Core
                 {
                     nextShot = Time.time + 12f;
                     yield return Step("servicio", null, 0f);
+                    // La cámara sigue al chef: mirar un momento a quien esté sentado.
+                    var camera = PlayerInput.CameraController2D.Instance;
+                    foreach (var customer in FindObjectsByType<Customers.CustomerController>(FindObjectsInactive.Exclude))
+                    {
+                        if (camera == null || customer.assignedChair == null || !seatedSeen.Add(customer.CustomerSessionId) ||
+                            Vector3.Distance(customer.transform.position, customer.assignedChair.GetSitPosition()) > 0.05f) continue;
+                        Debug.Log($"[QA servicio] SENTADO {customer.characterAppearance?.name} en {customer.assignedChair.name} giro {customer.assignedChair.rotationDegrees}");
+                        camera.SetTarget(customer.transform, true);
+                        yield return Step("sentado", null, 0.3f);
+                        if (customer != null && customer.assignedChair != null && customer.assignedChair.rotationDegrees == 270 && !rightSpeechSeen)
+                        {
+                            // El panel de comandas está de ese lado: el globo no puede quedar debajo.
+                            rightSpeechSeen = true;
+                            customer.ShowInWorldSpeech("Hola, vengo apurado: atiéndanme cuando puedan.", 1.5f);
+                            yield return Step("globo_derecha", null, 0.3f);
+                        }
+                        camera.SetTarget(player.transform, true);
+                        break;
+                    }
                 }
                 yield return null;
             }

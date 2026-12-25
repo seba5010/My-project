@@ -28,6 +28,11 @@ class TelemetryErrorsThrottle(AnonRateThrottle):
     rate = '30/min'
 
 
+class TelemetryErrorsUserThrottle(UserRateThrottle):
+    """Límite para reportes de errores de usuarios autenticados."""
+    rate = '30/min'
+
+
 def _error(code, detail, http_status=status.HTTP_400_BAD_REQUEST):
     return Response({'error': code, 'detail': detail}, status=http_status)
 
@@ -107,7 +112,7 @@ class TelemetryErrorsView(APIView):
     """POST /api/v1/telemetry/errors — público (invitados pueden reportar)."""
 
     permission_classes = [AllowAny]
-    throttle_classes = [TelemetryErrorsThrottle]
+    throttle_classes = [TelemetryErrorsThrottle, TelemetryErrorsUserThrottle]
 
     def post(self, request, *args, **kwargs):
         items, error = _extract_batch(

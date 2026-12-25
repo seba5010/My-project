@@ -418,6 +418,89 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual(expectedRefund, refundAfterReload, "El reembolso tras recargar debe ser exactamente igual.");
         }
 
+        [Test]
+        public void MesaDeCaja_QuedaEnElComedor_ConLaCajaEncima_YNoSeVende()
+        {
+            GridObject desk = build.EnsureCashDesk();
+            Assert.IsNotNull(desk, "El comedor vacío debe recibir el mesón de la caja.");
+            Assert.AreEqual(DiningLayoutPlan.CashDeskCell, desk.gridPosition);
+            Assert.AreSame(desk, build.EnsureCashDesk(), "No debe crearse un segundo mesón.");
+            Assert.AreEqual(1, build.activeFurniture.FindAll(BuildManager.IsCashDesk).Count);
+
+            Transform register = desk.transform.Find("Caja_Registradora_Restaurante");
+            Assert.IsNotNull(register, "La caja debe estar sobre su mesón.");
+            Assert.Greater(register.GetComponent<SpriteRenderer>().sortingOrder, desk.GetComponent<SpriteRenderer>().sortingOrder);
+
+            Assert.IsFalse(BuildManager.CanPurchaseFurniture(BuildManager.CashDeskID, true), "Viene incluido: no se compra.");
+            Assert.IsFalse(build.SellObject(desk), "Sin caja no hay cobro.");
+            Assert.IsFalse(build.StoreObject(desk));
+
+            SaveData save = mockSaveManager.CurrentSave;
+            build.PopulateSaveData(save);
+            build.RestoreFromSave(save);
+            build.EnsureCashDesk();
+            Assert.AreEqual(1, build.activeFurniture.FindAll(BuildManager.IsCashDesk).Count, "Recargar no debe duplicarlo.");
+            GridObject restored = build.activeFurniture.Find(BuildManager.IsCashDesk);
+            Assert.IsNotNull(restored.transform.Find("Caja_Registradora_Restaurante"));
+        }
+
+        [Test]
+        public void MesaDeCaja_SiSuLugarEstaOcupado_BuscaOtroSinTaparLaEntrada()
+        {
+            Assert.IsTrue(PlaceAt(tableWoodSO, DiningLayoutPlan.CashDeskCell));
+            GridObject desk = build.EnsureCashDesk();
+            Assert.IsNotNull(desk);
+            Assert.AreNotEqual(DiningLayoutPlan.CashDeskCell, desk.gridPosition);
+            Assert.IsTrue(DiningLayoutPlan.IsInsideDining(desk.gridPosition));
+            Assert.IsFalse(DiningLayoutPlan.EntranceThreshold.Overlaps(new RectInt(desk.gridPosition, new Vector2Int(2, 1))));
+        }
+
+        [Test]
+        public void AparatoDeMeson_SeDibujaDelanteDeSuMeson()
+        {
+            foreach (string id in new[] { "station_molino", "station_procesador", "station_microondas" })
+            {
+                var data = Resources.Load<FurnitureSO>("Furniture/" + id);
+                var go = new GameObject(id);
+                go.AddComponent<SpriteRenderer>().sortingOrder = 3; // como en la escena
+                var item = go.AddComponent<GridObject>();
+                item.Setup(data, KitchenLayoutPlan.PositionOf(id));
+                build.activeFurniture.Add(item);
+                Assert.IsTrue(build.EnsureCountertopSupport(item), id);
+                int apparatus = item.transform.Find("KitchenVisual").GetComponent<SpriteRenderer>().sortingOrder;
+                int counter = item.SurfaceHost.transform.Find("KitchenVisual").GetComponent<SpriteRenderer>().sortingOrder;
+                Assert.Greater(apparatus, counter, id + " debe quedar sobre el mesón, no detrás.");
+            }
+        }
+
+        [Test]
+        public void Sillas_RespetanLasCapasDeLaMesa_YElComensalApoyaLaCadera()
+        {
+            Vector2Int origin = new Vector2Int(12, 10);
+            Assert.IsTrue(PlaceAt(tableWoodSO, origin));
+            Assert.IsTrue(PlaceAt(chairWoodSO, origin + new Vector2Int(0, 2)));
+            Assert.IsTrue(PlaceAt(chairWoodSO, origin + new Vector2Int(0, -1)));
+            int table = grid.GetCell(origin.x, origin.y).occupyingObject.GetComponent<SpriteRenderer>().sortingOrder;
+            var north = (Chair)grid.GetCell(origin.x, origin.y + 2).occupyingObject;
+            var south = (Chair)grid.GetCell(origin.x, origin.y - 1).occupyingObject;
+            Assert.Less(north.GetComponent<SpriteRenderer>().sortingOrder, table - 1, "La silla norte va detrás del comensal.");
+            Assert.Greater(south.GetComponent<SpriteRenderer>().sortingOrder, table + 4, "El respaldo sur va delante del comensal.");
+            foreach (Chair chair in new[] { north, south })
+                Assert.Less(chair.GetSitPosition().y, chair.transform.position.y, "Los pies no van sobre el asiento.");
+        }
+
+        [Test]
+        public void MesonRepetidoEnLaMismaCasilla_SeCargaUnaSolaVez()
+        {
+            var entries = new List<PlacedFurnitureData>
+            {
+                new PlacedFurnitureData { furnitureID = "kitchen_worktop", gridX = 16, gridY = 5, instanceID = "a", surfaceSlot = -1 },
+                new PlacedFurnitureData { furnitureID = "kitchen_worktop", gridX = 16, gridY = 5, instanceID = "b", surfaceSlot = -1 },
+                new PlacedFurnitureData { furnitureID = "kitchen_worktop", gridX = 17, gridY = 1, instanceID = "c", surfaceSlot = -1 }
+            };
+            Assert.AreEqual(2, BuildManager.SanitizeFurnitureSnapshot(entries).Count);
+        }
+
         private bool PlaceAt(FurnitureSO furniture, Vector2Int origin)
         {
             build.SelectFurnitureToBuild(furniture);

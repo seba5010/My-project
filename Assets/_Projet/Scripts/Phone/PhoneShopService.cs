@@ -352,6 +352,7 @@ namespace VillaDelChef.Phone
                 message = "Falló el guardado. Se revirtió la compra en memoria; comprueba el archivo de partida.";
                 return false;
             }
+            TrimDeliveredHistory();
             SaveManager.Instance?.RequestSaveSoon("compra_tienda_directa");
             NotifyDeliveredIngredients(order);
             GameEvents.TriggerPhoneShopPurchased(requested.ingredientID, quantity);
@@ -536,6 +537,7 @@ namespace VillaDelChef.Phone
                 return false;
             }
 
+            TrimDeliveredHistory();
             SaveManager.Instance?.RequestSaveSoon("compra_tienda_carrito");
             foreach (PhoneShopOrder deliveredOrder in createdOrders) NotifyDeliveredIngredients(deliveredOrder);
             foreach (PhoneCartLine line in cartBackup)
@@ -547,6 +549,7 @@ namespace VillaDelChef.Phone
             message = mode == PhoneDeliveryMode.Directo
                 ? $"Compra confirmada: {specs.Count} productos, {units} unidades por {ChileanCurrency.Format((int)total)}. Ya están en tu inventario."
                 : $"Pedido confirmado: {specs.Count} productos, {units} unidades por {ChileanCurrency.Format((int)total)}. Recógelos en la app Paquetes del teléfono en 2 minutos.";
+            message += FrozenNotice(createdOrders.Select(o => o.itemName), createdOrders.Select(o => o.itemID));
             return true;
         }
 
@@ -572,6 +575,30 @@ namespace VillaDelChef.Phone
                     EconomyManager.Instance.RestoreCoinsSnapshot(previousCoins);
             }
             if (SaveManager.Instance != null) SaveManager.Instance.MarkDirty();
+        }
+
+        /// <summary>Entregas ya recibidas que se conservan en la partida (la pantalla muestra las últimas).</summary>
+        public const int DeliveredHistoryLimit = 30;
+
+        // Cada compra en un toque deja un registro: sin tope, el guardado crecía para siempre.
+        private void TrimDeliveredHistory()
+        {
+            List<PhoneShopOrder> orders = Data != null ? Data.phoneShopOrders : null;
+            if (orders == null) return;
+            int extra = orders.Count(o => o != null && o.status == PhoneOrderStatus.Entregado) - DeliveredHistoryLimit;
+            if (extra <= 0) return;
+            orders.RemoveAll(o => o != null && o.status == PhoneOrderStatus.Entregado && extra-- > 0);
+            SaveManager.Instance.MarkDirty();
+        }
+
+        /// <summary>Aviso de lo que llegó congelado, o texto vacío si todo se puede usar de inmediato.</summary>
+        public static string FrozenNotice(IEnumerable<string> names, IEnumerable<string> ids)
+        {
+            var frozen = names.Zip(ids, (name, id) => (name, id))
+                .Where(x => x.id != null && x.id.Contains("congelad")).Select(x => x.name).Distinct().ToList();
+            if (frozen.Count == 0) return string.Empty;
+            string list = frozen.Count <= 2 ? string.Join(" y ", frozen) : frozen.Count + " productos congelados";
+            return $" Descongela en el microondas antes de cocinar: {list}.";
         }
 
         public List<PhoneShopOrder> GetOrders()
@@ -689,6 +716,28 @@ namespace VillaDelChef.Phone
             PhoneShopOrder order = Data.phoneShopOrders.Find(o => o != null && o.status == PhoneOrderStatus.ListoParaRetirar);
             if (order == null) { message = "Aún no hay paquetes listos."; return false; }
             return TryClaim(order.orderID, out message);
+        }
+
+        /// <summary>Retira de una vez todos los paquetes que ya llegaron.</summary>
+        public bool TryClaimAllReady(out string message)
+        {
+            if (!EnsureData(out message)) return false;
+            RefreshParcelStates();
+            var ready = Data.phoneShopOrders.Where(o => o != null && o.status == PhoneOrderStatus.ListoParaRetirar).ToList();
+            if (ready.Count == 0) { message = "Aún no hay paquetes listos."; return false; }
+            var claimed = new List<PhoneShopOrder>();
+            foreach (PhoneShopOrder order in ready)
+            {
+                if (!TryClaim(order.orderID, out string problem))
+                {
+                    message = claimed.Count == 0 ? problem : $"Recibiste {claimed.Count} de {ready.Count} paquetes. {problem}";
+                    return claimed.Count > 0;
+                }
+                claimed.Add(order);
+            }
+            message = $"Recibiste {claimed.Count} paquetes; ya están en tu inventario."
+                + FrozenNotice(claimed.Select(o => o.itemName), claimed.Select(o => o.itemID));
+            return true;
         }
 
         public const int ExpressAccelerationCost = 1200;

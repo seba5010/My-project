@@ -41,7 +41,7 @@ namespace VillaDelChef.UI
         {
             get
             {
-                if (PauseMenuUI.IsPaused || AlbumUI.IsVisible) return true;
+                if (PauseMenuUI.IsPaused || AlbumUI.IsVisible || Multiplayer.Junta3UI.Abierta) return true;
 
                 InventoryUI inventory = GetExistingSingleton<InventoryUI>(ref inventoryInstanceField, "_instance");
                 if (inventory != null && inventory.IsOpen()) return true;

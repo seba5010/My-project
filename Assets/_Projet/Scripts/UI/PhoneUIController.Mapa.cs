@@ -100,7 +100,7 @@ namespace VillaDelChef.UI
             if (phoneCanvas == null || mapTab != null) return;
             mapTab = NewUIObject("MapQuickTab", phoneCanvas.transform).GetComponent<RectTransform>();
             bool isMobile = MobileTouchControlsUI.IsMobilePlatform();
-            AnchorBottomRight(mapTab, 114f, 40f, new Vector2(isMobile ? -140f : -24f, isMobile ? 102f : 94f));
+            AnchorBottomRight(mapTab, 114f, 40f, new Vector2(isMobile ? -149f : -24f, isMobile ? TabBottom : TabBottom + TabHeight + 8f));
 
             Image tabImg = mapTab.gameObject.AddComponent<Image>();
             tabImg.sprite = (LoadSprite("UI/HUD/ui_badge_pill_wood") is var spriteRef && spriteRef != null ? spriteRef

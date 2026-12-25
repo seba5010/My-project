@@ -1,0 +1,12 @@
+REGLAS: prohibido usar git, borrar archivos, instalar paquetes, abrir o ejecutar Unity, tocar arte (.png), QuestSO.cs, SaveData.cs, SaveManager.cs, formulas de precio o tiempo, ProjectSettings. No lances subagentes: trabaja tu solo. No leas claves ni archivos de sesion. Escribe codigo simple y comentarios en espanol, pocos. Proyecto: D:/escritorio/juego creado/My project (usa rutas completas).
+TAREA: modifica SOLO Assets/_Projet/Scripts/UI/Multiplayer/MultiplayerLobbyUI.cs para jugar por internet con codigo de sala, ademas del modo Wi-Fi que ya existe. Lee ese archivo entero y Assets/_Projet/Scripts/Network/MultiplayerManager.cs.
+API que ya estara disponible en MultiplayerManager (no la escribas tu, otra persona la esta haciendo):
+  public void HostOnline(MultiplayerGameMode mode); public void JoinOnline(string code, MultiplayerGameMode mode); public string OnlineCode {get;}
+  public event Action<string> OnOnlineRoomCreated;  // codigo de sala
+  public event Action<string> OnOnlineError;        // texto en espanol listo para mostrar
+1) Agrega una seccion POR INTERNET con: boton CREAR SALA CON CODIGO, campo de texto de 6 letras (mayusculas automaticas, sin espacios), boton UNIRSE. Al crear, muestra el codigo grande y legible con el texto Dile este codigo a tu amigo. Titula la parte actual EN EL MISMO WI-FI.
+2) Suscribe y desuscribe los eventos en los mismos lugares que los existentes (OnEnable/Start y OnDestroy), sin duplicar suscripciones.
+3) Todos los textos que ve el jugador en espanol claro: hoy salen Rol Client, Modo ChefVsChef, UDP broadcast, P2P, puerto 7777. Cambialos por Anfitrion/Invitado, Cooperativo, Chef VS Chef, Intercambio de recetas, y frases simples. Quita los corchetes [VS], [BLOQ] y [QA].
+4) No superponer elementos: calcula posiciones, letra minima 14, botones de minimo 44 de alto. Referencia de pantalla 1920x1080. Mantener los nombres de los campos serializados y metodos publicos porque hay tests que los usan (busca en Assets/_Projet/Scripts/Core/Editor quien usa MultiplayerLobbyUI y no lo rompas).
+5) Unity 6, C# 9. Usa UIFontHelper y los helpers que ya usa el archivo. No cambies otros archivos.
+Al final escribe Reports/L5_MP/LOBBY.md con lo que cambiaste, las coordenadas de cada elemento y lo que no pudiste comprobar.

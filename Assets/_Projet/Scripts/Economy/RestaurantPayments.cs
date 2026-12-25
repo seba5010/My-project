@@ -154,7 +154,7 @@ namespace VillaDelChef.Economy
             if (extra > 0) EconomyManager.Instance.AddCoins(extra, CoinSource.Propina);
             SaveManager.Instance.RequestSaveSoon("cobro_caja");
 
-            if (byHand && Application.isPlaying)
+            if (byHand && Application.isPlaying && isActiveAndEnabled) // el mesón puede estar moviéndose
             {
                 var floating = FloatingTextManager.Instance;
                 if (floating != null && extra > 0)
