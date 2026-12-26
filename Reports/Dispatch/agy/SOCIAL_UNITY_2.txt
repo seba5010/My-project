@@ -1,0 +1,32 @@
+MUY IMPORTANTE ANTES DE EMPEZAR: no uses la herramienta de comandos o terminal (run_command) NI UNA SOLA VEZ, ni para listar carpetas, buscar texto o ver la fecha. Esta sesion no puede pedir permisos: el primer intento la cierra y se pierde todo tu trabajo. Usa solo las herramientas de ver archivo, listar directorio, buscar en archivos, crear archivo y editar archivo. No lances subagentes. No uses git. No borres archivos. No ejecutes Unity.
+
+Eres programador de Unity 6 (C#, uGUI) en Villa del Chef. Tu entrega SOCIAL_UNITY compila y pasa las pruebas, pero la revision encontro fallas. Corrigelas con cambios chicos, sin reescribir lo que ya funciona. Lee primero villa_chef_api/SOCIAL.md y tus archivos: Assets/_Projet/Scripts/Social/SocialClient.cs, LlamadaVoz.cs, SocialModels.cs, Assets/_Projet/Scripts/UI/PhoneUIController.Amigos.cs, AvisoSocialUI.cs y Assets/_Projet/Scripts/Core/Editor/SocialEditModeTests.cs.
+
+YA EMPEZASTE esta tarea y se corto a la mitad: hay cambios tuyos en esos archivos y en Assets/_Projet/Scripts/Core/QaSocial.cs. El codigo compila. Revisa punto por punto que quedo hecho y bien, corrige lo que este a medias y haz lo que falta (como minimo las pruebas de SocialEditModeTests.cs). No dupliques metodos.
+
+FALLAS EN LA CONVERSACION (PhoneUIController.Amigos.cs)
+1. Mensajes perdidos: AlRecibirMensajeSocial solo guarda el mensaje si esa conversacion esta a la vista. Si llega con el telefono cerrado o en otra pantalla, al volver al mismo amigo no se recarga (el id cargado es el mismo) y el mensaje no aparece. Guarda el mensaje siempre que sea de la conversacion cargada en memoria, y al abrir la conversacion marca como leido lo entrante.
+2. Mezcla de conversaciones: si se abre el amigo B mientras todavia carga la pagina del amigo A, no se limpia la lista ni se pide la de B, y se ven los mensajes de A con el nombre de B. Cada carga tiene que pertenecer a un amigo: al cambiar de amigo se limpia siempre, se pide su pagina y la respuesta atrasada del otro se descarta.
+3. Borrador compartido: el texto a medio escribir para A aparece al abrir a B y se puede enviar a la persona equivocada. Guarda un borrador por amigo (diccionario por user_id).
+4. Se pierde el foco al escribir: cada mensaje, presencia o cambio de conexion reconstruye la pantalla y cierra el teclado. Si el campo del chat o el del codigo de amigo tenia el foco, despues de reconstruir hay que devolverlo con el cursor al final y sin seleccionar todo el texto.
+5. La conversacion abre arriba, en lo mas viejo. Tiene que abrir abajo, en lo mas nuevo, y bajar sola al enviar o recibir. Al cargar mensajes anteriores no debe saltar al final. Mira como maneja el scroll BeginScreen y resetScreenScroll en PhoneUIController.cs.
+6. Mensajes repetidos: si el envio falla por tiempo y el jugador pulsa ENVIAR otra vez, se crea otro client_id y el amigo puede recibirlo dos veces. Conserva el client_id mientras se reintente el mismo texto al mismo amigo.
+
+FALLAS EN LAS LLAMADAS
+7. Si el servidor responde error a call.start, LlamadaActual queda en Llamando para siempre con CallId vacio. Al recibir error en ese estado hay que terminar la llamada local y restaurar la musica.
+8. call.ended de otra llamada corta la llamada activa: sobra la condicion State distinto de Inactiva. Solo termina si el id coincide, o si estabamos Llamando con el CallId todavia vacio. Con todo inactivo no emitas nada.
+9. Si llega una llamada mientras el aviso esta suprimido (VS, apuesta, tutorial) y la supresion termina con la llamada todavia sonando, muestra la tarjeta. Hoy nunca vuelve a aparecer. Con avisos silenciados sigue sin mostrarse.
+10. Sin microfono la llamada queda muda y no se avisa. Muestra No se encontro un microfono (con tildes correctas) y deja que se escuche a la otra persona.
+
+FALTA
+11. BORRAR MI CUENTA, al final de la pantalla Amigos, con doble pulsacion igual que BLOQUEAR y un texto claro: borra perfil, amigos, mensajes y lo guardado en el servidor; la partida de este equipo no se toca. Llama a DELETE /api/v1/account con el mismo pase (ojo: no va bajo /social/). Si responde 2xx: cierra la conexion, vacia perfil, amigos, solicitudes, bloqueados, conversaciones y borradores, y muestra Cuenta borrada. No te conectes de nuevo hasta que el jugador vuelva a entrar a Amigos.
+12. Recorrido automatico para revisar, en un archivo nuevo Assets/_Projet/Scripts/Core/QaSocial.cs, encerrado completo en #if DEVELOPMENT_BUILD || UNITY_EDITOR. Lee los argumentos con el mismo metodo que usa Assets/_Projet/Scripts/Core/QaLaunchOptions.cs (Arg, Foto y -qaDir; si son privados, deja internal los que necesites y no cambies nada mas en ese archivo, salvo una linea que lo arranque). Argumentos: -qaSocial crear o -qaSocial entrar, y -qaCodigo RUTA, un archivo de texto con el codigo de amigo. Las dos copias corren a la vez contra el mismo servidor:
+ - crear: abre Amigos, espera el perfil, escribe su codigo en el archivo, espera la solicitud (hasta 60 s), saca foto, la acepta, espera un mensaje con el telefono cerrado y saca foto del aviso, abre la conversacion, saca foto, responde con un mensaje largo, y cuando llega la llamada saca foto de la tarjeta y contesta.
+ - entrar: espera el archivo, agrega el codigo, espera quedar de amigo, saca foto de la lista y del perfil, manda dos mensajes, espera la respuesta, saca foto de la conversacion, llama, espera que contesten, saca foto, habla 5 s, cuelga, bloquea al amigo y saca foto de Bloqueados.
+ - Cada paso escribe [QA social] paso tal: OK o FALLA en el registro, con tiempo limite, y nunca se queda pegado. Al final escribe [QA social] FIN y cierra el juego igual que hace -qaVs. Cuenta tambien cuantas tramas de audio se enviaron y cuantas llegaron.
+
+PRUEBAS: agrega a SocialEditModeTests.cs casos para 1, 2, 3, 6, 7, 8 y 9. Usa SOLO miembros public del juego: las pruebas no ven los internal y Unity falla al compilar.
+
+NO TOQUES: ApuestaUI, Junta3UI, MultiplayerManager, RestaurantPayments, SaveData.cs, SaveManager.cs, QuestSO.cs, el servidor, arte, .meta, escenas ni formulas. Textos en espanol con tildes y signos de apertura. En Android sigue sin pedirse el microfono (#if !UNITY_ANDROID || VILLA_LLAMADAS).
+
+Al terminar escribe en pocas lineas que cambiaste por cada numero y que no pudiste comprobar.

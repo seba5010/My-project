@@ -47,10 +47,21 @@ namespace VillaDelChef.UI
         private GameObject editOverlayGO;
         private GameObject floatingTouchAreaGO;
 
+        /// <summary>En el celular la interfaz del restaurante se dibuja un cuarto más grande: a tamaño de PC las letras medían menos de 1 mm.</summary>
+        public const float EscalaInterfazMovil = 1.25f;
+        /// <summary>Hasta cuánto puede crecer una ventana para llenar la pantalla del celular.</summary>
+        public static float MaxEscalaVentana => IsMobilePlatform() ? 1.6f : 1f;
+
+#if UNITY_STANDALONE && DEVELOPMENT_BUILD && !UNITY_EDITOR
+        private static readonly bool simularMovil = Array.IndexOf(System.Environment.GetCommandLineArgs(), "-simular-movil") >= 0;
+#endif
+
         public static bool IsMobilePlatform()
         {
 #if UNITY_EDITOR
             return simulateMobileInEditor;
+#elif UNITY_STANDALONE && DEVELOPMENT_BUILD
+            return simularMovil; // -simular-movil: revisar en el PC la interfaz del celular
 #elif UNITY_STANDALONE || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_STANDALONE_LINUX
             return false;
 #else

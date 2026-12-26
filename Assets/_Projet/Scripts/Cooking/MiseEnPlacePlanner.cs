@@ -645,10 +645,7 @@ namespace VillaDelChef.Cooking
                     yield break;
                 }
 
-                // Consumir ingredientes
-                InventoryManager.Instance.ConsumeIngredients(stage.requiredIngredients);
-
-                // Solicitar cocción
+                // Solicitar cocción (la estación descuenta los ingredientes al confirmar)
                 bool requested = actor.RequestCook(station, stage.sourceRecipe);
                 if (!requested)
                 {
@@ -662,6 +659,7 @@ namespace VillaDelChef.Cooking
                 while (elapsed < timeout)
                 {
                     if (!_planExecuting) yield break;
+                    if (station == null) yield break; // la vendieron durante la espera
                     if (station.currentState == StationState.DishReady || station.currentState == StationState.Idle)
                         break;
                     yield return new WaitForSeconds(0.5f);
@@ -705,8 +703,7 @@ namespace VillaDelChef.Cooking
                     yield break;
                 }
 
-                InventoryManager.Instance.ConsumeIngredients(craftRecipe.requiredIngredients);
-
+                // El aparato descuenta los ingredientes al confirmar.
                 bool requested = actor.RequestAppliance(appliance, operation);
                 if (!requested)
                 {
@@ -720,6 +717,7 @@ namespace VillaDelChef.Cooking
                 while (elapsed < timeout)
                 {
                     if (!_planExecuting) yield break;
+                    if (appliance == null) yield break; // lo vendieron durante la espera
                     if (appliance.State == StationState.DishReady || appliance.State == StationState.Idle)
                         break;
                     yield return new WaitForSeconds(0.5f);

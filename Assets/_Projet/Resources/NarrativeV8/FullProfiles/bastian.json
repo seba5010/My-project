@@ -57,7 +57,7 @@
     {
       "dialogue_id": "voice_bastian_arrival_03",
       "event": "arrival",
-      "text": "¿la cocina está abierta? Me dieron ganas de pasar.",
+      "text": "¿La cocina está abierta? Me dieron ganas de pasar.",
       "min_relationship": 0,
       "context_tags": [
         "restaurant"
@@ -250,7 +250,7 @@
     {
       "dialogue_id": "voice_bastian_order_05",
       "event": "order",
-      "text": "¿cuál es la especialidad que están preparando? Jaja.",
+      "text": "¿Cuál es la especialidad que están preparando? Jaja.",
       "min_relationship": 3,
       "context_tags": [
         "restaurant",
@@ -2301,7 +2301,7 @@
     {
       "dialogue_id": "voice_bastian_frenzy_01",
       "event": "frenzy",
-      "text": "Siii! Qué servicio! Vuela esa cocina!",
+      "text": "¡Siii! ¡Qué servicio! ¡Vuela esa cocina!",
       "min_relationship": 0,
       "context_tags": [
         "frenzy"
@@ -4510,7 +4510,7 @@
     {
       "dialogue_id": "voice_bastian_phone_chat_reply_07",
       "event": "phone_chat_reply",
-      "text": "¿te refieres a la receta o a la mesa reservada? Jaja.",
+      "text": "¿Te refieres a la receta o a la mesa reservada? Jaja.",
       "min_relationship": 0,
       "context_tags": [
         "phone",

@@ -15,6 +15,8 @@ namespace VillaDelChef.UI
         private Canvas canvas;
         private RectTransform root;
         private RectTransform topBar;
+        /// <summary>Píxeles que tapa la barra superior; los globos del comedor se quedan debajo.</summary>
+        public static float HeaderPixels { get; private set; } = 82f;
         private RectTransform levelPanel;
         private RectTransform moneyPanel;
         private Text reputationCaption;
@@ -43,6 +45,9 @@ namespace VillaDelChef.UI
             canvas = GetComponentInParent<Canvas>();
             if (canvas == null) canvas = GetComponent<Canvas>();
             if (hud == null || root == null || canvas == null || canvas.renderMode == RenderMode.WorldSpace) return;
+            var scaler = MobileTouchControlsUI.IsMobilePlatform() ? canvas.rootCanvas.GetComponent<CanvasScaler>() : null;
+            if (scaler != null && scaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize && scaler.referenceResolution.y > 1000f)
+                scaler.referenceResolution /= MobileTouchControlsUI.EscalaInterfazMovil;
 
             wood = Resources.Load<Sprite>("UI/HUD/ui_topbar_wood_plaque");
             pill = (Resources.Load<Sprite>("UI/HUD/ui_badge_pill_wood") is var spriteRef && spriteRef != null ? spriteRef
@@ -63,6 +68,7 @@ namespace VillaDelChef.UI
             if (hud.xpText != null) hud.xpText.transform.SetParent(levelPanel, false);
             levelIcon = NewIcon("LevelIcon", levelPanel, "UI/Icons/ui_icon_star_3d");
             coinIcon = NewIcon("PesoIcon", moneyPanel, "UI/Icons/ui_icon_coin_3d");
+            coinIcon.sprite = VillaDelChef.Economy.DineroChileno.Icono;
             reputationIcon = NewIcon("ReputationIcon", moneyPanel, "UI/Icons/ui_icon_heart_3d");
             reputationCaption = NewText("ReputationCaption", moneyPanel, "Reputación");
 
@@ -116,12 +122,19 @@ namespace VillaDelChef.UI
             const float margin = 12f;
             const float gap = 8f;
             float scale = Mathf.Max(0.01f, canvas.scaleFactor);
-            unitsPerPixel = 1f / scale;
-            float pauseReserve = lastPauseReserve = PauseMenuUI.PauseReservePixels(scale);
-            float minSingleRowWidth = margin * 2 + 160f + 230f + 436f + 205f + pauseReserve + gap * 4;
             bool isMobile = MobileTouchControlsUI.IsMobilePlatform();
+            // Las medidas de abajo son de una pantalla de 720 de alto. En una más fina se agrandan:
+            // con píxeles fijos, en un celular de 1080 los botones quedaban de 3 mm.
+            float k = DesignScale(width, height, isMobile);
+            width /= k;
+            height /= k;
+            unitsPerPixel = k / scale;
+            lastPauseReserve = PauseMenuUI.PauseReservePixels(scale);
+            float pauseReserve = lastPauseReserve / k;
+            float minSingleRowWidth = margin * 2 + 160f + 230f + 436f + 205f + pauseReserve + gap * 4;
             bool stacked = width < 1100f || width < height || (isMobile && width < minSingleRowWidth);
             float headerHeight = stacked ? 140f : 82f;
+            HeaderPixels = headerHeight * k;
 
             Place(topBar, 0, 0, width, headerHeight);
             Skin(topBar, wood, Color.white);
@@ -162,6 +175,14 @@ namespace VillaDelChef.UI
             RestaurantOperatingState phase = RestaurantOperatingManager.Instance != null
                 ? RestaurantOperatingManager.Instance.State : RestaurantOperatingState.Closed;
             ApplyOperatingPhase(phase);
+        }
+
+        internal static float DesignScale(float width, float height, bool isMobile)
+        {
+            if (width < height) return 1f; // el juego es horizontal; de pie se conserva la disposición apilada
+            // En PC la barra se queda igual hasta 1080; 1275 es el ancho mínimo para que los botones queden centrados.
+            float k = isMobile ? Mathf.Min(height / 600f, width / 1275f) : Mathf.Min(height / 1080f, width / 1920f);
+            return Mathf.Max(1f, k);
         }
 
         private void LayoutAuxiliaryWidgets(float headerHeight, bool stacked)
@@ -314,7 +335,7 @@ namespace VillaDelChef.UI
                 // Preserve the authored bevels, grain and rivets at their physical pixel size.
                 if (sprite != null)
                     image.pixelsPerUnitMultiplier = canvas.referencePixelsPerUnit / Mathf.Max(1f, sprite.pixelsPerUnit)
-                        * Mathf.Max(0.01f, canvas.scaleFactor);
+                        / Mathf.Max(0.01f, unitsPerPixel);
                 image.raycastTarget = true;
                 Shadow shadow = image.GetComponent<Shadow>();
                 if (shadow == null) shadow = image.gameObject.AddComponent<Shadow>();
@@ -343,7 +364,7 @@ namespace VillaDelChef.UI
             text.resizeTextForBestFit = false;
             text.alignment = alignment;
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
-            text.verticalOverflow = VerticalWrapMode.Truncate;
+            text.verticalOverflow = VerticalWrapMode.Overflow; // recortado, el texto desaparece si no cabe por un píxel
             text.raycastTarget = false;
         }
 
@@ -378,7 +399,7 @@ namespace VillaDelChef.UI
             image.color = color;
             if (sprite != null)
                 image.pixelsPerUnitMultiplier = canvas.referencePixelsPerUnit / Mathf.Max(1f, sprite.pixelsPerUnit)
-                    * Mathf.Max(0.01f, canvas.scaleFactor) * 2f;
+                    / Mathf.Max(0.01f, unitsPerPixel) * 2f;
         }
 
         private void Adopt(Text label, RectTransform parent)

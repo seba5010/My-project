@@ -9,9 +9,10 @@ Quedan expuestas bajo ``/api/v1/public/``:
 
 from django.urls import path
 
-from .views import CharactersView, LeaderboardView, SummaryView
+from .views import CharactersView, LeaderboardView, ProgressLevelView, SummaryView
 
 urlpatterns = [
+    path('progress/level', ProgressLevelView.as_view(), name='progress-level'),
     path('public/leaderboard', LeaderboardView.as_view(), name='public-leaderboard'),
     path('public/leaderboard/', LeaderboardView.as_view(), name='public-leaderboard-slash'),
     path('public/characters', CharactersView.as_view(), name='public-characters'),

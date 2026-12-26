@@ -24,5 +24,7 @@ urlpatterns = [
     path('api/v1/', include('saves.urls')),
     path('api/v1/', include('telemetry.urls')),
     path('api/v1/', include('progress.urls')),
+    path('api/v1/', include('matches.urls')),
+    path('api/v1/social/', include('social.urls')),
     path('', include('web.urls')),
 ]

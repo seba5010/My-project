@@ -2,6 +2,16 @@
 
 La programación quedó detenida para formatear el PC. Este documento dice qué guardar, cómo dejar el PC listo y qué falta hacer, en orden.
 
+
+## 0. Estado al 25-dic a las 23:45
+El código compila sin errores. La última prueba completa (pasada 191) dio 3.155 pasadas, 0 fallas y 9 sin ejecutar.
+- **En curso:** pasada 192, compilación y recorrido `movil2` en modo celular. En la 192 falla `DineroChileno_EveryCoinAndBillHasItsOwnDrawing` hasta que estén los billetes.
+- **Dibujos de pelea (Antigravity, cuota desde las 03:27):** orden Diego Serena, Sebas, Mario, Belial y el resto, primero todos en negro. `Reports/Dispatch/arte/cadena_pelea.py 6 0` sigue sola hasta terminar. Regla: comparar cada lámina con la ilustración original (`pelea_arte/ref`) y rechazarla si no es fiel. Medida aprobada: Conny, Camilo y Seba.
+- **Billetes:** orden `Reports/Dispatch/agy/DINERO_3.txt`; se instalan con `empaqueta_dinero.py`. Mostrar al dueño antes.
+- **Hojas negras arregladas en 11 personajes** con `recorta_uniformes.py`; las anteriores están en `Reports/Dispatch/arte/uniformes_negros/antes`.
+- **Pendiente de arte:** uniformes blancos dañados de Diego Serena, Erin, Mario y Mati; Juan con camisa gris al levantar cajas; Luis, Nikol y Yisus (Codex, 26-dic 19:33).
+- **Partida larga (camp3):** terminada, sin pérdidas al continuar ni al reabrir.
+
 ## 1. Antes de formatear
 
 - [ ] Copiar la carpeta completa `D:\escritorio\juego creado\My project` a un disco externo. GitHub no tiene los respaldos, las conversaciones ni las fotos de la ciudad.
@@ -29,6 +39,8 @@ py -3.10 -m venv .venv
 
 El módulo de Rust `salas_rs` se compila aparte con `cargo build --release` en `villa_chef_api/salas_rs`. El archivo `salas_rs.dll` que resulta se copia como `.venv\Lib\site-packages\salas_rs.pyd`. En este PC maturin fallaba con "Acceso denegado", y hubo que usar la copia de `llvm-ar.exe` de Unity como `dlltool.exe`. Si se conserva el disco D, Rust sigue en `D:\herramientas\rust`.
 
+**Hecho tras el formateo (2026-12-25):** Python 3.10.11 está en `D:\Python310` (con Pillow y numpy), `.venv` ya apunta ahí y Rust sigue en `D:\herramientas\rust`. Para `cargo` hay que definir `RUSTUP_HOME`, `CARGO_HOME` y `PYO3_PYTHON=D:/Python310/python.exe`, y agregar `cargo\bin` y `llvm` al PATH.
+
 Para iniciar el servidor de prueba: `$env:DEBUG="1"; .\.venv\Scripts\python.exe manage.py runserver`. Sin `DEBUG` exige `DJANGO_SECRET_KEY`.
 
 ## 3. Cómo quedó el juego
@@ -38,9 +50,10 @@ Para iniciar el servidor de prueba: `$env:DEBUG="1"; .\.venv\Scripts\python.exe 
 | Restaurante, último build comprobado | Pasada 176: 3.078 pruebas buenas y 3 fallidas de 3.090. El recorrido automático sirvió 6 clientes y no perdió ninguno. Las 3 fallas se corrigieron después, sin repetir la pasada. |
 | Código actual | Compila sin errores para editor, PC y Android. **No se ha abierto en Unity ni jugado.** |
 | Panel de objetivo, botón del teléfono y música nuevos | Puestos, sin revisar en pantalla. |
-| Chef VS Chef (junta 3 y pelea) | Programado, sin probar. Sigue cerrado al público. |
+| Chef VS Chef (junta 3 y pelea) | Programado y jugado solo en el juego compilado. Pelea en tiempo real con combos, interfaz propia (barra de vida en forma de sartén), escenario, público y efectos. Probada también por red, con apuesta de monto libre entre dos personas. Sigue cerrado al público. |
+| Banco 5010 | Cuenta de ahorro en el teléfono: 1 % por día trabajado, hasta $500.000. La sucursal con depósito a plazo y préstamos queda para la ciudad. |
 | Multijugador por internet | Pantalla de salas con código, programada y sin probar. |
-| Servidor Django y Rust | Rust: 12 de 12 pruebas. Django: 73 de 75; las 2 fallas eran comprobaciones mal escritas, se corrigieron y las 6 de partidas pasaron. Falta repetir las 75 juntas. |
+| Servidor Django y Rust | Rust: 15 de 15 pruebas. Django: 84 de 84. Guarda los resultados del VS, tiene ranking, borra cuentas y registra el nivel. Probado con dos jugadores conectados por red (2026-12-25). |
 
 ## 4. Qué hacer, en orden
 
@@ -51,19 +64,15 @@ Para iniciar el servidor de prueba: `$env:DEBUG="1"; .\.venv\Scripts\python.exe 
 4. Copiar el build bueno a `D:\escritorio\Villa del Chef`.
 
 ### B. Terminar Chef VS Chef y el multijugador
-1. Partida contra la máquina, sola, con el build de desarrollo:
-   `VillaDelChef.exe -qaDir "D:\tmp\vs1" -qaScene 02_Restaurant -qaNoIntro 1 -qaVs practica`
-2. Partida entre dos copias con el servidor encendido. En las dos, además de lo anterior:
-   - primera: `-qaVs crear -qaCodigo "D:\tmp\sala.txt"`
-   - segunda: otra carpeta en `-qaDir`, `-equipo 2 -qaVs entrar -qaCodigo "D:\tmp\sala.txt"`
-   - Borrar `sala.txt` antes de empezar. Las dos juegan igual para forzar el empate y la pelea.
-   - En `player.log`, las líneas `[QA vs]` deben mostrar ventas cruzadas iguales y un solo ganador.
+1. Con el build de desarrollo listo y Unity cerrado: `powershell -File Reports/Dispatch/vs_auto.ps1 -name vs1`. Juega sola una partida contra la máquina y otra entre dos copias con el servidor local.
+2. Las carpetas de `-qaDir` y `-qaCodigo` tienen que estar dentro del proyecto: lo que se ejecuta desde esta carpeta corre con permisos bajos y no puede escribir afuera. En `player.log`, las líneas `[QA vs]` deben mostrar ventas cruzadas iguales, un solo ganador y el récord que manda el servidor.
 3. Revisar en las capturas `vs_*` el tablero, la pelea y la sala.
+   Con `-apuesta 7500` las dos copias apuestan solas; `graba_vs.ps1` graba una partida para video y `video de introduccion/tiktok_peleas/guion.py` arma el TikTok.
 4. Para probar a mano: `VillaDelChef.exe -probar-vs`, teléfono, Multijugador, "ACTIVAR PRUEBA VS".
 5. Para jugar de verdad por internet falta contratar un servidor y poner su dirección. Decide el dueño.
-6. Hojas de pelea por chef (Codex): guardia, golpe rápido, golpe fuerte, cubrirse, recibir, caer y ganar. Mientras tanto usa las poses que ya existen.
+6. Cuadros de pelea por chef: los dibuja Antigravity con `Reports/Dispatch/arte/cadena_pelea.py` (retoma sola lo que falte). Quedan en `Reports/Dispatch/pelea_arte/hojas`; se miran y se pasan al juego con `empaqueta_pelea.py`. Cada personaje lleva 5 imágenes: 2 de negro, 2 de blanco y 1 de caminar con los dos trajes. Van listos Camilo, Conny y Seba en negro, de 32. La hoja de caminar se guarda como `id_paso`; la primera (Camilo) hay que mirarla y copiarla a `pelea_arte/guia/poses_3.jpg` para que la cola pida las demás. La interfaz se arma con `interfaz_pelea.py` y se instala con `pasa_interfaz.py`.
 
-Reglas acordadas: 90 segundos, gana quien vende más. Si la diferencia es de 5 % o menos, pelean a puños. El plan completo está en el capítulo 66 del Documento Maestro.
+Reglas acordadas: 3 rondas. Las 2 primeras son de conectar 3, de 90 segundos cada una, y gana la ronda quien vende más (5 % o menos de diferencia: nadie la gana). Si quedan iguales, la tercera es la pelea: rompen los tableros, aparece el VS y pelean en tiempo real con pad y botones (60 segundos o nocaut), nunca por turnos. Controles de PC: A/D mover, W saltar, J puño, K patada, L defensa. El plan completo está en el capítulo 66 del Documento Maestro.
 
 ### C. Mapa y fotos de la ciudad
 1. Mapa v2: el script es `mapa2.py` y la imagen `_Drop_Archive/ReferenciasLocales/MAPA_LUGARES_v2.png`. Falta:

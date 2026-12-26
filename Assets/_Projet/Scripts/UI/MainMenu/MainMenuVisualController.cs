@@ -357,7 +357,8 @@ namespace VillaDelChef.UI.MainMenu
                 locationLabel.rectTransform.offsetMin = new Vector2(16, 6);
                 locationLabel.rectTransform.offsetMax = new Vector2(-16, -6);
             }
-            locationRibbon.gameObject.SetActive(true);
+            // El aviso de inicio ocupa ese lugar; la cinta aparece junto con el menú.
+            locationRibbon.gameObject.SetActive(isMenuRevealed);
             locationRibbon.sizeDelta = new Vector2(400f, 38f);
             locationRibbon.anchoredPosition = new Vector2(0f, 24f);
             if (locationLabel != null)

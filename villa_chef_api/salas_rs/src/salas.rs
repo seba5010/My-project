@@ -16,9 +16,31 @@ const MAX_SALAS: usize = 5_000;
 const TTL_ESPERA: f64 = 600.0;
 const TTL_INACTIVA: f64 = 1_800.0;
 const INTERVALO_LIMPIEZA: f64 = 30.0;
+const MAX_VENTAS: i64 = 100_000_000;
+/// Dos rondas de tablero de 90 s; un resultado mucho antes no salió de jugarlas.
+const MIN_PARTIDA: f64 = 150.0;
+/// Igual que `ChefVsChefController.RondasDeTablero`; la tercera ronda es la pelea.
+const RONDAS: usize = 2;
 
 /// (jugador que lo recibe, mensaje JSON)
 pub type Envios = Vec<(String, String)>;
+
+/// Chef VS Chef terminado, con el mismo resultado según los dos equipos.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Resultado {
+    pub ganador: String,
+    pub perdedor: String,
+    pub ventas_ganador: i64,
+    pub ventas_perdedor: i64,
+    pub pelea: bool,
+}
+
+/// Lo que cada equipo dice que pasó.
+struct Reporte {
+    mias: Vec<i64>,
+    suyas: Vec<i64>,
+    gane: bool,
+}
 
 #[derive(Deserialize)]
 struct Mensaje {
@@ -31,6 +53,12 @@ struct Mensaje {
     name: String,
     #[serde(default)]
     d: String,
+    #[serde(default)]
+    mine: Vec<i64>,
+    #[serde(default)]
+    theirs: Vec<i64>,
+    #[serde(default)]
+    won: bool,
     #[serde(default = "version_actual")]
     v: i64,
 }
@@ -45,6 +73,10 @@ struct Sala {
     nombre_anfitrion: String,
     invitado: Option<String>,
     ultima_actividad: f64,
+    /// Cuándo entró el segundo chef.
+    inicio: f64,
+    reporte_anfitrion: Option<Reporte>,
+    reporte_invitado: Option<Reporte>,
 }
 
 struct Jugador {
@@ -58,6 +90,7 @@ pub struct Salas {
     jugadores: HashMap<String, Jugador>,
     ultima_limpieza: Option<f64>,
     max_salas: usize,
+    resultados: Vec<Resultado>,
 }
 
 impl Default for Salas {
@@ -67,6 +100,7 @@ impl Default for Salas {
             jugadores: HashMap::new(),
             ultima_limpieza: None,
             max_salas: MAX_SALAS,
+            resultados: Vec::new(),
         }
     }
 }
@@ -82,6 +116,11 @@ impl Salas {
 
     pub fn total(&self) -> usize {
         self.salas.len()
+    }
+
+    /// Entrega las partidas terminadas desde la última vez, para guardarlas.
+    pub fn sacar_resultados(&mut self) -> Vec<Resultado> {
+        std::mem::take(&mut self.resultados)
     }
 
     /// Cierra salas vencidas y borra contadores huérfanos de jugadores sin sala.
@@ -172,6 +211,7 @@ impl Salas {
                 self.tocar_sala(yo, ahora);
                 a(yo, json!({"t": "pong"}))
             }
+            "result" => self.reportar(yo, &m, ahora),
             "leave" => self.dejar_sala(yo),
             _ => error(yo, "dato_invalido", "No se entendió el mensaje."),
         };
@@ -212,6 +252,9 @@ impl Salas {
                 nombre_anfitrion: limpiar_nombre(&m.name),
                 invitado: None,
                 ultima_actividad: ahora,
+                inicio: ahora,
+                reporte_anfitrion: None,
+                reporte_invitado: None,
             },
         );
         self.asignar(yo, Some(codigo));
@@ -252,6 +295,7 @@ impl Salas {
         }
         sala.invitado = Some(yo.to_owned());
         sala.ultima_actividad = ahora;
+        sala.inicio = ahora;
         let envios = vec![
             (
                 yo.to_owned(),
@@ -263,6 +307,55 @@ impl Salas {
             ),
         ];
         self.asignar(yo, Some(codigo));
+        envios
+    }
+
+    /// Cada equipo cuenta el final una sola vez. Solo vale si los dos dicen lo mismo y se cumplen las reglas.
+    fn reportar(&mut self, yo: &str, m: &Mensaje, ahora: f64) -> Envios {
+        self.tocar_sala(yo, ahora);
+        let codigo = self.jugadores.get(yo).and_then(|j| j.sala.as_deref());
+        let Some(sala) = codigo.and_then(|c| self.salas.get_mut(c)) else {
+            return error(yo, "sin_sala", "No estás en ninguna sala.");
+        };
+        let Some(invitado) = sala.invitado.clone() else {
+            return error(yo, "sin_sala", "Todavía no hay otro chef en la sala.");
+        };
+        let valida = |v: &[i64]| v.len() == RONDAS && v.iter().all(|x| (0..=MAX_VENTAS).contains(x));
+        if sala.modo != "ChefVsChef"
+            || ahora - sala.inicio < MIN_PARTIDA
+            || !valida(&m.mine)
+            || !valida(&m.theirs)
+        {
+            return error(yo, "resultado_invalido", "Ese resultado no se puede guardar.");
+        }
+        let mio = if sala.anfitrion == yo { &mut sala.reporte_anfitrion } else { &mut sala.reporte_invitado };
+        if mio.is_some() {
+            return Vec::new();
+        }
+        *mio = Some(Reporte { mias: m.mine.clone(), suyas: m.theirs.clone(), gane: m.won });
+
+        let (Some(a), Some(b)) = (&sala.reporte_anfitrion, &sala.reporte_invitado) else {
+            return Vec::new();
+        };
+        let ventaja = ventaja_en_rondas(&a.mias, &b.mias);
+        let pelea = ventaja == 0;
+        let coinciden = a.mias == b.suyas && a.suyas == b.mias && a.gane != b.gane;
+        if coinciden && (pelea || a.gane == (ventaja > 0)) {
+            let (suma_a, suma_b) = (a.mias.iter().sum(), b.mias.iter().sum());
+            let anfitrion = (sala.anfitrion.clone(), suma_a);
+            let (gana, pierde) = if a.gane { (anfitrion, (invitado, suma_b)) } else { ((invitado, suma_b), anfitrion) };
+            self.resultados.push(Resultado {
+                ganador: gana.0,
+                perdedor: pierde.0,
+                ventas_ganador: gana.1,
+                ventas_perdedor: pierde.1,
+                pelea,
+            });
+            return Vec::new();
+        }
+        let anfitrion = sala.anfitrion.clone();
+        let mut envios = error(&anfitrion, "resultado_distinto", "Los dos equipos no coinciden en el resultado.");
+        envios.extend(error(&invitado, "resultado_distinto", "Los dos equipos no coinciden en el resultado."));
         envios
     }
 
@@ -316,6 +409,16 @@ impl Salas {
             jugador.sala = sala;
         }
     }
+}
+
+/// Rondas de tablero que ganó `a` menos las que ganó `b`.
+fn ventaja_en_rondas(a: &[i64], b: &[i64]) -> i64 {
+    a.iter().zip(b).filter(|(x, y)| !es_empate(**x, **y)).map(|(x, y)| (x - y).signum()).sum()
+}
+
+/// Misma regla que `ChefVsChefController.EsEmpate`: 5 % o menos de diferencia.
+fn es_empate(a: i64, b: i64) -> bool {
+    (a - b).abs() * 20 <= a.max(b)
 }
 
 fn a(quien: &str, mensaje: Value) -> Envios {
@@ -522,5 +625,82 @@ mod pruebas {
         let r = entrar(&mut s, "beto", &formateado);
         assert_eq!(leer(&r, 0).1["t"], "joined");
         assert_eq!(leer(&r, 0).1["code"], codigo);
+    }
+
+    fn reportar(s: &mut Salas, quien: &str, mias: [i64; 2], suyas: [i64; 2], gane: bool, ahora: f64) -> Envios {
+        s.recibir(quien, &json!({"t": "result", "mine": mias, "theirs": suyas, "won": gane}).to_string(), ahora)
+    }
+
+    fn sala_con_dos() -> Salas {
+        let mut s = Salas::default();
+        let codigo = crear(&mut s);
+        entrar(&mut s, "beto", &codigo);
+        s
+    }
+
+    #[test]
+    fn resultado_igual_en_los_dos_equipos_se_guarda_una_vez() {
+        let mut s = sala_con_dos();
+        assert!(reportar(&mut s, "ana", [9000, 4000], [5000, 1000], true, 190.0).is_empty());
+        assert!(s.sacar_resultados().is_empty(), "falta la palabra de Beto");
+        assert!(reportar(&mut s, "beto", [5000, 1000], [9000, 4000], false, 191.0).is_empty());
+        reportar(&mut s, "beto", [5000, 1000], [9000, 4000], false, 192.0);
+        assert_eq!(
+            s.sacar_resultados(),
+            [Resultado {
+                ganador: "ana".into(),
+                perdedor: "beto".into(),
+                ventas_ganador: 13000,
+                ventas_perdedor: 6000,
+                pelea: false
+            }]
+        );
+        assert!(s.sacar_resultados().is_empty());
+    }
+
+    #[test]
+    fn uno_a_uno_lo_decide_la_pelea() {
+        // Ana vendió mucho más en total, pero ganaron una ronda cada uno.
+        let mut s = sala_con_dos();
+        reportar(&mut s, "ana", [9000, 1000], [1000, 2000], false, 220.0);
+        reportar(&mut s, "beto", [1000, 2000], [9000, 1000], true, 220.0);
+        let r = s.sacar_resultados();
+        assert_eq!((r[0].ganador.as_str(), r[0].ventas_ganador, r[0].pelea), ("beto", 3000, true));
+    }
+
+    #[test]
+    fn ventaja_se_cuenta_por_rondas_y_la_pareja_no_suma() {
+        assert_eq!(ventaja_en_rondas(&[9000, 4000], &[5000, 1000]), 2);
+        assert_eq!(ventaja_en_rondas(&[9000, 1000], &[1000, 4000]), 0);
+        assert_eq!(ventaja_en_rondas(&[1000, 100_000], &[500, 104_000]), 1, "la segunda fue pareja");
+        assert_eq!(ventaja_en_rondas(&[0, 0], &[0, 0]), 0);
+        assert!(!es_empate(1000, 949) && es_empate(1000, 950));
+    }
+
+    #[test]
+    fn resultados_tramposos_no_se_guardan() {
+        // Cada uno dice que ganó.
+        let mut s = sala_con_dos();
+        reportar(&mut s, "ana", [9000, 9000], [5000, 5000], true, 190.0);
+        let r = reportar(&mut s, "beto", [5000, 5000], [9000, 9000], true, 190.0);
+        assert_eq!(leer(&r, 0).1["err"], "resultado_distinto");
+        assert_eq!(leer(&r, 1).0, "beto");
+        // Las ventas no calzan.
+        let mut s2 = sala_con_dos();
+        reportar(&mut s2, "ana", [9000, 9000], [5000, 5000], true, 190.0);
+        reportar(&mut s2, "beto", [8000, 5000], [9000, 9000], false, 190.0);
+        // Gana quien perdió las dos rondas.
+        let mut s3 = sala_con_dos();
+        reportar(&mut s3, "ana", [1000, 1000], [9000, 9000], true, 190.0);
+        reportar(&mut s3, "beto", [9000, 9000], [1000, 1000], false, 190.0);
+        assert!(s.sacar_resultados().is_empty() && s2.sacar_resultados().is_empty() && s3.sacar_resultados().is_empty());
+        // Demasiado pronto, ventas imposibles, rondas de menos y sin sala.
+        let mut s4 = sala_con_dos();
+        for (ventas, ahora) in [(9000, 92.0), (-1, 190.0), (MAX_VENTAS + 1, 190.0)] {
+            assert_eq!(leer(&reportar(&mut s4, "ana", [ventas, 0], [0, 0], true, ahora), 0).1["err"], "resultado_invalido");
+        }
+        let corto = s4.recibir("ana", r#"{"t":"result","mine":[5],"theirs":[1],"won":true}"#, 190.0);
+        assert_eq!(leer(&corto, 0).1["err"], "resultado_invalido");
+        assert_eq!(leer(&reportar(&mut s4, "caro", [1, 1], [0, 0], true, 190.0), 0).1["err"], "sin_sala");
     }
 }

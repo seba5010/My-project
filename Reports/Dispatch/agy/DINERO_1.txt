@@ -1,0 +1,30 @@
+Eres el dibujante de pixel art del juego de cocina Villa del Chef. El dueño encontró muy feas las monedas actuales y pide monedas y billetes con sabor chileno. Dibuja DESDE CERO con generate_image exactamente 2 imágenes, una después de la otra. Nada de código ni recortes.
+Mira antes con tu visión, solo para el nivel de detalle y el estilo cálido: D:\escritorio\juego creado\My project\Assets\_Projet\Art\Food\InUse\PreparedDishes\rec_completo_italiano.png
+
+ES DINERO DE JUEGO: se inspira en los colores y tamaños chilenos, pero NO copia los billetes reales. Prohibido: retratos de personas, nombres de bancos, escudos oficiales, firmas, números de serie, marcas de agua y cualquier texto aparte del número. Tampoco busques ni uses fotos de billetes reales.
+
+REGLAS DE LAS DOS IMÁGENES: cuadrada (1:1), 2 columnas x 3 filas = 6 dibujos grandes, bien separados, centrados en su celda, sin tocarse ni cortarse, sin líneas de cuadrícula, sin etiquetas, fondo magenta liso #FF00FF, sin sombra en el piso ni resplandor magenta. Pixel art premium de juego cozy: píxeles nítidos y visibles, contorno oscuro, 5 a 8 tonos por material, luz desde arriba a la izquierda, volumen, bisel y brillos. Los números tienen que leerse perfecto incluso cuando el dibujo se achique a 64 píxeles: grandes, gruesos y con buen contraste.
+
+IMAGEN 1 (ImageName: dinero_monedas). Las tres primeras de frente, redondas:
+1 moneda de 10: la más chica, entera dorada (latón), borde liso, un 10 grande en relieve entre dos ramitas de laurel.
+2 moneda de 100: bimetálica, ANILLO DORADO y CENTRO PLATEADO, un 100 grande en relieve en el centro y puntitos en el anillo.
+3 moneda de 500: la más grande, bimetálica al revés, ANILLO PLATEADO y CENTRO DORADO, un 500 grande en relieve en el centro y canto estriado.
+4 pila de monedas: tres montoncitos ordenados que mezclan los tres tipos de moneda, vista tres cuartos.
+5 puñado de monedas sueltas de los tres tipos, vista tres cuartos.
+6 bolsita de género café atada con cordel, abierta, con monedas de los tres tipos asomando.
+
+IMAGEN 2 (ImageName: dinero_billetes). Los cuatro primeros horizontales, de frente, proporción 2 de ancho por 1 de alto, todos del mismo tamaño, esquinas apenas redondeadas, marco fino de grecas, el número grande a la izquierda y el animal a la derecha sobre un paisaje simple:
+1 billete de 1000: VERDE, un guanaco y montañas con forma de torres.
+2 billete de 5000: ROJO rosado, un búho tucúquere y palmas chilenas.
+3 billete de 10000: AZUL, un cóndor con las alas abiertas y montañas nevadas.
+4 billete de 20000: NARANJO, un flamenco parado en un salar.
+5 fajo de billetes: varios billetes verdes, azules y naranjos apilados con una cinta de papel crema al medio, vista tres cuartos.
+6 abanico con un billete de cada color (verde, rojo, azul y naranjo).
+Los números son exactamente 1000, 5000, 10000 y 20000, sin puntos ni signo peso, con la cantidad correcta de ceros.
+
+Revisa cada resultado con tu visión: 6 dibujos, números correctos y legibles, colores correctos, sin textos inventados, sin cortes, fondo limpio. La cuota de imágenes es corta: repite cada imagen UNA sola vez y SOLO si un número está mal escrito, falta un dibujo o hay retratos o texto. Si aparece falta de cuota (429) detente y anota cuándo se restablece.
+Al terminar escribe D:\escritorio\juego creado\My project\Reports\Dispatch\dinero_arte\INDICE_DINERO.md con una línea por imagen elegida:
+dinero_monedas | ruta absoluta del archivo | OK o el defecto que tenga
+dinero_billetes | ruta absoluta del archivo | OK o el defecto que tenga
+
+PROHIBIDO: usar git, borrar archivos, instalar paquetes, abrir Unity, ejecutar comandos de consola, tocar la carpeta Assets o cualquier archivo que no sea ese índice y tu entrada de la bitácora.

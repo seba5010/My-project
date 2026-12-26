@@ -55,7 +55,7 @@
     {
       "dialogue_id": "voice_erin_arrival_03",
       "event": "arrival",
-      "text": "Wena, la cocina está abierta? Me dieron ganas de pasar, o no?",
+      "text": "Wena, ¿la cocina está abierta? Me dieron ganas de pasar, o no?",
       "min_relationship": 0,
       "context_tags": [
         "restaurant"
@@ -210,7 +210,7 @@
     {
       "dialogue_id": "voice_erin_order_03",
       "event": "order",
-      "text": "¿hay una porción más pequeña para la once?",
+      "text": "¿Hay una porción más pequeña para la once?",
       "min_relationship": 0,
       "context_tags": [
         "restaurant",
@@ -471,7 +471,7 @@
     {
       "dialogue_id": "voice_erin_waiting_60_09",
       "event": "waiting_60",
-      "text": "¿cuánto falta para completar la barra? Mientras tanto, me quedo en la mesa.",
+      "text": "¿Cuánto falta para completar la barra? Mientras tanto, me quedo en la mesa.",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -487,7 +487,7 @@
     {
       "dialogue_id": "voice_erin_waiting_60_10",
       "event": "waiting_60",
-      "text": "¿cuánto falta para completar la barra? Con eso me entretengo mientras espero.",
+      "text": "¿Cuánto falta para completar la barra? Con eso me entretengo mientras espero.",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -519,7 +519,7 @@
     {
       "dialogue_id": "voice_erin_waiting_30_02",
       "event": "waiting_30",
-      "text": "¿mi comanda sigue en la lista de pendientes? xd.",
+      "text": "¿Mi comanda sigue en la lista de pendientes? xd.",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -637,7 +637,7 @@
     {
       "dialogue_id": "voice_erin_waiting_30_09",
       "event": "waiting_30",
-      "text": "Cuánto falta para completar la barra? Podrías revisar mi número de pedido?",
+      "text": "¿Cuánto falta para completar la barra? ¿Podrías revisar mi número de pedido?",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -653,7 +653,7 @@
     {
       "dialogue_id": "voice_erin_waiting_30_10",
       "event": "waiting_30",
-      "text": "¿cuánto falta para completar la barra? Ojalá no se nos pase el tiempo.",
+      "text": "¿Cuánto falta para completar la barra? Ojalá no se nos pase el tiempo.",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -803,7 +803,7 @@
     {
       "dialogue_id": "voice_erin_waiting_10_09",
       "event": "waiting_10",
-      "text": "¿cuánto falta para completar la barra? Estoy a punto de irme, así que avísame.",
+      "text": "¿Cuánto falta para completar la barra? Estoy a punto de irme, así que avísame.",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -819,7 +819,7 @@
     {
       "dialogue_id": "voice_erin_waiting_10_10",
       "event": "waiting_10",
-      "text": "¿cuánto falta para completar la barra? Quedan pocos segundos para decidir.",
+      "text": "¿Cuánto falta para completar la barra? Quedan pocos segundos para decidir.",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -2268,7 +2268,7 @@
     {
       "dialogue_id": "voice_erin_frenzy_02",
       "event": "frenzy",
-      "text": "Mira cómo se mueve esa cocina, está a toda velocidad!",
+      "text": "¡Mira cómo se mueve esa cocina, está a toda velocidad!",
       "min_relationship": 0,
       "context_tags": [
         "frenzy"
@@ -2979,7 +2979,7 @@
     {
       "dialogue_id": "voice_erin_recipe_discovered_07",
       "event": "recipe_discovered",
-      "text": "¿viste el dibujo del ingrediente que aparece ahí?",
+      "text": "¿Viste el dibujo del ingrediente que aparece ahí?",
       "min_relationship": 0,
       "context_tags": [
         "recipe",

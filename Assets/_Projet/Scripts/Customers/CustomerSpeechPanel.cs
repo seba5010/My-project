@@ -14,8 +14,9 @@ namespace VillaDelChef.Customers
         public const string ObjectName = "NarrativeDialogueText";
         private const int CharsPerLine = 28;
         private const float PaddingX = 0.36f, PaddingY = 0.26f;
-        /// <summary>Franja superior de la pantalla ocupada por la barra del HUD (80 de 1080 píxeles).</summary>
-        private const float HudShare = 0.085f;
+        /// <summary>Lo que el autor anotó como guion («Vecina: «Hola»») se muestra como lo diría el cliente.</summary>
+        private static readonly System.Text.RegularExpressions.Regex Script =
+            new System.Text.RegularExpressions.Regex(@"^\s*(?:Cliente|Clienta|Vecina|Vecino)\s*:\s*«(.+)»\.?\s*$");
 
         private static Sprite backSprite;
         private TextMesh label;
@@ -76,7 +77,7 @@ namespace VillaDelChef.Customers
         public void Show(string text, int sortingLayer, int order)
         {
             gameObject.SetActive(true);
-            label.text = Wrap(text, CharsPerLine);
+            label.text = Wrap(SoloLoDicho(text), CharsPerLine);
             Sort(sortingLayer, order);
 
             float scale = 1f / Mathf.Max(0.0001f, Mathf.Abs(transform.parent.lossyScale.y));
@@ -84,6 +85,12 @@ namespace VillaDelChef.Customers
             Vector2 bounds = labelRenderer.bounds.size;
             size = new Vector2(Mathf.Max(0.8f, bounds.x + PaddingX), Mathf.Max(0.5f, bounds.y + PaddingY));
             back.size = size;
+        }
+
+        public static string SoloLoDicho(string text)
+        {
+            var match = Script.Match(text ?? "");
+            return match.Success ? match.Groups[1].Value : text ?? "";
         }
 
         public void Sort(int sortingLayer, int order)
@@ -140,7 +147,9 @@ namespace VillaDelChef.Customers
             Vector3 eye = camera.transform.position;
             if (Mathf.Abs(anchor.x - eye.x) > halfWidth || Mathf.Abs(anchor.y - eye.y) > halfHeight) return centre;
             float roomX = Mathf.Max(0f, halfWidth - half.x - 0.1f);
-            float top = eye.y + halfHeight * (1f - 2f * HudShare) - half.y;
+            // La barra superior mide píxeles fijos: en pantallas bajas ocupa más parte de la cámara.
+            float hud = Mathf.Clamp(UI.RestaurantHUDPresentation.HeaderPixels / Mathf.Max(1f, camera.pixelHeight), 0.085f, 0.3f);
+            float top = eye.y + halfHeight * (1f - 2f * hud) - half.y - 0.05f;
             float bottom = eye.y - halfHeight + half.y + 0.1f;
             centre.x = Mathf.Clamp(centre.x, eye.x - roomX, eye.x + roomX);
             centre.y = Mathf.Max(bottom, Mathf.Min(centre.y, top));

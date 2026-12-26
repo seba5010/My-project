@@ -135,3 +135,27 @@ class ProgressPublicAPITests(TestCase):
         self.assertEqual(response.status_code, 200)
         payload = str(response.data)
         self.assertNotIn('@', payload)
+
+
+class ProgressLevelTests(TestCase):
+    DATOS = {'level': 4, 'xp': 120, 'reputation': 30, 'day': 6, 'character_id': 'camilo'}
+
+    def setUp(self):
+        self.client = APIClient()
+        self.user = get_user_model().objects.create_user(username='nivel')
+
+    def test_exige_sesion(self):
+        self.assertEqual(self.client.post('/api/v1/progress/level', self.DATOS, format='json').status_code, 401)
+
+    def test_guarda_el_nivel_y_aparece_en_el_ranking(self):
+        self.client.force_authenticate(self.user)
+        self.assertEqual(self.client.post('/api/v1/progress/level', self.DATOS, format='json').status_code, 201)
+        top = self.client.get('/api/v1/public/leaderboard').json()['top']
+        self.assertEqual((top[0]['user_id'], top[0]['level']), (self.user.pk, 4))
+
+    def test_rechaza_valores_imposibles(self):
+        self.client.force_authenticate(self.user)
+        for malo in ({'level': 51}, {'level': 0}, {'xp': -1}, {'character_id': '<script>'}):
+            r = self.client.post('/api/v1/progress/level', {**self.DATOS, **malo}, format='json')
+            self.assertEqual(r.status_code, 400, malo)
+        self.assertFalse(Progress.objects.filter(user=self.user).exists())

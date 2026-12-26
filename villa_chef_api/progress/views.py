@@ -14,8 +14,10 @@ from django.db.models import Count, Max, OuterRef, Subquery
 from django.utils import timezone
 from datetime import timedelta
 
-from rest_framework.permissions import AllowAny
+from rest_framework import serializers, status
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
 
 from .models import Progress
@@ -162,3 +164,32 @@ class SummaryView(APIView):
             'top_character_id': top['character_id'] if top else '',
             'top_character_count': top['count'] if top else 0,
         })
+
+
+class ProgressLevelThrottle(UserRateThrottle):
+    scope = 'progress_level'
+    rate = '20/min'
+
+
+class ProgressLevelSerializer(serializers.Serializer):
+    """Los topes frenan valores imposibles; el servidor no puede comprobar el resto."""
+
+    level = serializers.IntegerField(min_value=1, max_value=50)
+    xp = serializers.IntegerField(min_value=0, max_value=1_000_000_000)
+    reputation = serializers.IntegerField(min_value=0, max_value=1_000_000)
+    day = serializers.IntegerField(min_value=1, max_value=100_000)
+    character_id = serializers.RegexField(r'^[a-z0-9_]{0,64}$', required=False, default='', allow_blank=True)
+
+
+class ProgressLevelView(APIView):
+    """POST /api/v1/progress/level: anota el nivel de quien juega. La hora la pone el servidor."""
+
+    permission_classes = [IsAuthenticated]
+    throttle_classes = [ProgressLevelThrottle]
+
+    def post(self, request):
+        datos = ProgressLevelSerializer(data=request.data)
+        if not datos.is_valid():
+            return Response({'error': 'invalid_payload', 'detail': datos.errors}, status=status.HTTP_400_BAD_REQUEST)
+        Progress.objects.create(user=request.user, reached_at=timezone.now(), **datos.validated_data)
+        return Response(status=status.HTTP_201_CREATED)

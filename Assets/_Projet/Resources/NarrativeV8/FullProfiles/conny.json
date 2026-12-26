@@ -4218,7 +4218,7 @@
     {
       "dialogue_id": "voice_conny_market_01",
       "event": "market",
-      "text": "Y la cebolla? La compraste ya?",
+      "text": "¿Y la cebolla? ¿La compraste ya?",
       "min_relationship": 0,
       "context_tags": [
         "market"

@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.Network;
 using VillaDelChef.Network.Modes;
+using VillaDelChef.Network.Transport;
+using VillaDelChef.Social;
 using VillaDelChef.UI.MainMenu;
 using VillaDelChef.UI.Multiplayer;
 
@@ -12,6 +14,17 @@ namespace VillaDelChef.UI
         public void ShowMultijugador()
         {
             BeginScreen(View.Multijugador, "MULTIJUGADOR");
+
+            if (BackendConfig.HayServidor)
+            {
+                int unread = SocialClient.ExistingInstance != null ? SocialClient.ExistingInstance.TotalNoLeidos : 0;
+                string desc = unread > 0
+                    ? $"Tienes {unread} aviso{(unread == 1 ? "" : "s")} sin leer. Escribe, llama o agrega otros chefs."
+                    : "Agrega otros chefs con su código, chatea y llama por voz.";
+                AddMultiplayerActionCard("AmigosCard", "AMIGOS", desc,
+                    unread > 0 ? $"ABRIR AMIGOS ({unread})" : "ABRIR AMIGOS",
+                    EmeraldGreen, ShowAmigos);
+            }
 
             MultiplayerManager mgr = MultiplayerManager.Instance;
             bool connected = mgr != null && mgr.IsConnected;

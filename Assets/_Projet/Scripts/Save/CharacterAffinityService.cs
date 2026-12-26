@@ -383,6 +383,7 @@ namespace VillaDelChef.Save
                             ShowAffinityBubble(mA, mB, newScore, 3);
                         }
                     }
+                    break; // un plato suma una sola vez por pareja, aunque les guste a varios
                 }
             }
         }

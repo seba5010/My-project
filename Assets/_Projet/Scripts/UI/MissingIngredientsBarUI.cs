@@ -61,6 +61,16 @@ namespace VillaDelChef.UI
             Show(OrderShopping.Current, Time.unscaledTime);
         }
 
+        private static readonly Vector3[] Corners = new Vector3[4];
+
+        /// <summary>Lo que ocupa la franja en píxeles, o vacío si no está a la vista. La guía de la cocina se sube para no taparla.</summary>
+        public static Rect VisibleArea()
+        {
+            if (Instance == null || Instance.panel == null || !Instance.panel.activeInHierarchy) return default;
+            ((RectTransform)Instance.panel.transform).GetWorldCorners(Corners);
+            return Rect.MinMaxRect(Corners[0].x, Corners[0].y, Corners[2].x, Corners[2].y);
+        }
+
         /// <summary>Aplica una lista; pública para poder probar la franja sin una partida.</summary>
         public void Show(OrderShopping.Plan next, float now)
         {

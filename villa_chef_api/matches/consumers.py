@@ -2,13 +2,21 @@
 
 import asyncio
 from collections import deque
+import json
+import logging
 import time
 from urllib.parse import parse_qs
 
 import salas_rs
+from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncWebsocketConsumer
+from django.db import DatabaseError, transaction
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import AccessToken
+
+from .models import Match, MatchPlayer, record_for
+
+logger = logging.getLogger(__name__)
 
 SIN_PASE = 4401
 SERVIDOR_LLENO = 1013
@@ -61,13 +69,39 @@ async def _repartir(envios):
             pass
 
 
+@database_sync_to_async
+def _guardar(ganador, perdedor, ventas_ganador, ventas_perdedor, pelea):
+    """Guarda la partida y devuelve el récord de cada uno."""
+    with transaction.atomic():
+        partida = Match.objects.create(fight=pelea)
+        MatchPlayer.objects.create(match=partida, user_id=ganador, sales=ventas_ganador, won=True)
+        MatchPlayer.objects.create(match=partida, user_id=perdedor, sales=ventas_perdedor, won=False)
+    return record_for(ganador), record_for(perdedor)
+
+
+async def _guardar_resultados():
+    for gana, pierde, ventas_gana, ventas_pierde, pelea in _salas.resultados():
+        a, b = _conexiones.get(gana), _conexiones.get(pierde)
+        if a is None or b is None or a._usuario == b._usuario:
+            continue  # jugar contra uno mismo no suma
+        try:
+            records = await _guardar(a._usuario, b._usuario, ventas_gana, ventas_pierde, pelea)
+        except DatabaseError:
+            logger.exception('No se pudo guardar una partida')
+            continue
+        await _repartir([
+            (quien, json.dumps({'t': 'final', **record}))
+            for quien, record in zip((gana, pierde), records)
+        ])
+
+
 class MatchConsumer(AsyncWebsocketConsumer):
     async def connect(self):
         token = parse_qs(self.scope['query_string'].decode('ascii', 'ignore')).get('token', [''])[0]
         await self.accept()
         try:
-            AccessToken(token)
-        except TokenError:
+            self._usuario = int(AccessToken(token)['user_id'])
+        except (TokenError, KeyError, ValueError):
             await self.close(code=SIN_PASE)
             return
         if len(_conexiones) >= MAX_CONEXIONES:
@@ -96,6 +130,7 @@ class MatchConsumer(AsyncWebsocketConsumer):
     async def receive(self, text_data=None, bytes_data=None):
         if text_data is not None and _conexiones.get(self.channel_name) is self:
             await _repartir(_salas.recibir(self.channel_name, text_data, time.monotonic()))
+            await _guardar_resultados()
 
     async def disconnect(self, code):
         if _conexiones.get(self.channel_name) is self:

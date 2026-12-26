@@ -16,7 +16,7 @@ MonoBehaviour:
   title: "\xA1Especialidad de la Casa!"
   description: "Sirve 5 hamburguesas a los clientes para complacer al p\xFAblico."
   questType: 0
-  icon: {fileID: 21300000, guid: d4ae69bc8ec416b419741d145d64ed5e, type: 3}
+  icon: {fileID: 21300000, guid: cfaf451b7a374b828b98e44215acd2bf, type: 3}
   targetID: rec_completo_italiano
   requiredAmount: 5
   rewardCoins: 200

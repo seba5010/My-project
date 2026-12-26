@@ -1,0 +1,25 @@
+Eres el dibujante de pixel art del juego de cocina Villa del Chef. El dueño RECHAZÓ los billetes con animales. Ahora quiere billetes PROPIOS del juego que se INTUYAN chilenos al primer vistazo (mismos colores, forma, distribución y aire de prócer), pero con un diseño distinto al real: los personajes son inventados y los adornos son de cocina. Dibuja DESDE CERO con generate_image UNA sola imagen (ImageName: dinero_billetes_v3). Es dinero de adorno para un videojuego, se verá a 160 píxeles de ancho. No busques ni uses fotos de billetes reales.
+Pasa como referencia de ESTILO de pixel art (nitidez, contorno y brillo) D:\escritorio\juego creado\My project\Reports\Dispatch\dinero_arte\dinero_monedas_1798250935308.jpg ; no copies de ahí las monedas.
+
+IMAGEN: cuadrada (1:1), 2 columnas x 3 filas = 6 dibujos grandes, bien separados, centrados en su celda, sin tocarse ni cortarse, sin líneas de cuadrícula ni etiquetas, fondo magenta liso #FF00FF, sin sombra en el piso ni resplandor magenta. Pixel art premium: píxeles nítidos, contorno oscuro fino, 5 a 8 tonos por color.
+
+Los cuatro primeros son billetes horizontales vistos de frente, planos, de 2 de ancho por 1 de alto, los cuatro del MISMO tamaño y con la MISMA distribución:
+- fondo muy claro del color del billete, casi blanco a la derecha; una franja superior derecha y una franja inferior del color fuerte con rayitas diagonales finas;
+- arriba a la IZQUIERDA el número grande, grueso y oscuro; abajo a la DERECHA el mismo número, grande, en blanco con borde oscuro;
+- al centro izquierda un copihue (la flor nacional de Chile, campana colgante) de líneas finas, dentro de medio plato redondo con borde de puntitos;
+- al centro derecha, GRANDE, ocupando casi todo el alto, el retrato de un prócer INVENTADO de la cocina chilena, del siglo XIX: cabeza y hombros, mirada digna, en caricatura amable estilo cozy, dibujado como grabado de un solo color (los tonos del billete). No debe ser el retrato de ninguna persona real;
+- a la izquierda abajo un sello pequeño y redondo con un gorro de chef.
+1 billete de 1000, VERDE LIMA con toque amarillo: joven de pelo oscuro abundante y bigote fino, chaqueta de chef antigua de cuello alto con botones dobles; a la derecha una ventanita cuadrada clara con una cuchara de palo.
+2 billete de 5000, ROSADO ROJIZO: señora mayor de pelo blanco recogido en un moño, rostro sereno, chal tejido y delantal; a la derecha una ventanita con una paila de greda.
+3 billete de 10000, AZUL celeste: hombre de frente amplia y barba larga y tupida, chaqueta de chef de gala con charreteras; a la derecha una ventanita con un pescado.
+4 billete de 20000, NARANJO ladrillo con sepia: hombre mayor de pelo canoso y patillas, rostro afeitado, pañuelo de chef al cuello; a la derecha una ventanita con una espiga de trigo.
+5 fajo: billetes de 10000 azules apilados, vista tres cuartos, con el retrato barbudo visible en el de arriba y una cinta de papel crema.
+6 abanico: un billete verde, uno rosado, uno azul y uno naranjo abiertos como naipes, con sus números y retratos.
+Los números son exactamente 1000, 5000, 10000 y 20000, sin puntos ni signo peso, con la cantidad correcta de ceros, y se leen perfecto a 160 píxeles de ancho.
+No pongas firmas, números de serie, nombre de banco ni ningún otro texto.
+
+Revisa el resultado con tu visión: 6 dibujos, números correctos, los cuatro retratos claros, colores correctos, sin cortes, fondo limpio. La cuota es corta: repite UNA sola vez y SOLO si un número está mal, falta un dibujo o falta un retrato. Si aparece falta de cuota (429) detente y anota cuándo se restablece.
+Al terminar agrega a D:\escritorio\juego creado\My project\Reports\Dispatch\dinero_arte\INDICE_DINERO.md la línea:
+dinero_billetes_v3 | ruta absoluta del archivo | OK o el defecto que tenga
+
+PROHIBIDO: usar git, borrar archivos, instalar paquetes, abrir Unity, ejecutar comandos de consola, tocar la carpeta Assets o cualquier archivo que no sea ese índice y tu entrada de la bitácora.

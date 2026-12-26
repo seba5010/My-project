@@ -3027,3 +3027,336 @@ Tests:
 **Sin comprobar.** Nada de esto se abrió en Unity: faltan la pasada 177, las capturas y la partida entre dos equipos.
 
 **Subido a GitHub** por pedido del dueño. Respaldo privado, fuera de git, en `Respaldo_PC_2026-12-25/`.
+
+### 2026-12-25 - Claude (Opus 5.6): VS POR INTERNET, RESULTADOS Y RANKING -> PROBADO EN SERVIDOR, FALTA EN UNITY
+- Entorno tras el formateo: Python 3.10.11 en `D:\Python310`, `.venv` del servidor reparado, Rust en `D:\herramientas\rust`.
+- `villa_chef_api/salas_rs/src/salas.rs`, `lib.rs`: mensaje `result`; solo vale si los dos equipos dicen lo mismo, pasaron 60 s y gana quien vendió más (o hubo empate de 5 % o menos). 15 de 15 pruebas.
+- `villa_chef_api/matches/`: modelos `Match` y `MatchPlayer` con migración, `public/vs-leaderboard`, `matches/me`. `accounts`: `DELETE account`. `progress`: `POST progress/level`. `telemetry`: cada límite con su propio contador. 84 de 84 pruebas y una partida completa con dos clientes de red reales.
+- Unity: `OnlineRelayTransport.EnviarResultado`, `MultiplayerManager.ReportarResultadoVs`, `Junta3UI` muestra ganadas y perdidas. `EsEmpate` usa enteros para dar lo mismo que el servidor. Compila con 0 errores; falta la pasada 177.
+- `Reports/Dispatch/vs_auto.ps1`: partida automática contra la máquina y entre dos copias. Ojo: lo que se ejecuta desde la carpeta del proyecto corre con permisos bajos y no escribe afuera.
+- Pendiente: `villa_chef_api/SOCIAL.md` es el contrato de amigos, mensajes y llamadas. El servidor lo programa Antigravity (`Reports/Dispatch/agy/SOCIAL_BACK.txt`).
+
+### 2026-12-25 - Antigravity (Gemini Hydrogen Medium): SOCIAL_BACK -> ENTREGADA_PARA_REVISION
+- **Archivos creados:** `villa_chef_api/social/__init__.py`, `apps.py`, `migrations/__init__.py`, `models.py`, `admin.py`, `serializers.py`, `services.py`, `views.py`, `urls.py`, `consumers.py`, `routing.py`, `tests.py`.
+- **Archivos editados:** `villa_chef_api/villa_chef_api/settings.py` (`'social'` en `INSTALLED_APPS`), `villa_chef_api/villa_chef_api/urls.py` (`include('social.urls')`), `villa_chef_api/villa_chef_api/asgi.py` (rutas `ws/social/`), `villa_chef_api/README_BACKEND.md` (fila en la tabla).
+- **Qué se hizo:** Implementación completa de la app `social` según `villa_chef_api/SOCIAL.md`: modelos (`SocialProfile`, `Friendship`, `FriendRequest`, `Block`, `Message`, `Report`), lógica en `services.py` con `transaction.atomic` y manejo de `IntegrityError`, sanitización de texto (control y dirección bidi), consulta agrupada O(1) en `friends`, throttles DRF por scope, admin de `Report` sin registrar mensajes privados, `SocialConsumer` con presencia y avisos vía `channel_layer` + `transaction.on_commit`, máquina de estados `CallManager` con temporizadores de 30 s y 60 min y reenvío binario directo de audio (máx. 2048 B, 60 fps).
+- **Supuestos:** Nombre inicial por defecto `Chef-{user_id:04d}` al crear `SocialProfile` por primera vez; al aceptar una llamada en una de varias conexiones, las demás conexiones del mismo usuario reciben `call.ended` con `reason="ocupado"`.
+- **Pendientes:** Generar la migración `0001` (`python manage.py makemigrations social`) y ejecutar la suite de pruebas (`python manage.py test social`), ya que esta sesión no contó con consola.
+- **Tests:** Escritos en `villa_chef_api/social/tests.py` (`SocialApiTests`, `CallManagerUnitTests`, `SocialWebSocketTests`), sin ejecutar por falta de consola.
+
+
+### 2026-12-25 - Claude (Opus 5.6): REVISIÓN DEL SERVIDOR SOCIAL DE ANTIGRAVITY -> APROBADO CON CORRECCIONES
+- `villa_chef_api/social/` cumple `SOCIAL.md`. Corregido: solo se bloquea o reporta a alguien conocido (antes se podían averiguar nombres probando números), tope de llamadas y mensajes por WebSocket, números gigantes ya no dan error 500, los saltos de línea separan palabras.
+- 12 de 12 pruebas y una llamada real entre dos conexiones: 150 de 150 tramas de voz.
+- Siguiente: `Reports/Dispatch/agy/SOCIAL_UNITY.txt`, cuando termine la pasada 177.
+
+
+### 2026-12-25 - Antigravity (Gemini Hydrogen Medium): PRUEBA_PELEA_ARTE_CAMILO -> ENTREGADA_PARA_REVISION
+
+Files touched:
+- `Reports/Dispatch/pelea_arte/INDICE_PRUEBA.md` (NUEVO): índice de la prueba con rutas absolutas de las 2 hojas generadas (`camilo_negro_1` y `camilo_negro_2`), intentos usados (1+1=2 de 4), defectos observados con honestidad y confirmación de ausencia de error 429.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+What was done:
+- Revisión visual de la referencia `Reports/Dispatch/pelea_arte/ref/camilo_negro.png`.
+- Generación secuencial (una después de la otra, vía subagente `image-generator` / `generate_image`) de las 2 hojas cuadradas 4x3 (12 poses cada una) de Camilo con uniforme negro sobre fondo `#FF00FF`, guardadas en la carpeta de artefactos (`C:\Users\seba5\.gemini\antigravity-cli\brain\da452e89-b866-4818-86ae-370b51803547\camilo_negro_1_1798231021675.jpg` y `camilo_negro_moves_sheet_v3_1798231139588.jpg`).
+- Inspección visual de ambas hojas sin detectar fallos graves (ni extremidades de más, ni dobles caras, ni recortes, ni falta de poses), por lo que se usó 1 intento por imagen (2 de 4 en total).
+- No se usó `git`, no se borraron archivos, no se ejecutaron comandos de consola ni Python, y no se modificó `Assets/` salvo esta entrada al final de `AI_SESSION_LOG.md`.
+
+Supuestos:
+- En `Assets/_Projet/Documentation/PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no figura tarjeta explícita para esta prueba de arte de pelea; se utiliza el identificador `PRUEBA_PELEA_ARTE_CAMILO`.
+- El subagente `image-generator` (`generate_image`) guarda automáticamente en formato `.jpg` dentro del directorio de artefactos, lo cual queda documentado en `INDICE_PRUEBA.md`.
+
+Pendientes:
+- Revisión visual por parte del dueño y eventual conversión/recorte a `.png` sin pérdida si aprueba el estilo de esta prueba.
+
+Tests:
+- Unity EditMode/PlayMode: `NOT_RUN` (prohibición explícita de ejecutar comandos o abrir Unity).
+- Inspección visual directa de ambas hojas generadas: `PASS` con observaciones menores documentadas en `INDICE_PRUEBA.md`.
+
+
+### 2026-12-25 - Claude: pelea en tiempo real con combos y cuadros dibujados
+
+- `PeleaLogica.cs`: agacharse, correr, barrida, gancho, remate giratorio, golpes encadenados, máximo tres en el aire, desgaste del daño y rival que arma combos. Vida 150.
+- `Junta3UI.Combate.cs`, `ControlesPelea.cs`, `Junta3Chef.cs`, `VsPresentacion.cs`: poses nuevas, ayuda de combos en pantalla, cámara que sigue a los chefs y arena más arriba con el pad táctil.
+- Hoja de pelea: 1280x1920 con 24 poses. Antigravity las dibuja; `empaqueta_pelea.py` solo quita el fondo, corta y alinea.
+- El dueño descartó los cuadros armados con recortes (`hojas_pelea.py`, no se usa) y aprobó los dibujados.
+- Pruebas: ver la pasada 179.
+
+
+### 2026-12-25 - Antigravity (Gemini Hydrogen Medium): PELEA_ARTE_L1 -> DETENIDO_POR_CUOTA_429
+
+Files touched:
+- `Reports/Dispatch/pelea_arte/INDICE_L1.md` (NUEVO): índice con las 6 hojas generadas (`conny_negro_1`, `conny_negro_2`, `mario_negro_1`, `mario_negro_2`, `seba_negro_1`, `seba_negro_2`), sus rutas absolutas, estado/defectos y el detalle del error de cuota 429.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+What was done:
+- Revisión visual de las 6 referencias de identidad en `Reports/Dispatch/pelea_arte/ref/` y de `poses_1.jpg` / `poses_2.jpg`.
+- Generación secuencial vía `image-generator` (`generate_image`) e inspección visual de:
+  - `conny_negro_1` (`OK`) y `conny_negro_2` (`OK`, v2).
+  - `mario_negro_1` (`OK`) y `mario_negro_2` (`OK`).
+  - `seba_negro_1` (`OK`) y `seba_negro_2` (poses 3–12 `OK`; poses 1–2 copiaron la guía `poses_2.jpg` en lugar del paso en guardia avanzando).
+- Al intentar regenerar `seba_negro_2` para corregir poses 1–2, `generate_image` devolvió error `429 RESOURCE_EXHAUSTED` (restablecimiento en `4h35m28s`, ~22:27 hora local `-03:00` / ~01:27Z UTC), por lo que se detuvo la tanda inmediatamente según instrucciones.
+- No se usó `git`, no se ejecutaron comandos de consola ni Unity, y no se modificó `Assets/` salvo esta entrada al final de `AI_SESSION_LOG.md`.
+
+Supuestos:
+- En `Assets/_Projet/Documentation/PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no figura tarjeta explícita para este lote de arte de pelea; se utiliza el identificador `PELEA_ARTE_L1`.
+- El subagente `image-generator` guarda las imágenes generadas en formato `.jpg` en el directorio de artefactos.
+
+Pendientes:
+- Tras restablecerse la cuota (~22:27 hora local `-03:00`), generar `andrea_negro` (`_1` y `_2`), `reinaldo_negro` (`_1` y `_2`), `jerry_negro` (`_1` y `_2`), y opcionalmente reintentar poses 1–2 de `seba_negro_2`.
+
+Tests:
+- Unity EditMode/PlayMode: `NOT_RUN` (prohibición explícita de ejecutar comandos o abrir Unity).
+- Inspección visual directa de las 6 hojas generadas: 5 `OK`, 1 con observación menor en poses 1–2 (`seba_negro_2`).
+
+
+### 2026-12-25 - Claude: interfaz nueva y efectos de la pelea de Chef VS Chef
+
+- Pedido del dueño: más efectos, rediseñar la interfaz y la barra de vida. Vio el resultado y lo aprobó ("está hermoso").
+- Piezas nuevas en `Resources/UI/VS` (24 PNG), hechas con `Reports/Dispatch/arte/interfaz_pelea.py`. No se tocó arte existente.
+- Código: `Junta3UI.Marcadores.cs` (barra sartén, reloj, combo, anuncio), `Junta3UI.Efectos.cs` (escenario, público y efectos) y `VsPiezas.cs`. Los tableros usan el mismo fondo de cocina.
+- Arreglo: por red, el rival noqueado quedaba de pie en la pantalla del que ganaba.
+- Caminar: `HojaPelea` acepta `id_traje_paso.png` (1920x320, 6 cuadros). El paso avanza según la distancia recorrida. Faltan los dibujos: los pide la cola de Antigravity.
+- Si falta un uniforme, el chef pelea con el otro que tenga dibujado.
+- Pruebas: pasada 180.
+
+
+### 2026-12-25 - Claude: apuestas del VS, cuenta de ahorro y revisión del restaurante
+
+- Apuestas (pedido del dueño, "personalizadas mejor"): `ApuestaVs.cs`, `ApuestaUI.cs` y `Junta3UI.Apuesta.cs`. Probado por red con $7.500 por lado: 265.000 pasó a 257.500 en el que perdió y a 272.500 en el que ganó.
+- Cuenta de ahorro: `BancoAhorro.cs` y la app Banco del teléfono. `SaveData` suma `bankSavings`, `bankInterestBase` y `bankInterestDay`; las partidas viejas parten en cero.
+- Restaurante: la guía de cocina se montaba sobre la franja "Falta para..."; ahora se sube. Se quitaron avisos falsos del registro (mesón con tabla integrada e hitos de la ciudad).
+- `GrabadoraQa.cs` (solo build de desarrollo) graba imagen y efectos para los videos.
+- Pruebas: 3.140 en total, 3.131 bien, 0 fallas, 9 omitidas. Jornada `tour16`: 14 clientes atendidos, ninguno perdido.
+
+
+### 2026-12-25 - Antigravity (Gemini Neon High): SOCIAL_UNITY -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/Social/SocialModels.cs` (NUEVO): clases `[Serializable]` para `JsonUtility` con los campos exactos de `villa_chef_api/SOCIAL.md` (incluyendo `@from`, perfiles, solicitudes, bloqueos, páginas de mensajes, reportes con y sin `message_id`, eventos/comandos WebSocket y estado local de llamada).
+- `Assets/_Projet/Scripts/Social/SocialClient.cs` (NUEVO): singleton bajo demanda con HTTP (`UnityWebRequest`) y WebSocket (`ClientWebSocket`) siguiendo `OnlineRelayTransport` (un envío a la vez con `SemaphoreSlim`, avisos en hilo principal vía `UnityMainThreadDispatcher`, invocación resiliente R34, cierre limpio), reconexión escalonada 2/5/15/30 s, pase de invitado compartido con renovación antes de 15 min (12 min + reintento en 401/4401), eventos `MensajeRecibido`, `SolicitudRecibida`, `AmistadCambio`, `PresenciaCambio`, `LlamadaCambio`, `NoLeidosCambio`, `Fallo` (y auxiliares `LecturaRecibida`, `AudioRecibido`, `ConexionCambio`) y operación silenciosa sin servidor.
+- `Assets/_Projet/Scripts/Social/LlamadaVoz.cs` (NUEVO): clase estática `CodecMuLaw` sin Unity (ITU-T G.711 mu-law), `BuferCircularVoz` (~120 ms de prebúfer seguro entre hilos) y `LlamadaVoz` (captura 16 kHz mono en tramas de 20 ms, reproducción por `AudioSource`, silenciar/colgar, atenuación y restauración temporal de música/radio sin ensuciar `SaveData`). Todo uso de `Microphone` queda encapsulado en `#if !UNITY_ANDROID || VILLA_LLAMADAS`.
+- `Assets/_Projet/Scripts/UI/PhoneUIController.Amigos.cs` (NUEVO): pantallas `ShowAmigos`, `ShowAmigoPerfil`, `ShowConversacion` y `ShowBloqueados` (mi código con copiar, agregar por código, solicitudes aceptar/rechazar/cancelar, lista con punto verde en línea, nivel, no leídos y último mensaje, perfil con nivel y ganadas/perdidas + `ESCRIBIR`, `LLAMAR`, `DEJAR DE SEGUIR`, `BLOQUEAR`, `REPORTAR` con doble pulsación de confirmación, burbujas con campo de 500, cargar anteriores y estado leído, opción `Silenciar avisos` en `PlayerPrefs`, barra de llamada activa y estados de carga/sin conexión/sin amigos). Textos de terceros con `supportRichText = false` y mínimo 14 pt.
+- `Assets/_Projet/Scripts/UI/AvisoSocialUI.cs` (NUEVO): tarjeta superior de 4 s (nombre y texto recortado; al tocar abre la conversación) y tarjeta de llamada entrante con `CONTESTAR`/`RECHAZAR` y timbre con SFX existente (`dish_ready`/`coin_clink`). No tapa el centro, no pausa, no bloquea toques fuera de su tarjeta y se oculta guardando como no leído durante `Junta3UI.Abierta`, `ApuestaUI.Activa != null`, tutorial o cuando los avisos están silenciados.
+- `Assets/_Projet/Scripts/Core/Editor/SocialEditModeTests.cs` (NUEVO): 6 pruebas EditMode usando únicamente miembros públicos (`MuLaw_IdaYVuelta_TieneErrorPequeno`, `Contrato_LeeTodosLosMensajesHttpYWebSocket`, `NoLeidos_SeActualizanConMensajesSolicitudesYLectura`, `AvisoSocial_SeGuardaComoNoLeidoDurantePartidaApuestaOTutorial`, `SinServidor_NoCreaConexionNiEscribeErrores`, `CodigosYUrls_SeNormalizanCorrectamente`).
+- `Assets/_Projet/Scripts/UI/PhoneUIController.cs` (EDITADO): agregados `Amigos`, `AmigoPerfil`, `Conversacion`, `Bloqueados` al final de `View`, casos de navegación y botón atrás, limpieza del foco de conversación al cerrar el teléfono, y contador de no leídos sociales en el icono de Multijugador y el badge del teléfono.
+- `Assets/_Projet/Scripts/UI/PhoneUIController.Multijugador.cs` (EDITADO): agregada tarjeta `AMIGOS` arriba, visible solo cuando `BackendConfig.HayServidor` es verdadero.
+- `Assets/_Projet/Scripts/Network/Transport/OnlineRelayTransport.cs` (EDITADO): `PedirPaseAsync` cambiado de `private` a `public` para compartirlo con `SocialClient` sin modificar su comportamiento.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Implementado el lado cliente en Unity 6 de amigos, mensajes, llamadas de voz y avisos según el contrato exacto de `villa_chef_api/SOCIAL.md`, respetando R27, R28, R32, R34, R36 y el aislamiento offline.
+- Verificada manualmente la coherencia de firmas, namespaces (`UnityEngine.Input`, `UnityEngine.Object`, `System.Environment`), usings de Unity 6 (`FindAnyObjectByType`), `supportRichText = false` en textos de otros jugadores y ausencia total de `Microphone` fuera de `#if !UNITY_ANDROID || VILLA_LLAMADAS`.
+
+**Supuestos:**
+- En `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no existe tarjeta explícita para el cliente social; se registra con el ID `SOCIAL_UNITY` indicado en la bitácora previa de revisión del backend.
+- El timbre de llamada entrante reutiliza SFX existentes (`Resources/SFX/dish_ready` con respaldo `coin_clink`), y las pantallas reutilizan los sprites ya existentes en `Resources/UI/Phone/` y `Resources/UI/Buttons/`.
+- `SocialClient.ResolveUrlBase` apunta por defecto a `BackendConfig.UrlBase` y permite simular "sin servidor" en EditMode dentro del Editor.
+
+**Pendientes:**
+- Compilar en Unity 6 (Windows y Android, verificando que el APK sin `VILLA_LLAMADAS` no incorpore `RECORD_AUDIO`) y ejecutar `SocialEditModeTests` + suite EditMode completa (esta sesión no dispuso de consola/terminal).
+- Prueba integrada en vivo contra el servidor Django (`ws/social/` y `/api/v1/social/`) con dos clientes, incluyendo llamada de voz real y QA visual de las 4 pantallas y de `AvisoSocialUI` en 16:9 y 20:9.
+- Arte opcional (Codex): ícono dedicado para la tarjeta Amigos o timbre específico si el dueño desea reemplazar los recursos existentes reutilizados.
+
+**Tests:**
+- Escritos en `Assets/_Projet/Scripts/Core/Editor/SocialEditModeTests.cs` (6 tests EditMode); `NOT_RUN` (sin consola/Unity en esta sesión).
+
+
+### 2026-12-25 - Antigravity (Gemini): SOCIAL_UNITY -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados (revisión y correcciones 1 a 12 + pruebas):**
+- `Assets/_Projet/Scripts/Social/SocialClient.cs` (EDITADO): `BorrarCuentaAsync` (`DELETE /api/v1/account` con limpieza de estado y bloqueo de reconexión `CuentaBorradaEnSesion`), contadores de tramas de audio (`TramasAudioEnviadas`/`TramasAudioRecibidas`), `EnviarHttpOverride` para pruebas EditMode (sin abrir WebSocket real cuando está activo), corrección de `error` en `call.start` cuando `LlamadaActual` está en `Llamando` sin `CallId`, y filtro estricto de `call.ended` por id o `Llamando` sin id (sin emitir si está inactiva).
+- `Assets/_Projet/Scripts/Social/LlamadaVoz.cs` (EDITADO): aviso `MensajeSinMicrofono` ("No se encontró un micrófono.") y bandera `SinMicrofono` manteniendo la recepción/reproducción de voz del otro jugador cuando no hay micrófono, manteniendo `#if !UNITY_ANDROID || VILLA_LLAMADAS` y guarda explícita de nulidad en `SocialClient.ExistingInstance`.
+- `Assets/_Projet/Scripts/UI/PhoneUIController.Amigos.cs` (EDITADO): guardado en memoria de mensajes recibidos para la conversación cargada aunque el teléfono esté cerrado y marcado como leído al reabrir; recarga aislada por amigo con secuencia `_socialChatCargaSeq` descartando respuestas atrasadas; borradores por `user_id` con dueño de input `_socialChatInputOwnerId` para evitar fugas entre amigos; restauración de foco al final sin selección tras reconstrucciones; scroll abajo al abrir/enviar/recibir sin saltar al cargar mensajes anteriores; conservación de `client_id` por amigo y texto mientras se reintenta un envío fallido; sección `BORRAR MI CUENTA` al final de Amigos con doble pulsación y reinicio al salir de la pantalla; refresco de la barra de llamada al detectar falta de micrófono.
+- `Assets/_Projet/Scripts/UI/PhoneUIController.cs` (EDITADO): soporte `scrollScreenToBottom` en `LateUpdate`/`BeginScreen`, restauración de foco social en `LateUpdate`, cancelación al cambiar vista o cerrar el teléfono, y refresco de `ShowConversacion` al reabrir el teléfono con `TogglePhone()` en una conversación activa.
+- `Assets/_Projet/Scripts/UI/AvisoSocialUI.cs` (EDITADO): `ActualizarVisibilidadAvisos()` y `SupresionTemporalForzada` para mostrar la tarjeta de llamada entrante si la supresión termina mientras aún suena (respetando `Silenciados`), aviso superior de falta de micrófono cuando el teléfono está cerrado, respeto a `CuentaBorradaEnSesion` al cargar escena y guarda explícita de nulidad en `SocialClient.ExistingInstance`.
+- `Assets/_Projet/Scripts/Core/QaSocial.cs` (NUEVO/EDITADO): recorrido automático `-qaSocial crear|entrar -qaCodigo RUTA -qaDir CARPETA` bajo `#if DEVELOPMENT_BUILD || UNITY_EDITOR` con reintento de perfil/conexión, verificación de texto enviado, capturas, registro `[QA social] paso ...: OK/FALLA`, conteo de tramas de audio y cierre `[QA social] FIN`.
+- `Assets/_Projet/Scripts/Core/QaLaunchOptions.cs` (EDITADO): `Arg` como `internal` y arranque de `QaSocial.Ejecutar(dir)` cuando `-qaSocial` está presente.
+- `Assets/_Projet/Scripts/Core/Editor/SocialEditModeTests.cs` (EDITADO): agregadas 7 pruebas EditMode usando exclusivamente miembros `public` para los casos 1, 2, 3, 6, 7, 8 y 9 (`Caso1_MensajeConTelefonoCerrado_SeGuardaYSeMarcaLeidoAlAbrir`, `Caso2_CambiarDeAmigoMientrasCarga_LimpiaYDescartaRespuestaAtrasada`, `Caso3_BorradorDeChat_SeGuardaPorAmigoYNoSeComparte`, `Caso6_ReintentarMismoMensaje_ReutilizaClientIdYLoRenuevaTrasExito`, `Caso7_ErrorEnCallStart_TerminaLlamadaLocalYRestauraMusica`, `Caso8_CallEndedDeOtraLlamada_NoCortaLlamadaActivaYNadaSiInactiva`, `Caso9_LlamadaSuprimida_ApareceAlTerminarSupresionYNoSiSilenciada`).
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Revisados punto por punto los 12 ítems sobre los cambios parciales ya presentes en el árbol; corregidos los casos borde restantes (fuga de borrador/nombre de respaldo al saltar de amigo A a B vía `AbrirConversacionSocial`, refresco al reabrir con `TogglePhone()`, desarmado de doble pulsación de borrado al salir de Amigos, guardia contra WebSocket real durante pruebas con `EnviarHttpOverride`, actualización inmediata de barra sin micrófono, resiliencia de `QaSocial` y guardas explícitas de `UnityEngine.Object`) y escritas las 7 pruebas EditMode faltantes.
+- Sin tocar archivos prohibidos (`ApuestaUI`, `Junta3UI`, `MultiplayerManager`, `RestaurantPayments`, `SaveData.cs`, `SaveManager.cs`, `QuestSO.cs`, servidor, arte, `.meta`, escenas ni fórmulas) y sin usar terminal, Unity ni git.
+
+**Supuestos:**
+- En `Caso2_CambiarDeAmigoMientrasCarga_LimpiaYDescartaRespuestaAtrasada` se suspende temporalmente `SynchronizationContext.Current` dentro de `try/finally` para que las continuaciones de `TaskCompletionSource` corran de forma determinista y síncrona en EditMode.
+- Los tests EditMode solo acceden a miembros `public` de `SocialClient`, `LlamadaVoz`, `PhoneUIController`, `AvisoSocialUI` y `AudioManager`.
+
+**Pendientes:**
+- Compilar en Unity 6 (Editor, PC y Android sin `VILLA_LLAMADAS`) y ejecutar `SocialEditModeTests` (13 pruebas en total) — no se ejecutó Unity ni compilador en esta sesión.
+- Comprobar en ejecución real (PC y móvil): preservación de foco/teclado virtual (punto 4), scroll al abrir/enviar/recibir/cargar anteriores (punto 5), sin micrófono con audio real (punto 10), `DELETE /api/v1/account` contra el servidor real (punto 11) y corrida completa de `-qaSocial crear` / `-qaSocial entrar` con dos instancias (punto 12).
+
+**Tests:**
+- Escritos en `Assets/_Projet/Scripts/Core/Editor/SocialEditModeTests.cs` (6 existentes + 7 nuevos = 13 pruebas EditMode); `NOT_RUN` (sesión sin terminal ni Unity).
+
+
+### 2026-12-25 - Antigravity (Gemini Hydrogen Medium): SOCIAL_UNITY_2 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/Social/SocialClient.cs` (EDITADO): evento público `HelloRecibido` al procesar `"hello"`; `EnviarWsOverride` y `EstablecerConectadoParaPruebas(bool)` para pruebas EditMode; guarda en `IniciarLlamadaWs` si `LlamadaActual.State != SocialCallState.Inactiva` avisando `"Ya hay una llamada en curso."` sin pisar datos; guarda en `call.incoming` respondiendo `call.decline` si ya hay otra llamada en curso; validación de estado en `call.ringing` y `call.accepted` para no revivir llamadas colgadas/inactivas y enviar `call.end` con ese `call` id, manteniendo `Entrante -> Activa` en `call.accepted` solo si coincide el `CallId`.
+- `Assets/_Projet/Scripts/UI/PhoneUIController.Amigos.cs` (EDITADO): suscripción a `HelloRecibido` (`AlRecibirHelloSocial`) para recargar la lista de amigos y la última página de la conversación cargada tras una reconexión sin borrar lo visible, sin perder borrador ni foco y sin saltar al final (`esReconexion: true`), marcando `_socialChatPendienteRecarga` si la conversación no está a la vista, y descartando los mensajes previos si entre lo que había y la página nueva queda un hueco (`!haySolape && res.Data.more`) para que "Cargar anteriores" no salte; sincronización de `_socialChatInput.SetTextWithoutNotify` en `EstablecerBorradorSocial` cuando coincide `_socialChatInputOwnerId` (causa raíz del fallo de `Caso3`) y propiedad `public string TextoInputChatActual`.
+- `Assets/_Projet/Scripts/Social/LlamadaVoz.cs` (EDITADO): método `public void PrepararParaPruebas()` que llama a `SuscribirCliente()` para pruebas EditMode.
+- `Assets/_Projet/Scripts/UI/AvisoSocialUI.cs` (EDITADO): método `public void PrepararParaPruebas()` que llama a `SuscribirCliente()` para pruebas EditMode.
+- `Assets/_Projet/Scripts/Core/Editor/SocialEditModeTests.cs` (EDITADO): corregidos `Caso3` (usa `phone.TextoInputChatActual` sin depender de `GameObject.Find`), `Caso7` y `Caso9` (llaman a `PrepararParaPruebas()`), y alineados `Contrato_LeeTodosLosMensajesHttpYWebSocket`, `Caso7` y `Caso8` con la validación real de `IniciarLlamadaWs` -> `call.ringing`; agregadas 3 pruebas EditMode nuevas (`ReconexionHello_RecargaUltimaPaginaSinPerderBorrador_YMarcaSiNoEstaVisible`, `LlamadaColgadaAntesDeRinging_NoReviveConRingingNiAcceptedYMandaCallEnd`, `LlamadaEnCurso_BloqueaNuevaLlamadaYRechazaIncomingConDecline`) usando solo miembros `public`.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Aplicados los tres arreglos solicitados en `SocialClient.cs` y `PhoneUIController.Amigos.cs` (reconexión con `hello` y manejo de huecos sin saltar scroll ni perder borrador/foco, prevención de llamadas que reviven tras colgar antes de `call.ringing`, y bloqueo de segunda llamada saliente/entrante con llamada en curso).
+- Diagnosticado el fallo de `Caso3`: al llamar `EstablecerBorradorSocial(10, ...)` tras `AbrirConversacionSocial(10)`, `_socialChatInput.text` seguía vacío y `ShowConversacion(10)` lo volvía a guardar pisando el borrador; se corrigió sincronizando `_socialChatInput.SetTextWithoutNotify` y exponiendo `TextoInputChatActual`.
+- Corregidos `Caso7` y `Caso9` agregando `PrepararParaPruebas()` en `LlamadaVoz` y `AvisoSocialUI`, y agregadas las 3 pruebas EditMode nuevas.
+- Sin usar terminal, subagentes, git ni Unity, y sin modificar arte ni archivos fuera del alcance.
+
+**Supuestos:**
+- El servidor envía los mensajes de `GET messages/{userId}` en orden cronológico y `more == true` cuando existen mensajes anteriores a la página devuelta; si ningún mensaje de la última página coincide con los ya cargados en memoria y `more == true`, existe un hueco y se conserva solo la página nueva.
+
+**Pendientes:**
+- Compilar en Unity 6 y ejecutar `SocialEditModeTests` (16 pruebas en total) — no se ejecutó Unity ni compilador en esta sesión.
+
+**Tests:**
+- Escritos y actualizados en `Assets/_Projet/Scripts/Core/Editor/SocialEditModeTests.cs` (16 pruebas EditMode en total); `NOT_RUN` (sesión sin terminal ni Unity).
+
+
+### 2026-12-25 - Antigravity (Gemini Hydrogen Medium): V8_FRASES_NUEVAS -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/Narrative/V8/V8LegacyDialogueBank.cs` (EDITADO): agregados `solo_wait30 -> waiting_30`, `solo_urgent -> waiting_10`, `solo_failed -> failed` y soporte de `friendship_3`/`friendship_5` (con fallback a `idle`) en `TryResolveSolo`; agregado `TryResolveHelperEvent` (exige `characterId` igual al ayudante activo y mantiene intacto el rechazo en `TryResolveValidatedEvent`); agregado filtro `ContainsDisallowedRestaurantPlace` por palabra completa sin tildes ni mayúsculas para `Location == "restaurant"` (`vicuna`, `elqui`, `valle`, `plaza`, `feria`, `puesto`, `puestos`, `farolas`).
+- `Assets/_Projet/Scripts/Narrative/V8/V8CustomerSoloBridge.cs` (EDITADO): agregados `WaitingSoft30 -> solo_wait30 / waiting_30`, `WaitingUrgent -> solo_urgent / waiting_10` y `LeavingAngry -> solo_failed / failed` en `TryMap` e `IsRealEvent` (con umbrales `<= 0.3f`, `<= 0.1f` y soporte de `Leaving` tras `BeginDeparture()`); agregada selección determinista por sesión (1 de cada 3) de `friendship_3` / `friendship_5` en `Idle` según `V8SocialMemory.GetFamiliarity`.
+- `Assets/_Projet/Scripts/Narrative/V8/V8ConversationBank.cs` (EDITADO): agregados `solo_wait30`, `solo_urgent` y `solo_failed` en `MatchesContext`.
+- `Assets/_Projet/Scripts/Narrative/V8/V8ConversationCoordinator.cs` (EDITADO): agregados `solo_wait30`, `solo_urgent` y `solo_failed` en `IsSoloOwnerValid`; prioridad para que urgencia/enojo (`priority >= 85`) reemplacen charlas de fondo del mismo cliente.
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs` (EDITADO): `TryPresentContextualDialogue` habilitado para eventos V8 de clientes solos, con fallback inmediato al presentador anterior si `LeavingAngry` encuentra la cola ocupada; `ShowNarrativeOrWaitForV8` con límite de espera y usado en `LeaveRestaurantRoutine`.
+- `Assets/_Projet/Scripts/Narrative/V8/V8HelperComments.cs` (NUEVO): escucha eventos reales (`opening`, `closing`, `frenzy`, `ingredient_missing`, `recipe_discovered`, `experiment_success`, `experiment_failure`, `dish_reheated`, `preservation`, `night` tras las 20:30 con local abierto) y encola mensajes no leídos del ayudante activo en `VillageMessageService` (`PhoneMessageUI`), con tope de 3 por día, 90 s reales entre mensajes y 1 vez por momento al día.
+- `Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs` (EDITADO): instancia `V8HelperComments` una sola vez en `EnsureCampaignSystem()`.
+- `Assets/_Projet/Scripts/Core/Editor/V8FrasesNuevasEditModeTests.cs` (NUEVO): 5 pruebas EditMode usando solo miembros `public` (23 perfiles en restaurante para `waiting_30`/`waiting_10`/`failed`/`opening`/`closing`/`frenzy`, filtro de lugares por palabra completa, `TryResolveHelperEvent` vs `TryResolveValidatedEvent`, límites de 3/día y 90 s y 1/momento, `TryMap` e `IsRealEvent` de `LeavingAngry`).
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Activadas las frases propias de `FullProfiles/*.json` para espera 30%, espera 10%, enojo al salir, charla con amistad >= 3 y >= 5, y comentarios del ayudante por Mensajes del teléfono, respetando `WorkerController.ShowHelperBubbles == false`, sin editar JSONs, sin tocar `SaveData.cs`, `SaveManager.cs`, `QuestSO.cs`, `Social`, `PhoneUIController*.cs` ni arte/meta, y sin usar terminal, git ni Unity.
+
+**Supuestos:**
+- En `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no figura tarjeta explícita para esta tarea; se registra con el identificador `V8_FRASES_NUEVAS`.
+- `FullProfiles` contiene exactamente los 23 archivos `.json` de personajes y todos tienen frases válidas tras el filtro de lugares para `waiting_30`, `waiting_10`, `failed`, `opening`, `closing` y `frenzy`.
+
+**Pendientes:**
+- Compilar y ejecutar la suite EditMode (`VDC_V8_FRASES_NUEVAS`) en Unity para confirmar los 23 perfiles y el comportamiento en runtime (sesión sin consola ni Unity).
+
+**Tests:**
+- Escritos en `Assets/_Projet/Scripts/Core/Editor/V8FrasesNuevasEditModeTests.cs` (5 pruebas EditMode); `NOT_RUN` (sin terminal ni Unity en esta sesión).
+
+
+### 2026-12-25 - Antigravity (Gemini Hydrogen Medium): SOCIAL_UNITY_UI_FIX -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Assets/_Projet/Scripts/UI/PhoneUIController.Amigos.cs` (EDITADO): ajuste visual de las pantallas `Amigos`, `AmigoPerfil`, `Conversacion` y `Bloqueados` sin alterar la lógica de negocio ni red.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- **Globos de conversación (`CrearBurbujaSocial`)**: envueltos en una fila (`BubbleRow_*`) alineada a la izquierda para mensajes recibidos y a la derecha para propios; margen interior de 14 px a los lados y 8 px arriba y abajo; ancho calculado según el texto hasta un máximo del 80 % del ancho útil de la pantalla del teléfono; texto alineado a la izquierda en ambos lados; alto ajustado al contenido medido con `TextGenerationSettings`; hora en tamaño chico (`12 pt` escalado) parseada desde `msg.created_at` cuando existe el dato (junto a `Enviado`/`Leído` en mensajes propios).
+- **Tarjetas (`Amigos`, `AmigoPerfil`, `Conversacion`, `Bloqueados`)**: unificado el margen interior a 14 px a los lados y 10 px arriba y abajo en todas las tarjetas (`SocialOfflineCard`, `MyFriendCodeCard`, `AddFriendCard`, `IncomingReq_*`, `OutgoingReq_*`, `FriendRow_*`, `DeleteAccountCard`, `FriendProfileHero`, `ReportCard`, `SocialChatHeader`, `Blocked_*`, `ActiveCallBar`); añadido `AjustarTarjetaAlContenido` para que la altura se adapte al contenido sin recorte; `CrearFilaEnPadre` ahora usa `childForceExpandHeight = false` y `padding = 2` para que los botones con borde/sombra no toquen el marco.
+- **Campos de texto (`ConfigurarCampoTextoSocial`)**: aplicados márgenes interiores de 14 px a los lados y 8 px arriba/abajo tanto en `textComponent` como en `placeholder` para código de amigo y chat, con tamaño mínimo de 14 pt sin dividir por la escala (`UIFontHelper.ScaleFontSize`).
+- **Compositor fijo en Conversación (`ShowConversacion` / `OcultarBarraCompositorSocial`)**: la fila de escribir y `ENVIAR` (`SocialComposer`) queda anclada fija en la parte inferior de `ScreenArea` y `contentScroll.viewport.offsetMin.y` se eleva por encima de ella para que los mensajes se desplacen arriba; al salir de `Conversacion`, `LimpiarFocoConversacionSocial` retira la barra y restaura el `viewport`.
+
+**Supuestos:**
+- En `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no existe tarjeta explícita para este ajuste visual de UI social; se registra con el identificador `SOCIAL_UNITY_UI_FIX`.
+- El cálculo de ancho/alto de los globos usa `cachedTextGeneratorForLayout` con respaldo proporcional cuando en EditMode headless la fuente no entrega métricas.
+
+**Pendientes:**
+- Compilar en Unity 6, ejecutar `SocialEditModeTests` y verificar visualmente en Build/Play Mode las pantallas `Amigos`, `AmigoPerfil`, `Conversacion` y `Bloqueados` (esta sesión no dispuso de terminal ni Unity).
+
+**Tests:**
+- `NOT_RUN` (prohibición de usar consola/terminal o abrir Unity en esta sesión).
+
+
+### 2026-12-25 - Antigravity (Gemini Hydrogen Medium): DINERO_ARTE -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Reports/Dispatch/dinero_arte/INDICE_DINERO.md` (NUEVO): índice con las rutas absolutas de las 2 láminas generadas (`dinero_monedas` y `dinero_billetes`) y su estado de revisión visual.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Revisión visual previa de `Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_completo_italiano.png` como referencia de nivel de detalle, volumen y calidez cozy.
+- Generación secuencial (una después de la otra, vía subagente `image-generator` / `generate_image`) e inspección visual en alta resolución de:
+  - `dinero_monedas` (`C:\Users\seba5\.gemini\antigravity-cli\brain\d3d3cb40-b655-470e-9be4-dcbd4ee89369\dinero_monedas_1798250935308.jpg`): 6 dibujos en 2x3 sobre fondo magenta `#FF00FF` liso sin sombras ni cortes (monedas 10, 100 bimetálica anillo dorado/centro plateado, 500 bimetálica anillo plateado/centro dorado, pilas, puñado y bolsita de género café). Detalle menor: la pila muestra 4 montoncitos en lugar de 3 (un tercer pase del subagente devolvió 503 de capacidad, no se repitió por estar dentro de tolerancia sin errores de números ni textos).
+  - `dinero_billetes` (`C:\Users\seba5\.gemini\antigravity-cli\brain\d3d3cb40-b655-470e-9be4-dcbd4ee89369\dinero_billetes_1798251015848.jpg`): 6 dibujos en 2x3 sobre fondo magenta `#FF00FF` liso sin sombras ni cortes (`1000` verde con guanaco y torres, `5000` rojo rosado con tucúquere y palmas chilenas, `10000` azul con cóndor y montañas nevadas, `20000` naranjo con flamenco y salar, fajo con cinta crema y abanico de 4 colores). Números exactos sin puntos ni `$`, sin retratos ni textos ajenos.
+- Sin uso de `git`, sin comandos de consola, sin tocar `Assets/` ni archivos fuera del índice y esta bitácora.
+
+**Supuestos:**
+- En `Assets/_Projet/Documentation/PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no existe tarjeta específica para este encargo de arte; se registra con el identificador `DINERO_ARTE`.
+- El subagente `image-generator` guarda los resultados en formato `.jpg` dentro del directorio de artefactos, pendiente de recorte y conversión a `.png` sin pérdida si el propietario aprueba.
+
+**Pendientes:**
+- Revisión visual y aprobación por parte del propietario; recorte y conversión a `.png` con PPU=16, Point y sin compresión fuera de este encargo.
+
+**Tests:**
+- Unity EditMode/PlayMode: `NOT_RUN` (prohibición explícita de ejecutar consola o abrir Unity).
+- Inspección visual directa de ambas imágenes generadas: `PASS` (`dinero_monedas` con nota menor de 4 montoncitos en la pila; `dinero_billetes` `OK`).
+
+
+### 2026-12-25 - Antigravity (Gemini Hydrogen Medium): PELEA_ARTE_L4 -> ENTREGADA_PARA_REVISION
+
+**Archivos tocados:**
+- `Reports/Dispatch/pelea_arte/INDICE_L4.md` (NUEVO): índice de la tanda L4 con las rutas absolutas de `diego_serena_negro_1` y `diego_serena_negro_2` y su estado de revisión visual (`OK`).
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Revisión visual de la referencia de identidad `Reports/Dispatch/pelea_arte/ref/diego_serena_negro.png` y de las guías `Reports/Dispatch/pelea_arte/guia/poses_1.jpg` y `poses_2b.jpg`.
+- Generación secuencial (una después de la otra, vía subagente `image-generator` / `generate_image`) e inspección visual en alta resolución de:
+  - `diego_serena_negro_1` (`C:\Users\seba5\.gemini\antigravity-cli\brain\40ac716e-df0f-4e6e-b366-bd5d8be7eb29\diego_serena_negro_1_1798251210760.jpg`): 12 poses en 4x3 sobre `#FF00FF` liso, sin errores de anatomía, cortes ni contaminación de la guía (`OK` en 1 intento).
+  - `diego_serena_negro_2` (`C:\Users\seba5\.gemini\antigravity-cli\brain\40ac716e-df0f-4e6e-b366-bd5d8be7eb29\diego_serena_negro_2_1798251306357.jpg`): 12 poses en 4x3 sobre `#FF00FF` liso manteniendo la consistencia de pelo redondo esponjoso, rostro y uniforme negro con detalles rojos de `diego_serena_negro_1` (`OK` en 1 intento).
+- Sin error de cuota (429), sin uso de `git`, sin comandos de consola, sin abrir Unity y sin modificar archivos fuera del índice y esta bitácora.
+
+**Supuestos:**
+- En `Assets/_Projet/Documentation/PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no figura tarjeta explícita para este lote; se registra con el identificador `PELEA_ARTE_L4`.
+- El subagente `image-generator` guarda las láminas generadas en formato `.jpg` dentro del directorio de artefactos, pendientes de recorte y empaquetado a `.png` fuera de este encargo.
+
+**Pendientes:**
+- Revisión visual por parte del propietario y posterior recorte/conversión a `.png` sin pérdida para su integración en Unity.
+
+**Tests:**
+- Unity EditMode/PlayMode: `NOT_RUN` (prohibición explícita de ejecutar comandos de consola o abrir Unity).
+- Inspección visual directa de ambas hojas generadas: `PASS` (`diego_serena_negro_1` `OK`, `diego_serena_negro_2` `OK`).
+
+### 2026-12-25 - Antigravity (Gemini Hydrogen Medium): PELEA_ARTE_L5 -> DETENIDO_POR_CUOTA_429
+
+**Archivos tocados:**
+- `Reports/Dispatch/pelea_arte/INDICE_L5.md` (NUEVO): registro de la detención inmediata por error `429 RESOURCE_EXHAUSTED` con la hora estimada de restablecimiento y nota sobre el límite `maxItems: 3` de `ImagePaths` en `generate_image`.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Lectura de `AGENTS.md`, últimas 300 líneas de `AI_SESSION_LOG.md`, guías (`poses_3.jpg`, `paso_piernas.png`, `poses_1.jpg`) y referencias iniciales (`diego_serena_negro.png`, `diego_serena_blanco.png`, `diego_serena_negro_1.jpg`, `sebas_negro.png`, `sebas_blanco.png`, `sebas_negro_1.jpg`).
+- Al intentar generar la primera hoja (`diego_serena_paso`) vía subagente `image-generator` (`generate_image`), la API devolvió `HTTP 429 RESOURCE_EXHAUSTED` ("You have exhausted your capacity on this model. Your quota will reset after 4h9m4s.", ~03:27:07 hora local `-03:00` / ~06:27:07Z UTC del 2026-12-26).
+- Detención inmediata de la tanda según instrucciones, sin reintentos ni generación de los personajes restantes (`sebas_paso`, `conny_paso`, `seba_paso`, `mario_negro_1`), sin usar `git`, sin comandos de consola ni Unity, y sin modificar archivos fuera de `INDICE_L5.md` y esta bitácora.
+
+**Supuestos:**
+- En `Assets/_Projet/Documentation/PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` (archivo no presente en la raíz del proyecto) no figura tarjeta explícita para esta tanda; se utiliza el identificador `PELEA_ARTE_L5` acorde a `INDICE_L5.md`.
+- `generate_image` admite hasta 3 imágenes de referencia por llamada (`maxItems: 3`), por lo que para las hojas de caminar (`*_paso`) conviene pasar `PERSONAJE_blanco.png`, `PERSONAJE_negro_1.jpg` (que ya contiene uniforme negro, rostro, pelo y estilo) y `poses_3.jpg`.
+
+**Pendientes:**
+- Tras restablecerse la cuota (~03:27:07 `-03:00` del 2026-12-26), generar secuencialmente `diego_serena_paso`, `sebas_paso`, `conny_paso`, `seba_paso` y `mario_negro_1`.
+
+**Tests:**
+- `NOT_RUN` (prohibición explícita de ejecutar comandos de consola o abrir Unity; ninguna imagen pudo generarse por cuota 429).
+
+
+### 2026-12-25 - Antigravity (Gemini Hydrogen Medium): DINERO_ARTE_V3 -> DETENIDO_POR_CUOTA_429
+
+**Archivos tocados:**
+- `Reports/Dispatch/dinero_arte/INDICE_DINERO.md` (EDITADO): agregada la línea de `dinero_billetes_v3` registrando el bloqueo por cuota 429 y el tiempo de restablecimiento.
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (EDITADO - solo append): esta entrada.
+
+**Qué se hizo:**
+- Lectura previa de `AGENTS.md`, `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`, las últimas 300 líneas de `Assets/_Projet/Documentation/AI_SESSION_LOG.md`, `Reports/Dispatch/dinero_arte/INDICE_DINERO.md` y la referencia de estilo `Reports/Dispatch/dinero_arte/dinero_monedas_1798250935308.jpg`.
+- Invocación del subagente `image-generator` (`generate_image`) para generar `dinero_billetes_v3` desde cero con los 6 dibujos solicitados (billetes 1000, 5000, 10000, 20000 con próceres culinarios chilenos ficticios, fajo de 10000 y abanico de 4 colores sobre fondo `#FF00FF`).
+- El servicio devolvió `HTTP 429 RESOURCE_EXHAUSTED` ("You have exhausted your capacity on this model. Your quota will reset after 4h10m11s"), por lo que se detuvo la generación de inmediato conforme a las instrucciones.
+- No se usó `git`, no se ejecutaron comandos de consola ni Unity, y no se modificó `Assets/` salvo esta entrada al final de `AI_SESSION_LOG.md`.
+
+**Supuestos:**
+- En `Assets/_Projet/Documentation/PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md` no existe tarjeta específica para `dinero_billetes_v3`; se registra con el identificador `DINERO_ARTE_V3`.
+- A partir del sello temporal del error (`2026-12-26T02:16:51Z` / `2026-12-25 23:16:51 -03:00`), el restablecimiento en `4h10m11s` corresponde aproximadamente a las `03:27` hora local (`-03:00`) / `06:27` UTC del `2026-12-26`.
+
+**Pendientes:**
+- Reintentar la generación de `dinero_billetes_v3` una vez restablecida la cuota de `generate_image` (~03:27 hora local `-03:00` del `2026-12-26`).
+
+**Tests:**
+- `NOT_RUN` (prohibición de ejecutar consola o abrir Unity; la imagen no llegó a generarse por error 429).

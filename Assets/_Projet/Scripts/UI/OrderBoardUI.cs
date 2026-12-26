@@ -895,7 +895,7 @@ public class WorkerCardUI : MonoBehaviour
             {
                 if (policies[i] == _worker.workerPolicy && policyDropdown.value != i)
                 {
-                    policyDropdown.value = i;
+                    policyDropdown.SetValueWithoutNotify(i); // con aviso rehacía la lista mientras se recorre
                     break;
                 }
             }

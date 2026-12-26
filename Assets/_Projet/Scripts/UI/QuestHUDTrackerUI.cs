@@ -312,10 +312,11 @@ namespace VillaDelChef.UI
             progressText = progGO.GetComponent<Text>();
             UIFontHelper.ApplyCozyStyle(progressText, 16, new Color(0.28f, 0.19f, 0.12f), false);
             FitText(progressText, 16);
+            progressText.resizeTextMinSize = Mathf.Min(MinFontSize, 12);
             progressText.alignment = TextAnchor.UpperLeft;
             progressText.horizontalOverflow = HorizontalWrapMode.Wrap;
-            // R28.4: la descripción puede envolver a 2 líneas al escalar; no truncar.
-            progressText.verticalOverflow = VerticalWrapMode.Overflow;
+            // Con textos largos achica la letra hasta caber en su caja; si se desborda tapa la barra y el botón.
+            progressText.verticalOverflow = VerticalWrapMode.Truncate;
             progressText.raycastTarget = false;
 
             // Barra de progreso anclada estrictamente a Vector2.zero (R28.3)
@@ -342,6 +343,7 @@ namespace VillaDelChef.UI
             var bImg2 = bgBarGO.GetComponent<Image>();
             bImg2.sprite = Resources.Load<Sprite>("UI/HUD/ui_xp_bar_bg");
             if (bImg2.sprite != null) bImg2.type = Image.Type.Sliced;
+            bImg2.pixelsPerUnitMultiplier = 5f; // la barra mide 20: con la esquina original se veía como un ojo negro
             bImg2.color = bImg2.sprite != null ? Color.white : new Color(0.82f, 0.78f, 0.72f);
             bImg2.raycastTarget = false;
 
@@ -484,7 +486,7 @@ namespace VillaDelChef.UI
 
             var coin = new GameObject("Coin", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
             coin.transform.SetParent(rewardToastPanel, false);
-            coin.sprite = Resources.Load<Sprite>("UI/Icons/ui_icon_coin_3d");
+            coin.sprite = DineroChileno.Bolsa;
             coin.enabled = coin.sprite != null;
             coin.raycastTarget = false;
             coin.preserveAspect = true;

@@ -2218,7 +2218,7 @@
     {
       "dialogue_id": "voice_zack_frenzy_01",
       "event": "frenzy",
-      "text": "YAAA! Qué rápido! Esto está demasiado bueno.",
+      "text": "¡YAAA! ¡Qué rápido! Esto está demasiado bueno.",
       "min_relationship": 0,
       "context_tags": [
         "frenzy"
@@ -2233,7 +2233,7 @@
     {
       "dialogue_id": "voice_zack_frenzy_02",
       "event": "frenzy",
-      "text": "Oye, mira cómo se mueve esa cocina, está a toda velocidad!",
+      "text": "¡Oye, mira cómo se mueve esa cocina, está a toda velocidad!",
       "min_relationship": 0,
       "context_tags": [
         "frenzy"

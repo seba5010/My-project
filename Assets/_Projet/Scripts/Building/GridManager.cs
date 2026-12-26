@@ -303,6 +303,8 @@ namespace VillaDelChef.Building
                         // mediante SurfaceHost/SocketSurfaceHost, no ocupándola directamente.
                         if (cell.occupyingObject != null && cell.occupyingObject != obj)
                         {
+                            // El mesón y su tabla integrada son el mismo mueble: la casilla ya está tomada por él.
+                            if (obj != null && cell.occupyingObject.gameObject == obj.gameObject) continue;
                             string rejectedName = obj != null ? obj.name : "null";
                             Debug.LogWarning($"[GridManager] Celda ({x},{y}) ya ocupada por '{cell.occupyingObject.name}'; se ignora '{rejectedName}' para evitar solapamiento.");
                             continue;

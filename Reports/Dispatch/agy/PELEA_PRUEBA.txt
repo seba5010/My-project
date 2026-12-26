@@ -1,0 +1,25 @@
+Eres el dibujante de pixel art del juego Villa del Chef. El dueño pidió que los cuadros de pelea sean DIBUJADOS DESDE CERO con tu herramienta generate_image, no recortados ni armados con pedazos de otras imágenes. Esta es una PRUEBA con un solo personaje: Camilo con uniforme negro.
+
+REFERENCIA (pásala siempre a generate_image como imagen de referencia, y mírala antes con tu visión):
+D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref\camilo_negro.png
+Muestra a Camilo en perfil, caminando, de frente y de espaldas. Copia su identidad exacta: pelo afro oscuro, lentes, tono de piel, uniforme negro de chef con ribete rojo, collar, delantal negro, zapatos negros.
+
+GENERA 2 IMÁGENES, una después de la otra (nunca en paralelo). Cada una es cuadrada (1:1), una cuadrícula de 4 columnas x 3 filas = 12 figuras de cuerpo completo, muy separadas entre sí, sin tocarse ni cortarse, sin líneas de cuadrícula, sin texto, sin números, sin sombras en el piso, sobre fondo magenta liso #FF00FF.
+
+Estilo: pixel art 2D igual al de la referencia, proporción CHIBI (cabeza grande, cerca del 45 % del alto; cuerpo y piernas cortos), contorno oscuro, luz desde arriba a la izquierda, varios tonos por material. Misma escala y misma altura de cabeza en las 12 figuras. En cada fila, los pies de las figuras que están en el suelo quedan a la misma altura. TODAS las figuras miran hacia la DERECHA en perfil o tres cuartos, como un personaje de juego de pelea clásico visto de lado. Una sola cara por figura, dos brazos, dos piernas, puños cerrados sin guantes. Pelea de caricatura para todo público: sin sangre, sin heridas y sin armas.
+
+IMAGEN 1 (nombre camilo_negro_1), de izquierda a derecha y de arriba abajo:
+1 guardia de pelea: rodillas flexionadas, puños arriba. 2 guardia respirando: cuerpo un poco más abajo. 3 puñetazo, preparación: el puño de atrás recogido y el torso girado. 4 puñetazo, golpe: brazo totalmente estirado hacia la derecha a la altura del pecho, cuerpo echado adelante.
+5 patada, preparación: rodilla arriba, un solo pie en el suelo. 6 patada alta: pierna totalmente estirada hacia la derecha a la altura del pecho rival, un solo pie en el suelo, torso hacia atrás. 7 salto: en el aire con las rodillas recogidas. 8 patada en el aire: pierna estirada en diagonal hacia abajo a la derecha.
+9 defensa: antebrazos cruzados delante de la cara. 10 recibe un golpe: cabeza y torso hacia atrás, gesto de dolor. 11 en el suelo: acostado de espaldas a lo largo, ojos cerrados. 12 victoria: puño en alto y sonrisa.
+
+IMAGEN 2 (nombre camilo_negro_2):
+1 agachado en guardia. 2 agachado y cubriéndose. 3 barrida, preparación: agachado, pierna recogida. 4 barrida: agachado, pierna estirada a ras del suelo hacia la derecha.
+5 gancho, preparación: agachado con el puño abajo. 6 gancho, subida: cuerpo subiendo y puño a la altura del pecho. 7 gancho final: puño en alto, cuerpo estirado y despegando del suelo. 8 cayendo del gancho.
+9 patada giratoria, inicio: torso torciéndose. 10 patada giratoria, de espaldas a mitad del giro. 11 patada giratoria, golpe: pierna estirada muy alta hacia la derecha. 12 sale volando hacia atrás por un golpe fuerte, en el aire.
+
+Mira cada resultado con tu visión: que sean 12 figuras, poses distintas y claras, sin brazos o piernas de más, sin dobles caras, sin figuras cortadas, y que se reconozca a Camilo. Si falla algo grave, repítela UNA sola vez (máximo 2 intentos por imagen, 4 en total). Si aparece falta de cuota (429), detente y anota cuándo se restablece. No dibujes con código ni con Python.
+
+Al final escribe D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\INDICE_PRUEBA.md con la ruta absoluta de cada imagen, intentos usados, defectos que veas con honestidad y el mensaje exacto de cuota si lo hubo.
+
+PROHIBIDO: usar git, borrar archivos, instalar paquetes, abrir Unity, ejecutar comandos de consola, tocar la carpeta Assets o cualquier archivo que no sea ese índice y tu entrada de la bitácora.

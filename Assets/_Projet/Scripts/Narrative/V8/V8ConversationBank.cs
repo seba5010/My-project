@@ -165,8 +165,11 @@ namespace VillaDelChef.Narrative.V8
                 case "solo_arrival": expectedEvent = "arrival"; expectedLocation = "restaurant"; break;
                 case "solo_order": expectedEvent = "order"; expectedLocation = "restaurant"; break;
                 case "solo_wait": expectedEvent = "waiting_60"; expectedLocation = "restaurant"; break;
+                case "solo_wait30": expectedEvent = "waiting_30"; expectedLocation = "restaurant"; break;
+                case "solo_urgent": expectedEvent = "waiting_10"; expectedLocation = "restaurant"; break;
                 case "solo_served": expectedEvent = "served"; expectedLocation = "restaurant"; break;
                 case "solo_farewell": expectedEvent = "farewell"; expectedLocation = "restaurant"; break;
+                case "solo_failed": expectedEvent = "failed"; expectedLocation = "restaurant"; break;
                 case "solo_idle": expectedEvent = "idle"; expectedLocation = "restaurant"; break;
                 case "seat": expectedEvent = "party_seated"; expectedLocation = "restaurant"; break;
                 case "menu": expectedEvent = "party_menu_discussion"; expectedLocation = "restaurant"; break;

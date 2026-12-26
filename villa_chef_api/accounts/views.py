@@ -6,7 +6,7 @@ from django.db import IntegrityError
 from google.auth.transport.requests import Request
 from google.oauth2.id_token import verify_oauth2_token
 from rest_framework import status
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
@@ -165,3 +165,15 @@ class GoogleAuthView(APIView):
             )
         Device.objects.get_or_create(player=player, device_id=device_id, defaults={})
         return Response(_tokens_for_user(user), status=status.HTTP_200_OK)
+
+
+class AccountView(APIView):
+    """DELETE account: borra la cuenta con sus partidas guardadas, progreso y resultados.
+
+    Lo exigen Google Play y App Store. Los eventos y errores de telemetría quedan, sin dueño.
+    """
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request):
+        request.user.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)

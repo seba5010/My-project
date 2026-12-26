@@ -50,7 +50,7 @@ namespace VillaDelChef.Characters
             targetRenderer = renderer != null ? renderer : GetComponentInChildren<SpriteRenderer>();
             targetAnimator = animator != null ? animator : GetComponent<Animator>();
             searched = true;
-            frames = loadedFrames;
+            frames = Ordenar(loadedFrames);
             available = frames != null && frames.Length == 4;
         }
 
@@ -59,7 +59,14 @@ namespace VillaDelChef.Characters
             if (string.IsNullOrWhiteSpace(characterId)) return null;
             Sprite[] loaded = Resources.LoadAll<Sprite>(ResourceFolder + "/" + characterId + ResourceSuffix);
             if (loaded == null || loaded.Length == 0) return null;
-            Array.Sort(loaded, (a, b) =>
+            return Ordenar(loaded);
+        }
+
+        /// <summary>De izquierda a derecha en la tira.</summary>
+        private static Sprite[] Ordenar(Sprite[] tira)
+        {
+            if (tira == null) return null;
+            Array.Sort(tira, (a, b) =>
             {
                 if (a == null && b == null) return 0;
                 if (a == null) return 1;
@@ -67,7 +74,7 @@ namespace VillaDelChef.Characters
                 int x = a.rect.x.CompareTo(b.rect.x);
                 return x != 0 ? x : string.CompareOrdinal(a.name, b.name);
             });
-            return loaded;
+            return tira;
         }
 
         /// <summary>Inicia la subida y el saludo (2-3) si hay dibujo. No repite búsqueda.</summary>

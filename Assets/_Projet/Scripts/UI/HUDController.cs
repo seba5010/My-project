@@ -524,6 +524,15 @@ namespace VillaDelChef.UI
 
         private void HandleMiracleUnlocked(ScriptableObjects.MiracleSO miracle)
         {
+            if (VillaDelChef.Managers.TutorialManager.IsTutorialInProgress && isActiveAndEnabled)
+                StartCoroutine(TeachMiracleAfterTutorial(miracle)); // el cartel del tutorial lo taparía
+            else
+                TryShowFirstMiracleTeaching(miracle);
+        }
+
+        private static System.Collections.IEnumerator TeachMiracleAfterTutorial(ScriptableObjects.MiracleSO miracle)
+        {
+            while (VillaDelChef.Managers.TutorialManager.IsTutorialInProgress) yield return new WaitForSecondsRealtime(1f);
             TryShowFirstMiracleTeaching(miracle);
         }
 

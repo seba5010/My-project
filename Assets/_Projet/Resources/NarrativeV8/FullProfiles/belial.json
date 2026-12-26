@@ -2220,7 +2220,7 @@
     {
       "dialogue_id": "voice_belial_frenzy_02",
       "event": "frenzy",
-      "text": "Ya, compa, mira cómo se mueve esa cocina, está a toda velocidad!",
+      "text": "¡Ya, compa, mira cómo se mueve esa cocina, está a toda velocidad!",
       "min_relationship": 0,
       "context_tags": [
         "frenzy"

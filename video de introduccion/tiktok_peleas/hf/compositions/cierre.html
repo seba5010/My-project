@@ -1,0 +1,27 @@
+<template>
+<style>@font-face{font-family:'Fredoka';src:url('assets/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Fredoka',sans-serif;font-weight:700}
+.caja{position:absolute;left:0;width:1080px;height:0;display:flex;align-items:center;justify-content:center}
+.letra{text-align:center;line-height:1.02;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke-color:#30180e;-webkit-text-stroke-style:solid;text-shadow:0 .09em 0 #140804}
+#logo{position:absolute;left:190px;top:270px;width:700px;height:700px}</style>
+<div id="root" data-composition-id="cierre" data-duration="5.2" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-occlusion>
+<img id="logo" class="clip" data-start="2.0" data-duration="3.2" data-track-index="4" src="assets/logo.png" alt="Villa del Chef">
+<div id="cierre-16-0" class="clip caja" data-start="0.1" data-duration="1.9" data-track-index="0" style="top:700px"><div id="cierre-16-0-t" class="letra" style="font-size:96px;color:#ffd060;-webkit-text-stroke-width:19px">¿QUIÉN GANA:<br>CAMILO O CONNY?</div></div>
+<div id="cierre-16-1" class="clip caja" data-start="0.4" data-duration="1.6" data-track-index="1" style="top:880px"><div id="cierre-16-1-t" class="letra" style="font-size:64px;color:#fff6de;-webkit-text-stroke-width:13px">Comenta tu favorito</div></div>
+<div id="cierre-16-2" class="clip caja" data-start="2.4" data-duration="2.8" data-track-index="2" style="top:1040px"><div id="cierre-16-2-t" class="letra" style="font-size:104px;color:#ffd060;-webkit-text-stroke-width:21px">PRÓXIMAMENTE</div></div>
+<div id="cierre-16-3" class="clip caja" data-start="2.8" data-duration="2.4" data-track-index="3" style="top:1160px"><div id="cierre-16-3-t" class="letra" style="font-size:88px;color:#fff6de;-webkit-text-stroke-width:18px">VILLA DEL CHEF</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#logo",{scale:.2,opacity:0},{scale:1,opacity:1,duration:.4,ease:"back.out(1.7)"},2.0);
+tl.fromTo("#cierre-16-0-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},0.1);
+tl.fromTo("#cierre-16-0-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:5,ease:"sine.inOut",immediateRender:false},0.4);
+tl.fromTo("#cierre-16-1-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},0.4);
+tl.fromTo("#cierre-16-1-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:5,ease:"sine.inOut",immediateRender:false},0.7);
+tl.fromTo("#cierre-16-2-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},2.4);
+tl.fromTo("#cierre-16-2-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:11,ease:"sine.inOut",immediateRender:false},2.7);
+tl.fromTo("#cierre-16-3-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},2.8);
+tl.fromTo("#cierre-16-3-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:9,ease:"sine.inOut",immediateRender:false},3.1);
+window.__timelines["cierre"] = tl;
+</script>
+</template>

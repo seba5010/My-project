@@ -86,6 +86,34 @@ namespace VillaDelChef.UI
             HookButtons();
         }
 
+        private float nextHiredCheck;
+        private static readonly Vector3[] panelCorners = new Vector3[4];
+
+        /// <summary>La invitación queda bajo la barra superior y se cierra si ya se contrató desde PERSONAL.</summary>
+        private void LateUpdate()
+        {
+            if (!IsModalVisible) return;
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "02_Restaurant")
+            {
+                HideTransient(); // al volver al menú principal quedaba encima del título
+                return;
+            }
+            if (invitePanel == null || !invitePanel.activeSelf) return;
+            if (Time.unscaledTime >= nextHiredCheck)
+            {
+                nextHiredCheck = Time.unscaledTime + 1f;
+                if (TryMarkHelperIntroSeenIfAlreadyHired())
+                {
+                    HideTransient();
+                    return;
+                }
+            }
+            if (!(invitePanel.transform is RectTransform panel)) return;
+            panel.GetWorldCorners(panelCorners); // en un canvas superpuesto son píxeles de pantalla
+            float extra = panelCorners[1].y - (Screen.height - RestaurantHUDPresentation.HeaderPixels - 8f);
+            if (extra > 0.5f) panel.position += Vector3.down * extra;
+        }
+
         private void Update()
         {
             if (!IsModalVisible || PauseMenuUI.IsPaused || UIInputFocusGuard.IsTextInputFocused)

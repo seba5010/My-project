@@ -46,11 +46,22 @@ namespace VillaDelChef.Core
                 if (!jumped && active == "01_MainMenu")
                 {
                     jumped = true;
-                    SceneManager.LoadScene(scene);
+                    if (Arg("-qaCampania") != null) yield return QaCampania.EntrarDesdeElMenu(scene);
+                    else SceneManager.LoadScene(scene);
                 }
                 if (jumped && active == "02_Restaurant" && !string.IsNullOrEmpty(Arg("-qaVs")))
                 {
                     yield return PartidaVs(dir);
+                    break;
+                }
+                if (jumped && active == "02_Restaurant" && !string.IsNullOrEmpty(Arg("-qaSocial")))
+                {
+                    yield return QaSocial.Ejecutar(dir);
+                    break;
+                }
+                if (jumped && active == "02_Restaurant" && Arg("-qaCampania") != null)
+                {
+                    yield return QaCampania.Ejecutar(dir, Number("-qaCampania", 300f), Number("-qaVelocidad", 4f));
                     break;
                 }
                 if (jumped && active == "02_Restaurant" && Arg("-qaTour") == "1")
@@ -72,9 +83,16 @@ namespace VillaDelChef.Core
             void Foto(string name) => ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"vs_{n++:00}_{name}.png"));
             string papel = Arg("-qaVs"), archivo = Arg("-qaCodigo");
             Network.Modes.ChefVsChefController.QaPlaytestUnlockEnabled = true;
+            UI.Multiplayer.Junta3UI.PeleaAutomatica = true;
+            UI.Multiplayer.Junta3UI.EmpateForzado = !string.IsNullOrEmpty(Arg("-qaEmpate"));
+            if (!string.IsNullOrEmpty(Arg("-qaChefs"))) UI.Multiplayer.Junta3UI.ChefsDePrueba = Arg("-qaChefs").Split(',');
+            UI.Multiplayer.ControlesPelea.MostrarTactil = !string.IsNullOrEmpty(Arg("-qaTactil"));
+            float.TryParse(Arg("-qaRonda"), out float corta); // segundos por ronda en la práctica
+            UI.Multiplayer.ApuestaUI.Automatica = int.TryParse(Arg("-qaApuesta"), out int apuesta) ? apuesta : 0;
             yield return new WaitForSecondsRealtime(3f);
             TutorialManager.Instance.SkipTutorial();
             yield return new WaitForSecondsRealtime(1f);
+            int monedas = Economy.EconomyManager.Instance.Coins;
             var phone = FindAnyObjectByType<PhoneUIController>(FindObjectsInactive.Include);
             phone.TogglePhone();
             phone.ShowMultijugador();
@@ -82,6 +100,12 @@ namespace VillaDelChef.Core
             Foto("telefono");
             yield return null;
             phone.TogglePhone();
+
+            // -qaGrabar 60 deja los cuadros y el sonido en la carpeta "video", para armar los videos del juego.
+            float porSegundo = Number("-qaGrabar", 0f);
+            var grabadora = porSegundo > 0f ? GrabadoraQa.Empezar(dir, porSegundo) : null;
+            var elegidos = UI.Multiplayer.Junta3UI.ChefsDePrueba;
+            if (elegidos != null) SaveManager.Instance.CurrentSave.playerName = Characters.CharacterCatalog.Load(elegidos[0])?.displayName ?? elegidos[0];
 
             if (papel == "practica") UI.Multiplayer.Junta3UI.Practicar();
             else
@@ -108,6 +132,12 @@ namespace VillaDelChef.Core
                 }
                 yield return new WaitForSecondsRealtime(0.5f);
                 Foto("sala");
+                for (float t = 0f; t < 60f && UI.Multiplayer.ApuestaUI.Activa == null; t += Time.unscaledDeltaTime) yield return null;
+                for (int i = 0; i < 4 && UI.Multiplayer.ApuestaUI.Activa != null; i++)
+                {
+                    yield return new WaitForSecondsRealtime(1.3f);
+                    Foto("apuesta");
+                }
                 for (float t = 0f; t < 60f && !UI.Multiplayer.Junta3UI.Abierta; t += Time.unscaledDeltaTime) yield return null;
             }
 
@@ -116,24 +146,29 @@ namespace VillaDelChef.Core
             if (!UI.Multiplayer.Junta3UI.Abierta) yield break;
             // Con la misma semilla y las mismas jugadas las ventas quedan iguales: obliga a pelear.
             int jugadas = 0;
-            float proxima = 0f, foto = 2f, limite = Time.realtimeSinceStartup + 220f;
+            float proxima = 0f, foto = 0.2f, limite = Time.realtimeSinceStartup + 400f;
+            int ronda = vs.Ronda;
             while (GameObject.Find("Junta3_Canvas/Resultado") == null && Time.realtimeSinceStartup < limite)
             {
+                if (ronda != vs.Ronda) { ronda = vs.Ronda; jugadas = 0; }
+                if (corta > 0f && papel == "practica") vs.AcortarRonda(corta);
                 if (Time.realtimeSinceStartup > proxima)
                 {
-                    proxima = Time.realtimeSinceStartup + 1.2f;
-                    if (jugadas < 12 && UI.Multiplayer.Junta3UI.Activa != null && UI.Multiplayer.Junta3UI.Activa.JugarSola()) jugadas++;
-                    Tocar(papel == "entrar" ? "Cubrirse" : "Fuerte");
+                    proxima = Time.realtimeSinceStartup + (grabadora != null ? 0.5f : 1.2f);
+                    if ((jugadas < 12 || grabadora != null) && UI.Multiplayer.Junta3UI.Activa != null && UI.Multiplayer.Junta3UI.Activa.JugarSola()) jugadas++;
                 }
                 foto -= Time.unscaledDeltaTime;
-                if (foto <= 0f) { foto = vs.State == Network.Modes.ChefVsChefState.InMatch ? 14f : 1.1f; Foto("partida"); }
+                if (foto <= 0f && grabadora == null) { foto = vs.State == Network.Modes.ChefVsChefState.InMatch ? (vs.Arranque > 0f ? 0.4f : 14f) : 0.7f; Foto("partida"); }
                 yield return null;
             }
             yield return new WaitForSecondsRealtime(1f);
             Foto("final");
+            var banco = SaveManager.Instance.CurrentSave.bankMovements;
+            Debug.Log($"[QA vs] {papel}: apuesta {apuesta}, monedas {monedas} -> {Economy.EconomyManager.Instance.Coins}, banco '{(banco.Count > 0 ? banco[0].label + " " + banco[0].amount : "sin movimientos")}'");
             yield return null;
-            Debug.Log($"[QA vs] {papel}: jugadas {jugadas}, ventas {vs.LocalSalesCoins} contra {vs.OpponentSalesCoins}, desempate {vs.HayDesempate}, gana {vs.WinnerId}");
-            yield return new WaitForSecondsRealtime(1.5f);
+            Debug.Log($"[QA vs] {papel}: ventas {string.Join("+", vs.VentasPorRondaLocal)} contra {string.Join("+", vs.VentasPorRondaRival)}, rondas {vs.RondasLocal} a {vs.RondasRival}, pelea {vs.HayDesempate}, gana {vs.WinnerId}, récord '{GameObject.Find("Junta3_Canvas/Resultado/Cartel/Record")?.GetComponent<UnityEngine.UI.Text>().text}'");
+            yield return new WaitForSecondsRealtime(grabadora != null ? 4f : 1.5f);
+            if (grabadora != null) yield return grabadora.Terminar();
         }
 
         private static void Tocar(string boton)
@@ -166,6 +201,20 @@ namespace VillaDelChef.Core
             yield return Step("expansiones", () => phone.ShowExpansions());
             yield return Step("recetario", () => phone.ShowRecipeBook());
             yield return Step("midia", () => phone.ShowMiDia());
+            yield return Step("recetario_plato", () => phone.ShowRecipeBookPage(RecipeManager.Instance.GetRecipeByID("rec_completo_italiano")));
+            yield return Step("carta", () => phone.ShowDishMenu());
+            yield return Step("chat", () => phone.ShowChat());
+            yield return Step("mensajes", () => phone.ShowMessages());
+            yield return Step("amigos", () => phone.ShowAmigos());
+            yield return Step("personal", () => phone.ShowPersonal());
+            yield return Step("milagros", () => phone.ShowMilagros());
+            yield return Step("perfil", () => phone.ShowProfile());
+            yield return Step("radio", () => phone.ShowMusic());
+            yield return Step("ajustes", () => phone.ShowAjustes());
+            yield return Step("mapa", () => phone.ShowMapa());
+            yield return Step("album", () => phone.ShowAlbum());
+            yield return Step("album_cerrado", () => AlbumUI.EnsureInstance().Hide(), 0.5f);
+            yield return Step("inicio", () => phone.ShowHome());
             yield return Step("sin_telefono", () => phone.TogglePhone());
             yield return Step("inventario", () => InventoryUI.Instance.Toggle());
             yield return Step("inventario_cerrado", () => InventoryUI.Instance.Toggle(), 0.6f);
@@ -194,6 +243,11 @@ namespace VillaDelChef.Core
             yield return Step("pago_tarjeta", () => Economy.RestaurantPayments.Instance.Receive(5250, 500, 0, 0, "Seba", "Preparar Cazuela", "", dining, true), 0.8f);
             yield return Step("telefono_banco", () => { phone.TogglePhone(); phone.ShowHome(); });
             yield return Step("banco", () => phone.ShowBank());
+            int enCaja = Economy.EconomyManager.Instance.Coins;
+            GameObject.Find("BankAmount").GetComponentInChildren<UnityEngine.UI.InputField>().text = "100000";
+            yield return Step("banco_monto", null, 0.4f);
+            yield return Step("banco_guardado", () => GameObject.Find("PillBtn_GUARDAR").GetComponent<UnityEngine.UI.Button>().onClick.Invoke());
+            Debug.Log($"[QA banco] caja {enCaja} -> {Economy.EconomyManager.Instance.Coins}, ahorro {Economy.BancoAhorro.Saldo}");
             yield return Step("boletas", () => phone.ShowReceipts());
             yield return Step("boleta", () => GameObject.Find("ReceiptRow").GetComponent<UnityEngine.UI.Button>().onClick.Invoke());
             yield return Step("sin_telefono", () => phone.TogglePhone(), 0.5f);
@@ -282,7 +336,7 @@ namespace VillaDelChef.Core
         private static float shoppingSince;
 
         /// <summary>Una decisión por toque, usando solo lo que el jugador puede tocar.</summary>
-        private static void PlayOneTap(Dictionary<string, float> orders, Action<Customers.CustomerController> left)
+        internal static void PlayOneTap(Dictionary<string, float> orders, Action<Customers.CustomerController> left)
         {
             var actor = Cooking.KitchenActor.DefaultActor;
             var waiting = new List<ScriptableObjects.RecipeSO>();
@@ -352,7 +406,7 @@ namespace VillaDelChef.Core
         public static bool Active => !string.IsNullOrEmpty(Arg("-qaDir"));
         public static bool SkipIntro => Arg("-qaNoIntro") == "1";
 
-        private static string Arg(string name)
+        internal static string Arg(string name)
         {
             string[] args = System.Environment.GetCommandLineArgs();
             int i = Array.IndexOf(args, name);

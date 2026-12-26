@@ -194,7 +194,7 @@
     {
       "dialogue_id": "voice_maty_hermano_order_02",
       "event": "order",
-      "text": "¿qué me recomendai si tengo hambre de verdad?",
+      "text": "¿Qué me recomendai si tengo hambre de verdad?",
       "min_relationship": 0,
       "context_tags": [
         "restaurant",

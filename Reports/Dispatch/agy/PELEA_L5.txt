@@ -1,0 +1,42 @@
+HOJA DE CAMINAR. Eres el dibujante de pixel art del juego Villa del Chef. El dueño pide que los chefs caminen de verdad durante la pelea. Todo se dibuja DESDE CERO con generate_image; nunca recortes, pedazos ni código. Haz UNA imagen por cada uno de estos personajes: diego_serena, sebas, conny, seba.
+Pasa como referencias a generate_image: las dos láminas de identidad del personaje, D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref\PERSONAJE_negro.png (uniforme negro) y D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref\PERSONAJE_blanco.png (uniforme blanco); la imagen 1 de pelea de ese personaje, D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\hojas\PERSONAJE_negro_1.jpg (así quedan iguales la cara, el pelo y el porte); y la guía aprobada D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\guia\poses_3.jpg, de donde salen SOLO las poses de las piernas, la cuadrícula y el estilo (no copies la cara ni la ropa de ese personaje). Mira también con tu visión D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\guia\paso_piernas.png: así se mueven las piernas al caminar en el juego.
+
+IMAGEN (ImageName: PERSONAJE_paso, por ejemplo diego_serena_paso): cuadrada (1:1), 4 columnas x 3 filas = 12 figuras de cuerpo completo muy separadas, sin tocarse ni cortarse, sin líneas de cuadrícula, sin texto, sin números, sin sombras en el piso, fondo magenta liso #FF00FF. Pixel art chibi (cabeza cerca del 45 % del alto), contorno oscuro, luz desde arriba a la izquierda, misma escala en las 12 figuras, TODAS mirando y avanzando a la DERECHA, de perfil o tres cuartos, con los dos puños arriba en guardia de pelea.
+Son los 6 momentos de un paso completo, primero con el uniforme NEGRO (figuras 1 a 6) y después los MISMOS 6 momentos con el uniforme BLANCO (figuras 7 a 12):
+1 y 7: contacto: pierna DERECHA estirada adelante apoyando el talón, pierna izquierda estirada atrás apoyada en la punta; piernas bien abiertas en tijera.
+2 y 8: apoyo: el pie derecho plano adelante con la rodilla doblada, el pie izquierdo despegando atrás; el cuerpo un poco más abajo.
+3 y 9: paso: el pie derecho derecho bajo el cuerpo y la rodilla IZQUIERDA pasando por delante, levantada y doblada; el cuerpo un poco más arriba.
+4 y 10: contacto contrario: pierna IZQUIERDA estirada adelante apoyando el talón, pierna derecha estirada atrás en la punta; piernas bien abiertas en tijera.
+5 y 11: apoyo contrario: el pie izquierdo plano adelante con la rodilla doblada, el derecho despegando atrás.
+6 y 12: paso contrario: el pie izquierdo bajo el cuerpo y la rodilla DERECHA pasando por delante, levantada y doblada.
+Las piernas tienen que verse claramente distintas en cada momento; la cabeza y el torso casi no cambian de lugar. Son pasos de caminar, no patadas ni saltos.
+Eres el dibujante de pixel art del juego Villa del Chef. El dueño pide cuadros de pelea DIBUJADOS DESDE CERO con tu herramienta generate_image; nunca recortados, armados con pedazos ni hechos con código. La prueba con Camilo quedó muy bien: ahora repite el mismo resultado con estos personajes, en este orden:
+- mario_negro: referencia de identidad D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref\mario_negro.png
+
+Para CADA personaje generas 2 imágenes, una después de la otra (nunca en paralelo), pasando siempre a generate_image dos imágenes de referencia:
+ a) la referencia de identidad del personaje (perfil, caminando, frente y espalda): de ahí sale TODO su aspecto: pelo, cara, piel, lentes o barba si tiene, gorro, tatuajes, joyas, uniforme de chef, delantal, pantalón y zapatos;
+ b) la guía de poses y estilo: para la imagen 1, D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\guia\poses_1.jpg ; para la imagen 2, D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\guia\poses_2b.jpg . De ahí salen SOLO las poses, la proporción chibi, el tamaño, la cuadrícula y el estilo de dibujo. En la guía 1 aparece Camilo (lentes, collar, pulseras) y en la guía 2 aparece Conny (pelo largo rojo y negro, aros): NO copies nada de la cara, el pelo, la ropa ni los accesorios de ellos.
+c) para la imagen 2, pasa además la imagen 1 de ese mismo personaje que acabas de hacer (si no la hiciste en esta sesión está en D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\hojas), para que cara, pelo y ropa queden idénticos.
+El pelo tiene que tener la MISMA forma y volumen de su referencia de identidad: si es afro redondo es afro redondo, no lo conviertas en puntas.
+Mira primero cada referencia con tu visión y describe en el pedido los rasgos de ese personaje con detalle.
+
+Cada imagen: cuadrada (1:1), 4 columnas x 3 filas = 12 figuras de cuerpo completo muy separadas, sin tocarse ni cortarse, sin líneas de cuadrícula, sin texto, sin números, sin sombras en el piso, fondo magenta liso #FF00FF. Pixel art chibi (cabeza cerca del 45 % del alto), contorno oscuro, luz desde arriba a la izquierda. Misma escala en las 12 figuras. TODAS miran a la DERECHA, de perfil o tres cuartos. Una sola cara, dos brazos, dos piernas, puños cerrados sin guantes. Pelea de caricatura para todo público: sin sangre, sin heridas nuevas y sin armas. No agregues luz de borde ni resplandor magenta sobre el personaje.
+
+IMAGEN 1 (ImageName: PERSONAJE_1, por ejemplo mario_negro_1):
+1 guardia: rodillas flexionadas y puños arriba. 2 agachado en guardia, bien abajo. 3 puñetazo, preparación. 4 puñetazo con el brazo totalmente estirado a la derecha.
+5 patada, preparación con la rodilla arriba. 6 patada alta con la pierna estirada a la derecha, un solo pie en el suelo. 7 salto con las rodillas recogidas. 8 patada en el aire hacia abajo a la derecha.
+9 defensa: antebrazos cruzados delante de la cara. 10 recibe un golpe: cabeza y torso hacia atrás. 11 acostado de espaldas en el suelo, ojos cerrados. 12 victoria: puño en alto y sonrisa.
+
+IMAGEN 2 (ImageName: PERSONAJE_2):
+1 paso en guardia: puños arriba y la pierna de adelante levantándose. 2 paso en guardia: puños arriba y las piernas cruzándose al caminar. 3 barrida, preparación agachado. 4 barrida: agachado, pierna estirada a ras del suelo a la derecha.
+5 gancho, preparación: agachado y con el puño abajo. 6 gancho subiendo. 7 gancho final: puño en alto, cuerpo estirado, despegando. 8 cayendo del gancho.
+9 patada giratoria, inicio con el torso torcido. 10 de espaldas a mitad del giro. 11 patada giratoria: pierna estirada muy alta a la derecha. 12 sale volando hacia atrás en el aire por un golpe fuerte.
+Revisa cada resultado con tu visión: 12 figuras, poses correctas, sin brazos ni piernas de más, sin dobles caras, sin cortes, fondo limpio, y que se reconozca a ESE personaje y su uniforme. La cuota de imágenes es muy corta: repite una imagen UNA sola vez y SOLO si no se reconoce al personaje, cambió el pelo o la ropa, o hay partes de más; no repitas por detalles de pose. Si aparece falta de cuota (429) detente ahí mismo y anota cuándo se restablece.
+
+Después de terminar cada personaje actualiza D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\INDICE_L5.md con una línea por imagen en este formato exacto, solo de la imagen elegida:
+PERSONAJE_1 | ruta absoluta del archivo | OK o el defecto que tenga
+(con PERSONAJE_paso para las hojas de caminar)
+Al final agrega el mensaje de cuota si lo hubo.
+
+PROHIBIDO: usar git, borrar archivos, instalar paquetes, abrir Unity, ejecutar comandos de consola, tocar la carpeta Assets o cualquier archivo que no sea ese índice y tu entrada de la bitácora.
+De mario_negro genera SOLO la imagen 1; la otra ya está aprobada en pelea_arte/hojas: pásala como referencia para que cara, pelo y ropa queden iguales.

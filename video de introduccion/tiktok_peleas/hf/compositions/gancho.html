@@ -1,0 +1,33 @@
+<template>
+<style>@font-face{font-family:'Fredoka';src:url('assets/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Fredoka',sans-serif;font-weight:700}
+.caja{position:absolute;left:0;width:1080px;height:0;display:flex;align-items:center;justify-content:center}
+.letra{text-align:center;line-height:1.02;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke-color:#30180e;-webkit-text-stroke-style:solid;text-shadow:0 .09em 0 #140804}
+#logo{position:absolute;left:190px;top:270px;width:700px;height:700px}</style>
+<div id="root" data-composition-id="gancho" data-duration="8.0" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-occlusion>
+<div id="gancho-0-0" class="clip caja" data-start="0" data-duration="1.2" data-track-index="0" style="top:415px"><div id="gancho-0-0-t" class="letra" style="font-size:112px;color:#fff6de;-webkit-text-stroke-width:22px">¿EMPATARON<br>COCINANDO?</div></div>
+<div id="gancho-0-1" class="clip caja" data-start="1.2" data-duration="1.2" data-track-index="1" style="top:415px"><div id="gancho-0-1-t" class="letra" style="font-size:120px;color:#ffd060;-webkit-text-stroke-width:24px">SE ARREGLA<br>A GOLPES</div></div>
+<div id="gancho-1-0" class="clip caja" data-start="2.6" data-duration="2.2" data-track-index="0" style="top:1066px"><div id="gancho-1-0-t" class="letra" style="font-size:230px;color:#ffd060;-webkit-text-stroke-width:46px">VS</div></div>
+<div id="gancho-1-1" class="clip caja" data-start="2.9" data-duration="1.9" data-track-index="1" style="top:1214px"><div id="gancho-1-1-t" class="letra" style="font-size:84px;color:#fff6de;-webkit-text-stroke-width:17px">ASÍ SE JUEGA</div></div>
+<div id="gancho-2-0" class="clip caja" data-start="4.8" data-duration="3.2" data-track-index="0" style="top:345px"><div id="gancho-2-0-t" class="letra" style="font-size:88px;color:#ffd060;-webkit-text-stroke-width:18px">INDICA TU APUESTA</div></div>
+<div id="gancho-2-1" class="clip caja" data-start="6.0" data-duration="2.0" data-track-index="1" style="top:462px"><div id="gancho-2-1-t" class="letra" style="font-size:104px;color:#fff6de;-webkit-text-stroke-width:21px">¡Y COMPITE!</div></div>
+<div id="gancho-2-2" class="clip caja" data-start="5.2" data-duration="2.8" data-track-index="2" style="top:555px"><div id="gancho-2-2-t" class="letra" style="font-size:36px;color:#fff6de;-webkit-text-stroke-width:7px">monedas del juego, no dinero real</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#gancho-0-0-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false},0.3);
+tl.fromTo("#gancho-0-1-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},1.2);
+tl.fromTo("#gancho-0-1-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false},1.5);
+tl.fromTo("#gancho-1-0-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},2.6);
+tl.fromTo("#gancho-1-0-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:7,ease:"sine.inOut",immediateRender:false},2.9);
+tl.fromTo("#gancho-1-1-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},2.9);
+tl.fromTo("#gancho-1-1-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:5,ease:"sine.inOut",immediateRender:false},3.2);
+tl.fromTo("#gancho-2-0-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},4.8);
+tl.fromTo("#gancho-2-0-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:13,ease:"sine.inOut",immediateRender:false},5.1);
+tl.fromTo("#gancho-2-1-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},6.0);
+tl.fromTo("#gancho-2-1-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:7,ease:"sine.inOut",immediateRender:false},6.3);
+tl.fromTo("#gancho-2-2-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},5.2);
+tl.fromTo("#gancho-2-2-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:11,ease:"sine.inOut",immediateRender:false},5.5);
+window.__timelines["gancho"] = tl;
+</script>
+</template>

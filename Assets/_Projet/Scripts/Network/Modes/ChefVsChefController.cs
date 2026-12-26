@@ -10,19 +10,19 @@ namespace VillaDelChef.Network.Modes
         WaitingForOpponent,
         Countdown,
         InMatch,
+        RoundEnded,
         MatchEnded
     }
 
     /// <summary>
     /// Controlador del modo de competencia "Chef VS Chef" (GDD Sección 22.4 y 33).
-    /// Lleva el tiempo y las ventas de los dos chefs: el que venda más gana.
+    /// Son 3 rondas: en las 2 primeras gana la ronda quien vende más. Si quedan iguales, la tercera es una pelea.
     /// El tablero y la pelea de desempate están en Junta3UI.
     /// </summary>
     public class ChefVsChefController : MonoBehaviour
     {
         public const float MatchDuration = 90f;
-        /// <summary>Diferencia de ventas, sobre quien más vendió, que todavía cuenta como empate.</summary>
-        public const float MargenEmpate = 0.05f;
+        public const int RondasDeTablero = 2;
         private const float EsperaFinalRival = 4f;
 
         /// <summary>
@@ -48,8 +48,24 @@ namespace VillaDelChef.Network.Modes
 
         public ChefVsChefState State { get; private set; } = ChefVsChefState.Idle;
         public float RemainingTime { get; private set; }
+        /// <summary>Segundos de presentación que faltan: el reloj de la ronda todavía no corre.</summary>
+        public float Arranque { get; private set; }
+        public void EsperarInicio(float segundos) => Arranque = Mathf.Max(0f, segundos);
 
-        // El que venda más gana (GDD Secciones 22.4 y 33, confirmado por directiva de usuario)
+        /// <summary>Hay una partida en curso, también en la pausa entre rondas.</summary>
+        public bool EnPartida => State == ChefVsChefState.InMatch || State == ChefVsChefState.RoundEnded;
+
+        /// <summary>Ronda de tablero en juego, desde 1.</summary>
+        public int Ronda { get; private set; } = 1;
+        public int RondasLocal { get; private set; }
+        public int RondasRival { get; private set; }
+        private readonly System.Collections.Generic.List<int> _ventasLocal = new System.Collections.Generic.List<int>();
+        private readonly System.Collections.Generic.List<int> _ventasRival = new System.Collections.Generic.List<int>();
+        /// <summary>Lo que vendió cada uno en las rondas ya cerradas.</summary>
+        public int[] VentasPorRondaLocal => _ventasLocal.ToArray();
+        public int[] VentasPorRondaRival => _ventasRival.ToArray();
+
+        // Ventas de la ronda en juego: el que venda más la gana (GDD Secciones 22.4 y 33)
         public int LocalSalesCoins { get; private set; }
         public int OpponentSalesCoins { get; private set; }
 
@@ -67,6 +83,7 @@ namespace VillaDelChef.Network.Modes
         public event Action OnMatchStarted;
         public event Action<float> OnTimeUpdated;
         public event Action<int, int> OnScoresUpdated; // localScore, opponentScore
+        public event Action<int> OnRoundEnded; // 1 = la gané, -1 = la ganó el rival, 0 = pareja
         public event Action<string, bool> OnMatchEnded; // winnerName, isLocalWinner
 
         private float _localSatisfactionSum;
@@ -120,6 +137,19 @@ namespace VillaDelChef.Network.Modes
         public void ResetMatch()
         {
             State = ChefVsChefState.Idle;
+            Ronda = 1;
+            RondasLocal = 0;
+            RondasRival = 0;
+            _ventasLocal.Clear();
+            _ventasRival.Clear();
+            WinnerId = "";
+            _rivalSeFue = false;
+            LimpiarRonda();
+        }
+
+        private void LimpiarRonda()
+        {
+            Arranque = 0f;
             RemainingTime = MatchDuration;
             LocalSalesCoins = 0;
             OpponentSalesCoins = 0;
@@ -129,10 +159,18 @@ namespace VillaDelChef.Network.Modes
             OpponentScore = 0;
             OpponentDishesCompleted = 0;
             OpponentSatisfactionAverage = 1.0f;
-            WinnerId = "";
-            _rivalSeFue = false;
             _terminoLocal = false;
             _terminoRival = false;
+        }
+
+        /// <summary>Empieza la ronda que sigue. Los dos equipos esperan lo mismo entre rondas.</summary>
+        public void SiguienteRonda()
+        {
+            if (State != ChefVsChefState.RoundEnded) return;
+            Ronda++;
+            LimpiarRonda();
+            State = ChefVsChefState.InMatch;
+            OnScoresUpdated?.Invoke(0, 0);
         }
 
         /// <summary>
@@ -162,6 +200,7 @@ namespace VillaDelChef.Network.Modes
         public void ApplyOpponentScoreSync(ChefVsChefPayload payload)
         {
             if (payload == null || State != ChefVsChefState.InMatch || _terminoRival) return;
+            if (payload.round != 0 && payload.round != Ronda) return;
 
             OpponentSalesCoins = payload.totalSalesCoins > 0 ? payload.totalSalesCoins : payload.score;
             OpponentScore = OpponentSalesCoins;
@@ -174,7 +213,7 @@ namespace VillaDelChef.Network.Modes
             // Cada equipo decide con las ventas finales de los dos: el "Local" que manda el rival es él mismo.
             _terminoRival = true;
             CerrarVentas();
-            EndMatch(CalcularGanador());
+            CerrarRonda();
         }
 
         private void Update()
@@ -185,7 +224,13 @@ namespace VillaDelChef.Network.Modes
             if (_terminoLocal)
             {
                 _esperaRival -= Time.unscaledDeltaTime;
-                if (_esperaRival <= 0f) EndMatch(CalcularGanador());
+                if (_esperaRival <= 0f) CerrarRonda();
+                return;
+            }
+
+            if (Arranque > 0f)
+            {
+                Arranque -= Mathf.Min(Time.unscaledDeltaTime, 0.25f);
                 return;
             }
 
@@ -202,7 +247,7 @@ namespace VillaDelChef.Network.Modes
             if (RemainingTime <= 0f)
             {
                 CerrarVentas();
-                if (_packetSender == null) EndMatch(CalcularGanador());
+                if (_packetSender == null) CerrarRonda();
             }
         }
 
@@ -212,6 +257,7 @@ namespace VillaDelChef.Network.Modes
 
             var payload = new ChefVsChefPayload
             {
+                round = Ronda,
                 remainingTimeSeconds = RemainingTime,
                 score = LocalScore,
                 totalSalesCoins = LocalSalesCoins,
@@ -228,7 +274,7 @@ namespace VillaDelChef.Network.Modes
         /// <summary>El rival se desconectó: quien sigue en la cocina gana.</summary>
         public void OpponentLeft()
         {
-            if (State != ChefVsChefState.InMatch) return;
+            if (!EnPartida) return;
             _rivalSeFue = true;
             EndMatch("Local");
         }
@@ -243,39 +289,37 @@ namespace VillaDelChef.Network.Modes
             SyncScore(forceImmediate: true);
         }
 
-        /// <summary>True si terminaron tan parejos que toca pelear.</summary>
+        /// <summary>True si vendieron tan parejo (5 % o menos) que nadie gana la ronda. El servidor aplica la misma cuenta en salas.rs.</summary>
         public static bool EsEmpate(int ventasA, int ventasB) =>
-            Mathf.Abs(ventasA - ventasB) <= Mathf.Max(ventasA, ventasB) * MargenEmpate;
+            Math.Abs((long)ventasA - ventasB) * 20 <= Math.Max(ventasA, ventasB);
 
-        public bool HayDesempate => State == ChefVsChefState.MatchEnded && !_rivalSeFue && EsEmpate(LocalSalesCoins, OpponentSalesCoins);
+        /// <summary>Ganaron las mismas rondas de tablero: la tercera es la pelea.</summary>
+        public bool HayDesempate => State == ChefVsChefState.MatchEnded && !_rivalSeFue && RondasLocal == RondasRival;
 
         /// <summary>La pelea decide el empate.</summary>
+        /// <summary>Acorta la ronda en curso. Solo lo usa la revisión automática.</summary>
+        internal void AcortarRonda(float segundos) => RemainingTime = Mathf.Min(RemainingTime, segundos);
+
         public void ResolverDesempate(bool ganaLocal)
         {
             if (State == ChefVsChefState.MatchEnded) WinnerId = ganaLocal ? "Local" : "Opponent";
         }
 
-        private string CalcularGanador()
+        private void CerrarRonda()
         {
-            string winner;
-            // Criterio Canónico: El chef que venda más dinero gana
-            if (LocalSalesCoins > OpponentSalesCoins)
-            {
-                winner = "Local";
-            }
-            else if (OpponentSalesCoins > LocalSalesCoins)
-            {
-                winner = "Opponent";
-            }
-            else
-            {
-                // Desempate: mayor número de comensales atendidos / platos completados
-                if (LocalDishesCompleted > OpponentDishesCompleted) winner = "Local";
-                else if (OpponentDishesCompleted > LocalDishesCompleted) winner = "Opponent";
-                else winner = "Empate";
-            }
+            _ventasLocal.Add(LocalSalesCoins);
+            _ventasRival.Add(OpponentSalesCoins);
+            int resultado = EsEmpate(LocalSalesCoins, OpponentSalesCoins) ? 0 : LocalSalesCoins > OpponentSalesCoins ? 1 : -1;
+            if (resultado > 0) RondasLocal++;
+            else if (resultado < 0) RondasRival++;
 
-            return winner;
+            if (Ronda >= RondasDeTablero)
+            {
+                EndMatch(RondasLocal > RondasRival ? "Local" : RondasRival > RondasLocal ? "Opponent" : "Empate");
+                return;
+            }
+            State = ChefVsChefState.RoundEnded;
+            OnRoundEnded?.Invoke(resultado);
         }
 
         private void EndMatch(string winner)
@@ -287,7 +331,7 @@ namespace VillaDelChef.Network.Modes
             string winnerName = isLocal ? "¡Tú ganaste!" : (winner == "Empate" ? "¡Empate técnico!" : "¡Ganó tu oponente!");
             OnMatchEnded?.Invoke(winnerName, isLocal);
 
-            Debug.Log($"[ChefVsChefController] Fin de la partida. Ganador: {winnerName} (Local: {LocalScore} pts vs Oponente: {OpponentScore} pts)");
+            Debug.Log($"[ChefVsChefController] Fin de la partida. Ganador: {winnerName} (rondas {RondasLocal} a {RondasRival})");
         }
     }
 }

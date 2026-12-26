@@ -4,15 +4,23 @@ Backend de Villa del Chef (`villa_chef_api/`) con Django 5.2, DRF, SimpleJWT, Ch
 
 | App / módulo | Función | Rutas principales |
 |--------------|---------|-------------------|
-| `accounts` | Pase de invitado, Google OAuth y refresh JWT | `POST /api/v1/auth/guest`, `auth/google`, `auth/refresh` |
+| `accounts` | Pase de invitado, Google OAuth y refresh JWT | `POST /api/v1/auth/guest`, `auth/google`, `auth/refresh`; `DELETE /api/v1/account` borra la cuenta |
 | `remote_config` | Flags públicos de arranque | `GET /api/v1/config` |
 | `saves` | Guardado en la nube (hasta 2 MB, 5 revisiones) | `GET/PUT/POST /api/v1/save`, `save/meta`, `save/history` |
 | `telemetry` | Eventos (JWT) y errores agrupados (público con límite) | `POST /api/v1/telemetry/events`, `telemetry/errors` |
-| `progress` | Ranking público y WebSocket de ranking en vivo | `GET /api/v1/public/leaderboard`, `characters`, `summary`; `ws/ranking/` |
-| `matches` + `salas_rs` | Relay WebSocket de partidas (2 chefs por sala) | `ws/match/?token=ACCESS_JWT` |
+| `progress` | Ranking público y WebSocket de ranking en vivo | `GET /api/v1/public/leaderboard`, `characters`, `summary`; `POST /api/v1/progress/level`; `ws/ranking/` |
+| `matches` + `salas_rs` | Relay WebSocket de partidas (2 chefs por sala), resultados y ranking del VS | `ws/match/?token=ACCESS_JWT`; `GET /api/v1/public/vs-leaderboard?period=week\|all`, `GET /api/v1/matches/me` |
+| `social` | Amigos por código, mensajes, bloqueos, reportes y llamadas por voz | `GET/PATCH /api/v1/social/me`, `friends`, `requests`, `blocks`, `messages`, `reports`, `ws/social/?token=ACCESS_JWT` |
 | `web` | Portada pública | `GET /` |
 
 > **Importante:** Las salas y conexiones de `ws/match/` viven en la memoria de **un solo proceso** Python/Daphne. No escales a varios workers sin mover ese estado a un almacén compartido.
+
+### Cómo se guarda un Chef VS Chef
+1. Al terminar, cada equipo manda `{"t":"result","mine":ventas,"theirs":ventas_del_rival,"won":true|false}`.
+2. Rust lo acepta solo si los dos dicen lo mismo, si pasaron 150 s desde que entró el segundo chef y si gana quien ganó más rondas. `mine` y `theirs` traen las ventas de las 2 rondas de tablero. Una ronda con 5 % o menos de diferencia no la gana nadie. Si quedan iguales puede ganar cualquiera: hubo pelea.
+3. Django lo guarda y responde a cada uno `{"t":"final","wins":n,"losses":n}`. Si no coinciden, manda el error `resultado_distinto` y no guarda nada.
+
+Límites: si alguien se va antes de terminar, la partida no se guarda. Dos equipos modificados que se pongan de acuerdo todavía pueden inventar un resultado.
 
 ---
 

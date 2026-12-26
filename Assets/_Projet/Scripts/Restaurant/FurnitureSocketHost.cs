@@ -1098,6 +1098,8 @@ namespace VillaDelChef.Restaurant
                 SocketSlotState slot = _slots[i];
                 CleanupDestroyedOccupant(slot);
                 if (slot.Occupant == null) continue;
+                // Los aparatos montados se guardan con el mobiliario (placedFurniture), no como adorno.
+                if (slot.Occupant.GetComponent<GridObject>() != null) continue;
 
                 DishInstance dish = slot.Occupant.GetComponent<DishInstance>();
                 SurfaceSlotItem meta = slot.Occupant.GetComponent<SurfaceSlotItem>();
@@ -1146,6 +1148,8 @@ namespace VillaDelChef.Restaurant
             {
                 SocketSlotState slot = _slots[i];
                 GameObject occ = slot.Occupant;
+                // BuildManager ya volvió a montar el aparato: borrarlo aquí se lo quitaría al jugador.
+                if (occ != null && occ.GetComponent<GridObject>() != null) continue;
                 slot.Occupant = null;
                 if (occ != null)
                 {
@@ -1168,7 +1172,8 @@ namespace VillaDelChef.Restaurant
                 {
                     SurfaceSlotItemSaveEntry itemEntry = entry.slots[i];
                     if (itemEntry == null || string.IsNullOrEmpty(itemEntry.slotId)) continue;
-                    if (!_slotsById.ContainsKey(itemEntry.slotId)) continue;
+                    if (!_slotsById.TryGetValue(itemEntry.slotId, out SocketSlotState destino)) continue;
+                    if (destino.Occupant != null) continue; // plaza ocupada por un aparato montado
 
                     GameObject restored = InstantiateRestoredSlotItem(itemEntry);
                     if (restored != null)

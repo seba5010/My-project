@@ -16,7 +16,7 @@ MonoBehaviour:
   title: Lo que se ve al final
   description: "Junta 350 monedas para cerrar el d\xEDa y escuchar lo que se ve al final."
   questType: 3
-  icon: {fileID: 21300000, guid: d4ae69bc8ec416b419741d145d64ed5e, type: 3}
+  icon: {fileID: 21300000, guid: cfaf451b7a374b828b98e44215acd2bf, type: 3}
   targetID: 
   requiredAmount: 25000
   rewardCoins: 30000

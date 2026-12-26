@@ -151,6 +151,35 @@ namespace VillaDelChef.EditorTests
                 Assert.IsTrue(ChileEconomyPrices.IsPinned(ingredient), ingredient.name);
         }
 
+        [TestCase(0)]
+        [TestCase(10)]
+        [TestCase(12340)]
+        [TestCase(20000)]
+        [TestCase(1987650)]
+        public void DineroChileno_PiecesNeverExceedTheAmount(int amount)
+        {
+            var pieces = DineroChileno.Desglosar(amount);
+            int sum = 0;
+            foreach (int piece in pieces) { sum += piece; Assert.Contains(piece, DineroChileno.Valores); }
+            Assert.LessOrEqual(pieces.Count, 9);
+            Assert.LessOrEqual(sum, amount);
+            if (amount == 20000) { Assert.AreEqual(amount, sum); Assert.GreaterOrEqual(pieces.Count, 4, "un solo billete se cambia por sencillo"); }
+        }
+
+        [Test]
+        public void DineroChileno_EveryCoinAndBillHasItsOwnDrawing()
+        {
+            var seen = new System.Collections.Generic.HashSet<Sprite>();
+            foreach (int value in DineroChileno.Valores)
+            {
+                Sprite sprite = DineroChileno.Dibujo(value);
+                Assert.IsNotNull(sprite, value.ToString());
+                Assert.IsTrue(seen.Add(sprite), value + " repite dibujo");
+            }
+            foreach (Sprite sprite in new[] { DineroChileno.Pila, DineroChileno.Bolsa, DineroChileno.Fajo })
+                Assert.IsTrue(sprite != null && seen.Add(sprite));
+        }
+
         [TestCase("Preparar Chicharrón de Cerdo Frito", "Vamos a preparar Chicharrón de Cerdo Frito")]
         [TestCase("Amasar churrasca", "Vamos a amasar churrasca")]
         [TestCase("Ensalada Chilena Fresca", "Vamos a preparar Ensalada Chilena Fresca")]

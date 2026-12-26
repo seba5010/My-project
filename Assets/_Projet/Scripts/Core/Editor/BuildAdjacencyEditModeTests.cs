@@ -387,6 +387,34 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void SocketHost_AlCargarNoBorraElAparatoMontado()
+        {
+            GridObject mesonAnfitrion = CreateGridObjectDirect(worktopSO, new Vector2Int(15, 5));
+            FurnitureSocketHost anfitrion = mesonAnfitrion.gameObject.AddComponent<FurnitureSocketHost>();
+            anfitrion.EnsureSockets(false);
+            string plaza = anfitrion.GetSlotIds()[0];
+            GridObject molino = CreateGridObjectDirect(millSO, new Vector2Int(15, 5));
+            Assert.IsTrue(anfitrion.MountGridObject(molino, plaza));
+
+            Assert.AreEqual(0, anfitrion.PopulateSurfaceSlotsSaveEntry().slots.Count,
+                "El aparato se guarda con los muebles, no como adorno de la cubierta.");
+
+            // Partida guardada por una versión anterior: el aparato quedó anotado como adorno.
+            var vieja = new VillaDelChef.Save.SurfaceSlotHostSaveEntry
+            {
+                hostName = mesonAnfitrion.name,
+                slots = new List<VillaDelChef.Save.SurfaceSlotItemSaveEntry>
+                {
+                    new VillaDelChef.Save.SurfaceSlotItemSaveEntry { slotId = plaza, itemKind = "Prop", itemID = molino.name }
+                }
+            };
+            anfitrion.RestoreSurfaceSlotsFromEntry(vieja);
+
+            Assert.IsTrue(molino != null, "Cargar la partida no puede destruir el aparato del jugador.");
+            Assert.AreSame(molino.gameObject, anfitrion.GetOccupant(plaza));
+        }
+
+        [Test]
         public void SocketHost_MountsApplianceOnHostCell_WithoutOwningFloorCell()
         {
             GridObject hostObject = CreateGridObjectDirect(worktopSO, new Vector2Int(15, 5));

@@ -19,6 +19,7 @@ using VillaDelChef.UI.MainMenu;
 using VillaDelChef.Progression;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
+using VillaDelChef.Social;
 
 namespace VillaDelChef.UI
 {
@@ -47,7 +48,7 @@ namespace VillaDelChef.UI
             }
         }
 
-        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes, Recetario, RecetaPagina, RecetarioLaboratorio, Misiones, Multijugador, Mapa, Milagros, MiDia, Personal, Album, Ajustes, Expansiones, Banco, Boletas, Boleta }
+        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes, Recetario, RecetaPagina, RecetarioLaboratorio, Misiones, Multijugador, Mapa, Milagros, MiDia, Personal, Album, Ajustes, Expansiones, Banco, Boletas, Boleta, Amigos, AmigoPerfil, Conversacion, Bloqueados }
         public enum ShopCategory { Todos = 0, Verduras = 1, Carnes = 2, Despensa = 3, Condimentos = 4, Procesados = 5, Semillas = 6, Decoracion = 7 }
         public enum ChatSubtab { Conversaciones, Amigos }
 
@@ -80,6 +81,7 @@ namespace VillaDelChef.UI
         private CanvasGroup contentGroup;
         private bool pendingScreenLayout;
         private bool resetScreenScroll;
+        private bool scrollScreenToBottom;
         private float screenFade;
         private float revealProgress;
         private Rect lastSafeArea;
@@ -120,6 +122,8 @@ namespace VillaDelChef.UI
         // Dimensiones Canónicas del Smartphone (Proporción Óptima de Pantalla Completa Móvil)
         public const float PanelWidth = 480f;
         public const float PanelHeight = 960f;
+        // En el celular el teléfono del juego es más corto y se dibuja más grande: el contenido se desplaza y se puede leer.
+        private const float MobilePanelHeight = 640f;
 
         // Botón del teléfono en el HUD. Al abrirse, el teléfono sale desde detrás de su placa.
         public const float TabWidth = 113f;
@@ -315,6 +319,8 @@ namespace VillaDelChef.UI
             GameEvents.OnReputationChanged -= HandleReputationChanged;
             QuestManager.OnQuestsChanged -= HandleQuestsChanged;
             DisconnectMusicHub();
+            DesuscribirEventosSociales();
+            LimpiarFocoConversacionSocial();
             GameEvents.OnBuildModeToggled -= HandleBuildModeToggled;
         }
 
@@ -358,6 +364,8 @@ namespace VillaDelChef.UI
         public void ForceClosePhone()
         {
             EscapeRouter.Unregister(this);
+            LimpiarFocoConversacionSocial();
+            CancelarRestauracionFocoSocial();
             opened = false;
             revealProgress = 0f;
             screenFade = 0f;
@@ -400,6 +408,8 @@ namespace VillaDelChef.UI
         {
             EscapeRouter.Unregister(this);
             DisconnectMusicHub();
+            DesuscribirEventosSociales();
+            LimpiarFocoConversacionSocial();
             if (active == this) active = null;
             if (phoneCanvas != null) RemoveUIObject(phoneCanvas.gameObject);
             if (buttonSurface != null)
@@ -505,9 +515,12 @@ namespace VillaDelChef.UI
             // Fit the entire chassis within the safe area in canvas units.
             float availableWidth = Mathf.Max(1f, safe.width / scale - 48f);
             float tabFit = Mathf.Clamp(availableWidth / 215f, 0.7f, 1f);
-            float phoneBottom = 110f;
-            float availableHeight = Mathf.Max(1f, safe.height / scale - phoneBottom - 24f);
-            float fit = Mathf.Min(1f, Mathf.Min(availableWidth / PanelWidth, availableHeight / PanelHeight));
+            bool movil = MobileTouchControlsUI.IsMobilePlatform();
+            float phoneBottom = movil ? 12f : 110f;
+            float panelHeight = movil ? MobilePanelHeight : PanelHeight;
+            panel.sizeDelta = new Vector2(PanelWidth, panelHeight);
+            float availableHeight = Mathf.Max(1f, safe.height / scale - phoneBottom - (movil ? 12f : 24f));
+            float fit = Mathf.Min(movil ? 2f : 1f, Mathf.Min(availableWidth / PanelWidth, availableHeight / panelHeight));
             panel.localScale = new Vector3(fit, fit, 1f);
             openOffset = -24f - right;
             bottomOffset = phoneBottom + bottom;
@@ -872,35 +885,41 @@ namespace VillaDelChef.UI
 
         private void LateUpdate()
         {
-            if (!pendingScreenLayout || screenContent == null || !panel.gameObject.activeInHierarchy) return;
-            pendingScreenLayout = false;
-            if (currentView == View.Carta)
+            if (panel == null || !panel.gameObject.activeInHierarchy) return;
+            if (pendingScreenLayout && screenContent != null)
             {
-                LayoutRebuilder.ForceRebuildLayoutImmediate(screenContent);
-                FitDishMenuCards();
-            }
-            else
-            {
-                LayoutRebuilder.MarkLayoutForRebuild(screenContent);
-            }
-            foreach (LayoutElement element in screenContent.GetComponentsInChildren<LayoutElement>())
-            {
-                var vertical = element.transform.parent.GetComponent<VerticalLayoutGroup>();
-                var horizontal = element.transform.parent.GetComponent<HorizontalLayoutGroup>();
-                if ((vertical != null && !vertical.childControlHeight) || (horizontal != null && !horizontal.childControlHeight))
+                pendingScreenLayout = false;
+                if (currentView == View.Carta)
                 {
-                    var rect = element.transform as RectTransform;
-                    rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
-                        Mathf.Max(element.minHeight, LayoutUtility.GetPreferredHeight(rect)));
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(screenContent);
+                    FitDishMenuCards();
                 }
+                else
+                {
+                    LayoutRebuilder.MarkLayoutForRebuild(screenContent);
+                }
+                foreach (LayoutElement element in screenContent.GetComponentsInChildren<LayoutElement>())
+                {
+                    var vertical = element.transform.parent.GetComponent<VerticalLayoutGroup>();
+                    var horizontal = element.transform.parent.GetComponent<HorizontalLayoutGroup>();
+                    if ((vertical != null && !vertical.childControlHeight) || (horizontal != null && !horizontal.childControlHeight))
+                    {
+                        var rect = element.transform as RectTransform;
+                        rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
+                            Mathf.Max(element.minHeight, LayoutUtility.GetPreferredHeight(rect)));
+                    }
+                }
+                LayoutRebuilder.ForceRebuildLayoutImmediate(screenContent);
+                if (contentScroll != null)
+                {
+                    contentScroll.StopMovement();
+                    if (scrollScreenToBottom) contentScroll.verticalNormalizedPosition = 0f;
+                    else if (resetScreenScroll) contentScroll.verticalNormalizedPosition = 1f;
+                }
+                resetScreenScroll = false;
+                scrollScreenToBottom = false;
             }
-            LayoutRebuilder.ForceRebuildLayoutImmediate(screenContent);
-            if (contentScroll != null)
-            {
-                contentScroll.StopMovement();
-                if (resetScreenScroll) contentScroll.verticalNormalizedPosition = 1f;
-            }
-            resetScreenScroll = false;
+            ActualizarFocoSocialEnLateUpdate();
         }
 
         public void EnsureUIBuilt()
@@ -1285,10 +1304,16 @@ namespace VillaDelChef.UI
                 RefreshClockDisplay();
                 pendingScreenLayout = true;
                 EscapeRouter.Register(this, HandleBackButtonClose);
+                if (currentView == View.Conversacion && _socialAmigoActivoId > 0)
+                {
+                    ShowConversacion(_socialAmigoActivoId);
+                }
             }
             else
             {
                 EscapeRouter.Unregister(this);
+                LimpiarFocoConversacionSocial();
+                CancelarRestauracionFocoSocial();
             }
             ApplyPhoneReveal();
         }
@@ -1335,6 +1360,10 @@ namespace VillaDelChef.UI
                 case View.Personal: ShowPersonal(); break;
                 case View.Album: ShowAlbum(); break;
                 case View.Ajustes: ShowAjustes(); break;
+                case View.Amigos: ShowAmigos(); break;
+                case View.AmigoPerfil: ShowAmigoPerfil(_socialAmigoActivoId); break;
+                case View.Conversacion: ShowConversacion(_socialAmigoActivoId); break;
+                case View.Bloqueados: ShowBloqueados(); break;
                 default: ShowHome(); break;
             }
         }
@@ -1347,6 +1376,8 @@ namespace VillaDelChef.UI
             else if (currentView == View.CartaDetalle) ShowDishMenu();
             else if (currentView == View.Boleta) ShowReceipts();
             else if (currentView == View.Boletas) ShowBank();
+            else if (currentView == View.Conversacion || currentView == View.AmigoPerfil || currentView == View.Bloqueados) ShowAmigos();
+            else if (currentView == View.Amigos) ShowMultijugador();
             else if (currentView == View.Mensajes && screenContent != null)
             {
                 PhoneMessageUI msgUi = screenContent.GetComponentInChildren<PhoneMessageUI>(true);
@@ -1359,9 +1390,11 @@ namespace VillaDelChef.UI
 
         private void RefreshBadge()
         {
+            int socialUnread = SocialClient.ExistingInstance != null ? SocialClient.ExistingInstance.TotalNoLeidos : 0;
             int ready = (Shop != null ? Shop.ReadyParcelCount() : 0)
                       + GetClaimableMissionsCount()
-                      + GetUnreadMessagesCount();
+                      + GetUnreadMessagesCount()
+                      + socialUnread;
             if (phoneTabBadgeObj != null)
             {
                 phoneTabBadgeObj.SetActive(ready > 0);
@@ -1382,8 +1415,12 @@ namespace VillaDelChef.UI
 
         private void BeginScreen(View view, string title)
         {
-            resetScreenScroll = currentView != view;
+            bool cambioVista = currentView != view;
+            resetScreenScroll = cambioVista;
+            scrollScreenToBottom = false;
+            if (cambioVista) CancelarRestauracionFocoSocial();
             currentView = view;
+            if (view != View.Conversacion) LimpiarFocoConversacionSocial();
             if (view != View.Tienda && shopShade != null) shopShade.SetActive(false);
             pendingScreenLayout = true;
             screenFade = 0f;
@@ -1461,9 +1498,10 @@ namespace VillaDelChef.UI
 
             // Fila 4: Milagros, Mi perfil, Multijugador, Ajustes
             RectTransform row4 = CreateAppGridRow(gridContainer, "Row4_Apps");
+            int socialUnread = SocialClient.ExistingInstance != null ? SocialClient.ExistingInstance.TotalNoLeidos : 0;
             CreateAppTile(row4, "Milagros", LoadAppIcon("miracles", iconMilagros), ShowMilagros, 0);
             CreateAppTile(row4, "Mi perfil", LoadAppIcon("profile", iconProfile), ShowProfile, 0);
-            CreateAppTile(row4, "Multijugador", LoadAppIcon("multiplayer", fallbackMpIcon), ShowMultijugador, 0);
+            CreateAppTile(row4, "Multijugador", LoadAppIcon("multiplayer", fallbackMpIcon), ShowMultijugador, socialUnread);
             CreateAppTile(row4, "Ajustes", LoadAppIcon("settings", null), ShowAjustes, 0);
 
             // Sección Expansiones (fuera de la grilla 4x4): reemplaza los carteles del comedor.
@@ -3053,9 +3091,10 @@ namespace VillaDelChef.UI
                 RectTransform composer = AddCard("MessageComposer", 64);
                 InputField input = AddInputField(composer, "Escribe un mensaje...");
 
-                input.onEndEdit.AddListener((val) =>
+                // onSubmit también llega con el «Listo» del teclado de Android; perder el foco no envía.
+                input.onSubmit.AddListener((val) =>
                 {
-                    if ((Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) && !string.IsNullOrWhiteSpace(val) && Shop != null)
+                    if (!string.IsNullOrWhiteSpace(val) && Shop != null)
                     {
                         Shop.SaveLocalMessage(val, activeChatContact, out _);
                         ShowChat();

@@ -766,6 +766,12 @@ namespace VillaDelChef.Phone
             SafeInvoke(OnPlayStateChanged, false, nameof(OnPlayStateChanged));
         }
 
+        /// <summary>Calla la radio un momento, sin detenerla ni cambiar el volumen que eligió el jugador.</summary>
+        internal void Silenciar(bool callar)
+        {
+            if (radioSource != null) radioSource.mute = callar;
+        }
+
         public void SetVolume(float vol)
         {
             radioVolume = Mathf.Clamp01(vol);

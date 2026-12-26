@@ -22,6 +22,7 @@ namespace VillaDelChef.UI
         private Text timerText;
         private Button dishAction;
         private Image dishIcon;
+        private Image clockDish; // lo que se está cocinando, dentro del reloj
         private KitchenReferenceGraphic progressRing;
         private Transform clockGroup;
         private Transform roleButtons;
@@ -52,6 +53,7 @@ namespace VillaDelChef.UI
         private int _lastClampScreenW = -1;
         private int _lastClampScreenH = -1;
         private Rect _lastClampSafeArea;
+        private Rect _lastClampBar;
         private Camera _lastClampCamera;
 
         private void Awake()
@@ -89,8 +91,7 @@ namespace VillaDelChef.UI
             clockGroup=K.Rect(board,"ClockGroup",230,100,98,98);
             K.Shape(clockGroup,"SilverClockRim",49,49,88,88,KitchenGlyph.Disc,new Color(0.93f,0.98f,0.98f));
             K.Shape(clockGroup,"BlueClockFace",49,49,76,76,KitchenGlyph.Disc,new Color(0.22f,0.5f,0.65f),new Color(0.03f,0.17f,0.28f));
-            K.Shape(clockGroup,"MinuteHand",49,36,3,27,KitchenGlyph.Rounded,Color.white).radius=0;
-            K.Shape(clockGroup,"HourHand",60,49,23,3,KitchenGlyph.Rounded,Color.white).radius=0;
+            clockDish=K.Image(clockGroup,"CookingDish",49,49,62,62,null);
             progressRing=K.Shape(clockGroup,"CountdownRing",49,49,96,96,KitchenGlyph.Ring,K.Gold);progressRing.thickness=5;
             timerText=K.Text(clockGroup,"Countdown",49,104,160,31,"",22,new Color(0.77f,0.93f,1));
             roleButtons=K.Rect(board,"RoleChoices",230,220,270,48);
@@ -164,6 +165,14 @@ namespace VillaDelChef.UI
             _lastClampCamera = null;
         }
 
+        /// <summary>Sube la guía sobre la franja de ingredientes que faltan cuando se tapan.</summary>
+        public static float AvoidBar(Vector2 center, Vector2 half, Rect bar, float top)
+        {
+            bool overlaps = bar.height > 0f && center.x + half.x > bar.xMin && center.x - half.x < bar.xMax &&
+                center.y + half.y > bar.yMin && center.y - half.y < bar.yMax;
+            return overlaps ? Mathf.Min(bar.yMax + half.y + 6f, Mathf.Max(center.y, top - half.y)) : center.y;
+        }
+
         private void LateUpdate()
         {
             if(root==null)return;
@@ -198,9 +207,11 @@ namespace VillaDelChef.UI
             Vector3 camPos = camera != null ? camera.transform.position : Vector3.zero;
             float camOrtho = camera != null ? camera.orthographicSize : 0f;
             Rect safe = Screen.safeArea;
+            Rect bar = MissingIngredientsBarUI.VisibleArea();
             if (_lastClampCamera != camera || _lastClampStationPos != stationPos ||
                 _lastClampCamPos != camPos || !Mathf.Approximately(_lastClampCamOrtho, camOrtho) ||
-                _lastClampScreenW != Screen.width || _lastClampScreenH != Screen.height || _lastClampSafeArea != safe)
+                _lastClampScreenW != Screen.width || _lastClampScreenH != Screen.height || _lastClampSafeArea != safe ||
+                _lastClampBar != bar)
             {
                 _lastClampCamera = camera;
                 _lastClampStationPos = stationPos;
@@ -209,6 +220,7 @@ namespace VillaDelChef.UI
                 _lastClampScreenW = Screen.width;
                 _lastClampScreenH = Screen.height;
                 _lastClampSafeArea = safe;
+                _lastClampBar = bar;
 
                 float scale=camera!=null?camOrtho*2f/Mathf.Max(360,Screen.height):0.01f;
                 // Fit the arc on narrow devices instead of letting the last bubble be clipped.
@@ -222,6 +234,7 @@ namespace VillaDelChef.UI
                     Vector2 half=board.rect.size*pixelScale/2;
                     screen.x=Mathf.Clamp(screen.x,safe.xMin+half.x+4,Mathf.Max(safe.xMin+half.x+4,safe.xMax-half.x-4));
                     screen.y=Mathf.Clamp(screen.y,safe.yMin+half.y+4,Mathf.Max(safe.yMin+half.y+4,safe.yMax-half.y-4));
+                    screen.y=AvoidBar(screen,half,bar,safe.yMax-4);
                     board.position=camera.ScreenToWorldPoint(screen);
                 }
             }
@@ -337,6 +350,11 @@ namespace VillaDelChef.UI
             }
             else
             {
+                Sprite cooking = station.State == StationState.Cooking && station.DisplayRecipe != null
+                    ? (station.DisplayRecipe.finishedDishSprite != null ? station.DisplayRecipe.finishedDishSprite : station.DisplayRecipe.icon)
+                    : null;
+                if (clockDish.sprite != cooking) clockDish.sprite = cooking;
+                if (clockDish.enabled != (cooking != null)) clockDish.enabled = cooking != null;
                 SetTextIfChanged(caption, station.State == StationState.Cleaning ? "Limpiando…" : "");
                 int seconds = station.State == StationState.Cooking
                     ? Mathf.CeilToInt(Mathf.Max(0, station.Duration - station.Elapsed)) : 2;

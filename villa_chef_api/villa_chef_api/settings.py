@@ -59,6 +59,8 @@ INSTALLED_APPS = [
     'saves',
     'telemetry',
     'progress',
+    'matches',
+    'social',
     'web',
     # Terceros
     'corsheaders',

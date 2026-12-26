@@ -146,6 +146,22 @@ namespace VillaDelChef.Narrative.V8
                     CancelCurrent();
                 }
             }
+            else if (priority >= 85 && owner != null)
+            {
+                // Urgencia o enojo tienen prioridad sobre una charla de fondo del mismo cliente.
+                for (int i = _queue.Count - 1; i >= 0; i--)
+                {
+                    if (_queue[i].Owner == owner && !_queue[i].IsExplicitPlayerInteraction && _queue[i].Priority < priority)
+                    {
+                        _pendingTokens.Remove(_queue[i].Token);
+                        _queue.RemoveAt(i);
+                    }
+                }
+                if (_active != null && _active.Owner == owner && !_active.IsExplicitPlayerInteraction && _active.Priority < priority)
+                {
+                    CancelCurrent();
+                }
+            }
 
             if (HasOwnerRequest(owner)) return false;
             if (!isExplicitPlayerInteraction && IsOnCooldown(characterId, soloKey)) return false;
@@ -332,6 +348,22 @@ namespace VillaDelChef.Narrative.V8
                     }
                 }
                 if (_active != null)
+                {
+                    CancelCurrent();
+                }
+            }
+            else if (priority >= 85 && owner != null)
+            {
+                // Urgencia o enojo tienen prioridad sobre una charla de fondo del mismo cliente.
+                for (int i = _queue.Count - 1; i >= 0; i--)
+                {
+                    if (_queue[i].Owner == owner && !_queue[i].IsExplicitPlayerInteraction && _queue[i].Priority < priority)
+                    {
+                        _pendingTokens.Remove(_queue[i].Token);
+                        _queue.RemoveAt(i);
+                    }
+                }
+                if (_active != null && _active.Owner == owner && !_active.IsExplicitPlayerInteraction && _active.Priority < priority)
                 {
                     CancelCurrent();
                 }
@@ -763,6 +795,8 @@ namespace VillaDelChef.Narrative.V8
                             customer.currentState == CustomerState.WaitingForOrderTaking) &&
                            customer.orderedDish != null;
                 case "solo_wait":
+                case "solo_wait30":
+                case "solo_urgent":
                     return customer.currentState == CustomerState.WaitingForFood &&
                            customer.maxPatience > 0.0001f;
                 case "solo_served":
@@ -771,6 +805,10 @@ namespace VillaDelChef.Narrative.V8
                 case "solo_farewell":
                     return customer.currentState == CustomerState.Paying ||
                            customer.currentState == CustomerState.Leaving;
+                case "solo_failed":
+                    return (customer.currentState == CustomerState.Leaving ||
+                            customer.currentState == CustomerState.WaitingForFood) &&
+                           customer.orderedDish != null;
                 case "solo_idle":
                     return customer.currentState == CustomerState.WaitingForFood;
                 default:

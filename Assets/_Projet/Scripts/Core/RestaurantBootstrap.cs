@@ -311,6 +311,12 @@ namespace VillaDelChef.Core
                 vmGO.AddComponent<VillaDelChef.Narrative.VillageMessageService>();
                 DontDestroyOnLoad(vmGO);
             }
+            if (FindAnyObjectByType<VillaDelChef.Narrative.V8.V8HelperComments>() == null)
+            {
+                var hcGO = new GameObject("V8HelperComments");
+                hcGO.AddComponent<VillaDelChef.Narrative.V8.V8HelperComments>();
+                DontDestroyOnLoad(hcGO);
+            }
 
             // Servicios Culinarios, Operacionales y Temporadas (VDC-ATR-019, VDC-ATR-021, VDC-ATR-028)
             if (FindAnyObjectByType<VillaDelChef.Restaurant.ChefSpecialService>() == null)
@@ -1850,7 +1856,8 @@ namespace VillaDelChef.Core
                 pCol.offset = new Vector2(0f, -1.2f);
             }
 
-            if (respectAuthoredWorldLayout)
+            // Los hitos son de la ciudad: el restaurante es solo el interior del edificio.
+            if (respectAuthoredWorldLayout && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "02_Restaurant")
             {
                 if (existingMemorial == null)
                     Debug.LogWarning("[RestaurantBootstrap] Falta el Memorial Mistral horneado en la escena; no se creara solo en Play Mode.");

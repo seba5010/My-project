@@ -55,7 +55,7 @@
     {
       "dialogue_id": "voice_diego_vallenar_arrival_03",
       "event": "arrival",
-      "text": "¿la cocina está abierta? Me dieron ganas de pasar.",
+      "text": "¿La cocina está abierta? Me dieron ganas de pasar.",
       "min_relationship": 0,
       "context_tags": [
         "restaurant"
@@ -241,7 +241,7 @@
     {
       "dialogue_id": "voice_diego_vallenar_order_05",
       "event": "order",
-      "text": "¿cuál es la especialidad que están preparando?",
+      "text": "¿Cuál es la especialidad que están preparando?",
       "min_relationship": 3,
       "context_tags": [
         "restaurant",
@@ -2408,7 +2408,7 @@
     {
       "dialogue_id": "voice_diego_vallenar_opening_03",
       "event": "opening",
-      "text": "¿está todo para recibir al primer cliente?",
+      "text": "¿Está todo para recibir al primer cliente?",
       "min_relationship": 0,
       "context_tags": [
         "opening"
@@ -3961,7 +3961,7 @@
     {
       "dialogue_id": "voice_diego_vallenar_festival_02",
       "event": "festival",
-      "text": "¿preparaste un menú especial para el evento?",
+      "text": "¿Preparaste un menú especial para el evento?",
       "min_relationship": 0,
       "context_tags": [
         "event",

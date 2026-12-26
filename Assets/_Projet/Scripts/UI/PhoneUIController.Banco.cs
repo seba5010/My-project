@@ -33,6 +33,8 @@ namespace VillaDelChef.UI
             AddLabel(header, ChileanCurrency.Format(save != null ? save.bankPending : 0), 28, TextAnchor.MiddleLeft, BankTitle, true, 38);
             AddLabel(header, "Llega a tu caja al cerrar el restaurante.", 15, TextAnchor.MiddleLeft, BankText, false, 22);
 
+            if (save != null) BuildSavings(save);
+
             if (!CardUnlocked)
                 AddInfoText($"Tus clientes podrán pagar con tarjeta desde el nivel {RestaurantPayments.CardUnlockLevel}. Por ahora pagan en efectivo: ¡cóbralo rápido y gana un extra!", 90);
             else
@@ -62,6 +64,82 @@ namespace VillaDelChef.UI
                 }
             }
             FinishExpansionsScreen();
+        }
+
+        private int savingsAmount;
+
+        /// <summary>Cuenta de ahorro: escribir el monto y guardar o sacar.</summary>
+        private void BuildSavings(SaveData save)
+        {
+            RectTransform card = AddCard("BankSavings", 140, new Color(0.13f, 0.34f, 0.26f, 1f));
+            VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
+            vlg.childAlignment = TextAnchor.MiddleLeft;
+            vlg.childControlWidth = vlg.childControlHeight = vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+            vlg.spacing = 2;
+            vlg.padding = new RectOffset(16, 16, 10, 10);
+            AddLabel(card, "Tu ahorro", 15, TextAnchor.MiddleLeft, BankText, false, 22);
+            AddLabel(card, ChileanCurrency.Format(save.bankSavings), 28, TextAnchor.MiddleLeft, BankTitle, true, 38);
+            int hoy = BancoAhorro.InteresDe(save.bankInterestBase), manana = BancoAhorro.InteresDe(save.bankSavings);
+            AddLabel(card, save.bankSavings == 0 ? "Guarda plata y gana 1 % por cada día que trabajes."
+                : hoy > 0 ? $"Hoy ganas {ChileanCurrency.Format(hoy)} al cerrar, si atiendes a alguien."
+                : $"Desde mañana ganas {ChileanCurrency.Format(manana)} por día trabajado.", 15, TextAnchor.MiddleLeft, BankText, false, 24);
+            AddLabel(card, $"Gana interés hasta {ChileanCurrency.Format(BancoAhorro.MaximoQueGana)}.", 15, TextAnchor.MiddleLeft, BankText, false, 22);
+
+            RectTransform row = AddCard("BankAmount", 56, Color.clear);
+            InputField input = AddInputField(row, "¿Cuánto? Escribe el monto");
+            RectTransform box = (RectTransform)input.transform;
+            box.anchorMax = Vector2.one;
+            box.offsetMin = new Vector2(0f, 3f);
+            box.offsetMax = new Vector2(0f, -3f);
+            input.contentType = InputField.ContentType.IntegerNumber;
+            input.characterLimit = 9;
+            input.textComponent.fontSize = UIFontHelper.ScaleFontSize(22, 18);
+            input.textComponent.alignment = TextAnchor.MiddleCenter;
+            if (savingsAmount > 0) input.text = savingsAmount.ToString();
+            input.onValueChanged.AddListener(t => savingsAmount = int.TryParse(t, out int n) && n > 0 ? n : 0);
+
+            RectTransform quick = SavingsRow("BankQuick", 46);
+            foreach (int step in new[] { 10000, 50000 })
+            {
+                int add = step;
+                CreateSmallPillButton(quick, "+" + ChileanCurrency.Format(add), () => input.text = (savingsAmount + add).ToString(), WarmAmber, 42f);
+            }
+            CreateSmallPillButton(quick, "Borrar", () => input.text = "", WarmAmber, 42f);
+
+            RectTransform actions = SavingsRow("BankActions", 54);
+            CreateSmallPillButton(actions, "GUARDAR", () => MoveSavings(true), EmeraldGreen, 50f);
+            CreateSmallPillButton(actions, "SACAR", () => MoveSavings(false), WarmAmber, 50f);
+        }
+
+        private RectTransform SavingsRow(string name, float height)
+        {
+            RectTransform row = AddCard(name, height, Color.clear);
+            HorizontalLayoutGroup hlg = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+            hlg.childControlWidth = hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = hlg.childForceExpandHeight = true;
+            hlg.spacing = 8;
+            return row;
+        }
+
+        private void MoveSavings(bool deposit)
+        {
+            int amount = savingsAmount;
+            string message;
+            bool done = false;
+            if (amount <= 0) message = "Escribe cuánta plata quieres mover.";
+            else if (deposit)
+            {
+                done = BancoAhorro.Guardar(amount);
+                message = done ? $"Guardaste {ChileanCurrency.Format(amount)}." : "No tienes tanta plata en la caja.";
+            }
+            else
+            {
+                done = BancoAhorro.Retirar(amount);
+                message = done ? $"Sacaste {ChileanCurrency.Format(amount)}." : "No tienes tanto en tu ahorro.";
+            }
+            if (done) { savingsAmount = 0; ShowBank(); }
+            SetStatus(message);
         }
 
         /// <summary>Historial de boletas: a mano (efectivo) y digitales (tarjeta).</summary>

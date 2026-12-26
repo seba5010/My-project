@@ -1,0 +1,43 @@
+<template>
+<style>@font-face{font-family:'Fredoka';src:url('assets/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Fredoka',sans-serif;font-weight:700}
+.caja{position:absolute;left:0;width:1080px;height:0;display:flex;align-items:center;justify-content:center}
+.letra{text-align:center;line-height:1.02;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke-color:#30180e;-webkit-text-stroke-style:solid;text-shadow:0 .09em 0 #140804}
+#logo{position:absolute;left:190px;top:270px;width:700px;height:700px}</style>
+<div id="root" data-composition-id="pelea" data-duration="17.6" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-occlusion>
+<div id="pelea-10-0" class="clip caja" data-start="1.2" data-duration="2.8" data-track-index="0" style="top:350px"><div id="pelea-10-0-t" class="letra" style="font-size:108px;color:#ffd060;-webkit-text-stroke-width:22px">SIN TURNOS</div></div>
+<div id="pelea-10-1" class="clip caja" data-start="1.4" data-duration="2.6" data-track-index="1" style="top:478px"><div id="pelea-10-1-t" class="letra" style="font-size:62px;color:#fff6de;-webkit-text-stroke-width:12px">MUÉVETE, SALTA Y PEGA</div></div>
+<div id="pelea-11-0" class="clip caja" data-start="4.0" data-duration="2.4" data-track-index="0" style="top:350px"><div id="pelea-11-0-t" class="letra" style="font-size:108px;color:#ffd060;-webkit-text-stroke-width:22px">DEFENSA</div></div>
+<div id="pelea-11-1" class="clip caja" data-start="4.2" data-duration="2.2" data-track-index="1" style="top:478px"><div id="pelea-11-1-t" class="letra" style="font-size:74px;color:#8ccdff;-webkit-text-stroke-width:15px">CÚBRETE A TIEMPO</div></div>
+<div id="pelea-12-0" class="clip caja" data-start="6.4" data-duration="2.8" data-track-index="0" style="top:350px"><div id="pelea-12-0-t" class="letra" style="font-size:108px;color:#ffd060;-webkit-text-stroke-width:22px">COMBOS</div></div>
+<div id="pelea-12-1" class="clip caja" data-start="6.6" data-duration="2.6" data-track-index="1" style="top:478px"><div id="pelea-12-1-t" class="letra" style="font-size:62px;color:#fff6de;-webkit-text-stroke-width:12px">3 GOLPES Y TE PRENDES</div></div>
+<div id="pelea-13-0" class="clip caja" data-start="9.2" data-duration="3.2" data-track-index="0" style="top:350px"><div id="pelea-13-0-t" class="letra" style="font-size:104px;color:#ffd060;-webkit-text-stroke-width:21px">AIRE Y SUELO</div></div>
+<div id="pelea-13-1" class="clip caja" data-start="9.4" data-duration="3.0" data-track-index="1" style="top:478px"><div id="pelea-13-1-t" class="letra" style="font-size:52px;color:#fff6de;-webkit-text-stroke-width:10px">PATADA VOLADORA Y BARRIDA</div></div>
+<div id="pelea-14-0" class="clip caja" data-start="12.4" data-duration="2.4" data-track-index="0" style="top:350px"><div id="pelea-14-0-t" class="letra" style="font-size:104px;color:#ffd060;-webkit-text-stroke-width:21px">60 SEGUNDOS</div></div>
+<div id="pelea-14-1" class="clip caja" data-start="12.6" data-duration="2.2" data-track-index="1" style="top:478px"><div id="pelea-14-1-t" class="letra" style="font-size:72px;color:#ff5c46;-webkit-text-stroke-width:14px">O HASTA EL NOCAUT</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#pelea-10-0-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},1.2);
+tl.fromTo("#pelea-10-0-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:9,ease:"sine.inOut",immediateRender:false},1.5);
+tl.fromTo("#pelea-10-1-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},1.4);
+tl.fromTo("#pelea-10-1-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:9,ease:"sine.inOut",immediateRender:false},1.7);
+tl.fromTo("#pelea-11-0-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},4.0);
+tl.fromTo("#pelea-11-0-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:9,ease:"sine.inOut",immediateRender:false},4.3);
+tl.fromTo("#pelea-11-1-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},4.2);
+tl.fromTo("#pelea-11-1-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:7,ease:"sine.inOut",immediateRender:false},4.5);
+tl.fromTo("#pelea-12-0-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},6.4);
+tl.fromTo("#pelea-12-0-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:9,ease:"sine.inOut",immediateRender:false},6.7);
+tl.fromTo("#pelea-12-1-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},6.6);
+tl.fromTo("#pelea-12-1-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:9,ease:"sine.inOut",immediateRender:false},6.9);
+tl.fromTo("#pelea-13-0-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},9.2);
+tl.fromTo("#pelea-13-0-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:13,ease:"sine.inOut",immediateRender:false},9.5);
+tl.fromTo("#pelea-13-1-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},9.4);
+tl.fromTo("#pelea-13-1-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:11,ease:"sine.inOut",immediateRender:false},9.7);
+tl.fromTo("#pelea-14-0-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},12.4);
+tl.fromTo("#pelea-14-0-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:9,ease:"sine.inOut",immediateRender:false},12.7);
+tl.fromTo("#pelea-14-1-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.24,ease:"back.out(2)"},12.6);
+tl.fromTo("#pelea-14-1-t",{y:0},{y:-6,duration:.2,yoyo:true,repeat:7,ease:"sine.inOut",immediateRender:false},12.9);
+window.__timelines["pelea"] = tl;
+</script>
+</template>

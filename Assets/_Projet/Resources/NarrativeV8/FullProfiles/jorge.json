@@ -835,7 +835,7 @@
     {
       "dialogue_id": "voice_jorge_served_02",
       "event": "served",
-      "text": "Se nota que le pusieron cariño a la presentación, precioso, qué rico!",
+      "text": "¡Se nota que le pusieron cariño a la presentación, precioso, qué rico!",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -1939,7 +1939,7 @@
     {
       "dialogue_id": "voice_jorge_phone_03",
       "event": "phone",
-      "text": "Hola! La radio puede cambiar de proveedor si una canción falla, qué rico!",
+      "text": "¡Hola! La radio puede cambiar de proveedor si una canción falla, ¡qué rico!",
       "min_relationship": 0,
       "context_tags": [
         "phone"
@@ -2059,7 +2059,7 @@
     {
       "dialogue_id": "voice_jorge_birthday_01",
       "event": "birthday",
-      "text": "Feliz cumpleaños, chef! Que no falte la torta!",
+      "text": "¡Feliz cumpleaños, chef! ¡Que no falte la torta!",
       "min_relationship": 0,
       "context_tags": [
         "birthday"
@@ -2209,7 +2209,7 @@
     {
       "dialogue_id": "voice_jorge_frenzy_01",
       "event": "frenzy",
-      "text": "Esto es un espectáculo! Esa cocina está volando!",
+      "text": "¡Esto es un espectáculo! ¡Esa cocina está volando!",
       "min_relationship": 0,
       "context_tags": [
         "frenzy"
@@ -3063,7 +3063,7 @@
     {
       "dialogue_id": "voice_jorge_experiment_success_06",
       "event": "experiment_success",
-      "text": "! No todas las pruebas funcionan, pero esta quedó buena, precioso!",
+      "text": "¡No todas las pruebas funcionan, pero esta quedó buena, precioso!",
       "min_relationship": 0,
       "context_tags": [
         "experiment",
@@ -4408,7 +4408,7 @@
     {
       "dialogue_id": "voice_jorge_gossip_02",
       "event": "gossip",
-      "text": "Vi a dos personas discutiendo cuál empanada es mejor, precioso, qué rico!",
+      "text": "¡Vi a dos personas discutiendo cuál empanada es mejor, precioso, qué rico!",
       "min_relationship": 0,
       "context_tags": [
         "ambient",
@@ -4659,7 +4659,7 @@
     {
       "dialogue_id": "voice_jorge_farewell_08",
       "event": "farewell",
-      "text": "! La próxima pruebo otra cosa de la carta, qué rico!",
+      "text": "¡La próxima pruebo otra cosa de la carta, qué rico!",
       "min_relationship": 3,
       "context_tags": [
         "leaving"

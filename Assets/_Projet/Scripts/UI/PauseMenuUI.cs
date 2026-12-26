@@ -23,7 +23,10 @@ namespace VillaDelChef.UI
         private static PauseMenuUI instance;
         public static bool IsPaused => instance != null && instance.isPaused;
         public bool IsOpen => isPaused;
-        private const float PauseInset = 16f, PauseWidth = 104f;
+        private const float PauseInset = 16f;
+        // En el celular se toca con el dedo: 104x44 quedaba de menos de 3 mm de alto.
+        private static float PauseWidth => MobileTouchControlsUI.IsMobilePlatform() ? 150f : 104f;
+        private static float PauseHeight => MobileTouchControlsUI.IsMobilePlatform() ? 84f : 44f;
         internal static float PauseReservePixels(float fallbackScale)
         {
             float scale = instance != null && instance.canvas != null ? instance.canvas.scaleFactor : fallbackScale;
@@ -308,8 +311,8 @@ namespace VillaDelChef.UI
             if (safe.GetComponent<SafeAreaFitter>() == null)
                 safe.AddComponent<SafeAreaFitter>();
             pauseButton = CreateButton(safe.transform, "PauseButton", "PAUSA", new Vector2(1f, 1f),
-                new Vector2(-PauseInset, -PauseInset), new Vector2(PauseWidth, 44f), btnSecondarySprite, new Color(0.20f, 0.16f, 0.12f, 0.88f),
-                TogglePause, 16);
+                new Vector2(-PauseInset, -PauseInset), new Vector2(PauseWidth, PauseHeight), btnSecondarySprite, new Color(0.20f, 0.16f, 0.12f, 0.88f),
+                TogglePause, MobileTouchControlsUI.IsMobilePlatform() ? 26 : 16);
 
             if (TieneAtajoRestaurante(SceneManager.GetActiveScene().name))
             {
@@ -968,19 +971,33 @@ namespace VillaDelChef.UI
                 pauseButton.SetActive(PhoneUIController.Instance == null || !PhoneUIController.Instance.BlocksWorldInput);
         }
 
+        private bool leaveWithoutSaving;
+
+        private void ShowSubtitle(string message)
+        {
+            var subtitleTransform = modalRoot != null ? modalRoot.transform.Find("PauseModal/InnerParchment/Subtitle") : null;
+            var subtitleText = subtitleTransform != null ? subtitleTransform.GetComponent<Text>() : null;
+            if (subtitleText != null) subtitleText.text = message;
+        }
+
         private void SaveAndReturnToMenu()
         {
             if (isReturningToMenu) return;
             isReturningToMenu = true;
             if (saveMenuButton != null) saveMenuButton.interactable = false;
 
+            bool saved = true;
             try
             {
-                if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null) saveManagerRef.SaveGame();
+                // Sin partida o en pleno VS no hay nada que guardar: eso no es un fallo.
+                if (SaveManager.Instance is var saveManagerRef && saveManagerRef != null)
+                    saved = saveManagerRef.SaveGame() || saveManagerRef.CurrentSave == null ||
+                        Network.Modes.ArenaVsRuntimeZone.IsArenaMatchActive;
             }
             catch (System.Exception ex)
             {
                 Debug.LogException(ex, this);
+                saved = false;
             }
 
             if (!VillaDelChef.Core.SceneAvailability.CanLoad(MainMenuSceneName))
@@ -988,11 +1005,20 @@ namespace VillaDelChef.UI
                 Debug.LogError($"[PauseMenuUI] Scene '{MainMenuSceneName}' is unavailable. Check Build Settings.", this);
                 isReturningToMenu = false;
                 if (saveMenuButton != null) saveMenuButton.interactable = true;
-                var subtitleTransform = modalRoot != null ? modalRoot.transform.Find("PauseModal/InnerParchment/Subtitle") : null;
-                var subtitleText = subtitleTransform != null ? subtitleTransform.GetComponent<Text>() : null;
-                if (subtitleText != null) subtitleText.text = "No se pudo volver al menú (escena no disponible).";
+                ShowSubtitle("No se pudo volver al menú (escena no disponible).");
                 return;
             }
+
+            if (!saved && !leaveWithoutSaving)
+            {
+                // Avisar antes de perder lo jugado; el segundo toque sale igual.
+                leaveWithoutSaving = true;
+                isReturningToMenu = false;
+                if (saveMenuButton != null) saveMenuButton.interactable = true;
+                ShowSubtitle("No se pudo guardar. Revisa el espacio libre, o toca otra vez para salir sin guardar.");
+                return;
+            }
+            leaveWithoutSaving = false;
 
             var radio = Phone.CustomRadioManager.Instance;
             if (radio != null) radio.StopRadio();

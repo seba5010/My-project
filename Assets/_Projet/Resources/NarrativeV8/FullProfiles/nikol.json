@@ -3569,7 +3569,7 @@
     {
       "dialogue_id": "voice_nikol_dish_reheated_01",
       "event": "dish_reheated",
-      "text": "Ese plato viene del congelador? Entonces toca descongelar, qué bonito, sí?",
+      "text": "¿Ese plato viene del congelador? Entonces toca descongelar, qué bonito, sí?",
       "min_relationship": 0,
       "context_tags": [
         "reheated"

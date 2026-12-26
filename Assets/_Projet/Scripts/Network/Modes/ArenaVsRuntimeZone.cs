@@ -80,7 +80,7 @@ namespace VillaDelChef.Network.Modes
                 GameObject ctrlGo = new GameObject("ChefVsChefController");
                 vs = ctrlGo.AddComponent<ChefVsChefController>();
             }
-            if (ChefVsChefController.IsVsModeUnlocked && vs.State != ChefVsChefState.InMatch)
+            if (ChefVsChefController.IsVsModeUnlocked && !vs.EnPartida)
             {
                 vs.TryStartMatch(out _);
             }

@@ -81,6 +81,14 @@ namespace VillaDelChef.Core.Editor
         }
 
         [Test]
+        public void GloboDelCliente_MuestraSoloLoQueDice()
+        {
+            Assert.AreEqual("¿Tienen algo fresquito?", CustomerSpeechPanel.SoloLoDicho("Vecina: «¿Tienen algo fresquito?»."));
+            Assert.AreEqual("Hola, vengo apurado: atiéndanme.", CustomerSpeechPanel.SoloLoDicho("Hola, vengo apurado: atiéndanme."));
+            Assert.AreEqual("", CustomerSpeechPanel.SoloLoDicho(null));
+        }
+
+        [Test]
         public void TextoFlotanteLargo_EsMasChicoYQuedaEnCamara()
         {
             var scene = EditorSceneManager.NewPreviewScene();

@@ -16,7 +16,7 @@ MonoBehaviour:
   title: Camino a las Estrellas
   description: "Gana 500 monedas atendiendo clientes y expandiendo tu men\xFA."
   questType: 3
-  icon: {fileID: 21300000, guid: d4ae69bc8ec416b419741d145d64ed5e, type: 3}
+  icon: {fileID: 21300000, guid: cfaf451b7a374b828b98e44215acd2bf, type: 3}
   targetID: 
   requiredAmount: 500
   rewardCoins: 250

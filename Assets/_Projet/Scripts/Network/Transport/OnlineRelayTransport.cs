@@ -28,6 +28,11 @@ namespace VillaDelChef.Network.Transport
             public string d = "";
             public string err = "";
             public string detail = "";
+            public int[] mine;
+            public int[] theirs;
+            public bool won;
+            public int wins;
+            public int losses;
             public int v = 1;
         }
 
@@ -40,6 +45,7 @@ namespace VillaDelChef.Network.Transport
         public event Action RivalSalio;
         public event Action<NetworkPacket> PaqueteRecibido;
         public event Action<string> Fallo;
+        public event Action<int, int> RecordRecibido;   // ganadas, perdidas
         public event Action Cerrado;
 
         public string Codigo { get; private set; } = "";
@@ -63,6 +69,12 @@ namespace VillaDelChef.Network.Transport
         public void Enviar(NetworkPacket paquete)
         {
             if (paquete != null && HayRival) _ = EnviarAsync(new Mensaje { t = "pkt", d = JsonUtility.ToJson(paquete) });
+        }
+
+        /// <summary>Cuenta al servidor cómo terminó. Solo lo guarda si el otro equipo dice lo mismo.</summary>
+        public void EnviarResultado(int[] misVentas, int[] susVentas, bool gane)
+        {
+            if (HayRival) _ = EnviarAsync(new Mensaje { t = "result", mine = misVentas, theirs = susVentas, won = gane });
         }
 
         public void Cerrar()
@@ -117,7 +129,7 @@ namespace VillaDelChef.Network.Transport
             }
         }
 
-        private static async Task<string> PedirPaseAsync(string url)
+        public static async Task<string> PedirPaseAsync(string url)
         {
             string cuerpo = JsonUtility.ToJson(new PaseInvitado { device_id = BackendConfig.IdEquipo });
             using (var pedido = new UnityWebRequest(url + "/api/v1/auth/guest", UnityWebRequest.kHttpVerbPOST))
@@ -209,8 +221,13 @@ namespace VillaDelChef.Network.Transport
                     catch (ArgumentException) { }
                     if (paquete != null) PaqueteRecibido?.Invoke(paquete);
                     break;
+                case "final":
+                    RecordRecibido?.Invoke(m.wins, m.losses);
+                    break;
                 case "error":
-                    if (m.err != "muy_rapido") Fallo?.Invoke(string.IsNullOrEmpty(m.detail) ? "El servidor rechazó la acción." : m.detail);
+                    // Un resultado que no se pudo guardar no corta la partida.
+                    if (m.err == "resultado_distinto" || m.err == "resultado_invalido") Debug.LogWarning($"[OnlineRelayTransport] {m.detail}");
+                    else if (m.err != "muy_rapido") Fallo?.Invoke(string.IsNullOrEmpty(m.detail) ? "El servidor rechazó la acción." : m.detail);
                     break;
             }
         }

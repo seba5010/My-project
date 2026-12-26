@@ -1,0 +1,212 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using VillaDelChef.Network.Modes;
+
+namespace VillaDelChef.UI.Multiplayer
+{
+    /// <summary>Pad táctil de la pelea: izquierda y derecha para moverse, arriba para saltar y abajo para agacharse.</summary>
+    public sealed class PadPelea : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+    {
+        private const float Radio = 95f;
+        public RectTransform Perilla;
+        public Vector2 Valor { get; private set; }
+
+        public void OnPointerDown(PointerEventData e) => OnDrag(e);
+
+        public void OnDrag(PointerEventData e)
+        {
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, e.position, e.pressEventCamera, out Vector2 punto)) return;
+            Valor = Vector2.ClampMagnitude(punto / Radio, 1f);
+            Perilla.anchoredPosition = Valor * Radio;
+        }
+
+        public void OnPointerUp(PointerEventData e) => Soltar();
+        private void OnDisable() => Soltar();
+        private void OnApplicationFocus(bool foco) { if (!foco) Soltar(); }
+
+        private void Soltar()
+        {
+            Valor = Vector2.zero;
+            if (Perilla != null) Perilla.anchoredPosition = Vector2.zero;
+        }
+    }
+
+    /// <summary>Botón de pelea: responde al apoyar el dedo, no al soltarlo.</summary>
+    public sealed class BotonPelea : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+    {
+        public bool Apretado { get; private set; }
+        private bool _recien;
+
+        public void OnPointerDown(PointerEventData e)
+        {
+            Apretado = _recien = true;
+            transform.localScale = Vector3.one * 0.9f;
+        }
+
+        public void OnPointerUp(PointerEventData e) => Soltar();
+        private void OnDisable() => Soltar();
+        private void OnApplicationFocus(bool foco) { if (!foco) Soltar(); }
+
+        public bool TomarPulsacion()
+        {
+            bool antes = _recien;
+            _recien = false;
+            return antes;
+        }
+
+        private void Soltar()
+        {
+            Apretado = false;
+            transform.localScale = Vector3.one;
+        }
+    }
+
+    /// <summary>
+    /// Controles de la pelea: teclado, mando y pad táctil. El pad y los botones solo se ven en pantallas táctiles;
+    /// en el computador se muestra la ayuda de teclas, o la del mando si hay uno conectado.
+    /// </summary>
+    public sealed class ControlesPelea
+    {
+        /// <summary>La revisión automática lo activa para sacar capturas del pad en el computador.</summary>
+        internal static bool MostrarTactil;
+        internal static bool EsTactil => MobileTouchControlsUI.IsMobilePlatform() || MostrarTactil;
+
+        private PadPelea _pad;
+        private BotonPelea _salto, _puno, _patada, _defensa;
+        private readonly GameObject _raiz;
+        private bool _arribaAntes, _saltar, _pegar, _patear, _correr;
+        private int _ladoAntes, _ultimoLado;
+        private float _ultimoToque = -9f;
+
+        public ControlesPelea(RectTransform padre)
+        {
+            _raiz = new GameObject("Controles", typeof(RectTransform));
+            _raiz.transform.SetParent(padre, false);
+            var rt = (RectTransform)_raiz.transform;
+            Junta3UI.Estirar(rt);
+            if (EsTactil) CrearPad(rt);
+            else CrearAyuda(rt);
+        }
+
+        public void Mostrar(bool visible) => _raiz.SetActive(visible);
+
+        private static bool HayMando
+        {
+            get
+            {
+#if ENABLE_INPUT_SYSTEM
+                return UnityEngine.InputSystem.Gamepad.current != null;
+#else
+                return false;
+#endif
+            }
+        }
+
+        private void CrearPad(RectTransform raiz)
+        {
+            var baseCanvas = Junta3UI.Imagen("Pad", raiz, Resources.Load<Sprite>("UI/Touch/ui_touch_joystick_base"), new Color(1f, 1f, 1f, 0.9f), Vector2.zero, new Vector2(310f, 310f));
+            Anclar(baseCanvas.rectTransform, Vector2.zero, new Vector2(230f, 215f));
+            baseCanvas.raycastTarget = true;
+            _pad = baseCanvas.gameObject.AddComponent<PadPelea>();
+            _pad.Perilla = Junta3UI.Imagen("Perilla", baseCanvas.rectTransform, Resources.Load<Sprite>("UI/Touch/ui_touch_joystick_knob"), Color.white, Vector2.zero, new Vector2(140f, 140f)).rectTransform;
+            _puno = Redondo(raiz, "BotonPuno", "PUÑO", "boton_puno", new Vector2(-405f, 180f), 190f);
+            _patada = Redondo(raiz, "BotonPatada", "PATADA", "boton_patada", new Vector2(-200f, 270f), 190f);
+            _defensa = Redondo(raiz, "BotonDefensa", "DEFENSA", "boton_defensa", new Vector2(-400f, 380f), 165f);
+            _salto = Redondo(raiz, "BotonSalto", "SALTO", "boton_salto", new Vector2(-190f, 88f), 165f);
+            CrearCombos(raiz, new Vector2(-40f, -506f), "PUÑO PUÑO PATADA   ·   ABAJO + PUÑO: gancho   ·   ABAJO + PATADA: barrida");
+        }
+
+        private static BotonPelea Redondo(RectTransform raiz, string nombre, string rotulo, string dibujo, Vector2 lugar, float medida)
+        {
+            var fondo = Junta3UI.Imagen(nombre, raiz, VsPiezas.Una(dibujo), Color.white, Vector2.zero, Vector2.one * medida);
+            Anclar(fondo.rectTransform, new Vector2(1f, 0f), lugar);
+            fondo.raycastTarget = true;
+            var texto = Junta3UI.Texto("Texto", fondo.rectTransform, rotulo, 22, Color.white, new Vector2(0f, -medida * 0.36f), new Vector2(medida, 40f));
+            Junta3UI.Contorno(texto, 3f);
+            return fondo.gameObject.AddComponent<BotonPelea>();
+        }
+
+        private static void Anclar(RectTransform rt, Vector2 esquina, Vector2 lugar)
+        {
+            rt.anchorMin = rt.anchorMax = esquina;
+            rt.anchoredPosition = lugar;
+        }
+
+        private static void CrearAyuda(RectTransform raiz)
+        {
+            string[] teclas = HayMando
+                ? new[] { "PALANCA", "Mover", "A", "Saltar", "X", "Puño", "B", "Patada", "ABAJO", "Agacharse", "RB", "Defensa" }
+                : new[] { "A  D", "Mover", "W", "Saltar", "S", "Agacharse", "J", "Puño", "K", "Patada", "L", "Defensa" };
+            CrearCombos(raiz, new Vector2(0f, -426f), HayMando
+                ? "COMBOS   X X X   ·   X X B   ·   X X ABAJO+X  A  B   ·   ABAJO+B barrida   ·   dos veces al lado: correr"
+                : "COMBOS   J J J   ·   J J K   ·   J J S+J  W  K   ·   S+K barrida   ·   dos veces A o D: correr");
+            float x = -(teclas.Length / 2 - 1) * 130f;
+            for (int i = 0; i < teclas.Length; i += 2, x += 260f)
+            {
+                float ancho = teclas[i].Length > 2 ? 40f + teclas[i].Length * 13f : 62f;
+                var tecla = Junta3UI.Placa("Tecla", raiz, new Color(1f, 0.95f, 0.82f), new Vector2(x - 62f, -486f), new Vector2(ancho, 58f));
+                    Junta3UI.Texto("Letra", tecla.rectTransform, teclas[i], 28, new Color(0.24f, 0.13f, 0.07f), Vector2.zero, new Vector2(ancho, 50f));
+                Junta3UI.Contorno(Junta3UI.Texto("Accion", raiz, teclas[i + 1], 28, Color.white, new Vector2(x + ancho * 0.5f + 18f, -486f), new Vector2(170f, 50f)), 3f);
+            }
+        }
+
+        private static void CrearCombos(RectTransform raiz, Vector2 lugar, string texto)
+        {
+            var linea = Junta3UI.Texto("Combos", raiz, texto, 26, new Color(1f, 0.88f, 0.55f), lugar, new Vector2(1500f, 44f));
+            Junta3UI.Contorno(linea, 3f);
+        }
+
+        /// <summary>Se llama una vez por cuadro. Las pulsaciones quedan guardadas hasta que <see cref="Tomar"/> las use.</summary>
+        public ControlPelea Leer()
+        {
+            float x = 0f;
+            bool arriba = false, abajo = Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow), defensa = false;
+            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) x -= 1f;
+            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) x += 1f;
+            _saltar |= Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.Space);
+            _pegar |= Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.Z);
+            _patear |= Input.GetKeyDown(KeyCode.K) || Input.GetKeyDown(KeyCode.X);
+            defensa |= Input.GetKey(KeyCode.L);
+#if ENABLE_INPUT_SYSTEM
+            var mando = UnityEngine.InputSystem.Gamepad.current;
+            if (mando != null)
+            {
+                Vector2 palanca = mando.leftStick.ReadValue() + mando.dpad.ReadValue();
+                if (Mathf.Abs(palanca.x) > 0.3f) x += palanca.x;
+                arriba |= palanca.y > 0.65f;
+                abajo |= palanca.y < -0.55f;
+                defensa |= mando.rightShoulder.isPressed || mando.leftShoulder.isPressed || mando.rightTrigger.isPressed;
+                _saltar |= mando.buttonSouth.wasPressedThisFrame;
+                _pegar |= mando.buttonWest.wasPressedThisFrame;
+                _patear |= mando.buttonEast.wasPressedThisFrame || mando.buttonNorth.wasPressedThisFrame;
+            }
+#endif
+            if (_pad != null)
+            {
+                x += _pad.Valor.x;
+                arriba |= _pad.Valor.y > 0.65f;
+                abajo |= _pad.Valor.y < -0.55f;
+                defensa |= _defensa.Apretado;
+                _saltar |= _salto.TomarPulsacion();
+                _pegar |= _puno.TomarPulsacion();
+                _patear |= _patada.TomarPulsacion();
+            }
+            if (arriba && !_arribaAntes) _saltar = true;
+            _arribaAntes = arriba;
+            // Dos toques seguidos al mismo lado: correr.
+            int lado = x > 0.5f ? 1 : x < -0.5f ? -1 : 0;
+            if (lado != _ladoAntes && lado != 0)
+            {
+                _correr |= lado == _ultimoLado && Time.unscaledTime - _ultimoToque < 0.28f;
+                _ultimoLado = lado;
+                _ultimoToque = Time.unscaledTime;
+            }
+            _ladoAntes = lado;
+            return new ControlPelea { Mover = Mathf.Clamp(x, -1f, 1f), Saltar = _saltar, Puno = _pegar, Patada = _patear, Carrera = _correr, Abajo = abajo, Defensa = defensa };
+        }
+
+        /// <summary>El paso de la pelea ya usó las pulsaciones guardadas.</summary>
+        public void Tomar() => _saltar = _pegar = _patear = _correr = false;
+    }
+}

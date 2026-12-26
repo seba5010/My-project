@@ -20,6 +20,7 @@ MAX_ERRORS_PER_BATCH = 20
 
 class TelemetryEventsThrottle(UserRateThrottle):
     """Límite para eventos de telemetría (usuarios autenticados)."""
+    scope = 'telemetry_events'
     rate = '60/min'
 
 
@@ -30,6 +31,7 @@ class TelemetryErrorsThrottle(AnonRateThrottle):
 
 class TelemetryErrorsUserThrottle(UserRateThrottle):
     """Límite para reportes de errores de usuarios autenticados."""
+    scope = 'telemetry_errors'
     rate = '30/min'
 
 

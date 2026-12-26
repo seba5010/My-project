@@ -473,7 +473,7 @@
     {
       "dialogue_id": "voice_tori_waiting_60_09",
       "event": "waiting_60",
-      "text": "¿habrá algún indicador del tiempo restante? Mientras tanto, me quedo en la mesa.",
+      "text": "¿Habrá algún indicador del tiempo restante? Mientras tanto, me quedo en la mesa.",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -489,7 +489,7 @@
     {
       "dialogue_id": "voice_tori_waiting_60_10",
       "event": "waiting_60",
-      "text": "¿habrá algún indicador del tiempo restante? Con eso me entretengo mientras espero.",
+      "text": "¿Habrá algún indicador del tiempo restante? Con eso me entretengo mientras espero.",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -638,7 +638,7 @@
     {
       "dialogue_id": "voice_tori_waiting_30_09",
       "event": "waiting_30",
-      "text": "Habrá algún indicador del tiempo restante? Podrías revisar mi número de pedido?",
+      "text": "¿Habrá algún indicador del tiempo restante? ¿Podrías revisar mi número de pedido?",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -654,7 +654,7 @@
     {
       "dialogue_id": "voice_tori_waiting_30_10",
       "event": "waiting_30",
-      "text": "¿habrá algún indicador del tiempo restante? Ojalá no se nos pase el tiempo.",
+      "text": "¿Habrá algún indicador del tiempo restante? Ojalá no se nos pase el tiempo.",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -802,7 +802,7 @@
     {
       "dialogue_id": "voice_tori_waiting_10_09",
       "event": "waiting_10",
-      "text": "¿habrá algún indicador del tiempo restante? Estoy a punto de irme, así que avísame.",
+      "text": "¿Habrá algún indicador del tiempo restante? Estoy a punto de irme, así que avísame.",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -818,7 +818,7 @@
     {
       "dialogue_id": "voice_tori_waiting_10_10",
       "event": "waiting_10",
-      "text": "¿habrá algún indicador del tiempo restante? Quedan pocos segundos para decidir.",
+      "text": "¿Habrá algún indicador del tiempo restante? Quedan pocos segundos para decidir.",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -1776,7 +1776,7 @@
     {
       "dialogue_id": "voice_tori_quest_offer_10",
       "event": "quest_offer",
-      "text": "¿el mapa marca las pistas o hay que explorar? Léelo bien antes de aceptar.",
+      "text": "¿El mapa marca las pistas o hay que explorar? Léelo bien antes de aceptar.",
       "min_relationship": 0,
       "context_tags": [
         "quest",
@@ -2274,7 +2274,7 @@
     {
       "dialogue_id": "voice_tori_frenzy_02",
       "event": "frenzy",
-      "text": "A ver, mira cómo se mueve esa cocina, está a toda velocidad!",
+      "text": "¡A ver, mira cómo se mueve esa cocina, está a toda velocidad!",
       "min_relationship": 0,
       "context_tags": [
         "frenzy"
@@ -3028,7 +3028,7 @@
     {
       "dialogue_id": "voice_tori_recipe_discovered_09",
       "event": "recipe_discovered",
-      "text": "¿el mapa marca las pistas o hay que explorar? Quizás el recetario tenga una pista más.",
+      "text": "¿El mapa marca las pistas o hay que explorar? Quizás el recetario tenga una pista más.",
       "min_relationship": 0,
       "context_tags": [
         "recipe",

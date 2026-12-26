@@ -2283,7 +2283,7 @@
     {
       "dialogue_id": "voice_rafa_frenzy_02",
       "event": "frenzy",
-      "text": "Ya, mira cómo se mueve esa cocina, está a toda velocidad!",
+      "text": "¡Ya, mira cómo se mueve esa cocina, está a toda velocidad!",
       "min_relationship": 0,
       "context_tags": [
         "frenzy"

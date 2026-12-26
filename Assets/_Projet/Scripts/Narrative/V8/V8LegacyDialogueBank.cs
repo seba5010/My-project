@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
 using UnityEngine;
 
 namespace VillaDelChef.Narrative.V8
@@ -47,6 +49,12 @@ namespace VillaDelChef.Narrative.V8
         private readonly Dictionary<string, Dictionary<string, List<V8LegacyEventLine>>> cache =
             new Dictionary<string, Dictionary<string, List<V8LegacyEventLine>>>(StringComparer.OrdinalIgnoreCase);
 
+        private static readonly HashSet<string> DisallowedRestaurantPlaces =
+            new HashSet<string>(StringComparer.Ordinal)
+            {
+                "vicuna", "elqui", "valle", "plaza", "feria", "puesto", "puestos", "farolas"
+            };
+
         public bool TryResolveSolo(string characterId, string scenario, V8DialogueContext context,
             out V8SpokenTurn turn)
         {
@@ -57,9 +65,23 @@ namespace VillaDelChef.Narrative.V8
                 case "solo_arrival": eventName = "arrival"; break;
                 case "solo_order": eventName = "order"; break;
                 case "solo_wait": eventName = "waiting_60"; break;
+                case "solo_wait30": eventName = "waiting_30"; break;
+                case "solo_urgent": eventName = "waiting_10"; break;
                 case "solo_served": eventName = "served"; break;
                 case "solo_farewell": eventName = "farewell"; break;
-                case "solo_idle": eventName = "idle"; break;
+                case "solo_failed": eventName = "failed"; break;
+                case "solo_idle":
+                    if (context != null &&
+                        (string.Equals(context.EventKey, "friendship_3", StringComparison.Ordinal) ||
+                         string.Equals(context.EventKey, "friendship_5", StringComparison.Ordinal)))
+                    {
+                        if (TryResolveValidatedEvent(characterId, context.EventKey, context, out turn))
+                            return true;
+                        // Si el filtro dejó sin frases de amistad, cae a charla idle normal.
+                        context.EventKey = "idle";
+                    }
+                    eventName = "idle";
+                    break;
                 default: return false;
             }
             return TryResolveValidatedEvent(characterId, eventName, context, out turn);
@@ -74,19 +96,57 @@ namespace VillaDelChef.Narrative.V8
             V8DialogueContext context, out V8SpokenTurn turn)
         {
             turn = null;
+            if (!HasValidEventContext(characterId, eventName, context, out string normalizedId))
+                return false;
+            if (V8IdentityResolver.IsPlayerOrHelper(normalizedId, context.PlayerCharacterId,
+                    context.HelperCharacterId))
+                return false;
+            return TrySelectValidatedLine(normalizedId, eventName, context, out turn);
+        }
+
+        /// <summary>
+        /// Variante exclusiva para comentarios del ayudante activo por el teléfono.
+        /// Exige que characterId coincida justamente con HelperCharacterId y comparte
+        /// todos los filtros de ubicación, relación y condiciones.
+        /// </summary>
+        public bool TryResolveHelperEvent(string characterId, string eventName,
+            V8DialogueContext context, out V8SpokenTurn turn)
+        {
+            turn = null;
+            if (!HasValidEventContext(characterId, eventName, context, out string normalizedId))
+                return false;
+            string activeHelperId = V8IdentityResolver.NormalizeId(context.HelperCharacterId);
+            string playerId = V8IdentityResolver.NormalizeId(context.PlayerCharacterId);
+            if (string.IsNullOrEmpty(activeHelperId) ||
+                !string.Equals(normalizedId, activeHelperId, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(normalizedId, playerId, StringComparison.OrdinalIgnoreCase))
+                return false;
+            return TrySelectValidatedLine(normalizedId, eventName, context, out turn);
+        }
+
+        private static bool HasValidEventContext(string characterId, string eventName,
+            V8DialogueContext context, out string normalizedId)
+        {
+            normalizedId = null;
             if (context == null || !context.OwningSystemValidatedEvent || context.IsGameplayBlocked ||
                 string.IsNullOrWhiteSpace(context.EventSessionId) ||
                 !string.Equals(context.EventKey, eventName, StringComparison.Ordinal) ||
                 string.IsNullOrWhiteSpace(characterId) || string.IsNullOrWhiteSpace(eventName))
                 return false;
-            characterId = V8IdentityResolver.NormalizeId(characterId);
-            if (V8IdentityResolver.IsPlayerOrHelper(characterId, context.PlayerCharacterId,
-                    context.HelperCharacterId))
-                return false;
+            normalizedId = V8IdentityResolver.NormalizeId(characterId);
+            return !string.IsNullOrEmpty(normalizedId);
+        }
+
+        private bool TrySelectValidatedLine(string characterId, string eventName,
+            V8DialogueContext context, out V8SpokenTurn turn)
+        {
+            turn = null;
             if (!TryGetEvents(characterId, out var events) ||
                 !events.TryGetValue(eventName, out var choices) || choices.Count == 0)
                 return false;
 
+            bool filterRestaurantPlaces = string.Equals(context.Location, "restaurant",
+                StringComparison.OrdinalIgnoreCase);
             int offset = PositiveHash(context.EventSessionId + "|" + characterId + "|" + eventName) % choices.Count;
             for (int index = 0; index < choices.Count; index++)
             {
@@ -95,6 +155,8 @@ namespace VillaDelChef.Narrative.V8
                     string.IsNullOrWhiteSpace(choice.text) ||
                     !FitsLocation(choice, context.Location) ||
                     !FitsExplicitConditions(choice))
+                    continue;
+                if (filterRestaurantPlaces && ContainsDisallowedRestaurantPlace(choice.text))
                     continue;
                 // «Señor» es tratamiento de Bastián a Seba, nunca a otro avatar.
                 if (string.Equals(characterId, "bastian", StringComparison.OrdinalIgnoreCase) &&
@@ -106,6 +168,35 @@ namespace VillaDelChef.Narrative.V8
                 return true;
             }
             return false;
+        }
+
+        /// <summary>
+        /// Comprueba si un texto menciona lugares de la villa que no deben aparecer
+        /// dentro del restaurante en el lanzamiento inicial (comparación por palabra completa,
+        /// sin distinguir mayúsculas ni tildes/virgulilla).
+        /// </summary>
+        public static bool ContainsDisallowedRestaurantPlace(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return false;
+            string decomposed = text.Normalize(NormalizationForm.FormD);
+            var word = new StringBuilder(24);
+            for (int i = 0; i < decomposed.Length; i++)
+            {
+                char ch = decomposed[i];
+                if (CharUnicodeInfo.GetUnicodeCategory(ch) == UnicodeCategory.NonSpacingMark)
+                    continue;
+                if (char.IsLetterOrDigit(ch))
+                {
+                    word.Append(char.ToLowerInvariant(ch));
+                }
+                else if (word.Length > 0)
+                {
+                    if (DisallowedRestaurantPlaces.Contains(word.ToString()))
+                        return true;
+                    word.Clear();
+                }
+            }
+            return word.Length > 0 && DisallowedRestaurantPlaces.Contains(word.ToString());
         }
 
         public int CountLegacyLines(string characterId)

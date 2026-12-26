@@ -1,8 +1,12 @@
-param([string]$name, [string]$model = "gemini-4-neon-medium")
-if ($model -like "claude*") { $model = "gemini-4-neon-medium" }
-Set-Location "d:\escritorio\juego creado\My project"
-$prompt = (Get-Content "C:\Users\seba5\AppData\Local\Temp\claude\s\974752538324\scratchpad\agy\$name.txt" -Raw -Encoding UTF8).Replace('"',"'")
-$prompt = $prompt + (Get-Content "C:\Users\seba5\AppData\Local\Temp\claude\s\974752538324\scratchpad\regla_bitacora.txt" -Raw -Encoding UTF8).Replace([string][char]34,"'")
+﻿# uso: powershell -ExecutionPolicy Bypass -File Reports\Dispatch\agy\run.ps1 -name NOMBRE [-model MODELO]
+# Lee Reports\Dispatch\agy\NOMBRE.txt y deja el registro en Reports\L1_04\agy_NOMBRE.log
+param([Parameter(Mandatory)][string]$name, [string]$model = "gemini-4-hydrogen-medium")
+Set-Location (Resolve-Path "$PSScriptRoot\..\..\..")
+$prompt = (Get-Content "$PSScriptRoot\$name.txt" -Raw -Encoding UTF8).Replace('"', "'")  # las comillas dobles rompen el argumento
+$regla = "$PSScriptRoot\..\regla_bitacora.txt"
+if ($name -notlike "PRUEBA*" -and (Test-Path $regla)) { $prompt += "`n" + (Get-Content $regla -Raw -Encoding UTF8).Replace('"', "'") }
+# Los cuadros de pelea y las monedas y billetes son la excepcion a la regla de arte: el dueno aprobo que los dibuje Antigravity (25-12-2026).
+if ($name -match "^(PELEA|DINERO)_") { $prompt += "`nEXCEPCION A LA REGLA DE ARTE para este encargo: el dueno del juego aprobo que estos dibujos los hagas TU. Genera las imagenes ahora con generate_image o, si no lo tienes a mano, con el subagente image-generator, siempre pasando las imagenes de referencia indicadas. El archivo INDICE lo creas tu. No preguntes ni esperes confirmacion." }
 $out = "Reports\L1_04\agy_$name.log"
-& "C:\Users\seba5\AppData\Local\agy\bin\agy" -p $prompt --model $model --dangerously-skip-permissions --print-timeout 3000s *> $out
-"EXIT $LASTEXITCODE (model $model)"; Get-Content $out -Tail 50
+& "$env:USERPROFILE\.gemini\bin\agy.exe" -p $prompt --model $model --mode accept-edits --print-timeout 3000s *> $out
+"EXIT $LASTEXITCODE (modelo $model)"; Get-Content $out -Tail 50

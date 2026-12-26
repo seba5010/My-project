@@ -232,7 +232,8 @@ namespace VillaDelChef.Cooking
         {
             while (!IsBusy && queuedTasks.Count > 0)
             {
-                if (!isActiveAndEnabled || CarriedDish != null || (BuildManager.Instance != null && BuildManager.Instance.isBuildMode))
+                if (CarriedDish != null) return; // con las manos ocupadas espera; lo anotado no se pierde
+                if (!isActiveAndEnabled || (BuildManager.Instance != null && BuildManager.Instance.isBuildMode))
                 {
                     queuedTasks.Clear();
                     return;

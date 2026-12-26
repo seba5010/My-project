@@ -1,0 +1,35 @@
+MUY IMPORTANTE ANTES DE EMPEZAR: no uses la herramienta de comandos o terminal (run_command) NI UNA SOLA VEZ, ni para listar carpetas, buscar texto o ver la fecha. Esta sesion no puede pedir permisos: el primer intento la cierra y se pierde todo tu trabajo. Usa solo las herramientas de ver archivo, listar directorio, buscar en archivos, crear archivo y editar archivo. No lances subagentes. No uses git. No borres archivos. No ejecutes Unity.
+
+Proyecto Unity Villa del Chef (C#). Responde y comenta el codigo en espanol sencillo.
+TAREA: activar las frases propias de los personajes que ya estan en Assets/_Projet/Resources/NarrativeV8/FullProfiles/*.json y que hoy nadie usa. Cada perfil tiene unas 10 frases por momento (campo event). NO inventes frases nuevas y NO edites los json.
+
+REGLAS
+- Prohibido: git, borrar archivos, instalar paquetes, abrir Unity, usar la terminal, tocar arte o .meta existentes, tocar SaveData.cs, SaveManager.cs, QuestSO.cs, formulas de paciencia, dinero o tiempos.
+- No toques los archivos de Social ni PhoneUIController*.cs salvo que sea imprescindible; si lo es, un solo gancho minimo.
+- Las pruebas nuevas solo pueden usar miembros public. El codigo tiene que compilar.
+- El ayudante NO muestra globos sobre su cabeza (WorkerController.ShowHelperBubbles queda en false). Es decision del dueno.
+
+PARTE A. CLIENTES (Scripts/Narrative/V8 y Scripts/Customers)
+1. V8CustomerSoloBridge.TryMap / IsRealEvent y V8LegacyDialogueBank.TryResolveSolo: agrega WaitingSoft30 -> waiting_30, WaitingUrgent -> waiting_10 y LeavingAngry -> failed, con claves solo_wait30, solo_urgent y solo_failed. La validacion usa el estado y la razon de paciencia reales, con los mismos umbrales que CustomerOrderDialoguePresenter. Revisa tambien IsSoloOwnerValid en V8ConversationCoordinator y V8ConversationBank para que las claves nuevas no se descarten.
+2. Ojo con LeavingAngry: LeaveRestaurantRoutine llama a BeginDeparture ANTES de pedir el dialogo, asi que el estado del cliente ya cambio. La frase se tiene que ver y el cliente no puede quedarse pegado esperando un globo que no sale: si no hay perfil o la cola esta ocupada, cae al sistema anterior como hoy. Una frase de enojo o urgencia tiene mas prioridad que una charla de fondo.
+3. El enfriamiento de 45 s por cliente no debe tapar los avisos de espera de 30 y de 10 (son momentos distintos).
+4. Amistad: cuando un cliente que ya es conocido (V8SocialMemory.GetFamiliarity >= 3 o >= 5) haga su charla idle, a veces (1 de cada 3, estable por sesion, no Random suelto) usa friendship_3 o friendship_5 en lugar de idle.
+
+PARTE B. AYUDANTE POR EL TELEFONO
+Clase nueva Assets/_Projet/Scripts/Narrative/V8/V8HelperComments.cs. Escucha eventos reales y deja un mensaje de texto del ayudante contratado en la app de Mensajes que ya existe (PhoneMessageUI; busca como se guardan los mensajes de hoy y usa ese mismo camino, sin crear otra pantalla). Solo marca el mensaje como no leido, sin ventana ni sonido nuevo.
+- Momentos: abrir el restaurante (opening), cerrarlo (closing), empezar el frenesi (frenzy, GameEvents.OnFrenzyModeChanged), faltar un ingrediente de verdad (ingredient_missing), descubrir receta (recipe_discovered), experimento logrado o fallido (experiment_success / experiment_failure), recalentar un plato (dish_reheated, GameEvents.OnDishReheated), guardar comida en frio (preservation, GameEvents.OnDishStoredInCold) y noche (night, pasadas las 20:30 con el local abierto).
+- Limite: maximo 3 mensajes por dia de juego y 90 segundos reales entre uno y otro; el mismo momento, una vez por dia. Sin ayudante contratado o sin perfil, silencio.
+- V8LegacyDialogueBank.TryResolveValidatedEvent rechaza al ayudante a proposito. NO quites esa proteccion: crea un metodo aparte TryResolveHelperEvent que exija que characterId sea justamente el ayudante activo y comparta el resto de los filtros.
+- Suscribete y desuscribete bien (OnEnable/OnDisable), sin fugas al cambiar de escena, y crea el componente donde RestaurantBootstrap crea los demas, una sola vez.
+
+PARTE C. FILTRO DE LUGARES
+El juego sale primero solo con el restaurante. En V8LegacyDialogueBank descarta, para TODOS los eventos dentro del restaurante, las frases que mencionen: Vicuna (con o sin virgulilla), Elqui, valle, plaza, feria, puesto, puestos, farolas. Compara por palabra completa, sin distinguir mayusculas ni tildes ("valle" no debe tapar "vallenar", ni "puesto" tapar "dispuesto" o "por supuesto"). Si un personaje se queda sin frases para un momento, devuelve false y sigue el sistema anterior. Los puentes de plaza (V8PlazaNPCBridge, ubicacion plaza) no cambian.
+
+PARTE D. PRUEBAS: Assets/_Projet/Scripts/Core/Editor/V8FrasesNuevasEditModeTests.cs
+- los 23 perfiles entregan al menos una frase para waiting_30, waiting_10, failed, opening, closing y frenzy en el restaurante;
+- ninguna frase entregada en el restaurante menciona los lugares de la parte C;
+- el ayudante responde por el metodo nuevo y sigue rechazado por el viejo; un cliente es rechazado por el nuevo;
+- el limite de 3 por dia y el de una vez por momento;
+- TryMap cubre los tres eventos nuevos.
+
+Al terminar escribe un resumen corto: archivos tocados, que quedo hecho por parte y que dudas quedan.

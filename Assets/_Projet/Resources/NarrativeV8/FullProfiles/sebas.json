@@ -1276,7 +1276,7 @@
     {
       "dialogue_id": "voice_sebas_opening_02",
       "event": "opening",
-      "text": "¿? mejor encendamos los equipos con calma y orden.",
+      "text": "Mejor encendamos los equipos con calma y orden.",
       "min_relationship": 0,
       "context_tags": [
         "restaurant"
@@ -2124,7 +2124,7 @@
     {
       "dialogue_id": "voice_sebas_night_07",
       "event": "night",
-      "text": "¿? de noche hasta las comandas parecen más misteriosas.",
+      "text": "De noche hasta las comandas parecen más misteriosas.",
       "min_relationship": 0,
       "context_tags": [
         "village"
@@ -3391,7 +3391,7 @@
     {
       "dialogue_id": "voice_sebas_delivery_cancelled_09",
       "event": "delivery_cancelled",
-      "text": "¿? revisemos si la comida puede guardarse o no.",
+      "text": "Revisemos si la comida puede guardarse o no.",
       "min_relationship": 0,
       "context_tags": [
         "village"
@@ -4093,7 +4093,7 @@
     {
       "dialogue_id": "voice_sebas_quest_offer_04",
       "event": "quest_offer",
-      "text": "¿? no hace falta decidir ahora, queda a tu elección.",
+      "text": "No hace falta decidir ahora, queda a tu elección.",
       "min_relationship": 0,
       "context_tags": [
         "village"
@@ -4524,7 +4524,7 @@
     {
       "dialogue_id": "voice_sebas_frenzy_01",
       "event": "frenzy",
-      "text": "¿? qué locura de turno, todos llegaron al mismo tiempo.",
+      "text": "Qué locura de turno, todos llegaron al mismo tiempo.",
       "min_relationship": 0,
       "context_tags": [
         "restaurant"

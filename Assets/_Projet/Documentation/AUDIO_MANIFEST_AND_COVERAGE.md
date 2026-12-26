@@ -29,6 +29,24 @@ Todos los archivos de audio oficiales se encuentran en `Assets/_Projet/Audio/` y
 
 ---
 
+### 1.1. Música agregada el 2026-12-25
+
+Suena en orden dentro del restaurante. Formato OGG, 44,1 kHz, unos −19 LUFS.
+
+| Archivo del juego | Obra original | Autor | Licencia | Fuente |
+|---|---|---|---|---|
+| `01_manana_en_la_cocina.ogg` | Cozy Puzzle In-Game 1 | MintoDog | CC0 | https://opengameart.org/content/cozy-puzzle-in-game-1 |
+| `02_dia_de_sol.ogg` | Sunny City | MintoDog | CC0 | https://opengameart.org/content/sunny-city |
+| `03_la_vitrina.ogg` | Urban Shop | MintoDog | CC0 | https://opengameart.org/content/urban-shop |
+| `04_cafecito.ogg` | Coffee House Bump (little cafe) | OatCog | CC0 | https://opengameart.org/content/coffee-house-bump |
+| `05_menu_del_dia.ogg` | Cozy Puzzle Stage Select | MintoDog | CC0 | https://opengameart.org/content/cozy-puzzle-stage-select |
+| `06_tarde_tranquila.ogg` | Hot Springs Town | Kistol | CC0 | https://opengameart.org/content/hot-springs-town |
+| `07_sobremesa.ogg` | Cat caffe (lofi Compilation) | TAD | CC0 | https://opengameart.org/content/lofi-compilation |
+| `08_bossa_de_la_casa.ogg` | Bossa Shop Theme in Low-Fi and HD | SpringySpringo | CC0 (también ofrecida como CC BY 3.0) | https://opengameart.org/content/bossa-shop-theme-in-low-fi-and-hd |
+| `VS/ultimos_segundos.wav` | Compuesta para el juego | Villa del Chef | Propia | `Reports/Dispatch/musica/ultimos_segundos.py` |
+
+---
+
 ## 2. Arquitectura de Control y Resiliencia en Dispositivo
 
 1. **Auto-Resolución Dinámica**: `AudioManager.AutoResolveClips()` carga automáticamente cualquier clip faltante desde `Resources/SFX/`, garantizando que escenas cargadas dinámicamente o clones de desarrollo nunca fallen por referencias nulas.

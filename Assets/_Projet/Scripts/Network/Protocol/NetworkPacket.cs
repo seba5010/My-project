@@ -20,7 +20,8 @@ namespace VillaDelChef.Network.Protocol
         CoopKitchenLayoutSync = 10,
         ChefVsChefStart = 11,
         ChefVsChefSwap = 12,
-        ChefVsChefPunch = 13
+        ChefVsChefPunch = 13,
+        ChefVsChefBet = 14
     }
 
     [Serializable]
@@ -84,6 +85,7 @@ namespace VillaDelChef.Network.Protocol
     [Serializable]
     public class ChefVsChefPayload
     {
+        public int round; // 0 = la ronda en juego
         public float remainingTimeSeconds;
         public int score;
         public int totalSalesCoins; // Monedas acumuladas por venta de platos y propinas (el que venda mas gana)
@@ -98,20 +100,38 @@ namespace VillaDelChef.Network.Protocol
     public class ChefVsChefStartPayload
     {
         public int seed;
+        public int bet; // lo que pone cada uno; 0 = sin apuesta
+    }
+
+    /// <summary>Lo que un equipo propone apostar. El monto es uno solo para los dos.</summary>
+    [Serializable]
+    public class ChefVsChefBetPayload
+    {
+        public int amount, max;
+        public bool ready;
     }
 
     /// <summary>Una jugada del tablero; el otro equipo la repite para mostrar cómo va el rival.</summary>
     [Serializable]
     public class ChefVsChefSwapPayload
     {
+        public int round; // 0 = la ronda en juego
         public int x1, y1, x2, y2;
     }
 
     [Serializable]
     public class ChefVsChefPunchPayload
     {
-        public int round;
-        public int move;
+        // Estado del chef que lo manda, unas 20 veces por segundo.
+        public float x, y, vx, vy, t;
+        public int face, state, chain, hp;
+        public float guard;
+        // Golpe que acaba de conectar (hit cuenta los golpes; 0 = ninguno en este mensaje).
+        public int hit, damage, combo;
+        public float push, stun, lift;
+        public bool knock, safe;
+        // El anfitrión decide el final para que los dos equipos vean al mismo ganador.
+        public bool over, hostWins;
     }
 
     [Serializable]

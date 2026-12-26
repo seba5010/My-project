@@ -55,7 +55,7 @@
     {
       "dialogue_id": "voice_andrea_arrival_03",
       "event": "arrival",
-      "text": "Ya, la cocina está abierta? Me dieron ganas de pasar, sí?",
+      "text": "Ya, ¿la cocina está abierta? Me dieron ganas de pasar, sí?",
       "min_relationship": 0,
       "context_tags": [
         "restaurant"
@@ -2268,7 +2268,7 @@
     {
       "dialogue_id": "voice_andrea_frenzy_02",
       "event": "frenzy",
-      "text": "A ver, mira cómo se mueve esa cocina, está a toda velocidad!",
+      "text": "¡A ver, mira cómo se mueve esa cocina, está a toda velocidad!",
       "min_relationship": 0,
       "context_tags": [
         "frenzy"

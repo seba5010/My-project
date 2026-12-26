@@ -313,7 +313,7 @@ namespace VillaDelChef.UI
             lastScreenSize = screenSize;
             lastRectSize = rectSize;
 
-            float fit = Mathf.Min(Screen.height > Screen.width ? float.PositiveInfinity : 1f,
+            float fit = Mathf.Min(Screen.height > Screen.width ? float.PositiveInfinity : MobileTouchControlsUI.MaxEscalaVentana,
                 Mathf.Max(1, safeArea.width / scale - 40) / Mathf.Max(1, rectSize.x),
                 Mathf.Max(1, safeArea.height / scale - 40) / Mathf.Max(1, rectSize.y));
             rect.localScale = Vector3.one * fit;

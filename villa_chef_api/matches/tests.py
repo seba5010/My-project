@@ -1,14 +1,19 @@
 """Prueba el camino completo de una partida: pase, sala, mensajes y salida."""
 
 import asyncio
+from datetime import timedelta
 from unittest import mock
 
+from channels.db import database_sync_to_async
 from channels.testing import WebsocketCommunicator
 from django.contrib.auth import get_user_model
 from django.test import TransactionTestCase
+from django.utils import timezone
+from rest_framework.test import APITestCase
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from . import consumers
+from .models import Match, MatchPlayer
 from villa_chef_api.asgi import application
 
 
@@ -173,3 +178,83 @@ class MatchTests(TransactionTestCase):
                     await uno.disconnect()
                 if dos is not None:
                     await dos.disconnect()
+
+    async def jugar(self, token_rival, gane_ana, gane_beto):
+        """Dos rondas de 90 s con el reloj adelantado. Devuelve lo que recibe cada uno al final."""
+        reloj = mock.Mock()
+        reloj.monotonic.return_value = 1000.0
+        with mock.patch.object(consumers, 'time', reloj):
+            ana = await self.conectar()
+            propio, self.token = self.token, token_rival
+            beto = await self.conectar()
+            self.token = propio
+            try:
+                await ana.send_json_to({'t': 'create', 'mode': 'ChefVsChef', 'name': 'Ana'})
+                sala = await ana.receive_json_from()
+                await beto.send_json_to({'t': 'join', 'code': sala['code'], 'name': 'Beto'})
+                await beto.receive_json_from()
+                await ana.receive_json_from()
+                reloj.monotonic.return_value = 1190.0
+                await ana.send_json_to({'t': 'result', 'mine': [6000, 3000], 'theirs': [4000, 1000], 'won': gane_ana})
+                await beto.send_json_to({'t': 'result', 'mine': [4000, 1000], 'theirs': [6000, 3000], 'won': gane_beto})
+                if await beto.receive_nothing(timeout=0.6):
+                    return None, None
+                return await ana.receive_json_from(), await beto.receive_json_from()
+            finally:
+                await ana.disconnect()
+                await beto.disconnect()
+
+    def pase_de(self, nombre):
+        user = get_user_model().objects.create_user(username=nombre)
+        return str(RefreshToken.for_user(user).access_token)
+
+    async def test_resultado_se_guarda_y_cada_uno_recibe_su_record(self):
+        token = await database_sync_to_async(self.pase_de)('beto')
+        ana, beto = await self.jugar(token, True, False)
+        self.assertEqual(ana, {'t': 'final', 'wins': 1, 'losses': 0})
+        self.assertEqual(beto, {'t': 'final', 'wins': 0, 'losses': 1})
+        gana = await MatchPlayer.objects.select_related('user', 'match').aget(won=True)
+        self.assertEqual((gana.user.username, gana.sales, gana.match.fight), ('chef', 9000, False))
+
+    async def test_dos_ganadores_no_se_guardan(self):
+        token = await database_sync_to_async(self.pase_de)('beto')
+        ana, beto = await self.jugar(token, True, True)
+        self.assertEqual((ana['err'], beto['err']), ('resultado_distinto', 'resultado_distinto'))
+        self.assertEqual(await Match.objects.acount(), 0)
+
+    async def test_jugar_contra_uno_mismo_no_suma(self):
+        self.assertEqual(await self.jugar(self.token, True, False), (None, None))
+        self.assertEqual(await Match.objects.acount(), 0)
+
+
+class RankingVsTests(APITestCase):
+    def setUp(self):
+        crear = get_user_model().objects.create_user
+        self.ana, self.beto = crear(username='ana'), crear(username='beto')
+        for dias, ventas in ((0, 5000), (0, 7000), (30, 9000)):
+            partida = Match.objects.create()
+            Match.objects.filter(pk=partida.pk).update(ended_at=timezone.now() - timedelta(days=dias))
+            MatchPlayer.objects.create(match=partida, user=self.ana, sales=ventas, won=dias == 0)
+            MatchPlayer.objects.create(match=partida, user=self.beto, sales=100, won=dias != 0)
+
+    def test_ranking_ordena_por_victorias_sin_datos_personales(self):
+        top = self.client.get('/api/v1/public/vs-leaderboard').json()['top']
+        self.assertEqual(top[0], {
+            'position': 1, 'alias': f'Chef-{self.ana.pk:04d}', 'user_id': self.ana.pk,
+            'wins': 2, 'losses': 1, 'best_sales': 9000,
+        })
+        semana = self.client.get('/api/v1/public/vs-leaderboard?period=week').json()['top']
+        self.assertEqual([(f['wins'], f['losses']) for f in semana], [(2, 0), (0, 2)])
+
+    def test_mis_partidas_exige_sesion(self):
+        self.assertEqual(self.client.get('/api/v1/matches/me').status_code, 401)
+        self.client.force_authenticate(self.beto)
+        datos = self.client.get('/api/v1/matches/me').json()
+        self.assertEqual((datos['wins'], datos['losses'], len(datos['last'])), (1, 2, 3))
+
+    def test_borrar_cuenta_conserva_el_resultado_del_rival(self):
+        self.assertEqual(self.client.delete('/api/v1/account').status_code, 401)
+        self.client.force_authenticate(self.ana)
+        self.assertEqual(self.client.delete('/api/v1/account').status_code, 204)
+        self.assertFalse(get_user_model().objects.filter(username='ana').exists())
+        self.assertEqual(MatchPlayer.objects.filter(user=self.beto).count(), 3)

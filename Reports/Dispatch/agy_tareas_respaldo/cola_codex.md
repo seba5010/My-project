@@ -91,7 +91,30 @@ Alcance: las 34 hojas de cada personaje (normal, chef blanco, chef negro) y las 
 6. UNIFORME BLANCO MAL PINTADO (una franja blanca plana encima de la ropa, bordes cortados): diego_serena, erin, mario y maty_hermano chef blanco (todas las filas);
    además filas de cocinar F10 de benja_bacaba, carlos, bastian y andres_arica chef blanco. Rehacer el uniforme como el de seba o jorge.
 
-## K. HOJAS DE PELEA DE CADA CHEF (pedido del dueño 2026-12-25, va al final de la cola)
-Para el desempate de Chef VS Chef. Versión chibi, con uniforme de chef, mirando a la derecha, celdas de 128x128 y pies en la misma línea que las hojas actuales.
-Poses: guardia, golpe rápido, golpe fuerte, cubrirse, recibir, caer y ganar. Tono cómico, con nubes de harina y sin sangre.
-Hacer primero un solo chef y pedir la aprobación del dueño antes del resto. El juego usa las poses existentes hasta entonces.
+## K. HOJAS DE PELEA DE CADA CHEF (pedido del dueño 2026-12-25)
+**ANULADA: las dibuja Antigravity y el dueño aprobó ese estilo. No hacer nada de esta sección.**
+Para la tercera ronda de Chef VS Chef: los chefs rompen el tablero, aparece el VS y se pelean con puños, saltos, patadas y defensa.
+El juego ya las carga solo: basta con dejar el PNG en su lugar. Mientras falte la de un chef, ese chef pelea con las poses que ya existen.
+
+Archivo: `Assets/_Projet/Resources/Characters/Pelea/{id}_negro.png` y `{id}_blanco.png` (uniforme negro y blanco). Fondo transparente.
+Medida exacta 512x1024: 4 columnas y 8 filas de 128x128. Versión CHIBI, misma escala y mismos pies que la fila de caminar de lado del personaje.
+TODAS LAS FILAS MIRAN A LA DERECHA. El juego hace el espejo para el rival; no dibujar el lado izquierdo.
+| Fila | Pose | Cuadros 1 a 4 |
+|---|---|---|
+| 1 | Guardia | puños arriba, balanceo suave que se repite |
+| 2 | Puño | carga, extiende, brazo totalmente estirado, recoge. Se repite rápido (3 seguidos), así que el cuadro 1 debe calzar con el 4 |
+| 3 | Patada | levanta la rodilla, gira la cadera, pierna estirada al frente, baja. El cuadro 3 también se usa en el aire como patada voladora |
+| 4 | Salto | se agacha, impulso, en el aire, cae |
+| 5 | Defensa | sube los brazos, los cruza frente a la cara, aguanta, empuja |
+| 6 | Golpeado | cabeza hacia atrás, cuerpo doblado, tambalea, se recupera |
+| 7 | Caído | pierde el equilibrio, cae, en el suelo, en el suelo con estrellas |
+| 8 | Victoria | aprieta el puño, lo levanta, brazos arriba, sonríe |
+La pelea es en tiempo real, con pad y botones: un puño dura 0,28 s y una patada 0,46 s. Las poses tienen que entenderse de golpe.
+Los desplazamientos (avanzar, elevarse) los hace el juego: en el dibujo el cuerpo se queda al centro de su celda, sin salirse.
+Tono cómico, con harina si hace falta, sin sangre. Conservar ropa, logos, cabeza y proporciones de cada personaje.
+Hacer primero SOLO `conny_negro.png` como muestra, con su lámina de QA y línea roja en el piso, y esperar la aprobación del dueño antes del resto.
+
+## L. APOYO EN HOJAS DE PELEA (2026-12-25; reemplaza a K)
+El dueño quiere las hojas de los 32 personajes cuanto antes y Antigravity solo da unas 10 imágenes cada 5 horas.
+1. Prueba con UNA imagen: `sebas_blanco_1`, con el mismo encargo de `Reports/Dispatch/arte/lote_pelea.py` (referencia `pelea_arte/ref`, guía `poses_1.jpg`). Claude la compara con las de Camilo, Conny y Seba.
+2. Si el estilo calza, Codex hace los uniformes blancos y Antigravity sigue con los negros y las hojas de caminar. Si no calza, no seguir.

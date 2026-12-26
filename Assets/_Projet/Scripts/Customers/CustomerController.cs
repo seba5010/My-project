@@ -96,7 +96,7 @@ namespace VillaDelChef.Customers
         public static Vector3 GetOrderNoticePosition(Vector3 customerPos, Vector3? tablePos)
         {
             if (tablePos.HasValue)
-                return tablePos.Value + Vector3.up * 0.25f;
+                return tablePos.Value + Vector3.down * 0.4f; // el aviso sube al nacer: más arriba pisaba la frase
             return customerPos + Vector3.right * 0.75f + Vector3.up * 0.2f;
         }
 
@@ -2666,7 +2666,9 @@ namespace VillaDelChef.Customers
 
             // V8 sólo habla de eventos reales del cliente solo. Si no hay
             // perfil/línea/UI, devuelve false y cae al sistema anterior.
+            // La ventana grande solo se abre con el cliente que el jugador está atendiendo.
             bool v8Supported = !isParty && !attendedByWorker && HasPlayerFocus &&
+                               !V8CustomerSoloBridge.IsSmallBubbleOnly(dialogueEvent) &&
                                V8CustomerSoloBridge.TryMap(dialogueEvent, out _, out _, out _);
             if (v8Supported)
             {
@@ -2684,7 +2686,7 @@ namespace VillaDelChef.Customers
                 }
             }
 
-            return CustomerOrderDialoguePresenter.Shared.TryPresent(
+            bool shown = CustomerOrderDialoguePresenter.Shared.TryPresent(
                 CustomerSessionId,
                 dialogueEvent,
                 archetype,
@@ -2696,6 +2698,10 @@ namespace VillaDelChef.Customers
                 GetStableDialogueSeed(),
                 characterAppearance != null ? characterAppearance.characterID : string.Empty,
                 out dialogue);
+            // Mismo globito y mismo ritmo de siempre, pero con la frase propia del personaje si la tiene.
+            if (shown && !isParty && V8CustomerSoloBridge.TryResolveBubbleText(this, dialogueEvent, out string ownLine))
+                dialogue = ownLine;
+            return shown;
         }
 
         /// <summary>
@@ -3196,7 +3202,7 @@ namespace VillaDelChef.Customers
                 var manualOrderFloatingText = FloatingTextManager.Instance;
                 if (manualOrderFloatingText != null)
                 {
-                    manualOrderFloatingText.ShowSuccess("¡Comanda a mano! +10 % de propina", orderNoticePos);
+                    manualOrderFloatingText.ShowSuccess("+10 % de propina", orderNoticePos);
                 }
             }
 

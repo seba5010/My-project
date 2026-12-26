@@ -159,7 +159,7 @@ namespace VillaDelChef.Economy
                 var floating = FloatingTextManager.Instance;
                 if (floating != null && extra > 0)
                     floating.ShowSuccess(ChileanCurrency.FormatGain(extra) + " extra", transform.position + Vector3.up * 0.7f);
-                StartCoroutine(FlyCoins(from));
+                StartCoroutine(FlyMoney(amount + extra, from));
             }
             RefreshVisuals();
             return amount + extra;
@@ -177,6 +177,13 @@ namespace VillaDelChef.Economy
             SaveManager.Instance.RequestSaveSoon("deposito_banco");
             HUDController.NotifyPlayer($"{BankName}: te depositamos {ChileanCurrency.Format(amount)}.", 5f);
             return amount;
+        }
+
+        /// <summary>Deja constancia en el banco de plata que ya se movió en la caja, como una apuesta.</summary>
+        public static void AnotarMovimiento(string label, int amount)
+        {
+            SaveData save = CurrentSave;
+            if (save != null && amount != 0) AddMovement(save, label, amount);
         }
 
         private static void AddMovement(SaveData save, string label, int amount)
@@ -315,6 +322,8 @@ namespace VillaDelChef.Economy
             if (phase != RestaurantOperatingState.Closed) return;
             CollectCash(false);
             DepositBank();
+            int interes = BancoAhorro.PagarDia();
+            if (interes > 0) HUDController.NotifyPlayer($"{BankName}: tu ahorro ganó {ChileanCurrency.Format(interes)}.", 5f);
         }
 
         // ------------------------------------------------------------- visual
@@ -336,7 +345,7 @@ namespace VillaDelChef.Economy
             marker.SetParent(transform, false);
             marker.localScale = Vector3.one * 1.2f;
             var renderer = go.AddComponent<SpriteRenderer>();
-            renderer.sprite = CoinSprite();
+            renderer.sprite = DineroChileno.Fajo;
             renderer.enabled = renderer.sprite != null;
             renderer.sortingOrder = 30;
             if (renderer.sprite != null)
@@ -376,12 +385,12 @@ namespace VillaDelChef.Economy
             UIFontHelper.SetupButton(click, 1.06f, 0.92f);
         }
 
-        /// <summary>Monedas que vuelan del botón, o de la mesa que pagó, al saldo: el premio visual del cobro.</summary>
-        private IEnumerator FlyCoins(Vector3? world)
+        /// <summary>Los billetes y monedas del cobro vuelan del botón, o de la mesa que pagó, al saldo.</summary>
+        private IEnumerator FlyMoney(int amount, Vector3? world)
         {
             HUDController hud = HUDController.Instance;
-            Sprite sprite = CoinSprite();
-            if (hud == null || hud.coinsText == null || button == null || sprite == null) yield break;
+            List<int> pieces = DineroChileno.Desglosar(amount);
+            if (hud == null || hud.coinsText == null || button == null || pieces.Count == 0) yield break;
             Transform canvas = button.transform.parent;
             Vector3 from = button.transform.position;
             Canvas owner = canvas.GetComponentInParent<Canvas>();
@@ -390,16 +399,18 @@ namespace VillaDelChef.Economy
                     owner.renderMode == RenderMode.ScreenSpaceOverlay ? null : owner.worldCamera, out Vector3 table))
                 from = table;
             Vector3 to = hud.coinsText.transform.position;
-            const int count = 7;
+            int count = pieces.Count;
             var coins = new RectTransform[count];
             for (int i = 0; i < count; i++)
             {
                 var image = new GameObject("MonedaVuela", typeof(RectTransform)).AddComponent<Image>();
-                image.sprite = sprite;
+                image.sprite = DineroChileno.Dibujo(pieces[i]);
+                image.enabled = image.sprite != null;
+                image.preserveAspect = true;
                 image.raycastTarget = false;
                 coins[i] = image.rectTransform;
                 coins[i].SetParent(canvas, false);
-                coins[i].sizeDelta = new Vector2(34f, 34f);
+                coins[i].sizeDelta = DineroChileno.EsBillete(pieces[i]) ? new Vector2(76f, 40f) : new Vector2(38f, 38f);
                 coins[i].position = from;
             }
             const float flight = 0.5f, gap = 0.05f;
@@ -419,6 +430,5 @@ namespace VillaDelChef.Economy
                 if (coin != null) Destroy(coin.gameObject);
         }
 
-        private static Sprite CoinSprite() => Resources.Load<Sprite>("UI/Icons/ui_icon_coin_3d");
     }
 }

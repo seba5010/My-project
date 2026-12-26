@@ -2275,7 +2275,7 @@
     {
       "dialogue_id": "voice_juan_frenzy_02",
       "event": "frenzy",
-      "text": "Te explico, mira cómo se mueve esa cocina, está a toda velocidad!",
+      "text": "¡Te explico, mira cómo se mueve esa cocina, está a toda velocidad!",
       "min_relationship": 0,
       "context_tags": [
         "frenzy"

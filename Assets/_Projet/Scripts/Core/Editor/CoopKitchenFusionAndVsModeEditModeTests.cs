@@ -110,7 +110,12 @@ namespace VillaDelChef.Core.Editor
             oppPayload.isMatchOver = true;
             oppPayload.winnerId = "Local";
             controller.ApplyOpponentScoreSync(oppPayload);
+            Assert.AreEqual(ChefVsChefState.RoundEnded, controller.State);
+            Assert.AreEqual(1, controller.RondasLocal);
 
+            controller.SiguienteRonda();
+            controller.RecordLocalDishSale(150, 200, 1.0f);
+            controller.ApplyOpponentScoreSync(oppPayload);
             Assert.AreEqual(ChefVsChefState.MatchEnded, controller.State);
             Assert.AreEqual("Local", controller.WinnerId);
             Assert.IsTrue(controller.IsLocalWinner);

@@ -55,7 +55,7 @@
     {
       "dialogue_id": "voice_dana_arrival_03",
       "event": "arrival",
-      "text": "¿la cocina está abierta? Me dieron ganas de pasar, Listo.",
+      "text": "¿La cocina está abierta? Me dieron ganas de pasar, listo.",
       "min_relationship": 0,
       "context_tags": [
         "restaurant"
@@ -616,7 +616,7 @@
     {
       "dialogue_id": "voice_dana_waiting_30_08",
       "event": "waiting_30",
-      "text": "¿podrías revisar la mesa cuando tengas un segundo?",
+      "text": "¿Podrías revisar la mesa cuando tengas un segundo?",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -714,7 +714,7 @@
     {
       "dialogue_id": "voice_dana_waiting_10_04",
       "event": "waiting_10",
-      "text": "¿alcanzamos a sacar esto antes de que me retire?",
+      "text": "¿Alcanzamos a sacar esto antes de que me retire?",
       "min_relationship": 0,
       "context_tags": [
         "order",
@@ -2098,7 +2098,7 @@
     {
       "dialogue_id": "voice_dana_birthday_02",
       "event": "birthday",
-      "text": "¿habrá once especial para celebrar?",
+      "text": "¿Habrá once especial para celebrar?",
       "min_relationship": 0,
       "context_tags": [
         "birthday"
@@ -2251,7 +2251,7 @@
     {
       "dialogue_id": "voice_dana_frenzy_02",
       "event": "frenzy",
-      "text": "Ya, mira cómo se mueve esa cocina, está a toda velocidad!",
+      "text": "¡Ya, mira cómo se mueve esa cocina, está a toda velocidad!",
       "min_relationship": 0,
       "context_tags": [
         "frenzy"
@@ -3514,7 +3514,7 @@
     {
       "dialogue_id": "voice_dana_dish_reheated_01",
       "event": "dish_reheated",
-      "text": "¿ese plato viene del congelador? Entonces toca descongelar.",
+      "text": "¿Ese plato viene del congelador? Entonces toca descongelar.",
       "min_relationship": 0,
       "context_tags": [
         "reheated"
@@ -3997,7 +3997,7 @@
     {
       "dialogue_id": "voice_dana_festival_02",
       "event": "festival",
-      "text": "¿preparaste un menú especial para el evento?",
+      "text": "¿Preparaste un menú especial para el evento?",
       "min_relationship": 0,
       "context_tags": [
         "event",

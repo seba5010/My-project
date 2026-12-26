@@ -331,6 +331,13 @@ namespace VillaDelChef.Phone
                 if (File.Exists(SavePath))
                     library = JsonUtility.FromJson<VillaMusicLibraryData>(File.ReadAllText(SavePath));
             }
+            catch (ArgumentException e)
+            {
+                // Archivo dañado: se guarda una copia y la biblioteca vuelve a poder guardarse.
+                Debug.LogWarning("[RadioElqui] Biblioteca dañada, se empieza una nueva: " + e.Message);
+                try { File.Copy(SavePath, SavePath + ".danado", true); File.Delete(SavePath); }
+                catch (Exception) { libraryReadFailed = true; }
+            }
             catch (Exception e)
             {
                 libraryReadFailed = true;
@@ -540,7 +547,7 @@ namespace VillaDelChef.Phone
                 Notify();
                 return;
             }
-            if (library.queue.Count >= 200) library.queue.Clear();
+            if (library.queue.Count >= 200) library.queue.RemoveAt(0); // sale la más antigua, no toda la cola
             library.queue.Add(Clone(track));
             PlayIndex(library.queue.Count - 1);
         }

@@ -298,8 +298,9 @@ namespace VillaDelChef.UI
             const float baseHeight = 520f;
             const float margin = 24f;
 
-            float fitScale = Mathf.Min(1f, (safeLogicalWidth - margin) / baseWidth, (safeLogicalHeight - margin) / baseHeight);
-            fitScale = Mathf.Clamp(fitScale, 0.45f, 1.0f);
+            float maxScale = MobileTouchControlsUI.MaxEscalaVentana;
+            float fitScale = Mathf.Min(maxScale, (safeLogicalWidth - margin) / baseWidth, (safeLogicalHeight - margin) / baseHeight);
+            fitScale = Mathf.Clamp(fitScale, 0.45f, maxScale);
 
             windowTransform.localScale = Vector3.one * fitScale;
             windowTransform.sizeDelta = new Vector2(baseWidth, baseHeight);

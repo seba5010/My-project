@@ -416,6 +416,9 @@ namespace VillaDelChef.Save
         // Caja y Banco 5010 (ficticio): dinero ya ganado que todavía no pasa a las monedas.
         public int cashPending = 0;
         public int bankPending = 0;
+        public int bankSavings = 0;      // cuenta de ahorro
+        public int bankInterestBase = 0; // lo que lleva guardado desde el último pago de interés
+        public int bankInterestDay = 0;  // último día que pagó interés
         public List<BankMovementSaveEntry> bankMovements = new List<BankMovementSaveEntry>();
         public int lastReceiptNumber = 0;
         public List<ReceiptSaveEntry> receipts = new List<ReceiptSaveEntry>();
@@ -613,6 +616,9 @@ namespace VillaDelChef.Save
             if (unlockedExpansions == null) unlockedExpansions = new List<string>();
             if (cashPending < 0) cashPending = 0;
             if (bankPending < 0) bankPending = 0;
+            if (bankSavings < 0) bankSavings = 0;
+            if (bankInterestBase < 0 || bankInterestBase > bankSavings) bankInterestBase = bankSavings;
+            if (bankInterestDay < 0) bankInterestDay = 0;
             if (bankMovements == null) bankMovements = new List<BankMovementSaveEntry>();
             if (lastReceiptNumber < 0) lastReceiptNumber = 0;
             if (receipts == null) receipts = new List<ReceiptSaveEntry>();

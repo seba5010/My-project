@@ -40,6 +40,17 @@ namespace VillaDelChef.EditorTests
             plan.items.Where(i => i.ingredient.ingredientID == id).Sum(i => i.amount);
 
         [Test]
+        public void GuiaDeCocina_SeSubeSobreLaFranja_SoloSiSeTapan()
+        {
+            var bar = new Rect(400f, 100f, 400f, 60f);
+            var half = new Vector2(150f, 90f);
+            Assert.AreEqual(256f, KitchenStationView.AvoidBar(new Vector2(420f, 180f), half, bar, 700f));
+            Assert.AreEqual(180f, KitchenStationView.AvoidBar(new Vector2(100f, 180f), half, bar, 700f), "Al costado no estorba");
+            Assert.AreEqual(400f, KitchenStationView.AvoidBar(new Vector2(420f, 400f), half, bar, 700f), "Más arriba tampoco");
+            Assert.AreEqual(180f, KitchenStationView.AvoidBar(new Vector2(420f, 180f), half, default, 700f), "Sin franja no se mueve");
+        }
+
+        [Test]
         public void TodoPlatoALaVenta_SePuedeCompletar_ConGanancia_YSinQuedarBloqueado()
         {
             var shop = new GameObject("Tienda").AddComponent<PhoneShopService>();

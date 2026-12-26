@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Concurrent;
+using System.Threading;
 using UnityEngine;
 
 namespace VillaDelChef.Network.Core
@@ -13,6 +14,18 @@ namespace VillaDelChef.Network.Core
     {
         private static UnityMainThreadDispatcher _instance;
         private static readonly ConcurrentQueue<Action> ExecutionQueue = new ConcurrentQueue<Action>();
+        private static int _hiloPrincipal;
+
+        /// <summary>
+        /// Se crea al arrancar el juego. Si se deja para el primer mensaje de red, ese mensaje llega
+        /// en otro hilo, Unity no permite crear objetos ahí y la conexión se cae.
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void CrearAlArrancar()
+        {
+            _hiloPrincipal = Thread.CurrentThread.ManagedThreadId;
+            _ = Instance;
+        }
 
         public static UnityMainThreadDispatcher Instance
         {
@@ -46,8 +59,8 @@ namespace VillaDelChef.Network.Core
             if (action == null) return;
             ExecutionQueue.Enqueue(action);
 
-            // Asegurar que exista la instancia en runtime
-            if (_instance == null && Application.isPlaying)
+            // Solo el hilo principal puede volver a crearla; desde otro hilo la acción espera en la cola.
+            if (Thread.CurrentThread.ManagedThreadId == _hiloPrincipal && _instance == null && Application.isPlaying)
             {
                 _ = Instance;
             }

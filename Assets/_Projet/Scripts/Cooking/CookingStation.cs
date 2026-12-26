@@ -439,7 +439,7 @@ namespace VillaDelChef.Cooking
             string dishOrigin = finishedDish != null ? $"dish:{finishedDish.GetEntityId()}" : null;
             GameEvents.TriggerDishReady(finishedDish);
             GameEvents.TriggerQuestProgressMade(QuestType.CookDishes, currentRecipe.recipeID, 1, dishOrigin);
-            if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.ShowSuccess($"¡{currentRecipe.recipeName} listo! Toca para recoger", transform.position + Vector3.up);
+            // El aviso «¡Listo!» lo muestra KitchenStationView sobre la estación; repetirlo aquí lo tapaba.
             Changed();
         }
         private void RestoreReadyDish(RecipeSO recipe)

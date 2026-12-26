@@ -387,7 +387,7 @@ namespace VillaDelChef.Managers
         public IReadOnlyList<string> GetUnlockedMiracles() => unlockedMiracles;
 
         /// <summary>
-        /// Devuelve true cuando existe un ChefVsChefController en partida activa (State == InMatch).
+        /// Devuelve true cuando existe un ChefVsChefController con una partida en curso.
         /// Usa Instance y, si no está inicializado (p. ej. EditMode), busca la instancia en escena.
         /// </summary>
         public static bool IsChefVsChefMatchActive()
@@ -395,7 +395,7 @@ namespace VillaDelChef.Managers
             var vs = ChefVsChefController.Instance;
             if (vs == null)
                 vs = UnityEngine.Object.FindAnyObjectByType<ChefVsChefController>(FindObjectsInactive.Include);
-            return vs != null && vs.State == ChefVsChefState.InMatch;
+            return vs != null && vs.EnPartida;
         }
 
         /// <summary>Sin gestor de operación (tests, escenas sueltas) se considera abierto.</summary>
