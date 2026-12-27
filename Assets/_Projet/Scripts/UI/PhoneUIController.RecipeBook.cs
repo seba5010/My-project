@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.Core;
 using VillaDelChef.Cooking;
+using VillaDelChef.Discovery;
 using VillaDelChef.Inventory;
 using VillaDelChef.Managers;
 using VillaDelChef.Save;
@@ -24,14 +25,9 @@ namespace VillaDelChef.UI
         private enum BookFilter { Todas, Aprendidas, Secretas, Favoritas }
         private BookFilter bookFilter = BookFilter.Todas;
         private Sprite iconRecipeBook, bookPaper, bookFragment, bookLocked, bookOpen;
-        private readonly Dictionary<string, int> bookSelectedIngredients = new Dictionary<string, int>();
-        private CookingMethod bookSelectedTechnique = CookingMethod.Horneado;
-        private int bookIngredientPage;
-        private string bookFeedback = "Combina ingredientes de tu inventario y elige una técnica.";
 #pragma warning disable CS0649
         private string bookResultSpritePath;
 #pragma warning restore CS0649
-        private const int BookPageIngredients = 8;
 
         private void LoadRecipeBookResources()
         {
@@ -87,7 +83,7 @@ namespace VillaDelChef.UI
             BookFilterButton(filters, BookFilter.Aprendidas, "Aprendidas");
             BookFilterButton(filters, BookFilter.Secretas, "Por descubrir");
             BookFilterButton(filters, BookFilter.Favoritas, "Favoritas");
-            CreateButton("GUÍA DE EXPERIMENTACIÓN", EmeraldGreen, ShowRecipeBookExperiment, 57);
+            CreateButton("CUADERNO DE SECRETOS", EmeraldGreen, ShowRecipeBookExperiment, 57);
             RenderMockupShelves();
 
             IEnumerable<RecipeSO> filtered = all;
@@ -348,7 +344,7 @@ namespace VillaDelChef.UI
                         AddInfoText($"Fragmentos de hoja encontrados: {collected} / {required}.\n{fragmentHint}", 92);
                     }
                     if (mode == 1 || mode == 4)
-                        AddInfoText("Podrías descubrirla al combinar ingredientes y técnicas en el Laboratorio.", 90);
+                        AddInfoText("Podrías descubrirla combinando ingredientes en las estaciones de tu cocina.", 90);
                     if (mode == 3)
                         AddInfoText("Completa la misión del personaje que conoce este plato.", 72);
                 }
@@ -364,115 +360,152 @@ namespace VillaDelChef.UI
                 RecipeManager manager = RecipeManager.Instance;
                 if (manager != null && !manager.CanUnlockRecipe(recipe, out string reason) && !string.IsNullOrWhiteSpace(reason))
                     AddInfoText(reason, 66);
-                CreateButton("Guía de Experimentación", EmeraldGreen, ShowRecipeBookExperiment, 55);
+                CreateButton("Cuaderno de secretos", EmeraldGreen, ShowRecipeBookExperiment, 55);
             }
         }
 
         public void ShowRecipeBookExperiment()
         {
             if (screenContent == null) EnsureUIBuilt();
-            BeginScreen(View.RecetarioLaboratorio, "LABORATORIO");
-            CreateButton("‹ Volver al recetario", SageLight, ShowRecipeBook, 46);
-            RectTransform intro = AddCard("ExperimentBanner", 108, ScreenCreamColor, bookPaper);
-            AddLabel(intro, "¡Descubre nuevos sabores!\nEl nivel, la mezcla y la técnica cambian el resultado.",
-                17, TextAnchor.MiddleCenter, DarkText, true);
-            var inventory = InventoryManager.Instance;
-            if (inventory == null)
+            if (iconRecipeBook == null || bookLocked == null) LoadRecipeBookResources();
+            BeginScreen(View.RecetarioLaboratorio, "CUADERNO DE SECRETOS");
+
+            RectTransform intro = AddCard("SecretNotebookBanner", 96, ScreenCreamColor, bookPaper);
+            AddLabel(intro, "Anotaciones de recetas secretas.\nExperimenta en tu cocina para descubrirlas.",
+                16, TextAnchor.MiddleCenter, DarkText, true);
+
+            List<RecipeSO> secrets = RecipeManager.ExcludeHiddenInV1(GetDishMenuRecipes())
+                .Where(r => r != null && r.discoveryMode != RecipeDiscoveryMode.Automatico)
+                .OrderBy(r => IsBookRecipeUnlocked(r) ? 1 : 0)
+                .ThenBy(r => Math.Max(1, Math.Max(r.unlockLevel, r.minExperimentLevel)))
+                .ThenBy(r => r.recipeID, StringComparer.Ordinal)
+                .ToList();
+
+            if (secrets.Count == 0)
             {
-                AddInfoText("El inventario todavía no está disponible.", 75);
-                return;
+                AddInfoText("No hay recetas secretas registradas por ahora.", 72);
             }
-            List<IngredientSO> all = Resources.LoadAll<IngredientSO>("Ingredients")
-                .Where(ing => ing != null && inventory.GetItemCount(ing.ingredientID) > 0)
-                .GroupBy(ing => ing.ingredientID).Select(g => g.First())
-                .OrderBy(ing => ing.ingredientName).ToList();
-
-            int total = bookSelectedIngredients.Values.Sum();
-            AddInfoText($"Seleccionados: {total} / 8 ingredientes. Toca para añadir; vuelve a tocar al máximo para quitar.", 72);
-            if (all.Count == 0) AddInfoText("Tu despensa está vacía. Compra o cosecha ingredientes.", 76);
-            int maxPage = Math.Max(0, (all.Count - 1) / BookPageIngredients);
-            bookIngredientPage = Mathf.Clamp(bookIngredientPage, 0, maxPage);
-            RectTransform pager = AddCard("BookIngredientPages", 46);
-            HorizontalLayoutGroup ph = pager.gameObject.AddComponent<HorizontalLayoutGroup>();
-            ph.padding = new RectOffset(5, 5, 3, 3); ph.spacing = 5;
-            ph.childControlWidth = true; ph.childControlHeight = true;
-            ph.childForceExpandWidth = true; ph.childForceExpandHeight = false;
-            CreateSmallPillButton(pager, "‹", () => {bookIngredientPage=Math.Max(0,bookIngredientPage-1);ShowRecipeBookExperiment();}, EmeraldGreen);
-            CreateSmallPillButton(pager, $"{bookIngredientPage + 1} / {maxPage + 1}", () => {}, MutedText);
-            CreateSmallPillButton(pager, "›", () => {bookIngredientPage=Math.Min(maxPage,bookIngredientPage+1);ShowRecipeBookExperiment();}, EmeraldGreen);
-
-            foreach (IngredientSO ingredient in all.Skip(bookIngredientPage * BookPageIngredients).Take(BookPageIngredients))
+            else
             {
-                int selected = bookSelectedIngredients.TryGetValue(ingredient.ingredientID, out int n) ? n : 0;
-                RectTransform tile = AddCard("BookIngredient_" + ingredient.ingredientID, 72);
-                HorizontalLayoutGroup row = tile.gameObject.AddComponent<HorizontalLayoutGroup>();
-                row.padding = new RectOffset(8, 8, 7, 7);
-                row.spacing = 8; row.childControlWidth = true; row.childControlHeight = true;
-                row.childForceExpandWidth = false; row.childForceExpandHeight = false;
-                RectTransform art = NewUIObject("IngredientArt", tile).GetComponent<RectTransform>();
-                LayoutElement artSize = art.gameObject.AddComponent<LayoutElement>();
-                artSize.preferredWidth=artSize.minWidth=50; artSize.preferredHeight=artSize.minHeight=50;
-                Image sprite = art.gameObject.AddComponent<Image>();
-                ApplyIconSprite(sprite, ingredient.icon); sprite.preserveAspect=true; sprite.raycastTarget=false;
-                RectTransform label = NewUIObject("IngredientCaption", tile).GetComponent<RectTransform>();
-                LayoutElement labelSize = label.gameObject.AddComponent<LayoutElement>(); labelSize.flexibleWidth=1;
-                AddFullText(label, $"{ingredient.ingredientName}\n{selected}/{inventory.GetItemCount(ingredient.ingredientID)}", 16,
-                    TextAnchor.MiddleLeft, DarkText, true);
-                Button b = tile.gameObject.AddComponent<Button>(); b.targetGraphic=tile.GetComponent<Image>();
-                ApplyButtonColors(b); b.onClick.AddListener(() => AddBookIngredient(ingredient));
-            }
-
-            AddInfoText("TÉCNICA CULINARIA", 42);
-            RectTransform methods = AddCard("BookTechniques", 175);
-            GridLayoutGroup techniqueGrid = methods.gameObject.AddComponent<GridLayoutGroup>();
-            techniqueGrid.cellSize=new Vector2(185,46); techniqueGrid.spacing=new Vector2(8,8);
-            techniqueGrid.padding=new RectOffset(8,4,4,4); techniqueGrid.constraint=GridLayoutGroup.Constraint.FixedColumnCount;
-            techniqueGrid.constraintCount=2;
-            TechniqueButton(methods, CookingMethod.Ninguno, "Mezclar");
-            TechniqueButton(methods, CookingMethod.Cocido, "Hervir");
-            TechniqueButton(methods, CookingMethod.Asado, "Asar");
-            TechniqueButton(methods, CookingMethod.Frito, "Freír");
-            TechniqueButton(methods, CookingMethod.Horneado, "Hornear");
-            CreateButton("CONSULTAR COMBINACIÓN", EmeraldGreen, DoBookExperiment, 63);
-            if (!string.IsNullOrWhiteSpace(bookResultSpritePath))
-            {
-                Sprite resultArt = Resources.Load<Sprite>(bookResultSpritePath);
-                if (resultArt != null)
+                var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+                var records = save != null ? save.experimentRecords : null;
+                var ingById = new Dictionary<string, string>(StringComparer.Ordinal);
+                foreach (var ing in Resources.LoadAll<IngredientSO>("Ingredients"))
                 {
-                    RectTransform result = AddCard("ExperimentResultArt", 136, ScreenCreamColor);
-                    RectTransform center = NewUIObject("ResultSprite", result).GetComponent<RectTransform>();
-                    center.anchorMin = center.anchorMax = new Vector2(.5f,.5f);
-                    center.sizeDelta = new Vector2(120,120);
-                    Image img = center.gameObject.AddComponent<Image>();
-                    ApplySprite(img,resultArt,Color.white); img.preserveAspect=true; img.raycastTarget=false;
+                    if (ing != null && !string.IsNullOrEmpty(ing.ingredientID) && !ingById.ContainsKey(ing.ingredientID))
+                        ingById[ing.ingredientID] = ing.ingredientName;
+                }
+
+                foreach (RecipeSO recipe in secrets)
+                {
+                    CreateSecretNotebookCard(recipe, records, ingById);
                 }
             }
-            AddInfoText(bookFeedback, 115);
+
+            CreateButton("Ir a la tienda", EmeraldGreen, ShowShop, 48);
+            CreateButton("Volver al recetario", SageLight, ShowRecipeBook, 46);
         }
 
-        private void TechniqueButton(Transform root, CookingMethod technique, string label)
+        private void CreateSecretNotebookCard(
+            RecipeSO recipe,
+            List<RecipeExperimentSaveEntry> records,
+            Dictionary<string, string> ingNames)
         {
-            CreateSmallPillButton(root, (bookSelectedTechnique == technique ? "✓ " : "") + label,
-                () => { bookSelectedTechnique=technique;ShowRecipeBookExperiment(); },
-                bookSelectedTechnique == technique ? EmeraldGreen : new Color(.58f,.51f,.43f,1f), 44);
-        }
+            bool learned = IsBookRecipeUnlocked(recipe);
+            RecipeExperimentSaveEntry record = records != null
+                ? records.Find(x => x != null && x.recipeID == recipe.recipeID)
+                : null;
+            record?.EnsureLists();
 
-        private void AddBookIngredient(IngredientSO ingredient)
-        {
-            if (ingredient == null || InventoryManager.Instance == null) return;
-            int qty = bookSelectedIngredients.TryGetValue(ingredient.ingredientID,out int count) ? count : 0;
-            int stock = InventoryManager.Instance.GetItemCount(ingredient.ingredientID);
-            if (qty >= stock || bookSelectedIngredients.Values.Sum() >= 8) bookSelectedIngredients.Remove(ingredient.ingredientID);
-            else bookSelectedIngredients[ingredient.ingredientID] = qty + 1;
-            ShowRecipeBookExperiment();
-        }
+            string title = learned ? recipe.recipeName : "???";
+            string riddle = PistasExperimento.Adivinanza(recipe);
+            int minLevel = Math.Max(1, Math.Max(recipe.unlockLevel, recipe.minExperimentLevel));
+            string station = DishStationName(recipe.requiredStation);
+            int attempts = record != null ? record.attempts : 0;
 
-        private void DoBookExperiment()
-        {
-            // La experimentación es estrictamente física en las estaciones de cocina (CookStationUI)
-            // El recetario del smartphone jamás consume materiales desde lejos.
-            bookFeedback = "🧪 Para experimentar esta receta y combinar ingredientes reales, acércate presencialmente a una cocina, horno, freidora o parrilla en tu restaurante.";
-            ShowRecipeBookExperiment();
+            var distinctReqIds = new HashSet<string>(StringComparer.Ordinal);
+            if (recipe.requiredIngredients != null)
+            {
+                foreach (var req in recipe.requiredIngredients)
+                    if (req != null && req.ingredient != null && !string.IsNullOrEmpty(req.ingredient.ingredientID))
+                        distinctReqIds.Add(req.ingredient.ingredientID);
+            }
+
+            var confirmedNames = new List<string>();
+            if (learned && recipe.requiredIngredients != null)
+            {
+                foreach (var req in recipe.requiredIngredients)
+                    if (req != null && req.ingredient != null)
+                        confirmedNames.Add(req.ingredient.ingredientName);
+            }
+            else if (record != null && record.confirmedIngredients != null)
+            {
+                foreach (string id in record.confirmedIngredients)
+                    confirmedNames.Add(ingNames.TryGetValue(id, out string n) ? n : id);
+            }
+
+            string confirmedLine = confirmedNames.Count > 0
+                ? "Confirmados: " + string.Join(", ", confirmedNames)
+                : "Confirmados: ninguno todavía";
+
+            bool allConfirmed = distinctReqIds.Count > 0 && record != null &&
+                record.confirmedIngredients != null &&
+                distinctReqIds.All(id => record.confirmedIngredients.Contains(id));
+
+            string techLine;
+            if (recipe.discoveryMode == RecipeDiscoveryMode.Fragmentos)
+            {
+                int found = CollectedFragments(recipe.recipeID);
+                int req = RequiredFragments(recipe);
+                techLine = $"Hojas: {found} de {req}";
+            }
+            else if (learned || allConfirmed)
+            {
+                techLine = "Técnica: " + PistasExperimento.NombreTecnica(recipe.experimentMethod);
+            }
+            else
+            {
+                techLine = "Técnica: ?";
+            }
+
+            RectTransform card = AddCard("SecretNotebook_" + recipe.recipeID, 250);
+            VerticalLayoutGroup v = card.gameObject.AddComponent<VerticalLayoutGroup>();
+            v.padding = new RectOffset(12, 12, 10, 10);
+            v.spacing = 4;
+            v.childControlWidth = true;
+            v.childControlHeight = true;
+            v.childForceExpandWidth = true;
+            v.childForceExpandHeight = false;
+
+            RectTransform topRow = NewUIObject("Header", card).GetComponent<RectTransform>();
+            LayoutElement topLe = topRow.gameObject.AddComponent<LayoutElement>();
+            topLe.minHeight = topLe.preferredHeight = 62;
+            HorizontalLayoutGroup h = topRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            h.spacing = 10;
+            h.childAlignment = TextAnchor.MiddleLeft;
+            h.childControlWidth = true;
+            h.childControlHeight = true;
+            h.childForceExpandWidth = false;
+
+            RectTransform art = NewUIObject("DishArt", topRow).GetComponent<RectTransform>();
+            LayoutElement artLe = art.gameObject.AddComponent<LayoutElement>();
+            artLe.minWidth = artLe.preferredWidth = 56;
+            artLe.minHeight = artLe.preferredHeight = 56;
+            Image artImg = art.gameObject.AddComponent<Image>();
+            Sprite dishSprite = recipe.finishedDishSprite != null ? recipe.finishedDishSprite : recipe.icon;
+            ApplyIconSprite(artImg, dishSprite != null ? dishSprite : bookLocked);
+            artImg.preserveAspect = true;
+            artImg.raycastTarget = false;
+            artImg.color = learned ? Color.white : new Color(0.10f, 0.08f, 0.08f, 0.90f);
+
+            RectTransform titleCol = NewUIObject("TitleCol", topRow).GetComponent<RectTransform>();
+            LayoutElement titleLe = titleCol.gameObject.AddComponent<LayoutElement>();
+            titleLe.flexibleWidth = 1;
+            AddFullText(titleCol, $"{title}\n{station} · Nivel {minLevel}", 16, TextAnchor.MiddleLeft, DarkText, true);
+
+            AddLabel(card, riddle, 15, TextAnchor.MiddleLeft, MutedText, false, 48);
+            AddLabel(card, confirmedLine, 15, TextAnchor.MiddleLeft, learned ? EmeraldGreen : DarkText, false, 38);
+            AddLabel(card, $"{techLine} · Pruebas: {attempts}", 15, TextAnchor.MiddleLeft, DarkText, false, 28);
         }
     }
 }

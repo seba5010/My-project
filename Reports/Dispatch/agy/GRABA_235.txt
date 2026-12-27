@@ -1,0 +1,9 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no uses git, no borres archivos, no abras Unity. Es una tarea chica: hazla rapido y no revises nada mas.
+
+TAREA GRABA_235: opcion de prueba -qaGanaAsaltos para grabar videos de Pura pelea con los 3 asaltos. Solo estos archivos: Scripts/UI/Multiplayer/Junta3UI.Empate.cs, Scripts/UI/Multiplayer/Junta3UI.Combate.cs y Scripts/Core/QaLaunchOptions.cs.
+1. Junto a EmpatePeleaForzado declara internal static string[] GanaAsaltosQa; (null por defecto).
+2. En QaLaunchOptions, junto a la linea de EmpatePeleaForzado, leelo de -qaGanaAsaltos separado por comas. Valores: local o rival, uno por asalto. Ejemplo: rival,local,rival.
+3. En Junta3UI.Combate.cs, donde hoy se aplica EmpatePeleaForzado tras un golpe (cerca de la linea 447), si PeleaAutomatica, no es ronda 4 y GanaAsaltosQa tiene un valor para este asalto (indice asalto - 1), el chef que debe ganar nunca baja de 12 de vida: yo.Reglas.Vida o otro.Reglas.Vida = Mathf.Max(12, valor). Revisa que se aplique en TODOS los lugares donde cambia la vida (golpe del local y golpe del rival) antes de decidir si el asalto termino y antes de poner el estado de caido.
+4. Si el tiempo se acaba en ese asalto y el elegido tiene menos o igual vida que el otro, o la diferencia es de 5 por ciento o menos, deja la vida del otro en Mathf.Max(1, vida del elegido - 10) antes de calcular PeleaLogica.Resultado, igual que hoy se hace con EmpatePeleaForzado cerca de la linea 486.
+5. Sin -qaGanaAsaltos nada cambia. Sin partidas en red ni jugadores reales afectados: solo con PeleaAutomatica.
+Responde en espanol en pocas lineas.

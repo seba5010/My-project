@@ -1,0 +1,8 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no uses git, no borres archivos, no abras Unity. Edita solo Scripts/UI/Multiplayer/Junta3UI*.cs y sus pruebas.
+TAREA RESULTADO_228: en el resultado final de Chef VS Chef falta la linea de la ronda 3 cuando hubo empate y se jugo la ronda 4. Hoy se ve: Ronda 1: ventas contra ventas, Ronda 2: ventas contra ventas, Ronda 4: desempate final.
+1. En Duelo completo, si se jugo la pelea de la ronda 3, agrega su linea en orden. Si gano alguien: Ronda 3: pelea, gano NOMBRE. Si empataron: Ronda 3: pelea, empate.
+2. La linea de la ronda 4 dice quien gano: Ronda 4: desempate, gano NOMBRE.
+3. En Solo conecta 3 y Pura pelea revisa lo mismo: cada ronda o asalto jugado aparece una sola vez, en orden, y la 4 al final. Si ya esta bien, no lo toques.
+4. Con cuatro o mas lineas el texto debe caber en el pergamino sin tapar los botones: usa ajuste de tamano con minimo 16.
+5. Saca el armado del texto a un metodo puro que se pueda probar y agrega pruebas EditMode en EmpateVsEditModeTests.cs para los tres modos con y sin ronda 4.
+Escribe con tildes correctas en los textos visibles: Ronda 3: pelea, ganó Camilo. Agrega tu entrada en la bitacora.

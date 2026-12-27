@@ -1,0 +1,29 @@
+MUY IMPORTANTE: trabajas solo leyendo y editando archivos. La consola esta PROHIBIDA: no ejecutes comandos, ni git, ni Unity, ni instales nada. No borres archivos. No toques arte, .meta, escenas, QuestSO.cs, SaveData.cs ni SaveManager.cs.
+
+ENCARGO: arreglar las fallas que aparecieron al recorrer la ciudad en el juego compilado. Las causas ya estan investigadas.
+
+1. EL TERMINAL PIERDE SUS PROGRAMAS. En Assets/_Projet/Scripts/Urban/SalidasTerminal.cs hay varios MonoBehaviour en un solo archivo (TerminalHorarioController, TerminalVehiculoTinteNocturno, TerminalInteractable). Unity solo guarda en las escenas los componentes cuyo archivo se llama igual que la clase; por eso en el juego sale: The referenced script on this Behaviour is missing. Mueve cada uno a su propio archivo con su mismo nombre en Assets/_Projet/Scripts/Urban/, sin cambiar espacio de nombres ni comportamiento. Haz lo mismo con cualquier otro MonoBehaviour que un builder de editor agregue a una escena de la ciudad y no tenga archivo propio (revisa Assets/_Projet/Scripts/Urban y Assets/_Projet/Scripts/NPC). Los que solo se crean al jugar no hace falta moverlos.
+
+2. EL REPARTIDOR DESARMA EL TERMINAL. En Assets/_Projet/Scripts/Core/Editor/CiudadSeccionesBuilder.cs:
+ a) IsCityManagementComponent devuelve true con un componente nulo (script perdido) y por eso trata al grupo como simple contenedor. Un componente nulo debe contarse como error de seguridad con el nombre del objeto.
+ b) Al copiar, Instantiate(src) pierde la posicion del grupo padre: la copia debe quedar con la posicion, giro y escala de MUNDO del original.
+ c) El objeto Terminal_Patio_Vicuna se copia siempre entero, con su TerminalHorarioController, en la seccion S14.
+ d) Agrega al resumen la cuenta de scripts perdidos; si hay alguno, la generacion falla.
+
+3. DE NOCHE EL SUELO QUEDA NEGRO. En Assets/_Projet/Scripts/Urban/StreetLampController.cs (cerca de la linea 162) los faroles crean Light2D por codigo. Como no hay una luz global, apenas existe una de esas luces todo Tilemap de la ciudad (material con luz) se ve totalmente negro. Los personajes no, porque DayNightVisualController ya les pone material sin luz. Arreglo:
+ a) El farol no crea Light2D si no existe una luz global en la escena; el resplandor dibujado que ya tiene se mantiene.
+ b) DayNightVisualController.cs: los TilemapRenderer de la ciudad reciben el mismo material sin luz que los sprites, tambien cuando se carga una seccion nueva (RefreshLoadedObjects), y los tilemaps que NO tienen variante horaria propia (suelo base, veredas, soleras, calzadas, tierra, pavimento de patios) reciben el tinte horario que ya entrega EvaluatePalette, guardando su color original para no multiplicarlo dos veces. Los que terminan en _dawn, _sunset, _night, _night_lit o _night_unlit y sus versiones de dia no se tinen. Nada de esto cambia el interior del restaurante (02_Restaurant).
+
+4. PARADERO DE COLECTIVOS. Los colectivos estan estacionados en Arturo Prat, junto a la plaza (ParaderosCiudad.PuntoColectivosPosicion), pero el destino paradero_plaza te deja en la calle San Martin, porque TraficoCiudad usa la posicion de un letrero antiguo con el mismo id. Para los colectivos, la parada de la plaza es siempre la de Arturo Prat. Ademas el menu no ofrece la parada en la que ya estas (a menos de 15 casillas): hoy se puede pagar para quedar en el mismo lugar.
+
+5. AUTOS ENCIMADOS. En una foto un colectivo y un auto blanco quedaron uno encima del otro llegando a una esquina. Revisa en VehiculoCiudad.cs y TraficoCiudad.cs la distancia con el vehiculo de adelante (tambien al doblar y al aparecer): dos vehiculos en movimiento nunca se superponen. Un auto que aparece lo hace lejos de otro y fuera de la vista. No se pueden quedar trabados: conserva la regla de prioridad en los cruces.
+
+6. LA PRUEBA AUTOMATICA Assets/_Projet/Scripts/Core/QaTransporte.cs tiene tres errores propios:
+ a) MoverYEsperarSeccion mueve al jugador antes de cargar la seccion y el cargador lo devuelve al ultimo punto seguro. Primero espera CiudadSeccionLoader.Instance.AsegurarSeccionCargadaEn(destino) y despues lo mueve; al final comprueba que quedo a menos de 2 casillas del destino y si no, lo escribe en el registro.
+ b) El boton PEDIR TAXI se busca bajo phone.transform, pero la pantalla del telefono cuelga de otro objeto. Guarda la raiz de listaGo antes de apretar el destino y busca ahi.
+ c) En el colectivo elige la parada del terminal (no la de la plaza) y mide contra esa parada.
+ Agrega un paso noche: a las 22:30 en la plaza y en la calle Gabriela Mistral, con foto, y falla si mas de la mitad de los pixeles de la foto (sin contar la barra de arriba) son negro puro. Agrega al paso trafico una comprobacion de vehiculos superpuestos en cada cuadro.
+
+7. Pruebas en TransporteCiudadEditModeTests.cs y donde corresponda: cada MonoBehaviour del punto 1 vive en un archivo con su nombre; la copia de un objeto con padre desplazado conserva su posicion de mundo; el menu de colectivo no ofrece la parada actual; dos vehiculos siguiendo la misma ruta nunca se superponen. Rapidas: menos de 5 segundos cada una.
+
+No uses Object.GetInstanceID (no compila en esta version). Codigo simple y corto, comentarios en espanol. Agrega una entrada breve al final de Assets/_Projet/Documentation/AI_SESSION_LOG.md. Al final di que cambiaste, con archivo y linea.

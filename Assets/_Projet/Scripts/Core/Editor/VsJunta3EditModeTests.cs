@@ -5,6 +5,8 @@ using UnityEngine;
 using VillaDelChef.Network.Modes;
 using VillaDelChef.Network.Protocol;
 using VillaDelChef.Network.Transport;
+using VillaDelChef.ScriptableObjects;
+using VillaDelChef.UI.Multiplayer;
 
 namespace VillaDelChef.Core.Editor
 {
@@ -65,6 +67,54 @@ namespace VillaDelChef.Core.Editor
                     }
                 Assert.IsTrue(a.BuscarJugada(out _, out _));
             }
+        }
+
+        [Test]
+        public void Tablero_TambienSeMueveYSeJuntaEnDiagonal()
+        {
+            int movidas = 0, lineas = 0;
+            for (int semilla = 1; semilla <= 60; semilla++)
+            {
+                var t = new Junta3Logica(semilla);
+                foreach (var j in t.Jugadas())
+                {
+                    var prueba = new Junta3Logica(semilla);
+                    Assert.IsTrue(prueba.Intercambiar(j.Key, j.Value));
+                    var grupos = prueba.Quitar();
+                    Assert.Greater(grupos.Count, 0, "Una jugada ofrecida tiene que vender algo");
+                    if (j.Key.X != j.Value.X && j.Key.Y != j.Value.Y) movidas++;
+                    foreach (var g in grupos)
+                        if (g.Celdas.Count == 3 && g.Celdas.TrueForAll(c => g.Celdas.TrueForAll(o => o.Equals(c) || (o.X != c.X && o.Y != c.Y)))) lineas++;
+                }
+            }
+            Assert.Greater(movidas, 0, "Nadie puede mover en diagonal");
+            Assert.Greater(lineas, 0, "Nunca se junta una diagonal");
+        }
+
+        [Test]
+        public void Tablero_LasCadenasNoSeHacenEternas()
+        {
+            int jugadas = 0, cadenas = 0;
+            for (int semilla = 1; semilla <= 40; semilla++)
+            {
+                var t = new Junta3Logica(semilla);
+                for (int i = 0; i < 25; i++, jugadas++)
+                {
+                    Assert.IsTrue(t.BuscarJugada(out var a, out var b) && t.Intercambiar(a, b));
+                    while (t.Quitar().Count > 0) { t.Caer(); cadenas++; }
+                    t.MezclarSiHaceFalta();
+                }
+            }
+            Assert.Less(cadenas / (float)jugadas, 2.3f, "El tablero se juega solo");
+        }
+
+        [Test]
+        public void Dedo_DistingueLasOchoDirecciones()
+        {
+            Assert.AreEqual(new Vector2Int(1, 0), VillaDelChef.UI.Multiplayer.Junta3Casilla.Rumbo(new Vector2(40f, 12f)));
+            Assert.AreEqual(new Vector2Int(0, -1), VillaDelChef.UI.Multiplayer.Junta3Casilla.Rumbo(new Vector2(-10f, -40f)));
+            Assert.AreEqual(new Vector2Int(1, 1), VillaDelChef.UI.Multiplayer.Junta3Casilla.Rumbo(new Vector2(30f, 34f)));
+            Assert.AreEqual(new Vector2Int(-1, 1), VillaDelChef.UI.Multiplayer.Junta3Casilla.Rumbo(new Vector2(-30f, 20f)));
         }
 
         [Test]
@@ -351,6 +401,116 @@ namespace VillaDelChef.Core.Editor
         }
 
         [Test]
+        public void SoloConecta3_TerminaAntesSiAlguienGanaLasDosPrimeras()
+        {
+            _vs.Modo = ModoVs.SoloConecta3;
+            _vs.StartMatch();
+            JugarRonda(5000, 1000);
+            Assert.AreEqual(ChefVsChefState.RoundEnded, _vs.State);
+            JugarRonda(4000, 1000);
+
+            Assert.AreEqual(ChefVsChefState.MatchEnded, _vs.State);
+            Assert.AreEqual(2, _vs.Ronda);
+            Assert.AreEqual("Local", _vs.WinnerId);
+            Assert.IsFalse(_vs.HayDesempate);
+        }
+
+        [Test]
+        public void SoloConecta3_LlegaALaTerceraSiVanUnoAUno()
+        {
+            _vs.Modo = ModoVs.SoloConecta3;
+            _vs.StartMatch();
+            JugarRonda(5000, 1000);
+            JugarRonda(1000, 5000);
+
+            Assert.AreEqual(ChefVsChefState.RoundEnded, _vs.State);
+            JugarRonda(3000, 1000);
+
+            Assert.AreEqual(ChefVsChefState.MatchEnded, _vs.State);
+            Assert.AreEqual(3, _vs.Ronda);
+            Assert.AreEqual((2, 1), (_vs.RondasLocal, _vs.RondasRival));
+            Assert.AreEqual("Local", _vs.WinnerId);
+            Assert.IsFalse(_vs.HayDesempate);
+        }
+
+        [Test]
+        public void SoloConecta3_ConRondasIguales_GanaQuienVendioMas()
+        {
+            _vs.Modo = ModoVs.SoloConecta3;
+            _vs.StartMatch();
+            JugarRonda(9000, 1000);
+            JugarRonda(1000, 4000);
+            JugarRonda(2000, 2000);
+
+            Assert.AreEqual(ChefVsChefState.MatchEnded, _vs.State);
+            Assert.AreEqual((1, 1), (_vs.RondasLocal, _vs.RondasRival));
+            Assert.AreEqual("Local", _vs.WinnerId);
+            Assert.IsFalse(_vs.HayDesempate);
+        }
+
+        [Test]
+        public void SoloConecta3_ConTodoIgual_EsEmpateYSinPelea()
+        {
+            _vs.Modo = ModoVs.SoloConecta3;
+            _vs.StartMatch();
+            JugarRonda(3000, 1000);
+            JugarRonda(1000, 3000);
+            JugarRonda(2000, 2000);
+
+            Assert.AreEqual(ChefVsChefState.MatchEnded, _vs.State);
+            Assert.AreEqual((1, 1), (_vs.RondasLocal, _vs.RondasRival));
+            Assert.AreEqual("Empate", _vs.WinnerId);
+            Assert.IsFalse(_vs.HayDesempate);
+        }
+
+        [Test]
+        public void SoloPelea_ParteDirectoEnDesempate()
+        {
+            _vs.Modo = ModoVs.SoloPelea;
+            Assert.AreEqual(0, _vs.TotalRondas);
+            _vs.StartMatch();
+
+            Assert.AreEqual(ChefVsChefState.MatchEnded, _vs.State);
+            Assert.AreEqual("Empate", _vs.WinnerId);
+            Assert.AreEqual(0f, _vs.RemainingTime);
+            Assert.IsTrue(_vs.HayDesempate);
+
+            _vs.ResolverDesempate(true);
+            Assert.AreEqual("Local", _vs.WinnerId);
+        }
+
+        [Test]
+        public void Frases_CadaChefTieneLasSuyasYCabenEnElGlobo()
+        {
+            foreach (string id in FrasesVs.ConVoz)
+            {
+                Assert.IsNotNull(Resources.Load<CharacterSO>("Characters/" + id), $"{id} no existe en el elenco");
+                foreach (bool gana in new[] { true, false })
+                {
+                    var frases = FrasesVs.De(id, gana);
+                    Assert.GreaterOrEqual(frases.Length, 3, id);
+                    foreach (string f in frases)
+                    {
+                        Assert.LessOrEqual(f.Length, 72, f);
+                        foreach (char c in f) Assert.Less((int)c, 0x2000, $"'{f}' trae un signo que la letra del juego no tiene");
+                    }
+                }
+            }
+            Assert.IsNotEmpty(FrasesVs.Elegir("sin_voz", true, -7), "quien no tiene voz propia usa las comunes");
+            Assert.AreEqual(FrasesVs.Elegir("mario", false, 41), FrasesVs.Elegir("mario", false, 41));
+        }
+
+        [Test]
+        public void StartViejoSinVsMode_SeLeeComoCompleto()
+        {
+            var payload = JsonUtility.FromJson<ChefVsChefStartPayload>("{\"seed\":12345,\"bet\":500}");
+            Assert.AreEqual(12345, payload.seed);
+            Assert.AreEqual(500, payload.bet);
+            Assert.AreEqual(0, payload.vsMode);
+            Assert.AreEqual(ModoVs.Completo, (ModoVs)payload.vsMode);
+        }
+
+        [Test]
         public void RivalSeVaEntreRondas_GanaQuienSigue()
         {
             _vs.StartMatch();
@@ -416,6 +576,72 @@ namespace VillaDelChef.Core.Editor
             Assert.AreEqual("http://mi.server:8000", BackendConfig.Normalizar("mi.server:8000/"));
             Assert.AreEqual("", BackendConfig.Normalizar("ftp://algo"));
             StringAssert.StartsWith("wss://juego.cl/ws/match/?token=", BackendConfig.UrlPartidas("https://juego.cl", "x"));
+        }
+
+        [Test]
+        public void RestaurarChefs_DevuelveALosCostadosConEscalaYRotacionNormales()
+        {
+            var uiGo = new GameObject("Junta3UI_Test", typeof(RectTransform), typeof(Junta3UI));
+            var yoGo = new GameObject("ChefYo_Test", typeof(RectTransform), typeof(Junta3Chef));
+            var rivalGo = new GameObject("ChefRival_Test", typeof(RectTransform), typeof(Junta3Chef));
+            try
+            {
+                var ui = uiGo.GetComponent<Junta3UI>();
+                var yo = yoGo.GetComponent<Junta3Chef>();
+                var rival = rivalGo.GetComponent<Junta3Chef>();
+                const BindingFlags privados = BindingFlags.Instance | BindingFlags.NonPublic;
+                typeof(Junta3UI).GetField("_chefYo", privados).SetValue(ui, yo);
+                typeof(Junta3UI).GetField("_chefRival", privados).SetValue(ui, rival);
+
+                yo.Rect.anchoredPosition = new Vector2(-185f, -150f);
+                yo.Rect.localScale = Vector3.one * 1.3f;
+                yo.Rect.localRotation = Quaternion.Euler(0f, 0f, 15f);
+                rival.Rect.anchoredPosition = new Vector2(185f, -150f);
+                rival.Rect.localScale = new Vector3(-1.3f, 1.3f, 1.3f);
+                rival.Rect.localRotation = Quaternion.Euler(0f, 0f, -15f);
+
+                typeof(Junta3UI).GetMethod("RestaurarChefs", privados).Invoke(ui, null);
+
+                Assert.AreEqual(new Vector2(-845f, -290f), yo.Rect.anchoredPosition);
+                Assert.AreEqual(Vector3.one, yo.Rect.localScale);
+                Assert.AreEqual(Quaternion.identity, yo.Rect.localRotation);
+                Assert.AreEqual(new Vector2(845f, -330f), rival.Rect.anchoredPosition);
+                Assert.AreEqual(Vector3.one, rival.Rect.localScale);
+                Assert.AreEqual(Quaternion.identity, rival.Rect.localRotation);
+            }
+            finally
+            {
+                Object.DestroyImmediate(yoGo);
+                Object.DestroyImmediate(rivalGo);
+                Object.DestroyImmediate(uiGo);
+            }
+        }
+
+        [Test]
+        public void SoloPelea_TrasPreparar_MiMesaYMesaRivalNoEstanActivos()
+        {
+            _vs.Modo = ModoVs.SoloPelea;
+            _vs.StartMatch();
+            var uiGo = new GameObject("Junta3UI_SoloPelea_Test", typeof(RectTransform), typeof(Junta3UI));
+            float tiempoAntes = Time.timeScale;
+            bool segundoPlanoAntes = Application.runInBackground;
+            try
+            {
+                var ui = uiGo.GetComponent<Junta3UI>();
+                const BindingFlags privados = BindingFlags.Instance | BindingFlags.NonPublic;
+                typeof(Junta3UI).GetMethod("Preparar", privados).Invoke(ui, new object[] { _vs, 12345, true, new Junta3UI.Rival(), false, 0 });
+
+                var miMesa = uiGo.transform.Find("MiMesa");
+                var mesaRival = uiGo.transform.Find("MesaRival");
+                Assert.IsTrue(miMesa == null || !miMesa.gameObject.activeInHierarchy, "MiMesa no debe estar activa en SoloPelea");
+                Assert.IsTrue(mesaRival == null || !mesaRival.gameObject.activeInHierarchy, "MesaRival no debe estar activa en SoloPelea");
+            }
+            finally
+            {
+                Time.timeScale = tiempoAntes;
+                Application.runInBackground = segundoPlanoAntes;
+                Object.DestroyImmediate(uiGo);
+            }
         }
 
         private static void Resolver(Junta3Logica t, Junta3Logica.Celda a, Junta3Logica.Celda b)

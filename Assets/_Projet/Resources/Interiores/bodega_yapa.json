@@ -1,0 +1,200 @@
+{
+  "id": "bodega_yapa",
+  "nombre": "Bodega La Yapa",
+  "anchoPx": 576,
+  "altoPx": 416,
+  "fondo": "Interiores/bodega_yapa_fondo",
+  "entradaX": 288,
+  "entradaY": 34,
+  "salida": {
+    "x": 262,
+    "y": 0,
+    "ancho": 52,
+    "alto": 14
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 310,
+      "ancho": 576,
+      "alto": 106
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 568,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 260,
+      "alto": 18
+    },
+    {
+      "x": 316,
+      "y": 0,
+      "ancho": 260,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/bodega_yapa_rack_a",
+      "x": 14,
+      "pieY": 226,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 125,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/bodega_yapa_rack_b",
+      "x": 432,
+      "pieY": 226,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 125,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/bodega_yapa_meson",
+      "x": 166,
+      "pieY": 214,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 236,
+        "alto": 28
+      }
+    },
+    {
+      "sprite": "Interiores/bodega_yapa_isla0",
+      "x": 48,
+      "pieY": 132,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 112,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/bodega_yapa_isla0",
+      "x": 406,
+      "pieY": 64,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 112,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/bodega_yapa_isla1",
+      "x": 226,
+      "pieY": 132,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 112,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/bodega_yapa_isla1",
+      "x": 48,
+      "pieY": 64,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 112,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/bodega_yapa_isla2",
+      "x": 406,
+      "pieY": 132,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 112,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/bodega_yapa_sacos",
+      "x": 128,
+      "pieY": 18,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 84,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/bodega_yapa_sacos",
+      "x": 462,
+      "pieY": 18,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 84,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/bodega_yapa_sacos",
+      "x": 14,
+      "pieY": 18,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 84,
+        "alto": 20
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "mesero_barba",
+      "x": 340,
+      "pieY": 248,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "caja",
+      "x": 386,
+      "y": 200,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Le pongo un pan más por si acaso. Esa es la yapa."
+    }
+  ]
+}

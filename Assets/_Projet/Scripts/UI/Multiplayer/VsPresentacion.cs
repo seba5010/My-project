@@ -303,6 +303,7 @@ namespace VillaDelChef.UI.Multiplayer
                     m.Estela[i].enabled = false;
                 }
                 m.Chef = Junta3Chef.Crear(_escena, lado.Personaje, lado.Traje, new Vector2(-m.Signo, 0f), 1150f);
+                m.Chef.Transformado = true; // aquí entran directo con el dibujo de pelea
                 m.Chef.Rect.anchoredPosition = new Vector2(m.Signo * 3000f, ChefY);
                 for (int i = 0; i < m.Rastro.Length; i++) m.Rastro[i] = m.Chef.Rect.anchoredPosition;
             }

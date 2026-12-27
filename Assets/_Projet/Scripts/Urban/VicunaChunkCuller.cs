@@ -93,20 +93,39 @@ namespace VillaDelChef.URBAN
         }
 
         [HideInInspector] public GameObject[] frontageLayers;
+        [HideInInspector] public GameObject[] patioLayers;
         private int _frontagePhase = -1;
+        private int _patioPhase = -1;
 
         private void UpdateFrontages()
         {
-            if (frontageLayers == null || frontageLayers.Length != 4) return;
             var clock = WorldClockManager.Instance;
             float hour = clock == null ? 12f : clock.CurrentHour + clock.CurrentMinute / 60f;
             var phase = DayPhaseSchedule.GetPhase(hour);
-            int next = phase == DayPhase.Dawn ? 1 : phase == DayPhase.Sunset ? 2 :
-                phase == DayPhase.Night || phase == DayPhase.DeepNight ? 3 : 0;
-            if (next == _frontagePhase) return;
-            for (int i = 0; i < frontageLayers.Length; i++)
-                frontageLayers[i].SetActive(i == next);
-            _frontagePhase = next;
+
+            if (frontageLayers != null && frontageLayers.Length == 4)
+            {
+                int next = phase == DayPhase.Dawn ? 1 : phase == DayPhase.Sunset ? 2 :
+                    phase == DayPhase.Night || phase == DayPhase.DeepNight ? 3 : 0;
+                if (next != _frontagePhase)
+                {
+                    for (int i = 0; i < frontageLayers.Length; i++)
+                        if (frontageLayers[i] != null) frontageLayers[i].SetActive(i == next);
+                    _frontagePhase = next;
+                }
+            }
+
+            if (patioLayers != null && patioLayers.Length == 5)
+            {
+                int nextPatio = phase == DayPhase.Dawn ? 1 : phase == DayPhase.Sunset ? 2 :
+                    phase == DayPhase.Night ? 3 : phase == DayPhase.DeepNight ? 4 : 0;
+                if (nextPatio != _patioPhase)
+                {
+                    for (int i = 0; i < patioLayers.Length; i++)
+                        if (patioLayers[i] != null) patioLayers[i].SetActive(i == nextPatio);
+                    _patioPhase = nextPatio;
+                }
+            }
         }
 
         private void LateUpdate()

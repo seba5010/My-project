@@ -1,0 +1,49 @@
+MUY IMPORTANTE: trabajas sin pantalla. La herramienta de consola (run_command, command, terminal) esta PROHIBIDA: si la usas una sola vez, el sistema te corta y se pierde todo. Usa solo grep_search, find_by_name, list_dir, view_file y las herramientas de crear y editar archivos. No compiles ni pruebes: eso lo hago yo. Escribe los archivos a medida que avanzas.
+OTRO AGENTE esta trabajando ahora mismo en Scripts/Discovery, RecipeExperimentUI, PhoneUIController.RecipeBook, .BookMockup, .SecretClues, PhoneUIController.cs y QaLaunchOptions.cs. No toques los de recetas. En PhoneUIController.cs y QaLaunchOptions.cs haz solo reemplazos chicos, leyendo el archivo justo antes de cada uno; nunca los reescribas enteros.
+
+TAREA (Villa del Chef, Unity 6000.6, C#, uGUI; la pidio el dueno): 1) el banco del juego pasa a llamarse Banco Patito, 2) crear la tarjeta de credito CTM con prestamos en cuotas. Todo en espanol simple, sin emojis.
+
+REGLAS: nada de git, ni borrar archivos, ni instalar, ni tocar arte, .meta, escenas, QuestSO.cs, SaveManager.cs, precios o formulas que ya existen. En SaveData.cs solo puedes cambiar los dos comentarios que nombran el banco. Los datos nuevos se guardan en un archivo parcial nuevo. No llames EditorApplication.Exit. Las pruebas nunca tocan la partida real: usa el SaveManager simulado igual que CuentasDelMesEditModeTests.cs.
+
+LEE PRIMERO: Scripts/Economy/RestaurantPayments.cs, BancoAhorro.cs, CuentasDelMes.cs, EconomyManager.cs, Scripts/UI/PhoneUIController.Banco.cs, la parte de PhoneUIController.cs con el enum View, el boton de volver y la app del banco, ReceiptPaperUI.cs, Network/Modes/ApuestaVs.cs y donde se crea (grep new ApuestaVs), Save/SaveData_RecipeBook.cs, CuentasDelMesEditModeTests.cs, BancoAhorroEditModeTests.cs, PagosBancoEditModeTests.cs, y en QaLaunchOptions.cs los pasos que empiezan con banco.
+
+PARTE 1, EL NOMBRE
+RestaurantPayments.BankName pasa a Banco Patito. Cambia tambien los comentarios y pruebas que digan Banco CTM. Busca con grep_search que no quede ningun Banco CTM en Scripts. CTM ahora es solo el nombre de la tarjeta.
+
+PARTE 2, LA LOGICA: archivo nuevo Scripts/Economy/TarjetaCtm.cs, clase estatica TarjetaCtm, con el mismo estilo de CuentasDelMes. Archivo nuevo Scripts/Save/SaveData_TarjetaCtm.cs con la parte parcial de SaveData:
+ public List<CreditLoanSaveEntry> creditLoans = new List<CreditLoanSaveEntry>(); public int creditLastDay = 0;
+ y la clase serializable CreditLoanSaveEntry con: int capital (lo que recibio), int comision, int cuotas, int pagadas, int vencidas (cuotas que tocaban y no se pudieron cobrar), int recargo, int diaPedido.
+ Partidas viejas: si la lista viene nula se crea vacia dentro de TarjetaCtm (no en SaveData.cs). Limpia entradas nulas o con valores negativos.
+
+Constantes y reglas, exactas:
+- Se activa en el nivel RestaurantPayments.CardUnlockLevel (3) y con el tutorial terminado. Propiedad Activa.
+- Cupo(nivel): 100000 en el nivel 3, mas 25000 por cada nivel siguiente, tope 500000. CupoUsado = capital que falta por pagar de todos los prestamos. CupoDisponible = Cupo menos CupoUsado, nunca negativo, redondeado hacia abajo a 1000.
+- Prestamo minimo 10000, en multiplos de 1000. Maximo 3 prestamos a la vez.
+- Plazos: 3, 6 o 12 cuotas. Una cuota por cada dia trabajado. Comision total una sola vez: 5 por ciento a 3 cuotas, 10 a 6, 18 a 12. Redondeada al multiplo de 10 mas cercano. (Es mayor que lo que da el ahorro en ese plazo, asi nadie gana plata pidiendo prestado y guardando: dejalo en un comentario y en una prueba.)
+- Cuota numero i: el total (capital mas comision) partido en cuotas iguales redondeadas hacia abajo a 10, y la ultima lleva lo que falte, asi la suma es exacta. Funcion publica CuotaNumero(prestamo, i). Usa long para que no se desborde.
+- Simular(monto, cuotas) devuelve comision, valor de cuota, ultima cuota y total, sin tocar nada.
+- Pedir(monto, cuotas, out mensaje): valida todo, entrega la plata con EconomyManager.SettleDeferredIncome(monto) (no cuenta como venta ni para misiones), anota el movimiento CTM: te prestaron plata, y pide guardar con RequestSaveSoon.
+- CerrarDia(): se llama en RestaurantPayments.HandlePhase justo despues de CuentasDelMes.CerrarDia y usa el mismo dia trabajado (el dia de la boleta mas nueva; si nadie comio, no es dia trabajado y no se cobra nada; un mismo dia nunca cobra dos veces). El dia en que se pide el prestamo no se cobra: la primera cuota es en el siguiente dia trabajado. A cada prestamo le vence una cuota por dia trabajado, sin pasar del total de cuotas. Cobra solo cuotas completas, primero las atrasadas y el prestamo mas antiguo, y NUNCA deja la caja con menos de 10000 (constante CajaIntocable): si no alcanza, la cuota queda atrasada y se le suma un recargo unico del 5 por ciento de esa cuota (redondeado a 10); la misma cuota no vuelve a sumar recargo. Al pagar cuotas atrasadas se paga tambien su recargo. Al terminar todas las cuotas el prestamo se elimina de la lista. Devuelve un resumen: cobrado, atrasado, terminados.
+- Con alguna cuota atrasada la tarjeta queda bloqueada para pedir mas, pero jamas se corta la cocina, no se embargan cosas, no hay saldo negativo y no crece sola.
+- PagarAtraso(indice): paga las atrasadas con su recargo si hay plata (aqui el jugador decide, no aplica la caja intocable).
+- PagarTodo(indice): pago anticipado: capital que falta mas recargo mas la comision de las cuotas vencidas y de UNA cuota mas; el resto de la comision se perdona. Asi devolver el mismo dia cuesta algo. Expone MontoPagarTodo(indice) para mostrarlo antes. Anota el movimiento.
+- Deuda = todo lo que falta por pagar, con comision y recargos.
+- Apuestas: el tope del 20 por ciento de ApuestaVs se calcula sobre la plata del jugador menos TarjetaCtm.Deuda (nunca menos de 0), para que nadie apueste plata prestada. Cambialo donde se crea ApuestaVs, no dentro de la clase.
+
+Avisos al cerrar (HUDController.NotifyPlayer, un solo aviso de la tarjeta por dia):
+ cobro normal: Tarjeta CTM: se pago tu cuota de MONTO. / atraso: Tarjeta CTM: no alcanzo para tu cuota. Quedo atrasada con un recargo de MONTO. / al terminar: Tarjeta CTM: terminaste de pagar. El patito esta orgulloso. (Escribe los textos con sus tildes correctas.)
+
+PARTE 3, LA PANTALLA: archivo nuevo Scripts/UI/PhoneUIController.TarjetaCtm.cs, con las mismas funciones que usa .Banco.cs.
+- En ShowBank, debajo de Por depositar, un bloque Tarjeta CTM: la imagen de la tarjeta (Resources UI/Phone/tarjeta_ctm, proporcion 640x400, con ancho de unas 300 unidades, centrada, raycastTarget false). Si el sprite no existe todavia, Image.enabled = false y se ve un rectangulo azul noche con el texto CTM dorado. Encima de la tarjeta, abajo a la izquierda, el nombre del jugador en mayusculas (nombre del personaje elegido, sin pasarse del ancho de la tarjeta). Debajo: Disponible MONTO de MONTO, y si hay deuda: Debes MONTO. Boton PEDIR PLATA, y si hay prestamos boton MIS CUOTAS.
+- Si aun no esta activa: la tarjeta atenuada y el texto: Tu tarjeta CTM llega en el nivel 3.
+- Chiste con el nombre: bajo la tarjeta, en chico: CTM: Crédito Tranquilo Mensual.
+- Pantalla PEDIR PLATA (View nuevo, con volver al banco): campo para el monto igual al del ahorro, botones +10.000, +50.000, Todo el cupo y Borrar; tres botones grandes para elegir 3, 6 o 12 cuotas, con el elegido bien marcado; un recuadro que cambia al instante con: Recibes, Comision, Cuota por dia trabajado, y Total a pagar, y la frase: Se cobra sola al cerrar cada dia que trabajes. Boton PEDIR, que pasa a SI, QUIERO LA PLATA en un segundo toque (vuelve a PEDIR si cambia el monto o el plazo). Si algo no se puede, el recuadro dice por que en vez de los numeros y el boton queda apagado. Al pedir muestra el sonido de monedas AudioManager.PlayCoin y vuelve al banco con el aviso de cuanto llego.
+- Pantalla MIS CUOTAS: una tarjeta por prestamo con: Pediste MONTO el dia N, barra de avance con pagadas de cuotas, proxima cuota, atraso y recargo en rojo suave si hay, boton PAGAR ATRASO si corresponde, y boton PAGAR TODO MONTO con segundo toque para confirmar.
+- Frase del patito al final de cada pantalla, una al azar que no cambie al refrescar, por ejemplo: Pedir es facil, devolver es de patitos responsables. / Cuac. Eso significa que leas la comision. / El patito no duerme, pero tampoco cobra de mas. (con tildes correctas).
+- Letra minima 15, nada cortado en un panel angosto de celular, montos siempre con ChileanCurrency.Format, movimientos con signo como los demas.
+
+PARTE 4, PRUEBAS Y RUTA
+- Core/Editor/TarjetaCtmEditModeTests.cs: nombre del banco; cupo por nivel; suma exacta de cuotas en varios montos y plazos; comision; pedir valida minimo, multiplo, cupo, nivel, tutorial y 3 prestamos; la plata prestada no cuenta como venta; no cobra el dia del pedido; cobra una vez por dia; dia sin clientes no cobra; atraso con recargo unico y caja intocable; pagar atraso; pagar todo con comision perdonada y nunca gratis; prestar y ahorrar nunca da ganancia en los 3 plazos; partida vieja con lista nula; tope de apuesta descontando la deuda; montos enormes no se desbordan.
+- En QaLaunchOptions, despues del paso banco_guardado: pasos banco_credito (sube el nivel a 5 en memoria si hace falta y abre PEDIR PLATA con 100000 a 6 cuotas), banco_credito_confirmar, banco_credito_pedido y banco_cuotas, y un Debug.Log que empiece con [QA credito] con la caja antes y despues y la deuda.
+
+Al terminar responde que archivos creaste o cambiaste, y que quedo dudoso.

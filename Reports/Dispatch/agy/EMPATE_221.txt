@@ -1,0 +1,43 @@
+MUY IMPORTANTE: tienes la consola PROHIBIDA (no ejecutes comandos, ni git, ni Unity, ni python, ni instales nada). Solo lees y escribes archivos. No borres archivos. No toques imágenes, audios, .meta existentes, escenas, QuestSO.cs, SaveData.cs, SaveManager.cs, ni nada en villa_chef_api (otro agente trabaja ahí), ni Resources/Quests, Resources/Characters/*.asset, Resources/Urban (otro agente). El código tiene que compilar en Unity 6000.6 para PC y Android. Responde en español.
+
+TAREA EMPATE_221: si un Chef VS Chef queda empatado, los dos chefs eligen entre quedar empatados o jugar la RONDA 4, el desempate final, con una canción de rock más pesada.
+
+Lee completos antes de escribir: Scripts/Network/Modes/ChefVsChefController.cs, PeleaLogica.cs, ApuestaVs.cs, Scripts/Network/Protocol/NetworkPacket.cs, Scripts/Network/MultiplayerManager.cs, Scripts/Network/Transport/OnlineRelayTransport.cs, y todos los Scripts/UI/Multiplayer/Junta3UI*.cs, MusicaVs.cs, VsPresentacion.cs, VsPiezas.cs, ControlesPelea.cs, ElegirModoVsUI.cs, y Scripts/Core/QaLaunchOptions.cs.
+
+1. CUÁNDO HAY EMPATE
+- Un asalto de pelea que termina por tiempo queda empatado si las vidas se diferencian en 5 por ciento o menos de la vida mayor (misma idea que ChefVsChefController.EsEmpate), y también si los dos caen a la vez. Ya no decide la semilla ni quién vendió más. Si hay un nocaut claro, gana quien quedó de pie. Pon esta regla pura en PeleaLogica con un resultado de tres valores (gana local, gana rival, empate).
+- Duelo completo: si la pelea de la ronda 3 queda empatada, hay empate de partida.
+- Pura pelea: un asalto empatado no da marca a nadie. Se juegan máximo 3 asaltos; gana quien llega a 2 o quien tiene más al terminar los 3. Si quedan iguales, hay empate de partida.
+- Solo conecta 3: si quedan iguales en rondas y los totales vendidos se diferencian en más de 5 por ciento, gana quien vendió más en total, como hoy. Si se diferencian en 5 por ciento o menos, hay empate de partida.
+- En línea decide el anfitrión, como hoy: agrega al mensaje de cierre del asalto un campo tie. El invitado obedece y, si no llega en 20 segundos, usa la misma cuenta.
+
+2. LA ESCENA DE EMPATE Y EL MENÚ
+Clase parcial nueva Junta3UI.Empate.cs. Cuando hay empate de partida:
+- Primero una cinemática corta, de unos 3 segundos: se apaga la música, la cocina queda en penumbra, los dos chefs quedan frente a frente cansados (usa las poses de pelea que ya existen: agotado, guardia, golpeado; revisa el enum de poses), la cámara se acerca, caen los últimos billetes y entra el cartel grande ¡EMPATE! con golpe de sonido. Usa los efectos y piezas que ya existen; nada de cajas planas ni rectángulos grises.
+- Después el menú, con el mismo estilo de madera y pergamino del resto del VS: título ¿Cómo quieren terminar?, el marcador, y dos botones grandes: QUEDAR EMPATADOS y DESEMPATE FINAL · RONDA 4. Debajo de cada chef su retrato y su decisión: pensando, quiere empate, quiere desempate. Cuenta regresiva de 15 segundos visible.
+- Regla: la ronda 4 se juega solo si los DOS eligen desempate. Si uno elige empate, o se acaba el tiempo sin elegir, queda empate. No se puede cambiar la elección después de tocarla. Cuando se resuelve, se muestra 1 segundo lo que eligió cada uno, sin culpar a nadie: Quedaron empatados.
+- Contra la máquina, la máquina siempre acepta lo que elija el jugador.
+- En línea y por Wi-Fi: paquete nuevo NetworkPacketType.ChefVsChefTieVote = 15 con payload de clase propia (choice 1 empate, 2 desempate). Quien agota el tiempo manda choice 1. Si en 25 segundos no llega la elección del otro, queda empate. Si el otro se va en este menú, vale la regla actual: gana quien se quedó. Ignora votos repetidos, fuera de momento o con valores inválidos.
+- Funciona con ratón, teclado, mando y toque: foco inicial en DESEMPATE FINAL, flechas para cambiar, botones de al menos 84 de alto, textos de 24 o más, y se respeta la pausa y el botón de salir que ya existen. Nada queda detrás de la muesca del teléfono.
+
+3. LA RONDA 4
+- En Duelo completo y Pura pelea es una pelea de 60 segundos con vida completa. Presentación con VsPresentacion: RONDA 4 · DESEMPATE FINAL y frase Aquí se define todo. El rótulo del reloj dice DESEMPATE FINAL (o el pozo si hay apuesta, como hoy).
+- En Solo conecta 3 es un tablero relámpago de 60 segundos con los mismos chefs y otra semilla compartida derivada de la original; gana quien vende más, aunque sea por un peso.
+- Si la pelea de la ronda 4 termina por tiempo con diferencia, aunque sea de 1 punto, gana quien tiene más vida. Si están exactamente iguales, sigue GOLPE DE ORO: hasta 15 segundos más y gana el primero que conecta un golpe no bloqueado. Si ni así, queda empate definitivo, sin volver a preguntar.
+- Nunca hay ronda 5 ni se repite el menú.
+
+4. MÚSICA
+- En MusicaVs agrega el método Desempate: usa Resources/Music/VS/metal_4 como canción y Resources/Music/VS/entrada_31 como entrada (los archivos los pongo yo). Si metal_4 falta, usa metal_3 con entrada_33. La ronda 4 usa siempre este tema, sea cual sea el grupo de la partida, incluso en Solo conecta 3. En los últimos 15 segundos sigue sonando la música de suspenso como en las demás; en el GOLPE DE ORO vuelve metal_4.
+
+5. RESULTADO, APUESTA Y REPORTE
+- Resultado con tres finales: ¡GANASTE!, GANÓ X, ¡EMPATE!. En el detalle: Ronda 4: desempate final, o Quedaron empatados por acuerdo. En empate los dos chefs quedan de pie, ninguno en el piso, y cada uno dice una frase; si FrasesVs no tiene frases de empate usa las que sirvan sin inventar frases nuevas ni corregir ortografía.
+- Apuesta: con empate se devuelve a los dos, como ya hace FinApuesta.Devuelta. NO cierres la apuesta ni reportes el resultado antes de que termine el menú y la ronda 4. Revisa todos los caminos: abandono en cada etapa, cerrar la ventana, pérdida de conexión. La apuesta se cierra exactamente una vez.
+- Reporte al servidor en los tres modos, solo si no hubo abandono: mensaje result con campos mine, theirs, won, y los nuevos draw (bool) y mode (completo, conecta3, pelea). En completo mine y theirs son las ventas de las 2 rondas; en conecta3 las ventas de las rondas normales jugadas, sin contar la ronda 4; en pelea un solo número, los asaltos ganados antes de la ronda 4. won falso en los dos si hay empate. El mensaje final del servidor trae también draws: muestra Tus partidas por internet: X ganadas · Y perdidas · Z empatadas.
+- El texto del menú de modos (ElegirModoVsUI) debe seguir siendo verdadero con estas reglas; corrige lo mínimo.
+
+6. REVISIÓN AUTOMÁTICA
+- En QaLaunchOptions agrega -qaEmpatePelea 1 (fuerza que la pelea normal termine empatada) y -qaVotoEmpate empate o desempate (por defecto desempate) para que el robot elija solo. Solo funcionan donde ya funcionan los otros argumentos -qa.
+
+7. PRUEBAS EditMode en Scripts/Core/Editor/EmpateVsEditModeTests.cs: regla de empate por vida (bordes 5 por ciento, doble caída), los tres modos, votos (los dos sí, uno no, tiempo agotado, voto repetido, valor inválido), sin ronda 5, golpe de oro, apuesta devuelta una sola vez, datos del reporte por modo, y nombres de los clips. Mantén verdes las pruebas existentes; si una prueba fija la regla vieja del desempate por semilla, actualízala y dilo.
+
+Pon la lógica pura (regla de empate y votación) en una clase sin MonoBehaviour en Scripts/Network/Modes/DesempateVs.cs para poder probarla. No dupliques el código de la pelea: reutiliza JugarAsalto y las rondas de tablero con parámetros. Agrega una entrada corta al final de Assets/_Projet/Documentation/AI_SESSION_LOG.md. Entrega la lista de archivos y dudas.

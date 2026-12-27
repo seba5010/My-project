@@ -37,10 +37,15 @@ namespace VillaDelChef.UI.Multiplayer
             Vector2 d = (e.position - e.pressPosition) * (1080f / Mathf.Max(1, Screen.height));
             if (_deslizo || d.magnitude < Deslizar) return;
             _deslizo = true;
-            bool horizontal = Mathf.Abs(d.x) > Mathf.Abs(d.y);
-            AlDeslizar?.Invoke(Celda, new Celda(
-                Celda.X + (horizontal ? (int)Mathf.Sign(d.x) : 0),
-                Celda.Y + (horizontal ? 0 : (int)Mathf.Sign(d.y))));
+            var rumbo = Rumbo(d);
+            AlDeslizar?.Invoke(Celda, new Celda(Celda.X + rumbo.x, Celda.Y + rumbo.y));
+        }
+
+        /// <summary>Hacia dónde va el dedo. A lo derecho se le da un poco más de margen que a las esquinas.</summary>
+        public static Vector2Int Rumbo(Vector2 d)
+        {
+            float x = Mathf.Abs(d.x), y = Mathf.Abs(d.y);
+            return new Vector2Int(x > y * 0.5f ? (int)Mathf.Sign(d.x) : 0, y > x * 0.5f ? (int)Mathf.Sign(d.y) : 0);
         }
 
         public void OnSubmit(BaseEventData e) => AlTocar?.Invoke(Celda);
@@ -61,13 +66,22 @@ namespace VillaDelChef.UI.Multiplayer
 
         private static readonly string[] Recetas =
         {
-            "rec_completo_italiano", "rec_mote_huesillos", "rec_te", "rec_ensalada_chilena", "rec_leche_asada", "rec_humitas"
+            "rec_completo_italiano", "rec_mote_huesillos", "rec_te", "rec_ensalada_chilena", "rec_leche_asada", "rec_humitas", "rec_fries"
         };
+
+        /// <summary>Dibujo del platillo de cada tipo de ficha.</summary>
+        internal static Sprite DibujoDe(int tipo)
+        {
+            var receta = Resources.Load<RecipeSO>("Recipes/" + Recetas[tipo]);
+            return receta == null ? null : receta.finishedDishSprite != null ? receta.finishedDishSprite : receta.icon;
+        }
 
         private const int Lado = Junta3Logica.Lado;
         private const float Paso = 114f;
         private const float PasoRival = 54f;
         private const float PausaEntreRondas = 5f;
+        private static readonly Vector2 LugarChefYo = new Vector2(-845f, -290f);
+        private static readonly Vector2 LugarChefRival = new Vector2(845f, -330f);
 
         private static readonly Color Crema = new Color(1f, 0.95f, 0.82f);
         private static readonly Color Dorado = new Color(1f, 0.83f, 0.42f);
@@ -93,6 +107,8 @@ namespace VillaDelChef.UI.Multiplayer
         private string _miPersonaje = "camilo";
         private CharacterOutfit _miTraje;
         private int _semilla;
+        private EscenarioVs _escenario;
+        private bool _esDeDia;
         private bool _conRival;
         private bool _soyAnfitrion;
         private bool _rivalSeFue;
@@ -105,6 +121,8 @@ namespace VillaDelChef.UI.Multiplayer
         private RectTransform _estrella;
         private Image _luzYo;
         private Image _luzRival;
+        private GameObject _sombraYo;
+        private GameObject _sombraRival;
         private float _parte = 0.5f;
         private readonly List<GameObject> _adornos = new List<GameObject>();
         private Text _reloj;
@@ -119,15 +137,32 @@ namespace VillaDelChef.UI.Multiplayer
         private bool _termino;
         private bool _abandono;
         private bool _mostroResultado;
+        private bool _jugoRonda4;
+        private bool _empatePorAcuerdo;
+        private ResultadoAsalto? _resultadoRonda3;
+        private bool _enRonda4Tablero;
+        private bool _ronda4EnMarcha;
+        private float _tiempoRonda4;
+        private int _ventasRonda4Local;
+        private int _ventasRonda4Rival;
+        private bool _terminoRonda4Local;
+        private bool _terminoRonda4Rival;
+        private ChefVsChefPayload _scoreRonda4Temprano;
         private string _record = "";
         private Text _textoRecord;
+        private int _ultimoSegundo = -1;
         private MultiplayerManager _red;
         private float _avisoHasta;
         private float _salirHasta;
         private float _tiempoAntes;
         private bool _segundoPlanoAntes;
+        private static readonly Color FondoFrase = new Color(1f, 0.97f, 0.88f);
         private AudioSource _suspenso;
         private bool _musicaCallada;
+        private MusicaVs _musica;
+        private int _cancionDuelo = 1;
+        private bool _suspensoIniciado;
+        private GameObject _botonSalir;
 
         // Rival de práctica
         private System.Random _azar;
@@ -135,14 +170,16 @@ namespace VillaDelChef.UI.Multiplayer
         private int _ventasMaquina;
         private int _platosMaquina;
 
-        private static bool EnMarcha => Activa != null && Activa._vs != null && Activa._vs.State == ChefVsChefState.InMatch && Activa._vs.Arranque <= 0f;
+        private static bool EnMarcha => Activa != null && Activa._vs != null &&
+            ((Activa._vs.State == ChefVsChefState.InMatch && Activa._vs.Arranque <= 0f) || (Activa._enRonda4Tablero && Activa._ronda4EnMarcha));
 
         /// <summary>Partida contra la máquina.</summary>
-        public static Junta3UI Practicar()
+        public static Junta3UI Practicar(ModoVs modo = ModoVs.Completo)
         {
             if (!ChefVsChefController.IsVsModeUnlocked) return null;
             var vs = Controlador();
             vs.Initialize(null);
+            vs.Modo = modo;
             if (!vs.TryStartMatch(out _)) return null;
 
             int semilla = UnityEngine.Random.Range(1, int.MaxValue);
@@ -156,8 +193,11 @@ namespace VillaDelChef.UI.Multiplayer
         }
 
         /// <summary>Partida contra otra persona. La partida ya debe estar iniciada en el controlador.</summary>
-        public static Junta3UI AbrirConRival(ChefVsChefController vs, int semilla, bool soyAnfitrion, Rival rival, int apuesta = 0) =>
-            Abrir(vs, semilla, soyAnfitrion, rival, true, apuesta);
+        public static Junta3UI AbrirConRival(ChefVsChefController vs, int semilla, bool soyAnfitrion, Rival rival, int apuesta = 0, ModoVs modo = ModoVs.Completo)
+        {
+            if (vs != null && vs.Modo != modo) vs.Modo = modo;
+            return Abrir(vs, semilla, soyAnfitrion, rival, true, apuesta);
+        }
 
         private static ChefVsChefController Controlador()
         {
@@ -184,41 +224,126 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void Preparar(ChefVsChefController vs, int semilla, bool soyAnfitrion, Rival rival, bool conRival, int apuesta)
         {
+            _votacionEmpate.Limpiar();
+            _scoreRonda4Temprano = null;
+            _resultadoRonda3 = null;
             _vs = vs;
             _semilla = semilla;
+            _escenario = EscenarioDePrueba ?? EscenarioPelea.Elegir(_semilla);
+            _esDeDia = CieloDePrueba ?? EscenarioPelea.EsDeDia(_semilla);
             _soyAnfitrion = soyAnfitrion;
             _rival = rival ?? new Rival();
             _conRival = conRival;
             Apostar(apuesta);
-            NuevosTableros();
             _azar = new System.Random(semilla ^ 0x2545F491);
             _proximaJugada = 3f;
-
-            for (int i = 0; i < Recetas.Length; i++)
-            {
-                var receta = Resources.Load<RecipeSO>("Recipes/" + Recetas[i]);
-                if (receta == null) { Debug.LogError("[Junta3UI] Falta la receta " + Recetas[i]); continue; }
-                _dibujos[i] = receta.finishedDishSprite != null ? receta.finishedDishSprite : receta.icon;
-                _precios[i] = receta.sellPrice;
-            }
 
             _tiempoAntes = Time.timeScale;
             Time.timeScale = 0f;
             _segundoPlanoAntes = Application.runInBackground;
             Application.runInBackground = true; // al cambiar de ventana el rival sigue jugando
 
-            Dibujar();
+            _raiz = (RectTransform)transform;
+            CallarMusica(true);
+            _musica = gameObject.AddComponent<MusicaVs>();
+            _suspensoIniciado = false;
+            LeerDatosPropios();
+
+            if (_vs.Modo != ModoVs.SoloPelea)
+            {
+                NuevosTableros();
+                for (int i = 0; i < Recetas.Length; i++)
+                {
+                    var receta = Resources.Load<RecipeSO>("Recipes/" + Recetas[i]);
+                    if (receta == null) { Debug.LogError("[Junta3UI] Falta la receta " + Recetas[i]); continue; }
+                    _dibujos[i] = DibujoDe(i);
+                    _precios[i] = receta.sellPrice;
+                }
+                Dibujar();
+            }
+
             _vs.OnScoresUpdated += PintarVentas;
             _vs.OnRoundEnded += AlTerminarRonda;
             _vs.OnMatchEnded += AlTerminar;
             _red = _conRival ? MultiplayerManager.Instance : null;
-            if (_red != null) _red.OnOnlineRecord += AlRecibirRecord;
+            if (_red != null) _red.OnOnlineRecordConEmpates += AlRecibirRecordConEmpates;
             PintarVentas(0, 0);
             PintarMarcador();
-            Avisar("Junta 3 platillos iguales para venderlos. ¡Quien venda más gana la ronda!", 5f + VsPresentacion.Duracion);
+            if (_vs.Modo == ModoVs.SoloPelea)
+            {
+                _musica.PrepararPelea();
+                if (Application.isPlaying) StartCoroutine(IniciarSoloPelea());
+                return;
+            }
+            _musica.PrecargarTableros(_vs.Modo == ModoVs.SoloConecta3 ? 3 : ChefVsChefController.RondasDeTablero);
+            _musica.Tablero(_vs.Ronda);
+            Avisar("Junta 3 platillos iguales, también en diagonal.\n¡Quien venda más gana la ronda!", 5f + VsPresentacion.Duracion);
             // El reloj espera la presentación; los dos equipos muestran la misma.
             _vs.EsperarInicio(VsPresentacion.Duracion);
-            StartCoroutine(VsPresentacion.Mostrar(_raiz, LadoYo, LadoRival, "CHEF VS CHEF", _bolsa.Monto > 0 ? TextoPozo + " · el que gana se lo lleva todo" : "2 rondas de conectar 3 · si empatan, ¡pelea!"));
+            StartCoroutine(VsPresentacion.Mostrar(_raiz, LadoYo, LadoRival, TituloPresentacion(), PiePresentacion()));
+        }
+
+        private void LeerDatosPropios()
+        {
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (!string.IsNullOrEmpty(save?.selectedPlayerCharacterID)) _miPersonaje = save.selectedPlayerCharacterID;
+            if (ChefsDePrueba?.Length > 0) _miPersonaje = ChefsDePrueba[0];
+            if (!string.IsNullOrEmpty(save?.playerName)) _miNombre = save.playerName;
+            _miTraje = TrajeDeChef(PlayerController.ResolveSavedOutfit(save));
+        }
+
+        private IEnumerator IniciarSoloPelea()
+        {
+            var armada = ArmarEscenaPelea(true);
+            _musica?.Entrada(1, MusicaVs.SegundosEntradaSoloPelea);
+            yield return VsPresentacion.Mostrar(_raiz, LadoYo, LadoRival, TituloPresentacion(), PiePresentacion());
+            if (_rivalSeFue)
+            {
+                _musica?.Apagar(MusicaVs.CorteNocaut);
+                Destroy(armada.Escena.gameObject);
+                _peleando = false;
+                _abandono = true;
+                CerrarApuestaSegunResultado();
+                MostrarResultado(false);
+                yield break;
+            }
+            yield return Pelear(armada);
+            if (_vs.HayEmpateDePartida && !_rivalSeFue)
+            {
+                yield return MostrarEmpateYDecidir();
+                if (_jugoRonda4 && !_rivalSeFue)
+                    yield return PelearRonda4();
+            }
+            MostrarResultado(true);
+        }
+
+        private string TituloPresentacion()
+        {
+            switch (_vs.Modo)
+            {
+                case ModoVs.SoloConecta3: return "SOLO CONECTA 3";
+                case ModoVs.SoloPelea: return "PURA PELEA";
+                default: return "CHEF VS CHEF";
+            }
+        }
+
+        private string PiePresentacion()
+        {
+            if (_bolsa.Monto > 0)
+            {
+                switch (_vs.Modo)
+                {
+                    case ModoVs.SoloConecta3: return TextoPozo + " · al mejor de 3 rondas";
+                    case ModoVs.SoloPelea: return TextoPozo + " · al mejor de 3 asaltos";
+                    default: return TextoPozo + " · el que gana se lo lleva todo";
+                }
+            }
+            switch (_vs.Modo)
+            {
+                case ModoVs.SoloConecta3: return "Al mejor de 3 rondas · ¡sin pelea!";
+                case ModoVs.SoloPelea: return "Al mejor de 3 asaltos · ¡directo a los combos!";
+                default: return "2 rondas de conectar 3 · si empatan, ¡pelea!";
+            }
         }
 
         private VsPresentacion.Lado LadoYo => new VsPresentacion.Lado(_miNombre, _miPersonaje, _miTraje);
@@ -243,11 +368,11 @@ namespace VillaDelChef.UI.Multiplayer
             Imagen("Cocina", fondo.rectTransform, VsPiezas.Una("fondo_cocina"), Color.white, new Vector2(0f, -40f), new Vector2(3200f, 1520f));
             Estirar(Imagen("Penumbra", fondo.rectTransform, null, new Color(0.10f, 0.05f, 0.03f, 0.62f), Vector2.zero, Vector2.zero).rectTransform);
 
-            _luzYo = Realce(new Vector2(-300f, -78f), Lado * Paso + 56f, RojoVs);
-            _luzRival = Realce(new Vector2(520f, -30f), Lado * PasoRival + 44f, AzulVs);
+            _luzYo = Realce(new Vector2(-300f, -78f), Lado * Paso + 56f, RojoVs, out _sombraYo);
+            _luzRival = Realce(new Vector2(520f, -30f), Lado * PasoRival + 44f, AzulVs, out _sombraRival);
             _mesa = Panel("MiMesa", new Vector2(-300f, -78f), Lado * Paso + 56f);
             _mesaRival = Panel("MesaRival", new Vector2(520f, -30f), Lado * PasoRival + 44f);
-            var cintaRival = Placa("CintaRival", _raiz, AzulVs, new Vector2(520f, 214f), new Vector2(380f, 58f));
+            var cintaRival = Placa("CintaRival", _raiz, AzulVs, new Vector2(520f, 228f), new Vector2(380f, 58f));
             var deQuien = Texto("Texto", cintaRival.rectTransform, "Cocina de " + _rival.Nombre, 26, Color.white, Vector2.zero, new Vector2(350f, 46f));
             deQuien.resizeTextForBestFit = true; deQuien.resizeTextMinSize = 14; deQuien.resizeTextMaxSize = 26;
             _adornos.Add(cintaRival.gameObject);
@@ -280,35 +405,35 @@ namespace VillaDelChef.UI.Multiplayer
                         selectOnDown = _casillas[x, (y + Lado - 1) % Lado]
                     };
                     var c = new Celda(x, y);
-                    _fichas[x, y] = CrearFicha(_mesa, _tablero[c], Lugar(c), Paso * 0.86f);
-                    _fichasRival[x, y] = CrearFicha(_mesaRival, _tableroRival[c], LugarRival(c), PasoRival * 0.86f);
+                    _fichas[x, y] = CrearFicha(_mesa, _tablero != null ? _tablero[c] : 0, Lugar(c), Paso * 0.86f);
+                    _fichasRival[x, y] = CrearFicha(_mesaRival, _tableroRival != null ? _tableroRival[c] : 0, LugarRival(c), PasoRival * 0.86f);
                 }
 
             _marca = Placa("Elegida", _mesa, new Color(1f, 0.70f, 0.12f, 0.85f), Vector2.zero, Vector2.one * (Paso + 2f)).rectTransform;
             _marca.gameObject.SetActive(false);
 
-            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
-            if (!string.IsNullOrEmpty(save?.selectedPlayerCharacterID)) _miPersonaje = save.selectedPlayerCharacterID;
-            if (ChefsDePrueba?.Length > 0) _miPersonaje = ChefsDePrueba[0];
-            if (!string.IsNullOrEmpty(save?.playerName)) _miNombre = save.playerName;
-            _miTraje = TrajeDeChef(PlayerController.ResolveSavedOutfit(save));
             _chefYo = Junta3Chef.Crear(_raiz, _miPersonaje, _miTraje, Vector2.down, 350f);
-            _chefYo.Rect.anchoredPosition = new Vector2(-845f, -290f);
             _chefRival = Junta3Chef.Crear(_raiz, _rival.Personaje, TrajeDeChef(_rival.Traje), Vector2.down, 350f);
-            _chefRival.Rect.anchoredPosition = new Vector2(845f, -330f);
+            RestaurarChefs();
 
             Cartel("Yo", -1, _miNombre, _miPersonaje, _miTraje, out _ventasYo);
             Cartel("Rival", 1, _rival.Nombre, _rival.Personaje, TrajeDeChef(_rival.Traje), out _ventasRival);
             // Barra de tira y afloja: el color que avanza es el que va ganando la ronda.
-            Placa("MarcoPulso", _raiz, Dorado, new Vector2(0f, 392f), new Vector2(820f, 40f));
-            Imagen("PulsoRival", _raiz, null, AzulVs, new Vector2(0f, 392f), new Vector2(800f, 24f));
+            _adornos.Add(Placa("MarcoPulso", _raiz, Dorado, new Vector2(0f, 392f), new Vector2(820f, 40f)).gameObject);
+            _adornos.Add(Imagen("PulsoRival", _raiz, null, AzulVs, new Vector2(0f, 392f), new Vector2(800f, 24f)).gameObject);
             _pulso = Franja(_raiz, 1, RojoVs, 800f, 24f, 392f);
+            _adornos.Add(_pulso.gameObject);
             _estrella = Imagen("Estrella", _raiz, Resources.Load<Sprite>("UI/Icons/ui_icon_star_3d"), Color.white, new Vector2(0f, 392f), new Vector2(58f, 58f)).rectTransform;
+            _adornos.Add(_estrella.gameObject);
             _reloj = Texto("Reloj", _raiz, "", 58, Dorado, new Vector2(0f, 488f), new Vector2(260f, 70f));
-            _marcador = Texto("Marcador", _raiz, "", 26, Crema, new Vector2(0f, 436f), new Vector2(620f, 40f));
+            _adornos.Add(_reloj.gameObject);
+            _marcador = Texto("Marcador", _raiz, "", 26, Crema, new Vector2(0f, 436f), new Vector2(510f, 40f));
+            _marcador.resizeTextForBestFit = true; _marcador.resizeTextMinSize = 14; _marcador.resizeTextMaxSize = 26;
+            _adornos.Add(_marcador.gameObject);
             _aviso = Texto("Aviso", _raiz, "", 26, Crema, new Vector2(520f, -300f), new Vector2(620f, 90f));
             var salir = Boton("Salir", _raiz, "SALIR", "danger", new Vector2(520f, -480f), new Vector2(220f, 66f), PedirSalida);
             salir.navigation = new Navigation { mode = Navigation.Mode.None };
+            _botonSalir = salir.gameObject;
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(_casillas[Lado / 2, Lado / 2].gameObject);
         }
 
@@ -323,9 +448,10 @@ namespace VillaDelChef.UI.Multiplayer
         }
 
         /// <summary>Sombra y filo de color detrás de un tablero; el filo late cuando ese chef va ganando.</summary>
-        private Image Realce(Vector2 lugar, float lado, Color color)
+        private Image Realce(Vector2 lugar, float lado, Color color, out GameObject sombra)
         {
-            _adornos.Add(Placa("SombraMesa", _raiz, new Color(0f, 0f, 0f, 0.5f), lugar + new Vector2(12f, -16f), Vector2.one * (lado + 26f)).gameObject);
+            sombra = Placa("SombraMesa", _raiz, new Color(0f, 0f, 0f, 0.5f), lugar + new Vector2(12f, -16f), Vector2.one * (lado + 26f)).gameObject;
+            _adornos.Add(sombra);
             var filo = Placa("Filo", _raiz, color, lugar, Vector2.one * (lado + 24f));
             _adornos.Add(filo.gameObject);
             return filo;
@@ -333,7 +459,8 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void PintarPulso()
         {
-            int yo = _vs.LocalSalesCoins, rival = _vs.OpponentSalesCoins;
+            int yo = _enRonda4Tablero ? _ventasRonda4Local : _vs.LocalSalesCoins;
+            int rival = _enRonda4Tablero ? _ventasRonda4Rival : _vs.OpponentSalesCoins;
             float parte = yo + rival == 0 ? 0.5f : Mathf.Clamp(yo / (float)(yo + rival), 0.06f, 0.94f);
             _parte = Mathf.Lerp(_parte, parte, 1f - Mathf.Exp(-6f * Time.unscaledDeltaTime));
             _pulso.localScale = new Vector3(_parte, 1f, 1f);
@@ -349,10 +476,11 @@ namespace VillaDelChef.UI.Multiplayer
         private void Cartel(string nombre, int lado, string titulo, string id, CharacterOutfit traje, out Text ventas)
         {
             Vector2 lugar = new Vector2(lado * 610f, 474f);
-            Placa("Fondo" + nombre, _raiz, lado < 0 ? RojoVs : AzulVs, lugar, new Vector2(436f, 122f));
-            Retrato(_raiz, lado, id, traje, new Vector2(lado * 330f, 474f), 122f);
+            _adornos.Add(Placa("Fondo" + nombre, _raiz, lado < 0 ? RojoVs : AzulVs, lugar, new Vector2(436f, 122f)).gameObject);
+            _adornos.Add(Retrato(_raiz, lado, id, traje, new Vector2(lado * 330f, 474f), 122f));
             var cartel = Imagen("Cartel" + nombre, _raiz, Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice"), Color.white, lugar, new Vector2(414f, 100f));
             if (cartel.sprite != null) cartel.type = Image.Type.Sliced;
+            _adornos.Add(cartel.gameObject);
             var t = Texto("Nombre", cartel.rectTransform, titulo, 22, Tinta, new Vector2(0f, 24f), new Vector2(400f, 34f));
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 14; t.resizeTextMaxSize = 24;
             ventas = Texto("Ventas", cartel.rectTransform, "", 36, Tinta, new Vector2(0f, -16f), new Vector2(400f, 50f));
@@ -428,15 +556,26 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void PintarVentas(int yo, int rival)
         {
-            _ventasYo.text = ChileanCurrency.Format(yo);
-            _ventasRival.text = ChileanCurrency.Format(rival);
+            if (_ventasYo != null) _ventasYo.text = ChileanCurrency.Format(yo);
+            if (_ventasRival != null) _ventasRival.text = ChileanCurrency.Format(rival);
         }
 
-        private void PintarMarcador() =>
-            _marcador.text = $"Ronda {_vs.Ronda} de {ChefVsChefController.RondasDeTablero + 1} · {_vs.RondasLocal} a {_vs.RondasRival}" + (_bolsa.Monto > 0 ? " · " + TextoPozo : "");
+        private void PintarMarcador()
+        {
+            if (_marcador == null) return;
+            string pozo = _bolsa.Monto > 0 ? " · " + TextoPozo : "";
+            if (_vs.Modo == ModoVs.SoloPelea)
+            {
+                _marcador.text = $"Pura Pelea · {_asaltosLocal} a {_asaltosRival}{pozo}";
+                return;
+            }
+            int total = _vs.Modo == ModoVs.SoloConecta3 ? _vs.TotalRondas : ChefVsChefController.RondasDeTablero + 1;
+            _marcador.text = $"Ronda {_vs.Ronda} de {total} · {_vs.RondasLocal} a {_vs.RondasRival}{pozo}";
+        }
 
         private void Avisar(string texto, float segundos = 2f)
         {
+            if (_aviso == null) return;
             _aviso.text = texto;
             _avisoHasta = Time.unscaledTime + segundos;
         }
@@ -453,12 +592,16 @@ namespace VillaDelChef.UI.Multiplayer
             }
             if (!_peleando) UIInputFocusGuard.HandleDpadNavigation(gameObject); // en la pelea la cruceta mueve al chef
 
-            if (_aviso.text.Length > 0 && Time.unscaledTime > _avisoHasta) _aviso.text = "";
-            Suspenso(EnMarcha ? _vs.RemainingTime : _tiempoPelea);
-            if (!_peleando) PintarPulso();
-            if (!EnMarcha) return;
+            if (_aviso != null && _aviso.text.Length > 0 && Time.unscaledTime > _avisoHasta) _aviso.text = "";
+            Suspenso(_enRonda4Tablero ? (_ronda4EnMarcha ? _tiempoRonda4 : 0f) : EnMarcha ? _vs.RemainingTime : _tiempoPelea);
+            if (!_peleando && _pulso != null) PintarPulso();
+            if (_enRonda4Tablero || !EnMarcha) return;
             int quedan = Mathf.CeilToInt(_vs.RemainingTime);
-            _reloj.text = $"{quedan / 60}:{quedan % 60:00}";
+            if (quedan != _ultimoSegundo)
+            {
+                _ultimoSegundo = quedan;
+                _reloj.text = $"{quedan / 60}:{quedan % 60:00}";
+            }
             bool apuro = _vs.RemainingTime <= SegundosSuspenso;
             _reloj.color = apuro ? new Color(1f, 0.45f, 0.35f) : Dorado;
             // En los últimos segundos el reloj late: se agranda al cambiar cada segundo.
@@ -481,8 +624,8 @@ namespace VillaDelChef.UI.Multiplayer
             if (_elegida.HasValue && _fichas[_elegida.Value.X, _elegida.Value.Y] != null)
                 _fichas[_elegida.Value.X, _elegida.Value.Y].rectTransform.localScale = Vector3.one;
             _elegida = c;
-            _marca.gameObject.SetActive(c.HasValue);
-            if (c.HasValue) _marca.anchoredPosition = Lugar(c.Value);
+            if (_marca != null) _marca.gameObject.SetActive(c.HasValue);
+            if (c.HasValue && _marca != null) _marca.anchoredPosition = Lugar(c.Value);
         }
 
         private void Intentar(Celda a, Celda b)
@@ -543,8 +686,20 @@ namespace VillaDelChef.UI.Multiplayer
             {
                 int venta = _precios[g.Tipo] * (g.Celdas.Count - 2);
                 int propina = Propina(venta, cadena);
-                bool cuenta = EnMarcha && _vs.RemainingTime > 0f;
-                _vs.RecordLocalDishSale(venta, propina, 1f);
+                bool cuenta = EnMarcha && (_enRonda4Tablero ? _tiempoRonda4 > 0f : _vs.RemainingTime > 0f);
+                if (_enRonda4Tablero)
+                {
+                    if (cuenta)
+                    {
+                        _ventasRonda4Local += Mathf.Max(0, venta) + Mathf.Max(0, propina);
+                        PintarVentas(_ventasRonda4Local, _ventasRonda4Rival);
+                        EnviarScoreRonda4(false);
+                    }
+                }
+                else
+                {
+                    _vs.RecordLocalDishSale(venta, propina, 1f);
+                }
                 Vector2 centro = Vector2.zero;
                 foreach (var c in g.Celdas)
                 {
@@ -553,6 +708,7 @@ namespace VillaDelChef.UI.Multiplayer
                     _fichas[c.X, c.Y] = null;
                 }
                 foreach (var c in g.Celdas) StartCoroutine(Chispa(_mesa, Lugar(c), 130f, Color.white));
+                Unir(g);
                 StartCoroutine(Onda(_mesa, centro, 220f + 60f * g.Celdas.Count));
                 if (cuenta) StartCoroutine(Flotar(centro, ChileanCurrency.FormatGain(venta + propina), cadena));
             }
@@ -561,6 +717,29 @@ namespace VillaDelChef.UI.Multiplayer
             StartCoroutine(Saltito(_chefYo.Rect));
             yield return Animar(0.16f, t => { foreach (var f in quitadas) f.rectTransform.localScale = Vector3.one * (t < 0.3f ? 1f + t * 0.6f : 1.18f * (1f - t)); });
             foreach (var f in quitadas) Destroy(f.gameObject);
+        }
+
+        /// <summary>Raya de luz por encima de cada fila de iguales, para que se note también la diagonal.</summary>
+        private void Unir(Junta3Logica.Grupo g)
+        {
+            foreach (var a in g.Celdas)
+                foreach (var b in g.Celdas)
+                {
+                    int dx = b.X - a.X, dy = b.Y - a.Y;
+                    if (Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dy)) != 2 || dx % 2 != 0 || dy % 2 != 0 || dx < 0 || (dx == 0 && dy < 0)) continue;
+                    if (!g.Celdas.Contains(new Celda(a.X + dx / 2, a.Y + dy / 2))) continue;
+                    Vector2 desde = Lugar(a), hasta = Lugar(b);
+                    var raya = Imagen("Union", _mesa, VsEfectos.Brillo, Dorado, (desde + hasta) * 0.5f, new Vector2((hasta - desde).magnitude + Paso * 1.3f, 54f));
+                    raya.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dy, dx) * Mathf.Rad2Deg);
+                    StartCoroutine(Apagar(raya, 0.3f));
+                }
+        }
+
+        private static IEnumerator Apagar(Image dibujo, float segundos)
+        {
+            Color color = dibujo.color;
+            yield return Animar(segundos, t => { if (dibujo != null) dibujo.color = new Color(color.r, color.g, color.b, color.a * (1f - t)); });
+            if (dibujo != null) Destroy(dibujo.gameObject);
         }
 
         private IEnumerator Caer()
@@ -629,8 +808,12 @@ namespace VillaDelChef.UI.Multiplayer
             if (!toca)
             {
                 if (_suspenso != null && _rivalSeFue) _suspenso.Stop();
-                if (_musicaCallada && (_suspenso == null || !_suspenso.isPlaying)) CallarMusica(false);
                 return;
+            }
+            if (!_suspensoIniciado)
+            {
+                _suspensoIniciado = true;
+                _musica?.Apagar(MusicaVs.ApagadoSuspenso);
             }
             if (_suspenso == null)
             {
@@ -653,7 +836,7 @@ namespace VillaDelChef.UI.Multiplayer
                 _suspenso.time = lugar;
             }
             else if (Mathf.Abs(_suspenso.time - lugar) > 0.3f) _suspenso.time = lugar;
-            if (!_musicaCallada || (musica != null && musica.isPlaying)) CallarMusica(true);
+            if (!_mostroResultado && (!_musicaCallada || (musica != null && musica.isPlaying))) CallarMusica(true);
         }
 
         private void CallarMusica(bool callar)
@@ -716,10 +899,20 @@ namespace VillaDelChef.UI.Multiplayer
         internal static bool EmpateForzado;
         /// <summary>La revisión automática elige los dos chefs: el propio y el de la máquina.</summary>
         internal static string[] ChefsDePrueba;
+        /// <summary>La revisión automática puede fijar el escenario de pelea.</summary>
+        internal static EscenarioVs? EscenarioDePrueba;
+        /// <summary>La revisión automática puede fijar si el Cerro se juega de día (true) o de noche (false).</summary>
+        internal static bool? CieloDePrueba;
+
+        internal static Sprite SpriteEscenario(EscenarioVs escenario)
+        {
+            var sprite = VsPiezas.Una(EscenarioPelea.Dibujo(escenario));
+            return sprite != null ? sprite : VsPiezas.Una(EscenarioPelea.Dibujo(EscenarioVs.Cocina));
+        }
 
         private void JugarMaquina()
         {
-            if (EmpateForzado)
+            if (EmpateForzado && !_enRonda4Tablero)
             {
                 if (_vs.OpponentSalesCoins != _vs.LocalSalesCoins)
                     _vs.ApplyOpponentScoreSync(new ChefVsChefPayload { score = _vs.LocalSalesCoins, totalSalesCoins = _vs.LocalSalesCoins, dishesCompleted = 1, satisfactionAverage = 1f });
@@ -730,7 +923,14 @@ namespace VillaDelChef.UI.Multiplayer
             _proximaJugada = 2.4f + (float)_azar.NextDouble() * 2.2f;
             var jugadas = _tableroRival.Jugadas();
             var jugada = jugadas[_azar.Next(jugadas.Count)];
-            _ventasMaquina += AplicarEnRival(jugada.Key, jugada.Value);
+            int ganado = AplicarEnRival(jugada.Key, jugada.Value);
+            if (_enRonda4Tablero)
+            {
+                _ventasRonda4Rival += ganado;
+                PintarVentas(_ventasRonda4Local, _ventasRonda4Rival);
+                return;
+            }
+            _ventasMaquina += ganado;
             _vs.ApplyOpponentScoreSync(new ChefVsChefPayload
             {
                 score = _ventasMaquina, totalSalesCoins = _ventasMaquina, dishesCompleted = _platosMaquina, satisfactionAverage = 1f
@@ -768,15 +968,23 @@ namespace VillaDelChef.UI.Multiplayer
             Sonido(resultado > 0 ? 1.2f : 0.8f);
 
             // Se espera por reloj para que los dos equipos partan casi juntos.
+            int ultimoSegundo = -1;
             float hasta = Time.realtimeSinceStartup + PausaEntreRondas;
             while (Time.realtimeSinceStartup < hasta || _ocupado)
             {
-                cuenta.text = $"La ronda {_vs.Ronda + 1} empieza en {Mathf.Max(1, Mathf.CeilToInt(hasta - Time.realtimeSinceStartup))}";
+                int seg = Mathf.Max(1, Mathf.CeilToInt(hasta - Time.realtimeSinceStartup));
+                if (seg != ultimoSegundo)
+                {
+                    ultimoSegundo = seg;
+                    cuenta.text = $"La ronda {_vs.Ronda + 1} empieza en {seg}";
+                }
                 yield return null;
             }
             Destroy(velo.gameObject);
             if (_vs.State != ChefVsChefState.RoundEnded) yield break; // el rival se fue
             _vs.SiguienteRonda();
+            _suspensoIniciado = false;
+            _musica?.Tablero(_vs.Ronda);
             NuevosTableros();
             for (int x = 0; x < Lado; x++)
                 for (int y = 0; y < Lado; y++)
@@ -796,7 +1004,8 @@ namespace VillaDelChef.UI.Multiplayer
         {
             if (_termino) return;
             _termino = true;
-            if (!_vs.HayDesempate) CerrarApuestaSegunResultado();
+            if (_vs.Modo == ModoVs.SoloPelea) { Elegir(null); return; }
+            if (!_vs.HayDesempate && !_vs.HayEmpateDePartida) CerrarApuestaSegunResultado();
             Elegir(null);
             _reloj.text = "0:00";
             PintarMarcador();
@@ -809,24 +1018,187 @@ namespace VillaDelChef.UI.Multiplayer
             while (_ocupado) yield return null;
             yield return new WaitForSecondsRealtime(1.2f);
             _abandono = _rivalSeFue;
+            if (_rivalSeFue) _musica?.Apagar(MusicaVs.CorteNocaut);
             bool peleo = _vs.HayDesempate;
-            if (peleo) yield return Pelear();
-            else Reportar();
-            MostrarResultado(peleo);
+            if (peleo)
+            {
+                yield return Pelear();
+                if (_vs.HayEmpateDePartida && !_rivalSeFue)
+                {
+                    yield return MostrarEmpateYDecidir();
+                    if (_jugoRonda4 && !_rivalSeFue)
+                        yield return PelearRonda4();
+                }
+            }
+            else if (_vs.HayEmpateDePartida)
+            {
+                yield return MostrarEmpateYDecidir();
+                if (_jugoRonda4 && !_rivalSeFue)
+                    yield return JugarRonda4Tablero();
+            }
+            else
+            {
+                Reportar();
+            }
+            MostrarResultado(peleo || (_jugoRonda4 && _vs.Modo != ModoVs.SoloConecta3));
         }
 
         /// <summary>Se avisa apenas se sabe quién ganó, antes de que alguien pueda cerrar la partida.</summary>
         private void Reportar()
         {
             CerrarApuestaSegunResultado();
-            if (_red != null && !_abandono)
-                _red.ReportarResultadoVs(_vs.VentasPorRondaLocal, _vs.VentasPorRondaRival, _vs.IsLocalWinner);
+            if (_red == null || _abandono) return;
+            bool empate = _vs.WinnerId == "Empate";
+            bool gane = _vs.IsLocalWinner && !empate;
+            if (_vs.Modo == ModoVs.SoloPelea)
+                _red.ReportarResultadoVs(new[] { _asaltosAntesRonda4Local }, new[] { _asaltosAntesRonda4Rival }, gane, empate, _vs.Modo);
+            else
+                _red.ReportarResultadoVs(_vs.VentasPorRondaLocal, _vs.VentasPorRondaRival, gane, empate, _vs.Modo);
         }
 
-        private void AlRecibirRecord(int ganadas, int perdidas)
+        private void AlRecibirRecordConEmpates(int ganadas, int perdidas, int empatadas)
         {
-            _record = $"Tus partidas por internet: {ganadas} ganadas · {perdidas} perdidas";
+            _record = $"Tus partidas por internet: {ganadas} ganadas · {perdidas} perdidas · {empatadas} empatadas";
             if (_textoRecord != null) _textoRecord.text = _record;
+        }
+
+        public void SincronizarRonda4(ChefVsChefPayload payload)
+        {
+            if (payload == null || payload.round != 4) return;
+            if (!_enRonda4Tablero)
+            {
+                if (_scoreRonda4Temprano == null) _scoreRonda4Temprano = payload;
+                return;
+            }
+            _ventasRonda4Rival = payload.totalSalesCoins > 0 ? payload.totalSalesCoins : payload.score;
+            PintarVentas(_ventasRonda4Local, _ventasRonda4Rival);
+            if (payload.isMatchOver) _terminoRonda4Rival = true;
+        }
+
+        private void EnviarScoreRonda4(bool final)
+        {
+            if (!_conRival) return;
+            Enviar(NetworkPacketType.ChefVsChefScoreSync, new ChefVsChefPayload
+            {
+                round = 4,
+                remainingTimeSeconds = _tiempoRonda4,
+                score = _ventasRonda4Local,
+                totalSalesCoins = _ventasRonda4Local,
+                isMatchOver = final,
+                winnerId = _vs != null ? _vs.WinnerId : ""
+            });
+        }
+
+        private IEnumerator JugarRonda4Tablero()
+        {
+            _enRonda4Tablero = true;
+            _ronda4EnMarcha = false;
+            _ventasRonda4Local = _ventasRonda4Rival = 0;
+            _terminoRonda4Local = _terminoRonda4Rival = false;
+            _suspensoIniciado = false;
+            _ultimoSegundo = -1;
+
+            _musica?.PrecargarDesempate();
+            _musica?.EntradaDesempate(MusicaVs.SegundosEntradaDuelo);
+            yield return VsPresentacion.Mostrar(_raiz, LadoYo, LadoRival, "RONDA 4 · DESEMPATE FINAL", "Aquí se define todo");
+            if (_rivalSeFue)
+            {
+                _enRonda4Tablero = false;
+                _abandono = true;
+                yield break;
+            }
+            if (_empatePorAcuerdo)
+            {
+                _enRonda4Tablero = false;
+                _vs.ResolverResultadoFinal(ResultadoAsalto.Empate);
+                Reportar();
+                yield break;
+            }
+
+            int semillaR4 = DesempateVs.SemillaRonda4(_semilla);
+            _tablero = new Junta3Logica(semillaR4);
+            _tableroRival = new Junta3Logica(semillaR4);
+            for (int x = 0; x < Lado; x++)
+                for (int y = 0; y < Lado; y++)
+                {
+                    _fichas[x, y].sprite = _dibujos[_tablero[x, y]];
+                    _fichasRival[x, y].sprite = _dibujos[_tableroRival[x, y]];
+                }
+            PintarVentas(0, 0);
+            if (_scoreRonda4Temprano != null)
+            {
+                var temprano = _scoreRonda4Temprano;
+                _scoreRonda4Temprano = null;
+                SincronizarRonda4(temprano);
+            }
+            if (_marcador != null)
+            {
+                string pozo = _bolsa.Monto > 0 ? " · " + TextoPozo : "";
+                _marcador.text = $"RONDA 4 · DESEMPATE FINAL{pozo}";
+            }
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(_casillas[Lado / 2, Lado / 2].gameObject);
+
+            _tiempoRonda4 = DesempateVs.DuracionRonda4Tablero;
+            _ronda4EnMarcha = true;
+            _musica?.Desempate();
+            Avisar("¡Ronda 4 · Desempate Final! Quien venda más en 60 s gana.", 4f);
+
+            float ultimaSync = 0f;
+            while (_tiempoRonda4 > 0f && !_rivalSeFue)
+            {
+                float dt = Mathf.Min(Time.unscaledDeltaTime, 0.25f);
+                if (PauseMenuUI.IsPaused && !_conRival) { yield return null; continue; }
+
+                _tiempoRonda4 = Mathf.Max(0f, _tiempoRonda4 - dt);
+                int quedan = Mathf.CeilToInt(_tiempoRonda4);
+                if (quedan != _ultimoSegundo)
+                {
+                    _ultimoSegundo = quedan;
+                    _reloj.text = $"{quedan / 60}:{quedan % 60:00}";
+                }
+                bool apuro = _tiempoRonda4 <= SegundosSuspenso;
+                _reloj.color = apuro ? new Color(1f, 0.45f, 0.35f) : Dorado;
+                _reloj.rectTransform.localScale = Vector3.one * (apuro ? 1f + 0.35f * Mathf.Pow(1f - (quedan - _tiempoRonda4), 4f) : 1f);
+
+                if (_conRival && Time.unscaledTime - ultimaSync > 0.8f)
+                {
+                    ultimaSync = Time.unscaledTime;
+                    EnviarScoreRonda4(false);
+                }
+                if (!_conRival && quedan > 0) JugarMaquina();
+                yield return null;
+            }
+
+            _ronda4EnMarcha = false;
+            Elegir(null);
+            _reloj.text = "0:00";
+            while (_ocupado) yield return null;
+
+            if (_conRival && !_rivalSeFue)
+            {
+                _terminoRonda4Local = true;
+                EnviarScoreRonda4(true);
+                float espera = 4f;
+                while (!_terminoRonda4Rival && !_rivalSeFue && espera > 0f)
+                {
+                    espera -= Time.unscaledDeltaTime;
+                    yield return null;
+                }
+            }
+
+            if (_rivalSeFue)
+            {
+                _enRonda4Tablero = false;
+                _abandono = true;
+                yield break;
+            }
+
+            ResultadoAsalto resR4 = _ventasRonda4Local > _ventasRonda4Rival ? ResultadoAsalto.GanaLocal
+                : _ventasRonda4Rival > _ventasRonda4Local ? ResultadoAsalto.GanaRival
+                : ResultadoAsalto.Empate;
+            _vs.ResolverResultadoFinal(resR4);
+            _enRonda4Tablero = false;
+            Reportar();
         }
 
         private static int Sumar(int[] ventas)
@@ -836,18 +1208,119 @@ namespace VillaDelChef.UI.Multiplayer
             return total;
         }
 
-        private string ResumenRondas()
+        /// <summary>
+        /// Construye el texto de detalle del resultado final según el modo, las rondas o asaltos jugados y un eventual desempate en Ronda 4.
+        /// </summary>
+        public static string ArmarDetalleResultado(
+            ModoVs modo,
+            string miNombre,
+            string rivalNombre,
+            int[] ventasPorRondaLocal,
+            int[] ventasPorRondaRival,
+            int rondasLocal,
+            int rondasRival,
+            int asaltosLocal,
+            int asaltosRival,
+            bool peleo,
+            ResultadoAsalto? resultadoRonda3,
+            bool jugoRonda4,
+            bool empatePorAcuerdo,
+            bool abandono,
+            string winnerId)
         {
-            int[] mias = _vs.VentasPorRondaLocal, suyas = _vs.VentasPorRondaRival;
-            string texto = "";
-            for (int i = 0; i < mias.Length; i++)
-                texto += $"Ronda {i + 1}: {ChileanCurrency.Format(mias[i])} contra {ChileanCurrency.Format(suyas[i])}\n";
-            return texto;
+            string yo = string.IsNullOrEmpty(miNombre) ? "Tú" : miNombre;
+            string rival = string.IsNullOrEmpty(rivalNombre) ? "Rival" : rivalNombre;
+            var lineas = new List<string>();
+
+            if (modo == ModoVs.SoloPelea)
+            {
+                lineas.Add($"Asaltos: {asaltosLocal} a {asaltosRival}");
+                if (abandono)
+                    lineas.Add("El otro chef dejó la partida");
+                else if (jugoRonda4)
+                    lineas.Add(LineaRonda4(winnerId, yo, rival));
+                else if (empatePorAcuerdo)
+                    lineas.Add("Quedaron empatados por acuerdo");
+                return string.Join("\n", lineas);
+            }
+
+            if (ventasPorRondaLocal != null && ventasPorRondaRival != null)
+            {
+                int rondas = Mathf.Min(ventasPorRondaLocal.Length, ventasPorRondaRival.Length);
+                for (int i = 0; i < rondas; i++)
+                    lineas.Add($"Ronda {i + 1}: {ChileanCurrency.Format(ventasPorRondaLocal[i])} contra {ChileanCurrency.Format(ventasPorRondaRival[i])}");
+            }
+
+            if (modo == ModoVs.Completo)
+            {
+                if (peleo)
+                {
+                    if (abandono && !jugoRonda4)
+                    {
+                        lineas.Add("El otro chef dejó la partida");
+                    }
+                    else
+                    {
+                        ResultadoAsalto resR3 = resultadoRonda3 ?? (jugoRonda4 || empatePorAcuerdo || winnerId == "Empate"
+                            ? ResultadoAsalto.Empate
+                            : winnerId == "Local" ? ResultadoAsalto.GanaLocal : ResultadoAsalto.GanaRival);
+                        lineas.Add(resR3 == ResultadoAsalto.Empate
+                            ? "Ronda 3: pelea, empate"
+                            : $"Ronda 3: pelea, ganó {(resR3 == ResultadoAsalto.GanaLocal ? yo : rival)}");
+
+                        if (abandono)
+                            lineas.Add("El otro chef dejó la partida");
+                        else if (jugoRonda4)
+                            lineas.Add(LineaRonda4(winnerId, yo, rival));
+                        else if (empatePorAcuerdo)
+                            lineas.Add("Quedaron empatados por acuerdo");
+                    }
+                }
+                else if (abandono)
+                {
+                    lineas.Add("El otro chef dejó la partida");
+                }
+            }
+            else
+            {
+                if (abandono)
+                    lineas.Add("El otro chef dejó la partida");
+                else if (jugoRonda4)
+                    lineas.Add(LineaRonda4(winnerId, yo, rival));
+                else if (empatePorAcuerdo)
+                    lineas.Add("Quedaron empatados por acuerdo");
+                else if (rondasLocal == rondasRival && winnerId != "Empate")
+                    lineas.Add("Empate en rondas: ganó quien vendió más en total");
+            }
+
+            return string.Join("\n", lineas);
+        }
+
+        private static string LineaRonda4(string winnerId, string miNombre, string rivalNombre)
+        {
+            if (winnerId == "Local") return $"Ronda 4: desempate, ganó {miNombre}";
+            if (winnerId == "Opponent") return $"Ronda 4: desempate, ganó {rivalNombre}";
+            return "Ronda 4: desempate, empate";
         }
 
         private void MostrarResultado(bool peleo)
         {
             _mostroResultado = true;
+            if (!_conRival && !_abandono && _vs != null)
+            {
+                EstadisticasJugador.RegistrarResultadoVsMaquina(_vs.WinnerId == "Empate", _vs.IsLocalWinner);
+            }
+            VillaDelChef.Social.EstadisticasClient.ExistingInstance?.NotificarFinDeVs();
+            _musica?.Apagar(0f);
+            if (_suspenso != null) _suspenso.Stop();
+            if (_musicaCallada) CallarMusica(false);
+            // En Pura pelea nunca hubo tablero: detrás del resultado va el escenario de la partida.
+            if (_vs.Modo == ModoVs.SoloPelea)
+            {
+                var fondoSprite = SpriteEscenario(_escenario);
+                var fondoImg = Imagen("CocinaResultado", _raiz, fondoSprite, fondoSprite != null ? Color.white : Color.clear, new Vector2(0f, -40f), new Vector2(3200f, 1520f));
+                if (fondoSprite == null) fondoImg.enabled = false;
+            }
             var velo = Imagen("Resultado", _raiz, null, new Color(0f, 0f, 0f, 0.6f), Vector2.zero, Vector2.zero);
             velo.raycastTarget = true;
             Estirar(velo.rectTransform);
@@ -857,19 +1330,101 @@ namespace VillaDelChef.UI.Multiplayer
             string titulo = gane ? "¡GANASTE!" : _vs.WinnerId == "Empate" ? "¡EMPATE!" : "GANÓ " + _rival.Nombre.ToUpperInvariant();
             var t = Texto("Titulo", cartel.rectTransform, titulo, 58, gane ? Verde : Granate, new Vector2(0f, 165f), new Vector2(780f, 90f));
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 24; t.resizeTextMaxSize = 60;
-            Texto("Detalle", cartel.rectTransform,
-                ResumenRondas() + (_abandono ? "El otro chef dejó la partida" : peleo ? "Ronda 3: se decidió a puños" : ""),
-                30, Tinta, new Vector2(0f, _bolsa.Monto > 0 ? 62f : 35f), new Vector2(780f, 150f));
+            string detalle = ArmarDetalleResultado(
+                _vs.Modo,
+                _miNombre,
+                _rival.Nombre,
+                _vs.VentasPorRondaLocal,
+                _vs.VentasPorRondaRival,
+                _vs.RondasLocal,
+                _vs.RondasRival,
+                _asaltosAntesRonda4Local,
+                _asaltosAntesRonda4Rival,
+                peleo,
+                _resultadoRonda3,
+                _jugoRonda4,
+                _empatePorAcuerdo,
+                _abandono,
+                _vs.WinnerId);
+            var txtDetalle = Texto("Detalle", cartel.rectTransform, detalle,
+                30, Tinta, new Vector2(0f, _bolsa.Monto > 0 ? 64f : 35f), new Vector2(780f, _bolsa.Monto > 0 ? 124f : 150f));
+            txtDetalle.resizeTextForBestFit = true;
+            txtDetalle.resizeTextMinSize = 16;
+            txtDetalle.resizeTextMaxSize = 30;
             PintarApuesta(cartel.rectTransform, velo.rectTransform);
+            if (_chefYo == null) _chefYo = Junta3Chef.Crear(_raiz, _miPersonaje, _miTraje, Vector2.down, 350f);
+            if (_chefRival == null) _chefRival = Junta3Chef.Crear(_raiz, _rival.Personaje, TrajeDeChef(_rival.Traje), Vector2.down, 350f);
+            RestaurarChefs();
+            if (peleo && _vs.WinnerId != "Empate") PosarTrasPelea(gane);
+            PintarFrases(velo.rectTransform);
             _textoRecord = Texto("Record", cartel.rectTransform, _record, 24, Granate, new Vector2(0f, -72f), new Vector2(780f, 40f));
             var volver = Boton("Volver", cartel.rectTransform, "VOLVER AL RESTAURANTE", "success", new Vector2(_conRival ? 0f : 195f, -155f), new Vector2(370f, 84f), () => Cerrar(true));
-            if (!_conRival) Boton("OtraVez", cartel.rectTransform, "OTRA VEZ", "primary", new Vector2(-195f, -155f), new Vector2(370f, 84f), () => { Cerrar(true); Practicar(); });
+            if (!_conRival) Boton("OtraVez", cartel.rectTransform, "OTRA VEZ", "primary", new Vector2(-195f, -155f), new Vector2(370f, 84f), () => { var modo = _vs.Modo; Cerrar(true); Practicar(modo); });
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(volver.gameObject);
             if (gane)
             {
-                _chefYo.Celebrar();
+                if (!peleo) _chefYo.Celebrar();
                 if (AudioManager.Instance != null) AudioManager.Instance.PlayLevelUp();
             }
+        }
+
+        private void RestaurarChefs()
+        {
+            if (_chefYo != null)
+            {
+                _chefYo.Rect.anchoredPosition = LugarChefYo;
+                _chefYo.Rect.localScale = Vector3.one;
+                _chefYo.Rect.localRotation = Quaternion.identity;
+            }
+            if (_chefRival != null)
+            {
+                _chefRival.Rect.anchoredPosition = LugarChefRival;
+                _chefRival.Rect.localScale = Vector3.one;
+                _chefRival.Rect.localRotation = Quaternion.identity;
+            }
+        }
+
+        /// <summary>Después de la pelea siguen con los dibujos de pelea: uno festeja y el otro quedó en el piso.</summary>
+        private void PosarTrasPelea(bool gane)
+        {
+            _chefYo.Transformado = _chefRival.Transformado = true;
+            _chefYo.Mirar(Vector2.right);
+            _chefRival.Mirar(Vector2.left);
+            _chefYo.Quieto();
+            _chefRival.Quieto();
+            var gano = gane ? _chefYo : _chefRival;
+            if (!gano.TieneHojaPelea) gano.Celebrar();
+            gano.Pose(PosePelea.Victoria, 0f);
+            (gane ? _chefRival : _chefYo).Pose(PosePelea.Caido, 0f);
+        }
+
+        /// <summary>Cada chef comenta el resultado a su manera, parado a su lado del cartel.</summary>
+        private void PintarFrases(RectTransform velo)
+        {
+            if (_vs.WinnerId == "Empate")
+            {
+                Frase(velo, _chefYo, -1, _miPersonaje, false, _semilla);
+                Frase(velo, _chefRival, 1, _rival.Personaje, false, _semilla ^ 1);
+                return;
+            }
+            bool gane = _vs.IsLocalWinner;
+            // Si alguien dejó la partida, solo habla quien se quedó.
+            if (gane || !_abandono) Frase(velo, _chefYo, -1, _miPersonaje, gane, _semilla);
+            if (!gane || !_abandono) Frase(velo, _chefRival, 1, _rival.Personaje, !gane, _semilla);
+        }
+
+        private void Frase(RectTransform velo, Junta3Chef chef, int lado, string id, bool gana, int semillaFrase)
+        {
+            var lugar = new Vector2(lado * 712f, 36f);
+            var punta = Placa("PuntaFrase", velo, FondoFrase, lugar + new Vector2(lado * 90f, -92f), new Vector2(44f, 44f));
+            punta.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+            var globo = Placa("Frase_" + (gana ? "gana" : "pierde"), velo, FondoFrase, lugar, new Vector2(450f, 190f));
+            var t = Texto("Texto", globo.rectTransform, FrasesVs.Elegir(id, gana, semillaFrase), 34, Tinta, Vector2.zero, new Vector2(404f, 160f));
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 22; t.resizeTextMaxSize = 34;
+            if (chef == null) return;
+            chef.Rect.SetAsLastSibling(); // delante del velo, para ver quién habla
+            StartCoroutine(Saltito(chef.Rect));
         }
 
         private void PedirSalida()
@@ -887,6 +1442,8 @@ namespace VillaDelChef.UI.Multiplayer
         {
             if (Activa != this) return;
             Activa = null;
+            _votacionEmpate.Limpiar();
+            _scoreRonda4Temprano = null;
             if (!_bolsa.Cerrada)
             {
                 // Se sale a media partida: pierde su apuesta y se le avisa al otro, que se la gana.
@@ -894,12 +1451,15 @@ namespace VillaDelChef.UI.Multiplayer
                 Enviar(NetworkPacketType.Disconnect, null);
             }
             StopAllCoroutines();
+            _musica?.Apagar(0f);
+            if (_suspenso != null) _suspenso.Stop();
             if (_musicaCallada) CallarMusica(false);
             _vs.OnScoresUpdated -= PintarVentas;
             _vs.OnRoundEnded -= AlTerminarRonda;
             _vs.OnMatchEnded -= AlTerminar;
-            if (_red != null) _red.OnOnlineRecord -= AlRecibirRecord;
+            if (_red != null) _red.OnOnlineRecordConEmpates -= AlRecibirRecordConEmpates;
             _vs.ResetMatch();
+            _vs.Modo = ModoVs.Completo;
             Time.timeScale = _tiempoAntes;
             Application.runInBackground = _segundoPlanoAntes;
             Destroy(gameObject);

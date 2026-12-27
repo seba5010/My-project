@@ -795,7 +795,7 @@ namespace VillaDelChef.URBAN
             }
 
             // 7. Hotel Terral & Spa (San Martín 387, south of Teatro Municipal)
-            Sprite hotel = LoadSprite("Exterior/facade_hotel_terral_left");
+            Sprite hotel = LoadSprite("Exterior/facade_hotel_viento_vicuna");
             if (hotel != null)
             {
                 GameObject go = new GameObject("Hotel_Terral_and_Spa");
@@ -869,7 +869,7 @@ namespace VillaDelChef.URBAN
             }
 
             // 11. Comercio y Servicios de Calle Gabriela Mistral (Heladería La Bilbaína, Café Zamora)
-            Sprite comercioRight = LoadSprite("Exterior/facade_comercio_vicuna_right");
+            Sprite comercioRight = LoadSprite("Exterior/facade_cafe_vicuna");
             if (comercioRight != null)
             {
                 GameObject bilbaina = new GameObject("Store_Heladeria_La_Bilbaina");
@@ -883,7 +883,7 @@ namespace VillaDelChef.URBAN
                 colB.size = new Vector2(3.8f, 0.85f);
                 colB.offset = new Vector2(0f, -1.2f);
 
-                // 12. Comercio y Servicios de Calle Chacabuco (Farmacia Cruz Verde, BancoEstado)
+                // 12. Comercio y Servicios de Calle Chacabuco (Farmacia Cruz Verde, Banco Patito)
                 GameObject cruzVerde = new GameObject("Store_Farmacia_Cruz_Verde");
                 cruzVerde.transform.parent = buildingsRoot;
                 cruzVerde.transform.position = CityToWorld(new Vector3(20f, -7.5f, 0f)); // World: (22.0, -7.5, 0)

@@ -75,6 +75,16 @@ namespace VillaDelChef.EditorTests
             Assert.Less(PlayerController.GetDepthSortingOrder(-9.5f), PlayerController.GetDepthSortingOrder(-10.5f));
         }
 
+        [Test]
+        public void Hud_SeDibujaSobreLosPersonajes_EnTodoElRestaurante()
+        {
+            int front = PlayerController.GetDepthSortingOrder(-11.5f) + 1; // +1: el plato que lleva en la mano
+            Assert.Greater(UI.KitchenStationView.HudSortingOrder, front, "Un personaje junto a la pared sur tapaba la franja de compras");
+            string scene = System.IO.File.ReadAllText("Assets/_Projet/Scenes/02_Restaurant.unity");
+            StringAssert.Contains("  m_SortingOrder: " + UI.KitchenStationView.HudSortingOrder + "\n",
+                scene.Replace("\r\n", "\n"), "La escena debe usar la misma capa");
+        }
+
         private T Track<T>(T item) where T : Object
         {
             tracked.Add(item);

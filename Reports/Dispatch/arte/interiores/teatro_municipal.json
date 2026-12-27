@@ -1,0 +1,281 @@
+{
+ "id": "teatro_municipal",
+ "nombre": "Teatro Municipal",
+ "anchoPx": 640,
+ "altoPx": 416,
+ "fondo": "Interiores/teatro_municipal_fondo",
+ "entradaX": 320,
+ "entradaY": 38,
+ "salida": {
+  "x": 286,
+  "y": 0,
+  "ancho": 68,
+  "alto": 16
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 242,
+   "ancho": 640,
+   "alto": 174
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 416
+  },
+  {
+   "x": 632,
+   "y": 0,
+   "ancho": 8,
+   "alto": 416
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 280,
+   "alto": 18
+  },
+  {
+   "x": 360,
+   "y": 0,
+   "ancho": 280,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/teatro_municipal_piano",
+   "x": 158,
+   "pieY": 284,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 57,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_micro",
+   "x": 311,
+   "pieY": 280,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 11,
+    "alto": 5
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_reja",
+   "x": 262,
+   "pieY": 302,
+   "desdePieSprite": 2,
+   "colisionador": {
+    "x": 1,
+    "y": 0,
+    "ancho": 168,
+    "alto": 6
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_butacas",
+   "x": 132,
+   "pieY": 194,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 134,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_butacas",
+   "x": 368,
+   "pieY": 194,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 134,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_butacas",
+   "x": 132,
+   "pieY": 154,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 134,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_butacas",
+   "x": 368,
+   "pieY": 154,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 134,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_butacas",
+   "x": 132,
+   "pieY": 114,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 134,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_butacas",
+   "x": 368,
+   "pieY": 114,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 134,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_butacas",
+   "x": 132,
+   "pieY": 74,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 134,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_butacas",
+   "x": 368,
+   "pieY": 74,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 134,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_boleteria",
+   "x": 560,
+   "pieY": 40,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 58,
+    "alto": 24
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_maceta",
+   "x": 12,
+   "pieY": 24,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_maceta",
+   "x": 232,
+   "pieY": 24,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_maceta",
+   "x": 368,
+   "pieY": 24,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_maceta",
+   "x": 12,
+   "pieY": 210,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/teatro_municipal_maceta",
+   "x": 588,
+   "pieY": 210,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "acomodador",
+   "x": 592,
+   "pieY": 70,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "boleteria",
+   "x": 592,
+   "y": 28,
+   "radio": 30,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "La función empieza al anochecer. ¡Llegue temprano!"
+  },
+  {
+   "id": "escenario",
+   "x": 320,
+   "y": 230,
+   "radio": 40,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "El escenario está listo para la próxima función."
+  }
+ ]
+}

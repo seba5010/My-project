@@ -1,0 +1,38 @@
+MUY IMPORTANTE: trabaja solo leyendo y editando archivos. Tienes la consola PROHIBIDA: no ejecutes ningun comando, ni git, ni Unity, ni python, ni instales nada, ni borres archivos. Si algo necesita consola, anotalo al final y sigue. No toques imagenes, .meta, escenas, QuestSO.cs, SaveData.cs ni SaveManager.cs. Responde en espanol simple.
+
+PROYECTO: Villa del Chef (Unity, C#), carpeta Assets/_Projet. TAREA PRESUPUESTO.
+La idea del dueno: que el jugador aprenda a administrarse. Que tenga conciencia de que viene la luz, el agua y el gas, las cuotas de la tarjeta, y que junte plata para lo proximo que quiere comprar. Todo es INFORMACION: nada de esto bloquea compras ni cambia precios.
+
+PARTE A. La plata prestada SI se puede apostar.
+1. Scripts/UI/Multiplayer/ApuestaUI.cs linea 52: vuelve a new ApuestaVs(monedas). Quita el using de TarjetaCtm si queda sin uso.
+2. Core/Editor/TarjetaCtmEditModeTests.cs: cambia la prueba ApuestaVs_TopeDescuentaDeudaSinBajarDeCero por ApuestaVs_LaPlataPrestadaSirveParaApostar: despues de Pedir, el tope se calcula con toda la caja. Comprueba tambien leyendo el archivo ApuestaUI.cs que no aparece TarjetaCtm.Deuda, si ya hay pruebas que leen fuentes; si no, omite eso.
+
+PARTE B. Logica nueva: Scripts/Economy/Presupuesto.cs, clase estatica en VillaDelChef.Economy, sin interfaz.
+1. Usa CuentasDelMes (Total, LlevasGastado, DiasParaProximaBoleta, EsPrimeraBoleta, DiasPorBoleta), TarjetaCtm (Prestamos, CuotaNumero, MontoAtraso), BancoAhorro y ExpansionManager (GetAllExpansions, IsExpansionUnlocked). Lee esos archivos antes para respetar como calculan.
+2. EstimadoProximaBoleta: lo que llevas gastado proyectado a los 7 dias trabajados segun los dias ya pasados. Si aun no pasa ningun dia, usa lo que llevas. Si es la primera boleta, a mitad de precio, igual que CuentasDelMes. Redondeado a 10. Nunca negativo, sin desbordes (usa long).
+3. CuotasProximos7Dias: suma de lo atrasado (con recargo) mas las cuotas que vencen en los proximos 7 dias trabajados de todos los prestamos, sin contar dos veces ni pasarse de las cuotas que faltan.
+4. Comprometido = boleta por pagar (Total) + EstimadoProximaBoleta + CuotasProximos7Dias. LibreParaGastar = max(0, caja - Comprometido). NO incluye el ahorro.
+5. Meta de ahorro: la proxima ampliacion que el jugador quiere. Guarda solo su id en un campo nuevo savingsGoalId, en un archivo parcial nuevo Scripts/Save/SaveData_Presupuesto.cs (igual que SaveData_TarjetaCtm.cs; con partidas viejas queda vacio y no falla). Si esta vacio, o esa ampliacion ya se compro, o el id no existe, la meta es la ampliacion sin comprar mas barata. Si ya las tiene todas, no hay meta. MetaSiguiente() cambia a la siguiente sin comprar, en orden de precio y dando la vuelta, y pide guardar con RequestSaveSoon.
+6. ProgresoMeta entre 0 y 1 = (LibreParaGastar + ahorro) / precio. FaltaParaMeta en pesos, nunca negativo.
+7. Consejo(): una sola frase corta, la primera que se cumpla:
+   - con cuotas atrasadas: Primero ponte al día con la CTM, que cada día sale más caro.
+   - boleta sin pagar: Tienes la boleta de luz, agua y gas sin pagar.
+   - Comprometido mayor que la caja: Ojo: lo que viene es más que lo que tienes en la caja.
+   - meta alcanzada: Ya te alcanza para tu meta y para pagar las cuentas.
+   - faltan 2 dias o menos para la boleta: La boleta llega en N días. No te gastes todo. (si es 1: La boleta llega mañana. No te gastes todo.)
+   - si no: Vas bien. Guarda un poco cada día para tu meta.
+Todo null-safe: sin partida o sin managers devuelve 0, sin meta y consejo vacio.
+
+PARTE C. Interfaz.
+1. Banco Patito en el telefono (PhoneUIController.Banco.cs; escribe el bloque en un archivo nuevo PhoneUIController.Presupuesto.cs): bloque LO QUE VIENE justo despues de la tarjeta CTM y antes del debito, con los mismos ayudantes (AddCard, AddLabel, JuicyButton) y colores. Filas con nombre a la izquierda y monto a la derecha: Luz, agua y gas (en N días) con el monto estimado y la palabra aprox.; Boleta por pagar (solo si hay); Cuotas CTM, próximos 7 días (solo si hay); una linea fina; Te queda libre en letra mas grande, verde si es mayor que 0 y rojo oscuro si es 0. Debajo, Tu meta: nombre de la ampliacion y su precio, barra de progreso, Te faltan $X (o Ya te alcanza) y un boton CAMBIAR META que llama a MetaSiguiente y refresca solo si hay mas de una pendiente. Al final el Consejo. La altura de la tarjeta se calcula segun las filas visibles, para que no se corte ni sobre espacio. Antes de terminar el tutorial este bloque no aparece.
+2. Resumen del dia (DaySummaryUI.cs): agrega una linea debajo de Mañana con lo que viene, por ejemplo: Viene: luz, agua y gas en 3 días (aprox. $4.200) y cuotas CTM por $12.000. Si solo hay una de las dos, muestra solo esa. Antes de terminar el tutorial no se muestra. Copia como estan hechas las otras lineas, incluyendo ApplyResponsiveLayout en pantallas chicas, y revisa que quepa sin tapar el boton de cerrar.
+3. Al comprar una ampliacion: busca la ventana que confirma la compra (ExpansionSign, ExpansionManager y su interfaz). Agrega una linea de aviso SIN bloquear, solo si despues de pagar la caja queda por debajo de Comprometido: Después de pagar te quedan $X y te vienen cuentas por $Y. Si no existe una ventana de confirmacion, no la inventes y avisame.
+4. Tarjeta de debito CLARA: el arte nuevo de tarjeta_debito sera celeste claro, no verde oscuro. En PhoneUIController.TarjetaCtm.cs, BuildBankCardVisual: el nombre del jugador usa holderTxt.color = BankText; agregale un parametro para el color del nombre: azul marino (0.06, 0.12, 0.28) cuando se muestra el sprite de debito, y como esta ahora para la CTM o cuando se usa el recuadro de respaldo.
+
+PARTE D. Pruebas y revision.
+1. Core/Editor/PresupuestoEditModeTests.cs, con el mismo mock de SaveManager que TarjetaCtmEditModeTests: estimado con 0, 3 y 6 dias pasados; primera boleta a mitad; cuotas de 7 dias con prestamos de 3, 6 y 12 y con atraso; libre nunca negativo; meta por defecto la mas barata, cambio de meta con vuelta, meta comprada, sin metas; cada consejo; partida vieja con campo nulo; montos enormes sin desborde.
+2. Core/QaLaunchOptions.cs: paso banco_presupuesto en el recorrido, antes de banco_credito, que deje a la vista el bloque LO QUE VIENE.
+3. Si alguna prueba existente cuenta alturas u orden de tarjetas en Banco, actualizala.
+4. Agrega una entrada corta al final de Documentation/AI_SESSION_LOG.md.
+
+TODO TEXTO QUE VE EL JUGADOR lleva sus tildes y ene correctas, aunque aqui las instrucciones vayan sin tildes. Tamano minimo de letra 14. Revisa los using de cada archivo que toques. Al final: lista de archivos cambiados y lo que quedo dudoso.

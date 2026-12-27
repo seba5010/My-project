@@ -68,7 +68,12 @@ namespace VillaDelChef.UI
         {
             if (Instance == null || Instance.panel == null || !Instance.panel.activeInHierarchy) return default;
             ((RectTransform)Instance.panel.transform).GetWorldCorners(Corners);
-            return Rect.MinMaxRect(Corners[0].x, Corners[0].y, Corners[2].x, Corners[2].y);
+            // El HUD se dibuja con la cámara: sus esquinas vienen en unidades del mundo, no en píxeles.
+            Canvas canvas = Instance.GetComponentInParent<Canvas>();
+            Camera view = canvas == null || canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.rootCanvas.worldCamera;
+            Vector2 low = RectTransformUtility.WorldToScreenPoint(view, Corners[0]), high = RectTransformUtility.WorldToScreenPoint(view, Corners[2]);
+            // Redondeado para que un movimiento de cámara no la haga parecer distinta en cada cuadro.
+            return Rect.MinMaxRect(Mathf.Round(low.x), Mathf.Round(low.y), Mathf.Round(high.x), Mathf.Round(high.y));
         }
 
         /// <summary>Aplica una lista; pública para poder probar la franja sin una partida.</summary>

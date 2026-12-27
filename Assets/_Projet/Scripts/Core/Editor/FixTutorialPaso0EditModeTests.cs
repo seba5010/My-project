@@ -14,9 +14,9 @@ using VillaDelChef.UI;
 namespace VillaDelChef.EditorTests
 {
     /// <summary>
-    /// Pruebas EditMode para FIX_TUTORIAL_PASO0 y FIX_TUTPASO0_B:
+    /// Pruebas EditMode para FIX_TUTORIAL_PASO0 y FIX_TUTPASO0_B (adaptadas al paso ComprarIngredientes):
     /// verifica guía visual en phoneTab y Tile_Tienda sin bloquear raycasts y su apagado,
-    /// texto claro Directo vs Paquete con fuente >= 14 pt sin recorte en móvil y escritorio,
+    /// texto claro de teléfono y Directo con fuente >= 14 pt sin recorte en móvil y escritorio,
     /// aislamiento de órdenes viejas / pack inicial y reintento si InventoryManager es null en Start.
     /// </summary>
     [Category("VDC_FIX_TUTORIAL_PASO0")]
@@ -108,13 +108,28 @@ namespace VillaDelChef.EditorTests
         [TestCase(640f, 960f)]
         [TestCase(1280f, 720f)]
         [TestCase(1920f, 1080f)]
-        public void Step0Message_ExplainsDirectoInstantAndPaqueteDelay_AndFits14Pt(float width, float height)
+        public void ComprarIngredientesMessage_ExplainsPhoneAndDirectoInstant_AndFits14Pt(float width, float height)
         {
-            string msg = TutorialManager.GetHarvestStepMessage(false);
-            StringAssert.Contains("Directo", msg);
-            StringAssert.Contains("al instante", msg);
-            StringAssert.Contains("Paquete", msg);
-            StringAssert.Contains("tarda", msg);
+            GameObject tmGO = Track(new GameObject("Paso0_Msg_TM"));
+            TutorialManager tm = tmGO.AddComponent<TutorialManager>();
+            SetStatic(typeof(TutorialManager), "_instance", tm);
+            tm.isTutorialActive = true;
+            tm.currentStep = TutorialStep.ComprarIngredientes;
+
+            GameObject phoneGO = Track(new GameObject("Paso0_Msg_Phone"));
+            PhoneUIController phone = phoneGO.AddComponent<PhoneUIController>();
+            SetStatic(typeof(PhoneUIController), "active", phone);
+            SetPrivateField(phone, "opened", false);
+            SetPrivateField(phone, "currentView", PhoneUIController.View.Inicio);
+
+            string msgClosed = tm.GetMessageForStep(TutorialStep.ComprarIngredientes);
+            StringAssert.Contains("teléfono", msgClosed.ToLowerInvariant());
+
+            SetPrivateField(phone, "opened", true);
+            SetPrivateField(phone, "currentView", PhoneUIController.View.Tienda);
+            string msgTienda = tm.GetMessageForStep(TutorialStep.ComprarIngredientes);
+            StringAssert.Contains("Directo", msgTienda);
+            StringAssert.Contains("al instante", msgTienda);
 
             GameObject canvasGO = Track(new GameObject("Paso0_Canvas", typeof(RectTransform), typeof(Canvas)));
             canvasGO.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
@@ -126,21 +141,24 @@ namespace VillaDelChef.EditorTests
             SetStatic(typeof(TutorialUI), "Instance", ui);
             ui.EnsureVisualHierarchy();
 
-            ui.ShowStep(TutorialStep.HarvestFirstCrop, msg);
+            foreach (string msg in new[] { msgClosed, msgTienda })
+            {
+                ui.ShowStep(TutorialStep.ComprarIngredientes, msg);
 
-            Assert.GreaterOrEqual(ui.instructionText.fontSize, 14);
-            Assert.GreaterOrEqual(ui.speakerNameText.fontSize, 14);
-            Assert.GreaterOrEqual(ui.stepBadgeText.fontSize, 14);
-            Assert.GreaterOrEqual(ui.instructionText.rectTransform.rect.height, ui.instructionText.preferredHeight,
-                $"Texto del paso 0 recortado en {width}x{height}.");
+                Assert.GreaterOrEqual(ui.instructionText.fontSize, 14);
+                Assert.GreaterOrEqual(ui.speakerNameText.fontSize, 14);
+                Assert.GreaterOrEqual(ui.stepBadgeText.fontSize, 14);
+                Assert.GreaterOrEqual(ui.instructionText.rectTransform.rect.height, ui.instructionText.preferredHeight,
+                    $"Texto de ComprarIngredientes recortado en {width}x{height}.");
 
-            RectTransform panelRT = panelGO.GetComponent<RectTransform>();
-            Assert.LessOrEqual(panelRT.rect.width, width, $"El panel excede el ancho en {width}x{height}.");
-            Assert.LessOrEqual(panelRT.rect.height, height, $"El panel excede el alto en {width}x{height}.");
+                RectTransform panelRT = panelGO.GetComponent<RectTransform>();
+                Assert.LessOrEqual(panelRT.rect.width, width, $"El panel excede el ancho en {width}x{height}.");
+                Assert.LessOrEqual(panelRT.rect.height, height, $"El panel excede el alto en {width}x{height}.");
+            }
         }
 
         [Test]
-        public void Step0TargetIndicator_HighlightsPhoneTabAndTiendaTile_AndHidesWhenInactiveOrNullManager()
+        public void ComprarIngredientesTargetIndicator_HighlightsPhoneTabAndTiendaTile_AndHidesWhenInactiveOrNullManager()
         {
             GameObject questGO = Track(new GameObject("Paso0_QuestManager"));
             QuestManager qm = questGO.AddComponent<QuestManager>();
@@ -151,7 +169,8 @@ namespace VillaDelChef.EditorTests
             saveMgr.CurrentSave = new SaveData
             {
                 tutorialCompleted = false,
-                tutorialStep = (int)TutorialStep.HarvestFirstCrop
+                tutorialStep = (int)TutorialStep.ComprarIngredientes,
+                tutorialVersion = TutorialManager.CurrentTutorialVersion
             };
             SetStatic(typeof(SaveManager), "_instance", saveMgr);
 
@@ -160,7 +179,7 @@ namespace VillaDelChef.EditorTests
             InvokeMethod(tm, "Awake");
             SetStatic(typeof(TutorialManager), "_instance", tm);
             tm.isTutorialActive = true;
-            tm.currentStep = TutorialStep.HarvestFirstCrop;
+            tm.currentStep = TutorialStep.ComprarIngredientes;
 
             GameObject phoneCanvasGO = Track(new GameObject("Paso0_PhoneCanvas", typeof(RectTransform), typeof(Canvas)));
             RectTransform canvasRT = phoneCanvasGO.GetComponent<RectTransform>();
@@ -184,7 +203,7 @@ namespace VillaDelChef.EditorTests
             InvokeMethod(indicator, "Awake");
             SetStatic(typeof(TutorialTargetIndicator), "Instance", indicator);
 
-            indicator.UpdateTargetForStep(TutorialStep.HarvestFirstCrop);
+            indicator.UpdateTargetForStep(TutorialStep.ComprarIngredientes);
 
             Assert.IsTrue(indicator.TryGetActiveUITarget(out RectTransform targetClosed));
             Assert.AreSame(tabRT, targetClosed, "Con el teléfono cerrado, el indicador debe apuntar a phoneTab.");
@@ -205,15 +224,15 @@ namespace VillaDelChef.EditorTests
             Assert.IsFalse(indicator.ActiveUIArrow.GetComponent<Image>().raycastTarget);
             Assert.IsFalse(indicator.ActiveUIPulseHighlight.GetComponent<Image>().raycastTarget);
 
-            // Al salir del paso 0 debe ocultarse el resaltado.
-            tm.currentStep = TutorialStep.CookFirstDish;
+            // Al salir de ComprarIngredientes debe ocultarse el resaltado.
+            tm.currentStep = TutorialStep.ExplainQuestsAndFinish;
             InvokeMethod(indicator, "RefreshPhoneTarget");
             Assert.IsNull(indicator.ActiveUIArrow, "Al avanzar de paso, la flecha del teléfono debe ocultarse.");
             Assert.IsNull(indicator.ActiveUIPulseHighlight, "Al avanzar de paso, el pulso del teléfono debe ocultarse.");
 
             // Al desactivar el tutorial debe ocultarse el resaltado.
-            tm.currentStep = TutorialStep.HarvestFirstCrop;
-            indicator.UpdateTargetForStep(TutorialStep.HarvestFirstCrop);
+            tm.currentStep = TutorialStep.ComprarIngredientes;
+            indicator.UpdateTargetForStep(TutorialStep.ComprarIngredientes);
             Assert.IsNotNull(indicator.ActiveUIArrow);
             tm.isTutorialActive = false;
             InvokeMethod(indicator, "RefreshPhoneTarget");
@@ -222,7 +241,7 @@ namespace VillaDelChef.EditorTests
 
             // B2: si TutorialManager.Instance pasa a ser null mientras guidingPhone está activo, debe apagarse.
             tm.isTutorialActive = true;
-            indicator.UpdateTargetForStep(TutorialStep.HarvestFirstCrop);
+            indicator.UpdateTargetForStep(TutorialStep.ComprarIngredientes);
             Assert.IsNotNull(indicator.ActiveUIArrow);
             SetStatic(typeof(TutorialManager), "_instance", null);
             UnityEngine.Object.DestroyImmediate(tmGO);
@@ -232,11 +251,11 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
-        public void Step0_DoesNotAutoComplete_WithOldDeliveredOrderAndStarterPack()
+        public void ComprarIngredientes_DoesNotAutoComplete_WithOldDeliveredOrderAndStarterPack()
         {
             SetupTutorialContext(out MockSaveManager saveMgr, out InventoryManager inv, out TutorialManager tm);
 
-            // Pack inicial + orden vieja ya entregada antes de iniciar el paso 0 (caso B1).
+            // Pack inicial + orden vieja ya entregada antes de iniciar ComprarIngredientes (caso B1).
             inv.AddItem("ing_meat", 5);
             inv.AddItem("ing_tomate_picado", 4);
             saveMgr.CurrentSave.phoneShopOrders.Add(new PhoneShopOrder
@@ -260,9 +279,9 @@ namespace VillaDelChef.EditorTests
             InvokeMethod(tm, "Start");
 
             Assert.IsFalse(TutorialManager.HasDeliveredPhonePurchaseWithStock(),
-                "Órdenes viejas y pack inicial no deben autocompletar el paso 0.");
-            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tm.currentStep,
-                "Debe mantenerse en el paso 0 cuando la orden entregada es previa al tutorial.");
+                "Órdenes viejas y pack inicial no deben autocompletar ComprarIngredientes.");
+            Assert.AreEqual(TutorialStep.ComprarIngredientes, tm.currentStep,
+                "Debe mantenerse en ComprarIngredientes cuando la orden entregada es previa al paso.");
 
             // Incluso si aparece una orden nueva del mismo ítem sin incremento real de stock, no debe usar el pack inicial.
             saveMgr.CurrentSave.phoneShopOrders.Add(new PhoneShopOrder
@@ -275,20 +294,20 @@ namespace VillaDelChef.EditorTests
             });
             Assert.IsFalse(tm.TryCompletePhonePurchaseStepFromStock(),
                 "Sin incremento real sobre el stock inicial, no debe contar el pack inicial.");
-            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tm.currentStep);
+            Assert.AreEqual(TutorialStep.ComprarIngredientes, tm.currentStep);
         }
 
         [Test]
-        public void Step0_CompletesViaTryComplete_OnlyWhenNewPurchaseDeliveredDuringTutorial()
+        public void ComprarIngredientes_CompletesViaTryComplete_OnlyWhenNewPurchaseDeliveredDuringTutorial()
         {
             SetupTutorialContext(out MockSaveManager saveMgr, out InventoryManager inv, out TutorialManager tm);
 
             inv.AddItem("ing_meat", 5);
             InvokeMethod(tm, "Awake");
             InvokeMethod(tm, "Start");
-            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tm.currentStep);
+            Assert.AreEqual(TutorialStep.ComprarIngredientes, tm.currentStep);
 
-            // Compra entregada durante el tutorial con incremento real de stock.
+            // Compra entregada durante ComprarIngredientes con incremento real de stock.
             saveMgr.CurrentSave.phoneShopOrders.Add(new PhoneShopOrder
             {
                 orderID = "ord_tutorial_1",
@@ -300,19 +319,20 @@ namespace VillaDelChef.EditorTests
             inv.AddItem("ing_meat", 2);
 
             Assert.IsTrue(tm.TryCompletePhonePurchaseStepFromStock(),
-                "Una compra entregada durante el tutorial con stock adicional debe completar el paso 0.");
-            Assert.AreEqual(TutorialStep.CookFirstDish, tm.currentStep);
+                "Una compra entregada durante el paso con stock adicional debe completar ComprarIngredientes.");
+            Assert.AreEqual(TutorialStep.ExplainQuestsAndFinish, tm.currentStep);
         }
 
         [Test]
-        public void Step0_RetriesInventoryCheck_WhenInventoryManagerIsNullInStart()
+        public void ComprarIngredientes_RetriesInventoryCheck_WhenInventoryManagerIsNullInStart()
         {
             GameObject saveGO = Track(new GameObject("Paso0_Save_LateInv"));
             MockSaveManager saveMgr = saveGO.AddComponent<MockSaveManager>();
             saveMgr.CurrentSave = new SaveData
             {
                 tutorialCompleted = false,
-                tutorialStep = (int)TutorialStep.HarvestFirstCrop
+                tutorialStep = (int)TutorialStep.ComprarIngredientes,
+                tutorialVersion = TutorialManager.CurrentTutorialVersion
             };
             saveMgr.CurrentSave.phoneShopOrders.Add(new PhoneShopOrder
             {
@@ -336,7 +356,7 @@ namespace VillaDelChef.EditorTests
             InvokeMethod(tm, "Awake");
             InvokeMethod(tm, "Start");
 
-            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tm.currentStep);
+            Assert.AreEqual(TutorialStep.ComprarIngredientes, tm.currentStep);
 
             // Aparece InventoryManager después de Start con el pack inicial: el reintento no debe autocompletar por ord_old.
             GameObject invGO = Track(new GameObject("Paso0_Inv_Late"));
@@ -345,7 +365,7 @@ namespace VillaDelChef.EditorTests
             inv.AddItem("ing_meat", 5);
 
             InvokeMethod(tm, "Update");
-            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tm.currentStep);
+            Assert.AreEqual(TutorialStep.ComprarIngredientes, tm.currentStep);
 
             // Compra nueva entregada después de aparecer InventoryManager.
             saveMgr.CurrentSave.phoneShopOrders.Add(new PhoneShopOrder
@@ -359,7 +379,7 @@ namespace VillaDelChef.EditorTests
             inv.AddItem("ing_tomate", 2);
 
             Assert.IsTrue(tm.TryCompletePhonePurchaseStepFromStock());
-            Assert.AreEqual(TutorialStep.CookFirstDish, tm.currentStep);
+            Assert.AreEqual(TutorialStep.ExplainQuestsAndFinish, tm.currentStep);
         }
 
         private void SetupTutorialContext(out MockSaveManager saveMgr, out InventoryManager inv, out TutorialManager tm)
@@ -369,7 +389,8 @@ namespace VillaDelChef.EditorTests
             saveMgr.CurrentSave = new SaveData
             {
                 tutorialCompleted = false,
-                tutorialStep = (int)TutorialStep.HarvestFirstCrop
+                tutorialStep = (int)TutorialStep.ComprarIngredientes,
+                tutorialVersion = TutorialManager.CurrentTutorialVersion
             };
             SetStatic(typeof(SaveManager), "_instance", saveMgr);
 

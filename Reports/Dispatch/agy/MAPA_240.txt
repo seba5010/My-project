@@ -1,0 +1,32 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos con tus herramientas. No toques arte (.png ni .meta), escenas .unity, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas del juego. Ningun .cs puede quedar sin compilar. No aflojes pruebas para que pasen.
+
+Proyecto: D:\escritorio\juego creado\My project (Unity 6, C#). Lee AGENTS.md (reglas 11, 12, 21, 22 y 31). Mira Reports/QA_Capturas/mapa_16_secciones.png: es el mapa aprobado por el dueno.
+
+DECISION DEL DUENO (2026-12-26): la ciudad se carga por secciones, pero en el TELEFONO tiene que estar el MAPA COMPLETO, y una GUIA que lleve al jugador al lugar que quiere ir. El mapa sale de datos (city_map.json, CiudadSecciones.cs), nunca de las escenas cargadas: tiene que verse entero aunque solo este cargada una seccion.
+
+A. MAPA COMPLETO (PhoneUIController.Mapa.cs, ya tiene filtros, zoom, pines y directorio de tiendas: reutilizalo)
+ 1. Muestra todo Vicuna centro: calles, plaza, los 45 puntos y los demas del centro, el restaurante, con el nombre de las calles principales. Abre centrado en el jugador, con boton para ver todo y boton para volver a donde estoy.
+ 2. Mapa que se arrastra con dedo o raton y se acerca con pellizco, rueda o botones; con mando, stick para mover y gatillos para acercar. Al alejar, los pines muy juntos se agrupan con un numero; al acercar se separan. Que nunca se tapen textos ni salgan del telefono (RectMask2D).
+ 3. Division suave de las 16 secciones con su nombre al alejar; la seccion donde esta el jugador, resaltada.
+ 4. Flecha del jugador que gira segun hacia donde mira y se mueve en vivo.
+ 5. Buscador por nombre y las categorias que ya existen. Cada lugar abre una ficha corta: nombre, tipo, horario y si esta abierto cuando exista el dato, distancia en cuadras y un boton grande: Llevame ahi.
+
+B. GUIA HASTA EL DESTINO
+ 1. Crea Assets/_Projet/Scripts/Urban/GuiaCiudad.cs (logica pura y probable): grafo de calles a partir de city_map.json / vicuna_trama.json con los cruces como nodos, y A* entre la posicion del jugador y la puerta del destino. Camina por veredas y cruza en las esquinas; no atraviesa manzanas. Funciona entre secciones no cargadas. Recalcula si el jugador se aleja mas de 8 casillas de la ruta.
+ 2. En el mapa del telefono: linea de la ruta marcada, destino con pin destacado y tiempo aproximado a pie.
+ 3. En el mundo, al cerrar el telefono: una flecha pequena cerca del jugador que apunta al proximo cruce y huellas o puntos suaves en la vereda por los proximos 15 pasos, dibujados con sprites que ya existan o con un sprite simple generado en memoria bien terminado. Nada que tape al jugador ni los objetos.
+ 4. Arriba, una pastilla chica con destino, cuadras que faltan y una X para cancelar. No puede chocar con la barra superior ni con el objetivo de la mision.
+ 5. Al llegar (menos de 3 casillas de la puerta): aviso corto Llegaste a ..., y la guia se apaga sola.
+ 6. Si el destino esta dentro de otra escena (restaurante, tienda), guia hasta la puerta. Si el jugador esta dentro de un local, primero lo guia a la salida.
+ 7. Las misiones que apuntan a un lugar de la ciudad muestran el mismo boton Llevame ahi en la app Misiones, si el dato del lugar existe. No toques QuestSO.cs.
+ 8. El destino activo se recuerda al cambiar de escena, sin tocar SaveData.cs (estatico en memoria basta).
+
+C. CIUDAD BLOQUEADA: para el publico la ciudad sigue cerrada. Con la ciudad cerrada el mapa se puede mirar completo pero en modo vista previa, con una linea que diga que la ciudad se abrira mas adelante, y el boton Llevame ahi apagado. Cambia por eso la pantalla de hoy, que solo dice El mapa de la ciudad estara disponible proximamente. Con -qaCiudadSecciones 1 funciona todo.
+
+D. TEXTOS cortos, en espanol de Chile y claros. Tamano minimo 14 en telefono movil. Botones faciles de tocar.
+
+E. QA: argumento -qaIrA ID (por ejemplo VIC-021) que activa la guia a ese punto y hace caminar solo al jugador siguiendola, sacando una captura en cada cruce y otra del mapa con la ruta.
+
+F. PRUEBAS EditMode nuevas en GuiaCiudadEditModeTests.cs: todos los puntos VIC son alcanzables desde el restaurante; la ruta no cruza manzanas; recalculo al desviarse; llegada apaga la guia; el mapa crea pines para todos los puntos del centro sin escenas de ciudad cargadas; ningun Image con sprite null visible (R27); con ciudad bloqueada el boton esta apagado. Actualiza MapaLanzamientoEditModeTests para el nuevo modo vista previa sin perder lo que protegia (no se puede entrar a la ciudad).
+
+Escribe tu entrada en Assets/_Projet/Documentation/AI_SESSION_LOG.md. Al final responde en espanol, corto: que hiciste por parte, archivos y lineas, y tus dudas.

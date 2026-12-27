@@ -1,0 +1,33 @@
+Eres programador senior de Unity 6 (C#, uGUI). Proyecto: Villa del Chef. Correccion de errores de compilacion y de fallas vistas en revision. IMPORTANTE: no ejecutes ningun comando ni consola (no esta permitido y aborta tu trabajo); usa solo leer, buscar y editar archivos. No uses git, no borres archivos, no abras Unity, no toques SaveData.cs, SaveManager.cs, QuestSO.cs ni formulas de juego. Rutas dentro de Assets/_Projet/Scripts/.
+
+PARTE A. ERRORES DE COMPILACION (el proyecto no compila hoy)
+
+A1. UI/Multiplayer/Junta3UI.Efectos.cs. Al extraer ArenaPelea se perdio Tirita y quedaron privadas piezas que otros archivos usan (Junta3UI.Pelea.cs, Junta3UI.Transformacion.cs, Junta3UI.Apuesta.cs, VsEscenas.cs). Haz esto:
+- En la clase parcial Junta3UI (al final de Junta3UI.Efectos.cs) agrega exactamente este metodo:
+        internal static IEnumerator Tirita(RectTransform mundo, string nombre, int ancho, Vector2 lugar, Vector2 medida, float segundos, float sentido)
+        {
+            var cuadros = VsPiezas.Tira(nombre, ancho);
+            if (cuadros.Length == 0) yield break;
+            var dibujo = Imagen(nombre, mundo, cuadros[0], Color.white, lugar, medida);
+            dibujo.rectTransform.localScale = new Vector3(sentido < 0f ? -1f : 1f, 1f, 1f);
+            yield return Animar(segundos, t => { if (dibujo != null) dibujo.sprite = cuadros[Mathf.Min((int)(t * cuadros.Length), cuadros.Length - 1)]; });
+            if (dibujo != null) Destroy(dibujo.gameObject);
+        }
+- En ArenaPelea deja internal: Billetes, Polvo y Grieta. Agrega: internal static readonly int[] Monedas = { 500, 100, 50, 10 };
+- En ArenaPelea convierte Lanzar en internal static y dale como primer parametro MonoBehaviour host (usa host.StartCoroutine). Actualiza sus llamadas dentro de ArenaPelea pasando _host. Es necesario que sea estatico porque RomperTableros corre ANTES de crear _arena.
+A2. Junta3UI.Apuesta.cs lineas 59 y 64: usa ArenaPelea.Billetes y ArenaPelea.Monedas.
+A3. Junta3UI.Pelea.cs lineas 192 y 300: llama ArenaPelea.Lanzar(this, ...). Las llamadas a Tirita quedan igual.
+A4. Junta3UI.Transformacion.cs lineas 61 a 66: cambia la linea de _euforia por _arena?.SubirEuforia(1.4f); y usa ArenaPelea.Grieta y ArenaPelea.Polvo.
+A5. UI/CookStationUI.Vista.cs linea 220: CreateStyledText pide (parent, name, x, y, w, h, value, size, color, TextAnchor align, bool shadow, bool bestFit, minSize, maxSize) y la llamada se salta align. Agrega TextAnchor.MiddleCenter antes de false, true, 14, 20.
+A6. UI/TutorialTargetIndicator.cs linea 95: TextMesh.alignment es de tipo TextAlignment; usa TextAlignment.Center.
+A7. Revisa TU MISMO, leyendo, que no queden mas errores tapados por los anteriores: cada metodo o campo nuevo que llames debe existir, ser accesible desde el archivo que lo llama y recibir los argumentos en orden. Revisa completos: Junta3UI.Efectos.cs, Junta3UI.Combate.cs, Junta3UI.Marcadores.cs, EscuelaPelea.cs, EscuelaPeleaLogica.cs, ElegirModoVsUI.cs, ControlesPelea.cs, CookStationUI.Vista.cs, CookStationUI.cs, TutorialUI.cs, TutorialTargetIndicator.cs, TutorialManager.cs, CustomerController.cs, CustomerManager.cs, y en Core/Editor: EscuelaPeleaEditModeTests.cs, CocinaVistaEditModeTests.cs, TutorialPrimerClienteEditModeTests.cs, TutorialUiEditModeTests.cs, TutorialToStoryEditModeTests.cs, VsJunta3EditModeTests.cs. Cuidado con using que falten y con Random ambiguo entre System y UnityEngine.
+
+PARTE B. FALLAS DE LA ESCUELA (UI/Multiplayer/EscuelaPelea.cs)
+B1. En Demostracion los botones se pierden: c se crea vacio en cada cuadro, pero las reglas solo avanzan cuando sobra llega a PasoFijo (a 0.6 de velocidad muchos cuadros no avanzan) y mientras congelado > 0 no avanzan nunca. Ejemplo: tras el primer punetazo hay pausa de impacto, hizo2 pasa a true en ese cuadro y el segundo punetazo no llega jamas, asi que las demostraciones de combos no muestran el combo. Arreglo: guarda el boton pendiente fuera del while (ControlPelea pendiente), no lo borres hasta que se haya usado en un Avanzar, y no evalues el siguiente paso mientras congelado > 0. Comprueba con las reglas de PeleaLogica.cs que en las 7 lecciones de ataque la demo conecta de verdad todo el combo, y que dura lo suficiente (si 1.8 s de tiempo lento no alcanzan para el combo aereo, alargala solo en los combos).
+B2. En la leccion Defensa el texto Ahi viene queda pegado para siempre despues del primer aviso. Debe verse solo desde el aviso hasta que el golpe termina, y luego volver a la instruccion normal.
+B3. Agrega una prueba en EscuelaPeleaEditModeTests.cs que simule, solo con reglas (Peleador), la misma secuencia de la demo del combo de tres punos y del combo aereo con PasoFijo de 1/60, y compruebe que conectan 3 golpes y gancho mas patada aerea. Si para eso conviene mover la decision de botones de la demo a un metodo puro en EscuelaPeleaLogica.cs, hazlo.
+
+PARTE C. LUZ QUE TITILA (Economy/RestaurantPayments.cs, ParpadeaLaLuz)
+El objeto LuzTitila se crea suelto en la escena. Si el componente se destruye o se apaga a mitad de los parpadeos, la pantalla queda oscura para siempre. Guarda la referencia, destruyelo en OnDisable y OnDestroy, y no crees otro si ya hay uno.
+
+Al terminar lista archivos cambiados y que cambiaste en cada uno. Agrega una entrada corta al final de Assets/_Projet/Documentation/AI_SESSION_LOG.md.

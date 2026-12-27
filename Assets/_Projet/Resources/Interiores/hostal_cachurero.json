@@ -1,0 +1,353 @@
+{
+  "id": "hostal_cachurero",
+  "nombre": "Hostal El Cachurero",
+  "anchoPx": 640,
+  "altoPx": 416,
+  "fondo": "Interiores/hostal_cachurero_fondo",
+  "entradaX": 320,
+  "entradaY": 30,
+  "salida": {
+    "x": 296,
+    "y": 0,
+    "ancho": 48,
+    "alto": 14
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 282,
+      "ancho": 640,
+      "alto": 134
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 632,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 292,
+      "alto": 18
+    },
+    {
+      "x": 348,
+      "y": 0,
+      "ancho": 292,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/hostal_cachurero_recepcion",
+      "x": 30,
+      "pieY": 202,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 128,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_parrilla",
+      "x": 150,
+      "pieY": 116,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 65,
+        "alto": 22
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_quitasol",
+      "x": 392,
+      "pieY": 132,
+      "desdePieSprite": 10,
+      "colisionador": {
+        "x": 44,
+        "y": 0,
+        "ancho": 13,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_mesa",
+      "x": 412,
+      "pieY": 116,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 56,
+        "alto": 25
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_silla_a",
+      "x": 386,
+      "pieY": 116,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_silla_b",
+      "x": 474,
+      "pieY": 116,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_quitasol",
+      "x": 510,
+      "pieY": 132,
+      "desdePieSprite": 10,
+      "colisionador": {
+        "x": 44,
+        "y": 0,
+        "ancho": 13,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_mesa",
+      "x": 530,
+      "pieY": 116,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 56,
+        "alto": 25
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_silla_a",
+      "x": 504,
+      "pieY": 116,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_silla_b",
+      "x": 592,
+      "pieY": 116,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_mesa",
+      "x": 46,
+      "pieY": 32,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 56,
+        "alto": 25
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_silla_a",
+      "x": 20,
+      "pieY": 32,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_silla_b",
+      "x": 108,
+      "pieY": 32,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_cachureos",
+      "x": 12,
+      "pieY": 108,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 85,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_arbol",
+      "x": 180,
+      "pieY": 28,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 36,
+        "y": 0,
+        "ancho": 49,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_jade",
+      "x": 356,
+      "pieY": 220,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_flor",
+      "x": 250,
+      "pieY": 220,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_flor2",
+      "x": 392,
+      "pieY": 22,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_jade",
+      "x": 590,
+      "pieY": 22,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_cactus",
+      "x": 480,
+      "pieY": 18,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 10,
+        "y": 0,
+        "ancho": 25,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_flor",
+      "x": 590,
+      "pieY": 226,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_flor",
+      "x": 540,
+      "pieY": 20,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cachurero_flor2",
+      "x": 208,
+      "pieY": 226,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "recepcionista",
+      "x": 100,
+      "pieY": 230,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "recepcion",
+      "x": 100,
+      "y": 188,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Aquí nada combina con nada, y por eso todo combina. ¿Qué color de puerta le gusta?"
+    },
+    {
+      "id": "cachureos",
+      "x": 58,
+      "y": 96,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Una radio, un reloj parado y tres teteras. Nada se bota."
+    }
+  ]
+}

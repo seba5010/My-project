@@ -544,14 +544,14 @@ namespace VillaDelChef.EditorTools
         {
             string[] variants =
             {
-                "facade_comercio_vicuna_right_cruz_verde.png",
-                "facade_comercio_vicuna_right_cruz_verde_dawn.png",
-                "facade_comercio_vicuna_right_cruz_verde_sunset.png",
-                "facade_comercio_vicuna_right_cruz_verde_night.png",
-                "facade_comercio_vicuna_right_cruz_verde_night_lit.png",
-                "facade_comercio_vicuna_right_cruz_verde_night_unlit.png",
-                "facade_comercio_vicuna_right_cruz_verde_closed.png",
-                "facade_comercio_vicuna_right_cruz_verde_closed_lit.png"
+                "facade_farmacia_vicuna.png",
+                "facade_farmacia_vicuna_dawn.png",
+                "facade_farmacia_vicuna_sunset.png",
+                "facade_farmacia_vicuna_night.png",
+                "facade_farmacia_vicuna_night_lit.png",
+                "facade_farmacia_vicuna_night_unlit.png",
+                "facade_farmacia_vicuna_closed.png",
+                "facade_farmacia_vicuna_closed_lit.png"
             };
             string[] folders =
             {
@@ -641,8 +641,8 @@ namespace VillaDelChef.EditorTools
         internal static bool AssignCruzVerdeFacadeInScene(Scene scene)
         {
             if (!scene.IsValid() || !scene.isLoaded) return false;
-            Sprite cruzVerdeDay = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_comercio_vicuna_right_cruz_verde.png");
-            if (cruzVerdeDay == null) return false;
+            Sprite farmaciaDay = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_farmacia_vicuna.png");
+            if (farmaciaDay == null) return false;
 
             var all = GetAllTransforms(scene);
             for (int i = 0; i < all.Count; i++)
@@ -653,7 +653,7 @@ namespace VillaDelChef.EditorTools
                 SpriteRenderer sr = t.GetComponent<SpriteRenderer>();
                 if (sr != null)
                 {
-                    sr.sprite = cruzVerdeDay;
+                    sr.sprite = farmaciaDay;
                     EditorUtility.SetDirty(sr);
                 }
 
@@ -661,11 +661,11 @@ namespace VillaDelChef.EditorTools
                 var nvc = t.GetComponent<VillaDelChef.Environment.NightVariantController>();
                 if (nvc != null)
                 {
-                    nvc.daySprite = cruzVerdeDay;
-                    nvc.dawnSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_comercio_vicuna_right_cruz_verde_dawn.png") ?? cruzVerdeDay;
-                    nvc.sunsetSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_comercio_vicuna_right_cruz_verde_sunset.png") ?? cruzVerdeDay;
-                    nvc.nightSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_comercio_vicuna_right_cruz_verde_night_lit.png") ?? cruzVerdeDay;
-                    nvc.midnightSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_comercio_vicuna_right_cruz_verde_night_unlit.png") ?? nvc.nightSprite;
+                    nvc.daySprite = farmaciaDay;
+                    nvc.dawnSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_farmacia_vicuna_dawn.png") ?? farmaciaDay;
+                    nvc.sunsetSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_farmacia_vicuna_sunset.png") ?? farmaciaDay;
+                    nvc.nightSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_farmacia_vicuna_night_lit.png") ?? farmaciaDay;
+                    nvc.midnightSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/facade_farmacia_vicuna_night_unlit.png") ?? nvc.nightSprite;
                     EditorUtility.SetDirty(nvc);
                 }
 

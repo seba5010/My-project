@@ -351,6 +351,68 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual(4.2f * 0.85f, PlayerController.ApplyMiracleMoveMultiplier(4.2f, manager), 0.001f,
                 "La fatiga breve frena el movimiento ×0,85");
         }
+
+        [Test]
+        public void HudButton_HiddenWhenClosed_VisibleWhenOpen_AndVisibleDuringCooldownEvenIfClosed()
+        {
+            MiracleSO miracle = LoadCanonical("milagro_manos_rapidas");
+            Assert.IsNotNull(miracle);
+            Assert.IsTrue(manager.TryUnlockMiracle(miracle.miracleID));
+            Assert.IsTrue(manager.EquipMiracle(miracle.miracleID));
+
+            var opGO = new GameObject("MiraclesTest_OperatingManager");
+            var opMgr = opGO.AddComponent<RestaurantOperatingManager>();
+            PropertyInfo opProp = typeof(RestaurantOperatingManager).GetProperty("Instance", BindingFlags.Static | BindingFlags.Public);
+            RestaurantOperatingManager prevOp = RestaurantOperatingManager.Instance;
+            opProp?.SetValue(null, opMgr);
+            try
+            {
+                opMgr.RestoreFromSave(new SaveData { restaurantOpen = false });
+                CreateHudButton();
+                CanvasGroup cg = hudButton.GetComponent<CanvasGroup>();
+
+                hudButton.RefreshStateFromManager();
+                Assert.AreEqual(0f, cg.alpha, 0.001f, "Con restaurante cerrado y sin ciclo activo debe ocultarse");
+                Assert.IsFalse(cg.blocksRaycasts);
+
+                opMgr.OpenRestaurant();
+                hudButton.RefreshStateFromManager();
+                Assert.AreEqual(1f, cg.alpha, 0.001f, "Con restaurante abierto debe verse");
+                Assert.IsTrue(cg.blocksRaycasts);
+
+                Assert.IsTrue(manager.TryActivateMiracle(miracle.miracleID));
+                opMgr.CloseRestaurant();
+                hudButton.RefreshStateFromManager();
+                Assert.AreEqual(1f, cg.alpha, 0.001f, "En recarga/activo debe seguir visible aunque el restaurante cierre");
+                Assert.IsTrue(cg.blocksRaycasts);
+            }
+            finally
+            {
+                opProp?.SetValue(null, prevOp);
+                Object.DestroyImmediate(opGO);
+            }
+        }
+
+        [Test]
+        public void HudButton_HasWoodAndGoldStyle_CaptionMilagro_MinFont14_AndMobileAnchoredY()
+        {
+            MiracleSO miracle = LoadCanonical("milagro_enfoque_total");
+            Assert.IsNotNull(miracle);
+            Assert.IsTrue(manager.TryUnlockMiracle(miracle.miracleID));
+            Assert.IsTrue(manager.EquipMiracle(miracle.miracleID));
+
+            CreateHudButton();
+            hudButton.RefreshStateFromManager();
+
+            Assert.IsNotNull(hudButton.captionText);
+            Assert.AreEqual("MILAGRO", hudButton.captionText.text);
+            Assert.GreaterOrEqual(hudButton.captionText.fontSize, 14);
+            Assert.GreaterOrEqual(hudButton.buttonText.fontSize, 14);
+
+            hudButton.ApplyPlatformAnchorPosition(true);
+            var rt = hudButton.GetComponent<RectTransform>();
+            Assert.AreEqual(MiracleHUDButton.MobileAnchoredY, rt.anchoredPosition.y, 0.01f);
+        }
     }
 }
 #endif

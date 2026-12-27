@@ -53,6 +53,7 @@ namespace VillaDelChef.Core.Editor
             var group = banner.GetComponent<CanvasGroup>();
             Assert.IsNotNull(group);
             Assert.IsFalse(group.blocksRaycasts, "Banner CanvasGroup must have blocksRaycasts=false.");
+            Assert.IsFalse(banner.gameObject.activeSelf, "B1: Addon_LiveOrders must stay hidden on cooking screen.");
         }
 
         [Test]

@@ -722,14 +722,34 @@ namespace VillaDelChef.UI
 
         private void CreateRecipeClueCard(RecipeSO recipe)
         {
+            bool isExperimentalSecret = recipe.discoveryMode == RecipeDiscoveryMode.Experimentacion ||
+                                        recipe.discoveryMode == RecipeDiscoveryMode.ExperimentoOFragmentos;
+            bool isSecret = recipe.discoveryMode != RecipeDiscoveryMode.Automatico;
+
             GameObject card = new GameObject($"ClueCard_{recipe.recipeID}", typeof(RectTransform), typeof(Image));
             card.transform.SetParent(listContainer, false);
 
             RectTransform rt = card.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(0, 116);
+            rt.sizeDelta = new Vector2(0, isExperimentalSecret ? 142f : 116f);
 
             Image bg = card.GetComponent<Image>();
             bg.color = new Color(0.14f, 0.13f, 0.17f, 0.92f);
+
+            if (isExperimentalSecret)
+            {
+                // Placa cuadrada pergamino detrás de la silueta para darle contraste sobre la tarjeta oscura.
+                GameObject plateGO = new GameObject("IconPlate", typeof(RectTransform), typeof(Image));
+                plateGO.transform.SetParent(card.transform, false);
+                RectTransform plateRt = plateGO.GetComponent<RectTransform>();
+                plateRt.anchorMin = new Vector2(0f, 0.5f);
+                plateRt.anchorMax = new Vector2(0f, 0.5f);
+                plateRt.pivot = new Vector2(0f, 0.5f);
+                plateRt.anchoredPosition = new Vector2(8f, 0f);
+                plateRt.sizeDelta = new Vector2(60f, 60f);
+                Image plateImg = plateGO.GetComponent<Image>();
+                plateImg.color = new Color(0.86f, 0.78f, 0.62f, 1f);
+                plateImg.raycastTarget = false;
+            }
 
             // Icono silueta (anclado a la izquierda)
             GameObject iconGO = new GameObject("Icon", typeof(RectTransform), typeof(Image));
@@ -744,23 +764,37 @@ namespace VillaDelChef.UI
             img.sprite = ResolveRecipeIcon(recipe);
             img.enabled = img.sprite != null; // R27: nunca placeholder blanco
             img.preserveAspect = true;
-            img.color = new Color(0.35f, 0.35f, 0.40f, 0.65f);
+            img.color = isExperimentalSecret
+                ? new Color(0.10f, 0.08f, 0.08f, 0.92f)
+                : new Color(0.35f, 0.35f, 0.40f, 0.65f);
 
-            bool isSecret = recipe.discoveryMode != RecipeDiscoveryMode.Automatico;
-            string badge = isSecret 
-                ? "<color=#BB88FF>📜 [Secreto por Descubrir]</color>" 
+            string badge = isSecret
+                ? "<color=#BB88FF>📜 [Secreto por Descubrir]</color>"
                 : "<color=#FF7777>🔒 [Bloqueado por Requisitos]</color>";
 
-            string dishName = !string.IsNullOrEmpty(recipe.recipeName) ? recipe.recipeName : recipe.recipeID;
+            string dishName = isExperimentalSecret
+                ? "???"
+                : (!string.IsNullOrEmpty(recipe.recipeName) ? recipe.recipeName : recipe.recipeID);
 
             GameObject titleGO = new GameObject("Title", typeof(RectTransform), typeof(Text));
             titleGO.transform.SetParent(card.transform, false);
             RectTransform titleRt = titleGO.GetComponent<RectTransform>();
-            titleRt.anchorMin = new Vector2(0f, 0.55f);
-            titleRt.anchorMax = new Vector2(1f, 1f);
-            titleRt.pivot = new Vector2(0f, 1f);
-            titleRt.offsetMin = new Vector2(82f, 0f);
-            titleRt.offsetMax = new Vector2(-14f, -6f);
+            if (isExperimentalSecret)
+            {
+                titleRt.anchorMin = new Vector2(0f, 1f);
+                titleRt.anchorMax = new Vector2(1f, 1f);
+                titleRt.pivot = new Vector2(0f, 1f);
+                titleRt.offsetMin = new Vector2(82f, -40f);
+                titleRt.offsetMax = new Vector2(-14f, -6f);
+            }
+            else
+            {
+                titleRt.anchorMin = new Vector2(0f, 0.55f);
+                titleRt.anchorMax = new Vector2(1f, 1f);
+                titleRt.pivot = new Vector2(0f, 1f);
+                titleRt.offsetMin = new Vector2(82f, 0f);
+                titleRt.offsetMax = new Vector2(-14f, -6f);
+            }
 
             Text titleText = titleGO.GetComponent<Text>();
             titleText.text = $"<color=#CCCCCC>{dishName}</color>  {badge}";
@@ -771,20 +805,33 @@ namespace VillaDelChef.UI
             GameObject clueGO = new GameObject("Clue", typeof(RectTransform), typeof(Text));
             clueGO.transform.SetParent(card.transform, false);
             RectTransform clueRt = clueGO.GetComponent<RectTransform>();
-            clueRt.anchorMin = new Vector2(0f, 0f);
-            clueRt.anchorMax = new Vector2(1f, 0.55f);
-            clueRt.pivot = new Vector2(0f, 0f);
-            clueRt.offsetMin = new Vector2(82f, 6f);
-            clueRt.offsetMax = new Vector2(-14f, 0f);
+            if (isExperimentalSecret)
+            {
+                clueRt.anchorMin = new Vector2(0f, 0f);
+                clueRt.anchorMax = new Vector2(1f, 1f);
+                clueRt.pivot = new Vector2(0f, 0f);
+                clueRt.offsetMin = new Vector2(82f, 8f);
+                clueRt.offsetMax = new Vector2(-14f, -42f);
+            }
+            else
+            {
+                clueRt.anchorMin = new Vector2(0f, 0f);
+                clueRt.anchorMax = new Vector2(1f, 0.55f);
+                clueRt.pivot = new Vector2(0f, 0f);
+                clueRt.offsetMin = new Vector2(82f, 6f);
+                clueRt.offsetMax = new Vector2(-14f, 0f);
+            }
 
             Text clueText = clueGO.GetComponent<Text>();
             string stationLabel = FormatStationName(recipe.requiredStation);
             string hint = $"⭐ Requiere Nivel {Mathf.Max(1, recipe.unlockLevel)} · Estación: {stationLabel}.";
-            if (recipe.discoveryMode == RecipeDiscoveryMode.Experimentacion)
+            if (isExperimentalSecret)
             {
-                hint = $"🧪 Se descubre experimentando en {stationLabel} (Técnica: {recipe.experimentMethod}).";
+                string adivinanza = VillaDelChef.Discovery.PistasExperimento.Adivinanza(recipe);
+                string tecnica = VillaDelChef.Discovery.PistasExperimento.NombreTecnica(recipe.experimentMethod);
+                hint = $"{adivinanza}\nEstación: {stationLabel} · Técnica: {tecnica}";
             }
-            else if (recipe.discoveryMode == RecipeDiscoveryMode.Fragmentos || recipe.discoveryMode == RecipeDiscoveryMode.ExperimentoOFragmentos)
+            else if (recipe.discoveryMode == RecipeDiscoveryMode.Fragmentos)
             {
                 hint = $"📜 Requiere encontrar {recipe.requiredDiscoveryFragments} fragmentos de recetas ocultos en el restaurante.";
             }
@@ -800,6 +847,7 @@ namespace VillaDelChef.UI
             clueText.text = $"<i>{hint}</i>";
             UIFontHelper.ApplyCozyStyle(clueText, 14, new Color(0.80f, 0.78f, 0.72f), true);
             clueText.alignment = TextAnchor.MiddleLeft;
+            clueText.horizontalOverflow = HorizontalWrapMode.Wrap;
             clueText.raycastTarget = false;
         }
 
@@ -807,9 +855,23 @@ namespace VillaDelChef.UI
         {
             switch (station)
             {
+                case StationType.None: return "Cocina general";
+                case StationType.Cocina: return "Cocina a gas";
+                case StationType.Parrilla: return "Parrilla";
+                case StationType.Horno: return "Horno";
+                case StationType.Freidora: return "Freidora";
+                case StationType.Cafetera: return "Cafetera";
                 case StationType.MesaPreparacion: return "Mesa de preparación";
+                case StationType.Refrigerador: return "Refrigerador";
                 case StationType.MesaEntrega: return "Mesa de entrega";
+                case StationType.Fregadero: return "Fregadero";
+                case StationType.Congelador: return "Congelador";
+                case StationType.Microondas: return "Microondas";
                 case StationType.HornoIndustrial: return "Horno industrial";
+                case StationType.Batidora: return "Batidora";
+                case StationType.Juguera: return "Juguera";
+                case StationType.Tostadora: return "Tostadora";
+                case StationType.Hervidor: return "Hervidor";
                 default: return station.ToString();
             }
         }

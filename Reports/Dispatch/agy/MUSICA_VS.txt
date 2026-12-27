@@ -1,0 +1,35 @@
+TAREA: integrar la musica nueva de Chef VS Chef en Villa del Chef (Unity 6000.6, C#). Responde y comenta en espanol simple. El dueno aprobo las de rock; metal y suaves pueden cambiar de contenido pero no de nombre.
+
+REGLAS: no uses git, no borres archivos, no instales nada, no ejecutes Unity ni comandos de consola. No toques arte, escenas, .meta, SaveData.cs, SaveManager.cs, QuestSO.cs, AudioManager.cs, SpotifyRemoteBridge.cs, ni formulas de pelea o ventas. No llames EditorApplication.Exit. Edita SOLO estos archivos:
+ 1. NUEVO Assets/_Projet/Scripts/UI/Multiplayer/MusicaVs.cs
+ 2. Assets/_Projet/Scripts/UI/Multiplayer/Junta3UI.cs
+ 3. Assets/_Projet/Scripts/UI/Multiplayer/Junta3UI.Combate.cs
+ 4. Assets/_Projet/Scripts/UI/Multiplayer/Junta3UI.Pelea.cs
+ 5. Assets/_Projet/Scripts/UI/Multiplayer/EscuelaPelea.cs
+ 6. NUEVO Assets/_Projet/Scripts/Core/Editor/MusicaVsEditModeTests.cs
+Lee primero los archivos 2 a 5 completos y Core/Editor/VsJunta3EditModeTests.cs para copiar el estilo.
+
+ARCHIVOS DE AUDIO YA LISTOS en Resources/Music/VS (se cargan como Music/VS/nombre): rock_1, rock_2, rock_3, metal_1, metal_2, metal_3 (peleas, se repiten sin corte); conecta_1, conecta_2, conecta_3 (suaves, para los tableros, se repiten sin corte); entrada_33, entrada_36, entrada_38, entrada_40 (piano que crece, 8.23 s, termina justo cuando debe caer el golpe de A PELEAR); redoble_rock_2, redoble_rock_3, redoble_metal_2, redoble_metal_3 (menos de 2 s, terminan justo en A PELEAR); ultimos_segundos ya existe y no cambia. El volumen ya viene emparejado: no apliques ganancias propias salvo las que se indican.
+
+QUE DEBE PASAR
+A) Tableros de conectar (Solo conecta 3 y las 2 rondas de tableros del Duelo completo): la ronda N suena con conecta_N. La de la ronda 1 empieza con la presentacion del VS. En las rondas siguientes empieza cuando la ronda parte. 
+B) Pelea: al empezar la presentacion del VS de la pelea suena la entrada del tono de la cancion que viene, colocada para que TERMINE cuando aparece A PELEAR. Pura pelea: desde el inicio de VsPresentacion hasta A PELEAR pasan unos 8.2 s, asi que parte desde el principio. Duelo completo: pasan unos 5.8 s (no hay transformacion), asi que parte en 8.23 - 5.8. Usa constantes con nombre. En el instante exacto en que aparece A PELEAR parte la cancion desde cero y la entrada se corta en 0.05 s.
+C) Pura pelea: asalto 1, 2 y 3 usan la cancion 1, 2 y 3 del grupo. Entre asaltos suena el redoble del asalto que viene, durante el cartel ASALTO N, colocado para terminar en A PELEAR: si el cartel dura menos que el redoble, se parte mas adelante en el clip (inicio = largo - segundos que faltan, minimo 0).
+D) Duelo completo: la pelea es una sola; usa una de las 3 canciones del grupo elegida al azar.
+E) Grupos: rock y metal se alternan de una partida a otra. El primero se elige al azar con una variable estatica en memoria (nada de PlayerPrefs ni partida guardada). Solo avanza en partidas con pelea, y en el Duelo completo solo cuando de verdad se llega a la pelea.
+F) Ultimos 15 segundos: manda la musica de suspenso que ya existe, sin cambios. La cancion se apaga en 0.8 s cuando empieza el suspenso y no vuelve hasta la ronda o asalto siguiente.
+G) Nocaut: la cancion se corta en 0.12 s. Al terminar la partida no vuelve. Con el cartel del resultado final vuelve la musica del restaurante, como ahora.
+H) Desde la presentacion hasta el resultado final la musica del restaurante y la radio quedan calladas todo el tiempo con CallarMusica(true); no deben asomarse entre rondas ni en la cinematica. Hoy Suspenso(quedan) las devuelve cuando deja de tocar: corrige eso para que solo vuelvan en el resultado final o al cerrar. Al cerrar por cualquier camino (SALIR, rival que se va, OnDestroy) deben volver siempre.
+I) Escuela de pelea: suena rock_1 con ganancia 0.55 mientras dura y las musicas del restaurante y la radio quedan calladas; al cerrar vuelven. Mira si la escuela ya calla la musica para no duplicarlo.
+J) Cosmetico: en RomperTableros, cuando entran las dos franjas negras, la barra de puntajes de arriba y el boton SALIR se asoman por debajo. Escondelos junto con los demas _adornos mientras dura la cinematica. La barra de arriba no se usa despues en la pelea; el boton SALIR si debe volver a verse apenas termina la cinematica, y Escape debe seguir funcionando siempre.
+
+COMO HACERLO
+MusicaVs es un MonoBehaviour public sealed en el namespace de Junta3UI, que se agrega al GameObject de Junta3UI o EscuelaPelea. Tiene dos AudioSource propios (cancion con loop y puente sin loop para entradas y redobles), playOnAwake false, spatialBlend 0. En Update: volumen = AudioManager.Instance.musicSource.volume * fundido * ganancia y mute = musicSource.mute (si no hay AudioManager, volumen 1). Los fundidos usan Time.unscaledDeltaTime porque Time.timeScale vale 0 en el VS; si AudioListener.pause es true no avanzan. No crear basura por cuadro. Si falta un clip se sigue en silencio con un solo aviso.
+Metodos publicos sugeridos: Tablero(int ronda), PrepararPelea(int seed o nada), Entrada(int cancion, float segundosQueFaltan), Redoble(int cancion, float segundosQueFaltan), Pelea(int cancion), Apagar(float segundos), y funciones public static puras para probar sin reproducir: NombreCancion(bool metal, int cancion), NombreEntrada(bool metal, int cancion), NombreRedoble(bool metal, int cancion), Desde(float largoClip, float segundosQueFaltan).
+Tonos de entrada: rock 1 usa entrada_38, rock 2 entrada_40, rock 3 entrada_36; metal 1 entrada_36, metal 2 entrada_38, metal 3 entrada_33. Numeros de cancion fuera de 1 a 3 se acotan.
+Precarga: al abrir la partida carga con LoadAudioData los clips que se van a usar, para que no haya tiron en A PELEAR.
+El que llama debe pedir la cancion en la misma linea donde se lanza el cartel A PELEAR dentro de JugarAsalto. No cambies tiempos de carteles ni de la pelea, ni el protocolo de red. No reproduzcas nada si Application.isPlaying es false.
+
+PRUEBAS (MusicaVsEditModeTests, NUnit, igual estilo que las existentes): todos los clips de la lista existen con Resources.Load; canciones entre 45 y 60 s; entradas entre 8.1 y 8.4 s; redobles entre 1.2 y 2 s; nombres por grupo y tono; Desde con falta mayor, igual y menor que el largo; acotado de numeros. Las pruebas solo ven miembros public.
+
+AL TERMINAR: resume en espanol que cambiaste por archivo, con el lugar exacto donde se llama a cada sonido, y cualquier duda. Revisa que compile leyendo de nuevo: nada de miembros inexistentes, usings que falten, ni yield dentro de metodos que no son corrutinas.

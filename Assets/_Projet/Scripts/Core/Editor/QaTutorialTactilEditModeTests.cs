@@ -85,6 +85,7 @@ namespace VillaDelChef.EditorTests
         [TearDown]
         public void TearDown()
         {
+            EntradaActual.Fija = null;
             MobileTouchControlsUI.simulateMobileInEditor = previousSimulateMobile;
             CityAccessConfig.ClearOverrideForTests();
 
@@ -170,9 +171,16 @@ namespace VillaDelChef.EditorTests
             var tm = CreateTutorialManager(out _, out _);
             var ui = CreateTutorialUI(1080f, 1920f);
 
-            // Móvil: joystick/tocar/botón de acción, nunca "pulsa E" ni atajos de teclado/gamepad
+            // Móvil: círculo de movimiento / tocar / botón "¿DÓNDE?" en acción, nunca "pulsa E" ni atajos de teclado/gamepad
             MobileTouchControlsUI.simulateMobileInEditor = true;
-            for (var step = TutorialStep.HarvestFirstCrop; step < TutorialStep.Completed; step++)
+            EntradaActual.Fija = TipoEntrada.Pantalla;
+            var prevTouch = MobileTouchControlsUI.Instance;
+            var touchGO = TrackGO(new GameObject("QA_TouchControls"));
+            var touchCtrl = touchGO.AddComponent<MobileTouchControlsUI>();
+            SetStatic(typeof(MobileTouchControlsUI), "Instance", touchCtrl);
+            try
+            {
+            for (var step = TutorialStep.Bienvenida; step < TutorialStep.Completed; step++)
             {
                 string msg = tm.GetMessageForStep(step);
                 Assert.IsFalse(string.IsNullOrWhiteSpace(msg), step.ToString());
@@ -180,40 +188,62 @@ namespace VillaDelChef.EditorTests
                 Assert.AreEqual(msg, ui.instructionText.text);
                 StringAssert.DoesNotContain("pulsa E", msg);
                 StringAssert.DoesNotContain("WASD", msg);
+                StringAssert.DoesNotContain("W, A, S, D", msg);
                 StringAssert.DoesNotContain("haz clic", msg.ToLowerInvariant());
-                StringAssert.DoesNotContain("N / X", ui.nextButton.GetComponentInChildren<Text>().text);
-                StringAssert.DoesNotContain("Enter / A", ui.nextButton.GetComponentInChildren<Text>().text);
-                StringAssert.DoesNotContain("Retroceso / LB", ui.skipButtonText.text);
+                bool isAckStep = step == TutorialStep.Bienvenida || step == TutorialStep.ExplainQuestsAndFinish;
+                Assert.AreEqual(isAckStep, ui.nextButton.gameObject.activeSelf, step.ToString());
+                Assert.AreEqual(!isAckStep, ui.whereButton.gameObject.activeSelf, step.ToString());
+                StringAssert.DoesNotContain("Retroceso", ui.skipButtonText.text);
+                StringAssert.DoesNotContain("LB", ui.skipButtonText.text);
             }
-            StringAssert.Contains("joystick", tm.GetMessageForStep(TutorialStep.CookFirstDish));
-            StringAssert.Contains("toca", tm.GetMessageForStep(TutorialStep.CookFirstDish).ToLowerInvariant());
-            StringAssert.Contains("joystick", tm.GetMessageForStep(TutorialStep.ServeCustomer));
+            StringAssert.Contains("círculo", tm.GetMessageForStep(TutorialStep.Moverse).ToLowerInvariant());
+            StringAssert.Contains("toca", tm.GetMessageForStep(TutorialStep.AbrirRestaurante).ToLowerInvariant());
             StringAssert.Contains("toca", tm.GetMessageForStep(TutorialStep.ServeCustomer).ToLowerInvariant());
+            }
+            finally
+            {
+                SetStatic(typeof(MobileTouchControlsUI), "Instance", prevTouch);
+            }
 
-            // PC: clic/WASD/E y atajos de teclado/gamepad, sin pedir "toca"
+            // PC: clic / W, A, S, D / P y atajos de teclado/gamepad, sin pedir "círculo"
             MobileTouchControlsUI.simulateMobileInEditor = false;
-            string pcCook = tm.GetMessageForStep(TutorialStep.CookFirstDish);
-            string pcServe = tm.GetMessageForStep(TutorialStep.ServeCustomer);
-            StringAssert.Contains("pulsa E", pcCook);
-            StringAssert.Contains("haz clic", pcCook.ToLowerInvariant());
-            StringAssert.DoesNotContain("toca", pcCook.ToLowerInvariant());
-            StringAssert.Contains("pulsa E", pcServe);
-            StringAssert.Contains("haz clic", pcServe.ToLowerInvariant());
-            StringAssert.DoesNotContain("toca", pcServe.ToLowerInvariant());
+            EntradaActual.Fija = TipoEntrada.Teclado;
+            string pcMove = tm.GetMessageForStep(TutorialStep.Moverse);
+            string pcOpen = tm.GetMessageForStep(TutorialStep.AbrirRestaurante);
+            string pcPhone = tm.GetMessageForStep(TutorialStep.ComprarIngredientes);
+            StringAssert.Contains("W, A, S, D", pcMove);
+            StringAssert.Contains("haz clic", pcOpen.ToLowerInvariant());
+            StringAssert.DoesNotContain("toca", pcOpen.ToLowerInvariant());
+            StringAssert.Contains("P", pcPhone);
 
-            ui.ShowStep(TutorialStep.ServeCustomer, pcServe);
-            Assert.AreEqual(pcServe, ui.instructionText.text);
-            ui.ShowStep(TutorialStep.CookFirstDish, pcCook);
-            Assert.AreEqual(pcCook, ui.instructionText.text);
-            StringAssert.Contains("N / X", ui.nextButton.GetComponentInChildren<Text>().text);
-            StringAssert.Contains("Retroceso / LB", ui.skipButtonText.text);
+            ui.ShowStep(TutorialStep.Moverse, pcMove);
+            Assert.AreEqual(pcMove, ui.instructionText.text);
+            Assert.IsTrue(ui.whereButton.gameObject.activeSelf);
+            StringAssert.Contains("Retroceso", ui.skipButtonText.text);
+            StringAssert.DoesNotContain("LB", ui.skipButtonText.text);
+
+            EntradaActual.Fija = TipoEntrada.Mando;
+            ui.ShowStep(TutorialStep.Moverse, tm.GetMessageForStep(TutorialStep.Moverse));
+            StringAssert.Contains("LB", ui.skipButtonText.text);
+            StringAssert.DoesNotContain("Retroceso", ui.skipButtonText.text);
+
+            EntradaActual.Fija = TipoEntrada.Pantalla;
+            ui.ShowStep(TutorialStep.Moverse, tm.GetMessageForStep(TutorialStep.Moverse));
+            Assert.AreEqual("Saltar", ui.skipButtonText.text);
+
+            EntradaActual.Fija = TipoEntrada.Teclado;
             ui.ShowStep(TutorialStep.ExplainQuestsAndFinish, tm.GetMessageForStep(TutorialStep.ExplainQuestsAndFinish));
-            StringAssert.Contains("Enter / A", ui.nextButton.GetComponentInChildren<Text>().text);
+            Assert.IsTrue(ui.nextButton.gameObject.activeSelf);
+            Assert.AreEqual("¡A COCINAR!", ui.nextButton.GetComponentInChildren<Text>().text);
         }
 
         [Test]
         public void TutorialTargetIndicator_PointsToOpenCloseButton_WithIgnoreLayout()
         {
+            var tm = CreateTutorialManager(out _, out _);
+            tm.isTutorialActive = true;
+            tm.currentStep = TutorialStep.ServeCustomer;
+
             var indGO = TrackGO(new GameObject("QA_Indicator"));
             var indicator = indGO.AddComponent<TutorialTargetIndicator>();
             InvokeMethod(indicator, "Awake");
@@ -250,50 +280,46 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void PrecompletedActions_DoNotSoftlockSubsequentSteps()
         {
-            // Caso 1: cocinó y sirvió antes de completar el paso 0
+            // Caso 1: cocinar, servir o comprar antes de tiempo no debe sacar de Moverse ni saltar pasos
             var tm = CreateTutorialManager(out _, out var invMgr);
+            tm.NextStepFromButton();
+            Assert.AreEqual(TutorialStep.Moverse, tm.currentStep);
+
             var dish = TrackAsset(ScriptableObject.CreateInstance<RecipeSO>());
             dish.recipeID = "rec_pre_dish";
             dish.outputIngredient = null;
 
             GameEvents.TriggerCookingStarted(null, dish);
             GameEvents.TriggerCustomerServed(null, true);
-            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tm.currentStep);
-
             invMgr.AddItem("ing_tomate", 1);
             GameEvents.TriggerPhoneShopDelivered("ing_tomate", 1);
-            Assert.AreEqual(TutorialStep.ExplainMarketAndFarming, tm.currentStep,
-                "Si ya cocinó y cobró antes de completar el paso 0, no debe quedar atrapado en CookFirstDish ni ServeCustomer.");
+            Assert.AreEqual(TutorialStep.Moverse, tm.currentStep);
+
+            // Al llegar a ComprarIngredientes, una entrega nueva sí avanza a ExplainQuestsAndFinish
+            tm.AdvanceStep(TutorialStep.ComprarIngredientes);
+            invMgr.AddItem("ing_cebolla", 1);
+            GameEvents.TriggerPhoneShopDelivered("ing_cebolla", 1);
+            Assert.AreEqual(TutorialStep.ExplainQuestsAndFinish, tm.currentStep,
+                "En ComprarIngredientes, la entrega del teléfono debe avanzar a ExplainQuestsAndFinish.");
         }
 
         [Test]
         public void PreexistingCookingStation_AdvancesPastCookFirstDish()
         {
-            var tm = CreateTutorialManager(out _, out var invMgr);
-            var dish = TrackAsset(ScriptableObject.CreateInstance<RecipeSO>());
-            dish.recipeID = "rec_station_dish";
-            dish.outputIngredient = null;
+            // Si ya hay plato cocinando o listo/quemado, PasoDelServicio salta directo a RetirarPlato
+            Assert.AreEqual(TutorialStep.RetirarPlato, TutorialManager.PasoDelServicio(new EstadoServicio
+            {
+                abierto = true,
+                clienteEsperaPlato = true,
+                platoListoOQuemado = true
+            }), "Si ya hay un plato listo o quemado en la estación, no debe pedir cocinar otra vez.");
 
-            var stationGO = TrackGO(new GameObject("QA_CookingStation"));
-            var station = stationGO.AddComponent<CookingStation>();
-            station.currentState = StationState.DishReady;
-            station.currentRecipe = dish;
-            if (!CookingStation.allActiveStations.Contains(station))
+            Assert.AreEqual(TutorialStep.RetirarPlato, TutorialManager.PasoDelServicio(new EstadoServicio
             {
-                CookingStation.allActiveStations.Add(station);
-            }
-
-            try
-            {
-                invMgr.AddItem("ing_tomate", 1);
-                GameEvents.TriggerPhoneShopDelivered("ing_tomate", 1);
-                Assert.AreEqual(TutorialStep.ServeCustomer, tm.currentStep,
-                    "Si ya hay un plato listo o cocinándose en la estación, no debe pedir cocinar otra vez.");
-            }
-            finally
-            {
-                CookingStation.allActiveStations.Remove(station);
-            }
+                abierto = true,
+                clienteEsperaPlato = true,
+                platoCocinando = true
+            }), "Si ya se está cocinando el plato, debe pasar a RetirarPlato.");
         }
 
         [Test]
@@ -307,10 +333,13 @@ namespace VillaDelChef.EditorTests
             Assert.IsFalse(ui.innerParchment.raycastTarget, "El pergamino no debe bloquear toques (R20).");
             Assert.IsFalse(ui.panelBackground.raycastTarget, "El marco no debe bloquear toques (R20).");
             Assert.IsTrue(ui.nextButton.GetComponent<Image>().raycastTarget, "Siguiente debe recibir toques.");
+            Assert.IsTrue(ui.whereButton.GetComponent<Image>().raycastTarget, "¿DÓNDE? debe recibir toques.");
             Assert.IsTrue(ui.skipButton.GetComponent<Image>().raycastTarget, "Saltar debe recibir toques.");
 
             ui.nextButton.onClick.Invoke();
-            Assert.AreEqual(TutorialStep.CookFirstDish, tm.currentStep, "El toque en Siguiente debe avanzar el paso.");
+            Assert.AreEqual(TutorialStep.Moverse, tm.currentStep, "El toque en Siguiente debe avanzar de Bienvenida a Moverse.");
+            Assert.IsFalse(ui.nextButton.gameObject.activeSelf, "En pasos de acción no debe mostrarse Siguiente.");
+            Assert.IsTrue(ui.whereButton.gameObject.activeSelf, "En pasos de acción debe mostrarse ¿DÓNDE?.");
 
             ui.skipButton.onClick.Invoke();
             Assert.IsTrue(tm.isTutorialActive, "El primer toque en Saltar pide confirmación.");

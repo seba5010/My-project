@@ -1,0 +1,267 @@
+{
+ "id": "liceo_talleres",
+ "nombre": "Liceo El Despertar: patio de talleres",
+ "anchoPx": 864,
+ "altoPx": 640,
+ "fondo": "Interiores/liceo_talleres_fondo",
+ "entradaX": 432,
+ "entradaY": 40,
+ "salida": {
+  "x": 0,
+  "y": 640,
+  "ancho": 0,
+  "alto": 0
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 384,
+   "ancho": 864,
+   "alto": 256
+  },
+  {
+   "x": 0,
+   "y": 52,
+   "ancho": 134,
+   "alto": 588
+  },
+  {
+   "x": 730,
+   "y": 52,
+   "ancho": 134,
+   "alto": 588
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 366,
+   "alto": 48
+  },
+  {
+   "x": 498,
+   "y": 0,
+   "ancho": 366,
+   "alto": 48
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 404,
+   "alto": 18
+  },
+  {
+   "x": 460,
+   "y": 0,
+   "ancho": 404,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/liceo_talleres_auto",
+   "x": 150,
+   "pieY": 278,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 12,
+    "y": 0,
+    "ancho": 93,
+    "alto": 26
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_talleres_neumaticos",
+   "x": 270,
+   "pieY": 336,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 34,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_talleres_motor",
+   "x": 322,
+   "pieY": 278,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 12,
+    "y": 0,
+    "ancho": 47,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_talleres_banco",
+   "x": 506,
+   "pieY": 254,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 108,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_talleres_huerto",
+   "x": 600,
+   "pieY": 324,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 102,
+    "alto": 22
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_talleres_carretilla",
+   "x": 646,
+   "pieY": 254,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 18,
+    "y": 0,
+    "ancho": 49,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_talleres_neumaticos",
+   "x": 420,
+   "pieY": 164,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 34,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_talleres_bicis",
+   "x": 596,
+   "pieY": 114,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 95,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_talleres_arbol",
+   "x": 60,
+   "pieY": 16,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 76,
+    "y": 0,
+    "ancho": 19,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_talleres_arbol2",
+   "x": 190,
+   "pieY": 14,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 71,
+    "y": 0,
+    "ancho": 19,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_talleres_arbol",
+   "x": 634,
+   "pieY": 16,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 76,
+    "y": 0,
+    "ancho": 19,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_talleres_basureros",
+   "x": 190,
+   "pieY": 176,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 52,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_talleres_escano",
+   "x": 280,
+   "pieY": 158,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 74,
+    "alto": 12
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "profesor_taller",
+   "x": 300,
+   "pieY": 318,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "profesor",
+   "x": 300,
+   "y": 298,
+   "radio": 36,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "Primero se escucha el motor. Después se le echa la culpa a la batería."
+  },
+  {
+   "id": "auto",
+   "x": 208,
+   "y": 264,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "El auto del director. Entró por un ruidito en marzo."
+  },
+  {
+   "id": "huerto",
+   "x": 655,
+   "y": 310,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Los de Agropecuaria cosechan las lechugas. A veces alguien las cosecha antes."
+  }
+ ],
+ "pasos": [
+  {
+   "id": "cancha",
+   "x": 432,
+   "y": 16,
+   "radio": 26,
+   "destino": "liceo_cancha",
+   "destinoPaso": "patio2",
+   "texto": "Volver a la cancha",
+   "llegadaX": 432,
+   "llegadaY": 44
+  }
+ ]
+}

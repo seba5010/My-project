@@ -144,8 +144,12 @@ namespace VillaDelChef.UI
         {
             bool unlocked = mgr.IsExpansionUnlocked(exp.expansionID);
             bool canBuy = mgr.CanUnlockExpansion(exp, out string reason);
+            int currentCoins = EconomyManager.Instance != null ? EconomyManager.Instance.Coins : 0;
+            int coinsAfter = currentCoins - exp.costGold;
+            int comprometido = Presupuesto.Comprometido;
+            bool showBudgetWarning = !unlocked && canBuy && coinsAfter >= 0 && coinsAfter < comprometido;
 
-            RectTransform card = AddCard("ExpansionCard_" + exp.expansionID, 188, unlocked ? ExpansionUnlockedBg : ExpansionCardBg);
+            RectTransform card = AddCard("ExpansionCard_" + exp.expansionID, showBudgetWarning ? 224 : 188, unlocked ? ExpansionUnlockedBg : ExpansionCardBg);
             HorizontalLayoutGroup hlg = card.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.childAlignment = TextAnchor.MiddleLeft;
             hlg.childControlWidth = true;
@@ -178,6 +182,13 @@ namespace VillaDelChef.UI
             AddLabel(col, reqLine, 15, TextAnchor.MiddleLeft, DarkText, false, 22);
 
             if (unlocked) return;
+
+            if (showBudgetWarning)
+            {
+                FitLabel(AddLabel(col,
+                    $"Después de pagar te quedan {ChileanCurrency.Format(coinsAfter)} y te vienen cuentas por {ChileanCurrency.Format(comprometido)}.",
+                    14, TextAnchor.MiddleLeft, new Color(0.72f, 0.24f, 0.08f, 1f), false, 34), 14);
+            }
 
             RectTransform btn = NewUIObject("BuyExpansionBtn", col).GetComponent<RectTransform>();
             LayoutElement ble = btn.gameObject.AddComponent<LayoutElement>();

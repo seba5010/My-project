@@ -1,0 +1,14 @@
+MUY IMPORTANTE: trabajas solo leyendo y editando archivos. La consola esta PROHIBIDA: no ejecutes comandos, ni git, ni Unity, ni instales nada. No borres archivos. No toques arte, .meta, escenas, QuestSO.cs, SaveData.cs ni SaveManager.cs.
+
+ENCARGO: que ninguna fachada de la ciudad quede parada sobre una franja de tierra cafe frente a la vereda.
+
+Que se ve hoy: en las fotos de la ciudad (Reports/QA_Capturas/secciones/cerca_-53_66.png y cerca_14_65.png) entre el pie de las fachadas y la vereda gris asoma una franja de tierra de media a una casilla. Es el suelo base de tierra (Tilemap_GroundBase, elquiEarthTile) que se ve porque el dibujo de la fachada termina un poco antes de la vereda. En la calle real el edificio llega hasta el pavimento.
+
+QUE HACER
+1. En Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilder.VicunaCity2026.cs, donde se arma Tilemap_GroundBase: la casilla de manzana que toca una vereda (vecina en las 4 direcciones de una casilla de vereda, dentro de la manzana, que no sea calle ni vereda ni agua ni sendero ni plaza) usa el mismo cemento gris de las veredas (floor_cement_vicuna) en vez de tierra. Si hay fachadas de puntos de interes cuyo pie queda a 2 casillas de la vereda, cubre tambien esa segunda casilla SOLO bajo y frente a esas fachadas.
+2. No cambies los patios con tierra: los pinta Tilemap_TierraPatios por encima y deben quedar igual. No cambies zonas rurales ni las afueras: solo dentro de las manzanas del centro (CiudadSecciones.LimitesCentro).
+3. No cambies posiciones de edificios, colisiones ni el orden de capas.
+4. Agrega UNA prueba en VicunaCity2026EditModeTests.cs: toda casilla de manzana pegada a una vereda dentro de LimitesCentro que no tenga tierra de patio encima, tiene en el suelo base el cemento gris y no tierra. Sigue el patron de las pruebas que ya existen.
+5. Revisa si alguna prueba existente exige tierra en esas casillas y ajustala solo si contradice esta decision.
+
+No uses Object.GetInstanceID (no compila en esta version). Codigo simple y corto. Agrega una entrada breve al final de Assets/_Projet/Documentation/AI_SESSION_LOG.md. Al final di que cambiaste, con archivo y linea.

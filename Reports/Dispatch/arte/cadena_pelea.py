@@ -6,19 +6,21 @@ negros = 'diego_serena sebas camilo mario conny seba andrea reinaldo jerry juan 
 TODOS = [i + '_negro' for i in negros] + [i + '_blanco' for i in negros]
 existe = lambda n: any(os.path.exists(f'{H}{n}{e}') for e in ('.jpg', '.png'))
 hay = lambda q, k: any(os.path.exists(f'{H}{q}_{k}{e}') for e in ('.jpg', '.png'))
+def rechazada(f):
+    b = open(f, 'rb').read(); return any(open(r, 'rb').read() == b for r in glob.glob(D + 'rechazados/*.[jp][pn]g'))
 def juntar():
     n = 0
     for f in glob.glob(D + 'INDICE_L*.md'):
         for l in open(f, encoding='utf-8', errors='replace'):
             m = re.match(r'\W*(\w+_(?:negro|blanco))_([12])\W*\|\W*([A-Za-z]:[^|`]+?\.(?:jpg|png|jpeg))', l.strip())
-            if m and not hay(m[1], m[2]) and os.path.exists(m[3]): shutil.copy(m[3], f'{H}{m[1]}_{m[2]}{os.path.splitext(m[3])[1]}'); n += 1
+            if m and not hay(m[1], m[2]) and os.path.exists(m[3]) and not rechazada(m[3]): shutil.copy(m[3], f'{H}{m[1]}_{m[2]}{os.path.splitext(m[3])[1]}'); n += 1
     return n
 def juntar_pasos():
     n = 0
     for f in glob.glob(D + 'INDICE_L*.md'):
         for l in open(f, encoding='utf-8', errors='replace'):
             m = re.match(r'\W*(\w+_paso)\W*\|\W*([A-Za-z]:[^|`]+?\.(?:jpg|png|jpeg))', l.strip())
-            if m and not existe(m[1]) and os.path.exists(m[2]): shutil.copy(m[2], H + m[1] + os.path.splitext(m[2])[1]); n += 1
+            if m and not existe(m[1]) and os.path.exists(m[2]) and not rechazada(m[2]): shutil.copy(m[2], H + m[1] + os.path.splitext(m[2])[1]); n += 1
     return n
 def di(*a): print(time.strftime('%H:%M'), *a, flush=True)
 def espera(n):
@@ -34,13 +36,11 @@ for v in range(int(sys.argv[1]), 80):
     if not glob.glob(D + 'guia/poses_3.*'): pasos = [p for p in pasos if p == 'camilo_paso']
     if not faltan and not pasos: di('COMPLETO'); break
     # Pedidos por el dueño, en este orden: van antes que el resto.
-    pri = [q for q in ('diego_serena_negro', 'sebas_negro', 'mario_negro', 'belial_negro') if q in faltan]
+    pri = [q for q in ('diego_serena_negro', 'sebas_negro', 'mario_negro', 'alex_negro', 'maty_hermano_negro', 'belial_negro', 'rafa_negro', 'carlos_negro', 'tori_negro', 'zack_negro', 'millaray_negro') if q in faltan]
     # Orden del dueño (2026-12-25): primero todos con el uniforme negro, después caminar y al final el blanco.
     oscuros = [q for q in faltan if q.endswith('_negro')]
-    lote = pri or oscuros[:5] or pasos[:5] or faltan[:5]; n = f'L{v}'; di(n, *lote)
+    lote = (pri + [q for q in oscuros if q not in pri])[:3] or pasos[:3] or faltan[:3]; n = f'L{v}'; di(n, *lote)
     subprocess.run([PY, 'Reports/Dispatch/arte/lote_pelea.py', n, *lote], check=True)
-    medias = [f'De {q} genera SOLO la imagen {1 if hay(q, 2) else 2}; la otra ya está aprobada en pelea_arte/hojas: pásala como referencia para que cara, pelo y ropa queden iguales.' for q in lote if q in TODOS and hay(q, 1) != hay(q, 2)]
-    if medias: open(f'Reports/Dispatch/agy/PELEA_{n}.txt', 'a', encoding='utf-8').write('\n'.join(medias) + '\n')
     subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'Reports/Dispatch/agy/run.ps1', '-name', 'PELEA_' + n], stdout=open(f'D:/tmp_render_vdc/agy_{n}.out', 'w'), stderr=subprocess.STDOUT)
     k = juntar() + juntar_pasos(); di(n, 'juntadas', k); vacias = 0 if k else vacias + 1
     if vacias >= 14: di('SIN AVANCE'); break

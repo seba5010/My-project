@@ -63,18 +63,20 @@ namespace VillaDelChef.UI.Multiplayer
     }
 
     /// <summary>
-    /// Controles de la pelea: teclado, mando y pad táctil. El pad y los botones solo se ven en pantallas táctiles;
-    /// en el computador se muestra la ayuda de teclas, o la del mando si hay uno conectado.
+    /// Controles de la pelea: teclado, mando y pad táctil. Se muestra solo lo que se está usando: el pad y los botones
+    /// al tocar la pantalla, la ayuda de teclas con el teclado y la del mando con el mando.
     /// </summary>
     public sealed class ControlesPelea
     {
         /// <summary>La revisión automática lo activa para sacar capturas del pad en el computador.</summary>
-        internal static bool MostrarTactil;
-        internal static bool EsTactil => MobileTouchControlsUI.IsMobilePlatform() || MostrarTactil;
+        internal static bool MostrarTactil { set => EntradaActual.Fija = value ? TipoEntrada.Pantalla : (TipoEntrada?)null; }
+        internal static bool EsTactil => EntradaActual.EsPantalla;
 
         private PadPelea _pad;
         private BotonPelea _salto, _puno, _patada, _defensa;
         private readonly GameObject _raiz;
+        private readonly RectTransform[] _vistas = new RectTransform[3]; // una por tipo de entrada, armada al usarla
+        private bool _mostrarCombos = true;
         private bool _arribaAntes, _saltar, _pegar, _patear, _correr;
         private int _ladoAntes, _ultimoLado;
         private float _ultimoToque = -9f;
@@ -83,23 +85,41 @@ namespace VillaDelChef.UI.Multiplayer
         {
             _raiz = new GameObject("Controles", typeof(RectTransform));
             _raiz.transform.SetParent(padre, false);
-            var rt = (RectTransform)_raiz.transform;
-            Junta3UI.Estirar(rt);
-            if (EsTactil) CrearPad(rt);
-            else CrearAyuda(rt);
+            Junta3UI.Estirar((RectTransform)_raiz.transform);
+            MostrarLaQueSeUsa();
+        }
+
+        private void MostrarLaQueSeUsa()
+        {
+            int usa = (int)EntradaActual.Tipo;
+            if (_vistas[usa] == null)
+            {
+                _vistas[usa] = new GameObject(EntradaActual.Tipo.ToString(), typeof(RectTransform)).GetComponent<RectTransform>();
+                _vistas[usa].SetParent(_raiz.transform, false);
+                Junta3UI.Estirar(_vistas[usa]);
+                if (EsTactil) CrearPad(_vistas[usa]);
+                else CrearAyuda(_vistas[usa], EntradaActual.Tipo == TipoEntrada.Mando);
+            }
+            for (int i = 0; i < _vistas.Length; i++)
+            {
+                if (_vistas[i] == null) continue;
+                if (_vistas[i].gameObject.activeSelf != (i == usa)) _vistas[i].gameObject.SetActive(i == usa);
+                var combos = _vistas[i].Find("Combos");
+                if (combos != null && combos.gameObject.activeSelf != _mostrarCombos) combos.gameObject.SetActive(_mostrarCombos);
+            }
         }
 
         public void Mostrar(bool visible) => _raiz.SetActive(visible);
 
-        private static bool HayMando
+        /// <summary>Oculta o muestra la línea inferior de combos sin alterar las reglas de pelea normal.</summary>
+        public void MostrarLineaCombos(bool visible)
         {
-            get
+            _mostrarCombos = visible;
+            for (int i = 0; i < _vistas.Length; i++)
             {
-#if ENABLE_INPUT_SYSTEM
-                return UnityEngine.InputSystem.Gamepad.current != null;
-#else
-                return false;
-#endif
+                if (_vistas[i] == null) continue;
+                var combos = _vistas[i].Find("Combos");
+                if (combos != null && combos.gameObject.activeSelf != visible) combos.gameObject.SetActive(visible);
             }
         }
 
@@ -114,7 +134,8 @@ namespace VillaDelChef.UI.Multiplayer
             _patada = Redondo(raiz, "BotonPatada", "PATADA", "boton_patada", new Vector2(-200f, 270f), 190f);
             _defensa = Redondo(raiz, "BotonDefensa", "DEFENSA", "boton_defensa", new Vector2(-400f, 380f), 165f);
             _salto = Redondo(raiz, "BotonSalto", "SALTO", "boton_salto", new Vector2(-190f, 88f), 165f);
-            CrearCombos(raiz, new Vector2(-40f, -506f), "PUÑO PUÑO PATADA   ·   ABAJO + PUÑO: gancho   ·   ABAJO + PATADA: barrida");
+            var combosPad = CrearCombos(raiz, new Vector2(-40f, 34f), "PUÑO PUÑO PATADA   ·   ABAJO + PUÑO: gancho   ·   ABAJO + PATADA: barrida").rectTransform;
+            combosPad.anchorMin = combosPad.anchorMax = new Vector2(0.5f, 0f);
         }
 
         private static BotonPelea Redondo(RectTransform raiz, string nombre, string rotulo, string dibujo, Vector2 lugar, float medida)
@@ -133,12 +154,12 @@ namespace VillaDelChef.UI.Multiplayer
             rt.anchoredPosition = lugar;
         }
 
-        private static void CrearAyuda(RectTransform raiz)
+        private static void CrearAyuda(RectTransform raiz, bool conMando)
         {
-            string[] teclas = HayMando
+            string[] teclas = conMando
                 ? new[] { "PALANCA", "Mover", "A", "Saltar", "X", "Puño", "B", "Patada", "ABAJO", "Agacharse", "RB", "Defensa" }
                 : new[] { "A  D", "Mover", "W", "Saltar", "S", "Agacharse", "J", "Puño", "K", "Patada", "L", "Defensa" };
-            CrearCombos(raiz, new Vector2(0f, -426f), HayMando
+            CrearCombos(raiz, new Vector2(0f, -426f), conMando
                 ? "COMBOS   X X X   ·   X X B   ·   X X ABAJO+X  A  B   ·   ABAJO+B barrida   ·   dos veces al lado: correr"
                 : "COMBOS   J J J   ·   J J K   ·   J J S+J  W  K   ·   S+K barrida   ·   dos veces A o D: correr");
             float x = -(teclas.Length / 2 - 1) * 130f;
@@ -151,15 +172,17 @@ namespace VillaDelChef.UI.Multiplayer
             }
         }
 
-        private static void CrearCombos(RectTransform raiz, Vector2 lugar, string texto)
+        private static Text CrearCombos(RectTransform raiz, Vector2 lugar, string texto)
         {
             var linea = Junta3UI.Texto("Combos", raiz, texto, 26, new Color(1f, 0.88f, 0.55f), lugar, new Vector2(1500f, 44f));
             Junta3UI.Contorno(linea, 3f);
+            return linea;
         }
 
         /// <summary>Se llama una vez por cuadro. Las pulsaciones quedan guardadas hasta que <see cref="Tomar"/> las use.</summary>
         public ControlPelea Leer()
         {
+            MostrarLaQueSeUsa();
             float x = 0f;
             bool arriba = false, abajo = Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow), defensa = false;
             if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) x -= 1f;
@@ -208,5 +231,32 @@ namespace VillaDelChef.UI.Multiplayer
 
         /// <summary>El paso de la pelea ya usó las pulsaciones guardadas.</summary>
         public void Tomar() => _saltar = _pegar = _patear = _correr = false;
+
+        /// <summary>Hace latir y brillar el botón táctil que corresponde a la lección actual.</summary>
+        internal void ResaltarTactil(string objetivo, float tiempo)
+        {
+            if (!EsTactil) return;
+            float pulso = 1f + 0.13f * Mathf.Abs(Mathf.Sin(tiempo * 7f));
+            Color brillo = Color.Lerp(Color.white, new Color(1f, 0.92f, 0.42f), 0.5f + 0.5f * Mathf.Sin(tiempo * 7f));
+            MarcarBoton(_puno, objetivo == "boton_puno", pulso, brillo);
+            MarcarBoton(_patada, objetivo == "boton_patada", pulso, brillo);
+            MarcarBoton(_salto, objetivo == "boton_salto", pulso, brillo);
+            MarcarBoton(_defensa, objetivo == "boton_defensa", pulso, brillo);
+            if (_pad != null)
+            {
+                var img = _pad.GetComponent<Image>();
+                bool activo = objetivo == "pad";
+                if (img != null) img.color = activo ? brillo : new Color(1f, 1f, 1f, 0.9f);
+                _pad.transform.localScale = Vector3.one * (activo ? 1f + 0.06f * Mathf.Abs(Mathf.Sin(tiempo * 7f)) : 1f);
+            }
+        }
+
+        private static void MarcarBoton(BotonPelea b, bool activo, float pulso, Color brillo)
+        {
+            if (b == null) return;
+            var img = b.GetComponent<Image>();
+            if (img != null) img.color = activo ? brillo : Color.white;
+            if (!b.Apretado) b.transform.localScale = Vector3.one * (activo ? pulso : 1f);
+        }
     }
 }

@@ -1,0 +1,365 @@
+{
+ "id": "cafeteria_aroma",
+ "nombre": "Cafetería El Aroma Copuchento",
+ "anchoPx": 576,
+ "altoPx": 400,
+ "fondo": "Interiores/cafeteria_aroma_fondo",
+ "entradaX": 288,
+ "entradaY": 34,
+ "salida": {
+  "x": 262,
+  "y": 0,
+  "ancho": 52,
+  "alto": 14
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 262,
+   "ancho": 576,
+   "alto": 138
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 400
+  },
+  {
+   "x": 568,
+   "y": 0,
+   "ancho": 8,
+   "alto": 400
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 260,
+   "alto": 18
+  },
+  {
+   "x": 316,
+   "y": 0,
+   "ancho": 260,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/cafeteria_aroma_vitrina",
+   "x": 196,
+   "pieY": 196,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 150,
+    "alto": 28
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_banca",
+   "x": 430,
+   "pieY": 224,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 118,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_palma",
+   "x": 356,
+   "pieY": 230,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_ramas",
+   "x": 10,
+   "pieY": 28,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 27,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_palma",
+   "x": 528,
+   "pieY": 16,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_silla_este",
+   "x": 414,
+   "pieY": 165,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_silla_oeste",
+   "x": 492,
+   "pieY": 165,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_mesa_v0",
+   "x": 438,
+   "pieY": 162,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 43,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_silla_norte",
+   "x": 454,
+   "pieY": 144,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_silla_este",
+   "x": 36,
+   "pieY": 171,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_silla_oeste",
+   "x": 114,
+   "pieY": 171,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_mesa_v1",
+   "x": 60,
+   "pieY": 168,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 43,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_silla_norte",
+   "x": 76,
+   "pieY": 150,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_silla_este",
+   "x": 376,
+   "pieY": 73,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_silla_oeste",
+   "x": 454,
+   "pieY": 73,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_mesa_v1",
+   "x": 400,
+   "pieY": 70,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 43,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_silla_norte",
+   "x": 416,
+   "pieY": 52,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_silla_este",
+   "x": 172,
+   "pieY": 103,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_silla_oeste",
+   "x": 250,
+   "pieY": 103,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_mesa_v0",
+   "x": 196,
+   "pieY": 100,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 43,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_silla_norte",
+   "x": 212,
+   "pieY": 82,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_mesa_t",
+   "x": 66,
+   "pieY": 68,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 58,
+    "alto": 25
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_silla_este",
+   "x": 40,
+   "pieY": 71,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafeteria_aroma_silla_oeste",
+   "x": 130,
+   "pieY": 71,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "garzona",
+   "x": 250,
+   "pieY": 230,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "caja",
+   "x": 318,
+   "y": 182,
+   "radio": 30,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "Siéntese, que le tengo una copucha fresquita. ¿Con torta?"
+  },
+  {
+   "id": "pizarra",
+   "x": 270,
+   "y": 250,
+   "radio": 26,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "COPUCHA DEL DÍA: dicen que el alcalde pide la torta sin azúcar y después repite."
+  }
+ ]
+}

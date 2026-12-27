@@ -143,7 +143,7 @@ namespace VillaDelChef.EditorTests
             questManager.allQuests = new List<QuestSO> { story01 };
             questManager.activeQuests = new List<ActiveQuest>();
 
-            tutorialManager.currentStep = TutorialStep.HarvestFirstCrop;
+            tutorialManager.currentStep = TutorialStep.Bienvenida;
             tutorialManager.isTutorialActive = true;
 
             tutorialManager.SkipTutorial();
@@ -164,10 +164,15 @@ namespace VillaDelChef.EditorTests
 
             TutorialStep[] steps =
             {
-                TutorialStep.HarvestFirstCrop,
+                TutorialStep.Bienvenida,
+                TutorialStep.Moverse,
+                TutorialStep.AbrirRestaurante,
+                TutorialStep.TomarPedido,
                 TutorialStep.CookFirstDish,
+                TutorialStep.RetirarPlato,
                 TutorialStep.ServeCustomer,
-                TutorialStep.ExplainMarketAndFarming,
+                TutorialStep.CobrarCuenta,
+                TutorialStep.ComprarIngredientes,
                 TutorialStep.ExplainQuestsAndFinish
             };
 
@@ -190,9 +195,9 @@ namespace VillaDelChef.EditorTests
         public void Instructions_RespectServiceAndQuestTiming(CityAccessMode mode)
         {
             city.mode = mode;
-            StringAssert.DoesNotContain("propina", tutorialManager.GetMessageForStep(TutorialStep.ExplainMarketAndFarming));
+            StringAssert.DoesNotContain("propina", tutorialManager.GetMessageForStep(TutorialStep.ComprarIngredientes));
             string final = tutorialManager.GetMessageForStep(TutorialStep.ExplainQuestsAndFinish);
-            StringAssert.Contains("Al terminar", final);
+            StringAssert.Contains("Misiones", final);
             StringAssert.Contains("Abrir las puertas", final);
         }
 
@@ -200,18 +205,14 @@ namespace VillaDelChef.EditorTests
         [TestCase(RestaurantOperatingState.Open, false)]
         public void Service_MentionsOpeningOnlyWhenClosed(RestaurantOperatingState phase, bool expected)
         {
-            var previous = RestaurantOperatingManager.Instance;
-            var restaurant = tutorialObject.AddComponent<RestaurantOperatingManager>();
-            try
+            var step = TutorialManager.PasoDelServicio(new EstadoServicio
             {
-                SetSingleton(typeof(RestaurantOperatingManager), "<Instance>k__BackingField", restaurant);
-                typeof(RestaurantOperatingManager).GetField("<State>k__BackingField",
-                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance).SetValue(restaurant, phase);
-                string text = tutorialManager.GetMessageForStep(TutorialStep.ServeCustomer);
-                Assert.AreEqual(expected, text.Contains("CERRADO"));
-                StringAssert.Contains("mesa", text);
-            }
-            finally { SetSingleton(typeof(RestaurantOperatingManager), "<Instance>k__BackingField", previous); }
+                abierto = phase == RestaurantOperatingState.Open,
+                clienteEsperaPlato = true,
+                llevaPlato = true
+            });
+            string text = tutorialManager.GetMessageForStep(step);
+            Assert.AreEqual(expected, text.Contains("CERRADO"));
         }
 
         private TutorialUI CreatePanel(float width)
@@ -234,23 +235,23 @@ namespace VillaDelChef.EditorTests
         public void LargeInstructions_FitWithoutCoveringButtons(float width)
         {
             var ui = CreatePanel(width);
-            ui.instructionText.fontSize = Mathf.RoundToInt(18 * UIFontHelper.LargeTextScale);
-            for (var step = TutorialStep.HarvestFirstCrop; step < TutorialStep.Completed; step++)
+            ui.instructionText.fontSize = Mathf.RoundToInt(24 * UIFontHelper.LargeTextScale);
+            for (var step = TutorialStep.Bienvenida; step < TutorialStep.Completed; step++)
             {
                 ui.ShowStep(step, tutorialManager.GetMessageForStep(step));
                 RectTransform body = ui.instructionText.rectTransform;
                 Assert.GreaterOrEqual(body.rect.height, ui.instructionText.preferredHeight);
                 var skip = (RectTransform)ui.skipButton.transform;
-                var next = (RectTransform)ui.nextButton.transform;
+                var action = (RectTransform)(ui.nextButton.gameObject.activeSelf ? ui.nextButton.transform : ui.whereButton.transform);
                 Assert.GreaterOrEqual(skip.rect.height, 44f);
                 Bounds textBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(ui.transform, body);
                 Bounds skipBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(ui.transform, skip);
-                Bounds nextBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(ui.transform, next);
-                Assert.IsFalse(skipBounds.Intersects(nextBounds));
+                Bounds actionBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(ui.transform, action);
+                Assert.IsFalse(skipBounds.Intersects(actionBounds));
                 Assert.IsFalse(textBounds.Intersects(skipBounds));
-                Assert.IsFalse(textBounds.Intersects(nextBounds));
+                Assert.IsFalse(textBounds.Intersects(actionBounds));
             }
-            StringAssert.Contains("Finalizar", ui.nextButton.GetComponentInChildren<Text>().text);
+            StringAssert.Contains("¡A COCINAR!", ui.nextButton.GetComponentInChildren<Text>().text);
         }
 
         [Test]
@@ -287,15 +288,20 @@ namespace VillaDelChef.EditorTests
                 StringAssert.DoesNotContain("Seguro", ui.skipButtonText.text);
                 Assert.AreSame(input, events.currentSelectedGameObject);
                 events.SetSelectedGameObject(null);
+                // En Bienvenida, Submit confirma ¡VAMOS! y pasa a Moverse
                 Press(submit: true);
-                Assert.AreEqual(TutorialStep.HarvestFirstCrop, tutorialManager.currentStep);
-                Press(next: true);
-                Assert.AreEqual(TutorialStep.CookFirstDish, tutorialManager.currentStep);
+                Assert.AreEqual(TutorialStep.Moverse, tutorialManager.currentStep);
+                // En pasos de acción (Moverse), Submit no roba Enter/A al mundo ni avanza
+                Press(submit: true);
+                Assert.AreEqual(TutorialStep.Moverse, tutorialManager.currentStep);
                 questManager.allQuests = new List<QuestSO> { CreateStory01Quest() };
                 questManager.activeQuests = new List<ActiveQuest>();
-                tutorialManager.AdvanceStep(TutorialStep.ExplainMarketAndFarming);
+                tutorialManager.AdvanceStep(TutorialStep.ExplainQuestsAndFinish);
                 Press(submit: true);
-                Assert.AreEqual(TutorialStep.ExplainQuestsAndFinish, tutorialManager.currentStep);
+                Assert.AreEqual(TutorialStep.Completed, tutorialManager.currentStep);
+                tutorialManager.isTutorialActive = true;
+                tutorialManager.currentStep = TutorialStep.Moverse;
+                ui.ShowStep(TutorialStep.Moverse, tutorialManager.GetMessageForStep(TutorialStep.Moverse));
                 Press(skip: true);
                 StringAssert.Contains("Seguro", ui.skipButtonText.text);
                 Assert.IsTrue(tutorialManager.isTutorialActive);
@@ -358,7 +364,7 @@ namespace VillaDelChef.EditorTests
             var panelObj = new GameObject("TutorialPanel", typeof(RectTransform));
             panelObj.transform.SetParent(uiCanvasObject.transform, false);
 
-            tutorialManager.currentStep = TutorialStep.HarvestFirstCrop;
+            tutorialManager.currentStep = TutorialStep.Bienvenida;
             tutorialManager.isTutorialActive = true;
 
             var tutorialUI = panelObj.AddComponent<TutorialUI>();

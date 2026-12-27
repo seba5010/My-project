@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using VillaDelChef.Core;
 using VillaDelChef.Economy;
@@ -70,6 +71,15 @@ namespace VillaDelChef.UI
             rewardToastPanel.gameObject.activeInHierarchy &&
             (rewardToastCanvasGroup == null || rewardToastCanvasGroup.alpha > 0.01f);
 
+        /// <summary>
+        /// Indica si la tarjeta de objetivo del restaurante debe mostrarse en la escena dada.
+        /// En escenas de ciudad (05_Vicuna, Ciudad_Base) se oculta.
+        /// </summary>
+        public static bool DebeMostrarse(string escena)
+        {
+            return !VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(escena);
+        }
+
         private void Awake()
         {
             if (Instance == null)
@@ -129,6 +139,14 @@ namespace VillaDelChef.UI
             GameEvents.OnQuestReadyToClaim += HandleQuestReadyToClaim;
             GameEvents.OnMerchantMissionStarted -= HandleMissionStarted;
             GameEvents.OnMerchantMissionStarted += HandleMissionStarted;
+
+            SceneManager.activeSceneChanged -= HandleActiveSceneChanged;
+            SceneManager.activeSceneChanged += HandleActiveSceneChanged;
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+            SceneManager.sceneLoaded += HandleSceneLoaded;
+
+            VillaDelChef.URBAN.GuiaCiudad.OnGuiaActualizada -= HandleGuiaActualizada;
+            VillaDelChef.URBAN.GuiaCiudad.OnGuiaActualizada += HandleGuiaActualizada;
         }
 
         private void UnsubscribeFromEvents()
@@ -143,6 +161,31 @@ namespace VillaDelChef.UI
             GameEvents.OnQuestCompleted -= HandleQuestCompleted;
             GameEvents.OnQuestReadyToClaim -= HandleQuestReadyToClaim;
             GameEvents.OnMerchantMissionStarted -= HandleMissionStarted;
+
+            SceneManager.activeSceneChanged -= HandleActiveSceneChanged;
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+            VillaDelChef.URBAN.GuiaCiudad.OnGuiaActualizada -= HandleGuiaActualizada;
+        }
+
+        private void HandleActiveSceneChanged(Scene previousScene, Scene nextScene)
+        {
+            // Los eventos son estáticos: una tarjeta ya destruida se suelta sola.
+            if (this == null) { UnsubscribeFromEvents(); return; }
+            RefreshDisplay();
+        }
+
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            // Los eventos son estáticos: una tarjeta ya destruida se suelta sola.
+            if (this == null) { UnsubscribeFromEvents(); return; }
+            RefreshDisplay();
+        }
+
+        private void HandleGuiaActualizada()
+        {
+            // Los eventos son estáticos: una tarjeta ya destruida se suelta sola.
+            if (this == null) { UnsubscribeFromEvents(); return; }
+            RefreshDisplay();
         }
 
         public static QuestHUDTrackerUI EnsureInstalled(HUDController hud = null)
@@ -591,6 +634,14 @@ namespace VillaDelChef.UI
         public void RefreshDisplay()
         {
             EnsureLayout();
+
+            if (!DebeMostrarse(SceneManager.GetActiveScene().name) ||
+                TutorialManager.IsTutorialInProgress ||
+                VillaDelChef.URBAN.GuiaCiudad.GuiaActiva)
+            {
+                SetTrackerVisible(false);
+                return;
+            }
 
             ActiveQuest primaryQuest = SelectPrimaryActiveQuest();
             SetTrackerVisible(true);

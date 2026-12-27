@@ -72,9 +72,19 @@ namespace VillaDelChef.UI
             reputationIcon = NewIcon("ReputationIcon", moneyPanel, "UI/Icons/ui_icon_heart_3d");
             reputationCaption = NewText("ReputationCaption", moneyPanel, "Reputación");
 
-            ReparentButton(hud.openCloseButton, topBar);
-            ReparentButton(hud.staffButton, topBar);
-            ReparentButton(hud.masteryButton, topBar);
+            bool inCity = VillaDelChef.Core.RestaurantBootstrap.IsCityScene();
+            if (inCity)
+            {
+                if (hud.openCloseButton != null) hud.openCloseButton.gameObject.SetActive(false);
+                if (hud.staffButton != null) hud.staffButton.gameObject.SetActive(false);
+                if (hud.masteryButton != null) hud.masteryButton.gameObject.SetActive(false);
+            }
+            else
+            {
+                ReparentButton(hud.openCloseButton, topBar);
+                ReparentButton(hud.staffButton, topBar);
+                ReparentButton(hud.masteryButton, topBar);
+            }
             hud.HidePhoneOnlyButtons();
             if (clock != null)
             {
@@ -153,28 +163,35 @@ namespace VillaDelChef.UI
             float statusWidth = stacked ? (width - margin * 2 - gap * 2) / 3f : 150f;
             float staffWidth = stacked ? statusWidth : 135f;
             float masteryWidth = stacked ? statusWidth : 135f;
-            float opsWidth = statusWidth + staffWidth + masteryWidth + gap * 2;
+            bool inCity = VillaDelChef.Core.RestaurantBootstrap.IsCityScene();
+            float opsWidth = inCity ? 0f : (statusWidth + staffWidth + masteryWidth + gap * 2);
             float controlsX = stacked ? margin : (width - opsWidth) * 0.5f;
             if (!stacked && controlsX < margin + levelWidth + moneyWidth + gap * 2)
             {
                 controlsX = margin + levelWidth + moneyWidth + gap * 2;
             }
             float controlsY = stacked ? 80f : 17f;
-            LayoutButton(hud.openCloseButton, controlsX, controlsY, statusWidth, 48, 16);
-            LayoutButton(hud.staffButton, controlsX + statusWidth + gap, controlsY, staffWidth, 48, 15);
-            LayoutButton(hud.masteryButton, controlsX + statusWidth + staffWidth + gap * 2, controlsY, masteryWidth, 48, 15);
+            if (!inCity)
+            {
+                LayoutButton(hud.openCloseButton, controlsX, controlsY, statusWidth, 48, 16);
+                LayoutButton(hud.staffButton, controlsX + statusWidth + gap, controlsY, staffWidth, 48, 15);
+                LayoutButton(hud.masteryButton, controlsX + statusWidth + staffWidth + gap * 2, controlsY, masteryWidth, 48, 15);
+            }
 
             // El reloj cabe en el espacio restante.
-            if (!stacked && !isMobile)
+            if (!stacked && !isMobile && !inCity)
                 clockWidth = Mathf.Min(clockWidth, Mathf.Max(120f, width - margin - pauseReserve - controlsX - opsWidth - gap));
             float clockX = width - margin - pauseReserve - clockWidth;
             LayoutClock(clockX, 8, clockWidth);
 
             LayoutAuxiliaryWidgets(headerHeight, stacked);
 
-            RestaurantOperatingState phase = RestaurantOperatingManager.Instance != null
-                ? RestaurantOperatingManager.Instance.State : RestaurantOperatingState.Closed;
-            ApplyOperatingPhase(phase);
+            if (!inCity)
+            {
+                RestaurantOperatingState phase = RestaurantOperatingManager.Instance != null
+                    ? RestaurantOperatingManager.Instance.State : RestaurantOperatingState.Closed;
+                ApplyOperatingPhase(phase);
+            }
         }
 
         internal static float DesignScale(float width, float height, bool isMobile)

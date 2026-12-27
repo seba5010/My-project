@@ -1,0 +1,17 @@
+Eres programador senior de Unity 6 (C#, uGUI). Proyecto: Villa del Chef. Este encargo es SOLO DE REVISION: no edites ningun archivo .cs, .meta, escena ni imagen, porque Unity esta compilando en este momento.
+
+IMPORTANTE: no ejecutes ningun comando ni consola (no esta permitido y aborta tu trabajo). Usa solo tus herramientas de leer, buscar y escribir archivos. No uses git, no borres nada, no abras Unity.
+
+Lee completos estos archivos:
+- Assets/_Projet/Scripts/UI/Multiplayer/VsEscenas.cs (nuevo: FondoVs, TableroDemo, PeleaDemo)
+- Assets/_Projet/Scripts/UI/Multiplayer/ElegirModoVsUI.cs (menu nuevo de modos)
+- Assets/_Projet/Scripts/UI/Multiplayer/MultiplayerLobbyUI.cs (sala)
+- Assets/_Projet/Scripts/UI/Multiplayer/Junta3UI.Pelea.cs y PantallaRota.cs (cinematica en que los chefs rompen los tableros)
+- Assets/_Projet/Scripts/UI/Multiplayer/ControlesPelea.cs, Assets/_Projet/Scripts/UI/MobileTouchControlsUI.cs, Assets/_Projet/Scripts/Input/EntradaActual.cs (los botones tactiles se esconden si se usa teclado o mando)
+- Assets/_Projet/Scripts/Economy/CuentasDelMes.cs y RestaurantPayments.cs (cuentas de luz, agua y gas; parpadeo de luz)
+Y lo que necesites de Junta3UI.cs, Junta3UI.Efectos.cs, Junta3Chef.cs, Junta3Logica.cs, VsPresentacion.cs para entenderlos.
+
+Busca fallas REALES, con el camino exacto que las provoca: referencias nulas, objetos destruidos mientras corre una corrutina, fugas de texturas o materiales, corrutinas que quedan vivas, cosas que se rompen si se sale a mitad de la cinematica, si se cierra el menu, si la pantalla es 4:3 o 21:9, si timeScale es 0, si el jugador usa mando, si se carga otra partida, elementos que tapan botones (raycastTarget), y gasto de memoria por cuadro en telefonos.
+No reportes estilo, nombres ni gustos. No inventes: si no estas seguro, dilo.
+
+Entrega: crea el archivo Reports/Dispatch/revisiones/REVISA_VS.md con una lista ordenada de mas grave a menos grave. Para cada una: archivo y linea, que pasa, como se provoca y el cambio minimo que propones (con el codigo). Maximo 12. Si un archivo esta bien, dilo en una linea.

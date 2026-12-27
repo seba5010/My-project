@@ -10,7 +10,7 @@ namespace VillaDelChef.Network.Transport
     public static class BackendConfig
     {
         public const string PreferenciaUrl = "backend_url";
-        private const string PreferenciaEquipo = "backend_device_id";
+        public const string PreferenciaEquipo = "backend_device_id";
 
         public static string UrlBase
         {

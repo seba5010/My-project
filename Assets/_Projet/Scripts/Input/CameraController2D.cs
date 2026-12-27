@@ -131,7 +131,8 @@ namespace VillaDelChef.PlayerInput
 
         private void Start()
         {
-            enVicuna = gameObject.scene.name == NPC.ShopTransitionManager.CitySceneName;
+            enVicuna = gameObject.scene.name == NPC.ShopTransitionManager.CitySceneName ||
+                       gameObject.scene.name == VillaDelChef.URBAN.CiudadSecciones.EscenaBase;
             if (enVicuna)
             {
                 isFollowing = true;

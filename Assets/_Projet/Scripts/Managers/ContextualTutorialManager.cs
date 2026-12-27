@@ -20,6 +20,7 @@ namespace VillaDelChef.Managers
         private const string KeyMastery = "VillaDelChef_Tip_Mastery";
         private const string KeyLevel = "VillaDelChef_Tip_Level";
         private const string KeyChefMatias = "VillaDelChef_Tip_ChefMatias";
+        private const string KeyMiracleButton = "VillaDelChef_Tip_MiracleButton";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
@@ -36,8 +37,10 @@ namespace VillaDelChef.Managers
             public string message;
         }
 
+        private const float MinBannerCooldownSeconds = 60f;
         private readonly Queue<PendingBanner> pendingBanners = new Queue<PendingBanner>();
         private readonly HashSet<string> pendingKeys = new HashSet<string>();
+        private float lastBannerShownUnscaledTime = float.NegativeInfinity;
 
         private void Awake()
         {
@@ -72,7 +75,8 @@ namespace VillaDelChef.Managers
 
         private void Update()
         {
-            if (pendingBanners.Count > 0 && CanShowContextualBanner())
+            if (pendingBanners.Count > 0 && CanShowContextualBanner() &&
+                Time.unscaledTime - lastBannerShownUnscaledTime >= MinBannerCooldownSeconds)
             {
                 PendingBanner next = pendingBanners.Dequeue();
                 pendingKeys.Remove(next.key);
@@ -99,7 +103,8 @@ namespace VillaDelChef.Managers
         private void TryShowOrQueueBanner(string key, string title, string message)
         {
             if (PlayerPrefs.GetInt(key, 0) == 1) return;
-            if (!CanShowContextualBanner())
+            bool onCooldown = Time.unscaledTime - lastBannerShownUnscaledTime < MinBannerCooldownSeconds;
+            if (!CanShowContextualBanner() || onCooldown)
             {
                 if (pendingKeys.Add(key))
                 {
@@ -149,53 +154,55 @@ namespace VillaDelChef.Managers
 
         public void TriggerExperimentTutorial()
         {
-            TryShowOrQueueBanner(KeyExperiment, "🧪 EXPERIMENTACIÓN",
-                "Puedes usar el botón 'Experimentar' en hornos, freidoras, parrillas y mesones para descubrir recetas secretas combinando ingredientes.");
+            TryShowOrQueueBanner(KeyExperiment, "EXPERIMENTACIÓN",
+                "Usa 'Experimentar' en estaciones para descubrir recetas secretas.");
         }
 
         public void TriggerDiscoveryTutorial()
         {
             bool cityAccessAllowed = CityAccessConfig.IsCityAccessAllowed(out _);
             string message = GetDiscoveryMessage(cityAccessAllowed);
-            TryShowOrQueueBanner(KeyDiscovery, "📜 DESCUBRIMIENTO", message);
+            TryShowOrQueueBanner(KeyDiscovery, "DESCUBRIMIENTO", message);
         }
 
-        /// <summary>
-        /// Mensaje del banner de descubrimiento, sensible al bloqueo de la ciudad.
-        /// Cuando la ciudad está bloqueada no se nombra a Vicuña ni se guía al jugador
-        /// hacia ella; se le orienta al recetario y a la tienda del teléfono.
-        /// Cuando la ciudad está permitida, el mensaje sí invita a explorar Vicuña.
-        /// </summary>
+        /// <summary>Mensaje del banner de descubrimiento, sensible al bloqueo de la ciudad.</summary>
         public static string GetDiscoveryMessage(bool cityAccessAllowed)
         {
             if (!cityAccessAllowed)
             {
-                return "¡Has interactuado con una pista! Revisa tu recetario y la tienda del teléfono para avanzar mientras la ciudad permanece cerrada.";
+                return "Revisa tu recetario y la tienda del teléfono para seguir avanzando.";
             }
-            return "¡Has interactuado con una pista! Explora Vicuña, conversa con los vecinos e inspecciona objetos para recolectar hojas de recetas antiguas.";
+            return "Explora Vicuña y habla con vecinos para hallar recetas antiguas.";
         }
 
         public void TriggerMasteryTutorial()
         {
-            TryShowOrQueueBanner(KeyMastery, "⭐ MAESTRÍA CULINARIA",
-                "Cada plato cocinado y servido exitosamente otorga experiencia de maestría. Al dominar una receta cocinarás más rápido y ganarás más monedas.");
+            TryShowOrQueueBanner(KeyMastery, "MAESTRÍA CULINARIA",
+                "Servir platos sube tu maestría para cocinar más rápido y ganar más.");
         }
 
         public void TriggerLevelTutorial()
         {
-            TryShowOrQueueBanner(KeyLevel, "📈 NIVELES Y PROGRESIÓN",
-                "Subir de nivel desbloquea nuevas recetas en el recetario, mobiliario y equipo para tu restaurante.");
+            TryShowOrQueueBanner(KeyLevel, "NIVELES Y PROGRESIÓN",
+                "Al subir de nivel desbloqueas nuevas recetas y equipo para tu local.");
         }
 
         public void TriggerChefMatiasTutorial()
         {
             if (!CityAccessConfig.IsCityAccessAllowed(out _)) return;
-            TryShowOrQueueBanner(KeyChefMatias, "👨‍🍳 CHEF MATÍAS",
-                "Chef Matías visita la plaza de Vicuña con un catálogo rotativo de recetas regionales del Valle de Elqui que cambia cada 7 días del juego.");
+            TryShowOrQueueBanner(KeyChefMatias, "CHEF MATÍAS",
+                "Chef Matías visita la plaza con recetas regionales cada 7 días.");
+        }
+
+        public void TriggerMiracleButtonTutorial()
+        {
+            TryShowOrQueueBanner(KeyMiracleButton, "MILAGRO",
+                "Toca aquí para usar tu milagro. Lo cambias en el teléfono, en Milagros.");
         }
 
         private void ShowTutorialBanner(string title, string message)
         {
+            lastBannerShownUnscaledTime = Time.unscaledTime;
             Debug.Log($"[ContextualTutorial] {title}: {message}");
             if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"{title}\n{message}", Vector3.zero, Color.yellow);
         }

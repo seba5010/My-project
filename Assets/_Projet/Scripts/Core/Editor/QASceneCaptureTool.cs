@@ -150,6 +150,38 @@ namespace VillaDelChef.EditorTools
             return container.transform;
         }
 
+        public static void CaptureBancoPatito()
+        {
+            Directory.CreateDirectory(OutDir);
+            const string cityScenePath = "Assets/_Projet/Scenes/05_Vicuna.unity";
+            if (!File.Exists(cityScenePath))
+            {
+                Debug.LogError("[QASceneCaptureTool] No se encontró " + cityScenePath);
+                return;
+            }
+
+            EditorSceneManager.OpenScene(cityScenePath, OpenSceneMode.Single);
+            var culler = Object.FindAnyObjectByType<VillaDelChef.URBAN.VicunaChunkCuller>();
+            try
+            {
+                if (culler != null)
+                {
+                    foreach (var ch in culler.Chunks)
+                        if (ch?.root != null) ch.root.SetActive(true);
+                }
+
+                Vector3 bankPos = FindPos("Store_BancoPatito_Vicuna", new Vector3(75f, -9f, 0f));
+                Shot("12_banco_patito_cerca", bankPos + new Vector3(0f, 2.5f, 0f), 5f);
+                Shot("13_banco_patito_calle", bankPos, 12f);
+                Shot("14_ciudad_chacabuco", new Vector3(56f, -4f, 0f), 20f);
+            }
+            finally
+            {
+                if (culler != null)
+                    culler.UpdateCulling(new Vector2(56f, 27f));
+            }
+        }
+
         private static Vector3 FindPos(string name, Vector3 fallback)
         {
             foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))

@@ -4,7 +4,7 @@ using VillaDelChef.Save;
 namespace VillaDelChef.Economy
 {
     /// <summary>
-    /// Cuenta de ahorro del Banco 5010. Paga 1 % por día trabajado, al cerrar el restaurante, sobre lo que estuvo guardado
+    /// Cuenta de ahorro del Banco Patito. Paga 1 % por día trabajado, al cerrar el restaurante, sobre lo que estuvo guardado
     /// todo el día y con un máximo: ahorrar ayuda, pero no reemplaza a cocinar.
     /// </summary>
     public static class BancoAhorro
@@ -38,6 +38,16 @@ namespace VillaDelChef.Economy
             save.bankInterestBase = Math.Min(save.bankInterestBase, save.bankSavings);
             caja.SettleDeferredIncome(monto); // ya era del jugador: no cuenta como venta
             Anotar("Sacaste de tu ahorro", -monto);
+            return true;
+        }
+
+        public static bool PagarConDebito(int monto, string concepto)
+        {
+            var save = Partida;
+            if (save == null || monto <= 0 || monto > save.bankSavings) return false;
+            save.bankSavings -= monto;
+            save.bankInterestBase = Math.Min(save.bankInterestBase, save.bankSavings);
+            Anotar(string.IsNullOrWhiteSpace(concepto) ? "Pago con débito" : concepto, -monto);
             return true;
         }
 

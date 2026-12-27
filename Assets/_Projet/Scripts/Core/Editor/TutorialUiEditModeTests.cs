@@ -128,7 +128,7 @@ namespace VillaDelChef.EditorTests
             return mock;
         }
 
-        private TutorialManager CreateTutorialManager(TutorialStep step = TutorialStep.HarvestFirstCrop)
+        private TutorialManager CreateTutorialManager(TutorialStep step = TutorialStep.Bienvenida)
         {
             GameObject go = Track(new GameObject("Test_TutorialManager"));
             TutorialManager tm = go.AddComponent<TutorialManager>();
@@ -175,12 +175,13 @@ namespace VillaDelChef.EditorTests
             Assert.IsFalse(ui.innerParchment.raycastTarget, "innerParchment debe tener raycastTarget = false (R20).");
             Assert.IsFalse(ui.avatarImage.raycastTarget, "avatarImage debe tener raycastTarget = false (R20).");
             Assert.IsFalse(ui.speakerNameText.raycastTarget, "speakerNameText debe tener raycastTarget = false (R20).");
-            Assert.IsFalse(ui.stepBadgeText.raycastTarget, "stepBadgeText debe tener raycastTarget = false (R20).");
             Assert.IsFalse(ui.instructionText.raycastTarget, "instructionText debe tener raycastTarget = false (R20).");
             Assert.IsFalse(ui.nextButton.GetComponentInChildren<Text>().raycastTarget, "Texto de NextBtn debe tener raycastTarget = false.");
+            Assert.IsFalse(ui.whereButton.GetComponentInChildren<Text>().raycastTarget, "Texto de WhereBtn debe tener raycastTarget = false.");
             Assert.IsFalse(ui.skipButtonText.raycastTarget, "Texto de SkipBtn debe tener raycastTarget = false.");
 
             Assert.IsTrue(ui.nextButton.GetComponent<Image>().raycastTarget, "NextBtn debe recibir clics.");
+            Assert.IsTrue(ui.whereButton.GetComponent<Image>().raycastTarget, "WhereBtn debe recibir clics.");
             Assert.IsTrue(ui.skipButton.GetComponent<Image>().raycastTarget, "SkipBtn debe recibir clics.");
             Assert.Greater(ui.nextButton.transform.GetSiblingIndex(), ui.innerParchment.transform.GetSiblingIndex());
             Assert.Greater(ui.skipButton.transform.GetSiblingIndex(), ui.innerParchment.transform.GetSiblingIndex());
@@ -242,22 +243,22 @@ namespace VillaDelChef.EditorTests
         public void NextAndSkipButtons_ServeCustomerNotSkipped_SkipCompletesAndUnlocksExit()
         {
             MockSaveManager save = CreateMockSave(tutorialCompleted: false, step: 0);
-            TutorialManager tm = CreateTutorialManager(TutorialStep.HarvestFirstCrop);
+            TutorialManager tm = CreateTutorialManager(TutorialStep.Bienvenida);
             var (_, ui) = CreateTutorialUI(1280f, 720f);
             ui.RefreshTutorialPresentation();
 
             Assert.IsFalse(RestaurantExitDoorTrigger.IsExitAllowedByTutorial(), "La salida debe estar bloqueada durante el tutorial.");
 
-            // Paso 0 -> Paso 1 con NextBtn
+            // Bienvenida -> Moverse con NextBtn (¡VAMOS!)
+            Assert.IsTrue(ui.nextButton.gameObject.activeSelf, "Bienvenida debe mostrar botón principal.");
             ui.nextButton.onClick.Invoke();
-            Assert.AreEqual(TutorialStep.CookFirstDish, tm.currentStep);
+            Assert.AreEqual(TutorialStep.Moverse, tm.currentStep);
+            Assert.IsFalse(ui.nextButton.gameObject.activeSelf, "En paso de acción no debe mostrarse Siguiente.");
+            Assert.IsTrue(ui.whereButton.gameObject.activeSelf, "En paso de acción debe mostrarse ¿DÓNDE?.");
 
-            // Paso 1 -> Paso 2 (ServeCustomer) con NextBtn
-            ui.nextButton.onClick.Invoke();
-            Assert.AreEqual(TutorialStep.ServeCustomer, tm.currentStep);
-
-            // En ServeCustomer, NextBtn NO salta el paso (decisión ya tomada)
-            ui.nextButton.onClick.Invoke();
+            // En ServeCustomer tampoco se salta con botón
+            tm.AdvanceStep(TutorialStep.ServeCustomer);
+            tm.NextStepFromButton();
             Assert.AreEqual(TutorialStep.ServeCustomer, tm.currentStep, "ServeCustomer no debe saltarse con Siguiente.");
             Assert.IsTrue(tm.isTutorialActive);
             Assert.IsFalse(RestaurantExitDoorTrigger.IsExitAllowedByTutorial());
@@ -353,25 +354,52 @@ namespace VillaDelChef.EditorTests
         {
             MobileTouchControlsUI.simulateMobileInEditor = mobile;
             CreateMockSave();
-            TutorialManager tm = CreateTutorialManager(TutorialStep.HarvestFirstCrop);
+            TutorialManager tm = CreateTutorialManager(TutorialStep.Bienvenida);
             var (_, ui) = CreateTutorialUI(width, height);
 
             Assert.GreaterOrEqual(ui.speakerNameText.fontSize, 14);
-            Assert.GreaterOrEqual(ui.stepBadgeText.fontSize, 14);
-            Assert.GreaterOrEqual(ui.instructionText.fontSize, 14);
+            Assert.GreaterOrEqual(ui.instructionText.fontSize, 16);
             Assert.GreaterOrEqual(ui.nextButton.GetComponentInChildren<Text>().fontSize, 14);
+            Assert.GreaterOrEqual(ui.whereButton.GetComponentInChildren<Text>().fontSize, 14);
             Assert.GreaterOrEqual(ui.skipButtonText.fontSize, 14);
 
-            for (TutorialStep step = TutorialStep.HarvestFirstCrop; step < TutorialStep.Completed; step++)
+            for (TutorialStep step = TutorialStep.Bienvenida; step < TutorialStep.Completed; step++)
             {
                 ui.ShowStep(step, tm.GetMessageForStep(step));
                 Assert.GreaterOrEqual(ui.instructionText.rectTransform.rect.height, ui.instructionText.preferredHeight,
                     $"Texto de instrucción truncado en {width}x{height} paso {step}.");
                 Assert.GreaterOrEqual(ui.speakerNameText.rectTransform.rect.height, ui.speakerNameText.preferredHeight,
                     $"SpeakerName truncado en {width}x{height} paso {step}.");
-                Assert.GreaterOrEqual(ui.stepBadgeText.rectTransform.rect.height, ui.stepBadgeText.preferredHeight,
-                    $"StepBadge truncado en {width}x{height} paso {step}.");
             }
+        }
+
+        [Test]
+        public void A4_A5_PuntosRedondosNoTapanSaltar_YSaltarSinTeclaEnPantalla()
+        {
+            CreateMockSave();
+            TutorialManager tm = CreateTutorialManager(TutorialStep.Moverse);
+            var (canvas, ui) = CreateTutorialUI(1280f, 720f);
+
+            EntradaActual.Fija = TipoEntrada.Pantalla;
+            ui.ShowStep(TutorialStep.Moverse, tm.GetMessageForStep(TutorialStep.Moverse));
+            Canvas.ForceUpdateCanvases();
+
+            Assert.AreEqual("Saltar", ui.skipButtonText.text, "A5: con Pantalla nunca debe mostrarse la tecla.");
+
+            var dotsTr = ui.panelRoot.transform.Find("ProgressDots") as RectTransform;
+            Assert.IsNotNull(dotsTr);
+            Bounds dotsB = RectTransformUtility.CalculateRelativeRectTransformBounds(ui.panelRoot.transform, dotsTr);
+            Bounds skipB = RectTransformUtility.CalculateRelativeRectTransformBounds(ui.panelRoot.transform, ui.skipButton.transform);
+            Bounds spkB = RectTransformUtility.CalculateRelativeRectTransformBounds(ui.panelRoot.transform, ui.speakerNameText.transform);
+
+            Assert.GreaterOrEqual(dotsB.min.x, spkB.max.x - 1f, "A4: puntos no deben pisar Don Mateo.");
+            Assert.LessOrEqual(dotsB.max.x, skipB.min.x + 1f, "A4: puntos no deben meterse debajo de Saltar.");
+
+            var dot0Img = dotsTr.Find("Dot_0")?.GetComponent<Image>();
+            Assert.IsNotNull(dot0Img);
+            Assert.IsNotNull(dot0Img.sprite, "A4: los puntos deben usar sprite redondo, no cuadrado vacío.");
+
+            EntradaActual.Fija = null;
         }
 
         private static object InvokePrivate(object target, string methodName, params object[] args)

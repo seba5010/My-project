@@ -41,24 +41,26 @@ namespace VillaDelChef.EditorTools
         public const float VicunaCityChunkSize = 32f;
 
         // Cuadra comercial frente a la plaza (costado sur de Calle Chacabuco, mirando hacia la plaza
-        // cruzando el paso de cebra en X=56, Y=-2, conforme a esquema_restaurante_proveedores.png).
+        // cruzando el paso de cebra en X=56, Y=-1.5, conforme a esquema_restaurante_proveedores.png).
         public static readonly Vector3 City2026RestaurantFacadePosition = new Vector3(56f, -11f, 0f);
-        public const float City2026RestaurantFrontageTiles = 10f;
-        public static readonly Vector3 City2026CrosswalkCenter = new Vector3(56f, -2f, 0f);
+        public const float City2026RestaurantFrontageTiles = 8f;
+        public static readonly Vector3 City2026CrosswalkCenter = new Vector3(56f, -1.5f, 0f);
+        public static readonly Vector3 City2026TorreBauerPosition = new Vector3(15.5f, 48.5f, 0f);
+        public static readonly RectInt ChacabucoEastPassageRect = new RectInt(84, -12, 3, 7);
 
         public static readonly Dictionary<string, Vector3> City2026StorefrontPositions =
             new Dictionary<string, Vector3>(StringComparer.Ordinal)
             {
-                // Fila comercial frente a la plaza (Y = -11, vereda comercial Y = -6..-4):
-                // Panadería | Carnicería Bruno | [RESTAURANTE 10u] | Condimentos | Verduras Elena
-                { "Tienda_Panaderia_Tomas",      new Vector3(45f, -11f, 0f) },
-                { "Tienda_Carniceria_Bruno",     new Vector3(49f, -11f, 0f) },
-                { "Tienda_Especias_Condimentos", new Vector3(64f, -11f, 0f) },
-                { "Tienda_Verduleria_Elena",     new Vector3(69f, -11f, 0f) },
-                { "Tienda_Pescaderia_Marina",    new Vector3(81f, -11f, 0f) },
-                // Costado oeste de San Martín frente a la plaza
-                { "Tienda_Queseria_Sofia",       new Vector3(20f,  12f, 0f) },
-                { "Tienda_Bazar_Amelia",         new Vector3(20f,  18f, 0f) }
+                // Cuadra de Chacabuco (San Martin a Arturo Prat, base en Y = -12)
+                { "Tienda_Verduleria_Elena",     new Vector3(68.5f, -12f, 0f) },
+                { "Tienda_Pescaderia_Marina",    new Vector3(81.5f, -12f, 0f) },
+                // Cuadra siguiente al este de Arturo Prat (base en Y = -12)
+                { "Tienda_Panaderia_Tomas",      new Vector3(97f,   -12f, 0f) },
+                { "Tienda_Carniceria_Bruno",     new Vector3(102f,  -12f, 0f) },
+                { "Tienda_Especias_Condimentos", new Vector3(107f,  -12f, 0f) },
+                // Costado oeste de San Martín frente a la plaza (dejando 2 casillas de vereda en X=18..19)
+                { "Tienda_Queseria_Sofia",       new Vector3(16f,   11f,  0f) },
+                { "Tienda_Bazar_Amelia",         new Vector3(16f,   19f,  0f) }
             };
 
         // Calles principales requeridas con cartel de nombre
@@ -91,25 +93,65 @@ namespace VillaDelChef.EditorTools
         private static readonly Dictionary<string, string> DedicatedPoiFacadePaths =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             {
-                { "VIC-002", "Assets/_Projet/Art/Exterior/Facades/facade_municipalidad_vicuna.png" },
-                { "VIC-003", "Assets/_Projet/Art/Exterior/Facades/facade_iglesia_inmaculada_vicuna.png" },
-                { "VIC-004", "Assets/_Projet/Art/Exterior/Facades/VicunaGeo2026/Candidatos/cand_facade_museo_arte_sacro_vicuna.png" },
-                { "VIC-005", "Assets/_Projet/Art/Exterior/Facades/facade_pueblito_artesanos_vicuna.png" },
-                { "VIC-006", "Assets/_Projet/Art/Exterior/Facades/facade_casa_cultura_vicuna.png" },
-                { "VIC-007", "Assets/_Projet/Art/Exterior/Facades/VicunaGeo2026/Candidatos/cand_facade_teatro_municipal_vicuna.png" },
-                { "VIC-019", "Assets/_Projet/Art/Exterior/Facades/facade_comercio_vicuna_right_cruz_verde.png" },
-                { "VIC-024", "Assets/_Projet/Art/Exterior/Facades/facade_hotel_terral_left.png" }
+                { "VIC-002", "Assets/_Projet/Art/Exterior/Facades/facade_municipalidad_vicuna_v2.png" },
+                { "VIC-003", "Assets/_Projet/Art/Exterior/Facades/facade_iglesia_vicuna_v2.png" },
+                { "VIC-004", "Assets/_Projet/Art/Exterior/Facades/facade_museo_arte_sacro_vicuna_v2.png" },
+                { "VIC-005", "Assets/_Projet/Art/Exterior/Facades/facade_pueblo_artesanos_vicuna_v2.png" },
+                { "VIC-006", "Assets/_Projet/Art/Exterior/Facades/facade_casa_cultura_vicuna_v2.png" },
+                { "VIC-007", "Assets/_Projet/Art/Exterior/Facades/facade_teatro_municipal_vicuna_v2.png" },
+                { "VIC-009", "Assets/_Projet/Art/Exterior/Facades/facade_museo_entomologico_vicuna.png" },
+                { "VIC-010", "Assets/_Projet/Art/Exterior/Facades/facade_heladeria_vicuna.png" },
+                { "VIC-011", "Assets/_Projet/Art/Exterior/Facades/facade_restaurante_esquina_vicuna.png" },
+                { "VIC-012", "Assets/_Projet/Art/Exterior/Facades/facade_cafe_vicuna.png" },
+                { "VIC-013", "Assets/_Projet/Art/Exterior/Facades/facade_club_social_vicuna.png" },
+                { "VIC-014", "Assets/_Projet/Art/Exterior/Facades/facade_panaderia_vicuna.png" },
+                { "VIC-015", "Assets/_Projet/Art/Exterior/Facades/facade_fuente_soda_vicuna.png" },
+                { "VIC-016", "Assets/_Projet/Art/Exterior/Facades/facade_restaurante_chancha_vicuna.png" },
+                { "VIC-017", "Assets/_Projet/Art/Exterior/Facades/facade_cafeteria_tacita_vicuna.png" },
+                { "VIC-018", "Assets/_Projet/Art/Exterior/Facades/facade_farmacia_alivio_vicuna.png" },
+                { "VIC-019", "Assets/_Projet/Art/Exterior/Facades/facade_farmacia_vicuna.png" },
+                { "VIC-020", "Assets/_Projet/Art/Exterior/Facades/facade_supermercado_vicuna.png" },
+                { "VIC-021", "Assets/_Projet/Art/Exterior/Facades/facade_banco_patito_vicuna.png" },
+                { "VIC-022", "Assets/_Projet/Art/Exterior/Facades/facade_zapateria_vicuna.png" },
+                { "VIC-023", "Assets/_Projet/Art/Exterior/Facades/facade_bodega_vicuna.png" },
+                { "VIC-024", "Assets/_Projet/Art/Exterior/Facades/facade_hotel_viento_vicuna.png" },
+                { "VIC-025", "Assets/_Projet/Art/Exterior/Facades/facade_hotel_siesta_vicuna.png" },
+                { "VIC-026", "Assets/_Projet/Art/Exterior/Facades/facade_hotel_damasco_vicuna.png" },
+                { "VIC-027", "Assets/_Projet/Art/Exterior/Facades/facade_hostal_cachurero_vicuna.png" },
+                { "VIC-028", "Assets/_Projet/Art/Exterior/Facades/facade_restoran_cuchara_vicuna.png" },
+                { "VIC-029", "Assets/_Projet/Art/Exterior/Facades/facade_hostal_sabana_vicuna.png" },
+                { "VIC-030", "Assets/_Projet/Art/Exterior/Facades/facade_correo_vicuna.png" },
+                { "VIC-035", "Assets/_Projet/Art/Exterior/Facades/facade_optica_vicuna.png" },
+                { "VIC-036", "Assets/_Projet/Art/Exterior/Facades/facade_restaurante_reloj_vicuna.png" },
+                { "VIC-031", "Assets/_Projet/Art/Exterior/Facades/facade_bomberos_vicuna.png" },
+                { "VIC-033", "Assets/_Projet/Art/Exterior/Facades/facade_registro_civil_vicuna.png" },
+                { "VIC-037", "Assets/_Projet/Art/Exterior/Facades/facade_hostal_cieloraso_vicuna.png" },
+                { "VIC-038", "Assets/_Projet/Art/Exterior/Facades/facade_bar_guatero_vicuna.png" },
+                { "VIC-039", "Assets/_Projet/Art/Exterior/Facades/facade_hostal_nana_vicuna.png" },
+                { "VIC-040", "Assets/_Projet/Art/Exterior/Facades/facade_liceo_vicuna.png" },
+                { "VIC-041", "Assets/_Projet/Art/Exterior/Facades/facade_colegio_aplicados_vicuna.png" },
+                { "VIC-042", "Assets/_Projet/Art/Exterior/Facades/facade_colegio_recreo_vicuna.png" },
+                { "VIC-043", "Assets/_Projet/Art/Exterior/Facades/facade_tienda_cachivache_vicuna.png" },
+                { "VIC-044", "Assets/_Projet/Art/Exterior/Facades/facade_escuela_trabalenguas_vicuna.png" },
+                { "VIC-045", "Assets/_Projet/Art/Exterior/Facades/facade_carniceria_huachalomo_vicuna.png" }
             };
 
-        // Fachadas genéricas SIN letrero comercial (seguras para POIs con TODO_ARTE_fachada_<nombre>)
+        public static bool HasDedicatedPoiFacade(string poiId)
+        {
+            return !string.IsNullOrEmpty(poiId) && DedicatedPoiFacadePaths.ContainsKey(poiId);
+        }
+
+        // Casas de relleno actuales SIN letrero comercial (seguras para POIs con TODO_ARTE_fachada_<nombre>)
         private static readonly string[] GenericSignlessFacadePaths =
         {
-            "Assets/_Projet/Art/Exterior/Facades/facade_casona_colonial_vicuna.png",
-            "Assets/_Projet/Art/Exterior/Facades/facade_casona_colonial_blanca.png",
-            "Assets/_Projet/Art/Environment/SectoresV1/relleno_fachada_colonial_balcon.png",
-            "Assets/_Projet/Art/Environment/SectoresV1/relleno_fachada_colonial_porton.png",
-            "Assets/_Projet/Art/Environment/SectoresV1/relleno_fachada_colonial_reja.png",
-            "Assets/_Projet/Art/Environment/SectoresV1/relleno_fachada_colonial_zaguan.png"
+            "Assets/_Projet/Art/Environment/SectoresV1/casa_hoy_verde.png",
+            "Assets/_Projet/Art/Environment/SectoresV1/casa_hoy_porton.png",
+            "Assets/_Projet/Art/Environment/SectoresV1/casa_hoy_balcon.png",
+            "Assets/_Projet/Art/Environment/SectoresV1/casa_hoy_ocre.png",
+            "Assets/_Projet/Art/Environment/SectoresV1/edificio_hoy_locales.png",
+            "Assets/_Projet/Art/Environment/SectoresV1/casa_hoy_celeste.png",
+            "Assets/_Projet/Art/Environment/SectoresV1/casa_hoy_terracota.png",
+            "Assets/_Projet/Art/Environment/SectoresV1/casa_hoy_blanca.png"
         };
 
         // Mapeo de POIs de la leyenda a GameObjects preexistentes en 05_Vicuna para reubicarlos por identidad
@@ -123,12 +165,13 @@ namespace VillaDelChef.EditorTools
                 { "VIC-005", "Landmark_Pueblito_de_los_Artesanos" },
                 { "VIC-006", "Landmark_Casa_de_la_Cultura" },
                 { "VIC-007", "Landmark_Teatro_Municipal" },
+                { "VIC-009", "Landmark_Museo_Entomologico" },
                 { "VIC-010", "Store_Heladeria_La_Bilbaina" },
                 { "VIC-012", "Store_Cafe_Zamora" },
                 { "VIC-015", "Store_Fuente_El_Cobre" },
                 { "VIC-019", "Store_Farmacia_Cruz_Verde" },
                 { "VIC-020", "Store_Supermercado_Unimarc" },
-                { "VIC-021", "Store_BancoEstado_Vicuna" },
+                { "VIC-021", "Store_BancoPatito_Vicuna" },
                 { "VIC-024", "Hotel_Terral_and_Spa" }
             };
 
@@ -320,6 +363,7 @@ namespace VillaDelChef.EditorTools
 
             Scene scene = EditorSceneManager.OpenScene(CityScenePath, OpenSceneMode.Single);
             GameObject cityRoot = BuildVicunaCity2026InScene(scene);
+            RefrescarFigurasDeNpc(scene);
 
             EditorSceneManager.MarkSceneDirty(scene);
             bool saved = EditorSceneManager.SaveScene(scene);
@@ -330,6 +374,19 @@ namespace VillaDelChef.EditorTools
                 : "sin culler";
             Debug.Log("[PlazaCompositionBuilder] BuildVicunaCity2026Batch (R2B) completado en " + CityScenePath +
                       " (saved=" + saved + ", " + perfSummary + ").");
+        }
+
+        /// <summary>Usa la figura del juego en todos los NPC y nunca la lámina de referencia con fondo gris.</summary>
+        private static void RefrescarFigurasDeNpc(Scene scene)
+        {
+            foreach (GameObject raiz in scene.GetRootGameObjects())
+            {
+                foreach (NPCController npc in raiz.GetComponentsInChildren<NPCController>(true))
+                {
+                    npc.UpdateVisuals();
+                    EditorUtility.SetDirty(npc.gameObject);
+                }
+            }
         }
 
         [MenuItem("Tools/Villa del Chef/Urbanismo/Construir Ciudad Vicuña 2026 (R2 Batch)", false, 214)]
@@ -362,12 +419,17 @@ namespace VillaDelChef.EditorTools
             culler.activeRadiusTiles = 58f;
 
             // 2. Tilemaps de suelo base, veredas de cemento gris y calzadas de asfalto (sin asfalto en plaza R24)
-            int totalTilemapCells = BuildCity2026Tilemaps(cityRoot.transform, trama, out BlockPlan plan);
+            int totalTilemapCells = BuildCity2026Tilemaps(cityRoot.transform, trama, out BlockPlan plan,
+                out HashSet<Vector3Int> roadCells, out Dictionary<Vector3Int, int> roadOrientMask, out HashSet<Vector3Int> sidewalkCells,
+                out Tilemap groundMap, out Tile cementTile, out HashSet<Vector3Int> waterCells, out HashSet<Vector3Int> trailCells);
             culler.totalTilemapCells = totalTilemapCells;
 
-            // 3. Pasos de cebra (incluyendo el cruce frente al restaurante hacia la plaza)
+            // 3. Pasos de cebra (incluyendo el cruce frente al restaurante y las 4 bocacalles de cada cruce del centro)
             Transform markingsGroup = CreateGroup(cityRoot.transform, "Senaletica_Y_Cruces");
-            BuildCity2026CrosswalksAndStreetSigns(markingsGroup, trama);
+            List<Vector2> crosswalkPositions = BuildCity2026CrosswalksAndStreetSigns(markingsGroup, trama, roadCells, roadOrientMask);
+
+            // 3B. Flechas de sentido en calzadas de un solo sentido (6 casillas antes del cruce de salida)
+            BuildCity2026FlechasCalzada(cityRoot.transform, roadCells, crosswalkPositions);
 
             // 4. Plaza Gabriela Mistral V3 ampliada 60×50 (X 26..86, Y 2..52, centro 56, 27)
             BuildPlazaV3InScene(scene);
@@ -385,8 +447,17 @@ namespace VillaDelChef.EditorTools
             Dictionary<Vector2Int, Transform> chunkMap = new Dictionary<Vector2Int, Transform>();
             BuildCity2026LandmarksAndPois(scene, cityRoot.transform, chunksRoot, chunkMap, trama, plan);
 
+            // 6B. CIUDAD_233: Nuevos lugares (EXT-CAFE, EXT-ASPAHAY) y zona libre EventoChalla en la plaza
+            BuildCiudadVivaNewPlaces(scene, cityRoot.transform, chunksRoot, chunkMap, plan);
+
+            // 6C. Cubrir tambien la segunda casilla desde la vereda bajo/frente a fachadas POI en LimitesCentro
+            CoverPoiSecondStepFromSidewalkInGroundBase(scene, groundMap, cementTile, sidewalkCells, roadCells, waterCells, trailCells);
+
             // 7. Reservar primero los hitos y completar el perímetro libre.
             plan.Populate(chunksRoot, chunkMap, culler);
+
+            // 8. Un solo cartel por esquina y separacion minima de 1.5 casillas entre muebles urbanos (sin mover Torre Bauer)
+            DeduplicateAndSeparateStreetFurniture(scene, cityRoot.transform, sidewalkCells, roadCells);
 
             // 8. Bordes escénicos no caminables (Cerro de La Virgen, ex-Línea Férrea, Ruta 41, Río Elqui, Puente Fiscal)
             Transform bordersGroup = CreateGroup(cityRoot.transform, "Bordes_NoCaminables");
@@ -525,7 +596,7 @@ namespace VillaDelChef.EditorTools
             }
         }
 
-        private struct CleanedRoadSegment
+        internal struct CleanedRoadSegment
         {
             public Vector2 A;
             public Vector2 B;
@@ -536,14 +607,24 @@ namespace VillaDelChef.EditorTools
             public float Length => Vector2.Distance(A, B);
         }
 
-        private static int BuildCity2026Tilemaps(Transform cityRoot, VicunaTramaData trama, out BlockPlan plan)
+        private static int BuildCity2026Tilemaps(
+            Transform cityRoot,
+            VicunaTramaData trama,
+            out BlockPlan plan,
+            out HashSet<Vector3Int> roadCells,
+            out Dictionary<Vector3Int, int> roadOrientMask,
+            out HashSet<Vector3Int> sidewalkCells,
+            out Tilemap groundMap,
+            out Tile cementTile,
+            out HashSet<Vector3Int> waterCells,
+            out HashSet<Vector3Int> trailCells)
         {
             GameObject gridGo = new GameObject("Vicuna_Tilemap_Grid");
             gridGo.transform.SetParent(cityRoot, false);
             Grid grid = gridGo.AddComponent<Grid>();
             grid.cellSize = Vector3.one;
 
-            Tilemap groundMap = CreateTilemapLayer(gridGo.transform, "Tilemap_GroundBase", -60);
+            groundMap = CreateTilemapLayer(gridGo.transform, "Tilemap_GroundBase", -60);
             Tilemap waterMap = CreateTilemapLayer(gridGo.transform, "Tilemap_Water", -45);
             Tilemap trailMap = CreateTilemapLayer(gridGo.transform, "Tilemap_Trails", -42);
             Tilemap sidewalkMap = CreateTilemapLayer(gridGo.transform, "Tilemap_Sidewalks", -40);
@@ -558,9 +639,11 @@ namespace VillaDelChef.EditorTools
                 AssetRoot + "Documentation/PlanLanzamiento/Arte/Candidatos/Plaza_V2/cesped_centro.png");
 
             // Escala 0.5f en sprites 32x32 (PPU=16 -> 2x2 u) para que 1 celda Tilemap = exactamente 1x1 tile sin solapamiento
-            Tile cementTile = CreateScaledRuntimeTile("Assets/_Projet/Art/Environment/Tiles/floor_cement_vicuna.png", Color.white, 0.5f);
+            cementTile = CreateScaledRuntimeTile("Assets/_Projet/Art/Environment/Tiles/floor_cement_vicuna.png", Color.white, 0.5f);
             Tile asphaltYellowVTile = CreateScaledRuntimeTile("Assets/_Projet/Art/Environment/Tiles/road_asphalt_vicuna.png", Color.white, 0.5f);
             Tile asphaltYellowHTile = CreateScaledRuntimeTile("Assets/_Projet/Art/Environment/Tiles/road_asphalt_vicuna.png", Color.white, 0.5f, 90f);
+            Tile asphaltWhiteVTile = CreateScaledRuntimeTile("Assets/_Projet/Art/Environment/Tiles/road_asphalt_linea_blanca.png", Color.white, 0.5f);
+            Tile asphaltWhiteHTile = CreateScaledRuntimeTile("Assets/_Projet/Art/Environment/Tiles/road_asphalt_linea_blanca.png", Color.white, 0.5f, 90f);
             // Asfalto liso sin línea amarilla (calibrado al RGB oscuro real de road_asphalt_vicuna: 50, 52, 56 sobre maicillo granular)
             Tile asphaltPlainTile = CreateScaledRuntimeTile(maicilloPath, new Color(0.22f, 0.255f, 0.355f, 1f), 0.5f);
             // Solera de andesita (32x8 PPU=16 -> 1x0.25 u al escalar 0.5f) pre-orientada por borde N/S/E/O para batch SetTiles rápido
@@ -636,8 +719,8 @@ namespace VillaDelChef.EditorTools
             List<CleanedRoadSegment> roadSegments = BuildCleanedRoadSegments(trama, plazaMinX, plazaMaxX, plazaMinY, plazaMaxY,
                 out List<(Vector2 a, Vector2 b)> dirtTrailSegments);
 
-            HashSet<Vector3Int> roadCells = new HashSet<Vector3Int>();
-            Dictionary<Vector3Int, int> roadOrientMask = new Dictionary<Vector3Int, int>(); // 1=H, 2=V, 3=cruce
+            roadCells = new HashSet<Vector3Int>();
+            roadOrientMask = new Dictionary<Vector3Int, int>(); // 1=H, 2=V, 3=cruce
             Dictionary<Vector3Int, bool> yellowCenterIsH = new Dictionary<Vector3Int, bool>();
 
             for (int i = 0; i < roadSegments.Count; i++)
@@ -653,7 +736,7 @@ namespace VillaDelChef.EditorTools
             }
 
             // Rasterizar senderos de tierra (footway/path/track/steps >= 4 tiles fuera de plaza y fuera de asfalto)
-            HashSet<Vector3Int> trailCells = new HashSet<Vector3Int>();
+            trailCells = new HashSet<Vector3Int>();
             for (int i = 0; i < dirtTrailSegments.Count; i++)
             {
                 RasterizeSingleTileLine(
@@ -665,7 +748,7 @@ namespace VillaDelChef.EditorTools
             }
 
             // 3. Rasterizar Río Elqui (trama.borders kind="waterway") dentro de world_bounds
-            HashSet<Vector3Int> waterCells = new HashSet<Vector3Int>();
+            waterCells = new HashSet<Vector3Int>();
             if (riverWaterTile != null && trama.borders != null)
             {
                 for (int b = 0; b < trama.borders.Length; b++)
@@ -702,32 +785,41 @@ namespace VillaDelChef.EditorTools
                 }
             }
 
-            // 4. Vereda base de un tile, ampliada solo frente al paseo comercial.
-            //    (dilatación morfológica de 1 celda alrededor de roadCells, sin veredas dobles ni franjas sobrantes).
-            HashSet<Vector3Int> sidewalkCells = new HashSet<Vector3Int>();
-            foreach (Vector3Int rCell in roadCells)
+            // 4. Vereda base de un tile (2 en el centro cuando hay espacio), ampliada frente al paseo comercial y tiendas.
+            sidewalkCells = BuildSidewalkCellsFromRoads(
+                roadCells, waterCells, minX, maxX, minY, maxY, plazaMinX, plazaMaxX, plazaMinY, plazaMaxY);
+            plan = new BlockPlan(trama, roadCells, sidewalkCells, trailCells, waterCells);
+            ReserveCiudadVivaPassages(plan, sidewalkCells);
+
+            // Reemplazar tierra por cemento gris en la casilla de manzana pegada a veredas dentro de LimitesCentro
+            if (cementTile != null && sidewalkCells.Count > 0)
             {
-                for (int dx = -1; dx <= 1; dx++)
+                RectInt centro = VillaDelChef.URBAN.CiudadSecciones.LimitesCentro;
+                Vector3Int[] dirs = { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right };
+                var edgeCement = new HashSet<Vector3Int>();
+                foreach (Vector3Int sw in sidewalkCells)
                 {
-                    for (int dy = -1; dy <= 1; dy++)
+                    for (int d = 0; d < 4; d++)
                     {
-                        if (dx == 0 && dy == 0) continue;
-                        int nx = rCell.x + dx;
-                        int ny = rCell.y + dy;
-                        if (nx < minX || nx > maxX || ny < minY || ny > maxY) continue;
-                        if (nx >= plazaMinX && nx <= plazaMaxX && ny >= plazaMinY && ny <= plazaMaxY) continue;
-                        Vector3Int nb = new Vector3Int(nx, ny, 0);
-                        if (!roadCells.Contains(nb) && !waterCells.Contains(nb))
-                            sidewalkCells.Add(nb);
+                        Vector3Int c = sw + dirs[d];
+                        if (c.x < centro.xMin || c.x >= centro.xMax || c.y < centro.yMin || c.y >= centro.yMax)
+                            continue;
+                        if (roadCells.Contains(c) || sidewalkCells.Contains(c) || waterCells.Contains(c) || trailCells.Contains(c))
+                            continue;
+                        if (c.x >= plazaMinX && c.x <= plazaMaxX && c.y >= plazaMinY && c.y <= plazaMaxY)
+                            continue;
+                        edgeCement.Add(c);
                     }
                 }
+                if (edgeCement.Count > 0)
+                {
+                    var pos = new Vector3Int[edgeCement.Count];
+                    edgeCement.CopyTo(pos);
+                    var tilesArr = new TileBase[pos.Length];
+                    Array.Fill(tilesArr, cementTile);
+                    groundMap.SetTiles(pos, tilesArr);
+                }
             }
-
-            // Paseo comercial hasta las puertas existentes, sin modificar el asfalto.
-            for (int x = 26; x < 87; x++)
-                for (int y = -6; y < -2; y++)
-                    sidewalkCells.Add(new Vector3Int(x, y, 0));
-            plan = new BlockPlan(trama, roadCells, sidewalkCells, trailCells, waterCells);
 
             // Aplicar senderos de tierra (solo fuera de asfalto, veredas y río)
             if (dirtTrailTile != null && trailCells.Count > 0)
@@ -788,9 +880,42 @@ namespace VillaDelChef.EditorTools
             }
 
             // 5. Aplicar asfalto vehicular (cero tiles dentro de la plaza R24):
-            //    Línea amarilla discontinua ÚNICAMENTE en el eje central de calles de 3 tiles (primary/secondary) y nunca en cruces.
+            //    Línea amarilla discontinua en el centro de todas las calles de >= 3 tiles,
+            //    nunca dentro de cruces ni en las 2 casillas previas a cada cruce.
             if (asphaltPlainTile != null && roadCells.Count > 0)
             {
+                Dictionary<Vector3Int, int> orientacion = roadOrientMask; // un parametro out no se puede usar dentro de la funcion local
+                bool IsNearIntersection(Vector3Int c, bool isHoriz)
+                {
+                    for (int d = -2; d <= 2; d++)
+                    {
+                        Vector3Int probe = isHoriz
+                            ? new Vector3Int(c.x + d, c.y, 0)
+                            : new Vector3Int(c.x, c.y + d, 0);
+                        if (orientacion.TryGetValue(probe, out int m) && m == 3)
+                            return true;
+                    }
+                    return false;
+                }
+
+                bool EsUnSentido(Vector3Int c, bool isHoriz)
+                {
+                    var ejes = isHoriz ? RedVialCiudad.EjesHorizontalesOrdenados : RedVialCiudad.EjesVerticalesOrdenados;
+                    float ejePos = isHoriz ? c.y : c.x;
+                    int ejeIdx = -1;
+                    for (int i = 0; i < ejes.Count; i++)
+                    {
+                        if (Mathf.Abs(ejePos - ejes[i]) <= 1.0f)
+                        {
+                            ejeIdx = i;
+                            break;
+                        }
+                    }
+                    if (ejeIdx < 0) return false; // Calles fuera de la tabla quedan amarillas
+                    float coord = isHoriz ? (c.x + 0.5f) : (c.y + 0.5f);
+                    return RedVialCiudad.SentidoEn(!isHoriz, ejeIdx, coord) != 0;
+                }
+
                 Vector3Int[] rdPos = new Vector3Int[roadCells.Count];
                 TileBase[] rdTiles = new TileBase[roadCells.Count];
                 int idx = 0;
@@ -798,11 +923,20 @@ namespace VillaDelChef.EditorTools
                 {
                     rdPos[idx] = cell;
                     bool isIntersection = roadOrientMask.TryGetValue(cell, out int mask) && mask == 3;
-                    if (!isIntersection && yellowCenterIsH.TryGetValue(cell, out bool isHoriz))
+                    if (!isIntersection && yellowCenterIsH.TryGetValue(cell, out bool isHoriz) && !IsNearIntersection(cell, isHoriz))
                     {
-                        rdTiles[idx] = isHoriz
-                            ? (asphaltYellowHTile != null ? (TileBase)asphaltYellowHTile : asphaltPlainTile)
-                            : (asphaltYellowVTile != null ? (TileBase)asphaltYellowVTile : asphaltPlainTile);
+                        if (EsUnSentido(cell, isHoriz))
+                        {
+                            rdTiles[idx] = isHoriz
+                                ? (asphaltWhiteHTile != null ? (TileBase)asphaltWhiteHTile : asphaltPlainTile)
+                                : (asphaltWhiteVTile != null ? (TileBase)asphaltWhiteVTile : asphaltPlainTile);
+                        }
+                        else
+                        {
+                            rdTiles[idx] = isHoriz
+                                ? (asphaltYellowHTile != null ? (TileBase)asphaltYellowHTile : asphaltPlainTile)
+                                : (asphaltYellowVTile != null ? (TileBase)asphaltYellowVTile : asphaltPlainTile);
+                        }
                     }
                     else
                     {
@@ -819,20 +953,92 @@ namespace VillaDelChef.EditorTools
             return (totalW * totalH) + sidewalkCells.Count + roadCells.Count + waterCells.Count;
         }
 
-        // Ejes del damero local en vicuna_trama.json. Aplicar ambas coordenadas a
-        // los nodos OSM compartidos antes de subdividir, sin modificar la fuente.
-        private static readonly Dictionary<string, float> CityVerticalAxes = new Dictionary<string, float>
+        private static void CoverPoiSecondStepFromSidewalkInGroundBase(
+            Scene scene,
+            Tilemap groundMap,
+            Tile cementTile,
+            HashSet<Vector3Int> sidewalkCells,
+            HashSet<Vector3Int> roadCells,
+            HashSet<Vector3Int> waterCells,
+            HashSet<Vector3Int> trailCells)
+        {
+            if (groundMap == null || cementTile == null || sidewalkCells == null || sidewalkCells.Count == 0)
+                return;
+
+            RectInt centro = VillaDelChef.URBAN.CiudadSecciones.LimitesCentro;
+            int plazaMinX = Mathf.FloorToInt(PlazaV3MinX);
+            int plazaMaxX = Mathf.CeilToInt(PlazaV3MaxX);
+            int plazaMinY = Mathf.FloorToInt(PlazaV3MinY);
+            int plazaMaxY = Mathf.CeilToInt(PlazaV3MaxY);
+            Vector3Int[] dirs = { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right };
+
+            bool IsValidBlockCell(Vector3Int c)
             {
-                ["San Martín"] = 23.5f, ["Arturo Prat"] = 88.5f, ["Infante"] = -20,
-                ["Freire"] = -63, ["Sargento Aldea"] = -92, ["José Miguel Carrera"] = 129,
-                ["Condell"] = 169, ["Baquedano"] = 198
-            };
-        private static readonly Dictionary<string, float> CityHorizontalAxes = new Dictionary<string, float>
+                if (c.x < centro.xMin || c.x >= centro.xMax || c.y < centro.yMin || c.y >= centro.yMax)
+                    return false;
+                if (roadCells.Contains(c) || sidewalkCells.Contains(c) || waterCells.Contains(c) || trailCells.Contains(c))
+                    return false;
+                return !(c.x >= plazaMinX && c.x <= plazaMaxX && c.y >= plazaMinY && c.y <= plazaMaxY);
+            }
+
+            var extraCells = new HashSet<Vector3Int>();
+            GameObject[] roots = scene.GetRootGameObjects();
+            for (int r = 0; r < roots.Length; r++)
             {
-                ["Gabriela Mistral"] = 54.5f, ["Chacabuco"] = -0.5f,
-                ["O'Higgins"] = -43, ["Yungay"] = 97, ["Independencia"] = 192,
-                ["Capitán Ignacio Carrera Pinto"] = 163, ["Alameda Las Delicias"] = -88
-            };
+                if (roots[r] == null) continue;
+                BoxCollider2D[] boxes = roots[r].GetComponentsInChildren<BoxCollider2D>(true);
+                for (int i = 0; i < boxes.Length; i++)
+                {
+                    BoxCollider2D box = boxes[i];
+                    if (box == null || !box.enabled || box.isTrigger) continue;
+                    string n = box.gameObject.name;
+                    bool isPoiFacade = n.StartsWith("POI_", StringComparison.Ordinal) ||
+                                       n.StartsWith("Landmark_", StringComparison.Ordinal) ||
+                                       n.StartsWith("Store_", StringComparison.Ordinal) ||
+                                       n.StartsWith("Hotel_", StringComparison.Ordinal);
+                    if (!isPoiFacade) continue;
+
+                    Vector2 center = (Vector2)box.transform.position + Vector2.Scale(box.offset, box.transform.lossyScale);
+                    Vector2 half = Vector2.Scale(box.size, box.transform.lossyScale) * 0.5f;
+                    int minX = Mathf.FloorToInt(center.x - half.x + 0.05f);
+                    int maxX = Mathf.FloorToInt(center.x + half.x - 0.05f);
+                    int minY = Mathf.FloorToInt(center.y - half.y + 0.05f);
+                    int maxY = Mathf.FloorToInt(center.y + half.y - 0.05f);
+
+                    for (int x = minX; x <= maxX; x++)
+                    {
+                        for (int y = minY; y <= maxY; y++)
+                        {
+                            Vector3Int c = new Vector3Int(x, y, 0);
+                            if (!IsValidBlockCell(c)) continue;
+                            for (int d = 0; d < 4; d++)
+                            {
+                                Vector3Int mid = c + dirs[d];
+                                if (!IsValidBlockCell(mid)) continue;
+                                if (sidewalkCells.Contains(mid + dirs[d]))
+                                {
+                                    extraCells.Add(c);
+                                    extraCells.Add(mid);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (extraCells.Count > 0)
+            {
+                var pos = new Vector3Int[extraCells.Count];
+                extraCells.CopyTo(pos);
+                var tilesArr = new TileBase[pos.Length];
+                Array.Fill(tilesArr, cementTile);
+                groundMap.SetTiles(pos, tilesArr);
+            }
+        }
+
+        // Ejes del damero local leídos desde la fuente única compartida en RedVialCiudad.
+        private static IReadOnlyDictionary<string, float> CityVerticalAxes => RedVialCiudad.CityVerticalAxes;
+        private static IReadOnlyDictionary<string, float> CityHorizontalAxes => RedVialCiudad.CityHorizontalAxes;
 
         private static Dictionary<Vector2, Vector2> GridJunctions(TramaStreet[] streets)
         {
@@ -871,12 +1077,13 @@ namespace VillaDelChef.EditorTools
             dirtTrailSegments = new List<(Vector2 a, Vector2 b)>();
 
             // 1. Calles perimetrales canónicas de la Plaza Gabriela Mistral (60x50, R24/R25):
-            //    San Martín (tertiary, 2t), Arturo Prat (tertiary, 2t), Gabriela Mistral (residential, 2t), Chacabuco (tertiary, 2t).
-            //    Ubicadas exactamente a 1 tile de vereda del borde de la plaza (X: 26..86, Y: 2..52).
-            segments.Add(new CleanedRoadSegment { A = new Vector2(23.5f, -12f), B = new Vector2(23.5f, 64f), WidthTiles = 2, HasYellowLine = false, IsPerimeter = true });
-            segments.Add(new CleanedRoadSegment { A = new Vector2(88.5f, -12f), B = new Vector2(88.5f, 64f), WidthTiles = 2, HasYellowLine = false, IsPerimeter = true });
-            segments.Add(new CleanedRoadSegment { A = new Vector2(18f, 54.5f), B = new Vector2(94f, 54.5f), WidthTiles = 2, HasYellowLine = false, IsPerimeter = true });
-            segments.Add(new CleanedRoadSegment { A = new Vector2(18f, -0.5f), B = new Vector2(94f, -0.5f), WidthTiles = 2, HasYellowLine = false, IsPerimeter = true });
+            //    Todas las calles del centro miden 5 casillas de calzada con línea central amarilla:
+            //    San Martín (X 20..24, línea 22), Arturo Prat (X 87..91, línea 89),
+            //    Gabriela Mistral (Y 53..57, línea 55), Chacabuco (Y -4..0, línea -2).
+            segments.Add(new CleanedRoadSegment { A = new Vector2(22.5f, -12f), B = new Vector2(22.5f, 64f), WidthTiles = 5, HasYellowLine = true, IsPerimeter = true });
+            segments.Add(new CleanedRoadSegment { A = new Vector2(89.5f, -12f), B = new Vector2(89.5f, 64f), WidthTiles = 5, HasYellowLine = true, IsPerimeter = true });
+            segments.Add(new CleanedRoadSegment { A = new Vector2(18f, 55.5f), B = new Vector2(94f, 55.5f), WidthTiles = 5, HasYellowLine = true, IsPerimeter = true });
+            segments.Add(new CleanedRoadSegment { A = new Vector2(18f, -1.5f), B = new Vector2(94f, -1.5f), WidthTiles = 5, HasYellowLine = true, IsPerimeter = true });
 
             if (trama.streets != null)
             {
@@ -888,11 +1095,21 @@ namespace VillaDelChef.EditorTools
                 }
 
                 var pavedNodes = new HashSet<Vector2>();
+                var pavedNodeStreetKeys = new Dictionary<Vector2, string>();
                 foreach (var street in trama.streets)
                 {
                     if (street?.points == null) continue;
                     if (ResolveOsmRoadWidthTiles(street.highway, street.kind, out _, out _) > 0)
-                        foreach (var point in street.points) pavedNodes.Add(Project(point));
+                    {
+                        string streetKey = !string.IsNullOrEmpty(street.name) ? street.name : street.id;
+                        foreach (var point in street.points)
+                        {
+                            Vector2 proj = Project(point);
+                            pavedNodes.Add(proj);
+                            if (!string.IsNullOrEmpty(streetKey) && !pavedNodeStreetKeys.ContainsKey(proj))
+                                pavedNodeStreetKeys[proj] = streetKey;
+                        }
+                    }
                 }
                 for (int s = 0; s < trama.streets.Length; s++)
                 {
@@ -903,13 +1120,15 @@ namespace VillaDelChef.EditorTools
                     int widthTiles = ResolveOsmRoadWidthTiles(st.highway, st.kind, out bool isDirtTrail, out bool hasYellow);
                     if (isDirtTrail)
                     {
-                        // Pasajes y servicios solo como enlaces peatonales entre calles.
+                        // Pasajes y servicios solo como enlaces peatonales entre calles distintas.
                         if (IsMinorPassage(st.highway, st.kind))
                         {
                             var start = Project(st.points[0]);
                             var end = Project(st.points[st.points.Length - 1]);
                             if (!pavedNodes.Contains(start) || !pavedNodes.Contains(end) ||
                                 Vector2.Distance(start, end) < 6f) continue;
+                            if (IsSameStreetDirtLoop(st, Project, pavedNodeStreetKeys))
+                                continue;
                         }
                         float polyLen = 0f;
                         for (int p = 0; p < st.points.Length - 1; p++)
@@ -942,12 +1161,14 @@ namespace VillaDelChef.EditorTools
                             IsPointInsideExpandedPlaza(b, plazaMinX, plazaMaxX, plazaMinY, plazaMaxY, -0.5f))
                             continue;
 
+                        bool inCenter = IsSegmentInCenter(a, b);
+                        int segWidth = inCenter ? 5 : 3;
                         segments.Add(new CleanedRoadSegment
                         {
                             A = a,
                             B = b,
-                            WidthTiles = widthTiles,
-                            HasYellowLine = hasYellow,
+                            WidthTiles = segWidth,
+                            HasYellowLine = true,
                             IsPerimeter = false
                         });
                     }
@@ -964,7 +1185,25 @@ namespace VillaDelChef.EditorTools
             // 4. Eliminar tramos cortos sueltos (< 6 tiles que no conectan por ambos extremos) y tramos aislados (< 8 tiles)
             segments = PruneDisconnectedShortSegments(segments);
 
+            // 5. CIUDAD_233: Refinar calles de la orilla sin tocar el damero central
+            segments = RefineOuterRoadSegments(
+                segments,
+                trama.meta?.center_ring_bounds,
+                trama.meta?.playable_bounds,
+                plazaMinX, plazaMaxX, plazaMinY, plazaMaxY,
+                out List<(Vector2 tip, Vector2 outwardDir)> longDeadEndTips);
+            AppendOutskirtTrailExtensionsForLongDeadEnds(longDeadEndTips, trama.meta?.playable_bounds, dirtTrailSegments);
+
             return segments;
+        }
+
+        private static bool IsSegmentInCenter(Vector2 a, Vector2 b)
+        {
+            RectInt c = VillaDelChef.URBAN.CiudadSecciones.LimitesCentro;
+            Vector2 mid = 0.5f * (a + b);
+            return (mid.x >= c.xMin && mid.x < c.xMax && mid.y >= c.yMin && mid.y < c.yMax) ||
+                   (a.x >= c.xMin && a.x < c.xMax && a.y >= c.yMin && a.y < c.yMax) ||
+                   (b.x >= c.xMin && b.x < c.xMax && b.y >= c.yMin && b.y < c.yMax);
         }
 
         private static bool IsMinorPassage(string highway, string kind) =>
@@ -982,16 +1221,12 @@ namespace VillaDelChef.EditorTools
                 isDirtTrail = true;
                 return 0;
             }
+            hasYellowLine = true;
             if (hw == "primary" || hw == "secondary" || hw == "trunk")
             {
-                hasYellowLine = true;
-                return 3;
+                return 5;
             }
-            if (hw == "tertiary" || hw == "residential" || hw == "unclassified")
-            {
-                return 2;
-            }
-            return 2;
+            return 3;
         }
 
         private static bool IsPointInsideExpandedPlaza(Vector2 p, int minX, int maxX, int minY, int maxY, float pad)
@@ -1053,9 +1288,9 @@ namespace VillaDelChef.EditorTools
                     if (tMax < -1.5f || tMin > len + 1.5f)
                         continue;
 
-                    // Distancia perpendicular umbral: si no caben 2 veredas de 1 tile entre ambas calzadas, se fusionan en 1 sola calle
+                    // Distancia perpendicular umbral: si no caben 2 veredas entre ambas calzadas, se fusionan en 1 sola calle
                     float minSep = cur.IsPerimeter
-                        ? 4.2f
+                        ? 5.0f
                         : (0.5f * (cur.WidthTiles + other.WidthTiles) + 2.6f);
 
                     if (Mathf.Abs(avgN) > minSep || Mathf.Abs(na) > minSep + 1.2f || Mathf.Abs(nb) > minSep + 1.2f)
@@ -1269,7 +1504,9 @@ namespace VillaDelChef.EditorTools
             int orientBit = isHoriz ? 1 : 2;
 
             float[] offsets;
-            if (seg.WidthTiles >= 3)
+            if (seg.WidthTiles >= 5)
+                offsets = new[] { -2f, -1f, 0f, 1f, 2f };
+            else if (seg.WidthTiles >= 3)
                 offsets = new[] { -1f, 0f, 1f };
             else if (seg.WidthTiles == 2)
                 offsets = new[] { -0.5f, 0.5f };
@@ -1467,6 +1704,13 @@ namespace VillaDelChef.EditorTools
             Tilemap tm = go.AddComponent<Tilemap>();
             TilemapRenderer tr = go.AddComponent<TilemapRenderer>();
             tr.sortingOrder = sortingOrder;
+            if (!string.IsNullOrEmpty(name) &&
+                (name.StartsWith("Tilemap_Manzanas", StringComparison.Ordinal) ||
+                 name.StartsWith("Tilemap_Patios", StringComparison.Ordinal)))
+            {
+                tr.detectChunkCullingBounds = TilemapRenderer.DetectChunkCullingBounds.Manual;
+                tr.chunkCullingBounds = new Vector3(6f, 6f, 0f);
+            }
             return tm;
         }
 
@@ -1483,33 +1727,98 @@ namespace VillaDelChef.EditorTools
             return tile;
         }
 
-        private static void BuildCity2026CrosswalksAndStreetSigns(Transform parent, VicunaTramaData trama)
+        private static List<Vector2> BuildCity2026CrosswalksAndStreetSigns(
+            Transform parent,
+            VicunaTramaData trama,
+            HashSet<Vector3Int> roadCells,
+            Dictionary<Vector3Int, int> roadOrientMask)
         {
             string crosswalkPath = "Assets/_Projet/Art/Environment/Tiles/road_crosswalk_vicuna.png";
             string signPath = "Assets/_Projet/Art/Environment/Decorations/street_sign_vicuna.png";
+            var crosswalkPositions = new List<Vector2>(64);
 
-            // Pasos de cebra contemporáneos (2026): SOLO en los cruces alrededor de la plaza y en el frente del restaurante
-            (string name, Vector2 pos, float rotZ)[] crosswalks =
-            {
-                ("PasoCebra_Restaurante_Plaza",   new Vector2(56f, 0.0f), 90f),
-                ("PasoCebra_Chacabuco_Oeste",     new Vector2(27f, 0.0f), 90f),
-                ("PasoCebra_Chacabuco_Este",      new Vector2(85f, 0.0f), 90f),
-                ("PasoCebra_GabrielaMistral_O",   new Vector2(27f, 55.0f), 90f),
-                ("PasoCebra_GabrielaMistral_E",   new Vector2(85f, 55.0f), 90f),
-                ("PasoCebra_SanMartin_Sur",       new Vector2(24.0f, 3.5f),  0f),
-                ("PasoCebra_SanMartin_Norte",     new Vector2(24.0f, 50.5f), 0f),
-                ("PasoCebra_ArturoPrat_Sur",      new Vector2(89.0f, 3.5f),  0f),
-                ("PasoCebra_ArturoPrat_Norte",    new Vector2(89.0f, 50.5f), 0f)
-            };
+            int plazaMinX = Mathf.FloorToInt(PlazaV3MinX);
+            int plazaMaxX = Mathf.CeilToInt(PlazaV3MaxX);
+            int plazaMinY = Mathf.FloorToInt(PlazaV3MinY);
+            int plazaMaxY = Mathf.CeilToInt(PlazaV3MaxY);
+            bool InPlazaCell(int x, int y) => x >= plazaMinX && x <= plazaMaxX && y >= plazaMinY && y <= plazaMaxY;
 
-            for (int i = 0; i < crosswalks.Length; i++)
+            void PlaceCrosswalk(string cwName, Vector2 pos, float rotZ, float roadWidthTiles)
             {
-                GameObject cw = CreatePlazaV3Sprite(parent, crosswalks[i].name, crosswalkPath,
-                    crosswalks[i].pos.x, crosswalks[i].pos.y, -30);
+                crosswalkPositions.Add(pos);
+                GameObject cw = CreatePlazaV3Sprite(parent, cwName, crosswalkPath, pos.x, pos.y, -30);
                 if (cw != null)
                 {
-                    cw.transform.localRotation = Quaternion.Euler(0f, 0f, crosswalks[i].rotZ);
-                    cw.transform.localScale = new Vector3(0.50f, 0.90f, 1f);
+                    cw.transform.localRotation = Quaternion.Euler(0f, 0f, rotZ);
+                    SpriteRenderer sr = cw.GetComponent<SpriteRenderer>();
+                    Vector2 native = (sr != null && sr.sprite != null) ? (Vector2)sr.sprite.bounds.size : new Vector2(2f, 2f);
+                    float sx = Mathf.Max(0.1f, roadWidthTiles / Mathf.Max(0.1f, native.x));
+                    float sy = Mathf.Max(0.1f, 1.0f / Mathf.Max(0.1f, native.y));
+                    cw.transform.localScale = new Vector3(sx, sy, 1f);
+                }
+            }
+
+            // 1. Paso de cebra frente al restaurante (City2026CrosswalkCenter) adaptado a 5 casillas de ancho
+            PlaceCrosswalk("PasoCebra_Restaurante_Plaza", new Vector2(City2026CrosswalkCenter.x, City2026CrosswalkCenter.y), 90f, 5f);
+
+            // 2. Pasos de cebra en las 4 bocacalles de cada cruce del centro (una casilla antes del cruce, alineado con la vereda)
+            if (roadCells != null && roadOrientMask != null)
+            {
+                RectInt centro = VillaDelChef.URBAN.CiudadSecciones.LimitesCentro;
+                var visited = new HashSet<Vector3Int>();
+                var queue = new Queue<Vector3Int>();
+                Vector3Int[] dirs = { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right };
+                int interIdx = 0;
+
+                foreach (var kvp in roadOrientMask)
+                {
+                    if (kvp.Value != 3) continue;
+                    Vector3Int seed = kvp.Key;
+                    if (seed.x < centro.xMin || seed.x >= centro.xMax || seed.y < centro.yMin || seed.y >= centro.yMax)
+                        continue;
+                    if (!visited.Add(seed)) continue;
+
+                    int minX = seed.x, maxX = seed.x, minY = seed.y, maxY = seed.y;
+                    queue.Enqueue(seed);
+                    while (queue.Count > 0)
+                    {
+                        Vector3Int cur = queue.Dequeue();
+                        if (cur.x < minX) minX = cur.x;
+                        if (cur.x > maxX) maxX = cur.x;
+                        if (cur.y < minY) minY = cur.y;
+                        if (cur.y > maxY) maxY = cur.y;
+                        for (int d = 0; d < 4; d++)
+                        {
+                            Vector3Int nb = cur + dirs[d];
+                            if (roadOrientMask.TryGetValue(nb, out int m) && m == 3 && visited.Add(nb))
+                                queue.Enqueue(nb);
+                        }
+                    }
+
+                    int w = maxX - minX + 1;
+                    int h = maxY - minY + 1;
+                    if (w < 2 || h < 2) continue;
+                    int midX = (minX + maxX) / 2;
+                    int midY = (minY + maxY) / 2;
+                    float cx = 0.5f * (minX + maxX + 1);
+                    float cy = 0.5f * (minY + maxY + 1);
+                    interIdx++;
+
+                    // Bocacalle Oeste (calle horizontal, rotZ = 90)
+                    if (roadCells.Contains(new Vector3Int(minX - 1, midY, 0)) && !InPlazaCell(minX - 1, midY))
+                        PlaceCrosswalk($"PasoCebra_Cruce{interIdx}_Oeste", new Vector2(minX - 0.5f, cy), 90f, h);
+
+                    // Bocacalle Este (calle horizontal, rotZ = 90)
+                    if (roadCells.Contains(new Vector3Int(maxX + 1, midY, 0)) && !InPlazaCell(maxX + 1, midY))
+                        PlaceCrosswalk($"PasoCebra_Cruce{interIdx}_Este", new Vector2(maxX + 1.5f, cy), 90f, h);
+
+                    // Bocacalle Sur (calle vertical, rotZ = 0)
+                    if (roadCells.Contains(new Vector3Int(midX, minY - 1, 0)) && !InPlazaCell(midX, minY - 1))
+                        PlaceCrosswalk($"PasoCebra_Cruce{interIdx}_Sur", new Vector2(cx, minY - 0.5f), 0f, w);
+
+                    // Bocacalle Norte (calle vertical, rotZ = 0)
+                    if (roadCells.Contains(new Vector3Int(midX, maxY + 1, 0)) && !InPlazaCell(midX, maxY + 1))
+                        PlaceCrosswalk($"PasoCebra_Cruce{interIdx}_Norte", new Vector2(cx, maxY + 1.5f), 0f, w);
                 }
             }
 
@@ -1524,10 +1833,11 @@ namespace VillaDelChef.EditorTools
                 }
             }
 
+            int fallbackIdx = 0;
             for (int i = 0; i < RequiredCity2026StreetNames.Length; i++)
             {
                 string streetName = RequiredCity2026StreetNames[i];
-                Vector2 signPos = ResolveStreetSignPosition(streetName, axisByName);
+                Vector2 signPos = ResolveStreetSignPosition(streetName, axisByName, fallbackIdx++);
                 string slug = Slugify(streetName);
 
                 GameObject signGo = CreatePlazaV3Sprite(parent, "Cartel_Calle_" + slug, signPath,
@@ -1535,23 +1845,306 @@ namespace VillaDelChef.EditorTools
                 if (signGo != null)
                     CreateTodoArtMarker(signGo.transform, "cartel_calle_" + slug, Vector2.zero);
             }
+
+            return crosswalkPositions;
         }
 
-        private static Vector2 ResolveStreetSignPosition(string streetName, Dictionary<string, TramaAxis> axisByName)
+        private static void BuildCity2026FlechasCalzada(
+            Transform cityRoot,
+            HashSet<Vector3Int> roadCells,
+            List<Vector2> crosswalkPositions)
         {
-            if (string.Equals(streetName, "San Martín", StringComparison.OrdinalIgnoreCase)) return new Vector2(24.5f, 52.8f);
-            if (string.Equals(streetName, "Arturo Prat", StringComparison.OrdinalIgnoreCase)) return new Vector2(87.5f, 52.8f);
-            if (string.Equals(streetName, "Gabriela Mistral", StringComparison.OrdinalIgnoreCase)) return new Vector2(56.0f, 53.2f);
-            if (string.Equals(streetName, "Chacabuco", StringComparison.OrdinalIgnoreCase)) return new Vector2(56.0f, 1.2f);
+            Transform arrowsRoot = CreateGroup(cityRoot, "City2026_FlechasCalzada");
+            Sprite flechaSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/road_flecha_norte.png");
+            var vAxes = RedVialCiudad.EjesVerticalesOrdenados;
+            var hAxes = RedVialCiudad.EjesHorizontalesOrdenados;
+            float offsetPista = RedVialCiudad.DesplazamientoPistaDerecha;
+
+            bool TocaPasoCebra(Vector2 pos)
+            {
+                if (crosswalkPositions == null) return false;
+                for (int i = 0; i < crosswalkPositions.Count; i++)
+                {
+                    Vector2 cw = crosswalkPositions[i];
+                    if (Mathf.Abs(pos.x - cw.x) < 2.1f && Mathf.Abs(pos.y - cw.y) < 2.1f)
+                        return true;
+                }
+                return false;
+            }
+
+            void CrearFlecha(string nombre, Vector2 pos, float rotZ)
+            {
+                Vector3Int cell = new Vector3Int(Mathf.FloorToInt(pos.x), Mathf.FloorToInt(pos.y), 0);
+                if (roadCells == null || !roadCells.Contains(cell)) return;
+                if (TocaPasoCebra(pos)) return;
+
+                var go = new GameObject(nombre);
+                go.transform.SetParent(arrowsRoot, false);
+                go.transform.position = new Vector3(pos.x, pos.y, 0f);
+                go.transform.localRotation = Quaternion.Euler(0f, 0f, rotZ);
+                go.transform.localScale = new Vector3(0.5f, 0.5f, 1f);
+
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = flechaSprite;
+                sr.enabled = flechaSprite != null;
+                sr.sortingOrder = -34; // Encima de calzada (-35), debajo de veredas/autos/personas
+            }
+
+            // Calles verticales de un sentido
+            for (int ix = 0; ix < vAxes.Count; ix++)
+            {
+                float vx = vAxes[ix];
+                for (int iy = 0; iy < hAxes.Count - 1; iy++)
+                {
+                    float y0 = hAxes[iy];
+                    float y1 = hAxes[iy + 1];
+                    if (y1 - y0 < 14f) continue;
+
+                    int sentido = RedVialCiudad.SentidoEn(true, ix, 0.5f * (y0 + y1));
+                    if (sentido == 0) continue;
+
+                    float arrowY = sentido > 0 ? (y1 - 6f) : (y0 + 6f);
+                    float rotZ = sentido > 0 ? 0f : 180f;
+                    CrearFlecha($"Flecha_V{ix}_B{iy}_O", new Vector2(vx - offsetPista, arrowY), rotZ);
+                    CrearFlecha($"Flecha_V{ix}_B{iy}_E", new Vector2(vx + offsetPista, arrowY), rotZ);
+                }
+            }
+
+            // Calles horizontales de un sentido
+            for (int iy = 0; iy < hAxes.Count; iy++)
+            {
+                float hy = hAxes[iy];
+                for (int ix = 0; ix < vAxes.Count - 1; ix++)
+                {
+                    float x0 = vAxes[ix];
+                    float x1 = vAxes[ix + 1];
+                    if (x1 - x0 < 14f) continue;
+
+                    int sentido = RedVialCiudad.SentidoEn(false, iy, 0.5f * (x0 + x1));
+                    if (sentido == 0) continue;
+
+                    float arrowX = sentido > 0 ? (x1 - 6f) : (x0 + 6f);
+                    float rotZ = sentido > 0 ? -90f : 90f;
+                    CrearFlecha($"Flecha_H{iy}_B{ix}_S", new Vector2(arrowX, hy - offsetPista), rotZ);
+                    CrearFlecha($"Flecha_H{iy}_B{ix}_N", new Vector2(arrowX, hy + offsetPista), rotZ);
+                }
+            }
+        }
+
+        private static Vector2 ResolveStreetSignPosition(string streetName, Dictionary<string, TramaAxis> axisByName, int fallbackIndex = 0)
+        {
+            if (string.Equals(streetName, "San Martín", StringComparison.OrdinalIgnoreCase)) return new Vector2(19.2f, 52.2f);
+            if (string.Equals(streetName, "Arturo Prat", StringComparison.OrdinalIgnoreCase)) return new Vector2(86.5f, 52.2f);
+            if (string.Equals(streetName, "Gabriela Mistral", StringComparison.OrdinalIgnoreCase)) return new Vector2(56.0f, 58.5f);
+            if (string.Equals(streetName, "Chacabuco", StringComparison.OrdinalIgnoreCase)) return new Vector2(86.2f, -4.5f);
 
             if (axisByName.TryGetValue(streetName, out TramaAxis axis))
             {
                 return axis.orientation == "H"
-                    ? new Vector2(24.5f, axis.coord + 2.8f)
-                    : new Vector2(axis.coord + 2.8f, 53.2f);
+                    ? new Vector2(19.2f, axis.coord + 3.2f)
+                    : new Vector2(axis.coord + 3.2f, 52.2f);
             }
-            return new Vector2(24.5f, 1.2f);
+            return new Vector2(-18f - fallbackIndex * 4.0f, 1.2f);
         }
+
+        private static bool IsStreetFurnitureTransform(Transform t)
+        {
+            if (t == null) return false;
+            string n = t.name;
+            return n.StartsWith("Cartel_Calle_", StringComparison.OrdinalIgnoreCase) ||
+                   n.StartsWith("Paradero_", StringComparison.OrdinalIgnoreCase) ||
+                   n.StartsWith("VeredaComercial_Banca_", StringComparison.OrdinalIgnoreCase) ||
+                   n.StartsWith("VeredaComercial_Farol_", StringComparison.OrdinalIgnoreCase) ||
+                   (n.StartsWith("Plaza_", StringComparison.OrdinalIgnoreCase) &&
+                    (n.IndexOf("Banca", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     n.IndexOf("Farol", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     n.IndexOf("Basurero", StringComparison.OrdinalIgnoreCase) >= 0));
+        }
+
+        private static void DeduplicateAndSeparateStreetFurniture(
+            Scene scene,
+            Transform cityRoot,
+            HashSet<Vector3Int> sidewalkCells,
+            HashSet<Vector3Int> roadCells)
+        {
+            const float minCornerDist = 2.5f;
+            const float minFurnitureDist = 1.55f;
+            const float torreClearance = 2.6f;
+
+            var all = CollectAllTransforms(scene);
+            Vector2? torrePos = null;
+            var solidBoxes = new List<BoxCollider2D>();
+            var signs = new List<Transform>();
+            var furniture = new List<Transform>();
+
+            for (int i = 0; i < all.Count; i++)
+            {
+                Transform t = all[i];
+                if (t == null || !t.gameObject.activeInHierarchy) continue;
+                if (string.Equals(t.name, "Landmark_Torre_Bauer", StringComparison.OrdinalIgnoreCase))
+                    torrePos = new Vector2(t.position.x, t.position.y);
+                if (t.name.StartsWith("Cartel_Calle_", StringComparison.OrdinalIgnoreCase))
+                    signs.Add(t);
+                if (IsStreetFurnitureTransform(t))
+                    furniture.Add(t);
+
+                var box = t.GetComponent<BoxCollider2D>();
+                if (box != null && box.enabled && !box.isTrigger && !IsStreetFurnitureTransform(t))
+                    solidBoxes.Add(box);
+            }
+
+            // 1. Un solo cartel por esquina (combinando sus calles en marcadores hijos)
+            var keptSigns = new List<Transform>(signs.Count);
+            for (int i = 0; i < signs.Count; i++)
+            {
+                Transform s = signs[i];
+                if (s == null) continue;
+                Vector2 p = new Vector2(s.position.x, s.position.y);
+                Transform host = null;
+                for (int k = 0; k < keptSigns.Count; k++)
+                {
+                    if (Vector2.Distance(p, new Vector2(keptSigns[k].position.x, keptSigns[k].position.y)) < minCornerDist)
+                    {
+                        host = keptSigns[k];
+                        break;
+                    }
+                }
+
+                if (host != null)
+                {
+                    // Mover marcadores TODO_ARTE al cartel unico de esa esquina
+                    for (int c = s.childCount - 1; c >= 0; c--)
+                    {
+                        Transform ch = s.GetChild(c);
+                        if (ch.name.StartsWith(TodoArtePrefix, StringComparison.OrdinalIgnoreCase) &&
+                            host.Find(ch.name) == null)
+                        {
+                            ch.SetParent(host, false);
+                            ch.localPosition = Vector3.zero;
+                        }
+                    }
+                    furniture.Remove(s);
+                    UnityEngine.Object.DestroyImmediate(s.gameObject);
+                }
+                else
+                {
+                    keptSigns.Add(s);
+                }
+            }
+
+            // 2. Separar cualquier mueble urbano a < 1.5 casillas de otro (y lejos de Torre Bauer),
+            //    asegurando que todo Cartel_Calle_* y Paradero_* quede en una vereda valida (nunca en calzada ni dentro de manzana).
+            bool IsOnValidSidewalk(Vector2 cand)
+            {
+                if (sidewalkCells == null || sidewalkCells.Count == 0) return true;
+                var cell = new Vector3Int(Mathf.FloorToInt(cand.x), Mathf.FloorToInt(cand.y), 0);
+                if (roadCells != null && roadCells.Contains(cell)) return false;
+                return sidewalkCells.Contains(cell);
+            }
+
+            bool IsSpotClear(Vector2 cand, Transform self, bool requireSidewalk)
+            {
+                if (requireSidewalk && !IsOnValidSidewalk(cand))
+                    return false;
+                if (torrePos.HasValue && Vector2.Distance(cand, torrePos.Value) < torreClearance)
+                    return false;
+                for (int j = 0; j < furniture.Count; j++)
+                {
+                    Transform other = furniture[j];
+                    if (other == null || other == self) continue;
+                    if (Vector2.Distance(cand, new Vector2(other.position.x, other.position.y)) < minFurnitureDist)
+                        return false;
+                }
+                for (int b = 0; b < solidBoxes.Count; b++)
+                {
+                    BoxCollider2D box = solidBoxes[b];
+                    if (box == null) continue;
+                    Vector2 c = (Vector2)box.transform.position + Vector2.Scale(box.offset, box.transform.lossyScale);
+                    Vector2 h = Vector2.Scale(box.size, box.transform.lossyScale) * 0.5f;
+                    if (cand.x >= c.x - h.x - 0.3f && cand.x <= c.x + h.x + 0.3f &&
+                        cand.y >= c.y - h.y - 0.3f && cand.y <= c.y + h.y + 0.3f)
+                        return false;
+                }
+                return true;
+            }
+
+            Vector2[] dirs =
+            {
+                new Vector2(1f, 0f), new Vector2(-1f, 0f),
+                new Vector2(0f, 1f), new Vector2(0f, -1f),
+                new Vector2(1f, 1f).normalized, new Vector2(-1f, 1f).normalized,
+                new Vector2(1f, -1f).normalized, new Vector2(-1f, -1f).normalized
+            };
+            float[] radii = { 1.8f, 2.5f, 3.5f, 4.5f, 6.0f, 8.0f, 11.0f, 14.0f, 18.0f };
+
+            for (int i = 0; i < furniture.Count; i++)
+            {
+                Transform item = furniture[i];
+                if (item == null) continue;
+                bool isSignOrStop = item.name.StartsWith("Cartel_Calle_", StringComparison.OrdinalIgnoreCase) ||
+                                    item.name.StartsWith("Paradero_", StringComparison.OrdinalIgnoreCase);
+                bool movable = isSignOrStop ||
+                               item.name.StartsWith("VeredaComercial_", StringComparison.OrdinalIgnoreCase);
+                if (!movable) continue;
+
+                Vector2 cur = new Vector2(item.position.x, item.position.y);
+                if (IsSpotClear(cur, item, isSignOrStop)) continue;
+
+                bool moved = false;
+                if (isSignOrStop && sidewalkCells != null && sidewalkCells.Count > 0)
+                {
+                    // Buscar la casilla de vereda mas cercana que este libre (nunca dentro de una manzana)
+                    Vector2 bestCand = cur;
+                    float bestDistSq = float.MaxValue;
+                    // Primero a 20 casillas; solo si no hay ninguna libre se mira el resto de la ciudad.
+                    for (int pasada = 0; pasada < 2 && !moved; pasada++)
+                    foreach (Vector3Int sw in sidewalkCells)
+                    {
+                        Vector2 cand = new Vector2(sw.x + 0.5f, sw.y + 0.5f);
+                        if (pasada == 0 && (Mathf.Abs(cand.x - cur.x) > 20f || Mathf.Abs(cand.y - cur.y) > 20f)) continue;
+                        float d2 = (cand - cur).sqrMagnitude;
+                        if (d2 < bestDistSq && IsSpotClear(cand, item, true))
+                        {
+                            bestDistSq = d2;
+                            bestCand = cand;
+                            moved = true;
+                        }
+                    }
+                    if (moved)
+                    {
+                        item.position = new Vector3(bestCand.x, bestCand.y, item.position.z);
+                        EditorUtility.SetDirty(item.gameObject);
+                    }
+                }
+
+                for (int r = 0; r < radii.Length && !moved; r++)
+                {
+                    for (int d = 0; d < dirs.Length; d++)
+                    {
+                        Vector2 cand = cur + dirs[d] * radii[r];
+                        if (IsSpotClear(cand, item, isSignOrStop))
+                        {
+                            item.position = new Vector3(cand.x, cand.y, item.position.z);
+                            EditorUtility.SetDirty(item.gameObject);
+                            moved = true;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+        private static readonly Dictionary<string, (string shopID, string shopName, string npcID, string facadePath)> CanonicalCityStorefrontSpecs =
+            new Dictionary<string, (string, string, string, string)>(StringComparer.Ordinal)
+            {
+                { "Tienda_Panaderia_Tomas",      ("shop_tomas",       "Panadería de Tomás",    "npc_tomas",       "Assets/_Projet/Art/Exterior/Stores/store_panaderia_tomas.png") },
+                { "Tienda_Carniceria_Bruno",     ("shop_bruno",       "Carnicería de Bruno",   "npc_bruno",       "Assets/_Projet/Art/Exterior/Stores/store_carniceria_bruno.png") },
+                { "Tienda_Especias_Condimentos", ("shop_condimentos", "Especias del Valle",    "npc_condimentos", "Assets/_Projet/Art/Exterior/Stores/store_especias_condimentos.png") },
+                { "Tienda_Verduleria_Elena",     ("shop_elena",       "Verdulería de Elena",   "npc_elena",       "Assets/_Projet/Art/Exterior/Stores/store_verduleria_elena.png") },
+                { "Tienda_Pescaderia_Marina",    ("shop_marina",      "Pescadería de Marina",  "npc_marina",      "Assets/_Projet/Art/Exterior/Stores/store_pescaderia_lucas.png") },
+                { "Tienda_Queseria_Sofia",       ("shop_sofia",       "Quesería de Sofía",     "npc_sofia",       "Assets/_Projet/Art/Exterior/Stores/store_queseria_sofia.png") },
+                { "Tienda_Bazar_Amelia",         ("shop_amelia",      "Bazar de Amelia",       "npc_amelia",      "Assets/_Projet/Art/Exterior/Stores/store_bazar_amelia.png") }
+            };
 
         private static void BuildCity2026RestaurantAndSuppliers(Scene scene, Transform commercialGroup)
         {
@@ -1589,7 +2182,7 @@ namespace VillaDelChef.EditorTools
             if (stage.targetRenderer == null) stage.targetRenderer = elevation.gameObject.AddComponent<SpriteRenderer>();
             stage.targetRenderer.sortingOrder = 5;
             stage.RefreshVisualForCount(0);
-            AddSolidBox(facade, City2026RestaurantFrontageTiles, 8f, Vector2.up);
+            AddSolidBox(facade, City2026RestaurantFrontageTiles, 7f, new Vector2(0f, 2.5f));
 
             // Puerta de ingreso al restaurante mirando hacia la vereda comercial y el paso de cebra (Y = -5.6)
             Transform doorT = facade.transform.Find("RestaurantDoor");
@@ -1623,22 +2216,34 @@ namespace VillaDelChef.EditorTools
                 tienda.transform.rotation = Quaternion.identity;
                 AddSolidBox(tienda, 4.0f, 5.0f, new Vector2(0f, 2.5f));
                 tienda.GetComponent<BoxCollider2D>().enabled = true;
+
                 var vendor = tienda.GetComponent<VendorBuilding>();
-                if (vendor != null)
+                if (vendor == null)
+                    vendor = tienda.AddComponent<VendorBuilding>();
+
+                if (CanonicalCityStorefrontSpecs.TryGetValue(kvp.Key, out var spec))
                 {
-                    vendor.cityStreetNormal = kvp.Value.y < 0 ? Vector2.up : Vector2.right;
+                    vendor.shopID = spec.shopID;
+                    vendor.shopName = spec.shopName;
+                    var npcSo = Resources.Load<VillaDelChef.ScriptableObjects.NPCSO>("NPC/" + spec.npcID);
+                    if (npcSo != null)
+                        vendor.npcData = npcSo;
+
+                    Sprite canonicalFacade = AssetDatabase.LoadAssetAtPath<Sprite>(spec.facadePath);
                     var original = tienda.GetComponent<SpriteRenderer>();
-                    if (original != null && original.sprite != null && tienda.transform.Find("FrenteUrbano") == null)
+                    Transform frenteUrbano = tienda.transform.Find("FrenteUrbano");
+                    if (frenteUrbano == null)
                     {
-                        // La raíz R21 está al pie. Los sprites de tienda tienen pivote central.
                         var visual = new GameObject("FrenteUrbano");
                         visual.transform.SetParent(tienda.transform, false);
-                        visual.transform.localPosition = Vector3.up * 2.5f -
-                            (Vector3)((original.sprite.rect.size * 0.5f - original.sprite.pivot) / original.sprite.pixelsPerUnit);
+                        frenteUrbano = visual.transform;
                         vendor.stallRenderer = visual.AddComponent<SpriteRenderer>();
-                        EditorUtility.CopySerialized(original, vendor.stallRenderer);
-                        original.enabled = false;
-                        original.sprite = null;
+                        if (original != null)
+                        {
+                            EditorUtility.CopySerialized(original, vendor.stallRenderer);
+                            original.enabled = false;
+                            original.sprite = null;
+                        }
                         var state = tienda.GetComponent<StallVisualStateController>();
                         if (state != null)
                         {
@@ -1646,20 +2251,130 @@ namespace VillaDelChef.EditorTools
                             state.enabled = false;
                         }
                     }
-                    vendor.ConfigureStorefrontColliders();
+                    else
+                    {
+                        vendor.stallRenderer = frenteUrbano.GetComponent<SpriteRenderer>() ?? frenteUrbano.gameObject.AddComponent<SpriteRenderer>();
+                    }
+
+                    if (canonicalFacade != null)
+                        vendor.stallRenderer.sprite = canonicalFacade;
+                    StallVisualStateController frenteState = frenteUrbano.GetComponent<StallVisualStateController>();
+                    if (frenteState != null && canonicalFacade != null)
+                    {
+                        frenteState.spriteOpen = canonicalFacade;
+                        string fDir = Path.GetDirectoryName(spec.facadePath);
+                        string fStem = Path.GetFileNameWithoutExtension(spec.facadePath);
+                        string fExt = Path.GetExtension(spec.facadePath);
+                        frenteState.spriteDawn = LoadVariantSprite(fDir, fStem + "_dawn" + fExt) ?? frenteState.spriteDawn;
+                        frenteState.spriteSunset = LoadVariantSprite(fDir, fStem + "_sunset" + fExt) ?? frenteState.spriteSunset;
+                        frenteState.spriteNight = LoadVariantSprite(fDir, fStem + "_night" + fExt) ?? frenteState.spriteNight;
+                        frenteState.spriteClosed = LoadVariantSprite(fDir, fStem + "_closed" + fExt) ?? frenteState.spriteClosed;
+                        frenteState.spriteClosedLit = LoadVariantSprite(fDir, fStem + "_closed_lit" + fExt) ?? frenteState.spriteNight ?? frenteState.spriteClosedLit;
+                    }
+                    vendor.stallRenderer.sortingOrder = 5;
+                    vendor.stallRenderer.enabled = true;
+                    if (vendor.stallRenderer.sprite != null)
+                    {
+                        frenteUrbano.localPosition = Vector3.up * 2.5f -
+                            (Vector3)((vendor.stallRenderer.sprite.rect.size * 0.5f - vendor.stallRenderer.sprite.pivot) / vendor.stallRenderer.sprite.pixelsPerUnit);
+                    }
                 }
+
+                // Las 7 fachadas ya traen su rótulo dibujado (PAN, CARNES, ESPECIAS, VERDURAS, PESCADOS, QUESOS, BAZAR).
+                // Apagar Sign_Indicator para evitar letreros repetidos sobre la vitrina.
+                Transform signChild = tienda.transform.Find("Sign_Indicator");
+                if (signChild != null)
+                {
+                    signChild.gameObject.SetActive(false);
+                    var signSr = signChild.GetComponent<SpriteRenderer>();
+                    if (signSr != null) signSr.enabled = false;
+                }
+                if (vendor.floatingSign != null)
+                {
+                    vendor.floatingSign.SetActive(false);
+                    var signSr = vendor.floatingSign.GetComponent<SpriteRenderer>();
+                    if (signSr != null) signSr.enabled = false;
+                }
+
+                vendor.cityStreetNormal = kvp.Value.y < 0 ? Vector2.up : Vector2.right;
+                vendor.ConfigureStorefrontColliders();
+
+                // Posicionar vendedor delante de la tienda, junto a la puerta, sobre vereda caminable y con sprite limpio.
+                if (vendor.npcData != null)
+                {
+                    NPCController merchant = tienda.GetComponentInChildren<NPCController>(true);
+                    if (merchant == null)
+                    {
+                        GameObject merchantGo = new GameObject($"NPC_{vendor.npcData.npcName}");
+                        merchantGo.transform.SetParent(tienda.transform, false);
+                        merchantGo.AddComponent<SpriteRenderer>();
+                        merchantGo.AddComponent<BoxCollider2D>();
+                        merchant = merchantGo.AddComponent<NPCController>();
+                    }
+                    merchant.npcData = vendor.npcData;
+                    merchant.name = $"NPC_{vendor.npcData.npcName}";
+                    merchant.transform.SetParent(tienda.transform, false);
+                    merchant.transform.localPosition = new Vector3(-0.3f, -0.6f, 0f);
+                    merchant.transform.localRotation = Quaternion.identity;
+                    if (merchant.characterRenderer == null)
+                        merchant.characterRenderer = merchant.GetComponentInChildren<SpriteRenderer>(true) ?? merchant.gameObject.AddComponent<SpriteRenderer>();
+                    merchant.characterRenderer.sortingOrder = 7;
+                    merchant.UpdateVisuals();
+                    merchant.CalibrateScale();
+                    merchant.EnsureWorldInteractionCollider(new Vector2(0.8f, 1.2f), Vector2.zero);
+                    vendor.associatedNPC = merchant;
+                }
+
+                vendor.RefreshUnlockState();
                 EditorUtility.SetDirty(tienda);
             }
 
-            // Relleno arquitectónico limpio en la vereda comercial para que no haya huecos grises entre locales
+            // Relleno arquitectónico limpio en la vereda comercial (Y = -4.6, dentro de vereda Y = -5) sin invadir calzada, techos, puertas ni cruces
             CreatePlazaV3Sprite(commercialGroup, "VeredaComercial_Banca_Oeste",
-                "Assets/_Projet/Resources/Decorations/decor_banca_vicuna.png", 48.2f, -5.2f, 6);
+                "Assets/_Projet/Resources/Decorations/decor_banca_vicuna.png", 48.2f, -4.6f, 6);
             CreatePlazaV3Sprite(commercialGroup, "VeredaComercial_Banca_Este",
-                "Assets/_Projet/Resources/Decorations/decor_banca_vicuna.png", 61.5f, -5.2f, 6);
+                "Assets/_Projet/Resources/Decorations/decor_banca_vicuna.png", 61.5f, -4.6f, 6);
             CreatePlazaV3Sprite(commercialGroup, "VeredaComercial_Farol_Oeste",
-                "Assets/_Projet/Resources/Decorations/street_lamp_vicuna.png", 45.5f, -5.0f, 10);
+                "Assets/_Projet/Resources/Decorations/street_lamp_vicuna.png", 43.2f, -4.6f, 10);
             CreatePlazaV3Sprite(commercialGroup, "VeredaComercial_Farol_Este",
-                "Assets/_Projet/Resources/Decorations/street_lamp_vicuna.png", 66.5f, -5.0f, 10);
+                "Assets/_Projet/Resources/Decorations/street_lamp_vicuna.png", 66.5f, -4.6f, 10);
+
+            // R21: Elena (68.5) y Marina (81.5) tienen caja 4x5 en lotes de 5 casillas -> cerrar huecos en X=70 y X=83
+            CreateChacabucoGapPlanter(commercialGroup, "Chacabuco_Jardinera_70", 70.5f);
+            CreateChacabucoGapPlanter(commercialGroup, "Chacabuco_Jardinera_83", 83.5f);
+            // Hueco de 1 casilla entre vereda este de Arturo Prat (92..93) y Tomás (95..99), y entre Tomás/Bruno/Condimentos
+            CreateChacabucoGapPlanter(commercialGroup, "Chacabuco_Jardinera_94", 94.5f);
+            CreateChacabucoGapPlanter(commercialGroup, "Chacabuco_Jardinera_99", 99.5f);
+            CreateChacabucoGapPlanter(commercialGroup, "Chacabuco_Jardinera_104", 104.5f);
+        }
+
+        private static void CreateChacabucoGapPlanter(Transform parent, string name, float centerX)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = new Vector3(centerX, -12f, 0f);
+            go.transform.rotation = Quaternion.identity;
+            go.transform.localScale = Vector3.one;
+
+            AddSolidBox(go, 1f, 5f, new Vector2(0f, 2.5f));
+            go.GetComponent<BoxCollider2D>().enabled = true;
+
+            Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(
+                "Assets/_Projet/Resources/Decorations/decor_planter_bougainvillea.png");
+            if (sprite != null)
+            {
+                var visual = new GameObject("Visual");
+                visual.transform.SetParent(go.transform, false);
+                var sr = visual.AddComponent<SpriteRenderer>();
+                sr.sprite = sprite;
+                sr.sortingOrder = 6;
+
+                float widthUnits = sprite.rect.width / sprite.pixelsPerUnit;
+                float scale = widthUnits > 1f ? 1f / widthUnits : 1f;
+                visual.transform.localScale = new Vector3(scale, scale, 1f);
+                float baseOffsetY = (sprite.pivot.y / sprite.pixelsPerUnit) * scale;
+                visual.transform.localPosition = new Vector3(0f, baseOffsetY, 0f);
+            }
         }
 
         private static void BuildCity2026FastTravelStops(Transform parent, VicunaTramaData trama)
@@ -1680,13 +2395,26 @@ namespace VillaDelChef.EditorTools
                     ? spec.id.Substring("paradero_".Length)
                     : spec.id);
 
+                float stopX = spec.x;
+                float stopY = spec.y;
+                float arrX = spec.arrival_x;
+                float arrY = spec.arrival_y;
+                if (string.Equals(spec.id, "paradero_terminal", StringComparison.OrdinalIgnoreCase))
+                {
+                    // El paradero del terminal queda en la vereda de afuera, sobre Arturo Prat, sin tapar el portón.
+                    stopX = 86f;
+                    stopY = -23.5f;
+                    arrX = 86f;
+                    arrY = -25f;
+                }
+
                 GameObject stopGo = CreatePlazaV3Sprite(parent, "Paradero_" + slug, tempStopSprite,
-                    spec.x, spec.y, 11);
+                    stopX, stopY, 11);
                 if (stopGo == null)
                 {
                     stopGo = new GameObject("Paradero_" + slug);
                     stopGo.transform.SetParent(parent, false);
-                    stopGo.transform.position = new Vector3(spec.x, spec.y, 0f);
+                    stopGo.transform.position = new Vector3(stopX, stopY, 0f);
                 }
 
                 BoxCollider2D trigger = stopGo.GetComponent<BoxCollider2D>();
@@ -1701,7 +2429,7 @@ namespace VillaDelChef.EditorTools
                 stop.displayName = string.IsNullOrEmpty(spec.display_name) ? spec.id : spec.display_name;
                 stop.sectorDescription = spec.sector ?? string.Empty;
                 stop.isMiradorStop = spec.is_mirador;
-                stop.arrivalOffset = new Vector2(spec.arrival_x - spec.x, spec.arrival_y - spec.y);
+                stop.arrivalOffset = new Vector2(arrX - stopX, arrY - stopY);
 
                 // Marcador vacío TODO_ARTE_paradero_<slug> (R27: sin SpriteRenderer ni Collider2D)
                 CreateTodoArtMarker(stopGo.transform, "paradero_" + slug, Vector2.zero);
@@ -1711,6 +2439,231 @@ namespace VillaDelChef.EditorTools
             // Enlazar mutuamente toda la red de paraderos
             for (int i = 0; i < created.Count; i++)
                 created[i].SetLinkedStops(created);
+        }
+
+        private static readonly Dictionary<string, (float xMin, float xMax, float width, float height, string resourcePath, string fallbackAssetPath)> FixedChacabucoPoiSpecs =
+            new Dictionary<string, (float, float, float, float, string, string)>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "VIC-020", (26f, 37f, 11f, 6.5f, "Exterior/facade_supermercado_vicuna",       "Assets/_Projet/Art/Environment/SectoresV1/relleno_fachada_colonial_balcon.png") },
+                { "VIC-019", (37f, 45f,  8f, 5.0f, "Exterior/facade_farmacia_vicuna",           "Assets/_Projet/Art/Exterior/Facades/facade_farmacia_vicuna.png") },
+                { "VIC-006", (45f, 52f,  7f, 4.5f, "Exterior/facade_casa_cultura_vicuna_v2",    "Assets/_Projet/Art/Exterior/Facades/facade_casa_cultura_vicuna.png") },
+                { "VIC-009", (60f, 66f,  6f, 4.5f, "Exterior/facade_museo_entomologico_vicuna", "Assets/_Projet/Art/Environment/SectoresV1/relleno_fachada_colonial_reja.png") },
+                { "VIC-021", (71f, 79f,  8f, 6.0f, "Exterior/facade_banco_patito_vicuna",       "Assets/_Projet/Art/Exterior/Facades/facade_banco_patito_vicuna.png") }
+            };
+
+        // Tabla corta para conectar locales de la ciudad con su interior en Resources/Interiores/{id}.json (1 linea por local).
+        private static readonly Dictionary<string, (string interiorId, string displayName, float doorLocalX, float doorWidth)> PoiInteriorDoorSpecs =
+            new Dictionary<string, (string, string, float, float)>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "VIC-021", ("banco_patito",     "Banco Patito",                  -0.125f, 1.5f) },
+                { "VIC-013", ("club_compadres",   "Club Social Los Compadres",      0f,     1.5f) },
+                { "VIC-007", ("teatro_municipal", "Teatro Municipal",               0f,     1.5f) },
+                { "VIC-015", ("fuente_chuchoca",  "Fuente de Soda El Chuchoca",     0f,     1.5f) },
+                { "VIC-004", ("museo_sacro",      "Museo de Arte Sacro",            -2.625f, 1.5f) },
+                { "VIC-011", ("olla_pela",        "Restaurante La Olla Pelá",       0f,     1.5f) },
+                { "VIC-035", ("optica_charqui",   "Óptica Ojo al Charqui",         -1.97f,    1.5f) },
+                { "VIC-036", ("reloj_atrasado",   "Restaurante El Reloj Atrasado",  0f,     1.5f) },
+                { "VIC-028", ("cuchara_palo",     "Restorán Cuchara de Palo",       -0.5625f, 1.5f) },
+                { "VIC-005", ("pueblito_artesanos", "Pueblito de los Artesanos", 0f, 1.5f) },
+                { "VIC-006", ("casa_cultura", "Casa de la Cultura y Biblioteca", 2.17f, 1.5f) },
+                { "VIC-009", ("museo_insectos", "Museo Entomológico", -1.94f, 1.5f) },
+                { "VIC-010", ("heladeria_escarcha", "Heladería Doña Escarcha", 0f, 1.5f) },
+                { "VIC-012", ("cafe_once", "Café La Once", 0f, 1.5f) },
+                { "VIC-014", ("panaderia_porfiada", "Panadería La Marraqueta Porfiada", 1.57f, 1.5f) },
+                { "VIC-016", ("chancha_dorada", "Restaurante La Chancha Dorada", -2.81f, 1.5f) },
+                { "VIC-017", ("tacita_greda", "Cafetería Tacita de Greda", -1.6f, 1.5f) },
+                { "VIC-018", ("farmacia_alivio", "Farmacia Don Alivio", 0f, 1.5f) },
+                { "VIC-019", ("farmacia_cataplasma", "Farmacia La Cataplasma", -0.325f, 1.5f) },
+                { "VIC-020", ("supermercado_cojo", "Supermercado El Carrito Cojo", 0f, 1.5f) },
+                { "VIC-022", ("zapateria_callo", "Zapatería El Callo", 0f, 1.5f) },
+                { "VIC-023", ("bodega_yapa", "Bodega La Yapa", 0f, 1.5f) },
+                { "VIC-024", ("hotel_viento", "Hotel Viento Tibio", 0f, 1.5f) },
+                { "VIC-025", ("hotel_siesta", "Hotel La Siesta Larga", 0f, 1.5f) },
+                { "VIC-026", ("casona_damasco", "Hotel Casona del Damasco", 0f, 1.5f) },
+                { "VIC-027", ("hostal_cachurero", "Hostal El Cachurero", 2.85f, 1.5f) },
+                { "VIC-029", ("hostal_sabana", "Hostal Sábana Corta", -1.59f, 1.5f) },
+                { "VIC-030", ("correo_pueblo", "Correo del Pueblo", -1.8f, 1.5f) },
+                { "VIC-037", ("hostal_cieloraso", "Hostal Cielo Raso", -1.5f, 1.5f) },
+                { "VIC-038", ("bar_guatero", "Bar El Guatero", 3.5f, 1.5f) },
+                { "VIC-039", ("hostal_nana", "Hostal La Ñaña", 0f, 1.5f) },
+                { "VIC-045", ("carniceria_huachalomo", "Carnicería El Huachalomo", 0.6f, 1.5f) },
+                { "VIC-002", ("municipalidad", "Municipalidad", 0.4f, 1.5f) },
+                { "VIC-003", ("iglesia", "Iglesia de la Inmaculada Concepción", 0f, 1.5f) },
+                { "VIC-031", ("bomberos", "Cuerpo de Bomberos", -4.0f, 1.5f) },
+                { "VIC-033", ("registro_civil", "Registro Civil", -0.55f, 1.5f) },
+                { "VIC-040", ("liceo_despertar", "Liceo El Despertar", 0f, 1.5f) },
+                { "VIC-041", ("colegio_aplicados", "Colegio Los Aplicados", 4.0f, 1.5f) },
+                { "VIC-042", ("colegio_recreo", "Colegio El Recreo", 3.7f, 1.5f) },
+                { "VIC-043", ("tienda_cachivache", "Tienda El Cachivache", 0.44f, 1.5f) },
+                { "EXT-CASINO", ("casino_peso_perdido", "Casino El Peso Perdido", 0f, 2.0f) }
+            };
+
+        public static IReadOnlyDictionary<string, (string interiorId, string displayName, float doorLocalX, float doorWidth)> GetPoiInteriorDoorSpecsForTests()
+        {
+            return PoiInteriorDoorSpecs;
+        }
+
+        private static void EnsurePoiInteriorDoor(GameObject host, string poiId, float buildingHeight)
+        {
+            EnsurePoiInteriorDoor(host, poiId, 0f, buildingHeight, Vector3Int.down, Vector2.zero);
+        }
+
+        private static void EnsurePoiInteriorDoor(GameObject host, string poiId, float buildingWidth, float buildingHeight, Vector3Int facing, Vector2 colliderOffset)
+        {
+            if (host == null || string.IsNullOrEmpty(poiId)) return;
+            if (!PoiInteriorDoorSpecs.TryGetValue(poiId, out var spec)) return;
+
+            if (facing == Vector3Int.zero) facing = Vector3Int.down;
+
+            ShopDoorTrigger door = host.GetComponentInChildren<ShopDoorTrigger>(true);
+            GameObject doorGo;
+            if (door == null)
+            {
+                Transform existing = host.transform.Find("Puerta_Interior");
+                doorGo = existing != null ? existing.gameObject : new GameObject("Puerta_Interior");
+                doorGo.transform.SetParent(host.transform, false);
+                door = doorGo.AddComponent<ShopDoorTrigger>();
+            }
+            else
+            {
+                doorGo = door.gameObject;
+            }
+
+            Vector3 localPos;
+            Vector2 triggerSize;
+            Vector2 triggerOffset;
+            Vector3 returnOffset;
+
+            if (facing == Vector3Int.up)
+            {
+                localPos = new Vector3(colliderOffset.x + spec.doorLocalX, colliderOffset.y + buildingHeight * 0.5f, 0f);
+                triggerSize = new Vector2(spec.doorWidth, 1.2f);
+                triggerOffset = new Vector2(0f, 0.35f);
+                returnOffset = new Vector3(localPos.x, localPos.y + 1.5f, 0f);
+            }
+            else if (facing == Vector3Int.left)
+            {
+                localPos = new Vector3(colliderOffset.x - buildingWidth * 0.5f, colliderOffset.y + spec.doorLocalX, 0f);
+                triggerSize = new Vector2(1.2f, spec.doorWidth);
+                triggerOffset = new Vector2(-0.35f, 0f);
+                returnOffset = new Vector3(localPos.x - 1.5f, localPos.y, 0f);
+            }
+            else if (facing == Vector3Int.right)
+            {
+                localPos = new Vector3(colliderOffset.x + buildingWidth * 0.5f, colliderOffset.y + spec.doorLocalX, 0f);
+                triggerSize = new Vector2(1.2f, spec.doorWidth);
+                triggerOffset = new Vector2(0.35f, 0f);
+                returnOffset = new Vector3(localPos.x + 1.5f, localPos.y, 0f);
+            }
+            else
+            {
+                float baseLocalY = colliderOffset.y - buildingHeight * 0.5f;
+                localPos = new Vector3(colliderOffset.x + spec.doorLocalX, baseLocalY, 0f);
+                triggerSize = new Vector2(spec.doorWidth, 1.2f);
+                triggerOffset = new Vector2(0f, -0.35f);
+                returnOffset = new Vector3(localPos.x, baseLocalY - 1.5f, 0f);
+            }
+
+            doorGo.transform.localPosition = localPos;
+            doorGo.transform.localRotation = Quaternion.identity;
+            doorGo.transform.localScale = Vector3.one;
+
+            BoxCollider2D trigger = doorGo.GetComponent<BoxCollider2D>();
+            if (trigger == null) trigger = doorGo.AddComponent<BoxCollider2D>();
+            trigger.enabled = true;
+            trigger.isTrigger = true;
+            trigger.size = triggerSize;
+            trigger.offset = triggerOffset;
+
+            door.shopID = spec.interiorId;
+            door.shopName = spec.displayName;
+            door.npcID = string.Empty;
+            door.returnOffset = AjustarRetornoLibre(host, returnOffset, new Vector2(facing.x, facing.y));
+        }
+
+        private static Vector3 AjustarRetornoLibre(GameObject host, Vector3 returnOffset, Vector2 dir)
+        {
+            if (host == null || !host.scene.IsValid()) return returnOffset;
+            if (dir.sqrMagnitude < 0.01f) dir = Vector2.down;
+
+            var solidos = new List<BoxCollider2D>();
+            GameObject[] roots = host.scene.GetRootGameObjects();
+            for (int r = 0; r < roots.Length; r++)
+            {
+                if (roots[r] == null) continue;
+                BoxCollider2D[] cols = roots[r].GetComponentsInChildren<BoxCollider2D>(false);
+                for (int c = 0; c < cols.Length; c++)
+                {
+                    if (cols[c] != null && cols[c].enabled && !cols[c].isTrigger)
+                    {
+                        solidos.Add(cols[c]);
+                    }
+                }
+            }
+
+            bool EstaLibre(Vector3 worldPos)
+            {
+                for (int i = 0; i < solidos.Count; i++)
+                {
+                    if (solidos[i].bounds.Contains(worldPos)) return false;
+                }
+                return true;
+            }
+
+            Vector3 basePos = host.transform.position + returnOffset;
+            if (EstaLibre(basePos)) return returnOffset;
+
+            float[] pasos = { 0.5f, 1.0f, -0.5f, 1.5f };
+            for (int i = 0; i < pasos.Length; i++)
+            {
+                Vector3 candOffset = returnOffset + new Vector3(dir.x * pasos[i], dir.y * pasos[i], 0f);
+                if (EstaLibre(host.transform.position + candOffset)) return candOffset;
+            }
+
+            Vector2 perp = new Vector2(-dir.y, dir.x);
+            for (int i = 0; i < pasos.Length; i++)
+            {
+                Vector3 candOffset = returnOffset + new Vector3(perp.x * pasos[i], perp.y * pasos[i], 0f);
+                if (EstaLibre(host.transform.position + candOffset)) return candOffset;
+            }
+
+            return returnOffset;
+        }
+
+        private static Sprite LoadChacabucoFacadeSprite(string resourcePath, string fallbackAssetPath, Sprite currentSprite, out string resolvedAssetPath)
+        {
+            string fileName = Path.GetFileName(resourcePath);
+            string[] candidateAssetPaths =
+            {
+                "Assets/_Projet/Art/" + resourcePath + ".png",
+                "Assets/_Projet/Art/Exterior/Facades/" + fileName + ".png",
+                "Assets/_Projet/Resources/" + resourcePath + ".png"
+            };
+            for (int i = 0; i < candidateAssetPaths.Length; i++)
+            {
+                Sprite s = AssetDatabase.LoadAssetAtPath<Sprite>(candidateAssetPaths[i]);
+                if (s != null)
+                {
+                    resolvedAssetPath = candidateAssetPaths[i];
+                    return s;
+                }
+            }
+
+            Sprite resSprite = Resources.Load<Sprite>(resourcePath);
+            if (resSprite != null)
+            {
+                resolvedAssetPath = AssetDatabase.GetAssetPath(resSprite);
+                return resSprite;
+            }
+
+            if (currentSprite != null)
+            {
+                resolvedAssetPath = AssetDatabase.GetAssetPath(currentSprite);
+                return currentSprite;
+            }
+
+            resolvedAssetPath = fallbackAssetPath;
+            return AssetDatabase.LoadAssetAtPath<Sprite>(fallbackAssetPath);
         }
 
         private static void BuildCity2026LandmarksAndPois(
@@ -1725,6 +2678,25 @@ namespace VillaDelChef.EditorTools
 
             List<Transform> all = CollectAllTransforms(scene);
             Transform coreLandmarksGroup = CreateGroup(cityRoot, "Hitos_Y_POIs_Centro");
+
+            // Esquina NE de Gabriela Mistral con Arturo Prat: edificio de dos pisos (edificio_hoy_locales 5x5)
+            const string cornerBuildingPath = "Assets/_Projet/Art/Environment/SectoresV1/edificio_hoy_locales.png";
+            Sprite cornerSprite = AssetDatabase.LoadAssetAtPath<Sprite>(cornerBuildingPath);
+            if (cornerSprite != null)
+            {
+                RectInt cornerLot = plan.LocateFixedCornerLot(80, 60, 5, 5, Vector3Int.down, cornerSprite, "ESQUINA_MISTRAL_PRAT");
+                GameObject cornerGo = new GameObject("POI_esquina_mistral_prat");
+                cornerGo.transform.SetParent(coreLandmarksGroup, false);
+                cornerGo.transform.position = new Vector3(cornerLot.center.x, cornerLot.center.y, 0f);
+                cornerGo.transform.rotation = Quaternion.identity;
+                SpriteRenderer cornerSr = cornerGo.AddComponent<SpriteRenderer>();
+                cornerSr.sortingOrder = 5;
+                cornerSr.sprite = cornerSprite;
+                cornerSr.enabled = true;
+                PlaceElevation(cornerSr, cornerLot, Vector3Int.down, false);
+                WireTimeOfDayVariants(cornerGo, cornerSprite, cornerBuildingPath);
+                EditorUtility.SetDirty(cornerGo);
+            }
 
 
             for (int i = 0; i < trama.pois.Length; i++)
@@ -1762,16 +2734,68 @@ namespace VillaDelChef.EditorTools
                     continue;
                 }
 
-                bool hasDedicated = DedicatedPoiFacadePaths.TryGetValue(poi.id, out string dedicatedPath);
-                // Anchos disponibles entre los comercios de Chacabuco. Reservar
-                // casonas completas para los dos locales de Gabriela Mistral.
-                int generic = poi.id switch
+                // Terminal de Buses (VIC-032): patio abierto armado por piezas desde terminal.json (con respaldo a fachada si falta)
+                if (string.Equals(poi.id, "VIC-032", StringComparison.OrdinalIgnoreCase) &&
+                    TryBuildTerminalPatioInCity(scene, cityRoot, all))
                 {
-                    "VIC-009" => 3, "VIC-020" => 2, "VIC-021" => 0,
-                    "VIC-010" => 0, "VIC-012" => 1,
-                    _ => BlockPlan.Mix(Mathf.RoundToInt(poi.x), Mathf.RoundToInt(poi.y)) %
-                        GenericSignlessFacadePaths.Length
-                };
+                    continue;
+                }
+
+                if (FixedChacabucoPoiSpecs.TryGetValue(poi.id, out var fixedSpec))
+                {
+                    float cx = 0.5f * (fixedSpec.xMin + fixedSpec.xMax);
+                    float cy = -12f + fixedSpec.height * 0.5f;
+                    GameObject fixedGo = null;
+                    if (PoiToExistingLandmarkName.TryGetValue(poi.id, out string fixedName))
+                        fixedGo = FindByName(all, fixedName);
+                    bool isFixedBanco = string.Equals(poi.id, "VIC-021", StringComparison.OrdinalIgnoreCase);
+                    if (isFixedBanco)
+                        fixedGo = ResolveAndDeduplicateBancoPatito(all, fixedGo);
+                    if (fixedGo == null)
+                    {
+                        string goName = PoiToExistingLandmarkName.TryGetValue(poi.id, out string en) ? en : "POI_" + Slugify(poi.id + "_" + poi.name);
+                        fixedGo = new GameObject(goName);
+                        fixedGo.transform.SetParent(coreLandmarksGroup, false);
+                    }
+                    else if (fixedGo.transform.parent == null)
+                    {
+                        fixedGo.transform.SetParent(coreLandmarksGroup, false);
+                    }
+
+                    fixedGo.transform.position = new Vector3(cx, cy, 0f);
+                    fixedGo.transform.rotation = Quaternion.identity;
+                    fixedGo.transform.localScale = Vector3.one;
+
+                    SpriteRenderer fixedSr = fixedGo.GetComponent<SpriteRenderer>();
+                    if (fixedSr == null) fixedSr = fixedGo.AddComponent<SpriteRenderer>();
+                    fixedSr.sortingOrder = 5;
+                    Sprite fixedSprite = LoadChacabucoFacadeSprite(fixedSpec.resourcePath, fixedSpec.fallbackAssetPath, fixedSr.sprite, out string fixedSpritePath);
+                    if (fixedSprite != null)
+                        fixedSr.sprite = fixedSprite;
+                    fixedSr.enabled = true;
+                    fixedSr.flipX = false;
+
+                    AddSolidBox(fixedGo, fixedSpec.width, fixedSpec.height, Vector2.zero);
+                    fixedGo.GetComponent<BoxCollider2D>().enabled = true;
+                    WireTimeOfDayVariants(fixedGo, fixedSr.sprite, fixedSpritePath);
+
+                    if (isFixedBanco)
+                    {
+                        RemoveLegacyBancoEstadoMarkers(fixedGo.transform);
+                        RemoveBancoPatitoSign(fixedGo.transform);
+                    }
+                    else
+                    {
+                        RemoveLegacyTodoArtAndSignMarkers(fixedGo.transform);
+                    }
+                    EnsurePoiInteriorDoor(fixedGo, poi.id, fixedSpec.height);
+                    EditorUtility.SetDirty(fixedGo);
+                    continue;
+                }
+
+                bool hasDedicated = DedicatedPoiFacadePaths.TryGetValue(poi.id, out string dedicatedPath);
+                int generic = BlockPlan.MixIndex(Mathf.RoundToInt(poi.x), Mathf.RoundToInt(poi.y),
+                    GenericSignlessFacadePaths.Length);
                 string spritePath = hasDedicated
                     ? dedicatedPath
                     : GenericSignlessFacadePaths[generic];
@@ -1792,10 +2816,16 @@ namespace VillaDelChef.EditorTools
                 if (PoiToExistingLandmarkName.TryGetValue(poi.id, out string existingName))
                     go = FindByName(all, existingName);
 
+                bool isBancoPatito = string.Equals(poi.id, "VIC-021", StringComparison.OrdinalIgnoreCase);
+                if (isBancoPatito)
+                {
+                    go = ResolveAndDeduplicateBancoPatito(all, go);
+                }
+
                 string slug = Slugify(poi.id + "_" + poi.name);
                 if (go == null)
                 {
-                    go = new GameObject("POI_" + slug);
+                    go = new GameObject(isBancoPatito ? "Store_BancoPatito_Vicuna" : "POI_" + slug);
                     go.transform.SetParent(parent, false);
                 }
 
@@ -1813,15 +2843,98 @@ namespace VillaDelChef.EditorTools
                 if (poi.id == "VIC-005") plan.OpenGate(sr, lot, facing);
                 WireTimeOfDayVariants(go, sprite, spritePath);
 
-                // Si no tiene fachada propia dedicada, agregar marcador TODO_ARTE_fachada_<slug> sin SpriteRenderer
-                if (!hasDedicated)
+                if (isBancoPatito)
+                {
+                    RemoveLegacyBancoEstadoMarkers(go.transform);
+                    RemoveBancoPatitoSign(go.transform);
+                }
+
+                // Si tiene fachada propia dedicada, quitar marcadores TODO_ARTE y carteles viejos encima;
+                // si no tiene fachada propia, agregar marcador TODO_ARTE_fachada_<slug> sin SpriteRenderer.
+                if (hasDedicated)
+                {
+                    RemoveLegacyTodoArtAndSignMarkers(go.transform);
+                }
+                else
                 {
                     string markerName = TodoArtePrefix + "fachada_" + slug;
                     if (go.transform.Find(markerName) == null)
                         CreateTodoArtMarker(go.transform, "fachada_" + slug, Vector2.zero);
                 }
 
+                BoxCollider2D hostCol = go.GetComponent<BoxCollider2D>();
+                Vector2 colOffset = hostCol != null ? hostCol.offset : Vector2.zero;
+                EnsurePoiInteriorDoor(go, poi.id, lot.width, lot.height, facing, colOffset);
+
                 EditorUtility.SetDirty(go);
+            }
+        }
+
+        private static GameObject ResolveAndDeduplicateBancoPatito(List<Transform> all, GameObject currentNew)
+        {
+            GameObject chosen = currentNew;
+            for (int i = all.Count - 1; i >= 0; i--)
+            {
+                Transform t = all[i];
+                if (t == null) continue;
+                if (string.Equals(t.name, "Store_BancoEstado_Vicuna", StringComparison.Ordinal))
+                {
+                    if (chosen == null)
+                    {
+                        t.gameObject.name = "Store_BancoPatito_Vicuna";
+                        chosen = t.gameObject;
+                    }
+                    else
+                    {
+                        all.RemoveAt(i);
+                        UnityEngine.Object.DestroyImmediate(t.gameObject);
+                    }
+                }
+            }
+            return chosen;
+        }
+
+        private static void RemoveLegacyBancoEstadoMarkers(Transform bankTransform)
+        {
+            if (bankTransform == null) return;
+            for (int i = bankTransform.childCount - 1; i >= 0; i--)
+            {
+                Transform child = bankTransform.GetChild(i);
+                if (child == null) continue;
+                if (string.Equals(child.name, "TODO_ARTE_fachada_vic_021_bancoestado_chacabuco_384", StringComparison.Ordinal) ||
+                    child.name.StartsWith("TODO_ARTE_fachada_vic_021_", StringComparison.OrdinalIgnoreCase))
+                {
+                    UnityEngine.Object.DestroyImmediate(child.gameObject);
+                }
+            }
+        }
+
+        private static void RemoveBancoPatitoSign(Transform bankTransform)
+        {
+            if (bankTransform == null) return;
+            for (int i = bankTransform.childCount - 1; i >= 0; i--)
+            {
+                Transform child = bankTransform.GetChild(i);
+                if (child != null && string.Equals(child.name, "Letrero_BancoPatito", StringComparison.Ordinal))
+                {
+                    UnityEngine.Object.DestroyImmediate(child.gameObject);
+                }
+            }
+        }
+
+        private static void RemoveLegacyTodoArtAndSignMarkers(Transform target)
+        {
+            if (target == null) return;
+            for (int i = target.childCount - 1; i >= 0; i--)
+            {
+                Transform child = target.GetChild(i);
+                if (child == null) continue;
+                if (child.name.StartsWith(TodoArtePrefix, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(child.name, "Sign_Indicator", StringComparison.Ordinal) ||
+                    child.name.StartsWith("Cartel_", StringComparison.Ordinal))
+                {
+                    UnityEngine.Object.DestroyImmediate(child.gameObject);
+                }
             }
         }
 
@@ -1831,19 +2944,29 @@ namespace VillaDelChef.EditorTools
             float y = poi.y;
 
             // Centros preferidos para buscar el frente libre más cercano.
-            if (string.Equals(poi.id, "VIC-019", StringComparison.OrdinalIgnoreCase)) return new Vector2(29f, -10.5f); // Cruz Verde
-            if (string.Equals(poi.id, "VIC-006", StringComparison.OrdinalIgnoreCase)) return new Vector2(37f, -8.5f); // Casa de la Cultura
-            if (string.Equals(poi.id, "VIC-009", StringComparison.OrdinalIgnoreCase)) return new Vector2(41.5f, -8.5f); // Museo Entomológico
-            if (string.Equals(poi.id, "VIC-021", StringComparison.OrdinalIgnoreCase)) return new Vector2(76f, -8.5f); // BancoEstado
-            if (string.Equals(poi.id, "VIC-020", StringComparison.OrdinalIgnoreCase)) return new Vector2(33f, -8.5f); // Unimarc
-            if (string.Equals(poi.id, "VIC-001", StringComparison.OrdinalIgnoreCase)) return new Vector2(16f, 53f); // Torre Bauer
-            if (string.Equals(poi.id, "VIC-002", StringComparison.OrdinalIgnoreCase)) return new Vector2(14.5f, 45.5f); // Municipalidad
-            if (string.Equals(poi.id, "VIC-007", StringComparison.OrdinalIgnoreCase)) return new Vector2(14.5f, 26f); // Teatro Municipal
-            if (string.Equals(poi.id, "VIC-003", StringComparison.OrdinalIgnoreCase)) return new Vector2(31f, 61f); // Iglesia
-            if (string.Equals(poi.id, "VIC-004", StringComparison.OrdinalIgnoreCase)) return new Vector2(40f, 61f); // Museo Arte Sacro
-            if (string.Equals(poi.id, "VIC-005", StringComparison.OrdinalIgnoreCase)) return new Vector2(51f, 61f); // Pueblito Artesanos
-            if (string.Equals(poi.id, "VIC-012", StringComparison.OrdinalIgnoreCase)) return new Vector2(67f, 61f); // Café Zamora
-            if (string.Equals(poi.id, "VIC-010", StringComparison.OrdinalIgnoreCase)) return new Vector2(74f, 61f); // Heladería La Bilbaína
+            if (string.Equals(poi.id, "VIC-031", StringComparison.OrdinalIgnoreCase)) return new Vector2(19f, -6.5f); // Cuerpo de Bomberos frente al supermercado
+            if (string.Equals(poi.id, "VIC-019", StringComparison.OrdinalIgnoreCase)) return new Vector2(41f, -9.5f); // Cruz Verde / Farmacia La Cataplasma
+            if (string.Equals(poi.id, "VIC-006", StringComparison.OrdinalIgnoreCase)) return new Vector2(48.5f, -9.75f); // Casa de la Cultura
+            if (string.Equals(poi.id, "VIC-009", StringComparison.OrdinalIgnoreCase)) return new Vector2(63f, -9.75f); // Museo Entomológico
+            if (string.Equals(poi.id, "VIC-021", StringComparison.OrdinalIgnoreCase)) return new Vector2(75f, -9f); // Banco Patito
+            if (string.Equals(poi.id, "VIC-020", StringComparison.OrdinalIgnoreCase)) return new Vector2(31.5f, -8.75f); // Supermercado El Carrito Cojo
+            if (string.Equals(poi.id, "VIC-001", StringComparison.OrdinalIgnoreCase)) return new Vector2(City2026TorreBauerPosition.x, City2026TorreBauerPosition.y); // Torre Bauer
+            if (string.Equals(poi.id, "VIC-002", StringComparison.OrdinalIgnoreCase)) return new Vector2(14.5f, 41f); // Municipalidad (San Martín poniente norte, al sur de Torre Bauer)
+            if (string.Equals(poi.id, "VIC-007", StringComparison.OrdinalIgnoreCase)) return new Vector2(14.5f, 29.5f); // Teatro Municipal (San Martín poniente, frente a la plaza, sin chocar con Amelia/Sofía)
+            if (string.Equals(poi.id, "VIC-003", StringComparison.OrdinalIgnoreCase)) return new Vector2(30f, 63f); // Iglesia (vereda norte Gabriela Mistral, poniente)
+            if (string.Equals(poi.id, "VIC-004", StringComparison.OrdinalIgnoreCase)) return new Vector2(38f, 59.5f); // Museo Arte Sacro
+            if (string.Equals(poi.id, "VIC-005", StringComparison.OrdinalIgnoreCase)) return new Vector2(51f, 60f); // Pueblito Artesanos
+            if (string.Equals(poi.id, "VIC-012", StringComparison.OrdinalIgnoreCase)) return new Vector2(64f, 60f); // Café La Once
+            if (string.Equals(poi.id, "VIC-010", StringComparison.OrdinalIgnoreCase)) return new Vector2(75f, 60f); // Heladería Doña Escarcha
+            if (string.Equals(poi.id, "VIC-011", StringComparison.OrdinalIgnoreCase)) return new Vector2(95f, 60f); // Restaurante La Olla Pelá (Gabriela Mistral / Prat)
+            if (string.Equals(poi.id, "VIC-013", StringComparison.OrdinalIgnoreCase)) return new Vector2(105f, 60f); // Club Social Los Compadres
+            if (string.Equals(poi.id, "VIC-014", StringComparison.OrdinalIgnoreCase)) return new Vector2(114.5f, 60f); // Panadería La Marraqueta Porfiada
+            if (string.Equals(poi.id, "VIC-015", StringComparison.OrdinalIgnoreCase)) return new Vector2(137.5f, 60f); // Fuente de Soda El Chuchoca (pasando Carrera)
+            if (string.Equals(poi.id, "VIC-016", StringComparison.OrdinalIgnoreCase)) return new Vector2(147f, 60f); // Restaurante La Chancha Dorada
+            if (string.Equals(poi.id, "VIC-017", StringComparison.OrdinalIgnoreCase)) return new Vector2(156f, 60f); // Cafetería Tacita de Greda
+            if (string.Equals(poi.id, "VIC-018", StringComparison.OrdinalIgnoreCase)) return new Vector2(141.5f, 48.5f); // Farmacia Don Alivio (vereda sur Gabriela Mistral entre Carrera y Condell)
+            if (string.Equals(poi.id, "VIC-022", StringComparison.OrdinalIgnoreCase)) return new Vector2(95.5f, -26.5f); // Zapatería El Callo (Prat entre Chacabuco y O'Higgins, cerca del terminal)
+            if (string.Equals(poi.id, "VIC-023", StringComparison.OrdinalIgnoreCase)) return new Vector2(81.5f, 102f); // Bodega La Yapa (esquina Prat con Yungay)
 
             // Evitar que cualquier POI caiga dentro del cuadrante peatonal de la plaza (26..86, 2..52)
             if (x >= PlazaV3MinX - 2f && x <= PlazaV3MaxX + 2f && y >= PlazaV3MinY - 2f && y <= PlazaV3MaxY + 2f)
@@ -1884,13 +3007,34 @@ namespace VillaDelChef.EditorTools
                 taken.UnionWith(trails);
                 taken.UnionWith(water);
                 Reserve(new RectInt(26, 2, 61, 51));
-                Reserve(new RectInt(12, 50, 8, 12)); // entorno protegido de la Torre
-                Reserve(new RectInt(51, -14, 10, 8));
+                Reserve(new RectInt(12, 46, 7, 6)); // entorno protegido de la Torre Bauer (costado oeste San Martín, al sur de Gabriela Mistral)
+                // Cuadra de Chacabuco (base Y = -12): Unimarc, Farmacia, Casa Cultura, Restaurante, Museo Entomologico, Elena, Banco Patito, Marina, Pasaje Este
+                Reserve(new RectInt(26, -12, 11, 7)); // Supermercado Unimarc (26..37)
+                Reserve(new RectInt(37, -12, 8, 5));  // Farmacia Cruz Verde (37..45)
+                Reserve(new RectInt(45, -12, 7, 5));  // Casa de la Cultura (45..52)
+                Reserve(new RectInt(52, -12, 8, 7));  // RestaurantFacade (52..60)
+                Reserve(new RectInt(60, -12, 6, 5));  // Museo Entomologico (60..66)
+                Reserve(new RectInt(66, -12, 5, 5));  // Verduleria Elena (68.5)
+                Reserve(new RectInt(71, -12, 8, 6));  // Banco Patito (71..79)
+                Reserve(new RectInt(79, -12, 5, 5));  // Pescaderia Marina (81.5)
+                Reserve(ChacabucoEastPassageRect);    // Pasaje 3 casillas hacia Chacabuco (84..86)
                 foreach (Vector3 p in City2026StorefrontPositions.Values)
-                    Reserve(new RectInt((int)p.x - 2, (int)p.y, 4, 5));
+                    Reserve(new RectInt(Mathf.FloorToInt(p.x - 2f), Mathf.FloorToInt(p.y), 4, 5));
+                // Relleno de cuadra al este de Arturo Prat en Chacabuco (Y = -12)
+                Reserve(new RectInt(94, -12, 1, 5));
+                Reserve(new RectInt(99, -12, 1, 5));
+                Reserve(new RectInt(104, -12, 1, 5));
+                Reserve(new RectInt(109, -12, 4, 5));
+                // Veredas frente a Sofia (16,11) y Amelia (16,19) en San Martin
+                Reserve(new RectInt(14, 9, 6, 2));
+                Reserve(new RectInt(14, 17, 6, 2));
 
-                // Pasaje de acceso al terminal desde Arturo Prat.
-                Reserve(new RectInt(74, -31, 13, 6));
+                // Terreno completo del patio si existe terminal.json; si no, pasaje de acceso viejo desde Arturo Prat.
+                bool hasTerminalPatio = TryLoadTerminalPatioData(out _, out _);
+                if (hasTerminalPatio)
+                    Reserve(TerminalTerrainReserveRect);
+                else
+                    Reserve(new RectInt(74, -31, 13, 6));
                 foreach (var stop in data.fast_travel_stops ?? Array.Empty<TramaFastTravelStop>())
                 {
                     if (stop == null) continue;
@@ -1911,7 +3055,8 @@ namespace VillaDelChef.EditorTools
                     foreach (var walk in walks)
                     {
                         var cell = walk - n;
-                        if (Free(cell) && (roads.Contains(walk + n) ||
+                        // La vereda del centro tiene 2 casillas: el frente nace de la interior.
+                        if (Free(cell) && (roads.Contains(walk + n) || (walks.Contains(walk + n) && roads.Contains(walk + n * 2)) ||
                             (walk.y == -6 && n == Vector3Int.up && walk.x >= 26 && walk.x < 87)))
                             row.Add(cell);
                     }
@@ -1944,6 +3089,16 @@ namespace VillaDelChef.EditorTools
 
             private static RectInt Lot(Vector3Int c, Vector3Int n, int w, int h) =>
                 new RectInt(c.x - (n.x > 0 ? w - 1 : 0), c.y - (n.y > 0 ? h - 1 : 0), w, h);
+
+            public RectInt LocateFixedCornerLot(int x, int y, int width, int height, Vector3Int facing, Sprite sprite, string id)
+            {
+                var lot = new RectInt(x, y, width, height);
+                if (!Fits(lot, facing))
+                    throw new InvalidOperationException("Sin espacio para " + id + " en " + lot);
+                Reserve(lot);
+                RecordFront(lot, facing, sprite, id);
+                return lot;
+            }
 
             public RectInt Locate(TramaPoi poi, Vector2 seed, Sprite sprite, out Vector3Int facing)
             {
@@ -1980,13 +3135,51 @@ namespace VillaDelChef.EditorTools
                 }
                 if (chosen.width == 0) throw new InvalidOperationException("Sin frente para " + poi.id);
                 Reserve(chosen);
-                RecordFront(chosen, facing, sprite);
+                RecordFront(chosen, facing, sprite, poi != null ? poi.id : null);
                 return chosen;
             }
 
             private RectInt gate;
             private RectInt hospitalAccess;
+            private readonly List<RectInt> publicPassages = new List<RectInt>();
+            private readonly Dictionary<int, string> frontPoiIds = new Dictionary<int, string>();
             private readonly List<(RectInt lot, Vector3Int normal)> fronts = new List<(RectInt, Vector3Int)>();
+
+            public void ReservePublicPassage(RectInt passage, HashSet<Vector3Int> walks)
+            {
+                publicPassages.Add(passage);
+                // Reservar tambien 1 casilla de margen lateral para que ningun colisionador inflado (0.35)
+                // invada el ancho peatonal completo del pasaje.
+                Reserve(new RectInt(passage.x - 1, passage.y, passage.width + 2, passage.height));
+            }
+
+            public RectInt LocateOnPassageOrStreet(TramaPoi poi, Vector2 seed, Sprite sprite, RectInt passage, out Vector3Int facing)
+            {
+                int w = Mathf.CeilToInt(sprite.rect.width / sprite.pixelsPerUnit);
+                int h = Mathf.CeilToInt(sprite.rect.height / sprite.pixelsPerUnit);
+
+                // Probar frente pegado al extremo sur del pasaje mirando hacia el norte (hacia el pasaje)
+                var candidateSouth = new RectInt(passage.x - 1, passage.y - h, w, h);
+                if (Fits(candidateSouth, Vector3Int.zero))
+                {
+                    facing = Vector3Int.up;
+                    Reserve(candidateSouth);
+                    RecordFront(candidateSouth, facing, sprite, poi != null ? poi.id : null);
+                    return candidateSouth;
+                }
+
+                // Probar frente en el costado oeste del pasaje mirando hacia el este
+                var candidateWest = new RectInt(passage.x - w, passage.y, w, h);
+                if (Fits(candidateWest, Vector3Int.zero))
+                {
+                    facing = Vector3Int.right;
+                    Reserve(candidateWest);
+                    RecordFront(candidateWest, facing, sprite, poi != null ? poi.id : null);
+                    return candidateWest;
+                }
+
+                return Locate(poi, seed, sprite, out facing);
+            }
 
             public void OpenGate(SpriteRenderer sr, RectInt lot, Vector3Int facing)
             {
@@ -2003,9 +3196,12 @@ namespace VillaDelChef.EditorTools
                 left.offset -= Vector2.right * 2;
             }
 
-            private void RecordFront(RectInt lot, Vector3Int n, Sprite sprite)
+            private void RecordFront(RectInt lot, Vector3Int n, Sprite sprite, string poiId = null)
             {
+                int idx = fronts.Count;
                 fronts.Add((lot, n));
+                if (!string.IsNullOrEmpty(poiId))
+                    frontPoiIds[idx] = poiId;
                 foreach (var p in lot.allPositionsWithin)
                     if (!lot.Contains(p + (Vector2Int)n)) frontSprites[new Vector3Int(p.x, p.y, 0)] = sprite;
             }
@@ -2030,19 +3226,120 @@ namespace VillaDelChef.EditorTools
 
             public static int Mix(int x, int y) => unchecked((x * 73856093 ^ y * 19349663) & int.MaxValue);
 
+            public static int MixIndex(int x, int y, int modulo)
+            {
+                if (modulo <= 1) return 0;
+                unchecked
+                {
+                    uint h = (uint)x * 0x9E3779B1u ^ (uint)y * 0x85EBCA77u;
+                    h ^= h >> 16;
+                    h *= 0x85EBCA6Bu;
+                    h ^= h >> 13;
+                    h *= 0xC2B2AE35u;
+                    h ^= h >> 16;
+                    return (int)((h >> 8) % (uint)modulo);
+                }
+            }
+
             private static void Paint(Tilemap map, Tile tile, Vector2 center, Vector2 size, bool flip, bool rotate = false)
             {
-                var cell = Vector3Int.FloorToInt((Vector3)center);
+                PaintAtCell(map, tile, Vector3Int.FloorToInt((Vector3)center), center, size, flip, rotate);
+            }
+
+            private static void PaintAtCell(Tilemap map, Tile tile, Vector3Int anchorCell, Vector2 center, Vector2 size, bool flip, bool rotate = false)
+            {
                 var sprite = tile.sprite;
                 Vector2 native = sprite.rect.size / sprite.pixelsPerUnit;
                 var rotation = rotate ? Quaternion.Euler(0, 0, 90) : Quaternion.identity;
                 if (rotate) size = new Vector2(size.y, size.x);
                 var scale = new Vector3((flip ? -1f : 1f) * size.x / native.x, size.y / native.y, 1);
                 Vector3 pivotOffset = (Vector3)(sprite.rect.size * 0.5f - sprite.pivot) / sprite.pixelsPerUnit;
-                Vector3 shift = (Vector3)center - map.GetCellCenterLocal(cell) - rotation * Vector3.Scale(scale, pivotOffset);
-                map.SetTile(cell, tile);
-                map.SetTileFlags(cell, TileFlags.None);
-                map.SetTransformMatrix(cell, Matrix4x4.TRS(shift, rotation, scale));
+                Vector3 shift = (Vector3)center - map.GetCellCenterLocal(anchorCell) - rotation * Vector3.Scale(scale, pivotOffset);
+                map.SetTile(anchorCell, tile);
+                map.SetTileFlags(anchorCell, TileFlags.None);
+                map.SetTransformMatrix(anchorCell, Matrix4x4.TRS(shift, rotation, scale));
+            }
+
+            private static Tile GetCroppedTile(Tile sourceTile, int wTiles, int hTiles, Dictionary<(Tile, int, int), Tile> cache)
+            {
+                Sprite src = sourceTile.sprite;
+                float ppu = src.pixelsPerUnit;
+                int nw = Mathf.RoundToInt(src.rect.width / ppu);
+                int nh = Mathf.RoundToInt(src.rect.height / ppu);
+                if (wTiles >= nw && hTiles >= nh) return sourceTile;
+                var key = (sourceTile, wTiles, hTiles);
+                if (cache.TryGetValue(key, out Tile cached)) return cached;
+                Rect subRect = new Rect(src.rect.x, src.rect.y,
+                    Mathf.Min(wTiles * ppu, src.rect.width),
+                    Mathf.Min(hTiles * ppu, src.rect.height));
+                // src.texture puede ser la del SpriteAtlas y el recorte saldría de otro dibujo: usar el PNG original.
+                Texture2D original = AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GetAssetPath(src));
+                if (original == null) return sourceTile;
+                Sprite cropped = Sprite.Create(original, subRect, new Vector2(0.5f, 0.5f), ppu, 0, SpriteMeshType.FullRect);
+                cropped.name = src.name;
+                Tile t = ScriptableObject.CreateInstance<Tile>();
+                t.sprite = cropped;
+                t.color = sourceTile.color;
+                t.colliderType = Tile.ColliderType.None;
+                cache[key] = t;
+                return t;
+            }
+
+            private static void PaintRoofTiled(Tilemap map, Tile roofTile, RectInt r, bool rotate, Dictionary<(Tile, int, int), Tile> cache)
+            {
+                Sprite src = roofTile.sprite;
+                float ppu = src.pixelsPerUnit;
+                int nw = Mathf.Max(1, Mathf.RoundToInt(src.rect.width / ppu));
+                int nh = Mathf.Max(1, Mathf.RoundToInt(src.rect.height / ppu));
+                int stepW = rotate ? nh : nw;
+                int stepH = rotate ? nw : nh;
+                Vector3Int centerCell = Vector3Int.FloorToInt((Vector3)r.center);
+                for (int dy = 0; dy < r.height; dy += stepH)
+                {
+                    int ch = Mathf.Min(stepH, r.height - dy);
+                    for (int dx = 0; dx < r.width; dx += stepW)
+                    {
+                        int cw = Mathf.Min(stepW, r.width - dx);
+                        var sub = new RectInt(r.x + dx, r.y + dy, cw, ch);
+                        Tile subTile = GetCroppedTile(roofTile, rotate ? ch : cw, rotate ? cw : ch, cache);
+                        Vector3Int anchor = sub.Contains((Vector2Int)centerCell)
+                            ? centerCell
+                            : Vector3Int.FloorToInt((Vector3)sub.center);
+                        PaintAtCell(map, subTile, anchor, sub.center, sub.size, false, rotate);
+                    }
+                }
+            }
+
+            private static void PaintTree(Tilemap map, Tile treeTile, RectInt bed, bool canOverhangTop)
+            {
+                Vector2 native = treeTile.sprite.rect.size / treeTile.sprite.pixelsPerUnit;
+                float availW = bed.width;
+                float availH = canOverhangTop ? bed.height + 1f : bed.height;
+                float scale1 = Mathf.Min(availW / native.x, availH / native.y);
+                float tw1 = native.x * scale1;
+                float th1 = native.y * scale1;
+
+                float halfW = bed.width * 0.5f;
+                float scale2 = Mathf.Min(halfW / native.x, availH / native.y);
+                float tw2 = native.x * scale2;
+                float th2 = native.y * scale2;
+
+                Vector3Int anchor1 = Vector3Int.FloorToInt((Vector3)bed.center);
+                if (bed.width >= 2 && th2 >= 2f && tw1 <= halfW + 0.01f)
+                {
+                    Vector2 c1 = new Vector2(bed.xMin + bed.width * 0.25f, bed.yMin + th2 * 0.5f);
+                    Vector2 c2 = new Vector2(bed.xMin + bed.width * 0.75f, bed.yMin + th2 * 0.5f);
+                    Vector3Int anchor2 = Vector3Int.FloorToInt((Vector3)c2);
+                    if (anchor2 == anchor1)
+                        anchor2 = new Vector3Int(bed.xMax - 1, bed.yMin, 0);
+                    PaintAtCell(map, treeTile, anchor1, c1, new Vector2(tw2, th2), false, false);
+                    PaintAtCell(map, treeTile, anchor2, c2, new Vector2(tw2, th2), true, false);
+                }
+                else
+                {
+                    Vector2 c1 = new Vector2(bed.center.x, bed.yMin + th1 * 0.5f);
+                    PaintAtCell(map, treeTile, anchor1, c1, new Vector2(tw1, th1), false, false);
+                }
             }
 
             public void Populate(Transform root, Dictionary<Vector2Int, Transform> chunks, VicunaChunkCuller culler)
@@ -2064,51 +3361,188 @@ namespace VillaDelChef.EditorTools
                         tiles[phase, i] = CreateRuntimeTile(path) ?? tiles[0, i];
                     }
                 }
-                var patios = CreateTilemapLayer(grid, "Tilemap_Patios", 2);
+                string[] patioPhases = { "", "_dawn", "_sunset", "_night_lit", "_night_unlit" };
+                var patioMaps = new Tilemap[patioPhases.Length];
+                culler.patioLayers = new GameObject[patioPhases.Length];
+                for (int phase = 0; phase < patioPhases.Length; phase++)
+                {
+                    patioMaps[phase] = CreateTilemapLayer(grid, "Tilemap_Patios" + patioPhases[phase], 2);
+                    culler.patioLayers[phase] = patioMaps[phase].gameObject;
+                }
+                var patios = patioMaps[0];
+                var patioPhaseTiles = new Dictionary<Tile, Tile[]>();
                 var paving = CreateTilemapLayer(grid, "Tilemap_PavimentoPatios", -32);
                 const string sectors = "Art/Environment/SectoresV1/";
                 const string decor = "Resources/Decorations/";
                 Tile Load(string path)
                 {
                     string asset = "Assets/_Projet/" + path + ".png";
-                    return CreateRuntimeTile(asset) ?? throw new FileNotFoundException(asset);
+                    Tile dayTile = CreateRuntimeTile(asset) ?? throw new FileNotFoundException(asset);
+                    var variants = new Tile[patioPhases.Length];
+                    variants[0] = dayTile;
+                    Tile nightFallback = null;
+                    for (int phase = 1; phase < patioPhases.Length; phase++)
+                    {
+                        string variantPath = "Assets/_Projet/" + path + patioPhases[phase] + ".png";
+                        Tile variant = CreateRuntimeTile(variantPath);
+                        if (variant == null && (phase == 3 || phase == 4))
+                        {
+                            nightFallback ??= CreateRuntimeTile("Assets/_Projet/" + path + "_night.png");
+                            variant = nightFallback;
+                        }
+                        variants[phase] = variant ?? dayTile;
+                    }
+                    patioPhaseTiles[dayTile] = variants;
+                    return dayTile;
                 }
                 var stone = Load(decor + "PlazaV2/adoquin");
-                var roof = new[] { Load(sectors + "tejado_manzana_arcilla"), Load(sectors + "tejado_manzana_ocre") };
-                // El original ocre también es rojizo. Diferenciarlo solo en el Tile de patios.
-                roof[1].color = new Color(.72f, 1f, .42f);
-                Tile RoofFor(Vector2 center, int seed)
+                var roof = new[]
                 {
-                    bool colonial = center.x >= -65 && center.x < 26 && center.y >= -6 && center.y <= 60;
-                    int ochre = colonial ? 30 : center.x > 90 ? 50 : 55;
-                    return roof[(seed >> 6) % 100 < ochre ? 1 : 0];
-                }
+                    Load(sectors + "tejado_manzana_zinc"),
+                    Load(sectors + "tejado_manzana_rojo_claro"),
+                    Load(sectors + "tejado_manzana_losa"),
+                    Load(sectors + "tejado_manzana_arcilla")
+                };
                 var horizontal = Load(sectors + "pirca_baja_recta");
                 var vertical = Load(sectors + "pirca_baja_vertical");
                 var tree = Load(decor + "decor_arbol_pimiento");
                 var shed = Load(sectors + "galpon_huerto");
                 var vine = Load(sectors + "patio_parron");
-                var gardens = new[] { vine, tree, shed, Load(sectors + "parronal_borde") };
+                // Preferir sprites limpios y actuales en jardines de relleno en lugar de galpones viejos
+                var gardens = new[] { vine, tree, Load(sectors + "parronal_borde") };
 
                 var paved = new HashSet<Vector3Int>();
                 var coveredByRoof = new HashSet<Vector3Int>();
-                void Pave(Vector2Int p) => paved.Add((Vector3Int)p);
+                var roofTypeAtCell = new Dictionary<Vector3Int, int>();
+                // Las veredas anchas del centro ya tienen su propio suelo: no pavimentar encima.
+                void Pave(Vector2Int p)
+                {
+                    if (!streets.Contains((Vector3Int)p)) paved.Add((Vector3Int)p);
+                }
+
+                HashSet<int> NeighborRoofs(RectInt r)
+                {
+                    var set = new HashSet<int>();
+                    for (int x = r.xMin; x < r.xMax; x++)
+                    {
+                        if (roofTypeAtCell.TryGetValue(new Vector3Int(x, r.yMin - 1, 0), out int d)) set.Add(d);
+                        if (roofTypeAtCell.TryGetValue(new Vector3Int(x, r.yMax, 0), out int u)) set.Add(u);
+                    }
+                    for (int y = r.yMin; y < r.yMax; y++)
+                    {
+                        if (roofTypeAtCell.TryGetValue(new Vector3Int(r.xMin - 1, y, 0), out int l)) set.Add(l);
+                        if (roofTypeAtCell.TryGetValue(new Vector3Int(r.xMax, y, 0), out int rg)) set.Add(rg);
+                    }
+                    return set;
+                }
+
+                int PickRoofIndex(int seed, HashSet<int> avoid)
+                {
+                    int roll = ((seed >> 6) & int.MaxValue) % 100;
+                    // ~27% zinc, ~27% rojo_claro, ~26% losa, ~20% arcilla (1 de cada 5 techos)
+                    int preferred = roll < 27 ? 0 : roll < 54 ? 1 : roll < 80 ? 2 : 3;
+                    if (avoid == null || !avoid.Contains(preferred))
+                        return preferred;
+
+                    int startNew = ((seed >> 8) & int.MaxValue) % 3;
+                    for (int k = 0; k < 3; k++)
+                    {
+                        int candidate = (startNew + k) % 3;
+                        if (!avoid.Contains(candidate))
+                            return candidate;
+                    }
+                    if (!avoid.Contains(3) && roll >= 75)
+                        return 3;
+                    return preferred;
+                }
 
                 // El mismo rectángulo limita el dibujo y la caja en el sector físico.
+                var croppedRoofCache = new Dictionary<(Tile, int, int), Tile>();
+                var facadeTopCheckCells = new HashSet<Vector3Int>();
+                foreach (var frontEntry in fronts)
+                    foreach (var fp in frontEntry.lot.allPositionsWithin)
+                        facadeTopCheckCells.Add((Vector3Int)fp);
+                foreach (var fp in new RectInt(26, -12, 61, 7).allPositionsWithin)
+                    facadeTopCheckCells.Add((Vector3Int)fp);
+
+                bool CanTreeOverhangTop(RectInt bed)
+                {
+                    for (int x = bed.xMin; x < bed.xMax; x++)
+                    {
+                        var above = new Vector3Int(x, bed.yMax, 0);
+                        if (facadeTopCheckCells.Contains(above) || streets.Contains(above))
+                            return false;
+                    }
+                    return true;
+                }
+
                 void Place(Tile tile, RectInt r, bool rotate = false)
                 {
                     if (!Fits(r, Vector3Int.zero))
                         throw new InvalidOperationException($"Patio ocupado: {tile.sprite.name} {r}");
                     Reserve(r);
-                    if (tile == roof[0] || tile == roof[1])
-                        foreach (var p in r.allPositionsWithin) coveredByRoof.Add((Vector3Int)p);
-                    Paint(patios, tile, r.center, r.size, false, rotate);
+                    int roofIdx = Array.IndexOf(roof, tile);
+                    if (roofIdx >= 0)
+                    {
+                        foreach (var p in r.allPositionsWithin)
+                        {
+                            var cell = (Vector3Int)p;
+                            coveredByRoof.Add(cell);
+                            roofTypeAtCell[cell] = roofIdx;
+                        }
+                        PaintRoofTiled(patios, tile, r, rotate, croppedRoofCache);
+                        if (patioPhaseTiles.TryGetValue(tile, out var phaseVariants))
+                        {
+                            for (int phase = 1; phase < patioMaps.Length; phase++)
+                                PaintRoofTiled(patioMaps[phase], phaseVariants[phase] ?? tile, r, rotate, croppedRoofCache);
+                        }
+                    }
+                    else if (tile == tree)
+                    {
+                        bool overhang = CanTreeOverhangTop(r);
+                        PaintTree(patios, tile, r, overhang);
+                        if (patioPhaseTiles.TryGetValue(tile, out var phaseVariants))
+                        {
+                            for (int phase = 1; phase < patioMaps.Length; phase++)
+                                PaintTree(patioMaps[phase], phaseVariants[phase] ?? tile, r, overhang);
+                        }
+                    }
+                    else
+                    {
+                        Paint(patios, tile, r.center, r.size, false, rotate);
+                        if (patioPhaseTiles.TryGetValue(tile, out var phaseVariants))
+                        {
+                            for (int phase = 1; phase < patioMaps.Length; phase++)
+                                Paint(patioMaps[phase], phaseVariants[phase] ?? tile, r.center, r.size, false, rotate);
+                        }
+                    }
                     culler.totalTilemapCells++;
                     // El sprite galpon_huerto se reutiliza en patios; el nombre evita el test de restos del huerto viejo.
                     var go = new GameObject(tile == shed ? "Interior_galpon_patio" : "Interior_" + tile.sprite.name);
                     go.transform.SetParent(GetOrCreateChunkTransform(root, chunks, r.center), false);
                     go.transform.position = r.center;
                     AddSolidBox(go, r.width, r.height, Vector2.zero);
+                }
+
+                void PlaceRoofRect(RectInt r, bool rotate, int seed, int forcedIndex = -1)
+                {
+                    if (r.width <= 0 || r.height <= 0) return;
+                    if (r.width > 12)
+                    {
+                        int half = r.width / 2;
+                        PlaceRoofRect(new RectInt(r.x, r.y, half, r.height), rotate, seed);
+                        PlaceRoofRect(new RectInt(r.x + half, r.y, r.width - half, r.height), rotate, unchecked(seed ^ 0x517cc1b7));
+                        return;
+                    }
+                    if (r.height > 12)
+                    {
+                        int half = r.height / 2;
+                        PlaceRoofRect(new RectInt(r.x, r.y, r.width, half), rotate, seed);
+                        PlaceRoofRect(new RectInt(r.x, r.y + half, r.width, r.height - half), rotate, unchecked(seed ^ 0x27220a95));
+                        return;
+                    }
+                    int idx = forcedIndex >= 0 ? forcedIndex : PickRoofIndex(seed, NeighborRoofs(r));
+                    Place(roof[idx], r, rotate);
                 }
 
                 var borderStones = new HashSet<Vector3Int>();
@@ -2144,7 +3578,7 @@ namespace VillaDelChef.EditorTools
                         if (i < 3)
                         {
                             int dx = i * 9 - 12;
-                            Module(roof[i % 2], dx, 19, 6, 3);
+                            Module(roof[i % 3], dx, 19, 6, 3);
                             Module(stall, dx, 14, 6, 5);
                         }
                         // Los dos puestos bajos suben una fila para que sus mostradores abran
@@ -2174,6 +3608,8 @@ namespace VillaDelChef.EditorTools
                 var core = new RectInt(-100, -95, 310, 289);
                 // Reservar patio y zaguán antes de plazoletas, casas y fondos privados.
                 if (gate.width > 0) Market();
+                foreach (var pass in publicPassages)
+                    foreach (var p in pass.allPositionsWithin) Pave(p);
                 foreach (var p in hospitalAccess.allPositionsWithin)
                     if (!streets.Contains((Vector3Int)p)) Pave(p);
                 // Componentes conexas del suelo entre calles. Descartar la exterior y
@@ -2249,43 +3685,69 @@ namespace VillaDelChef.EditorTools
                         if (Square(blocks[k])) break;
 
                 var houses = new List<(int index, int variant, Vector3Int cell)>();
+                var sidewalkHistory = new Dictionary<(Vector3Int n, int line), List<int>>();
                 foreach (var edge in edges)
                 {
                     var c = edge.cell;
                     if (!Free(c)) continue;
-                    int hash = Mix(c.x, c.y);
                     if (!core.Contains((Vector2Int)c)) continue;
                     var n = edge.normal;
                     int variants = GenericSignlessFacadePaths.Length;
-                    for (int i = 0; i < variants; i++)
+                    int start = MixIndex(c.x, c.y, variants);
+                    int line = n.x == 0 ? c.y : c.x;
+                    if (!sidewalkHistory.TryGetValue((n, line), out var recent))
                     {
-                        int index = (hash % variants + i) % variants;
-                        var sprite = tiles[0, index]?.sprite;
-                        if (sprite == null) continue;
-                        var step = n.x == 0 ? Vector3Int.right : Vector3Int.up;
-                        if (frontSprites.TryGetValue(c - step, out var prev) && prev == sprite) continue;
-                        int width = Mathf.RoundToInt(sprite.rect.width / sprite.pixelsPerUnit);
-                        int height = Mathf.RoundToInt(sprite.rect.height / sprite.pixelsPerUnit);
-                        // Evitar un sobrante de una celda que dejaría descubierta
-                        // toda la profundidad de la esquina en la calle transversal.
-                        if (n.x == 0 && Fits(Lot(c, n, width + 1, height), n) &&
-                            !Fits(Lot(c, n, width + 2, height), n)) continue;
-                        if (n.x != 0)
+                        recent = new List<int>(4);
+                        sidewalkHistory[(n, line)] = recent;
+                    }
+
+                    bool IsRecent(int idx, int window)
+                    {
+                        int count = Mathf.Min(window, recent.Count);
+                        for (int r = recent.Count - count; r < recent.Count; r++)
+                            if (recent[r] == idx) return true;
+                        return false;
+                    }
+
+                    bool placed = false;
+                    for (int minWindow = 3; minWindow >= 0 && !placed; minWindow--)
+                    {
+                        for (int i = 0; i < variants; i++)
                         {
-                            // Repartir el remate vertical entre los dos últimos módulos.
-                            int run = 0;
-                            while (run < 9 && Fits(Lot(c + Vector3Int.up * run, n, width, 1), n)) run++;
-                            if (run < 3) continue;
-                            height = run <= 6 ? run : run <= 8 ? 4 : 5;
+                            int index = (start + i) % variants;
+                            if (minWindow > 0 && IsRecent(index, minWindow)) continue;
+                            var sprite = tiles[0, index]?.sprite;
+                            if (sprite == null) continue;
+                            var step = n.x == 0 ? Vector3Int.right : Vector3Int.up;
+                            if (minWindow > 0 && frontSprites.TryGetValue(c - step, out var prev) && prev == sprite) continue;
+                            int width = Mathf.RoundToInt(sprite.rect.width / sprite.pixelsPerUnit);
+                            int height = Mathf.RoundToInt(sprite.rect.height / sprite.pixelsPerUnit);
+                            // Evitar un sobrante de una celda que dejaría descubierta
+                            // toda la profundidad de la esquina en la calle transversal.
+                            if (n.x == 0 && Fits(Lot(c, n, width + 1, height), n) &&
+                                !Fits(Lot(c, n, width + 2, height), n)) continue;
+                            if (n.x != 0)
+                            {
+                                // Repartir el remate vertical entre los dos últimos módulos.
+                                int run = 0;
+                                while (run < 9 && Fits(Lot(c + Vector3Int.up * run, n, width, 1), n)) run++;
+                                if (run < 3) continue;
+                                height = run <= 6 ? run : run <= 8 ? 4 : 5;
+                            }
+                            var lot = Lot(c, n, width, height);
+                            if (!Fits(lot, n)) continue;
+                            var after = c + step * (n.x == 0 ? width : height);
+                            if (minWindow > 0 && frontSprites.TryGetValue(after, out var nextSprite) && nextSprite == sprite) continue;
+                            Reserve(lot);
+                            RecordFront(lot, n, sprite);
+                            foreach (var fp in lot.allPositionsWithin)
+                                facadeTopCheckCells.Add((Vector3Int)fp);
+                            houses.Add((fronts.Count - 1, index, c));
+                            recent.Add(index);
+                            if (recent.Count > 4) recent.RemoveAt(0);
+                            placed = true;
+                            break;
                         }
-                        var lot = Lot(c, n, width, height);
-                        if (!Fits(lot, n)) continue;
-                        var after = c + step * (n.x == 0 ? width : height);
-                        if (frontSprites.TryGetValue(after, out var nextSprite) && nextSprite == sprite) continue;
-                        Reserve(lot);
-                        RecordFront(lot, n, sprite);
-                        houses.Add((fronts.Count - 1, index, c));
-                        break;
                     }
                 }
 
@@ -2300,9 +3762,9 @@ namespace VillaDelChef.EditorTools
                 foreach (var p in east.allPositionsWithin)
                     if (Free((Vector3Int)p)) interior.Add((Vector3Int)p);
 
-                // El pasaje desde Prat llega hasta Y=-25. Mantener libre también
-                // el giro al norte hasta el acceso peatonal del terminal (78,-22).
-                Reserve(new RectInt(75, -25, 9, 5));
+                // El pasaje viejo desde Prat solo aplica cuando no existe el patio completo del terminal.
+                if (!TryLoadTerminalPatioData(out _, out _))
+                    Reserve(new RectInt(75, -25, 9, 5));
 
                 // Coordenadas locales del solar. El ancho sigue la calle y el fondo
                 // crece desde la cara trasera de la fachada hacia el centro de la cuadra.
@@ -2423,7 +3885,7 @@ namespace VillaDelChef.EditorTools
                     go.transform.position = new Vector3(lot.center.x, lot.y, 0f);
                     AddSolidBox(go, lot.width, lot.height, new Vector2(0, lot.height * .5f));
                     for (int phase = 0; phase < layers.Length; phase++)
-                        Paint(layers[phase], tiles[phase, variant], lot.center, lot.size, n.x > 0 || n.y > 0);
+                        Paint(layers[phase], tiles[phase, variant], lot.center, lot.size, false);
                 }
 
                 void PrivateLot(int index, int start, int width, int depth)
@@ -2445,30 +3907,45 @@ namespace VillaDelChef.EditorTools
                     // Compensar ese suelo despejado con más copas en sus fondos.
                     if (pos.x >= 26 && pos.x < 87 && pos.y >= -41 && south) green += 10;
 
-                    var cover = RoofFor(pos, hash);
                     int variation = (hash % 5 - 2) * 4;
                     bool cloister = width >= 6 && depth >= 7 && (colonial || width >= 8);
                     int back = Mathf.Clamp(Mathf.RoundToInt(depth * (percent + variation) / 100f),
                         1, Mathf.Max(1, depth - 2));
                     if (cloister) back = Mathf.Max(1, back - 2);
+
+                    int subLots = Mathf.Max(1, Mathf.CeilToInt(width / 12f));
                     int spans = Mathf.CeilToInt(back / 7f);
-                    for (int k = 0; k < spans; k++)
+                    for (int s = 0; s < subLots; s++)
                     {
-                        int first = k * back / spans, last = (k + 1) * back / spans;
-                        Place(cover, Part(0, first, width, last - first), sideways);
+                        int subOff = s * width / subLots;
+                        int subW = (s + 1) * width / subLots - subOff;
+                        int subSeed = s == 0 ? hash : unchecked(hash ^ (s * 0x45d9f3b));
+                        var frontBox = Part(subOff, 0, subW, back);
+                        int coverIdx = back <= 12 ? PickRoofIndex(subSeed, NeighborRoofs(frontBox)) : -1;
+                        for (int k = 0; k < spans; k++)
+                        {
+                            int first = k * back / spans, last = (k + 1) * back / spans;
+                            PlaceRoofRect(Part(subOff, first, subW, last - first), sideways,
+                                unchecked(subSeed + k * 97), coverIdx);
+                        }
                     }
+
                     int length = depth - back;
                     if (length == 0) return;
                     int inset = 0, clear = width;
                     if (cloister)
                     {
                         // Ambas alas unen la cubierta del frente con la del fondo.
-                        Place(cover, Part(0, back, 1, length), !sideways);
-                        Place(cover, Part(width - 1, back, 1, length), !sideways);
+                        int wingSeedL = unchecked(hash ^ 0x11a3);
+                        int wingSeedR = unchecked(hash ^ 0x22b5);
+                        int? leftIdx = length <= 12 ? roofTypeAtCell.TryGetValue((Vector3Int)Part(0, back - 1, 1, 1).min, out int li) ? li : (int?)null : null;
+                        int? rightIdx = length <= 12 ? roofTypeAtCell.TryGetValue((Vector3Int)Part(width - 1, back - 1, 1, 1).min, out int ri) ? ri : (int?)null : null;
+                        PlaceRoofRect(Part(0, back, 1, length), !sideways, wingSeedL, leftIdx ?? -1);
+                        PlaceRoofRect(Part(width - 1, back, 1, length), !sideways, wingSeedR, rightIdx ?? -1);
                         inset = 1;
                         clear -= 2;
                         length--;
-                        Place(cover, Part(inset, back + length, clear, 1), sideways);
+                        PlaceRoofRect(Part(inset, back + length, clear, 1), sideways, unchecked(hash ^ 0x33c7));
                     }
                     var yard = Part(inset, back, clear, length);
                     if (!cloister) CloseYard(yard, normal);
@@ -2505,20 +3982,22 @@ namespace VillaDelChef.EditorTools
                     }
                     // Conservar los solares abiertos de Baquedano.
                     int hash = Mix(f.x, f.y);
-                    var clay = RoofFor(f.center, hash);
                     int frontDepth = depth <= 3 || width == 1 ? depth : Mathf.Min(3, depth - 2);
-                    Place(clay, Strip(i, start, 0, width, frontDepth), alongY);
+                    var frontStrip = Strip(i, start, 0, width, frontDepth);
+                    int clayIdx = width <= 12 && frontDepth <= 12 ? PickRoofIndex(hash, NeighborRoofs(frontStrip)) : -1;
+                    PlaceRoofRect(frontStrip, alongY, hash, clayIdx);
                     int yard = depth - frontDepth;
                     if (yard == 0) continue;
 
                     int wing = width >= 5 ? 2 : 1;
                     int length = Mathf.Min(8, yard);
-                    Place(clay, Strip(i, start, frontDepth, wing, length), !alongY);
+                    PlaceRoofRect(Strip(i, start, frontDepth, wing, length), !alongY, hash, clayIdx);
                     int clear = width - wing;
                     if (width >= 8)
                     {
                         clear -= wing;
-                        Place(clay, Strip(i, start + width - wing, frontDepth, wing, length), !alongY);
+                        PlaceRoofRect(Strip(i, start + width - wing, frontDepth, wing, length), !alongY,
+                            unchecked(hash ^ 0x44d9), clayIdx);
                     }
                     else if (yard >= 4 && clear >= 4)
                     {
@@ -2543,7 +4022,7 @@ namespace VillaDelChef.EditorTools
                         int gardenDepth = Mathf.Min(span, 5);
                         var garden = Strip(i, start + wing + (clear - gardenWidth) / 2,
                             frontDepth + first + (span - gardenDepth) / 2, gardenWidth, gardenDepth);
-                        var crop = clear < 3 || bed > 0 ? vine : gardens[hash % gardens.Length];
+                        var crop = clear < 3 || bed > 0 || garden.width < 2 || garden.height < 2 ? vine : gardens[MixIndex(f.x, f.y + bed, gardens.Length)];
                         Place(crop, garden, crop == vine && garden.height > garden.width);
                     }
                 }
@@ -2570,11 +4049,54 @@ namespace VillaDelChef.EditorTools
                         var end = c + step * (span - 1) + n * (depth - 1);
                         var wing = new RectInt(Math.Min(c.x, end.x), Math.Min(c.y, end.y),
                             Math.Abs(end.x - c.x) + 1, Math.Abs(end.y - c.y) + 1);
-                        Place(RoofFor(wing.center, Mix(c.x, c.y)), wing, n.x != 0);
+                        PlaceRoofRect(wing, n.x != 0, Mix(c.x, c.y));
                         foreach (var p in wing.allPositionsWithin) available.Remove((Vector3Int)p);
                         break;
                     }
                 }
+                // Chacabuco: techos tras los locales bajos (Y=-7..-6) y casas de relleno al este de Prat (X=91..95, 109..113)
+                void FillChacabucoBackRoof(RectInt r, int seed)
+                {
+                    if (Fits(r, Vector3Int.zero))
+                        PlaceRoofRect(r, false, seed);
+                }
+                FillChacabucoBackRoof(new RectInt(37, -7, 8, 2), Mix(37, -7));
+                FillChacabucoBackRoof(new RectInt(45, -7, 7, 2), Mix(45, -7));
+                FillChacabucoBackRoof(new RectInt(60, -7, 6, 2), Mix(60, -7));
+                FillChacabucoBackRoof(new RectInt(66, -7, 5, 2), Mix(66, -7));
+                FillChacabucoBackRoof(new RectInt(79, -7, 5, 2), Mix(79, -7));
+
+                void PlaceChacabucoFillerHouse(int xPos, int maxW)
+                {
+                    int variants = GenericSignlessFacadePaths.Length;
+                    int start = MixIndex(xPos, -12, variants);
+                    int chosen = -1;
+                    for (int i = 0; i < variants; i++)
+                    {
+                        int idx = (start + i) % variants;
+                        Sprite sp = tiles[0, idx]?.sprite;
+                        if (sp == null) continue;
+                        int w = Mathf.RoundToInt(sp.rect.width / sp.pixelsPerUnit);
+                        if (w <= maxW) { chosen = idx; break; }
+                    }
+                    if (chosen < 0) return;
+                    Sprite houseSp = tiles[0, chosen].sprite;
+                    int hw = Mathf.RoundToInt(houseSp.rect.width / houseSp.pixelsPerUnit);
+                    int hh = Mathf.RoundToInt(houseSp.rect.height / houseSp.pixelsPerUnit);
+                    var lot = new RectInt(xPos, -12, hw, hh);
+                    var parent = GetOrCreateChunkTransform(root, chunks, lot.center);
+                    var go = new GameObject($"Manzana_Chacabuco_{xPos}");
+                    go.transform.SetParent(parent, false);
+                    go.transform.position = new Vector3(lot.center.x, lot.y, 0f);
+                    AddSolidBox(go, lot.width, lot.height, new Vector2(0, lot.height * .5f));
+                    for (int phase = 0; phase < layers.Length; phase++)
+                        Paint(layers[phase], tiles[phase, chosen], lot.center, lot.size, false);
+                    culler.totalTilemapCells += layers.Length;
+                }
+                PlaceChacabucoFillerHouse(109, 4);
+                FillChacabucoBackRoof(new RectInt(94, -7, 8, 1), Mix(94, -7));
+                FillChacabucoBackRoof(new RectInt(102, -7, 11, 1), Mix(102, -7));
+
                 var dirtCells = new Vector3Int[soilCells.Count];
                 soilCells.CopyTo(dirtCells);
                 var dirtTiles = new TileBase[dirtCells.Length];
@@ -2583,11 +4105,46 @@ namespace VillaDelChef.EditorTools
                 culler.totalTilemapCells += dirtCells.Length;
 
                 var marketPaving = new HashSet<Vector3Int>(paved);
+                var cementCells = new HashSet<Vector3Int>();
                 foreach (var c in interior)
                     if (!coveredByRoof.Contains(c) && !soilCells.Contains(c)) paved.Add(c);
+                // R16: Pavimento de cemento gris (floor_cement_vicuna) bajo la franja comercial de Chacabuco (X 26..86, Y -12..-6)
+                foreach (var p in new RectInt(26, -12, 61, 7).allPositionsWithin)
+                {
+                    var cell = (Vector3Int)p;
+                    if (!streets.Contains(cell))
+                    {
+                        paved.Add(cell);
+                        cementCells.Add(cell);
+                    }
+                }
+                if (TryLoadTerminalPatioData(out _, out _))
+                {
+                    // R16: Pavimento de cemento gris en la franja X 57..84, Y -18..-16 sobre el patio del terminal (termina en -17.5: la fila -18 asoma media casilla).
+                    foreach (var p in new RectInt(57, -18, 28, 3).allPositionsWithin)
+                    {
+                        var cell = (Vector3Int)p;
+                        if (!streets.Contains(cell))
+                        {
+                            paved.Add(cell);
+                            cementCells.Add(cell);
+                        }
+                    }
+                }
+                else
+                {
+                    // R16: Tambien usar cemento gris en el sitio chico junto al acceso del terminal cerca de (75, -20)
+                    foreach (var p in new RectInt(74, -31, 13, 12).allPositionsWithin)
+                    {
+                        var cell = (Vector3Int)p;
+                        if (paved.Contains(cell) && !marketPaving.Contains(cell) && !borderStones.Contains(cell))
+                            cementCells.Add(cell);
+                    }
+                }
 
                 // Adoquín de 32 px con pivote central. Una sola escritura para todo el casco.
                 stone.transform = Matrix4x4.Scale(Vector3.one * (stone.sprite.pixelsPerUnit / stone.sprite.rect.width));
+                var cement = CreateScaledRuntimeTile("Assets/_Projet/Art/Environment/Tiles/floor_cement_vicuna.png", Color.white, 0.5f) ?? stone;
                 var greda = Load(decor + "PlazaV2/adoquin");
                 greda.transform = stone.transform;
                 greda.color = new Color(1f, .76f, .56f);
@@ -2599,6 +4156,7 @@ namespace VillaDelChef.EditorTools
                 var stones = new TileBase[positions.Length];
                 for (int i = 0; i < stones.Length; i++)
                     stones[i] = borderStones.Contains(positions[i]) ? borderStone :
+                        cementCells.Contains(positions[i]) ? cement :
                         marketPaving.Contains(positions[i]) ? stone : greda;
                 paving.SetTiles(positions, stones);
                 culler.totalTilemapCells += stones.Length;
@@ -2612,7 +4170,7 @@ namespace VillaDelChef.EditorTools
                         new Color(.74f, .63f, .48f), .5f);
                     var grape = Load("Art/Exterior/Crops/crop_stage_uva_ready");
                     var bloom = Load("Art/Exterior/Crops/crop_stage_flowering");
-                    var border = gardens[3];
+                    var border = gardens[gardens.Length - 1];
                     var sectorsByChunk = new Dictionary<Transform, GameObject>();
                     var tracks = new List<Vector3Int>();
                     int homes = 0, rows = 0;
@@ -2637,7 +4195,10 @@ namespace VillaDelChef.EditorTools
 
                     void Draw(Tile tile, RectInt r)
                     {
-                        Paint(rural, tile, r.center, r.size, false);
+                        if (tile == tree)
+                            PaintTree(rural, tile, r, true);
+                        else
+                            Paint(rural, tile, r.center, r.size, false);
                         culler.totalTilemapCells++;
                     }
 
@@ -2659,15 +4220,12 @@ namespace VillaDelChef.EditorTools
                         Reserve(plot);
                         bool left = (hash & 256) != 0;
                         var house = Part(left ? 0 : 4, 3, width, depth);
-                        int variant = 2 + (hash >> 10) % 4;
-                        if ((hash >> 5) % 11 == 0) Draw(shed, house);
-                        else
-                        {
-                            for (int phase = 0; phase < layers.Length; phase++)
-                                Paint(layers[phase], tiles[phase, variant], house.center, house.size, n.x > 0);
-                            homes++;
-                            culler.totalTilemapCells += layers.Length;
-                        }
+                        int variant = MixIndex(c.x, c.y, GenericSignlessFacadePaths.Length);
+                        // Regla de edificios actuales: usar fachadas limpias en lugar de galpones antiguos
+                        for (int phase = 0; phase < layers.Length; phase++)
+                            Paint(layers[phase], tiles[phase, variant], house.center, house.size, false);
+                        homes++;
+                        culler.totalTilemapCells += layers.Length;
                         Solid(house);
                         var garden = Part(left ? width : 0, 2, 4, 5);
                         Draw((hash >> 15) % 4 == 0 ? vine : tree, garden);
@@ -2748,17 +4306,483 @@ namespace VillaDelChef.EditorTools
 
                 for (int phase = 1; phase < layers.Length; phase++)
                     layers[phase].gameObject.SetActive(false);
+                for (int phase = 1; phase < patioMaps.Length; phase++)
+                    patioMaps[phase].gameObject.SetActive(false);
                 culler.totalTilemapCells += houses.Count * layers.Length;
+                _lastComputedBlockPlans = BuildBlockPlansFromState(blocks, parcels, taken);
                 Debug.Log($"MANZANAS5: {houses.Count} fachadas, {blocks.Count} manzanas, {parcels.Count} solares con fondo.");
+            }
+
+            /// <summary>
+            /// Función pura y determinista que calcula los lotes por manzana sin mutar este BlockPlan.
+            /// </summary>
+            public List<CiudadVivaBlockPlan> ComputePureBlockPlans()
+            {
+                var simTaken = new HashSet<Vector3Int>(taken);
+                var simFronts = new List<(RectInt lot, Vector3Int normal)>(fronts);
+                var simFrontSprites = new Dictionary<Vector3Int, Sprite>(frontSprites);
+                var simSprites = new Sprite[GenericSignlessFacadePaths.Length];
+                for (int i = 0; i < GenericSignlessFacadePaths.Length; i++)
+                    simSprites[i] = AssetDatabase.LoadAssetAtPath<Sprite>(GenericSignlessFacadePaths[i]);
+
+                bool SimFree(Vector3Int p) => p.x > bounds.min_x + 1 && p.x + 2 < bounds.max_x &&
+                    p.y > bounds.min_y + 1 && p.y + 2 < bounds.max_y && !simTaken.Contains(p);
+
+                bool SimFits(RectInt lot, Vector3Int n)
+                {
+                    foreach (var p in lot.allPositionsWithin)
+                    {
+                        var c = new Vector3Int(p.x, p.y, 0);
+                        if (!SimFree(c)) return false;
+                        if (n != Vector3Int.zero && !lot.Contains(p + (Vector2Int)n) && !streets.Contains(c + n))
+                            return false;
+                    }
+                    return true;
+                }
+
+                void SimReserve(RectInt lot)
+                {
+                    foreach (var p in lot.allPositionsWithin) simTaken.Add(new Vector3Int(p.x, p.y, 0));
+                }
+
+                var core = new RectInt(-100, -95, 310, 289);
+                var seen = new HashSet<Vector3Int>(streets);
+                var queue = new Queue<Vector3Int>();
+                var cells = new List<Vector3Int>();
+                var blocks = new List<List<Vector3Int>>();
+                foreach (var p in core.allPositionsWithin)
+                {
+                    var start = new Vector3Int(p.x, p.y, 0);
+                    if (!seen.Add(start)) continue;
+                    queue.Enqueue(start);
+                    cells.Clear();
+                    bool closed = true;
+                    while (queue.Count > 0)
+                    {
+                        var c = queue.Dequeue();
+                        cells.Add(c);
+                        foreach (var n in Directions)
+                        {
+                            var next = c + n;
+                            if (!core.Contains((Vector2Int)next)) closed = false;
+                            else if (seen.Add(next)) queue.Enqueue(next);
+                        }
+                    }
+                    if (!closed || cells.Count < 120) continue;
+                    if (cells.Exists(SimFree)) blocks.Add(new List<Vector3Int>(cells));
+                }
+
+                var simSidewalkHistory = new Dictionary<(Vector3Int n, int line), List<int>>();
+                foreach (var edge in edges)
+                {
+                    var c = edge.cell;
+                    if (!SimFree(c) || !core.Contains((Vector2Int)c)) continue;
+                    var n = edge.normal;
+                    int variants = simSprites.Length;
+                    int start = MixIndex(c.x, c.y, variants);
+                    int line = n.x == 0 ? c.y : c.x;
+                    if (!simSidewalkHistory.TryGetValue((n, line), out var recent))
+                    {
+                        recent = new List<int>(4);
+                        simSidewalkHistory[(n, line)] = recent;
+                    }
+                    bool IsRecent(int idx, int window)
+                    {
+                        int count = Mathf.Min(window, recent.Count);
+                        for (int r = recent.Count - count; r < recent.Count; r++)
+                            if (recent[r] == idx) return true;
+                        return false;
+                    }
+                    bool placed = false;
+                    for (int minWindow = 3; minWindow >= 0 && !placed; minWindow--)
+                    {
+                        for (int i = 0; i < variants; i++)
+                        {
+                            int index = (start + i) % variants;
+                            if (minWindow > 0 && IsRecent(index, minWindow)) continue;
+                            var sprite = simSprites[index];
+                            if (sprite == null) continue;
+                            var step = n.x == 0 ? Vector3Int.right : Vector3Int.up;
+                            if (minWindow > 0 && simFrontSprites.TryGetValue(c - step, out var prev) && prev == sprite) continue;
+                            int width = Mathf.RoundToInt(sprite.rect.width / sprite.pixelsPerUnit);
+                            int height = Mathf.RoundToInt(sprite.rect.height / sprite.pixelsPerUnit);
+                            if (n.x == 0 && SimFits(Lot(c, n, width + 1, height), n) &&
+                                !SimFits(Lot(c, n, width + 2, height), n)) continue;
+                            if (n.x != 0)
+                            {
+                                int run = 0;
+                                while (run < 9 && SimFits(Lot(c + Vector3Int.up * run, n, width, 1), n)) run++;
+                                if (run < 3) continue;
+                                height = run <= 6 ? run : run <= 8 ? 4 : 5;
+                            }
+                            var lot = Lot(c, n, width, height);
+                            if (!SimFits(lot, n)) continue;
+                            var after = c + step * (n.x == 0 ? width : height);
+                            if (minWindow > 0 && simFrontSprites.TryGetValue(after, out var nextSprite) && nextSprite == sprite) continue;
+                            SimReserve(lot);
+                            simFronts.Add((lot, n));
+                            foreach (var p in lot.allPositionsWithin)
+                                if (!lot.Contains(p + (Vector2Int)n)) simFrontSprites[new Vector3Int(p.x, p.y, 0)] = sprite;
+                            recent.Add(index);
+                            if (recent.Count > 4) recent.RemoveAt(0);
+                            placed = true;
+                            break;
+                        }
+                    }
+                }
+
+                var interior = new HashSet<Vector3Int>();
+                foreach (var block in blocks)
+                    foreach (var c in block)
+                        if (SimFree(c)) interior.Add(c);
+
+                RectInt SimStrip(int index, int side, int back, int width, int depth)
+                {
+                    var (f, n) = simFronts[index];
+                    if (n.x == 0)
+                        return new RectInt(f.x + side, n.y > 0 ? f.y - back - depth : f.yMax + back, width, depth);
+                    return new RectInt(n.x > 0 ? f.x - back - depth : f.xMax + back, f.y + side, depth, width);
+                }
+
+                var available = new HashSet<Vector3Int>(interior);
+                available.ExceptWith(simTaken);
+                var simParcels = new List<(int index, int start, int width, int depth)>();
+                for (int i = 0; i < simFronts.Count; i++)
+                {
+                    var (f, n) = simFronts[i];
+                    int span = n.x == 0 ? f.width : f.height;
+                    int run = 0, width = 0, start = 0;
+                    for (int a = 0; a < span; a++)
+                    {
+                        var cell = (Vector3Int)SimStrip(i, a, 0, 1, 1).min;
+                        run = available.Contains(cell) ? run + 1 : 0;
+                        if (run <= width) continue;
+                        width = run;
+                        start = a + 1 - run;
+                    }
+                    if (width == 0) continue;
+                    foreach (var c in SimStrip(i, start, 0, width, 1).allPositionsWithin)
+                        available.Remove((Vector3Int)c);
+                    simParcels.Add((i, start, width, 1));
+                }
+
+                var active = new Queue<int>();
+                for (int i = 0; i < simParcels.Count; i++) active.Enqueue(i);
+                while (active.Count > 0)
+                {
+                    int k = active.Dequeue();
+                    var (i, start, width, depth) = simParcels[k];
+                    var row = SimStrip(i, start, depth, width, 1);
+                    bool fits = true;
+                    foreach (var c in row.allPositionsWithin)
+                        if (!available.Contains((Vector3Int)c)) { fits = false; break; }
+                    if (!fits) continue;
+                    foreach (var c in row.allPositionsWithin) available.Remove((Vector3Int)c);
+                    simParcels[k] = (i, start, width, depth + 1);
+                    active.Enqueue(k);
+                }
+
+                return BuildBlockPlansFromState(blocks, simParcels, simTaken, simFronts);
+            }
+
+            private List<CiudadVivaBlockPlan> BuildBlockPlansFromState(
+                List<List<Vector3Int>> blocks,
+                List<(int index, int start, int width, int depth)> parcelList,
+                HashSet<Vector3Int> reservedCells,
+                List<(RectInt lot, Vector3Int normal)> frontList = null)
+            {
+                var sourceFronts = frontList ?? fronts;
+                var parcelByFront = new Dictionary<int, (int start, int width, int depth)>();
+                foreach (var p in parcelList)
+                    parcelByFront[p.index] = (p.start, p.width, p.depth);
+
+                var frontOwner = new Dictionary<Vector3Int, int>();
+                for (int i = 0; i < sourceFronts.Count; i++)
+                {
+                    foreach (var cell in sourceFronts[i].lot.allPositionsWithin)
+                    {
+                        var c3 = (Vector3Int)cell;
+                        if (!frontOwner.ContainsKey(c3))
+                            frontOwner[c3] = i;
+                    }
+                }
+
+                var result = new List<CiudadVivaBlockPlan>(blocks.Count);
+                for (int b = 0; b < blocks.Count; b++)
+                {
+                    var block = blocks[b];
+                    if (block == null || block.Count == 0) continue;
+
+                    var blockSet = new HashSet<Vector3Int>(block);
+                    int minX = int.MaxValue, maxX = int.MinValue;
+                    int minY = int.MaxValue, maxY = int.MinValue;
+                    foreach (var c in block)
+                    {
+                        if (c.x < minX) minX = c.x;
+                        if (c.x > maxX) maxX = c.x;
+                        if (c.y < minY) minY = c.y;
+                        if (c.y > maxY) maxY = c.y;
+                    }
+
+                    var blockPlan = new CiudadVivaBlockPlan
+                    {
+                        BlockId = $"BLK_{minX}_{minY}",
+                        BoundingRect = new RectInt(minX, minY, maxX - minX + 1, maxY - minY + 1)
+                    };
+
+                    var occupiedByLots = new HashSet<Vector3Int>();
+                    var placedFrontSet = new HashSet<int>();
+                    var lotIndexByFront = new Dictionary<int, int>();
+
+                    // 1. Asignar primero todos los frentes de la manzana para no recortar ni descartar fachadas.
+                    for (int i = 0; i < sourceFronts.Count; i++)
+                    {
+                        var (f, n) = sourceFronts[i];
+                        var sampleCell = new Vector3Int(f.x, f.y, 0);
+                        if (!blockSet.Contains(sampleCell)) continue;
+
+                        int frontageWidth = n.x == 0 ? f.width : f.height;
+                        if (frontageWidth <= 0) continue;
+
+                        foreach (var cell in f.allPositionsWithin)
+                            occupiedByLots.Add((Vector3Int)cell);
+
+                        var side = n.y > 0 ? CiudadVivaStreetSide.Norte
+                            : n.y < 0 ? CiudadVivaStreetSide.Sur
+                            : n.x > 0 ? CiudadVivaStreetSide.Este
+                            : CiudadVivaStreetSide.Oeste;
+                        frontPoiIds.TryGetValue(i, out string poiId);
+
+                        lotIndexByFront[i] = blockPlan.Lots.Count;
+                        blockPlan.Lots.Add(new CiudadVivaLotInfo(f, side, frontageWidth, poiId));
+                        placedFrontSet.Add(i);
+                    }
+
+                    // 2. Extender o recortar solo el fondo (backRect), manteniendo siempre cubierto el frente.
+                    foreach (int i in placedFrontSet)
+                    {
+                        var (f, n) = sourceFronts[i];
+                        if (!parcelByFront.TryGetValue(i, out var pc) || pc.depth <= 0)
+                            continue;
+
+                        RectInt backRect = n.x == 0
+                            ? new RectInt(f.x + pc.start, n.y > 0 ? f.y - pc.depth : f.yMax, pc.width, pc.depth)
+                            : new RectInt(n.x > 0 ? f.x - pc.depth : f.xMax, f.y + pc.start, pc.depth, pc.width);
+
+                        int uMinX = Math.Min(f.xMin, backRect.xMin);
+                        int uMinY = Math.Min(f.yMin, backRect.yMin);
+                        int uMaxX = Math.Max(f.xMax, backRect.xMax);
+                        int uMaxY = Math.Max(f.yMax, backRect.yMax);
+                        var candidate = new RectInt(uMinX, uMinY, uMaxX - uMinX, uMaxY - uMinY);
+
+                        bool cleanMerge = true;
+                        foreach (var cell in candidate.allPositionsWithin)
+                        {
+                            var c3 = (Vector3Int)cell;
+                            bool isOwnFront = frontOwner.TryGetValue(c3, out int owner) && owner == i;
+                            if (!blockSet.Contains(c3) ||
+                                (!isOwnFront && (occupiedByLots.Contains(c3) || (frontOwner.ContainsKey(c3)))))
+                            {
+                                cleanMerge = false;
+                                break;
+                            }
+                        }
+
+                        var side = n.y > 0 ? CiudadVivaStreetSide.Norte
+                            : n.y < 0 ? CiudadVivaStreetSide.Sur
+                            : n.x > 0 ? CiudadVivaStreetSide.Este
+                            : CiudadVivaStreetSide.Oeste;
+                        frontPoiIds.TryGetValue(i, out string poiId);
+
+                        if (cleanMerge)
+                        {
+                            int lotIdx = lotIndexByFront[i];
+                            int frontageWidth = n.x == 0 ? candidate.width : candidate.height;
+                            blockPlan.Lots[lotIdx] = new CiudadVivaLotInfo(candidate, side, frontageWidth, poiId);
+                            foreach (var cell in candidate.allPositionsWithin)
+                                occupiedByLots.Add((Vector3Int)cell);
+                        }
+                        else
+                        {
+                            var backBlocked = new HashSet<Vector3Int>(occupiedByLots);
+                            foreach (var cell in backRect.allPositionsWithin)
+                            {
+                                var c3 = (Vector3Int)cell;
+                                if (!blockSet.Contains(c3))
+                                    backBlocked.Add(c3);
+                            }
+                            if (TryClipRectFree(backRect, backBlocked, out RectInt clippedBack))
+                            {
+                                int backFrontage = n.x == 0 ? clippedBack.width : clippedBack.height;
+                                if (backFrontage > 0)
+                                {
+                                    foreach (var cell in clippedBack.allPositionsWithin)
+                                        occupiedByLots.Add((Vector3Int)cell);
+                                    blockPlan.Lots.Add(new CiudadVivaLotInfo(clippedBack, side, backFrontage, poiId));
+                                }
+                            }
+                        }
+                    }
+
+                    blockPlan.CenterFreeRect = FindLargestFreeRectInBlock(blockPlan.BoundingRect, blockSet, occupiedByLots, streets);
+                    result.Add(blockPlan);
+                }
+
+                // 3. Frentes fuera de manzanas cerradas (p. ej. hilera al este de Baquedano, como Manzana_200_52)
+                var coveredByBlocks = new HashSet<Vector3Int>();
+                for (int r = 0; r < result.Count; r++)
+                    for (int l = 0; l < result[r].Lots.Count; l++)
+                        foreach (var cell in result[r].Lots[l].Rect.allPositionsWithin)
+                            coveredByBlocks.Add((Vector3Int)cell);
+
+                CiudadVivaBlockPlan peripheralPlan = null;
+                for (int i = 0; i < sourceFronts.Count; i++)
+                {
+                    var (f, n) = sourceFronts[i];
+                    var sample = new Vector3Int(f.x, f.y, 0);
+                    if (coveredByBlocks.Contains(sample)) continue;
+
+                    if (TryClipRectFree(f, coveredByBlocks, out RectInt clippedFront))
+                    {
+                        int frontageWidth = n.x == 0 ? clippedFront.width : clippedFront.height;
+                        if (frontageWidth <= 0) continue;
+
+                        if (peripheralPlan == null)
+                        {
+                            peripheralPlan = new CiudadVivaBlockPlan
+                            {
+                                BlockId = "BLK_PERIFERIA",
+                                BoundingRect = clippedFront
+                            };
+                        }
+
+                        var side = n.y > 0 ? CiudadVivaStreetSide.Norte
+                            : n.y < 0 ? CiudadVivaStreetSide.Sur
+                            : n.x > 0 ? CiudadVivaStreetSide.Este
+                            : CiudadVivaStreetSide.Oeste;
+                        frontPoiIds.TryGetValue(i, out string poiId);
+                        peripheralPlan.Lots.Add(new CiudadVivaLotInfo(clippedFront, side, frontageWidth, poiId));
+                        foreach (var cell in clippedFront.allPositionsWithin)
+                            coveredByBlocks.Add((Vector3Int)cell);
+                    }
+                }
+                if (peripheralPlan != null && peripheralPlan.Lots.Count > 0)
+                    result.Add(peripheralPlan);
+
+                return result;
+            }
+
+            private static bool TryClipRectFree(RectInt rect, HashSet<Vector3Int> occupied, out RectInt clipped)
+            {
+                clipped = default;
+                if (rect.width <= 0 || rect.height <= 0) return false;
+
+                bool hasOverlap = false;
+                foreach (var cell in rect.allPositionsWithin)
+                {
+                    if (occupied.Contains((Vector3Int)cell))
+                    {
+                        hasOverlap = true;
+                        break;
+                    }
+                }
+                if (!hasOverlap)
+                {
+                    clipped = rect;
+                    return true;
+                }
+
+                int w = rect.width;
+                int h = rect.height;
+                int[] heights = new int[w];
+                int bestArea = 0;
+
+                for (int row = 0; row < h; row++)
+                {
+                    int wy = rect.y + row;
+                    for (int col = 0; col < w; col++)
+                    {
+                        var c = new Vector3Int(rect.x + col, wy, 0);
+                        heights[col] = occupied.Contains(c) ? 0 : heights[col] + 1;
+                    }
+
+                    var stack = new Stack<int>();
+                    for (int col = 0; col <= w; col++)
+                    {
+                        int curH = col == w ? 0 : heights[col];
+                        while (stack.Count > 0 && heights[stack.Peek()] > curH)
+                        {
+                            int topH = heights[stack.Pop()];
+                            int left = stack.Count == 0 ? 0 : stack.Peek() + 1;
+                            int rectW = col - left;
+                            int area = topH * rectW;
+                            if (area > bestArea)
+                            {
+                                bestArea = area;
+                                clipped = new RectInt(rect.x + left, wy - topH + 1, rectW, topH);
+                            }
+                        }
+                        stack.Push(col);
+                    }
+                }
+
+                return bestArea > 0 && clipped.width > 0 && clipped.height > 0;
+            }
+
+            private static RectInt FindLargestFreeRectInBlock(
+                RectInt boundsRect,
+                HashSet<Vector3Int> blockSet,
+                HashSet<Vector3Int> occupiedByLots,
+                HashSet<Vector3Int> streetSet)
+            {
+                int w = boundsRect.width;
+                int h = boundsRect.height;
+                if (w <= 0 || h <= 0) return default;
+
+                int[] heights = new int[w];
+                int bestArea = 0;
+                RectInt bestRect = new RectInt(boundsRect.x + w / 2, boundsRect.y + h / 2, 0, 0);
+
+                for (int row = 0; row < h; row++)
+                {
+                    int wy = boundsRect.y + row;
+                    for (int col = 0; col < w; col++)
+                    {
+                        var c = new Vector3Int(boundsRect.x + col, wy, 0);
+                        bool free = blockSet.Contains(c) && !occupiedByLots.Contains(c) && !streetSet.Contains(c);
+                        heights[col] = free ? heights[col] + 1 : 0;
+                    }
+
+                    // Histograma máximo en O(w)
+                    var stack = new Stack<int>();
+                    for (int col = 0; col <= w; col++)
+                    {
+                        int curH = col == w ? 0 : heights[col];
+                        while (stack.Count > 0 && heights[stack.Peek()] > curH)
+                        {
+                            int topH = heights[stack.Pop()];
+                            int left = stack.Count == 0 ? 0 : stack.Peek() + 1;
+                            int rectW = col - left;
+                            int area = topH * rectW;
+                            if (area > bestArea)
+                            {
+                                bestArea = area;
+                                bestRect = new RectInt(boundsRect.x + left, wy - topH + 1, rectW, topH);
+                            }
+                        }
+                        stack.Push(col);
+                    }
+                }
+
+                return bestRect;
             }
         }
 
         private static void PlaceElevation(SpriteRenderer sr, RectInt lot, Vector3Int n, bool mirror)
         {
             sr.transform.localScale = Vector3.one;
-            sr.flipX = mirror && (n.x > 0 || n.y > 0);
+            sr.flipX = false;
             Vector2 offset = (sr.sprite.rect.size * 0.5f - sr.sprite.pivot) / sr.sprite.pixelsPerUnit;
-            if (sr.flipX) offset.x = -offset.x;
             sr.transform.position = lot.center - offset;
             AddSolidBox(sr.gameObject, lot.width, lot.height, offset);
             sr.GetComponent<BoxCollider2D>().enabled = true;

@@ -1,0 +1,54 @@
+Eres programador senior de Unity 6 (C#, uGUI). Proyecto: Villa del Chef, restaurante pixel art en 02_Restaurant. Encargo: REHACER el tutorial del principio para que enseñe haciendo, una sola accion por vez. Es lo mas importante del juego: lo juega alguien que nunca ha visto esto, tal vez un nino, en telefono o computador.
+
+IMPORTANTE: no ejecutes ningun comando ni consola (no esta permitido y aborta tu trabajo). Usa solo tus herramientas de leer, buscar, editar y escribir archivos. No uses git, no borres archivos, no abras Unity, no toques escenas .unity, imagenes, .meta existentes, QuestSO.cs, SaveManager.cs ni SaveData.cs (ya agregue ahi el campo int tutorialVersion). No toques nada en Scripts/UI/Multiplayer ni Scripts/Network: otro encargo trabaja ahi. Codigo simple, sin capas de mas; comentarios cortos en espanol.
+
+POR QUE SE REHACE: hoy el paso 1 pide comprar en la tienda del telefono antes de saber moverse o ver un cliente; el paso de servir junta cinco acciones en una frase; el boton Siguiente deja pasar pasos sin hacerlos; y en pantalla compiten el objetivo de misiones y el aviso de milagros.
+
+LEE PRIMERO: Managers/TutorialManager.cs, UI/TutorialUI.cs, UI/TutorialTargetIndicator.cs, Managers/ContextualTutorialManager.cs, Managers/CustomerManager.cs (SpawnLoop, SpawnLimit, seleccion de cliente), Customers/CustomerController.cs (lineas 150-300 cuenta; 1935-2060 eleccion del plato y toma del pedido; 2130-2145 paciencia; 2235-2300 comer y pagar), Economy/RestaurantPayments.cs, Managers/WorldClockManager.cs, UI/QuestHUDTrackerUI.cs, UI/HUDController.cs, UI/CookStationUI.cs, Input/EntradaActual.cs, Core/RestaurantBootstrap.cs (paquete inicial, linea 1130-1155) y las pruebas que nombran TutorialStep (grep en Core/Editor).
+
+1) PASOS NUEVOS. enum TutorialStep con este orden y valores:
+ Bienvenida=0, Moverse=1, AbrirRestaurante=2, TomarPedido=3, CookFirstDish=4, RetirarPlato=5, ServeCustomer=6, CobrarCuenta=7, ComprarIngredientes=8, ExplainQuestsAndFinish=9, Completed=10.
+ Desaparecen HarvestFirstCrop y ExplainMarketAndFarming. En partidas a medio tutorial con save.tutorialVersion menor que 2: empieza en Bienvenida y guarda tutorialVersion = 2. Con tutorialCompleted = true no cambia nada.
+
+ Textos (cortos, maximo 2 lineas; la accion va primero; usa EntradaActual.Tipo para elegir la version, y refresca el texto si el jugador cambia de teclado a pantalla o mando):
+ - Bienvenida: '¡Hola, chef! Soy Don Mateo. Hoy atendemos juntos a tu primer cliente.' Boton principal '¡VAMOS!', secundario 'Ya sé jugar' (salta, con la confirmacion que ya existe).
+ - Moverse: teclado 'Camina con W, A, S, D o con las flechas.'; pantalla 'Desliza el círculo de la izquierda para caminar.'; mando 'Camina con la palanca izquierda.' Se cumple al acumular 2 unidades de camino del jugador (suma de desplazamientos chicos por cuadro; ignora saltos mayores a 1 unidad).
+ - AbrirRestaurante: 'Abre el restaurante: toca CERRADO, arriba.' (teclado: 'haz clic en CERRADO, arriba'). Flecha al boton.
+ - TomarPedido: sin cliente sentado: 'Ya viene tu primer cliente. Espéralo en el comedor.' (sin flecha, o flecha al cliente si ya entro). Con cliente listo: '¡Ya está listo para pedir! Toca al cliente para anotar su pedido.' (teclado: 'acércate y pulsa E, o haz clic en él'). Flecha al CLIENTE.
+ - CookFirstDish: 'Pidió <nombre del plato>. Toca la Cocina a Gas y pulsa ¡Comenzar!' usando el nombre real del plato y de la estacion que necesita. Flecha a esa estacion.
+ - RetirarPlato: cocinando: 'Se está cocinando. No te alejes: si pasa mucho rato, se quema.' Listo: '¡Está listo! Toca la cocina para retirar el plato.' Si se quemo: 'Se quemó, no pasa nada. Toca la cocina para limpiarla y prepara otro.' En las estaciones con etapa Preparing que pida tocar pasos, el texto debe decir que hay que tocar los pasos sobre la estacion.
+ - ServeCustomer: 'Lleva el plato: toca al cliente para servirle.' Flecha al cliente.
+ - CobrarCuenta: comiendo: 'Déjalo comer tranquilo. Cuando termine te pedirá la cuenta.' Con BillRequested: '¡Pidió la cuenta! Toca al cliente para cobrarle.' Mientras se escribe la boleta: 'Haciendo la boleta…'
+ - ComprarIngredientes: '¡Tu primera venta! Ahora repón la despensa: abre el teléfono.' (teclado: 'con P o tocando la esquina de abajo a la derecha'); con el telefono abierto: 'Entra en Tienda.'; con la tienda abierta: 'Elige un ingrediente y cómpralo con Directo: llega al instante.' La flecha sigue la secuencia pestana, icono Tienda, boton de compra. Conserva la logica actual que solo acepta una compra nueva entregada durante este paso (marcador de stock y pedidos), ahora tomada AL ENTRAR a este paso, no al partir.
+ - ExplainQuestsAndFinish: '¡Lo lograste, chef! Toma $15.000 para partir. En Misiones del teléfono te espera «Abrir las puertas».' con el monto real de la recompensa via ChileanCurrency.Format. Boton '¡A COCINAR!'.
+
+2) EL PASO SALE DEL MUNDO. Para los pasos 2 a 7 escribe una funcion pura y publica, por ejemplo static TutorialStep PasoDelServicio(EstadoServicio e), donde EstadoServicio es un struct simple (abierto, clienteEsperaPedido, clienteEsperaPlato, platoCocinando, platoListoOQuemado, llevaPlato, comiendoOPidiendoCuenta). Se evalua cada 0,2 s y puede volver atras (si se quema el plato, si cierra el local, si recarga la partida). Asi nunca queda trabado aunque el jugador haga las cosas en otro orden. El paso 7 termina con OnCustomerServed satisfecho, y ese hito se guarda. Al volver atras no repite el festejo. Un solo texto por estado: no dispares OnTutorialStepChanged si no cambio el paso ni el mensaje.
+
+3) NADA PUEDE SALIR MAL MIENTRAS DURA (condiciones con TutorialManager.IsTutorialInProgress):
+ - un solo cliente a la vez, nunca grupos, y el primero llega a los 2 s de abrir;
+ - pide rec_ensalada_chilena si es ordenable (sus ingredientes estan en el paquete inicial); no se activan episodios de historia ni ventanas de conversacion V8 durante el tutorial (el pedido, la espera y la despedida van directos);
+ - la paciencia no baja, el pedido no se confirma solo a los 25 s y la cuenta no se paga sola a los 20 s;
+ - el reloj del mundo queda detenido;
+ - si no alcanzan los ingredientes del plato pedido (quemo los dos), Don Mateo regala lo justo para uno: agrega al inventario solo lo que falta y avisa 'Te presto lo que falta. ¡Otra vez!';
+ - RestaurantPayments.IsReady hoy es false en el tutorial: ahora debe funcionar tambien en el tutorial para que se vea la cuenta y la boleta, y el pago del tutorial es siempre en efectivo. Revisa que no se cobren interes, comision ni cuentas de luz por esto;
+ - si hay ayudante contratado, no le quita el pedido, el plato ni la cuenta al jugador durante el tutorial.
+ - El tutorial saltado o terminado devuelve todo a lo normal en el acto.
+
+4) CARTEL (TutorialUI). Mantiene donde esta (arriba, sin tapar el centro) y el estilo pergamino, pero:
+ - retrato de Don Mateo mas grande (96 px de referencia) con un pequeno rebote al hablar;
+ - instruccion en letra grande (24 a 28 de referencia, minimo 16), alineada a la izquierda;
+ - en vez de 'Paso 1 de 5: ...', una fila de puntos de avance (9), los cumplidos en dorado con visto, el actual latiendo;
+ - al cumplir un paso: el cartel muestra 0,7 s '¡Bien hecho!' con sonido corto (AudioManager.PlayCoin o el que ya exista) y brillo dorado, y pasa al siguiente con una entrada suave. Con texto grande activado sigue cabiendo;
+ - botones: en Bienvenida y en el final, el boton principal. En los pasos de accion NO hay Siguiente: en su lugar un boton '¿DÓNDE?' que vuelve a centrar la camara en el objetivo y agranda la flecha un segundo. 'Saltar' queda chico y con su confirmacion;
+ - los atajos actuales (N, Retroceso, Enter, LB, X, A) siguen: el principal en los pasos con boton, ¿DÓNDE? en los de accion. Enter y A no se roban al mundo en los pasos de accion.
+ - Durante el tutorial se esconden la tarjeta de proximo objetivo (QuestHUDTrackerUI) y el boton o etiqueta de milagros del HUD (Enfoque Total), y vuelven al terminar. No los destruyas: CanvasGroup o SetActive con su estado anterior.
+
+5) FLECHA (TutorialTargetIndicator). La camara se centra en el objetivo solo cuando cambia el objetivo y vuelve a seguir al jugador apenas camina. Etiqueta legible en telefono. Cuando el objetivo esta fuera de pantalla sigue apuntando desde el borde. En el telefono y la tienda apunta a los botones reales. Nada de lo que dibuja puede bloquear toques.
+
+6) IsAwaitingAcknowledge: ahora vale solo en Bienvenida y en el final. Revisa todos sus usos.
+
+7) CONTEXTUALES (ContextualTutorialManager): quita los emojis de los titulos (no se dibujan con la fuente del juego), acorta cada mensaje a una frase de hasta 110 letras y no muestres mas de uno cada 60 segundos.
+
+8) PRUEBAS. Actualiza las pruebas existentes que fijan el comportamiento viejo (nombres de pasos, 5 pasos, boton Siguiente siempre visible, tienda en el paso 0, cosecha); no borres archivos de prueba y no debilites lo que sigue siendo cierto. Agrega Core/Editor/TutorialPrimerClienteEditModeTests.cs con: tabla completa de PasoDelServicio incluyendo volver atras; caminar 2 unidades cumple y un teletransporte no; compra anterior al paso no cuenta y una nueva si; partida vieja a medio camino parte en Bienvenida y una terminada no se toca; ningun texto pasa de 120 letras ni trae emojis; los textos cambian con EntradaActual.Fija; regalo de ingredientes entrega solo lo que falta; IsAwaitingAcknowledge solo al principio y al final. Usa SaveManager simulado como las demas.
+
+Textos en espanol correcto con tildes y signos de apertura. En codigo usa comillas dobles normales. Al terminar lista los archivos cambiados y lo que no pudiste verificar.

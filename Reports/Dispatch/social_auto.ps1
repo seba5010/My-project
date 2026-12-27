@@ -7,7 +7,7 @@ $exe = "$raiz\Builds\Windows\VillaDelChef\VillaDelChef.exe"
 $sal = "$raiz\Reports\QA_Capturas\$name"
 function Abrir($carpeta, $extra) {
   New-Item -ItemType Directory -Force "$sal\$carpeta" | Out-Null
-  Start-Process $exe -PassThru -WorkingDirectory (Split-Path $exe) -ArgumentList ("-screen-fullscreen 0 -screen-width 1280 -screen-height 720 -qaDir `"$sal\$carpeta`" -qaScene 02_Restaurant -qaNoIntro 1 -logFile `"$sal\$carpeta\player.log`" " + $extra)
+  Start-Process $exe -PassThru -WorkingDirectory (Split-Path $exe) -ArgumentList ("-monitor 1 -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -qaDir `"$sal\$carpeta`" -qaScene 02_Restaurant -qaNoIntro 1 -logFile `"$sal\$carpeta\player.log`" " + $extra)
 }
 function Esperar($procesos) {
   $fin = (Get-Date).AddMinutes(8)

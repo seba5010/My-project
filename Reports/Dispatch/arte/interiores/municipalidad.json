@@ -1,0 +1,293 @@
+{
+ "id": "municipalidad",
+ "nombre": "Municipalidad",
+ "anchoPx": 736,
+ "altoPx": 528,
+ "fondo": "Interiores/municipalidad_fondo",
+ "entradaX": 368,
+ "entradaY": 34,
+ "salida": {
+  "x": 342,
+  "y": 0,
+  "ancho": 52,
+  "alto": 14
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 312,
+   "ancho": 736,
+   "alto": 216
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 528
+  },
+  {
+   "x": 728,
+   "y": 0,
+   "ancho": 8,
+   "alto": 528
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 340,
+   "alto": 18
+  },
+  {
+   "x": 396,
+   "y": 0,
+   "ancho": 340,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/municipalidad_araucaria1",
+   "x": 10,
+   "pieY": 100,
+   "desdePieSprite": 10,
+   "colisionador": {
+    "x": 43,
+    "y": 0,
+    "ancho": 65,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_araucaria2",
+   "x": 576,
+   "pieY": 108,
+   "desdePieSprite": 10,
+   "colisionador": {
+    "x": 43,
+    "y": 0,
+    "ancho": 65,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_busto",
+   "x": 330,
+   "pieY": 188,
+   "desdePieSprite": 7,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 63,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_mastil_chile",
+   "x": 280,
+   "pieY": 236,
+   "desdePieSprite": 7,
+   "colisionador": {
+    "x": 12,
+    "y": 0,
+    "ancho": 22,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_mastil_comuna",
+   "x": 410,
+   "pieY": 236,
+   "desdePieSprite": 7,
+   "colisionador": {
+    "x": 12,
+    "y": 0,
+    "ancho": 22,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_rosas_rojas",
+   "x": 246,
+   "pieY": 186,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 67,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_rosas_blancas",
+   "x": 414,
+   "pieY": 186,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 67,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_numerito",
+   "x": 138,
+   "pieY": 280,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 15,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_meson",
+   "x": 160,
+   "pieY": 82,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 148,
+    "alto": 26
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_banca",
+   "x": 482,
+   "pieY": 108,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 74,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_banca",
+   "x": 482,
+   "pieY": 46,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 74,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_rosas_rojas",
+   "x": 576,
+   "pieY": 34,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 67,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_rosas_blancas",
+   "x": 654,
+   "pieY": 34,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 67,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_rosas_celestes",
+   "x": 92,
+   "pieY": 26,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 67,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/municipalidad_rosas_celestes",
+   "x": 14,
+   "pieY": 26,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 67,
+    "alto": 14
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "recepcionista_muni",
+   "x": 228,
+   "pieY": 114,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "informaciones",
+   "x": 228,
+   "y": 74,
+   "radio": 40,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "Buenos días. Para un trámite saque número; para dos, traiga almuerzo."
+  },
+  {
+   "id": "busto",
+   "x": 368,
+   "y": 176,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Al alcalde que mandó a hacer la torre del reloj. Desde entonces nadie llega tarde... bueno, casi nadie."
+  },
+  {
+   "id": "mural",
+   "x": 640,
+   "y": 300,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Un mural de cerámica con el sol, los cerros y las parras."
+  },
+  {
+   "id": "permisos",
+   "x": 72,
+   "y": 300,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "PERMISOS DE FERIA Y LOCALES. Atendemos por orden de llegada."
+  },
+  {
+   "id": "tesoreria",
+   "x": 214,
+   "y": 300,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "TESORERÍA. Cerrado por colación."
+  },
+  {
+   "id": "alcaldia",
+   "x": 368,
+   "y": 300,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "La alcaldía. Solo con hora pedida."
+  }
+ ]
+}

@@ -136,6 +136,10 @@ namespace VillaDelChef.UI
                     cImg.sprite = dangerSp;
                     cImg.type = Image.Type.Sliced;
                 }
+                else
+                {
+                    cImg.enabled = false;
+                }
                 cImg.color = new Color(0.92f, 0.25f, 0.25f, 1f);
                 UIFontHelper.SetupButton(closeButton, 1.10f, 0.90f);
 

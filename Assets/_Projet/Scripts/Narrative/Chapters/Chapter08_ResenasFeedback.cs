@@ -129,7 +129,7 @@ namespace VillaDelChef.Narrative
             if (calificacion >= 4)
             {
                 reseñasPositivas++;
-                comentario += "Excelente servicio! Recomendado.";
+                comentario += "¡Excelente servicio! Recomendado.";
             }
             else if (calificacion == 3)
             {

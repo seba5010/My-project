@@ -344,8 +344,6 @@ namespace VillaDelChef.EditorTools.Tests
                 ("Art/Exterior/Facades/VicunaGeo2026/Candidatos/cand_facade_museo_arte_sacro_vicuna.png", "dc5c18960e5045a39fdaf87f3dd4441b", 96, 80),
                 ("Resources/Decorations/facade_municipalidad_vicuna.png", "3f4beedfc6f045539d2224727e80f89e", 96, 80),
                 ("Resources/Exterior/facade_iglesia_inmaculada_vicuna.png", "050afb0dbcc84d75adee0e716d1de1b2", 96, 128),
-                ("Resources/Exterior/facade_hotel_terral_left.png", "38a9a7948bff46bea1591c223137e7d2", 96, 144),
-                ("Resources/Exterior/facade_comercio_vicuna_right.png", "5cf7f579ea3744228759d86ebdf6c055", 96, 144),
                 ("Resources/Exterior/facade_casa_cultura_vicuna.png", "ff133a79dd7a4855817943c3a6d58191", 96, 80),
                 ("Resources/Exterior/facade_pueblito_artesanos_vicuna.png", "8dd097dba3c845cbbb9c402b146dacbd", 96, 80),
                 ("Resources/Exterior/facade_casona_colonial_blanca.png", "1392b416af224bb1b9bad76a35be313c", 96, 80),
@@ -386,12 +384,31 @@ namespace VillaDelChef.EditorTools.Tests
                 Assert.AreEqual(bh, h, $"Alto distinto del respaldo V1 en {item.relPath}");
             }
 
-            // Verificar Cruz Verde diferenciada
-            string cvRes = Path.Combine(projectRoot, "Resources", "Exterior", "facade_comercio_vicuna_right_cruz_verde.png");
-            Assert.IsTrue(File.Exists(cvRes), "Falta facade_comercio_vicuna_right_cruz_verde.png en Resources/Exterior.");
-            ReadPngDimensions(cvRes, out int cvW, out int cvH);
-            Assert.AreEqual(96, cvW);
-            Assert.AreEqual(144, cvH);
+            // Verificar fachadas vigentes sin marcas reales (Hotel Viento Tibio, Café La Once y Farmacia La Cataplasma)
+            var currentFacades = new (string relPath, string expectedGuid)[]
+            {
+                ("Resources/Exterior/facade_hotel_viento_vicuna.png", "55e095979b484fa5b32f9ab84f78c2f0"),
+                ("Resources/Exterior/facade_cafe_vicuna.png", "f31bd98ec7d84db8ae212e0d5eca4194"),
+                ("Resources/Exterior/facade_farmacia_vicuna.png", "d7e6df0dfcd74555b2a851e649ffa503")
+            };
+
+            foreach (var current in currentFacades)
+            {
+                string fullPng = Path.Combine(projectRoot, current.relPath.Replace('/', Path.DirectorySeparatorChar));
+                string fullMeta = fullPng + ".meta";
+                Assert.IsTrue(File.Exists(fullPng), $"Falta {current.relPath}");
+                Assert.IsTrue(File.Exists(fullMeta), $"Falta {current.relPath}.meta");
+
+                string metaText = File.ReadAllText(fullMeta);
+                Match guidMatch = Regex.Match(metaText, @"guid:\s*([0-9a-fA-F]{32})");
+                Assert.IsTrue(guidMatch.Success, $"No se pudo leer GUID en {fullMeta}");
+                Assert.AreEqual(current.expectedGuid, guidMatch.Groups[1].Value,
+                    $"El GUID de {current.relPath} cambió.");
+
+                ReadPngDimensions(fullPng, out int cw, out int ch);
+                Assert.Greater(cw, 0, $"Ancho inválido en {current.relPath}");
+                Assert.Greater(ch, 0, $"Alto inválido en {current.relPath}");
+            }
 
             // Verificar blindaje patrimonial de Mistral v5 y Torre Bauer v4
             AssertSha256(

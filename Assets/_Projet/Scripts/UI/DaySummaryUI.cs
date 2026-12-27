@@ -4,6 +4,7 @@ using VillaDelChef.Economy;
 using VillaDelChef.Managers;
 using VillaDelChef.Progression;
 using VillaDelChef.Restaurant;
+using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.UI
@@ -42,7 +43,9 @@ namespace VillaDelChef.UI
         [SerializeField] private Text averageWaitText;
         [SerializeField] private Text starsText;
         [SerializeField] private Text questsProgressedText;
+        [SerializeField] private Text casinoText;
         [SerializeField] private Text tomorrowObjectiveText;
+        [SerializeField] private Text comingUpText;
 
         private RectTransform bodyRect;
         private RestaurantOperatingManager boundOperatingManager;
@@ -73,6 +76,7 @@ namespace VillaDelChef.UI
         public Text StarsText => starsText;
         public Text QuestsProgressedText => questsProgressedText;
         public Text TomorrowObjectiveText => tomorrowObjectiveText;
+        public Text ComingUpText => comingUpText;
 
         private void Awake()
         {
@@ -215,7 +219,7 @@ namespace VillaDelChef.UI
             panelRect.anchorMin = new Vector2(0.5f, 0f);
             panelRect.anchorMax = new Vector2(0.5f, 0f);
             panelRect.pivot = new Vector2(0.5f, 0f);
-            panelRect.sizeDelta = new Vector2(720f, 290f);
+            panelRect.sizeDelta = new Vector2(720f, 330f);
             panelRect.anchoredPosition = new Vector2(0f, 20f);
 
             Image outerBorder = panelGo.GetComponent<Image>();
@@ -261,7 +265,7 @@ namespace VillaDelChef.UI
             bodyRect = bodyGo.GetComponent<RectTransform>();
             bodyRect.anchorMin = new Vector2(0f, 0f);
             bodyRect.anchorMax = new Vector2(1f, 1f);
-            bodyRect.offsetMin = new Vector2(18f, 54f);
+            bodyRect.offsetMin = new Vector2(18f, 96f);
             bodyRect.offsetMax = new Vector2(-18f, -52f);
 
             incomeText = CreateStatText("IncomeText", bodyRect, 0, 0);
@@ -276,6 +280,8 @@ namespace VillaDelChef.UI
             averageWaitText = CreateStatText("AverageWaitText", bodyRect, 1, 4);
             questsProgressedText = CreateStatText("QuestsProgressedText", bodyRect, 0, 5);
             starsText = CreateStatText("StarsText", bodyRect, 1, 5);
+            casinoText = CreateStatText("CasinoText", bodyRect, 0, 6);
+            casinoText.gameObject.SetActive(false);
 
             // Separador sutil antes de la línea "Mañana:"
             GameObject dividerGo = new GameObject("TomorrowDivider", typeof(RectTransform), typeof(Image));
@@ -285,7 +291,7 @@ namespace VillaDelChef.UI
             dividerRect.anchorMax = new Vector2(1f, 0f);
             dividerRect.pivot = new Vector2(0.5f, 0f);
             dividerRect.sizeDelta = new Vector2(-36f, 2f);
-            dividerRect.anchoredPosition = new Vector2(0f, 46f);
+            dividerRect.anchoredPosition = new Vector2(0f, 88f);
             Image dividerImg = dividerGo.GetComponent<Image>();
             dividerImg.color = UIDesignTheme.ColorParchmentDark;
             dividerImg.raycastTarget = false;
@@ -297,11 +303,24 @@ namespace VillaDelChef.UI
             tomorrowRt.anchorMin = new Vector2(0f, 0f);
             tomorrowRt.anchorMax = new Vector2(1f, 0f);
             tomorrowRt.pivot = new Vector2(0.5f, 0f);
-            tomorrowRt.sizeDelta = new Vector2(-36f, 48f);
-            tomorrowRt.anchoredPosition = new Vector2(0f, 8f);
+            tomorrowRt.sizeDelta = new Vector2(-36f, 34f);
+            tomorrowRt.anchoredPosition = new Vector2(0f, 50f);
             tomorrowObjectiveText.horizontalOverflow = HorizontalWrapMode.Wrap;
-            // R28.4: 48 px de alto + Overflow para que Texto Grande no corte la 2ª línea.
+            // R28.4: Overflow para que Texto Grande no corte la 2ª línea.
             tomorrowObjectiveText.verticalOverflow = VerticalWrapMode.Overflow;
+
+            // Línea "Viene: ..." con lo que se aproxima de cuentas/cuotas
+            comingUpText = CreateStyledText("ComingUpText", parchmentRect,
+                string.Empty, 15, UIDesignTheme.ColorTextDark, TextAnchor.MiddleLeft);
+            RectTransform comingRt = comingUpText.rectTransform;
+            comingRt.anchorMin = new Vector2(0f, 0f);
+            comingRt.anchorMax = new Vector2(1f, 0f);
+            comingRt.pivot = new Vector2(0.5f, 0f);
+            comingRt.sizeDelta = new Vector2(-36f, 40f);
+            comingRt.anchoredPosition = new Vector2(0f, 8f);
+            comingUpText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            comingUpText.verticalOverflow = VerticalWrapMode.Overflow;
+            comingUpText.gameObject.SetActive(false);
 
             // Botón cerrar (hijo directo de panelRect y siempre último hermano con SetAsLastSibling)
             GameObject closeGo = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
@@ -413,14 +432,14 @@ namespace VillaDelChef.UI
             float bottomY = (narrowOrMobile && !shortLandscape) ? 116f : 16f;
             if (!narrowOrMobile) bottomY = 20f;
 
-            float desiredHeight = singleColumn ? 490f : 340f;
+            float desiredHeight = singleColumn ? 530f : 380f;
             float maxHeight = availableHeight > 0f ? Mathf.Max(220f, availableHeight - bottomY - 16f) : desiredHeight;
             float panelHeight = Mathf.Min(desiredHeight, maxHeight);
 
             panelRect.anchoredPosition = new Vector2(0f, bottomY);
             panelRect.sizeDelta = new Vector2(panelWidth, panelHeight);
 
-            Text[] orderedStats =
+            var statsList = new System.Collections.Generic.List<Text>
             {
                 incomeText,
                 customersServedText,
@@ -435,6 +454,10 @@ namespace VillaDelChef.UI
                 questsProgressedText,
                 starsText
             };
+            if (casinoText != null && casinoText.gameObject.activeSelf)
+                statsList.Add(casinoText);
+
+            Text[] orderedStats = statsList.ToArray();
 
             int totalRows = singleColumn ? orderedStats.Length : (orderedStats.Length + 1) / 2;
             float rowHeight = 1f / Mathf.Max(1, totalRows);
@@ -535,8 +558,26 @@ namespace VillaDelChef.UI
             if (questsProgressedText != null)
                 questsProgressedText.text = $"Misiones avanzadas: {questsProgressed}";
 
+            if (casinoText != null)
+            {
+                var casinoLim = VillaDelChef.Casino.CasinoLimites.Actual;
+                casinoLim.SincronizarDia();
+                bool huboCasino = casinoLim.HuboJuegoHoy;
+                casinoText.gameObject.SetActive(huboCasino);
+                if (huboCasino)
+                    casinoText.text = $"Casino: {ChileanCurrency.FormatGain(casinoLim.NetoHoy)}";
+            }
+
             if (tomorrowObjectiveText != null)
                 tomorrowObjectiveText.text = $"Mañana: {nextObjective}";
+
+            if (comingUpText != null)
+            {
+                string comingUp = FormatComingUp();
+                bool showComingUp = !string.IsNullOrEmpty(comingUp);
+                comingUpText.text = comingUp;
+                comingUpText.gameObject.SetActive(showComingUp);
+            }
 
             if (closeButton != null)
             {
@@ -580,6 +621,34 @@ namespace VillaDelChef.UI
         {
             float clamped = Mathf.Clamp(stars, 0f, ReputationMilestones.MaxStars);
             return $"Estrellas: {clamped:0.#}/{ReputationMilestones.MaxStars}";
+        }
+
+        /// <summary>
+        /// Formatea la línea de lo que viene (luz, agua y gas + cuotas CTM) si el tutorial terminó.
+        /// </summary>
+        public static string FormatComingUp()
+        {
+            SaveData save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (save == null || !save.tutorialCompleted) return string.Empty;
+
+            int estimado = Presupuesto.EstimadoProximaBoleta;
+            int dias = CuentasDelMes.DiasParaProximaBoleta;
+            int cuotas = Presupuesto.CuotasProximos7Dias;
+
+            string parteBoleta = estimado > 0
+                ? $"luz, agua y gas en {(dias == 1 ? "1 día" : $"{dias} días")} (aprox. {ChileanCurrency.Format(estimado)})"
+                : string.Empty;
+            string parteCuotas = cuotas > 0
+                ? $"cuotas CTM por {ChileanCurrency.Format(cuotas)}"
+                : string.Empty;
+
+            if (!string.IsNullOrEmpty(parteBoleta) && !string.IsNullOrEmpty(parteCuotas))
+                return $"Viene: {parteBoleta} y {parteCuotas}.";
+            if (!string.IsNullOrEmpty(parteBoleta))
+                return $"Viene: {parteBoleta}.";
+            if (!string.IsNullOrEmpty(parteCuotas))
+                return $"Viene: {parteCuotas}.";
+            return string.Empty;
         }
 
         /// <summary>Resuelve el texto del próximo objetivo desde <see cref="QuestManager"/>.</summary>

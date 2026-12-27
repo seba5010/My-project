@@ -3,6 +3,16 @@
 La programación quedó detenida para formatear el PC. Este documento dice qué guardar, cómo dejar el PC listo y qué falta hacer, en orden.
 
 
+## PAUSA DEL 26-dic a las 20:15 (leer primero; lo de abajo es de pausas anteriores)
+El dueño pidió pausar todo. No quedó nada corriendo. El código compila. Nada de hoy está en git.
+
+**Para seguir, en este orden:**
+1. Antigravity (cuota desde las 20:43): `bash /d/tmp_render_vdc/SECCIONES_241.sh` y, al terminar, `bash /d/tmp_render_vdc/MAPA_240.sh`. Encargos en `Reports/Dispatch/agy/`.
+2. Probar con `Reports/Dispatch/ciudad_233.ps1` y luego `Reports/Dispatch/secciones.ps1` (nunca con Unity abierto). Última vez: ciudad 78 de 81; secciones 1 falla y S10 con 208 MB, causa explicada en SECCIONES_241.
+3. Codex, cuadros de pelea: `python Reports/Dispatch/arte/cola_frames.py` (sigue solo desde rafa_2; su límite volvía cerca de las 20:56).
+4. Fachadas de Chacabuco dibujadas y sin instalar: `Reports/Dispatch/arte/fachadas/chacabuco.py`. Faltan dos respuestas del dueño: si las aprueba con los nombres El Carrito Cojo y La Cataplasma, y si la vereda va de cuadros o gris.
+5. Después: fachadas de la plaza (norte y poniente) con las fotos de `_Drop_Archive/ReferenciasLocales` 01 a 23; pruebas completas 222; recorridos pc13 y movil14; copiar el juego a `D:\escritorio\Villa del Chef`.
+
 ## 0. Estado al 25-dic a las 23:45
 El código compila sin errores. La última prueba completa (pasada 191) dio 3.155 pasadas, 0 fallas y 9 sin ejecutar.
 - **En curso:** pasada 192, compilación y recorrido `movil2` en modo celular. En la 192 falla `DineroChileno_EveryCoinAndBillHasItsOwnDrawing` hasta que estén los billetes.

@@ -1,0 +1,26 @@
+MUY IMPORTANTE: trabajas solo leyendo y editando archivos. La consola esta PROHIBIDA: no ejecutes comandos, ni git, ni Unity, ni instales nada. No borres archivos. No toques arte, .meta, escenas, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas de precios.
+
+ENCARGO: recorrido automatico de prueba del transporte de la ciudad en el juego compilado.
+
+Contexto: Assets/_Projet/Scripts/Core/QaLaunchOptions.cs ya tiene recorridos de prueba (solo compila en DEVELOPMENT_BUILD fuera del editor). La rutina QaCiudadSecciones prepara la partida, entra a la ciudad y saca fotos. QaSocial.cs y QaCampania.cs son ejemplos de recorridos en su propio archivo. El transporte esta en Assets/_Projet/Scripts/Urban/ (TraficoCiudad, ParaderosCiudad, ViajeCiudad, SalidasTerminal, VehiculoCiudad, GuiaCiudad) y en Assets/_Projet/Scripts/UI/PhoneUIController.Taxi.cs.
+
+QUE HACER
+1. Crea Assets/_Projet/Scripts/Core/QaTransporte.cs con la misma directiva de compilacion que QaLaunchOptions, clase static QaTransporte y metodo public static IEnumerator Ejecutar(string dir, GameObject player).
+2. En QaLaunchOptions, cuando venga -qaTransporte 1 (llega junto con -qaCiudadSecciones 1, revisalo antes), usa la misma preparacion de QaCiudadSecciones (separa esa preparacion en un metodo para no copiarla) y luego corre QaTransporte.Ejecutar y cierra el juego.
+3. El recorrido, en este orden, con una foto numerada en cada momento (transp_00_nombre.png) y una linea en el registro por paso con el formato exacto: [QA transporte] PASO ok o [QA transporte] PASO FALLA motivo.
+   a. trafico: mediodia (12:00). Espera hasta 20 s a que haya al menos 2 vehiculos en VehiculoCiudad.Activos. Foto a los 5, 10 y 20 s, con el jugador parado cerca de un cruce de la plaza. Anota cuantos vehiculos hay y si alguno estuvo detenido mas de 12 s seguidos.
+   b. taxi_telefono: abre el telefono en la vista del mapa y despues en la de taxi (ShowTaxi), fotos de ambas. Elige el destino VIC-021 tocando el boton real de la lista (Button.onClick.Invoke sobre el boton encontrado en la jerarquia, no llames al metodo directo). Foto de la llamada. Espera hasta 45 s a que llegue el taxi, foto al llegar, sube con la interaccion real (Interact) y confirma. Comprueba que se cobraron exactamente 3000 y que el jugador quedo a menos de 8 unidades del destino. Foto al bajar.
+   c. taxi_plaza: lleva al jugador al punto de taxis de la plaza (ParaderosCiudad.PuntoTaxisPosicion), foto, abre el menu interactuando con el taxi estacionado, foto del menu y cierralo sin viajar. Comprueba que no se cobro nada.
+   d. colectivo: lleva al jugador al punto de colectivos (ParaderosCiudad.PuntoColectivosPosicion), foto, interactua con el colectivo estacionado de la linea 1, foto del menu, elige la primera parada con su boton real. Comprueba cobro de 1000 y llegada a la parada. Foto.
+   e. terminal_dia: jugador a la entrada del terminal (86, -29.5) y luego al centro del patio; foto en ambos. Habla (Interact) con cada TerminalInteractable activo, una foto del dialogo de cada rol distinto, y cierra el dialogo como lo haria el jugador antes de pasar al siguiente. Comprueba que no se cobro nada por los viajes a otras ciudades (el puente esta cortado).
+   f. terminal_noche: con el jugador dentro del patio pon el reloj a las 21:55 y deja que llegue a las 22:05. Comprueba que el jugador quedo afuera, que el porton quedo cerrado y foto. Foto tambien a las 19:00 (tarde).
+   g. locales: entra y sale de estos locales por su puerta real de la ciudad: VIC-037, VIC-038, VIC-039 y VIC-045. Foto adentro y foto al salir. Comprueba que al salir el jugador vuelve a la calle, frente a la misma puerta.
+4. Para poner la hora usa el reloj real del juego (busca el administrador que emite GameEvents.OnClockTick); si no tiene metodo para fijar la hora usa el que ya usen otras pruebas o QaCampania. No agregues metodos publicos al juego solo para la prueba si ya hay una forma.
+5. Mover al jugador: igual que hace QaCiudadSecciones, y espera a que CiudadSeccionLoader termine de cargar antes de cada foto.
+6. Dale al jugador monedas suficientes al partir con EconomyManager (la partida es de prueba, en su propia carpeta).
+7. Cada paso debe tener limite de tiempo y nunca quedar colgado: si falla, anota FALLA y sigue con el siguiente. El recorrido completo no debe pasar de 5 minutos. Un yield no puede ir dentro de un try con catch: hazlo de otra forma.
+8. Al final escribe [QA transporte] RESUMEN x de 7.
+
+Si al leer el codigo encuentras un error real en el juego (no en la prueba), NO lo arregles: anotalo al final de tu respuesta con archivo y linea.
+
+No uses Object.GetInstanceID (esta obsoleto en esta version de Unity y no compila). Codigo simple y corto. Agrega una entrada breve al final de Assets/_Projet/Documentation/AI_SESSION_LOG.md.

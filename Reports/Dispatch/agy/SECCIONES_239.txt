@@ -1,0 +1,48 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos con tus herramientas. No toques arte (.png ni .meta), escenas .unity existentes, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas del juego. Ningun .cs puede quedar sin compilar. No aflojes pruebas para que pasen.
+
+Proyecto: D:\escritorio\juego creado\My project (Unity 6, C#). Lee AGENTS.md (reglas 17 a 20, 24, 28 y 31).
+
+DECISION DEL DUENO (2026-12-26): la ciudad sera como Pokemon Rojo Fuego, por SECCIONES que se cargan al caminar, tanto en PC como en celular. Hoy 05_Vicuna.unity pesa 216 MB en una sola escena y tiene mas de 7.700 objetos: carga completa aunque VicunaChunkCuller apague lo lejano. No se borra ni se cambia: queda como FUENTE. Las secciones se generan desde ella.
+
+IDEA CLAVE: cada seccion conserva las MISMAS coordenadas de mundo que en 05_Vicuna. Asi, cargadas de forma aditiva, calzan solas y se pasa de una a otra sin pantalla de carga.
+
+PARTE A. Datos
+ ALCANCE (dueno): TODO VICUNA CENTRO segun su mapa, en 16 secciones cortadas por el eje de las calles. Lo de fuera (cerro, rio, campos, poblaciones) no se genera por ahora.
+ Crea Assets/_Projet/Scripts/Urban/CiudadSecciones.cs (runtime): tabla estatica con id, numero, nombre visible, nombre de escena, rectangulo en casillas (RectInt) y vecinas calculadas por contacto. Limites (minimo incluido, maximo excluido), en columnas y filas:
+   columnas: A = X -96..-20 (Sargento Aldea a Infante), B = X -20..88 (Infante a Arturo Prat), C = X 88..169 (Prat a Condell), D = X 169..247 (Condell al limite oriente)
+   filas: 1 = Y 97..193 (Yungay a Independencia), 2 = Y 55..97 (Gabriela Mistral a Yungay), 3 = Y 0..55 (Chacabuco a Gabriela Mistral), 4 = Y -88..0 (Las Delicias a Chacabuco)
+   S1 Freire Norte (A1), S2 San Martin Norte (B1), S3 Poblacion Gabriela Mistral (C1), S4 Baquedano Norte (D1),
+   S5 Barrio Freire (A2), S6 Iglesia y Artesanos (B2), S7 Calle Gabriela Mistral (C2), S8 Museo Gabriela Mistral (D2),
+   S9 Infante (A3), S10 Plaza Gabriela Mistral (B3), S11 Carrera (C3), S12 Oriente (D3),
+   S13 Chacabuco Poniente (A4), S14 Chacabuco (B4), S15 Chacabuco Oriente (C4), S16 O'Higgins Oriente (D4)
+ Comprueba en el constructor el eje real de cada una de esas calles en el juego y corre cada limite unas pocas casillas para que caiga justo en el eje de la calzada (todas las secciones de una misma columna o fila comparten el mismo limite). Escenas: Ciudad_S01_FreireNorte, Ciudad_S14_Chacabuco, etc. Si el generador ve un edificio cortado por un limite, lo asigna entero a la seccion de su base y lo anota en el log.
+ Funciones puras y probables: SeccionEn(Vector2), VecinasCerca(Vector2, margen), DebenEstarCargadas(Vector2 jugador, conjunto actual) con carga a 22 casillas del borde y descarga recien a 34 casillas, para que no parpadee si el jugador va y viene.
+
+PARTE B. Generador (Editor)
+ Crea Assets/_Projet/Scripts/Core/Editor/CiudadSeccionesBuilder.cs con public static bool GenerarSeccionesBatch() (sin EditorApplication.Exit). Abre 05_Vicuna sin guardarla y por cada seccion activa crea Assets/_Projet/Scenes/Ciudad/<Escena>.unity con:
+   - las casillas de cada Tilemap dentro del rectangulo (mismo nombre, material, sortingOrder, colisionador), con un Tilemap por capa;
+   - los objetos cuyo punto de apoyo cae dentro del rectangulo (fachadas, tiendas, puertas, vendedores, arboles, faroles, bancas, memorial y torre si caen dentro), copiados completos con sus componentes y referencias. Un objeto pertenece a UNA sola seccion: la de su punto de apoyo;
+   - la raiz Seccion_<id>. Sin camara, sin jugador, sin EventSystem, sin managers, sin luces globales duplicadas, sin VicunaChunkCuller.
+ Las referencias de objetos copiados a otros que no van en la seccion deben quedar en null de forma segura; escribe en el log cuantas fueron y de que tipo.
+ Crea tambien Ciudad_Base.unity con lo que es unico y persistente en la ciudad: jugador, camara, HUD, EventSystem, ciclo dia y noche, reloj y el cargador de la parte C. Toma los mismos objetos que hoy usa 05_Vicuna.
+ Idempotente: generar dos veces da lo mismo. Agrega todas las escenas nuevas a EditorBuildSettings sin quitar ninguna. Al final escribe en Reports/L4_12/secciones/resumen.txt, por seccion: objetos, casillas, peso del archivo en MB.
+ El Memorial de Gabriela y la Torre Bauer son patrimonio protegido: se copian con su mismo sprite, sin cambiar escala ni posicion.
+
+PARTE C. Cargador (runtime)
+ Crea Assets/_Projet/Scripts/Urban/CiudadSeccionLoader.cs: vive en Ciudad_Base, revisa la posicion del jugador unas 4 veces por segundo, carga vecinas con SceneManager.LoadSceneAsync aditivo y descarga las lejanas con UnloadSceneAsync, de a una operacion por vez, sin tirones (Application.backgroundLoadingPriority baja). Nunca descarga la seccion donde esta el jugador. Si la seccion de llegada no esta lista cuando el jugador va a pisarla, frena su paso en el borde hasta que este (y lo deja seguir solo), nunca lo deja caminar sobre el vacio.
+ Borde exterior del centro (donde ya no hay vecina activa): cierra con un colisionador invisible y, si ya existe un sprite de barrera o cerca, ponlo a lo largo de la calle; que nunca se vea fondo negro con la camara en el borde (limita la camara al rectangulo de las secciones cargadas o disponibles, usando los limites que ya tiene CameraController2D).
+ Al entrar una seccion, avisa con un cartelito corto con su nombre, como en los juegos clasicos, reutilizando el sistema de avisos que exista, sin tapar la pantalla.
+ El ciclo dia y noche, los horarios de vendedores y el mapa del telefono deben funcionar con objetos que aparecen despues: revisa quien busca objetos solo en Start y haz que se registren al cargar.
+
+PARTE D. Sin conectar aun al juego
+ No cambies todavia ShopTransitionManager ni la puerta del restaurante: la ciudad sigue bloqueada para el publico. Agrega un argumento de QA en QaLaunchOptions.cs: -qaCiudadSecciones 1, que abre Ciudad_Base con el jugador frente al restaurante, y -qaCaminar "x1,y1;x2,y2" que lo hace caminar solo por esos puntos y saca una captura al llegar a cada uno en la carpeta de QA. Presupuesto por seccion: menos de 900 objetos y menos de 20 MB de escena; avisa en el resumen si alguna se pasa. Agrega CiudadSeccionesBuilder.FotografiarSeccionesBatch(), que saca una imagen PNG completa de cada seccion (8 px por casilla) en Reports/QA_Capturas/secciones/. Escribe en el log el tiempo de cada carga y descarga en milisegundos y el peor cuadro.
+
+PARTE E. Pruebas EditMode nuevas en CiudadSeccionesEditModeTests.cs
+ Sin solapes ni huecos dentro del centro; los 45 puntos VIC y EXT-01 caen en una seccion activa; vecinas simetricas; carga y descarga con su holgura; la seccion del jugador nunca se descarga; con una mini ciudad creada en memoria, el generador reparte cada objeto a una sola seccion y las casillas del borde no se pierden ni se repiten. No generen escenas reales dentro de las pruebas y limpien todo lo que creen. Ninguna prueba puede dejar escenas sucias.
+
+Escribe tu entrada en Assets/_Projet/Documentation/AI_SESSION_LOG.md. Al final responde en espanol, corto: que hiciste por parte, archivos y lineas, y tus dudas.
+
+PARTE F. PRIMERO, antes de las secciones, corrige la CAUSA de estas 3 fallas de la ciudad (77 de 81 pasan; la cuarta, el ancho de facade_banco_patito_vicuna_night, ya la arreglo el supervisor en su .meta):
+ 1. CiudadVivaEditModeTests.BancoPatito_FrenteYPuerta_PasoLibreHastaChacabuco (linea 537): el frente de la puerta del banco (Y -13, X 74..75) no es alcanzable caminando desde Chacabuco.
+ 2. CiudadVivaEditModeTests.Tiendas_PuertasEnBordeInferior... (linea 651): el trigger de Tienda_Panaderia_Tomas en (46, -12) no es alcanzable desde la calle. Las dos tienen la misma causa probable: la vereda nueva al sur de las tiendas no conecta con ninguna calle. Abre al menos un pasaje peatonal de 3 casillas desde Chacabuco hasta esa vereda (por ejemplo junto al restaurante, donde ya hay tierra libre) y otro hacia Arturo Prat o San Martin, pavimentados y sin colisionadores (contando el margen de 0.35).
+ 3. VicunaCity2026EditModeTests.Manzanas2_CoberturaPorCuadraYAccesoDesdeGabrielaMistral (linea 1009): tierra en (71, -12) 108/133, cobertura insuficiente. La manzana detras del banco y las tiendas quedo con tierra pelada: cubrela con techos, patios o huerto como en las demas, respetando los pasajes y la vereda sur.

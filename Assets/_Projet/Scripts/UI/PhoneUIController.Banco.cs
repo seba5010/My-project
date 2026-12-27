@@ -6,12 +6,13 @@ using VillaDelChef.Save;
 
 namespace VillaDelChef.UI
 {
-    /// <summary>App del Banco 5010 (ficticio): saldo por depositar y movimientos de tarjeta.</summary>
+    /// <summary>App del Banco Patito (ficticio): saldo por depositar, tarjeta CTM y movimientos.</summary>
     public sealed partial class PhoneUIController
     {
         private static readonly Color BankBg = new Color(0.12f, 0.24f, 0.36f, 1f);
         private static readonly Color BankTitle = new Color(1f, 0.88f, 0.52f, 1f);
         private static readonly Color BankText = new Color(0.94f, 0.96f, 0.98f, 1f);
+        private static readonly Color DebitHolderNavy = new Color(0.06f, 0.12f, 0.28f, 1f);
 
         private static bool CardUnlocked =>
             ProgressionManager.Instance != null && ProgressionManager.Instance.CurrentLevel >= RestaurantPayments.CardUnlockLevel;
@@ -19,7 +20,7 @@ namespace VillaDelChef.UI
         public void ShowBank()
         {
             if (screenContent == null) EnsureUIBuilt();
-            BeginScreen(View.Banco, "BANCO 5010");
+            BeginScreen(View.Banco, RestaurantPayments.BankName.ToUpperInvariant());
             SaveData save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
 
             RectTransform header = AddCard("BankHeader", 118, BankBg);
@@ -28,12 +29,30 @@ namespace VillaDelChef.UI
             vlg.childControlWidth = vlg.childControlHeight = vlg.childForceExpandWidth = true;
             vlg.childForceExpandHeight = false;
             vlg.spacing = 2;
-            vlg.padding = new RectOffset(16, 16, 10, 10);
+            vlg.padding = new RectOffset(24, 24, 10, 10);
             AddLabel(header, "Por depositar", 15, TextAnchor.MiddleLeft, BankText, false, 22);
             AddLabel(header, ChileanCurrency.Format(save != null ? save.bankPending : 0), 28, TextAnchor.MiddleLeft, BankTitle, true, 38);
             AddLabel(header, "Llega a tu caja al cerrar el restaurante.", 15, TextAnchor.MiddleLeft, BankText, false, 22);
 
+            RectTransform logoRt = NewUIObject("BankLogo", header).GetComponent<RectTransform>();
+            LayoutElement logoLe = logoRt.gameObject.AddComponent<LayoutElement>();
+            logoLe.ignoreLayout = true;
+            logoRt.anchorMin = new Vector2(1f, 0.5f);
+            logoRt.anchorMax = new Vector2(1f, 0.5f);
+            logoRt.pivot = new Vector2(1f, 0.5f);
+            logoRt.anchoredPosition = new Vector2(-24f, 0f);
+            logoRt.sizeDelta = new Vector2(72f, 72f);
+            Image logoImg = logoRt.gameObject.AddComponent<Image>();
+            Sprite logoSprite = Resources.Load<Sprite>("UI/Phone/logo_banco_patito");
+            logoImg.sprite = logoSprite;
+            logoImg.preserveAspect = true;
+            logoImg.raycastTarget = false;
+            logoImg.enabled = logoSprite != null;
+
+            BuildTarjetaCtmBlock(save);
+            BuildPresupuestoBlock(save);
             if (save != null) BuildSavings(save);
+            BuildUtilityBills(save);
 
             if (!CardUnlocked)
                 AddInfoText($"Tus clientes podrán pagar con tarjeta desde el nivel {RestaurantPayments.CardUnlockLevel}. Por ahora pagan en efectivo: ¡cóbralo rápido y gana un extra!", 90);
@@ -53,7 +72,7 @@ namespace VillaDelChef.UI
                     hlg.childForceExpandWidth = false;
                     hlg.childForceExpandHeight = true;
                     hlg.spacing = 8;
-                    hlg.padding = new RectOffset(14, 14, 6, 6);
+                    hlg.padding = new RectOffset(24, 24, 6, 6);
                     Text label = AddLabel(row, $"Día {move.day} · {move.label}", 15, TextAnchor.MiddleLeft, DarkText, false, 30);
                     LayoutElement grow = label.GetComponent<LayoutElement>();
                     if (grow == null) grow = label.gameObject.AddComponent<LayoutElement>();
@@ -68,23 +87,32 @@ namespace VillaDelChef.UI
 
         private int savingsAmount;
 
-        /// <summary>Cuenta de ahorro: escribir el monto y guardar o sacar.</summary>
+        /// <summary>Cuenta de ahorro y tarjeta de débito: escribir el monto y guardar o sacar.</summary>
         private void BuildSavings(SaveData save)
         {
-            RectTransform card = AddCard("BankSavings", 140, new Color(0.13f, 0.34f, 0.26f, 1f));
+            const float spacing = 4f;
+            const float verticalPadding = 24f; // 10 arriba + 14 abajo
+            float contentHeight = 24f + 188f + 22f + 38f + 24f + 22f + 22f;
+            const int children = 7;
+            float cardHeight = verticalPadding + contentHeight + (children - 1) * spacing;
+
+            RectTransform card = AddCard("BankSavings", cardHeight, new Color(0.13f, 0.34f, 0.26f, 1f));
             VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
             vlg.childAlignment = TextAnchor.MiddleLeft;
             vlg.childControlWidth = vlg.childControlHeight = vlg.childForceExpandWidth = true;
             vlg.childForceExpandHeight = false;
-            vlg.spacing = 2;
-            vlg.padding = new RectOffset(16, 16, 10, 10);
-            AddLabel(card, "Tu ahorro", 15, TextAnchor.MiddleLeft, BankText, false, 22);
+            vlg.spacing = spacing;
+            vlg.padding = new RectOffset(24, 24, 10, 14);
+            AddLabel(card, "Tu débito y ahorro", 16, TextAnchor.MiddleLeft, BankTitle, true, 24);
+            BuildBankCardVisual(card, save, "UI/Phone/tarjeta_debito", CardDarkGreen, "DÉBITO", false, "TarjetaDebitoVisual", DebitHolderNavy);
+            AddLabel(card, "Tienes guardado", 15, TextAnchor.MiddleLeft, BankText, false, 22);
             AddLabel(card, ChileanCurrency.Format(save.bankSavings), 28, TextAnchor.MiddleLeft, BankTitle, true, 38);
             int hoy = BancoAhorro.InteresDe(save.bankInterestBase), manana = BancoAhorro.InteresDe(save.bankSavings);
             AddLabel(card, save.bankSavings == 0 ? "Guarda plata y gana 1 % por cada día que trabajes."
                 : hoy > 0 ? $"Hoy ganas {ChileanCurrency.Format(hoy)} al cerrar, si atiendes a alguien."
                 : $"Desde mañana ganas {ChileanCurrency.Format(manana)} por día trabajado.", 15, TextAnchor.MiddleLeft, BankText, false, 24);
             AddLabel(card, $"Gana interés hasta {ChileanCurrency.Format(BancoAhorro.MaximoQueGana)}.", 15, TextAnchor.MiddleLeft, BankText, false, 22);
+            AddLabel(card, "Débito: tu plata. CTM: plata prestada.", 15, TextAnchor.MiddleLeft, BankText, false, 22);
 
             RectTransform row = AddCard("BankAmount", 56, Color.clear);
             InputField input = AddInputField(row, "¿Cuánto? Escribe el monto");
@@ -96,6 +124,11 @@ namespace VillaDelChef.UI
             input.characterLimit = 9;
             input.textComponent.fontSize = UIFontHelper.ScaleFontSize(22, 18);
             input.textComponent.alignment = TextAnchor.MiddleCenter;
+            if (input.placeholder is Text placeholderText)
+            {
+                placeholderText.fontSize = input.textComponent.fontSize;
+                placeholderText.alignment = TextAnchor.MiddleCenter;
+            }
             if (savingsAmount > 0) input.text = savingsAmount.ToString();
             input.onValueChanged.AddListener(t => savingsAmount = int.TryParse(t, out int n) && n > 0 ? n : 0);
 
@@ -103,13 +136,13 @@ namespace VillaDelChef.UI
             foreach (int step in new[] { 10000, 50000 })
             {
                 int add = step;
-                CreateSmallPillButton(quick, "+" + ChileanCurrency.Format(add), () => input.text = (savingsAmount + add).ToString(), WarmAmber, 42f);
+                CreateSmallPillButton(quick, "+" + ChileanCurrency.Format(add), () => input.text = (savingsAmount + add).ToString(), WarmAmber, 42f, true, true);
             }
-            CreateSmallPillButton(quick, "Borrar", () => input.text = "", WarmAmber, 42f);
+            CreateSmallPillButton(quick, "Borrar", () => input.text = "", WarmAmber, 42f, true, true);
 
             RectTransform actions = SavingsRow("BankActions", 54);
-            CreateSmallPillButton(actions, "GUARDAR", () => MoveSavings(true), EmeraldGreen, 50f);
-            CreateSmallPillButton(actions, "SACAR", () => MoveSavings(false), WarmAmber, 50f);
+            CreateSmallPillButton(actions, "GUARDAR", () => MoveSavings(true), EmeraldGreen, 50f, true, true);
+            CreateSmallPillButton(actions, "SACAR", () => MoveSavings(false), WarmAmber, 50f, true, true);
         }
 
         private RectTransform SavingsRow(string name, float height)
@@ -142,6 +175,70 @@ namespace VillaDelChef.UI
             SetStatus(message);
         }
 
+        /// <summary>Cuentas de luz, agua y gas del restaurante.</summary>
+        private void BuildUtilityBills(SaveData save)
+        {
+            bool tutorialListo = save != null && save.tutorialCompleted;
+            bool hayBoleta = tutorialListo && CuentasDelMes.HayPorPagar;
+            int recargo = hayBoleta ? CuentasDelMes.RecargoActual : 0;
+            float alto = !tutorialListo ? 90f : !hayBoleta ? 100f : (recargo > 0 ? 276f : 248f);
+
+            RectTransform card = AddCard("BankBills", alto, new Color(0.16f, 0.27f, 0.37f, 1f));
+            VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
+            vlg.childAlignment = TextAnchor.MiddleLeft;
+            vlg.childControlWidth = vlg.childControlHeight = vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+            vlg.spacing = 4;
+            vlg.padding = new RectOffset(24, 24, 10, 10);
+            AddLabel(card, "Luz, agua y gas", 15, TextAnchor.MiddleLeft, BankText, false, 22);
+
+            if (!tutorialListo)
+            {
+                AddLabel(card, "Tus cuentas empiezan cuando termines el tutorial.", 15, TextAnchor.MiddleLeft, BankText, false, 44);
+                return;
+            }
+
+            if (!hayBoleta)
+            {
+                int faltan = CuentasDelMes.DiasParaProximaBoleta;
+                string dias = faltan == 1 ? "1 día de trabajo" : $"{faltan} días de trabajo";
+                AddLabel(card, $"Llevas {ChileanCurrency.Format(CuentasDelMes.LlevasGastado)} en este período.\nLa boleta llega en {dias}.", 15, TextAnchor.MiddleLeft, BankText, false, 48);
+                return;
+            }
+
+            AddLabel(card, ChileanCurrency.Format(CuentasDelMes.Total), 28, TextAnchor.MiddleLeft, BankTitle, true, 38);
+            foreach (CuentaDeCasa cuenta in new[] { CuentaDeCasa.Luz, CuentaDeCasa.Agua, CuentaDeCasa.Gas })
+            {
+                string mayor = CuentasDelMes.NombreGasto(CuentasDelMes.MayorGasto(cuenta));
+                AddLabel(card,
+                    $"{CuentasDelMes.Empresa(cuenta)}: {ChileanCurrency.Format(CuentasDelMes.TotalDe(cuenta))}\nLo que más gastó: {mayor}",
+                    15, TextAnchor.MiddleLeft, BankText, false, 46);
+            }
+            if (recargo > 0)
+                AddLabel(card, $"Incluye recargo por atraso: {ChileanCurrency.Format(recargo)}", 15, TextAnchor.MiddleLeft, new Color(1f, 0.72f, 0.65f, 1f), false, 24);
+
+            RectTransform actions = SavingsRow("BankBillsActions", 54);
+            CreateSmallPillButton(actions, "PAGAR CON CAJA", () => PayUtilityBills(false), EmeraldGreen, 50f, true, true);
+            CreateSmallPillButton(actions, "CON DÉBITO", () => PayUtilityBills(true), CardDarkGreen, 50f, true, true);
+        }
+
+        private void PayUtilityBills(bool conDebito)
+        {
+            int monto = CuentasDelMes.Total;
+            if (CuentasDelMes.Pagar(conDebito))
+            {
+                ShowBank();
+                string origen = conDebito ? " con débito" : "";
+                SetStatus($"Pagaste {ChileanCurrency.Format(monto)} de luz, agua y gas{origen}.");
+            }
+            else
+            {
+                SetStatus(conDebito
+                    ? "No te alcanza la plata en tu débito para pagar las cuentas."
+                    : "No te alcanza la plata en la caja para pagar las cuentas.");
+            }
+        }
+
         /// <summary>Historial de boletas: a mano (efectivo) y digitales (tarjeta).</summary>
         public void ShowReceipts()
         {
@@ -164,8 +261,8 @@ namespace VillaDelChef.UI
             hlg.childControlWidth = hlg.childControlHeight = hlg.childForceExpandHeight = true;
             hlg.childForceExpandWidth = false;
             hlg.spacing = 8;
-            hlg.padding = new RectOffset(16, 16, 8, 8);
-            Text label = AddLabel(row, $"N° {receipt.number:0000} · {receipt.customer}\nDía {receipt.day} · {(receipt.card ? "Tarjeta" : "Efectivo")}",
+            hlg.padding = new RectOffset(24, 24, 8, 8);
+            Text label = AddLabel(row, $"N° {receipt.number:0000} · {receipt.customer}\nDía {receipt.day} · {(receipt.card ? RestaurantPayments.TipoDeTarjeta(receipt) : "Efectivo")}",
                 15, TextAnchor.MiddleLeft, DarkText, false, 52);
             label.GetComponent<LayoutElement>().flexibleWidth = 1f;
             AddLabel(row, ChileanCurrency.Format(receipt.total), 18, TextAnchor.MiddleRight, new Color(0.13f, 0.42f, 0.18f), true, 52);

@@ -59,24 +59,21 @@ namespace VillaDelChef.EditorTools
             Check(SceneManager.GetActiveScene().name == "02_Restaurant" && SaveManager.InMemoryFirstSession &&
                   TutorialUI.Instance != null && TutorialUI.Instance.isActiveAndEnabled &&
                   save != null && !save.tutorialCompleted && save.tutorialStep == 0 &&
-                  tutorial.isTutorialActive && tutorial.currentStep == TutorialStep.HarvestFirstCrop &&
+                  tutorial.isTutorialActive && tutorial.currentStep == TutorialStep.Bienvenida &&
                   !QuestManager.IsCropsExpansionUnlocked() && CityAccessConfig.Instance.mode == CityAccessMode.Bloqueada,
                   "02_Restaurant, partida nueva, ciudad y huerto bloqueados");
 
-            Begin("Compra directa y OnPhoneShopPurchased");
+            Begin("Bienvenida y movimiento");
+            TutorialUI.Instance.nextButton.onClick.Invoke();
+            Check(tutorial.currentStep == TutorialStep.Moverse, "avanza a Moverse");
+            tutorial.AdvanceStep(TutorialStep.AbrirRestaurante);
+
             var phone = PhoneUIController.Instance;
-            phone.OpenToView(PhoneUIController.View.Tienda);
-            Check(phone.IsOpenForTests, "tienda abierta");
             purchased = null;
             GameEvents.OnPhoneShopPurchased += Purchased;
             GameEvents.OnCustomerServed += Served;
-            var item = shop.GetCatalog().Where(i => i.unlockLevel <= save.level && i.buyPrice > 0)
-                .OrderBy(i => i.buyPrice).First();
-            int before = eco.Coins;
-            bool bought = shop.TryOrder(item, 1, PhoneDeliveryMode.Directo, out string message);
-            Check(bought && purchased == item.ingredientID && eco.Coins < before &&
-                  tutorial.currentStep == TutorialStep.CookFirstDish && save.tutorialStep == 1, message);
-            phone.ForceClosePhone();
+            string message = null;
+            int before;
 
             Begin("Apertura");
             customers.maxSimultaneousCustomers = 1;
@@ -122,7 +119,7 @@ namespace VillaDelChef.EditorTools
                 }
                 while (station.currentState == StationState.Cooking) yield return null;
                 Check(station.currentState == StationState.DishReady &&
-                      (service > 1 || tutorial.currentStep == TutorialStep.ServeCustomer));
+                      (service > 1 || tutorial.currentStep >= TutorialStep.CookFirstDish));
 
                 Begin($"Mesón {service}");
                 if (!actor.RequestCollect(station)) throw new InvalidOperationException("Retiro rechazado");
@@ -138,13 +135,21 @@ namespace VillaDelChef.EditorTools
                 Check(eco.Coins > before, $"+{eco.Coins - before}");
                 if (service == 1)
                 {
-                    Begin("Tutorial tras el pago");
-                    Check(tutorial.currentStep == TutorialStep.ExplainMarketAndFarming);
+                    Begin("Compra directa en ComprarIngredientes");
+                    Check(tutorial.currentStep == TutorialStep.ComprarIngredientes, "pasa a ComprarIngredientes tras el pago");
+                    phone.OpenToView(PhoneUIController.View.Tienda);
+                    Check(phone.IsOpenForTests, "tienda abierta");
+                    var item = shop.GetCatalog().Where(i => i.unlockLevel <= save.level && i.buyPrice > 0)
+                        .OrderBy(i => i.buyPrice).First();
+                    before = eco.Coins;
+                    bool bought = shop.TryOrder(item, 1, PhoneDeliveryMode.Directo, out message);
+                    Check(bought && purchased == item.ingredientID && eco.Coins < before &&
+                          tutorial.currentStep == TutorialStep.ExplainQuestsAndFinish &&
+                          save.tutorialStep == (int)TutorialStep.ExplainQuestsAndFinish, message);
+                    phone.ForceClosePhone();
+
+                    Begin("Explicación de misiones y fin del tutorial");
                     TutorialUI.Instance.nextButton.onClick.Invoke();
-                    Begin("Explicación de misiones");
-                    Check(tutorial.currentStep == TutorialStep.ExplainQuestsAndFinish);
-                    TutorialUI.Instance.nextButton.onClick.Invoke();
-                    Begin("Fin del tutorial");
                     Check(!tutorial.isTutorialActive && save.tutorialCompleted && InitialQuest() != null);
                 }
                 Begin("Progreso " + Story);

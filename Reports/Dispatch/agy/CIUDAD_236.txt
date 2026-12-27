@@ -1,0 +1,27 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos con tus herramientas. No toques arte (.png ni .meta), escenas .unity, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas del juego. Ningun .cs puede quedar sin compilar.
+
+Proyecto: D:\escritorio\juego creado\My project (Unity 6, C#). Lee AGENTS.md (reglas 17 a 20). Carpeta de trabajo: Assets/_Projet/Scripts/Core/Editor.
+
+CONTEXTO: la ciudad 05_Vicuna se horneo bien con tus tareas CIUDAD_233 y BANCO_234. De 74 pruebas de la ciudad fallaron 4. Corrige la CAUSA en el constructor (no aflojes las pruebas para que pasen, salvo la 3 que es un fallo de la propia prueba).
+
+FALLA 1. CiudadVivaEditModeTests.LotesPorManzana_Deterministas_SinSolapes_SinCalles_CubrenFachadas_Y_VeredaLibre
+  Solape entre lotes en BLK_-89_-85 celda (-71, -80). (CiudadVivaEditModeTests.cs:256)
+  Causa probable: en ComputeCiudadVivaBlockPlansPure los lotes de esquina de dos lados de la misma manzana comparten celdas. Asegura que al agregar cada lote se recorte o descarte lo que choque con las celdas ya ocupadas, de forma determinista y para TODAS las manzanas, sin dejar lotes de ancho 0.
+
+FALLA 2. CiudadVivaEditModeTests.LugaresNuevos_Existen_AlcanzablesDesdePlaza_Y_EnMapaTelefono
+  El pasaje peatonal de EXT-CAFE debe tener 3 casillas libres de ancho. Las celdas X 58, 59 y 60 en Y 180 deben quedar sin colisionador (la prueba infla los colisionadores 0.35). Revisa que ninguna fachada, muro, arbol, reja ni lote invada el pasaje completo (X 58..60, Y 177..186), contando ese margen de 0.35 a cada lado, y reserva ese rectangulo al calcular los lotes.
+
+FALLA 3. SceneSplitR1EditModeTests.VicunaScene_ContainsRestaurantFacadeWithSolidR21ColliderAndDoorTrigger
+  TearDown: ArgumentException Cannot open scene with path Temp/SceneSplitR1_0.unity. (SceneSplitR1EditModeTests.cs:62-76)
+  previousScenePath apunta a una escena temporal de otra prueba. No restaures escenas que esten bajo Temp/; en ese caso, o si no se puede abrir, usa NewScene vacia. Revisa si otras pruebas de la misma clase guardan ese camino en SetUp.
+
+FALLA 4. VicunaCity2026EditModeTests.Manzanas1_FachadasSolidasFueraDeCalzadaYVereda
+  Hueco frente a Chacabuco en 73. (VicunaCity2026EditModeTests.cs:1131) Las celdas (73,-7) y (74,-7) quedaron vacias junto al Banco Patito (Store_BancoPatito_Vicuna en (76,-8.5), lote X 73..78). La hilera admite como mucho una casilla de paso entre locales. Mira que colisionador tiene el banco y si el constructor dejo reservado mas ancho que el que ocupa, y cierra el hueco (por ejemplo, con el ancho real de reserva del banco o acercando la fachada vecina), sin mover el banco de Chacabuco, sin solapes y sin invadir calzada ni vereda. Revisa tambien el lado derecho (78, 79).
+
+TAREA 5. En QASceneCaptureTool.cs agrega un metodo publico estatico CaptureBancoPatito() que:
+  - abra Assets/_Projet/Scenes/05_Vicuna.unity en modo Single sin guardarla,
+  - active los chunks del VicunaChunkCuller solo para la foto,
+  - busque Store_BancoPatito_Vicuna con FindPos y saque tres fotos con Shot: 12_banco_patito_cerca (altura de camara 5, centrada en el banco mas 2.5 hacia arriba), 13_banco_patito_calle (altura 12) y 14_ciudad_chacabuco (centro (56,-4), altura 20),
+  - NO llame a EditorApplication.Exit.
+
+Al final responde en espanol, corto: por cada falla, la causa real y que cambiaste con archivo y linea, y cualquier duda.

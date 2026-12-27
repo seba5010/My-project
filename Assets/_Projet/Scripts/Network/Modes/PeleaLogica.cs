@@ -394,18 +394,44 @@ namespace VillaDelChef.Network.Modes
         }
     }
 
+    public enum ResultadoAsalto { GanaLocal = 1, GanaRival = -1, Empate = 0 }
+
     /// <summary>Reglas del resultado, iguales en los dos equipos.</summary>
     public static class PeleaLogica
     {
         public const float Segundos = 60f;
 
         /// <summary>
-        /// Quién gana al caer uno o al acabarse el tiempo: más vida; si empatan, quien vendió más;
-        /// y si ni así hay diferencia, la semilla que comparten los dos equipos.
+        /// Resultado de un asalto normal: si ambos caen a la vez hay empate; si hay un nocaut claro gana quien
+        /// quedó de pie; si termina por tiempo hay empate cuando las vidas se diferencian en 5 % o menos de la mayor.
         /// </summary>
+        public static ResultadoAsalto Resultado(int vidaLocal, int vidaRival)
+        {
+            if (vidaLocal <= 0 && vidaRival <= 0) return ResultadoAsalto.Empate;
+            if (vidaLocal <= 0) return ResultadoAsalto.GanaRival;
+            if (vidaRival <= 0) return ResultadoAsalto.GanaLocal;
+            if (ChefVsChefController.EsEmpate(vidaLocal, vidaRival)) return ResultadoAsalto.Empate;
+            return vidaLocal > vidaRival ? ResultadoAsalto.GanaLocal : ResultadoAsalto.GanaRival;
+        }
+
+        /// <summary>
+        /// Resultado de la Ronda 4 (antes del Golpe de Oro): cualquier diferencia de vida decide al ganador;
+        /// si están exactamente iguales queda Empate para pasar a Golpe de Oro (o empate definitivo si ambos cayeron).
+        /// </summary>
+        public static ResultadoAsalto ResultadoRonda4(int vidaLocal, int vidaRival)
+        {
+            if (vidaLocal <= 0 && vidaRival <= 0) return ResultadoAsalto.Empate;
+            if (vidaLocal <= 0) return ResultadoAsalto.GanaRival;
+            if (vidaRival <= 0) return ResultadoAsalto.GanaLocal;
+            if (vidaLocal == vidaRival) return ResultadoAsalto.Empate;
+            return vidaLocal > vidaRival ? ResultadoAsalto.GanaLocal : ResultadoAsalto.GanaRival;
+        }
+
+        /// <summary>Regla previa conservada por compatibilidad; usar <see cref="Resultado"/>.</summary>
         public static bool GanaLocal(int vidaLocal, int vidaRival, int ventasLocal, int ventasRival, int semilla, bool soyAnfitrion)
         {
-            if (vidaLocal != vidaRival) return vidaLocal > vidaRival;
+            var r = Resultado(vidaLocal, vidaRival);
+            if (r != ResultadoAsalto.Empate) return r == ResultadoAsalto.GanaLocal;
             if (ventasLocal != ventasRival) return ventasLocal > ventasRival;
             return (semilla & 1) == 0 == soyAnfitrion;
         }

@@ -1,0 +1,269 @@
+{
+ "id": "colegio_aplicados",
+ "nombre": "Colegio Los Aplicados",
+ "anchoPx": 672,
+ "altoPx": 448,
+ "fondo": "Interiores/colegio_aplicados_fondo",
+ "entradaX": 336,
+ "entradaY": 34,
+ "salida": {
+  "x": 310,
+  "y": 0,
+  "ancho": 52,
+  "alto": 14
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 274,
+   "ancho": 672,
+   "alto": 174
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 448
+  },
+  {
+   "x": 664,
+   "y": 0,
+   "ancho": 8,
+   "alto": 448
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 308,
+   "alto": 18
+  },
+  {
+   "x": 364,
+   "y": 0,
+   "ancho": 308,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/colegio_aplicados_columna",
+   "x": 153,
+   "pieY": 158,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 16,
+    "alto": 9
+   }
+  },
+  {
+   "sprite": "Interiores/colegio_aplicados_columna",
+   "x": 153,
+   "pieY": 36,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 16,
+    "alto": 9
+   }
+  },
+  {
+   "sprite": "Interiores/colegio_aplicados_kiosco",
+   "x": 18,
+   "pieY": 172,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 98,
+    "alto": 30
+   }
+  },
+  {
+   "sprite": "Interiores/colegio_aplicados_banca",
+   "x": 20,
+   "pieY": 56,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 64,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/colegio_aplicados_papel",
+   "x": 94,
+   "pieY": 58,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 16,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/colegio_aplicados_resto",
+   "x": 118,
+   "pieY": 58,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 16,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/colegio_aplicados_banca",
+   "x": 266,
+   "pieY": 246,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 64,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/colegio_aplicados_banca",
+   "x": 364,
+   "pieY": 246,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 64,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/colegio_aplicados_arbol",
+   "x": 450,
+   "pieY": 238,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 36,
+    "y": 0,
+    "ancho": 49,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/colegio_aplicados_aro",
+   "x": 594,
+   "pieY": 106,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 40,
+    "y": 0,
+    "ancho": 24,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/colegio_aplicados_pelota",
+   "x": 530,
+   "pieY": 103,
+   "desdePieSprite": 3,
+   "colisionador": {
+    "x": 0,
+    "y": 0,
+    "ancho": 0,
+    "alto": 0
+   }
+  },
+  {
+   "sprite": "Interiores/colegio_aplicados_asta",
+   "x": 178,
+   "pieY": 240,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 19,
+    "y": 0,
+    "ancho": 21,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/colegio_aplicados_flor",
+   "x": 572,
+   "pieY": 262,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/colegio_aplicados_flor",
+   "x": 636,
+   "pieY": 262,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "profesora",
+   "x": 446,
+   "pieY": 186,
+   "mirada": "abajo"
+  },
+  {
+   "personaje": "inspector",
+   "x": 128,
+   "pieY": 198,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "profe",
+   "x": 446,
+   "y": 186,
+   "radio": 30,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "¡Recreo! Diez minutos para jugar al luche y ninguno para correr en el corredor."
+  },
+  {
+   "id": "inspector",
+   "x": 128,
+   "y": 198,
+   "radio": 30,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "Toco el pito y se acabó el recreo. Bueno... un ratito más y lo toco."
+  },
+  {
+   "id": "kiosco",
+   "x": 64,
+   "y": 158,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Kiosco cerrado: la tía fue a buscar sopaipillas."
+  },
+  {
+   "id": "mural",
+   "x": 62,
+   "y": 262,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Diario mural: CAMPEONATO DE LUCHE. Van ganando las de tercero."
+  }
+ ]
+}

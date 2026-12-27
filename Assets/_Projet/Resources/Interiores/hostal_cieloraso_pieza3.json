@@ -1,0 +1,191 @@
+{
+  "id": "hostal_cieloraso_pieza3",
+  "nombre": "Hostal Cielo Raso: pieza 3",
+  "anchoPx": 448,
+  "altoPx": 392,
+  "fondo": "Interiores/hostal_cieloraso_pieza3_fondo",
+  "entradaX": 224,
+  "entradaY": 46,
+  "salida": {
+    "x": 0,
+    "y": 392,
+    "ancho": 0,
+    "alto": 0
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 252,
+      "ancho": 448,
+      "alto": 140
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 392
+    },
+    {
+      "x": 440,
+      "y": 0,
+      "ancho": 8,
+      "alto": 392
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 196,
+      "alto": 18
+    },
+    {
+      "x": 252,
+      "y": 0,
+      "ancho": 196,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza3_cama",
+      "x": 80,
+      "pieY": 134,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 77,
+        "alto": 98
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza3_velador",
+      "x": 164,
+      "pieY": 214,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 31,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza3_cama",
+      "x": 200,
+      "pieY": 134,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 77,
+        "alto": 98
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza3_pantuflas",
+      "x": 296,
+      "pieY": 138,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza3_banquillo",
+      "x": 208,
+      "pieY": 78,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 58,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza3_maleta",
+      "x": 22,
+      "pieY": 72,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 45,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza3_puf",
+      "x": 366,
+      "pieY": 42,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 33,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza3_cinta",
+      "x": 388,
+      "pieY": 186,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza3_cinta",
+      "x": 16,
+      "pieY": 20,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    }
+  ],
+  "personas": [],
+  "puntos": [
+    {
+      "id": "camas",
+      "x": 180,
+      "y": 116,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Dos camas para dos amigos. Una ya la ganó el que llegó primero."
+    },
+    {
+      "id": "ventana",
+      "x": 339,
+      "y": 238,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Los cerros, los techos y un volantín enredado en el cable."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "puerta",
+      "x": 224,
+      "y": 24,
+      "radio": 26,
+      "destino": "hostal_cieloraso_p2",
+      "destinoPaso": "pieza3",
+      "texto": "Salir al pasillo",
+      "llegadaX": 224,
+      "llegadaY": 52
+    }
+  ]
+}

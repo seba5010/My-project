@@ -1,0 +1,23 @@
+Eres programador senior de Unity 6 (C#, uGUI). Proyecto: Villa del Chef. Encargo: un robot de revision que juegue el tutorial del restaurante de principio a fin y saque capturas. IMPORTANTE: no ejecutes ningun comando ni consola (no esta permitido y aborta tu trabajo); usa solo leer, buscar y editar archivos. No uses git, no borres archivos, no abras Unity. OTRO AGENTE esta corrigiendo otros archivos ahora mismo: tu SOLO puedes crear Assets/_Projet/Scripts/Core/QaTutorial.cs y tocar unas pocas lineas de Assets/_Projet/Scripts/Core/QaLaunchOptions.cs. Ningun otro archivo.
+
+Contexto: QaLaunchOptions.cs lee argumentos (-qaDir, -qaScene...) y deriva a robots. Mira ahi QaEscuela, Tour y PlayOneTap, y mira QaCampania.cs, como ejemplo de estilo y de como se tocan clientes, estaciones y botones. El tutorial esta en Scripts/Managers/TutorialManager.cs (pasos Bienvenida a Completed), Scripts/UI/TutorialUI.cs y Scripts/UI/TutorialTargetIndicator.cs.
+
+Que hacer:
+1. Nuevo argumento -qaTutorial 1. Cuando este, y la escena activa sea 02_Restaurant, corre QaTutorial.Correr(dir) y termina igual que los otros robots. NO debe saltarse el tutorial. Con -qaTactil 1 debe mostrar la version tactil del texto si existe una forma sencilla de forzarla con lo que ya hay (mira EntradaActual y como lo hacen los otros robots); si no la hay, dilo en tu informe y sigue.
+2. El robot actua como un jugador, usando los mismos caminos que el juego (onClick de los botones reales, el metodo publico de interaccion del cliente, de la estacion y del telefono), nunca llamando a AdvanceStep ni cambiando currentStep:
+   - Bienvenida: captura, pulsa NextBtn.
+   - Moverse: captura, mueve al jugador unas casillas por pasos cortos (menores a 1 unidad por cuadro).
+   - AbrirRestaurante: captura, pulsa el boton CERRADO de la barra de arriba.
+   - TomarPedido: captura mientras viene el cliente y otra cuando esta listo para pedir; toma el pedido.
+   - CookFirstDish: captura, abre la cocina que corresponde, espera 1 s, captura con la pantalla de cocina abierta (tutorial_05b_cocina.png), elige la receta pedida si hace falta y pulsa Comenzar.
+   - RetirarPlato: captura mientras prepara y otra cuando esta listo; completa los pasos de preparacion por el camino normal del juego y retira el plato.
+   - ServeCustomer: captura y sirve.
+   - CobrarCuenta: captura mientras come, captura cuando pide la cuenta, cobra y captura de la boleta.
+   - ComprarIngredientes: captura, abre el telefono, captura, entra en Tienda, captura, compra un ingrediente con entrega directa.
+   - ExplainQuestsAndFinish: captura, pulsa NextBtn. Captura final sin cartel, 2 s despues.
+3. Capturas con ScreenCapture.CaptureScreenshot en dir, nombres tutorial_01_bienvenida.png y asi en orden. Antes de cada captura espera 1 s para que terminen las animaciones y el Bien hecho.
+4. Espera por estado, no por tiempo fijo. Cada paso tiene un limite de 60 s reales: si se pasa, toma tutorial_TRABADO_paso.png, escribe Debug.LogError con el prefijo [QA tutorial] diciendo el paso, el mensaje que se ve y el estado del cliente y de la cocina, y termina.
+5. En cada paso escribe Debug.Log con prefijo [QA tutorial]: paso, segundos que tomo y el texto del cartel. Al final: [QA tutorial] COMPLETO en N s, oro antes y despues, y tutorialCompleted.
+6. Revisa leyendo que cada metodo que llames exista y sea accesible desde Core (public o internal del mismo ensamblado). Si algo del camino normal no se puede llamar desde afuera, usa el boton o el IPointerClickHandler con ExecuteEvents.
+
+Al terminar lista lo que hiciste y lo que no pudiste verificar. No edites AI_SESSION_LOG.md (lo esta usando otro agente).

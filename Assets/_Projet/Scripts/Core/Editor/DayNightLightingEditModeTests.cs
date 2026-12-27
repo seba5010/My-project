@@ -701,13 +701,13 @@ namespace VillaDelChef.EditorTests
             Assert.IsNotNull(doorSunset, "door_restaurant_double_sunset debe existir en Resources/Decorations.");
             Assert.IsNotNull(doorNight, "door_restaurant_double_night debe existir en Resources/Decorations.");
 
-            Sprite facadeDawn = Resources.Load<Sprite>("Exterior/facade_hotel_terral_left_dawn");
-            Sprite facadeSunset = Resources.Load<Sprite>("Exterior/facade_hotel_terral_left_sunset");
-            Sprite facadeLit = Resources.Load<Sprite>("Exterior/facade_hotel_terral_left_night_lit");
+            Sprite facadeDawn = Resources.Load<Sprite>("Exterior/facade_hotel_viento_vicuna_dawn");
+            Sprite facadeSunset = Resources.Load<Sprite>("Exterior/facade_hotel_viento_vicuna_sunset");
+            Sprite facadeLit = Resources.Load<Sprite>("Exterior/facade_hotel_viento_vicuna_night_lit");
 
-            Assert.IsNotNull(facadeDawn, "facade_hotel_terral_left_dawn debe existir en Resources/Exterior.");
-            Assert.IsNotNull(facadeSunset, "facade_hotel_terral_left_sunset debe existir en Resources/Exterior.");
-            Assert.IsNotNull(facadeLit, "facade_hotel_terral_left_night_lit debe existir en Resources/Exterior.");
+            Assert.IsNotNull(facadeDawn, "facade_hotel_viento_vicuna_dawn debe existir en Resources/Exterior.");
+            Assert.IsNotNull(facadeSunset, "facade_hotel_viento_vicuna_sunset debe existir en Resources/Exterior.");
+            Assert.IsNotNull(facadeLit, "facade_hotel_viento_vicuna_night_lit debe existir en Resources/Exterior.");
         }
 
         [MenuItem("Tools/Villa del Chef/QA/Run Day Night Lighting Tests Batch", priority = 28)]

@@ -159,7 +159,7 @@ namespace VillaDelChef.Environment
                 nightGlow.transform.localScale = new Vector3(haloScale, haloScale, 1f);
             }
 
-            // Integración reflexiva con Light2D si URP 2D está activo
+            // Integración reflexiva con Light2D si URP 2D está activo y existe luz global en escena
             if (light2DComponent == null && nightGlow != null)
             {
                 Type light2DType = Type.GetType("UnityEngine.Rendering.Universal.Light2D, Unity.RenderPipelines.Universal.2D.Runtime")
@@ -167,7 +167,7 @@ namespace VillaDelChef.Environment
                 if (light2DType != null)
                 {
                     light2DComponent = nightGlow.GetComponent(light2DType);
-                    if (light2DComponent == null)
+                    if (light2DComponent == null && ExisteLuzGlobalEnEscena(light2DType))
                     {
                         light2DComponent = nightGlow.AddComponent(light2DType);
                     }
@@ -180,6 +180,22 @@ namespace VillaDelChef.Environment
                     }
                 }
             }
+        }
+
+        private static bool ExisteLuzGlobalEnEscena(Type light2DType)
+        {
+            if (light2DType == null) return false;
+            UnityEngine.Object[] luces = FindObjectsByType(light2DType, FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            PropertyInfo lightTypeProp = light2DType.GetProperty("lightType");
+            if (lightTypeProp == null) return false;
+
+            for (int i = 0; i < luces.Length; i++)
+            {
+                object val = lightTypeProp.GetValue(luces[i]);
+                if (val != null && string.Equals(val.ToString(), "Global", StringComparison.Ordinal))
+                    return true;
+            }
+            return false;
         }
 
         public void EnsureGroundPuddle()

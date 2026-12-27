@@ -51,6 +51,29 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void GuiaDeCocina_EsquivaElRelojDeLaEstacionVecina()
+        {
+            var content = Rect.MinMaxRect(-215f, -95f, 215f, 57f);
+            var centers = Rect.MinMaxRect(230f, 0f, 1330f, 500f);
+            // Medidas de la captura donde el reloj de la olla tapaba el primer ingrediente.
+            var clocks = new List<Rect> { new Rect(300f, 220f, 96f, 118f) };
+            var center = new Vector2(565f, 265f);
+            Vector2 moved = KitchenStationView.AvoidStations(center, content, clocks, centers);
+            Assert.AreEqual(new Vector2(617f, 265f), moved, "Se corre lo justo, hacia el lado más corto");
+
+            var away = new Vector2(900f, 265f);
+            Assert.AreEqual(away, KitchenStationView.AvoidStations(away, content, clocks, centers), "Si no se tapan, no se mueve");
+
+            clocks.Add(new Rect(850f, 220f, 96f, 118f));
+            moved = KitchenStationView.AvoidStations(center, content, clocks, centers);
+            var placed = new Rect(content.position + moved, content.size);
+            Assert.IsFalse(clocks.Any(c => c.Overlaps(placed)), "Entre dos relojes no puede quedar tapando ninguno");
+
+            var tight = Rect.MinMaxRect(565f, 0f, 565f, 265f);
+            Assert.AreEqual(center, KitchenStationView.AvoidStations(center, content, clocks, tight), "Sin espacio se queda donde está");
+        }
+
+        [Test]
         public void TodoPlatoALaVenta_SePuedeCompletar_ConGanancia_YSinQuedarBloqueado()
         {
             var shop = new GameObject("Tienda").AddComponent<PhoneShopService>();

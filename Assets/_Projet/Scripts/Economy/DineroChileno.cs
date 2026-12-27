@@ -7,7 +7,7 @@ namespace VillaDelChef.Economy
     public static class DineroChileno
     {
         /// <summary>De mayor a menor. Desde 1.000 son billetes.</summary>
-        public static readonly int[] Valores = { 20000, 10000, 5000, 1000, 500, 100, 10 };
+        public static readonly int[] Valores = { 20000, 10000, 5000, 1000, 500, 100, 50, 10 };
 
         private const string Carpeta = "UI/Dinero/";
         private static readonly Dictionary<string, Sprite> Cache = new Dictionary<string, Sprite>();

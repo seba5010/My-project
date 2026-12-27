@@ -1,0 +1,24 @@
+MUY IMPORTANTE: tienes la consola PROHIBIDA (no ejecutes comandos, ni git, ni Unity, ni python, ni instales nada). Solo lees y escribes archivos. No borres archivos. No toques imágenes, audios, .meta existentes, escenas, QuestSO.cs, SaveData.cs, SaveManager.cs, ni nada en villa_chef_api (otro agente trabaja ahí), ni Resources/Quests, Resources/Characters, Resources/Urban. El código tiene que compilar en Unity 6000.6 para PC y Android. Responde en español.
+
+TAREA ESTADISTICAS_223, en dos partes.
+
+PARTE A. Correcciones de EMPATE_221
+1. Assets/_Projet/Scripts/Core/Editor/EmpateVsEditModeTests.cs no compila: faltan las referencias de EditModeStaticScope y KitchenTestSaveManager (líneas 166 a 173). Busca dónde están declaradas y mira cómo las usan otras pruebas, por ejemplo NumeroTarjetaEditModeTests.cs y TarjetaCtmEditModeTests.cs. Revisa todo el archivo por si hay más.
+2. En Junta3UI.Empate.cs el voto del otro chef se pierde si llega antes de que este equipo llame a _votacionEmpate.Iniciar (el otro equipo puede ir unos segundos adelantado). Guarda el primer voto válido que llegue temprano mientras hay una partida en curso y aplícalo al iniciar la votación. Un voto guardado no puede pasar de una partida a otra: se limpia al empezar cada partida. Haz lo mismo si el primer ChefVsChefScoreSync de la ronda 4 llega antes de que empiece la ronda 4 aquí. Pon la regla del voto temprano en DesempateVs.Votacion y agrega pruebas.
+3. Al agotarse la espera de red de 25 segundos no pueden quedar los dos equipos con finales distintos por un voto que cruzó tarde: revisa ese camino y deja escrito en un comentario corto por qué es consistente, o corrígelo.
+
+PARTE B. Estadísticas del jugador para la página del administrador
+Lee Economy/EconomyManager.cs y todos los lugares que suman o restan plata, Economy/BancoAhorro o como se llame el ahorro, TarjetaCtm.cs, CuentasDelMes.cs, ApuestaVs.cs, Social/SocialClient.cs, BackendConfig y cómo se obtiene el pase de invitado, y los archivos Save/SaveData_*.cs como ejemplo de datos agregados sin tocar SaveData.cs.
+1. Datos guardados nuevos, en un archivo parcial nuevo Save/SaveData_Estadisticas.cs con valores por defecto seguros para partidas viejas: segundos jugados, plata ganada, plata gastada, clientes atendidos, platos cocinados, y VS contra la máquina ganados, perdidos y empatados. Usa long para plata y segundos.
+2. Clase nueva Economy/EstadisticasJugador.cs que los cuenta escuchando los eventos y puntos que ya existen, con cambios mínimos en otros archivos:
+- Plata ganada: ventas, propinas y premios. Plata gastada: compras, sueldos, cuentas, recargos, comisiones e intereses. NO cuentan: el capital inicial, mover plata al ahorro o sacarla, el monto prestado por la CTM ni devolverlo, ni las apuestas (ni al ponerlas ni al recuperarlas o ganarlas).
+- Tiempo jugado: solo con la partida abierta en el restaurante, sin pausa y con el juego al frente. Suma en memoria y anota al guardado cada 30 segundos, sin guardar en disco cada cuadro.
+- VS contra la máquina: un resultado por partida terminada, no por abandono.
+3. Envío: clase nueva Social/EstadisticasClient.cs. POST a BackendConfig.UrlBase + /api/v1/stats con el pase del jugador (el mismo método que ya usa SocialClient; no crees otra cuenta ni otro pase). Cuerpo JSON: play_seconds, money_earned, money_spent, money_now, level, xp, day, customers_served, dishes_cooked, vs_cpu_wins, vs_cpu_losses, vs_cpu_draws, character_id, client_version, platform, session_id (un GUID nuevo cada vez que se abre el juego).
+- Solo se envía si el jugador ya usó el juego en línea (ya existe su perfil o pase guardado) y si no apagó la opción. Nunca crea un pase por su cuenta ni conecta a quien juega sin internet.
+- Cada 60 segundos mientras juega, al terminar un VS y al volver del modo pausa del teléfono; nunca dos envíos a la vez. Si falla, espera cada vez más, hasta 10 minutos, sin mensajes en pantalla ni errores rojos en la consola.
+- No bloquea el juego, no manda nombres, correos ni textos escritos por el jugador.
+4. Opción en Ajustes, con el mismo estilo de las que ya hay: Compartir mi actividad, con la explicación corta Quien administra el juego ve tu nivel, tu tiempo jugado y tus resultados. Encendida por defecto y se puede apagar. La pantalla Jugar en línea muestra una vez el mismo aviso, en una línea, con dónde se apaga.
+5. Pruebas EditMode en Core/Editor/EstadisticasJugadorEditModeTests.cs: qué cuenta y qué no cuenta, partidas viejas sin los datos, tiempo en pausa, no enviar sin pase, no enviar con la opción apagada, cuerpo JSON y espera tras un fallo. Usa EditModeStaticScope y KitchenTestSaveManager; nunca el guardado real ni la red real.
+
+Agrega una entrada corta al final de Assets/_Projet/Documentation/AI_SESSION_LOG.md. Entrega la lista de archivos y dudas.

@@ -1,0 +1,351 @@
+{
+ "id": "liceo_sala",
+ "nombre": "Liceo El Despertar: sala de clases",
+ "anchoPx": 704,
+ "altoPx": 512,
+ "fondo": "Interiores/liceo_sala_fondo",
+ "entradaX": 96,
+ "entradaY": 40,
+ "salida": {
+  "x": 0,
+  "y": 512,
+  "ancho": 0,
+  "alto": 0
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 366,
+   "ancho": 704,
+   "alto": 146
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 512
+  },
+  {
+   "x": 696,
+   "y": 0,
+   "ancho": 8,
+   "alto": 512
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 72,
+   "alto": 18
+  },
+  {
+   "x": 120,
+   "y": 0,
+   "ancho": 584,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/liceo_sala_mesa_profe",
+   "x": 274,
+   "pieY": 292,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 123,
+    "alto": 28
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_globo",
+   "x": 430,
+   "pieY": 312,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 23,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_planta",
+   "x": 610,
+   "pieY": 320,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 34,
+    "y": 0,
+    "ancho": 24,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_basureros",
+   "x": 14,
+   "pieY": 328,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 52,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre0",
+   "x": 150,
+   "pieY": 212,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre3",
+   "x": 238,
+   "pieY": 212,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre6",
+   "x": 326,
+   "pieY": 212,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre1",
+   "x": 428,
+   "pieY": 212,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre4",
+   "x": 516,
+   "pieY": 212,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre7",
+   "x": 604,
+   "pieY": 212,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre3",
+   "x": 150,
+   "pieY": 130,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre6",
+   "x": 238,
+   "pieY": 130,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre1",
+   "x": 326,
+   "pieY": 130,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre4",
+   "x": 428,
+   "pieY": 130,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre7",
+   "x": 516,
+   "pieY": 130,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre2",
+   "x": 604,
+   "pieY": 130,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre6",
+   "x": 238,
+   "pieY": 48,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre1",
+   "x": 326,
+   "pieY": 48,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre4",
+   "x": 428,
+   "pieY": 48,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre7",
+   "x": 516,
+   "pieY": 48,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_sala_pupitre2",
+   "x": 604,
+   "pieY": 48,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 43,
+    "alto": 34
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "profesora",
+   "x": 340,
+   "pieY": 342,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "profesora",
+   "x": 340,
+   "y": 280,
+   "radio": 36,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "Tome asiento. Hoy sumamos porciones, y mañana nos las comemos."
+  },
+  {
+   "id": "globo",
+   "x": 450,
+   "y": 300,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Lo giras, lo paras con el dedo... y siempre cae en el mar."
+  },
+  {
+   "id": "mapa",
+   "x": 184,
+   "y": 354,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Chile en el muro: hay que mirarlo por partes."
+  }
+ ],
+ "pasos": [
+  {
+   "id": "puerta",
+   "x": 96,
+   "y": 16,
+   "radio": 24,
+   "destino": "@volver",
+   "destinoPaso": "",
+   "texto": "Salir de la sala",
+   "llegadaX": 96,
+   "llegadaY": 40
+  }
+ ]
+}

@@ -174,7 +174,7 @@ namespace VillaDelChef.EditorTools
             new FacadeSpec
             {
                 Name = "Store_Cafe_Zamora",
-                SpriteAssetPath = "Assets/_Projet/Art/Exterior/Facades/facade_comercio_vicuna_right.png",
+                SpriteAssetPath = "Assets/_Projet/Art/Environment/SectoresV1/casa_hoy_verde.png",
                 Position = new Vector3(-11.5f, 46.5f, 0f),
                 SortingOrder = 12,
                 BottomCenterPivot = true
@@ -182,7 +182,7 @@ namespace VillaDelChef.EditorTools
             new FacadeSpec
             {
                 Name = "Store_Chivato_Negro",
-                SpriteAssetPath = "Assets/_Projet/Art/Exterior/Facades/facade_comercio_vicuna_right.png",
+                SpriteAssetPath = "Assets/_Projet/Art/Environment/SectoresV1/casa_hoy_porton.png",
                 Position = new Vector3(82.0f, 46.5f, 0f),
                 SortingOrder = 12,
                 BottomCenterPivot = true
@@ -192,15 +192,15 @@ namespace VillaDelChef.EditorTools
             new FacadeSpec
             {
                 Name = "Store_Fuente_El_Cobre",
-                SpriteAssetPath = "Assets/_Projet/Art/Exterior/Facades/facade_comercio_vicuna_right.png",
+                SpriteAssetPath = "Assets/_Projet/Art/Environment/SectoresV1/casa_hoy_balcon.png",
                 Position = new Vector3(82.0f, 27.0f, 0f),
                 SortingOrder = 12,
                 BottomCenterPivot = true
             },
             new FacadeSpec
             {
-                Name = "Store_BancoEstado_Vicuna",
-                SpriteAssetPath = "Assets/_Projet/Art/Exterior/Facades/facade_casona_colonial_blanca.png",
+                Name = "Store_BancoPatito_Vicuna",
+                SpriteAssetPath = "Assets/_Projet/Art/Exterior/Facades/facade_banco_patito_vicuna.png",
                 Position = new Vector3(82.0f, 15.0f, 0f),
                 SortingOrder = 11,
                 BottomCenterPivot = false
@@ -216,7 +216,7 @@ namespace VillaDelChef.EditorTools
             new FacadeSpec
             {
                 Name = "Store_Supermercado_Unimarc",
-                SpriteAssetPath = "Assets/_Projet/Art/Exterior/Facades/facade_comercio_vicuna_right.png",
+                SpriteAssetPath = "Assets/_Projet/Art/Environment/SectoresV1/casa_hoy_ocre.png",
                 Position = new Vector3(82.0f, -10.0f, 0f),
                 SortingOrder = 12,
                 BottomCenterPivot = true
@@ -226,7 +226,7 @@ namespace VillaDelChef.EditorTools
             new FacadeSpec
             {
                 Name = "Store_Cafe_Elqui_Chacabuco",
-                SpriteAssetPath = "Assets/_Projet/Art/Exterior/Facades/facade_comercio_vicuna_right.png",
+                SpriteAssetPath = "Assets/_Projet/Art/Environment/SectoresV1/edificio_hoy_locales.png",
                 Position = new Vector3(42.5f, -10.0f, 0f),
                 SortingOrder = 12,
                 BottomCenterPivot = true
@@ -899,6 +899,26 @@ namespace VillaDelChef.EditorTools
             Sprite dawn = LoadVariantSprite(dir, stem + "_dawn" + ext);
             Sprite sunset = LoadVariantSprite(dir, stem + "_sunset" + ext);
             Sprite night = LoadVariantSprite(dir, stem + "_night" + ext);
+            Sprite nightLit = LoadVariantSprite(dir, stem + "_night_lit" + ext);
+            Sprite nightUnlit = LoadVariantSprite(dir, stem + "_night_unlit" + ext);
+
+            if (nightLit != null || nightUnlit != null)
+            {
+                NightVariantController existingNvc = target.GetComponent<NightVariantController>();
+                if (existingNvc != null)
+                    UnityEngine.Object.DestroyImmediate(existingNvc);
+
+                WindowLightController wlc = target.GetComponent<WindowLightController>();
+                if (wlc == null)
+                    wlc = target.AddComponent<WindowLightController>();
+
+                wlc.dayFacade = daySprite;
+                wlc.dawnFacade = dawn;
+                wlc.sunsetFacade = sunset;
+                wlc.nightLitFacade = nightLit != null ? nightLit : night;
+                wlc.nightUnlitFacade = nightUnlit != null ? nightUnlit : daySprite;
+                return;
+            }
 
             if (dawn == null && sunset == null && night == null)
                 return;
@@ -920,7 +940,11 @@ namespace VillaDelChef.EditorTools
             if (s != null)
                 return s;
 
-            // Respaldo en Resources/Decorations y Art/Environment/Decorations
+            // Respaldo en Resources/Exterior, Resources/Decorations y Art/Environment/Decorations
+            s = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Exterior/" + fileName);
+            if (s != null)
+                return s;
+
             s = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Resources/Decorations/" + fileName);
             if (s != null)
                 return s;
@@ -1510,6 +1534,9 @@ namespace VillaDelChef.EditorTools
             if (matias != null)
             {
                 matias.transform.position = new Vector3(27.2f, 21.0f, 0f);
+                // Usar la figura del juego y no la lámina de referencia con fondo gris.
+                VillaDelChef.NPC.NPCController npcMatias = matias.GetComponent<VillaDelChef.NPC.NPCController>();
+                if (npcMatias != null) npcMatias.UpdateVisuals();
                 EditorUtility.SetDirty(matias);
             }
 

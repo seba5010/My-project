@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.Network;
+using VillaDelChef.Network.Modes;
 using VillaDelChef.Characters;
 using VillaDelChef.Network.Transport;
 using VillaDelChef.Save;
@@ -40,6 +41,7 @@ namespace VillaDelChef.UI.Multiplayer
         private Text _openModeText;
         private Text _codigoText;
         private Text _centroText;
+        private Text _nombreYoText;
         private Text _nombreRivalText;
         private Text _incognitaText;
         private Button _copiarButton;
@@ -146,6 +148,12 @@ namespace VillaDelChef.UI.Multiplayer
         {
             if (lobbyRoot == null || !lobbyRoot.activeSelf) return;
             AdaptToScreen(false);
+            if (_halo != null)
+            {
+                _halo.gameObject.SetActive(_centroText.text.Length > 0);
+                _halo.localScale = Vector3.one * (1f + 0.08f * Mathf.Sin(Time.unscaledTime * 4f));
+                _centroText.rectTransform.localScale = Vector3.one * (1f + 0.05f * Mathf.Pow(Mathf.Abs(Mathf.Sin(Time.unscaledTime * 3f)), 6f));
+            }
             if (_incognitaText != null && _incognitaText.enabled)
                 _incognitaText.rectTransform.localScale = Vector3.one * (1f + 0.05f * Mathf.Sin(Time.unscaledTime * 3f));
         }
@@ -201,7 +209,8 @@ namespace VillaDelChef.UI.Multiplayer
             rootRt.offsetMax = Vector2.zero;
             rootRt.localScale = Vector3.one;
 
-            var velo = Junta3UI.Imagen("Backdrop", transform, null, new Color(0f, 0f, 0f, 0.72f), Vector2.zero, Vector2.zero);
+            FondoVs.Crear(transform, 0.5f);
+            var velo = Junta3UI.Imagen("Backdrop", transform, null, new Color(0f, 0f, 0f, 0.25f), Vector2.zero, Vector2.zero);
             velo.raycastTarget = true;
             Junta3UI.Estirar(velo.rectTransform);
             var cerrarAfuera = velo.gameObject.AddComponent<Button>();
@@ -212,7 +221,8 @@ namespace VillaDelChef.UI.Multiplayer
             var ventana = Panel("Window", transform, Madera, Vector2.zero, new Vector2(Ancho, Alto));
             ventana.raycastTarget = true;
             windowTransform = ventana.rectTransform;
-            Junta3UI.Texto("Header", windowTransform, "JUGAR CON OTRO CHEF", 40, Tinta, new Vector2(0f, 394f), new Vector2(900f, 60f));
+            var cartel = Junta3UI.Imagen("CartelTitulo", windowTransform, VsPiezas.Una("cartel_anuncio"), Color.white, new Vector2(0f, 414f), new Vector2(940f, 112f));
+            Junta3UI.Contorno(Junta3UI.Texto("Header", cartel.rectTransform, "JUGAR CON OTRO CHEF", 44, Dorado, new Vector2(0f, 2f), new Vector2(800f, 64f)), 3f);
             closeButton = Junta3UI.Boton("CloseBtn", windowTransform, "X", "danger", new Vector2(622f, 428f), new Vector2(68f, 64f), Hide);
 
             coopModeButton = Pestana("TabCoop", "COOPERATIVO", -386f);
@@ -220,11 +230,13 @@ namespace VillaDelChef.UI.Multiplayer
             tradeModeButton = Pestana("TabTrade", "INTERCAMBIO", 386f);
 
             // Los dos chefs frente a frente, con el código de la sala al medio.
-            _puestoYo = Puesto("PuestoYo", -430f, new Color(0.62f, 0.20f, 0.14f), out var nombreYo);
+            _puestoYo = Puesto("PuestoYo", -430f, new Color(0.62f, 0.20f, 0.14f), out _nombreYoText);
             _puestoRival = Puesto("PuestoRival", 430f, new Color(0.16f, 0.33f, 0.54f), out _nombreRivalText);
-            nombreYo.text = MiNombre;
+            _nombreYoText.text = MiNombre;
             _incognitaText = Junta3UI.Texto("Incognita", _puestoRival, "?", 130, new Color(1f, 1f, 1f, 0.55f), new Vector2(0f, 22f), new Vector2(200f, 170f));
-            _centroText = Junta3UI.Texto("Centro", windowTransform, "", 84, Tinta, new Vector2(0f, 178f), new Vector2(440f, 110f));
+            _halo = Junta3UI.Imagen("Halo", windowTransform, VsEfectos.Brillo, new Color(1f, 0.66f, 0.16f, 0.6f), new Vector2(0f, 170f), new Vector2(560f, 330f)).rectTransform;
+            _centroText = Junta3UI.Texto("Centro", windowTransform, "", 150, Dorado, new Vector2(0f, 172f), new Vector2(440f, 190f));
+            Junta3UI.Contorno(_centroText, 7f);
             _codigoText = Junta3UI.Texto("Codigo", windowTransform, "", 64, Tinta, new Vector2(0f, 178f), new Vector2(460f, 90f));
             _copiarButton = Junta3UI.Boton("CopiarBtn", windowTransform, "COPIAR CÓDIGO", "success", new Vector2(0f, 98f), new Vector2(270f, 60f), CopiarCodigo);
             statusText = Junta3UI.Texto("StatusText", windowTransform, "", 24, Tinta, new Vector2(0f, 20f), new Vector2(1160f, 40f));
@@ -235,7 +247,7 @@ namespace VillaDelChef.UI.Multiplayer
 
             // Por internet
             var internet = Panel("Internet", windowTransform, Pergamino, new Vector2(-300f, -165f), new Vector2(580f, 310f)).rectTransform;
-            Junta3UI.Texto("Titulo", internet, "POR INTERNET", 28, Tinta, new Vector2(0f, 112f), new Vector2(500f, 40f));
+            Cinta(internet, "POR INTERNET", new Color(0.62f, 0.20f, 0.14f));
             createOnlineButton = Junta3UI.Boton("CreateOnlineBtn", internet, "CREAR SALA", "success", new Vector2(0f, 48f), new Vector2(490f, 72f), OnCreateOnlineClicked);
             Junta3UI.Texto("Ayuda", internet, "o entra con el código de tu amigo", 22, Tinta, new Vector2(0f, -16f), new Vector2(490f, 32f));
             onlineCodeInput = CreateInput(internet, "OnlineCodeInput", "Código", new Vector2(-95f, -78f), new Vector2(300f, 70f), 32);
@@ -244,7 +256,7 @@ namespace VillaDelChef.UI.Multiplayer
 
             // En el mismo Wi-Fi
             var wifi = Panel("Wifi", windowTransform, Pergamino, new Vector2(300f, -165f), new Vector2(580f, 310f)).rectTransform;
-            Junta3UI.Texto("Titulo", wifi, "EN EL MISMO WI-FI", 28, Tinta, new Vector2(0f, 112f), new Vector2(500f, 40f));
+            Cinta(wifi, "EN EL MISMO WI-FI", new Color(0.16f, 0.33f, 0.54f));
             createRoomButton = Junta3UI.Boton("CreateRoomBtn", wifi, "CREAR", "success", new Vector2(-126f, 52f), new Vector2(240f, 64f), OnCreateRoomClicked);
             searchLanRoomsButton = Junta3UI.Boton("SearchLanBtn", wifi, "BUSCAR", "primary", new Vector2(126f, 52f), new Vector2(240f, 64f), OnSearchLanClicked);
             hostListContainer = Lista(wifi, new Vector2(0f, -30f), new Vector2(492f, 88f));
@@ -270,6 +282,16 @@ namespace VillaDelChef.UI.Multiplayer
         private static readonly Color Crema = new Color(1f, 0.95f, 0.82f);
         private static readonly Color Tinta = new Color(0.24f, 0.13f, 0.07f);
 
+        private static readonly Color Dorado = new Color(1f, 0.83f, 0.42f);
+        private RectTransform _halo;
+
+        /// <summary>Título de una sección, en una cinta del color de su lado.</summary>
+        private static void Cinta(RectTransform padre, string texto, Color color)
+        {
+            var cinta = Junta3UI.Placa("Titulo", padre, color, new Vector2(0f, 116f), new Vector2(492f, 50f));
+            Junta3UI.Contorno(Junta3UI.Texto("Texto", cinta.rectTransform, texto, 28, Color.white, Vector2.zero, new Vector2(470f, 42f)), 2f);
+        }
+
         private static string MiNombre
         {
             get
@@ -291,9 +313,14 @@ namespace VillaDelChef.UI.Multiplayer
 
         private RectTransform Puesto(string nombre, float x, Color fondo, out Text rotulo)
         {
-            var marco = Panel(nombre, windowTransform, Madera, new Vector2(x, 160f), new Vector2(320f, 226f)).rectTransform;
-            Junta3UI.Imagen("Fondo", marco, null, fondo, new Vector2(0f, 4f), new Vector2(280f, 188f));
-            var cinta = Junta3UI.Imagen("Cinta", marco, null, new Color(0f, 0f, 0f, 0.55f), new Vector2(0f, -72f), new Vector2(280f, 38f));
+            var marco = Panel(nombre, windowTransform, Madera, new Vector2(x, 160f), new Vector2(360f, 236f)).rectTransform;
+            // La cocina teñida del color de su lado, con luz detrás del chef.
+            var ventana = Junta3UI.Imagen("Fondo", marco, null, fondo, new Vector2(0f, 4f), new Vector2(320f, 198f));
+            ventana.gameObject.AddComponent<RectMask2D>();
+            Junta3UI.Imagen("Cocina", ventana.rectTransform, VsPiezas.Una("fondo_cocina"), new Color(1f, 1f, 1f, 0.45f), new Vector2(-x * 0.35f, 26f), new Vector2(674f, 320f));
+            Junta3UI.Imagen("Luz", ventana.rectTransform, VsEfectos.Brillo, Color.Lerp(fondo, new Color(1f, 0.92f, 0.7f), 0.6f), new Vector2(0f, 6f), new Vector2(330f, 270f));
+            var cinta = Junta3UI.Imagen("Cinta", marco, null, new Color(0.08f, 0.03f, 0.02f, 0.82f), new Vector2(0f, -76f), new Vector2(320f, 40f));
+            Junta3UI.Imagen("FiloCinta", cinta.rectTransform, null, Dorado, new Vector2(0f, 21f), new Vector2(320f, 4f));
             rotulo = Junta3UI.Texto("Nombre", cinta.rectTransform, "", 24, Crema, Vector2.zero, new Vector2(264f, 36f));
             rotulo.resizeTextForBestFit = true;
             rotulo.resizeTextMinSize = 16;
@@ -362,6 +389,7 @@ namespace VillaDelChef.UI.Multiplayer
             QuitarChefs();
             if (!Application.isPlaying || _puestoYo == null || lobbyRoot == null || !lobbyRoot.activeSelf) return;
             var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (_nombreYoText != null) _nombreYoText.text = MiNombre;
             string yo = string.IsNullOrEmpty(save?.selectedPlayerCharacterID) ? "camilo" : save.selectedPlayerCharacterID;
             _chefYo = PonerChef(_puestoYo, yo, PlayerController.ResolveSavedOutfit(save), Vector2.right);
             var remoto = MultiplayerManager.Instance != null ? MultiplayerManager.Instance.ChefRemoto : null;
@@ -373,7 +401,8 @@ namespace VillaDelChef.UI.Multiplayer
 
         private static Junta3Chef PonerChef(RectTransform puesto, string id, CharacterOutfit traje, Vector2 mirada)
         {
-            var chef = Junta3Chef.Crear(puesto, id, Junta3UI.TrajeDeChef(traje), mirada, 176f);
+            var chef = Junta3Chef.Crear(puesto, id, Junta3UI.TrajeDeChef(traje), mirada, 188f);
+            chef.Transformado = true; // en guardia si ya tiene sus dibujos de pelea
             chef.Rect.anchoredPosition = new Vector2(0f, 12f);
             chef.transform.SetSiblingIndex(1); // sobre el fondo y bajo la cinta del nombre
             return chef;
@@ -465,6 +494,12 @@ namespace VillaDelChef.UI.Multiplayer
             EscapeRouter.Register(this, Hide);
             SelectMode(_selectedMode == MultiplayerGameMode.SinglePlayer ? MultiplayerGameMode.Coop : _selectedMode);
             PintarChefs();
+            if (PlayerPrefs.GetInt("VDC_OnlineActivityNoticeShown", 0) == 0)
+            {
+                PlayerPrefs.SetInt("VDC_OnlineActivityNoticeShown", 1);
+                PlayerPrefs.Save();
+                UpdateStatus("Quien administra el juego ve tu nivel, tu tiempo jugado y tus resultados (se apaga en Ajustes).");
+            }
         }
 
         public void Hide()
@@ -493,7 +528,7 @@ namespace VillaDelChef.UI.Multiplayer
 
         private static string QueEs(MultiplayerGameMode mode) =>
             mode == MultiplayerGameMode.Coop ? "Cocinen juntos en el mismo restaurante. Crea una sala o entra a la de tu amigo."
-            : mode == MultiplayerGameMode.ChefVsChef ? "2 rondas de conectar 3. Si quedan empatados, la tercera es una pelea."
+            : mode == MultiplayerGameMode.ChefVsChef ? "Elige Duelo Completo, Solo Conecta 3 o Pura Pelea y compite contra otro chef."
             : "Cambien recetas que ya desbloquearon.";
 
         private static void Resaltar(Button pestana, bool elegida)
@@ -504,18 +539,33 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void OnCreateRoomClicked()
         {
-            if (_selectedMode == MultiplayerGameMode.ChefVsChef && !VillaDelChef.Network.Modes.ChefVsChefController.IsVsModeUnlocked)
+            if (_selectedMode == MultiplayerGameMode.ChefVsChef)
             {
-                UpdateStatus($"<color=#8A3F00>{VillaDelChef.Network.Modes.ChefVsChefController.VsLockedReason}</color>");
+                if (!ChefVsChefController.IsVsModeUnlocked)
+                {
+                    UpdateStatus($"<color=#8A3F00>{ChefVsChefController.VsLockedReason}</color>");
+                    return;
+                }
+                ElegirModoVsUI.Abrir("ELIGE EL MODO DE LA SALA", CrearSalaWifi);
                 return;
             }
+            CrearSalaWifi(ModoVs.Completo);
+        }
 
+        private void CrearSalaWifi(ModoVs modoVs)
+        {
+            if (MultiplayerManager.Instance == null)
+            {
+                UpdateStatus("<color=#A32018>El servicio de red no está disponible.</color>");
+                return;
+            }
             string roomName = "Sala de Chef";
             if (Save.SaveManager.Instance != null && Save.SaveManager.Instance.CurrentSave != null && !string.IsNullOrEmpty(Save.SaveManager.Instance.CurrentSave.playerName))
             {
                 roomName = $"Restaurante de {Save.SaveManager.Instance.CurrentSave.playerName}";
             }
 
+            MultiplayerManager.Instance.ModoVs = modoVs;
             bool success = MultiplayerManager.Instance.HostSession(roomName, _selectedMode, 7777);
             if (success)
             {
@@ -535,25 +585,50 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void OnCreateOnlineClicked()
         {
-            if (_selectedMode == MultiplayerGameMode.ChefVsChef && !VillaDelChef.Network.Modes.ChefVsChefController.IsVsModeUnlocked)
+            if (_selectedMode == MultiplayerGameMode.ChefVsChef)
             {
-                UpdateStatus($"<color=#8A3F00>{VillaDelChef.Network.Modes.ChefVsChefController.VsLockedReason}</color>");
+                if (!ChefVsChefController.IsVsModeUnlocked)
+                {
+                    UpdateStatus($"<color=#8A3F00>{ChefVsChefController.VsLockedReason}</color>");
+                    return;
+                }
+                ElegirModoVsUI.Abrir("ELIGE EL MODO DE LA SALA", CrearSalaOnline);
                 return;
             }
+            CrearSalaOnline(ModoVs.Completo);
+        }
+
+        private void CrearSalaOnline(ModoVs modoVs)
+        {
+            if (MultiplayerManager.Instance == null)
+            {
+                UpdateStatus("<color=#A32018>El servicio de red no está disponible.</color>");
+                return;
+            }
+            MultiplayerManager.Instance.ModoVs = modoVs;
             UpdateStatus("Creando la sala...");
             MultiplayerManager.Instance.HostOnline(_selectedMode);
         }
 
         private void OnJoinOnlineClicked()
         {
+            if (MultiplayerManager.Instance == null)
+            {
+                UpdateStatus("<color=#A32018>El servicio de red no está disponible.</color>");
+                return;
+            }
             string codigo = onlineCodeInput != null ? onlineCodeInput.text.Trim() : "";
             if (codigo.Length == 0)
             {
                 UpdateStatus("Escribe el código que te pasó tu amigo.");
                 return;
             }
-            UpdateStatus("Entrando a la sala...");
-            MultiplayerManager.Instance.JoinOnline(codigo);
+            EscuelaPelea.PreguntarSiHaceFalta(() =>
+            {
+                if (MultiplayerManager.Instance == null) return;
+                UpdateStatus("Entrando a la sala...");
+                MultiplayerManager.Instance.JoinOnline(codigo);
+            });
         }
 
         private void HandleOnlineRoom(string codigo)
@@ -567,6 +642,11 @@ namespace VillaDelChef.UI.Multiplayer
 
         private void OnManualConnectClicked()
         {
+            if (MultiplayerManager.Instance == null)
+            {
+                UpdateStatus("<color=#A32018>El servicio de red no está disponible.</color>");
+                return;
+            }
             string ip = manualIpInput != null ? manualIpInput.text.Trim() : "";
             if (ip.Length == 0)
             {
@@ -622,7 +702,19 @@ namespace VillaDelChef.UI.Multiplayer
                 int port = host.port;
                 string hostModeRaw = host.gameMode;
                 Junta3UI.Boton("JoinBtn", fila.rectTransform, "UNIRSE", "success", new Vector2(168f, 0f), new Vector2(140f, 50f), () =>
-                    MultiplayerManager.Instance.JoinSession(ip, port, Enum.TryParse(hostModeRaw, true, out MultiplayerGameMode parsed) ? parsed : _selectedMode));
+                {
+                    if (MultiplayerManager.Instance == null)
+                    {
+                        UpdateStatus("<color=#A32018>El servicio de red no está disponible.</color>");
+                        return;
+                    }
+                    var modoElegido = Enum.TryParse(hostModeRaw, true, out MultiplayerGameMode parsed) ? parsed : _selectedMode;
+                    EscuelaPelea.PreguntarSiHaceFalta(() =>
+                    {
+                        if (MultiplayerManager.Instance != null)
+                            MultiplayerManager.Instance.JoinSession(ip, port, modoElegido);
+                    });
+                });
                 _spawnedHostItems.Add(fila.gameObject);
             }
         }
@@ -683,7 +775,7 @@ namespace VillaDelChef.UI.Multiplayer
                             return;
                         }
                         Hide();
-                        Junta3UI.Practicar();
+                        ElegirModoVsUI.Abrir("¿CÓMO QUIERES JUGAR?", modo => Junta3UI.Practicar(modo));
                     }
                     break;
             }

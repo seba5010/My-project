@@ -1,0 +1,19 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no uses git, no borres archivos, no abras ni edites escenas .unity, prefabs, imagenes ni .meta. No toques SaveData.cs, SaveManager.cs ni formulas.
+TAREA BORDES_230: el dueno vio en pantallas anchas (1600x720, celular 20:9) un pedazo de huerto y de otra sala asomado sobre el fondo negro, y un cartel amarillo que dice Enfoque Total sin explicar nada.
+
+PARTE A, salas cerradas invisibles (Scripts/Restaurant/RestaurantExpansionRoom.cs)
+Las cuatro habitaciones de expansion sin comprar deben verse NEGRAS por completo desde el restaurante (regla R37). Hoy se ve un CropPlot con borde verde (exp_crops, lado izquierdo) y muros y pisos oscuros de la sala del lado derecho. hiddenWhileLocked solo cubre una lista fija.
+1. Mientras la sala esta cerrada, apaga el dibujo de todo lo que pertenece a esa sala: los hijos de la sala y los CropPlot u otros objetos cuyo centro cae dentro de roomBounds, incluidos los que se crean en juego (bordes, brillos, carteles de estado). Cubre SpriteRenderer, TilemapRenderer, LineRenderer, MeshRenderer de textos y Canvas de mundo.
+2. No desactives GameObjects ni colisionadores ni scripts de cultivo: solo el dibujo. Recuerda el estado previo de cada uno y al comprar la expansion devuelvelo exactamente, sin encender algo que ya estaba apagado por su cuenta.
+3. Si un objeto vuelve a encender su dibujo mientras la sala sigue cerrada (por ejemplo CropPlot al refrescar su estado), debe seguir oculto. Hazlo barato: nada de FindObjects cada cuadro; puede ser forceRenderingOff del Renderer, que es lo mas simple y no pelea con enabled.
+4. Los muros compartidos del edificio base (Wall_Left, Wall_Right, Wall_Top y similares), el piso del comedor y la cocina y el jugador no se tocan nunca, aunque rocen roomBounds. Si el muro oscuro del lado derecho es de la sala exp_market o exp_crafting, va oculto.
+5. La puerta sellada sigue bloqueando el paso.
+6. Cualquier letrero ExpansionSign del lado interior del restaurante que hoy se vea sigue igual.
+
+PARTE B, boton del milagro (Scripts/UI/MiracleHUDButton.cs y donde se crea)
+7. Es el boton para activar el milagro equipado, pero parece un papel pegado. Dale el mismo estilo de madera y dorado de los botones PERSONAL y MAESTRIA de la barra superior, con el icono a la izquierda, arriba en chico la palabra MILAGRO y abajo el nombre. Los estados activo, fatiga y recarga se distinguen por color y por el texto con los segundos.
+8. Solo se ve con el restaurante ABIERTO, o mientras hay un milagro activo, en fatiga o en recarga. Con el restaurante cerrado se oculta. Sigue oculto en tutorial y en modo construir.
+9. La primera vez que aparece en una partida muestra una sola vez un aviso corto con el sistema de consejos que ya existe (ContextualTutorialManager), con el texto: Toca aquí para usar tu milagro. Lo cambias en el teléfono, en Milagros. Si ese sistema necesita guardar que ya se vio, usa su propio mecanismo existente.
+10. En tactil no debe tapar el joystick ni el boton de accion; respeta la posicion MobileAnchoredY. Letra minima de 14.
+
+PRUEBAS: archivo nuevo SalasCerradasEditModeTests.cs (cerrada: nada dibuja dentro de roomBounds, incluso si un hijo enciende su renderer o se crea uno nuevo y se refresca; comprada: vuelve el estado previo; los muros base no cambian) y casos para el boton: cerrado oculto, abierto visible, en recarga visible aunque cierre. Ajusta las pruebas viejas del boton si esperaban verlo con el restaurante cerrado. Agrega tu entrada en la bitacora y lista los archivos tocados.

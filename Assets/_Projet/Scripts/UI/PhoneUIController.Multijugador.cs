@@ -94,7 +94,7 @@ namespace VillaDelChef.UI
                         return;
                     }
                     ClosePhone();
-                    Junta3UI.Practicar();
+                    ElegirModoVsUI.Abrir("¿CÓMO QUIERES JUGAR?", modo => Junta3UI.Practicar(modo));
                 });
         }
 

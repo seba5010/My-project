@@ -1,0 +1,269 @@
+{
+ "id": "hostal_sabana",
+ "nombre": "Hostal Sábana Corta",
+ "anchoPx": 640,
+ "altoPx": 416,
+ "fondo": "Interiores/hostal_sabana_fondo",
+ "entradaX": 320,
+ "entradaY": 30,
+ "salida": {
+  "x": 296,
+  "y": 0,
+  "ancho": 48,
+  "alto": 14
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 282,
+   "ancho": 640,
+   "alto": 134
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 416
+  },
+  {
+   "x": 632,
+   "y": 0,
+   "ancho": 8,
+   "alto": 416
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 292,
+   "alto": 18
+  },
+  {
+   "x": 348,
+   "y": 0,
+   "ancho": 292,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/hostal_sabana_recepcion",
+   "x": 18,
+   "pieY": 200,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 116,
+    "alto": 26
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_arbol",
+   "x": 300,
+   "pieY": 96,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 36,
+    "y": 0,
+    "ancho": 49,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_arbolito",
+   "x": 178,
+   "pieY": 130,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 36,
+    "y": 0,
+    "ancho": 49,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_cordel",
+   "x": 444,
+   "pieY": 130,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 159,
+    "alto": 6
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_banca",
+   "x": 22,
+   "pieY": 116,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 113,
+    "alto": 22
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_agave",
+   "x": 560,
+   "pieY": 64,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 20,
+    "y": 0,
+    "ancho": 29,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_agave2",
+   "x": 500,
+   "pieY": 60,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 16,
+    "y": 0,
+    "ancho": 29,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_hojas",
+   "x": 446,
+   "pieY": 58,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 29,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_hojas",
+   "x": 154,
+   "pieY": 24,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 29,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_sofa",
+   "x": 20,
+   "pieY": 28,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 62,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_maceta",
+   "x": 242,
+   "pieY": 258,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_maceta",
+   "x": 392,
+   "pieY": 258,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_maceta",
+   "x": 540,
+   "pieY": 258,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_agave2",
+   "x": 574,
+   "pieY": 188,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 16,
+    "y": 0,
+    "ancho": 29,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_maceta",
+   "x": 592,
+   "pieY": 20,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_sabana_hojas",
+   "x": 400,
+   "pieY": 22,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 29,
+    "alto": 14
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "recepcionista",
+   "x": 76,
+   "pieY": 230,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "recepcion",
+   "x": 76,
+   "y": 188,
+   "radio": 30,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "Las sábanas son cortas, pero el desayuno es largo."
+  },
+  {
+   "id": "cordel",
+   "x": 530,
+   "y": 118,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Una sábana que no alcanza a tapar los pies."
+  }
+ ]
+}

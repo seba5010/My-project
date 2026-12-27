@@ -89,6 +89,13 @@ namespace VillaDelChef.UI
             rect.anchoredPosition = new Vector2(0f, -7f);
 
             Image background = bubble.GetComponent<Image>();
+            Sprite panelSprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
+                ?? Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice");
+            if (panelSprite != null)
+            {
+                background.sprite = panelSprite;
+                background.type = Image.Type.Sliced;
+            }
             background.color = new Color(0.055f, 0.075f, 0.065f, 0.97f);
             background.raycastTarget = false;
             Outline outline = bubble.AddComponent<Outline>();

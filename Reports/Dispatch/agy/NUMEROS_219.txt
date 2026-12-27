@@ -1,0 +1,17 @@
+MUY IMPORTANTE: trabaja solo leyendo y editando archivos. Tienes la consola PROHIBIDA: no ejecutes ningun comando, ni git, ni Unity, ni python, ni instales nada, ni borres archivos. No toques imagenes, .meta, escenas, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas. Responde en espanol simple y corto.
+
+PROYECTO: Villa del Chef (Unity, C#), carpeta Assets/_Projet. TAREA NUMEROS_219. El dueno quiere que el numero de cada tarjeta del Banco Patito sea distinto en cada partida, que lo ponga el juego y que siempre empiece con 5010.
+
+Las imagenes Resources/UI/Phone/tarjeta_ctm.png y tarjeta_debito.png (640x400) ya NO traen numero pintado. Hay dos tiras nuevas con los digitos del 0 al 9 en orden: Resources/UI/Phone/numeros_ctm.png y numeros_debito.png, 240x32 px, cada digito ocupa 24x32.
+
+1. Clase estatica nueva Scripts/Economy/NumeroTarjeta.cs (namespace del resto de Economy):
+ - Generar(System.Random azar): 16 digitos, empieza con 5010, los otros 12 al azar. Es de mentira a proposito: si el numero resultara valido segun el digito verificador de Luhn, cambia el ultimo digito para que NO sea valido, asi jamas coincide con una tarjeta real. Comentario corto que lo explique.
+ - EsValidoParaElJuego(string): 16 digitos, empieza con 5010 y no pasa Luhn.
+ - Debito(SaveData) y Ctm(SaveData): si el campo guardado no sirve (null, vacio o malo), genera uno, lo guarda y marca la partida con MarkDirty del SaveManager existente; despues siempre devuelve el mismo. Los dos numeros de una partida deben ser distintos entre si. Con save null devuelve un numero cualquiera sin guardar ni lanzar error.
+ - EnGrupos(string): 5010 1234 5678 9012.
+2. Scripts/Save/SaveData_TarjetaCtm.cs: agrega dos campos string publicos, debitCardNumber y creditCardNumber, con valor vacio. Las partidas antiguas no los traen: tiene que funcionar igual y generarlos al abrir el banco.
+3. Scripts/UI/PhoneUIController.TarjetaCtm.cs, BuildBankCardVisual: dibuja el numero sobre la imagen con 16 RawImage hijos de un contenedor TarjetaNumero, usando la tira que corresponde (Resources.Load de Texture2D) y uvRect del digito (ancho 0.1). Posiciones en pixeles de la imagen original de 640x400, desde arriba a la izquierda: x = 42 + i*24 + (i/4)*16, y = 294, tamano 24x32. Convierte a la caja de 300x188 respetando que la imagen usa preserveAspect (calcula la escala con el rect real de la imagen, no con numeros sueltos). raycastTarget en false. Si falta la tira, usa un Text con EnGrupos como respaldo. La CTM apagada (antes del nivel 3) tambien muestra su numero con la misma transparencia del resto.
+4. Busca si el numero viejo (5010 con asteriscos, 1111 o 0000) aparece escrito en otro texto del juego, por ejemplo boletas o avisos. Si una boleta muestra la tarjeta del CLIENTE, no la cambies.
+5. Pruebas nuevas en Scripts/Core/Editor/NumeroTarjetaEditModeTests.cs, con el SaveManager simulado que usan TarjetaCtmEditModeTests (nunca la partida real): mil numeros con semilla fija empiezan con 5010, tienen 16 digitos y no pasan Luhn; el numero no cambia al volver a pedirlo ni al pasar por JsonUtility; dos partidas distintas dan numeros distintos; partida antigua con campos null; debito y CTM distintos; y la pantalla del banco crea 16 digitos por tarjeta con el uvRect correcto. Restaura todo en TearDown leyendo campos privados, no propiedades que buscan en la escena.
+
+Agrega una linea al final de Documentation/AI_SESSION_LOG.md. Al final: archivos cambiados y dudas, en pocas lineas.

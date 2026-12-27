@@ -1,0 +1,5 @@
+# Orden del dueño (2026-12-26): las dos láminas de cada personaje seguidas (24 poses) y se aprueban juntas.
+# solo estas tres; el resto sigue en fila_pares.txt con las dos laminas por encargo
+rafa_negro_2
+carlos_negro_2
+tori_negro_2

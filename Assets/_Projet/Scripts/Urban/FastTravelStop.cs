@@ -59,7 +59,7 @@ namespace VillaDelChef.URBAN
                     return TutorialLockedMessage;
 
                 int baseFare = ChileEconomyPrices.GetFastTravelFareClp(isMiradorStop);
-                return displayName + "\nMicro / Colectivo (" + ChileanCurrency.Format(baseFare) + " CLP)\n[Tocar]";
+                return displayName + "\nMicro (" + ChileanCurrency.Format(baseFare) + " CLP)\n[Tocar]";
             }
         }
 

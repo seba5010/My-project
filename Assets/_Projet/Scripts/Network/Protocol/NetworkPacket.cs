@@ -21,7 +21,8 @@ namespace VillaDelChef.Network.Protocol
         ChefVsChefStart = 11,
         ChefVsChefSwap = 12,
         ChefVsChefPunch = 13,
-        ChefVsChefBet = 14
+        ChefVsChefBet = 14,
+        ChefVsChefTieVote = 15
     }
 
     [Serializable]
@@ -58,6 +59,7 @@ namespace VillaDelChef.Network.Protocol
         public string characterId;
         public string outfit;
         public string gameMode; // "Coop", "ChefVsChef", "RecipeTrading"
+        public int vsMode; // 0 = Completo, 1 = SoloConecta3, 2 = SoloPelea
         public int protocolVersion = 1;
     }
 
@@ -101,6 +103,7 @@ namespace VillaDelChef.Network.Protocol
     {
         public int seed;
         public int bet; // lo que pone cada uno; 0 = sin apuesta
+        public int vsMode; // 0 = Completo, 1 = SoloConecta3, 2 = SoloPelea
     }
 
     /// <summary>Lo que un equipo propone apostar. El monto es uno solo para los dos.</summary>
@@ -130,8 +133,17 @@ namespace VillaDelChef.Network.Protocol
         public int hit, damage, combo;
         public float push, stun, lift;
         public bool knock, safe;
+        // Número de asalto, desde 1; 0 = mensaje viejo, vale como 1.
+        public int fight;
         // El anfitrión decide el final para que los dos equipos vean al mismo ganador.
-        public bool over, hostWins;
+        public bool over, hostWins, tie;
+    }
+
+    /// <summary>Voto tras empatar la partida: 1 = quedar empatados, 2 = desempate final (Ronda 4).</summary>
+    [Serializable]
+    public class ChefVsChefTieVotePayload
+    {
+        public int choice;
     }
 
     [Serializable]

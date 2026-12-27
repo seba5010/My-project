@@ -38,9 +38,23 @@ namespace VillaDelChef.EditorTests
             return (RectTransform)overlay.transform;
         }
 
+        static Transform FindByPathOrName(Transform root, string pathOrName)
+        {
+            if (root == null || string.IsNullOrEmpty(pathOrName)) return null;
+            Transform direct = root.Find(pathOrName);
+            if (direct != null) return direct;
+            if (pathOrName.IndexOf('/') >= 0) return null;
+            for (int i = 0; i < root.childCount; i++)
+            {
+                Transform found = FindByPathOrName(root.GetChild(i), pathOrName);
+                if (found != null) return found;
+            }
+            return null;
+        }
+
         static Rect Bounds(Transform root, string path)
         {
-            RectTransform element = (RectTransform)root.Find(path);
+            RectTransform element = (RectTransform)FindByPathOrName(root, path);
             Assert.IsNotNull(element, path);
             Vector3[] corners = new Vector3[4];
             element.GetWorldCorners(corners);
@@ -51,7 +65,9 @@ namespace VillaDelChef.EditorTests
 
         static void Check(Transform root, string close, string first, string second, params string[] labels)
         {
-            Assert.AreEqual(root.childCount - 1, root.Find(close).GetSiblingIndex());
+            Transform closeTr = FindByPathOrName(root, close);
+            Assert.IsNotNull(closeTr, close);
+            Assert.AreEqual(closeTr.parent.childCount - 1, closeTr.GetSiblingIndex());
             foreach (string path in new[] { close, first, second })
             {
                 Rect area = Bounds(root, path);
@@ -73,8 +89,8 @@ namespace VillaDelChef.EditorTests
             CookStationUI ui = host.AddComponent<CookStationUI>();
             ui.panelRoot = host;
             Transform board = Build(ui, "BuildReferenceView", "view").Find("ReferenceComposition");
-            Check(board, "CloseBtn", "ChooseChef/TouchHitZone", "ChooseHelper/TouchHitZone",
-                "CookDuration", "StartGoldRim", "ActorSelection");
+            Check(board, "CloseBtn", "ChooseChef", "ChooseHelper",
+                "CookDuration", "StartRecipe", "ActorSelection");
             Assert.IsFalse(Bounds(board, "ActorSelection").Overlaps(Bounds(board, "RecipeStripWood")));
         }
 

@@ -91,13 +91,14 @@ namespace VillaDelChef.EditorTests
             Assert.GreaterOrEqual(ui.stepBadgeText.fontSize, 14);
             Assert.GreaterOrEqual(ui.instructionText.fontSize, 14);
             Assert.GreaterOrEqual(ui.nextButton.GetComponentInChildren<Text>().fontSize, 14);
+            Assert.GreaterOrEqual(ui.whereButton.GetComponentInChildren<Text>().fontSize, 14);
             Assert.GreaterOrEqual(ui.skipButtonText.fontSize, 14);
 
             tutorialManagerGO = new GameObject("QA_TutorialManager");
             TutorialManager tm = tutorialManagerGO.AddComponent<TutorialManager>();
             SetStatic(typeof(TutorialManager), "_instance", tm);
 
-            for (TutorialStep step = TutorialStep.HarvestFirstCrop; step < TutorialStep.Completed; step++)
+            for (TutorialStep step = TutorialStep.Bienvenida; step < TutorialStep.Completed; step++)
             {
                 ui.ShowStep(step, tm.GetMessageForStep(step));
                 Assert.GreaterOrEqual(ui.instructionText.rectTransform.rect.height, ui.instructionText.preferredHeight,

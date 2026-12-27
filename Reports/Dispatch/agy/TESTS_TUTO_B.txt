@@ -1,0 +1,21 @@
+Eres programador senior de Unity 6 (C#, NUnit EditMode). Proyecto: Villa del Chef. Encargo: poner al dia las pruebas viejas del tutorial, que hoy no dejan compilar. IMPORTANTE: no ejecutes ningun comando ni consola (no esta permitido y aborta tu trabajo); usa solo leer, buscar y editar archivos. No uses git, no borres archivos, no abras Unity. OTRO AGENTE trabaja a la vez en otras pruebas: edita SOLO los archivos de TU lista.
+
+Contexto: el tutorial se rehizo. Lee completos Assets/_Projet/Scripts/Managers/TutorialManager.cs, Assets/_Projet/Scripts/UI/TutorialUI.cs, Assets/_Projet/Scripts/UI/TutorialTargetIndicator.cs y Assets/_Projet/Scripts/Core/Editor/TutorialPrimerClienteEditModeTests.cs. La lista completa de errores esta en Reports/Dispatch/agy/errores_pruebas_tutorial.txt.
+
+Cambios de fondo entre antes y ahora:
+- Antes eran 5 pasos y el primero (HarvestFirstCrop, 0) pedia comprar por telefono o cosechar. Ahora el orden es Bienvenida 0, Moverse 1, AbrirRestaurante 2, TomarPedido 3, CookFirstDish 4, RetirarPlato 5, ServeCustomer 6, CobrarCuenta 7, ComprarIngredientes 8, ExplainQuestsAndFinish 9, Completed 10. La compra por telefono ahora es el paso ComprarIngredientes y ya no hay cosecha ni ExplainMarketAndFarming en el tutorial.
+- GetHarvestStepMessage, HarvestPhoneShopMessage y HarvestCropMessage ya no existen: los textos salen de GetMessageForStep. ShouldAdvanceAfterPhonePurchase ya no recibe cropsExpansionUnlocked.
+- NextStepFromButton solo avanza en Bienvenida y en el paso final. En los pasos de accion el boton es WhereBtn (DONDE).
+- Durante TODO el tutorial la paciencia no baja y el reloj no avanza.
+
+Reglas:
+1. No debilites pruebas para que pasen. Traduce cada una a su equivalente de hoy: las que revisaban la compra por telefono en el paso 0 ahora revisan lo mismo con ComprarIngredientes (pedidos viejos no cuentan, variante entregada, guardado fallido, paquete reclamado, flecha a la pestana del telefono y a Tienda, textos de 14 puntos o mas).
+2. Si una prueba cubre algo que ya no existe (por ejemplo, cosechar en el tutorial), reescribela para comprobar el comportamiento nuevo mas cercano y renombrala. No la dejes vacia ni con Ignore.
+3. Si una prueba solo usaba un paso como estado de relleno (tutorial activo), usa el paso nuevo que tenga sentido.
+4. Los robots y puentes que no son pruebas (CodexPlayModeUat, FirstSessionSoloRestaurantePlayModeRunner, VillaChefAuditMcpBridge) solo tienen que compilar y seguir teniendo sentido.
+5. Si al leer descubres que el codigo del juego esta mal, NO lo cambies: dilo en tu informe con archivo y linea.
+6. No basta con los errores listados: revisa tambien las afirmaciones de esos archivos que compilan pero suponen el tutorial viejo (textos, numero de paso, boton Siguiente visible, tutorialStep guardado en 1, etc.).
+Al terminar lista, por archivo, que pruebas cambiaste y por que. No edites AI_SESSION_LOG.md.
+
+TU LISTA (en Assets/_Projet/Scripts/Core/Editor/): GameplayMasterQA25Tests.cs, PartidaDuenoEditModeTests.cs, PrimeraSesionFixEditModeTests.cs, QaPrimerArranqueEditModeTests.cs, QaTutorialTactilEditModeTests.cs, QaTutorialUiEditModeTests.cs, RevTutorialHoyEditModeTests.cs, TutorialCompletoEditModeTests.cs, TutorialPrimerClienteEditModeTests.cs, UatP0RegressionTests.cs, MiraclesEditModeTests.cs, MiracleTeachingAndPhoneEditModeTests.cs, TextosJugadorEditModeTests.cs, ArranqueEscenasEditModeTests.cs, SceneSplitR1EditModeTests.cs, PhoneAppsCaptureRunner.cs, RestaurantPlayModeBatch.cs.
+Ademas, un archivo del juego: Assets/_Projet/Scripts/Input/EntradaActual.cs. Las pruebas usan EntradaActual.Fija y no existe. Agrega internal static TipoEntrada? Fija (null por defecto) y que Tipo la devuelva cuando tenga valor; nada mas cambia. Verifica que las pruebas puedan ver miembros internal (InternalsVisibleTo); si no, hazla public. Toda prueba que la use debe dejarla en null en TearDown.

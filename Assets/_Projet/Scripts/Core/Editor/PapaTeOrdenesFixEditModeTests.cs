@@ -162,16 +162,19 @@ namespace VillaDelChef.EditorTests
                 var recipe = Resources.Load<RecipeSO>("Recipes/rec_te");
                 table.RegisterDinerOrder(customer, recipe);
                 Assert.IsTrue(service.RestoreOrderFromTable(table, customer, recipe));
-                Assert.IsTrue(banner.gameObject.activeSelf);
-                var line = banner.Find("PrimeraComanda").GetComponent<Text>();
-                StringAssert.Contains("01:00", line.text);
+                // B1: el cartel Addon_LiveOrders ya no se muestra en la cocina (las recetas muestran cinta PEDIDO).
+                Assert.IsFalse(banner.gameObject.activeSelf);
                 var cache = typeof(KitchenVisualOverlayAddon).GetField("orders", Private);
-                var snapshot = cache.GetValue(addon);
+                var snapshot = cache.GetValue(addon) as System.Collections.Generic.List<OrderBoardService.ActiveOrderInfo>;
+                Assert.IsNotNull(snapshot);
+                Assert.AreEqual(1, snapshot.Count);
+                StringAssert.Contains("01:00", snapshot[0].PatienceTimeText);
                 customer.currentPatience = 9f;
                 typeof(KitchenVisualOverlayAddon).GetField("refreshElapsed", Private).SetValue(addon, 1f);
                 Call("Update");
                 Assert.AreSame(snapshot, cache.GetValue(addon));
-                StringAssert.Contains("00:09", line.text);
+                StringAssert.Contains("00:09", snapshot[0].PatienceTimeText);
+                Assert.IsFalse(banner.gameObject.activeSelf);
                 service.ClearAllOrders();
                 Assert.IsFalse(banner.gameObject.activeSelf);
                 Call("OnDisable");

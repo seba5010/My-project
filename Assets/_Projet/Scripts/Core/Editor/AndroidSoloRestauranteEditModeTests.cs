@@ -117,7 +117,7 @@ namespace VillaDelChef.EditorTools
         {
             string shop = ShopTransitionManager.CurrentShopID;
             bool pending = ShopTransitionManager.HasReturnPosition;
-            Assert.IsFalse(ShopTransitionManager.EnterShop("test_shop", "Test", "test_npc", Vector3.up));
+            Assert.IsFalse(ShopTransitionManager.EnterShop("shop_test", "Test", "test_npc", Vector3.up));
             Assert.AreEqual("04_ShopInterior", lastQuery);
             Assert.AreEqual(shop, ShopTransitionManager.CurrentShopID);
             Assert.AreEqual(pending, ShopTransitionManager.HasReturnPosition);

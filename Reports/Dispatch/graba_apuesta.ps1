@@ -16,7 +16,7 @@ $srv = Start-Process $py -PassThru -WindowStyle Hidden -RedirectStandardError "$
 Pop-Location
 if (Test-Path "$sal\sala.txt") { Remove-Item "$sal\sala.txt" }
 Start-Sleep 4
-$com = "-popupwindow -screen-fullscreen 0 -qaScene 02_Restaurant -qaNoIntro 1 -qaApuesta $apuesta -servidor http://127.0.0.1:8011 -qaCodigo `"$sal\sala.txt`""
+$com = "-popupwindow -monitor 1 -screen-fullscreen 0 -qaScene 02_Restaurant -qaNoIntro 1 -qaApuesta $apuesta -servidor http://127.0.0.1:8011 -qaCodigo `"$sal\sala.txt`""
 $a = Start-Process $exe -PassThru -WorkingDirectory (Split-Path $exe) -ArgumentList "$com -screen-width 1920 -screen-height 1080 -qaDir `"$sal\crear`" -qaVs crear -qaGrabar 60 -logFile `"$sal\crear\player.log`""
 $b = Start-Process $exe -PassThru -WorkingDirectory (Split-Path $exe) -ArgumentList "$com -screen-width 640 -screen-height 360 -equipo 2 -qaDir `"$sal\entrar`" -qaVs entrar -logFile `"$sal\entrar\player.log`""
 $fin = (Get-Date).AddSeconds(110)

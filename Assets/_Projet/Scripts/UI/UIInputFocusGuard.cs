@@ -41,7 +41,8 @@ namespace VillaDelChef.UI
         {
             get
             {
-                if (PauseMenuUI.IsPaused || AlbumUI.IsVisible || Multiplayer.Junta3UI.Abierta) return true;
+                if (PauseMenuUI.IsPaused || AlbumUI.IsVisible || Multiplayer.Junta3UI.Abierta ||
+                    Casino.TragamonedasUI.Abierta || Casino.JuntaYGanaUI.Abierta) return true;
 
                 InventoryUI inventory = GetExistingSingleton<InventoryUI>(ref inventoryInstanceField, "_instance");
                 if (inventory != null && inventory.IsOpen()) return true;
@@ -73,7 +74,9 @@ namespace VillaDelChef.UI
         }
 
         public static bool BlocksWorldMovementAndCamera =>
-            IsTextInputFocused || KitchenBlocksInput || IsPhoneBlockingWorld || IsModalBlockingWorld;
+            IsTextInputFocused || KitchenBlocksInput || IsPhoneBlockingWorld || IsModalBlockingWorld ||
+            VillaDelChef.URBAN.ViajeCiudad.ViajeEnCurso ||
+            VillaDelChef.NPC.ShopInteriorController.TransicionPasoEnCurso;
 
         public static GameObject GetStaffMenuRoot()
         {

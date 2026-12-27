@@ -1,0 +1,179 @@
+{
+  "id": "hostal_cieloraso_pieza2",
+  "nombre": "Hostal Cielo Raso: pieza 2",
+  "anchoPx": 448,
+  "altoPx": 392,
+  "fondo": "Interiores/hostal_cieloraso_pieza2_fondo",
+  "entradaX": 224,
+  "entradaY": 46,
+  "salida": {
+    "x": 0,
+    "y": 392,
+    "ancho": 0,
+    "alto": 0
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 252,
+      "ancho": 448,
+      "alto": 140
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 392
+    },
+    {
+      "x": 440,
+      "y": 0,
+      "ancho": 8,
+      "alto": 392
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 196,
+      "alto": 18
+    },
+    {
+      "x": 252,
+      "y": 0,
+      "ancho": 196,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza2_cama",
+      "x": 178,
+      "pieY": 126,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 117,
+        "alto": 108
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza2_velador",
+      "x": 146,
+      "pieY": 216,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 31,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza2_velador",
+      "x": 300,
+      "pieY": 216,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 31,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza2_pantuflas",
+      "x": 150,
+      "pieY": 134,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza2_maleta",
+      "x": 22,
+      "pieY": 146,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 45,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza2_butaca",
+      "x": 350,
+      "pieY": 110,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 12,
+        "y": 0,
+        "ancho": 53,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza2_monstera",
+      "x": 12,
+      "pieY": 26,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 34,
+        "y": 0,
+        "ancho": 24,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_pieza2_cinta",
+      "x": 388,
+      "pieY": 30,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    }
+  ],
+  "personas": [],
+  "puntos": [
+    {
+      "id": "aguayo",
+      "x": 160,
+      "y": 164,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Una manta tejida a telar. Abriga más que un abrazo de abuela."
+    },
+    {
+      "id": "ventana",
+      "x": 85,
+      "y": 238,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Se ve el patio entero, con el gato tomando sol donde no debe."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "puerta",
+      "x": 224,
+      "y": 24,
+      "radio": 26,
+      "destino": "hostal_cieloraso_p2",
+      "destinoPaso": "pieza2",
+      "texto": "Salir al pasillo",
+      "llegadaX": 224,
+      "llegadaY": 52
+    }
+  ]
+}

@@ -19,7 +19,7 @@ namespace VillaDelChef.UI.Multiplayer
         private static readonly Color VidaLlena = new Color(0.36f, 0.86f, 0.30f), VidaMedia = new Color(1f, 0.80f, 0.16f), VidaBaja = new Color(0.95f, 0.20f, 0.13f);
         private static readonly Color GuardiaLlena = new Color(0.36f, 0.76f, 1f);
 
-        private sealed class Barra
+        internal sealed class Barra
         {
             public RectTransform Raiz;
             public Vector2 Lugar;
@@ -36,14 +36,14 @@ namespace VillaDelChef.UI.Multiplayer
             public Text Numero;
         }
 
-        private sealed class CartelCombo
+        internal sealed class CartelCombo
         {
             public GameObject Raiz;
             public Image Fuego;
             public Text Numero, Frase;
         }
 
-        private sealed class Anuncio
+        internal sealed class Anuncio
         {
             public RectTransform Banda;
             public Text Texto;
@@ -94,9 +94,10 @@ namespace VillaDelChef.UI.Multiplayer
             return imagen;
         }
 
-        private static void PintarBarra(Luchador l, float dt)
+        internal static void PintarBarra(Luchador l, float dt)
         {
             var b = l.Vida;
+            if (b == null) return;
             float vida = Mathf.Clamp01(l.Reglas.Vida / (float)Peleador.VidaMaxima), guardia = Mathf.Clamp01(l.Reglas.Guardia / Peleador.GuardiaMaxima);
             // Lo perdido queda en claro mientras dura el combo y después se escurre.
             bool enCombo = l.Rojo > 0f || l.Reglas.Estado == EstadoPelea.Golpeado;
@@ -148,7 +149,7 @@ namespace VillaDelChef.UI.Multiplayer
             r.Raiz.localRotation = Quaternion.Euler(0f, 0f, apuro && quedan > 0f && quedan <= 5f ? Mathf.Sin(Time.unscaledTime * 40f) * 4f : 0f);
         }
 
-        private static CartelCombo CrearCombo(RectTransform hud, int lado)
+        internal static CartelCombo CrearCombo(RectTransform hud, int lado)
         {
             var raiz = Vacio("Combo", hud);
             raiz.anchorMin = raiz.anchorMax = new Vector2(0.5f, 0.5f);
@@ -164,8 +165,9 @@ namespace VillaDelChef.UI.Multiplayer
             return c;
         }
 
-        private static void PintarCombo(CartelCombo c, Luchador l)
+        internal static void PintarCombo(CartelCombo c, Luchador l)
         {
+            if (c == null) return;
             float hace = Time.unscaledTime - l.UltimoGolpe;
             int golpes = l.Reglas.Combo;
             bool ver = golpes > 1 && hace < 1.3f;
@@ -178,7 +180,7 @@ namespace VillaDelChef.UI.Multiplayer
             c.Raiz.transform.localScale = new Vector3(1f, 1f - 0.8f * fuera, 1f) * (Mathf.Min(1.25f, 0.82f + golpes * 0.07f) + 0.5f * Mathf.Clamp01(1f - hace * 7f));
         }
 
-        private static Anuncio CrearAnuncio(RectTransform hud)
+        internal static Anuncio CrearAnuncio(RectTransform hud)
         {
             var a = new Anuncio { Banda = Imagen("BandaAnuncio", hud, VsPiezas.Una("cartel_anuncio"), Color.white, new Vector2(0f, 232f), new Vector2(1500f, 250f)).rectTransform };
             a.Texto = Texto("Anuncio", hud, "", 112, Dorado, new Vector2(0f, 232f), new Vector2(1800f, 200f));
@@ -187,7 +189,7 @@ namespace VillaDelChef.UI.Multiplayer
             return a;
         }
 
-        private static IEnumerator Anunciar(Anuncio a, string palabra, float segundos)
+        internal static IEnumerator Anunciar(Anuncio a, string palabra, float segundos)
         {
             a.Texto.text = palabra;
             a.Banda.gameObject.SetActive(true);

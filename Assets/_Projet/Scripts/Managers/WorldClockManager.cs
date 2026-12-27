@@ -137,7 +137,8 @@ namespace VillaDelChef.Managers
         public bool ShouldTickClock()
         {
             if (isClockPaused || PauseMenuUI.IsPaused || Time.timeScale <= 0f || realSecondsPerGameMinute <= 0f ||
-                VillaDelChef.Managers.TutorialManager.IsAwaitingAcknowledge)
+                VillaDelChef.Managers.TutorialManager.IsAwaitingAcknowledge ||
+                VillaDelChef.Managers.TutorialManager.IsTutorialInProgress)
             {
                 return false;
             }

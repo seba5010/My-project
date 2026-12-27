@@ -1,0 +1,257 @@
+{
+ "id": "bomberos",
+ "nombre": "Cuerpo de Bomberos",
+ "anchoPx": 640,
+ "altoPx": 432,
+ "fondo": "Interiores/bomberos_fondo",
+ "entradaX": 320,
+ "entradaY": 34,
+ "salida": {
+  "x": 294,
+  "y": 0,
+  "ancho": 52,
+  "alto": 14
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 290,
+   "ancho": 640,
+   "alto": 142
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 432
+  },
+  {
+   "x": 632,
+   "y": 0,
+   "ancho": 8,
+   "alto": 432
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 292,
+   "alto": 18
+  },
+  {
+   "x": 348,
+   "y": 0,
+   "ancho": 292,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/bomberos_carro1",
+   "x": 221,
+   "pieY": 102,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 144,
+    "alto": 46
+   }
+  },
+  {
+   "sprite": "Interiores/bomberos_carro2",
+   "x": 429,
+   "pieY": 102,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 144,
+    "alto": 46
+   }
+  },
+  {
+   "sprite": "Interiores/bomberos_estante",
+   "x": 14,
+   "pieY": 228,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 68,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/bomberos_manguera",
+   "x": 98,
+   "pieY": 256,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 42,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/bomberos_manguera",
+   "x": 142,
+   "pieY": 256,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 42,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/bomberos_mesa",
+   "x": 60,
+   "pieY": 110,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 76,
+    "alto": 26
+   }
+  },
+  {
+   "sprite": "Interiores/bomberos_silla_sur",
+   "x": 70,
+   "pieY": 144,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/bomberos_silla_norte",
+   "x": 70,
+   "pieY": 94,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/bomberos_silla_sur",
+   "x": 104,
+   "pieY": 144,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/bomberos_silla_norte",
+   "x": 104,
+   "pieY": 94,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/bomberos_extintor",
+   "x": 606,
+   "pieY": 268,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 13,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/bomberos_extintor",
+   "x": 606,
+   "pieY": 30,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 13,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/bomberos_planta",
+   "x": 14,
+   "pieY": 26,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "bombera",
+   "x": 172,
+   "pieY": 182,
+   "mirada": "abajo"
+  },
+  {
+   "personaje": "bombero",
+   "x": 404,
+   "pieY": 54,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "bombera",
+   "x": 172,
+   "y": 182,
+   "radio": 30,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "Acá nadie cobra un peso: somos todos voluntarios. Eso sí, las empanadas no se rechazan."
+  },
+  {
+   "id": "bombero",
+   "x": 404,
+   "y": 54,
+   "radio": 30,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "¿Olor a quemado? Ah, es su almuerzo. Falsa alarma, cabros."
+  },
+  {
+   "id": "carro",
+   "x": 299,
+   "y": 88,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "La B-1 brilla más que olla de abuela. No se toca la sirena, por favor."
+  },
+  {
+   "id": "tubo",
+   "x": 395,
+   "y": 280,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Prohibido bajar por el tubo después de almorzar."
+  }
+ ]
+}

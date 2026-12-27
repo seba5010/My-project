@@ -106,18 +106,65 @@ namespace VillaDelChef.Customers
             var centre = new Vector3(feet.x, feet.y + size.y * 0.5f, feet.z);
             Camera view = Camera.main;
             Vector2 half = size * 0.5f;
-            centre = KeepInView(view, centre, half, feet);
-            if (view != null && view.orthographic)
+            transform.position = AvoidPanels(view, KeepInView(view, centre, half, feet), half);
+            var notices = UI.FloatingTextManager.Instance;
+            if (notices != null) notices.MakeRoomForSpeech(transform.position, half);
+        }
+
+        private static readonly System.Collections.Generic.List<CustomerSpeechPanel> Showing =
+            new System.Collections.Generic.List<CustomerSpeechPanel>();
+
+        private void OnEnable() => Showing.Add(this);
+        private void OnDisable() => Showing.Remove(this);
+
+        /// <summary>¿Algo de ese tamaño, que sube <paramref name="rise"/>, pasaría por encima de lo que dice un cliente?</summary>
+        public static bool CoversSpeech(Vector3 centre, Vector2 half, float rise)
+        {
+            foreach (var panel in Showing)
             {
-                var goal = UI.QuestHUDTrackerUI.Instance;
-                if (goal != null && goal.trackerCard != null &&
-                    UI.TableOrderNotesUI.TryGetScreenRect(goal.trackerCard, float.MaxValue, out Rect goalArea))
-                    centre = StepAside(centre, half, ToWorld(view, goalArea));
-                var notes = UI.TableOrderNotesUI.Instance;
-                if (notes != null && notes.TryGetScreenRect(out Rect notesArea))
-                    centre = StepAside(centre, half, ToWorld(view, notesArea));
+                Vector3 at = panel.transform.position;
+                if (Mathf.Abs(at.x - centre.x) < half.x + panel.size.x * 0.5f &&
+                    centre.y + rise + half.y > at.y - panel.size.y * 0.5f &&
+                    centre.y - half.y < at.y + panel.size.y * 0.5f) return true;
             }
-            transform.position = centre;
+            return false;
+        }
+
+        /// <summary>Corre a la izquierda lo que quedaría detrás del objetivo o de las comandas, y a la derecha de la boleta.</summary>
+        public static Vector3 AvoidPanels(Camera view, Vector3 centre, Vector2 half)
+        {
+            if (view == null || !view.orthographic) return centre;
+            if (UI.ReceiptPaperUI.TryGetActiveScreenRect(out Rect receiptArea))
+            {
+                Rect receiptWorld = ToWorld(view, receiptArea);
+                bool covered = centre.x + half.x > receiptWorld.xMin && centre.x - half.x < receiptWorld.xMax &&
+                    centre.y + half.y > receiptWorld.yMin && centre.y - half.y < receiptWorld.yMax;
+                if (covered) centre.x = receiptWorld.xMax + half.x + 0.14f;
+            }
+            var goal = UI.QuestHUDTrackerUI.Instance;
+            if (goal != null && UI.TableOrderNotesUI.TryGetScreenRect(goal.trackerCard, float.MaxValue, out Rect goalArea))
+                centre = StepAside(centre, half, ToWorld(view, goalArea));
+            var notes = UI.TableOrderNotesUI.Instance;
+            if (notes != null && notes.TryGetScreenRect(out Rect notesArea))
+                centre = StepAside(centre, half, ToWorld(view, notesArea));
+            if (UI.TutorialUI.IsPanelShowing && UI.TutorialUI.Instance != null && UI.TutorialUI.Instance.panelRoot != null)
+            {
+                var tutRT = UI.TutorialUI.Instance.panelRoot.GetComponent<RectTransform>();
+                if (UI.TableOrderNotesUI.TryGetScreenRect(tutRT, float.MaxValue, out Rect tutArea))
+                {
+                    Rect tutWorld = ToWorld(view, tutArea);
+                    bool covered = centre.x + half.x > tutWorld.xMin && centre.x - half.x < tutWorld.xMax &&
+                        centre.y + half.y > tutWorld.yMin && centre.y - half.y < tutWorld.yMax;
+                    if (covered)
+                    {
+                        if (tutWorld.center.y >= view.transform.position.y)
+                            centre.y = tutWorld.yMin - half.y - 0.14f;
+                        else
+                            centre.y = tutWorld.yMax + half.y + 0.14f;
+                    }
+                }
+            }
+            return centre;
         }
 
         private static Rect ToWorld(Camera view, Rect pixels)

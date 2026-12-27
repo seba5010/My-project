@@ -1,0 +1,497 @@
+{
+ "id": "reloj_atrasado",
+ "nombre": "Restaurante El Reloj Atrasado",
+ "anchoPx": 640,
+ "altoPx": 384,
+ "fondo": "Interiores/reloj_atrasado_fondo",
+ "entradaX": 320,
+ "entradaY": 44,
+ "salida": {
+  "x": 296,
+  "y": 0,
+  "ancho": 48,
+  "alto": 16
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 264,
+   "ancho": 640,
+   "alto": 120
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 384
+  },
+  {
+   "x": 632,
+   "y": 0,
+   "ancho": 8,
+   "alto": 384
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 288,
+   "alto": 18
+  },
+  {
+   "x": 352,
+   "y": 0,
+   "ancho": 288,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/reloj_atrasado_redonda1",
+   "x": 94,
+   "pieY": 170,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 47,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_este",
+   "x": 68,
+   "pieY": 176,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_oeste",
+   "x": 148,
+   "pieY": 176,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_sur",
+   "x": 108,
+   "pieY": 197,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_norte",
+   "x": 108,
+   "pieY": 152,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_redonda0",
+   "x": 94,
+   "pieY": 68,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 47,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_este",
+   "x": 68,
+   "pieY": 74,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_oeste",
+   "x": 148,
+   "pieY": 74,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_sur",
+   "x": 108,
+   "pieY": 95,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_norte",
+   "x": 108,
+   "pieY": 50,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_redonda1",
+   "x": 470,
+   "pieY": 68,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 47,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_este",
+   "x": 444,
+   "pieY": 74,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_oeste",
+   "x": 524,
+   "pieY": 74,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_sur",
+   "x": 484,
+   "pieY": 95,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_norte",
+   "x": 484,
+   "pieY": 50,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_redonda0",
+   "x": 236,
+   "pieY": 134,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 47,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_este",
+   "x": 210,
+   "pieY": 140,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_oeste",
+   "x": 290,
+   "pieY": 140,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_sur",
+   "x": 250,
+   "pieY": 161,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_silla_norte",
+   "x": 250,
+   "pieY": 116,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_larga",
+   "x": 390,
+   "pieY": 178,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 140,
+    "alto": 25
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_negra_sur",
+   "x": 400,
+   "pieY": 211,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_negra_norte",
+   "x": 400,
+   "pieY": 162,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_negra_sur",
+   "x": 433,
+   "pieY": 211,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_negra_norte",
+   "x": 433,
+   "pieY": 162,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_negra_sur",
+   "x": 466,
+   "pieY": 211,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_negra_norte",
+   "x": 466,
+   "pieY": 162,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_negra_sur",
+   "x": 499,
+   "pieY": 211,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_negra_norte",
+   "x": 499,
+   "pieY": 162,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 22,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_palmera",
+   "x": 530,
+   "pieY": 22,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 50,
+    "y": 0,
+    "ancho": 49,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_bloque",
+   "x": 14,
+   "pieY": 234,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 76,
+    "alto": 22
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_maceta",
+   "x": 378,
+   "pieY": 248,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_maceta",
+   "x": 508,
+   "pieY": 248,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_palma",
+   "x": 14,
+   "pieY": 22,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/reloj_atrasado_maceta",
+   "x": 384,
+   "pieY": 20,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "garzon_joven",
+   "x": 318,
+   "pieY": 214,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "garzon",
+   "x": 318,
+   "y": 202,
+   "radio": 30,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "¡Llegó justo! Acá el reloj siempre va atrasado, así que nadie llega tarde."
+  },
+  {
+   "id": "reloj",
+   "x": 230,
+   "y": 262,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Marca las once y doce desde que abrió el restaurante."
+  }
+ ]
+}

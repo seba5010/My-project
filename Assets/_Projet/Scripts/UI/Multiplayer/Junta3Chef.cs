@@ -88,10 +88,28 @@ namespace VillaDelChef.UI.Multiplayer
         private Sprite _cuadroPelea;
         private Image[] _copias;
         private int _accion = -1;
+        private bool _transformado, _anda;
+
+        private static readonly int Zona = Shader.PropertyToID("_Zona"), Cuadros = Shader.PropertyToID("_Cuadros"), Blanco = Shader.PropertyToID("_Blanco");
+        private static Shader _sombreador;
+        private Material _mezcla;
+        private int _cuadros;
+        private float _blanco;
 
         public RectTransform Rect => (RectTransform)transform;
         public Image Imagen => _imagen;
         public bool TieneHojaPelea => _hojaPelea != null;
+
+        /// <summary>Desde que le cae el rayo usa solo los dibujos de pelea, también al correr y al estar quieto.</summary>
+        public bool Transformado
+        {
+            get => _transformado;
+            set
+            {
+                _transformado = value;
+                if (value) Pose(PosePelea.Guardia, 0f);
+            }
+        }
 
         public static Junta3Chef Crear(Transform padre, string id, CharacterOutfit traje, Vector2 mirada, float medida)
         {
@@ -157,12 +175,50 @@ namespace VillaDelChef.UI.Multiplayer
             _cuadroPelea = HojaPelea.Cuadro(_hojaPelea, pose, avance);
         }
 
+        /// <summary>Pinta al chef de blanco: 0 es normal y 1 es pura silueta.</summary>
+        public void Blanquear(float cuanto) => Efecto(_cuadros, cuanto);
+
+        /// <summary>Junta el dibujo en esta cantidad de cuadros a lo ancho; con 0 vuelve a verse nítido.</summary>
+        public void Pixelar(int cuadros) => Efecto(cuadros, _blanco);
+
+        private void Efecto(int cuadros, float blanco)
+        {
+            _cuadros = cuadros;
+            _blanco = blanco;
+            bool hace = cuadros > 0 || blanco > 0f;
+            if (hace && _mezcla == null)
+            {
+                if (_sombreador == null) _sombreador = Resources.Load<Shader>("UI/VS/VsPixelado");
+                if (_sombreador == null) return;
+                _mezcla = new Material(_sombreador) { hideFlags = HideFlags.DontSave };
+            }
+            var material = hace ? _mezcla : null;
+            _imagen.material = material;
+            foreach (var copia in _copias) copia.material = material;
+        }
+
+        /// <summary>Le dice al efecto qué parte de la textura es el dibujo de este momento.</summary>
+        private void AjustarEfecto()
+        {
+            var dibujo = _imagen.sprite;
+            if (_mezcla == null || dibujo == null || (_cuadros <= 0 && _blanco <= 0f)) return;
+            Vector4 zona = UnityEngine.Sprites.DataUtility.GetOuterUV(dibujo);
+            // Los dibujos vienen recortados: el cuadro mide lo mismo en los antiguos y en los de pelea.
+            float ancho = (zona.z - zona.x) * dibujo.texture.width / dibujo.rect.width, alto = (zona.w - zona.y) * dibujo.texture.height / dibujo.rect.height;
+            float cuadros = _cuadros > 0 ? _cuadros : dibujo.rect.width;
+            _mezcla.SetVector(Zona, zona);
+            _mezcla.SetVector(Cuadros, new Vector4(Mathf.Max(1f, Mathf.Round(cuadros * ancho)), Mathf.Max(1f, Mathf.Round(cuadros * alto)), 0f, 0f));
+            _mezcla.SetFloat(Blanco, _blanco);
+        }
+
         private bool Listo => _animator != null && _animator.runtimeAnimatorController != null;
 
         private void Poner(float velocidad, bool manos)
         {
             _cuadroPelea = null;
             _accion = -1;
+            _anda = velocidad > 0f;
+            if (_transformado) Pose(PosePelea.Guardia, 0f);
             if (!Listo) return;
             _animator.SetFloat("MoveX", Mathf.Abs(_mirada.x)); // de lado siempre se anima el perfil derecho
             _animator.SetFloat("MoveY", _mirada.y);
@@ -173,6 +229,7 @@ namespace VillaDelChef.UI.Multiplayer
         private void LateUpdate()
         {
             if (_origen == null) return;
+            if (_transformado && _anda) Pose(PosePelea.Caminar, Mathf.Repeat(Time.unscaledTime * 2.2f, 1f));
             bool pelea = _cuadroPelea != null;
             _imagen.sprite = pelea ? _cuadroPelea : _origen.sprite;
             _imagen.enabled = _imagen.sprite != null;
@@ -186,11 +243,13 @@ namespace VillaDelChef.UI.Multiplayer
                 copia.enabled = _imagen.enabled;
                 copia.color = _imagen.color;
             }
+            AjustarEfecto();
         }
 
         private void OnDestroy()
         {
             if (_origen != null) Destroy(_origen.gameObject);
+            if (_mezcla != null) Destroy(_mezcla);
         }
     }
 }

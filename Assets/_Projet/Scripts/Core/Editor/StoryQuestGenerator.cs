@@ -182,12 +182,12 @@ namespace VillaDelChef.EditorTools
 
             new StoryQuestSpec(
                 "story_13_amelia",
-                "Alianza con el Terral",
+                "Alianza con el Viento Tibio",
                 5, 13, 7,
                 new[] { "story_12_marina" },
                 QuestType.StartMerchantMission, "quest_amelia_01", 1,
                 50000, 160,
-                "Amelia, del Hotel Terral, busca un restaurante de confianza."),
+                "Amelia, del Hotel Viento Tibio, busca un restaurante de confianza."),
 
             new StoryQuestSpec(
                 "story_14_arcos",

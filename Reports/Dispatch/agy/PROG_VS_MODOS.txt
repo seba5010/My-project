@@ -1,0 +1,56 @@
+Eres programador de Unity del juego Villa del Chef (Unity 6, C#). Trabaja en D:\escritorio\juego creado\My project. Lee antes la regla 29 de AGENTS.md. Responde en español.
+
+QUÉ PIDE EL DUEÑO: que en Chef VS Chef el jugador pueda ELEGIR entre tres modos:
+1. DUELO COMPLETO: el que ya existe, sin cambiar nada de cómo se juega. 2 rondas de conectar 3 y, si quedan iguales, pelea.
+2. SOLO CONECTA 3: al mejor de 3 rondas de tablero de 90 segundos, sin pelea.
+3. PURA PELEA: directo a los golpes, al mejor de 3 asaltos de hasta 60 segundos cada uno, sin tableros.
+Los tres sirven contra la máquina, por Wi-Fi y por internet, con o sin apuesta. El VS sigue BLOQUEADO para el público: no toques IsVsModeUnlocked, CanPlaytestVs ni VsLockedReason.
+
+ARCHIVOS (todos bajo Assets\_Projet\Scripts): Network\Modes\ChefVsChefController.cs, UI\Multiplayer\Junta3UI.cs, Junta3UI.Combate.cs, Junta3UI.Apuesta.cs, ApuestaUI.cs, MultiplayerLobbyUI.cs, UI\PhoneUIController.Multijugador.cs, Network\MultiplayerManager.cs, el archivo de Network\Protocol donde están HandshakePayload, ChefVsChefStartPayload y ChefVsChefPunchPayload, Core\QaLaunchOptions.cs y Core\Editor\VsJunta3EditModeTests.cs. Léelos COMPLETOS antes de cambiar nada. Un archivo nuevo permitido: UI\Multiplayer\ElegirModoVsUI.cs.
+
+DISEÑO OBLIGATORIO
+
+A. ChefVsChefController
+- enum público ModoVs { Completo = 0, SoloConecta3 = 1, SoloPelea = 2 } en el espacio de nombres VillaDelChef.Network.Modes. El 0 tiene que ser Completo: un mensaje viejo sin ese dato se lee como Completo.
+- propiedad pública Modo con set. ResetMatch e Initialize NO la cambian; quien abre la partida la fija SIEMPRE justo antes de TryStartMatch.
+- Conserva la constante RondasDeTablero = 2. Agrega TotalRondas: 3 en SoloConecta3, 2 en Completo, 0 en SoloPelea.
+- CerrarRonda: la partida termina cuando Ronda llega a TotalRondas o cuando en SoloConecta3 la ventaja en rondas ya no se puede alcanzar con las que quedan. En SoloConecta3, si terminan con las mismas rondas ganadas, gana quien vendió más sumando todas las rondas; si esa suma también es igual, el resultado es Empate. En Completo nada cambia.
+- HayDesempate: falso siempre en SoloConecta3.
+- SoloPelea: StartMatch deja State en MatchEnded y WinnerId en Empate, sin invocar OnMatchEnded y sin correr reloj; así HayDesempate es verdadero y Junta3UI decide el ganador con ResolverDesempate, igual que hoy.
+
+B. Junta3UI
+- Practicar(ModoVs modo = ModoVs.Completo) y AbrirConRival(..., ModoVs modo). Fijan vs.Modo antes de empezar. El botón OTRA VEZ repite el mismo modo.
+- Preparar: en SoloPelea no arranca el tablero ni el aviso de juntar platillos; muestra la presentación VS y después una corrutina hace la pelea y MostrarResultado(true). Las ventanas y campos que Dibujar crea pueden quedarse detrás, tapados. Revisa que Update, Suspenso, PintarMarcador, PedirSalida y Cerrar no fallen en ese modo.
+- Textos de la presentación, del aviso, del marcador, del rótulo del reloj y del resultado según el modo. En SoloPelea y en Completo no puede decir RONDA 3 si no es la ronda 3. En el resultado de SoloPelea muestra cuántos asaltos ganó cada uno. Español simple de Chile, sin inglés, con sus signos ¡ ¿.
+- Reportar: el servidor solo acepta el resultado de Completo, así que _red.ReportarResultadoVs se llama solo en ese modo. La apuesta se cierra igual en los tres.
+- PintarApuesta: si la apuesta se devolvió por empate, debe decir que hubo empate y recupera su plata; hoy siempre dice que se cortó la conexión. Conserva ese texto para el corte real.
+
+C. Pelear en Junta3UI.Combate
+- Separa la función en partes para poder jugar varios asaltos SIN duplicar el bucle: preparación, un asalto y el final. En Completo se juega UN asalto y se ve igual que hoy, con RomperTableros. En SoloPelea no hay RomperTableros y se juega al mejor de 3: gana quien llega primero a 2.
+- Entre asaltos: los dos chefs vuelven a su lado con vida y guardia llenas y combo en cero, el reloj vuelve a PeleaLogica.Segundos, y se anuncia ASALTO 2 o ASALTO FINAL. Cada barra muestra los asaltos ganados con una marca simple.
+- ResolverDesempate y Reportar se llaman UNA sola vez, al decidir la partida completa, nunca por asalto.
+- Por red: agrega un campo int fight (número de asalto, desde 1; 0 = mensaje viejo, vale como 1) a ChefVsChefPunchPayload. Se llena en TODOS los mensajes de pelea, también en el de over. Al leer, los mensajes de un asalto anterior se descartan y los de un asalto posterior se guardan en la cola hasta llegar a ese asalto; no se pueden perder. El anfitrión decide cada asalto con over y hostWins como hoy. Los contadores misGolpes y golpesVistos parten de cero en cada asalto en los DOS equipos.
+- Si el rival se va en cualquier momento, la partida termina y gana quien se quedó, igual que hoy.
+- La semilla del desempate por tiempo suma el número de asalto, para que no gane siempre el mismo lado.
+
+D. ElegirModoVsUI
+- Ventana estática Abrir(string titulo, Action<ModoVs> alElegir), hecha con las mismas ayudas de Junta3UI (Imagen, Placa, Texto, Boton, Estirar) y el mismo panel de madera UI/Panels/ui_wood_panel_9slice. Canvas propio con sortingOrder 890, CanvasScaler 1920 x 1080 Expand como ApuestaUI, fondo oscuro que tapa los toques de atrás.
+- Tres tarjetas grandes una al lado de la otra, cada una con su nombre, una frase corta y un botón JUGAR, y abajo un botón VOLVER. Botones de al menos 84 de alto para el dedo. Cierra también con Escape usando EscapeRouter como lo hace Junta3UI, y funciona con mando: deja seleccionado el primer botón y usa UIInputFocusGuard.HandleDpadNavigation. Nada de imágenes nuevas.
+- No se puede abrir dos veces. Al elegir se cierra y después llama alElegir.
+
+E. Quién la usa
+- Teléfono, tarjeta Chef VS Chef: PRACTICAR cierra el teléfono y abre la ventana; al elegir llama Junta3UI.Practicar(modo).
+- Sala: PRACTICAR CON LA MÁQUINA, crear sala por Wi-Fi y crear sala por internet abren la ventana cuando el modo elegido es ChefVsChef, y siguen con la acción al elegir. Quien ENTRA a una sala no elige: juega el modo del anfitrión. Actualiza el texto QueEs de ChefVsChef.
+- MultiplayerManager: propiedad ModoVs con el modo de la sala. El anfitrión la fija antes de crear la sala; viaja como int vsMode en HandshakePayload y en ChefVsChefStartPayload. El invitado la toma del saludo del anfitrión y la confirma con el Start. Un valor fuera de rango vale Completo. AbrirVs la pasa a Junta3UI.
+- ApuestaUI muestra el nombre del modo antes de acordar el monto, para que nadie apueste sin saber qué se juega.
+
+F. Revisión automática (QaLaunchOptions.PartidaVs): argumento -qaModo completo | conecta3 | pelea para la práctica y para quien crea la sala. En la línea final del registro agrega el modo y los asaltos. Tocar CreateOnlineBtn ahora abre la ventana: haz que la revisión automática elija el modo.
+
+G. Pruebas en VsJunta3EditModeTests: SoloConecta3 termina antes si alguien gana las 2 primeras; llega a la tercera si van 1 a 1; con rondas iguales gana quien vendió más; con todo igual es empate y sin pelea; Completo se comporta igual que antes; SoloPelea parte directo en desempate; un Start viejo sin vsMode se lee como Completo. Usa los mismos ayudantes que ya tiene ese archivo.
+
+REGLAS
+- Código corto y claro, comentarios en español solo donde ayuden, mismo estilo de los archivos. Conserva los finales de línea y la codificación de cada archivo.
+- Nada de reflexión, nada de paquetes nuevos, nada de cambiar daños, tiempos, precios ni la inteligencia de la máquina.
+- PROHIBIDO: usar git, borrar archivos, instalar paquetes, abrir Unity, ejecutar comandos de consola, tocar imágenes, escenas, ProjectSettings, QuestSO.cs, SaveData.cs, SaveManager.cs o cualquier archivo que no esté en la lista (salvo tu entrada de la bitácora). No edites los .meta.
+- Al terminar relee cada archivo cambiado buscando errores de compilación, corrutinas que queden vivas al cerrar y usos viejos de las firmas que cambiaste; busca todas las llamadas con grep.
+- Entrega: lista de archivos cambiados con una línea cada uno, y lo que dudes o no hayas podido hacer.

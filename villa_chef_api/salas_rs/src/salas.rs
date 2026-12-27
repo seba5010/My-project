@@ -19,8 +19,12 @@ const INTERVALO_LIMPIEZA: f64 = 30.0;
 const MAX_VENTAS: i64 = 100_000_000;
 /// Dos rondas de tablero de 90 s; un resultado mucho antes no salió de jugarlas.
 const MIN_PARTIDA: f64 = 150.0;
+const MIN_CONECTA3: f64 = 150.0;
+const MIN_PELEA: f64 = 20.0;
 /// Igual que `ChefVsChefController.RondasDeTablero`; la tercera ronda es la pelea.
 const RONDAS: usize = 2;
+const MAX_ASALTOS_PELEA: i64 = 2;
+const MODOS_RESULTADO: [&str; 3] = ["completo", "conecta3", "pelea"];
 
 /// (jugador que lo recibe, mensaje JSON)
 pub type Envios = Vec<(String, String)>;
@@ -33,6 +37,8 @@ pub struct Resultado {
     pub ventas_ganador: i64,
     pub ventas_perdedor: i64,
     pub pelea: bool,
+    pub modo: String,
+    pub empate: bool,
 }
 
 /// Lo que cada equipo dice que pasó.
@@ -40,6 +46,8 @@ struct Reporte {
     mias: Vec<i64>,
     suyas: Vec<i64>,
     gane: bool,
+    empate: bool,
+    modo: String,
 }
 
 #[derive(Deserialize)]
@@ -59,6 +67,8 @@ struct Mensaje {
     theirs: Vec<i64>,
     #[serde(default)]
     won: bool,
+    #[serde(default)]
+    draw: bool,
     #[serde(default = "version_actual")]
     v: i64,
 }
@@ -320,9 +330,26 @@ impl Salas {
         let Some(invitado) = sala.invitado.clone() else {
             return error(yo, "sin_sala", "Todavía no hay otro chef en la sala.");
         };
-        let valida = |v: &[i64]| v.len() == RONDAS && v.iter().all(|x| (0..=MAX_VENTAS).contains(x));
+        let modo_res = if m.mode.is_empty() { "completo" } else { m.mode.as_str() };
+        if !MODOS_RESULTADO.contains(&modo_res) {
+            return error(yo, "resultado_invalido", "Ese resultado no se puede guardar.");
+        }
+        let min_tiempo = match modo_res {
+            "pelea" => MIN_PELEA,
+            "conecta3" => MIN_CONECTA3,
+            _ => MIN_PARTIDA,
+        };
+        let valida = |v: &[i64]| -> bool {
+            match modo_res {
+                "completo" => v.len() == RONDAS && v.iter().all(|x| (0..=MAX_VENTAS).contains(x)),
+                "conecta3" => (2..=3).contains(&v.len()) && v.iter().all(|x| (0..=MAX_VENTAS).contains(x)),
+                "pelea" => v.len() == 1 && (0..=MAX_ASALTOS_PELEA).contains(&v[0]),
+                _ => false,
+            }
+        };
         if sala.modo != "ChefVsChef"
-            || ahora - sala.inicio < MIN_PARTIDA
+            || ahora - sala.inicio < min_tiempo
+            || m.mine.len() != m.theirs.len()
             || !valida(&m.mine)
             || !valida(&m.theirs)
         {
@@ -332,24 +359,75 @@ impl Salas {
         if mio.is_some() {
             return Vec::new();
         }
-        *mio = Some(Reporte { mias: m.mine.clone(), suyas: m.theirs.clone(), gane: m.won });
+        *mio = Some(Reporte {
+            mias: m.mine.clone(),
+            suyas: m.theirs.clone(),
+            gane: m.won,
+            empate: m.draw,
+            modo: modo_res.to_owned(),
+        });
 
         let (Some(a), Some(b)) = (&sala.reporte_anfitrion, &sala.reporte_invitado) else {
             return Vec::new();
         };
-        let ventaja = ventaja_en_rondas(&a.mias, &b.mias);
-        let pelea = ventaja == 0;
-        let coinciden = a.mias == b.suyas && a.suyas == b.mias && a.gane != b.gane;
-        if coinciden && (pelea || a.gane == (ventaja > 0)) {
-            let (suma_a, suma_b) = (a.mias.iter().sum(), b.mias.iter().sum());
+        let mismo_cruce = a.mias == b.suyas
+            && a.suyas == b.mias
+            && a.modo == b.modo
+            && a.empate == b.empate;
+        let ganadores_validos = if a.empate {
+            !a.gane && !b.gane
+        } else {
+            a.gane != b.gane
+        };
+        let (valido_reglas, pelea) = match a.modo.as_str() {
+            "completo" => {
+                let ventaja = ventaja_en_rondas(&a.mias, &b.mias);
+                if a.empate {
+                    (ventaja == 0, false)
+                } else if ventaja == 0 {
+                    (true, true)
+                } else {
+                    (a.gane == (ventaja > 0), false)
+                }
+            }
+            "conecta3" => {
+                let ventaja = ventaja_en_rondas(&a.mias, &b.mias);
+                let (suma_a, suma_b): (i64, i64) = (a.mias.iter().sum(), b.mias.iter().sum());
+                if ventaja != 0 {
+                    (!a.empate && a.gane == (ventaja > 0), false)
+                } else if !es_empate(suma_a, suma_b) {
+                    (!a.empate && a.gane == (suma_a > suma_b), false)
+                } else if a.empate {
+                    (true, false)
+                } else {
+                    (true, true)
+                }
+            }
+            "pelea" => {
+                let (asalto_a, asalto_b) = (a.mias[0], b.mias[0]);
+                if asalto_a != asalto_b {
+                    (!a.empate && a.gane == (asalto_a > asalto_b), false)
+                } else if a.empate {
+                    (true, false)
+                } else {
+                    (true, true)
+                }
+            }
+            _ => (false, false),
+        };
+        if mismo_cruce && ganadores_validos && valido_reglas {
+            let (suma_a, suma_b): (i64, i64) = (a.mias.iter().sum(), b.mias.iter().sum());
             let anfitrion = (sala.anfitrion.clone(), suma_a);
-            let (gana, pierde) = if a.gane { (anfitrion, (invitado, suma_b)) } else { ((invitado, suma_b), anfitrion) };
+            let inv = (invitado, suma_b);
+            let (gana, pierde) = if a.empate || a.gane { (anfitrion, inv) } else { (inv, anfitrion) };
             self.resultados.push(Resultado {
                 ganador: gana.0,
                 perdedor: pierde.0,
                 ventas_ganador: gana.1,
                 ventas_perdedor: pierde.1,
                 pelea,
+                modo: a.modo.clone(),
+                empate: a.empate,
             });
             return Vec::new();
         }
@@ -652,7 +730,9 @@ mod pruebas {
                 perdedor: "beto".into(),
                 ventas_ganador: 13000,
                 ventas_perdedor: 6000,
-                pelea: false
+                pelea: false,
+                modo: "completo".into(),
+                empate: false,
             }]
         );
         assert!(s.sacar_resultados().is_empty());
@@ -665,7 +745,118 @@ mod pruebas {
         reportar(&mut s, "ana", [9000, 1000], [1000, 2000], false, 220.0);
         reportar(&mut s, "beto", [1000, 2000], [9000, 1000], true, 220.0);
         let r = s.sacar_resultados();
-        assert_eq!((r[0].ganador.as_str(), r[0].ventas_ganador, r[0].pelea), ("beto", 3000, true));
+        assert_eq!((r[0].ganador.as_str(), r[0].ventas_ganador, r[0].pelea, r[0].empate), ("beto", 3000, true, false));
+    }
+
+    fn reportar_ext(
+        s: &mut Salas,
+        quien: &str,
+        mias: &[i64],
+        suyas: &[i64],
+        gane: bool,
+        empate: bool,
+        modo: &str,
+        ahora: f64,
+    ) -> Envios {
+        s.recibir(
+            quien,
+            &json!({
+                "t": "result",
+                "mine": mias,
+                "theirs": suyas,
+                "won": gane,
+                "draw": empate,
+                "mode": modo
+            })
+            .to_string(),
+            ahora,
+        )
+    }
+
+    #[test]
+    fn completo_empate_vale_si_rondas_iguales_y_won_falso() {
+        let mut s = sala_con_dos();
+        reportar_ext(&mut s, "ana", &[9000, 1000], &[1000, 9000], false, true, "completo", 200.0);
+        assert!(reportar_ext(&mut s, "beto", &[1000, 9000], &[9000, 1000], false, true, "completo", 200.0).is_empty());
+        let r = s.sacar_resultados();
+        assert_eq!(r.len(), 1);
+        assert_eq!((r[0].modo.as_str(), r[0].empate, r[0].pelea), ("completo", true, false));
+
+        // Si las rondas no quedaron iguales, no puede ser empate.
+        let mut s2 = sala_con_dos();
+        reportar_ext(&mut s2, "ana", &[9000, 9000], &[1000, 1000], false, true, "completo", 200.0);
+        let err = reportar_ext(&mut s2, "beto", &[1000, 1000], &[9000, 9000], false, true, "completo", 200.0);
+        assert_eq!(leer(&err, 0).1["err"], "resultado_distinto");
+        assert!(s2.sacar_resultados().is_empty());
+    }
+
+    #[test]
+    fn conecta3_reglas_de_rondas_totales_y_empate() {
+        // 3 rondas: empate en rondas (1-1 y una pareja), pero totales difieren > 5%: gana quien vendió más.
+        let mut s = sala_con_dos();
+        reportar_ext(&mut s, "ana", &[5000, 1000, 1000], &[1000, 2000, 1000], true, false, "conecta3", 160.0);
+        reportar_ext(&mut s, "beto", &[1000, 2000, 1000], &[5000, 1000, 1000], false, false, "conecta3", 160.0);
+        let r = s.sacar_resultados();
+        assert_eq!((r[0].ganador.as_str(), r[0].modo.as_str(), r[0].pelea, r[0].empate), ("ana", "conecta3", false, false));
+
+        // 2 rondas: empate en rondas y totales dentro del 5%: puede ser empate.
+        let mut s2 = sala_con_dos();
+        reportar_ext(&mut s2, "ana", &[5000, 1000], &[1000, 5000], false, true, "conecta3", 160.0);
+        reportar_ext(&mut s2, "beto", &[1000, 5000], &[5000, 1000], false, true, "conecta3", 160.0);
+        let r2 = s2.sacar_resultados();
+        assert_eq!((r2[0].modo.as_str(), r2[0].empate, r2[0].pelea), ("conecta3", true, false));
+
+        // Mismo caso de empate en rondas y totales <= 5%, pero con ronda 4 de desempate (gana Beto).
+        let mut s3 = sala_con_dos();
+        reportar_ext(&mut s3, "ana", &[5000, 1000], &[1000, 5000], false, false, "conecta3", 160.0);
+        reportar_ext(&mut s3, "beto", &[1000, 5000], &[5000, 1000], true, false, "conecta3", 160.0);
+        let r3 = s3.sacar_resultados();
+        assert_eq!((r3[0].ganador.as_str(), r3[0].pelea, r3[0].empate), ("beto", true, false));
+
+        // Muy pronto (< 150s) se rechaza.
+        let mut s4 = sala_con_dos();
+        let err = reportar_ext(&mut s4, "ana", &[5000, 1000], &[1000, 2000], true, false, "conecta3", 100.0);
+        assert_eq!(leer(&err, 0).1["err"], "resultado_invalido");
+    }
+
+    #[test]
+    fn pelea_tiempo_corto_asaltos_y_empate() {
+        // Mínimo 20s: a los 15s falla, a los 25s pasa.
+        let mut s = sala_con_dos();
+        let err = reportar_ext(&mut s, "ana", &[2], &[1], true, false, "pelea", 15.0);
+        assert_eq!(leer(&err, 0).1["err"], "resultado_invalido");
+
+        reportar_ext(&mut s, "ana", &[2], &[1], true, false, "pelea", 25.0);
+        reportar_ext(&mut s, "beto", &[1], &[2], false, false, "pelea", 25.0);
+        let r = s.sacar_resultados();
+        assert_eq!((r[0].ganador.as_str(), r[0].modo.as_str(), r[0].pelea, r[0].empate), ("ana", "pelea", false, false));
+
+        // Asaltos iguales -> puede ser empate o desempate.
+        let mut s2 = sala_con_dos();
+        reportar_ext(&mut s2, "ana", &[1], &[1], false, true, "pelea", 25.0);
+        reportar_ext(&mut s2, "beto", &[1], &[1], false, true, "pelea", 25.0);
+        let r2 = s2.sacar_resultados();
+        assert_eq!((r2[0].modo.as_str(), r2[0].empate, r2[0].pelea), ("pelea", true, false));
+
+        let mut s3 = sala_con_dos();
+        reportar_ext(&mut s3, "ana", &[1], &[1], false, false, "pelea", 25.0);
+        reportar_ext(&mut s3, "beto", &[1], &[1], true, false, "pelea", 25.0);
+        let r3 = s3.sacar_resultados();
+        assert_eq!((r3[0].ganador.as_str(), r3[0].pelea, r3[0].empate), ("beto", true, false));
+
+        // Asalto fuera de rango (>2) o modo distinto entre equipos.
+        let mut s4 = sala_con_dos();
+        let err2 = reportar_ext(&mut s4, "ana", &[3], &[1], true, false, "pelea", 25.0);
+        assert_eq!(leer(&err2, 0).1["err"], "resultado_invalido");
+    }
+
+    #[test]
+    fn modos_o_empates_distintos_entre_equipos_se_rechazan() {
+        let mut s = sala_con_dos();
+        reportar_ext(&mut s, "ana", &[5000, 1000], &[1000, 5000], false, true, "completo", 200.0);
+        let err = reportar_ext(&mut s, "beto", &[1000, 5000], &[5000, 1000], false, true, "conecta3", 200.0);
+        assert_eq!(leer(&err, 0).1["err"], "resultado_distinto");
+        assert!(s.sacar_resultados().is_empty());
     }
 
     #[test]

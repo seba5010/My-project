@@ -1,0 +1,428 @@
+{
+  "id": "chancha_dorada",
+  "nombre": "Restaurante La Chancha Dorada",
+  "anchoPx": 576,
+  "altoPx": 416,
+  "fondo": "Interiores/chancha_dorada_fondo",
+  "entradaX": 288,
+  "entradaY": 34,
+  "salida": {
+    "x": 262,
+    "y": 0,
+    "ancho": 52,
+    "alto": 14
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 310,
+      "ancho": 576,
+      "alto": 106
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 568,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 260,
+      "alto": 18
+    },
+    {
+      "x": 316,
+      "y": 0,
+      "ancho": 260,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/chancha_dorada_barra",
+      "x": 158,
+      "pieY": 212,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 260,
+        "alto": 28
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_mesa0",
+      "x": 52,
+      "pieY": 210,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 52,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_este",
+      "x": 26,
+      "pieY": 210,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_oeste",
+      "x": 110,
+      "pieY": 210,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_mesa1",
+      "x": 464,
+      "pieY": 210,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 52,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_este",
+      "x": 438,
+      "pieY": 210,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_oeste",
+      "x": 522,
+      "pieY": 210,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_mesa0",
+      "x": 52,
+      "pieY": 126,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 52,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_este",
+      "x": 26,
+      "pieY": 126,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_oeste",
+      "x": 110,
+      "pieY": 126,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_mesa1",
+      "x": 188,
+      "pieY": 126,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 52,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_este",
+      "x": 162,
+      "pieY": 126,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_oeste",
+      "x": 246,
+      "pieY": 126,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_mesa0",
+      "x": 336,
+      "pieY": 126,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 52,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_este",
+      "x": 310,
+      "pieY": 126,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_oeste",
+      "x": 394,
+      "pieY": 126,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_mesa1",
+      "x": 464,
+      "pieY": 126,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 52,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_este",
+      "x": 438,
+      "pieY": 126,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_oeste",
+      "x": 522,
+      "pieY": 126,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_mesa0",
+      "x": 100,
+      "pieY": 44,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 52,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_este",
+      "x": 74,
+      "pieY": 44,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_oeste",
+      "x": 158,
+      "pieY": 44,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_mesa1",
+      "x": 420,
+      "pieY": 44,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 52,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_este",
+      "x": 394,
+      "pieY": 44,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_silla_oeste",
+      "x": 478,
+      "pieY": 44,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_verde",
+      "x": 14,
+      "pieY": 20,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_verde",
+      "x": 524,
+      "pieY": 20,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_barril",
+      "x": 14,
+      "pieY": 266,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 31,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_barril",
+      "x": 522,
+      "pieY": 266,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 31,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/chancha_dorada_barril",
+      "x": 198,
+      "pieY": 26,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 31,
+        "alto": 14
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "mesero_barba",
+      "x": 360,
+      "pieY": 246,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "barra",
+      "x": 380,
+      "y": 198,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "La chancha es de adorno. Las chuletas, no."
+    }
+  ]
+}

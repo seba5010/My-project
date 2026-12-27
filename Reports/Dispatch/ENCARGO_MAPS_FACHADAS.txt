@@ -1,0 +1,57 @@
+﻿Usa tu navegador para mirar en Google Maps y Street View la fachada de 40 lugares de Vicuña, Región de Coquimbo, Chile. Es para dibujar una versión propia en pixel art, así que necesito que DESCRIBAS lo que ves.
+
+Cómo trabajar:
+1. Abre cada lugar en Google Maps por nombre y dirección, entra a Street View y ponte de frente a la fachada.
+2. Confirma que es el lugar correcto por el letrero o el número. Si no estás seguro, escribe "Dudoso" y explica por qué.
+3. Anota: fecha de la imagen de Street View, pisos, techo (forma, material y color), color de los muros, puertas (cuántas, tipo, color), ventanas (cuántas, forma, rejas), letrero (dónde va, colores, forma), materiales, qué hay en la vereda y qué construcción tiene a cada lado.
+4. Si algo no se ve, escribe "No se ve". No inventes ni supongas.
+5. Ve de a uno y con calma. Si Google pide verificar que eres humano, detente y avísame.
+
+Prohibido: guardar, descargar o pegar capturas o fotos de Google en el proyecto; modificar o borrar archivos que ya existen; usar git; entrar a cuentas; escribir reseñas. No anotes caras ni patentes.
+
+Escribe todo en un archivo NUEVO: _Drop_Archive/ReferenciasLocales/FACHADAS_VISTAS_EN_MAPS.md
+Una sección por lugar, con el mismo nombre de la lista, y guarda después de cada lugar para no perder el avance.
+
+Empieza por estos 5 y muéstramelos antes de seguir: 02_Municipalidad_de_Vicuna, 05_Pueblito_de_los_Artesanos, 07_Teatro_Municipal, 10_Heladeria_La_Bilbaina, 12_Cafe_Zamora.
+
+Lista completa:
+- 02_Municipalidad_de_Vicuna: Calle San Martín 275, Vicuña
+- 04_Museo_de_Arte_Sacro: Calle Gabriela Mistral 359, Vicuña
+- 05_Pueblito_de_los_Artesanos: Calle Gabriela Mistral 365, Vicuña
+- 07_Teatro_Municipal: Calle San Martín 275, Vicuña
+- 09_Museo_Entomologico: Calle Chacabuco 334 (registrado también en el Registro de Museos de Chile con el número 324), Vicuña
+- 10_Heladeria_La_Bilbaina: Gabriela Mistral 383, Vicuña
+- 12_Cafe_Zamora: Gabriela Mistral 381, Vicuña
+- 13_Club_Social_de_Elqui: Gabriela Mistral 445, Vicuña
+- 14_Panaderia_Hornos_del_Valle: Avenida / Calle Gabriela Mistral 451, Vicuña
+- 15_Fuente_de_Soda_El_Cobre: Gabriela Mistral 505 / 507, Vicuña
+- 16_Restaurante_Tupananchis: Gabriela Mistral 541 (en algunos directorios antiguos figura como 529), Vicuña
+- 17_Cafeteria_Antuan: Gabriela Mistral 547 (y también referenciado en carta.menu con el número 565), Vicuña
+- 18_Farmacias_del_Dr_Simi: Gabriela Mistral 514, Vicuña
+- 19_Farmacia_Cruz_Verde: Chacabuco 302, Local 2, Vicuña
+- 21_BancoEstado: Chacabuco 384, Vicuña
+- 22_Bata: sucursales.cl, Tiendeo y openhours indican Arturo Prat 180; Tucity y GeoComercio indican Arturo Prat 204
+- 23_SuperBodega_aCuenta: Yungay 303, Vicuña
+- 25_Hotel_Halley: Calle Gabriela Mistral 542, Vicuña
+- 26_Solar_Madariaga_Hotel: Calle Gabriela Mistral 683 (esquina Baquedano), Vicuña
+- 27_Hostal_Michel: Calle Gabriela Mistral 573, Vicuña
+- 28_Aloe_Restoran: Gabriela Mistral 697 (conjunto Solar Madariaga Hotel, también listado en nº 683–691), Vicuña
+- 29_Hostal_Bayti: Calle Gabriela Mistral 718 (también registrado en plataformas como Gabriela Mistral 724), Vicuña
+- 30_Correos_de_Chile: Gabriela Mistral 270, Vicuña
+- 32_Terminal_de_Buses: narbus, kupos, Tripadvisor y Chilepasajes indican Arturo Prat 142; horariodebuses.cl, recorrido.cl y una página de Facebook indica
+- 33_Registro_Civil: Chacabuco 214, Vicuña
+- 34_Plaza_Poblacion_Gabriela_Mistral: sin dirección postal verificada
+- 35_Optica_Valle_del_Elqui: Gabriela Mistral, cuadra 500, Vicuña
+- 36_Restaurante_La_Torre: Gabriela Mistral 273 (y 273 B), Vicuña
+- 37_Antawara_Hostel: Calle General Freire 384 (entre Gabriela Mistral y Yungay), Vicuña
+- 38_Antawara_Bar_de_Pisco: Gabriela Mistral 107 (con acceso vinculado por Freire 384), Vicuña
+- 39_Hostal_Donde_Rita: Calle Carlos Condell 443, Vicuña
+- 40_Liceo_Carlos_R_Mondaca: Gabriela Mistral 617, Vicuña
+- 41_Colegio_Antonio_Varas: Baquedano 392, Vicuña
+- 43_Elki_Magic: San Martín 472, Vicuña
+- 44_Escuela_Lenguaje_San_Guillermo: Baquedano 488, Vicuña
+- 45_Carniceria_Corralero_Elquino: Av. Sargento Aldea 474-C, Vicuña
+- 48_Cerro_de_la_Virgen: A unos 2 km del centro de Vicuna, en el sector nororiente de la ciudad; se accede por la localidad de Hierro Viejo por camino vehi
+- 51_Observatorios: A unos 9 kilometros al nororiente de la ciudad de Vicuna, en el cerro del mismo nombre, Valle del Elqui
+- 53_Feria_y_Comercio: La Feria de Artesanos se realiza en la Plaza Gabriela Mistral de Vicuna
+- 56_Casa_Museo_Los_Madariaga: Calle Gabriela Mistral 683 (esquina con calle Baquedano), Vicuña

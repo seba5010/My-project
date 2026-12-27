@@ -57,9 +57,9 @@ namespace VillaDelChef.Core
             while (_grabando)
             {
                 yield return fin;
-                // Solo golpes y efectos: la música se pone al armar el video.
+                // Pausa la música de fondo del restaurante y silencia la radio; MusicaVs sigue sonando.
                 var sonido = Managers.AudioManager.Instance;
-                if (sonido != null && sonido.musicSource != null) sonido.musicSource.mute = true;
+                if (sonido != null && sonido.IsMusicPlaying) sonido.PauseMusic();
                 if (Phone.CustomRadioManager.Instance != null) Phone.CustomRadioManager.Instance.Silenciar(true);
                 double ahora = _reloj.Elapsed.TotalSeconds;
                 if (ahora < proximo) continue;

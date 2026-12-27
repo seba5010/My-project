@@ -1,0 +1,20 @@
+AUTORIZADO generar imagenes y usar Python con Pillow; no preguntes ni esperes confirmacion. Prohibido git, instalar programas, borrar archivos, abrir Unity y modificar cualquier archivo que ya exista. Escribe SOLO dentro de Reports/Dispatch/arte/escenarios (ruta relativa al proyecto D:/escritorio/juego creado/My project). Responde en espanol simple.
+
+Es un escenario para el modo de pelea de Villa del Chef (juego de pelea clasico, vista de lado, pixel art). Hoy solo existe la cocina: Assets/_Projet/Resources/UI/VS/fondo_cocina.png. Miralo primero: el fondo nuevo es su hermano, con la misma calidad, el mismo tamano de pixel, el mismo encuadre y el mismo contraste.
+
+MEDIDAS EXACTAS:
+- PNG RGB de 1600x760, sin transparencia.
+- La linea donde termina el fondo y empieza el piso va recta en y=460, de lado a lado.
+- De y=460 a y=760 hay solo piso libre, en perspectiva con punto de fuga al centro (x=800). Los pies de los peleadores quedan cerca de y=511. Nada parado sobre el piso.
+- La camara muestra solo un pedazo de 960x540 que se mueve de lado: siempre se ve de y=90 a y=630, y al comenzar de x=320 a x=1280. Lo mas reconocible del lugar tiene que estar entre x=380 y x=1220. Los costados tambien van terminados. Entre y=90 y y=150 pasan las barras de vida: ahi solo cielo, techo o copas.
+- Detras de los peleadores se paran 6 personajes del publico, a la altura de y=430 a y=500, en x=185, 435, 527, 1072, 1150 y 1300: no pongas ahi lo mas importante.
+
+ESTILO: pixel art detallado, con bloques de pixel parejos del mismo tamano que la cocina (mide el bloque real en fondo_cocina.png, reduce la imagen generada a esa grilla y agrandala con NEAREST), paleta limpia, bordes nitidos, volumen, sombras de contacto y 5 o mas tonos por material. El fondo tiene que ser un poco menos contrastado que los personajes para que ellos se lean bien. Prohibido: formas planas o simples, borrosidad, estilo pintura, foto pixelada o 3D, personas, animales, autos, letras, numeros, logos, marcas de agua y marcos.
+
+FOTOS DEL LUGAR REAL: son solo para entender como es. Dibuja tu propia composicion; no calques, no pegues ni filtres las fotos.
+
+DISENOS PROTEGIDOS: la torre roja y la escultura del rostro de Gabriela Mistral no se dibujan ni se interpretan nunca. Si el encargo las pide, se pegan por codigo desde su PNG original, copiando pixel a pixel, agrandadas solo por numero entero con NEAREST, sin cambiar color ni forma, respetando su transparencia y sin escribir en esos archivos. Si el encargo no las pide, no aparecen.
+
+ENTREGA en Reports/Dispatch/arte/escenarios: el PNG final con el nombre indicado, las imagenes intermedias en la subcarpeta fuentes_NOMBRE, el script que lo arma (arma_NOMBRE.py) y comparacion_NOMBRE.png (el fondo nuevo arriba y la cocina abajo, a tamano real). Antes de terminar abre el PNG final y revisalo contra todo lo anterior; corrige lo que falle. Termina diciendo que quedo dudoso.
+
+EL ESCENARIO:

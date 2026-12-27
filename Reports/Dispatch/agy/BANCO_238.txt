@@ -1,0 +1,19 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos con tus herramientas. No toques arte (.png ni .meta), escenas .unity, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas del juego. Ningun .cs puede quedar sin compilar. No aflojes pruebas para que pasen.
+
+Proyecto: D:\escritorio\juego creado\My project (Unity 6, C#). Codigo en Assets/_Projet/Scripts/Core/Editor (PlazaCompositionBuilder*.cs) y Assets/_Projet/Scripts/Environment, Urban.
+
+CONTEXTO: el dueno aprobo la fachada propia del Banco Patito. Ya esta en el proyecto, con su configuracion lista:
+  Assets/_Projet/Art/Exterior/Facades/facade_banco_patito_vicuna.png  (mas _dawn, _sunset, _night, _night_lit, _night_unlit)
+  Assets/_Projet/Resources/Exterior/facade_banco_patito_vicuna.png    (las mismas seis)
+Mide 128x96 px a 16 px por casilla: 8 casillas de ancho por 6 de alto, pivote al centro igual que facade_casona_colonial_blanca. Ya trae dibujado el letrero BANCO PATITO, el pato, el cajero y la puerta.
+
+TAREAS
+1. Usa esa fachada en Store_BancoPatito_Vicuna (VIC-021 / bldg_738663727) en todos los sitios que hoy le asignan facade_casona_colonial_blanca: PlazaCompositionBuilder.cs:203, el arreglo de VicunaCity2026.cs:108 y donde corresponda. El Hostal Aspahay y las demas casonas siguen con la casona blanca.
+2. Tamano y lugar: ocupa las celdas X 71..78 e Y -12..-7 (centro (75, -9)), con la parte de arriba alineada con las tiendas vecinas de Chacabuco. El colisionador solido debe medir 8x6 y calzar con el dibujo. Reserva ese rectangulo en los lotes: la fachada generica Manzana que hoy esta en X 71..72 tiene que desaparecer o correrse, y el techo o patio de atras empieza en Y -13. Sin solapes con Tienda_Verduleria_Elena (X 67..70) ni Tienda_Pescaderia_Marina (X 79..82) y sin invadir vereda ni calzada.
+3. El hijo Letrero_BancoPatito (moneda pegada encima) ya no hace falta y taparia el dibujo: que el constructor lo elimine si existe y no lo vuelva a crear. Actualiza las pruebas de BANCO_234 que lo exigian: ahora deben exigir que NO exista, que el sprite del banco se llame facade_banco_patito_vicuna y que el colisionador mida 8x6.
+4. Ciclo horario: el banco tiene que cambiar solo entre dia, amanecer, tarde, noche con luz y madrugada apagada con sus variantes, igual que las otras fachadas (VicunaCityWorldManager.cs, WindowLightController.cs, DayNightVisualController.cs, NightVariantController.cs, el que le toque). Agrega una prueba que cargue las seis variantes desde Resources/Exterior y compruebe que todas miden 128x96 y 16 px por unidad, y otra de que el controlador del banco encuentra las variantes.
+5. Puerta: la puerta de vidrio dibujada esta centrada en x = 62 px desde la izquierda (casi al centro), en la base. Deja el frente del banco con paso libre hasta la calle, igual que lo que resolviste para las tiendas en CIUDAD_237. No crees todavia una escena interior.
+6. Actualiza Fachadas_Compartidas.csv: el banco ya no comparte fachada. Actualiza ServingAndFacadesV2EditModeTests u otras pruebas si cuentan fachadas.
+7. La captura CaptureBancoPatito de QASceneCaptureTool.cs debe seguir encontrando el banco.
+
+Al final responde en espanol, corto: que cambiaste con archivo y linea, y tus dudas.

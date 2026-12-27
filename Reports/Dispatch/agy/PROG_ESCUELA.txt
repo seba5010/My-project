@@ -1,0 +1,37 @@
+Eres programador senior de Unity 6 (C#, uGUI). Proyecto: Villa del Chef. Encargo: la ESCUELA DE PELEA del modo Chef VS Chef, un tutorial paso a paso que ensena a moverse, saltar, pegar, armar combos y defenderse, mas unas correcciones chicas.
+
+IMPORTANTE: no ejecutes ningun comando ni consola (no esta permitido y aborta tu trabajo). Usa solo tus herramientas de leer, buscar, editar y escribir archivos. No uses git, no borres archivos, no abras Unity, no toques escenas, imagenes, .meta existentes, SaveManager.cs ni SaveData.cs (ya agregue ahi el campo bool escuelaPeleaPreguntada). No toques TutorialManager, TutorialUI, TutorialTargetIndicator, CustomerController, CustomerManager, RestaurantPayments ni HUDController: otro encargo trabaja ahi. No cambies danos, tiempos ni reglas de Peleador. Codigo simple; comentarios cortos en espanol.
+
+LEE PRIMERO: Network/Modes/PeleaLogica.cs, UI/Multiplayer/ControlesPelea.cs, UI/Multiplayer/Junta3UI.Combate.cs, Junta3UI.Marcadores.cs, Junta3UI.Efectos.cs, Junta3UI.Pelea.cs, Junta3UI.cs, Junta3Chef.cs, VsEscenas.cs, ElegirModoVsUI.cs, MultiplayerLobbyUI.cs, VsPiezas.cs, Input/EntradaActual.cs.
+
+A) LA PREGUNTA. La primera vez que el jugador va a un modo con pelea, aparece una ventana del estilo del menu VS: titulo '¿ERES NUEVO EN LA PELEA?', texto 'Te enseño a moverte, pegar, defenderte y armar combos. Son 2 minutos.', botones 'SÍ, ENSÉÑAME' y 'NO, YA SÉ'. Sale UNA SOLA VEZ por partida: al mostrarla se marca save.escuelaPeleaPreguntada = true y se pide guardar. Donde: en ElegirModoVsUI al elegir Completo o SoloPelea (no en SoloConecta3), antes de llamar al callback; y en la sala al pulsar Entrar o Unirse a la sala de otro, antes de conectar. Al terminar la escuela, salir de ella o decir que no, sigue exactamente lo que el jugador iba a hacer. Nunca se abre con una conexion o sala ya en curso, para no dejar esperando al otro. Botones con nombres EscuelaSi y EscuelaNo; Escape equivale a NO.
+ Ademas, en ElegirModoVsUI, un boton fijo 'APRENDER A PELEAR' (nombre EscuelaBtn) abajo a la derecha para repetirla cuando quiera; achica la franja del consejo para que quepan los tres (Volver, consejo, boton) sin tocarse.
+
+B) LA ESCUELA. Clase nueva UI/Multiplayer/EscuelaPelea.cs (o parcial de Junta3UI si necesitas sus piezas privadas; elige lo mas corto y deja internal lo que haga falta). Pantalla completa, canvas con orden mayor que el menu, con el escenario de cocina, el chef propio (o uno que tenga dibujos de pelea, igual que PeleaDemo.Pareja) contra otro chef de practica, ambos Transformado, usando Peleador, Junta3Chef, los efectos de golpe, el cartel de combo, los sonidos y ControlesPelea reales, para que se sienta igual a la pelea. Reutiliza el dibujo e impacto de Junta3UI.Combate en vez de copiarlo: saca a metodos compartidos lo necesario sin cambiar como funciona la pelea actual. Sin reloj ni barras de derrota: la vida del rival se rellena sola y el jugador no puede perder.
+ Arriba un cartel con: numero de leccion ('3 de 10'), titulo corto, una frase de instruccion y, debajo, la SECUENCIA DE BOTONES dibujada en grande: teclas si usa teclado, botones del mando si usa mando, e iconos tactiles (boton_puno, boton_patada, boton_salto, boton_defensa y flecha) si toca la pantalla; cambia solo si cambia EntradaActual.Tipo. En los combos cada boton se enciende en verde cuando ese golpe entra y toda la fila vuelve a apagarse si el combo se corta, con un consejo distinto segun el error ('Muy rápido: aprieta cuando el golpe toque', 'Muy lento: aprieta apenas toque', 'Estás lejos: acércate').
+ En la pantalla tactil, el boton que toca apretar late y brilla.
+ Lecciones, en este orden, cada una con su condicion medida sobre el estado de Peleador y no solo sobre la tecla:
+ 1 MOVERSE: tocar una marca luminosa en el piso a la derecha y otra a la izquierda.
+ 2 SALTAR: saltar 2 veces.
+ 3 PUÑO: conectar 2 punos al rival.
+ 4 PATADA: conectar 2 patadas. Frase: 'La patada llega más lejos.'
+ 5 COMBO DE PUÑOS: puno, puno, puno seguidos (Cadena llega a 3 y conecta).
+ 6 REMATE: puno, puno, patada (conecta EstadoPelea.Remate).
+ 7 GANCHO: abajo + puno conecta. Frase: 'El gancho levanta al rival.'
+ 8 BARRIDA: abajo + patada conecta. Frase: 'La barrida lo bota al piso.'
+ 9 COMBO AÉREO: gancho, salto y patada en el aire que conecta con el rival en el aire.
+ 10 DEFENSA: el rival avisa ('¡Ahí viene!') y tira un puno cada 1,6 s; bloquear 3. Si le pegan, no pierde: consejo 'Mantén apretada la defensa antes del golpe'.
+ Cierre: '¡YA SABES PELEAR!' 'Ahora suéltate' con 15 segundos libres contra RivalPelea a media velocidad, contador de golpes del mejor combo, y botones 'LISTO' y 'REPETIR'.
+ Antes de cada leccion de ataque el chef propio hace una vez el movimiento solo, como demostracion, en cámara lenta (0,6x), con los botones encendiendose; despues le toca al jugador. Al cumplir: '¡BIEN!' con sonido, destello y 0,8 s antes de la siguiente.
+ Ayudas: si pasan 12 s sin avanzar, repite la demostracion. Botones chicos 'SALTAR LECCIÓN' y 'SALIR' (nombres EscuelaSaltar y EscuelaSalir), que no tapen el pad tactil ni los botones de pelea. Escape sale con confirmacion de un segundo toque.
+ Los rivales y el jugador se recolocan si quedan pegados al borde. El rival de practica gira y se para siempre a distancia util.
+ Saca las reglas de avance a una clase pura Network/Modes/EscuelaPeleaLogica.cs (leccion actual, observar(estado anterior, estado nuevo, conecto, etc.), progreso, error detectado) para poder probarla sin Unity.
+ Al salir se destruye todo: canvas, corrutinas, texturas. No toca plata, estadisticas, ranking ni apuestas.
+
+C) CORRECCIONES aprobadas de Reports/Dispatch/revisiones/REVISA_VS.md: aplica las numero 2, 4, 5, 6, 7, 9 y 10, y la 11 en su version de una condicion. NO apliques la 1, la 3 ni la 8. En la 9, si no hay toque manten el comportamiento actual.
+
+D) QA: en Core/QaLaunchOptions.cs, donde la revision automatica toca Jugar_<modo>, si aparece la pregunta saca una captura 'escuela_pregunta' y toca EscuelaNo. Agrega el argumento -qaEscuela: abre la escuela desde el menu, y con el chef propio jugando solo (un guion que aprieta lo que pide cada leccion a traves de ControlPelea) saca una captura en cada leccion ('escuela_01' a 'escuela_10' y 'escuela_final') y cierra el juego. Sigue el estilo de los demas recorridos de ese archivo.
+
+E) PRUEBAS: Core/Editor/EscuelaPeleaEditModeTests.cs con dos Peleador de verdad simulados a 60 pasos por segundo: cada leccion se cumple con la secuencia correcta; no se cumple con la incorrecta (por ejemplo tres punos sueltos y separados no valen como combo); el orden y la cantidad de lecciones; la pregunta sale una sola vez y no sale en Solo Conecta 3; los tres juegos de botones tienen la secuencia de cada combo.
+
+Textos en espanol correcto con tildes y signos de apertura. En codigo usa comillas dobles normales. Al terminar lista los archivos cambiados y lo que no pudiste verificar.

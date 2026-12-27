@@ -26,6 +26,57 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Projet/Scenes/05_Vicuna.unity
     guid: e3ee01ee059ff714583675b2391fab86
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S01_FreireNorte.unity
+    guid: 0441586e7791b86438dd5cf1116581e3
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S02_SanMartinNorte.unity
+    guid: 045f4f111c50abf4f9875f4ec3b4c553
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S03_PoblacionGabrielaMistral.unity
+    guid: ee9399a49fe2a9c4aa19e7e36bec2922
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S04_BaquedanoNorte.unity
+    guid: b03922b21d40b144cb0708e2aab0a1b6
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S05_BarrioFreire.unity
+    guid: 398082ec2b2613a42b19d0017fb7e0c6
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S06_IglesiaYArtesanos.unity
+    guid: c5d8d6df77da69d4b818cf857f43e791
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S07_CalleGabrielaMistral.unity
+    guid: f78b398cc3f99c445a9b83b9a73a8611
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S08_MuseoGabrielaMistral.unity
+    guid: b308cfe749181b84d9ff13a564aa7873
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S09_Infante.unity
+    guid: c7651fdffc4c0e54abcea5e523aad5c7
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S10_PlazaGabrielaMistral.unity
+    guid: 8fc1b1a672fc8684d9ac26a1062397ec
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S11_Carrera.unity
+    guid: b654cbe916242f44c88faff67b0ccbe0
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S12_Oriente.unity
+    guid: c93ee2e7d97415646a294c4e18ddcba5
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S13_ChacabucoPoniente.unity
+    guid: 77d23238470859b46be96fd245bacf54
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S14_Chacabuco.unity
+    guid: 875730c45bd17c84fa788c3b5189cc2a
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S15_ChacabucoOriente.unity
+    guid: 737e04bade9ff344c85e473609afaa65
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_S16_OHigginsOriente.unity
+    guid: 44d0ba4ab6af97f499140df855fc8159
+  - enabled: 1
+    path: Assets/_Projet/Scenes/Ciudad/Ciudad_Base.unity
+    guid: 81b31add0e5f671408258865bc158935
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

@@ -166,7 +166,7 @@ namespace VillaDelChef.NPC
             if (!scene.IsValid()) return;
 
             if (string.Equals(scene.name, RestaurantSceneName, StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(scene.name, CitySceneName, StringComparison.OrdinalIgnoreCase))
+                VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(scene.name))
             {
                 ShopInteriorController.RestoreSuspendedCanvases();
                 SyncCurrentSceneToSave(scene.name);
@@ -307,7 +307,7 @@ namespace VillaDelChef.NPC
                 HasReturnPosition = false;
             }
 
-            if (string.Equals(activeSceneName, CitySceneName, StringComparison.OrdinalIgnoreCase) &&
+            if (VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(activeSceneName) &&
                 TryGetSavedExteriorPosition(out Vector3 savedCityPos))
             {
                 spawnPos = savedCityPos;
@@ -364,9 +364,34 @@ namespace VillaDelChef.NPC
             UnityEngine.Object.Destroy(accessWarning, 2f);
         }
 
+        /// <summary>
+        /// Determina la escena a la que debe regresar el jugador al salir de un local interior.
+        /// </summary>
+        public static string ResolverEscenaRetorno(string activeSceneName)
+        {
+            if (string.Equals(activeSceneName, RestaurantSceneName, StringComparison.OrdinalIgnoreCase))
+            {
+                return RestaurantSceneName;
+            }
+            if (VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(activeSceneName))
+            {
+                return activeSceneName;
+            }
+            return CitySceneName;
+        }
+
         public static bool EnterShop(string shopId, string shopName, string npcId, Vector3 exteriorPlayerPos)
         {
             if (IsTransitioning) return false;
+
+            bool esTiendaClasica = !string.IsNullOrWhiteSpace(shopId) &&
+                                   shopId.Trim().StartsWith("shop_", StringComparison.OrdinalIgnoreCase);
+            if (!esTiendaClasica && !VillaDelChef.URBAN.Interiores.InteriorLocalCatalogo.TieneDatosYFondo(shopId))
+            {
+                ShowAccessWarning("Todavía está cerrado, vuelve pronto", exteriorPlayerPos + Vector3.up);
+                return false;
+            }
+
             if (!CanEnterUrbanScene(ShopInteriorSceneName, exteriorPlayerPos + Vector3.up)) return false;
             string activeName = SceneManager.GetActiveScene().name;
             if (string.Equals(activeName, ShopInteriorSceneName, StringComparison.OrdinalIgnoreCase))
@@ -376,14 +401,13 @@ namespace VillaDelChef.NPC
 
             CurrentShopID = shopId;
             CurrentShopName = string.IsNullOrEmpty(shopName) ? "Tienda Comercial" : shopName;
-            CurrentNPCID = string.IsNullOrEmpty(npcId) ? "npc_elena" : npcId;
-            // Las tiendas de la ciudad siempre retornan a 05_Vicuna (fallback a escena activa si fuese otra válida).
-            ReturnSceneName = string.Equals(activeName, RestaurantSceneName, StringComparison.OrdinalIgnoreCase)
-                ? RestaurantSceneName
-                : CitySceneName;
+            bool usaInteriorConDatos = VillaDelChef.URBAN.Interiores.InteriorLocalCatalogo.Existe(shopId);
+            CurrentNPCID = string.IsNullOrEmpty(npcId) ? (usaInteriorConDatos ? "" : "npc_elena") : npcId;
+            ReturnSceneName = ResolverEscenaRetorno(activeName);
             ReturnPosition = exteriorPlayerPos;
             HasReturnPosition = true;
             RecordExteriorPosition(exteriorPlayerPos);
+            VillaDelChef.URBAN.Interiores.RecorridoInterior.Actual.Limpiar();
             IsTransitioning = true;
 
             Debug.Log($"[ShopTransitionManager] Entrando a '{CurrentShopName}' ({CurrentShopID}) atendido por {CurrentNPCID}. Retorno a {ReturnSceneName} en {ReturnPosition}");
@@ -418,6 +442,7 @@ namespace VillaDelChef.NPC
                 return false;
             }
 
+            VillaDelChef.URBAN.Interiores.RecorridoInterior.Actual.Limpiar();
             IsTransitioning = true;
             Debug.Log($"[ShopTransitionManager] Saliendo de la tienda. Regresando a {targetScene} en {ReturnPosition}...");
             try
@@ -494,6 +519,7 @@ namespace VillaDelChef.NPC
         {
             PendingInteriorEntry = false;
             IsTransitioning = false;
+            VillaDelChef.URBAN.Interiores.RecorridoInterior.Actual.Limpiar();
             _hasReturnPosition = false;
             _hasCityPosition = false;
             _returnSceneName = null;

@@ -322,8 +322,8 @@ namespace VillaDelChef.EditorTests
             phone.ShowMapa();
             RectTransform screenContent = GetPrivateField<RectTransform>(phone, "screenContent");
             Assert.IsNotNull(screenContent);
-            Transform lockedCard = FindDescendant(screenContent, "MapLockedCard");
-            Assert.IsNotNull(lockedCard, "Mapa debe mostrar MapLockedCard cuando la ciudad está bloqueada");
+            Transform lockedCard = FindDescendant(screenContent, "MapPreviewBanner");
+            Assert.IsNotNull(lockedCard, "Mapa debe avisar que es una vista previa cuando la ciudad está bloqueada");
         }
 
         private static Transform FindDescendant(Transform root, string exactName)

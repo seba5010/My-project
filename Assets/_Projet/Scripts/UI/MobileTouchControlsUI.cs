@@ -14,6 +14,7 @@ namespace VillaDelChef.UI
     /// 3. Sistema de versatilidad de reposicionamiento libre (mover el pad donde el usuario quiera con persistencia).
     /// 4. Control dinámico de opacidad/transparencia y modo flotante vs fijo.
     /// 5. En PC (escritorio), este componente y sus opciones se desactivan automáticamente.
+    /// 6. En el celular se esconden al usar un teclado o un mando y vuelven al tocar la pantalla (<see cref="EntradaActual"/>).
     /// </summary>
     public class MobileTouchControlsUI : MonoBehaviour
     {
@@ -107,8 +108,32 @@ namespace VillaDelChef.UI
             ResetJoystickState();
         }
 
+        private bool escondidos;
+
+        /// <summary>
+        /// El joystick y el botón de acción se esconden al construir, porque el pie de la pantalla es de la barra de muebles,
+        /// y mientras se juegue con teclado o mando.
+        /// </summary>
+        private void EsconderSiNoHacenFalta()
+        {
+            var build = VillaDelChef.Building.BuildManager.Instance;
+            bool hide = !isEditMode && ((build != null && build.isBuildMode) || !EntradaActual.EsPantalla);
+            if (hide == escondidos) return;
+            escondidos = hide;
+            if (hide) ResetJoystickState();
+            foreach (CanvasGroup group in new[] { joystickCanvasGroup, actionButtonCanvasGroup })
+            {
+                if (group == null) continue;
+                group.alpha = hide ? 0f : currentOpacity;
+                group.blocksRaycasts = !hide;
+                group.interactable = !hide;
+            }
+            if (floatingTouchAreaGO != null && floatingTouchAreaGO.TryGetComponent(out Image area)) area.raycastTarget = !hide;
+        }
+
         private void Update()
         {
+            EsconderSiNoHacenFalta();
             if (UIInputFocusGuard.BlocksWorldMovementAndCamera &&
                 (inputVector.sqrMagnitude > 0f || (joystickKnob != null && joystickKnob.anchoredPosition.sqrMagnitude > 0f)))
             {
@@ -371,8 +396,9 @@ namespace VillaDelChef.UI
         public void SetOpacity(float alpha, bool save = true)
         {
             currentOpacity = Mathf.Clamp(alpha, 0.20f, 1.0f);
-            if (joystickCanvasGroup != null) joystickCanvasGroup.alpha = currentOpacity;
-            if (actionButtonCanvasGroup != null) actionButtonCanvasGroup.alpha = currentOpacity;
+            float targetAlpha = (escondidos && !isEditMode) ? 0f : currentOpacity;
+            if (joystickCanvasGroup != null) joystickCanvasGroup.alpha = targetAlpha;
+            if (actionButtonCanvasGroup != null) actionButtonCanvasGroup.alpha = targetAlpha;
 
             if (save)
             {

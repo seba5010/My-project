@@ -1,23 +1,45 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VillaDelChef.Characters;
+using VillaDelChef.Cooking;
 using VillaDelChef.Core;
+using VillaDelChef.Customers;
 using VillaDelChef.Economy;
 using VillaDelChef.Inventory;
 using VillaDelChef.Phone;
 using VillaDelChef.Progression;
+using VillaDelChef.Restaurant;
 using VillaDelChef.Save;
+using VillaDelChef.ScriptableObjects;
+using VillaDelChef.UI;
 
 namespace VillaDelChef.Managers
 {
     public enum TutorialStep
     {
-        HarvestFirstCrop = 0,
-        CookFirstDish = 1,
-        ServeCustomer = 2,
-        ExplainMarketAndFarming = 3,
-        ExplainQuestsAndFinish = 4,
-        Completed = 5
+        Bienvenida = 0,
+        Moverse = 1,
+        AbrirRestaurante = 2,
+        TomarPedido = 3,
+        CookFirstDish = 4,
+        RetirarPlato = 5,
+        ServeCustomer = 6,
+        CobrarCuenta = 7,
+        ComprarIngredientes = 8,
+        ExplainQuestsAndFinish = 9,
+        Completed = 10
+    }
+
+    public struct EstadoServicio
+    {
+        public bool abierto;
+        public bool clienteEsperaPedido;
+        public bool clienteEsperaPlato;
+        public bool platoCocinando;
+        public bool platoListoOQuemado;
+        public bool llevaPlato;
+        public bool comiendoOPidiendoCuenta;
     }
 
     public class TutorialManager : MonoBehaviour
@@ -36,13 +58,19 @@ namespace VillaDelChef.Managers
             private set => _instance = value;
         }
 
-        public TutorialStep currentStep = TutorialStep.HarvestFirstCrop;
+        public const int CurrentTutorialVersion = 2;
+        public const int TutorialCompletionRewardCoins = 15000;
+        public const float RequiredWalkDistance = 2f;
+        public const float MaxWalkStepDelta = 1f;
+        public const float ServiceEvalInterval = 0.2f;
+        public const string MentorName = "Don Mateo";
+
+        public TutorialStep currentStep = TutorialStep.Bienvenida;
         public bool isTutorialActive = true;
 
-        // Pausa de lectura (partida del dueño 2026-12-24): mientras el cartel de un paso nuevo espera
-        // Siguiente, la paciencia de los clientes, el reloj y la llegada de clientes quedan detenidos.
         private int awaitingAcknowledgeStep = -1;
         private int lastAcknowledgedStep = -1;
+        private int highestCelebratedStep = 0;
 
         /// <summary>True mientras el tutorial sigue en curso (sin completar ni saltar).</summary>
         public static bool IsTutorialInProgress
@@ -54,41 +82,49 @@ namespace VillaDelChef.Managers
             }
         }
 
-        /// <summary>True mientras el cartel de un paso nuevo del tutorial espera que el jugador pulse Siguiente.</summary>
+        /// <summary>True mientras el cartel de Bienvenida o del paso final espera confirmación.</summary>
         public static bool IsAwaitingAcknowledge
         {
             get
             {
                 var tm = _instance;
                 if (tm == null || !tm.isTutorialActive || tm.currentStep >= TutorialStep.Completed) return false;
+                if (tm.currentStep != TutorialStep.Bienvenida && tm.currentStep != TutorialStep.ExplainQuestsAndFinish) return false;
                 if (tm.awaitingAcknowledgeStep != (int)tm.currentStep) return false;
-                return VillaDelChef.UI.TutorialUI.IsPanelShowing;
+                return TutorialUI.IsPanelShowing;
             }
         }
 
-        /// <summary>Marca como leído el cartel actual y reanuda el tiempo del juego.</summary>
+        /// <summary>Marca como leído el cartel actual y reanuda el flujo.</summary>
         public void AcknowledgeCurrentStep()
         {
             lastAcknowledgedStep = (int)currentStep;
             awaitingAcknowledgeStep = -1;
         }
 
-        // Nombre provisional heredado, pendiente de confirmación del propietario.
-        public const string MentorName = "Don Mateo";
-        public const string HarvestCropMessage = "¡Bienvenido a Villa del Chef! Comencemos cosechando tu primer ingrediente fresco en la parcela de cultivo.";
-        public const string HarvestPhoneShopMessage = "Abre el teléfono en la pestaña de la esquina inferior derecha y compra en la app Tienda. Directo llega al instante; Paquete tarda 2 minutos y retíralo en la app Paquetes.";
-
-        /// <summary>
-        /// LANZ2: mensaje del paso 0 según el huerto. Sin exp_crops se guía a comprar por
-        /// teléfono; con el huerto desbloqueado se mantiene el texto de cosecha original.
-        /// </summary>
-        public static string GetHarvestStepMessage(bool cropsExpansionUnlocked)
-        {
-            return cropsExpansionUnlocked ? HarvestCropMessage : HarvestPhoneShopMessage;
-        }
-
         public event Action<TutorialStep, string> OnTutorialStepChanged;
+        public event Action<TutorialStep> OnStepCelebrated;
         public event Action OnTutorialFinished;
+
+        private bool eventsRegistered;
+        private RestaurantOperatingManager subscribedOperatingManager;
+        private bool shopBaselineCaptured;
+        private bool shopStockBaselineCaptured;
+        private bool pendingShopInventoryCheck;
+        private readonly HashSet<string> baselineDeliveredOrderIds = new HashSet<string>(StringComparer.Ordinal);
+        private readonly HashSet<PhoneShopOrder> baselineDeliveredOrders = new HashSet<PhoneShopOrder>();
+        private readonly Dictionary<string, int> baselineStockByNormalizedId = new Dictionary<string, int>(StringComparer.Ordinal);
+
+        private float walkedDistance;
+        private bool hasLastPlayerPos;
+        private Vector3 lastPlayerPos;
+        private float nextServiceEvalTime;
+        private bool servedCustomerSatisfied;
+        private TipoEntrada lastInputType;
+        private bool hasLastInputType;
+        private TutorialStep? lastEmittedStep;
+        private string lastEmittedMessage;
+        private bool giftedForCurrentOrder;
 
         private void Awake()
         {
@@ -105,15 +141,29 @@ namespace VillaDelChef.Managers
 
         private void Start()
         {
-            // La partida guardada es la autoridad: PlayerPrefs pertenece al dispositivo,
-            // no a una partida. Una nueva partida nunca debe heredar el tutorial anterior.
             var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
             if (save != null)
             {
-                currentStep = save.tutorialCompleted
-                    ? TutorialStep.Completed
-                    : (TutorialStep)Mathf.Clamp(save.tutorialStep, 0, (int)TutorialStep.Completed);
-                isTutorialActive = currentStep != TutorialStep.Completed;
+                if (save.tutorialCompleted)
+                {
+                    currentStep = TutorialStep.Completed;
+                    isTutorialActive = false;
+                }
+                else if (save.tutorialVersion < CurrentTutorialVersion)
+                {
+                    // Partida a medio tutorial de versión anterior: reinicia en Bienvenida y actualiza versión.
+                    currentStep = TutorialStep.Bienvenida;
+                    save.tutorialStep = (int)TutorialStep.Bienvenida;
+                    save.tutorialVersion = CurrentTutorialVersion;
+                    SaveManager.Instance.SaveGame();
+                    isTutorialActive = true;
+                }
+                else
+                {
+                    currentStep = (TutorialStep)Mathf.Clamp(save.tutorialStep, 0, (int)TutorialStep.Completed);
+                    isTutorialActive = currentStep != TutorialStep.Completed;
+                }
+
                 int expectedFlag = isTutorialActive ? 0 : 1;
                 if (!SaveManager.InMemoryFirstSession && PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) != expectedFlag)
                 {
@@ -128,40 +178,68 @@ namespace VillaDelChef.Managers
             }
 
             if (!isTutorialActive) return;
-            if (currentStep == TutorialStep.HarvestFirstCrop)
+
+            highestCelebratedStep = (int)currentStep;
+            if (currentStep == TutorialStep.ComprarIngredientes)
             {
-                CaptureStep0Baseline(save);
+                CapturePhoneShopBaseline(save);
             }
-            TutorialStep resolvedStep = ResolveEffectiveStep(currentStep);
-            if (resolvedStep != currentStep)
+            else if (currentStep >= TutorialStep.AbrirRestaurante && currentStep <= TutorialStep.CobrarCuenta)
             {
-                currentStep = resolvedStep;
-                SaveProgress();
+                TutorialStep evaluated = PasoDelServicio(ReadWorldServiceState());
+                if (evaluated != currentStep)
+                {
+                    currentStep = evaluated;
+                    SaveProgress();
+                }
             }
+
             RegisterEvents();
             TriggerCurrentStepMessage();
         }
 
-        private bool eventsRegistered;
-        private bool cookedDishBeforeStep;
-        private bool servedCustomerBeforeStep;
-        private RestaurantOperatingManager subscribedOperatingManager;
-        private bool step0BaselineCaptured;
-        private bool step0StockBaselineCaptured;
-        private bool pendingStep0InventoryCheck;
-        private readonly HashSet<string> baselineDeliveredOrderIds = new HashSet<string>(StringComparer.Ordinal);
-        private readonly HashSet<PhoneShopOrder> baselineDeliveredOrders = new HashSet<PhoneShopOrder>();
-        private readonly Dictionary<string, int> baselineStockByNormalizedId = new Dictionary<string, int>(StringComparer.Ordinal);
-
         private void Update()
         {
-            if (pendingStep0InventoryCheck && isTutorialActive && currentStep == TutorialStep.HarvestFirstCrop)
+            if (!isTutorialActive || currentStep >= TutorialStep.Completed) return;
+
+            TipoEntrada currentInput = EntradaActual.Tipo;
+            if (!hasLastInputType || currentInput != lastInputType)
             {
-                if (InventoryManager.Instance != null)
+                lastInputType = currentInput;
+                hasLastInputType = true;
+                TriggerCurrentStepMessage();
+            }
+
+            if (currentStep == TutorialStep.Moverse)
+            {
+                var player = PlayerController.Instance;
+                if (player != null)
                 {
-                    pendingStep0InventoryCheck = false;
-                    TryCompletePhonePurchaseStepFromStock();
+                    if (AccumulateWalkDistance(player.transform.position))
+                    {
+                        AdvanceStep(TutorialStep.AbrirRestaurante);
+                        return;
+                    }
                 }
+            }
+
+            if (currentStep >= TutorialStep.AbrirRestaurante && currentStep <= TutorialStep.CobrarCuenta)
+            {
+                if (Time.unscaledTime >= nextServiceEvalTime)
+                {
+                    nextServiceEvalTime = Time.unscaledTime + ServiceEvalInterval;
+                    EvaluateServiceProgress();
+                }
+            }
+
+            if (currentStep == TutorialStep.ComprarIngredientes)
+            {
+                if (pendingShopInventoryCheck && InventoryManager.Instance != null)
+                {
+                    pendingShopInventoryCheck = false;
+                    if (TryCompletePhonePurchaseStepFromStock()) return;
+                }
+                TriggerCurrentStepMessage();
             }
         }
 
@@ -179,11 +257,9 @@ namespace VillaDelChef.Managers
         {
             if (!eventsRegistered)
             {
-                GameEvents.OnCropHarvested += HandleCropHarvested;
                 GameEvents.OnPhoneShopDelivered += HandlePhoneShopDelivered;
                 GameEvents.OnCookingStarted += HandleCookingStarted;
                 GameEvents.OnDishBurnt += HandleDishBurnt;
-                // Se avanza al cobrar, no solo al entregar el plato.
                 GameEvents.OnCustomerServed += HandleCustomerServed;
                 eventsRegistered = true;
             }
@@ -208,69 +284,230 @@ namespace VillaDelChef.Managers
 
         private void HandleOperatingStateChanged(bool _)
         {
-            if (!isTutorialActive || currentStep != TutorialStep.ServeCustomer) return;
-            TriggerCurrentStepMessage();
+            if (!isTutorialActive) return;
+            if (currentStep >= TutorialStep.AbrirRestaurante && currentStep <= TutorialStep.CobrarCuenta)
+            {
+                EvaluateServiceProgress();
+            }
         }
 
         private void HandleDishBurnt(object _)
         {
             if (!isTutorialActive) return;
-            if (currentStep != TutorialStep.CookFirstDish && currentStep != TutorialStep.ServeCustomer) return;
+            if (currentStep >= TutorialStep.AbrirRestaurante && currentStep <= TutorialStep.CobrarCuenta)
+            {
+                giftedForCurrentOrder = false;
+                EvaluateServiceProgress();
+            }
+        }
+
+        private void HandlePhoneShopDelivered(string itemID, int quantity)
+        {
+            if (quantity > 0 && ShouldAdvanceAfterPhonePurchase(currentStep, isTutorialActive) &&
+                InventoryManager.Instance != null && InventoryManager.Instance.GetItemCount(itemID) > 0)
+            {
+                AdvanceStep(TutorialStep.ExplainQuestsAndFinish);
+            }
+        }
+
+        private void HandleCookingStarted(object station, RecipeSO recipe)
+        {
+            if (!isTutorialActive || !ProducesDish(recipe)) return;
+            if (currentStep >= TutorialStep.AbrirRestaurante && currentStep <= TutorialStep.CobrarCuenta)
+            {
+                EvaluateServiceProgress();
+            }
+        }
+
+        private void HandleCustomerServed(object customer, bool satisfied)
+        {
+            if (!isTutorialActive || !satisfied) return;
+            if (ShouldAdvanceAfterPaidService(currentStep, isTutorialActive, satisfied))
+            {
+                servedCustomerSatisfied = true;
+                AdvanceStep(TutorialStep.ComprarIngredientes);
+            }
+        }
+
+        /// <summary>Acumula desplazamiento del jugador; ignora teletransportes mayores a 1 unidad.</summary>
+        public bool AccumulateWalkDistance(Vector3 currentPos)
+        {
+            if (!hasLastPlayerPos)
+            {
+                lastPlayerPos = currentPos;
+                hasLastPlayerPos = true;
+                return false;
+            }
+
+            float delta = Vector3.Distance(currentPos, lastPlayerPos);
+            lastPlayerPos = currentPos;
+            if (delta > 0f && delta <= MaxWalkStepDelta)
+            {
+                walkedDistance += delta;
+            }
+            return walkedDistance >= RequiredWalkDistance;
+        }
+
+        public void ResetWalkTracking()
+        {
+            walkedDistance = 0f;
+            hasLastPlayerPos = false;
+        }
+
+        /// <summary>Función pura que determina el paso de servicio (2..7) a partir del estado del mundo.</summary>
+        public static TutorialStep PasoDelServicio(EstadoServicio e)
+        {
+            if (!e.abierto) return TutorialStep.AbrirRestaurante;
+            if (e.comiendoOPidiendoCuenta) return TutorialStep.CobrarCuenta;
+            if (e.llevaPlato) return TutorialStep.ServeCustomer;
+            if (!e.clienteEsperaPlato) return TutorialStep.TomarPedido;
+            if (e.platoCocinando || e.platoListoOQuemado) return TutorialStep.RetirarPlato;
+            return TutorialStep.CookFirstDish;
+        }
+
+        private EstadoServicio ReadWorldServiceState()
+        {
+            var operating = RestaurantOperatingManager.Instance;
+            bool isOpen = operating != null &&
+                (operating.State == RestaurantOperatingState.Open || operating.State == RestaurantOperatingState.Opening);
+
+            bool waitingOrder = false;
+            bool waitingFood = false;
+            bool eatingOrBill = false;
+            var cm = CustomerManager.Instance;
+            if (cm != null && cm.activeCustomers != null)
+            {
+                for (int i = 0; i < cm.activeCustomers.Count; i++)
+                {
+                    var c = cm.activeCustomers[i];
+                    if (c == null || !c.isActiveAndEnabled) continue;
+                    if (c.currentState == CustomerState.WaitingForOrderTaking) waitingOrder = true;
+                    else if (c.currentState == CustomerState.WaitingForFood) waitingFood = true;
+                    else if (c.currentState == CustomerState.Eating || c.currentState == CustomerState.Paying ||
+                             c.Bill == CustomerController.BillStage.Waiting || c.Bill == CustomerController.BillStage.Writing)
+                    {
+                        eatingOrBill = true;
+                    }
+                }
+            }
+
+            bool cooking = false;
+            bool readyOrBurnt = false;
+            var stations = CookingStation.allActiveStations;
+            if (stations != null)
+            {
+                for (int i = 0; i < stations.Count; i++)
+                {
+                    var st = stations[i];
+                    if (st == null || !st.isActiveAndEnabled) continue;
+                    if ((st.State == StationState.Preparing || st.State == StationState.Cooking) && ProducesDish(st.DisplayRecipe))
+                        cooking = true;
+                    else if ((st.State == StationState.DishReady && ProducesDish(st.DisplayRecipe)) || st.State == StationState.Burnt)
+                        readyOrBurnt = true;
+                }
+            }
+
+            bool carrying = false;
+            var actor = KitchenActor.DefaultActor;
+            if (actor != null && actor.CarriedDish != null) carrying = true;
+            else if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.readyDishes.Count > 0) carrying = true;
+
+            return new EstadoServicio
+            {
+                abierto = isOpen,
+                clienteEsperaPedido = waitingOrder,
+                clienteEsperaPlato = waitingFood,
+                platoCocinando = cooking,
+                platoListoOQuemado = readyOrBurnt,
+                llevaPlato = carrying,
+                comiendoOPidiendoCuenta = eatingOrBill
+            };
+        }
+
+        private void EvaluateServiceProgress()
+        {
+            if (servedCustomerSatisfied) return;
+            TutorialStep target = PasoDelServicio(ReadWorldServiceState());
+            if (target == TutorialStep.CookFirstDish)
+            {
+                TryGiftMissingIngredientsForCurrentOrder();
+            }
+
+            if (target != currentStep)
+            {
+                bool forwardNew = (int)target > highestCelebratedStep;
+                if (forwardNew)
+                {
+                    highestCelebratedStep = (int)target;
+                    OnStepCelebrated?.Invoke(currentStep);
+                }
+                currentStep = target;
+                SaveProgress();
+            }
             TriggerCurrentStepMessage();
         }
 
-        private void HandleCropHarvested(object plot, VillaDelChef.ScriptableObjects.CropSO crop, int amount)
+        /// <summary>Regala al inventario solo los ingredientes faltantes para preparar un plato de la receta dada.</summary>
+        public static int RegalarIngredientesFaltantes(RecipeSO recipe, InventoryManager inventory)
         {
-            if (isTutorialActive && currentStep == TutorialStep.HarvestFirstCrop)
-                AdvanceStep(TutorialStep.CookFirstDish);
+            if (recipe == null || recipe.requiredIngredients == null || inventory == null) return 0;
+            int totalAdded = 0;
+            for (int i = 0; i < recipe.requiredIngredients.Count; i++)
+            {
+                var req = recipe.requiredIngredients[i];
+                if (req == null || req.ingredient == null || req.amount <= 0) continue;
+                int have = inventory.GetItemCount(req.ingredient.ingredientID);
+                int missing = req.amount - have;
+                if (missing > 0 && inventory.AddItem(req.ingredient.ingredientID, missing, out int added))
+                {
+                    totalAdded += added;
+                }
+            }
+            return totalAdded;
         }
 
-        // Un pedido en camino no cuenta, aunque ya haya existencias de ese producto.
-        private void HandlePhoneShopDelivered(string itemID, int quantity)
+        private void TryGiftMissingIngredientsForCurrentOrder()
         {
-            if (quantity > 0 && ShouldAdvanceAfterPhonePurchase(currentStep, isTutorialActive, QuestManager.IsCropsExpansionUnlocked()) &&
-                InventoryManager.Instance != null && InventoryManager.Instance.GetItemCount(itemID) > 0)
-                AdvanceStep(TutorialStep.CookFirstDish);
+            if (giftedForCurrentOrder) return;
+            var inv = InventoryManager.Instance;
+            if (inv == null) return;
+            RecipeSO recipe = GetActiveCustomerRecipe();
+            if (recipe == null) return;
+            if (inv.HasIngredients(recipe.requiredIngredients)) return;
+
+            int added = RegalarIngredientesFaltantes(recipe, inv);
+            if (added > 0)
+            {
+                giftedForCurrentOrder = true;
+                HUDController.NotifyPlayer("Te presto lo que falta. ¡Otra vez!", 4f);
+            }
         }
 
-        private void HandleCookingStarted(object station, VillaDelChef.ScriptableObjects.RecipeSO recipe)
-        {
-            if (!isTutorialActive || !ProducesDish(recipe)) return;
-            if (currentStep == TutorialStep.CookFirstDish)
-                AdvanceStep(TutorialStep.ServeCustomer);
-            else if (currentStep < TutorialStep.CookFirstDish)
-                cookedDishBeforeStep = true;
-        }
-
-        public static bool ProducesDish(VillaDelChef.ScriptableObjects.RecipeSO recipe)
+        public static bool ProducesDish(RecipeSO recipe)
         {
             return recipe != null && recipe.outputIngredient == null;
         }
 
         public static bool ShouldAdvanceAfterPaidService(TutorialStep step, bool active, bool satisfied)
         {
-            return active && step == TutorialStep.ServeCustomer && satisfied;
+            return active && step >= TutorialStep.AbrirRestaurante && step <= TutorialStep.CobrarCuenta && satisfied;
         }
 
-        /// <summary>
-        /// LANZ2: decide si una compra del teléfono cumple el paso 0. Solo aplica mientras
-        /// el huerto siga bloqueado; con exp_crops desbloqueado el paso exige cosechar.
-        /// </summary>
-        public static bool ShouldAdvanceAfterPhonePurchase(TutorialStep step, bool active, bool cropsExpansionUnlocked)
+        public static bool ShouldAdvanceAfterPhonePurchase(TutorialStep step, bool active)
         {
-            return active && step == TutorialStep.HarvestFirstCrop && !cropsExpansionUnlocked;
+            return active && step == TutorialStep.ComprarIngredientes;
         }
 
         /// <summary>
-        /// Toma un marcador de órdenes entregadas y stock al iniciar el paso 0,
-        /// para no contar órdenes antiguas ni el pack inicial.
+        /// Toma marcador de órdenes entregadas y stock al entrar al paso ComprarIngredientes,
+        /// para no contar órdenes antiguas ni el paquete inicial.
         /// </summary>
-        private void CaptureStep0Baseline(SaveData save)
+        public void CapturePhoneShopBaseline(SaveData save)
         {
             baselineDeliveredOrderIds.Clear();
             baselineDeliveredOrders.Clear();
             baselineStockByNormalizedId.Clear();
-            step0BaselineCaptured = true;
+            shopBaselineCaptured = true;
 
             if (save != null && save.phoneShopOrders != null)
             {
@@ -286,16 +523,16 @@ namespace VillaDelChef.Managers
                 }
             }
 
-            CaptureStep0StockBaseline(InventoryManager.Instance);
+            CapturePhoneShopStockBaseline(InventoryManager.Instance);
         }
 
-        private void CaptureStep0StockBaseline(InventoryManager inv)
+        private void CapturePhoneShopStockBaseline(InventoryManager inv)
         {
             baselineStockByNormalizedId.Clear();
             if (inv == null)
             {
-                step0StockBaselineCaptured = false;
-                pendingStep0InventoryCheck = true;
+                shopStockBaselineCaptured = false;
+                pendingShopInventoryCheck = true;
                 return;
             }
 
@@ -307,8 +544,8 @@ namespace VillaDelChef.Managers
                 baselineStockByNormalizedId.TryGetValue(key, out int existing);
                 baselineStockByNormalizedId[key] = existing + pair.Value;
             }
-            step0StockBaselineCaptured = true;
-            pendingStep0InventoryCheck = false;
+            shopStockBaselineCaptured = true;
+            pendingShopInventoryCheck = false;
         }
 
         private bool IsBaselineDeliveredOrder(PhoneShopOrder order)
@@ -319,8 +556,8 @@ namespace VillaDelChef.Managers
         }
 
         /// <summary>
-        /// Detecta si el jugador recibió una compra de la tienda del teléfono DURANTE el tutorial
-        /// y aún tiene el stock correspondiente por encima del marcador inicial.
+        /// Detecta si el jugador recibió una compra de la tienda del teléfono durante ComprarIngredientes
+        /// y aún tiene el stock correspondiente por encima del marcador tomado al entrar al paso.
         /// </summary>
         public static bool HasDeliveredPhonePurchaseWithStock()
         {
@@ -329,8 +566,7 @@ namespace VillaDelChef.Managers
 
         private bool HasDeliveredPhonePurchaseWithStockForSession()
         {
-            if (QuestManager.IsCropsExpansionUnlocked()) return false;
-            if (!step0BaselineCaptured) return false;
+            if (!shopBaselineCaptured) return false;
             var inv = InventoryManager.Instance;
             var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
             if (inv == null || save == null || save.phoneShopOrders == null) return false;
@@ -349,7 +585,7 @@ namespace VillaDelChef.Managers
 
                 string normKey = InventoryManager.NormalizeItemID(order.itemID);
                 int baselineStock = 0;
-                if (step0StockBaselineCaptured && !string.IsNullOrEmpty(normKey))
+                if (shopStockBaselineCaptured && !string.IsNullOrEmpty(normKey))
                 {
                     baselineStockByNormalizedId.TryGetValue(normKey, out baselineStock);
                 }
@@ -361,28 +597,19 @@ namespace VillaDelChef.Managers
                 }
             }
 
-            if (!step0StockBaselineCaptured)
+            if (!shopStockBaselineCaptured)
             {
-                CaptureStep0StockBaseline(inv);
+                CapturePhoneShopStockBaseline(inv);
             }
             return false;
         }
 
         public bool TryCompletePhonePurchaseStepFromStock()
         {
-            if (!isTutorialActive || currentStep != TutorialStep.HarvestFirstCrop) return false;
+            if (!isTutorialActive || currentStep != TutorialStep.ComprarIngredientes) return false;
             if (!HasDeliveredPhonePurchaseWithStockForSession()) return false;
-            AdvanceStep(TutorialStep.CookFirstDish);
+            AdvanceStep(TutorialStep.ExplainQuestsAndFinish);
             return true;
-        }
-
-        private void HandleCustomerServed(object customer, bool satisfied)
-        {
-            if (!isTutorialActive || !satisfied) return;
-            if (ShouldAdvanceAfterPaidService(currentStep, isTutorialActive, satisfied))
-                AdvanceStep(TutorialStep.ExplainMarketAndFarming);
-            else if (currentStep < TutorialStep.ServeCustomer)
-                servedCustomerBeforeStep = true;
         }
 
         private void OnDestroy()
@@ -390,7 +617,6 @@ namespace VillaDelChef.Managers
             UnsubscribeOperatingManager();
             if (eventsRegistered)
             {
-                GameEvents.OnCropHarvested -= HandleCropHarvested;
                 GameEvents.OnPhoneShopDelivered -= HandlePhoneShopDelivered;
                 GameEvents.OnCookingStarted -= HandleCookingStarted;
                 GameEvents.OnDishBurnt -= HandleDishBurnt;
@@ -404,7 +630,25 @@ namespace VillaDelChef.Managers
         {
             if (nextStep <= currentStep) return;
             isTutorialActive = true;
-            currentStep = ResolveEffectiveStep(nextStep);
+
+            if ((int)nextStep > highestCelebratedStep)
+            {
+                highestCelebratedStep = (int)nextStep;
+                if (currentStep > TutorialStep.Bienvenida)
+                {
+                    OnStepCelebrated?.Invoke(currentStep);
+                }
+            }
+
+            currentStep = nextStep;
+            if (currentStep == TutorialStep.Moverse)
+            {
+                ResetWalkTracking();
+            }
+            else if (currentStep == TutorialStep.ComprarIngredientes)
+            {
+                CapturePhoneShopBaseline(SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null);
+            }
 
             if (currentStep >= TutorialStep.Completed)
             {
@@ -417,82 +661,11 @@ namespace VillaDelChef.Managers
             }
         }
 
-        private TutorialStep ResolveEffectiveStep(TutorialStep step)
-        {
-            if (step == TutorialStep.HarvestFirstCrop && HasDeliveredPhonePurchaseWithStock())
-            {
-                step = TutorialStep.CookFirstDish;
-            }
-            if (step == TutorialStep.CookFirstDish &&
-                (cookedDishBeforeStep || HasActiveOrReadyDishOnStation()))
-            {
-                step = TutorialStep.ServeCustomer;
-            }
-            if (step == TutorialStep.ServeCustomer && servedCustomerBeforeStep)
-            {
-                step = TutorialStep.ExplainMarketAndFarming;
-            }
-            return step;
-        }
-
-        private static bool HasActiveOrReadyDishOnStation()
-        {
-            var stations = VillaDelChef.Cooking.CookingStation.allActiveStations;
-            if (stations == null) return false;
-            for (int i = 0; i < stations.Count; i++)
-            {
-                var station = stations[i];
-                if (station == null) continue;
-                if ((station.State == VillaDelChef.Cooking.StationState.Cooking ||
-                     station.State == VillaDelChef.Cooking.StationState.Preparing ||
-                     station.State == VillaDelChef.Cooking.StationState.DishReady) &&
-                    ProducesDish(station.DisplayRecipe))
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        private static bool HasBurntDishOnStation()
-        {
-            var stations = VillaDelChef.Cooking.CookingStation.allActiveStations;
-            if (stations == null) return false;
-            for (int i = 0; i < stations.Count; i++)
-            {
-                var station = stations[i];
-                if (station != null && station.State == VillaDelChef.Cooking.StationState.Burnt)
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        private static string GetBurntDishMessage(bool isMobile)
-        {
-            bool cityAllowed = CityAccessConfig.IsCityAccessAllowed(out _);
-            if (isMobile)
-            {
-                return cityAllowed
-                    ? "¡Se quemó el plato! Limpia la estación tocándola y puedes cocinar otro. Si te faltan ingredientes, consíguelos en la parcela, los puestos de la villa o la tienda del teléfono."
-                    : "¡Se quemó el plato! Limpia la estación tocándola y puedes cocinar otro. Si te faltan ingredientes, abre la tienda del teléfono en la pestaña de la esquina inferior derecha.";
-            }
-            return cityAllowed
-                ? "¡Se quemó el plato! Limpia la estación con clic o E y puedes cocinar otro. Si te faltan ingredientes, consíguelos en la parcela, los puestos de la villa o la tienda del teléfono."
-                : "¡Se quemó el plato! Limpia la estación con clic o E y puedes cocinar otro. Si te faltan ingredientes, abre la tienda del teléfono con P o en la esquina inferior derecha.";
-        }
-
         public void NextStepFromButton()
         {
             if (!isTutorialActive) return;
+            if (currentStep != TutorialStep.Bienvenida && currentStep != TutorialStep.ExplainQuestsAndFinish) return;
             AcknowledgeCurrentStep();
-            if (currentStep == TutorialStep.ServeCustomer)
-            {
-                // Siguiente recuerda la guía, solo el cobro satisfactorio acredita el servicio.
-                TriggerCurrentStepMessage();
-                return;
-            }
             if (currentStep < TutorialStep.Completed)
             {
                 AdvanceStep(currentStep + 1);
@@ -514,49 +687,187 @@ namespace VillaDelChef.Managers
             if (enabled && gameObject.activeInHierarchy) SubscribeOperatingManager();
 
             string message = GetMessageForStep(currentStep);
-            if (currentStep < TutorialStep.Completed && lastAcknowledgedStep != (int)currentStep)
+            if ((currentStep == TutorialStep.Bienvenida || currentStep == TutorialStep.ExplainQuestsAndFinish) &&
+                lastAcknowledgedStep != (int)currentStep)
             {
                 awaitingAcknowledgeStep = (int)currentStep;
             }
+            else
+            {
+                awaitingAcknowledgeStep = -1;
+            }
+
+            if (lastEmittedStep == currentStep && string.Equals(lastEmittedMessage, message, StringComparison.Ordinal))
+            {
+                return;
+            }
+
+            lastEmittedStep = currentStep;
+            lastEmittedMessage = message;
             OnTutorialStepChanged?.Invoke(currentStep, message);
         }
 
-        /// <summary>Mensaje canónico del paso, usado por TutorialUI y las pruebas.</summary>
+        private static RecipeSO GetActiveCustomerRecipe()
+        {
+            var cm = CustomerManager.Instance;
+            if (cm != null && cm.activeCustomers != null)
+            {
+                for (int i = 0; i < cm.activeCustomers.Count; i++)
+                {
+                    var c = cm.activeCustomers[i];
+                    if (c != null && c.isActiveAndEnabled && c.orderedDish != null)
+                    {
+                        return c.orderedDish;
+                    }
+                }
+            }
+            return RecipeManager.Instance != null ? RecipeManager.Instance.GetRecipeByID("rec_ensalada_chilena") : null;
+        }
+
+        private static string ResolveStationDisplayName(RecipeSO recipe)
+        {
+            StationType targetType = recipe != null ? recipe.requiredStation : StationType.Cocina;
+            var stations = CookingStation.allActiveStations;
+            if (stations != null)
+            {
+                for (int i = 0; i < stations.Count; i++)
+                {
+                    var st = stations[i];
+                    if (st != null && st.isActiveAndEnabled && ProductionProfiles.CanCook(st.stationType, targetType))
+                    {
+                        if (st.stationData != null && !string.IsNullOrWhiteSpace(st.stationData.stationName))
+                            return st.stationData.stationName;
+                    }
+                }
+            }
+            return targetType == StationType.Cocina ? "Cocina a Gas" : targetType.ToString();
+        }
+
+        /// <summary>Mensaje canónico del paso según EntradaActual.Tipo y el estado actual del mundo.</summary>
         public string GetMessageForStep(TutorialStep step)
         {
-            bool isMobile = VillaDelChef.UI.MobileTouchControlsUI.IsMobilePlatform();
+            TipoEntrada entrada = EntradaActual.Tipo;
             switch (step)
             {
-                case TutorialStep.HarvestFirstCrop:
-                    return GetHarvestStepMessage(QuestManager.IsCropsExpansionUnlocked());
+                case TutorialStep.Bienvenida:
+                    return $"¡Hola, chef! Soy {MentorName}. Hoy atendemos juntos a tu primer cliente.";
+
+                case TutorialStep.Moverse:
+                {
+                    var touchControls = MobileTouchControlsUI.Instance;
+                    bool touchJoystickVisible = touchControls != null && touchControls.isActiveAndEnabled &&
+                        MobileTouchControlsUI.IsMobilePlatform();
+                    if (entrada == TipoEntrada.Pantalla && touchJoystickVisible)
+                        return "Desliza el círculo de la izquierda para caminar.";
+                    if (entrada == TipoEntrada.Mando)
+                        return "Camina con la palanca izquierda.";
+                    return "Camina con W, A, S, D o con las flechas.";
+                }
+
+                case TutorialStep.AbrirRestaurante:
+                    return entrada == TipoEntrada.Teclado
+                        ? "Abre el restaurante: haz clic en CERRADO, arriba."
+                        : "Abre el restaurante: toca CERRADO, arriba.";
+
+                case TutorialStep.TomarPedido:
+                {
+                    bool readyForOrder = false;
+                    var cm = CustomerManager.Instance;
+                    if (cm != null && cm.activeCustomers != null)
+                    {
+                        for (int i = 0; i < cm.activeCustomers.Count; i++)
+                        {
+                            var c = cm.activeCustomers[i];
+                            if (c != null && c.isActiveAndEnabled && c.currentState == CustomerState.WaitingForOrderTaking)
+                            {
+                                readyForOrder = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (!readyForOrder)
+                        return "Ya viene tu primer cliente. Espéralo en el comedor.";
+                    return entrada == TipoEntrada.Teclado
+                        ? "¡Ya está listo para pedir! Acércate y pulsa E, o haz clic en él."
+                        : "¡Ya está listo para pedir! Toca al cliente para anotar su pedido.";
+                }
+
                 case TutorialStep.CookFirstDish:
-                    if (HasBurntDishOnStation())
-                        return GetBurntDishMessage(isMobile);
-                    return isMobile
-                        ? "¡Excelente! Ahora toca la Cocina a Gas (o usa el joystick y el botón de acción) para preparar tu primer platillo."
-                        : "¡Excelente! Ahora haz clic en la Cocina a Gas (o acércate con W, A, S, D y pulsa E) para preparar tu primer platillo.";
+                {
+                    RecipeSO recipe = GetActiveCustomerRecipe();
+                    string dishName = recipe != null && !string.IsNullOrWhiteSpace(recipe.recipeName)
+                        ? recipe.recipeName : "Ensalada Chilena";
+                    string stationName = ResolveStationDisplayName(recipe);
+                    return $"Pidió {dishName}. Toca la {stationName} y pulsa ¡Comenzar!";
+                }
+
+                case TutorialStep.RetirarPlato:
+                {
+                    bool hasBurnt = false;
+                    bool hasReady = false;
+                    bool hasPreparing = false;
+                    var stations = CookingStation.allActiveStations;
+                    if (stations != null)
+                    {
+                        for (int i = 0; i < stations.Count; i++)
+                        {
+                            var st = stations[i];
+                            if (st == null || !st.isActiveAndEnabled) continue;
+                            if (st.State == StationState.Burnt) hasBurnt = true;
+                            else if (st.State == StationState.DishReady && ProducesDish(st.DisplayRecipe)) hasReady = true;
+                            else if (st.State == StationState.Preparing && ProducesDish(st.DisplayRecipe)) hasPreparing = true;
+                        }
+                    }
+                    if (hasReady)
+                        return "¡Está listo! Toca la cocina para retirar el plato.";
+                    if (hasBurnt)
+                        return "Se quemó, no pasa nada. Toca la cocina para limpiarla y prepara otro.";
+                    if (hasPreparing)
+                        return "Toca los pasos sobre la estación para preparar el plato.";
+                    return "Se está cocinando. No te alejes: si pasa mucho rato, se quema.";
+                }
+
                 case TutorialStep.ServeCustomer:
-                    var restaurant = RestaurantOperatingManager.Instance;
-                    bool isClosed = restaurant == null ||
-                        restaurant.State == RestaurantOperatingState.Closed ||
-                        restaurant.State == RestaurantOperatingState.Closing;
-                    string opening = isClosed
-                        ? (isMobile ? "Si está cerrado, toca CERRADO para abrir. " : "Si está cerrado, haz clic en CERRADO para abrir. ")
-                        : "";
-                    if (HasBurntDishOnStation())
-                        return opening + GetBurntDishMessage(isMobile);
-                    return isMobile
-                        ? opening + "Usa el joystick, toca la estación para retirar el plato, llévalo a la mesa y cobra al cliente contento."
-                        : opening + "Muévete con W, A, S, D; haz clic en la estación o pulsa E para retirar el plato, llévalo a la mesa y cobra al cliente contento.";
-                case TutorialStep.ExplainMarketAndFarming:
-                    string openPhoneHint = isMobile
-                        ? "Abre el teléfono tocando la pestaña de la esquina inferior derecha"
-                        : "Abre el teléfono con P o haz clic en la pestaña de la esquina inferior derecha";
-                    if (!CityAccessConfig.IsCityAccessAllowed(out _))
-                        return $"¡Primer servicio cobrado! {openPhoneHint} y usa su tienda para reponer ingredientes. Pulsa Siguiente para continuar.";
-                    return $"¡Primer servicio cobrado! Repón ingredientes en los puestos de la villa o en la tienda del teléfono. {openPhoneHint}. Pulsa Siguiente para continuar.";
+                    return "Lleva el plato: toca al cliente para servirle.";
+
+                case TutorialStep.CobrarCuenta:
+                {
+                    bool billWriting = false;
+                    bool billRequested = false;
+                    var cm = CustomerManager.Instance;
+                    if (cm != null && cm.activeCustomers != null)
+                    {
+                        for (int i = 0; i < cm.activeCustomers.Count; i++)
+                        {
+                            var c = cm.activeCustomers[i];
+                            if (c == null || !c.isActiveAndEnabled) continue;
+                            if (c.Bill == CustomerController.BillStage.Writing) billWriting = true;
+                            else if (c.BillRequested) billRequested = true;
+                        }
+                    }
+                    if (billWriting) return "Haciendo la boleta…";
+                    if (billRequested) return "¡Pidió la cuenta! Toca al cliente para cobrarle.";
+                    return "Déjalo comer tranquilo. Cuando termine te pedirá la cuenta.";
+                }
+
+                case TutorialStep.ComprarIngredientes:
+                {
+                    var phone = PhoneUIController.Instance;
+                    bool phoneOpen = phone != null && phone.BlocksWorldInput;
+                    if (!phoneOpen)
+                    {
+                        return entrada == TipoEntrada.Teclado
+                            ? "¡Tu primera venta! Abre el teléfono con P o tocando abajo a la derecha."
+                            : "¡Tu primera venta! Ahora repón la despensa: abre el teléfono.";
+                    }
+                    if (phone.CurrentView != PhoneUIController.View.Tienda)
+                        return "Entra en Tienda.";
+                    return "Elige un ingrediente y cómpralo con Directo: llega al instante.";
+                }
+
                 case TutorialStep.ExplainQuestsAndFinish:
-                    return "Al terminar el tutorial, busca «Abrir las puertas» en Misiones del teléfono. Atiende a tres clientes y cobra tu recompensa.";
+                    return $"¡Lo lograste, chef! Toma {ChileanCurrency.Format(TutorialCompletionRewardCoins)} para partir. En Misiones del teléfono te espera «Abrir las puertas».";
+
                 default:
                     return "";
             }
@@ -569,16 +880,18 @@ namespace VillaDelChef.Managers
             isTutorialActive = false;
             currentStep = TutorialStep.Completed;
 
-            // Reward (CoinSource.Recompensa para no alimentar misiones EarnCoins, L2-03)
-            var eco = EconomyManager.Instance; if (eco != null) eco.AddCoins(15000, CoinSource.Recompensa);
-            var prog = ProgressionManager.Instance; if (prog != null) prog.AddExperience(25);
-            var audio = AudioManager.Instance; if (audio != null) audio.PlayLevelUp();
+            var eco = EconomyManager.Instance;
+            if (eco != null) eco.AddCoins(TutorialCompletionRewardCoins, CoinSource.Recompensa);
+            var prog = ProgressionManager.Instance;
+            if (prog != null) prog.AddExperience(25);
+            var audio = AudioManager.Instance;
+            if (audio != null) audio.PlayLevelUp();
 
-            var qm = QuestManager.Instance; if (qm != null) qm.ReloadQuests();
+            var qm = QuestManager.Instance;
+            if (qm != null) qm.ReloadQuests();
 
             SaveProgress();
             OnTutorialFinished?.Invoke();
-            Debug.Log("[TutorialManager] ¡Tutorial completado con éxito! Recompensa otorgada y guardado permanente.");
         }
 
         private void SaveProgress()
@@ -593,6 +906,7 @@ namespace VillaDelChef.Managers
             {
                 SaveManager.Instance.CurrentSave.tutorialStep = (int)currentStep;
                 SaveManager.Instance.CurrentSave.tutorialCompleted = (currentStep == TutorialStep.Completed);
+                SaveManager.Instance.CurrentSave.tutorialVersion = CurrentTutorialVersion;
                 SaveManager.Instance.SaveGame();
             }
         }

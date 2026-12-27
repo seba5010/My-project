@@ -1,0 +1,21 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos con tus herramientas. No toques arte (.png ni .meta), escenas .unity, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas del juego. Ningun .cs puede quedar sin compilar. No aflojes pruebas para que pasen.
+
+Proyecto: D:\escritorio\juego creado\My project (Unity 6, C#). Lee AGENTS.md (reglas 17 a 21). Codigo en Assets/_Projet/Scripts/Core/Editor (PlazaCompositionBuilder.*.cs, ShopDoorSetupEditor.cs) y Assets/_Projet/Scripts/NPC. Mira la foto Reports/QA_Capturas/14_ciudad_chacabuco.png y Reports/QA_Capturas/13_banco_patito_calle.png: son la calle Chacabuco tal como queda hoy en 05_Vicuna.
+
+CONTEXTO: tu CIUDAD_236 funciono: 73 de 74 pruebas pasan. Queda una y ademas en la foto se ven fallas a la vista. Todo se arregla en el constructor, de forma idempotente, porque la escena se vuelve a hornear con BuildVicunaCity2026Batch.
+
+1. PRUEBA QUE FALTA: CiudadVivaEditModeTests.LotesPorManzana (linea 288): la fachada Manzana_200_52 en (203, 50) no esta cubierta por los lotes calculados. Aparecio al recortar lotes con TryClipRectFree: al recortar o descartar, las celdas de una fachada quedaron sin lote. Lo que se recorta tiene que quedar siempre cubierto por algun lote (por ejemplo, el frente de cada fachada se asigna primero y se recorta solo el fondo), sin solapes y para todas las manzanas.
+
+2. PUERTAS SUELTAS EN LA VEREDA: las tiendas del lado sur de Chacabuco muestran una puerta de madera parada sola en la vereda, al norte de la tienda, separada de la fachada. La puerta (ShopDoor y su trigger) debe quedar sobre la puerta dibujada de la fachada, en su borde inferior, y su dibujo no debe verse duplicado: si la fachada ya trae puerta dibujada, deja el trigger y apaga el SpriteRenderer. El jugador tiene que poder llegar al trigger caminando desde la calle: revisa que delante de cada tienda quede paso libre real hasta la vereda. Si el frente dibujado mira al sur pero la calle esta al norte, elige la solucion mas simple que sea coherente (por ejemplo, dejar una franja transitable de 2 casillas de vereda delante del frente, conectada con la calle) y explicala. No cambies de manzana ninguna tienda. Las otras calles deben quedar igual de coherentes.
+
+3. VENDEDORES DETRAS O ENCIMA DE TECHOS: en la foto los vendedores aparecen parados sobre el techo o patio de atras. Deben quedar delante de su tienda, junto a la puerta, sobre suelo caminable.
+
+4. FONDO GRIS EN UN VENDEDOR: el vendedor junto a ESPECIAS se ve dentro de un rectangulo gris. Averigua que sprite usa y por que (imagen sin transparencia, hoja sin recortar o un SpriteRenderer de fondo). Si es el dibujo, no lo toques: cambia la referencia a un sprite limpio que ya exista del mismo personaje, o dimelo para que lo arregle arte.
+
+5. LETREROS REPETIDOS: cada tienda tiene su rotulo dibujado (ESPECIAS, VERDURAS, PESCADOS) y encima otro letrero de madera (MUEBLES LUCAS, VERDURAS ELENA) que tapa la vitrina. Deja un solo letrero legible por tienda, sin tapar la vitrina ni la puerta. Ademas la tienda rotulada ESPECIAS atiende como Carpinteria y Muebles Lucas: dime cual de los dos es el correcto segun los datos de vendedores y haz que calcen usando fachadas que ya existan; si no existe una fachada para muebles, dimelo.
+
+6. FAROLES Y SENALES ENCIMADOS: un farol tapa una puerta, otro invade techos, y el letrero azul de calles esta parado sobre el paso de cebra y sobre una banca. Corre esos objetos a la vereda, sin tocar fachadas, bancas, puertas ni pasos peatonales.
+
+Agrega pruebas EditMode en CiudadVivaEditModeTests.cs para 2, 3, 5 y 6 (trigger alcanzable, vendedor en suelo caminable y a menos de 3 casillas de su puerta, un solo letrero visible, faroles y senales sin solape con fachadas, bancas ni pasos de cebra).
+
+Al final responde en espanol, corto: por punto, causa real y cambio con archivo y linea, y tus dudas.

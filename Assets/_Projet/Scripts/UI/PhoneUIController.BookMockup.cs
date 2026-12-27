@@ -101,7 +101,12 @@ namespace VillaDelChef.UI
         {
             if (recipe == null) return;
             // Libro creado como interfaz: NUNCA usar el PNG de muestra con una empanada fija.
-            RectTransform spread = AddCard("BookOpen_" + recipe.recipeID, 246,
+            var reqs = (recipe.requiredIngredients ?? new List<IngredientRequirement>())
+                .Where(x => x != null && x.ingredient != null).Take(3).ToList();
+            // Los nombres largos ocupan dos renglones: la hoja crece con ellos en vez de cortarlos.
+            string Line(IngredientRequirement r) => r.amount + "× " + r.ingredient.ingredientName;
+            float LineHeight(IngredientRequirement r) => Line(r).Length > 17 ? 44f : 26f;
+            RectTransform spread = AddCard("BookOpen_" + recipe.recipeID, 176f + reqs.Sum(r => LineHeight(r) + 3f),
                 new Color(.55f,.31f,.18f,1f));
             var h = spread.gameObject.AddComponent<HorizontalLayoutGroup>();
             h.padding = new RectOffset(8,8,8,8);
@@ -113,8 +118,10 @@ namespace VillaDelChef.UI
             {
                 var img = page.gameObject.AddComponent<Image>();
                 ApplySprite(img, bookPaper, new Color(1f,.95f,.84f,1f));
+                var half = page.gameObject.AddComponent<LayoutElement>(); // las dos páginas, del mismo ancho
+                half.minWidth=0; half.preferredWidth=0; half.flexibleWidth=1;
                 var v = page.gameObject.AddComponent<VerticalLayoutGroup>();
-                v.padding = new RectOffset(8,8,7,7);
+                v.padding = new RectOffset(12,10,9,9);
                 v.spacing=3; v.childControlWidth=true; v.childControlHeight=true;
                 v.childForceExpandWidth=true; v.childForceExpandHeight=false;
             }
@@ -127,9 +134,8 @@ namespace VillaDelChef.UI
             sprite.preserveAspect=true; sprite.raycastTarget=false;
             AddLabel(left,BookStars(recipe.recipeID),15,TextAnchor.MiddleCenter,WarmAmber,true,28);
             AddLabel(right,"INGREDIENTES",16,TextAnchor.MiddleCenter,DarkText,true,28);
-            var reqs = recipe.requiredIngredients == null ? new List<IngredientRequirement>() : recipe.requiredIngredients;
-            foreach(var req in reqs.Where(x => x != null && x.ingredient != null).Take(3))
-                AddLabel(right,req.amount+"× "+req.ingredient.ingredientName,15,TextAnchor.MiddleLeft,DarkText,false,30);
+            foreach(var req in reqs)
+                AddLabel(right,Line(req),15,TextAnchor.MiddleLeft,DarkText,false,LineHeight(req));
             AddLabel(right,"PREPARACIÓN",16,TextAnchor.MiddleCenter,DarkText,true,26);
             var profile = FindBookProfile(recipe.recipeID);
             string step = profile != null && profile.preparationSteps != null && profile.preparationSteps.Count>0

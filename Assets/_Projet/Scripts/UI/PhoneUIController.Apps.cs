@@ -9,6 +9,7 @@ using VillaDelChef.Managers;
 using VillaDelChef.Narrative;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
+using VillaDelChef.Social;
 using VillaDelChef.Workers;
 
 namespace VillaDelChef.UI
@@ -125,8 +126,7 @@ namespace VillaDelChef.UI
             le.preferredHeight = 52f;
 
             Image img = box.gameObject.AddComponent<Image>();
-            ApplySprite(img, pillInactiveSprite, new Color(0.96f, 0.94f, 0.90f, 0.96f));
-            img.type = Image.Type.Sliced;
+            PaintSurface(img, new Color(0.96f, 0.94f, 0.90f, 0.96f), 10f);
 
             VerticalLayoutGroup vlg = box.gameObject.AddComponent<VerticalLayoutGroup>();
             vlg.childAlignment = TextAnchor.MiddleCenter;
@@ -201,7 +201,7 @@ namespace VillaDelChef.UI
                 avLe.minHeight = 76;
                 avLe.preferredHeight = 76;
                 Image avBg = avatarBox.gameObject.AddComponent<Image>();
-                ApplySprite(avBg, pillInactiveSprite, SageLight);
+                PaintSurface(avBg, SageLight, 12f);
 
                 RectTransform avIconRt = NewUIObject("HelperAvatarIcon", avatarBox).GetComponent<RectTransform>();
                 avIconRt.anchorMin = Vector2.zero;
@@ -511,7 +511,7 @@ namespace VillaDelChef.UI
             bool isLargeText = UIFontHelper.IsLargeTextEnabled();
 
             // 1. Audio (Música, Radio Elqui y Efectos)
-            RectTransform audioCard = AddCard("SettingsAudioCard", 272);
+            RectTransform audioCard = AddCard("SettingsAudioCard", 278);
             VerticalLayoutGroup avlg = audioCard.gameObject.AddComponent<VerticalLayoutGroup>();
             avlg.childAlignment = TextAnchor.UpperCenter;
             avlg.childControlWidth = true;
@@ -519,7 +519,7 @@ namespace VillaDelChef.UI
             avlg.childForceExpandWidth = true;
             avlg.childForceExpandHeight = false;
             avlg.spacing = 8;
-            avlg.padding = new RectOffset(14, 14, 12, 12);
+            avlg.padding = new RectOffset(22, 22, 14, 14);
 
             AddLabel(audioCard, "SONIDO Y VOLUMEN", 16, TextAnchor.MiddleLeft, GoldenTitle, true, 24);
 
@@ -551,7 +551,7 @@ namespace VillaDelChef.UI
             sfxSlider.SetValueWithoutNotify(sfxVol);
 
             // 2. Tamaño de texto (Normal / Grande, PlayerPrefs VDC_TextScale, R28.4)
-            RectTransform textCard = AddCard("SettingsTextScaleCard", isLargeText ? 168f : 148f);
+            RectTransform textCard = AddCard("SettingsTextScaleCard", isLargeText ? 176f : 156f);
             VerticalLayoutGroup tvlg = textCard.gameObject.AddComponent<VerticalLayoutGroup>();
             tvlg.childAlignment = TextAnchor.UpperCenter;
             tvlg.childControlWidth = true;
@@ -559,7 +559,7 @@ namespace VillaDelChef.UI
             tvlg.childForceExpandWidth = true;
             tvlg.childForceExpandHeight = false;
             tvlg.spacing = 8;
-            tvlg.padding = new RectOffset(14, 14, 12, 12);
+            tvlg.padding = new RectOffset(22, 22, 14, 14);
 
             Text titleLabel = AddLabel(textCard, "LEGIBILIDAD · TAMAÑO DE TEXTO", 16, TextAnchor.MiddleLeft, GoldenTitle, true, isLargeText ? 32f : 26f);
             titleLabel.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -577,7 +577,7 @@ namespace VillaDelChef.UI
             scaleStatus.horizontalOverflow = HorizontalWrapMode.Wrap;
             scaleStatus.verticalOverflow = VerticalWrapMode.Overflow;
 
-            RectTransform btnRow = CreateAppsHorizontalRow(textCard, "TextScaleButtonsRow", isLargeText ? 46f : 42f, 10);
+            RectTransform btnRow = CreateAppsHorizontalRow(textCard, "TextScaleButtonsRow", isLargeText ? 48f : 44f, 10);
             CreateSettingsToggleButton(btnRow, "BtnTextScale_Normal", "Normal", !isLargeText, () =>
             {
                 SetTextScaleSetting(false);
@@ -588,6 +588,48 @@ namespace VillaDelChef.UI
             {
                 SetTextScaleSetting(true);
                 SetStatus("Tamaño de texto: Grande");
+                ShowAjustes();
+            });
+
+            // 3. Compartir mi actividad (estadísticas para administrador)
+            bool shareActivity = EstadisticasClient.CompartirActividadHabilitado;
+            RectTransform activityCard = AddCard("SettingsActivityCard", isLargeText ? 192f : 170f);
+            VerticalLayoutGroup actVlg = activityCard.gameObject.AddComponent<VerticalLayoutGroup>();
+            actVlg.childAlignment = TextAnchor.UpperCenter;
+            actVlg.childControlWidth = true;
+            actVlg.childControlHeight = true;
+            actVlg.childForceExpandWidth = true;
+            actVlg.childForceExpandHeight = false;
+            actVlg.spacing = 8;
+            actVlg.padding = new RectOffset(22, 22, 14, 14);
+
+            Text actTitle = AddLabel(activityCard, "COMPARTIR MI ACTIVIDAD", 16, TextAnchor.MiddleLeft, GoldenTitle, true, isLargeText ? 32f : 26f);
+            actTitle.horizontalOverflow = HorizontalWrapMode.Wrap;
+            actTitle.verticalOverflow = VerticalWrapMode.Overflow;
+
+            Text actDesc = AddLabel(
+                activityCard,
+                "Quien administra el juego ve tu nivel, tu tiempo jugado y tus resultados.",
+                15,
+                TextAnchor.MiddleLeft,
+                MutedText,
+                false,
+                isLargeText ? 58f : 44f);
+            actDesc.gameObject.name = "ShareActivityDescLabel";
+            actDesc.horizontalOverflow = HorizontalWrapMode.Wrap;
+            actDesc.verticalOverflow = VerticalWrapMode.Overflow;
+
+            RectTransform actBtnRow = CreateAppsHorizontalRow(activityCard, "ShareActivityButtonsRow", isLargeText ? 48f : 44f, 10);
+            CreateSettingsToggleButton(actBtnRow, "BtnShareActivity_On", "Encendida", shareActivity, () =>
+            {
+                EstadisticasClient.CompartirActividadHabilitado = true;
+                SetStatus("Compartir actividad: Encendida");
+                ShowAjustes();
+            });
+            CreateSettingsToggleButton(actBtnRow, "BtnShareActivity_Off", "Apagada", !shareActivity, () =>
+            {
+                EstadisticasClient.CompartirActividadHabilitado = false;
+                SetStatus("Compartir actividad: Apagada");
                 ShowAjustes();
             });
 
@@ -774,21 +816,21 @@ namespace VillaDelChef.UI
             RectTransform btnRt = NewUIObject(name, parent).GetComponent<RectTransform>();
             LayoutElement le = btnRt.gameObject.AddComponent<LayoutElement>();
             le.flexibleWidth = 1f;
-            le.minHeight = 40f;
-            le.preferredHeight = 40f;
+            le.minHeight = 44f;
+            le.preferredHeight = 44f;
 
             Image img = btnRt.gameObject.AddComponent<Image>();
-            EnsureTouchHeight(img, le.minHeight);
             Color bgColor = isActive ? EmeraldGreen : new Color(0.92f, 0.90f, 0.86f, 1f);
-            ApplySprite(img, isActive ? pillActiveSprite : pillInactiveSprite, bgColor);
-            img.type = Image.Type.Sliced;
+            img.color = bgColor;
+            ApplyButtonFrame(btnRt.gameObject, isActive, isActive ? EmeraldGreen : new Color(0.38f, 0.25f, 0.14f, 0.75f));
+            EnsureTouchHeight(img, le.minHeight);
 
             Button btn = btnRt.gameObject.AddComponent<Button>();
             btn.targetGraphic = img;
             ApplyButtonColors(btn);
             if (onClick != null) btn.onClick.AddListener(onClick);
 
-            string caption = (isActive ? "✓ " : "") + label;
+            string caption = (isActive ? GetSelectedCheckPrefix() : "") + label;
             Color txtColor = isActive ? Color.white : DarkText;
             Text txt = AddFullText(btnRt, caption, 15, TextAnchor.MiddleCenter, txtColor, true);
             txt.raycastTarget = false;

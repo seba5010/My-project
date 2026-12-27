@@ -1754,3 +1754,11 @@ deepseek_mp_django fin 12:59 exit=0
 mimo_mp_lobby fin 12:59 exit=0
 hy4_mp_audit fin 12:59 exit=0
 iceman_cafes fin 13:10 exit=0
+lanzando marcas_imagen 23:53
+lanzando marcas_texto 23:53
+lanzando interiores 23:53
+interiores fin 00:37 exit=0
+marcas_texto fin 00:37 exit=0
+lanzando marcas_texto2 00:38
+marcas_imagen fin 00:40 exit=0
+marcas_texto2 fin 00:54 exit=0

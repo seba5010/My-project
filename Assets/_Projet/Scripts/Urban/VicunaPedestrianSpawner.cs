@@ -74,46 +74,44 @@ namespace VillaDelChef.URBAN
         
         private void InitializeDefaultWaypoints()
         {
-            // Rutas de calles (Plaza V2 grande: Gabriela Mistral en Y=40.5, San Martín en X=25)
+            // Rutas de calles (Gabriela Mistral vereda sur Y=52.5, San Martín vereda este X=25.5)
             if (sidewalkWaypointsNorth.Count == 0)
             {
-                sidewalkWaypointsNorth.Add(new Vector3(26f, 40.5f, 0f));
-                sidewalkWaypointsNorth.Add(new Vector3(40f, 40.5f, 0f));
-                sidewalkWaypointsNorth.Add(new Vector3(58f, 40.5f, 0f));
-                sidewalkWaypointsNorth.Add(new Vector3(72f, 40.5f, 0f));
+                sidewalkWaypointsNorth.Add(new Vector3(26f, 52.5f, 0f));
+                sidewalkWaypointsNorth.Add(new Vector3(40f, 52.5f, 0f));
+                sidewalkWaypointsNorth.Add(new Vector3(58f, 52.5f, 0f));
+                sidewalkWaypointsNorth.Add(new Vector3(85f, 52.5f, 0f));
             }
             
             if (sidewalkWaypointsWest.Count == 0)
             {
-                sidewalkWaypointsWest.Add(new Vector3(25f, 38f, 0f));
-                sidewalkWaypointsWest.Add(new Vector3(25f, 21f, 0f));
-                sidewalkWaypointsWest.Add(new Vector3(25f, 10f, 0f));
-                sidewalkWaypointsWest.Add(new Vector3(25f, -2f, 0f));
+                sidewalkWaypointsWest.Add(new Vector3(25.5f, 51f, 0f));
+                sidewalkWaypointsWest.Add(new Vector3(25.5f, 35f, 0f));
+                sidewalkWaypointsWest.Add(new Vector3(25.5f, 15f, 0f));
+                sidewalkWaypointsWest.Add(new Vector3(25.5f, 1.5f, 0f));
             }
             
-            // Rutas de plaza V2 (X 26..72, Y 2..40, centro memorial en 49,21)
+            // Rutas de plaza (X 26..86, Y 2..52, centro memorial en 56,27)
             if (plazaWaypoints.Count == 0)
             {
-                plazaWaypoints.Add(new Vector3(27.5f, 21f, 0f));
-                plazaWaypoints.Add(new Vector3(40f, 21f, 0f));
-                plazaWaypoints.Add(new Vector3(49f, 30f, 0f));
-                plazaWaypoints.Add(new Vector3(49f, 38.5f, 0f));
-                plazaWaypoints.Add(new Vector3(70.5f, 38.5f, 0f));
-                plazaWaypoints.Add(new Vector3(70.5f, 21f, 0f));
-                plazaWaypoints.Add(new Vector3(58f, 21f, 0f));
-                plazaWaypoints.Add(new Vector3(49f, 12f, 0f));
-                plazaWaypoints.Add(new Vector3(27.5f, 12f, 0f));
-                plazaWaypoints.Add(new Vector3(27.5f, 21f, 0f)); // Cierra el loop
+                plazaWaypoints.Add(new Vector3(27.5f, 27f, 0f));
+                plazaWaypoints.Add(new Vector3(40f, 27f, 0f));
+                plazaWaypoints.Add(new Vector3(56f, 36f, 0f));
+                plazaWaypoints.Add(new Vector3(56f, 49f, 0f));
+                plazaWaypoints.Add(new Vector3(82f, 49f, 0f));
+                plazaWaypoints.Add(new Vector3(82f, 27f, 0f));
+                plazaWaypoints.Add(new Vector3(68f, 27f, 0f));
+                plazaWaypoints.Add(new Vector3(56f, 14f, 0f));
+                plazaWaypoints.Add(new Vector3(27.5f, 14f, 0f));
+                plazaWaypoints.Add(new Vector3(27.5f, 27f, 0f)); // Cierra el loop
             }
             
-            // Ruta plaza -> restaurante
+            // Ruta plaza -> restaurante (cruzando por PasoCebra_Restaurante_Plaza en X=56)
             if (plazaToRestaurantPath.Count == 0)
             {
-                plazaToRestaurantPath.Add(new Vector3(49f, 30f, 0f));
-                plazaToRestaurantPath.Add(new Vector3(40f, 21f, 0f));
-                plazaToRestaurantPath.Add(new Vector3(27.5f, 21f, 0f));
-                plazaToRestaurantPath.Add(new Vector3(19f, 14f, 0f));
-                plazaToRestaurantPath.Add(new Vector3(12f, 8f, 0f));
+                plazaToRestaurantPath.Add(new Vector3(56f, 14f, 0f));
+                plazaToRestaurantPath.Add(new Vector3(56f, 1.5f, 0f));
+                plazaToRestaurantPath.Add(new Vector3(56f, -4.5f, 0f));
             }
             
             // Puntos de banco en plaza V2

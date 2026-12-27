@@ -191,7 +191,7 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
-        public void TutorialManager_FullFiveStepProgression_AdvancesAndCompletesCleanly()
+        public void TutorialManager_FullTenStepProgression_AdvancesAndCompletesCleanly()
         {
             PlayerPrefs.DeleteKey(TutorialCompletedPrefKey);
 
@@ -202,7 +202,8 @@ namespace VillaDelChef.EditorTests
                 hasStartedGame = true,
                 prologueCompleted = true,
                 tutorialCompleted = false,
-                tutorialStep = 0
+                tutorialStep = 0,
+                tutorialVersion = TutorialManager.CurrentTutorialVersion
             };
             SetStatic(typeof(SaveManager), "instance", saveMgr);
 
@@ -219,39 +220,43 @@ namespace VillaDelChef.EditorTests
             tm.OnTutorialFinished += () => finishedEventFired = true;
 
             Assert.IsTrue(tm.isTutorialActive);
-            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tm.currentStep);
-            Assert.AreEqual(TutorialManager.HarvestPhoneShopMessage,
-                TutorialManager.GetHarvestStepMessage(false));
+            Assert.AreEqual(TutorialStep.Bienvenida, tm.currentStep);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(tm.GetMessageForStep(TutorialStep.Bienvenida)));
             Assert.IsTrue(TutorialManager.ShouldAdvanceAfterPhonePurchase(
-                TutorialStep.HarvestFirstCrop, true, false));
+                TutorialStep.ComprarIngredientes, true));
 
-            // Paso 0 -> Paso 1: Compra en tienda del telefono
+            // Paso 0 -> Paso 1: Boton ¡VAMOS!
+            tm.NextStepFromButton();
+            Assert.AreEqual(TutorialStep.Moverse, tm.currentStep);
+
+            // Paso 1 -> Paso 2: Caminar 2 unidades
+            Assert.IsFalse(tm.AccumulateWalkDistance(Vector3.zero));
+            Assert.IsFalse(tm.AccumulateWalkDistance(new Vector3(0.9f, 0f, 0f)));
+            Assert.IsFalse(tm.AccumulateWalkDistance(new Vector3(1.8f, 0f, 0f)));
+            Assert.IsTrue(tm.AccumulateWalkDistance(new Vector3(2.1f, 0f, 0f)));
+            tm.AdvanceStep(TutorialStep.AbrirRestaurante);
+            Assert.AreEqual(TutorialStep.AbrirRestaurante, tm.currentStep);
+
+            // Pasos 2..7: Servicio completo hasta cobrar al cliente
+            tm.AdvanceStep(TutorialStep.TomarPedido);
+            tm.AdvanceStep(TutorialStep.CookFirstDish);
+            tm.AdvanceStep(TutorialStep.RetirarPlato);
+            tm.AdvanceStep(TutorialStep.ServeCustomer);
+            tm.AdvanceStep(TutorialStep.CobrarCuenta);
+            Assert.IsTrue(TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.CobrarCuenta, true, true));
+
+            GameEvents.TriggerCustomerServed(null, true);
+            Assert.AreEqual(TutorialStep.ComprarIngredientes, tm.currentStep,
+                "Paso 7 debe avanzar a ComprarIngredientes tras servicio pagado.");
+
+            // Paso 8 -> Paso 9: Compra en tienda del telefono
             bool added = invMgr.AddItem("ing_tomate", 1);
             Assert.IsTrue(added);
             GameEvents.TriggerPhoneShopDelivered("ing_tomate", 1);
-            Assert.AreEqual(TutorialStep.CookFirstDish, tm.currentStep,
-                "Paso 0 debe avanzar a CookFirstDish tras entrega de tienda del telefono.");
-
-            // Paso 1 -> Paso 2: Iniciar coccion de un plato (outputIngredient == null)
-            RecipeSO dishRecipe = TrackAsset(ScriptableObject.CreateInstance<RecipeSO>());
-            dishRecipe.recipeID = "rec_test_dish";
-            dishRecipe.outputIngredient = null;
-            Assert.IsTrue(TutorialManager.ProducesDish(dishRecipe));
-            GameEvents.TriggerCookingStarted(null, dishRecipe);
-            Assert.AreEqual(TutorialStep.ServeCustomer, tm.currentStep,
-                "Paso 1 debe avanzar a ServeCustomer al iniciar coccion de un plato.");
-
-            // Paso 2 -> Paso 3: Servir y cobrar al cliente
-            GameEvents.TriggerCustomerServed(null, true);
-            Assert.AreEqual(TutorialStep.ExplainMarketAndFarming, tm.currentStep,
-                "Paso 2 debe avanzar a ExplainMarketAndFarming tras servicio pagado.");
-
-            // Paso 3 -> Paso 4: Boton Siguiente
-            tm.NextStepFromButton();
             Assert.AreEqual(TutorialStep.ExplainQuestsAndFinish, tm.currentStep,
-                "Paso 3 debe avanzar a ExplainQuestsAndFinish con Siguiente.");
+                "Paso 8 debe avanzar a ExplainQuestsAndFinish tras entrega de tienda del telefono.");
 
-            // Paso 4 -> Completed: Boton Finalizar
+            // Paso 9 -> Completed: Boton ¡A COCINAR!
             tm.NextStepFromButton();
             Assert.AreEqual(TutorialStep.Completed, tm.currentStep);
             Assert.IsFalse(tm.isTutorialActive);
@@ -286,19 +291,15 @@ namespace VillaDelChef.EditorTests
             Assert.IsFalse(ui.stepBadgeText.raycastTarget);
             Assert.IsFalse(ui.instructionText.raycastTarget);
 
-            foreach (TutorialStep step in new[]
-            {
-                TutorialStep.HarvestFirstCrop,
-                TutorialStep.CookFirstDish,
-                TutorialStep.ServeCustomer,
-                TutorialStep.ExplainMarketAndFarming,
-                TutorialStep.ExplainQuestsAndFinish
-            })
+            for (TutorialStep step = TutorialStep.Bienvenida; step < TutorialStep.Completed; step++)
             {
                 ui.ShowStep(step, "Instruccion de prueba con texto grande activado.");
                 Assert.IsTrue(ui.panelRoot.activeSelf);
-                Assert.IsTrue(ui.nextButton.gameObject.activeSelf);
-                Assert.IsTrue(ui.nextButton.IsInteractable());
+                bool expectNext = step == TutorialStep.Bienvenida || step == TutorialStep.ExplainQuestsAndFinish;
+                Assert.AreEqual(expectNext, ui.nextButton.gameObject.activeSelf);
+                Assert.AreEqual(!expectNext, ui.whereButton.gameObject.activeSelf);
+                Button activeActionBtn = expectNext ? ui.nextButton : ui.whereButton;
+                Assert.IsTrue(activeActionBtn.IsInteractable());
                 Assert.IsTrue(ui.skipButton.gameObject.activeSelf);
                 Assert.IsTrue(ui.skipButton.IsInteractable());
                 Assert.IsTrue(ui.canvasGroup.blocksRaycasts);

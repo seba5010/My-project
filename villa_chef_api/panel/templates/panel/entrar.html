@@ -1,0 +1,29 @@
+{% extends "panel/base.html" %}
+{% block title %}Entrar al Panel — Villa del Chef{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="card auth-card">
+    <h1>Entrar al panel</h1>
+    <p class="muted">Acceso exclusivo para administradores de Villa del Chef.</p>
+
+    {% if error %}
+    <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'panel:entrar' %}" class="auth-form">
+      {% csrf_token %}
+      {% if next %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% endif %}
+      <label for="id_username">Usuario</label>
+      <input id="id_username" name="username" type="text" value="{{ username }}" autocomplete="username" required autofocus>
+
+      <label for="id_password">Contraseña</label>
+      <input id="id_password" name="password" type="password" autocomplete="current-password" required>
+
+      <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

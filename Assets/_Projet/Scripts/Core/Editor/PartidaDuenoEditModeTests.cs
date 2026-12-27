@@ -41,6 +41,7 @@ namespace VillaDelChef.EditorTests
                 TutorialInstanceField.SetValue(null, previousTutorialInstance);
                 TutorialUIInstanceProp.SetValue(null, previousTutorialUIInstance);
                 ExpansionSign.HideSignsInPlayMode = true;
+                EntradaActual.Fija = null;
             }
             finally
             {
@@ -82,14 +83,13 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void TutorialTexts_SeparateMovementKeysWithCommas()
         {
-            var tm = MakeTutorial(TutorialStep.ServeCustomer);
+            EntradaActual.Fija = TipoEntrada.Teclado;
+            var tm = MakeTutorial(TutorialStep.Moverse);
+            string move = tm.GetMessageForStep(TutorialStep.Moverse);
             string serve = tm.GetMessageForStep(TutorialStep.ServeCustomer);
             string cook = tm.GetMessageForStep(TutorialStep.CookFirstDish);
-            if (!MobileTouchControlsUI.IsMobilePlatform())
-            {
-                StringAssert.Contains("W, A, S, D", serve);
-                StringAssert.Contains("W, A, S, D", cook);
-            }
+            StringAssert.Contains("W, A, S, D", move);
+            StringAssert.DoesNotContain("WASD", move);
             StringAssert.DoesNotContain("WASD", serve);
             StringAssert.DoesNotContain("WASD", cook);
         }
@@ -97,23 +97,23 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void TutorialCard_PausesTimeUntilNext_AndDoesNotRepauseSameStep()
         {
-            var tm = MakeTutorial(TutorialStep.ServeCustomer);
+            var tm = MakeTutorial(TutorialStep.Bienvenida);
             MakeVisibleTutorialUI();
 
             tm.TriggerCurrentStepMessage();
-            Assert.IsTrue(TutorialManager.IsAwaitingAcknowledge, "El cartel nuevo debe pausar el tiempo.");
+            Assert.IsTrue(TutorialManager.IsAwaitingAcknowledge, "El cartel de bienvenida debe esperar confirmación.");
 
             tm.NextStepFromButton();
             Assert.IsFalse(TutorialManager.IsAwaitingAcknowledge, "Siguiente reanuda el tiempo.");
 
             tm.TriggerCurrentStepMessage();
-            Assert.IsFalse(TutorialManager.IsAwaitingAcknowledge, "Repetir el mismo paso no vuelve a pausar.");
+            Assert.IsFalse(TutorialManager.IsAwaitingAcknowledge, "El paso siguiente de acción no vuelve a pausar.");
         }
 
         [Test]
         public void TutorialPause_NeverAppliesWithoutVisibleCard()
         {
-            var tm = MakeTutorial(TutorialStep.CookFirstDish);
+            var tm = MakeTutorial(TutorialStep.Bienvenida);
             TutorialUIInstanceProp.SetValue(null, null);
             tm.TriggerCurrentStepMessage();
             Assert.IsFalse(TutorialManager.IsAwaitingAcknowledge, "Sin cartel visible nunca se congela el juego.");
@@ -122,7 +122,7 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void TutorialPause_ClearsWhenTutorialIsNotActive()
         {
-            var tm = MakeTutorial(TutorialStep.CookFirstDish);
+            var tm = MakeTutorial(TutorialStep.Bienvenida);
             MakeVisibleTutorialUI();
             tm.TriggerCurrentStepMessage();
             Assert.IsTrue(TutorialManager.IsAwaitingAcknowledge);
@@ -134,7 +134,7 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void Frenzy_IsBlockedWhileTutorialInProgress()
         {
-            MakeTutorial(TutorialStep.HarvestFirstCrop);
+            MakeTutorial(TutorialStep.Moverse);
             Assert.IsTrue(TutorialManager.IsTutorialInProgress);
             Assert.IsFalse(FrenzyManager.CanTriggerFrenzy, "Durante el tutorial no hay frenesí.");
         }

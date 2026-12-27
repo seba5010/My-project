@@ -1,0 +1,179 @@
+{
+  "id": "hotel_siesta_pieza5",
+  "nombre": "Hotel La Siesta Larga: pieza 5",
+  "anchoPx": 480,
+  "altoPx": 392,
+  "fondo": "Interiores/hotel_siesta_pieza5_fondo",
+  "entradaX": 240,
+  "entradaY": 46,
+  "salida": {
+    "x": 0,
+    "y": 392,
+    "ancho": 0,
+    "alto": 0
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 260,
+      "ancho": 480,
+      "alto": 132
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 392
+    },
+    {
+      "x": 472,
+      "y": 0,
+      "ancho": 8,
+      "alto": 392
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 212,
+      "alto": 18
+    },
+    {
+      "x": 268,
+      "y": 0,
+      "ancho": 212,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/hotel_siesta_pieza5_cama_dormilon",
+      "x": 200,
+      "pieY": 142,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 77,
+        "alto": 96
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_pieza5_velador_medio",
+      "x": 282,
+      "pieY": 226,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 31,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_pieza5_cama_rosa",
+      "x": 318,
+      "pieY": 142,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 77,
+        "alto": 96
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_pieza5_pantuflas",
+      "x": 178,
+      "pieY": 140,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_pieza5_banquillo",
+      "x": 326,
+      "pieY": 88,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 58,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_pieza5_monstera_maceta",
+      "x": 392,
+      "pieY": 26,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 34,
+        "y": 0,
+        "ancho": 24,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_pieza5_cinta_maceta",
+      "x": 14,
+      "pieY": 154,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_pieza5_maleta",
+      "x": 20,
+      "pieY": 68,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 45,
+        "alto": 12
+      }
+    }
+  ],
+  "personas": [],
+  "puntos": [
+    {
+      "id": "dormilon",
+      "x": 184,
+      "y": 184,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Zzz... Zzz... Lleva durmiendo desde el almuerzo de ayer."
+    },
+    {
+      "id": "closet",
+      "x": 432,
+      "y": 248,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Un clóset lleno de colgadores que suenan solos."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "puerta",
+      "x": 240,
+      "y": 24,
+      "radio": 26,
+      "destino": "hotel_siesta_p2",
+      "destinoPaso": "pieza5",
+      "texto": "Salir a la galería",
+      "llegadaX": 240,
+      "llegadaY": 52
+    }
+  ]
+}

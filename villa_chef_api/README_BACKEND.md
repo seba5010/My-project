@@ -11,14 +11,38 @@ Backend de Villa del Chef (`villa_chef_api/`) con Django 5.2, DRF, SimpleJWT, Ch
 | `progress` | Ranking público y WebSocket de ranking en vivo | `GET /api/v1/public/leaderboard`, `characters`, `summary`; `POST /api/v1/progress/level`; `ws/ranking/` |
 | `matches` + `salas_rs` | Relay WebSocket de partidas (2 chefs por sala), resultados y ranking del VS | `ws/match/?token=ACCESS_JWT`; `GET /api/v1/public/vs-leaderboard?period=week\|all`, `GET /api/v1/matches/me` |
 | `social` | Amigos por código, mensajes, bloqueos, reportes y llamadas por voz | `GET/PATCH /api/v1/social/me`, `friends`, `requests`, `blocks`, `messages`, `reports`, `ws/social/?token=ACCESS_JWT` |
+| `stats` | Estadísticas acumuladas por jugador y actividad diaria (Chile) | `POST /api/v1/stats` (JWT, 12/min) |
+| `panel` | Panel privado de administración y métricas en vivo (sin CDN) | `GET /panel/`, `/panel/entrar/`, `POST /panel/salir/`, `GET /panel/datos/`, `/panel/jugador/ID/` |
 | `web` | Portada pública | `GET /` |
 
 > **Importante:** Las salas y conexiones de `ws/match/` viven en la memoria de **un solo proceso** Python/Daphne. No escales a varios workers sin mover ese estado a un almacén compartido.
 
 ### Cómo se guarda un Chef VS Chef
-1. Al terminar, cada equipo manda `{"t":"result","mine":ventas,"theirs":ventas_del_rival,"won":true|false}`.
-2. Rust lo acepta solo si los dos dicen lo mismo, si pasaron 150 s desde que entró el segundo chef y si gana quien ganó más rondas. `mine` y `theirs` traen las ventas de las 2 rondas de tablero. Una ronda con 5 % o menos de diferencia no la gana nadie. Si quedan iguales puede ganar cualquiera: hubo pelea.
-3. Django lo guarda y responde a cada uno `{"t":"final","wins":n,"losses":n}`. Si no coinciden, manda el error `resultado_distinto` y no guarda nada.
+1. Al terminar, cada equipo manda:
+   `{"t":"result","mine":[...],"theirs":[...],"won":true|false,"draw":false,"mode":"completo"}`
+   (`draw` es opcional, `false` por defecto; `mode` es opcional, `"completo"` por defecto, valores válidos: `"completo"`, `"conecta3"`, `"pelea"`).
+2. Rust (`salas_rs`) valida que ambos manden lo mismo cruzado (`mine` de uno = `theirs` del otro, mismo `mode` y `draw`; si `draw=true`, `won` debe ser `false` en ambos; si `draw=false`, `won` debe ser distinto):
+   - `completo`: exactamente 2 ventas por lado, mínimo 150 s. Empate (`draw=true`) solo si las rondas de tablero quedaron iguales (regla del 5 %).
+   - `conecta3`: 2 o 3 ventas por lado de igual largo, mínimo 150 s. Gana quien tenga más rondas; si empatan en rondas y los totales difieren > 5 %, gana el mayor total; si difieren <= 5 %, puede ser `draw` o desempate.
+   - `pelea`: exactamente 1 número por lado (asaltos ganados entre 0 y 2), mínimo 20 s. Puede ser `draw` o desempate solo si los asaltos son iguales.
+3. Django lo guarda en `Match` (con `mode` y `fight`) y `MatchPlayer` (con `draw`). El mensaje final responde `{"t":"final","wins":n,"losses":n,"draws":n}` contando solo el modo `completo` (al igual que `vs-leaderboard`); `record_for` y `/api/v1/matches/me` cuentan todos los modos. Los empates no suman como derrotas. Si no coinciden, manda el error `resultado_distinto` y no guarda nada.
+
+### Estadísticas de jugador (`POST /api/v1/stats`)
+- Requiere JWT y tiene límite de 12 peticiones por minuto por usuario.
+- El cliente envía `session_id` y los totales acumulados (`play_seconds`, `money_earned`, `money_spent`, `money_now`, `level`, `xp`, `day`, `customers_served`, `dishes_cooked`, `vs_cpu_wins`, `vs_cpu_losses`, `vs_cpu_draws`, `character_id`, `client_version`, `platform`).
+- El servidor calcula la diferencia respecto al último reporte y la suma a `DailyActivity` del día actual en hora de Chile (`America/Santiago`), acotando el tiempo sumado al tiempo real transcurrido + 120 s (salvo en el primer reporte). Si el total baja, solo suma el nuevo total cuando cambia `session_id`.
+
+### Panel de administrador (`/panel/`)
+- Solo accesible en `/panel/` para usuarios activos con `is_superuser=True` o `is_staff=True` pertenecientes al grupo `Administradores`.
+- Para crear el primer administrador desde `villa_chef_api/`:
+  ```powershell
+  python manage.py createsuperuser
+  # o para habilitar a un usuario existente:
+  python manage.py hacer_administrador NOMBRE_USUARIO
+  ```
+- Incluye inicio de sesión propio en `/panel/entrar/` (límite de 5 intentos fallidos cada 15 minutos por IP y usuario, 20 por IP y 30 por usuario), cierre por `POST /panel/salir/`, actualización automática cada 10 s vía `/panel/datos/` y ficha por jugador en `/panel/jugador/ID/`. Nunca muestra correos de jugadores.
+- Con `PANEL_PROXIES_CONFIABLES=0` (por defecto) la IP se toma solo de `REMOTE_ADDR`; si es `N > 0`, se toma el valor número `N` contando desde la derecha de `X-Forwarded-For`.
+- **Importante sobre caché:** si el caché configurado es `LocMemCache` (el valor por defecto en memoria de Django), con varios procesos cada worker lleva su propia cuenta de intentos por separado. Para compartir el límite entre varios procesos, configura un backend de caché compartido (por ejemplo, Redis).
 
 Límites: si alguien se va antes de terminar, la partida no se guarda. Dos equipos modificados que se pongan de acuerdo todavía pueden inventar un resultado.
 
@@ -80,6 +104,7 @@ Con el `.venv` activo (y `salas_rs` ya compilado con `maturin develop`):
 | `DJANGO_DB_USER` | `villa_chef` | Usuario de PostgreSQL |
 | `DJANGO_DB_PASSWORD` | `""` | Contraseña de PostgreSQL |
 | `DJANGO_DB_ENGINE` | `django.db.backends.postgresql` | Motor de base de datos cuando se usa Postgres |
+| `PANEL_PROXIES_CONFIABLES` | `0` | Proxies confiables delante del panel para `X-Forwarded-For` (`0` = solo `REMOTE_ADDR`) |
 
 ---
 

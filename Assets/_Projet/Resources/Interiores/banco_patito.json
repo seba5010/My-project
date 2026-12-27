@@ -1,0 +1,329 @@
+{
+  "id": "banco_patito",
+  "nombre": "Banco Patito",
+  "anchoPx": 512,
+  "altoPx": 384,
+  "fondo": "Interiores/banco_patito_fondo",
+  "entradaX": 256,
+  "entradaY": 39,
+  "salida": {
+    "x": 220,
+    "y": 0,
+    "ancho": 72,
+    "alto": 18
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 264,
+      "ancho": 512,
+      "alto": 120
+    },
+    {
+      "x": 0,
+      "y": 256,
+      "ancho": 98,
+      "alto": 128
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 384
+    },
+    {
+      "x": 504,
+      "y": 0,
+      "ancho": 8,
+      "alto": 384
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 220,
+      "alto": 18
+    },
+    {
+      "x": 292,
+      "y": 0,
+      "ancho": 220,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/banco_patito_meson",
+      "x": 104,
+      "pieY": 233,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 400,
+        "alto": 31
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_cajero",
+      "x": 14,
+      "pieY": 252,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 40,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_pendon",
+      "x": 62,
+      "pieY": 250,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 34,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_planta",
+      "x": 470,
+      "pieY": 24,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 38,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_planta",
+      "x": 12,
+      "pieY": 24,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 38,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_sillas",
+      "x": 24,
+      "pieY": 172,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 80,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_sillas",
+      "x": 24,
+      "pieY": 128,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 80,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_sillas",
+      "x": 24,
+      "pieY": 84,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 80,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_sillas",
+      "x": 122,
+      "pieY": 172,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 80,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_sillas",
+      "x": 122,
+      "pieY": 128,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 80,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_sillas",
+      "x": 122,
+      "pieY": 84,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 80,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_sillas",
+      "x": 306,
+      "pieY": 172,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 80,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_sillas",
+      "x": 306,
+      "pieY": 128,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 80,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_sillas",
+      "x": 306,
+      "pieY": 84,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 80,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_sillas",
+      "x": 402,
+      "pieY": 172,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 80,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/banco_patito_sillas",
+      "x": 402,
+      "pieY": 128,
+      "desdePieSprite": 0,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 80,
+        "alto": 16
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "banquera_nelda",
+      "x": 274,
+      "pieY": 256,
+      "mirada": "abajo"
+    },
+    {
+      "personaje": "banquero_ivan",
+      "x": 366,
+      "pieY": 256,
+      "mirada": "abajo"
+    },
+    {
+      "personaje": "banquero_osvaldo",
+      "x": 452,
+      "pieY": 256,
+      "mirada": "abajo"
+    },
+    {
+      "personaje": "banquera_ruth",
+      "x": 140,
+      "pieY": 256,
+      "mirada": "abajo"
+    },
+    {
+      "personaje": "guardia_banco",
+      "x": 214,
+      "pieY": 130,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "caja_1",
+      "x": 285,
+      "y": 218,
+      "radio": 26,
+      "texto": "Hablar con la caja",
+      "accion": "abrir_banco"
+    },
+    {
+      "id": "caja_2",
+      "x": 366,
+      "y": 218,
+      "radio": 26,
+      "texto": "Hablar con la caja",
+      "accion": "abrir_banco"
+    },
+    {
+      "id": "caja_3",
+      "x": 446,
+      "y": 218,
+      "radio": 26,
+      "texto": "Hablar con la caja",
+      "accion": "abrir_banco"
+    },
+    {
+      "id": "servicio",
+      "x": 160,
+      "y": 218,
+      "radio": 26,
+      "texto": "Servicio al cliente",
+      "accion": "abrir_banco"
+    },
+    {
+      "id": "cajero",
+      "x": 34,
+      "y": 238,
+      "radio": 26,
+      "texto": "Usar el cajero",
+      "accion": "abrir_banco"
+    },
+    {
+      "id": "salida",
+      "x": 256,
+      "y": 18,
+      "radio": 26,
+      "texto": "Salir",
+      "accion": "salir"
+    }
+  ]
+}

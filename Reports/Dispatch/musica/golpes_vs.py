@@ -17,3 +17,6 @@ t = eje(.24); guarda('vs_bloqueo', sum(np.sin(2 * np.pi * f * t) * np.exp(-t * k
 t = eje(.20); guarda('vs_aire', ruido(t, 500, 4500) * np.sin(np.pi * t / .20) ** 2, .32)
 t = eje(1.3); guarda('vs_nocaut', 1.5 * baja(t, 150, 32, 9) * np.exp(-t * 3.4) + 1.4 * ruido(t, 60, 1600) * np.exp(-t * 9) + .25 * np.sin(2 * np.pi * 880 * t) * np.exp(-t * 5), .95)
 t = eje(.9); guarda('vs_choque', 1.4 * baja(t, 260, 38, 16) * np.exp(-t * 5) + ruido(t, 200, 7000) * np.exp(-t * 8) * (0.5 + 0.5 * np.sign(rng.standard_normal(len(t)) + .4)), .9)
+# Transformación: la carga sube y zumba; el rayo parte seco y queda retumbando.
+t = eje(.92); q = t / .92; guarda('vs_carga', (np.sin(2 * np.pi * (90 * t + 140 * t ** 2)) + .5 * np.sign(np.sin(2 * np.pi * (45 * t + 70 * t ** 2)))) * q ** 1.5 * (.6 + .4 * np.sin(2 * np.pi * 34 * t)) + ruido(t, 1500, 9000) * q ** 3 * .8, .5)
+t = eje(1.25); guarda('vs_rayo', 2.2 * ruido(t, 700, 12000) * np.exp(-t * 26) + 1.1 * ruido(t, 1800, 9000) * np.exp(-t * 9) * (rng.random(len(t)) > .55) + 1.7 * ruido(t, 28, 260) * np.exp(-t * 3.6) * (1 + .5 * np.sin(2 * np.pi * 9 * t)) + 1.2 * baja(t, 240, 34, 14) * np.exp(-t * 6), .92)

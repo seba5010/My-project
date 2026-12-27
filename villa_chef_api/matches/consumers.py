@@ -70,22 +70,36 @@ async def _repartir(envios):
 
 
 @database_sync_to_async
-def _guardar(ganador, perdedor, ventas_ganador, ventas_perdedor, pelea):
-    """Guarda la partida y devuelve el récord de cada uno."""
+def _guardar(ganador, perdedor, ventas_ganador, ventas_perdedor, pelea, modo, empate):
+    """Guarda la partida y devuelve el récord en modo completo de cada uno."""
     with transaction.atomic():
-        partida = Match.objects.create(fight=pelea)
-        MatchPlayer.objects.create(match=partida, user_id=ganador, sales=ventas_ganador, won=True)
-        MatchPlayer.objects.create(match=partida, user_id=perdedor, sales=ventas_perdedor, won=False)
-    return record_for(ganador), record_for(perdedor)
+        partida = Match.objects.create(fight=pelea, mode=modo)
+        MatchPlayer.objects.create(
+            match=partida,
+            user_id=ganador,
+            sales=ventas_ganador,
+            won=not empate,
+            draw=empate,
+        )
+        MatchPlayer.objects.create(
+            match=partida,
+            user_id=perdedor,
+            sales=ventas_perdedor,
+            won=False,
+            draw=empate,
+        )
+    return record_for(ganador, mode='completo'), record_for(perdedor, mode='completo')
 
 
 async def _guardar_resultados():
-    for gana, pierde, ventas_gana, ventas_pierde, pelea in _salas.resultados():
+    for gana, pierde, ventas_gana, ventas_pierde, pelea, modo, empate in _salas.resultados():
         a, b = _conexiones.get(gana), _conexiones.get(pierde)
         if a is None or b is None or a._usuario == b._usuario:
             continue  # jugar contra uno mismo no suma
         try:
-            records = await _guardar(a._usuario, b._usuario, ventas_gana, ventas_pierde, pelea)
+            records = await _guardar(
+                a._usuario, b._usuario, ventas_gana, ventas_pierde, pelea, modo, empate
+            )
         except DatabaseError:
             logger.exception('No se pudo guardar una partida')
             continue

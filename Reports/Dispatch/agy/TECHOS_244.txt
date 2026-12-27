@@ -1,0 +1,13 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos con tus herramientas. No toques arte (.png ni .meta), escenas .unity, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas del juego. Ningun .cs puede quedar sin compilar. No aflojes pruebas para que pasen.
+
+Proyecto: D:\escritorio\juego creado\My project (Unity 6, C#). Regla del dueno: los edificios se ven ACTUALES, no antiguos.
+
+TAREA CORTA. En PlazaCompositionBuilder.VicunaCity2026.cs, donde se arma var roof con tejado_manzana_arcilla y tejado_manzana_ocre, usa ahora estos tres techos nuevos ya instalados en Art/Environment/SectoresV1 y Resources/Decorations/SectoresV1, de 96x48 px, repetibles, con variantes _dawn, _sunset, _night, _night_lit y _night_unlit:
+ - tejado_manzana_zinc (zinc claro con claraboya)
+ - tejado_manzana_rojo_claro (panel rojo suave con estanque de agua)
+ - tejado_manzana_losa (losa clara con paneles solares)
+Conserva tejado_manzana_arcilla solo como cuarta opcion en cerca de 1 de cada 5 techos y deja de usar tejado_manzana_ocre. Los PNG viejos no se borran. Mezcla por lote con la misma semilla fija que ya se usa, sin dos techos iguales pegados cuando se pueda evitar, y que cada techo corresponda a un edificio y no a bandas gigantes de una manzana entera: si hoy un techo cubre mas de 12 casillas seguidas del mismo dibujo, partelo en dos. Revisa indices fijos 0 y 1, el recorte de la textura en bordes y las variantes de hora del Tilemap. Ajusta las pruebas que cuenten techos por nombre, manteniendo la misma cobertura minima.
+
+Agrega la prueba ManzanasUsanTechosActuales en CiudadFachadas243EditModeTests.cs (si no existe ese archivo, en VicunaCity2026EditModeTests.cs): se usan los tres nuevos, ninguno ocre, arcilla como maximo 30 por ciento.
+
+Escribe tu entrada en Assets/_Projet/Documentation/AI_SESSION_LOG.md. Al final responde en espanol, corto: archivos, lineas y dudas.

@@ -1,0 +1,20 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no uses git, no borres archivos, no abras Unity, no edites la escena 05_Vicuna.unity a mano, no edites imagenes ni sus .meta. No toques 02_Restaurant, SaveData.cs, SaveManager.cs ni QuestSO.cs. Claude ejecuta Unity despues y revisa las capturas.
+
+TAREA CIUDAD_233: seguir construyendo la ciudad (05_Vicuna). La ciudad sigue cerrada para el lanzamiento: no cambies CityAccessConfig.
+Lee primero: Reports/L4_12/pass24/RESUMEN_CALLES2.md, Reports/L4_12/pass30/RESUMEN_MANZANAS5.md y mira Reports/QA_Capturas/09_ciudad_general.png y 11_ciudad_barrios.png.
+Se trabaja en el generador: Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilder.VicunaCity2026.cs. Pon lo nuevo en una parte propia: PlazaCompositionBuilder.CiudadViva.cs, llamada desde BuildVicunaCity2026Batch en el lugar correcto.
+
+ALCANCE DE HOY, en este orden:
+1. Calles de la orilla. Quedan puntas que mueren en medio del campo al oeste, norte y noreste, un ramal que casi toca a otro al sureste y pasajes de tierra que vuelven a la misma calle. Une las que esten a 6 casillas o menos de otra calle, recorta las que midan menos de 10 casillas sin destino y cierra las largas con un remate limpio (vereda y solera) o un camino de tierra que siga hacia las parcelas. No muevas el damero central.
+2. Lugares nuevos validados por el dueno:
+   a) La tienda escondida del cafe: local pequeno cerca del Hospital (EXT-01, unos x 72, y 180), a una cuadra o menos, metido en un pasaje peatonal de 3 casillas de ancho para que haya que buscarlo, con entrada alcanzable a pie. Id EXT-CAFE, categoria comercio, nombre Tienda Escondida del Café.
+   b) Hostal Aspahay, en Gabriela Mistral 180: sobre esa calle, al oeste de la plaza, antes de Correos (Gabriela Mistral 270). Id EXT-ASPAHAY, categoria alojamiento. Es de la familia del dueno y conserva su nombre real.
+   Usa fachadas existentes sin letrero y deja en el codigo un comentario TODO_ARTE con el tamano que necesita el dibujo final. Agregalos tambien al mapa del telefono (city_map.json o su equivalente) sin cambiar ninguno de los nombres que ya estan ahi. El dueno todavia no aprueba nombres nuevos.
+   c) Una zona libre dentro de la plaza para la fiesta de la challa: solo un objeto vacio con nombre EventoChalla y su tamano (unas 12 x 8 casillas de pasto o sendero sin colisionadores). No muevas nada de la plaza.
+3. Preparar el cambio de aspecto. El dueno dice que la ciudad se ve horrible: los fondos de las manzanas (parches de techo plano y arboles repetidos en fila) se van a reemplazar por casas completas. NO los arregles ni agregues mas techos, arboles ni adornos ahora. Solo deja una funcion pura y probada que entregue, por manzana, la lista de lotes: rectangulo en casillas, lado que da a la calle, ancho de fachada, id de lugar si tiene, y el rectangulo libre del centro de la manzana. Debe salir del BlockPlan que ya existe, ser determinista y no cambiar lo que se construye hoy.
+4. Tamano: no agregues mas de 300 objetos en total.
+
+PROTEGIDO, no se mueve ni se cambia: memorial de Gabriela Mistral v5, Torre Bauer v4, plaza con sus senderos, escenario en (56, 6), puestos, limites del mundo.
+
+PRUEBAS en Assets/_Projet/Scripts/Core/Editor/CiudadVivaEditModeTests.cs, sobre funciones puras cuando se pueda: puntas sueltas dentro del limite, los dos lugares nuevos existen y se llega caminando desde la plaza, los lotes no se pisan entre si ni pisan calles, cubren todas las fachadas actuales, el paso libre de vereda se respeta, tope de objetos, protegidos sin moverse.
+Al terminar responde en espanol: archivos cambiados, que hiciste, que no pudiste comprobar y una lista de dibujos que hacen falta.

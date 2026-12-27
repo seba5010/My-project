@@ -221,10 +221,12 @@ namespace VillaDelChef.UI
             // Botón Equipar
             RectTransform btnObj = NewUIObject("EquipButton_" + miracle.miracleID, card).GetComponent<RectTransform>();
             LayoutElement btnLe = btnObj.gameObject.AddComponent<LayoutElement>();
-            btnLe.minHeight = btnLe.preferredHeight = 38;
+            btnLe.minHeight = btnLe.preferredHeight = 44;
             Image btnImg = btnObj.gameObject.AddComponent<Image>();
+            Color btnBg = isEquipped ? SageLight : (isUnlocked ? EmeraldGreen : new Color(0.76f, 0.73f, 0.69f, 1f));
+            btnImg.color = btnBg;
+            ApplyButtonFrame(btnObj.gameObject, isUnlocked && !isEquipped);
             EnsureTouchHeight(btnImg, btnLe.minHeight);
-            ApplySprite(btnImg, pillActiveSprite, isEquipped ? SageLight : (isUnlocked ? EmeraldGreen : new Color(0.76f, 0.73f, 0.69f, 1f)));
             Button btn = btnObj.gameObject.AddComponent<Button>();
             btn.targetGraphic = btnImg;
             btn.interactable = isUnlocked && !isEquipped;

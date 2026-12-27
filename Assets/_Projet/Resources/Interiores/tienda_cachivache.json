@@ -1,0 +1,206 @@
+{
+  "id": "tienda_cachivache",
+  "nombre": "Tienda El Cachivache",
+  "anchoPx": 512,
+  "altoPx": 384,
+  "fondo": "Interiores/tienda_cachivache_fondo",
+  "entradaX": 256,
+  "entradaY": 34,
+  "salida": {
+    "x": 230,
+    "y": 0,
+    "ancho": 52,
+    "alto": 14
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 274,
+      "ancho": 512,
+      "alto": 110
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 384
+    },
+    {
+      "x": 504,
+      "y": 0,
+      "ancho": 8,
+      "alto": 384
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 228,
+      "alto": 18
+    },
+    {
+      "x": 284,
+      "y": 0,
+      "ancho": 228,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/tienda_cachivache_meson",
+      "x": 176,
+      "pieY": 180,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 168,
+        "alto": 28
+      }
+    },
+    {
+      "sprite": "Interiores/tienda_cachivache_estante",
+      "x": 14,
+      "pieY": 152,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 92,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/tienda_cachivache_verde",
+      "x": 12,
+      "pieY": 242,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/tienda_cachivache_cactus",
+      "x": 452,
+      "pieY": 238,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 10,
+        "y": 0,
+        "ancho": 25,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/tienda_cachivache_bici0",
+      "x": 392,
+      "pieY": 188,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 87,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/tienda_cachivache_bici1",
+      "x": 392,
+      "pieY": 138,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 87,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/tienda_cachivache_bici2",
+      "x": 392,
+      "pieY": 88,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 87,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/tienda_cachivache_bici3",
+      "x": 392,
+      "pieY": 38,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 87,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/tienda_cachivache_gondola",
+      "x": 30,
+      "pieY": 68,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 92,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/tienda_cachivache_postal",
+      "x": 224,
+      "pieY": 92,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 70,
+        "alto": 30
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "dependiente",
+      "x": 240,
+      "pieY": 220,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "meson",
+      "x": 250,
+      "y": 168,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Arriendo bicis, vendo llamitas y regalo consejos: suba el cerro antes del almuerzo, no después."
+    },
+    {
+      "id": "bicis",
+      "x": 384,
+      "y": 118,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "La azul frena. Las otras... tienen personalidad."
+    },
+    {
+      "id": "recuerdos",
+      "x": 62,
+      "y": 138,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Llamitas de lana. Una lo mira feo."
+    }
+  ]
+}

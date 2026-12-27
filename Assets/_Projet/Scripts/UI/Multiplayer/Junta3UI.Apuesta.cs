@@ -39,22 +39,32 @@ namespace VillaDelChef.UI.Multiplayer
             if (_bolsa.Monto <= 0) return;
             bool gano = _bolsa.Fin == FinApuesta.Ganada;
             string monto = ChileanCurrency.Format(_bolsa.Monto);
-            Texto("Apuesta", cartel, gano ? $"¡Te llevas el pozo! +{monto}" : _bolsa.Fin == FinApuesta.Devuelta ? $"Se cortó la conexión: recuperas {monto}" : $"Perdiste la apuesta: −{monto}",
+            string texto = gano
+                ? $"¡Te llevas el pozo! +{monto}"
+                : _bolsa.Fin == FinApuesta.Devuelta
+                    ? (_vs != null && _vs.WinnerId == "Empate" && !_rivalSeFue
+                        ? $"¡Empate! Recuperas tus {monto}"
+                        : $"Se cortó la conexión: recuperas {monto}")
+                    : $"Perdiste la apuesta: −{monto}";
+            Texto("Apuesta", cartel, texto,
                 38, gano ? Verde : Granate, new Vector2(0f, -28f), new Vector2(800f, 56f));
             if (gano) StartCoroutine(LluviaDeMonedas(velo));
         }
 
         private static IEnumerator LluviaDeMonedas(RectTransform padre)
         {
-            const int cuantas = 46;
+            const int cuantas = 26;
+            BilletePapel.Ritmo = 1f;
+            for (int i = 0; i < 24; i++) // los billetes caen como papel
+                BilletePapel.Soltar(padre, DineroChileno.Dibujo(ArenaPelea.Billetes[i % ArenaPelea.Billetes.Length]), new Vector2(Random.Range(-930f, 930f), 640f), Vector2.down * 60f, -760f, null, Random.Range(0f, 1.4f), Random.Range(1.6f, 2.6f), Random.Range(130f, 190f));
             var monedas = new RectTransform[cuantas];
             var datos = new Vector4[cuantas]; // x, atraso, velocidad, giro
             for (int i = 0; i < cuantas; i++)
             {
-                int valor = DineroChileno.Valores[i % DineroChileno.Valores.Length];
+                int valor = ArenaPelea.Monedas[i % ArenaPelea.Monedas.Length];
                 var dibujo = DineroChileno.Dibujo(valor);
                 float alto = Random.Range(60f, 100f);
-                var m = Imagen("Dinero", padre, dibujo, dibujo != null ? Color.white : Color.clear, new Vector2(0f, 900f), new Vector2(DineroChileno.EsBillete(valor) ? alto * 2f : alto, alto));
+                var m = Imagen("Dinero", padre, dibujo, dibujo != null ? Color.white : Color.clear, new Vector2(0f, 900f), new Vector2(alto, alto));
                 m.preserveAspect = true;
                 monedas[i] = m.rectTransform;
                 datos[i] = new Vector4(Random.Range(-930f, 930f), Random.Range(0f, 1.6f), Random.Range(620f, 1050f), Random.Range(3f, 8f));

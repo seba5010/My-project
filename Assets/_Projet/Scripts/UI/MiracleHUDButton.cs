@@ -6,9 +6,10 @@ using VillaDelChef.ScriptableObjects;
 namespace VillaDelChef.UI
 {
     /// <summary>
-    /// Botón compacto de Milagro, esquina inferior izquierda del HUD (L3-07).
-    /// R14: sin modal central. R10: no tapa la cocina. R28: en móvil se ubica sobre el joystick.
-    /// Estados: Disponible, Activo (cuenta regresiva), Fatiga, Recarga. Oculto si no hay milagros desbloqueados.
+    /// Botón compacto de Milagro, esquina inferior izquierda del HUD (L3-07 / BORDES_230).
+    /// Estilo madera y dorado igual a PERSONAL / MAESTRÍA, ícono a la izquierda, "MILAGRO" arriba
+    /// y nombre/estado abajo. Solo visible con el restaurante abierto o mientras hay un ciclo activo/fatiga/recarga.
+    /// R14: sin modal central. R10: no tapa la cocina. R28: en móvil se ubica sobre el joystick (MobileAnchoredY).
     /// </summary>
     [RequireComponent(typeof(CanvasGroup))]
     public class MiracleHUDButton : MonoBehaviour
@@ -17,18 +18,22 @@ namespace VillaDelChef.UI
         public const float DefaultAnchoredX = 16f;
         public const float MobileAnchoredY = 230f;
         public const float DesktopAnchoredY = 16f;
+        public const int MinFontSize = 14;
+        private const string WoodButtonResource = "UI/Buttons/ui_button_secondary_9slice";
+        private static readonly Color GoldCaptionColor = new Color(1.00f, 0.84f, 0.36f, 1f);
 
         [Header("Referencias")]
         public Image buttonImage;
         public Image iconImage;
+        public Text captionText;
         public Text buttonText;
         public Button button;
 
         [Header("Colores por estado")]
-        public Color colorAvailable = new Color(0.98f, 0.86f, 0.45f, 1f);
-        public Color colorActive = new Color(1f, 0.75f, 0.15f, 1f);
-        public Color colorFatigue = new Color(0.85f, 0.55f, 0.35f, 1f);
-        public Color colorCooldown = new Color(0.45f, 0.42f, 0.40f, 0.9f);
+        public Color colorAvailable = Color.white;
+        public Color colorActive = new Color(1f, 0.88f, 0.45f, 1f);
+        public Color colorFatigue = new Color(0.85f, 0.58f, 0.42f, 1f);
+        public Color colorCooldown = new Color(0.55f, 0.55f, 0.58f, 0.95f);
 
         private CanvasGroup canvasGroup;
         private float nextRefresh;
@@ -37,6 +42,8 @@ namespace VillaDelChef.UI
         private int _lastDisplaySecond = int.MinValue;
         private Sprite _lastIconSprite;
         private bool _lastIconVisible;
+        private RestaurantOperatingManager _boundOperatingManager;
+        private bool _styleApplied;
 
         private void Awake()
         {
@@ -44,14 +51,87 @@ namespace VillaDelChef.UI
             if (buttonImage == null) buttonImage = GetComponent<Image>();
             if (button == null) button = GetComponent<Button>();
             if (buttonText == null) buttonText = GetComponentInChildren<Text>(true);
-            if (buttonText != null) buttonText.raycastTarget = false;
-            if (iconImage != null) iconImage.raycastTarget = false;
+            EnsureWoodAndGoldStyle();
             if (button != null)
             {
                 button.onClick.RemoveListener(TryActivate);
                 button.onClick.AddListener(TryActivate);
             }
             ApplyPlatformAnchorPosition(MobileTouchControlsUI.IsMobilePlatform());
+        }
+
+        /// <summary>
+        /// Aplica el estilo madera y dorado de PERSONAL/MAESTRÍA, garantiza letra >= 14 y crea la etiqueta superior "MILAGRO".
+        /// </summary>
+        public void EnsureWoodAndGoldStyle()
+        {
+            if (buttonImage == null) buttonImage = GetComponent<Image>();
+            if (buttonImage != null)
+            {
+                Sprite woodSprite = Resources.Load<Sprite>(WoodButtonResource);
+                if (woodSprite != null && buttonImage.sprite != woodSprite)
+                {
+                    buttonImage.sprite = woodSprite;
+                    buttonImage.type = Image.Type.Sliced;
+                }
+                Shadow shadow = buttonImage.GetComponent<Shadow>();
+                if (shadow == null) shadow = buttonImage.gameObject.AddComponent<Shadow>();
+                shadow.effectColor = new Color(0.08f, 0.04f, 0.02f, 0.32f);
+                shadow.effectDistance = new Vector2(0f, -2f);
+                shadow.useGraphicAlpha = true;
+            }
+
+            if (iconImage != null)
+            {
+                iconImage.raycastTarget = false;
+                iconImage.preserveAspect = true;
+            }
+
+            if (captionText == null)
+            {
+                Transform existingCaption = transform.Find("Caption");
+                if (existingCaption != null)
+                {
+                    captionText = existingCaption.GetComponent<Text>();
+                }
+                else
+                {
+                    var capGO = new GameObject("Caption", typeof(RectTransform), typeof(Text));
+                    capGO.transform.SetParent(transform, false);
+                    var capRT = capGO.GetComponent<RectTransform>();
+                    capRT.anchorMin = new Vector2(0f, 1f);
+                    capRT.anchorMax = new Vector2(1f, 1f);
+                    capRT.pivot = new Vector2(0f, 1f);
+                    capRT.offsetMin = new Vector2(56f, -22f);
+                    capRT.offsetMax = new Vector2(-8f, -4f);
+                    captionText = capGO.GetComponent<Text>();
+                }
+            }
+
+            if (captionText != null)
+            {
+                captionText.text = "MILAGRO";
+                UIFontHelper.ApplyCozyStyle(captionText, MinFontSize, GoldCaptionColor, false);
+                captionText.fontSize = Mathf.Max(MinFontSize, captionText.fontSize);
+                captionText.alignment = TextAnchor.MiddleLeft;
+                captionText.horizontalOverflow = HorizontalWrapMode.Overflow;
+                captionText.verticalOverflow = VerticalWrapMode.Overflow;
+                captionText.raycastTarget = false;
+            }
+
+            if (buttonText != null)
+            {
+                if (!_styleApplied)
+                {
+                    UIFontHelper.ApplyCozyStyle(buttonText, 15, UIDesignTheme.ColorTextLight, false);
+                    _styleApplied = true;
+                }
+                buttonText.fontSize = Mathf.Max(MinFontSize, buttonText.fontSize);
+                buttonText.color = UIDesignTheme.ColorTextLight;
+                buttonText.alignment = TextAnchor.MiddleLeft;
+                buttonText.verticalOverflow = VerticalWrapMode.Overflow;
+                buttonText.raycastTarget = false;
+            }
         }
 
         /// <summary>
@@ -73,6 +153,7 @@ namespace VillaDelChef.UI
             MiracleManager.OnMiracleDeactivated += HandleMiracleChanged;
             MiracleManager.OnMiracleUnlocked += HandleMiracleChanged;
             MiracleManager.OnMiracleEquipped += HandleMiracleChanged;
+            BindOperatingManager();
             RefreshStateFromManager();
         }
 
@@ -82,12 +163,37 @@ namespace VillaDelChef.UI
             MiracleManager.OnMiracleDeactivated -= HandleMiracleChanged;
             MiracleManager.OnMiracleUnlocked -= HandleMiracleChanged;
             MiracleManager.OnMiracleEquipped -= HandleMiracleChanged;
+            UnbindOperatingManager();
         }
+
+        private void BindOperatingManager()
+        {
+            RestaurantOperatingManager op = RestaurantOperatingManager.Instance;
+            if (_boundOperatingManager == op) return;
+            UnbindOperatingManager();
+            _boundOperatingManager = op;
+            if (_boundOperatingManager != null)
+            {
+                _boundOperatingManager.OnOperatingStateChanged += HandleOperatingStateChanged;
+            }
+        }
+
+        private void UnbindOperatingManager()
+        {
+            if (_boundOperatingManager != null)
+            {
+                _boundOperatingManager.OnOperatingStateChanged -= HandleOperatingStateChanged;
+                _boundOperatingManager = null;
+            }
+        }
+
+        private void HandleOperatingStateChanged(bool _) => RefreshStateFromManager();
 
         private void Update()
         {
             if (Time.unscaledTime < nextRefresh) return;
             nextRefresh = Time.unscaledTime + RefreshInterval;
+            BindOperatingManager();
             RefreshStateFromManager();
         }
 
@@ -116,11 +222,21 @@ namespace VillaDelChef.UI
 
         public void RefreshStateFromManager()
         {
+            EnsureWoodAndGoldStyle();
+
             MiracleManager mgr = MiracleManager.Instance;
             MiracleSO selected = ResolveSelectedMiracle(mgr);
             // En modo construir la esquina es de los controles de colocar y rotar.
             bool building = VillaDelChef.Building.BuildManager.Instance != null && VillaDelChef.Building.BuildManager.Instance.isBuildMode;
-            bool visible = selected != null && !building;
+            RestaurantOperatingManager op = RestaurantOperatingManager.Instance;
+            bool isRestaurantOpen = op == null || op.IsOpen;
+            bool hasCycleInProgress = mgr != null && (mgr.IsMiracleActive || mgr.IsInFatigue || (selected != null && mgr.IsOnCooldown(selected.miracleID)));
+
+            bool visible = selected != null
+                && !building
+                && !TutorialManager.IsTutorialInProgress
+                && (isRestaurantOpen || hasCycleInProgress);
+
             SetVisible(visible);
             if (!visible)
             {
@@ -130,6 +246,11 @@ namespace VillaDelChef.UI
                 _lastIconSprite = null;
                 _lastIconVisible = false;
                 return;
+            }
+
+            if (ContextualTutorialManager.Instance is var ctx && ctx != null)
+            {
+                ctx.TriggerMiracleButtonTutorial();
             }
 
             string selectedId = selected.miracleID;
@@ -182,25 +303,30 @@ namespace VillaDelChef.UI
                 case "active":
                 {
                     MiracleSO active = mgr.GetActiveMiracle();
-                    Apply(colorActive, $"{active.miracleName}\n{second}s", false);
+                    Apply(colorActive, $"{active.miracleName} ({second}s)", GoldCaptionColor, false);
                     break;
                 }
                 case "fatigue":
-                    Apply(colorFatigue, $"Fatiga\n{second}s", false);
+                    Apply(colorFatigue, $"Fatiga ({second}s)", new Color(1f, 0.78f, 0.62f, 1f), false);
                     break;
                 case "cooldown":
-                    Apply(colorCooldown, $"Recarga\n{second}s", false);
+                    Apply(colorCooldown, $"Recarga ({second}s)", new Color(0.82f, 0.80f, 0.76f, 1f), false);
                     break;
                 default:
-                    Apply(colorAvailable, selected.miracleName, true);
+                    Apply(colorAvailable, selected.miracleName, GoldCaptionColor, true);
                     break;
             }
         }
 
-        private void Apply(Color color, string text, bool interactable)
+        private void Apply(Color bgColor, string text, Color captionColor, bool interactable)
         {
-            if (buttonImage != null) buttonImage.color = color;
-            if (buttonText != null) buttonText.text = text;
+            if (buttonImage != null) buttonImage.color = bgColor;
+            if (captionText != null) captionText.color = captionColor;
+            if (buttonText != null)
+            {
+                buttonText.text = text;
+                buttonText.fontSize = Mathf.Max(MinFontSize, buttonText.fontSize);
+            }
             if (button != null) button.interactable = interactable;
         }
 

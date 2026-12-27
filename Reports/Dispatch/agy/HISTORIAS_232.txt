@@ -1,0 +1,28 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no uses git, no borres archivos, no abras Unity, no edites imagenes ni sus .meta. No toques SaveData.cs, SaveManager.cs ni QuestSO.cs. No cambies precios, tiempos de coccion ni formulas. Otro agente puede estar trabajando en UI/Multiplayer y en Core/Editor/PlazaCompositionBuilder*: no toques esos archivos.
+
+TAREA HISTORIAS_232: programar las historias que el dueno valido. Son escenas cortas con dos opciones, llamadas Recuerdos en el juego. Ya existe StoryEpisodes (40 episodios de cocina) pero sus opciones A y B nunca se programaron: no lo cambies, crea un sistema chico y separado.
+
+ARCHIVOS NUEVOS:
+- Assets/_Projet/Scripts/StoryEpisodes/RecuerdosDefiniciones.cs: datos en codigo de cada recuerdo (id, titulo, quien habla, lineas, opcion A y B, frase final de cada una, requisitos).
+- Assets/_Projet/Scripts/StoryEpisodes/RecuerdosService.cs: revisa cada 2 segundos si toca alguno, aplica efectos y guarda.
+- Assets/_Projet/Scripts/UI/RecuerdoCardUI.cs: la tarjeta.
+- Assets/_Projet/Scripts/Save/SaveData_Recuerdos.cs: clase parcial de SaveData, como SaveData_Presupuesto.cs. Lista de recuerdos vistos (id, opcion, dia) y dia del ultimo. Una partida vieja sin estos datos debe cargar bien.
+Arranque: donde se crean los demas servicios en RestaurantBootstrap.cs, con el mismo estilo.
+
+REGLAS DE APARICION: solo en 02_Restaurant, nunca durante el tutorial ni con otra ventana abierta, como maximo uno por dia de juego, desde el dia 3, cada recuerdo una sola vez. No pausa el juego.
+TARJETA: arriba a la derecha (nunca al centro), marco de madera del juego, retrato pequeno de quien habla, texto de 16 o mas, dos botones grandes que sirvan con dedo, raton y mando. Fondo sin raycast. Si nadie elige en 45 segundos se guarda sola y vuelve otro dia, sin castigo. Al elegir muestra la frase final 4 segundos. No debe tapar el reloj, PAUSA ni COBRAR.
+PERSONAJES: Seba es el personaje seba y Zapallo es el personaje sebas (en pantalla se escribe Zapallo). Afinidad con CharacterAffinityService entre el personaje del jugador y el que corresponda; si el jugador es uno de los dos, usa el par seba-sebas. Reputacion con el metodo que ya usan las misiones.
+
+RECUERDOS QUE SE JUEGAN EN EL RESTAURANTE:
+1. rec_v2_1, titulo: Cuanto puede demorar un completo. Aparece cuando un cliente espera un completo italiano (rec_completo_italiano) y le queda menos de 55 % de paciencia. Zapallo: ¿Cuánto puede demorar un completo? Seba: Ya sale, ya sale. A: Ofrecerle una bebida de la casa: a ese cliente la paciencia le baja a la mitad de velocidad durante el resto de esa espera y +3 de afinidad. B: Pedir que lo prioricen: ese cliente recupera 25 segundos de paciencia (sin pasar del maximo) y otro cliente que este esperando comida pierde 10 (nunca bajo 15 segundos restantes). Usa un multiplicador propio en CustomerController que valga 1 por defecto y vuelva a 1 al terminar la espera.
+2. rec_v2_2, titulo: Te deje el almuerzo en el microondas. Requiere un microondas puesto en el restaurante. Seba: Está en el microondas… si huele raro, no lo comas. A: Recalentarlo con calma: aparece un objetivo para usar el microondas; al tocarlo se calienta un plato de la historia 6 segundos, sin gastar ni crear inventario; +4 de afinidad y una linea que explique para que sirve recalentar. B: Servirlo frio: +1 de reputacion y -1 de afinidad.
+3. rec_v2_6, titulo: Carne mechada para la noche. Requiere que exista la receta rec_carne_mechada y una mesa de grupo de 3 o mas. Seba: La mechada es la reina de la mesa. Zapallo: ¿Y el puré? A: Servir una mesa grande: +2 de afinidad entre los comensales de esa mesa y el recuerdo Cena familiar. B: Platos individuales: 10 % mas de paciencia para esa mesa.
+4. rec_v2_7, titulo: Mis palitos de pollo. Requiere que exista la receta rec_palitos_pollo. Llega como mensaje al telefono (VillageMessageService) de Seba: Quiero mis palitos, de pollo. Zapallo responde: A lo Zapallo nomás. A: Aceptar: hay 2 dias de juego para entregar un plato preparado de palitos desde el telefono; al entregar +2 de reputacion. Si vence no hay castigo. B: Proponer otra cosa: se elige uno de los platos preparados que haya; si es frito, sandwich o completo +3 de afinidad, si no +1.
+Las recetas rec_carne_mechada y rec_palitos_pollo TODAVIA NO EXISTEN: mientras falten, esos dos recuerdos no aparecen y no dan error.
+
+RECUERDOS DE LA CIUDAD: rec_v2_3 (El pan de la mamá), rec_v2_5 (La fiesta de la challa) y rec_v2_8 (La tienda escondida del café) quedan definidos con sus textos y opciones, segun Reports/L4_12/HISTORIAS_DUENO_V2_COCINA.md, pero marcados como de ciudad: no aparecen mientras CityAccessConfig.IsCityAccessAllowed sea falso. No copies al codigo las lineas de Origen de ese archivo. La numero 4 (la Pampilla) no se agrega.
+
+EN EL TELEFONO: en la app Misiones, al final, una seccion Recuerdos con los ya vividos (titulo, dia y frase final). Si no hay ninguno, no se muestra.
+
+PRUEBAS en Assets/_Projet/Scripts/Core/Editor/RecuerdosEditModeTests.cs, con SaveManager de prueba y nunca la partida real: uno por dia, no se repiten, no en tutorial, efectos A y B de 1 y 2, el multiplicador vuelve a 1, los que necesitan receta no aparecen si falta, los de ciudad no aparecen con la ciudad cerrada, guardar y cargar, partida vieja.
+Al terminar responde en espanol: archivos cambiados, que hiciste y que no pudiste comprobar.

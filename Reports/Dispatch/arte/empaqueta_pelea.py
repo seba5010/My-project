@@ -49,7 +49,7 @@ def hoja(q):
     for k in (1, 2):
         ruta = next(f'{H}{q}_{k}{e}' for e in ('.png', '.jpg') if os.path.exists(f'{H}{q}_{k}{e}')); fs = figuras(ruta)
         if k == 1: z = ALTO / fs[2].height; cab = cabeza(fs[0]) * z
-        else: z = cab / cabeza(fs[0])                                     # misma cabeza en las dos imágenes
+        else: z = min(cab / cabeza(fs[0]), (PISO - 2) / max(f.height for f in fs))   # misma cabeza en las dos imágenes, sin que ninguna pose se salga de la celda
         if abs(z - 1) < .04: z = 1
         for i, f in enumerate(fs):
             if z != 1: f = f.resize((round(f.width * z), round(f.height * z)), Image.LANCZOS); a = np.array(f); a[..., 3] = np.where(a[..., 3] > 127, 255, 0); f = Image.fromarray(a)

@@ -102,7 +102,12 @@ namespace VillaDelChef.UI
 
         public void EnsureLayoutIntegrity()
         {
-            Transform root = panelRoot != null ? panelRoot.transform : transform;
+            if (panelRoot == null)
+            {
+                if (closeButton != null) closeButton.gameObject.SetActive(false);
+                return;
+            }
+            Transform root = panelRoot.transform;
 
             // 0. Marco y fondo exterior de madera para la ventana modal
             Image rootImg = root.GetComponent<Image>();
@@ -126,7 +131,7 @@ namespace VillaDelChef.UI
                 closeButton = (root.Find("CloseBtn") is var transformRef && transformRef != null ? transformRef.GetComponent<Button>() : null);
             }
 
-            if (closeButton == null)
+            if (closeButton == null && panelRoot.activeInHierarchy)
             {
                 GameObject closeBtnObj = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
                 closeBtnObj.transform.SetParent(root, false);
@@ -159,6 +164,7 @@ namespace VillaDelChef.UI
                                   : Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger"));
                     }
                     if (img.sprite != null) img.type = Image.Type.Sliced;
+                    else img.enabled = false;
                     img.color = new Color(0.92f, 0.25f, 0.25f, 1f);
                     img.raycastTarget = true;
                 }

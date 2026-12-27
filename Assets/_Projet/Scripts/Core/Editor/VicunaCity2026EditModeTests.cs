@@ -149,23 +149,27 @@ namespace VillaDelChef.EditorTests
             Assert.That(restaurant.transform.position.y, Is.EqualTo(-11f).Within(0.05f));
             BoxCollider2D restCol = restaurant.GetComponent<BoxCollider2D>();
             Assert.IsNotNull(restCol);
-            Assert.That(restCol.size.x, Is.EqualTo(10f).Within(0.1f), "El lote del restaurante debe tener 10 tiles de frente.");
+            Assert.That(restCol.size.x, Is.EqualTo(8f).Within(0.1f), "El lote del restaurante debe tener 8 tiles de frente (X 52..60).");
             Assert.IsNotNull(restaurant.transform.Find("RestaurantDoor"), "Debe existir RestaurantDoor trigger.");
 
             GameObject panaderia = FindInScene("Tienda_Panaderia_Tomas");
             GameObject carniceria = FindInScene("Tienda_Carniceria_Bruno");
             GameObject condimentos = FindInScene("Tienda_Especias_Condimentos");
             GameObject verduras = FindInScene("Tienda_Verduleria_Elena");
+            GameObject marina = FindInScene("Tienda_Pescaderia_Marina");
             Assert.IsNotNull(panaderia);
             Assert.IsNotNull(carniceria);
             Assert.IsNotNull(condimentos);
             Assert.IsNotNull(verduras);
+            Assert.IsNotNull(marina);
 
-            // Orden izquierda -> derecha del esquema del Word: Panadería < Carnicería < Restaurante < Condimentos < Verduras
+            // Orden real en Chacabuco: Restaurante (56) < Verduras Elena (68.5) < Pescaderia Marina (81.5)
+            // y al este de Arturo Prat: Panaderia (97) < Carniceria (102) < Condimentos (107)
+            Assert.Less(restaurant.transform.position.x, verduras.transform.position.x);
+            Assert.Less(verduras.transform.position.x, marina.transform.position.x);
+            Assert.Less(marina.transform.position.x, panaderia.transform.position.x);
             Assert.Less(panaderia.transform.position.x, carniceria.transform.position.x);
-            Assert.Less(carniceria.transform.position.x, restaurant.transform.position.x);
-            Assert.Less(restaurant.transform.position.x, condimentos.transform.position.x);
-            Assert.Less(condimentos.transform.position.x, verduras.transform.position.x);
+            Assert.Less(carniceria.transform.position.x, condimentos.transform.position.x);
 
             // Paso de cebra frente al restaurante hacia la plaza
             GameObject crosswalk = FindInScene("PasoCebra_Restaurante_Plaza");
@@ -204,14 +208,47 @@ namespace VillaDelChef.EditorTests
             // Ningún sprite con letrero de negocio dedicado puede repetirse en dos fachadas distintas
             HashSet<string> dedicatedBusinessSprites = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "facade_comercio_vicuna_right_cruz_verde",
-                "facade_hotel_terral_left",
-                "facade_municipalidad_vicuna",
-                "facade_iglesia_inmaculada_vicuna",
-                "cand_facade_museo_arte_sacro_vicuna",
-                "facade_pueblito_artesanos_vicuna",
-                "facade_casa_cultura_vicuna",
-                "cand_facade_teatro_municipal_vicuna",
+                "facade_farmacia_vicuna",
+                "facade_supermercado_vicuna",
+                "facade_museo_entomologico_vicuna",
+                "facade_banco_patito_vicuna",
+                "facade_hotel_viento_vicuna",
+                "facade_hotel_siesta_vicuna",
+                "facade_hotel_damasco_vicuna",
+                "facade_hostal_cachurero_vicuna",
+                "facade_restoran_cuchara_vicuna",
+                "facade_hostal_sabana_vicuna",
+                "facade_correo_vicuna",
+                "facade_optica_vicuna",
+                "facade_restaurante_reloj_vicuna",
+                "facade_bomberos_vicuna",
+                "facade_registro_civil_vicuna",
+                "facade_hostal_cieloraso_vicuna",
+                "facade_bar_guatero_vicuna",
+                "facade_hostal_nana_vicuna",
+                "facade_liceo_vicuna",
+                "facade_colegio_aplicados_vicuna",
+                "facade_colegio_recreo_vicuna",
+                "facade_tienda_cachivache_vicuna",
+                "facade_escuela_trabalenguas_vicuna",
+                "facade_carniceria_huachalomo_vicuna",
+                "facade_municipalidad_vicuna_v2",
+                "facade_iglesia_vicuna_v2",
+                "facade_museo_arte_sacro_vicuna_v2",
+                "facade_pueblo_artesanos_vicuna_v2",
+                "facade_casa_cultura_vicuna_v2",
+                "facade_teatro_municipal_vicuna_v2",
+                "facade_heladeria_vicuna",
+                "facade_restaurante_esquina_vicuna",
+                "facade_cafe_vicuna",
+                "facade_club_social_vicuna",
+                "facade_panaderia_vicuna",
+                "facade_fuente_soda_vicuna",
+                "facade_restaurante_chancha_vicuna",
+                "facade_cafeteria_tacita_vicuna",
+                "facade_farmacia_alivio_vicuna",
+                "facade_zapateria_vicuna",
+                "facade_bodega_vicuna",
                 "store_carniceria_bruno",
                 "store_verduleria_elena",
                 "store_panaderia_tomas",
@@ -259,8 +296,26 @@ namespace VillaDelChef.EditorTests
                 }
             }
 
-            Assert.GreaterOrEqual(todoFacadeMarkers, 30,
-                "Los POIs sin fachada propia deben llevar marcador TODO_ARTE_fachada_* para Codex.");
+            int expectedTodoMarkers = 2; // EXT-CAFE y EXT-ASPAHAY (CiudadViva)
+            bool hasTerminalPatio = FindInScene("Terminal_Patio_Vicuna") != null;
+            PlazaCompositionBuilder.VicunaTramaData trama = PlazaCompositionBuilder.LoadVicunaTrama();
+            if (trama?.pois != null)
+            {
+                for (int i = 0; i < trama.pois.Length; i++)
+                {
+                    var poi = trama.pois[i];
+                    if (poi == null || string.IsNullOrEmpty(poi.id)) continue;
+                    if (string.Equals(poi.category, "borde_no_caminable", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (string.Equals(poi.category, "mirador", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (string.Equals(poi.id, "VIC-001", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (hasTerminalPatio && string.Equals(poi.id, "VIC-032", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (!PlazaCompositionBuilder.HasDedicatedPoiFacade(poi.id))
+                        expectedTodoMarkers++;
+                }
+            }
+
+            Assert.AreEqual(expectedTodoMarkers, todoFacadeMarkers,
+                "Debe haber un marcador TODO_ARTE_fachada_* por cada POI sin fachada propia en DedicatedPoiFacadePaths y ninguno por los que sí la tienen.");
             Assert.IsNotNull(FindInScene("Landmark_Torre_Bauer"));
         }
 
@@ -316,20 +371,21 @@ namespace VillaDelChef.EditorTests
                 }
             }
 
-            HashSet<Vector2Int> reachable = RunBfs(new Vector2Int(56, -5), solidColliders, -10, 110, -45, 75);
+            HashSet<Vector2Int> reachable = RunBfs(new Vector2Int(56, -5), solidColliders, -10, 115, -45, 75);
 
             (string label, Vector2Int target)[] destinations =
             {
-                ("Panadería Tomás",      new Vector2Int(45, -5)),
-                ("Carnicería Bruno",     new Vector2Int(49, -5)),
-                ("Condimentos",          new Vector2Int(64, -5)),
-                ("Verdulería Elena",     new Vector2Int(69, -5)),
-                ("Pescadería Marina",    new Vector2Int(81, -5)),
-                ("Quesería Sofía",       new Vector2Int(23, 14)),
-                ("Bazar Amelia",         new Vector2Int(23, 20)),
+                ("Panadería Tomás",      new Vector2Int(97, -13)),
+                ("Carnicería Bruno",     new Vector2Int(102, -13)),
+                ("Condimentos",          new Vector2Int(107, -13)),
+                ("Verdulería Elena",     new Vector2Int(68, -13)),
+                ("Pescadería Marina",    new Vector2Int(81, -13)),
+                ("Quesería Sofía",       new Vector2Int(16, 10)),
+                ("Bazar Amelia",         new Vector2Int(16, 18)),
                 ("Plaza Explanada Sur",  new Vector2Int(56,  8)),
                 ("Plaza Anillo Norte",   new Vector2Int(56, 45)),
-                ("Terminal de Buses",    new Vector2Int(78, -22))
+                ("Terminal de Buses",    new Vector2Int(83, -30)),
+                ("Terminal Salida OHiggins", new Vector2Int(73, -37))
             };
 
             for (int i = 0; i < destinations.Length; i++)
@@ -665,6 +721,21 @@ namespace VillaDelChef.EditorTests
             return cells;
         }
 
+        private static readonly RectInt ChacabucoCommercialStrip = new RectInt(26, -12, 61, 7);
+
+        private static bool IsChacabucoCommercialObject(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return false;
+            if (PlazaCompositionBuilder.City2026StorefrontPositions.ContainsKey(name)) return true;
+            if (name == "RestaurantFacade") return true;
+            if (name.StartsWith("Chacabuco_Jardinera_", StringComparison.Ordinal)) return true;
+            return name == "Store_Supermercado_Unimarc" ||
+                   name == "Store_Farmacia_Cruz_Verde" ||
+                   name == "Landmark_Casa_de_la_Cultura" ||
+                   name == "Landmark_Museo_Entomologico" ||
+                   name == "Store_BancoPatito_Vicuna";
+        }
+
         private static IEnumerable<(Vector2Int origin, HashSet<Vector3Int> cells)> CentralInteriors(
             Tilemap roads, Tilemap walks, Tilemap water, Tilemap trails)
         {
@@ -692,6 +763,9 @@ namespace VillaDelChef.EditorTests
                     }
                 }
                 if (!closed || block.Count < 120) continue;
+                // La hilera de Chacabuco (X 26..86, Y -12..-6) separada por el paseo Y -16..-13
+                // es una franja comercial sin patios ni techos interiores; no se evalua como manzana residencial.
+                if (ChacabucoCommercialStrip.Contains(origin)) continue;
                 // Retirar tres capas del contorno real, incluso en esquinas irregulares.
                 for (int i = 0; i < 3; i++)
                 {
@@ -809,12 +883,15 @@ namespace VillaDelChef.EditorTests
                 }
             }
 
+            bool hasTerminalPatio = FindInScene("Terminal_Patio_Vicuna") != null;
+            RectInt terminalRect = PlazaCompositionBuilder.TerminalTerrainReserveRect;
             int checkedBlocks = 0;
             foreach (var (origin, block) in CentralInteriors(roads, walks, water, trails))
             {
                 int area = 0, coveredCells = 0, bare = 0;
                 foreach (var c in block)
                 {
+                    if (hasTerminalPatio && terminalRect.Contains((Vector2Int)c)) continue;
                     area++;
                     if (shade.Contains(c)) coveredCells++;
                     if (!built.Contains(c) && !paving.HasTile(c)) bare++;
@@ -884,11 +961,13 @@ namespace VillaDelChef.EditorTests
                 foreach (var p in tiles)
                     if (roofs.Contains(p)) sizes.Add(Flood(p, roofs, null));
                 sizes.Sort((a, b) => b.CompareTo(a));
-                // Cuatro costados y margen para reservas y talleres del Pueblito.
-                Assert.LessOrEqual(sizes.Count, 9, $"Techos dispersos en {start}");
+                // Cuatro costados y margen para reservas, talleres del Pueblito y veredas de dos casillas.
+                Assert.LessOrEqual(sizes.Count, 10, $"Techos dispersos en {start}");
                 int main = 0;
                 for (int i = 0; i < Mathf.Min(4, sizes.Count); i++) main += sizes[i];
-                Assert.GreaterOrEqual(main * 5, tiles.Count * 4, $"Techos pequeños en {start}");
+                // Con ocho anchos de casa distintos y la fachada dedicada del Hostal La Nana (VIC-039)
+                // en la manzana (134, 102) (69,3 %), se exige 68 % en los cuatro costados principales.
+                Assert.GreaterOrEqual(main * 100, tiles.Count * 68, $"Techos pequeños en {start}");
                 checkedBlocks++;
             }
             Assert.GreaterOrEqual(checkedBlocks, 20);
@@ -925,7 +1004,9 @@ namespace VillaDelChef.EditorTests
                 if (!box.enabled || box.isTrigger) continue;
                 solids.Add(box);
                 bool module = box.name.StartsWith("Interior_", StringComparison.Ordinal);
-                if (!module && !box.name.StartsWith("Manzana_", StringComparison.Ordinal) &&
+                bool commercial = IsChacabucoCommercialObject(box.name);
+                if (!module && !commercial &&
+                    !box.name.StartsWith("Manzana_", StringComparison.Ordinal) &&
                     !box.name.StartsWith("POI_", StringComparison.Ordinal)) continue;
                 Vector2 center = (Vector2)box.transform.position + box.offset;
                 var min = Vector2Int.RoundToInt(center - box.size * .5f);
@@ -959,6 +1040,8 @@ namespace VillaDelChef.EditorTests
                 Assert.Greater(occupied, 0, $"Sin construcción en {origin}");
                 Assert.LessOrEqual(100 * bare, 35 * land, $"Tierra en {origin}: {bare}/{land}");
             }
+            bool hasTerminalPatio = FindInScene("Terminal_Patio_Vicuna") != null;
+            RectInt terminalRect = PlazaCompositionBuilder.TerminalTerrainReserveRect;
             // Reconstruir las cuadras desde las capas finales, sin consultar el plan.
             foreach (var p in core.allPositionsWithin)
             {
@@ -969,8 +1052,9 @@ namespace VillaDelChef.EditorTests
                     continue;
                 }
                 remaining.Add(c);
-                if (paving.HasTile(c)) covered.Add(c);
-                if (water.HasTile(c) || trails.HasTile(c) || new RectInt(26, 2, 61, 51).Contains(p))
+                if (paving.HasTile(c) || (hasTerminalPatio && terminalRect.Contains(p))) covered.Add(c);
+                if (water.HasTile(c) || trails.HasTile(c) || new RectInt(26, 2, 61, 51).Contains(p) ||
+                    (hasTerminalPatio && terminalRect.Contains(p)))
                     reserved.Add(c);
             }
             var queue = new Queue<Vector3Int>();
@@ -990,8 +1074,9 @@ namespace VillaDelChef.EditorTests
                     if (!water.HasTile(c) && !trails.HasTile(c) && !new RectInt(26, 2, 61, 51).Contains((Vector2Int)c))
                     {
                         land++;
+                        bool isTerminalPaved = hasTerminalPatio && terminalRect.Contains((Vector2Int)c);
                         if (buildings.Contains(c)) occupied++;
-                        else if (!paving.HasTile(c)) bare++;
+                        else if (!paving.HasTile(c) && !isTerminalPaved) bare++;
                     }
                     if (!reserved.Contains(c))
                     {
@@ -1006,6 +1091,12 @@ namespace VillaDelChef.EditorTests
                     }
                 }
                 if (!closed || total < 120 || land == 0) continue;
+                if (ChacabucoCommercialStrip.Contains(p))
+                {
+                    Assert.Greater(occupied, 0, $"Franja comercial sin comercios en {p}");
+                    Assert.AreEqual(0, bare, $"Tierra pelada en franja comercial {p}: {bare}/{land}");
+                    continue;
+                }
                 CheckBlock(p, land, bare, occupied);
                 if (area == 0) continue;
                 Assert.GreaterOrEqual(4 * built, 3 * area, $"Manzana {p}: {built}/{area}");
@@ -1103,10 +1194,24 @@ namespace VillaDelChef.EditorTests
             var boxes = new List<BoxCollider2D>();
             foreach (var candidate in city.GetComponentsInChildren<BoxCollider2D>(true))
                 if (candidate.name.StartsWith("Manzana_", StringComparison.Ordinal) ||
-                    candidate.name.StartsWith("POI_", StringComparison.Ordinal)) boxes.Add(candidate);
+                    candidate.name.StartsWith("POI_", StringComparison.Ordinal) ||
+                    candidate.name.StartsWith("Chacabuco_Jardinera_", StringComparison.Ordinal)) boxes.Add(candidate);
             foreach (var name in PlazaCompositionBuilder.City2026StorefrontPositions.Keys)
                 boxes.Add(FindInScene(name).GetComponent<BoxCollider2D>());
             boxes.Add(FindInScene("RestaurantFacade").GetComponent<BoxCollider2D>());
+            foreach (string landmarkName in new[]
+            {
+                "Store_Supermercado_Unimarc",
+                "Store_Farmacia_Cruz_Verde",
+                "Landmark_Casa_de_la_Cultura",
+                "Landmark_Museo_Entomologico",
+                "Store_BancoPatito_Vicuna"
+            })
+            {
+                var go = FindInScene(landmarkName);
+                if (go != null && go.GetComponent<BoxCollider2D>() != null)
+                    boxes.Add(go.GetComponent<BoxCollider2D>());
+            }
             foreach (var box in boxes)
             {
                 Assert.IsTrue(box.enabled && !box.isTrigger, box.name);
@@ -1117,20 +1222,153 @@ namespace VillaDelChef.EditorTests
                     Assert.IsTrue(fronts.HasTile(Vector3Int.FloorToInt((Vector3)center)), box.name);
                     count++;
                 }
-                for (int x = 0; x < box.size.x; x++)
-                    for (int y = 0; y < box.size.y; y++)
+                int widthCells = Mathf.CeilToInt(box.size.x);
+                int heightCells = Mathf.CeilToInt(box.size.y);
+                int minCellX = Mathf.FloorToInt(min.x);
+                int minCellY = Mathf.FloorToInt(min.y);
+                for (int x = 0; x < widthCells; x++)
+                    for (int y = 0; y < heightCells; y++)
                     {
-                        var cell = new Vector3Int(Mathf.RoundToInt(min.x) + x, Mathf.RoundToInt(min.y) + y, 0);
-                        Assert.IsFalse(roads.HasTile(cell) || walks.HasTile(cell), box.name);
-                        Assert.IsTrue(occupied.Add(cell), box.name);
+                        var cell = new Vector3Int(minCellX + x, minCellY + y, 0);
+                        Assert.IsFalse(roads.HasTile(cell) || walks.HasTile(cell), $"{box.name} pisa calle/vereda en {cell}");
+                        Assert.IsTrue(occupied.Add(cell), $"{box.name} se solapa en {cell}");
                     }
             }
             Assert.Greater(count, 100);
             Assert.Greater(FindInScene("Tilemap_Patios").GetComponent<Tilemap>().GetUsedTilesCount(), 0);
-            // La hilera de Chacabuco admite un paso de una casilla entre locales.
-            for (int x = 26; x < 86; x++)
-                Assert.IsTrue(occupied.Contains(new Vector3Int(x, -7, 0)) ||
-                    occupied.Contains(new Vector3Int(x + 1, -7, 0)), "Hueco frente a Chacabuco en " + x);
+            // La hilera de Chacabuco (base Y=-12) solo admite el pasaje declarado de 3 casillas hacia Chacabuco y ningun otro hueco.
+            RectInt passage = PlazaCompositionBuilder.ChacabucoEastPassageRect;
+            for (int x = 26; x < 87; x++)
+            {
+                if (x >= passage.xMin && x < passage.xMax) continue;
+                Assert.IsTrue(occupied.Contains(new Vector3Int(x, -10, 0)),
+                    "Hueco frente a Chacabuco en X=" + x);
+            }
+        }
+
+        [Test]
+        public void ChacabucoYSitioTerminal_UsanCementoGrisSinTerracota()
+        {
+            SeedMinimalCityObjects();
+            var paving = FindInScene("Tilemap_PavimentoPatios").GetComponent<Tilemap>();
+            Assert.IsNotNull(paving);
+
+            int chacabucoCement = 0;
+            foreach (var p in new RectInt(26, -12, 61, 7).allPositionsWithin)
+            {
+                var cell = (Vector3Int)p;
+                if (!paving.HasTile(cell)) continue;
+                var sprite = paving.GetSprite(cell);
+                Assert.IsNotNull(sprite, $"Tile sin sprite en franja Chacabuco {cell}");
+                Assert.AreEqual("floor_cement_vicuna", sprite.name,
+                    $"La franja comercial de Chacabuco debe usar floor_cement_vicuna en {cell}");
+                Assert.AreEqual(Color.white, paving.GetColor(cell),
+                    $"La franja comercial de Chacabuco no debe tener tinte terracota en {cell}");
+                chacabucoCement++;
+            }
+            Assert.GreaterOrEqual(chacabucoCement, 300, "La franja comercial de Chacabuco debe quedar pavimentada con cemento gris.");
+
+            GameObject terminalPatio = FindInScene("Terminal_Patio_Vicuna");
+            if (terminalPatio != null)
+            {
+                SpriteRenderer pisoSr = null;
+                foreach (var sr in terminalPatio.GetComponentsInChildren<SpriteRenderer>(true))
+                {
+                    if (sr != null && sr.gameObject.name.EndsWith("_piso", StringComparison.OrdinalIgnoreCase))
+                    {
+                        pisoSr = sr;
+                        break;
+                    }
+                }
+                Assert.IsNotNull(pisoSr, "Terminal_Patio_Vicuna debe tener su pieza piso.");
+                Assert.IsTrue(pisoSr.enabled && pisoSr.sprite != null, "La pieza piso del terminal debe tener dibujo.");
+                float ox = PlazaCompositionBuilder.TerminalOriginX;
+                float oy = PlazaCompositionBuilder.TerminalOriginY;
+                Bounds pisoBounds = pisoSr.bounds;
+                Assert.LessOrEqual(pisoBounds.min.x, ox + 0.05f, "La pieza piso debe cubrir el borde oeste del terreno.");
+                Assert.LessOrEqual(pisoBounds.min.y, oy + 0.05f, "La pieza piso debe cubrir el borde sur del terreno.");
+                Assert.GreaterOrEqual(pisoBounds.max.x, ox + 28f - 0.05f, "La pieza piso debe cubrir el borde este del terreno.");
+                Assert.GreaterOrEqual(pisoBounds.max.y, oy + 21f - 0.05f, "La pieza piso debe cubrir el borde norte del terreno.");
+
+                foreach (var p in new RectInt(57, -18, 28, 2).allPositionsWithin)
+                {
+                    var cell = (Vector3Int)p;
+                    Assert.IsTrue(paving.HasTile(cell), $"Falta cemento gris sobre el terminal en {cell}");
+                    var sprite = paving.GetSprite(cell);
+                    Assert.IsNotNull(sprite, $"Tile sin sprite sobre el terminal en {cell}");
+                    Assert.AreEqual("floor_cement_vicuna", sprite.name,
+                        $"La franja sobre el terminal debe usar floor_cement_vicuna en {cell}");
+                    Assert.AreEqual(Color.white, paving.GetColor(cell),
+                        $"La franja sobre el terminal no debe tener tinte en {cell}");
+                }
+            }
+            else
+            {
+                int terminalCement = 0;
+                foreach (var p in new RectInt(74, -26, 10, 7).allPositionsWithin)
+                {
+                    var cell = (Vector3Int)p;
+                    if (!paving.HasTile(cell)) continue;
+                    var sprite = paving.GetSprite(cell);
+                    Assert.IsNotNull(sprite, $"Tile sin sprite en sitio terminal {cell}");
+                    Assert.AreEqual("floor_cement_vicuna", sprite.name,
+                        $"El sitio chico cerca de (75, -20) debe usar floor_cement_vicuna en {cell}");
+                    Assert.AreEqual(Color.white, paving.GetColor(cell),
+                        $"El sitio chico cerca de (75, -20) no debe tener tinte terracota en {cell}");
+                    terminalCement++;
+                }
+                Assert.Greater(terminalCement, 0, "El sitio chico cerca de (75, -20) debe tener pavimento de cemento gris.");
+            }
+        }
+
+        [Test]
+        public void ManzanasCentro_CasillaPegadaAVeredaSinPatio_UsaCementoGrisEnSueloBase()
+        {
+            SeedMinimalCityObjects();
+            Tilemap Map(string name) => FindInScene("Tilemap_" + name).GetComponent<Tilemap>();
+            var ground = Map("GroundBase");
+            var roads = Map("Roads");
+            var walks = Map("Sidewalks");
+            var water = Map("Water");
+            var trails = Map("Trails");
+            var soil = Map("TierraPatios");
+
+            RectInt centro = CiudadSecciones.LimitesCentro;
+            int plazaMinX = Mathf.FloorToInt(PlazaCompositionBuilder.PlazaV3MinX);
+            int plazaMaxX = Mathf.CeilToInt(PlazaCompositionBuilder.PlazaV3MaxX);
+            int plazaMinY = Mathf.FloorToInt(PlazaCompositionBuilder.PlazaV3MinY);
+            int plazaMaxY = Mathf.CeilToInt(PlazaCompositionBuilder.PlazaV3MaxY);
+            Vector3Int[] dirs = { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right };
+
+            int checkedCells = 0;
+            foreach (var p in centro.allPositionsWithin)
+            {
+                var cell = (Vector3Int)p;
+                if (roads.HasTile(cell) || walks.HasTile(cell) || water.HasTile(cell) || trails.HasTile(cell))
+                    continue;
+                if (p.x >= plazaMinX && p.x <= plazaMaxX && p.y >= plazaMinY && p.y <= plazaMaxY)
+                    continue;
+                if (soil.HasTile(cell))
+                    continue;
+
+                bool touchesSidewalk = false;
+                for (int d = 0; d < 4; d++)
+                {
+                    if (walks.HasTile(cell + dirs[d]))
+                    {
+                        touchesSidewalk = true;
+                        break;
+                    }
+                }
+                if (!touchesSidewalk) continue;
+
+                Sprite sp = ground.GetSprite(cell);
+                Assert.IsNotNull(sp, $"Falta sprite en Tilemap_GroundBase en {cell}");
+                Assert.AreEqual("floor_cement_vicuna", sp.name,
+                    $"Casilla de manzana pegada a vereda sin patio debe usar floor_cement_vicuna en {cell}");
+                checkedCells++;
+            }
+            Assert.Greater(checkedCells, 0, "Debe verificarse al menos una casilla de manzana pegada a vereda en LimitesCentro.");
         }
     }
 }

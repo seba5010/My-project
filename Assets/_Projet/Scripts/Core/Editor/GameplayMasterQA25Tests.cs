@@ -436,15 +436,30 @@ namespace VillaDelChef.Tests.Editor
         [Test]
         public void QA13_NewTutorialDoesNotAlterLegacySave()
         {
-            // Validar que los valores enum serializados son estrictamente 0..5
-            Assert.AreEqual(0, (int)TutorialStep.HarvestFirstCrop);
-            Assert.AreEqual(1, (int)TutorialStep.CookFirstDish);
-            Assert.AreEqual(2, (int)TutorialStep.ServeCustomer);
-            Assert.AreEqual(3, (int)TutorialStep.ExplainMarketAndFarming);
-            Assert.AreEqual(4, (int)TutorialStep.ExplainQuestsAndFinish);
-            Assert.AreEqual(5, (int)TutorialStep.Completed);
+            // Validar que los valores enum serializados son estrictamente 0..10
+            Assert.AreEqual(0, (int)TutorialStep.Bienvenida);
+            Assert.AreEqual(1, (int)TutorialStep.Moverse);
+            Assert.AreEqual(2, (int)TutorialStep.AbrirRestaurante);
+            Assert.AreEqual(3, (int)TutorialStep.TomarPedido);
+            Assert.AreEqual(4, (int)TutorialStep.CookFirstDish);
+            Assert.AreEqual(5, (int)TutorialStep.RetirarPlato);
+            Assert.AreEqual(6, (int)TutorialStep.ServeCustomer);
+            Assert.AreEqual(7, (int)TutorialStep.CobrarCuenta);
+            Assert.AreEqual(8, (int)TutorialStep.ComprarIngredientes);
+            Assert.AreEqual(9, (int)TutorialStep.ExplainQuestsAndFinish);
+            Assert.AreEqual(10, (int)TutorialStep.Completed);
 
-            // Guardado legacy con step=5 debe seguir marcado como Completed
+            // Guardado legacy con step=5 y tutorialCompleted=true debe seguir marcado como Completed
+            Assert.AreEqual(5, mockSave.tutorialStep);
+            Assert.IsTrue(mockSave.tutorialCompleted);
+
+            var tmObj = new GameObject("Tutorial_LegacyQA");
+            tmObj.transform.SetParent(testRoot.transform);
+            var tm = tmObj.AddComponent<TutorialManager>();
+            typeof(TutorialManager).GetMethod("Start", BindingFlags.Instance | BindingFlags.NonPublic)?.Invoke(tm, null);
+
+            Assert.AreEqual(TutorialStep.Completed, tm.currentStep);
+            Assert.IsFalse(tm.isTutorialActive);
             Assert.AreEqual(5, mockSave.tutorialStep);
             Assert.IsTrue(mockSave.tutorialCompleted);
         }

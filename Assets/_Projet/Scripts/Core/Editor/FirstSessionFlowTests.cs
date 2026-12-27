@@ -6,6 +6,7 @@ using NUnit.Framework;
 using UnityEngine;
 using VillaDelChef.Core;
 using VillaDelChef.Economy;
+using VillaDelChef.Inventory;
 using VillaDelChef.Managers;
 using VillaDelChef.Progression;
 using VillaDelChef.Save;
@@ -16,7 +17,7 @@ namespace VillaDelChef.EditorTests
     /// <summary>
     /// Prueba EditMode de primera sesión (VDC-L1-02):
     /// Save nuevo aislado en memoria (MockSaveManager R19, nunca toca villadelchef_save.json)
-    /// -> TutorialManager completa los 5 pasos con eventos simulados
+    /// -> TutorialManager completa los pasos del tutorial guiado (0..9 -> Completed)
     /// -> se activa story_01_abrir
     /// -> se simula su progreso hasta ListaParaCobrar
     /// -> se cobra la recompensa
@@ -56,18 +57,21 @@ namespace VillaDelChef.EditorTests
         private GameObject economyObject;
         private GameObject questObject;
         private GameObject tutorialObject;
+        private GameObject inventoryObject;
 
         private MockSaveManager mockSaveManager;
         private ProgressionManager progressionManager;
         private EconomyManager economyManager;
         private QuestManager questManager;
         private TutorialManager tutorialManager;
+        private InventoryManager inventoryManager;
 
         private SaveManager previousSaveManager;
         private ProgressionManager previousProgressionManager;
         private EconomyManager previousEconomyManager;
         private QuestManager previousQuestManager;
         private TutorialManager previousTutorialManager;
+        private InventoryManager previousInventoryManager;
 
         private bool hadOriginalTutorialPref;
         private int originalTutorialPrefValue;
@@ -86,6 +90,7 @@ namespace VillaDelChef.EditorTests
             previousEconomyManager = GetSingleton<EconomyManager>(typeof(EconomyManager), "Instance");
             previousQuestManager = GetSingleton<QuestManager>(typeof(QuestManager), "Instance");
             previousTutorialManager = GetSingleton<TutorialManager>(typeof(TutorialManager), "_instance");
+            previousInventoryManager = GetSingleton<InventoryManager>(typeof(InventoryManager), "Instance");
 
             saveObject = new GameObject("L1_02_MockSaveManager");
             mockSaveManager = saveObject.AddComponent<MockSaveManager>();
@@ -99,6 +104,10 @@ namespace VillaDelChef.EditorTests
             economyObject = new GameObject("L1_02_EconomyManager");
             economyManager = economyObject.AddComponent<EconomyManager>();
             SetSingleton(typeof(EconomyManager), "Instance", economyManager);
+
+            inventoryObject = new GameObject("L1_02_InventoryManager");
+            inventoryManager = inventoryObject.AddComponent<InventoryManager>();
+            SetSingleton(typeof(InventoryManager), "Instance", inventoryManager);
 
             questObject = new GameObject("L1_02_QuestManager");
             questManager = questObject.AddComponent<QuestManager>();
@@ -132,12 +141,14 @@ namespace VillaDelChef.EditorTests
 
             DestroyImmediateSafe(ref tutorialObject);
             DestroyImmediateSafe(ref questObject);
+            DestroyImmediateSafe(ref inventoryObject);
             DestroyImmediateSafe(ref economyObject);
             DestroyImmediateSafe(ref progressionObject);
             DestroyImmediateSafe(ref saveObject);
 
             mockSaveManager = null;
             progressionManager = null;
+            inventoryManager = null;
 
             for (int i = 0; i < createdAssets.Count; i++)
             {
@@ -150,6 +161,7 @@ namespace VillaDelChef.EditorTests
 
             SetSingleton(typeof(TutorialManager), "_instance", previousTutorialManager);
             SetSingleton(typeof(QuestManager), "Instance", previousQuestManager);
+            SetSingleton(typeof(InventoryManager), "Instance", previousInventoryManager);
             SetSingleton(typeof(EconomyManager), "Instance", previousEconomyManager);
             SetSingleton(typeof(ProgressionManager), "Instance", previousProgressionManager);
             SetSingleton(typeof(SaveManager), "_instance", previousSaveManager);
@@ -179,8 +191,8 @@ namespace VillaDelChef.EditorTests
                 "SaveManager.Instance debe apuntar al mock aislado en memoria (R19).");
             Assert.AreEqual(1, progressionManager.CurrentLevel, "Una partida nueva debe iniciar en nivel 1.");
             Assert.AreEqual(0, progressionManager.CurrentExperience, "Una partida nueva debe iniciar con 0 XP.");
-            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tutorialManager.currentStep,
-                "El tutorial debe iniciar en HarvestFirstCrop.");
+            Assert.AreEqual(TutorialStep.Bienvenida, tutorialManager.currentStep,
+                "El tutorial debe iniciar en Bienvenida.");
             Assert.IsTrue(tutorialManager.isTutorialActive, "El tutorial debe iniciar activo en una partida nueva.");
 
             // Cargar receta real de nivel 1 para usar XP real del juego (rec_completo_italiano = 28 XP).
@@ -188,46 +200,58 @@ namespace VillaDelChef.EditorTests
             int dishXP = starterRecipe != null && starterRecipe.experienceReward > 0
                 ? starterRecipe.experienceReward
                 : 28;
-            CropSO starterCrop = Resources.Load<CropSO>("Crops/crop_tomate");
-            if (starterCrop == null)
-            {
-                starterCrop = ScriptableObject.CreateInstance<CropSO>();
-                starterCrop.cropID = "crop_tomate";
-                createdAssets.Add(starterCrop);
-            }
 
             bool tutorialFinishedFired = false;
             tutorialManager.OnTutorialFinished += () => tutorialFinishedFired = true;
 
-            // --- FASE 1: Completar los 5 pasos del tutorial mediante eventos simulados ---
-            // Paso 0 -> 1: cosechar primer cultivo.
-            GameEvents.TriggerCropHarvested(null, starterCrop, 1);
-            Assert.AreEqual(TutorialStep.CookFirstDish, tutorialManager.currentStep,
-                "OnCropHarvested debe avanzar el tutorial de HarvestFirstCrop a CookFirstDish.");
-            Assert.AreEqual((int)TutorialStep.CookFirstDish, mockSaveManager.CurrentSave.tutorialStep);
+            // --- FASE 1: Completar los pasos del tutorial guiado (0..9 -> Completed) ---
+            // Paso 0 -> 1: confirmar Bienvenida.
+            tutorialManager.NextStepFromButton();
+            Assert.AreEqual(TutorialStep.Moverse, tutorialManager.currentStep,
+                "NextStepFromButton en Bienvenida debe avanzar a Moverse.");
+            Assert.AreEqual((int)TutorialStep.Moverse, mockSaveManager.CurrentSave.tutorialStep);
 
-            // Paso 1 -> 2: iniciar cocción del primer plato (+XP real de cocción).
+            // Paso 1 -> 2: caminar 2 unidades.
+            tutorialManager.ResetWalkTracking();
+            Assert.IsFalse(tutorialManager.AccumulateWalkDistance(Vector3.zero));
+            Assert.IsFalse(tutorialManager.AccumulateWalkDistance(new Vector3(0.9f, 0f, 0f)));
+            Assert.IsFalse(tutorialManager.AccumulateWalkDistance(new Vector3(1.8f, 0f, 0f)));
+            Assert.IsTrue(tutorialManager.AccumulateWalkDistance(new Vector3(2.2f, 0f, 0f)));
+            tutorialManager.AdvanceStep(TutorialStep.AbrirRestaurante);
+            Assert.AreEqual(TutorialStep.AbrirRestaurante, tutorialManager.currentStep);
+
+            // Pasos 2..7: ciclo del primer cliente (abrir, tomar pedido, cocinar, retirar, servir, cobrar).
+            Assert.AreEqual(TutorialStep.TomarPedido, TutorialManager.PasoDelServicio(new EstadoServicio { abierto = true, clienteEsperaPedido = true }));
+            Assert.AreEqual(TutorialStep.CookFirstDish, TutorialManager.PasoDelServicio(new EstadoServicio { abierto = true, clienteEsperaPlato = true }));
+            Assert.AreEqual(TutorialStep.RetirarPlato, TutorialManager.PasoDelServicio(new EstadoServicio { abierto = true, clienteEsperaPlato = true, platoCocinando = true }));
+            Assert.AreEqual(TutorialStep.ServeCustomer, TutorialManager.PasoDelServicio(new EstadoServicio { abierto = true, clienteEsperaPlato = true, llevaPlato = true }));
+            Assert.AreEqual(TutorialStep.CobrarCuenta, TutorialManager.PasoDelServicio(new EstadoServicio { abierto = true, comiendoOPidiendoCuenta = true }));
+
+            tutorialManager.AdvanceStep(TutorialStep.CookFirstDish);
             GameEvents.TriggerCookingStarted(null, starterRecipe);
             progressionManager.AddExperience(dishXP);
-            Assert.AreEqual(TutorialStep.ServeCustomer, tutorialManager.currentStep,
-                "OnCookingStarted debe avanzar el tutorial de CookFirstDish a ServeCustomer.");
+
+            tutorialManager.AdvanceStep(TutorialStep.CobrarCuenta);
 
             // Un cliente insatisfecho NO debe avanzar el tutorial.
             GameEvents.TriggerCustomerServed(null, false);
-            Assert.AreEqual(TutorialStep.ServeCustomer, tutorialManager.currentStep,
-                "Un servicio no satisfecho no debe avanzar el paso ServeCustomer.");
+            Assert.AreEqual(TutorialStep.CobrarCuenta, tutorialManager.currentStep,
+                "Un servicio no satisfecho no debe avanzar el paso CobrarCuenta.");
 
-            // Paso 2 -> 3: cliente satisfecho y pagado (+XP real de servicio).
+            // Paso 7 -> 8: cliente satisfecho y pagado (+XP real de servicio).
             GameEvents.TriggerCustomerServed(null, true);
             progressionManager.AddExperience(dishXP);
-            Assert.AreEqual(TutorialStep.ExplainMarketAndFarming, tutorialManager.currentStep,
-                "OnCustomerServed(satisfied=true) debe avanzar a ExplainMarketAndFarming.");
+            Assert.AreEqual(TutorialStep.ComprarIngredientes, tutorialManager.currentStep,
+                "OnCustomerServed(satisfied=true) debe avanzar a ComprarIngredientes.");
 
-            // Paso 3 -> 4 y 4 -> 5 (Completed): continuar en los paneles informativos de Don Mateo.
+            // Paso 8 -> 9: compra por teléfono entregada con stock real.
+            inventoryManager.AddItem("ing_tomate", 1);
+            GameEvents.TriggerPhoneShopDelivered("ing_tomate", 1);
+            Assert.AreEqual(TutorialStep.ExplainQuestsAndFinish, tutorialManager.currentStep,
+                "OnPhoneShopDelivered con stock debe avanzar a ExplainQuestsAndFinish.");
+
+            // Paso 9 -> 10 (Completed): confirmar cierre del tutorial con Don Mateo.
             int coinsBeforeTutorialFinish = economyManager.Coins;
-            tutorialManager.NextStepFromButton();
-            Assert.AreEqual(TutorialStep.ExplainQuestsAndFinish, tutorialManager.currentStep);
-
             tutorialManager.NextStepFromButton();
             Assert.IsTrue(tutorialFinishedFired, "Debe dispararse OnTutorialFinished al terminar el paso final.");
             Assert.AreEqual(TutorialStep.Completed, tutorialManager.currentStep);

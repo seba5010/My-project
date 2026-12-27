@@ -1,0 +1,329 @@
+{
+  "id": "hotel_viento",
+  "nombre": "Hotel Viento Tibio",
+  "anchoPx": 640,
+  "altoPx": 416,
+  "fondo": "Interiores/hotel_viento_fondo",
+  "entradaX": 250,
+  "entradaY": 30,
+  "salida": {
+    "x": 226,
+    "y": 0,
+    "ancho": 48,
+    "alto": 14
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 278,
+      "ancho": 640,
+      "alto": 138
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 632,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 222,
+      "alto": 18
+    },
+    {
+      "x": 278,
+      "y": 0,
+      "ancho": 362,
+      "alto": 18
+    },
+    {
+      "x": 364,
+      "y": 116,
+      "ancho": 120,
+      "alto": 110
+    },
+    {
+      "x": 500,
+      "y": 116,
+      "ancho": 120,
+      "alto": 110
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/hotel_viento_recepcion",
+      "x": 206,
+      "pieY": 220,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 128,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_mesa",
+      "x": 60,
+      "pieY": 140,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 56,
+        "alto": 25
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_silla_este",
+      "x": 34,
+      "pieY": 140,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_silla_oeste",
+      "x": 122,
+      "pieY": 140,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_mesa",
+      "x": 60,
+      "pieY": 40,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 56,
+        "alto": 25
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_silla_este",
+      "x": 34,
+      "pieY": 40,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_silla_oeste",
+      "x": 122,
+      "pieY": 40,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_pergola",
+      "x": 14,
+      "pieY": 120,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 9,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_sofa",
+      "x": 282,
+      "pieY": 132,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 70,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_mesita",
+      "x": 294,
+      "pieY": 94,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 44,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_reposera",
+      "x": 350,
+      "pieY": 18,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 29,
+        "alto": 40
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_reposera",
+      "x": 398,
+      "pieY": 18,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 29,
+        "alto": 40
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_reposera",
+      "x": 560,
+      "pieY": 18,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 29,
+        "alto": 40
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_maceta",
+      "x": 16,
+      "pieY": 240,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_maceta",
+      "x": 150,
+      "pieY": 240,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_flor",
+      "x": 352,
+      "pieY": 258,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_flor",
+      "x": 592,
+      "pieY": 258,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_flor",
+      "x": 468,
+      "pieY": 258,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_agave",
+      "x": 450,
+      "pieY": 24,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 16,
+        "y": 0,
+        "ancho": 29,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_viento_maceta",
+      "x": 596,
+      "pieY": 20,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "recepcionista",
+      "x": 268,
+      "pieY": 250,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "recepcion",
+      "x": 280,
+      "y": 206,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Desde aquí arriba se ve todo el pueblo. Las tinas están calentitas."
+    },
+    {
+      "id": "vista",
+      "x": 470,
+      "y": 266,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Los cerros se ponen rosados al atardecer."
+    }
+  ]
+}

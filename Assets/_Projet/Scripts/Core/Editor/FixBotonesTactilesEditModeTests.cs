@@ -41,6 +41,18 @@ namespace VillaDelChef.EditorTests
             return obj;
         }
 
+        private static Transform FindChildByName(Transform root, string name)
+        {
+            if (root == null) return null;
+            if (root.name == name) return root;
+            for (int i = 0; i < root.childCount; i++)
+            {
+                Transform found = FindChildByName(root.GetChild(i), name);
+                if (found != null) return found;
+            }
+            return null;
+        }
+
         private static RectTransform GetEffectiveTouchRect(Button button)
         {
             Assert.IsNotNull(button, "El botón no debe ser nulo.");
@@ -123,13 +135,16 @@ namespace VillaDelChef.EditorTests
             Track(viewGo);
             Assert.IsNotNull(viewGo, "CookStationUI.view debe haberse creado.");
 
-            Transform closeTr = viewGo.transform.Find("ReferenceComposition/CloseBtn");
+            Transform refRoot = viewGo.transform.Find("ReferenceComposition");
+            Assert.IsNotNull(refRoot, "ReferenceComposition debe existir.");
+
+            Transform closeTr = FindChildByName(refRoot, "CloseBtn");
             Assert.IsNotNull(closeTr, "ReferenceComposition/CloseBtn debe existir.");
             AssertMinTouchSize(closeTr.GetComponent<Button>(), 44f, 44f, "CookStationUI.HeaderCloseBtn");
             AssertLastSibling(closeTr, "CookStationUI.HeaderCloseBtn");
 
-            Transform chefTr = viewGo.transform.Find("ReferenceComposition/ChooseChef");
-            Transform helperTr = viewGo.transform.Find("ReferenceComposition/ChooseHelper");
+            Transform chefTr = FindChildByName(refRoot, "ChooseChef");
+            Transform helperTr = FindChildByName(refRoot, "ChooseHelper");
             Assert.IsNotNull(chefTr, "ChooseChef debe existir.");
             Assert.IsNotNull(helperTr, "ChooseHelper debe existir.");
             AssertMinTouchSize(chefTr.GetComponent<Button>(), 44f, 44f, "CookStationUI.ChooseChef");

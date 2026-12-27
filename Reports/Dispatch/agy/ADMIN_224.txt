@@ -1,0 +1,33 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos con tus herramientas de archivo. Trabaja UNICAMENTE dentro de villa_chef_api/panel, villa_chef_api/stats, la configuracion de Django y README_BACKEND.md. No toques Assets ni db.sqlite3. No cambies modelos ni migraciones.
+
+TAREA ADMIN_224: correcciones de la pagina del administrador (/panel/). La revise abierta en navegador con 64 jugadores de prueba. Funciona bien; corrige esto:
+
+SEGURIDAD
+1. panel/views.py, _ip_cliente confia en el primer valor de X-Forwarded-For, que lo escribe el visitante: cambiandolo se salta el limite de intentos. Agrega en settings PANEL_PROXIES_CONFIABLES (entero, variable de entorno, 0 por defecto). Con 0 se usa solo REMOTE_ADDR. Con N mayor que 0 se toma el valor numero N contando desde la DERECHA de X-Forwarded-For; si hay menos valores que N, REMOTE_ADDR.
+2. Ademas del limite por ip y usuario, agrega un limite por ip sola (20 fallos en 15 minutos) y uno por usuario solo (30 fallos en 15 minutos). Usa cache.add y cache.incr para que dos intentos a la vez no se pierdan, y que cada fallo no alargue la ventana. Un ingreso correcto borra el contador de ip+usuario y el de usuario, no el de ip sola.
+3. Si el usuario existe pero no es administrador, responde igual que con clave mala (mismo mensaje y mismo codigo 401) para no revelar que la clave era correcta. Ajusta la prueba que esperaba 403 en el formulario de entrada. Las paginas del panel con sesion de un no administrador siguen en 403.
+4. Si el cache configurado es LocMem, documenta en README_BACKEND.md que con varios procesos cada uno cuenta aparte.
+
+PRUEBAS
+5. stats/tests.py linea 75: la expectativa money_earned 8000 esta mal, el valor correcto es 7900 (en la misma sesion el total bajo a 100 y luego la sesion nueva llega a 500: suma 400). Corrige SOLO la expectativa, no el servidor.
+6. Pruebas nuevas: X-Forwarded-For falso cambiando en cada intento no evita el bloqueo; limite por usuario desde ips distintas; no administrador recibe 401 en el formulario; con PANEL_PROXIES_CONFIABLES=1 se toma el ultimo valor. Limpia el cache en setUp.
+
+ASPECTO EN COMPUTADOR (1360 px)
+7. La ultima columna de la tabla de jugadores (Ult. actividad) queda cortada. Quitala y deja la columna Estado, con la fecha y hora completas en el atributo title. Toda la tabla debe caber a 1360 px sin desplazarse.
+8. VS G, VS P, VS E, CPU G, CPU P y CPU E no se entienden. Reemplazalas por dos grupos con encabezado de dos filas: Contra personas y Contra la maquina, cada uno con Ganadas, Perdidas y Empates. Siguen siendo ordenables una por una.
+9. Hay alias repetidos: muestra bajo el alias, en chico, Chef-0002 (el id con cuatro cifras). Lo mismo en la ficha del jugador.
+10. Pon la tabla Jugadores antes de Detalle diario, y deja Detalle diario dentro de un details cerrado con titulo Ver detalle por dia.
+11. Las tarjetas dejan un hueco (6 arriba y 3 abajo). Que queden parejas: 5 arriba y 4 abajo que llenen el ancho, o 3 por 3 segun el ancho. La tarjeta Partidas VS dice Ganadas/Perdidas: 58, y se confunde; que diga Con ganador: 58, Empates: 12.
+12. Los graficos no tienen escala. Agrega 2 o 3 lineas guia suaves con su valor a la izquierda (plata abreviada tipo $ 7,2 M o $ 350 mil) y un title nativo de SVG en cada barra y punto con fecha y valor. El refresco automatico debe actualizar tambien la escala y los title.
+13. En la ficha del jugador el modo de la partida debe verse con nombre: Duelo completo, Solo conecta 3, Pura pelea. Si llega un valor desconocido, se muestra tal cual. Muestra tambien la hora junto a la fecha de cada partida.
+14. Agrega un favicon propio simple en SVG dentro de panel/static y enlazalo: hoy da 404.
+
+ASPECTO EN TELEFONO (400 px)
+15. Las tarjetas salen de a una y obligan a bajar mucho: que vayan de a dos por fila, con numeros que no se corten (los largos pueden usar letra mas chica).
+16. Los graficos se cortan en el dia 23: deben caber enteros en el ancho, mostrando una fecha cada dos o tres dias.
+17. La tabla de jugadores en telefono pasa a fichas: alias, estado, nivel y dia, tiempo, ganada, gastada, actual, y los dos marcadores. Sin desplazamiento horizontal de la pagina. Agrega un selector Ordenar por, ya que no hay encabezados.
+18. Usuario y Salir en la misma linea del titulo si caben.
+
+REGLAS: sin librerias ni archivos externos; en JavaScript nada de innerHTML, usa textContent y createElement; no uses estilos ni scripts en linea si la politica de seguridad los bloquea; respeta modo teclado y contraste; mantén el refresco automatico, la busqueda, la pagina y el orden al refrescar.
+
+Al terminar escribe Reports/Dispatch/agy/ADMIN_224_informe.md con la lista de archivos tocados y que hiciste en cada punto.

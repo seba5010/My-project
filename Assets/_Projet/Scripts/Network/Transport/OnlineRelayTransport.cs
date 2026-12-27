@@ -31,8 +31,10 @@ namespace VillaDelChef.Network.Transport
             public int[] mine;
             public int[] theirs;
             public bool won;
+            public bool draw;
             public int wins;
             public int losses;
+            public int draws;
             public int v = 1;
         }
 
@@ -46,6 +48,7 @@ namespace VillaDelChef.Network.Transport
         public event Action<NetworkPacket> PaqueteRecibido;
         public event Action<string> Fallo;
         public event Action<int, int> RecordRecibido;   // ganadas, perdidas
+        public event Action<int, int, int> RecordConEmpatesRecibido; // ganadas, perdidas, empatadas
         public event Action Cerrado;
 
         public string Codigo { get; private set; } = "";
@@ -72,9 +75,21 @@ namespace VillaDelChef.Network.Transport
         }
 
         /// <summary>Cuenta al servidor cómo terminó. Solo lo guarda si el otro equipo dice lo mismo.</summary>
-        public void EnviarResultado(int[] misVentas, int[] susVentas, bool gane)
+        public void EnviarResultado(int[] misVentas, int[] susVentas, bool gane) =>
+            EnviarResultado(misVentas, susVentas, gane, false, "completo");
+
+        /// <summary>Cuenta al servidor cómo terminó en cualquiera de los 3 modos, incluyendo empate.</summary>
+        public void EnviarResultado(int[] misVentas, int[] susVentas, bool gane, bool empate, string modo)
         {
-            if (HayRival) _ = EnviarAsync(new Mensaje { t = "result", mine = misVentas, theirs = susVentas, won = gane });
+            if (HayRival) _ = EnviarAsync(new Mensaje
+            {
+                t = "result",
+                mine = misVentas,
+                theirs = susVentas,
+                won = gane && !empate,
+                draw = empate,
+                mode = string.IsNullOrEmpty(modo) ? "completo" : modo
+            });
         }
 
         public void Cerrar()
@@ -223,6 +238,7 @@ namespace VillaDelChef.Network.Transport
                     break;
                 case "final":
                     RecordRecibido?.Invoke(m.wins, m.losses);
+                    RecordConEmpatesRecibido?.Invoke(m.wins, m.losses, m.draws);
                     break;
                 case "error":
                     // Un resultado que no se pudo guardar no corta la partida.

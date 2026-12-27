@@ -1,0 +1,266 @@
+{
+  "id": "hotel_siesta_p2",
+  "nombre": "Hotel La Siesta Larga: segundo piso",
+  "anchoPx": 832,
+  "altoPx": 512,
+  "fondo": "Interiores/hotel_siesta_p2_fondo",
+  "entradaX": 206,
+  "entradaY": 244,
+  "salida": {
+    "x": 0,
+    "y": 512,
+    "ancho": 0,
+    "alto": 0
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 342,
+      "ancho": 832,
+      "alto": 170
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 512
+    },
+    {
+      "x": 824,
+      "y": 0,
+      "ancho": 8,
+      "alto": 512
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 832,
+      "alto": 170
+    },
+    {
+      "x": 30,
+      "y": 292,
+      "ancho": 140,
+      "alto": 14
+    },
+    {
+      "x": 28,
+      "y": 178,
+      "ancho": 10,
+      "alto": 128
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/hotel_siesta_p2_baranda_patio",
+      "x": 0,
+      "pieY": 160,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 208,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_p2_baranda_patio",
+      "x": 208,
+      "pieY": 160,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 208,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_p2_baranda_patio",
+      "x": 416,
+      "pieY": 160,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 208,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_p2_baranda_patio",
+      "x": 624,
+      "pieY": 160,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 208,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_p2_baranda",
+      "x": 28,
+      "pieY": 178,
+      "desdePieSprite": 2,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 154,
+        "alto": 6
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_p2_carrito",
+      "x": 586,
+      "pieY": 286,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 61,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_p2_monstera_maceta",
+      "x": 726,
+      "pieY": 286,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 34,
+        "y": 0,
+        "ancho": 24,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_p2_cinta_maceta",
+      "x": 14,
+      "pieY": 308,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_p2_poltrona",
+      "x": 372,
+      "pieY": 172,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 43,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_p2_mesita",
+      "x": 438,
+      "pieY": 170,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 12,
+        "y": 0,
+        "ancho": 31,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_p2_poltrona",
+      "x": 498,
+      "pieY": 172,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 43,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_p2_cinta_maceta",
+      "x": 760,
+      "pieY": 170,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    }
+  ],
+  "personas": [],
+  "puntos": [
+    {
+      "id": "baranda",
+      "x": 700,
+      "y": 186,
+      "radio": 34,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Desde la galería se ve todo el patio. Abajo alguien ronca en la reposera."
+    },
+    {
+      "id": "carrito",
+      "x": 620,
+      "y": 272,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Sábanas y toallas limpias, todavía tibias."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "escala",
+      "x": 160,
+      "y": 246,
+      "radio": 30,
+      "destino": "hotel_siesta",
+      "destinoPaso": "",
+      "texto": "Bajar al patio",
+      "llegadaX": 206,
+      "llegadaY": 244
+    },
+    {
+      "id": "pieza4",
+      "x": 292,
+      "y": 334,
+      "radio": 24,
+      "destino": "hotel_siesta_pieza4",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la pieza 4",
+      "llegadaX": 292,
+      "llegadaY": 312
+    },
+    {
+      "id": "pieza5",
+      "x": 480,
+      "y": 334,
+      "radio": 24,
+      "destino": "hotel_siesta_pieza5",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la pieza 5",
+      "llegadaX": 480,
+      "llegadaY": 312
+    },
+    {
+      "id": "pieza6",
+      "x": 668,
+      "y": 334,
+      "radio": 24,
+      "destino": "hotel_siesta_pieza6",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la pieza 6",
+      "llegadaX": 668,
+      "llegadaY": 312
+    }
+  ]
+}

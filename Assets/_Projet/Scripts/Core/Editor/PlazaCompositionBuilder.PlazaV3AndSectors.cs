@@ -110,7 +110,7 @@ namespace VillaDelChef.EditorTools
                 { "SV1_La_Casona_234_054",  "Store_La_Casona_234" },
                 { "SV1_La_Bilbaina_055",    "Store_Heladeria_La_Bilbaina" },
                 { "SV1_Hotel_Terral_056",   "Hotel_Terral_and_Spa" },
-                { "SV1_BancoEstado_057",    "Store_BancoEstado_Vicuna" },
+                { "SV1_BancoPatito_057",    "Store_BancoPatito_Vicuna" },
                 { "SV1_Cruz_Verde_058",     "Store_Farmacia_Cruz_Verde" },
                 { "SV1_Chivato_Negro_059",  "Store_Chivato_Negro" },
                 { "SV1_El_Cobre_060",       "Store_Fuente_El_Cobre" },

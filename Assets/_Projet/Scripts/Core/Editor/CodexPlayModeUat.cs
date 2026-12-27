@@ -505,7 +505,7 @@ namespace VillaDelChef.EditorTools
             if (manager != null)
             {
                 manager.isTutorialActive = true;
-                manager.currentStep = TutorialStep.HarvestFirstCrop;
+                manager.currentStep = TutorialStep.Bienvenida;
             }
             if (ui != null)
             {
@@ -513,37 +513,31 @@ namespace VillaDelChef.EditorTools
                 if (ui.panelRoot != null) ui.panelRoot.SetActive(true);
                 ui.EnsureVisualHierarchy();
             }
-            if (indicator != null) indicator.UpdateTargetForStep(TutorialStep.HarvestFirstCrop);
+            if (indicator != null) indicator.UpdateTargetForStep(TutorialStep.Bienvenida);
             if (manager != null) manager.TriggerCurrentStepMessage();
             yield return new WaitForSecondsRealtime(0.5f);
             bool novelUi = ui != null && ui.panelRoot != null && ui.panelRoot.activeInHierarchy &&
                 ui.speakerNameText != null && (ui.speakerNameText.text ?? string.Empty).IndexOf("Mateo", StringComparison.OrdinalIgnoreCase) >= 0 &&
-                ui.stepBadgeText != null && (ui.stepBadgeText.text ?? string.Empty).IndexOf("Paso 1", StringComparison.OrdinalIgnoreCase) >= 0 &&
-                ui.nextButton != null;
+                ui.instructionText != null && !string.IsNullOrWhiteSpace(ui.instructionText.text) &&
+                ui.nextButton != null && ui.nextButton.gameObject.activeSelf;
             yield return Capture("caso_08_tutorial_dialogo_flecha.png");
 
             if (ui != null && ui.panelRoot != null) ui.panelRoot.SetActive(false);
-            Transform crop = FindObjectsByType<CropPlot>().FirstOrDefault()?.transform;
-            FrameCamera(crop != null ? new[] { crop } : Array.Empty<Transform>(), 4.2f);
-            yield return new WaitForSecondsRealtime(0.4f);
-            string harvestLabel = ReadPrivate<TextMesh>(indicator, "labelTextMesh")?.text ?? string.Empty;
-            Transform harvestTarget = ReadPrivate<Transform>(indicator, "currentTarget");
-            yield return Capture("09_tutorial_flecha_indicador_mundo.png");
-
             if (indicator != null) indicator.UpdateTargetForStep(TutorialStep.CookFirstDish);
             yield return null;
             string cookLabel = ReadPrivate<TextMesh>(indicator, "labelTextMesh")?.text ?? string.Empty;
             Transform cookTarget = ReadPrivate<Transform>(indicator, "currentTarget");
-            if (indicator != null) indicator.UpdateTargetForStep(TutorialStep.ServeCustomer);
-            yield return null;
-            string deliveryLabel = ReadPrivate<TextMesh>(indicator, "labelTextMesh")?.text ?? string.Empty;
-            Transform deliveryTarget = ReadPrivate<Transform>(indicator, "currentTarget");
+            FrameCamera(cookTarget != null ? new[] { cookTarget } : Array.Empty<Transform>(), 4.2f);
+            yield return new WaitForSecondsRealtime(0.4f);
+            yield return Capture("09_tutorial_flecha_indicador_mundo.png");
 
-            bool targets = harvestTarget != null && harvestLabel.Contains("COSECHA") &&
-                cookTarget != null && cookLabel.Contains("COCINAR") &&
-                deliveryTarget != null && deliveryLabel.Contains("DESPACHO");
+            if (indicator != null) indicator.UpdateTargetForStep(TutorialStep.ComprarIngredientes);
+            yield return null;
+            RectTransform phoneTarget = indicator != null && indicator.TryGetActiveUITarget(out var uiTarget) ? uiTarget : null;
+
+            bool targets = cookTarget != null && cookLabel.Contains("COCINAR") && phoneTarget != null;
             AddCase(8, "Tutorial estilo novela visual + flecha guía", novelUi && targets,
-                $"diálogoNovelaVisual={novelUi}; paso1={harvestTarget?.name}/{harvestLabel}; paso2={cookTarget?.name}/{cookLabel}; paso3={deliveryTarget?.name}/{deliveryLabel}.");
+                $"diálogoNovelaVisual={novelUi}; cocina={cookTarget?.name}/{cookLabel}; telefono={phoneTarget?.name}.");
         }
 
         private void DisablePersistence()

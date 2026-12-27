@@ -1,0 +1,15 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no uses git, no borres archivos, no abras Unity, no edites imagenes ni sus .meta. Otros dos agentes trabajan en StoryEpisodes, Save, PhoneUIController, RestaurantBootstrap y PlazaCompositionBuilder: no toques eso.
+
+TAREA CERRO_VIVO_231B: correcciones de CERRO_VIVO_231, solo en Assets/_Projet/Scripts/UI/Multiplayer/CieloCerro.cs y Assets/_Projet/Scripts/Core/Editor/CieloCerroEditModeTests.cs (y Junta3UI.Efectos.cs si hace falta).
+La camara de la pelea y las barras de vida tapaban la luna. Los dibujos se rehicieron con los cerros mas abajo. Cambian estas medidas, en pixeles del dibujo (misma formula al doble):
+1. cerro_noche_cielo y cerro_dia_cielo ahora miden 1600x400: centro en (800,200). Usa el tamano real del sprite, no numeros fijos. Lo mismo para el tinte.
+2. Luna: ronda 1 (830,212), ronda 2 (915,206), ronda 3 (1060,212), ronda 4 (915,206).
+3. Sol: ronda 1 (330,212), ronda 2 (900,186), ronda 3 (1290,212), ronda 4 (1290,225).
+4. Estrellas: 70 en total, entre py 8 y py 238 y repartidas en todo el ancho, 14 titilando, ninguna a menos de 66 px del centro de ninguna de las cuatro lunas.
+5. Estrella fugaz: origen entre px 420 y 1180 y py 130 a 200, para que se vea bajo las barras de vida.
+6. Nubes: centro entre py 165 y 228. Condor entre py 170 y 225.
+7. Luces de las antenas en (1127,244) y (1169,268). Velas: suma 24 a todas las py actuales.
+8. El orden de capas no cambia: el frente tapa la parte baja de la luna, las nubes y el sol cuando pasan detras de los cerros.
+9. Las pruebas no compilan: VsPiezas y ArenaPelea son internal y las pruebas viven en otro ensamblado. Hazlo como en EscenarioPeleaEditModeTests.cs y otras pruebas del VS (Resources.Load directo o reflexion). No cambies el nivel de acceso de las clases del juego. Actualiza las posiciones esperadas y agrega una prueba: con la camara de la pelea (zoom 1,10 y desplazamiento de 23 hacia arriba, pantalla de 1080 de alto) el centro de cada luna queda dentro de la pantalla y por debajo de los 170 pixeles de arriba que usan las barras.
+Muestra de como debe verse: Reports/Dispatch/arte/escenarios/cerro_v3/muestra_camara.png
+Al terminar responde en espanol: archivos cambiados y que no pudiste comprobar.

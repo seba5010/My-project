@@ -118,10 +118,14 @@ namespace VillaDelChef.Core.Editor
             }
         }
 
+        [TestCase(TutorialStep.CobrarCuenta, true, true, true)]
         [TestCase(TutorialStep.ServeCustomer, true, true, true)]
-        [TestCase(TutorialStep.ServeCustomer, true, false, false)]
-        [TestCase(TutorialStep.ServeCustomer, false, true, false)]
-        [TestCase(TutorialStep.CookFirstDish, true, true, false)]
+        [TestCase(TutorialStep.CobrarCuenta, true, false, false)]
+        [TestCase(TutorialStep.CobrarCuenta, false, true, false)]
+        [TestCase(TutorialStep.Bienvenida, true, true, false)]
+        [TestCase(TutorialStep.Moverse, true, true, false)]
+        [TestCase(TutorialStep.ComprarIngredientes, true, true, false)]
+        [TestCase(TutorialStep.ExplainQuestsAndFinish, true, true, false)]
         [TestCase(TutorialStep.Completed, true, true, false)]
         public void Tutorial_OnlyAdvancesOnSuccessfulPaidService(
             TutorialStep step, bool active, bool satisfied, bool expected)

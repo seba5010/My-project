@@ -1,0 +1,8 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no uses git, no borres archivos, no abras Unity, no edites imagenes ni .meta. Otro agente trabaja en PlazaCompositionBuilder*: no lo toques.
+
+TAREA HISTORIAS_232B: cuatro correcciones de HISTORIAS_232, solo en RecuerdosService.cs, RecuerdoCardUI.cs y RecuerdosEditModeTests.cs.
+1. La tarjeta selecciona sola el boton A al aparecer. Con teclado, Enter o Espacio eligen A sin querer mientras se juega. Selecciona el boton solo si EntradaActual dice que se esta usando mando; con teclado, raton o dedo no selecciones nada. Con mando ignora el boton de aceptar durante los primeros 0,6 segundos para no elegir con una pulsacion que venia de antes. Al esconder la tarjeta, si el objeto seleccionado era uno de sus botones, limpialo.
+2. RecuerdosService vive entre escenas pero la tarjeta no: si se cambia de escena con la tarjeta abierta, _activeRecuerdo queda puesto y no aparece ningun recuerdo mas. En EvaluarAhora, si hay recuerdo activo y la tarjeta no existe o no esta visible, limpialo y dejalo para otro dia, como cuando se acaba el tiempo.
+3. Microondas: si la estacion esta ocupada (isOperating) TryTriggerMicrowaveStoryReheat debe devolver false y dejar el uso normal. Mientras corre el recuerdo, marca la estacion como ocupada de la forma que ya usa la clase y liberala al terminar, tambien si la estacion se destruye o cambia la escena; en ese caso el objetivo sigue pendiente.
+4. Palitos de pollo: al entregar desde el telefono busca tambien entre los platos guardados en PreservationManager (GetStoredDishes) y descuenta uno con el metodo que esa clase ya tenga.
+Agrega una prueba por cada correccion. Al terminar responde en espanol: archivos cambiados y que no pudiste comprobar.

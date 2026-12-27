@@ -1,0 +1,665 @@
+{
+  "id": "olla_pela",
+  "nombre": "Restaurante La Olla Pelá",
+  "anchoPx": 640,
+  "altoPx": 416,
+  "fondo": "Interiores/olla_pela_fondo",
+  "entradaX": 320,
+  "entradaY": 44,
+  "salida": {
+    "x": 296,
+    "y": 0,
+    "ancho": 48,
+    "alto": 16
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 284,
+      "ancho": 640,
+      "alto": 132
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 632,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 290,
+      "alto": 18
+    },
+    {
+      "x": 350,
+      "y": 0,
+      "ancho": 290,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/olla_pela_mesa1",
+      "x": 52,
+      "pieY": 162,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 66,
+        "alto": 25
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_sur",
+      "x": 60,
+      "pieY": 194,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_norte",
+      "x": 60,
+      "pieY": 146,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_sur",
+      "x": 92,
+      "pieY": 194,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_norte",
+      "x": 92,
+      "pieY": 146,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_este",
+      "x": 30,
+      "pieY": 166,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_oeste",
+      "x": 121,
+      "pieY": 166,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_mesa0",
+      "x": 52,
+      "pieY": 60,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 66,
+        "alto": 25
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_sur",
+      "x": 60,
+      "pieY": 92,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_norte",
+      "x": 60,
+      "pieY": 44,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_sur",
+      "x": 92,
+      "pieY": 92,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_norte",
+      "x": 92,
+      "pieY": 44,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_este",
+      "x": 30,
+      "pieY": 64,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_oeste",
+      "x": 121,
+      "pieY": 64,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_mesa0",
+      "x": 196,
+      "pieY": 162,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 66,
+        "alto": 25
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_sur",
+      "x": 204,
+      "pieY": 194,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_norte",
+      "x": 204,
+      "pieY": 146,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_sur",
+      "x": 236,
+      "pieY": 194,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_norte",
+      "x": 236,
+      "pieY": 146,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_este",
+      "x": 174,
+      "pieY": 166,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_oeste",
+      "x": 265,
+      "pieY": 166,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_mesa1",
+      "x": 420,
+      "pieY": 170,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 66,
+        "alto": 25
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_sur",
+      "x": 428,
+      "pieY": 202,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_norte",
+      "x": 428,
+      "pieY": 154,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_sur",
+      "x": 460,
+      "pieY": 202,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_norte",
+      "x": 460,
+      "pieY": 154,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_este",
+      "x": 398,
+      "pieY": 174,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_oeste",
+      "x": 489,
+      "pieY": 174,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_mesa1",
+      "x": 516,
+      "pieY": 64,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 66,
+        "alto": 25
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_sur",
+      "x": 524,
+      "pieY": 96,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_norte",
+      "x": 524,
+      "pieY": 48,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_sur",
+      "x": 556,
+      "pieY": 96,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_norte",
+      "x": 556,
+      "pieY": 48,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_este",
+      "x": 494,
+      "pieY": 68,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_oeste",
+      "x": 585,
+      "pieY": 68,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_mesa0",
+      "x": 400,
+      "pieY": 64,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 66,
+        "alto": 25
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_sur",
+      "x": 408,
+      "pieY": 96,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_norte",
+      "x": 408,
+      "pieY": 48,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_sur",
+      "x": 440,
+      "pieY": 96,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_norte",
+      "x": 440,
+      "pieY": 48,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_este",
+      "x": 378,
+      "pieY": 68,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_silla_oeste",
+      "x": 469,
+      "pieY": 68,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_fogon",
+      "x": 284,
+      "pieY": 184,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 10,
+        "y": 0,
+        "ancho": 57,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_pilar",
+      "x": 160,
+      "pieY": 120,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 14,
+        "alto": 9
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_pilar",
+      "x": 372,
+      "pieY": 120,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 14,
+        "alto": 9
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_maceta",
+      "x": 590,
+      "pieY": 266,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_maceta",
+      "x": 12,
+      "pieY": 18,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_maceta",
+      "x": 592,
+      "pieY": 18,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/olla_pela_maceta",
+      "x": 432,
+      "pieY": 270,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "garzona_trenza",
+      "x": 278,
+      "pieY": 262,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "garzona",
+      "x": 278,
+      "y": 248,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "¡Pase nomás! La olla está pelada de tanto servir cazuela."
+    },
+    {
+      "id": "fogon",
+      "x": 322,
+      "y": 172,
+      "radio": 38,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Cazuela al fuego de leña. ¡Qué rico olor!"
+    }
+  ]
+}

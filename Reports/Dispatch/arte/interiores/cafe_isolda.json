@@ -1,0 +1,485 @@
+{
+ "id": "cafe_isolda",
+ "nombre": "Café Doña Isolda",
+ "anchoPx": 640,
+ "altoPx": 416,
+ "fondo": "Interiores/cafe_isolda_fondo",
+ "entradaX": 320,
+ "entradaY": 34,
+ "salida": {
+  "x": 294,
+  "y": 0,
+  "ancho": 52,
+  "alto": 14
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 282,
+   "ancho": 640,
+   "alto": 134
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 416
+  },
+  {
+   "x": 632,
+   "y": 0,
+   "ancho": 8,
+   "alto": 416
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 292,
+   "alto": 18
+  },
+  {
+   "x": 348,
+   "y": 0,
+   "ancho": 292,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/cafe_isolda_barra",
+   "x": 428,
+   "pieY": 220,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 166,
+    "alto": 28
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_equipo",
+   "x": 12,
+   "pieY": 220,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 68,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_barril",
+   "x": 98,
+   "pieY": 230,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 31,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_verde",
+   "x": 101,
+   "pieY": 270,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_jarron",
+   "x": 14,
+   "pieY": 80,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 12,
+    "y": 0,
+    "ancho": 29,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_microfono",
+   "x": 112,
+   "pieY": 136,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 17,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_palma",
+   "x": 250,
+   "pieY": 258,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_palma",
+   "x": 592,
+   "pieY": 266,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_plegable_este",
+   "x": 228,
+   "pieY": 157,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_plegable_oeste",
+   "x": 298,
+   "pieY": 157,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_plegable_sur",
+   "x": 263,
+   "pieY": 178,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_mesa_v0",
+   "x": 250,
+   "pieY": 154,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 43,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_plegable_este",
+   "x": 318,
+   "pieY": 213,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_plegable_oeste",
+   "x": 388,
+   "pieY": 213,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_plegable_sur",
+   "x": 353,
+   "pieY": 234,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_mesa_v1",
+   "x": 340,
+   "pieY": 210,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 43,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_roja_sur",
+   "x": 434,
+   "pieY": 164,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 22,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_roja_sur",
+   "x": 464,
+   "pieY": 164,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 22,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_mesa_p0",
+   "x": 430,
+   "pieY": 144,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 60,
+    "alto": 25
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_roja_norte",
+   "x": 434,
+   "pieY": 126,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 22,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_roja_norte",
+   "x": 464,
+   "pieY": 126,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 22,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_roja_sur",
+   "x": 534,
+   "pieY": 124,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 22,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_roja_sur",
+   "x": 564,
+   "pieY": 124,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 22,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_mesa_p1",
+   "x": 530,
+   "pieY": 104,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 60,
+    "alto": 25
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_roja_norte",
+   "x": 534,
+   "pieY": 86,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 22,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_roja_norte",
+   "x": 564,
+   "pieY": 86,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 22,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_roja_sur",
+   "x": 404,
+   "pieY": 80,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 22,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_roja_sur",
+   "x": 434,
+   "pieY": 80,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 22,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_mesa_p0",
+   "x": 400,
+   "pieY": 60,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 60,
+    "alto": 25
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_roja_norte",
+   "x": 404,
+   "pieY": 42,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 22,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_roja_norte",
+   "x": 434,
+   "pieY": 42,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 22,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_mesa_p0",
+   "x": 224,
+   "pieY": 72,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 60,
+    "alto": 25
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_plegable_este",
+   "x": 202,
+   "pieY": 75,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/cafe_isolda_plegable_oeste",
+   "x": 286,
+   "pieY": 75,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 7,
+    "y": 0,
+    "ancho": 26,
+    "alto": 14
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "garzona",
+   "x": 500,
+   "pieY": 254,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "caja",
+   "x": 560,
+   "y": 204,
+   "radio": 30,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "Aquí el café es lento y el pelambre es rápido. ¿Qué le sirvo?"
+  },
+  {
+   "id": "tarima",
+   "x": 120,
+   "y": 116,
+   "radio": 40,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Los viernes hay canto en la tarima. Si desafina, le dan queque igual."
+  }
+ ]
+}

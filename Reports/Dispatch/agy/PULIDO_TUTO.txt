@@ -1,0 +1,33 @@
+Eres programador senior de Unity 6 (C#, uGUI). Proyecto: Villa del Chef. Encargo: pulir detalles que se vieron en las capturas del juego ya compilado. IMPORTANTE: no ejecutes ningun comando ni consola (no esta permitido y aborta tu trabajo); usa solo leer, buscar y editar archivos (puedes mirar imagenes PNG). No uses git, no borres archivos, no abras Unity, no toques SaveData.cs, SaveManager.cs, QuestSO.cs, precios, tiempos ni formulas. OTRO AGENTE esta editando Junta3UI*.cs, VsPresentacion.cs, PantallaRota.cs y VsJunta3EditModeTests.cs: no los toques.
+
+Capturas para mirar, en Reports/QA_Capturas/: tuto1_pc/tutorial_*.png (PC), tuto1_movil/tutorial_*.png (telefono) y escuela1/escuela_*.png.
+
+A. TUTORIAL (UI/TutorialUI.cs, UI/TutorialTargetIndicator.cs, Managers/TutorialManager.cs, Managers/CustomerManager.cs, Customers/CustomerController.cs)
+A1. La etiqueta sobre la flecha del mundo (TOMAR PEDIDO, COCINAR, SERVIR, COBRAR) sale diminuta, no se lee. Debe verse del tamano del nombre del cliente o un poco mas, con borde oscuro, tanto en PC como en telefono, sin importar el zoom.
+A2. La flecha tapa el globo de pensamiento y el nombre del cliente. Ponla por encima de los dos, y que la etiqueta quede sobre la flecha, sin tapar nada. Si por eso se sale por arriba de la pantalla o se mete debajo de la barra superior o del cartel de Don Mateo (captura 04a: la flecha queda encima del boton ABIERTO), ponla al costado del cliente apuntando de lado.
+A3. En RetirarPlato la estacion ya muestra sus propias flechas naranjas sobre el circulo que toca. Ahi la flecha del tutorial sobra y tapa los textos (capturas 06a y 06b): escondela mientras la estacion tenga visibles sus propios controles.
+A4. Los 9 puntos de avance se meten debajo del boton Ya se jugar / Saltar. Deben caber enteros entre el nombre Don Mateo y ese boton. Hazlos redondos (hoy son cuadrados) con una imagen redonda que ya exista en el proyecto o generada una vez.
+A5. El texto del boton Saltar (dos lineas, Retroceso / LB) toca los bordes. Deja solo Saltar, y muestra la tecla solo si cabe comodo; con Pantalla nunca se muestra la tecla.
+A6. Paso final (captura 10a): el telefono sigue abierto, el boton A COCINAR sale gris y no se puede tocar, asi que el jugador no sabe que hacer. Cuando la compra llega y se pasa a ExplainQuestsAndFinish, cierra el telefono solo, un segundo y medio despues para que alcance a ver Compra lista, y ahi deja el boton activo.
+A7. Mientras dura el tutorial y despues del primer cliente (pasos ComprarIngredientes y ExplainQuestsAndFinish) no deben llegar clientes nuevos. Hoy llega otro y distrae. Al terminar el tutorial vuelven a llegar normal.
+A8. El aviso flotante Quiere: Ensalada Chilena Fresca aparece hasta dos veces cuando se toca al cliente mientras el chef ya va en camino a servirle (captura 08a). Si el chef o el ayudante ya esta sirviendo esa mesa, no muestres el aviso, y nunca dos a la vez del mismo cliente. Revisa que ese caso tampoco abra una conversacion.
+A9. Al pagar, los textos flotantes Efectivo y por tu atencion quedan cortados detras de la boleta (captura 09a). Mientras la boleta esta en pantalla y la tapa, muevelos al lado libre.
+A10. Si el juego corre en un PC con pantalla tactil, el texto dice Desliza el circulo de la izquierda, pero el circulo solo existe en telefonos. Usa ese texto solo cuando MobileTouchControlsUI este visible; si no, di: Toca el piso para caminar, si eso funciona hoy en PC; si no funciona, usa el texto del teclado.
+
+B. PANTALLA DE COCINA (UI/CookStationUI.Vista.cs, CookStationUI.cs y Assets/VillaDelChef/UIEnhancement/Scripts/KitchenVisualOverlayAddon.cs y companeros). Captura tuto1_movil/tutorial_05b_cocina.png.
+B1. Un cartel COMANDAS EN VIVO - 1 / Mesa 4355 / 01:00 tapa la mitad del titulo de la estacion, con texto que casi no se lee y un numero de mesa sin sentido. Quitalo de esta pantalla (que no se cree o quede apagado aqui) y en su lugar marca con una cinta roja chica que diga PEDIDO las recetas del estante que algun cliente esta esperando ahora. Esas recetas van primero en el estante. No cambies el orden de los favoritos entre si.
+B2. En el letrero del titulo se ve una franja clara detras de las letras (es el hueco del panel 9slice estirado). Usa otra forma de armar el letrero para que el fondo sea madera lisa. Pasa lo mismo detras del estante de recetas.
+B3. Las tarjetas del estante no dicen el nombre de la receta y hay varias casi iguales (tres guisos y dos choclos). Agrega el nombre en una o dos lineas de 14 puntos o mas; el tiempo puede ir chico en una esquina con el relojito. Agranda la tarjeta si hace falta.
+B4. La flecha derecha del estante se ve deformada (el boton 9slice esta demasiado angosto). Dale ancho suficiente para que el marco se vea bien y que las dos flechas sean iguales; si no hay mas recetas hacia un lado, esconde esa flecha.
+B5. Las tarjetas Chef y Ayudante y el retrato redondo muestran el cuerpo entero, muy chico. Muestra la cabeza y los hombros recortando la imagen (mira como lo resuelve Junta3Chef o las barras de vida de la pelea, que ya muestran solo la cara). Si no hay ayudante, dibuja una silueta o un signo mas, no un cuadro cafe vacio.
+B6. Detras de las tarjetas Chef y Ayudante hay un rectangulo oscuro que se nota: quitalo.
+B7. En la receta, la barra de maestria en 0 se ve como una franja negra: dale marco y fondo claro para que se entienda que es una barra, y escribe 0 / 3 al lado.
+B8. En el panel de ingredientes con 1 a 3 ingredientes queda media hoja vacia: agranda las filas para aprovechar el espacio (hasta un 30 % mas) sin que nada se corte cuando son 4 o mas.
+
+C. ESCUELA DE PELEA (UI/Multiplayer/EscuelaPelea.cs)
+C1. El boton SALIR choca con el boton PAUSA de arriba a la derecha. Separalos.
+C2. Las marcas del piso de la leccion Moverse casi no se ven. Hazlas mas grandes y brillantes, con una flecha encima que rebote apuntando a la que falta.
+C3. La frase de la leccion y las teclas se leen chicas en telefono: sube la frase a 30 de referencia y las teclas un 25 %.
+C4. Mientras dura la escuela, esconde la linea COMBOS de abajo en las lecciones 1 a 4 para no confundir (solo si se puede sin tocar las reglas de ControlesPelea para la pelea normal).
+
+Actualiza las pruebas que fijen lo que cambiaste (CocinaVistaEditModeTests, CocinaUiEditModeTests, KitchenUIAddonEditModeTests, TutorialPrimerClienteEditModeTests, TutorialUiEditModeTests, EscuelaPeleaEditModeTests) sin debilitarlas y agrega una por A6, A7, A8 y B1. Revisa leyendo que todo exista y compile. Al terminar informa punto por punto (A1 a C4) que hiciste o por que no, y agrega una entrada corta al final de Assets/_Projet/Documentation/AI_SESSION_LOG.md.

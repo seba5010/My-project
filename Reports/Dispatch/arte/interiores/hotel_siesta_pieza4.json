@@ -1,0 +1,179 @@
+{
+ "id": "hotel_siesta_pieza4",
+ "nombre": "Hotel La Siesta Larga: pieza 4",
+ "anchoPx": 480,
+ "altoPx": 392,
+ "fondo": "Interiores/hotel_siesta_pieza4_fondo",
+ "entradaX": 240,
+ "entradaY": 46,
+ "salida": {
+  "x": 0,
+  "y": 392,
+  "ancho": 0,
+  "alto": 0
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 260,
+   "ancho": 480,
+   "alto": 132
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 392
+  },
+  {
+   "x": 472,
+   "y": 0,
+   "ancho": 8,
+   "alto": 392
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 212,
+   "alto": 18
+  },
+  {
+   "x": 268,
+   "y": 0,
+   "ancho": 212,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/hotel_siesta_pieza4_cama_grande",
+   "x": 206,
+   "pieY": 138,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 117,
+    "alto": 108
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_siesta_pieza4_velador",
+   "x": 176,
+   "pieY": 226,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 31,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_siesta_pieza4_velador",
+   "x": 326,
+   "pieY": 226,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 31,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_siesta_pieza4_pantuflas",
+   "x": 178,
+   "pieY": 144,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 0,
+    "y": 0,
+    "ancho": 0,
+    "alto": 0
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_siesta_pieza4_maleta",
+   "x": 24,
+   "pieY": 154,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 45,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_siesta_pieza4_poltrona",
+   "x": 372,
+   "pieY": 114,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 43,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_siesta_pieza4_mesita",
+   "x": 392,
+   "pieY": 52,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 12,
+    "y": 0,
+    "ancho": 31,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/hotel_siesta_pieza4_monstera_maceta",
+   "x": 14,
+   "pieY": 26,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 34,
+    "y": 0,
+    "ancho": 24,
+    "alto": 10
+   }
+  }
+ ],
+ "personas": [],
+ "puntos": [
+  {
+   "id": "cama",
+   "x": 190,
+   "y": 174,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Sábanas recién planchadas. Dan ganas de quedarse."
+  },
+  {
+   "id": "bano",
+   "x": 428,
+   "y": 248,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "El baño. Está ocupado... por el gato del hotel."
+  }
+ ],
+ "pasos": [
+  {
+   "id": "puerta",
+   "x": 240,
+   "y": 24,
+   "radio": 26,
+   "destino": "hotel_siesta_p2",
+   "destinoPaso": "pieza4",
+   "texto": "Salir a la galería",
+   "llegadaX": 240,
+   "llegadaY": 52
+  }
+ ]
+}

@@ -707,7 +707,11 @@ namespace VillaDelChef.Narrative.V8
             if (ui.CancelRequested) { CancelByUser(request); yield break; }
             int choice = ui.SelectedChoice;
             ui.HideChoices();
-            if (choice < 0 || choice >= options.Count) yield break; // sin respuesta: se cierra en silencio
+            if (choice < 0 || choice >= options.Count)
+            {
+                ui.Hide(); // sin respuesta: se cierra en silencio, sin quedar tapando la cocina
+                yield break;
+            }
 
             V8ChatReplyOption option = options[choice];
             string playerId = V8IdentityResolver.PlayerCharacterId;

@@ -1,0 +1,30 @@
+MUY IMPORTANTE: trabajas solo leyendo y editando archivos. La consola esta PROHIBIDA: no ejecutes comandos, ni git, ni Unity, ni instales nada. No borres archivos. No toques arte, .meta, escenas, QuestSO.cs, SaveData.cs ni SaveManager.cs.
+
+ENCARGO: que los autos de la ciudad respeten el sentido real de cada calle. Hoy todas las calles del centro son de doble via en Assets/_Projet/Scripts/Urban/RedVialCiudad.cs, y en la realidad casi todas son de un solo sentido.
+
+SENTIDOS REALES (ejes por nombre, ya comprobados; norte es Y mayor, oriente es X mayor)
+Verticales, de poniente a oriente:
+- Sargento Aldea: doble via en todo el largo.
+- Freire: hacia el NORTE entre Alameda Las Delicias y Yungay; doble via al norte de Yungay.
+- Infante: hacia el SUR entre Yungay y Alameda Las Delicias; doble via al norte de Yungay.
+- San Martin: hacia el NORTE entre Alameda Las Delicias e Independencia.
+- Arturo Prat: hacia el SUR entre Independencia y Alameda Las Delicias.
+- Jose Miguel Carrera: hacia el NORTE entre Alameda Las Delicias y Yungay; doble via al norte de Yungay.
+- Condell: hacia el SUR entre Yungay y Alameda Las Delicias; doble via al norte de Yungay.
+- Baquedano: hacia el NORTE entre Alameda Las Delicias e Independencia.
+Horizontales:
+- Alameda Las Delicias: doble via. Independencia: doble via. Capitan Ignacio Carrera Pinto: doble via.
+- O'Higgins: hacia el ORIENTE. Chacabuco: hacia el PONIENTE. Gabriela Mistral: hacia el ORIENTE. Yungay: hacia el PONIENTE.
+
+QUE HACER
+1. RedVialCiudad.cs: una tabla unica de sentidos junto a los ejes, y una funcion publica SentidoEn(bool esVertical, int ejeIdx, float coordenada) que devuelve +1, -1 o 0 (doble via). Las coordenadas de corte se toman de los diccionarios de ejes, no escritas a mano otra vez.
+2. CalcularRuta: el grafo pasa a ser dirigido. Relajar solo si el tramo permite ese sentido, incluidos los tramos entre el punto de partida y sus esquinas, los tramos entre la ultima esquina y el destino, y el caso trivial de origen y destino en la misma calle (si el destino queda a contramano hay que dar la vuelta a la manzana). Se quita el camino de respaldo que va en linea recta: con estos sentidos todo punto alcanza a todo punto, y una prueba lo debe demostrar. El caso en que origen y destino estan en el mismo tramo entre dos esquinas necesita una arista directa entre los dos nodos virtuales si el sentido lo permite.
+3. Pistas: en calles de un solo sentido las dos pistas van hacia el mismo lado. El vehiculo usa por defecto la pista derecha segun su avance, igual que hoy. PuntoDePistaMasCercano nunca devuelve una direccion a contramano: en calle de un sentido ignora la direccion preferida y el lado de la calle, y devuelve el sentido real con su pista derecha. En las esquinas el punto de giro debe seguir quedando dentro de la calzada.
+4. Agrega una sola funcion publica bool EsContramano(Vector2 posicion, Vector2 direccion) (falso dentro de los cruces) para usarla en las pruebas.
+5. TraficoCiudad.cs, ParaderosCiudad.cs y ViajeCiudad.cs: revisa la aparicion de autos, el taxi que viene a buscar al jugador y las dos lineas de colectivo. Nada puede aparecer mirando a contramano ni girar en U dentro de una calle de un sentido. Los puntos de la plaza ya estan bien: taxis en Gabriela Mistral hacia el oriente y colectivos en Arturo Prat hacia el sur; no los muevas.
+6. Pintura de la calle en Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilder.VicunaCity2026.cs, bloque 5 (asfalto vehicular): las calles de doble via conservan la linea AMARILLA; las de un sentido llevan la linea BLANCA con el dibujo Assets/_Projet/Art/Environment/Tiles/road_asphalt_linea_blanca.png (mismo tamano y uso que road_asphalt_vicuna.png, lo pongo yo). Para saber cual toca usa RedVialCiudad.SentidoEn; las calles que no estan en esa tabla quedan amarillas como hoy.
+7. Flechas: en cada cuadra de un sentido, una flecha pintada por pista (2 en total), a 6 casillas antes del cruce de salida, centradas en cada pista (eje mas y menos 1.25), con el dibujo Assets/_Projet/Art/Environment/Tiles/road_flecha_norte.png (32x96, apunta al norte, lo pongo yo; escala 0.5 = 1 x 3 casillas) girada hacia el sentido de la calle. Son SpriteRenderer sin colision, hijos de un contenedor City2026_FlechasCalzada, con orden de capa justo encima de la calzada y por debajo de veredas, autos y personas. Las cuadras de menos de 14 casillas no llevan flecha. No pueden quedar sobre un paso de cebra. Fijate que el reparto por secciones de la ciudad tambien las copie.
+8. Pruebas. En TransporteCiudadEditModeTests.cs: (a) sentidos de las 15 calles; (b) desde un punto de cada cuadra hacia todos los demas hay ruta, ningun tramo va a contramano y ninguna ruta se devuelve sobre si misma en una calle de un sentido; (c) las rutas de las dos lineas de colectivo, ida y vuelta, y la del taxi desde la plaza a cinco lugares cumplen lo mismo. En CiudadCallesEditModeTests.cs: linea amarilla solo en doble via, blanca en un sentido, y flechas con el giro correcto y dentro de la calzada. Ajusta las pruebas que exigian doble via (AnchoDe5YLineaCentral..., RedVial_SeCirculaPorLaDerecha_EnLosCuatroSentidos) sin perder lo que comprueban.
+9. Las pruebas deben ser rapidas: menos de 5 segundos cada una.
+
+No uses Object.GetInstanceID (no compila en esta version). Codigo simple y corto, comentarios en espanol. Agrega una entrada breve al final de Assets/_Projet/Documentation/AI_SESSION_LOG.md. Al final di que cambiaste, con archivo y linea.

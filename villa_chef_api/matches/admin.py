@@ -11,6 +11,6 @@ class MatchPlayerInline(admin.TabularInline):
 
 @admin.register(Match)
 class MatchAdmin(admin.ModelAdmin):
-    list_display = ('id', 'ended_at', 'fight')
-    list_filter = ('fight',)
+    list_display = ('id', 'mode', 'ended_at', 'fight')
+    list_filter = ('mode', 'fight')
     inlines = [MatchPlayerInline]

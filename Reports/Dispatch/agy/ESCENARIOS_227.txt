@@ -1,0 +1,14 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no uses git, no borres archivos, no abras Unity, no generes ni edites imagenes. No toques SaveData.cs, SaveManager.cs, QuestSO.cs ni formulas de pelea.
+
+TAREA ESCENARIOS_227: escenarios de pelea en Chef VS Chef.
+Hoy la pelea siempre usa el fondo UI/VS/fondo_cocina. Ya puse tres fondos nuevos del mismo tamano (1600x760, piso a la misma altura) en Assets/_Projet/Resources/UI/VS: fondo_plaza, fondo_cerro, fondo_comedor.
+
+1. Crea Scripts/Network/Modes/EscenarioPelea.cs: enum EscenarioVs { Cocina, Comedor, Plaza, Cerro } y una clase estatica con Elegir(int semilla) (determinista, mismo resultado en los dos equipos, reparto parejo, funciona con semilla negativa), Dibujo(EscenarioVs) que devuelve el nombre del sprite, Nombre(EscenarioVs) para mostrar: LA COCINA, EL COMEDOR, LA PLAZA, EL CERRO, y Parse(string) para la opcion de prueba. No menciones nombres de ciudades ni valles en textos visibles.
+2. La partida elige un solo escenario al partir desde _semilla y lo conserva en todos los asaltos, la ronda 4, el golpe de oro, la escena del empate y el resultado cuando el modo es Pura pelea o ya se esta en la pelea. No cambies el orden de uso de los System.Random existentes ni consumas numeros de ellos: usa una mezcla propia de la semilla.
+3. ArenaPelea (Junta3UI.Efectos.cs): recibe el escenario como parametro opcional, por defecto Cocina para que la escuela de pelea siga igual. Escenario(mundo) pone el fondo que toca. Si falta el sprite usa fondo_cocina, nunca un cuadro blanco (Regla R27). El brillo Brasas solo va en Cocina; en Comedor puede ser calido y suave; en Plaza y Cerro no va.
+4. Junta3UI.Empate.cs y la linea CocinaResultado de Junta3UI.cs usan el mismo fondo de la partida. Los fondos del tablero de conectar 3, la apuesta, el lobby, el menu de modos y la presentacion siguen con la cocina.
+5. Publico: tinte segun el lugar para que se integren. Cocina queda igual. Plaza de dia mas claro (cerca de 0.86, 0.86, 0.88), Cerro atardecer (cerca de 0.70, 0.60, 0.72), Comedor calido (cerca de 0.74, 0.64, 0.58).
+6. Al empezar el primer asalto muestra el nombre del escenario en chico bajo el aviso de asalto, durante cerca de 1,5 segundos, sin tapar a los chefs ni agregar espera.
+7. QaLaunchOptions: opcion -qaEscenario cocina|comedor|plaza|cerro que fuerza el escenario solo en modo de prueba, igual que -qaChefs.
+8. Pruebas EditMode en Scripts/Core/Editor/EscenarioPeleaEditModeTests.cs: determinismo, reparto (en 4000 semillas cada uno entre 20 y 30 por ciento), semillas negativas, los cuatro sprites cargan de Resources y miden 1600x760, Parse con texto invalido. Usa las mismas convenciones y using que EmpateVsEditModeTests.cs.
+9. Agrega tu entrada en la bitacora. Al final lista archivos tocados y dudas.

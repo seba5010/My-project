@@ -59,26 +59,26 @@ namespace VillaDelChef.Discovery
                     case StationType.Horno:
                     case StationType.HornoIndustrial:
                         if (technique == CookingMethod.Horneado || technique == CookingMethod.Asado) return true;
-                        reason = $"El Horno requiere técnica de Horneado o Asado (técnica seleccionada: {technique}).";
+                        reason = $"El Horno requiere técnica de Horneado o Asado (técnica seleccionada: {PistasExperimento.NombreTecnica(technique)}).";
                         return false;
                     case StationType.Freidora:
                         if (technique == CookingMethod.Frito) return true;
-                        reason = $"La Freidora requiere técnica de Fritura (técnica seleccionada: {technique}).";
+                        reason = $"La Freidora requiere técnica de Fritura (técnica seleccionada: {PistasExperimento.NombreTecnica(technique)}).";
                         return false;
                     case StationType.Parrilla:
                         if (technique == CookingMethod.Asado) return true;
-                        reason = $"La Parrilla requiere técnica de Asado (técnica seleccionada: {technique}).";
+                        reason = $"La Parrilla requiere técnica de Asado (técnica seleccionada: {PistasExperimento.NombreTecnica(technique)}).";
                         return false;
                     case StationType.Cocina:
                         if (technique == CookingMethod.Cocido || technique == CookingMethod.Ninguno) return true;
-                        reason = $"La Cocina a Gas admite cocción en olla o mezcla fría (técnica seleccionada: {technique}).";
+                        reason = $"La Cocina a Gas admite cocción en olla o mezcla fría (técnica seleccionada: {PistasExperimento.NombreTecnica(technique)}).";
                         return false;
                     case StationType.MesaPreparacion:
                         if (technique == CookingMethod.Ninguno) return true;
-                        reason = $"La Mesa de Preparación es para mezclas sin fuego.";
+                        reason = "La Mesa de Preparación es para mezclas sin fuego.";
                         return false;
                     default:
-                        reason = $"La estación {cs.stationType} no admite la técnica seleccionada: {technique}.";
+                        reason = $"La estación {cs.stationType} no admite la técnica seleccionada: {PistasExperimento.NombreTecnica(technique)}.";
                         return false;
                 }
             }
@@ -98,7 +98,7 @@ namespace VillaDelChef.Discovery
                 if (aw.Object != null && aw.Object.GetComponent<VillaDelChef.Cooking.MicrowaveStation>() != null)
                 {
                     if (technique == CookingMethod.Cocido || technique == CookingMethod.Ninguno) return true;
-                    reason = $"El microondas admite calentar/cocer o mezclas frías (técnica seleccionada: {technique}).";
+                    reason = $"El microondas admite calentar/cocer o mezclas frías (técnica seleccionada: {PistasExperimento.NombreTecnica(technique)}).";
                     return false;
                 }
                 if (aw.Craft != null)
@@ -146,12 +146,15 @@ namespace VillaDelChef.Discovery
                     reason = $"{stationName} no admite experimentación culinaria.";
                     return false;
                 default:
-                    reason = $"{stationName} no admite la técnica seleccionada: {technique}.";
+                    reason = $"{stationName} no admite la técnica seleccionada: {PistasExperimento.NombreTecnica(technique)}.";
                     return false;
             }
         }
 
         public ExperimentEvaluation TryExperimentAtStation(IList<IngredientRequirement> selection, CookingMethod technique, Component stationContext)
+            => TryExperimentAtStation(selection, technique, stationContext, null);
+
+        public ExperimentEvaluation TryExperimentAtStation(IList<IngredientRequirement> selection, CookingMethod technique, Component stationContext, RecipeSO targetRecipe)
         {
             if (stationContext == null || !IsValidStation(stationContext))
             {
@@ -161,20 +164,26 @@ namespace VillaDelChef.Discovery
             {
                 return new ExperimentEvaluation(ExperimentOutcome.Quemado, null, reason);
             }
-            return TryExperiment(selection, technique);
+            return TryExperiment(selection, technique, targetRecipe);
         }
 
         public ExperimentEvaluation TryExperiment(IList<IngredientRequirement> selection, CookingMethod technique, Component stationContext)
+            => TryExperiment(selection, technique, stationContext, null);
+
+        public ExperimentEvaluation TryExperiment(IList<IngredientRequirement> selection, CookingMethod technique, Component stationContext, RecipeSO targetRecipe)
         {
             if (stationContext != null && !IsTechniqueAllowedForStation(technique, stationContext, out string reason))
             {
                 // Error de precondición: jamás descuenta insumos
                 return new ExperimentEvaluation(ExperimentOutcome.Quemado, null, reason);
             }
-            return TryExperiment(selection, technique);
+            return TryExperiment(selection, technique, targetRecipe);
         }
 
         public ExperimentEvaluation TryExperiment(IList<IngredientRequirement> selection, CookingMethod technique)
+            => TryExperiment(selection, technique, (RecipeSO)null);
+
+        public ExperimentEvaluation TryExperiment(IList<IngredientRequirement> selection, CookingMethod technique, RecipeSO targetRecipe)
         {
             if (processing)
                 return new ExperimentEvaluation(ExperimentOutcome.InventarioInsuficiente, null, "Ya se está procesando otro experimento.");
@@ -194,38 +203,93 @@ namespace VillaDelChef.Discovery
                     return new ExperimentEvaluation(ExperimentOutcome.InventarioInsuficiente);
 
                 int level = (ProgressionManager.Instance is var progressionManagerRef && progressionManagerRef != null ? progressionManagerRef.CurrentLevel : save.level);
+
+                if (targetRecipe != null && !recipes.IsRecipeUnlocked(targetRecipe.recipeID))
+                {
+                    int targetMinLevel = Math.Max(1, Math.Max(targetRecipe.unlockLevel, targetRecipe.minExperimentLevel));
+                    if (level < targetMinLevel)
+                    {
+                        return new ExperimentEvaluation(ExperimentOutcome.MasaAmorfa, targetRecipe,
+                            $"Necesitas nivel {targetMinLevel} para descubrir esta receta.");
+                    }
+                }
+
                 var evaluated = RecipeExperimentEvaluator.Evaluate(offered, recipes.allRecipes, level, technique,
                     recipe => recipes.IsRecipeUnlocked(recipe.recipeID),
                     recipe => recipes.CanUnlockRecipe(recipe, out _));
                 if (evaluated.outcome == ExperimentOutcome.SinIngredientes) return evaluated;
+
+                // Si la receta exige más nivel, NO se gasta nada y se informa el nivel que falta.
+                if (evaluated.outcome == ExperimentOutcome.MasaAmorfa)
+                    return evaluated;
+
+                bool isFailure = evaluated.outcome != ExperimentOutcome.Descubierta &&
+                                 evaluated.outcome != ExperimentOutcome.YaConocida;
+
+                RecipeSO hintRecipe = evaluated.recipe;
+                if (isFailure)
+                {
+                    hintRecipe = PistasExperimento.ElegirRecetaObjetivo(
+                        recipes.allRecipes,
+                        offered,
+                        targetRecipe,
+                        level,
+                        recipe => recipes.IsRecipeUnlocked(recipe.recipeID));
+                }
+
+                string signature = PistasExperimento.ConstruirFirma(offered, technique);
+                if (isFailure && hintRecipe != null && !string.IsNullOrEmpty(signature))
+                {
+                    var existingRecord = FindRecord(save, hintRecipe.recipeID);
+                    if (existingRecord != null && existingRecord.HasTriedCombination(signature))
+                    {
+                        return new ExperimentEvaluation(ExperimentOutcome.MezclaExtrana, hintRecipe, "Esto ya lo probaste.");
+                    }
+                }
+
                 if (!inv.ConsumeIngredients(offered))
                     return new ExperimentEvaluation(ExperimentOutcome.InventarioInsuficiente);
                 evaluated.consumed = true;
                 nextAllowedAttemptTime = Time.unscaledTime + 0.5f;
 
-                if (evaluated.recipe != null)
+                RecipeSO recordRecipe = evaluated.recipe ?? hintRecipe;
+                if (recordRecipe != null)
                 {
-                    if (save.experimentRecords == null)
-                        save.experimentRecords = new List<RecipeExperimentSaveEntry>();
-                    var record = save.experimentRecords.Find(x => x != null && x.recipeID == evaluated.recipe.recipeID);
-                    if (record == null)
-                    {
-                        record = new RecipeExperimentSaveEntry { recipeID = evaluated.recipe.recipeID };
-                        save.experimentRecords.Add(record);
-                    }
+                    var record = GetOrCreateRecord(save, recordRecipe.recipeID);
                     record.attempts++;
                     record.lastOutcome = (int)evaluated.outcome;
+
                     if (evaluated.outcome == ExperimentOutcome.Descubierta)
                     {
-                        recipes.UnlockRecipe(evaluated.recipe.recipeID);
+                        recipes.UnlockRecipe(recordRecipe.recipeID);
                         // Nunca otorgar maestría de servicio simplemente por descubrir una receta.
                     }
-                    else if (evaluated.outcome != ExperimentOutcome.YaConocida && record.firstFailureXPGranted == 0)
+                    else if (evaluated.outcome != ExperimentOutcome.YaConocida)
                     {
-                        record.firstFailureXPGranted = 1;
-                        if (ProgressionManager.Instance is var progressionManagerRef2 && progressionManagerRef2 != null) progressionManagerRef2.AddExperience(2);
-                        evaluated.gainedXP = true;
+                        if (record.firstFailureXPGranted == 0)
+                        {
+                            record.firstFailureXPGranted = 1;
+                            if (ProgressionManager.Instance is var progressionManagerRef2 && progressionManagerRef2 != null)
+                                progressionManagerRef2.AddExperience(2);
+                            evaluated.gainedXP = true;
+                        }
+
+                        var comparacion = PistasExperimento.Comparar(offered, recordRecipe, technique);
+                        for (int i = 0; i < comparacion.ingredientesQueSiVan.Count; i++)
+                            record.AddConfirmedIngredient(comparacion.ingredientesQueSiVan[i].ingredientID);
+                        for (int i = 0; i < comparacion.ingredientesQueNoVan.Count; i++)
+                            record.AddDiscardedIngredient(comparacion.ingredientesQueNoVan[i].ingredientID);
+                        if (comparacion.EsMezclaExacta && !comparacion.tecnicaCorrecta)
+                            record.AddDiscardedTechnique((int)technique);
+                        record.AddTriedCombination(signature);
+
+                        evaluated.recipe = recordRecipe;
+                        evaluated.feedback = PistasExperimento.Mensaje(comparacion);
                     }
+                }
+                else if (isFailure)
+                {
+                    evaluated.feedback = "Nada de esto va en las recetas disponibles para tu nivel.";
                 }
 
                 // Las recetas fallidas no pueden terminar en un plato vendible al cliente.
@@ -240,6 +304,29 @@ namespace VillaDelChef.Discovery
                 return evaluated;
             }
             finally { processing = false; }
+        }
+
+        private static RecipeExperimentSaveEntry FindRecord(SaveData save, string recipeID)
+        {
+            if (save == null || save.experimentRecords == null || string.IsNullOrEmpty(recipeID))
+                return null;
+            var record = save.experimentRecords.Find(x => x != null && x.recipeID == recipeID);
+            record?.EnsureLists();
+            return record;
+        }
+
+        private static RecipeExperimentSaveEntry GetOrCreateRecord(SaveData save, string recipeID)
+        {
+            if (save.experimentRecords == null)
+                save.experimentRecords = new List<RecipeExperimentSaveEntry>();
+            var record = save.experimentRecords.Find(x => x != null && x.recipeID == recipeID);
+            if (record == null)
+            {
+                record = new RecipeExperimentSaveEntry { recipeID = recipeID };
+                save.experimentRecords.Add(record);
+            }
+            record.EnsureLists();
+            return record;
         }
 
         private static string FailureIngredientFor(ExperimentOutcome kind)

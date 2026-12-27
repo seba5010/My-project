@@ -143,8 +143,8 @@ namespace VillaDelChef.EditorTools
                 var s4 = Resources.Load<Sprite>("Decorations/door_restaurant_double_dawn");
                 var s5 = Resources.Load<Sprite>("Decorations/door_restaurant_double_sunset");
                 var s6 = Resources.Load<Sprite>("Decorations/door_restaurant_double_night");
-                var s7 = Resources.Load<Sprite>("Exterior/facade_hotel_terral_left_dawn");
-                var s8 = Resources.Load<Sprite>("Exterior/facade_hotel_terral_left_sunset");
+                var s7 = Resources.Load<Sprite>("Exterior/facade_hotel_viento_vicuna_dawn");
+                var s8 = Resources.Load<Sprite>("Exterior/facade_hotel_viento_vicuna_sunset");
                 var s9 = Resources.Load<Sprite>("Exterior/facade_casona_colonial_vicuna_dawn");
                 Debug.Log($"[ComprehensiveIntegration] ArchVariants breakdown: s1={s1 != null}, s2={s2 != null}, s3={s3 != null}, s4={s4 != null}, s5={s5 != null}, s6={s6 != null}, s7={s7 != null}, s8={s8 != null}, s9={s9 != null}");
                 bool archValid = (s1 != null && s2 != null && s3 != null && s4 != null && s5 != null && s6 != null && s7 != null && s8 != null && s9 != null);

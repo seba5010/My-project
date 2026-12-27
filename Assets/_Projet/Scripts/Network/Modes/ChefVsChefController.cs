@@ -4,6 +4,13 @@ using VillaDelChef.Network.Protocol;
 
 namespace VillaDelChef.Network.Modes
 {
+    public enum ModoVs
+    {
+        Completo = 0,
+        SoloConecta3 = 1,
+        SoloPelea = 2
+    }
+
     public enum ChefVsChefState
     {
         Idle,
@@ -46,6 +53,8 @@ namespace VillaDelChef.Network.Modes
 
         public static ChefVsChefController Instance { get; private set; }
 
+        public ModoVs Modo { get; set; } = ModoVs.Completo;
+        public int TotalRondas => Modo == ModoVs.SoloConecta3 ? 3 : Modo == ModoVs.Completo ? RondasDeTablero : 0;
         public ChefVsChefState State { get; private set; } = ChefVsChefState.Idle;
         public float RemainingTime { get; private set; }
         /// <summary>Segundos de presentación que faltan: el reloj de la ronda todavía no corre.</summary>
@@ -128,6 +137,15 @@ namespace VillaDelChef.Network.Modes
         public void StartMatch()
         {
             ResetMatch();
+            if (Modo == ModoVs.SoloPelea)
+            {
+                RemainingTime = 0f;
+                State = ChefVsChefState.MatchEnded;
+                WinnerId = "Empate";
+                OnMatchStarted?.Invoke();
+                Debug.Log("[ChefVsChefController] ¡Partida Chef VS Chef (Solo Pelea) iniciada!");
+                return;
+            }
             RemainingTime = MatchDuration;
             State = ChefVsChefState.InMatch;
             OnMatchStarted?.Invoke();
@@ -274,7 +292,8 @@ namespace VillaDelChef.Network.Modes
         /// <summary>El rival se desconectó: quien sigue en la cocina gana.</summary>
         public void OpponentLeft()
         {
-            if (!EnPartida) return;
+            bool enPeleaDirecta = Modo == ModoVs.SoloPelea && State == ChefVsChefState.MatchEnded && WinnerId == "Empate" && !_rivalSeFue;
+            if (!EnPartida && !enPeleaDirecta) return;
             _rivalSeFue = true;
             EndMatch("Local");
         }
@@ -293,8 +312,11 @@ namespace VillaDelChef.Network.Modes
         public static bool EsEmpate(int ventasA, int ventasB) =>
             Math.Abs((long)ventasA - ventasB) * 20 <= Math.Max(ventasA, ventasB);
 
-        /// <summary>Ganaron las mismas rondas de tablero: la tercera es la pelea.</summary>
-        public bool HayDesempate => State == ChefVsChefState.MatchEnded && !_rivalSeFue && RondasLocal == RondasRival;
+        /// <summary>Ganaron las mismas rondas de tablero: la tercera es la pelea (nunca en SoloConecta3).</summary>
+        public bool HayDesempate => State == ChefVsChefState.MatchEnded && !_rivalSeFue && Modo != ModoVs.SoloConecta3 && RondasLocal == RondasRival;
+
+        /// <summary>La partida terminó empatada sin abandono (habilita el menú de empate / Ronda 4).</summary>
+        public bool HayEmpateDePartida => State == ChefVsChefState.MatchEnded && !_rivalSeFue && WinnerId == "Empate";
 
         /// <summary>La pelea decide el empate.</summary>
         /// <summary>Acorta la ronda en curso. Solo lo usa la revisión automática.</summary>
@@ -305,6 +327,14 @@ namespace VillaDelChef.Network.Modes
             if (State == ChefVsChefState.MatchEnded) WinnerId = ganaLocal ? "Local" : "Opponent";
         }
 
+        public void ResolverResultadoFinal(ResultadoAsalto resultado)
+        {
+            if (State != ChefVsChefState.MatchEnded) return;
+            WinnerId = resultado == ResultadoAsalto.GanaLocal ? "Local"
+                : resultado == ResultadoAsalto.GanaRival ? "Opponent"
+                : "Empate";
+        }
+
         private void CerrarRonda()
         {
             _ventasLocal.Add(LocalSalesCoins);
@@ -313,9 +343,26 @@ namespace VillaDelChef.Network.Modes
             if (resultado > 0) RondasLocal++;
             else if (resultado < 0) RondasRival++;
 
-            if (Ronda >= RondasDeTablero)
+            bool ventajaInalcanzable = Modo == ModoVs.SoloConecta3 && Math.Abs(RondasLocal - RondasRival) > (TotalRondas - Ronda);
+            if (Ronda >= TotalRondas || ventajaInalcanzable)
             {
-                EndMatch(RondasLocal > RondasRival ? "Local" : RondasRival > RondasLocal ? "Opponent" : "Empate");
+                string ganador;
+                if (Modo == ModoVs.SoloConecta3)
+                {
+                    int totalLocal = 0, totalRival = 0;
+                    for (int i = 0; i < _ventasLocal.Count; i++) totalLocal += _ventasLocal[i];
+                    for (int i = 0; i < _ventasRival.Count; i++) totalRival += _ventasRival[i];
+                    ganador = DesempateVs.ResolverSoloConecta3(RondasLocal, RondasRival, totalLocal, totalRival);
+                }
+                else if (RondasLocal != RondasRival)
+                {
+                    ganador = RondasLocal > RondasRival ? "Local" : "Opponent";
+                }
+                else
+                {
+                    ganador = "Empate";
+                }
+                EndMatch(ganador);
                 return;
             }
             State = ChefVsChefState.RoundEnded;

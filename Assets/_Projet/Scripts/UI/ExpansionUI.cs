@@ -31,7 +31,10 @@ namespace VillaDelChef.UI
 
         private void Awake()
         {
-            EnsureLayoutIntegrity();
+            if (panelRoot != null)
+            {
+                EnsureLayoutIntegrity();
+            }
 
             if (closeButton != null)
             {
@@ -43,7 +46,12 @@ namespace VillaDelChef.UI
 
         public void EnsureLayoutIntegrity()
         {
-            Transform root = panelRoot != null ? panelRoot.transform : transform;
+            if (panelRoot == null)
+            {
+                if (closeButton != null) closeButton.gameObject.SetActive(false);
+                return;
+            }
+            Transform root = panelRoot.transform;
 
             // 1. Close Button top-right anchor
             if (closeButton == null)
@@ -51,7 +59,7 @@ namespace VillaDelChef.UI
                 closeButton = (root.Find("CloseBtn") is var transformRef && transformRef != null ? transformRef.GetComponent<Button>() : null);
             }
 
-            if (closeButton == null)
+            if (closeButton == null && panelRoot.activeInHierarchy)
             {
                 GameObject closeBtnObj = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
                 closeBtnObj.transform.SetParent(root, false);
@@ -80,6 +88,7 @@ namespace VillaDelChef.UI
                                   : Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger"));
                     }
                     if (img.sprite != null) img.type = Image.Type.Sliced;
+                    else img.enabled = false;
                     img.color = new Color(0.92f, 0.25f, 0.25f, 1f);
                 }
 
@@ -131,12 +140,11 @@ namespace VillaDelChef.UI
             if (currentExpansion == expansion && (panelRoot != null ? panelRoot : gameObject).activeInHierarchy) return;
             if (ExpansionManager.Instance != null) ExpansionManager.Instance.CashConfirmation.Clear();
             openedFrame = Time.frameCount;
-            EnsureLayoutIntegrity();
             currentExpansion = expansion;
             visibleExpansion = this;
-
             if (panelRoot != null) panelRoot.SetActive(true);
             else gameObject.SetActive(true);
+            EnsureLayoutIntegrity();
 
             RefreshUI();
             // El bootstrap asigna el botón después de Awake.
@@ -177,12 +185,37 @@ namespace VillaDelChef.UI
                 UIFontHelper.ApplyCozyStyle(titleText, 22, new Color(1f, 0.90f, 0.40f), true);
             }
 
+            int currentLevel = (ProgressionManager.Instance != null) ? ProgressionManager.Instance.CurrentLevel : 1;
+            bool levelMet = currentLevel >= currentExpansion.requiredRestaurantLevel;
+            int totalStars = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetTotalMasteryStars() : 0;
+            bool starsMet = currentExpansion.requiredMasteryStars <= 0 || totalStars >= currentExpansion.requiredMasteryStars;
+
+            int currentCoins = (EconomyManager.Instance != null) ? EconomyManager.Instance.Coins : 0;
+            bool coinsMet = currentCoins >= currentExpansion.costGold;
+            bool sellable = ExpansionCatalogGate.IsSellable(currentExpansion.expansionID);
+            bool alreadyUnlocked = ExpansionManager.Instance != null &&
+                ExpansionManager.Instance.IsExpansionUnlocked(currentExpansion.expansionID);
+            bool canUnlock = !alreadyUnlocked && sellable && levelMet && coinsMet && starsMet;
+
             string warning = ExpansionManager.Instance != null ? ExpansionManager.Instance.CashConfirmation.Warning : null;
+            string budgetWarning = null;
+            if (warning == null && canUnlock)
+            {
+                int coinsAfter = currentCoins - currentExpansion.costGold;
+                int comprometido = Presupuesto.Comprometido;
+                if (coinsAfter >= 0 && coinsAfter < comprometido)
+                {
+                    budgetWarning = $"Después de pagar te quedan {ChileanCurrency.Format(coinsAfter)} y te vienen cuentas por {ChileanCurrency.Format(comprometido)}.";
+                }
+            }
+
             if (descriptionText != null)
             {
-                descriptionText.text = warning ?? currentExpansion.description;
+                descriptionText.text = warning ?? (budgetWarning != null
+                    ? $"{currentExpansion.description}\n{budgetWarning}"
+                    : currentExpansion.description);
                 UIFontHelper.ApplyCozyStyle(descriptionText, 14,
-                    warning != null ? new Color(1f, 0.84f, 0.35f) : new Color(0.88f, 0.90f, 0.94f), true);
+                    (warning != null || budgetWarning != null) ? new Color(1f, 0.84f, 0.35f) : new Color(0.88f, 0.90f, 0.94f), true);
             }
 
             if (expansionIcon != null)
@@ -198,11 +231,6 @@ namespace VillaDelChef.UI
                 }
             }
 
-            int currentLevel = (ProgressionManager.Instance != null) ? ProgressionManager.Instance.CurrentLevel : 1;
-            bool levelMet = currentLevel >= currentExpansion.requiredRestaurantLevel;
-            int totalStars = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetTotalMasteryStars() : 0;
-            bool starsMet = currentExpansion.requiredMasteryStars <= 0 || totalStars >= currentExpansion.requiredMasteryStars;
-
             if (levelRequirementText != null)
             {
                 string statusColor = levelMet ? "#44FF77" : "#FF5555";
@@ -216,8 +244,6 @@ namespace VillaDelChef.UI
                 UIFontHelper.ApplyCozyStyle(levelRequirementText, 14, Color.white, true);
             }
 
-            int currentCoins = (EconomyManager.Instance != null) ? EconomyManager.Instance.Coins : 0;
-            bool coinsMet = currentCoins >= currentExpansion.costGold;
             if (costText != null)
             {
                 string statusColor = coinsMet ? "#FFDD44" : "#FF5555";
@@ -231,10 +257,6 @@ namespace VillaDelChef.UI
                 UIFontHelper.ApplyCozyStyle(xpRewardText, 14, new Color(0.7f, 0.9f, 1f), true);
             }
 
-            bool sellable = ExpansionCatalogGate.IsSellable(currentExpansion.expansionID);
-            bool alreadyUnlocked = ExpansionManager.Instance != null &&
-                ExpansionManager.Instance.IsExpansionUnlocked(currentExpansion.expansionID);
-            bool canUnlock = !alreadyUnlocked && sellable && levelMet && coinsMet && starsMet;
             if (unlockButton != null)
             {
                 // SetupButton fuerza interactable = true: debe ejecutarse ANTES de aplicar el gate.

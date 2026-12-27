@@ -1,0 +1,473 @@
+{
+  "id": "fuente_chuchoca",
+  "nombre": "Fuente de Soda El Chuchoca",
+  "anchoPx": 512,
+  "altoPx": 384,
+  "fondo": "Interiores/fuente_chuchoca_fondo",
+  "entradaX": 256,
+  "entradaY": 40,
+  "salida": {
+    "x": 217,
+    "y": 0,
+    "ancho": 79,
+    "alto": 16
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 282,
+      "ancho": 512,
+      "alto": 102
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 384
+    },
+    {
+      "x": 504,
+      "y": 0,
+      "ancho": 8,
+      "alto": 384
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 212,
+      "alto": 18
+    },
+    {
+      "x": 300,
+      "y": 0,
+      "ancho": 212,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/fuente_chuchoca_meson",
+      "x": 118,
+      "pieY": 222,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 2,
+        "y": 0,
+        "ancho": 372,
+        "alto": 28
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_piso",
+      "x": 384,
+      "pieY": 192,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 14,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_piso",
+      "x": 410,
+      "pieY": 192,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 14,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_piso",
+      "x": 436,
+      "pieY": 192,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 14,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_piso",
+      "x": 462,
+      "pieY": 192,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 14,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_mesa1",
+      "x": 46,
+      "pieY": 146,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 50,
+        "alto": 23
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_sur",
+      "x": 49,
+      "pieY": 175,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_norte",
+      "x": 49,
+      "pieY": 131,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_sur",
+      "x": 74,
+      "pieY": 175,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_norte",
+      "x": 74,
+      "pieY": 131,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_mesa0",
+      "x": 152,
+      "pieY": 146,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 50,
+        "alto": 23
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_sur",
+      "x": 155,
+      "pieY": 175,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_norte",
+      "x": 155,
+      "pieY": 131,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_sur",
+      "x": 180,
+      "pieY": 175,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_norte",
+      "x": 180,
+      "pieY": 131,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_mesa1",
+      "x": 304,
+      "pieY": 128,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 50,
+        "alto": 23
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_sur",
+      "x": 307,
+      "pieY": 157,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_norte",
+      "x": 307,
+      "pieY": 113,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_sur",
+      "x": 332,
+      "pieY": 157,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_norte",
+      "x": 332,
+      "pieY": 113,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_mesa0",
+      "x": 410,
+      "pieY": 86,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 50,
+        "alto": 23
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_sur",
+      "x": 413,
+      "pieY": 115,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_norte",
+      "x": 413,
+      "pieY": 71,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_sur",
+      "x": 438,
+      "pieY": 115,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_norte",
+      "x": 438,
+      "pieY": 71,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_mesa0",
+      "x": 46,
+      "pieY": 62,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 50,
+        "alto": 23
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_sur",
+      "x": 49,
+      "pieY": 91,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_norte",
+      "x": 49,
+      "pieY": 47,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_sur",
+      "x": 74,
+      "pieY": 91,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_silla_norte",
+      "x": 74,
+      "pieY": 47,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_maceta",
+      "x": 10,
+      "pieY": 22,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_maceta",
+      "x": 464,
+      "pieY": 22,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/fuente_chuchoca_maceta",
+      "x": 12,
+      "pieY": 244,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "garzona",
+      "x": 420,
+      "pieY": 264,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "caja",
+      "x": 400,
+      "y": 208,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "¡Hola! ¿Un completo o un heladito?"
+    },
+    {
+      "id": "helados",
+      "x": 164,
+      "y": 208,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Helados de la casa: lúcuma, chirimoya y manjar."
+    }
+  ]
+}

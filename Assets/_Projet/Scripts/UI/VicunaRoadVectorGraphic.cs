@@ -19,6 +19,7 @@ namespace VillaDelChef.UI
         }
 
         private readonly List<RoadSegmentLine> _segments = new List<RoadSegmentLine>(512);
+        private readonly List<RoadSegmentLine> _routeSegments = new List<RoadSegmentLine>(64);
         private float _zoom = 1f;
         private Vector2 _panNorm = new Vector2(0.5f, 0.5f);
 
@@ -28,6 +29,16 @@ namespace VillaDelChef.UI
             if (segments != null)
             {
                 _segments.AddRange(segments);
+            }
+            SetVerticesDirty();
+        }
+
+        public void SetRouteSegments(List<RoadSegmentLine> routeSegments)
+        {
+            _routeSegments.Clear();
+            if (routeSegments != null)
+            {
+                _routeSegments.AddRange(routeSegments);
             }
             SetVerticesDirty();
         }
@@ -49,14 +60,20 @@ namespace VillaDelChef.UI
         protected override void OnPopulateMesh(VertexHelper vh)
         {
             vh.Clear();
-            if (_segments.Count == 0) return;
+            if (_segments.Count == 0 && _routeSegments.Count == 0) return;
 
             Rect rect = GetPixelAdjustedRect();
             int vertBase = 0;
 
-            for (int i = 0; i < _segments.Count; i++)
+            AddSegmentList(vh, rect, _segments, ref vertBase);
+            AddSegmentList(vh, rect, _routeSegments, ref vertBase);
+        }
+
+        private void AddSegmentList(VertexHelper vh, Rect rect, List<RoadSegmentLine> list, ref int vertBase)
+        {
+            for (int i = 0; i < list.Count; i++)
             {
-                RoadSegmentLine seg = _segments[i];
+                RoadSegmentLine seg = list[i];
                 Vector2 p0 = MapNormToLocalPoint(seg.aNorm);
                 Vector2 p1 = MapNormToLocalPoint(seg.bNorm);
 

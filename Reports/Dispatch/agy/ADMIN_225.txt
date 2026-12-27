@@ -1,0 +1,7 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no uses git, no borres archivos. Edita SOLO villa_chef_api/panel (views.py, static, templates, tests.py). No abras ni escribas nada en Assets, tampoco la bitacora AI_SESSION_LOG.md, porque Unity esta compilando.
+TAREA ADMIN_225: tres detalles de aspecto en la pagina del administrador.
+1. Grafico Chefs activos por dia: la primera barra (centrada en el borde izquierdo) tapa los numeros de la escala. Deja margen: los numeros de la escala van a la izquierda de la primera barra, sin tocarse, y la ultima barra tampoco se sale. Hazlo igual en el servidor y en el refresco por JavaScript.
+2. En telefono (400 px) el selector de direccion (Mayor a menor) junto a Ordenar por se sale de la pantalla por la derecha. Los dos selectores deben caber (min-width 0, ancho repartido) o ir uno debajo del otro.
+3. En telefono los textos de los graficos quedan de unos 5 px, ilegibles. Con un media query sube el tamano de letra dentro del SVG para que se vean de al menos 10 px reales en 400 px de ancho, y da mas alto al grafico si hace falta, sin que las etiquetas se monten: menos fechas visibles, y nunca dos fechas pegadas al final como 25/12 y 26/12.
+Ademas, si el alias es vacio y se muestra Chef-0006, no repitas Chef-0006 debajo.
+Sin innerHTML ni librerias externas. Al terminar, responde con la lista de cambios.

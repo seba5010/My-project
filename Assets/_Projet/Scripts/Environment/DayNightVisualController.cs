@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 using VillaDelChef.Building;
 using VillaDelChef.Core;
@@ -45,14 +46,28 @@ namespace VillaDelChef.Environment
         [Header("Tinte exclusivo del fondo")]
         public Color dayBackgroundTint = Color.white;
         public Color sunsetBackgroundTint = new Color(1f, 0.82f, 0.66f, 1f);
-        public Color nightBackgroundTint = new Color(0.72f, 0.78f, 0.94f, 1f);
-        public Color midnightBackgroundTint = new Color(0.58f, 0.66f, 0.86f, 1f);
+        public Color nightBackgroundTint = new Color(0.52f, 0.60f, 0.88f, 1f);
+        public Color midnightBackgroundTint = new Color(0.44f, 0.52f, 0.82f, 1f);
         public Color dawnBackgroundTint = new Color(0.90f, 0.82f, 0.96f, 1f);
 
         [Header("Faroles y luces nocturnas")]
         public List<GameObject> nightLights = new List<GameObject>();
 
         private readonly Dictionary<SpriteRenderer, Color> backgroundBaseColors = new Dictionary<SpriteRenderer, Color>();
+        private readonly List<Tilemap> tintableTilemaps = new List<Tilemap>();
+        private readonly Dictionary<Tilemap, Color> tilemapBaseColors = new Dictionary<Tilemap, Color>();
+        private readonly List<SpriteRenderer> tintableStaticRenderers = new List<SpriteRenderer>();
+        private readonly Dictionary<SpriteRenderer, Color> staticRendererBaseColors = new Dictionary<SpriteRenderer, Color>();
+        private readonly List<SectionTilemapVariantGroup> sectionTilemapVariantGroups = new List<SectionTilemapVariantGroup>();
+
+        private sealed class SectionTilemapVariantGroup
+        {
+            public GameObject Day;
+            public GameObject Dawn;
+            public GameObject Sunset;
+            public GameObject NightLit;
+            public GameObject NightUnlit;
+        }
         private float cachedTime = -1f;
         private bool hasCompletedInitialDiscovery;
         private bool visibilityDirty = false;
@@ -97,10 +112,13 @@ namespace VillaDelChef.Environment
             if (targetCamera == null) targetCamera = VillaDelChef.Core.MainCameraCache.Get();
             EnsureAmbientOverlay();
             DiscoverBackgroundRenderers();
+            DiscoverTintableTilemaps();
+            DiscoverSectionTilemapVariants();
             DiscoverStreetLamps();
             DiscoverStalls();
             DiscoverFacades();
             DiscoverWallsAndDoors();
+            DiscoverTintableStaticRenderers();
             DiscoverRestaurantNightProps();
             EnsureRestaurantAmbientLighting();
             ApplyGameplayVisibilityPolicy();
@@ -137,11 +155,22 @@ namespace VillaDelChef.Environment
         private IEnumerator RefreshAfterSceneBootstrap()
         {
             yield return null;
+            RefreshLoadedObjects();
+        }
+
+        /// <summary>
+        /// Re-descubre faroles, fachadas, puestos y fondos al cargar o descargar secciones aditivas.
+        /// </summary>
+        public void RefreshLoadedObjects()
+        {
             DiscoverBackgroundRenderers();
+            DiscoverTintableTilemaps();
+            DiscoverSectionTilemapVariants();
             DiscoverStreetLamps();
             DiscoverStalls();
             DiscoverFacades();
             DiscoverWallsAndDoors();
+            DiscoverTintableStaticRenderers();
             DiscoverRestaurantNightProps();
             EnsureRestaurantAmbientLighting();
             ApplyGameplayVisibilityPolicy();
@@ -311,24 +340,39 @@ namespace VillaDelChef.Environment
                 string sunsetName = baseName + "_sunset";
                 string nightName = baseName + "_night";
 
-                controller.spriteDawn = (Resources.Load<Sprite>($"Exterior/Storefronts/{dawnName}") is var spriteRef2 && spriteRef2 != null ? spriteRef2
-                                     : (Resources.Load<Sprite>($"Exterior/{dawnName}") is var spriteRef8 && spriteRef8 != null ? spriteRef8
-                                     : Resources.Load<Sprite>($"Decorations/{dawnName}")));
+                if (controller.spriteDawn == null)
+                {
+                    controller.spriteDawn = (Resources.Load<Sprite>($"Exterior/Storefronts/{dawnName}") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                                         : (Resources.Load<Sprite>($"Exterior/{dawnName}") is var spriteRef8 && spriteRef8 != null ? spriteRef8
+                                         : Resources.Load<Sprite>($"Decorations/{dawnName}")));
+                }
 
-                controller.spriteSunset = (Resources.Load<Sprite>($"Exterior/Storefronts/{sunsetName}") is var spriteRef3 && spriteRef3 != null ? spriteRef3
-                                       : (Resources.Load<Sprite>($"Exterior/{sunsetName}") is var spriteRef9 && spriteRef9 != null ? spriteRef9
-                                       : Resources.Load<Sprite>($"Decorations/{sunsetName}")));
+                if (controller.spriteSunset == null)
+                {
+                    controller.spriteSunset = (Resources.Load<Sprite>($"Exterior/Storefronts/{sunsetName}") is var spriteRef3 && spriteRef3 != null ? spriteRef3
+                                           : (Resources.Load<Sprite>($"Exterior/{sunsetName}") is var spriteRef9 && spriteRef9 != null ? spriteRef9
+                                           : Resources.Load<Sprite>($"Decorations/{sunsetName}")));
+                }
 
-                controller.spriteNight = (Resources.Load<Sprite>($"Exterior/Storefronts/{nightName}") is var spriteRef4 && spriteRef4 != null ? spriteRef4
-                                      : (Resources.Load<Sprite>($"Exterior/{nightName}") is var spriteRef10 && spriteRef10 != null ? spriteRef10
-                                      : Resources.Load<Sprite>($"Decorations/{nightName}")));
+                if (controller.spriteNight == null)
+                {
+                    controller.spriteNight = (Resources.Load<Sprite>($"Exterior/Storefronts/{nightName}") is var spriteRef4 && spriteRef4 != null ? spriteRef4
+                                          : (Resources.Load<Sprite>($"Exterior/{nightName}") is var spriteRef10 && spriteRef10 != null ? spriteRef10
+                                          : Resources.Load<Sprite>($"Decorations/{nightName}")));
+                }
 
-                controller.spriteClosed = (Resources.Load<Sprite>($"Exterior/Storefronts/{closedName}") is var spriteRef5 && spriteRef5 != null ? spriteRef5
-                                       : (Resources.Load<Sprite>($"Exterior/{closedName}") is var spriteRef11 && spriteRef11 != null ? spriteRef11
-                                       : Resources.Load<Sprite>($"Decorations/{closedName}")));
-                controller.spriteClosedLit = (Resources.Load<Sprite>($"Exterior/Storefronts/{closedLitName}") is var spriteRef6 && spriteRef6 != null ? spriteRef6
-                                          : (controller.spriteNight != null ? controller.spriteNight
-                                          : controller.spriteClosed));
+                if (controller.spriteClosed == null)
+                {
+                    controller.spriteClosed = (Resources.Load<Sprite>($"Exterior/Storefronts/{closedName}") is var spriteRef5 && spriteRef5 != null ? spriteRef5
+                                           : (Resources.Load<Sprite>($"Exterior/{closedName}") is var spriteRef11 && spriteRef11 != null ? spriteRef11
+                                           : Resources.Load<Sprite>($"Decorations/{closedName}")));
+                }
+                if (controller.spriteClosedLit == null)
+                {
+                    controller.spriteClosedLit = (Resources.Load<Sprite>($"Exterior/Storefronts/{closedLitName}") is var spriteRef6 && spriteRef6 != null ? spriteRef6
+                                              : (controller.spriteNight != null ? controller.spriteNight
+                                              : controller.spriteClosed));
+                }
 
                 NPCController childNPC = sr.GetComponentInChildren<NPCController>();
                 GameObject vendor = childNPC != null ? childNPC.gameObject : null;
@@ -371,37 +415,52 @@ namespace VillaDelChef.Environment
             foreach (SpriteRenderer sr in renderers)
             {
                 if (sr == null || sr.sprite == null) continue;
+                WindowLightController existingController = sr.GetComponent<WindowLightController>();
                 string spName = sr.sprite.name.ToLowerInvariant();
                 string objName = sr.gameObject.name.ToLowerInvariant();
-                if (!spName.StartsWith("facade_") && !spName.StartsWith("decor_torre_bauer") && !spName.StartsWith("window_") &&
+                if (existingController == null &&
+                    !spName.StartsWith("facade_") && !spName.StartsWith("decor_torre_bauer") && !spName.StartsWith("window_") &&
                     !objName.Contains("facade") && !objName.Contains("casona") && !objName.Contains("torrebauer") && !objName.Contains("window")) continue;
 
-                WindowLightController controller = sr.GetComponent<WindowLightController>();
-                if (controller == null) controller = sr.gameObject.AddComponent<WindowLightController>();
+                WindowLightController controller = existingController != null ? existingController : sr.gameObject.AddComponent<WindowLightController>();
 
-                controller.dayFacade = sr.sprite;
-                string baseName = spName.Replace("_night_lit", "").Replace("_night_unlit", "").Replace("_sunset", "").Replace("_dawn", "");
+                if (controller.dayFacade == null)
+                    controller.dayFacade = sr.sprite;
+                string baseName = (controller.dayFacade != null ? controller.dayFacade.name : spName).ToLowerInvariant()
+                    .Replace("_night_lit", "").Replace("_night_unlit", "").Replace("_sunset", "").Replace("_dawn", "");
 
-                controller.dawnFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_dawn") is var spriteRef && spriteRef != null ? spriteRef
-                                     : (Resources.Load<Sprite>($"Exterior/{baseName}_dawn") is var spriteRef5 && spriteRef5 != null ? spriteRef5
-                                     : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_dawn") is var spriteRef9 && spriteRef9 != null ? spriteRef9
-                                     : (Resources.Load<Sprite>($"Construction/{baseName}_dawn") is var spriteRef13 && spriteRef13 != null ? spriteRef13
-                                     : Resources.Load<Sprite>($"Decorations/{baseName}_dawn")))));
-                controller.sunsetFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_sunset") is var spriteRef2 && spriteRef2 != null ? spriteRef2
-                                       : (Resources.Load<Sprite>($"Exterior/{baseName}_sunset") is var spriteRef6 && spriteRef6 != null ? spriteRef6
-                                       : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_sunset") is var spriteRef10 && spriteRef10 != null ? spriteRef10
-                                       : (Resources.Load<Sprite>($"Construction/{baseName}_sunset") is var spriteRef14 && spriteRef14 != null ? spriteRef14
-                                       : Resources.Load<Sprite>($"Decorations/{baseName}_sunset")))));
-                controller.nightLitFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_lit") is var spriteRef3 && spriteRef3 != null ? spriteRef3
-                                         : (Resources.Load<Sprite>($"Exterior/{baseName}_night_lit") is var spriteRef7 && spriteRef7 != null ? spriteRef7
-                                         : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_lit") is var spriteRef11 && spriteRef11 != null ? spriteRef11
-                                         : (Resources.Load<Sprite>($"Construction/{baseName}_night_lit") is var spriteRef15 && spriteRef15 != null ? spriteRef15
-                                         : Resources.Load<Sprite>($"Decorations/{baseName}_night_lit")))));
-                controller.nightUnlitFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_unlit") is var spriteRef4 && spriteRef4 != null ? spriteRef4
-                                           : (Resources.Load<Sprite>($"Exterior/{baseName}_night_unlit") is var spriteRef8 && spriteRef8 != null ? spriteRef8
-                                           : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_unlit") is var spriteRef12 && spriteRef12 != null ? spriteRef12
-                                           : (Resources.Load<Sprite>($"Construction/{baseName}_night_unlit") is var spriteRef16 && spriteRef16 != null ? spriteRef16
-                                           : controller.dayFacade))));
+                if (controller.dawnFacade == null)
+                {
+                    controller.dawnFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_dawn") is var spriteRef && spriteRef != null ? spriteRef
+                                         : (Resources.Load<Sprite>($"Exterior/{baseName}_dawn") is var spriteRef5 && spriteRef5 != null ? spriteRef5
+                                         : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_dawn") is var spriteRef9 && spriteRef9 != null ? spriteRef9
+                                         : (Resources.Load<Sprite>($"Construction/{baseName}_dawn") is var spriteRef13 && spriteRef13 != null ? spriteRef13
+                                         : Resources.Load<Sprite>($"Decorations/{baseName}_dawn")))));
+                }
+                if (controller.sunsetFacade == null)
+                {
+                    controller.sunsetFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_sunset") is var spriteRef2 && spriteRef2 != null ? spriteRef2
+                                           : (Resources.Load<Sprite>($"Exterior/{baseName}_sunset") is var spriteRef6 && spriteRef6 != null ? spriteRef6
+                                           : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_sunset") is var spriteRef10 && spriteRef10 != null ? spriteRef10
+                                           : (Resources.Load<Sprite>($"Construction/{baseName}_sunset") is var spriteRef14 && spriteRef14 != null ? spriteRef14
+                                           : Resources.Load<Sprite>($"Decorations/{baseName}_sunset")))));
+                }
+                if (controller.nightLitFacade == null)
+                {
+                    controller.nightLitFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_lit") is var spriteRef3 && spriteRef3 != null ? spriteRef3
+                                             : (Resources.Load<Sprite>($"Exterior/{baseName}_night_lit") is var spriteRef7 && spriteRef7 != null ? spriteRef7
+                                             : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_lit") is var spriteRef11 && spriteRef11 != null ? spriteRef11
+                                             : (Resources.Load<Sprite>($"Construction/{baseName}_night_lit") is var spriteRef15 && spriteRef15 != null ? spriteRef15
+                                             : Resources.Load<Sprite>($"Decorations/{baseName}_night_lit")))));
+                }
+                if (controller.nightUnlitFacade == null)
+                {
+                    controller.nightUnlitFacade = (Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_unlit") is var spriteRef4 && spriteRef4 != null ? spriteRef4
+                                               : (Resources.Load<Sprite>($"Exterior/{baseName}_night_unlit") is var spriteRef8 && spriteRef8 != null ? spriteRef8
+                                               : (Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_unlit") is var spriteRef12 && spriteRef12 != null ? spriteRef12
+                                               : (Resources.Load<Sprite>($"Construction/{baseName}_night_unlit") is var spriteRef16 && spriteRef16 != null ? spriteRef16
+                                               : controller.dayFacade))));
+                }
 
                 controller.UpdateFacadeState();
             }
@@ -601,6 +660,9 @@ namespace VillaDelChef.Environment
             EvaluatePalette(hour, out Color sky, out Color backgroundTint);
             PaintSky(targetCamera, sky);
             ApplyBackgroundTint(backgroundTint);
+            ApplyTilemapTint(backgroundTint);
+            ApplyStaticSpriteTint(backgroundTint);
+            ApplySectionTilemapVariants(DayPhaseSchedule.GetPhase(hour));
             EnsureAmbientOverlay();
 
             bool glowActive = IsDecorativeLightActive(hour);
@@ -662,15 +724,28 @@ namespace VillaDelChef.Environment
                 case DayPhase.Dawn:
                     if (hour < 7.5f)
                     {
-                        float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(DayPhaseSchedule.DawnStart, 7.5f, hour));
-                        sky = Color.Lerp(midnightSkyColor, dawnSkyColor, t);
-                        backgroundTint = Color.Lerp(midnightBackgroundTint, dawnBackgroundTint, t);
+                        float tSky = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(DayPhaseSchedule.DawnStart, 7.5f, hour));
+                        sky = Color.Lerp(midnightSkyColor, dawnSkyColor, tSky);
                     }
                     else
                     {
-                        float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(7.5f, DayPhaseSchedule.DayStart, hour));
-                        sky = Color.Lerp(dawnSkyColor, daySkyColor, t);
-                        backgroundTint = Color.Lerp(dawnBackgroundTint, dayBackgroundTint, t);
+                        float tSky = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(7.5f, DayPhaseSchedule.DayStart, hour));
+                        sky = Color.Lerp(dawnSkyColor, daySkyColor, tSky);
+                    }
+
+                    if (hour < DayPhaseSchedule.DawnStart + 0.5f)
+                    {
+                        float tTint = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(DayPhaseSchedule.DawnStart, DayPhaseSchedule.DawnStart + 0.5f, hour));
+                        backgroundTint = Color.Lerp(midnightBackgroundTint, dawnBackgroundTint, tTint);
+                    }
+                    else if (hour < 7.5f)
+                    {
+                        backgroundTint = dawnBackgroundTint;
+                    }
+                    else
+                    {
+                        float tTint = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(7.5f, DayPhaseSchedule.DayStart, hour));
+                        backgroundTint = Color.Lerp(dawnBackgroundTint, dayBackgroundTint, tTint);
                     }
                     break;
                 case DayPhase.Day:
@@ -686,9 +761,11 @@ namespace VillaDelChef.Environment
                     break;
                 case DayPhase.Night:
                     {
-                        float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(DayPhaseSchedule.NightStart, DayPhaseSchedule.DeepNightStart, hour));
-                        sky = Color.Lerp(sunsetSkyColor, nightSkyColor, t);
-                        backgroundTint = Color.Lerp(sunsetBackgroundTint, nightBackgroundTint, t);
+                        float tSky = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(DayPhaseSchedule.NightStart, DayPhaseSchedule.DeepNightStart, hour));
+                        sky = Color.Lerp(sunsetSkyColor, nightSkyColor, tSky);
+
+                        float tTint = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(DayPhaseSchedule.NightStart, DayPhaseSchedule.NightStart + 0.5f, hour));
+                        backgroundTint = Color.Lerp(sunsetBackgroundTint, nightBackgroundTint, tTint);
                     }
                     break;
                 default:
@@ -717,11 +794,254 @@ namespace VillaDelChef.Environment
             }
         }
 
+        private static readonly string[] VariantSuffixes = { "_dawn", "_sunset", "_night", "_night_lit", "_night_unlit" };
+
+        public void DiscoverTintableTilemaps()
+        {
+            tintableTilemaps.RemoveAll(tm => tm == null);
+            Tilemap[] tilemaps = FindObjectsByType<Tilemap>(FindObjectsInactive.Include);
+
+            var allNames = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < tilemaps.Length; i++)
+            {
+                if (tilemaps[i] != null && tilemaps[i].gameObject.scene.name != "02_Restaurant")
+                    allNames.Add(tilemaps[i].name);
+            }
+
+            for (int i = 0; i < tilemaps.Length; i++)
+            {
+                Tilemap tm = tilemaps[i];
+                if (tm == null || tm.gameObject.scene.name == "02_Restaurant") continue;
+                if (HasTimeVariant(tm.name, allNames)) continue;
+
+                if (!tintableTilemaps.Contains(tm)) tintableTilemaps.Add(tm);
+                if (!tilemapBaseColors.ContainsKey(tm)) tilemapBaseColors.Add(tm, tm.color);
+            }
+        }
+
+        private static bool HasTimeVariant(string tilemapName, HashSet<string> allNames)
+        {
+            if (string.IsNullOrEmpty(tilemapName)) return false;
+            for (int i = 0; i < VariantSuffixes.Length; i++)
+            {
+                string suffix = VariantSuffixes[i];
+                if (tilemapName.EndsWith(suffix, System.StringComparison.OrdinalIgnoreCase))
+                    return true;
+                if (allNames.Contains(tilemapName + suffix))
+                    return true;
+            }
+            return false;
+        }
+
+        private void ApplyTilemapTint(Color tint)
+        {
+            for (int i = 0; i < tintableTilemaps.Count; i++)
+            {
+                Tilemap tm = tintableTilemaps[i];
+                if (tm == null) continue;
+                if (!tilemapBaseColors.TryGetValue(tm, out Color baseColor)) baseColor = Color.white;
+                tm.color = new Color(baseColor.r * tint.r, baseColor.g * tint.g, baseColor.b * tint.b, baseColor.a);
+            }
+        }
+
+        public void DiscoverSectionTilemapVariants()
+        {
+            sectionTilemapVariantGroups.Clear();
+            Tilemap[] tilemaps = FindObjectsByType<Tilemap>(FindObjectsInactive.Include);
+            var byParent = new Dictionary<Transform, Dictionary<string, GameObject>>();
+
+            for (int i = 0; i < tilemaps.Length; i++)
+            {
+                Tilemap tm = tilemaps[i];
+                if (tm == null || tm.gameObject.scene.name == "02_Restaurant") continue;
+                string n = tm.name;
+                if (!n.StartsWith("Tilemap_Manzanas", System.StringComparison.OrdinalIgnoreCase) &&
+                    !n.StartsWith("Tilemap_Patios", System.StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                Transform parent = tm.transform.parent;
+                if (parent == null) continue;
+                if (!byParent.TryGetValue(parent, out var map))
+                {
+                    map = new Dictionary<string, GameObject>(System.StringComparer.OrdinalIgnoreCase);
+                    byParent[parent] = map;
+                }
+                map[n] = tm.gameObject;
+            }
+
+            foreach (var map in byParent.Values)
+            {
+                if (map.TryGetValue("Tilemap_Manzanas", out GameObject mDay))
+                {
+                    map.TryGetValue("Tilemap_Manzanas_dawn", out GameObject mDawn);
+                    map.TryGetValue("Tilemap_Manzanas_sunset", out GameObject mSunset);
+                    map.TryGetValue("Tilemap_Manzanas_night", out GameObject mNight);
+                    sectionTilemapVariantGroups.Add(new SectionTilemapVariantGroup
+                    {
+                        Day = mDay,
+                        Dawn = mDawn,
+                        Sunset = mSunset,
+                        NightLit = mNight,
+                        NightUnlit = mNight
+                    });
+                }
+
+                if (map.TryGetValue("Tilemap_Patios", out GameObject pDay))
+                {
+                    map.TryGetValue("Tilemap_Patios_dawn", out GameObject pDawn);
+                    map.TryGetValue("Tilemap_Patios_sunset", out GameObject pSunset);
+                    map.TryGetValue("Tilemap_Patios_night_lit", out GameObject pNightLit);
+                    map.TryGetValue("Tilemap_Patios_night_unlit", out GameObject pNightUnlit);
+                    sectionTilemapVariantGroups.Add(new SectionTilemapVariantGroup
+                    {
+                        Day = pDay,
+                        Dawn = pDawn,
+                        Sunset = pSunset,
+                        NightLit = pNightLit,
+                        NightUnlit = pNightUnlit
+                    });
+                }
+            }
+        }
+
+        private void ApplySectionTilemapVariants(DayPhase phase)
+        {
+            for (int i = sectionTilemapVariantGroups.Count - 1; i >= 0; i--)
+            {
+                SectionTilemapVariantGroup g = sectionTilemapVariantGroups[i];
+                if (g == null || g.Day == null)
+                {
+                    sectionTilemapVariantGroups.RemoveAt(i);
+                    continue;
+                }
+
+                GameObject active = g.Day;
+                switch (phase)
+                {
+                    case DayPhase.Dawn:
+                        if (g.Dawn != null) active = g.Dawn;
+                        break;
+                    case DayPhase.Sunset:
+                        if (g.Sunset != null) active = g.Sunset;
+                        break;
+                    case DayPhase.Night:
+                        if (g.NightLit != null) active = g.NightLit;
+                        break;
+                    case DayPhase.DeepNight:
+                        if (g.NightUnlit != null) active = g.NightUnlit;
+                        else if (g.NightLit != null) active = g.NightLit;
+                        break;
+                }
+
+                SetVariantLayerActive(g.Day, g.Day == active);
+                SetVariantLayerActive(g.Dawn, g.Dawn == active);
+                SetVariantLayerActive(g.Sunset, g.Sunset == active);
+                SetVariantLayerActive(g.NightLit, g.NightLit == active);
+                if (g.NightUnlit != g.NightLit)
+                    SetVariantLayerActive(g.NightUnlit, g.NightUnlit == active);
+            }
+        }
+
+        private static void SetVariantLayerActive(GameObject go, bool active)
+        {
+            if (go != null && go.activeSelf != active)
+                go.SetActive(active);
+        }
+
+        public void DiscoverTintableStaticRenderers()
+        {
+            tintableStaticRenderers.RemoveAll(sr => sr == null);
+            SpriteRenderer[] renderers = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                SpriteRenderer sr = renderers[i];
+                if (!IsTintableStaticCityRenderer(sr)) continue;
+                if (!tintableStaticRenderers.Contains(sr)) tintableStaticRenderers.Add(sr);
+                if (!staticRendererBaseColors.ContainsKey(sr)) staticRendererBaseColors.Add(sr, sr.color);
+            }
+        }
+
+        public static bool IsTintableStaticCityRenderer(SpriteRenderer sr)
+        {
+            if (sr == null || sr.gameObject == null) return false;
+            // Los interiores tienen su propia luz: de noche no se oscurecen.
+            string escena = sr.gameObject.scene.name;
+            if (escena == "02_Restaurant" || escena == "04_ShopInterior" || escena == "03_Prologue" || escena == "01_MainMenu") return false;
+            if (IsBackgroundRenderer(sr)) return false;
+
+            if (sr.GetComponentInParent<Canvas>() != null) return false;
+            if (sr.GetComponentInParent<WindowLightController>() != null) return false;
+            if (sr.GetComponentInParent<NightVariantController>() != null) return false;
+            if (sr.GetComponentInParent<StallVisualStateController>() != null) return false;
+            if (sr.GetComponentInParent<StreetLampController>() != null) return false;
+            if (sr.GetComponentInParent<TimedLightProp>() != null) return false;
+            if (sr.GetComponentInParent<TerminalVehiculoTinteNocturno>() != null) return false;
+            if (sr.GetComponentInParent<VehiculoCiudad>() != null) return false;
+
+            // Excluir jugador y personas
+            if (sr.GetComponentInParent<VillaDelChef.Characters.PlayerController>() != null) return false;
+            if (sr.GetComponentInParent<NPCController>() != null) return false;
+            if (sr.GetComponentInParent<PedestrianWalker>() != null) return false;
+            if (sr.GetComponentInParent<VillaDelChef.Customers.CustomerController>() != null) return false;
+            if (sr.GetComponentInParent<VillaDelChef.Workers.WorkerController>() != null) return false;
+            if (sr.GetComponentInParent<VillaDelChef.URBAN.Interiores.InteriorPersonal>() != null) return false;
+
+            Transform cur = sr.transform;
+            while (cur != null)
+            {
+                if (cur.CompareTag("Player")) return false;
+                string n = cur.name.ToLowerInvariant();
+                if (n.Contains("glow") || n.Contains("halo") || n.Contains("fire") || n.Contains("flame") ||
+                    n.Contains("particle") || n.Contains("light") || n.Contains("puddle") || n.Contains("lamp") ||
+                    n.Contains("globo") || n.Contains("bubble") || n.Contains("tooltip") || n.Contains("prompt") ||
+                    n.Contains("memorial") || n.Contains("torre_bauer") || n.Contains("torrebauer"))
+                    return false;
+                cur = cur.parent;
+            }
+
+            if (sr.sprite != null)
+            {
+                string spName = sr.sprite.name.ToLowerInvariant();
+                if (spName.Contains("monumento_mistral") || spName.Contains("memorial_rostro_mistral") ||
+                    spName.Contains("torre_bauer"))
+                    return false;
+            }
+
+            return true;
+        }
+
+        private void ApplyStaticSpriteTint(Color tint)
+        {
+            for (int i = tintableStaticRenderers.Count - 1; i >= 0; i--)
+            {
+                SpriteRenderer sr = tintableStaticRenderers[i];
+                if (sr == null)
+                {
+                    tintableStaticRenderers.RemoveAt(i);
+                    continue;
+                }
+                if (!staticRendererBaseColors.TryGetValue(sr, out Color baseColor)) baseColor = Color.white;
+                sr.color = new Color(baseColor.r * tint.r, baseColor.g * tint.g, baseColor.b * tint.b, baseColor.a);
+            }
+        }
+
         public void ApplyGameplayVisibilityPolicy()
         {
             SpriteRenderer[] renderers = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include);
             foreach (SpriteRenderer renderer in renderers)
                 if (IsProtectedGameplayRenderer(renderer)) ApplyUnlit(renderer);
+
+            Material unlitMat = SharedUnlitSpriteMaterial;
+            if (unlitMat != null)
+            {
+                TilemapRenderer[] tilemapRenderers = FindObjectsByType<TilemapRenderer>(FindObjectsInactive.Include);
+                for (int i = 0; i < tilemapRenderers.Length; i++)
+                {
+                    TilemapRenderer tr = tilemapRenderers[i];
+                    if (tr == null || tr.gameObject.scene.name == "02_Restaurant") continue;
+                    tr.sharedMaterial = unlitMat;
+                }
+            }
         }
 
         public static bool IsProtectedGameplayRenderer(SpriteRenderer renderer)

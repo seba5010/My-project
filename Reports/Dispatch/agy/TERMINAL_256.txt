@@ -1,0 +1,28 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos con tus herramientas. No toques arte (.png ni .meta), escenas .unity, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas del juego. Ningun .cs puede quedar sin compilar. Los textos que ve el jugador van con tildes y enies, en espanol simple.
+
+Proyecto: D:\escritorio\juego creado\My project (Unity 6, C#). Continua tu entrega TRANSPORTE_255 (RedVialCiudad.cs, VehiculoCiudad.cs, TraficoCiudad.cs, ViajeCiudad.cs, PhoneUIController.Taxi.cs).
+
+0. ERROR DE COMPILACION: PhoneUIController.Taxi.cs linea 147, ShowToast no existe. Usa el metodo que de verdad usan las otras partes de PhoneUIController para avisar (busca uno existente).
+
+1. PUNTOS EN LA PLAZA (aclaracion del dueno: los taxis y colectivos de la ciudad NO estan en el terminal, tienen su punto en la plaza). ParaderosCiudad.cs con dos puntos junto a la vereda de la plaza, en la calzada que la rodea y nunca dentro de la plaza (R24):
+ - Punto de taxis: calle Gabriela Mistral, pista pegada a la plaza, alrededor de x 79 (es el lugar real, Gabriela Mistral 265). Dos o tres taxis amarillos estacionados en fila. Ahi tambien se puede tomar un taxi sin llamar: el jugador toca el primero de la fila, elige destino en el mismo menu y paga 3.000. El que se pide por telefono sale desde este punto.
+ - Punto de colectivos: calle Arturo Prat, pista pegada a la plaza, alrededor de y 14. Dos colectivos negros en fila, uno por linea; se elige destino de esa linea y cuesta 1.000. Los que rondan parten y terminan su vuelta aqui.
+ Letrero de cada punto: Resources/Vehiculos/letrero_taxis.png y letrero_colectivos.png si existen. Los autos estacionados no tapan pasos de cebra ni esquinas y el trafico los esquiva o no usa ese pedazo de pista. Corrige las lineas de colectivo: la Linea 1 llega hasta la vereda de afuera del terminal, no entra.
+
+2. TERMINAL. Desde el terminal salen buses y colectivos A OTRAS CIUDADES, distintos de los de la ciudad. Agrega en ChileEconomyPrices TarifaBusInterurbanoClp = 3500 y TarifaColectivoInterurbanoClp = 5000. Como todavia no existen otras ciudades, los viajes estan suspendidos porque EL RIO ROMPIO EL PUENTE. SalidasTerminal.cs con PuenteCortado = true (una sola constante para abrirlo en el futuro) y nunca cobra ni viaja mientras este cortado. Los buses y colectivos del terminal estan estacionados, no salen ni entran. Al tocar la boleteria, un bus, un colectivo o a una persona del terminal aparece un globo de dialogo con el sistema de dialogos que ya existe. Textos:
+ - Boletera: Buenas. El bus sale a $3.500, pero hoy no hay salidas: el río creció y rompió el puente.
+ - Boletera, segunda vez: Todavía nada, el puente sigue cortado. Cuando lo arreglen le vendo su pasaje al tiro.
+ - Chofer de bus: Aquí estoy, con el bus parado. El río se llevó un pedazo del puente y no pasa nadie.
+ - Chofer de colectivo: El colectivo sale a $5.000 por persona, pero con el puente roto no puedo ir a ninguna parte.
+ - Guardia: El terminal está abierto, pero no hay viajes. El puente está cortado por la crecida del río.
+ - Pasajera: Llevo toda la mañana esperando. Dicen que van a demorar harto en arreglar el puente.
+ - Pasajero: Mejor me vuelvo caminando a la plaza y me tomo un cafecito.
+ Las personas son los NPC nuevos de Resources/Interiores/Personal/{id}.png, NUNCA los personajes del dueno. Si un dibujo falta, usa el transeunte generico que ya usa la ciudad. En el telefono la app del taxi solo viaja dentro de la ciudad.
+
+3. EL TERMINAL EN LA CIUDAD. Hoy VIC-032 es una sola fachada. Reemplazala en el builder por un patio abierto donde se entra caminando, armado por piezas. Crea PlazaCompositionBuilder.Terminal.cs (Editor) que lea Assets/_Projet/Resources/Ciudad/Terminal/terminal.json (lo entrego yo, no lo crees) con JsonUtility. Formato: ancho y alto en casillas (28 x 21) y piezas = lista de { id, x, y, plano, colisiones }: x,y es la esquina INFERIOR IZQUIERDA de la pieza en casillas desde la esquina inferior izquierda del terreno; plano true significa suelo (va con el pavimento); colisiones es una lista de { x, y, w, h } en casillas del terreno, puede venir vacia. personas = lista de { id, rol, x, y }. vehiculos = lista de { id, vista, x, y }. Dibujos en Resources/Ciudad/Terminal/{id}.png y variantes horarias _dawn, _sunset, _night, _night_lit, _night_unlit (usa StallVisualStateController o el mismo mecanismo de las fachadas). El orden de dibujo es por la base de cada pieza, igual que los personajes. Origen del terreno: x = eje de Arturo Prat (89.5) - 4.5 - 28; y = eje de O'Higgins (-43) + 4.5. Entrada de vehiculos y peatones por Prat y salida por O'Higgins, segun los huecos que dejan las colisiones. Mueve o quita del builder las casas, arboles y muebles que caigan en ese terreno, sin que desaparezca ningun edificio con nombre. El paradero de micro paradero_terminal queda en la vereda de afuera, sobre Prat.
+ HORARIO: el terminal abre de 06:00 a 22:00. Cerrado: porton puesto con colisionador, nadie adentro salvo el guardia afuera, y si el jugador estaba adentro queda en la vereda con el aviso El terminal cerró. Abre a las 06:00.
+ Si el json o un dibujo falta, avisa con un log en el editor y deja la fachada actual; nada de cuadros blancos.
+
+4. PRUEBAS en TransporteCiudadEditModeTests.cs: con el puente cortado no cobra ni viaja; precios 3.500 y 5.000; los puntos de taxis y colectivos quedan en calzada y fuera del rectangulo de la plaza X 26 a 86, Y 2 a 52; horario del terminal; todos los textos existen. Actualiza las pruebas viejas que esperaban la fachada de VIC-032.
+
+Al terminar, resume en 15 lineas que cambiaste y que falta.

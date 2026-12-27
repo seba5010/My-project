@@ -70,6 +70,34 @@ namespace VillaDelChef.Customers
         [Tooltip("Margen mínimo para desplazarse, cocinar y entregar sin depender de un ayudante.")]
         [SerializeField] private float serviceBufferSeconds = 18f;
 
+        private float recuerdoPatienceMultiplier = 1f;
+        public float RecuerdoPatienceMultiplier => recuerdoPatienceMultiplier;
+
+        public void SetRecuerdoPatienceMultiplier(float multiplier)
+        {
+            recuerdoPatienceMultiplier = Mathf.Max(0.05f, multiplier);
+        }
+
+        public void ResetRecuerdoPatienceMultiplier()
+        {
+            recuerdoPatienceMultiplier = 1f;
+        }
+
+        public void RestorePatienceSeconds(float seconds)
+        {
+            if (seconds <= 0f) return;
+            currentPatience = Mathf.Min(maxPatience, currentPatience + seconds);
+        }
+
+        public void ReducePatienceSecondsWithFloor(float seconds, float minRemainingSeconds)
+        {
+            if (seconds <= 0f) return;
+            float reduced = currentPatience - seconds;
+            currentPatience = currentPatience <= minRemainingSeconds
+                ? currentPatience
+                : Mathf.Max(minRemainingSeconds, reduced);
+        }
+
         /// <summary>
         /// La paciencia efectiva nunca debe ser menor que el tiempo real de preparación más el
         /// desplazamiento/entrega. Evita que un cliente impaciente pida una receta de 22 s
@@ -207,7 +235,7 @@ namespace VillaDelChef.Customers
             {
                 if (BillRequested)
                 {
-                    if (!HasActiveDialogue) BillWaited += Time.deltaTime;
+                    if (!HasActiveDialogue && !VillaDelChef.Managers.TutorialManager.IsTutorialInProgress) BillWaited += Time.deltaTime;
                     bool calls = BillParty == null || BillParty.MembersWaitingForBill()[0] == this;
                     if (calls && !announced)
                     {
@@ -502,14 +530,64 @@ namespace VillaDelChef.Customers
             // 2b. El plato está listo en la cocina: con un solo toque se retira y se trae a la mesa.
             if (actor != null && actor.RequestCollectAndServe(assignedTable, orderedDish)) return;
 
+            // 2c. Si el chef o el ayudante ya está sirviendo esta mesa, no mostrar aviso ni abrir conversación.
+            if (IsBeingServedByStaff()) return;
+
             // 3. Recordatorio flotante si el plato aún no está cocinado e interacción directa de conversación
             OpenDirectConversationDialogue();
             var reminderFloatingText = FloatingTextManager.Instance;
-            if (reminderFloatingText != null)
+            if (reminderFloatingText != null && Time.unscaledTime - lastOrderReminderTime >= 1.2f)
             {
+                lastOrderReminderTime = Time.unscaledTime;
                 string wantedDishName = orderedDish != null ? orderedDish.recipeName : string.Empty;
-                reminderFloatingText.Show($"💭 ¡Quiere: {wantedDishName}!", transform.position + Vector3.up * 1.5f, new Color(1f, 0.9f, 0.4f));
+                // Encima del globo del pedido, para no tapar el dibujo del plato.
+                bool bubbleShown = orderBubble != null && orderBubble.activeInHierarchy && orderIconRenderer != null;
+                float reminderY = bubbleShown ? orderIconRenderer.bounds.max.y + 0.45f : transform.position.y + 1.5f;
+                reminderFloatingText.Show($"💭 ¡Quiere: {wantedDishName}!", new Vector3(transform.position.x, reminderY, transform.position.z), new Color(1f, 0.9f, 0.4f));
             }
+        }
+
+        private float lastOrderReminderTime = -10f;
+
+        /// <summary>True si el chef o un ayudante ya va en camino o tiene reservada la entrega de este cliente/mesa.</summary>
+        public bool IsBeingServedByStaff()
+        {
+            if (assignedTable != null && assignedTable.pendingDinerOrders != null)
+            {
+                for (int i = 0; i < assignedTable.pendingDinerOrders.Count; i++)
+                {
+                    var order = assignedTable.pendingDinerOrders[i];
+                    if (order != null && !order.isServed && order.isDeliveryReserved && order.customer == this)
+                        return true;
+                }
+            }
+
+            foreach (var actor in KitchenActor.ActiveActors)
+            {
+                if (actor == null || !actor.isActiveAndEnabled || actor.CarriedDish == null) continue;
+                var dish = actor.CarriedDish;
+                if (dish.targetCustomer != null
+                    ? ReferenceEquals(dish.targetCustomer, this)
+                    : (assignedTable != null && ReferenceEquals(dish.targetTable, assignedTable)))
+                    return true;
+            }
+
+            var wm = WorkerManager.Instance;
+            if (wm != null && wm.activeWorkers != null)
+            {
+                for (int i = 0; i < wm.activeWorkers.Count; i++)
+                {
+                    var w = wm.activeWorkers[i];
+                    if (w == null || !w.isActiveAndEnabled || w.carryingDish == null) continue;
+                    var dish = w.carryingDish;
+                    if (dish.targetCustomer != null
+                        ? ReferenceEquals(dish.targetCustomer, this)
+                        : (assignedTable != null && ReferenceEquals(dish.targetTable, assignedTable)))
+                        return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>
@@ -1916,7 +1994,7 @@ namespace VillaDelChef.Customers
             }
             yield return Wait2000ms;
 
-            if (!isParty && TryPresentContextualDialogue(CustomerDialogueEvent.Arrival, null, out string arrivalDialogue))
+            if (!isParty && !VillaDelChef.Managers.TutorialManager.IsTutorialInProgress && TryPresentContextualDialogue(CustomerDialogueEvent.Arrival, null, out string arrivalDialogue))
             {
                 // V8 devuelve texto vacío cuando su cola tomó el control. Hay que
                 // esperar ese turno antes de cambiar a WaitingForOrderTaking; de
@@ -1926,11 +2004,22 @@ namespace VillaDelChef.Customers
 
             string pendingStoryOrderDialogue = null;
 
+            // Durante el tutorial pide Ensalada Chilena si es ordenable y no activa episodios ni V8.
+            if (VillaDelChef.Managers.TutorialManager.IsTutorialInProgress && RecipeManager.Instance != null)
+            {
+                RecipeSO tutorialDish = RecipeManager.Instance.GetRecipeByID("rec_ensalada_chilena");
+                if (tutorialDish != null && RecipeManager.Instance.IsRecipeOrderable(tutorialDish))
+                {
+                    orderedDish = tutorialDish;
+                    RegisterTableLeadDish(orderedDish);
+                }
+            }
+
             // --- INTEGRACIÓN STORY EPISODE SERVICE ---
             // Obtener lista de recetas candidatas ordenadas por prioridad (igual que SelectDishFromMenu)
             // y buscar episodios activables para cada una. El primer episodio encontrado (mayor prioridad)
             // determina la receta forzada.
-            if (StoryEpisodeService.Instance != null && !isParty && customerData != null)
+            if (orderedDish == null && !VillaDelChef.Managers.TutorialManager.IsTutorialInProgress && StoryEpisodeService.Instance != null && !isParty && customerData != null)
             {
                 // Obtener recetas disponibles ordenadas por prioridad de selección y armonía de mesa
                 var companionDish = GetTableCompanionDish();
@@ -2022,7 +2111,7 @@ namespace VillaDelChef.Customers
                     yield return HandleSeatRemovedRoutine(isParty);
                     yield break;
                 }
-                orderTakingTimer += Time.deltaTime;
+                if (!VillaDelChef.Managers.TutorialManager.IsTutorialInProgress) orderTakingTimer += Time.deltaTime;
                 yield return null;
             }
 
@@ -2042,7 +2131,7 @@ namespace VillaDelChef.Customers
             RefreshOrderBubblePresentation();
             if (orderBubble != null) orderBubble.SetActive(true);
             if (patienceBar != null) patienceBar.SetActive(true);
-            if (!isParty && !attendedByWorker && HasPlayerFocus && TryPresentContextualDialogue(CustomerDialogueEvent.Order, pendingStoryOrderDialogue, out string orderDialogue))
+            if (!isParty && !attendedByWorker && !VillaDelChef.Managers.TutorialManager.IsTutorialInProgress && HasPlayerFocus && TryPresentContextualDialogue(CustomerDialogueEvent.Order, pendingStoryOrderDialogue, out string orderDialogue))
             {
                 yield return StartCoroutine(ShowNarrativeOrWaitForV8(orderDialogue, 3.5f));
             }
@@ -2131,8 +2220,8 @@ namespace VillaDelChef.Customers
                     yield return HandleSeatRemovedRoutine(isParty);
                     yield break;
                 }
-                // Pausa de lectura del tutorial: la paciencia no baja mientras el cartel espera Siguiente.
-                if (AdvancePatience(VillaDelChef.Managers.TutorialManager.IsAwaitingAcknowledge ? 0f : Time.deltaTime))
+                // Durante el tutorial la paciencia no baja.
+                if (AdvancePatience((VillaDelChef.Managers.TutorialManager.IsAwaitingAcknowledge || VillaDelChef.Managers.TutorialManager.IsTutorialInProgress) ? 0f : Time.deltaTime))
                 {
                     if (assignedTable != null)
                     {
@@ -2174,7 +2263,7 @@ namespace VillaDelChef.Customers
                 }
 
                 float patienceRatio = maxPatience > 0f ? currentPatience / maxPatience : 0f;
-                if (!isParty && CustomerOrderDialoguePresenter.Shared.TryReservePatienceEvent(
+                if (!isParty && !VillaDelChef.Managers.TutorialManager.IsTutorialInProgress && CustomerOrderDialoguePresenter.Shared.TryReservePatienceEvent(
                         CustomerSessionId,
                         previousPatienceRatio,
                         patienceRatio,
@@ -2187,7 +2276,7 @@ namespace VillaDelChef.Customers
                     }
                 }
 
-                if (!isParty && !idleDialogueConsidered)
+                if (!isParty && !idleDialogueConsidered && !VillaDelChef.Managers.TutorialManager.IsTutorialInProgress)
                 {
                     idleDialogueTimer += Time.deltaTime;
                     if (idleDialogueTimer >= IdleDialogueDelaySeconds)
@@ -2226,6 +2315,9 @@ namespace VillaDelChef.Customers
 
                 yield return null;
             }
+
+            // Al terminar la espera el multiplicador de Recuerdos vuelve siempre a 1.
+            recuerdoPatienceMultiplier = 1f;
 
             // 5. Eating
             currentState = CustomerState.Eating;
@@ -2276,7 +2368,7 @@ namespace VillaDelChef.Customers
             // Despedida V8 sólo para cliente solo y sólo después del pago real.
             // Si la burbuja ya tomó el control, esperar a que termine antes de
             // iniciar la salida; si no hay perfil, cae al presentador anterior.
-            if (!isParty && TryPresentContextualDialogue(CustomerDialogueEvent.Farewell, null,
+            if (!isParty && !VillaDelChef.Managers.TutorialManager.IsTutorialInProgress && TryPresentContextualDialogue(CustomerDialogueEvent.Farewell, null,
                     out string farewellDialogue))
             {
                 yield return StartCoroutine(ShowNarrativeOrWaitForV8(farewellDialogue, 2.5f));
@@ -2331,7 +2423,7 @@ namespace VillaDelChef.Customers
                 var manualTipFloatingText = FloatingTextManager.Instance;
                 if (manualTipFloatingText != null)
                 {
-                    manualTipFloatingText.ShowSuccess($"+{ChileanCurrency.Format(manualTip)} Bono atención personalizada", transform.position + Vector3.up * 1.4f);
+                    manualTipFloatingText.ShowSuccess($"+{ChileanCurrency.Format(manualTip)} por tu atención", transform.position + Vector3.up * 0.4f);
                 }
             }
 
@@ -2606,9 +2698,10 @@ namespace VillaDelChef.Customers
                     kitchenCheckRemaining = 0.25f;
                 }
                 currentPatience = Mathf.Max(0f, currentPatience - scaledDeltaTime * miracleMult * phaseMult * kitchenDecayMultiplier
-                    * (enjoyingMusic ? MusicTasteTipPolicy.PatienceDecayMultiplier : 1f));
+                    * (enjoyingMusic ? MusicTasteTipPolicy.PatienceDecayMultiplier : 1f) * recuerdoPatienceMultiplier);
             }
             if (currentPatience > 0f) return false;
+            recuerdoPatienceMultiplier = 1f;
             patienceTimeoutHandled = true;
             return true;
         }
@@ -3125,7 +3218,7 @@ namespace VillaDelChef.Customers
                 StoryEpisodeService.Instance.CompleteByOrderId(currentEpisodeOrderId, true);
             }
 
-            if (!isParty && !attendedByWorker && HasPlayerFocus && TryPresentContextualDialogue(CustomerDialogueEvent.Served, storySuccessDialogue, out string successDialogue))
+            if (!isParty && !attendedByWorker && !VillaDelChef.Managers.TutorialManager.IsTutorialInProgress && HasPlayerFocus && TryPresentContextualDialogue(CustomerDialogueEvent.Served, storySuccessDialogue, out string successDialogue))
             {
                 StartCoroutine(ShowNarrativeDialogue(successDialogue, 3.0f));
             }
@@ -3202,7 +3295,8 @@ namespace VillaDelChef.Customers
                 var manualOrderFloatingText = FloatingTextManager.Instance;
                 if (manualOrderFloatingText != null)
                 {
-                    manualOrderFloatingText.ShowSuccess("+10 % de propina", orderNoticePos);
+                    // Bajo la mesa: arriba la frase del cliente lo tapaba.
+                    manualOrderFloatingText.ShowSuccess("+10 % de propina", orderNoticePos + Vector3.down * 1.4f);
                 }
             }
 
@@ -3499,6 +3593,7 @@ namespace VillaDelChef.Customers
 
         private void OnDisable()
         {
+            recuerdoPatienceMultiplier = 1f;
             WorkerManager.OnWorkersChanged -= RefreshStaffCollisions;
             _activeBubbleCustomers.Remove(this);
             isDialogueActive = false;

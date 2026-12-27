@@ -128,7 +128,12 @@ namespace VillaDelChef.UI
 
         public void EnsureLayoutIntegrity()
         {
-            Transform root = panelRoot != null ? panelRoot.transform : transform;
+            if (panelRoot == null)
+            {
+                if (closeButton != null) closeButton.gameObject.SetActive(false);
+                return;
+            }
+            Transform root = panelRoot.transform;
 
             // 1. Close Button top-right anchor
             if (closeButton == null)
@@ -136,7 +141,7 @@ namespace VillaDelChef.UI
                 closeButton = (root.Find("CloseBtn") is var transformRef && transformRef != null ? transformRef.GetComponent<Button>() : null);
             }
 
-            if (closeButton == null)
+            if (closeButton == null && IsOpen())
             {
                 GameObject closeBtnObj = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
                 closeBtnObj.transform.SetParent(root, false);
@@ -165,6 +170,7 @@ namespace VillaDelChef.UI
                                   : Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger"));
                     }
                     if (img.sprite != null) img.type = Image.Type.Sliced;
+                    else img.enabled = false;
                     img.color = new Color(0.92f, 0.25f, 0.25f, 1f);
                 }
 
@@ -394,9 +400,9 @@ namespace VillaDelChef.UI
             {
                 OrderBoardUI.Instance.Close();
             }
-            EnsureLayoutIntegrity();
             gameObject.SetActive(true);
             if (panelRoot != null) panelRoot.SetActive(true);
+            EnsureLayoutIntegrity(); // con el panel ya abierto: asi siempre se crea el boton de cierre
             SetBackdropActive(true);
             Transform root = panelRoot != null ? panelRoot.transform : transform;
             if (backdropRoot != null && root.parent != null)

@@ -1,0 +1,15 @@
+Eres el dibujante de pixel art del juego Villa del Chef. El dueño APROBÓ tu lámina de pelea de DIEGO SERENA con una sola corrección. Todo con generate_image; nada de código, recortes ni parches.
+
+LÁMINA APROBADA: D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\rechazados\diego_serena_negro_1_v3.jpg
+ÚNICA CORRECCIÓN: en todas las figuras hay un mechón ondulado en forma de S que cae suelto por EL MEDIO de la frente. SÁCALO. En su lugar se ve la piel limpia de la frente, en una abertura angosta con forma de V invertida bajo la partidura. Los mechones de los DOS LADOS de la partidura se quedan igual que ahora, y también el volumen, el largo, la nuca, las puntas sueltas y el color del pelo.
+
+IMAGEN 1, ImageName: diego_serena_negro_1 . Pasa estas referencias en este orden: 1) la lámina aprobada; 2) la ilustración original D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref\diego_serena_original_negro.png . Pide una copia EXACTA de la lámina aprobada (mismas 12 poses en el mismo lugar, misma cara, ojos, cejas, uniforme, delantal, zapatillas, escala y fondo) donde lo único que cambia es que ya no está ese mechón del medio de la frente.
+
+IMAGEN 2, ImageName: diego_serena_negro_2 . Después de la 1, nunca en paralelo. Pasa: 1) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\rechazados\diego_serena_negro_2_v2.jpg , de donde copias EXACTAMENTE las 12 poses, la cuadrícula, el uniforme y la escala, pero NO el pelo; 2) la IMAGEN 1 nueva, de donde copias EXACTAMENTE el pelo (corte, volumen, color, partidura sin mechón en el medio); 3) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref\diego_serena_pelo.png , para ver la cabeza de espaldas.
+
+En las dos: cuadrada 1:1, 4 columnas x 3 filas, 12 figuras de cuerpo entero muy separadas y sin cortes, sin líneas, sin texto, sin sombras, fondo magenta liso #FF00FF, todas mirando a la DERECHA salvo la que está de espaldas, pixel art chibi con contorno oscuro. Escribe el pedido en inglés y pon la corrección del pelo al principio.
+
+Mira cada resultado con tu visión, figura por figura: si en alguna sigue el mechón del medio, repite esa imagen UNA vez. Si el servidor responde 503 (sin capacidad), espera 60 segundos y vuelve a intentar, hasta 12 veces. Si aparece falta de cuota (429), detente y anota cuándo vuelve.
+Al terminar escribe D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\INDICE_PELO2.md con una línea por imagen: NOMBRE | ruta absoluta | OK o defecto.
+
+PROHIBIDO: usar git, borrar archivos, instalar paquetes, abrir Unity, ejecutar comandos de consola (salvo esperar), tocar la carpeta Assets o cualquier archivo que no sea ese índice y tu entrada de la bitácora.

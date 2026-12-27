@@ -1,12 +1,15 @@
 #if UNITY_EDITOR
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.UI;
 using VillaDelChef.Economy;
 using VillaDelChef.Save;
+using VillaDelChef.UI;
 
 namespace VillaDelChef.EditorTests
 {
-    /// <summary>Cuenta de ahorro del Banco 5010.</summary>
+    /// <summary>Cuenta de ahorro del Banco Patito.</summary>
     public class BancoAhorroEditModeTests
     {
         private EditModeStaticScope _scope;
@@ -31,8 +34,20 @@ namespace VillaDelChef.EditorTests
         [TearDown]
         public void TearDown()
         {
-            Object.DestroyImmediate(_host);
-            _scope.Dispose();
+            try
+            {
+                if (_host != null) Object.DestroyImmediate(_host);
+            }
+            finally
+            {
+                var canvases = Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include);
+                for (int i = 0; i < canvases.Length; i++)
+                {
+                    if (canvases[i] != null && canvases[i].name == "PhoneCanvas_Root")
+                        Object.DestroyImmediate(canvases[i].gameObject);
+                }
+                _scope.Dispose();
+            }
         }
 
         private int CerrarDia(int dia, bool atendio = true)
@@ -105,6 +120,86 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual(5000, otra.bankSavings);
             Assert.AreEqual(4000, otra.bankInterestBase);
             Assert.AreEqual(7, otra.bankInterestDay);
+        }
+
+        [Test]
+        public void PagarConDebito_DescuentaAhorroYAjustaBaseSinTocarCaja()
+        {
+            BancoAhorro.Guardar(50000);
+            CerrarDia(1); // bankInterestBase = 50000
+            int cajaAntes = _caja.Coins;
+
+            Assert.IsFalse(BancoAhorro.PagarConDebito(0, "Cero"));
+            Assert.IsFalse(BancoAhorro.PagarConDebito(-100, "Negativo"));
+            Assert.IsFalse(BancoAhorro.PagarConDebito(50001, "No alcanza"));
+            Assert.AreEqual(50000, BancoAhorro.Saldo);
+
+            Assert.IsTrue(BancoAhorro.PagarConDebito(15000, "Compra de prueba"));
+            Assert.AreEqual(35000, BancoAhorro.Saldo);
+            Assert.AreEqual(35000, _save.bankInterestBase);
+            Assert.AreEqual(cajaAntes, _caja.Coins);
+            Assert.AreEqual("Compra de prueba", _save.bankMovements[0].label);
+            Assert.AreEqual(-15000, _save.bankMovements[0].amount);
+        }
+
+        [Test]
+        public void CuentasDelMes_PagarConDebito_DescuentaAhorroYLimpiaBoleta()
+        {
+            _save.tutorialCompleted = true;
+            BancoAhorro.Guardar(50000);
+            for (int d = 1; d <= 7; d++)
+            {
+                _save.receipts.Insert(0, new ReceiptSaveEntry { day = d });
+                CuentasDelMes.CerrarDia();
+            }
+            int deuda = CuentasDelMes.Total;
+            Assert.Greater(deuda, 0);
+            int cajaAntes = _caja.Coins;
+
+            Assert.IsTrue(CuentasDelMes.Pagar(true));
+            Assert.AreEqual(50000 - deuda, BancoAhorro.Saldo);
+            Assert.AreEqual(cajaAntes, _caja.Coins);
+            Assert.AreEqual(0, CuentasDelMes.Total);
+        }
+
+        [Test]
+        public void UI_AhorroEnBanco_AltoExactoTextoIzquierdaYPlaceholderCentrado()
+        {
+            var phone = _host.AddComponent<PhoneUIController>();
+            phone.ShowBank();
+
+            var sc = typeof(PhoneUIController)
+                .GetField("screenContent", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.GetValue(phone) as RectTransform;
+            Assert.IsNotNull(sc);
+
+            var savingsCard = sc.Find("BankSavings") as RectTransform;
+            Assert.IsNotNull(savingsCard);
+            Assert.AreEqual(388f, savingsCard.GetComponent<LayoutElement>().preferredHeight, 0.01f);
+
+            var vlg = savingsCard.GetComponent<VerticalLayoutGroup>();
+            Assert.IsNotNull(vlg);
+            Assert.AreEqual(14, vlg.padding.bottom);
+
+            bool hasTienesGuardado = false;
+            Text notaDebito = null;
+            foreach (var txt in savingsCard.GetComponentsInChildren<Text>(true))
+            {
+                if (txt.text == "Tienes guardado") hasTienesGuardado = true;
+                if (txt.text == "Débito: tu plata. CTM: plata prestada.") notaDebito = txt;
+            }
+            Assert.IsTrue(hasTienesGuardado);
+            Assert.IsNotNull(notaDebito);
+            Assert.AreEqual(TextAnchor.MiddleLeft, notaDebito.alignment);
+
+            var bankAmount = sc.Find("BankAmount");
+            Assert.IsNotNull(bankAmount);
+            var input = bankAmount.GetComponentInChildren<InputField>(true);
+            Assert.IsNotNull(input);
+            var ph = input.placeholder as Text;
+            Assert.IsNotNull(ph);
+            Assert.AreEqual(TextAnchor.MiddleCenter, ph.alignment);
+            Assert.AreEqual(input.textComponent.fontSize, ph.fontSize);
         }
     }
 }

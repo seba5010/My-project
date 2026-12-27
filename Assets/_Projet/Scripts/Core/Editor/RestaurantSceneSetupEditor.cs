@@ -251,7 +251,7 @@ namespace VillaDelChef.EditorTools
             canvas.renderMode = RenderMode.ScreenSpaceCamera;
             canvas.worldCamera = mainCam;
             canvas.planeDistance = 10f;
-            canvas.sortingOrder = 100;
+            canvas.sortingOrder = VillaDelChef.UI.KitchenStationView.HudSortingOrder;
             EditorUtility.SetDirty(canvas);
             EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
             Debug.Log("<color=green><b>[Villa del Chef] ¡Canvas adaptado exitosamente a ScreenSpaceCamera! Ahora la UI enmarca directamente la cámara y el restaurante en la vista de Escena.</b></color>");
@@ -274,7 +274,7 @@ namespace VillaDelChef.EditorTools
                 canvas.renderMode = RenderMode.ScreenSpaceCamera;
                 canvas.worldCamera = mainCam;
                 canvas.planeDistance = 10f;
-                canvas.sortingOrder = 100;
+                canvas.sortingOrder = VillaDelChef.UI.KitchenStationView.HudSortingOrder;
             }
 
             CanvasScaler scaler = canvas.GetComponent<CanvasScaler>();
@@ -1144,7 +1144,7 @@ namespace VillaDelChef.EditorTools
             canvas.renderMode = RenderMode.ScreenSpaceCamera;
             canvas.worldCamera = cam;
             canvas.planeDistance = 10f;
-            canvas.sortingOrder = 100;
+            canvas.sortingOrder = VillaDelChef.UI.KitchenStationView.HudSortingOrder;
             CanvasScaler scaler = canvasGO.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
@@ -2689,8 +2689,8 @@ namespace VillaDelChef.EditorTools
 
         private static void SpawnEditorStreetFacades(GameObject parent)
         {
-            Sprite facadeTerral = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/Facades/facade_hotel_terral_left.png");
-            Sprite facadeComercio = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/Facades/facade_comercio_vicuna_right.png");
+            Sprite facadeTerral = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/Facades/facade_hotel_viento_vicuna.png");
+            Sprite facadeComercio = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/Facades/facade_cafe_vicuna.png");
 
             // Hilera continua de fachadas coloniales de adobe elquino detrás de los puestos de Gabriela Mistral (worldY = 12.5f)
             float facadesY = 19.0f;

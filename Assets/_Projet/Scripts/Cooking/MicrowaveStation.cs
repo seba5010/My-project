@@ -79,7 +79,15 @@ namespace VillaDelChef.Cooking
             OnInteract();
         }
 
-        public void OnInteract()=>ApplianceWorkstation.Ensure(this).Interact();
+        public void OnInteract()
+        {
+            if (VillaDelChef.StoryEpisodes.RecuerdosService.Instance != null &&
+                VillaDelChef.StoryEpisodes.RecuerdosService.Instance.TryTriggerMicrowaveStoryReheat(this))
+            {
+                return;
+            }
+            ApplianceWorkstation.Ensure(this).Interact();
+        }
         private void LateUpdate()
         {
             if (adapter == null && !TryGetComponent(out adapter)) return;

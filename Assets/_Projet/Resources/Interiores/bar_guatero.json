@@ -1,0 +1,389 @@
+{
+  "id": "bar_guatero",
+  "nombre": "Bar El Guatero",
+  "anchoPx": 608,
+  "altoPx": 400,
+  "fondo": "Interiores/bar_guatero_fondo",
+  "entradaX": 304,
+  "entradaY": 34,
+  "salida": {
+    "x": 278,
+    "y": 0,
+    "ancho": 52,
+    "alto": 14
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 266,
+      "ancho": 608,
+      "alto": 134
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 400
+    },
+    {
+      "x": 600,
+      "y": 0,
+      "ancho": 8,
+      "alto": 400
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 276,
+      "alto": 18
+    },
+    {
+      "x": 332,
+      "y": 0,
+      "ancho": 276,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/bar_guatero_barra",
+      "x": 368,
+      "pieY": 204,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 216,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_piso",
+      "x": 384,
+      "pieY": 174,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 16,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_piso",
+      "x": 424,
+      "pieY": 174,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 16,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_piso",
+      "x": 464,
+      "pieY": 174,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 16,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_piso",
+      "x": 504,
+      "pieY": 174,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 16,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_larga",
+      "x": 50,
+      "pieY": 162,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 104,
+        "alto": 27
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_sur",
+      "x": 58,
+      "pieY": 196,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_norte",
+      "x": 58,
+      "pieY": 146,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_sur",
+      "x": 92,
+      "pieY": 196,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_norte",
+      "x": 92,
+      "pieY": 146,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_sur",
+      "x": 126,
+      "pieY": 196,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_norte",
+      "x": 126,
+      "pieY": 146,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_larga",
+      "x": 400,
+      "pieY": 62,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 104,
+        "alto": 27
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_sur",
+      "x": 408,
+      "pieY": 96,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_norte",
+      "x": 408,
+      "pieY": 46,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_sur",
+      "x": 442,
+      "pieY": 96,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_norte",
+      "x": 442,
+      "pieY": 46,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_sur",
+      "x": 476,
+      "pieY": 96,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_norte",
+      "x": 476,
+      "pieY": 46,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_mesa",
+      "x": 212,
+      "pieY": 168,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 60,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_este",
+      "x": 190,
+      "pieY": 172,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_oeste",
+      "x": 275,
+      "pieY": 172,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_mesa",
+      "x": 60,
+      "pieY": 60,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 60,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_este",
+      "x": 38,
+      "pieY": 64,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_silla_oeste",
+      "x": 123,
+      "pieY": 64,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/bar_guatero_verde",
+      "x": 12,
+      "pieY": 224,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "barman",
+      "x": 500,
+      "pieY": 243,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "barman",
+      "x": 500,
+      "y": 194,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "¡Sírvase no más! Acá el que pide agua, le traemos la cuenta altiro."
+    },
+    {
+      "id": "letrero",
+      "x": 96,
+      "y": 254,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "EL GUATERO: letras de fierro y papel picado de la última fonda."
+    }
+  ]
+}

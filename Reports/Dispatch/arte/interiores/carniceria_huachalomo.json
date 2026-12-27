@@ -1,0 +1,182 @@
+{
+ "id": "carniceria_huachalomo",
+ "nombre": "Carnicería El Huachalomo",
+ "anchoPx": 544,
+ "altoPx": 384,
+ "fondo": "Interiores/carniceria_huachalomo_fondo",
+ "entradaX": 272,
+ "entradaY": 34,
+ "salida": {
+  "x": 246,
+  "y": 0,
+  "ancho": 52,
+  "alto": 14
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 274,
+   "ancho": 544,
+   "alto": 110
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 384
+  },
+  {
+   "x": 536,
+   "y": 0,
+   "ancho": 8,
+   "alto": 384
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 244,
+   "alto": 18
+  },
+  {
+   "x": 300,
+   "y": 0,
+   "ancho": 244,
+   "alto": 18
+  },
+  {
+   "x": 90,
+   "y": 254,
+   "ancho": 344,
+   "alto": 20
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/carniceria_huachalomo_banca",
+   "x": 150,
+   "pieY": 84,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 110,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/carniceria_huachalomo_turnos",
+   "x": 300,
+   "pieY": 84,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 15,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/carniceria_huachalomo_verde",
+   "x": 12,
+   "pieY": 168,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/carniceria_huachalomo_refri_a",
+   "x": 90,
+   "pieY": 178,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 168,
+    "alto": 28
+   }
+  },
+  {
+   "sprite": "Interiores/carniceria_huachalomo_refri_b",
+   "x": 259,
+   "pieY": 178,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 168,
+    "alto": 28
+   }
+  },
+  {
+   "sprite": "Interiores/carniceria_huachalomo_estante",
+   "x": 12,
+   "pieY": 250,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 74,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/carniceria_huachalomo_bidones",
+   "x": 440,
+   "pieY": 172,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 54,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/carniceria_huachalomo_carbon",
+   "x": 20,
+   "pieY": 54,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 57,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/carniceria_huachalomo_congelador",
+   "x": 414,
+   "pieY": 62,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 110,
+    "alto": 28
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "mesero_barba",
+   "x": 259,
+   "pieY": 226,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "carnicero",
+   "x": 259,
+   "y": 164,
+   "radio": 44,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "¿Lomo, posta o huachalomo? Le saco la grasita y no se la cobro."
+  }
+ ]
+}

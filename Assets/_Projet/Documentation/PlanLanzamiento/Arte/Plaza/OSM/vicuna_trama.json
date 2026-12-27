@@ -17957,7 +17957,7 @@
     },
     {
       "id": "bldg_376837136",
-      "name": "Unimarc",
+      "name": "Supermercado El Carrito Cojo",
       "building": "yes",
       "amenity": "",
       "shop": "supermarket",
@@ -19661,7 +19661,7 @@
     },
     {
       "id": "bldg_738663727",
-      "name": "Banco Estado",
+      "name": "Banco Patito",
       "building": "yes",
       "amenity": "bank",
       "shop": "",
@@ -20131,7 +20131,7 @@
     },
     {
       "id": "bldg_1532816628",
-      "name": "Solar Madariaga Hotel",
+      "name": "Hotel Casona del Damasco",
       "building": "yes",
       "amenity": "",
       "shop": "",
@@ -20352,7 +20352,7 @@
     },
     {
       "id": "VIC-010",
-      "name": "Heladería La Bilbaína Gabriela Mistral 383",
+      "name": "Heladería Doña Escarcha Gabriela Mistral 383",
       "category": "gastronomia",
       "lat": -30.033438,
       "lon": -70.712303,
@@ -20362,7 +20362,7 @@
     },
     {
       "id": "VIC-011",
-      "name": "Restaurante Halley Gabriela Mistral 404",
+      "name": "Restaurante La Olla Pelá Gabriela Mistral 404",
       "category": "gastronomia",
       "lat": -30.033574,
       "lon": -70.711926,
@@ -20372,7 +20372,7 @@
     },
     {
       "id": "VIC-012",
-      "name": "Café Zamora Gabriela Mistral, frente a la plaza",
+      "name": "Café La Once Gabriela Mistral, frente a la plaza",
       "category": "gastronomia",
       "lat": -30.033419,
       "lon": -70.712389,
@@ -20382,7 +20382,7 @@
     },
     {
       "id": "VIC-013",
-      "name": "Club Social de Elqui Gabriela Mistral",
+      "name": "Club Social Los Compadres Gabriela Mistral",
       "category": "otros",
       "lat": -30.033403,
       "lon": -70.711492,
@@ -20392,7 +20392,7 @@
     },
     {
       "id": "VIC-014",
-      "name": "Panadería Hornos del Valle Gabriela Mistral",
+      "name": "Panadería La Marraqueta Porfiada Gabriela Mistral",
       "category": "gastronomia",
       "lat": -30.033465,
       "lon": -70.711271,
@@ -20402,7 +20402,7 @@
     },
     {
       "id": "VIC-015",
-      "name": "Fuente de Soda El Cobre Gabriela Mistral 507",
+      "name": "Fuente de Soda El Chuchoca Gabriela Mistral 507",
       "category": "gastronomia",
       "lat": -30.033577,
       "lon": -70.710475,
@@ -20412,7 +20412,7 @@
     },
     {
       "id": "VIC-016",
-      "name": "Restaurante Tupananchis Gabriela Mistral 529",
+      "name": "Restaurante La Chancha Dorada Gabriela Mistral 529",
       "category": "gastronomia",
       "lat": -30.033596,
       "lon": -70.710268,
@@ -20422,7 +20422,7 @@
     },
     {
       "id": "VIC-017",
-      "name": "Cafetería Antuan Gabriela Mistral",
+      "name": "Cafetería Tacita de Greda Gabriela Mistral",
       "category": "gastronomia",
       "lat": -30.0336,
       "lon": -70.710143,
@@ -20432,7 +20432,7 @@
     },
     {
       "id": "VIC-018",
-      "name": "Farmacias del Dr. Simi Gabriela Mistral 514",
+      "name": "Farmacia Don Alivio Gabriela Mistral 514",
       "category": "comercio_servicios",
       "lat": -30.033719,
       "lon": -70.71057,
@@ -20442,7 +20442,7 @@
     },
     {
       "id": "VIC-019",
-      "name": "Farmacia Cruz Verde Chacabuco 302",
+      "name": "Farmacia La Cataplasma Chacabuco 302",
       "category": "comercio_servicios",
       "lat": -30.034665,
       "lon": -70.713145,
@@ -20452,7 +20452,7 @@
     },
     {
       "id": "VIC-020",
-      "name": "Supermercado Unimarc Chacabuco 302",
+      "name": "Supermercado El Carrito Cojo Chacabuco 302",
       "category": "comercio_servicios",
       "lat": -30.034916,
       "lon": -70.713229,
@@ -20462,7 +20462,7 @@
     },
     {
       "id": "VIC-021",
-      "name": "BancoEstado Chacabuco 384",
+      "name": "Banco Patito Chacabuco 384",
       "category": "comercio_servicios",
       "lat": -30.034772,
       "lon": -70.712612,
@@ -20472,7 +20472,7 @@
     },
     {
       "id": "VIC-022",
-      "name": "Bata Arturo Prat, junto a Chacabuco",
+      "name": "Zapatería El Callo Arturo Prat, junto a Chacabuco",
       "category": "comercio_servicios",
       "lat": -30.034576,
       "lon": -70.712077,
@@ -20482,7 +20482,7 @@
     },
     {
       "id": "VIC-023",
-      "name": "SuperBodega aCuenta Arturo Prat / Yungay",
+      "name": "Bodega La Yapa Arturo Prat / Yungay",
       "category": "comercio_servicios",
       "lat": -30.032248,
       "lon": -70.712092,
@@ -20492,7 +20492,7 @@
     },
     {
       "id": "VIC-024",
-      "name": "Terral Hotel & Spa San Martín 387",
+      "name": "Hotel Viento Tibio San Martín 387",
       "category": "alojamiento",
       "lat": -30.032489,
       "lon": -70.713383,
@@ -20502,7 +20502,7 @@
     },
     {
       "id": "VIC-025",
-      "name": "Hotel Halley Gabriela Mistral 542",
+      "name": "Hotel La Siesta Larga Gabriela Mistral 542",
       "category": "alojamiento",
       "lat": -30.033691,
       "lon": -70.710213,
@@ -20512,7 +20512,7 @@
     },
     {
       "id": "VIC-026",
-      "name": "Solar Madariaga Hotel Gabriela Mistral 683",
+      "name": "Hotel Casona del Damasco Gabriela Mistral 683",
       "category": "alojamiento",
       "lat": -30.033496,
       "lon": -70.708376,
@@ -20522,7 +20522,7 @@
     },
     {
       "id": "VIC-027",
-      "name": "Hostel Michel Gabriela Mistral 573",
+      "name": "Hostal El Cachurero Gabriela Mistral 573",
       "category": "alojamiento",
       "lat": -30.033562,
       "lon": -70.709811,
@@ -20532,7 +20532,7 @@
     },
     {
       "id": "VIC-028",
-      "name": "Aloe Restorán Gabriela Mistral 697",
+      "name": "Restorán Cuchara de Palo Gabriela Mistral 697",
       "category": "otros",
       "lat": -30.033763,
       "lon": -70.708238,
@@ -20542,7 +20542,7 @@
     },
     {
       "id": "VIC-029",
-      "name": "Hostal Bayti Gabriela Mistral 718",
+      "name": "Hostal Sábana Corta Gabriela Mistral 718",
       "category": "alojamiento",
       "lat": -30.033917,
       "lon": -70.707766,
@@ -20552,7 +20552,7 @@
     },
     {
       "id": "VIC-030",
-      "name": "Correos de Chile Gabriela Mistral 270",
+      "name": "Correo del Pueblo Gabriela Mistral 270",
       "category": "comercio_servicios",
       "lat": -30.033463,
       "lon": -70.713804,
@@ -20602,7 +20602,7 @@
     },
     {
       "id": "VIC-035",
-      "name": "Óptica Valle del Elqui Gabriela Mistral",
+      "name": "Óptica Ojo al Charqui Gabriela Mistral",
       "category": "comercio_servicios",
       "lat": -30.033775,
       "lon": -70.710832,
@@ -20612,7 +20612,7 @@
     },
     {
       "id": "VIC-036",
-      "name": "Restaurante La Torre Gabriela Mistral / San Martín",
+      "name": "Restaurante El Reloj Atrasado Gabriela Mistral / San Martín",
       "category": "gastronomia",
       "lat": -30.033281,
       "lon": -70.713709,
@@ -20622,7 +20622,7 @@
     },
     {
       "id": "VIC-037",
-      "name": "Antawara Hostel Freire 384",
+      "name": "Hostal Cielo Raso Freire 384",
       "category": "alojamiento",
       "lat": -30.032643,
       "lon": -70.715801,
@@ -20632,7 +20632,7 @@
     },
     {
       "id": "VIC-038",
-      "name": "Antawara Bar de Pisco Gabriela Mistral / Freire",
+      "name": "Bar El Guatero Gabriela Mistral / Freire",
       "category": "gastronomia",
       "lat": -30.033027,
       "lon": -70.715819,
@@ -20642,7 +20642,7 @@
     },
     {
       "id": "VIC-039",
-      "name": "Hostal Donde Rita Condell 443",
+      "name": "Hostal La Ñaña Condell 443",
       "category": "alojamiento",
       "lat": -30.032179,
       "lon": -70.70948,
@@ -20652,7 +20652,7 @@
     },
     {
       "id": "VIC-040",
-      "name": "Liceo Carlos R. Mondaca Cortés Gabriela Mistral 617",
+      "name": "Liceo El Despertar Gabriela Mistral 617",
       "category": "educacion",
       "lat": -30.033433,
       "lon": -70.709023,
@@ -20662,7 +20662,7 @@
     },
     {
       "id": "VIC-041",
-      "name": "Colegio Antonio Varas Baquedano 392",
+      "name": "Colegio Los Aplicados Baquedano 392",
       "category": "educacion",
       "lat": -30.032842,
       "lon": -70.707268,
@@ -20672,7 +20672,7 @@
     },
     {
       "id": "VIC-042",
-      "name": "Colegio Domingo Santa María Baquedano 493",
+      "name": "Colegio El Recreo Baquedano 493",
       "category": "educacion",
       "lat": -30.030702,
       "lon": -70.708132,
@@ -20682,7 +20682,7 @@
     },
     {
       "id": "VIC-043",
-      "name": "Elki Magic San Martín 472",
+      "name": "Tienda El Cachivache San Martín 472",
       "category": "comercio_servicios",
       "lat": -30.031282,
       "lon": -70.71326,
@@ -20692,7 +20692,7 @@
     },
     {
       "id": "VIC-044",
-      "name": "Escuela de Lenguaje San Guillermo Baquedano 488",
+      "name": "Escuela de Lenguaje El Trabalenguas Baquedano 488",
       "category": "educacion",
       "lat": -30.030905,
       "lon": -70.707674,
@@ -20702,7 +20702,7 @@
     },
     {
       "id": "VIC-045",
-      "name": "Carnicería Corralero Elquino Sector Freire / Sargento Aldea",
+      "name": "Carnicería El Huachalomo Sector Freire / Sargento Aldea",
       "category": "gastronomia",
       "lat": -30.030285,
       "lon": -70.71714,

@@ -468,12 +468,34 @@ namespace VillaDelChef.Managers
             return false;
         }
 
+        /// <summary>
+        /// Durante el tutorial solo llega el primer cliente; tras cobrarle (ComprarIngredientes y
+        /// ExplainQuestsAndFinish) no llegan nuevos clientes hasta terminar el tutorial.
+        /// </summary>
+        public static bool ShouldSpawnCustomerInTutorial(TutorialManager tm)
+        {
+            return tm != null && tm.isTutorialActive && tm.currentStep < TutorialStep.ComprarIngredientes;
+        }
+
         private IEnumerator SpawnLoop()
         {
-            yield return new WaitForSeconds(Mathf.Max(0.1f, openGraceSeconds));
+            yield return new WaitForSeconds(TutorialManager.IsTutorialInProgress ? 0.5f : Mathf.Max(0.1f, openGraceSeconds));
 
             while (true)
             {
+                if (TutorialManager.IsTutorialInProgress)
+                {
+                    yield return new WaitForSeconds(0.25f);
+                    while (TutorialManager.IsAwaitingAcknowledge) yield return null;
+
+                    bool tutorialOpen = RestaurantOperatingManager.Instance != null && RestaurantOperatingManager.Instance.IsOpen;
+                    if (ShouldSpawnCustomerInTutorial(TutorialManager.Instance) && tutorialOpen && Time.time - openedAt >= 2f && ActiveCustomerCount < SpawnLimit && HasAvailableTables())
+                    {
+                        SpawnCustomer();
+                    }
+                    continue;
+                }
+
                 int currentRep = (EconomyManager.Instance != null) ? EconomyManager.Instance.Reputation : 10;
                 float repMultiplier = Mathf.Clamp(1f - (currentRep * 0.004f), 0.55f, 1.15f);
                 float frenzyMult = FrenzyManager.CustomerSpawnIntervalMultiplier;
@@ -499,7 +521,7 @@ namespace VillaDelChef.Managers
                 {
                     // Durante los primeros segundos no se admiten grupos: primero se
                     // estabiliza el flujo con comensales individuales.
-                    float partyChance = inOpeningRamp ? 0f : (FrenzyManager.IsFrenzyActive ? 0.60f : 0.35f);
+                    float partyChance = (inOpeningRamp || TutorialManager.IsTutorialInProgress) ? 0f : (FrenzyManager.IsFrenzyActive ? 0.60f : 0.35f);
                     if (Random.value < partyChance)
                     {
                         int pSize = SelectPartySize();
@@ -684,6 +706,7 @@ namespace VillaDelChef.Managers
         {
             get
             {
+                if (TutorialManager.IsTutorialInProgress) return 1;
                 var progression = Progression.ProgressionManager.Instance;
                 int level = progression != null ? progression.CurrentLevel : 1;
                 return level <= 2 ? Mathf.Min(2, maxSimultaneousCustomers) : maxSimultaneousCustomers;

@@ -1,0 +1,20 @@
+MUY IMPORTANTE: tienes la consola PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales paquetes, no toques arte ni .meta, ni QuestSO.cs, SaveData.cs, SaveManager.cs. Solo lee y edita los .cs que se indican. Responde en espanol y sin comillas dobles raras.
+
+Proyecto: Villa del Chef (Unity 6000.6, C#). Al hornear la ciudad con el patio del terminal y 11 fachadas nuevas pasaron 108 de 115 pruebas y fallaron 7. Carpeta: Assets/_Projet/Scripts/Core/Editor. Corrige lo siguiente. En las pruebas solo cambia lo que aqui se explica: no bajes exigencias por tu cuenta.
+
+A) CONSTRUCTOR (PlazaCompositionBuilder.VicunaCity2026.cs y .Terminal.cs)
+1. Franja naranja sobre el terminal: el terreno mide 28 x 21 desde (57,-38.5), asi que termina en Y -17.5, y quedan sin pavimentar las filas Y -17 y -16 para X 57..84 (se ven de tierra). Cuando exista terminal.json, pavimenta esas celdas con el mismo cemento gris (floor_cement_vicuna, color blanco) que usa la franja de Chacabuco.
+2. El letrero de paradero_terminal quedo en (85.5,-28), justo en el porton de Arturo Prat (abierto de Y -31.1 a -27.9), y tapa la entrada. Muevelo a la vereda en (86, -23.5), con llegada en (86, -25). Actualiza tambien el PosicionFallback de paradero_terminal en Urban/TraficoCiudad.cs a (86,-25).
+3. Reserva de pasaje viejo RectInt(74,-31,13,6): ya no hace falta dentro del terreno; revisa que no deje pavimento ni letreros encima del patio.
+
+B) PRUEBAS
+1. CiudadFachadas243EditModeTests.Fachadas_NoPisan...: la busqueda se corta en X -30..240 e Y -60..130, y VIC-037 esta en (-53.5,75). Amplia el rango a X -100..250 e Y -92..196. Si con el rango completo alguna puerta sigue sin alcanzarse, es un error real del constructor: arreglalo alli.
+2. VicunaCity2026EditModeTests.ChacabucoYSitioTerminal_UsanCementoGrisSinTerracota: el sitio cerca de (75,-20) ahora lo cubre la pieza piso del terminal. Si existe el objeto Terminal_Patio_Vicuna, comprueba en su lugar que su pieza piso tenga dibujo y cubra el terreno completo, y que las filas Y -17 y -16 de X 57..84 tengan floor_cement_vicuna sin tinte. Si no existe, deja la comprobacion actual.
+3. Manzanas2_CoberturaPorCuadraYAccesoDesdeGabrielaMistral y Manzanas5_InteriorConTechosYCopasYTierraLimitada: el patio del terminal es un POI pavimentado, no tierra. Las celdas de PlazaCompositionBuilder.TerminalTerrainReserveRect cuentan como pavimentadas y no entran en el area que debe llevar techo o copa. Si aun asi el resto de esa manzana no cumple, agrega techos o arboles alli en el constructor.
+4. Manzanas3_TechosConcentradosEnPocosBloquesPorCuadra: falla por muy poco en la manzana (134,102) (69.3 por ciento contra 70) por la fachada nueva del Hostal La Nana. Primero intenta unir los techos sueltos vecinos en el constructor; si no se puede sin romper otra manzana, baja el limite a 68 por ciento con un comentario que lo explique.
+5. PoisInBlocks_NoDuplicateBusinessSignSprites_AndTodoMarkersClean: pide 20 o mas marcadores TODO_ARTE_fachada porque antes faltaban dibujos. Ya quedan 13. Cambia el numero fijo por la regla real: hay un marcador por cada POI sin fachada propia registrada en DedicatedPoiFacadePaths y ninguno por los que si la tienen.
+6. NoGroundVoids_WalkableConnectivityBfs_AndMobileChunkCulling: el destino Terminal de Buses (85,-28) cae sobre la reja. Usa (83,-30), que esta dentro del patio pasando por el porton de Prat. Agrega tambien (73,-37), la salida por O'Higgins.
+
+C) FOTOS (CiudadSeccionesBuilder.PuntosDeCerca): agrega (64,-29), (78,-29), (13,-8), (-53,66), (181,49), (188,161), (209,98), (160,114), (-71,152), (14,65) y (14,135).
+
+Al terminar escribe un resumen corto por archivo y lo que no pudiste hacer.

@@ -33,7 +33,8 @@ namespace VillaDelChef.Economy
         Construccion = 2,
         Viaje = 3,
         Siembra = 4,
-        Mejora = 5
+        Mejora = 5,
+        DevolucionPrestamo = 6
     }
 
     public class EconomyManager : MonoBehaviour

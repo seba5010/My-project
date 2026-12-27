@@ -1,0 +1,36 @@
+AUTORIZADO generar imagenes y usar Python con Pillow; no preguntes ni esperes confirmacion. Prohibido git, instalar programas, borrar archivos, abrir Unity y modificar cualquier archivo que ya exista. Trabaja SOLO dentro de la carpeta Reports/Dispatch/arte/escenarios (ruta relativa al proyecto D:/escritorio/juego creado/My project). Responde en espanol simple.
+
+TAREA: dibujar el escenario de pelea LA PLAZA para el juego Villa del Chef (juego de pelea clasico, vista de lado, pixel art). Hoy la pelea solo tiene la cocina; el fondo nuevo debe verse como su hermano: misma calidad, mismo tamano de pixel, misma luz de noche calida.
+
+MIRA PRIMERO estas imagenes:
+- Assets/_Projet/Resources/UI/VS/fondo_cocina.png : es la referencia de medida, encuadre, tamano de pixel, contraste e iluminacion.
+- Reports/Dispatch/arte/escenarios/referencia_plaza.png : lamina con las cosas de la plaza que ya existen en el juego.
+- Assets/_Projet/Art/Environment/Decorations/street_lamp_vicuna_lit.png : el farol de la plaza.
+
+MEDIDAS EXACTAS (iguales a la cocina):
+- PNG RGB de 1600x760, sin transparencia.
+- El borde donde termina el fondo y empieza el piso va en y=460 (de lado a lado, recto).
+- Desde y=460 hasta 760 solo piso libre en perspectiva con el punto de fuga al centro (x=800): adoquines y baldosas peatonales de plaza en grises tibios y arena, con un dibujo sutil. Nada parado sobre el piso: ahi pelean los personajes. Nada de asfalto ni lineas de calle.
+- Los 90 px de arriba quedan tapados por las barras de vida: ahi solo cielo o copas de arbol, nada importante.
+
+QUE SE VE, de atras hacia adelante, de noche:
+1. Cielo azul profundo con estrellas finas y cerros oscuros en silueta, con un borde de luz de luna.
+2. Casonas coloniales bajas de adobe con techo de teja, ventanas con luz calida, lejos y mas apagadas.
+3. Arboles de pimiento viejos de copa llorona a los dos lados (tronco retorcido, hojas en cascada), como el de la lamina, enmarcando la escena.
+4. Dos puestos de feria de madera con toldo a rayas, uno a la izquierda (papayas) y otro a la derecha (dulces o artesania), con mercaderia detallada. Sin letras legibles.
+5. Bancas de madera, jardineras de greda con buganvilias fucsias, faroles de fierro con luz calida que ilumina lo que tienen cerca, y guirnaldas de ampolletas y banderines de colores cruzando la plaza como en la cocina.
+6. Al centro, entre x=640 y x=960, un claro despejado con un cesped bajo y su borde de piedra, vacio: ahi va el memorial. Entre x=1010 y x=1210 un pedazo de cielo despejado sin copas de arbol: ahi va la torre.
+
+LA TORRE Y EL MEMORIAL NO LOS DIBUJES NI LOS INTERPRETES: son disenos protegidos por el dueno. Genera la escena SIN torre y SIN escultura, y despues pegalos por codigo con Pillow, copiando pixel a pixel los originales, agrandados solo por numero entero con NEAREST, sin cambiarles color ni forma, y sin escribir jamas en sus archivos:
+- Torre: Assets/_Projet/Resources/Decorations/decor_torre_bauer_night_lit.png (64x128) x3, con la base escondida detras de los techos de las casonas, centrada cerca de x=1110. Para que quede detras necesitas la escena separada en capas (cielo y cerros por un lado; casonas hacia adelante por otro con transparencia), asi que genera las capas por separado o haz una mascara limpia de los techos.
+- Memorial: Assets/_Projet/Resources/Decorations/decor_monumento_mistral.png (96x64) x3, apoyado sobre el cesped del claro del centro, con su base cerca de y=452.
+Si el fondo blanco de esos PNG es transparente respeta su canal alfa; que no quede ningun borde blanco ni cuadro alrededor.
+
+ESTILO: pixel art detallado, bloques de pixel parejos del mismo tamano que en la cocina (mide el tamano real del bloque en fondo_cocina.png y ajusta la imagen generada a esa grilla con reduccion y NEAREST, con paleta limitada y limpia), bordes nitidos, volumen, sombras de contacto, 5 o mas tonos por material. Prohibido: formas planas o simples, borrosidad, estilo pintura o 3D, personas, animales, texto, marcas de agua, marcos.
+
+ENTREGA en Reports/Dispatch/arte/escenarios:
+- fondo_plaza.png (1600x760 final)
+- las capas o imagenes intermedias en una subcarpeta plaza_fuentes
+- arma_plaza.py (el script que lo arma)
+- comparacion.png : fondo_plaza arriba y fondo_cocina abajo, a tamano real.
+Antes de terminar abre fondo_plaza.png y revisalo contra esta lista: linea del piso en y=460, piso libre, sin bordes blancos, torre y memorial identicos a los originales, sin letras ni gente, mismo tamano de pixel que la cocina. Corrige lo que falle y luego responde con lo que hiciste y lo que quedo dudoso.

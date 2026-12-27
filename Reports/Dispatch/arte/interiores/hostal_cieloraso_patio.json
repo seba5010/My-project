@@ -1,0 +1,457 @@
+{
+ "id": "hostal_cieloraso_patio",
+ "nombre": "Hostal Cielo Raso: la piscina",
+ "anchoPx": 832,
+ "altoPx": 672,
+ "fondo": "Interiores/hostal_cieloraso_patio_fondo",
+ "entradaX": 71,
+ "entradaY": 342,
+ "salida": {
+  "x": 0,
+  "y": 672,
+  "ancho": 0,
+  "alto": 0
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 366,
+   "ancho": 832,
+   "alto": 306
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 672
+  },
+  {
+   "x": 824,
+   "y": 0,
+   "ancho": 8,
+   "alto": 672
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 832,
+   "alto": 16
+  },
+  {
+   "x": 265,
+   "y": 278,
+   "ancho": 137,
+   "alto": 8
+  },
+  {
+   "x": 240,
+   "y": 270,
+   "ancho": 229,
+   "alto": 8
+  },
+  {
+   "x": 226,
+   "y": 262,
+   "ancho": 275,
+   "alto": 8
+  },
+  {
+   "x": 218,
+   "y": 254,
+   "ancho": 307,
+   "alto": 8
+  },
+  {
+   "x": 213,
+   "y": 246,
+   "ancho": 338,
+   "alto": 8
+  },
+  {
+   "x": 211,
+   "y": 238,
+   "ancho": 369,
+   "alto": 8
+  },
+  {
+   "x": 211,
+   "y": 230,
+   "ancho": 395,
+   "alto": 8
+  },
+  {
+   "x": 214,
+   "y": 222,
+   "ancho": 412,
+   "alto": 8
+  },
+  {
+   "x": 217,
+   "y": 214,
+   "ancho": 424,
+   "alto": 8
+  },
+  {
+   "x": 222,
+   "y": 206,
+   "ancho": 429,
+   "alto": 8
+  },
+  {
+   "x": 228,
+   "y": 198,
+   "ancho": 429,
+   "alto": 8
+  },
+  {
+   "x": 235,
+   "y": 190,
+   "ancho": 425,
+   "alto": 8
+  },
+  {
+   "x": 240,
+   "y": 182,
+   "ancho": 420,
+   "alto": 8
+  },
+  {
+   "x": 245,
+   "y": 174,
+   "ancho": 411,
+   "alto": 8
+  },
+  {
+   "x": 249,
+   "y": 166,
+   "ancho": 401,
+   "alto": 8
+  },
+  {
+   "x": 252,
+   "y": 158,
+   "ancho": 388,
+   "alto": 8
+  },
+  {
+   "x": 256,
+   "y": 150,
+   "ancho": 371,
+   "alto": 8
+  },
+  {
+   "x": 262,
+   "y": 142,
+   "ancho": 349,
+   "alto": 8
+  },
+  {
+   "x": 269,
+   "y": 134,
+   "ancho": 324,
+   "alto": 8
+  },
+  {
+   "x": 280,
+   "y": 126,
+   "ancho": 295,
+   "alto": 8
+  },
+  {
+   "x": 297,
+   "y": 118,
+   "ancho": 262,
+   "alto": 8
+  },
+  {
+   "x": 322,
+   "y": 110,
+   "ancho": 222,
+   "alto": 8
+  },
+  {
+   "x": 356,
+   "y": 102,
+   "ancho": 171,
+   "alto": 8
+  },
+  {
+   "x": 394,
+   "y": 94,
+   "ancho": 110,
+   "alto": 8
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_escala",
+   "x": 508,
+   "pieY": 188,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 222,
+    "y": 0,
+    "ancho": 95,
+    "alto": 100
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_araucaria",
+   "x": 8,
+   "pieY": 98,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 106,
+    "y": 0,
+    "ancho": 25,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_bici",
+   "x": 160,
+   "pieY": 346,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 67,
+    "alto": 6
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_cactus_alto",
+   "x": 246,
+   "pieY": 326,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 14,
+    "y": 0,
+    "ancho": 39,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_nopal",
+   "x": 398,
+   "pieY": 328,
+   "desdePieSprite": 7,
+   "colisionador": {
+    "x": 16,
+    "y": 0,
+    "ancho": 39,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_jardinera",
+   "x": 306,
+   "pieY": 338,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 74,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_cactus_alto2",
+   "x": 560,
+   "pieY": 326,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 14,
+    "y": 0,
+    "ancho": 39,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_maceton_flor",
+   "x": 98,
+   "pieY": 332,
+   "desdePieSprite": 7,
+   "colisionador": {
+    "x": 16,
+    "y": 0,
+    "ancho": 39,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_jardinera",
+   "x": 476,
+   "pieY": 336,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 74,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_maceton",
+   "x": 214,
+   "pieY": 38,
+   "desdePieSprite": 7,
+   "colisionador": {
+    "x": 16,
+    "y": 0,
+    "ancho": 39,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_maceton",
+   "x": 634,
+   "pieY": 44,
+   "desdePieSprite": 7,
+   "colisionador": {
+    "x": 16,
+    "y": 0,
+    "ancho": 39,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_monstera_blanca",
+   "x": 10,
+   "pieY": 242,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 34,
+    "y": 0,
+    "ancho": 24,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_reposera",
+   "x": 690,
+   "pieY": 70,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 27,
+    "alto": 26
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_reposera",
+   "x": 736,
+   "pieY": 66,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 27,
+    "alto": 26
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_mesita",
+   "x": 772,
+   "pieY": 42,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 12,
+    "y": 0,
+    "ancho": 31,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_gato",
+   "x": 462,
+   "pieY": 308,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 19,
+    "alto": 6
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_cinta_maceta",
+   "x": 300,
+   "pieY": 32,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/hostal_cieloraso_patio_cinta_maceta",
+   "x": 540,
+   "pieY": 30,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 22,
+    "y": 0,
+    "ancho": 21,
+    "alto": 8
+   }
+  }
+ ],
+ "personas": [],
+ "puntos": [
+  {
+   "id": "gato",
+   "x": 480,
+   "y": 300,
+   "radio": 26,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Miau. (Traducción: esta es mi piscina, tú solo la limpias.)"
+  },
+  {
+   "id": "piscina",
+   "x": 250,
+   "y": 202,
+   "radio": 40,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "La piscina del patio. El agua viene de la cordillera: refresca hasta las ideas."
+  },
+  {
+   "id": "araucaria",
+   "x": 126,
+   "y": 82,
+   "radio": 34,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Una araucaria inmensa. Dicen que creció más rápido que las deudas del dueño."
+  }
+ ],
+ "pasos": [
+  {
+   "id": "living",
+   "x": 71,
+   "y": 356,
+   "radio": 26,
+   "destino": "hostal_cieloraso",
+   "destinoPaso": "patio",
+   "texto": "Entrar al living",
+   "llegadaX": 71,
+   "llegadaY": 338
+  },
+  {
+   "id": "escala",
+   "x": 777,
+   "y": 178,
+   "radio": 30,
+   "destino": "hostal_cieloraso_p2",
+   "destinoPaso": "",
+   "texto": "Subir a las piezas",
+   "llegadaX": 777,
+   "llegadaY": 160
+  }
+ ]
+}

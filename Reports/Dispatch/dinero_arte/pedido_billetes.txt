@@ -1,0 +1,18 @@
+LAYOUT RULE: IMAGE 1 is the approved layout of four game banknotes. Keep EXACTLY its composition: the position and size of every element, the colours, the length of each note (the 1.000 is the shortest and the 20.000 the longest, all the same height), the pale area on the left turning into colour on the right, the thin wavy security lines, the solid coloured strip along the bottom edge. IMAGE 1 is only a rough flat diagram: replace its crude shapes with beautiful finished artwork. IMAGE 2 is only the pixel-art style reference (crispness, outline, shine); copy no coin.
+The result must immediately feel like modern Chilean pesos, but these are invented play-money notes for a cooking video game. Do not reproduce any real banknote and do not draw any real person.
+
+IMAGE: one square 1:1 picture with 6 separate objects in 2 columns x 3 rows, wide gaps, nothing touching or cropped, perfectly flat solid magenta #FF00FF background, no shadows, no glow.
+Objects 1 to 4 are flat front views, horizontal, thin dark edge, slightly rounded corners, NO decorative frame, NO Greek key border, NO animals, NO landscape. Each one has, from left to right:
+- top left: the value as a big dark serif number; right under it the small words VILLA DEL CHEF;
+- bottom left: a small round white seal with a chef hat;
+- centre left: ONE large hanging copihue flower (Chilean bellflower: long waxy bell with pointed petals and two leaves) drawn in fine engraved lines, coloured to match the note;
+- centre right: the LARGE portrait, head and shoulders, filling almost the whole height, dignified, looking slightly to the left, drawn like a fine single-colour engraving with hatching in the tones of the note;
+- top right: the value in small words; bottom right: the value again as a big white number with dark outline.
+1) 1.000 MIL PESOS, green with yellow-lime light: young man, thick dark wavy hair, thin moustache, antique double-breasted chef jacket with high collar.
+2) 5.000 CINCO MIL PESOS, crimson pink: elderly woman, white hair in a bun, serene face, knitted shawl over an apron.
+3) 10.000 DIEZ MIL PESOS, blue with light cyan: middle-aged man, high forehead, long thick dark beard, gala chef jacket with epaulettes.
+4) 20.000 VEINTE MIL PESOS, burnt orange with sepia: older man, grey hair, long sideburns, shaved chin, chef neckerchief.
+5) a neat bundle of blue 10.000 notes in three-quarter view, bearded portrait visible on the top note, cream paper band.
+6) a fan of the four notes (green, pink, blue, orange) opened like playing cards, portraits and numbers visible.
+The numbers are exactly 1.000, 5.000, 10.000 and 20.000, with the dot and the correct amount of zeros, readable when the note is only 160 pixels wide. No other text: no signatures, no serial numbers, no bank name.
+STYLE: premium hand-made pixel art, crisp square pixels, dark thin outline, 6 to 8 tones per colour.

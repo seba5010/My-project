@@ -15,11 +15,11 @@ namespace VillaDelChef.UI.Multiplayer
     /// </summary>
     public sealed partial class Junta3UI
     {
-        private const float Px = 118f;          // píxeles de interfaz por paso de la arena
-        private const float AltoChef = 470f;
-        private const float CentroEnPiso = -95f; // altura del centro del dibujo cuando pisa el suelo
+        internal const float Px = 118f;          // píxeles de interfaz por paso de la arena
+        internal const float AltoChef = 470f;
+        internal const float CentroEnPiso = -95f; // altura del centro del dibujo cuando pisa el suelo
         private const float Zancada = 2.1f;     // lo que avanza un chef en un paso completo
-        private const float PasoFijo = 1f / 60f;
+        internal const float PasoFijo = 1f / 60f;
         private const float CadaEnvio = 0.05f, EnvioMinimo = 0.025f;
 
         /// <summary>La revisión automática lo activa para que el chef propio pelee solo.</summary>
@@ -27,11 +27,20 @@ namespace VillaDelChef.UI.Multiplayer
 
         private bool _peleando;
         private float _tiempoPelea;
+        private int _asaltoActual = 1;
+        private int _asaltosLocal;
+        private int _asaltosRival;
+        private int _asaltosAntesRonda4Local;
+        private int _asaltosAntesRonda4Rival;
+        internal int AsaltosLocal => _asaltosLocal;
+        internal int AsaltosRival => _asaltosRival;
+        private ResultadoAsalto? _resultadoAsalto;
         private readonly Queue<ChefVsChefPunchPayload> _mensajesPelea = new Queue<ChefVsChefPunchPayload>();
         private static readonly Dictionary<string, AudioClip> Golpes = new Dictionary<string, AudioClip>();
+        private ArenaPelea _arena;
 
         /// <summary>Un chef en pantalla con sus reglas, su sombra y su barra.</summary>
-        private sealed class Luchador
+        internal sealed class Luchador
         {
             public Peleador Reglas;
             public Junta3Chef Dibujo;
@@ -55,18 +64,37 @@ namespace VillaDelChef.UI.Multiplayer
             if (clip != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(clip, volumen);
         }
 
-        private IEnumerator Pelear()
+        private sealed class EscenaPelea
+        {
+            public bool SoloPelea;
+            public int Lado;
+            public Image Escena;
+            public RectTransform Mundo;
+            public Luchador Yo;
+            public Luchador Otro;
+            public Image[] MarcasYo;
+            public Image[] MarcasOtro;
+            public RelojPelea Reloj;
+            public Text RotuloReloj;
+            public Anuncio Anuncio;
+            public ControlesPelea Controles;
+        }
+
+        private EscenaPelea ArmarEscenaPelea(bool soloPelea, string rotuloPersonalizado = null, int rondaInicial = 1)
         {
             _peleando = true;
+            _asaltosLocal = 0;
+            _asaltosRival = 0;
+            _asaltoActual = 1;
+            _tiempoPelea = PeleaLogica.Segundos;
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
-            yield return RomperTableros();
-            yield return VsPresentacion.Mostrar(_raiz, LadoYo, LadoRival, "RONDA 3 · ¡PELEA!", $"Van {_vs.RondasLocal} a {_vs.RondasRival}. Esto se arregla a golpes");
 
+            _arena = new ArenaPelea(this, _semilla, _miPersonaje, _rival.Personaje, _escenario, _esDeDia);
             var escena = Imagen("Pelea", _raiz, null, new Color(0.10f, 0.05f, 0.03f), Vector2.zero, Vector2.zero);
             escena.raycastTarget = true;
             Estirar(escena.rectTransform);
             var mundo = Vacio("Mundo", escena.rectTransform);
-            Escenario(mundo);
+            _arena.Escenario(mundo, rondaInicial);
 
             // El anfitrión siempre parte a la izquierda, para que los dos equipos vean la misma arena.
             int lado = _conRival && !_soyAnfitrion ? 1 : -1;
@@ -75,64 +103,306 @@ namespace VillaDelChef.UI.Multiplayer
             var otro = CrearLuchador(mundo, _rival.Personaje, TrajeDeChef(_rival.Traje), -lado, sombraOtro);
             var yo = CrearLuchador(mundo, _miPersonaje, _miTraje, lado, sombraYo);
 
-            CrearPantalla(escena.rectTransform);
+            // Si vienen de romper los tableros, ya les cayó el rayo.
+            yo.Dibujo.Transformado = otro.Dibujo.Transformado = !soloPelea;
+            yo.Dibujo.Rect.anchoredPosition = new Vector2(lado * 1150f, CentroEnPiso);
+            otro.Dibujo.Rect.anchoredPosition = new Vector2(-lado * 1150f, CentroEnPiso);
+            Pisar(yo);
+            Pisar(otro);
+
+            _arena.CrearPantalla(escena.rectTransform);
             var hud = Vacio("Marcadores", escena.rectTransform);
             yo.Vida = CrearBarra(hud, lado, _miNombre, _miPersonaje, _miTraje);
             otro.Vida = CrearBarra(hud, -lado, _rival.Nombre, _rival.Personaje, TrajeDeChef(_rival.Traje));
+            Image[] marcasYo = soloPelea ? CrearMarcasAsalto(yo.Vida, lado) : null;
+            Image[] marcasOtro = soloPelea ? CrearMarcasAsalto(otro.Vida, -lado) : null;
             yo.Combo = CrearCombo(hud, lado);
             otro.Combo = CrearCombo(hud, -lado);
-            var reloj = CrearReloj(hud, _bolsa.Monto > 0 ? TextoPozo : "RONDA FINAL");
+            string rotuloInicial = _bolsa.Monto > 0 ? TextoPozo : (!string.IsNullOrEmpty(rotuloPersonalizado) ? rotuloPersonalizado : (soloPelea ? "ASALTO 1" : "RONDA FINAL"));
+            var reloj = CrearReloj(hud, rotuloInicial);
+            PintarReloj(reloj, _tiempoPelea);
+            var rotuloReloj = hud.Find("Ronda")?.GetComponent<Text>();
             var anuncio = CrearAnuncio(hud);
             var controles = new ControlesPelea(hud);
+            controles.Mostrar(false);
+
+            // El vidrio roto sigue cayendo por delante de la escena de pelea.
+            var rota = _raiz.Find("PantallaRota");
+            if (rota != null) rota.SetAsLastSibling();
+
+            return new EscenaPelea
+            {
+                SoloPelea = soloPelea,
+                Lado = lado,
+                Escena = escena,
+                Mundo = mundo,
+                Yo = yo,
+                Otro = otro,
+                MarcasYo = marcasYo,
+                MarcasOtro = marcasOtro,
+                Reloj = reloj,
+                RotuloReloj = rotuloReloj,
+                Anuncio = anuncio,
+                Controles = controles
+            };
+        }
+
+        private IEnumerator Pelear(EscenaPelea armada = null)
+        {
+            if (armada == null)
+            {
+                bool esSoloPelea = _vs.Modo == ModoVs.SoloPelea;
+                _musica?.PrepararPelea();
+                if (!esSoloPelea)
+                {
+                    _cancionDuelo = Random.Range(1, 4);
+                    if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+                    yield return RomperTableros();
+                    armada = ArmarEscenaPelea(false, null, _vs.Ronda);
+                    _musica?.Entrada(_cancionDuelo, MusicaVs.SegundosEntradaDuelo);
+                    yield return VsPresentacion.Mostrar(_raiz, LadoYo, LadoRival, "RONDA 3 · ¡PELEA!", $"Van {_vs.RondasLocal} a {_vs.RondasRival}. Esto se arregla a golpes");
+                }
+                else
+                {
+                    armada = ArmarEscenaPelea(true);
+                }
+            }
+
+            bool soloPelea = armada.SoloPelea;
+            int lado = armada.Lado;
+            var escena = armada.Escena;
+            var mundo = armada.Mundo;
+            var yo = armada.Yo;
+            var otro = armada.Otro;
+            var marcasYo = armada.MarcasYo;
+            var marcasOtro = armada.MarcasOtro;
+            var reloj = armada.Reloj;
+            var rotuloReloj = armada.RotuloReloj;
+            var anuncio = armada.Anuncio;
+            var controles = armada.Controles;
+            controles.Mostrar(true);
             var iaRival = new RivalPelea(_semilla ^ 0x51ED270B);
             var iaPropia = new RivalPelea(_semilla ^ 0x2F6E2B1);
 
-            // Entran corriendo y se miden.
-            StartCoroutine(Anunciar(anuncio, "¡LISTOS!", 1f));
-            yo.Dibujo.Actuar(-lado, true, false);
-            otro.Dibujo.Actuar(lado, true, false);
-            yield return Animar(1f, t =>
+            bool yaDecidio = false;
+            bool finPartida = false;
+            while (!_rivalSeFue && !finPartida)
             {
-                float s = 1f - (1f - t) * (1f - t);
-                yo.Dibujo.Rect.anchoredPosition = new Vector2(Mathf.Lerp(lado * 1150f, yo.Reglas.X * Px, s), CentroEnPiso);
-                otro.Dibujo.Rect.anchoredPosition = new Vector2(Mathf.Lerp(-lado * 1150f, otro.Reglas.X * Px, s), CentroEnPiso);
+                yield return JugarAsalto(_asaltoActual, soloPelea, lado, escena, mundo, yo, otro, reloj, rotuloReloj, anuncio, controles, iaRival, iaPropia);
+                var res = _rivalSeFue ? ResultadoAsalto.GanaLocal : (_resultadoAsalto ?? ResultadoAsalto.Empate);
+
+                if (soloPelea)
+                {
+                    DesempateVs.SiguienteAsaltoPuraPelea(ref _asaltosLocal, ref _asaltosRival, res, _asaltoActual, out bool finPeleaNormal, out bool hayEmpatePartida);
+                    PintarMarcasAsalto(marcasYo, _asaltosLocal);
+                    PintarMarcasAsalto(marcasOtro, _asaltosRival);
+                    PintarMarcador();
+                    finPartida = _rivalSeFue || finPeleaNormal;
+                    if (finPartida)
+                    {
+                        _abandono = _rivalSeFue;
+                        _asaltosAntesRonda4Local = _asaltosLocal;
+                        _asaltosAntesRonda4Rival = _asaltosRival;
+                        if (_rivalSeFue)
+                        {
+                            _vs.ResolverResultadoFinal(ResultadoAsalto.GanaLocal);
+                            Reportar();
+                        }
+                        else if (hayEmpatePartida)
+                        {
+                            _vs.ResolverResultadoFinal(ResultadoAsalto.Empate);
+                        }
+                        else
+                        {
+                            _vs.ResolverResultadoFinal(_asaltosLocal > _asaltosRival ? ResultadoAsalto.GanaLocal : ResultadoAsalto.GanaRival);
+                            Reportar();
+                        }
+                        yaDecidio = true;
+                        controles.Mostrar(false);
+                    }
+                }
+                else
+                {
+                    finPartida = true;
+                    _abandono = _rivalSeFue;
+                    _resultadoRonda3 = res;
+                    _vs.ResolverResultadoFinal(res);
+                    if (_rivalSeFue || res != ResultadoAsalto.Empate) Reportar();
+                    yaDecidio = true;
+                    controles.Mostrar(false);
+                }
+
+                bool nocaut = !_abandono && res != ResultadoAsalto.Empate && _tiempoPelea > 0f;
+                yield return FinalAsalto(escena, mundo, yo, otro, anuncio, res, nocaut, finPartida);
+                if (!finPartida) _asaltoActual++;
+            }
+
+            if (!yaDecidio)
+            {
+                _abandono = true;
+                _vs.ResolverResultadoFinal(ResultadoAsalto.GanaLocal);
+                Reportar();
+            }
+            Destroy(escena.gameObject);
+            _peleando = false;
+        }
+
+        private IEnumerator PelearRonda4()
+        {
+            _musica?.PrecargarDesempate();
+            var armada = ArmarEscenaPelea(false, "DESEMPATE FINAL", 4);
+            _asaltosLocal = _asaltosAntesRonda4Local;
+            _asaltosRival = _asaltosAntesRonda4Rival;
+            armada.Yo.Dibujo.Transformado = armada.Otro.Dibujo.Transformado = true;
+            _musica?.EntradaDesempate(MusicaVs.SegundosEntradaDuelo);
+            yield return VsPresentacion.Mostrar(_raiz, LadoYo, LadoRival, "RONDA 4 · DESEMPATE FINAL", "Aquí se define todo");
+            if (_rivalSeFue)
+            {
+                _musica?.Apagar(MusicaVs.CorteNocaut);
+                Destroy(armada.Escena.gameObject);
+                _peleando = false;
+                _abandono = true;
+                _vs.ResolverResultadoFinal(ResultadoAsalto.GanaLocal);
+                CerrarApuestaSegunResultado();
+                yield break;
+            }
+            if (_empatePorAcuerdo)
+            {
+                _musica?.Apagar(MusicaVs.CorteNocaut);
+                Destroy(armada.Escena.gameObject);
+                _peleando = false;
+                _vs.ResolverResultadoFinal(ResultadoAsalto.Empate);
+                Reportar();
+                yield break;
+            }
+
+            armada.Controles.Mostrar(true);
+            var iaRival = new RivalPelea(_semilla ^ 0x51ED270B ^ 0x4F1BBCDC);
+            var iaPropia = new RivalPelea(_semilla ^ 0x2F6E2B1 ^ 0x4F1BBCDC);
+            yield return JugarAsalto(4, false, armada.Lado, armada.Escena, armada.Mundo, armada.Yo, armada.Otro, armada.Reloj, armada.RotuloReloj, armada.Anuncio, armada.Controles, iaRival, iaPropia, esRonda4: true);
+
+            var res = _rivalSeFue ? ResultadoAsalto.GanaLocal : (_resultadoAsalto ?? ResultadoAsalto.Empate);
+            _abandono = _rivalSeFue;
+            _vs.ResolverResultadoFinal(res);
+            armada.Controles.Mostrar(false);
+            Reportar();
+
+            bool nocaut = !_abandono && res != ResultadoAsalto.Empate && _tiempoPelea > 0f;
+            yield return FinalAsalto(armada.Escena, armada.Mundo, armada.Yo, armada.Otro, armada.Anuncio, res, nocaut, true);
+            Destroy(armada.Escena.gameObject);
+            _peleando = false;
+        }
+
+        private IEnumerator JugarAsalto(int asalto, bool soloPelea, int lado, Image escena, RectTransform mundo, Luchador yo, Luchador otro,
+            RelojPelea reloj, Text rotuloReloj, Anuncio anuncio, ControlesPelea controles, RivalPelea iaRival, RivalPelea iaPropia, bool esRonda4 = false)
+        {
+            _resultadoAsalto = null;
+            _suspensoIniciado = false;
+            _tiempoPelea = PeleaLogica.Segundos;
+            _arena?.CambiarRonda(esRonda4 ? 4 : asalto);
+            PintarReloj(reloj, _tiempoPelea);
+            if (rotuloReloj != null && _bolsa.Monto <= 0)
+            {
+                if (esRonda4) rotuloReloj.text = "DESEMPATE FINAL";
+                else if (soloPelea) rotuloReloj.text = asalto >= 3 ? "ASALTO FINAL" : $"ASALTO {asalto}";
+            }
+
+            if (asalto == 1 || esRonda4)
+            {
+                // Entran corriendo y se miden.
+                StartCoroutine(Anunciar(anuncio, "¡LISTOS!", 1f));
+                if (asalto == 1 && !esRonda4 && anuncio?.Texto != null)
+                    StartCoroutine(MostrarSubtituloEscenario((RectTransform)anuncio.Texto.transform.parent, _escenario));
+                yo.Dibujo.Actuar(-lado, true, false);
+                otro.Dibujo.Actuar(lado, true, false);
+                yield return Animar(1f, t =>
+                {
+                    float s = 1f - (1f - t) * (1f - t);
+                    yo.Dibujo.Rect.anchoredPosition = new Vector2(Mathf.Lerp(lado * 1150f, yo.Reglas.X * Px, s), CentroEnPiso);
+                    otro.Dibujo.Rect.anchoredPosition = new Vector2(Mathf.Lerp(-lado * 1150f, otro.Reglas.X * Px, s), CentroEnPiso);
+                    Pisar(yo);
+                    Pisar(otro);
+                });
+                yo.Dibujo.Actuar(-lado, false, false);
+                otro.Dibujo.Actuar(lado, false, false);
+                if (soloPelea && !esRonda4) yield return Transformar(mundo, yo.Sombra, lado < 0 ? yo.Dibujo : otro.Dibujo, lado < 0 ? otro.Dibujo : yo.Dibujo, 2f * (CentroEnPiso - Suelo));
+            }
+            else
+            {
+                ReiniciarLuchador(yo, lado);
+                ReiniciarLuchador(otro, -lado);
+                yo.Dibujo.Actuar(-lado, false, false);
+                otro.Dibujo.Actuar(lado, false, false);
+                yo.Dibujo.Pose(PosePelea.Guardia, 0f);
+                otro.Dibujo.Pose(PosePelea.Guardia, 0f);
+                yo.Dibujo.Rect.anchoredPosition = new Vector2(yo.Reglas.X * Px, CentroEnPiso);
+                otro.Dibujo.Rect.anchoredPosition = new Vector2(otro.Reglas.X * Px, CentroEnPiso);
+                yo.Dibujo.Rect.localRotation = Quaternion.identity;
+                otro.Dibujo.Rect.localRotation = Quaternion.identity;
                 Pisar(yo);
                 Pisar(otro);
-            });
+                PintarBarra(yo, 0f);
+                PintarBarra(otro, 0f);
+                StartCoroutine(Anunciar(anuncio, asalto >= 3 ? "ASALTO FINAL" : $"ASALTO {asalto}", 1f));
+                _musica?.Redoble(asalto, MusicaVs.SegundosCartelAsalto);
+                yield return new WaitForSecondsRealtime(MusicaVs.SegundosCartelAsalto);
+            }
+
             StartCoroutine(Anunciar(anuncio, "¡A PELEAR!", 0.7f));
+            if (esRonda4) _musica?.Desempate();
+            else _musica?.Pelea(soloPelea ? asalto : _cancionDuelo);
             Efecto("choque", 0.7f);
 
-            _tiempoPelea = PeleaLogica.Segundos;
             float sobra = 0f, congelado = 0f, sacudida = 0f, desdeEnvio = 1f, espera = 0f;
             float objetivoX = otro.Reglas.X, objetivoY = 0f, objetivoVx = 0f;
             int misGolpes = 0, golpesVistos = 0;
-            bool? gane = null;
+            bool golpeDeOro = false;
 
-            while (!gane.HasValue && !_rivalSeFue)
+            while (!_resultadoAsalto.HasValue && !_rivalSeFue)
             {
                 float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
-                if (PauseMenuUI.IsPaused && !_conRival) { yield return null; continue; }
+                if (PauseMenuUI.IsPaused && !_conRival) { BilletePapel.Ritmo = 0f; yield return null; continue; }
                 _tiempoPelea = Mathf.Max(0f, _tiempoPelea - dt);
                 PintarReloj(reloj, _tiempoPelea);
 
                 var control = PauseMenuUI.IsPaused ? default : controles.Leer();
                 if (PeleaAutomatica) control = iaPropia.Decidir(dt, yo.Reglas, otro.Reglas);
 
-                // Mensajes del otro equipo.
-                while (_mensajesPelea.Count > 0)
+                // Mensajes del otro equipo: descarta asaltos viejos y conserva en cola los futuros.
+                int pendientes = _mensajesPelea.Count;
+                while (pendientes-- > 0)
                 {
                     var m = _mensajesPelea.Dequeue();
-                    if (m.over) { if (!_soyAnfitrion) gane = !m.hostWins; continue; }
+                    int f = m.fight <= 0 ? 1 : m.fight;
+                    if (f < asalto) continue;
+                    if (f > asalto) { _mensajesPelea.Enqueue(m); continue; }
+                    if (m.over)
+                    {
+                        if (!_soyAnfitrion)
+                            _resultadoAsalto = m.tie ? ResultadoAsalto.Empate : (m.hostWins ? ResultadoAsalto.GanaRival : ResultadoAsalto.GanaLocal);
+                        break;
+                    }
                     objetivoX = Mathf.Clamp(m.x, -Peleador.Borde, Peleador.Borde);
                     objetivoY = Mathf.Clamp(m.y, 0f, 6f);
                     objetivoVx = Mathf.Clamp(m.vx, -12f, 12f);
                     otro.Reglas.VelY = m.vy;
                     otro.Reglas.Reflejar((EstadoPelea)Mathf.Clamp(m.state, 0, (int)EstadoPelea.Victoria), m.t, m.chain, m.face, m.hp, m.guard, m.safe);
+                    AplicarPisoVidaQa(yo, otro, asalto, esRonda4);
                     if (m.hit <= golpesVistos) continue;
                     golpesVistos = m.hit;
                     var golpe = new GolpePelea { Dano = Mathf.Clamp(m.damage, 0, 15), Empuje = Mathf.Clamp(m.push, 0f, 9f), Aturde = Mathf.Clamp(m.stun, 0f, 1f), Derriba = m.knock, Sube = Mathf.Clamp(m.lift, 0f, 12f) };
                     otro.Reglas.Combo = Mathf.Clamp(m.combo, 0, 30);
-                    Impacto(mundo, otro, yo, golpe, yo.Reglas.Recibir(golpe, yo.Reglas.X >= objetivoX ? 1 : -1), ref congelado, ref sacudida);
+                    var rRecibido = yo.Reglas.Recibir(golpe, yo.Reglas.X >= objetivoX ? 1 : -1);
+                    AplicarPisoVidaQa(yo, otro, asalto, esRonda4);
+                    if (rRecibido == ResultadoGolpe.Nocaut && GanadorForzadoAsalto(asalto, esRonda4) == 1)
+                        rRecibido = golpe.Derriba ? ResultadoGolpe.Derribo : ResultadoGolpe.Golpe;
+                    Impacto(mundo, otro, yo, golpe, rRecibido, ref congelado, ref sacudida);
+                    if (golpeDeOro && rRecibido != ResultadoGolpe.Nada && rRecibido != ResultadoGolpe.Bloqueado && (!_conRival || _soyAnfitrion) && !_resultadoAsalto.HasValue)
+                    {
+                        _resultadoAsalto = ResultadoAsalto.GanaRival;
+                        if (_conRival && _soyAnfitrion)
+                            Enviar(NetworkPacketType.ChefVsChefPunch, new ChefVsChefPunchPayload { fight = asalto, over = true, hostWins = false, tie = false });
+                    }
                     desdeEnvio = 1f;
                 }
 
@@ -159,14 +429,37 @@ namespace VillaDelChef.UI.Multiplayer
                         {
                             otro.Reglas.Avanzar(PasoFijo, iaRival.Decidir(PasoFijo, otro.Reglas, yo.Reglas), yo.Reglas.X);
                             if (otro.Reglas.Conecta(yo.Reglas, out var suyo))
-                                Impacto(mundo, otro, yo, suyo, yo.Reglas.Recibir(suyo, otro.Reglas.Mira), ref congelado, ref sacudida);
+                            {
+                                var rSuyo = yo.Reglas.Recibir(suyo, otro.Reglas.Mira);
+                                AplicarPisoVidaQa(yo, otro, asalto, esRonda4);
+                                if (rSuyo == ResultadoGolpe.Nocaut && GanadorForzadoAsalto(asalto, esRonda4) == 1)
+                                    rSuyo = suyo.Derriba ? ResultadoGolpe.Derribo : ResultadoGolpe.Golpe;
+                                Impacto(mundo, otro, yo, suyo, rSuyo, ref congelado, ref sacudida);
+                                if (golpeDeOro && rSuyo != ResultadoGolpe.Nada && rSuyo != ResultadoGolpe.Bloqueado && !_resultadoAsalto.HasValue)
+                                    _resultadoAsalto = ResultadoAsalto.GanaRival;
+                            }
                         }
                         if (yo.Reglas.Conecta(otro.Reglas, out var mio))
                         {
                             if (_conRival) pegue = mio;
                             var r = _conRival ? Prever(otro.Reglas, mio, yo.Reglas.Mira) : otro.Reglas.Recibir(mio, yo.Reglas.Mira);
+                            AplicarPisoVidaQa(yo, otro, asalto, esRonda4);
+                            if (r == ResultadoGolpe.Nocaut && GanadorForzadoAsalto(asalto, esRonda4) == -1)
+                                r = mio.Derriba ? ResultadoGolpe.Derribo : ResultadoGolpe.Golpe;
                             Impacto(mundo, yo, otro, mio, r, ref congelado, ref sacudida);
+                            if (golpeDeOro && r != ResultadoGolpe.Nada && r != ResultadoGolpe.Bloqueado && (!_conRival || _soyAnfitrion) && !_resultadoAsalto.HasValue)
+                            {
+                                _resultadoAsalto = ResultadoAsalto.GanaLocal;
+                                if (_conRival && _soyAnfitrion)
+                                    Enviar(NetworkPacketType.ChefVsChefPunch, new ChefVsChefPunchPayload { fight = asalto, over = true, hostWins = true, tie = false });
+                            }
                         }
+                        if (EmpatePeleaForzado && !esRonda4 && PeleaAutomatica)
+                        {
+                            yo.Reglas.Vida = Mathf.Max(20, yo.Reglas.Vida);
+                            otro.Reglas.Vida = Mathf.Max(20, otro.Reglas.Vida);
+                        }
+                        AplicarPisoVidaQa(yo, otro, asalto, esRonda4);
                     }
                 }
 
@@ -177,21 +470,49 @@ namespace VillaDelChef.UI.Multiplayer
                     if (pegue.HasValue || desdeEnvio >= CadaEnvio || (cambio && desdeEnvio >= EnvioMinimo))
                     {
                         if (pegue.HasValue) misGolpes++;
-                        MandarEstado(yo.Reglas, misGolpes, pegue);
+                        MandarEstado(yo.Reglas, asalto, misGolpes, pegue);
                         desdeEnvio = 0f;
                     }
                 }
 
                 bool termino = _tiempoPelea <= 0f || yo.Reglas.Vida <= 0 || otro.Reglas.Vida <= 0;
-                if (termino && !gane.HasValue)
+                if (termino && !_resultadoAsalto.HasValue)
                 {
-                    espera += dt;
-                    // Quien no es anfitrión espera la decisión; si no llega en 20 s usa la misma cuenta.
-                    if (!_conRival || _soyAnfitrion || espera > 20f)
+                    if (esRonda4 && !golpeDeOro && _tiempoPelea <= 0f && yo.Reglas.Vida > 0 && yo.Reglas.Vida == otro.Reglas.Vida)
                     {
-                        gane = PeleaLogica.GanaLocal(yo.Reglas.Vida, otro.Reglas.Vida, Sumar(_vs.VentasPorRondaLocal), Sumar(_vs.VentasPorRondaRival), _semilla, _soyAnfitrion);
-                        if (_conRival && _soyAnfitrion)
-                            Enviar(NetworkPacketType.ChefVsChefPunch, new ChefVsChefPunchPayload { over = true, hostWins = gane.Value });
+                        golpeDeOro = true;
+                        _tiempoPelea = DesempateVs.DuracionGolpeDeOro;
+                        if (_suspenso != null) _suspenso.Stop();
+                        _suspensoIniciado = true;
+                        _musica?.Desempate();
+                        if (rotuloReloj != null) rotuloReloj.text = "GOLPE DE ORO";
+                        StartCoroutine(Anunciar(anuncio, "¡GOLPE DE ORO!", 1.2f));
+                    }
+                    else
+                    {
+                        espera += dt;
+                        // Quien no es anfitrión espera la decisión; si no llega en 20 s usa la misma cuenta.
+                        if (!_conRival || _soyAnfitrion || espera > 20f)
+                        {
+                            if (EmpatePeleaForzado && !esRonda4 && PeleaAutomatica)
+                                yo.Reglas.Vida = otro.Reglas.Vida = 75;
+                            else if (_tiempoPelea <= 0f)
+                                AjustarVidaPorTiempoQa(yo, otro, asalto, esRonda4);
+                            ResultadoAsalto res = golpeDeOro
+                                ? ResultadoAsalto.Empate
+                                : esRonda4
+                                    ? PeleaLogica.ResultadoRonda4(yo.Reglas.Vida, otro.Reglas.Vida)
+                                    : PeleaLogica.Resultado(yo.Reglas.Vida, otro.Reglas.Vida);
+                            _resultadoAsalto = res;
+                            if (_conRival && _soyAnfitrion)
+                                Enviar(NetworkPacketType.ChefVsChefPunch, new ChefVsChefPunchPayload
+                                {
+                                    fight = asalto,
+                                    over = true,
+                                    hostWins = res == ResultadoAsalto.GanaLocal,
+                                    tie = res == ResultadoAsalto.Empate
+                                });
+                        }
                     }
                 }
 
@@ -202,21 +523,75 @@ namespace VillaDelChef.UI.Multiplayer
                 Encuadrar(mundo, yo, otro, sacudida);
                 yield return null;
             }
+        }
 
-            _abandono = !gane.HasValue;
-            bool victoria = gane ?? true;
-            bool nocaut = !_abandono && _tiempoPelea > 0f;
+        private static int GanadorForzadoAsalto(int asalto, bool esRonda4)
+        {
+            if (!PeleaAutomatica || esRonda4 || GanaAsaltosQa == null) return 0;
+            int idx = asalto - 1;
+            if (idx < 0 || idx >= GanaAsaltosQa.Length) return 0;
+            string v = GanaAsaltosQa[idx]?.Trim();
+            if (string.Equals(v, "local", System.StringComparison.OrdinalIgnoreCase)) return 1;
+            if (string.Equals(v, "rival", System.StringComparison.OrdinalIgnoreCase)) return -1;
+            return 0;
+        }
+
+        private static void AplicarPisoVidaQa(Luchador yo, Luchador otro, int asalto, bool esRonda4)
+        {
+            int ganador = GanadorForzadoAsalto(asalto, esRonda4);
+            if (ganador == 1) yo.Reglas.Vida = Mathf.Max(12, yo.Reglas.Vida);
+            else if (ganador == -1) otro.Reglas.Vida = Mathf.Max(12, otro.Reglas.Vida);
+        }
+
+        private static void AjustarVidaPorTiempoQa(Luchador yo, Luchador otro, int asalto, bool esRonda4)
+        {
+            int ganador = GanadorForzadoAsalto(asalto, esRonda4);
+            if (ganador == 1)
+            {
+                if (yo.Reglas.Vida <= otro.Reglas.Vida || ChefVsChefController.EsEmpate(yo.Reglas.Vida, otro.Reglas.Vida))
+                    otro.Reglas.Vida = Mathf.Max(1, yo.Reglas.Vida - 10);
+            }
+            else if (ganador == -1)
+            {
+                if (otro.Reglas.Vida <= yo.Reglas.Vida || ChefVsChefController.EsEmpate(yo.Reglas.Vida, otro.Reglas.Vida))
+                    yo.Reglas.Vida = Mathf.Max(1, otro.Reglas.Vida - 10);
+            }
+        }
+
+        private static IEnumerator MostrarSubtituloEscenario(RectTransform hud, EscenarioVs escenario)
+        {
+            if (hud == null) yield break;
+            var txt = Texto("NombreEscenario", hud, EscenarioPelea.Nombre(escenario), 28, Crema, new Vector2(0f, 92f), new Vector2(600f, 44f));
+            Contorno(txt, 3f);
+            yield return new WaitForSecondsRealtime(1.25f);
+            yield return Animar(0.25f, t =>
+            {
+                if (txt != null) txt.color = new Color(Crema.r, Crema.g, Crema.b, 1f - t);
+            });
+            if (txt != null) Destroy(txt.gameObject);
+        }
+
+        private IEnumerator FinalAsalto(Image escena, RectTransform mundo, Luchador yo, Luchador otro, Anuncio anuncio, ResultadoAsalto resultado, bool nocaut, bool finPartida)
+        {
             _tiempoPelea = 0f;
-            if (_suspenso != null && nocaut) _suspenso.Stop();
-            _vs.ResolverDesempate(victoria);
-            Reportar();
-            controles.Mostrar(false);
+            if (_suspenso != null && (nocaut || _abandono)) _suspenso.Stop();
+            if (nocaut || _abandono) _musica?.Apagar(MusicaVs.CorteNocaut);
 
-            // Final en cámara lenta.
+            bool esEmpate = resultado == ResultadoAsalto.Empate;
+            bool victoria = resultado == ResultadoAsalto.GanaLocal;
             var ganador = victoria ? yo : otro;
             var perdedor = victoria ? otro : yo;
-            StartCoroutine(Anunciar(anuncio, _abandono ? "EL OTRO CHEF SE FUE" : nocaut ? (ganador.Reglas.Vida >= Peleador.VidaMaxima ? "¡NOCAUT PERFECTO!" : "¡NOCAUT!") : "¡SE ACABÓ EL TIEMPO!", 2.2f));
-            if (nocaut)
+
+            string mensaje = _abandono
+                ? "EL OTRO CHEF SE FUE"
+                : esEmpate
+                    ? (yo.Reglas.Vida <= 0 && otro.Reglas.Vida <= 0 ? "¡DOBLE NOCAUT!" : "¡EMPATE!")
+                    : nocaut
+                        ? (ganador.Reglas.Vida >= Peleador.VidaMaxima ? "¡NOCAUT PERFECTO!" : "¡NOCAUT!")
+                        : "¡SE ACABÓ EL TIEMPO!";
+            StartCoroutine(Anunciar(anuncio, mensaje, finPartida ? 2.2f : 1.4f));
+
+            if (nocaut && !esEmpate)
             {
                 Efecto("nocaut");
                 if ((_conRival && perdedor == otro) || perdedor.Reglas.Estado != EstadoPelea.Golpeado || !perdedor.Reglas.EnElAire)
@@ -226,28 +601,58 @@ namespace VillaDelChef.UI.Multiplayer
                     perdedor.Reglas.Recibir(new GolpePelea { Dano = 5, Empuje = 6f, Aturde = 1f, Derriba = true }, ganador.Reglas.X <= perdedor.Reglas.X ? 1 : -1);
                 }
                 StartCoroutine(Destellar(escena.rectTransform));
-                _sombra = 1.6f;
-                _rayas = 1.4f;
+                _arena.SubirEuforia(1f, true, true);
             }
-            for (float t = 0f; t < 2.8f; t += Time.unscaledDeltaTime)
+            float duracion = finPartida ? 2.8f : 1.8f;
+            for (float t = 0f; t < duracion; t += Time.unscaledDeltaTime)
             {
-                float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f) * (nocaut && t < 1.1f ? 0.35f : 1f);
-                _euforia = 1f;
-                if (t > 1.2f && ganador.Reglas.Estado != EstadoPelea.Victoria)
+                float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f) * (nocaut && !esEmpate && t < 1.1f ? 0.35f : 1f);
+                _arena.SubirEuforia(1f);
+                if (!esEmpate && finPartida && t > 1.2f && ganador.Reglas.Estado != EstadoPelea.Victoria)
                 {
                     ganador.Reglas.Celebrar();
                     ganador.Dibujo.Celebrar();
                 }
                 ganador.Reglas.Avanzar(dt, default, perdedor.Reglas.X);
-                if (nocaut) perdedor.Reglas.Avanzar(dt, default, ganador.Reglas.X);
+                if (nocaut && !esEmpate) perdedor.Reglas.Avanzar(dt, default, ganador.Reglas.X);
                 Pintar(mundo, yo, dt);
                 Pintar(mundo, otro, dt);
                 PintarAmbiente(yo, dt);
-                Encuadrar(mundo, yo, otro, nocaut ? Mathf.Clamp01(0.8f - t) : 0f);
+                Encuadrar(mundo, yo, otro, nocaut && !esEmpate ? Mathf.Clamp01(0.8f - t) : 0f);
                 yield return null;
             }
-            Destroy(escena.gameObject);
-            _peleando = false;
+        }
+
+        private static void ReiniciarLuchador(Luchador l, int lado)
+        {
+            l.Reglas = new Peleador { X = lado * 3f, Mira = -lado };
+            l.EstadoAntes = EstadoPelea.Guardia;
+            l.CadenaAntes = 0;
+            l.Rojo = 0f;
+            l.Giro = 0f;
+            l.UltimoGolpe = -9f;
+            l.EnAireAntes = false;
+            l.Vida.Mostrada = 1f;
+            l.Vida.Temblor = 0f;
+            l.Combo.Raiz.SetActive(false);
+        }
+
+        private static Image[] CrearMarcasAsalto(Barra b, int lado)
+        {
+            var marcas = new Image[2];
+            for (int i = 0; i < 2; i++)
+            {
+                var marca = Placa("Asalto_" + i, b.Raiz, new Color(0.18f, 0.12f, 0.08f, 0.85f), new Vector2(lado * (150f - i * 44f), -76f), new Vector2(32f, 32f));
+                marcas[i] = marca;
+            }
+            return marcas;
+        }
+
+        private static void PintarMarcasAsalto(Image[] marcas, int ganados)
+        {
+            if (marcas == null) return;
+            for (int i = 0; i < marcas.Length; i++)
+                if (marcas[i] != null) marcas[i].color = i < ganados ? Dorado : new Color(0.18f, 0.12f, 0.08f, 0.85f);
         }
 
         /// <summary>Lo que se muestra al pegarle al otro equipo mientras llega su respuesta.</summary>
@@ -257,10 +662,11 @@ namespace VillaDelChef.UI.Multiplayer
             return rival.Vida <= g.Dano ? ResultadoGolpe.Nocaut : g.Derriba ? ResultadoGolpe.Derribo : ResultadoGolpe.Golpe;
         }
 
-        private static void MandarEstado(Peleador p, int golpes, GolpePelea? g)
+        private static void MandarEstado(Peleador p, int asalto, int golpes, GolpePelea? g)
         {
             var m = new ChefVsChefPunchPayload
             {
+                fight = asalto,
                 x = p.X, y = p.Y, vx = p.VelX, vy = p.VelY, t = p.Tiempo, face = p.Mira, state = (int)p.Estado, chain = p.Cadena,
                 hp = p.Vida, guard = p.Guardia, safe = p.Protegido
             };
@@ -313,7 +719,7 @@ namespace VillaDelChef.UI.Multiplayer
             if (estela != null) Destroy(estela.gameObject);
         }
 
-        private static IEnumerator Destellar(RectTransform escena)
+        internal static IEnumerator Destellar(RectTransform escena)
         {
             var luz = Imagen("Destello", escena, null, Color.white, Vector2.zero, Vector2.zero);
             Estirar(luz.rectTransform);
@@ -323,7 +729,7 @@ namespace VillaDelChef.UI.Multiplayer
 
         // ---------- Dibujo de los chefs ----------
 
-        private static RectTransform Vacio(string nombre, Transform padre)
+        internal static RectTransform Vacio(string nombre, Transform padre)
         {
             var rt = new GameObject(nombre, typeof(RectTransform)).GetComponent<RectTransform>();
             rt.SetParent(padre, false);
@@ -331,10 +737,10 @@ namespace VillaDelChef.UI.Multiplayer
             return rt;
         }
 
-        private static RectTransform Sombra(RectTransform mundo) =>
+        internal static RectTransform Sombra(RectTransform mundo) =>
             Imagen("Sombra", mundo, VsEfectos.Brillo, new Color(0f, 0f, 0f, 0.6f), Vector2.zero, new Vector2(330f, 80f)).rectTransform;
 
-        private static Luchador CrearLuchador(RectTransform mundo, string id, ScriptableObjects.CharacterOutfit traje, int lado, RectTransform sombra)
+        internal static Luchador CrearLuchador(RectTransform mundo, string id, ScriptableObjects.CharacterOutfit traje, int lado, RectTransform sombra)
         {
             var l = new Luchador
             {
@@ -348,166 +754,16 @@ namespace VillaDelChef.UI.Multiplayer
             return l;
         }
 
-        private static void Pisar(Luchador l)
+        internal static void Pisar(Luchador l)
         {
             Vector2 p = l.Dibujo.Rect.anchoredPosition;
             l.Sombra.anchoredPosition = new Vector2(p.x, Suelo);
         }
 
-        private void Pintar(RectTransform mundo, Luchador l, float dt)
-        {
-            var p = l.Reglas;
-            float duracion = Peleador.Duracion(p.Estado, p.Cadena), avance = Mathf.Clamp01(p.Tiempo / duracion);
-            bool cambio = p.Estado != l.EstadoAntes || p.Cadena != l.CadenaAntes;
-            if (cambio)
-            {
-                if (p.Atacando)
-                {
-                    Efecto("aire", 0.7f);
-                    if (p.Estado == EstadoPelea.Puno) StartCoroutine(Estela(mundo, l, p.Cadena >= 3 ? 300f : 200f, new Vector2(40f, 20f), new Vector2(190f, 40f), p.Cadena == 2 ? -50f : 50f));
-                    else if (p.Estado == EstadoPelea.Barrida) StartCoroutine(Estela(mundo, l, 340f, new Vector2(20f, -165f), new Vector2(230f, -165f), 12f));
-                    else if (p.Estado == EstadoPelea.Gancho) StartCoroutine(Estela(mundo, l, 340f, new Vector2(90f, -90f), new Vector2(120f, 190f), 95f));
-                    else if (p.Estado == EstadoPelea.Remate) StartCoroutine(Estela(mundo, l, 430f, new Vector2(-60f, 40f), new Vector2(240f, 70f), 60f));
-                    else if (p.Estado == EstadoPelea.Patada) StartCoroutine(Estela(mundo, l, 320f, new Vector2(20f, -120f), new Vector2(210f, 0f), -70f));
-                    else StartCoroutine(Estela(mundo, l, 320f, new Vector2(30f, 40f), new Vector2(180f, -90f), 60f));
-                }
-                l.EstadoAntes = p.Estado;
-                l.CadenaAntes = p.Cadena;
-            }
-
-            // Sin hoja de pelea, el cuerpo entero hace el gesto: se inclina, se estira y avanza.
-            float mira = p.Mira, giro = 0f, ancho = 1f, alto = 1f;
-            Vector2 corre = Vector2.zero;
-            bool camina = false;
-            PosePelea pose = PosePelea.Guardia;
-            float cuadro = avance;
-            float golpe = Mathf.Sin(Mathf.Clamp01(p.Tiempo / Mathf.Min(duracion, 0.28f)) * Mathf.PI);
-            switch (p.Estado)
-            {
-                case EstadoPelea.Guardia:
-                    cuadro = Mathf.Repeat(Time.unscaledTime * 1.6f, 1f);
-                    float respira = Mathf.Sin(Time.unscaledTime * 8f + mira);
-                    alto = 1f + 0.018f * respira;
-                    ancho = 1f - 0.012f * respira;
-                    break;
-                case EstadoPelea.Caminar:
-                    camina = true;
-                    cuadro = Mathf.Repeat(p.X * mira / Zancada, 1f); // va con lo que avanza: no resbala, y retrocede al revés
-                    giro = p.VelX * mira > 0f ? -5f : 5f;
-                    break;
-                case EstadoPelea.Carrera:
-                    camina = true;
-                    cuadro = Mathf.Repeat(p.X * mira / (Zancada * 1.6f), 1f);
-                    giro = p.VelX * mira > 0f ? -16f : 12f;
-                    break;
-                case EstadoPelea.Agachado:
-                    pose = PosePelea.Agachado;
-                    cuadro = Mathf.Repeat(Time.unscaledTime * 1.6f, 1f);
-                    alto = 0.74f;
-                    ancho = 1.08f;
-                    corre.y = -54f;
-                    break;
-                case EstadoPelea.Barrida:
-                    pose = PosePelea.Barrida;
-                    alto = 0.72f;
-                    giro = 34f * golpe;
-                    corre = new Vector2(70f * golpe, -58f);
-                    break;
-                case EstadoPelea.Gancho:
-                    pose = PosePelea.Gancho;
-                    giro = 14f * golpe;
-                    alto = 1f + 0.16f * golpe;
-                    corre = new Vector2(40f, 60f) * golpe;
-                    break;
-                case EstadoPelea.Remate:
-                    pose = PosePelea.Remate;
-                    giro = 26f * golpe;
-                    ancho = Mathf.Max(0.15f, Mathf.Abs(Mathf.Cos(avance * Mathf.PI * 2f)));
-                    corre = new Vector2(80f, 40f) * golpe;
-                    break;
-                case EstadoPelea.Salto:
-                    pose = PosePelea.Salto;
-                    cuadro = p.VelY > 4f ? 0.3f : p.VelY > -4f ? 0.6f : 0.9f;
-                    alto = 1f + 0.10f * Mathf.Clamp01(Mathf.Abs(p.VelY) / 10f);
-                    ancho = 2f - alto;
-                    giro = -6f;
-                    break;
-                case EstadoPelea.Puno:
-                    pose = PosePelea.Puno;
-                    giro = -(p.Cadena >= 3 ? 26f : 15f) * golpe;
-                    corre.x = (p.Cadena >= 3 ? 75f : 48f) * golpe;
-                    ancho = 1f + 0.08f * golpe;
-                    break;
-                case EstadoPelea.Patada:
-                    pose = PosePelea.Patada;
-                    giro = 30f * Mathf.Sin(avance * Mathf.PI);
-                    corre = new Vector2(65f, 22f) * Mathf.Sin(avance * Mathf.PI);
-                    break;
-                case EstadoPelea.PatadaAerea:
-                    pose = PosePelea.PatadaAerea;
-                    giro = Mathf.Lerp(0f, 52f, Mathf.Clamp01(p.Tiempo * 9f));
-                    break;
-                case EstadoPelea.Defensa:
-                    pose = PosePelea.Defensa;
-                    cuadro = Mathf.Clamp01(p.Tiempo * 5f) * 0.7f;
-                    alto = 0.93f;
-                    ancho = 1.03f;
-                    corre = new Vector2(-14f, -14f);
-                    giro = 5f;
-                    break;
-                case EstadoPelea.Golpeado:
-                    pose = p.EnElAire && p.Tiempo > 0.06f ? PosePelea.Volando : PosePelea.Golpeado;
-                    giro = p.EnElAire ? Mathf.Lerp(20f, 88f, Mathf.Clamp01(p.Tiempo * 2.4f)) : 20f * (1f - Mathf.Clamp01(p.Tiempo / 0.5f));
-                    corre.x = -20f;
-                    break;
-                case EstadoPelea.Caido:
-                    pose = PosePelea.Caido;
-                    cuadro = Mathf.Clamp(p.Tiempo * 2f, 0.5f, 0.99f);
-                    giro = 88f;
-                    corre.y = -120f;
-                    break;
-                case EstadoPelea.Victoria:
-                    pose = PosePelea.Victoria;
-                    corre.y = 26f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 6f));
-                    break;
-            }
-            if (l.Dibujo.TieneHojaPelea)
-            {
-                // El dibujo ya trae el gesto: solo quedan la respiración, el rebote al andar y el festejo.
-                if (camina) pose = PosePelea.Caminar;
-                giro = p.Estado == EstadoPelea.Carrera ? giro * 0.6f : 0f;
-                if (p.Estado != EstadoPelea.Guardia && p.Estado != EstadoPelea.Agachado) ancho = alto = 1f;
-                else if (p.Estado == EstadoPelea.Agachado) { ancho = 1f; alto = 1f + 0.012f * Mathf.Sin(Time.unscaledTime * 8f); }
-                corre = p.Estado == EstadoPelea.Victoria ? corre : camina ? new Vector2(0f, 9f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 15f))) : Vector2.zero;
-                camina = false;
-            }
-            if (p.Estado != EstadoPelea.Victoria) l.Dibujo.Actuar(p.Mira, camina, false);
-            if (!camina) l.Dibujo.Pose(pose, cuadro);
-            l.Giro = Mathf.Lerp(l.Giro, giro, 1f - Mathf.Exp(-34f * dt));
-            var rt = l.Dibujo.Rect;
-            rt.anchoredPosition = new Vector2(p.X * Px + corre.x * mira, CentroEnPiso + p.Y * Px + corre.y);
-            rt.localRotation = Quaternion.Euler(0f, 0f, l.Giro * mira);
-            rt.localScale = new Vector3(ancho, alto, 1f);
-
-            l.Rojo = Mathf.Max(0f, l.Rojo - dt);
-            var tinte = Color.Lerp(Color.white, new Color(1f, 0.42f, 0.36f), l.Rojo / 0.22f);
-            // Recién levantado parpadea: todavía no se le puede pegar.
-            tinte.a = p.Protegido && p.Estado != EstadoPelea.Caido && p.Estado != EstadoPelea.Victoria && Mathf.Repeat(Time.unscaledTime, 0.16f) < 0.07f ? 0.25f : 1f;
-            l.Dibujo.Imagen.color = tinte;
-
-            l.Sombra.anchoredPosition = new Vector2(p.X * Px, Suelo);
-            l.Sombra.localScale = Vector3.one * Mathf.Lerp(1f, 0.55f, p.Y / 2.5f);
-            float escudo = p.Estado == EstadoPelea.Defensa ? 0.20f + 0.28f * p.Guardia / Peleador.GuardiaMaxima : 0f;
-            l.Escudo.color = new Color(0.45f, 0.80f, 1f, Mathf.MoveTowards(l.Escudo.color.a, escudo, dt * 6f));
-            l.Escudo.rectTransform.anchoredPosition = rt.anchoredPosition + new Vector2(105f * mira, -10f);
-
-            PintarRastro(mundo, l, cambio, dt);
-            PintarBarra(l, dt);
-            PintarCombo(l.Combo, l);
-        }
+        private void Pintar(RectTransform mundo, Luchador l, float dt) => _arena.Pintar(mundo, l, dt);
 
         /// <summary>La cámara sigue a los dos chefs, se acerca cuando están juntos y tiembla con los golpes.</summary>
-        private static void Encuadrar(RectTransform mundo, Luchador a, Luchador b, float sacudida)
+        internal static void Encuadrar(RectTransform mundo, Luchador a, Luchador b, float sacudida)
         {
             float medio = (a.Reglas.X + b.Reglas.X) * 0.5f, lejos = Mathf.Abs(a.Reglas.X - b.Reglas.X);
             bool tactil = ControlesPelea.EsTactil;

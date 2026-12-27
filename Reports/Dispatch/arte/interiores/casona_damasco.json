@@ -1,0 +1,281 @@
+{
+ "id": "casona_damasco",
+ "nombre": "Hotel Casona del Damasco",
+ "anchoPx": 704,
+ "altoPx": 416,
+ "fondo": "Interiores/casona_damasco_fondo",
+ "entradaX": 250,
+ "entradaY": 30,
+ "salida": {
+  "x": 226,
+  "y": 0,
+  "ancho": 48,
+  "alto": 14
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 282,
+   "ancho": 704,
+   "alto": 134
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 416
+  },
+  {
+   "x": 696,
+   "y": 0,
+   "ancho": 8,
+   "alto": 416
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 222,
+   "alto": 18
+  },
+  {
+   "x": 278,
+   "y": 0,
+   "ancho": 426,
+   "alto": 18
+  },
+  {
+   "x": 430,
+   "y": 40,
+   "ancho": 136,
+   "alto": 146
+  },
+  {
+   "x": 580,
+   "y": 86,
+   "ancho": 104,
+   "alto": 100
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/casona_damasco_sofa",
+   "x": 46,
+   "pieY": 220,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 72,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_sillon",
+   "x": 22,
+   "pieY": 166,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 36,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_sillon",
+   "x": 132,
+   "pieY": 166,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 36,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_mesita",
+   "x": 68,
+   "pieY": 176,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 41,
+    "alto": 18
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_cactus",
+   "x": 10,
+   "pieY": 242,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 10,
+    "y": 0,
+    "ancho": 25,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_cactus2",
+   "x": 128,
+   "pieY": 244,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 10,
+    "y": 0,
+    "ancho": 25,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_cactus",
+   "x": 600,
+   "pieY": 246,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 10,
+    "y": 0,
+    "ancho": 25,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_damasco",
+   "x": 30,
+   "pieY": 46,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 36,
+    "y": 0,
+    "ancho": 49,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_damasco",
+   "x": 286,
+   "pieY": 60,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 36,
+    "y": 0,
+    "ancho": 49,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_recepcion",
+   "x": 226,
+   "pieY": 196,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 3,
+    "y": 0,
+    "ancho": 148,
+    "alto": 26
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_vela",
+   "x": 420,
+   "pieY": 190,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 9,
+    "alto": 8
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_reposera",
+   "x": 396,
+   "pieY": 96,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 29,
+    "alto": 40
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_reposera",
+   "x": 396,
+   "pieY": 24,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 29,
+    "alto": 40
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_reposera",
+   "x": 592,
+   "pieY": 22,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 29,
+    "alto": 40
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_reposera",
+   "x": 640,
+   "pieY": 22,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 29,
+    "alto": 40
+   }
+  },
+  {
+   "sprite": "Interiores/casona_damasco_cactus2",
+   "x": 340,
+   "pieY": 18,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 10,
+    "y": 0,
+    "ancho": 25,
+    "alto": 10
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "recepcionista",
+   "x": 300,
+   "pieY": 226,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "recepcion",
+   "x": 300,
+   "y": 182,
+   "radio": 30,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "Pase a la piscina, el agua está rica. Los damascos son gratis si caen solos."
+  },
+  {
+   "id": "damasco",
+   "x": 80,
+   "y": 32,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Un damasco viejo y cargado de fruta."
+  }
+ ]
+}

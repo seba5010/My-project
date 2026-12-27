@@ -1,0 +1,531 @@
+{
+  "id": "hotel_siesta",
+  "nombre": "Hotel La Siesta Larga",
+  "anchoPx": 832,
+  "altoPx": 704,
+  "fondo": "Interiores/hotel_siesta_fondo",
+  "entradaX": 416,
+  "entradaY": 34,
+  "salida": {
+    "x": 390,
+    "y": 0,
+    "ancho": 52,
+    "alto": 14
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 268,
+      "ancho": 338,
+      "alto": 436
+    },
+    {
+      "x": 498,
+      "y": 268,
+      "ancho": 334,
+      "alto": 436
+    },
+    {
+      "x": 338,
+      "y": 374,
+      "ancho": 160,
+      "alto": 330
+    },
+    {
+      "x": 338,
+      "y": 268,
+      "ancho": 52,
+      "alto": 106
+    },
+    {
+      "x": 450,
+      "y": 268,
+      "ancho": 48,
+      "alto": 106
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 704
+    },
+    {
+      "x": 824,
+      "y": 0,
+      "ancho": 8,
+      "alto": 704
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 388,
+      "alto": 18
+    },
+    {
+      "x": 444,
+      "y": 0,
+      "ancho": 388,
+      "alto": 18
+    },
+    {
+      "x": 338,
+      "y": 64,
+      "ancho": 60,
+      "alto": 134
+    },
+    {
+      "x": 456,
+      "y": 64,
+      "ancho": 150,
+      "alto": 134
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/hotel_siesta_pilar",
+      "x": 10,
+      "pieY": 226,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 18,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_pilar",
+      "x": 118,
+      "pieY": 226,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 18,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_pilar",
+      "x": 314,
+      "pieY": 226,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 18,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_pilar",
+      "x": 494,
+      "pieY": 226,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 18,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_pilar",
+      "x": 634,
+      "pieY": 226,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 18,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_pilar",
+      "x": 794,
+      "pieY": 226,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 18,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_escala",
+      "x": -4,
+      "pieY": 92,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 222,
+        "y": 0,
+        "ancho": 95,
+        "alto": 100
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_cerco",
+      "x": 446,
+      "pieY": 436,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 318,
+        "alto": 4
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_reposera",
+      "x": 760,
+      "pieY": 458,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 27,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_reposera",
+      "x": 400,
+      "pieY": 466,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 27,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_palmera",
+      "x": 690,
+      "pieY": 538,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 85,
+        "y": 0,
+        "ancho": 21,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_palmera_chica",
+      "x": 318,
+      "pieY": 472,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 75,
+        "y": 0,
+        "ancho": 21,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_globo",
+      "x": 770,
+      "pieY": 442,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 7,
+        "alto": 5
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_buganvilia",
+      "x": 344,
+      "pieY": 366,
+      "desdePieSprite": 7,
+      "colisionador": {
+        "x": 51,
+        "y": 0,
+        "ancho": 49,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_monstera",
+      "x": 318,
+      "pieY": 144,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 44,
+        "y": 0,
+        "ancho": 29,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_monstera",
+      "x": 312,
+      "pieY": 70,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 44,
+        "y": 0,
+        "ancho": 29,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_cinta",
+      "x": 342,
+      "pieY": 112,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_gomero",
+      "x": 470,
+      "pieY": 138,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 40,
+        "y": 0,
+        "ancho": 25,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_arbol_fino",
+      "x": 500,
+      "pieY": 82,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 56,
+        "y": 0,
+        "ancho": 19,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_cinta",
+      "x": 455,
+      "pieY": 70,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_cinta",
+      "x": 548,
+      "pieY": 68,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_monstera",
+      "x": 540,
+      "pieY": 144,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 44,
+        "y": 0,
+        "ancho": 29,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_recepcion",
+      "x": 628,
+      "pieY": 184,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 148,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_poltrona",
+      "x": 636,
+      "pieY": 72,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 43,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_banca_fierro",
+      "x": 716,
+      "pieY": 70,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 74,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_monstera_maceta",
+      "x": 742,
+      "pieY": 10,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 34,
+        "y": 0,
+        "ancho": 24,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_cinta_maceta",
+      "x": 566,
+      "pieY": 228,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_banca_fierro",
+      "x": 14,
+      "pieY": 230,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 74,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_cinta_maceta",
+      "x": 206,
+      "pieY": 228,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_poltrona",
+      "x": 24,
+      "pieY": 72,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 43,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_mesita",
+      "x": 116,
+      "pieY": 58,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 12,
+        "y": 0,
+        "ancho": 31,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_monstera_maceta",
+      "x": 2,
+      "pieY": 10,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 34,
+        "y": 0,
+        "ancho": 24,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hotel_siesta_cinta_maceta",
+      "x": 250,
+      "pieY": 14,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "recepcionista",
+      "x": 704,
+      "pieY": 230,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "recepcion",
+      "x": 704,
+      "y": 172,
+      "radio": 36,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Shhh... los huéspedes duermen la siesta. Las piezas están arriba, por la escala roja."
+    },
+    {
+      "id": "piscina",
+      "x": 420,
+      "y": 358,
+      "radio": 34,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "La piscina entre las palmeras. Prohibido despertar a los que flotan."
+    },
+    {
+      "id": "cuadro",
+      "x": 178,
+      "y": 258,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Tomates, cebollín y una siesta pendiente."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "escala",
+      "x": 264,
+      "y": 78,
+      "radio": 30,
+      "destino": "hotel_siesta_p2",
+      "destinoPaso": "escala",
+      "texto": "Subir a las piezas",
+      "llegadaX": 270,
+      "llegadaY": 54
+    }
+  ]
+}

@@ -10,6 +10,7 @@ using VillaDelChef.Managers;
 using VillaDelChef.NPC;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
+using VillaDelChef.URBAN;
 
 namespace VillaDelChef.UI
 {
@@ -369,7 +370,16 @@ namespace VillaDelChef.UI
                     foreach (var offer in arcOffers) CreateMerchantArcOfferCard(offer);
             }
 
-            // 4. Acceso al Libro de Historias desde el canal oficial de Misiones.
+            // 3c. Encargo especial de Seba (rec_v2_7): entregar palitos de pollo desde el teléfono
+            if (VillaDelChef.StoryEpisodes.RecuerdosService.IsPalitosDeliveryPending(save))
+            {
+                CreatePalitosDeliveryCard();
+            }
+
+            // 4. Sección Recuerdos al final (solo si hay recuerdos vividos)
+            CreateRecuerdosSection(save);
+
+            // 5. Acceso al Libro de Historias desde el canal oficial de Misiones.
             StoryCampaignUI storyBook = StoryCampaignUI.ResolveInstance();
             if (storyBook != null)
             {
@@ -380,8 +390,64 @@ namespace VillaDelChef.UI
                 }, 44);
             }
 
-            // 5. Botón inferior para volver al inicio del smartphone
+            // 6. Botón inferior para volver al inicio del smartphone
             CreateButton("Volver al Inicio del Teléfono", SageLight, ShowHome, 44);
+        }
+
+        private void CreatePalitosDeliveryCard()
+        {
+            RectTransform card = AddCard("RecuerdoPalitosCard", 120, ScreenCreamColor);
+            VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
+            vlg.childAlignment = TextAnchor.UpperLeft;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+            vlg.spacing = 4;
+            vlg.padding = new RectOffset(16, 16, 10, 10);
+
+            AddLabel(card, "Pedido de Seba: Palitos de pollo", 16, TextAnchor.MiddleLeft, GoldenTitle, true, 24);
+            AddLabel(card, "Entrega un plato preparado de palitos de pollo (+2 reputación).", 14, TextAnchor.MiddleLeft, DarkText, false, 28);
+            CreateSmallPillButton(card, "Entregar Palitos", () =>
+            {
+                if (VillaDelChef.StoryEpisodes.RecuerdosService.TryDeliverPalitosFromPhone())
+                {
+                    AudioManager.Instance?.PlayButtonClick();
+                    SetStatus("¡Palitos entregados a Seba! (+2 reputación)");
+                    ShowMissions();
+                }
+                else
+                {
+                    SetStatus("Necesitas un plato preparado de palitos de pollo listo para entregar.");
+                }
+            }, EmeraldGreen, 44f);
+        }
+
+        private void CreateRecuerdosSection(SaveData save)
+        {
+            var recuerdos = VillaDelChef.StoryEpisodes.RecuerdosService.GetRecuerdosVistosParaUI(save);
+            if (recuerdos == null || recuerdos.Count == 0) return;
+
+            RectTransform header = AddCard("RecuerdosSectionHeader", 42, SageLight);
+            header.gameObject.name = "RecuerdosSectionHeader";
+            AddFullText(header, $"RECUERDOS ({recuerdos.Count})", 16, TextAnchor.MiddleCenter, GoldenTitle, true);
+
+            for (int i = 0; i < recuerdos.Count; i++)
+            {
+                var r = recuerdos[i];
+                RectTransform card = AddCard("RecuerdoItem_" + r.id, 108, ScreenCreamColor);
+                VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
+                vlg.childAlignment = TextAnchor.UpperLeft;
+                vlg.childControlWidth = true;
+                vlg.childControlHeight = true;
+                vlg.childForceExpandWidth = true;
+                vlg.childForceExpandHeight = false;
+                vlg.spacing = 3;
+                vlg.padding = new RectOffset(16, 16, 8, 8);
+
+                AddLabel(card, $"{r.titulo} · Día {r.dia}", 16, TextAnchor.MiddleLeft, GoldenTitle, true, 24);
+                AddLabel(card, r.fraseFinal, 14, TextAnchor.MiddleLeft, DarkText, false, 52);
+            }
         }
 
         private void CreateDailyStreakCard(QuestManager questMgr, SaveData save, IReadOnlyList<ActiveQuest> dailyQuests)
@@ -510,18 +576,18 @@ namespace VillaDelChef.UI
         private void CreateMissionFilterPill(RectTransform parent, MissionTab tab, string label, float flexibleWidth = 1f, int badgeCount = 0)
         {
             bool isActive = CurrentMissionTab == tab;
-            // Norma visual: texto oscuro siempre sobre superficies claras.
-            Color bg = isActive ? SageLight : ScreenCreamColor;
-            Color textCol = DarkText;
+            Color bg = isActive ? EmeraldGreen : ScreenCreamColor;
+            Color textCol = isActive ? Color.white : DarkText;
 
             RectTransform pill = NewUIObject("Pill_" + tab, parent).GetComponent<RectTransform>();
             LayoutElement le = pill.gameObject.AddComponent<LayoutElement>();
             le.flexibleWidth = flexibleWidth;
-            le.minHeight = 42f;
+            le.minHeight = 44f;
 
             Image img = pill.gameObject.AddComponent<Image>();
+            img.color = bg;
+            ApplyButtonFrame(pill.gameObject, isActive, isActive ? EmeraldGreen : new Color(0.38f, 0.25f, 0.14f, 0.70f));
             EnsureTouchHeight(img, le.minHeight);
-            ApplySprite(img, isActive ? pillActiveSprite : pillInactiveSprite, bg);
 
             Button btn = pill.gameObject.AddComponent<Button>();
             btn.targetGraphic = img;
@@ -723,10 +789,12 @@ namespace VillaDelChef.UI
             QuestSO data = quest.questData;
             bool cityLockedQuest = IsCityAccessLockedForPhone() && QuestManager.IsCityBoundDailyQuest(data);
             bool canClaim = CanClaimMissionInPhone(QuestManager.Instance, quest);
-            // Reservar espacio para descripción, progreso, recompensa, fijación y botón Cobrar.
+            // Reservar espacio para descripción, progreso, recompensa, fijación, guía y botón Cobrar.
+            GuiaCiudad.DestinoCiudad missionPlace = !quest.isCompleted ? GuiaCiudad.ResolverDestinoPorMision(data) : null;
             bool showHint = !quest.isCompleted && !canClaim && data.questID == "quest_tomas_02"
                 && !string.IsNullOrEmpty(data.hintText);
             int cardHeight = quest.isCompleted ? 172 : (canClaim ? 274 : showHint ? 252 : 228);
+            if (missionPlace != null) cardHeight += 48;
 
             RectTransform card = AddCard("QuestCard_" + data.questID, cardHeight, ScreenCreamColor);
             VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -836,6 +904,19 @@ namespace VillaDelChef.UI
                     }
                     ShowMissions();
                 }, SageLight, 42f);
+
+                if (missionPlace != null)
+                {
+                    bool cityLocked = IsCityAccessLockedForPhone();
+                    CreateSmallPillButton(card, cityLocked ? "Llévame ahí (ciudad cerrada)" : "Llévame ahí", () =>
+                    {
+                        if (cityLocked) return;
+                        GuiaCiudad.ActivarGuia(missionPlace);
+                        _selectedDestinationId = missionPlace.Id;
+                        SetStatus($"Guía activa hacia {missionPlace.Nombre}");
+                        ShowMapa();
+                    }, cityLocked ? MutedText : EmeraldGreen, 44f, !cityLocked);
+                }
             }
 
             // Botón Cobrar si está lista (entrega idempotente + guardia anti doble toque)

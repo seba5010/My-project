@@ -1,0 +1,428 @@
+{
+ "ancho": 28,
+ "alto": 21,
+ "piezas": [
+  {
+   "id": "piso",
+   "x": 0.0,
+   "y": 0.0,
+   "base": 0.0,
+   "plano": true,
+   "cuando": "siempre",
+   "colisiones": []
+  },
+  {
+   "id": "oficinas",
+   "x": 12.875,
+   "y": 17.3125,
+   "base": 17.5,
+   "plano": false,
+   "cuando": "siempre",
+   "colisiones": [
+    {
+     "x": 12.875,
+     "y": 17.5,
+     "w": 9.125,
+     "h": 3.5
+    }
+   ]
+  },
+  {
+   "id": "techo_anden",
+   "x": 12.75,
+   "y": 14.3438,
+   "base": 14.625,
+   "plano": false,
+   "cuando": "siempre",
+   "colisiones": [
+    {
+     "x": 12.875,
+     "y": 14.625,
+     "w": 0.25,
+     "h": 0.25
+    },
+    {
+     "x": 15.812,
+     "y": 14.625,
+     "w": 0.25,
+     "h": 0.25
+    },
+    {
+     "x": 18.688,
+     "y": 14.625,
+     "w": 0.25,
+     "h": 0.25
+    }
+   ]
+  },
+  {
+   "id": "galpon_colectivos",
+   "x": 1.25,
+   "y": 5.7188,
+   "base": 6.0,
+   "plano": false,
+   "cuando": "siempre",
+   "colisiones": [
+    {
+     "x": 1.25,
+     "y": 8.25,
+     "w": 11.062,
+     "h": 10.25
+    },
+    {
+     "x": 1.375,
+     "y": 6.0,
+     "w": 0.312,
+     "h": 0.375
+    },
+    {
+     "x": 3.375,
+     "y": 6.0,
+     "w": 0.25,
+     "h": 0.375
+    },
+    {
+     "x": 5.562,
+     "y": 6.0,
+     "w": 0.25,
+     "h": 0.375
+    },
+    {
+     "x": 7.75,
+     "y": 6.0,
+     "w": 0.25,
+     "h": 0.375
+    },
+    {
+     "x": 9.938,
+     "y": 6.0,
+     "w": 0.25,
+     "h": 0.375
+    },
+    {
+     "x": 11.938,
+     "y": 6.0,
+     "w": 0.312,
+     "h": 0.375
+    }
+   ]
+  },
+  {
+   "id": "ala_prat",
+   "x": 21.625,
+   "y": 11.1562,
+   "base": 11.625,
+   "plano": false,
+   "cuando": "siempre",
+   "colisiones": [
+    {
+     "x": 21.625,
+     "y": 11.625,
+     "w": 6.25,
+     "h": 8.375
+    }
+   ]
+  },
+  {
+   "id": "casa_reja",
+   "x": 24.25,
+   "y": 1.9062,
+   "base": 2.375,
+   "plano": false,
+   "cuando": "siempre",
+   "colisiones": [
+    {
+     "x": 24.25,
+     "y": 2.375,
+     "w": 3.375,
+     "h": 2.875
+    }
+   ]
+  },
+  {
+   "id": "reja_oeste",
+   "x": -0.0625,
+   "y": -0.375,
+   "base": 0.0,
+   "plano": false,
+   "cuando": "siempre",
+   "colisiones": [
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 12.75,
+     "h": 0.5
+    }
+   ]
+  },
+  {
+   "id": "reja_este",
+   "x": 16.3125,
+   "y": -0.375,
+   "base": 0.0,
+   "plano": false,
+   "cuando": "siempre",
+   "colisiones": [
+    {
+     "x": 16.312,
+     "y": 0.0,
+     "w": 11.688,
+     "h": 0.5
+    }
+   ]
+  },
+  {
+   "id": "porton",
+   "x": 12.75,
+   "y": -0.3125,
+   "base": 0.0625,
+   "plano": false,
+   "cuando": "abierto",
+   "colisiones": []
+  },
+  {
+   "id": "porton_cerrado",
+   "x": 12.75,
+   "y": -0.3125,
+   "base": 0.0625,
+   "plano": false,
+   "cuando": "cerrado",
+   "colisiones": [
+    {
+     "x": 12.75,
+     "y": 0.0,
+     "w": 3.562,
+     "h": 0.5
+    }
+   ]
+  },
+  {
+   "id": "reja_lado_norte",
+   "x": 27.625,
+   "y": 10.625,
+   "base": 10.625,
+   "plano": false,
+   "cuando": "siempre",
+   "colisiones": [
+    {
+     "x": 27.688,
+     "y": 10.625,
+     "w": 0.25,
+     "h": 1.0
+    }
+   ]
+  },
+  {
+   "id": "reja_lado_sur",
+   "x": 27.625,
+   "y": 0.875,
+   "base": 0.875,
+   "plano": false,
+   "cuando": "siempre",
+   "colisiones": [
+    {
+     "x": 27.688,
+     "y": 0.0,
+     "w": 0.25,
+     "h": 7.375
+    }
+   ]
+  },
+  {
+   "id": "",
+   "x": 0,
+   "y": 0,
+   "base": 0,
+   "plano": false,
+   "cuando": "cerrado",
+   "colisiones": [
+    {
+     "x": 27.6875,
+     "y": 7.375,
+     "w": 0.25,
+     "h": 3.25
+    }
+   ]
+  },
+  {
+   "id": "",
+   "x": 0,
+   "y": 0,
+   "base": 0,
+   "plano": false,
+   "cuando": "siempre",
+   "colisiones": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 0.2,
+     "h": 21
+    },
+    {
+     "x": 0,
+     "y": 20.8,
+     "w": 28,
+     "h": 0.2
+    }
+   ]
+  },
+  {
+   "id": "aviso_puente",
+   "x": 12.75,
+   "y": 2.0625,
+   "base": 2.25,
+   "plano": false,
+   "cuando": "siempre",
+   "colisiones": [
+    {
+     "x": 12.938,
+     "y": 2.25,
+     "w": 3.188,
+     "h": 0.375
+    }
+   ]
+  },
+  {
+   "id": "palmera",
+   "x": 18.75,
+   "y": 0.875,
+   "base": 1.25,
+   "plano": false,
+   "cuando": "siempre",
+   "colisiones": [
+    {
+     "x": 20.312,
+     "y": 1.25,
+     "w": 0.375,
+     "h": 0.312
+    }
+   ]
+  },
+  {
+   "id": "palmera",
+   "x": 9.375,
+   "y": 0.5,
+   "base": 0.875,
+   "plano": false,
+   "cuando": "siempre",
+   "colisiones": [
+    {
+     "x": 10.938,
+     "y": 0.875,
+     "w": 0.375,
+     "h": 0.312
+    }
+   ]
+  },
+  {
+   "id": "palmera",
+   "x": -0.25,
+   "y": 0.5,
+   "base": 0.875,
+   "plano": false,
+   "cuando": "siempre",
+   "colisiones": [
+    {
+     "x": 1.312,
+     "y": 0.875,
+     "w": 0.375,
+     "h": 0.312
+    }
+   ]
+  }
+ ],
+ "personas": [
+  {
+   "id": "banquera_nelda",
+   "rol": "boletera",
+   "x": 14.125,
+   "y": 16.875,
+   "cuando": "abierto"
+  },
+  {
+   "id": "garzon_joven",
+   "rol": "chofer_bus",
+   "x": 17.625,
+   "y": 8.125,
+   "cuando": "abierto"
+  },
+  {
+   "id": "recepcionista",
+   "rol": "pasajera",
+   "x": 19.875,
+   "y": 16.875,
+   "cuando": "abierto"
+  },
+  {
+   "id": "artesana",
+   "rol": "pasajera",
+   "x": 24.5,
+   "y": 10.875,
+   "cuando": "abierto"
+  },
+  {
+   "id": "mesero_barba",
+   "rol": "pasajero",
+   "x": 25.75,
+   "y": 10.75,
+   "cuando": "abierto"
+  },
+  {
+   "id": "guardia_banco",
+   "rol": "guardia",
+   "x": 12.0,
+   "y": -0.875,
+   "cuando": "siempre"
+  }
+ ],
+ "vehiculos": [
+  {
+   "id": "bus_costa",
+   "vista": "frente",
+   "x": 14.4375,
+   "y": 8.875
+  },
+  {
+   "id": "bus_norte",
+   "vista": "frente",
+   "x": 17.3125,
+   "y": 8.875
+  },
+  {
+   "id": "bus_costa",
+   "vista": "frente",
+   "x": 20.1875,
+   "y": 8.875
+  },
+  {
+   "id": "colectivo_rural",
+   "vista": "frente",
+   "x": 2.344,
+   "y": 6.25
+  },
+  {
+   "id": "colectivo_rural",
+   "vista": "frente",
+   "x": 4.531,
+   "y": 6.25
+  },
+  {
+   "id": "colectivo_rural",
+   "vista": "frente",
+   "x": 6.719,
+   "y": 4.625
+  },
+  {
+   "id": "colectivo_rural",
+   "vista": "frente",
+   "x": 8.906,
+   "y": 6.25
+  },
+  {
+   "id": "colectivo_rural",
+   "vista": "frente",
+   "x": 11.094,
+   "y": 6.25
+  }
+ ]
+}

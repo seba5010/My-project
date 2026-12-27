@@ -1,0 +1,6 @@
+Eres programador de Unity 6 (C#). Correccion chica en Assets/_Projet/Scripts/Customers/CustomerController.cs, metodo IsBeingServedByStaff (cerca de la linea 522). No ejecutes comandos, no uses git, no borres archivos, no abras Unity y no toques nada mas que este archivo y, si hace falta, su prueba.
+1. No compila: Table.DinerOrderInfo no tiene el campo table (error CS1061 en la linea 533). Como la lista ya es la de assignedTable, esa comparacion sobra: deja solo order.customer == this.
+2. En una mesa con varios comensales, que el personal lleve el plato de OTRO comensal no debe callar a este cliente. En los dos bloques de CarriedDish / carryingDish: cuenta como servido si targetCustomer == this; y solo si targetCustomer es null, si targetTable == assignedTable.
+3. En Assets/_Projet/Scripts/Core/Editor/TutorialPrimerClienteEditModeTests.cs revisa que la prueba de este punto use campos que existan de verdad y agrega el caso del punto 2 (dos comensales en la misma mesa, el plato es del otro: devuelve false).
+4. Revisa leyendo que todos los miembros que usan las pruebas nuevas de hoy existan con ese nombre y visibilidad: CocinaVistaEditModeTests, KitchenUIAddonEditModeTests, TutorialPrimerClienteEditModeTests, TutorialUiEditModeTests, EscuelaPeleaEditModeTests, VsJunta3EditModeTests.
+Informa en pocas lineas.

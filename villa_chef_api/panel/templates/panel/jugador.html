@@ -1,0 +1,150 @@
+{% extends "panel/base.html" %}
+{% block title %}{{ j.alias }} — Panel Villa del Chef{% endblock %}
+
+{% block top_meta %}
+<a class="btn btn-secondary" href="{% url 'panel:resumen' %}">← Volver al resumen</a>
+{% endblock %}
+
+{% block content %}
+<section class="card player-header">
+  <div class="player-title-wrap">
+    <h1>{{ j.alias }}</h1>
+    {% if j.alias != j.chef_code %}
+    <span class="chef-id-sub">{{ j.chef_code }}</span>
+    {% endif %}
+    <p class="muted">
+      Personaje: {{ j.character_id }} · Versión: {{ j.client_version }} · Plataforma: {{ j.platform }}
+    </p>
+  </div>
+  <span class="status-pill {% if j.jugando %}online{% endif %}">{{ j.estado }}</span>
+</section>
+
+<section class="cards-grid cards-grid--4">
+  <article class="kpi-card">
+    <span class="kpi-label">Nivel / Día</span>
+    <strong class="kpi-value">N{{ j.level }} · D{{ j.day }}</strong>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Tiempo jugado</span>
+    <strong class="kpi-value">{{ j.tiempo_fmt }}</strong>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Plata ganada</span>
+    <strong class="kpi-value">{{ j.ganada_fmt }}</strong>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Plata gastada</span>
+    <strong class="kpi-value">{{ j.gastada_fmt }}</strong>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Plata actual</span>
+    <strong class="kpi-value">{{ j.actual_fmt }}</strong>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">VS Internet (G/P/E)</span>
+    <strong class="kpi-value">{{ j.vs_wins }} / {{ j.vs_losses }} / {{ j.vs_draws }}</strong>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">VS Máquina (G/P/E)</span>
+    <strong class="kpi-value">{{ j.vs_cpu_wins }} / {{ j.vs_cpu_losses }} / {{ j.vs_cpu_draws }}</strong>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Clientes / Platos</span>
+    <strong class="kpi-value">{{ j.customers_served }} / {{ j.dishes_cooked }}</strong>
+  </article>
+</section>
+
+<section class="card">
+  <h2>Actividad por día (últimos 30 días)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Tiempo jugado</th>
+          <th>Plata ganada</th>
+          <th>Plata gastada</th>
+          <th>Sesiones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in actividades %}
+        <tr>
+          <td>{{ a.fecha }}</td>
+          <td>{{ a.tiempo_fmt }}</td>
+          <td>{{ a.ganada_fmt }}</td>
+          <td>{{ a.gastada_fmt }}</td>
+          <td>{{ a.sesiones }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="empty-cell">Sin actividad diaria registrada</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Historial de niveles</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Nivel</th>
+          <th>XP</th>
+          <th>Reputación</th>
+          <th>Día</th>
+          <th>Personaje</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for n in niveles %}
+        <tr>
+          <td>{{ n.fecha }}</td>
+          <td>{{ n.level }}</td>
+          <td>{{ n.xp }}</td>
+          <td>{{ n.reputation }}</td>
+          <td>{{ n.day }}</td>
+          <td>{{ n.character_id }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="empty-cell">Sin historial de niveles todavía</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Últimas 20 partidas VS</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Modo</th>
+          <th>Rival</th>
+          <th>Resultado</th>
+          <th>Desempate</th>
+          <th>Ventas</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in partidas %}
+        <tr>
+          <td>{{ p.fecha }}</td>
+          <td>{{ p.modo }}</td>
+          <td>{{ p.rival }}</td>
+          <td>{{ p.resultado }}</td>
+          <td>{{ p.desempate }}</td>
+          <td>{{ p.ventas }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="empty-cell">Todavía no ha jugado partidas VS</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

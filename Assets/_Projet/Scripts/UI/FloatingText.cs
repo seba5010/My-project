@@ -42,6 +42,12 @@ namespace VillaDelChef.UI
             timer = 0f;
         }
 
+        /// <summary>Lo que le queda por subir a este texto.</summary>
+        public float RemainingRise => moveSpeed * Mathf.Max(0f, duration - timer);
+
+        /// <summary>Cuánto sube antes de borrarse.</summary>
+        public static float RiseFor(string text) => 0.8f * (IsLong(text) ? 2f : 1f);
+
         private static bool IsLong(string text) => text != null && text.Length > LongTextLength;
         private static int Lines(string text) => Mathf.CeilToInt(text.Length * CharPixels / LongWrapPixels);
 

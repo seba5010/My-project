@@ -31,12 +31,12 @@ impl Gestor {
         self.abrir().limpiar(ahora)
     }
 
-    /// Partidas terminadas por guardar: `(ganador, perdedor, ventas_ganador, ventas_perdedor, pelea)`.
-    fn resultados(&self) -> Vec<(String, String, i64, i64, bool)> {
+    /// Partidas terminadas por guardar: `(ganador, perdedor, ventas_ganador, ventas_perdedor, pelea, modo, empate)`.
+    fn resultados(&self) -> Vec<(String, String, i64, i64, bool, String, bool)> {
         self.abrir()
             .sacar_resultados()
             .into_iter()
-            .map(|r| (r.ganador, r.perdedor, r.ventas_ganador, r.ventas_perdedor, r.pelea))
+            .map(|r| (r.ganador, r.perdedor, r.ventas_ganador, r.ventas_perdedor, r.pelea, r.modo, r.empate))
             .collect()
     }
 

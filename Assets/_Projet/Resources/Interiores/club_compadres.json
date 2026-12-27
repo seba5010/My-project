@@ -1,0 +1,689 @@
+{
+  "id": "club_compadres",
+  "nombre": "Club Social Los Compadres",
+  "anchoPx": 640,
+  "altoPx": 384,
+  "fondo": "Interiores/club_compadres_fondo",
+  "entradaX": 320,
+  "entradaY": 38,
+  "salida": {
+    "x": 284,
+    "y": 0,
+    "ancho": 72,
+    "alto": 16
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 276,
+      "ancho": 640,
+      "alto": 108
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 384
+    },
+    {
+      "x": 632,
+      "y": 0,
+      "ancho": 8,
+      "alto": 384
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 278,
+      "alto": 18
+    },
+    {
+      "x": 362,
+      "y": 0,
+      "ancho": 278,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/club_compadres_barra",
+      "x": 350,
+      "pieY": 244,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 2,
+        "y": 0,
+        "ancho": 208,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_lampara",
+      "x": 360,
+      "pieY": 300,
+      "desdePieSprite": 2,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_lampara",
+      "x": 412,
+      "pieY": 300,
+      "desdePieSprite": 2,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_lampara",
+      "x": 464,
+      "pieY": 300,
+      "desdePieSprite": 2,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_lampara",
+      "x": 533,
+      "pieY": 300,
+      "desdePieSprite": 2,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_poste",
+      "x": 63,
+      "pieY": 234,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 11,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_poste",
+      "x": 63,
+      "pieY": 18,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 11,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_poste",
+      "x": 559,
+      "pieY": 234,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 11,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_poste",
+      "x": 559,
+      "pieY": 18,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 11,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_mesa1",
+      "x": 112,
+      "pieY": 188,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 62,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_sur",
+      "x": 119,
+      "pieY": 219,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_sur",
+      "x": 148,
+      "pieY": 219,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_norte",
+      "x": 119,
+      "pieY": 172,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_norte",
+      "x": 148,
+      "pieY": 172,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_este",
+      "x": 90,
+      "pieY": 192,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_oeste",
+      "x": 177,
+      "pieY": 192,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_mesa0",
+      "x": 112,
+      "pieY": 80,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 62,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_sur",
+      "x": 119,
+      "pieY": 111,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_sur",
+      "x": 148,
+      "pieY": 111,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_norte",
+      "x": 119,
+      "pieY": 64,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_norte",
+      "x": 148,
+      "pieY": 64,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_este",
+      "x": 90,
+      "pieY": 84,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_oeste",
+      "x": 177,
+      "pieY": 84,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_mesa0",
+      "x": 218,
+      "pieY": 188,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 62,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_sur",
+      "x": 225,
+      "pieY": 219,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_sur",
+      "x": 254,
+      "pieY": 219,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_norte",
+      "x": 225,
+      "pieY": 172,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_norte",
+      "x": 254,
+      "pieY": 172,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_este",
+      "x": 196,
+      "pieY": 192,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_oeste",
+      "x": 283,
+      "pieY": 192,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_mesa2",
+      "x": 396,
+      "pieY": 152,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 62,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_sur",
+      "x": 403,
+      "pieY": 183,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_sur",
+      "x": 432,
+      "pieY": 183,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_norte",
+      "x": 403,
+      "pieY": 136,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_norte",
+      "x": 432,
+      "pieY": 136,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_este",
+      "x": 374,
+      "pieY": 156,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_oeste",
+      "x": 461,
+      "pieY": 156,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_mesa0",
+      "x": 396,
+      "pieY": 62,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 62,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_sur",
+      "x": 403,
+      "pieY": 93,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_sur",
+      "x": 432,
+      "pieY": 93,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_norte",
+      "x": 403,
+      "pieY": 46,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_norte",
+      "x": 432,
+      "pieY": 46,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_este",
+      "x": 374,
+      "pieY": 66,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_silla_oeste",
+      "x": 461,
+      "pieY": 66,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_quitasol",
+      "x": 88,
+      "pieY": 134,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 49,
+        "y": 0,
+        "ancho": 19,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_quitasol",
+      "x": 196,
+      "pieY": 134,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 49,
+        "y": 0,
+        "ancho": 19,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_maceta_flor",
+      "x": 14,
+      "pieY": 254,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_maceta",
+      "x": 14,
+      "pieY": 28,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_maceta",
+      "x": 588,
+      "pieY": 28,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_maceta_flor",
+      "x": 588,
+      "pieY": 254,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/club_compadres_maceta",
+      "x": 250,
+      "pieY": 262,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "barman",
+      "x": 450,
+      "pieY": 276,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "barra",
+      "x": 450,
+      "y": 232,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "¡Buenas, compadre! Hoy hay jugo natural y mote con huesillos."
+    },
+    {
+      "id": "rueda",
+      "x": 153,
+      "y": 272,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Rueda de una carreta antigua del pueblo."
+    }
+  ]
+}

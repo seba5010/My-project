@@ -8,7 +8,7 @@ using VillaDelChef.Save;
 namespace VillaDelChef.UI
 {
     /// <summary>
-    /// Dibuja una boleta ya rellenada: a mano (efectivo) o digital (tarjeta del Banco 5010).
+    /// Dibuja una boleta ya rellenada: a mano (efectivo) o digital (tarjeta del Banco Patito).
     /// Se usa igual en el aviso de pantalla y en el teléfono.
     /// </summary>
     public sealed class ReceiptPaperUI : MonoBehaviour, IPointerClickHandler
@@ -17,6 +17,8 @@ namespace VillaDelChef.UI
         public const float Height = 528f;
         public const int MaxLines = 3;
         private const float PopupScale = 0.62f;
+        // En el celular el borde izquierdo es del botón de milagros: la boleta se corre a su lado.
+        private const float LeftMargin = 14f, MobileLeftMargin = 196f;
         private const float PopupSeconds = 4f;
         private const float SlideSeconds = 0.25f;
 
@@ -141,7 +143,38 @@ namespace VillaDelChef.UI
         {
             float visible = Mathf.Clamp01((writeSeconds > 0f ? age : Mathf.Min(age, PopupSeconds - age)) / SlideSeconds);
             ((RectTransform)transform).anchoredPosition =
-                new Vector2(Mathf.Lerp(-Width * PopupScale - 20f, 14f, Mathf.SmoothStep(0f, 1f, visible)), 0f);
+                new Vector2(Mathf.Lerp(-Width * PopupScale - 20f, MobileTouchControlsUI.IsMobilePlatform() ? MobileLeftMargin : LeftMargin,
+                    Mathf.SmoothStep(0f, 1f, visible)), 0f);
+        }
+
+        /// <summary>Rectángulo en píxeles de pantalla de la boleta visible, para no tapar textos flotantes.</summary>
+        public static bool TryGetActiveScreenRect(out Rect screenRect)
+        {
+            if (popup == null || !popup.gameObject.activeInHierarchy)
+            {
+                screenRect = default;
+                return false;
+            }
+            var rt = popup.transform as RectTransform;
+            if (rt == null)
+            {
+                screenRect = default;
+                return false;
+            }
+            Canvas canvas = popup.GetComponentInParent<Canvas>();
+            Camera cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+            Vector3[] corners = new Vector3[4];
+            rt.GetWorldCorners(corners);
+            Vector2 min = new Vector2(float.MaxValue, float.MaxValue);
+            Vector2 max = new Vector2(float.MinValue, float.MinValue);
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2 pt = cam != null ? RectTransformUtility.WorldToScreenPoint(cam, corners[i]) : (Vector2)corners[i];
+                min = Vector2.Min(min, pt);
+                max = Vector2.Max(max, pt);
+            }
+            screenRect = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            return screenRect.width > 0f && screenRect.height > 0f;
         }
 
         /// <summary>Renglones que caben en el papel; si hay más platos distintos, el último los resume.</summary>
@@ -186,8 +219,9 @@ namespace VillaDelChef.UI
 
         private static void FillDigital(RectTransform paper, ReceiptSaveEntry r, bool draft)
         {
+            string tipoTarjeta = RestaurantPayments.TipoDeTarjeta(r);
             Print(paper, RestaurantPayments.BankName.ToUpperInvariant(), 126, 52, 246, 40, 28, new Color(1f, 0.89f, 0.55f), TextAnchor.MiddleLeft, true);
-            Print(paper, draft ? "Boleta digital" : "Boleta digital · PAGADA", 126, 88, 246, 28, 17, new Color(0.90f, 0.94f, 0.98f));
+            Print(paper, draft ? $"Boleta digital · {tipoTarjeta}" : $"Boleta digital · {tipoTarjeta} · PAGADA", 126, 88, 246, 28, 17, new Color(0.90f, 0.94f, 0.98f));
             Print(paper, $"N° {r.number:0000}", 44, 140, 160, 30, 18, Dark);
             Print(paper, $"Día {r.day}", 216, 140, 160, 30, 18, Dark, TextAnchor.MiddleRight);
             Row(paper, 180, "Cliente", r.customer, Grey);

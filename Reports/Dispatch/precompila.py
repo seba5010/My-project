@@ -6,7 +6,7 @@ sys.stdout.reconfigure(errors='replace')
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 os.chdir(ROOT)
 TPL = os.path.join('Reports', 'L4_12', 'AGY', 'RoslynCruzado2')
-OUT = os.path.join('Reports', 'L4_12', 'precompila')
+OUT = os.path.join('Reports', 'L4_12', 'precompila', 'p%d' % os.getpid())  # una carpeta por corrida: dos agentes pueden revisar a la vez
 os.makedirs(OUT, exist_ok=True)
 DOTNET = r'C:\Program Files\Unity\Hub\Editor\6000.6.2f1\Editor\Data\DotNetSdk\dotnet.exe'
 CSC = r'C:\Program Files\Unity\Hub\Editor\6000.6.2f1\Editor\Data\DotNetSdk\sdk\8.0.318\Roslyn\bincore\csc.dll'
@@ -37,13 +37,18 @@ def build(lines, extra, name):
             continue
         if l.startswith('/out:') or l.startswith('-out:'):
             l = '/out:%s' % os.path.join(OUT, name + '.dll')
+        m = re.match(r'[-/]r(?:eference)?:"?([A-Za-z]:[^"]+)', l)
+        if m and not os.path.exists(m[1]):
+            continue  # modulo de Unity que ya no esta instalado (WebGL): csc se cortaba sin revisar nada
         l = l.replace('Reports\\L4_12\\AGY\\RoslynCruzado2\\Assembly-CSharp.dll', OUT + '\\Assembly-CSharp.dll')
         res.append(l)
     res += extra
     rsp = os.path.join(OUT, name + '.rsp')
     open(rsp, 'w', encoding='utf-8').write('\n'.join(res) + '\n')
     r = subprocess.run([DOTNET, CSC, '/noconfig', '@' + rsp], capture_output=True, text=True, encoding='utf-8', errors='replace')
-    errs = sorted(set(x for x in (r.stdout + r.stderr).splitlines() if ': error ' in x))
+    errs = sorted(set(x for x in (r.stdout + r.stderr).splitlines() if re.search(r'\berror CS\d+', x)))
+    if r.returncode and not errs:
+        errs = ['el compilador fallo sin decir por que: ' + (r.stdout + r.stderr)[-500:]]
     return errs
 
 def player(lines, android):
@@ -63,14 +68,20 @@ def player(lines, android):
         res.append(l)
     return res
 
+# Las tres del juego no dependen entre si y van a la vez; la del editor usa la dll de la primera.
+from concurrent.futures import ThreadPoolExecutor
+juego = (('Assembly-CSharp', rt, new_rt), ('Jugador-PC', player(rt, False), new_rt), ('Jugador-Android', player(rt, True), new_rt))
 total = 0
-for name, lines, extra in (('Assembly-CSharp', rt, new_rt), ('Assembly-CSharp-Editor', ed, new_ed),
-                           ('Jugador-PC', player(rt, False), new_rt), ('Jugador-Android', player(rt, True), new_rt)):
-    errs = build(lines, extra, name)
-    print('%s: %d errores (%d archivos nuevos)' % (name, len(errs), len(extra)))
+def informe(name, errs, extra):
+    print('%s: %d errores (%d archivos nuevos)' % (name, len(errs), len(extra)), flush=True)
     for e in errs[:40]:
         print('  ' + e)
-    total += len(errs)
-    if errs:
-        break
+    return len(errs)
+with ThreadPoolExecutor(3) as pool:
+    for (name, _, extra), errs in zip(juego, pool.map(lambda j: build(j[1], j[2], j[0]), juego)):
+        total += informe(name, errs, extra)
+if not total:
+    total += informe('Assembly-CSharp-Editor', build(ed, new_ed, 'Assembly-CSharp-Editor'), new_ed)
+import shutil
+shutil.rmtree(OUT, ignore_errors=True)
 sys.exit(1 if total else 0)

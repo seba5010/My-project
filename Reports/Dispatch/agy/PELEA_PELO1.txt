@@ -1,0 +1,21 @@
+Eres el dibujante de pixel art del juego Villa del Chef. El dueño revisó tu lámina de pelea de DIEGO SERENA: le gusta todo (poses, ojos entrecerrados, cejas, uniforme, delantal, zapatillas, tamaño), pero EL PELO NO ES EL SUYO. Vuelve a dibujar las dos láminas completas con generate_image cambiando SOLO EL PELO. Nada de código, recortes ni retoques pegados.
+
+REFERENCIA DEL PELO (manda sobre todo): D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref\diego_serena_pelo.png . A la izquierda está su cabeza grande mirando a la derecha; a la derecha, su cabeza chibi de frente, de perfil y de espaldas. Mírala con tu visión antes de escribir el pedido.
+Así es su pelo, explicado por el dueño: es un pelo ENTRE LISO Y ONDULADO, de color CASTAÑO OSCURO.
+- Color: castaño MUY oscuro (sombra #1A1716, base #2A2321, reflejos café #3C312D). Más oscuro que en tu lámina anterior, pero se nota que es castaño, no negro azulado.
+- Textura: mechones lisos que se curvan suave en las puntas. No son rizos apretados ni afro. Solo unas pocas puntas sueltas se escapan del contorno.
+- Largo y forma: melena corta con volumen arriba y a los lados. Tapa la parte de arriba de la oreja y atrás termina en la nuca, arriba del cuello de la chaqueta. No llega a los hombros.
+- Frente: hay una partidura y por ella se ve una rendija de piel en V invertida; a cada lado caen mechones finos en punta que LLEGAN HASTA LAS CEJAS. No dejes la frente despejada, como quedó en tu lámina anterior.
+- PROHIBIDO: rizos apretados, afro redondo, casco, flequillo parejo, pelo hasta los hombros, cortina con la frente descubierta.
+- De espaldas: masa redondeada de mechones que bajan hacia la nuca y terminan en puntas suaves.
+Las cabezas chibi de la referencia se ven algo más esponjadas por ser pequeñas: para la textura y el color manda la cabeza grande de la izquierda.
+
+IMAGEN 1, ImageName: diego_serena_negro_1 . Pasa estas 3 referencias en este orden: la referencia del pelo; tu lámina D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\rechazados\diego_serena_negro_1_v2.jpg (de ella copias EXACTAMENTE las 12 poses, la cuadrícula, la cara, el uniforme, las zapatillas y la escala; NO copies el pelo); y la ilustración original D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref\diego_serena_original_negro.png .
+IMAGEN 2, ImageName: diego_serena_negro_2 . Después de la 1, nunca en paralelo. Pasa: la referencia del pelo; tu lámina D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\rechazados\diego_serena_negro_2_v2.jpg (mismas 12 poses, no su pelo); y la IMAGEN 1 nueva que acabas de hacer, para que el pelo quede idéntico.
+
+En las dos: cuadrada 1:1, 4 columnas x 3 filas, 12 figuras de cuerpo entero muy separadas y sin cortes, sin líneas, sin texto, sin sombras, fondo magenta liso #FF00FF, todas mirando a la DERECHA salvo la que está de espaldas, pixel art chibi con contorno oscuro. Escribe el pedido en inglés y pon la descripción del pelo al principio.
+
+Mira cada resultado al lado de la referencia. Si el pelo todavía no es ese, repite esa imagen UNA vez diciendo exactamente qué corregir. Si aparece falta de cuota (429), detente y anota cuándo vuelve.
+Al terminar escribe D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\INDICE_PELO1.md con una línea por imagen: NOMBRE | ruta absoluta | OK o defecto.
+
+PROHIBIDO: usar git, borrar archivos, instalar paquetes, abrir Unity, ejecutar comandos de consola, tocar la carpeta Assets o cualquier archivo que no sea ese índice y tu entrada de la bitácora.

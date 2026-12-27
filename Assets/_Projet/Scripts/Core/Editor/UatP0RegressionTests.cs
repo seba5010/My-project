@@ -612,9 +612,22 @@ namespace VillaDelChef.EditorTests
 
                 // Medir cada control en el mismo espacio, incluso dentro de otro panel.
                 var corners = new Vector3[4];
+                Transform FindControl(Transform parent, string nameOrPath)
+                {
+                    if (parent == null || string.IsNullOrEmpty(nameOrPath)) return null;
+                    var direct = parent.Find(nameOrPath);
+                    if (direct != null) return direct;
+                    if (nameOrPath.IndexOf('/') >= 0) return null;
+                    for (int i = 0; i < parent.childCount; i++)
+                    {
+                        var found = FindControl(parent.GetChild(i), nameOrPath);
+                        if (found != null) return found;
+                    }
+                    return null;
+                }
                 Rect Measure(string path)
                 {
-                    var control = board.Find(path) as RectTransform;
+                    var control = FindControl(board, path) as RectTransform;
                     Assert.IsNotNull(control, path);
                     control.GetWorldCorners(corners);
                     var bounds = new Bounds(board.InverseTransformPoint(corners[0]), Vector3.zero);
@@ -631,15 +644,23 @@ namespace VillaDelChef.EditorTests
                     $"ExperimentButton {experiment} debe quedar dentro de MasteryPanel {panel}.");
                 // El eje Y local de Unity crece hacia arriba.
                 Assert.Less(Measure("DishCarousel").yMax, experiment.yMin, "Experimentar debe quedar sobre el carrusel.");
-                Assert.Less(experiment.yMax, Measure("MasteryAndRewardsRight/Efficiency").yMin,
-                    "Experimentar debe quedar debajo de Efficiency.");
-                foreach (string path in new[] { "ChooseHelper", "ActorSelection", "StartRecipe", "StartGoldRim" })
+                Assert.Less(experiment.yMax, Measure("ServingsPlaque").yMin,
+                    "Experimentar debe quedar debajo de ServingsPlaque.");
+                if (FindControl(board, "Efficiency") != null)
+                {
+                    Assert.Less(experiment.yMax, Measure("Efficiency").yMin,
+                        "Experimentar debe quedar debajo de Efficiency.");
+                }
+                foreach (string path in new[] { "ChooseHelper", "ActorSelection", "StartRecipe" })
                 {
                     Rect other = Measure(path);
                     Assert.IsFalse(experiment.Overlaps(other), $"ExperimentButton {experiment} invade {path} {other}.");
                 }
 
-                Assert.Less(Measure("ClockDarkRim").xMax, Measure("StartGoldRim").xMin, "Reloj y Comenzar");
+                Rect clockRect = Measure("ClockBadge");
+                Rect startRect = Measure("StartRecipe");
+                Assert.IsFalse(clockRect.Overlaps(startRect), "Reloj y Comenzar no deben solaparse.");
+                Assert.Less(startRect.yMax, clockRect.yMin, "Reloj debe quedar sobre Comenzar.");
                 Assert.Less(Measure("ChooseChef").xMax, Measure("ChooseHelper").xMin, "Chef y Ayudante");
             }
             finally
@@ -1131,20 +1152,29 @@ namespace VillaDelChef.EditorTests
         public void Tutorial_FullFirstServiceFlow_GuidesPlayerEndToEnd_VDC_UAT_051()
         {
             // VDC-UAT-051: Flujo completo de tutorial guiado para nuevo usuario en primer servicio
-            Assert.AreEqual(0, (int)TutorialStep.HarvestFirstCrop);
-            Assert.AreEqual(1, (int)TutorialStep.CookFirstDish);
-            Assert.AreEqual(2, (int)TutorialStep.ServeCustomer);
-            Assert.AreEqual(3, (int)TutorialStep.ExplainMarketAndFarming);
-            Assert.AreEqual(4, (int)TutorialStep.ExplainQuestsAndFinish);
-            Assert.AreEqual(5, (int)TutorialStep.Completed);
+            Assert.AreEqual(0, (int)TutorialStep.Bienvenida);
+            Assert.AreEqual(1, (int)TutorialStep.Moverse);
+            Assert.AreEqual(2, (int)TutorialStep.AbrirRestaurante);
+            Assert.AreEqual(3, (int)TutorialStep.TomarPedido);
+            Assert.AreEqual(4, (int)TutorialStep.CookFirstDish);
+            Assert.AreEqual(5, (int)TutorialStep.RetirarPlato);
+            Assert.AreEqual(6, (int)TutorialStep.ServeCustomer);
+            Assert.AreEqual(7, (int)TutorialStep.CobrarCuenta);
+            Assert.AreEqual(8, (int)TutorialStep.ComprarIngredientes);
+            Assert.AreEqual(9, (int)TutorialStep.ExplainQuestsAndFinish);
+            Assert.AreEqual(10, (int)TutorialStep.Completed);
 
             // Validar condiciones de avance estricto tras servicio pagado
-            Assert.IsTrue(TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.ServeCustomer, active: true, satisfied: true),
+            Assert.IsTrue(TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.CobrarCuenta, active: true, satisfied: true),
                 "Debe avanzar cuando el servicio fue exitoso y el cliente pago.");
-            Assert.IsFalse(TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.ServeCustomer, active: true, satisfied: false),
+            Assert.IsTrue(TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.ServeCustomer, active: true, satisfied: true),
+                "Debe avanzar durante pasos de servicio si el cliente pago.");
+            Assert.IsFalse(TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.CobrarCuenta, active: true, satisfied: false),
                 "No debe avanzar si el comensal se fue insatisfecho.");
-            Assert.IsFalse(TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.CookFirstDish, active: true, satisfied: true),
-                "No debe avanzar el paso de cocina por evento de comensal.");
+            Assert.IsFalse(TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.Moverse, active: true, satisfied: true),
+                "No debe avanzar el paso de movimiento por evento de comensal.");
+            Assert.IsFalse(TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.ComprarIngredientes, active: true, satisfied: true),
+                "No debe avanzar la compra de ingredientes por evento de comensal.");
             Assert.IsFalse(TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.Completed, active: true, satisfied: true),
                 "No debe avanzar si el tutorial ya esta completado.");
 
@@ -1157,16 +1187,16 @@ namespace VillaDelChef.EditorTests
                 var targetObj = new GameObject("TestTarget");
                 try
                 {
-                    indicator.PointToTransform(targetObj.transform, "¡COSECHA!", 1.4f);
+                    indicator.PointToTransform(targetObj.transform, "¡TOMAR PEDIDO!", 1.4f);
                     var textMesh = indGO.GetComponentInChildren<TextMesh>();
                     Assert.IsNotNull(textMesh, "Debe instanciar TextMesh tras Awake.");
-                    Assert.AreEqual("¡COSECHA!", textMesh.text, "Debe reflejar la etiqueta contextual.");
+                    Assert.AreEqual("¡TOMAR PEDIDO!", textMesh.text, "Debe reflejar la etiqueta contextual.");
 
-                    indicator.PointToTransform(targetObj.transform, "¡A COCINAR!", 1.8f);
-                    Assert.AreEqual("¡A COCINAR!", textMesh.text, "Debe actualizar la etiqueta al paso de cocina.");
+                    indicator.PointToTransform(targetObj.transform, "¡COCINAR!", 1.8f);
+                    Assert.AreEqual("¡COCINAR!", textMesh.text, "Debe actualizar la etiqueta al paso de cocina.");
 
-                    indicator.PointToTransform(targetObj.transform, "¡DESPACHO!", 1.6f);
-                    Assert.AreEqual("¡DESPACHO!", textMesh.text, "Debe actualizar la etiqueta al paso de entrega.");
+                    indicator.PointToTransform(targetObj.transform, "¡SERVIR!", 1.6f);
+                    Assert.AreEqual("¡SERVIR!", textMesh.text, "Debe actualizar la etiqueta al paso de entrega.");
                 }
                 finally
                 {

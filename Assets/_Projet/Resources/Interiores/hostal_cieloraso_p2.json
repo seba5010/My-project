@@ -1,0 +1,221 @@
+{
+  "id": "hostal_cieloraso_p2",
+  "nombre": "Hostal Cielo Raso: segundo piso",
+  "anchoPx": 832,
+  "altoPx": 448,
+  "fondo": "Interiores/hostal_cieloraso_p2_fondo",
+  "entradaX": 210,
+  "entradaY": 112,
+  "salida": {
+    "x": 0,
+    "y": 448,
+    "ancho": 0,
+    "alto": 0
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 294,
+      "ancho": 832,
+      "alto": 154
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 448
+    },
+    {
+      "x": 824,
+      "y": 0,
+      "ancho": 8,
+      "alto": 448
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 832,
+      "alto": 18
+    },
+    {
+      "x": 36,
+      "y": 168,
+      "ancho": 144,
+      "alto": 14
+    },
+    {
+      "x": 34,
+      "y": 44,
+      "ancho": 8,
+      "alto": 138
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/hostal_cieloraso_p2_baranda",
+      "x": 32,
+      "pieY": 44,
+      "desdePieSprite": 2,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 154,
+        "alto": 6
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_p2_butaca",
+      "x": 330,
+      "pieY": 50,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 12,
+        "y": 0,
+        "ancho": 53,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_p2_mesita",
+      "x": 416,
+      "pieY": 46,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 20,
+        "y": 0,
+        "ancho": 37,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_p2_butaca",
+      "x": 500,
+      "pieY": 50,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 12,
+        "y": 0,
+        "ancho": 53,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_p2_baul",
+      "x": 612,
+      "pieY": 40,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 58,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_p2_gomero",
+      "x": 716,
+      "pieY": 32,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 40,
+        "y": 0,
+        "ancho": 25,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_p2_cinta",
+      "x": 14,
+      "pieY": 236,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_p2_cinta",
+      "x": 748,
+      "pieY": 236,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_p2_banquillo",
+      "x": 236,
+      "pieY": 38,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 58,
+        "alto": 12
+      }
+    }
+  ],
+  "personas": [],
+  "puntos": [
+    {
+      "id": "ventana",
+      "x": 100,
+      "y": 278,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Desde acá se escucha el maullido del gato y el chapuzón de alguien."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "escala",
+      "x": 170,
+      "y": 114,
+      "radio": 30,
+      "destino": "hostal_cieloraso_patio",
+      "destinoPaso": "escala",
+      "texto": "Bajar al patio",
+      "llegadaX": 210,
+      "llegadaY": 112
+    },
+    {
+      "id": "living",
+      "x": 276,
+      "y": 286,
+      "radio": 24,
+      "destino": "hostal_cieloraso_living",
+      "destinoPaso": "puerta",
+      "texto": "Entrar al living",
+      "llegadaX": 276,
+      "llegadaY": 262
+    },
+    {
+      "id": "pieza2",
+      "x": 474,
+      "y": 286,
+      "radio": 24,
+      "destino": "hostal_cieloraso_pieza2",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la pieza 2",
+      "llegadaX": 474,
+      "llegadaY": 262
+    },
+    {
+      "id": "pieza3",
+      "x": 672,
+      "y": 286,
+      "radio": 24,
+      "destino": "hostal_cieloraso_pieza3",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la pieza 3",
+      "llegadaX": 672,
+      "llegadaY": 262
+    }
+  ]
+}

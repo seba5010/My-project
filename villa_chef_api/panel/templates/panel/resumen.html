@@ -1,0 +1,296 @@
+{% extends "panel/base.html" %}
+{% load static %}
+{% block title %}Resumen — Panel Villa del Chef{% endblock %}
+
+{% block top_meta %}
+<span class="live-pill" id="live-status">
+  <span class="dot"></span>
+  Actualizado: <strong id="last-updated">{{ actualizado_fmt }}</strong>
+</span>
+{% endblock %}
+
+{% block content %}
+<div id="connection-warning" class="alert alert-error hidden" role="status">
+  Se perdió la conexión con el servidor. Reintentando automáticamente…
+</div>
+
+<section class="cards-grid cards-grid--3" aria-label="Resumen general">
+  <article class="kpi-card">
+    <span class="kpi-label">Chefs registrados</span>
+    <strong class="kpi-value" id="kpi-chefs">{{ tarjetas.chefs_registrados }}</strong>
+  </article>
+  <article class="kpi-card highlight">
+    <span class="kpi-label">Jugando ahora</span>
+    <strong class="kpi-value" id="kpi-jugando">{{ tarjetas.jugando_ahora }}</strong>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Activos hoy</span>
+    <strong class="kpi-value" id="kpi-hoy">{{ tarjetas.activos_hoy }}</strong>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Activos en 7 días</span>
+    <strong class="kpi-value" id="kpi-7d">{{ tarjetas.activos_7d }}</strong>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Tiempo total jugado</span>
+    <strong class="kpi-value" id="kpi-tiempo">{{ tarjetas.tiempo_total_fmt }}</strong>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Plata ganada</span>
+    <strong class="kpi-value" id="kpi-ganada">{{ tarjetas.plata_ganada_fmt }}</strong>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Plata gastada</span>
+    <strong class="kpi-value" id="kpi-gastada">{{ tarjetas.plata_gastada_fmt }}</strong>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Peleas</span>
+    <strong class="kpi-value" id="kpi-peleas">{{ tarjetas.peleas }}</strong>
+  </article>
+  <article class="kpi-card wide">
+    <span class="kpi-label">Partidas VS</span>
+    <strong class="kpi-value" id="kpi-vs-total">{{ tarjetas.vs_total }}</strong>
+    <span class="kpi-sub" id="kpi-vs-detalle">
+      Con ganador: {{ tarjetas.vs_ganadas }} · Empates: {{ tarjetas.vs_empatadas }}
+    </span>
+  </article>
+</section>
+
+<section class="charts-grid" aria-label="Gráficos últimos 14 días">
+  <article class="card">
+    <h2>Chefs activos por día (14 días)</h2>
+    <div class="svg-wrap">
+      <svg id="svg-activos" viewBox="0 0 560 {{ serie.viewbox_h }}" role="img" aria-label="Barras de chefs activos por día">
+        {% for g in serie.guias_activos %}
+        <line x1="{{ serie.x_inicio }}" y1="{{ g.y }}" x2="{{ serie.x_fin }}" y2="{{ g.y }}" class="guide-line"></line>
+        <text x="{{ serie.label_x }}" y="{{ g.y_text }}" text-anchor="end" class="guide-text">{{ g.label }}</text>
+        {% endfor %}
+        <line x1="{{ serie.x_inicio }}" y1="{{ serie.baseline_y }}" x2="{{ serie.x_fin }}" y2="{{ serie.baseline_y }}" class="axis-line"></line>
+        <text x="{{ serie.label_x }}" y="{{ serie.zero_y_text }}" text-anchor="end" class="guide-text">0</text>
+        {% for d in serie.dias %}
+        <g class="bar-group">
+          <rect x="{{ d.svg_bar_x }}" y="{{ d.svg_bar_y }}" width="22" height="{{ d.svg_bar_h }}" rx="3" class="bar-olive">
+            <title>{{ d.fecha }}: {{ d.activos }} chefs</title>
+          </rect>
+          {% if d.mostrar_fecha %}
+          <text x="{{ d.svg_cx }}" y="{{ serie.axis_y }}" text-anchor="middle" class="axis-text">{{ d.fecha }}</text>
+          {% endif %}
+        </g>
+        {% endfor %}
+      </svg>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="chart-head">
+      <h2>Plata ganada vs gastada (14 días)</h2>
+      <div class="legend">
+        <span><i class="swatch earned"></i> Ganada</span>
+        <span><i class="swatch spent"></i> Gastada</span>
+      </div>
+    </div>
+    <div class="svg-wrap">
+      <svg id="svg-plata" viewBox="0 0 560 {{ serie.viewbox_h }}" role="img" aria-label="Líneas de plata ganada y gastada">
+        <g id="guides-plata">
+          {% for g in serie.guias_plata %}
+          <line x1="{{ serie.x_inicio }}" y1="{{ g.y }}" x2="{{ serie.x_fin }}" y2="{{ g.y }}" class="guide-line"></line>
+          <text x="{{ serie.label_x }}" y="{{ g.y_text }}" text-anchor="end" class="guide-text">{{ g.label }}</text>
+          {% endfor %}
+          <line x1="{{ serie.x_inicio }}" y1="{{ serie.baseline_y }}" x2="{{ serie.x_fin }}" y2="{{ serie.baseline_y }}" class="axis-line"></line>
+          <text x="{{ serie.label_x }}" y="{{ serie.zero_y_text }}" text-anchor="end" class="guide-text">$ 0</text>
+        </g>
+        <polyline id="poly-ganada" fill="none" class="line-earned" points="{{ serie.linea_ganada }}"></polyline>
+        <polyline id="poly-gastada" fill="none" class="line-spent" points="{{ serie.linea_gastada }}"></polyline>
+        <g id="pts-plata">
+          {% for d in serie.dias %}
+          <circle cx="{{ d.svg_cx }}" cy="{{ d.svg_gy }}" r="4" class="dot-earned">
+            <title>{{ d.fecha }} · Ganada: {{ d.ganada_fmt }}</title>
+          </circle>
+          <circle cx="{{ d.svg_cx }}" cy="{{ d.svg_sy }}" r="4" class="dot-spent">
+            <title>{{ d.fecha }} · Gastada: {{ d.gastada_fmt }}</title>
+          </circle>
+          {% if d.mostrar_fecha %}
+          <text x="{{ d.svg_cx }}" y="{{ serie.axis_y }}" text-anchor="middle" class="axis-text">{{ d.fecha }}</text>
+          {% endif %}
+          {% endfor %}
+        </g>
+      </svg>
+    </div>
+  </article>
+</section>
+
+<section class="card" id="players-section" data-datos-url="{% url 'panel:datos' %}">
+  <div class="table-toolbar">
+    <h2>Jugadores (<span id="players-total">{{ tabla.total_count }}</span>)</h2>
+    <form method="get" action="{% url 'panel:resumen' %}" class="search-form" id="search-form">
+      <input type="search" name="q" id="search-input" value="{{ tabla.q }}" placeholder="Buscar por alias o Chef-0001">
+      <input type="hidden" name="sort" id="sort-input" value="{{ tabla.sort }}">
+      <input type="hidden" name="dir" id="dir-input" value="{{ tabla.dir }}">
+      <button type="submit" class="btn btn-primary">Buscar</button>
+      {% if tabla.q %}
+      <a class="btn btn-secondary" href="{% url 'panel:resumen' %}">Limpiar</a>
+      {% endif %}
+    </form>
+  </div>
+
+  <div class="mobile-sort-bar">
+    <label for="mobile-sort-select">Ordenar por</label>
+    <div class="mobile-sort-controls">
+      <select id="mobile-sort-select">
+        {% for key, label in sort_options %}
+        <option value="{{ key }}"{% if tabla.sort == key %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <select id="mobile-dir-select" aria-label="Dirección de orden">
+        <option value="desc"{% if tabla.dir == 'desc' %} selected{% endif %}>Mayor a menor</option>
+        <option value="asc"{% if tabla.dir == 'asc' %} selected{% endif %}>Menor a mayor</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="players-table-wrap">
+    <table class="players-table">
+      <thead>
+        <tr>
+          {% for key, label in columnas_principales %}
+          <th rowspan="2">
+            <a class="sort-link{% if tabla.sort == key %} active{% endif %}"
+               href="?q={{ tabla.q|urlencode }}&sort={{ key }}&dir={% if tabla.sort == key and tabla.dir == 'desc' %}asc{% else %}desc{% endif %}">
+              {{ label }}{% if tabla.sort == key %} {% if tabla.dir == 'desc' %}▼{% else %}▲{% endif %}{% endif %}
+            </a>
+          </th>
+          {% endfor %}
+          <th colspan="3" class="group-header">Contra personas</th>
+          <th colspan="3" class="group-header">Contra la máquina</th>
+          <th rowspan="2">
+            <a class="sort-link{% if tabla.sort == 'last_report_at' %} active{% endif %}"
+               href="?q={{ tabla.q|urlencode }}&sort=last_report_at&dir={% if tabla.sort == 'last_report_at' and tabla.dir == 'desc' %}asc{% else %}desc{% endif %}">
+              Estado{% if tabla.sort == 'last_report_at' %} {% if tabla.dir == 'desc' %}▼{% else %}▲{% endif %}{% endif %}
+            </a>
+          </th>
+        </tr>
+        <tr>
+          {% for key, label in columnas_vs %}
+          <th class="sub-header">
+            <a class="sort-link{% if tabla.sort == key %} active{% endif %}"
+               href="?q={{ tabla.q|urlencode }}&sort={{ key }}&dir={% if tabla.sort == key and tabla.dir == 'desc' %}asc{% else %}desc{% endif %}">
+              {{ label }}{% if tabla.sort == key %} {% if tabla.dir == 'desc' %}▼{% else %}▲{% endif %}{% endif %}
+            </a>
+          </th>
+          {% endfor %}
+          {% for key, label in columnas_cpu %}
+          <th class="sub-header">
+            <a class="sort-link{% if tabla.sort == key %} active{% endif %}"
+               href="?q={{ tabla.q|urlencode }}&sort={{ key }}&dir={% if tabla.sort == key and tabla.dir == 'desc' %}asc{% else %}desc{% endif %}">
+              {{ label }}{% if tabla.sort == key %} {% if tabla.dir == 'desc' %}▼{% else %}▲{% endif %}{% endif %}
+            </a>
+          </th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody id="players-tbody">
+        {% for j in tabla.jugadores %}
+        <tr>
+          <td>
+            <a href="{{ j.url }}" class="alias-link">{{ j.alias }}</a>
+            {% if j.alias != j.chef_code %}
+            <span class="chef-id-sub">{{ j.chef_code }}</span>
+            {% endif %}
+          </td>
+          <td>{{ j.level }}</td>
+          <td>{{ j.day }}</td>
+          <td>{{ j.play_time_fmt }}</td>
+          <td>{{ j.money_earned_fmt }}</td>
+          <td>{{ j.money_spent_fmt }}</td>
+          <td>{{ j.money_now_fmt }}</td>
+          <td>{{ j.vs_wins }}</td>
+          <td>{{ j.vs_losses }}</td>
+          <td>{{ j.vs_draws }}</td>
+          <td>{{ j.vs_cpu_wins }}</td>
+          <td>{{ j.vs_cpu_losses }}</td>
+          <td>{{ j.vs_cpu_draws }}</td>
+          <td>
+            <span class="status-pill {% if j.jugando %}online{% endif %}" title="{{ j.last_activity_full }}">{{ j.estado }}</span>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="14" class="empty-cell">Todavía no hay chefs jugando</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="players-cards" id="players-cards" aria-label="Jugadores en fichas">
+    {% for j in tabla.jugadores %}
+    <article class="player-card">
+      <div class="player-card-head">
+        <div>
+          <a href="{{ j.url }}" class="alias-link">{{ j.alias }}</a>
+          {% if j.alias != j.chef_code %}
+          <span class="chef-id-sub">{{ j.chef_code }}</span>
+          {% endif %}
+        </div>
+        <span class="status-pill {% if j.jugando %}online{% endif %}" title="{{ j.last_activity_full }}">{{ j.estado }}</span>
+      </div>
+      <dl class="player-card-grid">
+        <div><dt>Nivel / Día</dt><dd>N{{ j.level }} · D{{ j.day }}</dd></div>
+        <div><dt>Tiempo</dt><dd>{{ j.play_time_fmt }}</dd></div>
+        <div><dt>Ganada</dt><dd>{{ j.money_earned_fmt }}</dd></div>
+        <div><dt>Gastada</dt><dd>{{ j.money_spent_fmt }}</dd></div>
+        <div><dt>Actual</dt><dd>{{ j.money_now_fmt }}</dd></div>
+        <div><dt>Contra personas</dt><dd>{{ j.vs_wins }} G / {{ j.vs_losses }} P / {{ j.vs_draws }} E</dd></div>
+        <div><dt>Contra la máquina</dt><dd>{{ j.vs_cpu_wins }} G / {{ j.vs_cpu_losses }} P / {{ j.vs_cpu_draws }} E</dd></div>
+      </dl>
+    </article>
+    {% empty %}
+    <p class="empty-cell">Todavía no hay chefs jugando</p>
+    {% endfor %}
+  </div>
+
+  <div class="pagination" id="pagination-bar">
+    <span>Página <strong id="page-num">{{ tabla.page }}</strong> de <strong id="page-total">{{ tabla.num_pages }}</strong></span>
+    <div class="page-actions">
+      {% if tabla.has_previous %}
+      <a class="btn btn-secondary" href="?q={{ tabla.q|urlencode }}&sort={{ tabla.sort }}&dir={{ tabla.dir }}&page={{ tabla.previous_page }}">Anterior</a>
+      {% endif %}
+      {% if tabla.has_next %}
+      <a class="btn btn-secondary" href="?q={{ tabla.q|urlencode }}&sort={{ tabla.sort }}&dir={{ tabla.dir }}&page={{ tabla.next_page }}">Siguiente</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <details class="daily-details">
+    <summary>Ver detalle por día</summary>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Chefs activos</th>
+            <th>Plata ganada</th>
+            <th>Plata gastada</th>
+          </tr>
+        </thead>
+        <tbody id="daily-tbody">
+          {% for d in serie.dias %}
+          <tr>
+            <td>{{ d.fecha }}</td>
+            <td>{{ d.activos }}</td>
+            <td>{{ d.ganada_fmt }}</td>
+            <td>{{ d.gastada_fmt }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'panel/panel.js' %}"></script>
+{% endblock %}

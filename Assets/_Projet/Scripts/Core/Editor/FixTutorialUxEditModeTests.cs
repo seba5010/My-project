@@ -11,9 +11,9 @@ using VillaDelChef.Core;
 namespace VillaDelChef.EditorTests
 {
     /// <summary>
-    /// Pruebas EditMode para FIX_TUTORIAL_UX:
-    /// - TutorialManager avanza el paso ServeCustomer al cobrar a cualquier cliente (satisfecho o no).
-    /// - Textos móviles/claros en HarvestFirstCrop (sin huerto) y ServeCustomer.
+    /// Pruebas EditMode para FIX_TUTORIAL_UX (adaptadas al tutorial de 10 pasos):
+    /// - TutorialManager avanza a ComprarIngredientes al cobrar a un cliente satisfecho en pasos de servicio.
+    /// - Textos claros en ComprarIngredientes, RetirarPlato, ServeCustomer y CobrarCuenta.
     /// - Doble confirmación en el salto del prólogo (botón/mando/teclado) sin romper SkipIntro() directo.
     /// </summary>
     [Category("VDC_FIX_TUTORIAL_UX")]
@@ -21,14 +21,17 @@ namespace VillaDelChef.EditorTests
     {
         private readonly List<GameObject> spawnedObjects = new List<GameObject>();
         private TutorialManager previousTutorialManager;
+        private PhoneUIController previousPhoneController;
         private bool previousSimulateMobile;
 
         [SetUp]
         public void SetUp()
         {
             previousTutorialManager = TutorialManager.Instance;
+            previousPhoneController = PhoneUIController.Instance;
             previousSimulateMobile = MobileTouchControlsUI.simulateMobileInEditor;
             SetTutorialManagerInstance(null);
+            SetStaticField(typeof(PhoneUIController), "active", null);
         }
 
         [TearDown]
@@ -42,85 +45,109 @@ namespace VillaDelChef.EditorTests
             }
             spawnedObjects.Clear();
             SetTutorialManagerInstance(previousTutorialManager);
+            SetStaticField(typeof(PhoneUIController), "active", previousPhoneController);
         }
 
         [Test]
-        public void ShouldAdvanceAfterPaidService_OnlyWhenServeCustomerActiveAndSatisfied()
+        public void ShouldAdvanceAfterPaidService_OnlyWhenServiceStepActiveAndSatisfied()
         {
             Assert.IsTrue(
+                TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.CobrarCuenta, active: true, satisfied: true),
+                "Un cliente satisfecho en paso de servicio debe avanzar el tutorial.");
+            Assert.IsTrue(
                 TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.ServeCustomer, active: true, satisfied: true),
-                "Un cliente satisfecho debe avanzar el tutorial.");
+                "Un cliente satisfecho en ServeCustomer debe avanzar el tutorial.");
 
             Assert.IsFalse(
-                TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.ServeCustomer, active: true, satisfied: false),
+                TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.CobrarCuenta, active: true, satisfied: false),
                 "Un cliente no satisfecho no debe avanzar el tutorial (regla original).");
         }
 
         [Test]
-        public void ShouldAdvanceAfterPaidService_DoesNotAdvance_WhenNotServeCustomerOrInactive()
+        public void ShouldAdvanceAfterPaidService_DoesNotAdvance_WhenOutsideServiceStepsOrInactive()
         {
             Assert.IsFalse(
-                TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.CookFirstDish, active: true, satisfied: true));
+                TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.Bienvenida, active: true, satisfied: true));
             Assert.IsFalse(
-                TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.ServeCustomer, active: false, satisfied: true));
+                TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.Moverse, active: true, satisfied: true));
+            Assert.IsFalse(
+                TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.ComprarIngredientes, active: true, satisfied: true));
+            Assert.IsFalse(
+                TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.ExplainQuestsAndFinish, active: true, satisfied: true));
+            Assert.IsFalse(
+                TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.CobrarCuenta, active: false, satisfied: true));
             Assert.IsFalse(
                 TutorialManager.ShouldAdvanceAfterPaidService(TutorialStep.Completed, active: true, satisfied: true));
         }
 
         [Test]
-        public void HandleCustomerServed_DoesNotAdvanceServeCustomer_WhenUnsatisfied()
+        public void HandleCustomerServed_DoesNotAdvanceServiceStep_WhenUnsatisfied()
         {
             var tm = CreateTutorialManager();
             tm.isTutorialActive = true;
-            tm.currentStep = TutorialStep.ServeCustomer;
+            tm.currentStep = TutorialStep.CobrarCuenta;
 
             InvokePrivate(tm, "HandleCustomerServed", new object[] { null, false });
 
-            Assert.AreEqual(TutorialStep.ServeCustomer, tm.currentStep,
-                "Un cliente no satisfecho no debe avanzar el paso ServeCustomer.");
+            Assert.AreEqual(TutorialStep.CobrarCuenta, tm.currentStep,
+                "Un cliente no satisfecho no debe avanzar el paso de servicio.");
         }
 
         [Test]
-        public void HandleCustomerServed_AdvancesServeCustomer_WhenSatisfied()
+        public void HandleCustomerServed_AdvancesToComprarIngredientes_WhenSatisfied()
         {
             var tm = CreateTutorialManager();
             tm.isTutorialActive = true;
-            tm.currentStep = TutorialStep.ServeCustomer;
+            tm.currentStep = TutorialStep.CobrarCuenta;
 
             InvokePrivate(tm, "HandleCustomerServed", new object[] { null, true });
 
-            Assert.AreEqual(TutorialStep.ExplainMarketAndFarming, tm.currentStep,
-                "Un cliente satisfecho debe avanzar el paso ServeCustomer.");
+            Assert.AreEqual(TutorialStep.ComprarIngredientes, tm.currentStep,
+                "Un cliente satisfecho debe avanzar a ComprarIngredientes.");
         }
 
         [Test]
-        public void HarvestStepMessage_WithoutCrops_PointsToPhoneTabAndShopApp()
+        public void ComprarIngredientesMessage_PointsToPhoneAndShopDirecto()
         {
-            string msg = TutorialManager.GetHarvestStepMessage(cropsExpansionUnlocked: false);
+            var tm = CreateTutorialManager();
+            var phoneGo = TrackGO(new GameObject("Test_Phone_UX"));
+            var phone = phoneGo.AddComponent<PhoneUIController>();
+            SetStaticField(typeof(PhoneUIController), "active", phone);
 
-            StringAssert.Contains("pestaña de la esquina inferior derecha", msg.ToLowerInvariant());
-            StringAssert.Contains("app tienda", msg.ToLowerInvariant());
-            StringAssert.Contains("teléfono", msg.ToLowerInvariant());
-            StringAssert.Contains("Directo", msg);
-            StringAssert.Contains("Paquete", msg);
+            SetPrivateField(phone, "opened", false);
+            string closedMsg = tm.GetMessageForStep(TutorialStep.ComprarIngredientes);
+            StringAssert.Contains("teléfono", closedMsg.ToLowerInvariant());
+
+            SetPrivateField(phone, "opened", true);
+            SetPrivateField(phone, "currentView", PhoneUIController.View.Inicio);
+            string homeMsg = tm.GetMessageForStep(TutorialStep.ComprarIngredientes);
+            StringAssert.Contains("tienda", homeMsg.ToLowerInvariant());
+
+            SetPrivateField(phone, "currentView", PhoneUIController.View.Tienda);
+            string shopMsg = tm.GetMessageForStep(TutorialStep.ComprarIngredientes);
+            StringAssert.Contains("Directo", shopMsg);
+            StringAssert.Contains("al instante", shopMsg);
         }
 
         [Test]
-        public void ServeCustomerMessage_TellsPlayerToWithdrawAndChargeHappyCustomer()
+        public void ServeAndChargeMessages_ExplainServingAndBillingClearly()
         {
             var tm = CreateTutorialManager();
             tm.isTutorialActive = true;
-            tm.currentStep = TutorialStep.ServeCustomer;
 
             MobileTouchControlsUI.simulateMobileInEditor = true;
-            string mobileMsg = tm.GetMessageForStep(TutorialStep.ServeCustomer);
+            string mobileServe = tm.GetMessageForStep(TutorialStep.ServeCustomer);
+            string mobileBill = tm.GetMessageForStep(TutorialStep.CobrarCuenta);
             MobileTouchControlsUI.simulateMobileInEditor = false;
-            string pcMsg = tm.GetMessageForStep(TutorialStep.ServeCustomer);
+            string pcServe = tm.GetMessageForStep(TutorialStep.ServeCustomer);
+            string pcBill = tm.GetMessageForStep(TutorialStep.CobrarCuenta);
 
-            StringAssert.Contains("retirar", mobileMsg.ToLowerInvariant());
-            StringAssert.Contains("cobra al cliente contento", mobileMsg.ToLowerInvariant());
-            StringAssert.Contains("retirar", pcMsg.ToLowerInvariant());
-            StringAssert.Contains("cobra al cliente contento", pcMsg.ToLowerInvariant());
+            StringAssert.Contains("lleva el plato", mobileServe.ToLowerInvariant());
+            StringAssert.Contains("servirle", mobileServe.ToLowerInvariant());
+            StringAssert.Contains("lleva el plato", pcServe.ToLowerInvariant());
+            StringAssert.Contains("servirle", pcServe.ToLowerInvariant());
+            StringAssert.Contains("cuenta", mobileBill.ToLowerInvariant());
+            StringAssert.Contains("cuenta", pcBill.ToLowerInvariant());
         }
 
         [Test]
@@ -250,6 +277,12 @@ namespace VillaDelChef.EditorTests
             typeof(TutorialManager)
                 .GetProperty("Instance", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
                 ?.SetValue(null, instance);
+        }
+
+        private static void SetStaticField(System.Type type, string fieldName, object value)
+        {
+            FieldInfo field = type.GetField(fieldName, BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
+            field?.SetValue(null, value);
         }
 
         private static object GetPrivateField(object target, string fieldName)

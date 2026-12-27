@@ -1,0 +1,200 @@
+{
+  "id": "farmacia_cataplasma",
+  "nombre": "Farmacia La Cataplasma",
+  "anchoPx": 512,
+  "altoPx": 384,
+  "fondo": "Interiores/farmacia_cataplasma_fondo",
+  "entradaX": 256,
+  "entradaY": 34,
+  "salida": {
+    "x": 230,
+    "y": 0,
+    "ancho": 52,
+    "alto": 14
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 278,
+      "ancho": 512,
+      "alto": 106
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 384
+    },
+    {
+      "x": 504,
+      "y": 0,
+      "ancho": 8,
+      "alto": 384
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 228,
+      "alto": 18
+    },
+    {
+      "x": 284,
+      "y": 0,
+      "ancho": 228,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/farmacia_cataplasma_meson",
+      "x": 122,
+      "pieY": 172,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 270,
+        "alto": 28
+      }
+    },
+    {
+      "sprite": "Interiores/farmacia_cataplasma_estante_a",
+      "x": 14,
+      "pieY": 208,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 98,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/farmacia_cataplasma_estante_b",
+      "x": 398,
+      "pieY": 208,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 98,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/farmacia_cataplasma_gondola_a",
+      "x": 62,
+      "pieY": 98,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 104,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/farmacia_cataplasma_gondola_b",
+      "x": 196,
+      "pieY": 98,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 104,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/farmacia_cataplasma_gondola_a",
+      "x": 330,
+      "pieY": 98,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 104,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/farmacia_cataplasma_gondola_b",
+      "x": 62,
+      "pieY": 32,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 104,
+        "alto": 30
+      }
+    },
+    {
+      "sprite": "Interiores/farmacia_cataplasma_balanza",
+      "x": 452,
+      "pieY": 134,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 33,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/farmacia_cataplasma_banca",
+      "x": 368,
+      "pieY": 28,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 70,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/farmacia_cataplasma_verde",
+      "x": 14,
+      "pieY": 170,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/farmacia_cataplasma_verde",
+      "x": 462,
+      "pieY": 18,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "recepcionista",
+      "x": 330,
+      "pieY": 206,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "caja",
+      "x": 374,
+      "y": 158,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Saque número y tome asiento. Aquí se atiende con calma."
+    }
+  ]
+}

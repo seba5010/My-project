@@ -47,6 +47,18 @@ namespace VillaDelChef.Economy
         /// </summary>
         public const int MicroFareMiradorVicunaClp = 1000;
 
+        /// <summary>Tarifa fija por viaje en taxi amarillo pedido por teléfono.</summary>
+        public const int TarifaTaxiClp = 3000;
+
+        /// <summary>Tarifa fija por viaje en colectivo negro por las calles de Vicuña.</summary>
+        public const int TarifaColectivoClp = 1000;
+
+        /// <summary>Tarifa fija por pasaje de bus interurbano desde el Terminal de Vicuña.</summary>
+        public const int TarifaBusInterurbanoClp = 3500;
+
+        /// <summary>Tarifa fija por viaje en colectivo interurbano desde el Terminal de Vicuña.</summary>
+        public const int TarifaColectivoInterurbanoClp = 5000;
+
         /// <summary>
         /// Retorna la tarifa en CLP para un viaje rápido entre paraderos de micro/colectivo en Vicuña.
         /// </summary>

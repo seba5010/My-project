@@ -1,0 +1,212 @@
+{
+  "id": "hostal_cieloraso_living",
+  "nombre": "Hostal Cielo Raso: el living",
+  "anchoPx": 512,
+  "altoPx": 424,
+  "fondo": "Interiores/hostal_cieloraso_living_fondo",
+  "entradaX": 256,
+  "entradaY": 46,
+  "salida": {
+    "x": 0,
+    "y": 424,
+    "ancho": 0,
+    "alto": 0
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 284,
+      "ancho": 512,
+      "alto": 140
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 424
+    },
+    {
+      "x": 504,
+      "y": 0,
+      "ancho": 8,
+      "alto": 424
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 228,
+      "alto": 18
+    },
+    {
+      "x": 284,
+      "y": 0,
+      "ancho": 228,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/hostal_cieloraso_living_sofa",
+      "x": 174,
+      "pieY": 184,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 150,
+        "alto": 22
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_living_mesa",
+      "x": 218,
+      "pieY": 128,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 20,
+        "y": 0,
+        "ancho": 37,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_living_puf",
+      "x": 164,
+      "pieY": 116,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 33,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_living_puf",
+      "x": 298,
+      "pieY": 114,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 9,
+        "y": 0,
+        "ancho": 33,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_living_butaca",
+      "x": 40,
+      "pieY": 148,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 12,
+        "y": 0,
+        "ancho": 53,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_living_butaca",
+      "x": 392,
+      "pieY": 148,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 12,
+        "y": 0,
+        "ancho": 53,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_living_cinta",
+      "x": 12,
+      "pieY": 232,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_living_monstera",
+      "x": 418,
+      "pieY": 40,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 34,
+        "y": 0,
+        "ancho": 24,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_living_baul",
+      "x": 30,
+      "pieY": 48,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 58,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_living_cinta",
+      "x": 446,
+      "pieY": 228,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 21,
+        "alto": 8
+      }
+    }
+  ],
+  "personas": [],
+  "puntos": [
+    {
+      "id": "living",
+      "x": 256,
+      "y": 108,
+      "radio": 40,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "El living de los pufs. El que se sienta acá pierde la noción del tiempo."
+    },
+    {
+      "id": "balcon",
+      "x": 244,
+      "y": 266,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Desde el balcón se ve la araucaria y se huele el cloro de la piscina."
+    },
+    {
+      "id": "baul",
+      "x": 62,
+      "y": 40,
+      "radio": 34,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Un baúl de viaje lleno de guías, mapas y calcetines perdidos."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "puerta",
+      "x": 256,
+      "y": 24,
+      "radio": 26,
+      "destino": "hostal_cieloraso_p2",
+      "destinoPaso": "living",
+      "texto": "Salir al pasillo",
+      "llegadaX": 256,
+      "llegadaY": 52
+    }
+  ]
+}

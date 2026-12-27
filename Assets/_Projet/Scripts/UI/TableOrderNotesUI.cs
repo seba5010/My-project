@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using VillaDelChef.Core;
 using VillaDelChef.PlayerInput;
@@ -27,6 +28,9 @@ namespace VillaDelChef.UI
         public Sprite woodClipSprite;
         public Sprite paperSlipSprite;
 
+        [Header("Visibilidad")]
+        public CanvasGroup canvasGroup;
+
         private sealed class Slip
         {
             public GameObject root;
@@ -44,6 +48,16 @@ namespace VillaDelChef.UI
         private float lastUpdateTime = 0f;
         private float topOffset = 90f;
         private bool eventsRegistered;
+        private bool hiddenInCity;
+
+        /// <summary>
+        /// Indica si la tarjeta de comandas debe mostrarse en la escena dada.
+        /// En escenas de ciudad (05_Vicuna, Ciudad_Base) se oculta completa.
+        /// </summary>
+        public static bool DebeMostrarse(string escena)
+        {
+            return !VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(escena);
+        }
 
         // R28.4 / regla 22: piso tipográfico legible en móvil y geometría de ficha
         // calculada para que el texto de 14 pt nunca se trunque.
@@ -97,6 +111,8 @@ namespace VillaDelChef.UI
 
         private void Update()
         {
+            if (hiddenInCity) return;
+
             // Actualización periódica ligera (cada 0.4s) para barras de paciencia y estado
             if (Time.time - lastUpdateTime > 0.4f)
             {
@@ -110,6 +126,8 @@ namespace VillaDelChef.UI
             if (eventsRegistered) return;
             OrderBoardService.OnOrdersChanged += HandleOrdersChanged;
             GameEvents.OnOrderTaken += HandleOrderTaken;
+            SceneManager.activeSceneChanged += HandleActiveSceneChanged;
+            SceneManager.sceneLoaded += HandleSceneLoaded;
             eventsRegistered = true;
         }
 
@@ -118,7 +136,39 @@ namespace VillaDelChef.UI
             if (!eventsRegistered) return;
             OrderBoardService.OnOrdersChanged -= HandleOrdersChanged;
             GameEvents.OnOrderTaken -= HandleOrderTaken;
+            SceneManager.activeSceneChanged -= HandleActiveSceneChanged;
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
             eventsRegistered = false;
+        }
+
+        private void HandleActiveSceneChanged(Scene previousScene, Scene nextScene)
+        {
+            if (this == null) { UnregisterEvents(); return; }
+            ActualizarVisibilidadPorEscena();
+            if (!hiddenInCity) RefreshNotes();
+        }
+
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (this == null) { UnregisterEvents(); return; }
+            ActualizarVisibilidadPorEscena();
+            if (!hiddenInCity) RefreshNotes();
+        }
+
+        public void ActualizarVisibilidadPorEscena()
+        {
+            bool visible = DebeMostrarse(SceneManager.GetActiveScene().name);
+            hiddenInCity = !visible;
+
+            if (canvasGroup == null)
+            {
+                canvasGroup = GetComponent<CanvasGroup>();
+                if (canvasGroup == null) canvasGroup = gameObject.AddComponent<CanvasGroup>();
+            }
+
+            canvasGroup.alpha = visible ? 1f : 0f;
+            canvasGroup.interactable = visible;
+            canvasGroup.blocksRaycasts = visible;
         }
 
         private void HandleOrdersChanged()
@@ -150,9 +200,15 @@ namespace VillaDelChef.UI
         {
             if (rootRect == null) rootRect = GetComponent<RectTransform>();
             if (rootRect == null) rootRect = gameObject.AddComponent<RectTransform>();
+            if (canvasGroup == null)
+            {
+                canvasGroup = GetComponent<CanvasGroup>();
+                if (canvasGroup == null) canvasGroup = gameObject.AddComponent<CanvasGroup>();
+            }
 
             // Anclar a la esquina superior derecha del HUD, bajo la barra de reloj/monedas
             ApplyResponsiveLayout(topOffset);
+            ActualizarVisibilidadPorEscena();
 
             // Cabecera: Tablilla de madera con clip
             Transform headerTrans = transform.Find("ComandaHeader");

@@ -1,0 +1,13 @@
+{% extends "panel/base.html" %}
+{% block title %}Acceso denegado — Villa del Chef{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="card auth-card">
+    <h1>Acceso denegado</h1>
+    <div class="alert alert-error" role="alert">{{ mensaje }}</div>
+    <p class="muted">Solo usuarios activos con rol de administrador pueden ver esta sección.</p>
+    <a class="btn btn-secondary" href="{% url 'panel:entrar' %}">Ir a entrar</a>
+  </div>
+</section>
+{% endblock %}

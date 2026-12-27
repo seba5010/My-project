@@ -1,0 +1,11 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no uses git, no borres archivos, no abras Unity, no edites imagenes ni sus .meta.
+TAREA PASTILLAS_229: botones y barras invisibles en el telefono (PhoneUIController*.cs).
+Falla vista en el juego compilado: en Ajustes los botones Normal/Grande y Encendida/Apagada no tienen fondo. El elegido queda con letras blancas sobre blanco, o sea invisible.
+Causa: usan pillActiveSprite y pillInactiveSprite (ui_phone_pill_active_9slice y ui_phone_pill_inactive_9slice). Esos dibujos de 64x64 tienen 12 px transparentes arriba y abajo y borde de 16 px a 32 PPU: en un boton de 40 de alto el borde se aprieta y casi todo lo que se ve es el margen transparente.
+1. Usa en su lugar la mascara blanca redondeada compartida que ya existe en PhoneUIController.cs (la que se describe como mascara blanca compartida, sin margenes transparentes, y que ya usan los botones que si se ven, como Volver al Inicio del Telefono). Aplicala en CreateSettingsToggleButton (Apps.cs, cerca de la linea 815).
+2. Revisa los demas usos de pillActiveSprite y pillInactiveSprite y corrige los que tengan la misma falla: Milagros.cs cerca de 227, Missions.cs cerca de 524, PhoneUIController.cs cerca de 3450 (insignia) y 3680 (relleno de barra; ojo con el ancho en 0 por ciento, que no debe verse nada). Si despues nadie usa esos campos, quita las variables pero NO borres los archivos.
+3. El elegido: fondo EmeraldGreen, texto blanco con la marca de visto. El otro: fondo claro con borde visible y texto oscuro. Contraste minimo 4.5 a 1. Alto minimo tactil de 44.
+4. Si la letra no trae el signo de visto, usa otra forma simple que si este en la fuente.
+5. En Ajustes agrega margen interior a los titulos y textos de las tarjetas para que no queden pegados al borde izquierdo (hoy parten encima del borde redondeado).
+6. Pruebas EditMode en un archivo nuevo AjustesTelefonoEditModeTests.cs: abre Ajustes, verifica que los cuatro botones tienen Image con sprite sin margen transparente (o la mascara compartida), color de fondo distinto al de la tarjeta, contraste minimo 4.5 a 1 entre texto y fondo, y que tocar cada boton cambia el valor y la marca. Repite el contraste para los filtros de Misiones.
+Usa las convenciones de EmpateVsEditModeTests.cs. Agrega tu entrada en la bitacora y lista los archivos tocados.

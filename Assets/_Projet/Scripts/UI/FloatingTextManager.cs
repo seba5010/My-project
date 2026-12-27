@@ -176,8 +176,12 @@ namespace VillaDelChef.UI
 
             Vector2 half = FloatingText.MeasureHalf(text);
             Vector3 spawnPos = new Vector3(worldPosition.x, worldPosition.y + 0.3f, 0f);
-            spawnPos = Customers.CustomerSpeechPanel.KeepInView(Camera.main, spawnPos, half, spawnPos);
-            spawnPos = ResolveNonOverlappingPosition(spawnPos, half);
+            // El texto sube mientras se ve: se deja ese espacio para que no termine detrás de la barra superior.
+            Vector3 rise = Vector3.up * FloatingText.RiseFor(text);
+            spawnPos = Customers.CustomerSpeechPanel.AvoidPanels(Camera.main, spawnPos, half);
+            Vector3 topmost = Customers.CustomerSpeechPanel.KeepInView(Camera.main, spawnPos + rise, half, spawnPos) - rise;
+            spawnPos = Customers.CustomerSpeechPanel.KeepInView(Camera.main, new Vector3(topmost.x, Mathf.Min(spawnPos.y, topmost.y), spawnPos.z), half, spawnPos);
+            spawnPos = ResolveNonOverlappingPosition(spawnPos, half, rise.y);
             GameObject obj = null;
 
             if (ObjectPoolManager.Instance != null)
@@ -221,6 +225,25 @@ namespace VillaDelChef.UI
             }
         }
 
+        /// <summary>Un cliente empezó a hablar: los avisos que quedarían encima de su globo bajan juntos.</summary>
+        public void MakeRoomForSpeech(Vector3 centre, Vector2 halfPanel)
+        {
+            float bottom = centre.y - halfPanel.y, top = centre.y + halfPanel.y, drop = 0f;
+            foreach (FloatingText ft in activeTexts)
+            {
+                if (!SharesColumn(ft, centre.x, halfPanel.x)) continue;
+                float y = ft.transform.position.y, reach = y + ft.RemainingRise + ft.HalfSize.y;
+                if (y - ft.HalfSize.y < top && reach > bottom) drop = Mathf.Max(drop, reach - bottom + 0.05f);
+            }
+            if (drop <= 0f) return;
+            foreach (FloatingText ft in activeTexts)
+                if (SharesColumn(ft, centre.x, halfPanel.x) && ft.transform.position.y - ft.HalfSize.y < top)
+                    ft.transform.position += Vector3.down * drop;
+        }
+
+        private static bool SharesColumn(FloatingText ft, float x, float halfWidth) =>
+            ft != null && ft.gameObject.activeInHierarchy && Mathf.Abs(ft.transform.position.x - x) < halfWidth + ft.HalfSize.x;
+
         private void PruneInactiveTexts()
         {
             for (int i = activeTexts.Count - 1; i >= 0; i--)
@@ -232,12 +255,16 @@ namespace VillaDelChef.UI
             }
         }
 
-        private Vector3 ResolveNonOverlappingPosition(Vector3 basePos, Vector2 half)
+        private Vector3 ResolveNonOverlappingPosition(Vector3 basePos, Vector2 half, float rise)
         {
-            Vector3 candidate = basePos;
-            for (int step = 0; step < 8; step++)
+            // Se busca el lugar libre más cercano: arriba, abajo, más arriba… sin tapar otro aviso ni lo que dice un cliente.
+            for (int step = 0; step < 16; step++)
             {
-                bool overlaps = false;
+                Vector3 candidate = basePos + Vector3.up * (StackVerticalStep * ((step + 1) / 2) * (step % 2 == 1 ? 1 : -1));
+                Vector3 top = candidate + Vector3.up * rise;
+                if (step > 0 && (Customers.CustomerSpeechPanel.KeepInView(Camera.main, top, half, basePos).y < top.y - 0.01f ||
+                    Customers.CustomerSpeechPanel.KeepInView(Camera.main, candidate, half, basePos).y > candidate.y + 0.01f)) continue;
+                bool overlaps = Customers.CustomerSpeechPanel.CoversSpeech(candidate, half, rise);
                 for (int i = 0; i < activeTexts.Count; i++)
                 {
                     FloatingText other = activeTexts[i];
@@ -251,10 +278,9 @@ namespace VillaDelChef.UI
                     }
                 }
 
-                if (!overlaps) break;
-                candidate.y += StackVerticalStep;
+                if (!overlaps) return candidate;
             }
-            return candidate;
+            return basePos;
         }
 
         public void ShowGold(int amount, Vector3 position)

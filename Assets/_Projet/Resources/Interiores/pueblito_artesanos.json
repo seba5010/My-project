@@ -1,0 +1,764 @@
+{
+  "id": "pueblito_artesanos",
+  "nombre": "Pueblito de los Artesanos",
+  "anchoPx": 1024,
+  "altoPx": 944,
+  "fondo": "Interiores/pueblito_artesanos_fondo",
+  "entradaX": 512,
+  "entradaY": 36,
+  "salida": {
+    "x": 486,
+    "y": 0,
+    "ancho": 52,
+    "alto": 14
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 790,
+      "ancho": 1024,
+      "alto": 154
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 944
+    },
+    {
+      "x": 1016,
+      "y": 0,
+      "ancho": 8,
+      "alto": 944
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 480,
+      "alto": 18
+    },
+    {
+      "x": 544,
+      "y": 0,
+      "ancho": 480,
+      "alto": 18
+    },
+    {
+      "x": 30,
+      "y": 622,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 233,
+      "y": 622,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 272,
+      "y": 622,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 475,
+      "y": 622,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 540,
+      "y": 622,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 743,
+      "y": 622,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 782,
+      "y": 622,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 985,
+      "y": 622,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 30,
+      "y": 368,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 233,
+      "y": 368,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 782,
+      "y": 368,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 985,
+      "y": 368,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 30,
+      "y": 114,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 233,
+      "y": 114,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 782,
+      "y": 114,
+      "ancho": 8,
+      "alto": 42
+    },
+    {
+      "x": 985,
+      "y": 114,
+      "ancho": 8,
+      "alto": 42
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/pueblito_artesanos_telar_fondo",
+      "x": 22,
+      "pieY": 660,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 212,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_telar_meson",
+      "x": 22,
+      "pieY": 614,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 220,
+        "alto": 34
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_greda_fondo",
+      "x": 264,
+      "pieY": 660,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 212,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_greda_meson",
+      "x": 264,
+      "pieY": 614,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 220,
+        "alto": 34
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_vidrio_fondo",
+      "x": 532,
+      "pieY": 660,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 212,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_vidrio_meson",
+      "x": 532,
+      "pieY": 614,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 220,
+        "alto": 34
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_piedras_fondo",
+      "x": 774,
+      "pieY": 660,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 212,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_piedras_meson",
+      "x": 774,
+      "pieY": 614,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 220,
+        "alto": 34
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_cuero_fondo",
+      "x": 22,
+      "pieY": 406,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 212,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_cuero_meson",
+      "x": 22,
+      "pieY": 360,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 220,
+        "alto": 34
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_madera_fondo",
+      "x": 774,
+      "pieY": 406,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 212,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_madera_meson",
+      "x": 774,
+      "pieY": 360,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 220,
+        "alto": 34
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_frutos_fondo",
+      "x": 22,
+      "pieY": 152,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 212,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_frutos_meson",
+      "x": 22,
+      "pieY": 106,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 220,
+        "alto": 34
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_macrame_fondo",
+      "x": 774,
+      "pieY": 152,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 212,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_macrame_meson",
+      "x": 774,
+      "pieY": 106,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 220,
+        "alto": 34
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_arbol",
+      "x": 407,
+      "pieY": 340,
+      "desdePieSprite": 10,
+      "colisionador": {
+        "x": 32,
+        "y": 0,
+        "ancho": 147,
+        "alto": 34
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_banca",
+      "x": 284,
+      "pieY": 254,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 97,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_banca",
+      "x": 632,
+      "pieY": 254,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 97,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_muestra",
+      "x": 286,
+      "pieY": 464,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 67,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_mesita",
+      "x": 654,
+      "pieY": 474,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 62,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_silla_este",
+      "x": 626,
+      "pieY": 474,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 26,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_silla_oeste",
+      "x": 716,
+      "pieY": 474,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 26,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_mesita",
+      "x": 300,
+      "pieY": 94,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 62,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_silla_este",
+      "x": 272,
+      "pieY": 94,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 26,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_silla_oeste",
+      "x": 362,
+      "pieY": 94,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 7,
+        "y": 0,
+        "ancho": 26,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_muestra",
+      "x": 650,
+      "pieY": 94,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 67,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_maceta",
+      "x": 490,
+      "pieY": 694,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_maceta",
+      "x": 254,
+      "pieY": 352,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_maceta",
+      "x": 734,
+      "pieY": 352,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_maceta",
+      "x": 418,
+      "pieY": 44,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_maceta",
+      "x": 566,
+      "pieY": 44,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_verde",
+      "x": 256,
+      "pieY": 84,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_verde",
+      "x": 734,
+      "pieY": 94,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_verde",
+      "x": 400,
+      "pieY": 224,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_verde",
+      "x": 588,
+      "pieY": 224,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_cactus",
+      "x": 410,
+      "pieY": 474,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 10,
+        "y": 0,
+        "ancho": 25,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_cactus",
+      "x": 572,
+      "pieY": 474,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 10,
+        "y": 0,
+        "ancho": 25,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_parra0",
+      "x": 4,
+      "pieY": 862,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_parra1",
+      "x": 122,
+      "pieY": 856,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_parra0",
+      "x": 692,
+      "pieY": 862,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_parra1",
+      "x": 810,
+      "pieY": 856,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_movil",
+      "x": 250,
+      "pieY": 800,
+      "desdePieSprite": 2,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/pueblito_artesanos_movil",
+      "x": 732,
+      "pieY": 800,
+      "desdePieSprite": 2,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "artesana",
+      "x": 378,
+      "pieY": 659,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "telar",
+      "x": 136,
+      "y": 600,
+      "radio": 38,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Cada manta me toma tres semanas. Toque la lana, es de verdad."
+    },
+    {
+      "id": "greda",
+      "x": 378,
+      "y": 600,
+      "radio": 38,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Ollas de greda para el pastel de choclo. Se curan con leche."
+    },
+    {
+      "id": "vidrio",
+      "x": 646,
+      "y": 600,
+      "radio": 38,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Era una botella botada. Ahora es un florero, y usted lo va a querer."
+    },
+    {
+      "id": "piedras",
+      "x": 888,
+      "y": 600,
+      "radio": 38,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Piedras azules sacadas del cerro. La suerte no viene incluida."
+    },
+    {
+      "id": "cuero",
+      "x": 136,
+      "y": 346,
+      "radio": 38,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Esta cartera le va a durar más que el celular."
+    },
+    {
+      "id": "madera",
+      "x": 888,
+      "y": 346,
+      "radio": 38,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "La llamita la tallé mirando a la de mi vecino. Salió con la misma cara."
+    },
+    {
+      "id": "frutos",
+      "x": 136,
+      "y": 92,
+      "radio": 38,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Pruebe una pasa. Una. Le estoy contando."
+    },
+    {
+      "id": "macrame",
+      "x": 888,
+      "y": 92,
+      "radio": 38,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Son puros nudos. Lo difícil es saber cuándo parar."
+    },
+    {
+      "id": "arbol",
+      "x": 512,
+      "y": 318,
+      "radio": 40,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Un pimiento viejo. A su sombra se han cerrado casi todos los tratos del pueblo."
+    }
+  ]
+}

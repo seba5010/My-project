@@ -1,0 +1,263 @@
+{
+  "id": "liceo_p2",
+  "nombre": "Liceo El Despertar: segundo piso",
+  "anchoPx": 1088,
+  "altoPx": 432,
+  "fondo": "Interiores/liceo_p2_fondo",
+  "entradaX": 1019,
+  "entradaY": 238,
+  "salida": {
+    "x": 0,
+    "y": 432,
+    "ancho": 0,
+    "alto": 0
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 276,
+      "ancho": 1088,
+      "alto": 156
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 1088,
+      "alto": 176
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 432
+    },
+    {
+      "x": 1080,
+      "y": 0,
+      "ancho": 8,
+      "alto": 432
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/liceo_p2_baranda",
+      "x": 8,
+      "pieY": 168,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 1072,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_p2_pilar",
+      "x": 40,
+      "pieY": 166,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 10,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_p2_pilar",
+      "x": 206,
+      "pieY": 166,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 10,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_p2_pilar",
+      "x": 372,
+      "pieY": 166,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 10,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_p2_pilar",
+      "x": 538,
+      "pieY": 166,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 10,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_p2_pilar",
+      "x": 704,
+      "pieY": 166,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 10,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_p2_pilar",
+      "x": 870,
+      "pieY": 166,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 10,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_p2_banca",
+      "x": 124,
+      "pieY": 260,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 84,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_p2_banca",
+      "x": 456,
+      "pieY": 260,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 84,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_p2_basureros",
+      "x": 806,
+      "pieY": 256,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 52,
+        "alto": 8
+      }
+    }
+  ],
+  "personas": [],
+  "puntos": [
+    {
+      "id": "mural",
+      "x": 206,
+      "y": 242,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "La ola la pintó el tercero medio. El sol, el cuarto. La mancha, nadie sabe."
+    },
+    {
+      "id": "baranda",
+      "x": 470,
+      "y": 184,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Desde aquí se ve todo el patio. También quién llega tarde."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "sala1",
+      "x": 91,
+      "y": 268,
+      "radio": 26,
+      "destino": "liceo_sala",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la sala 1",
+      "llegadaX": 91,
+      "llegadaY": 246
+    },
+    {
+      "id": "sala2",
+      "x": 257,
+      "y": 268,
+      "radio": 26,
+      "destino": "liceo_sala",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la sala 2",
+      "llegadaX": 257,
+      "llegadaY": 246
+    },
+    {
+      "id": "sala3",
+      "x": 423,
+      "y": 268,
+      "radio": 26,
+      "destino": "liceo_sala",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la sala 3",
+      "llegadaX": 423,
+      "llegadaY": 246
+    },
+    {
+      "id": "sala4",
+      "x": 589,
+      "y": 268,
+      "radio": 26,
+      "destino": "liceo_sala",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la sala 4",
+      "llegadaX": 589,
+      "llegadaY": 246
+    },
+    {
+      "id": "sala5",
+      "x": 755,
+      "y": 268,
+      "radio": 26,
+      "destino": "liceo_sala",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la sala 5",
+      "llegadaX": 755,
+      "llegadaY": 246
+    },
+    {
+      "id": "sala6",
+      "x": 921,
+      "y": 268,
+      "radio": 26,
+      "destino": "liceo_sala",
+      "destinoPaso": "puerta",
+      "texto": "Entrar a la sala 6",
+      "llegadaX": 921,
+      "llegadaY": 246
+    },
+    {
+      "id": "escala",
+      "x": 1019,
+      "y": 268,
+      "radio": 30,
+      "destino": "liceo_despertar",
+      "destinoPaso": "escala",
+      "texto": "Bajar al patio",
+      "llegadaX": 1019,
+      "llegadaY": 242
+    }
+  ]
+}

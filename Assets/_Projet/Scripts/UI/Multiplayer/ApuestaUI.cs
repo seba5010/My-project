@@ -48,7 +48,8 @@ namespace VillaDelChef.UI.Multiplayer
             Activa = ui;
             ui._red = red;
             ui._desde = Time.unscaledTime;
-            ui._trato = new ApuestaVs(EconomyManager.Instance != null ? EconomyManager.Instance.Coins : 0);
+            int monedas = EconomyManager.Instance != null ? EconomyManager.Instance.Coins : 0;
+            ui._trato = new ApuestaVs(monedas);
             red.OnSessionEnded += Cerrar;
             ui.Dibujar(miNombre, miPersonaje, miTraje, rival);
             ui.Avisar();
@@ -115,11 +116,13 @@ namespace VillaDelChef.UI.Multiplayer
             Junta3UI.Estirar(fondo.rectTransform);
             Junta3UI.Imagen("Cocina", raiz, VsPiezas.Una("fondo_cocina"), new Color(0.42f, 0.36f, 0.40f), new Vector2(0f, -40f), new Vector2(3200f, 1520f));
 
-            Junta3UI.Contorno(Junta3UI.Texto("Titulo", raiz, "¿CUÁNTO APUESTAN?", 84, Dorado, new Vector2(0f, 440f), new Vector2(1500f, 120f)), 6f);
+            Junta3UI.Contorno(Junta3UI.Texto("Titulo", raiz, "¿CUÁNTO APUESTAN?", 80, Dorado, new Vector2(0f, 456f), new Vector2(1500f, 96f)), 6f);
+            string nombreModo = NombreModoVs(_red != null ? _red.ModoVs : ModoVs.Completo);
+            Junta3UI.Contorno(Junta3UI.Texto("Modo", raiz, "Modo: " + nombreModo, 34, Crema, new Vector2(0f, 386f), new Vector2(900f, 46f)), 3f);
             _estadoYo = Puesto(raiz, -1, miNombre, miPersonaje, miTraje);
             _estadoOtro = Puesto(raiz, 1, rival.Nombre, rival.Personaje, Junta3UI.TrajeDeChef(rival.Traje));
 
-            _cartel = Junta3UI.Imagen("Pozo", raiz, VsPiezas.Una("cartel_combo"), Color.white, new Vector2(0f, 255f), new Vector2(780f, 306f)).rectTransform;
+            _cartel = Junta3UI.Imagen("Pozo", raiz, VsPiezas.Una("cartel_combo"), Color.white, new Vector2(0f, 232f), new Vector2(780f, 306f)).rectTransform;
             var moneda = DineroChileno.Bolsa;
             Junta3UI.Imagen("Moneda", _cartel, moneda, moneda != null ? Color.white : Color.clear, new Vector2(-255f, -42f), new Vector2(110f, 110f)).preserveAspect = true;
             _pozo = Junta3UI.Texto("Monto", _cartel, "", 66, Color.white, new Vector2(45f, -42f), new Vector2(520f, 100f));
@@ -147,6 +150,16 @@ namespace VillaDelChef.UI.Multiplayer
             Junta3UI.Contorno(_aviso, 3f);
             Junta3UI.Boton("Salir", raiz, "SALIR", "danger", new Vector2(0f, -446f), new Vector2(240f, 76f), () => _red.DisconnectSession());
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(listo.gameObject);
+        }
+
+        private static string NombreModoVs(ModoVs modo)
+        {
+            switch (modo)
+            {
+                case ModoVs.SoloConecta3: return "Solo Conecta 3";
+                case ModoVs.SoloPelea: return "Pura Pelea";
+                default: return "Duelo Completo";
+            }
         }
 
         private static Text Puesto(RectTransform raiz, int lado, string nombre, string id, CharacterOutfit traje)

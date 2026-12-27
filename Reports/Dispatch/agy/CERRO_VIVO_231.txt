@@ -1,0 +1,33 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no uses git, no borres archivos, no abras Unity, no edites imagenes ni sus .meta. No toques SaveData.cs, SaveManager.cs, QuestSO.cs ni formulas. Otro agente esta trabajando ahora en RestaurantExpansionRoom y en el milagro: no toques esos archivos.
+
+TAREA CERRO_VIVO_231: el escenario EL CERRO de la pelea (Chef VS Chef) pasa a estar animado, de noche o de dia.
+Archivos: Assets/_Projet/Scripts/Network/Modes/EscenarioPelea.cs, Assets/_Projet/Scripts/UI/Multiplayer/Junta3UI.Efectos.cs (clase ArenaPelea, metodo Escenario), Junta3UI.Combate.cs, Junta3UI.cs, Core/QaLaunchOptions.cs. Pon lo nuevo en un archivo propio: Assets/_Projet/Scripts/UI/Multiplayer/CieloCerro.cs.
+
+DIBUJOS YA LISTOS en Resources/UI/VS (usa VsPiezas.Una y VsPiezas.Tira, ancho de cuadro entre parentesis):
+- cerro_noche_cielo y cerro_dia_cielo: 1600x330, solo el cielo, va pegado arriba.
+- cerro_noche_frente y cerro_dia_frente: 1600x760, todo lo demas, con el cielo transparente.
+- fx_lunas (102): 4 cuadros: 0 media luna creciente, 1 luna llena, 2 media luna menguante, 3 luna roja.
+- fx_sol (138): 2 cuadros que alternan el destello.
+- fx_nubes_dia y fx_nubes_noche (330): 3 nubes distintas cada una.
+- fx_estrella (27): 4 cuadros de titileo. fx_fugaz (192): 6 cuadros de estrella fugaz que cae hacia la derecha. fx_condor (108): 4 cuadros de vuelo.
+El fondo se pinta al doble: pixel (px,py) del dibujo, contado desde arriba a la izquierda, queda en la interfaz en x = px*2-1600, y = 720-py*2. Los tamanos tambien van al doble (la luna mide 204x204). Respeta ese 2 exacto para que los pixeles queden parejos.
+
+ORDEN DE CAPAS dentro de mundo, de atras adelante: cielo, estrellas, luna o sol, fugaces, nubes, condor, frente, y despues lo que ya existe (publico, penumbra, chefs). Todo con raycastTarget false.
+
+RONDA: la luna cambia segun el numero de ronda que se esta jugando (el mismo numero que ve el jugador): 1 creciente, 2 llena, 3 menguante, desempate o ronda 4 luna roja. Sirve para Pura pelea (asaltos 1, 2, 3 y desempate) y para Duelo completo (la pelea es la ronda 3 o la 4). Lugar del centro de la luna en pixeles del dibujo: ronda 1 (860,104), ronda 2 (980,84), ronda 3 (1110,104), ronda 4 (980,84). Si el escenario no se vuelve a crear entre asaltos, agrega un metodo para cambiar la ronda con un cruce suave de 0,6 s. En la luna roja pon encima del cielo un tinte rojo muy suave (alfa 0,10) y una aureola con VsEfectos.Brillo.
+De dia no hay luna: el sol se mueve igual por ronda: 1 (300,125), 2 (860,66), 3 (1330,125), 4 (1330,140) con un tinte naranja suave en el cielo (alfa 0,14).
+
+DIA O NOCHE: funcion pura EscenarioPelea.EsDeDia(int semilla), determinista y con mezcla propia distinta a la de Elegir, para que los dos jugadores de una sala vean lo mismo. Mitad y mitad aproximadamente entre las semillas que dan Cerro. No consumas numeros de ningun System.Random existente. Para pruebas: argumento -qaCielo dia|noche en QaLaunchOptions (igual que -qaEscenario).
+
+ANIMACION, con Time.unscaledDeltaTime porque el juego esta con timeScale 0:
+- Noche: unas 46 estrellas en lugares fijos sacados de la semilla visual, entre py 6 y py 170, la mayoria usando solo el cuadro 0, y unas 10 titilando a ritmos distintos. Ninguna a menos de 75 px del centro de la luna. Una estrella fugaz cada 3 a 7 segundos, con origen al azar en px 60 a 1350 y py 25 a 90, seis cuadros en unos 0,45 s mientras avanza unos 60 px hacia abajo a la derecha. Tres nubes que cruzan muy lento (4 a 8 px por segundo) y vuelven a entrar por el otro lado.
+- Las dos luces de las antenas (px,py 1127,220 y 1169,244) laten en rojo con VsEfectos.Brillo pequeno, una vez cada 1,6 s, solo de noche. Las velas del pedestal (px 540 a 732, py 430 a 445) con un brillo calido que tiembla apenas, solo de noche.
+- Dia: tres o cuatro nubes a 6 a 12 px por segundo, el sol alterna sus 2 cuadros cada 0,5 s y un condor cruza el cielo de lado a lado cada 12 a 20 segundos entre py 60 y 130, planeando (cambia de cuadro cada 0,28 s, invertido con escala -1 cuando va hacia la izquierda).
+- El azar de la animacion es solo visual: usa un System.Random propio, nunca el de la partida.
+
+RENDIMIENTO EN CELULAR: crea todos los objetos una sola vez y reusalos (nada de crear y destruir en cada fugaz), sin reservar memoria por cuadro, y una sola corutina o un componente con Update. Todo se destruye con el mundo.
+SEGURIDAD: si falta algun dibujo, usa el fondo_cerro de siempre y no dejes cuadros blancos. Los otros escenarios (cocina, comedor, plaza) quedan exactamente igual. TintePublico del Cerro: de dia usa un color mas claro, parecido al de la Plaza.
+MUESTRA: mira Reports/Dispatch/arte/escenarios/cerro_v3/muestra.png para ver como debe quedar.
+
+PRUEBAS en Assets/_Projet/Scripts/Core/Editor/CieloCerroEditModeTests.cs: existen los 11 dibujos con sus cuadros; que luna toca por ronda (1,2,3,4 y valores fuera de rango); EsDeDia determinista y repartido entre 35 y 65 por ciento; Elegir no cambio para una lista de semillas; al crear el cielo hay un solo juego de objetos y avanzar el tiempo no crea mas hijos; otros escenarios no crean cielo.
+Al terminar responde en espanol: archivos cambiados, que hiciste y que no pudiste comprobar.

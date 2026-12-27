@@ -79,6 +79,51 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void FloatingText_NeverCoversWhatACustomerSays()
+        {
+            var bubble = Track(new GameObject("AvisosTest_Globo"));
+            bubble.transform.position = new Vector3(500f, 500f, 0f); // lejos de la cámara: solo cuenta el globo
+            var panel = VillaDelChef.Customers.CustomerSpeechPanel.For(bubble);
+            panel.Show("Las buenas historias se cuentan entre amigos.", 0, 10);
+            typeof(VillaDelChef.Customers.CustomerSpeechPanel).GetMethod("OnEnable", InstanceFlags).Invoke(panel, null);
+            try
+            {
+                var manager = Track(new GameObject("AvisosTest_Textos")).AddComponent<FloatingTextManager>();
+                Vector2 half = FloatingText.MeasureHalf("Tarjeta: $6.493");
+                float rise = FloatingText.RiseFor("Tarjeta: $6.493");
+                Vector3 customer = bubble.transform.position;
+                Assert.IsTrue(VillaDelChef.Customers.CustomerSpeechPanel.CoversSpeech(customer, half, rise));
+                var place = typeof(FloatingTextManager).GetMethod("ResolveNonOverlappingPosition", InstanceFlags);
+                var free = (Vector3)place.Invoke(manager, new object[] { customer, half, rise });
+                Assert.IsFalse(VillaDelChef.Customers.CustomerSpeechPanel.CoversSpeech(free, half, rise), "El aviso tapó el globo en " + free);
+                Assert.Less(Mathf.Abs(free.y - customer.y), 4f, "El aviso se fue demasiado lejos.");
+            }
+            finally
+            {
+                typeof(VillaDelChef.Customers.CustomerSpeechPanel).GetMethod("OnDisable", InstanceFlags).Invoke(panel, null);
+            }
+        }
+
+        [Test]
+        public void SpeechBubble_PushesDownNoticesAlreadyOnScreen()
+        {
+            var manager = Track(new GameObject("AvisosTest_Textos")).AddComponent<FloatingTextManager>();
+            manager.Show("+$140 por tu atención", new Vector3(500f, 500f, 0f), Color.green);
+            var texts = GetInstanceField<System.Collections.Generic.List<FloatingText>>(manager, "activeTexts");
+            Assert.AreEqual(1, texts.Count);
+            FloatingText notice = texts[0];
+            var speech = notice.transform.position + Vector3.up * 0.4f;
+            var half = new Vector2(1.5f, 0.4f);
+
+            manager.MakeRoomForSpeech(speech, half);
+
+            Assert.Less(notice.transform.position.y + notice.RemainingRise + notice.HalfSize.y, speech.y - half.y, "El aviso pasa por encima del globo.");
+            Vector3 settled = notice.transform.position;
+            manager.MakeRoomForSpeech(speech, half);
+            Assert.AreEqual(settled, notice.transform.position, "Si ya no estorba, no se mueve más.");
+        }
+
+        [Test]
         public void HUDNotification_QueuesConsecutiveMessages_CapsQueue_AndDisablesRaycasts()
         {
             var canvasGo = Track(new GameObject("AvisosTest_HUDCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler)));

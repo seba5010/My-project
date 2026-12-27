@@ -1,0 +1,15 @@
+Eres un revisor de textos del juego Villa del Chef (Unity). Responde en español.
+PROHIBIDO: git, borrar, mover o renombrar archivos, instalar, ejecutar Unity o scripts, abrir archivos .unity, .png, .meta, y leer o tocar estas carpetas: Assets/_Projet/Resources/NarrativeV8, Assets/_Drop, _Drop_Archive, cualquier Respaldo_PC, villa_chef_api, Library. No toques QuestSO.cs, SaveData.cs, SaveManager.cs, nada de Scripts/UI/Multiplayer, Scripts/Network ni Scripts/Managers (otro agente trabaja ahí).
+
+OBJETIVO: que en los textos que ve el jugador no aparezcan nombres reales de marcas, tiendas, restaurantes, hoteles, bancos, farmacias, colegios privados ni empresas. Se reemplazan por nombres inventados, con gracia chilena, que no se parezcan a la marca real ni a otra marca conocida.
+
+Archivos que SI puedes editar:
+1. Assets/_Projet/Resources/Urban/Vicuna2026/city_map.json: solo el valor de name de los lugares VIC-0xx que son negocios privados (VIC-010 a VIC-029, VIC-035 a VIC-039, VIC-041 a VIC-045 y otros si corresponde). Conserva el tipo de local (Heladería, Farmacia, Hotel) y cambia la parte de la marca. En esos lugares quita también la calle y el número de la dirección del local real si está dentro del name. NO cambies id, category, coordenadas, calles, ni lugares públicos (Torre Bauer, Municipalidad, iglesia, museos, plaza, bomberos, Registro Civil, terminal, teatro municipal, liceo público).
+2. El Hotel Terral pasa a llamarse Hotel Viento Tibio en todo texto visible: Assets/_Projet/Resources/Characters/amelia.asset, Assets/_Projet/Resources/DialogueModifiers/dialogue_mod_amelia.asset, Assets/_Projet/Resources/Quests/story_13_amelia.asset, y las mismas frases en Assets/_Projet/Scripts/Core/Editor/MerchantCharacterSOGenerator.cs y Assets/_Projet/Scripts/Core/Editor/StoryQuestGenerator.cs. No cambies questID, nombres de archivo, m_Name ni el nombre de la persona.
+3. Busca en Assets/_Projet/Resources (archivos .asset, .json y .txt permitidos) y en textos entre comillas de Assets/_Projet/Scripts cualquier otra marca real (bebidas, comida, bancos, tiendas, ropa, telefonía, redes sociales, videojuegos). Corrige solo si es un texto visible y es claramente una marca; si dudas, anótalo y no lo cambies.
+
+NO son marcas y no se tocan: nombres de los personajes, seba5010, code_seba5010, Banco Patito, CTM, Villa del Chef, Radio Elqui, platos y productos típicos (completo, merkén, pisco), calles, y los servicios de música que el juego usa de verdad y debe nombrar en los créditos (Audius, ccMixter, Openverse, itunes.apple.com). Tampoco ids, claves, rutas, nombres de clases, nombres de GameObject ni comentarios.
+
+Mantén el formato exacto de cada archivo (escapes como \xED en los .asset, comillas, sangría y codificación UTF-8 sin marca). Si una prueba en Assets/_Projet/Scripts/Core/Editor compara un texto que cambiaste, actualiza esa prueba.
+
+ENTREGA: escribe Reports/Dispatch/dsh/NOMBRES_222_informe.md con una tabla archivo, antes, después; y otra tabla de dudas que no tocaste (incluye los nombres reales que solo están dentro de escenas o dibujos si los conoces por el código). Termina con un resumen corto.

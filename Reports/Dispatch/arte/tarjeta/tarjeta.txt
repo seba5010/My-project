@@ -1,0 +1,15 @@
+AUTORIZADO generar imagenes y usar Python con Pillow; no preguntes ni esperes confirmacion. Prohibido git, instalar programas, borrar archivos, abrir Unity y modificar cualquier archivo que ya exista. Escribe SOLO dentro de Reports/Dispatch/arte/tarjeta (ruta relativa al proyecto D:/escritorio/juego creado/My project). Responde en espanol simple.
+
+TAREA: dibujar la tarjeta de credito CTM del Banco Patito, un banco inventado y gracioso del juego Villa del Chef (restaurante chileno en pixel art). Es un chiste del dueno del juego: la tarjeta se ve elegante y seria, pero el banco tiene un patito de goma.
+
+Mira el estilo de los billetes del juego en Assets/_Projet/Resources/UI/Dinero y de los iconos en Assets/_Projet/Resources/UI/Icons y Phone: la tarjeta tiene que verse de la misma familia: pixel art detallado, bordes nitidos, volumen, brillos y 5 o mas tonos por material. Nada plano, borroso ni 3D fotografico.
+
+ENTREGA (PNG RGBA, esquinas redondeadas transparentes, sin borde blanco):
+1) tarjeta_ctm.png, 640x400, frente de la tarjeta, vista de frente y recta, sin sombra ni fondo. Fondo de la tarjeta azul noche casi negro con un relieve sutil de plumas y olas, y canto dorado fino. Arriba a la izquierda el patito de goma amarillo con un lentecito de sol y al lado el texto BANCO PATITO. Al centro, protagonista, las tres letras CTM enormes, en relieve dorado con brillo. Chip dorado con sus contactos a la izquierda, bajo el logo, y las ondas de pago sin contacto. Abajo a la izquierda el numero inventado 5010 **** **** 0000 en letra de pixel clara, y debajo un espacio liso de unos 330x36 px donde el juego escribira el nombre del chef (dejalo vacio). Abajo a la derecha un sello holografico con forma de huella de pato en colores tornasol. No uses ni imites logos de marcas reales de tarjetas.
+2) tarjeta_ctm_reverso.png, 640x400: banda magnetica, franja de firma vacia, un recuadro para tres numeros con 000 y el patito chico de espaldas.
+3) tarjeta_ctm_icono.png, 96x64: version simplificada y legible en chico (patito y CTM).
+4) logo_banco_patito.png, 128x128, fondo transparente: el patito de goma amarillo con lentes de sol dentro de una moneda dorada.
+5) lamina_tarjeta.png, 1280x860: los cuatro dibujos sobre madera de mesa oscura, con la tarjeta grande un poco inclinada y su sombra, para mostrarsela al dueno.
+
+TEXTOS EXACTOS: CTM y BANCO PATITO, en mayusculas, sin errores. Dibuja las letras por codigo con forma de pixel si la imagen generada las deja mal: tienen que quedar perfectas y parejas. Guarda las imagenes intermedias en fuentes y el script arma_tarjeta.py.
+Antes de terminar abre los cinco archivos y revisa letras, medidas, transparencia y bordes; corrige lo que falle.

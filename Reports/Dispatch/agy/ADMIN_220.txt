@@ -1,0 +1,41 @@
+MUY IMPORTANTE: tienes la consola PROHIBIDA (no ejecutes comandos, ni git, ni Unity, ni python, ni cargo, ni instales nada). Solo lees y escribes archivos. No borres archivos. No toques nada dentro de Assets/. Trabaja solo dentro de villa_chef_api/. Otro agente trabaja en Assets al mismo tiempo. Responde en español.
+
+TAREA ADMIN_220: página de administrador y estadísticas en el servidor Django + Rust de Villa del Chef.
+
+Lee primero: villa_chef_api/README_BACKEND.md, villa_chef_api/villa_chef_api/settings.py, urls.py, y las apps accounts, matches, progress, web, telemetry y salas_rs/src completas. Sigue su estilo (español, comentarios breves).
+
+PARTE 1. Empates y modos en las partidas VS
+Contrato nuevo del mensaje de resultado (compatible con el viejo): {t:result, mine:[...], theirs:[...], won:bool, draw:bool opcional (falso si falta), mode:texto opcional (completo si falta; valores completo, conecta3, pelea)}.
+Reglas en salas_rs/src/salas.rs:
+- Los dos equipos deben mandar lo mismo cruzado: mine de uno = theirs del otro, mismo mode, mismo draw. Si draw es verdadero, won debe ser falso en los dos. Si draw es falso, won debe ser distinto entre los dos.
+- completo: exactamente 2 números por lado, como hoy. draw solo vale si las rondas de tablero quedaron iguales (ventaja 0). Si no quedaron iguales gana quien tiene ventaja, como hoy. Mínimo de tiempo como hoy.
+- conecta3: 2 o 3 números de ventas por lado, mismo largo en los dos. Gana quien tiene más rondas (regla del 5 por ciento); si quedan iguales en rondas y los totales se diferencian en más de 5 por ciento, gana quien vendió más en total; si quedan iguales en rondas y los totales se diferencian en 5 por ciento o menos, puede ganar cualquiera (hubo ronda 4 de desempate) o puede ser draw. Mínimo de tiempo: 150 segundos también.
+- pelea: exactamente 1 número por lado, los asaltos ganados, entre 0 y 2. Si no hay draw, gana quien tiene más asaltos o, si son iguales, cualquiera (hubo asalto de desempate). draw solo si son iguales. Mínimo de tiempo: 20 segundos.
+- El resultado que sale a Python agrega modo y empate. Actualiza lib.rs, sus tipos y las pruebas de Rust existentes, y agrega pruebas para empate y cada modo.
+En matches: Match recibe el campo mode (completo por defecto) y MatchPlayer el campo draw (falso por defecto). Escribe la migración a mano, completa y correcta, siguiendo la numeración que ya existe. record_for devuelve wins, losses y draws contando todos los modos como hoy se cuentan, pero el ranking público y el récord que se manda en el mensaje final cuentan SOLO el modo completo; los empates no son derrotas. El mensaje final agrega draws. Actualiza vistas y pruebas.
+
+PARTE 2. Estadísticas de cada jugador
+App nueva stats (con apps.py, models.py, migrations/0001_initial.py, urls.py, views.py, admin.py, tests.py, __init__.py), agregada a INSTALLED_APPS y a urls.py bajo api/v1/.
+- PlayerStats, una fila por usuario: play_seconds, money_earned, money_spent, money_now, level, xp, day, customers_served, dishes_cooked, vs_cpu_wins, vs_cpu_losses, vs_cpu_draws, character_id, client_version, platform, last_report_at, created_at. Usa enteros grandes positivos para plata y segundos.
+- DailyActivity, una fila por usuario y fecha: play_seconds, money_earned, money_spent, sessions. Única por usuario y fecha.
+- POST /api/v1/stats con JWT y límite de velocidad propio (12 por minuto por usuario). El cliente manda los TOTALES acumulados de su partida más session_id. El servidor calcula la diferencia con el total anterior y la suma al día de hoy; si el total bajó (partida nueva u otro equipo) la diferencia es el total nuevo solo si cambió session_id, y si no es 0. Cuenta una sesión nueva cuando cambia session_id. Rechaza negativos y números fuera de rango con 400 y un mensaje claro. El tiempo sumado nunca puede ser mayor que el tiempo real pasado desde el último reporte más 120 segundos (en el primer reporte se acepta el total). Usa transacción y select_for_update.
+- El borrado de cuenta que ya existe debe borrar también estas filas (CASCADE) y agrega prueba.
+
+PARTE 3. La página del administrador
+App nueva panel, con plantillas y archivos propios, en la ruta /panel/.
+- Solo entra quien tiene rol de administrador: usuario activo que es superusuario, o que es staff y está en el grupo Administradores. Una migración de datos crea el grupo Administradores. Página propia de entrada /panel/entrar/ y salida por POST /panel/salir/ con el sistema de sesiones y CSRF de Django. A quien no es administrador se le responde 403 con un mensaje claro, y a quien no ha entrado se le manda a entrar. Limita los intentos de entrada fallidos: 5 en 15 minutos por usuario y dirección, usando el cache de Django, con mensaje.
+- El correo de los jugadores no se muestra nunca. Se muestra el alias (display_name o Chef-0001).
+- Portada con tarjetas: chefs registrados, jugando ahora (reportaron en los últimos 5 minutos), activos hoy, activos en 7 días, tiempo total jugado, plata ganada, plata gastada, peleas y partidas VS (ganadas y perdidas salen del total de partidas con ganador; empatadas aparte).
+- Dos gráficos de los últimos 14 días hechos con SVG propio, sin bibliotecas: chefs activos por día en barras, y plata ganada contra gastada por día en líneas con dos colores que se distingan bien y leyenda. Cada punto o barra muestra su dato al pasar el mouse y también hay una tabla con los mismos datos.
+- Tabla de jugadores: alias, nivel, día del juego, tiempo jugado, plata ganada, plata gastada, plata actual, VS ganadas, perdidas y empatadas por internet, las mismas contra la máquina, última actividad y estado (jugando ahora o hace cuánto). Buscar por alias, ordenar por cualquier columna y páginas de 50. Haz la búsqueda y el orden en el servidor, con lista cerrada de columnas permitidas y sin una consulta por fila.
+- Al tocar un jugador: su ficha /panel/jugador/ID/ con lo mismo, su actividad por día de los últimos 30 días, su historial de niveles (app progress) y sus últimas 20 partidas VS con fecha, modo, rival, resultado y si hubo desempate.
+- Se actualiza sola cada 10 segundos sin recargar: endpoint JSON /panel/datos/ con la misma protección, llamado desde un archivo JavaScript propio; se pausa si la pestaña está escondida y muestra la hora de la última actualización y un aviso si se perdió la conexión. Escribe los textos con textContent, nunca innerHTML con datos de jugadores.
+- Plata en pesos chilenos con puntos ($ 12.345), tiempos como 3 h 20 min, fechas en hora de Chile (America/Santiago) y día/mes.
+- Diseño cuidado que combine con la portada pública (madera, crema, terracota, oliva), legible en teléfono y en computador, con tabla que se desliza de lado en pantallas chicas, estados vacíos claros (Todavía no hay chefs jugando) y contraste suficiente. NO uses servicios externos: nada de CDN, ni fuentes de internet, ni analíticas. CSS y JS como archivos estáticos propios.
+- Cabeceras: Cache-Control no-store y X-Robots-Tag noindex en todo /panel/.
+- Comando de administración python manage.py hacer_administrador NOMBRE que marca a un usuario existente como staff y lo mete al grupo. No crea contraseñas ni las escribe en ningún archivo.
+- Pruebas: sin entrar, sin rol, con rol, datos JSON, búsqueda, orden inválido, límite de intentos, que no aparezcan correos y número acotado de consultas con 60 jugadores.
+
+PARTE 4. Documenta en README_BACKEND.md lo nuevo: contrato de resultado, POST /stats, cómo crear el primer administrador (createsuperuser) y la dirección /panel/.
+
+No cambies el formato ni las rutas que el juego ya usa. No escribas claves ni datos personales. Al final entrega la lista de archivos nuevos y cambiados y las dudas que queden.

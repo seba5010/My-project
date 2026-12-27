@@ -58,6 +58,7 @@ namespace VillaDelChef.Network
 
         public NetworkRole Role { get; private set; } = NetworkRole.None;
         public MultiplayerGameMode ActiveMode { get; private set; } = MultiplayerGameMode.SinglePlayer;
+        public ModoVs ModoVs { get; set; } = ModoVs.Completo;
         public bool IsConnected => Role != NetworkRole.None && (_server != null && _server.IsRunning || _client != null && _client.IsConnected || _online != null && _online.HayRival);
         public bool EsOnline => _online != null;
         /// <summary>Código de la sala por internet; vacío si no hay.</summary>
@@ -71,6 +72,8 @@ namespace VillaDelChef.Network
         public event Action<string> OnOnlineError;
         /// <summary>El servidor guardó la partida: ganadas y perdidas en total.</summary>
         public event Action<int, int> OnOnlineRecord;
+        /// <summary>El servidor guardó la partida: ganadas, perdidas y empatadas en total.</summary>
+        public event Action<int, int, int> OnOnlineRecordConEmpates;
 
         [Header("Prefabs & References")]
         [SerializeField] private RemoteChefActor remoteChefPrefab;
@@ -133,7 +136,9 @@ namespace VillaDelChef.Network
 
         public bool HostSession(string roomName, MultiplayerGameMode mode, int port = 7777)
         {
+            var modoVs = ModoVs;
             DisconnectSession();
+            ModoVs = modoVs;
 
             _server = new P2PNetworkServer();
             _server.OnClientConnected += HandleServerClientConnected;
@@ -199,7 +204,9 @@ namespace VillaDelChef.Network
         /// <summary>Abre una sala por internet. El código llega en OnOnlineRoomCreated.</summary>
         public void HostOnline(MultiplayerGameMode mode)
         {
+            var modoVs = ModoVs;
             AbrirOnline();
+            ModoVs = modoVs;
             Role = NetworkRole.Host;
             ActiveMode = mode;
             PrepararControladores();
@@ -237,6 +244,7 @@ namespace VillaDelChef.Network
             };
             online.Cerrado += () => { if (_online == online) TerminarOnline(null); };
             online.RecordRecibido += (ganadas, perdidas) => { if (_online == online) OnOnlineRecord?.Invoke(ganadas, perdidas); };
+            online.RecordConEmpatesRecibido += (ganadas, perdidas, empatadas) => { if (_online == online) OnOnlineRecordConEmpates?.Invoke(ganadas, perdidas, empatadas); };
             online.Fallo += texto => { if (_online == online) TerminarOnline(texto); };
         }
 
@@ -263,6 +271,13 @@ namespace VillaDelChef.Network
 
         /// <summary>Guarda en el servidor el final de un VS por internet. Por Wi-Fi no hace nada.</summary>
         public void ReportarResultadoVs(int[] misVentas, int[] susVentas, bool gane) => _online?.EnviarResultado(misVentas, susVentas, gane);
+
+        /// <summary>Guarda en el servidor el final de un VS por internet indicando modo y si hubo empate.</summary>
+        public void ReportarResultadoVs(int[] misVentas, int[] susVentas, bool gane, bool empate, ModoVs modo)
+        {
+            string nombreModo = modo == ModoVs.SoloConecta3 ? "conecta3" : modo == ModoVs.SoloPelea ? "pelea" : "completo";
+            _online?.EnviarResultado(misVentas, susVentas, gane, empate, nombreModo);
+        }
 
         private static string NombreLocal()
         {
@@ -303,6 +318,7 @@ namespace VillaDelChef.Network
 
             Role = NetworkRole.None;
             ActiveMode = MultiplayerGameMode.SinglePlayer;
+            ModoVs = ModoVs.Completo;
 
             OnSessionEnded?.Invoke();
         }
@@ -376,6 +392,7 @@ namespace VillaDelChef.Network
                 characterId = save != null ? save.selectedPlayerCharacterID : "camilo",
                 outfit = Characters.PlayerController.ResolveSavedOutfit(save).ToString(),
                 gameMode = ActiveMode.ToString(),
+                vsMode = (int)ModoVs,
                 protocolVersion = 1
             };
 
@@ -403,6 +420,8 @@ namespace VillaDelChef.Network
                     if (handshake != null)
                     {
                         _remoto = handshake;
+                        if (Role == NetworkRole.Client && ActiveMode == MultiplayerGameMode.ChefVsChef)
+                            ModoVs = ParseModoVs(handshake.vsMode);
                         OnRemoteChefKnown?.Invoke();
                         if (ActiveMode != MultiplayerGameMode.ChefVsChef) SpawnOrUpdateRemoteChef(handshake.playerName, handshake.characterId, handshake.outfit);
                         else if (Application.isPlaying) AbrirApuesta();
@@ -414,6 +433,7 @@ namespace VillaDelChef.Network
                     var inicio = packet.GetPayload<ChefVsChefStartPayload>();
                     if (inicio != null && ActiveMode == MultiplayerGameMode.ChefVsChef && Role == NetworkRole.Client)
                     {
+                        ModoVs = ParseModoVs(inicio.vsMode);
                         // Solo se juega por lo que este jugador aceptó en pantalla.
                         if (inicio.bet == 0 || (ApuestaUI.Activa != null && ApuestaUI.Activa.Vale(inicio.bet))) AbrirVs(inicio.seed, inicio.bet);
                         else TerminarOnline("No se pusieron de acuerdo en la apuesta.");
@@ -432,6 +452,10 @@ namespace VillaDelChef.Network
                     if (Junta3UI.Activa != null) Junta3UI.Activa.GolpeRival(packet.GetPayload<ChefVsChefPunchPayload>());
                     break;
 
+                case NetworkPacketType.ChefVsChefTieVote:
+                    if (Junta3UI.Activa != null) Junta3UI.Activa.VotoEmpateRival(packet.GetPayload<ChefVsChefTieVotePayload>());
+                    break;
+
                 case NetworkPacketType.PlayerTransformSync:
                     var transformPayload = packet.GetPayload<TransformSyncPayload>();
                     if (transformPayload != null && _spawnedRemoteChef != null)
@@ -442,7 +466,10 @@ namespace VillaDelChef.Network
 
                 case NetworkPacketType.ChefVsChefScoreSync:
                     var cvcPayload = packet.GetPayload<ChefVsChefPayload>();
-                    if (ChefVsChefController.Instance is var chefVsChefControllerRef2 && chefVsChefControllerRef2 != null) chefVsChefControllerRef2.ApplyOpponentScoreSync(cvcPayload);
+                    if (cvcPayload != null && cvcPayload.round == 4 && Junta3UI.Activa != null)
+                        Junta3UI.Activa.SincronizarRonda4(cvcPayload);
+                    else if (ChefVsChefController.Instance is var chefVsChefControllerRef2 && chefVsChefControllerRef2 != null)
+                        chefVsChefControllerRef2.ApplyOpponentScoreSync(cvcPayload);
                     break;
 
                 case NetworkPacketType.RecipeTradeOffer:
@@ -479,8 +506,11 @@ namespace VillaDelChef.Network
         {
             int semilla = UnityEngine.Random.Range(1, int.MaxValue);
             if (!AbrirVs(semilla, apuesta)) return;
-            SendPacket(new NetworkPacket(NetworkPacketType.ChefVsChefStart, "Local", new ChefVsChefStartPayload { seed = semilla, bet = apuesta }));
+            SendPacket(new NetworkPacket(NetworkPacketType.ChefVsChefStart, "Local", new ChefVsChefStartPayload { seed = semilla, bet = apuesta, vsMode = (int)ModoVs }));
         }
+
+        private static ModoVs ParseModoVs(int raw) =>
+            Enum.IsDefined(typeof(ModoVs), raw) ? (ModoVs)raw : ModoVs.Completo;
 
         /// <summary>Con los dos chefs adentro, primero acuerdan cuánto apuestan.</summary>
         private void AbrirApuesta()
@@ -504,10 +534,12 @@ namespace VillaDelChef.Network
         private bool AbrirVs(int semilla, int apuesta)
         {
             var vs = ChefVsChefController.Instance;
-            if (vs == null || vs.EnPartida || !vs.TryStartMatch(out _)) return false;
+            if (vs == null || vs.EnPartida) return false;
+            vs.Modo = ModoVs;
+            if (!vs.TryStartMatch(out _)) return false;
             if (!Application.isPlaying) return true; // pruebas sin pantalla
             ApuestaUI.Cerrar();
-            Junta3UI.AbrirConRival(vs, semilla, Role == NetworkRole.Host, RivalRemoto(), apuesta);
+            Junta3UI.AbrirConRival(vs, semilla, Role == NetworkRole.Host, RivalRemoto(), apuesta, ModoVs);
             return true;
         }
 

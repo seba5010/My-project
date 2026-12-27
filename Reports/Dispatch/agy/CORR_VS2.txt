@@ -1,0 +1,5 @@
+Eres programador senior de Unity 6 (C#, uGUI). Proyecto: Villa del Chef. Correccion chica. IMPORTANTE: no ejecutes ningun comando ni consola (no esta permitido y aborta tu trabajo); usa solo leer, buscar y editar archivos. No uses git, no borres archivos, no abras Unity.
+
+Falla vista en una grabacion: en Duelo completo, despues de la cinematica RomperTableros (Junta3UI.Pelea.cs), los chefs de la mesa (_chefYo y _chefRival) quedan en el centro (x -185 y 185, y -150). Al terminar la pelea, el cartel de resultado (Junta3UI.cs, MostrarResultado y PosarTrasPelea) los dibuja encima de los botones OTRA VEZ y VOLVER AL RESTAURANTE, y Conny tapa el texto del boton verde. En Pura pelea esta bien porque nunca se movieron.
+
+Arreglo: que al mostrar el resultado los dos vuelvan a su lugar de siempre, a los lados: (-845, -290) y (845, -330), con su escala y rotacion normales. Deja esos dos lugares como constantes unicas y usalas tambien donde se crean. Revisa que las frases de los costados sigan apuntando a cada uno. Agrega una prueba en Core/Editor/VsJunta3EditModeTests.cs solo si se puede hacer simple. Al terminar lista lo que cambiaste.

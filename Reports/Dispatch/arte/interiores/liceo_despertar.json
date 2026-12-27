@@ -1,0 +1,416 @@
+{
+ "id": "liceo_despertar",
+ "nombre": "Liceo El Despertar",
+ "anchoPx": 848,
+ "altoPx": 704,
+ "fondo": "Interiores/liceo_despertar_fondo",
+ "entradaX": 424,
+ "entradaY": 34,
+ "salida": {
+  "x": 398,
+  "y": 0,
+  "ancho": 52,
+  "alto": 14
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 436,
+   "ancho": 560,
+   "alto": 268
+  },
+  {
+   "x": 560,
+   "y": 430,
+   "ancho": 24,
+   "alto": 274
+  },
+  {
+   "x": 584,
+   "y": 418,
+   "ancho": 24,
+   "alto": 286
+  },
+  {
+   "x": 608,
+   "y": 406,
+   "ancho": 24,
+   "alto": 298
+  },
+  {
+   "x": 632,
+   "y": 394,
+   "ancho": 24,
+   "alto": 310
+  },
+  {
+   "x": 656,
+   "y": 382,
+   "ancho": 24,
+   "alto": 322
+  },
+  {
+   "x": 680,
+   "y": 370,
+   "ancho": 24,
+   "alto": 334
+  },
+  {
+   "x": 704,
+   "y": 358,
+   "ancho": 24,
+   "alto": 346
+  },
+  {
+   "x": 728,
+   "y": 346,
+   "ancho": 24,
+   "alto": 358
+  },
+  {
+   "x": 752,
+   "y": 334,
+   "ancho": 24,
+   "alto": 370
+  },
+  {
+   "x": 776,
+   "y": 322,
+   "ancho": 24,
+   "alto": 382
+  },
+  {
+   "x": 800,
+   "y": 310,
+   "ancho": 24,
+   "alto": 394
+  },
+  {
+   "x": 824,
+   "y": 298,
+   "ancho": 24,
+   "alto": 406
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 704
+  },
+  {
+   "x": 840,
+   "y": 0,
+   "ancho": 8,
+   "alto": 704
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 396,
+   "alto": 18
+  },
+  {
+   "x": 452,
+   "y": 0,
+   "ancho": 396,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/liceo_despertar_cipres",
+   "x": 38,
+   "pieY": 310,
+   "desdePieSprite": 10,
+   "colisionador": {
+    "x": 58,
+    "y": 0,
+    "ancho": 69,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_despertar_arbol_claro",
+   "x": 408,
+   "pieY": 288,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 40,
+    "y": 0,
+    "ancho": 37,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_despertar_arbol_claro",
+   "x": 636,
+   "pieY": 172,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 40,
+    "y": 0,
+    "ancho": 37,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_despertar_arbol_joven",
+   "x": 216,
+   "pieY": 298,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 40,
+    "y": 0,
+    "ancho": 37,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_despertar_jardinera",
+   "x": 196,
+   "pieY": 382,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 124,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_despertar_jardinera",
+   "x": 410,
+   "pieY": 382,
+   "desdePieSprite": 8,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 124,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_despertar_mastil_chile",
+   "x": 318,
+   "pieY": 316,
+   "desdePieSprite": 7,
+   "colisionador": {
+    "x": 12,
+    "y": 0,
+    "ancho": 22,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_despertar_banca",
+   "x": 196,
+   "pieY": 212,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 74,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_despertar_banca",
+   "x": 528,
+   "pieY": 208,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 74,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_despertar_muro_hall_izq",
+   "x": 8,
+   "pieY": 140,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 0,
+    "y": 0,
+    "ancho": 199,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_despertar_muro_hall_der",
+   "x": 640,
+   "pieY": 140,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 0,
+    "y": 0,
+    "ancho": 199,
+    "alto": 16
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_despertar_escano",
+   "x": 744,
+   "pieY": 96,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 74,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_despertar_escano",
+   "x": 22,
+   "pieY": 96,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 74,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/liceo_despertar_basureros",
+   "x": 118,
+   "pieY": 104,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 5,
+    "y": 0,
+    "ancho": 52,
+    "alto": 8
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "profesora",
+   "x": 360,
+   "pieY": 234,
+   "mirada": "abajo"
+  },
+  {
+   "personaje": "profesor_taller",
+   "x": 596,
+   "pieY": 78,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "profesora",
+   "x": 360,
+   "y": 234,
+   "radio": 30,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "Aquí se estudia, se conversa y se despierta. En ese orden... casi siempre."
+  },
+  {
+   "id": "profesor",
+   "x": 596,
+   "y": 78,
+   "radio": 30,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "¿Viene a la inspectoría? Entonces algo hizo."
+  },
+  {
+   "id": "inspectoria",
+   "x": 116,
+   "y": 128,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "SUBDIRECCIÓN · INSPECTORÍA. La puerta más temida del liceo."
+  },
+  {
+   "id": "direccion",
+   "x": 730,
+   "y": 128,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "DIRECCIÓN · UNIDAD TÉCNICA PEDAGÓGICA · SECRETARÍA"
+  },
+  {
+   "id": "mural",
+   "x": 250,
+   "y": 404,
+   "radio": 40,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "El mural de las olas lo pintaron los propios estudiantes."
+  },
+  {
+   "id": "paneles",
+   "x": 480,
+   "y": 404,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "En el techo hay paneles solares: aquí hasta la luz se estudia."
+  }
+ ],
+ "pasos": [
+  {
+   "id": "escala",
+   "x": 528,
+   "y": 424,
+   "radio": 30,
+   "destino": "liceo_p2",
+   "destinoPaso": "",
+   "texto": "Subir al segundo piso",
+   "llegadaX": 528,
+   "llegadaY": 404
+  },
+  {
+   "id": "cancha",
+   "x": 404,
+   "y": 426,
+   "radio": 26,
+   "destino": "liceo_cancha",
+   "destinoPaso": "",
+   "texto": "Ir a la cancha",
+   "llegadaX": 404,
+   "llegadaY": 404
+  },
+  {
+   "id": "sala1",
+   "x": 33,
+   "y": 426,
+   "radio": 24,
+   "destino": "liceo_sala",
+   "destinoPaso": "puerta",
+   "texto": "Entrar a la sala",
+   "llegadaX": 33,
+   "llegadaY": 406
+  },
+  {
+   "id": "sala2",
+   "x": 281,
+   "y": 426,
+   "radio": 24,
+   "destino": "liceo_sala",
+   "destinoPaso": "puerta",
+   "texto": "Entrar a la sala",
+   "llegadaX": 281,
+   "llegadaY": 406
+  },
+  {
+   "id": "sala3",
+   "x": 717,
+   "y": 346,
+   "radio": 24,
+   "destino": "liceo_sala",
+   "destinoPaso": "puerta",
+   "texto": "Entrar a la sala",
+   "llegadaX": 717,
+   "llegadaY": 326
+  }
+ ]
+}

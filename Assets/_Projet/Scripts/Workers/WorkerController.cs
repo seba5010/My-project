@@ -534,6 +534,9 @@ namespace VillaDelChef.Workers
 
         private void CheckForWork()
         {
+            // Durante el tutorial el ayudante no quita el pedido, el plato ni la cuenta al jugador.
+            if (TutorialManager.IsTutorialInProgress) return;
+
             // Reset block reason at start of each check
             ReportBlockReason(BlockReason.None);
 

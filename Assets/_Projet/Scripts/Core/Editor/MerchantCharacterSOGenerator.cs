@@ -133,7 +133,7 @@ namespace VillaDelChef.Editor
                     displayName = "Amelia",
                     merchantType = CharacterSO.MerchantType.Amelia,
                     preferredAttitude = NarrativeAttitude.Acogedor,
-                    description = "Hotel Terral & Spa. Gestiona capacidad, sustitución de ingredientes y rituales de cierre.",
+                    description = "Hotel Viento Tibio. Gestiona capacidad, sustitución de ingredientes y rituales de cierre.",
                     dialogueModifiers = new DialogueModDef
                     {
                         pragmaticoWeight = 0.3f,
@@ -142,7 +142,7 @@ namespace VillaDelChef.Editor
                         greetingAtLevel3 = "Buenas tardes, ¿en qué puedo ayudar con el servicio?",
                         greetingAtLevel5 = "¡Hola! Aquí tienes todo para que tu restaurante brille.",
                         farewellAtLevel8 = "Que tenga una excelente noche de servicio.",
-                        pragmaticoLine = "Bienvenido al Terral. Cuénteme qué necesita y lo coordinamos sin demoras, chef.",
+                        pragmaticoLine = "Bienvenido al Viento Tibio. Cuénteme qué necesita y lo coordinamos sin demoras, chef.",
                         curiosoLine = "¿Le gustaría conocer los secretos del valle? Pase al spa y le cuento de las aguas termales.",
                         acogedorLine = "¡Qué gusto verlo! Siéntese, respire hondo; aquí lo esperamos como en casa."
                     },

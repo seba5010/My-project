@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,6 +14,7 @@ using VillaDelChef.Progression;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
+using VillaDelChef.URBAN.Interiores;
 using VillaDelChef.Workers;
 
 namespace VillaDelChef.NPC
@@ -69,6 +71,22 @@ namespace VillaDelChef.NPC
         private GameObject playerObj;
         private Camera mainCamera;
         private NPCController merchantNpc;
+        private InteriorLocalDatos interiorDatosActivos;
+        private GameObject interiorLocalRoot;
+        private string interiorActualId;
+        private Text titleBannerText;
+        private bool transicionPasoEnCurso;
+        private Canvas pasoFadeCanvas;
+        private Image pasoFadeImage;
+
+        public static bool TransicionPasoEnCurso { get; private set; }
+        public string InteriorActualId => interiorActualId;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetPasoStatics()
+        {
+            TransicionPasoEnCurso = false;
+        }
 
         public static void RestoreSuspendedCanvases()
         {
@@ -128,7 +146,8 @@ namespace VillaDelChef.NPC
         {
             shopID = ShopTransitionManager.CurrentShopID;
             shopName = ShopTransitionManager.CurrentShopName;
-            npcID = NormalizeNpcID(ShopTransitionManager.CurrentNPCID);
+            bool usaInteriorConDatos = InteriorLocalCatalogo.Existe(shopID);
+            npcID = usaInteriorConDatos ? string.Empty : NormalizeNpcID(ShopTransitionManager.CurrentNPCID);
 
             if (string.IsNullOrEmpty(shopID)) shopID = "shop_elena";
             if (string.IsNullOrEmpty(shopName)) shopName = "Verdulería de Elena";
@@ -140,13 +159,228 @@ namespace VillaDelChef.NPC
         private void Start()
         {
             SuspendRestaurantCustomers();
-            if (!TryActivateBakedRoom())
+            InteriorLocalInteraccion.AccionPedida -= HandleInteriorAccionPedida;
+            InteriorLocalInteraccion.AccionPedida += HandleInteriorAccionPedida;
+            InteriorLocalInteraccion.PasoPedido -= HandleInteriorPasoPedido;
+            InteriorLocalInteraccion.PasoPedido += HandleInteriorPasoPedido;
+
+            interiorDatosActivos = null;
+            interiorActualId = null;
+            if (InteriorLocalCatalogo.Existe(shopID))
+            {
+                DeactivateAllBakedRooms();
+                InteriorLocalDatos cargado = InteriorLocalCatalogo.Cargar(shopID);
+                if (cargado != null)
+                {
+                    ConstruirInteriorActual(cargado);
+                }
+                else if (!TryActivateBakedRoom())
+                {
+                    BuildShopEnvironment();
+                }
+            }
+            else if (!TryActivateBakedRoom())
             {
                 BuildShopEnvironment();
             }
 
             SpawnPlayerAndCamera();
             EnsureUIAndBanner();
+        }
+
+        private void OnDestroy()
+        {
+            InteriorLocalInteraccion.AccionPedida -= HandleInteriorAccionPedida;
+            InteriorLocalInteraccion.PasoPedido -= HandleInteriorPasoPedido;
+            if (transicionPasoEnCurso)
+            {
+                transicionPasoEnCurso = false;
+                TransicionPasoEnCurso = false;
+            }
+        }
+
+        private void HandleInteriorAccionPedida(string accion, string idLocal)
+        {
+            if (!string.Equals(accion, "salir", System.StringComparison.OrdinalIgnoreCase)) return;
+            if (!string.IsNullOrEmpty(idLocal) &&
+                !string.Equals(idLocal, interiorActualId, System.StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(idLocal, shopID, System.StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+            ShopTransitionManager.ExitShop();
+        }
+
+        private void HandleInteriorPasoPedido(string idLocal, string idPaso)
+        {
+            if (transicionPasoEnCurso || TransicionPasoEnCurso) return;
+            if (interiorDatosActivos == null) return;
+            if (!string.IsNullOrEmpty(idLocal) &&
+                !string.Equals(idLocal, interiorDatosActivos.id, System.StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            ResultadoPasoInterior resultado = RecorridoInterior.Actual.ResolverYAvanzar(
+                interiorDatosActivos,
+                idPaso,
+                InteriorLocalCatalogo.Cargar);
+
+            if (!resultado.Valido)
+            {
+                Debug.LogWarning($"[ShopInteriorController] No se pudo usar el paso '{idPaso}' en '{interiorDatosActivos.id}': {resultado.MensajeError}");
+                InteriorLocalInteraccion.MostrarGloboExterno("Por ahora no se puede pasar por ahí.", 3f);
+                return;
+            }
+
+            if (resultado.SalirALaCiudad)
+            {
+                ShopTransitionManager.ExitShop();
+                return;
+            }
+
+            StartCoroutine(TransicionPasoCoroutine(resultado.DatosDestino, resultado.LlegadaPx));
+        }
+
+        private void ConstruirInteriorActual(InteriorLocalDatos datos)
+        {
+            if (interiorLocalRoot != null)
+            {
+                Destroy(interiorLocalRoot);
+                interiorLocalRoot = null;
+            }
+
+            interiorDatosActivos = datos;
+            interiorActualId = datos != null ? datos.id : null;
+
+            if (datos == null) return;
+
+            if ((string.IsNullOrEmpty(shopName) || shopName == "Tienda Comercial") &&
+                !string.IsNullOrEmpty(datos.nombre))
+            {
+                shopName = datos.nombre;
+            }
+
+            interiorLocalRoot = new GameObject("InteriorLocal");
+            interiorLocalRoot.transform.position = InteriorLocalConstructor.OrigenMundo(datos);
+            InteriorLocalConstructor.Construir(datos, interiorLocalRoot.transform);
+            ActualizarBannerNombre();
+        }
+
+        private string ObtenerNombreBannerActual()
+        {
+            if (interiorDatosActivos != null && !string.IsNullOrWhiteSpace(interiorDatosActivos.nombre))
+            {
+                return interiorDatosActivos.nombre;
+            }
+            return shopName;
+        }
+
+        private void ActualizarBannerNombre()
+        {
+            if (titleBannerText != null)
+            {
+                titleBannerText.text = $"🏪 {ObtenerNombreBannerActual().ToUpper()}";
+            }
+        }
+
+        private IEnumerator TransicionPasoCoroutine(InteriorLocalDatos destino, Vector2 llegadaPx)
+        {
+            transicionPasoEnCurso = true;
+            TransicionPasoEnCurso = true;
+            try
+            {
+                if (playerObj != null)
+                {
+                    Rigidbody2D rb = playerObj.GetComponent<Rigidbody2D>();
+                    if (rb != null) rb.linearVelocity = Vector2.zero;
+                }
+
+                EnsurePasoFadeOverlay();
+                yield return FadePasoOverlayCoroutine(0f, 1f, 0.25f);
+
+                InteriorLocalInteraccion.OcultarGlobo();
+                ConstruirInteriorActual(destino);
+                PosicionarJugadorEnInterior(llegadaPx);
+                ConfigurarCamaraActual();
+
+                yield return FadePasoOverlayCoroutine(1f, 0f, 0.25f);
+            }
+            finally
+            {
+                if (pasoFadeCanvas != null)
+                {
+                    pasoFadeCanvas.gameObject.SetActive(false);
+                }
+                transicionPasoEnCurso = false;
+                TransicionPasoEnCurso = false;
+            }
+        }
+
+        private void EnsurePasoFadeOverlay()
+        {
+            if (pasoFadeCanvas != null && pasoFadeImage != null)
+            {
+                if (!pasoFadeCanvas.gameObject.activeSelf)
+                {
+                    pasoFadeCanvas.gameObject.SetActive(true);
+                }
+                return;
+            }
+
+            var fadeGo = new GameObject("InteriorPasoFadeCanvas", typeof(Canvas), typeof(CanvasScaler));
+            pasoFadeCanvas = fadeGo.GetComponent<Canvas>();
+            pasoFadeCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            pasoFadeCanvas.sortingOrder = 32000;
+
+            var scaler = fadeGo.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            var imgGo = new GameObject("FadeOverlay", typeof(RectTransform), typeof(Image));
+            imgGo.transform.SetParent(fadeGo.transform, false);
+            var rt = imgGo.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+
+            pasoFadeImage = imgGo.GetComponent<Image>();
+            pasoFadeImage.color = new Color(0f, 0f, 0f, 0f);
+            pasoFadeImage.raycastTarget = true;
+        }
+
+        private IEnumerator FadePasoOverlayCoroutine(float fromAlpha, float toAlpha, float duration)
+        {
+            if (pasoFadeImage == null) yield break;
+
+            float elapsed = 0f;
+            Color color = pasoFadeImage.color;
+            color.a = fromAlpha;
+            pasoFadeImage.color = color;
+
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = duration > 0.0001f ? Mathf.Clamp01(elapsed / duration) : 1f;
+                color.a = Mathf.Lerp(fromAlpha, toAlpha, t);
+                pasoFadeImage.color = color;
+                yield return null;
+            }
+
+            color.a = toAlpha;
+            pasoFadeImage.color = color;
+        }
+
+        private static void DeactivateAllBakedRooms()
+        {
+            BakedShopRoom[] bakedRooms = FindObjectsByType<BakedShopRoom>(FindObjectsInactive.Include);
+            if (bakedRooms == null) return;
+            foreach (BakedShopRoom room in bakedRooms)
+            {
+                if (room != null) room.gameObject.SetActive(false);
+            }
         }
 
         /// <summary>
@@ -1280,6 +1514,13 @@ namespace VillaDelChef.NPC
 
         private void SpawnPlayerAndCamera()
         {
+            EnsurePlayerObject();
+            PosicionarJugadorEnInterior();
+            ConfigurarCamaraActual();
+        }
+
+        private void EnsurePlayerObject()
+        {
             playerObj = GameObject.FindWithTag("Player");
             if (playerObj == null)
             {
@@ -1305,7 +1546,6 @@ namespace VillaDelChef.NPC
                     playerObj.AddComponent<PlayerController>();
             }
 
-            playerObj.transform.position = new Vector3(0f, -3.2f, 0f);
             Rigidbody2D rb = playerObj.GetComponent<Rigidbody2D>();
             if (rb != null)
             {
@@ -1318,6 +1558,45 @@ namespace VillaDelChef.NPC
             playerRenderer.sortingOrder = 10;
             CharacterAppearanceController currentAppearance = playerObj.GetComponent<CharacterAppearanceController>();
             if (currentAppearance != null) currentAppearance.CalibrateWorldScale();
+        }
+
+        private void PosicionarJugadorEnInterior(Vector2? llegadaPxOverride = null)
+        {
+            if (playerObj == null) return;
+
+            Vector3 posMundo;
+            if (interiorDatosActivos != null)
+            {
+                Vector2 llegadaPx = llegadaPxOverride ?? new Vector2(interiorDatosActivos.entradaX, interiorDatosActivos.entradaY);
+                posMundo = InteriorLocalConstructor.OrigenMundo(interiorDatosActivos) + new Vector3(
+                    llegadaPx.x / InteriorLocalCatalogo.PxPorCasilla,
+                    llegadaPx.y / InteriorLocalCatalogo.PxPorCasilla,
+                    0f);
+
+                if (playerObj.TryGetComponent<PlayerController>(out PlayerController pc))
+                {
+                    float anchoMundo = interiorDatosActivos.anchoPx / InteriorLocalCatalogo.PxPorCasilla;
+                    float altoMundo = interiorDatosActivos.altoPx / InteriorLocalCatalogo.PxPorCasilla;
+                    pc.FijarLimitesCaminata(new Vector2(-1f, -altoMundo - 1f), new Vector2(anchoMundo + 1f, 1f));
+                }
+            }
+            else
+            {
+                posMundo = new Vector3(0f, -3.2f, 0f);
+            }
+
+            playerObj.transform.position = posMundo;
+            Rigidbody2D rb = playerObj.GetComponent<Rigidbody2D>();
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector2.zero;
+                rb.position = posMundo;
+            }
+        }
+
+        private void ConfigurarCamaraActual()
+        {
+            if (playerObj == null) return;
 
             CameraController2D camCtrl = CameraController2D.Instance;
             mainCamera = camCtrl != null
@@ -1332,14 +1611,28 @@ namespace VillaDelChef.NPC
                 cameraObject.transform.position = new Vector3(0f, 0f, -10f);
             }
 
-            mainCamera.orthographic = true;
-            mainCamera.orthographicSize = 7.2f;
             CameraController2D shopCameraController = mainCamera.GetComponent<CameraController2D>();
             if (shopCameraController == null) shopCameraController = CameraController2D.Instance;
             if (shopCameraController == null) shopCameraController = mainCamera.gameObject.AddComponent<CameraController2D>();
             shopCameraController.targetCamera = mainCamera;
-            shopCameraController.SetupInteriorCamera(new Vector2(-8.5f, -7.5f), new Vector2(8.5f, 7.5f), 7.2f);
-            shopCameraController.followOffset = new Vector2(0f, 3.5f);
+
+            if (interiorDatosActivos != null)
+            {
+                float anchoMundo = interiorDatosActivos.anchoPx / InteriorLocalCatalogo.PxPorCasilla;
+                float altoMundo = interiorDatosActivos.altoPx / InteriorLocalCatalogo.PxPorCasilla;
+                float zoom = Mathf.Min(altoMundo * 0.5f, 7.2f); // los salones grandes se recorren con la camara siguiendo al jugador
+                mainCamera.orthographic = true;
+                mainCamera.orthographicSize = zoom;
+                shopCameraController.SetupInteriorCamera(new Vector2(0f, -altoMundo), new Vector2(anchoMundo, 0f), zoom);
+                shopCameraController.followOffset = Vector2.zero;
+            }
+            else
+            {
+                mainCamera.orthographic = true;
+                mainCamera.orthographicSize = 7.2f;
+                shopCameraController.SetupInteriorCamera(new Vector2(-8.5f, -7.5f), new Vector2(8.5f, 7.5f), 7.2f);
+                shopCameraController.followOffset = new Vector2(0f, 3.5f);
+            }
             shopCameraController.SetTarget(playerObj.transform, true);
         }
 
@@ -1389,7 +1682,8 @@ namespace VillaDelChef.NPC
             trt.offsetMax = Vector2.zero;
 
             Text titleTxt = titleTextGO.GetComponent<Text>();
-            titleTxt.text = $"🏪 {shopName.ToUpper()}";
+            titleBannerText = titleTxt;
+            titleTxt.text = $"🏪 {ObtenerNombreBannerActual().ToUpper()}";
             titleTxt.alignment = TextAnchor.MiddleCenter;
             UIFontHelper.ApplyCozyStyle(titleTxt, 22, new Color(0.98f, 0.94f, 0.85f), true);
 
@@ -1469,7 +1763,10 @@ namespace VillaDelChef.NPC
             coinsTxt.alignment = TextAnchor.MiddleCenter;
             UIFontHelper.ApplyCozyStyle(coinsTxt, 18, new Color(1f, 0.88f, 0.4f), true);
 
-            EnsureVendorUI(canvas);
+            if (interiorDatosActivos == null)
+            {
+                EnsureVendorUI(canvas);
+            }
         }
 
         private void EnsureVendorUI(Canvas canvas)

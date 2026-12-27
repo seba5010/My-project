@@ -1,0 +1,563 @@
+{
+ "id": "iglesia",
+ "nombre": "Iglesia del Pueblo",
+ "anchoPx": 832,
+ "altoPx": 960,
+ "fondo": "Interiores/iglesia_fondo",
+ "entradaX": 416,
+ "entradaY": 34,
+ "salida": {
+  "x": 390,
+  "y": 0,
+  "ancho": 52,
+  "alto": 14
+ },
+ "muros": [
+  {
+   "x": 0,
+   "y": 740,
+   "ancho": 832,
+   "alto": 220
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 8,
+   "alto": 960
+  },
+  {
+   "x": 824,
+   "y": 0,
+   "ancho": 8,
+   "alto": 960
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "ancho": 388,
+   "alto": 18
+  },
+  {
+   "x": 444,
+   "y": 0,
+   "ancho": 388,
+   "alto": 18
+  }
+ ],
+ "muebles": [
+  {
+   "sprite": "Interiores/iglesia_altar",
+   "x": 357,
+   "pieY": 690,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 103,
+    "alto": 22
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_atril",
+   "x": 520,
+   "pieY": 682,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 22,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_flor",
+   "x": 194,
+   "pieY": 708,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_flor",
+   "x": 598,
+   "pieY": 708,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_cordon",
+   "x": 202,
+   "pieY": 628,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 77,
+    "alto": 6
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_cordon",
+   "x": 546,
+   "pieY": 628,
+   "desdePieSprite": 5,
+   "colisionador": {
+    "x": 4,
+    "y": 0,
+    "ancho": 77,
+    "alto": 6
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_pila",
+   "x": 748,
+   "pieY": 648,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 12,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_velas",
+   "x": 22,
+   "pieY": 674,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 54,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_velas",
+   "x": 22,
+   "pieY": 634,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 54,
+    "alto": 10
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_columna",
+   "x": 112,
+   "pieY": 580,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 27,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_columna",
+   "x": 676,
+   "pieY": 580,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 27,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_columna",
+   "x": 112,
+   "pieY": 430,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 27,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_columna",
+   "x": 676,
+   "pieY": 430,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 27,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_columna",
+   "x": 112,
+   "pieY": 280,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 27,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_columna",
+   "x": 676,
+   "pieY": 280,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 27,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_columna",
+   "x": 112,
+   "pieY": 130,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 27,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_columna",
+   "x": 676,
+   "pieY": 130,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 9,
+    "y": 0,
+    "ancho": 27,
+    "alto": 14
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_confesionario",
+   "x": 12,
+   "pieY": 340,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 92,
+    "alto": 26
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_confesionario",
+   "x": 716,
+   "pieY": 340,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 92,
+    "alto": 26
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_flor",
+   "x": 20,
+   "pieY": 490,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_flor",
+   "x": 772,
+   "pieY": 490,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_flor",
+   "x": 20,
+   "pieY": 180,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_flor",
+   "x": 772,
+   "pieY": 180,
+   "desdePieSprite": 4,
+   "colisionador": {
+    "x": 8,
+    "y": 0,
+    "ancho": 25,
+    "alto": 12
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca0",
+   "x": 164,
+   "pieY": 560,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca1",
+   "x": 452,
+   "pieY": 560,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca2",
+   "x": 164,
+   "pieY": 502,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca0",
+   "x": 452,
+   "pieY": 502,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca1",
+   "x": 164,
+   "pieY": 444,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca2",
+   "x": 452,
+   "pieY": 444,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca0",
+   "x": 164,
+   "pieY": 386,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca1",
+   "x": 452,
+   "pieY": 386,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca2",
+   "x": 164,
+   "pieY": 328,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca0",
+   "x": 452,
+   "pieY": 328,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca1",
+   "x": 164,
+   "pieY": 270,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca2",
+   "x": 452,
+   "pieY": 270,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca0",
+   "x": 164,
+   "pieY": 212,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca1",
+   "x": 452,
+   "pieY": 212,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca2",
+   "x": 164,
+   "pieY": 154,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  },
+  {
+   "sprite": "Interiores/iglesia_banca0",
+   "x": 452,
+   "pieY": 154,
+   "desdePieSprite": 6,
+   "colisionador": {
+    "x": 6,
+    "y": 0,
+    "ancho": 204,
+    "alto": 20
+   }
+  }
+ ],
+ "personas": [
+  {
+   "personaje": "parroco",
+   "x": 500,
+   "pieY": 668,
+   "mirada": "abajo"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "altar",
+   "x": 500,
+   "y": 652,
+   "radio": 40,
+   "texto": "Hablar",
+   "accion": "decir",
+   "dice": "Buenos días, hijo. Acá se viene a pedir, a dar gracias y a capear el calor."
+  },
+  {
+   "id": "velas",
+   "x": 54,
+   "y": 622,
+   "radio": 34,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Cada vela es un favor pedido. Hay varias que dicen: que llueva."
+  },
+  {
+   "id": "confesionario",
+   "x": 64,
+   "y": 320,
+   "radio": 34,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "Hay fila para confesarse, pero nadie quiere pasar primero."
+  },
+  {
+   "id": "cielo",
+   "x": 416,
+   "y": 530,
+   "radio": 30,
+   "texto": "Mirar",
+   "accion": "decir",
+   "dice": "El cielo está pintado entero a mano. Cuesta no quedarse mirando."
+  }
+ ]
+}

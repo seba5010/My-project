@@ -1,0 +1,25 @@
+Eres el dibujante de pixel art del juego Villa del Chef. El dueño exige que cada personaje sea SUPER FIEL a su ilustración original: ya rechazó tres láminas porque el pelo y la cara no eran los del personaje. Todo se dibuja DESDE CERO con generate_image; nada de recortes, pedazos ni código.
+
+ENCARGOS, uno por uno y en este orden, nunca en paralelo:
+- ImageName sebas_negro_1 | texto: D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\pedidos\sebas_negro_1.txt | referencias en este orden: 1) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref_limpia\sebas_negro_cuerpo.png ; 2) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref_limpia\sebas_negro_cara.png ; 3) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\guia\maniqui_1.png
+- ImageName sebas_negro_2 | texto: D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\pedidos\sebas_negro_2.txt | referencias en este orden: 1) la imagen 1 de este personaje que acabas de hacer y revisar ; 2) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref_limpia\sebas_negro_cara.png ; 3) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\guia\maniqui_2.png
+- ImageName mario_negro_1 | texto: D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\pedidos\mario_negro_1.txt | referencias en este orden: 1) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref_limpia\mario_negro_cuerpo.png ; 2) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref_limpia\mario_negro_cara.png ; 3) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\guia\maniqui_1.png
+- ImageName mario_negro_2 | texto: D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\pedidos\mario_negro_2.txt | referencias en este orden: 1) la imagen 1 de este personaje que acabas de hacer y revisar ; 2) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref_limpia\mario_negro_cara.png ; 3) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\guia\maniqui_2.png
+- ImageName belial_negro_1 | texto: D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\pedidos\belial_negro_1.txt | referencias en este orden: 1) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref_limpia\belial_negro_cuerpo.png ; 2) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref_limpia\belial_negro_cara.png ; 3) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\guia\maniqui_1.png
+- ImageName belial_negro_2 | texto: D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\pedidos\belial_negro_2.txt | referencias en este orden: 1) la imagen 1 de este personaje que acabas de hacer y revisar ; 2) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\ref_limpia\belial_negro_cara.png ; 3) D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\guia\maniqui_2.png
+
+COMO HACER CADA UNO:
+1. Abre con tu visión las imágenes de referencia de ese encargo y mira el pelo, los ojos, las cejas y los accesorios.
+2. Lee el archivo de texto y pásalo a generate_image COMPLETO Y PALABRA POR PALABRA, en inglés, sin resumir, sin traducir, sin quitar ni agregar rasgos. Ese texto ya fue escrito mirando la ilustración.
+3. Pasa EXACTAMENTE las referencias indicadas, en ese orden (son el máximo que acepta). No agregues otras: ni láminas de otros personajes ni las hojas de movimiento del juego.
+4. Revisa el resultado al lado de la ilustración original y contesta SI o NO a cada punto: a) misma forma, largo y color de pelo; b) mismos ojos y cejas; c) barba o su ausencia; d) lentes, gorro y joyas completos y en su lugar en las 12 figuras; e) uniforme y ribetes del color correcto, con delantal si corresponde; f) zapatos del color correcto; g) 12 figuras completas, sin cortes, sin partes de más, fondo limpio.
+5. Si a, b, c, d, e o f es NO, repite esa imagen UNA sola vez con las mismas referencias, poniendo al principio del texto una frase en inglés que diga exactamente qué salió mal y cómo es en la ilustración. No repitas por detalles de pose.
+6. La imagen 2 de un personaje se pide solo cuando su imagen 1 pasó la revisión. Si la imagen 1 sigue fallando después de repetir, anótala con su defecto y sigue con el próximo personaje: no gastes cuota en la 2.
+La cuota de imágenes es muy corta. Si el servidor responde 503 (sin capacidad) espera 60 segundos y vuelve a intentar, hasta 12 veces. Si aparece falta de cuota (429) detente ahí mismo y anota cuándo se restablece.
+
+Después de terminar cada personaje actualiza D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\INDICE_L6.md con una línea por imagen en este formato exacto, solo de la imagen elegida:
+PERSONAJE_1 | ruta absoluta del archivo | OK o el defecto que tenga, con las letras que salieron NO
+(con PERSONAJE_paso para las hojas de caminar)
+Al final agrega el mensaje de cuota si lo hubo.
+
+PROHIBIDO: usar git, borrar archivos, instalar paquetes, abrir Unity, ejecutar comandos de consola, tocar la carpeta Assets o cualquier archivo que no sea ese índice y tu entrada de la bitácora.

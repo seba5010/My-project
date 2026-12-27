@@ -38,7 +38,7 @@ namespace VillaDelChef.UI
         private GameObject botonRegreso;
 
         public static bool TieneAtajoRestaurante(string escena) =>
-            escena == ShopTransitionManager.CitySceneName;
+            VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(escena);
 
         private bool PuedeVolver => !isPaused && Time.timeScale > 0f &&
             !ShopTransitionManager.IsTransitioning && !UIInputFocusGuard.IsTextInputFocused &&
@@ -93,7 +93,7 @@ namespace VillaDelChef.UI
 
         private static void TryCreateForScene(Scene scene)
         {
-            if (!scene.IsValid() || (scene.name != RestaurantSceneName && scene.name != CitySceneName)) return;
+            if (!scene.IsValid() || (scene.name != RestaurantSceneName && !VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(scene.name))) return;
             if (Object.FindAnyObjectByType<PauseMenuUI>() != null) return;
 
             var go = new GameObject("PauseMenuUI");
@@ -317,7 +317,7 @@ namespace VillaDelChef.UI
             if (TieneAtajoRestaurante(SceneManager.GetActiveScene().name))
             {
                 botonRegreso = CreateButton(safe.transform, "VolverAlRestaurante", "Volver al restaurante",
-                    Vector2.one, new Vector2(-136f, -16f), new Vector2(244f, 54f),
+                    new Vector2(0.5f, 1f), new Vector2(122f, -32f), new Vector2(244f, 54f),
                     btnPrimarySprite, new Color(0.85f, 0.52f, 0.16f), VolverAlRestaurante, 19);
                 botonRegreso.GetComponent<Button>().navigation = new Navigation { mode = Navigation.Mode.None };
             }

@@ -1,0 +1,30 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos con tus herramientas. No toques arte (.png ni .meta), escenas .unity, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas del juego. Ningun .cs puede quedar sin compilar. No aflojes pruebas para que pasen.
+
+Proyecto: D:\escritorio\juego creado\My project (Unity 6, C#). Lee AGENTS.md (reglas 14 a 21 y 31) y tus trabajos SECCIONES_241 y FIX_242 en Assets/_Projet/Documentation/AI_SESSION_LOG.md.
+
+El dueno aprobo 20 fachadas nuevas con sus nombres y 8 casas de relleno actuales. Ya estan instaladas con sus variantes _dawn, _sunset, _night, _night_lit y _night_unlit:
+ - Fachadas: Assets/_Projet/Art/Exterior/Facades/ y Resources/Exterior/ (pivot al centro).
+ - Casas: Assets/_Projet/Art/Environment/SectoresV1/ y Resources/Decorations/SectoresV1/ (pivot abajo al centro).
+
+A. PONER LAS FACHADAS en el generador (PlazaCompositionBuilder.VicunaCity2026.cs, DedicatedPoiFacadePaths). Medidas en casillas:
+ VIC-002 facade_municipalidad_vicuna_v2 10x6.5 ; VIC-003 facade_iglesia_vicuna_v2 8x12 ; VIC-004 facade_museo_arte_sacro_vicuna_v2 8x4.75 ; VIC-005 facade_pueblo_artesanos_vicuna_v2 6x6 (tiene arco de entrada al centro, 2 casillas: revisa OpenGate) ; VIC-007 facade_teatro_municipal_vicuna_v2 9x8.5 ; VIC-010 facade_heladeria_vicuna 6x5.75 ; VIC-011 facade_restaurante_esquina_vicuna 8x5.75 ; VIC-012 facade_cafe_vicuna 8x5.5 ; VIC-013 facade_club_social_vicuna 8x5.5 ; VIC-014 facade_panaderia_vicuna 7x5.75 ; VIC-015 facade_fuente_soda_vicuna 7x5.25 ; VIC-016 facade_restaurante_chancha_vicuna 8x5.25 ; VIC-017 facade_cafeteria_tacita_vicuna 6x5.25 ; VIC-018 facade_farmacia_alivio_vicuna 7x5.25 ; VIC-022 facade_zapateria_vicuna 9x7.5 ; VIC-023 facade_bodega_vicuna 11x6.
+ Las 4 de Chacabuco (VIC-006, 009, 019 y 020) ya estan en FixedChacabucoPoiSpecs: confirma que cargan el PNG nuevo.
+
+B. ORDEN REAL, comprobado con fotos de 2025 por el dueno:
+ 1. Vereda norte de Gabriela Mistral frente a la plaza, de poniente a oriente entre San Martin y Prat: Iglesia, Museo de Arte Sacro, Pueblo de Artesanos, Cafe, Heladeria, y en la esquina con Prat una casa de dos pisos (usa edificio_hoy_locales). Todas con el frente apoyado en la misma linea de vereda, pegadas o con casas actuales entre medio, sin huecos.
+ 2. Costado poniente de San Martin: Municipalidad al norte, cerca de la Torre Bauer, y Teatro Municipal mas al sur, frente a la plaza. No pueden chocar con las tiendas de Sofia y Amelia, ni con el entorno protegido de la Torre.
+ 3. Gabriela Mistral al oriente de Prat, primera cuadra: Restaurante de la esquina (VIC-011, en la esquina con Prat), Club Social, Panaderia. Segunda cuadra, pasando Carrera: Fuente de Soda, Restaurante Chancha Dorada, Cafeteria Tacita; la Farmacia Don Alivio va en esa cuadra, vereda sur.
+ 4. Zapateria en Prat entre Chacabuco y O Higgins, cerca del terminal. Bodega en la esquina de Prat con Yungay.
+ El arte esta dibujado de frente (se ve desde el sur). Para los locales de la vereda sur usa el mismo criterio que ya tiene el generador para lotes que miran al norte; que la puerta se pueda alcanzar caminando.
+ 5. Cada edificio: collider solido del tamano de su base completa, WireTimeOfDayVariants con sus variantes, sorting correcto, y nada dibujado encima (letreros, faroles, arboles, bancas) que tape su letrero o su puerta. Quita marcadores TODO_ARTE y carteles viejos encima de estas fachadas.
+
+C. CASAS DE RELLENO ACTUALES: reemplaza en GenericSignlessFacadePaths las 6 rutas coloniales por las 8 nuevas: casa_hoy_verde 3x5, casa_hoy_porton 4x5, casa_hoy_balcon 4x5, casa_hoy_ocre 3x5, edificio_hoy_locales 5x5, casa_hoy_celeste 4x5, casa_hoy_terracota 2x5, casa_hoy_blanca 2x5. Los PNG viejos NO se borran, solo dejan de usarse. Revisa todos los usos con numeros fijos: generic 0, 1, 2 y 3, los arreglos de tiles, simSprites, la mezcla BlockPlan.Mix, el pivot distinto y los anchos (ahora hay casas de 2, 3, 4 y 5 casillas). Que no salgan dos casas iguales seguidas. Los puntos VIC sin fachada propia siguen con casa generica.
+ Los techos interiores de las manzanas se ven hoy cafe oscuro y rojo muy fuertes en bandas grandes. Si existe otro tile de techo claro o gris de zinc en el proyecto, mezclalo; si no existe, dime el tamano y nombre que necesitas y yo lo dibujo.
+
+D. NOMBRES aprobados. Cambia solo el nombre visible y conserva intacta la direccion que viene dentro del texto, porque Locate la usa. En city_map.json y vicuna_trama.json:
+ VIC-010 Heladeria Dona Escarcha (con enie y tildes correctas), VIC-011 Restaurante La Olla Pela (tilde en la a final), VIC-012 Cafe La Once, VIC-013 Club Social Los Compadres, VIC-014 Panaderia La Marraqueta Porfiada, VIC-015 Fuente de Soda El Chuchoca, VIC-016 Restaurante La Chancha Dorada, VIC-017 Cafeteria Tacita de Greda, VIC-018 Farmacia Don Alivio, VIC-019 Farmacia La Cataplasma, VIC-020 Supermercado El Carrito Cojo, VIC-022 Zapateria El Callo, VIC-023 Bodega La Yapa.
+ Escribe los nombres en espanol correcto, con tildes y enie. Busca en los .cs de Assets/_Projet/Scripts los nombres reales antiguos de esos 13 locales que se muestran al jugador y cambialos. Ningun otro nombre se toca: Hostal Aspahay y Restaurante Los Virgos son de la familia del dueno y quedan igual, y los hoteles y colegios esperan aprobacion.
+
+E. PRUEBAS EditMode nuevas en CiudadFachadas243EditModeTests.cs: cada una de las 20 fachadas existe en la ciudad una sola vez, con su sprite nuevo, sus variantes y collider; orden de poniente a oriente de B1 y B3; ninguna pisa calle, vereda, plaza ni otra fachada; las puertas se alcanzan caminando; las 8 casas nuevas se usan y ninguna colonial vieja queda en la escena; ningun nombre real de los 13 en los datos. Actualiza las pruebas que nombraban sprites o nombres viejos, sin aflojarlas.
+
+Escribe tu entrada en Assets/_Projet/Documentation/AI_SESSION_LOG.md. Al final responde en espanol, corto: que hiciste por parte, archivos y lineas, y tus dudas.

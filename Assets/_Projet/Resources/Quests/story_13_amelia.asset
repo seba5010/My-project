@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: story_13_amelia
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
   questID: story_13_amelia
-  title: Alianza con el Terral
-  description: Amelia, del Hotel Terral, busca un restaurante de confianza.
+  title: Alianza con el Viento Tibio
+  description: Amelia, del Hotel Viento Tibio, busca un restaurante de confianza.
   questType: 11
   icon: {fileID: 0}
   targetID: quest_amelia_01
@@ -38,4 +38,4 @@ MonoBehaviour:
   category: 0
   chapter: 5
   sortOrder: 13
-  hintText: Amelia, del Hotel Terral, busca un restaurante de confianza.
+  hintText: Amelia, del Hotel Viento Tibio, busca un restaurante de confianza.

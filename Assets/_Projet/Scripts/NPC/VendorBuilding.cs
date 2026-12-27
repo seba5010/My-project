@@ -286,7 +286,8 @@ namespace VillaDelChef.NPC
             if (stallRenderer == null) stallRenderer = GetComponent<SpriteRenderer>();
             if (stallRenderer == null || stallRenderer.sprite == null) return;
 
-            // En el damero la puerta es un trigger exterior. La raíz conserva la caja sólida R21.
+            // En el damero la puerta es un trigger en el borde inferior de la puerta dibujada de la fachada.
+            // La raíz conserva la caja sólida R21 y se apaga cualquier dibujo duplicado de puerta.
             if (cityStreetNormal != Vector2.zero)
             {
                 foreach (string segment in new[] { "FacadeBlock_Left", "FacadeBlock_Right", "FacadeBlock_Lintel" })
@@ -294,14 +295,14 @@ namespace VillaDelChef.NPC
                     var legacy = transform.Find(segment);
                     if (legacy != null) legacy.gameObject.SetActive(false);
                 }
-                EnsureDoorTrigger(GetDoorOpeningBounds());
-                Vector3 normal = cityStreetNormal;
-                Vector3 edge = Vector3.up * 2.5f + normal * (normal.x == 0f ? 2.5f : 2f);
-                doorTrigger.transform.localPosition = edge + normal * 0.6f;
-                doorTrigger.returnOffset = edge + normal * 1.25f;
+                Bounds cityOpening = GetDoorOpeningBounds();
+                EnsureDoorTrigger(cityOpening);
+                doorTrigger.transform.localPosition = new Vector3(cityOpening.center.x, 0f, 0f);
+                doorTrigger.returnOffset = new Vector3(cityOpening.center.x, -1.25f, 0f);
                 var trigger = doorTrigger.GetComponent<BoxCollider2D>();
-                trigger.size = new Vector2(1.6f, 1.6f);
-                trigger.offset = Vector2.zero;
+                trigger.size = new Vector2(1.4f, 1.4f);
+                trigger.offset = new Vector2(0f, -0.35f);
+                DisableDuplicateDoorVisuals(doorTrigger);
                 return;
             }
 
@@ -342,6 +343,25 @@ namespace VillaDelChef.NPC
                 (openingTop + facade.max.y) * 0.5f, opening.size.x, facade.max.y - openingTop);
 
             EnsureDoorTrigger(opening);
+        }
+
+        private static void DisableDuplicateDoorVisuals(ShopDoorTrigger door)
+        {
+            if (door == null) return;
+            if (door.closedDoorVisual != null)
+            {
+                door.closedDoorVisual.enabled = false;
+                door.closedDoorVisual = null;
+            }
+            if (door.openDoorVisual != null)
+            {
+                door.openDoorVisual.enabled = false;
+                door.openDoorVisual = null;
+            }
+            foreach (SpriteRenderer sr in door.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                if (sr != null) sr.enabled = false;
+            }
         }
 
         private void SetFacadeBlocker(string objectName, float x, float y, float width, float height)

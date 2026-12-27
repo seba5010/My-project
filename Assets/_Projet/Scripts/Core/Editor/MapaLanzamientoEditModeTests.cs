@@ -54,7 +54,7 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
-        public void ShowMapa_WhenCityBlocked_ShowsNeutralComingSoonMessage_AndDoesNotRenderCity()
+        public void ShowMapa_WhenCityBlocked_ShowsPreviewModeWithDisabledGuideButton_AndCityRemainsBlocked()
         {
             config.mode = CityAccessMode.Bloqueada;
             CityAccessConfig.SetOverrideForTests(config);
@@ -64,13 +64,50 @@ namespace VillaDelChef.EditorTests
 
             phone.ShowMapa();
 
-            Assert.AreEqual(0, phone.MapRenderedPoiCount, "Con ciudad bloqueada no debe renderizar POIs del mapa.");
-            Assert.AreEqual(0, phone.MapRenderedRoadSegmentCount, "Con ciudad bloqueada no debe renderizar calles del mapa.");
+            // Modo vista previa: muestra el mapa completo, pero la ciudad sigue bloqueada para entrar.
+            Assert.IsFalse(CityAccessConfig.IsCityAccessAllowed(out _), "La ciudad debe seguir bloqueada para entrar.");
+            Assert.GreaterOrEqual(phone.MapRenderedRoadSegmentCount, 400, "En vista previa debe renderizar las calles del mapa.");
+            Assert.AreEqual(47, phone.MapRenderedPoiCount, "En vista previa debe renderizar los 47 POIs del centro.");
 
             string allText = CollectAllText(phoneGo);
-            StringAssert.Contains("El mapa de la ciudad estará disponible próximamente.", allText);
+            StringAssert.Contains("La ciudad se abrirá más adelante", allText);
             StringAssert.DoesNotContain("OSM", allText, "No debe exponer texto técnico OSM al jugador.");
             StringAssert.DoesNotContain("Y = 21", allText, "No debe exponer la coordenada interna Y = 21.");
+
+            // Verificar que el boton "Llevame ahi" queda apagado al seleccionar un punto en modo vista previa.
+            GameObject canvasRoot = GameObject.Find("PhoneCanvas_Root");
+            Assert.IsNotNull(canvasRoot);
+            Button poiBtn = null;
+            foreach (Button b in canvasRoot.GetComponentsInChildren<Button>(true))
+            {
+                if (b != null && (b.gameObject.name.StartsWith("POI_") || b.gameObject.name.StartsWith("DirRow_")))
+                {
+                    poiBtn = b;
+                    break;
+                }
+            }
+            Assert.IsNotNull(poiBtn, "Debe existir al menos un pin o fila para abrir la ficha en vista previa.");
+            poiBtn.onClick.Invoke();
+
+            Transform btnLlevame = canvasRoot.transform.Find("SlidingSmartphone/ScreenArea") != null
+                ? FindChildRecursive(canvasRoot.transform, "BtnLlevameAhi")
+                : null;
+            Assert.IsNotNull(btnLlevame, "Debe mostrarse el boton Llevame ahi en la ficha.");
+            Button guideBtn = btnLlevame.GetComponent<Button>();
+            Assert.IsNotNull(guideBtn);
+            Assert.IsFalse(guideBtn.interactable, "Con la ciudad bloqueada el boton Llevame ahi debe estar apagado.");
+        }
+
+        private static Transform FindChildRecursive(Transform root, string exactName)
+        {
+            if (root == null) return null;
+            if (root.name == exactName) return root;
+            for (int i = 0; i < root.childCount; i++)
+            {
+                Transform found = FindChildRecursive(root.GetChild(i), exactName);
+                if (found != null) return found;
+            }
+            return null;
         }
 
         [Test]
@@ -108,8 +145,8 @@ namespace VillaDelChef.EditorTests
 
             Assert.GreaterOrEqual(phone.MapRenderedRoadSegmentCount, 400,
                 $"Con ciudad habilitada el mapa debe renderizar calles (actual={phone.MapRenderedRoadSegmentCount}).");
-            Assert.AreEqual(45, phone.MapRenderedPoiCount,
-                $"Con ciudad habilitada el mapa debe renderizar los 45 POIs (actual={phone.MapRenderedPoiCount}).");
+            Assert.AreEqual(47, phone.MapRenderedPoiCount,
+                $"Con ciudad habilitada el mapa debe renderizar los 47 POIs (actual={phone.MapRenderedPoiCount}).");
 
             string allText = CollectAllText(phoneGo);
             StringAssert.DoesNotContain("OSM", allText, "El mapa no debe mostrar texto técnico OSM.");

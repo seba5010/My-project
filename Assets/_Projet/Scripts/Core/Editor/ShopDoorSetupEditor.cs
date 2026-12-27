@@ -222,12 +222,12 @@ namespace VillaDelChef.EditorTools
                     merchant.characterRenderer = merchant.gameObject.AddComponent<SpriteRenderer>();
                 }
 
-                Sprite worldSprite = npcData.worldSprite ?? npcData.portrait;
+                Sprite worldSprite = npcData.GetWorldSprite();
                 if (worldSprite != null) merchant.characterRenderer.sprite = worldSprite;
                 merchant.characterRenderer.sortingOrder = 7;
                 merchant.name = $"NPC_{npcData.npcName}";
                 merchant.transform.SetParent(storefront.transform, true);
-                merchant.transform.localPosition = new Vector3(-0.6f, -0.5f, 0f);
+                merchant.transform.localPosition = new Vector3(-0.3f, -0.6f, 0f);
                 merchant.transform.localRotation = Quaternion.identity;
                 merchant.UpdateVisuals();
                 // El sprite estático único del personaje se conserva aunque el animator
@@ -319,10 +319,10 @@ namespace VillaDelChef.EditorTools
         {
             GameObject merchantGO = new GameObject($"NPC_{npcData.npcName}");
             merchantGO.transform.SetParent(storefront.transform, false);
-            merchantGO.transform.localPosition = new Vector3(-0.6f, -0.5f, 0f);
+            merchantGO.transform.localPosition = new Vector3(-0.3f, -0.6f, 0f);
 
             SpriteRenderer renderer = merchantGO.AddComponent<SpriteRenderer>();
-            renderer.sprite = npcData.worldSprite ?? npcData.portrait;
+            renderer.sprite = npcData.GetWorldSprite();
             renderer.sortingOrder = 7;
 
             BoxCollider2D collider = merchantGO.AddComponent<BoxCollider2D>();

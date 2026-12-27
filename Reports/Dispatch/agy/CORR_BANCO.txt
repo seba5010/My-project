@@ -1,0 +1,7 @@
+Eres programador senior de Unity 6 (C#, uGUI). Proyecto: Villa del Chef. Encargo chico: el banco ficticio del juego cambia de nombre. Antes se llamaba Banco 5010 y ahora se llama Banco CTM, por decision del dueno. IMPORTANTE: no ejecutes ningun comando ni consola (no esta permitido y aborta tu trabajo); usa solo leer, buscar y editar archivos. No uses git, no borres archivos, no abras Unity, no cambies formulas.
+1. Assets/_Projet/Scripts/Economy/RestaurantPayments.cs: la constante BankName pasa a valer Banco CTM.
+2. Assets/_Projet/Scripts/UI/PhoneUIController.Banco.cs: el titulo de la pantalla debe salir de RestaurantPayments.BankName en mayusculas, sin repetir el texto a mano.
+3. OJO: seba5010, Seba5010, com.seba5010.villadelchef y code_seba5010 son el autor y el identificador del juego, NO se tocan jamas. Busca Banco 5010 y BANCO 5010 en todo Assets/_Projet/Scripts (tambien en pruebas de Core/Editor y en comentarios) y reemplaza el nombre del banco. Todo texto que vea el jugador debe usar RestaurantPayments.BankName en vez de texto escrito a mano.
+4. NO cambies nombres de campos guardados, clases, metodos ni claves de la partida: las partidas viejas deben seguir abriendo igual. En SaveData.cs solo puedes tocar los comentarios.
+5. Revisa que el nombre nuevo no se corte en la tarjeta del telefono ni en la boleta.
+Al terminar lista los archivos cambiados. Agrega una linea al final de Assets/_Projet/Documentation/AI_SESSION_LOG.md.

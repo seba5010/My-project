@@ -1,0 +1,27 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos con tus herramientas. No toques arte (.png ni .meta), archivos .json de Resources, escenas .unity, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas del juego. Ningun .cs puede quedar sin compilar. Los textos que ve el jugador van con tildes y enies.
+
+Proyecto: D:\escritorio\juego creado\My project (Unity 6, C#). Es la continuacion de ESCALAS_265 (pasos entre interiores), que quedo bien y compila. Son cinco correcciones chicas.
+
+1. LIMITES DEL JUGADOR EN INTERIORES GRANDES. ShopInteriorController.PosicionarJugadorEnInterior fija walkBoundsMin y walkBoundsMax del PlayerController, pero al entrar desde la calle PlayerController.Start corre DESPUES y, como walkBoundsMax.x es menor que 70, los devuelve a (-13.5, -21.5) y (73.5, 41.5). En un interior de 30 casillas de alto (la iglesia mide 960 px) la entrada queda en y = -29 y el jugador salta al medio de la sala. Agrega a PlayerController un metodo publico FijarLimitesCaminata(Vector2 min, Vector2 max) que guarde los limites y marque que son propios, y que Start no los pise cuando esten marcados (el resto de Start igual). Usalo en ShopInteriorController para los interiores con datos. En ciudad y restaurante todo sigue igual que hoy. Prueba EditMode que llame a Start por reflexion y compruebe los dos casos.
+
+2. PUERTAS NUEVAS. En Assets/_Projet/Scripts/Core/Editor/PlazaCompositionBuilder.VicunaCity2026.cs, tabla PoiInteriorDoorSpecs, agrega (interior, nombre, centro de la puerta en casillas desde el centro de la fachada, ancho):
+VIC-002 municipalidad, Municipalidad, 0.4f, 1.5f
+VIC-003 iglesia, Iglesia de la Inmaculada Concepción, 0f, 1.5f
+VIC-031 bomberos, Cuerpo de Bomberos, -4.0f, 1.5f
+VIC-033 registro_civil, Registro Civil, -0.55f, 1.5f
+VIC-040 liceo_despertar, Liceo El Despertar, 0f, 1.5f
+VIC-041 colegio_aplicados, Colegio Los Aplicados, 4.0f, 1.5f
+VIC-042 colegio_recreo, Colegio El Recreo, 3.7f, 1.5f
+VIC-043 tienda_cachivache, Tienda El Cachivache, 0.44f, 1.5f
+Los nombres escribelos con el mismo formato que las demas lineas. Esas medidas son para la fachada tal como esta dibujada; comprueba como llega cada una de esas POI a EnsurePoiInteriorDoor (algunas, como la municipalidad, la iglesia y los bomberos, pueden construirse por otro camino como Landmark y no pasar por ahi; entonces llama tambien ahi). Si la fachada se dibuja escalada o reflejada, la puerta tiene que acompaniarla igual que en las demas. Actualiza las pruebas que cuenten cuantas puertas hay.
+
+3. RECORRIDO DE PRUEBA QUE SE CAE. En Assets/_Projet/Scripts/Core/QaLaunchOptions.cs, QaIrADestino (linea 200 en adelante) y QaCaminar: al llegar a la puerta el juego ahora entra solo al local, se destruye el jugador de la ciudad y el bucle lanza NullReferenceException en player.transform. Si player queda nulo o cambia la escena activa a 04_ShopInterior, eso es exito: espera un segundo, saca la foto qa_ira_ID_dentro.png, escribe en el log [QA -qaIrA] entro al local y termina ordenado.
+
+4. RECORRIDO DE PRUEBA DE LOS PISOS. En Assets/_Projet/Scripts/Core/QaTransporte.cs agrega, detras del paso de locales, un paso llamado pisos: entra a VIC-025 y a VIC-040 con la misma forma que PasoLocales. Dentro, para cada paso de esta lista, pone al jugador en el punto del paso, lo acciona como lo haria el jugador (el metodo Interact del InteriorLocalInteraccion), espera a que termine el cambio (ShopInteriorController.TransicionPasoEnCurso), espera medio segundo, saca foto y comprueba que el interior mostrado es el esperado y que el jugador esta a menos de 1 casilla de la llegada:
+   VIC-025: paso1 lleva a hotel_siesta_p2, y su paso1 vuelve a hotel_siesta.
+   VIC-040: escala lleva a liceo_p2; sala5 lleva a liceo_sala; puerta vuelve a liceo_p2 frente a la sala 5; sala2 y puerta vuelven frente a la sala 2; escala baja a liceo_despertar; cancha lleva a liceo_cancha; su paso cancha vuelve al patio.
+   Al final sale a la calle desde el piso en que este y comprueba que quedo a menos de 6 casillas de la puerta. Fotos con nombres piso_VIC-040_1_liceo_p2 y asi. Para saber que interior se muestra agrega en ShopInteriorController una propiedad publica de solo lectura. El resumen final ahora es sobre 9 pasos; sube el tiempo total si hace falta. Que un paso que falle no impida los siguientes. El paso locales fallaba antes con: no entro a VIC-037. Lee PasoLocales y ShopDoorTrigger.Interact y BeginEntry: si no entra, que el motivo que se escribe diga por que (transicion en curso, acceso a la ciudad bloqueado, puerta equivocada: escribe el shopID de la puerta encontrada, corrutina que se corto porque el objeto se desactivo).
+
+5. Agrega tu entrada al final de Assets/_Projet/Documentation/AI_SESSION_LOG.md con lo que hiciste y lo que no pudiste comprobar.
+
+Al terminar escribe un resumen corto con la lista de archivos tocados.

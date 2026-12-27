@@ -1,0 +1,230 @@
+{
+  "id": "museo_sacro",
+  "nombre": "Museo de Arte Sacro",
+  "anchoPx": 512,
+  "altoPx": 384,
+  "fondo": "Interiores/museo_sacro_fondo",
+  "entradaX": 256,
+  "entradaY": 38,
+  "salida": {
+    "x": 232,
+    "y": 0,
+    "ancho": 48,
+    "alto": 16
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 276,
+      "ancho": 512,
+      "alto": 108
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 384
+    },
+    {
+      "x": 504,
+      "y": 0,
+      "ancho": 8,
+      "alto": 384
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 212,
+      "alto": 18
+    },
+    {
+      "x": 300,
+      "y": 0,
+      "ancho": 212,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/museo_sacro_cordon",
+      "x": 26,
+      "pieY": 256,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 67,
+        "alto": 6
+      }
+    },
+    {
+      "sprite": "Interiores/museo_sacro_cordon",
+      "x": 102,
+      "pieY": 256,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 67,
+        "alto": 6
+      }
+    },
+    {
+      "sprite": "Interiores/museo_sacro_cordon",
+      "x": 194,
+      "pieY": 256,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 67,
+        "alto": 6
+      }
+    },
+    {
+      "sprite": "Interiores/museo_sacro_escultura",
+      "x": 302,
+      "pieY": 202,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 30,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/museo_sacro_mesa_plata",
+      "x": 60,
+      "pieY": 172,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 2,
+        "y": 0,
+        "ancho": 96,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/museo_sacro_mesa_reliquias",
+      "x": 60,
+      "pieY": 94,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 2,
+        "y": 0,
+        "ancho": 96,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/museo_sacro_mesa_plata",
+      "x": 342,
+      "pieY": 158,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 2,
+        "y": 0,
+        "ancho": 96,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/museo_sacro_mesa_reliquias",
+      "x": 342,
+      "pieY": 88,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 2,
+        "y": 0,
+        "ancho": 96,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/museo_sacro_meson",
+      "x": 402,
+      "pieY": 32,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 84,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/museo_sacro_banca",
+      "x": 30,
+      "pieY": 40,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 70,
+        "alto": 16
+      }
+    },
+    {
+      "sprite": "Interiores/museo_sacro_maceta",
+      "x": 462,
+      "pieY": 242,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/museo_sacro_maceta",
+      "x": 162,
+      "pieY": 22,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "guia_museo",
+      "x": 448,
+      "pieY": 62,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "guia",
+      "x": 448,
+      "y": 18,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Bienvenido. Aquí cuidamos bordados y platería de hace más de cien años."
+    },
+    {
+      "id": "vestiduras",
+      "x": 256,
+      "y": 234,
+      "radio": 36,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Vestiduras bordadas a mano con hilo dorado."
+    },
+    {
+      "id": "escultura",
+      "x": 322,
+      "y": 192,
+      "radio": 26,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Figura de greda policromada hecha por artesanos del pueblo."
+    }
+  ]
+}

@@ -7,7 +7,7 @@ using VillaDelChef.UI;
 
 namespace VillaDelChef.EditorTests
 {
-    /// <summary>Caja con efectivo y tarjeta (Banco 5010) y precios del juego compilado.</summary>
+    /// <summary>Caja con efectivo y tarjeta (Banco Patito) y precios del juego compilado.</summary>
     public class PagosBancoEditModeTests
     {
         [Test]

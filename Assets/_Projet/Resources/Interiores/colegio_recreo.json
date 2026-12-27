@@ -1,0 +1,254 @@
+{
+  "id": "colegio_recreo",
+  "nombre": "Colegio El Recreo",
+  "anchoPx": 768,
+  "altoPx": 528,
+  "fondo": "Interiores/colegio_recreo_fondo",
+  "entradaX": 384,
+  "entradaY": 34,
+  "salida": {
+    "x": 358,
+    "y": 0,
+    "ancho": 52,
+    "alto": 14
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 326,
+      "ancho": 768,
+      "alto": 202
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 528
+    },
+    {
+      "x": 760,
+      "y": 0,
+      "ancho": 8,
+      "alto": 528
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 356,
+      "alto": 18
+    },
+    {
+      "x": 412,
+      "y": 0,
+      "ancho": 356,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/colegio_recreo_mastil_chile",
+      "x": 474,
+      "pieY": 270,
+      "desdePieSprite": 7,
+      "colisionador": {
+        "x": 12,
+        "y": 0,
+        "ancho": 22,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/colegio_recreo_banca",
+      "x": 30,
+      "pieY": 274,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 74,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/colegio_recreo_banca",
+      "x": 652,
+      "pieY": 274,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 74,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/colegio_recreo_resbalin",
+      "x": 118,
+      "pieY": 94,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 14,
+        "y": 0,
+        "ancho": 151,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/colegio_recreo_columpio",
+      "x": 500,
+      "pieY": 122,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 139,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/colegio_recreo_caballo_azul",
+      "x": 50,
+      "pieY": 152,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 14,
+        "y": 0,
+        "ancho": 33,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/colegio_recreo_caballo_rosa",
+      "x": 52,
+      "pieY": 88,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 14,
+        "y": 0,
+        "ancho": 33,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/colegio_recreo_balancin",
+      "x": 590,
+      "pieY": 66,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 22,
+        "y": 0,
+        "ancho": 77,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/colegio_recreo_arenero",
+      "x": 330,
+      "pieY": 152,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 12,
+        "y": 0,
+        "ancho": 107,
+        "alto": 34
+      }
+    },
+    {
+      "sprite": "Interiores/colegio_recreo_arbol",
+      "x": 642,
+      "pieY": 138,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 36,
+        "y": 0,
+        "ancho": 49,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/colegio_recreo_flores",
+      "x": 150,
+      "pieY": 282,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 67,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/colegio_recreo_flores",
+      "x": 562,
+      "pieY": 282,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 67,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/colegio_recreo_flores",
+      "x": 40,
+      "pieY": 26,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 67,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/colegio_recreo_flores",
+      "x": 648,
+      "pieY": 26,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 67,
+        "alto": 14
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "profesora_basica",
+      "x": 404,
+      "pieY": 212,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "profesora",
+      "x": 404,
+      "y": 212,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "En este colegio la materia más difícil es volver del recreo."
+    },
+    {
+      "id": "musica",
+      "x": 384,
+      "y": 316,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "La orquesta ensaya «Los pollitos dicen» en versión sinfónica."
+    },
+    {
+      "id": "arenero",
+      "x": 396,
+      "y": 142,
+      "radio": 40,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Alguien enterró una colación aquí. Hay mapa, pero está en clave."
+    }
+  ]
+}

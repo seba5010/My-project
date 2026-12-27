@@ -395,11 +395,11 @@ namespace VillaDelChef.EditorTests
 
                 Assert.GreaterOrEqual(phone.MapRenderedRoadSegmentCount, 400,
                     $"Mapa debe renderizar >=400 segmentos viales OSM (actual={phone.MapRenderedRoadSegmentCount}).");
-                Assert.AreEqual(45, phone.MapRenderedPoiCount,
-                    $"Mapa debe renderizar los 45 POIs oficiales (actual={phone.MapRenderedPoiCount}).");
+                Assert.AreEqual(47, phone.MapRenderedPoiCount,
+                    $"Mapa debe renderizar los 47 POIs oficiales (actual={phone.MapRenderedPoiCount}).");
                 Assert.IsNotNull(phone.GetComponentInChildren<VicunaRoadVectorGraphic>(true) != null
                     ? phone.GetComponentInChildren<VicunaRoadVectorGraphic>(true)
-                    : Object.FindAnyObjectByType<VicunaRoadVectorGraphic>(),
+                    : Object.FindAnyObjectByType<VicunaRoadVectorGraphic>(FindObjectsInactive.Include),
                     "Debe crearse VicunaRoadVectorGraphic para dibujar las calles.");
             }
             finally

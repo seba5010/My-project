@@ -1,0 +1,8 @@
+La cuota de imágenes es muy corta. Si el servidor responde 503 (sin capacidad) espera 60 segundos y vuelve a intentar, hasta 12 veces. Si aparece falta de cuota (429) detente ahí mismo y anota cuándo se restablece.
+
+Después de terminar cada personaje actualiza D:\escritorio\juego creado\My project\Reports\Dispatch\pelea_arte\INDICE_C0.md con una línea por imagen en este formato exacto, solo de la imagen elegida:
+PERSONAJE_1 | ruta absoluta del archivo | OK o el defecto que tenga, con las letras que salieron NO
+(con PERSONAJE_paso para las hojas de caminar)
+Al final agrega el mensaje de cuota si lo hubo.
+
+PROHIBIDO: usar git, borrar archivos, instalar paquetes, abrir Unity, ejecutar comandos de consola, tocar la carpeta Assets o cualquier archivo que no sea ese índice y tu entrada de la bitácora.

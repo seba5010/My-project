@@ -96,7 +96,7 @@ namespace VillaDelChef.Narrative
                 new PasoTutorial
                 {
                     pasoID = "tut_01",
-                    textoMostrar = "Bienvenido a Villa del Chef! Tu objetivo es servir clientes.",
+                    textoMostrar = "¡Bienvenido a Villa del Chef! Tu objetivo es servir clientes.",
                     tipoInteraccion = PasoTutorial.TipoInteraccion.Ninguno
                 },
                 new PasoTutorial

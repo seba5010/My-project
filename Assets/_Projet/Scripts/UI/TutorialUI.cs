@@ -7,18 +7,23 @@ namespace VillaDelChef.UI
 {
     /// <summary>
     /// Controlador de la interfaz del tutorial interactivo de Villa del Chef.
-    /// Diseñado con estética de novela visual / RPG cozy: marco de madera tallada de 9 slices,
-    /// pergamino interior, retrato del Chef Mentor, indicador de paso y flecha direccional en el mundo.
+    /// Cartel superior estilo pergamino con Don Mateo, 9 puntos de avance,
+    /// botón de acción en bienvenida/cierre y botón "¿DÓNDE?" en pasos activos.
     /// </summary>
     public class TutorialUI : MonoBehaviour
     {
         public static TutorialUI Instance { get; private set; }
+
+        public const int ProgressDotCount = 9;
+        public const float CelebrationDurationSeconds = 0.7f;
 
         /// <summary>True si el cartel del tutorial está visible en pantalla.</summary>
         public static bool IsPanelShowing
         {
             get
             {
+                if (VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name))
+                    return false;
                 var ui = Instance;
                 if (ui == null || !ui.isActiveAndEnabled || ui.panelRoot == null || !ui.panelRoot.activeInHierarchy) return false;
                 return ui.canvasGroup == null || ui.canvasGroup.alpha > 0.01f;
@@ -35,6 +40,7 @@ namespace VillaDelChef.UI
         public Text stepBadgeText;
         public Text instructionText;
         public Button nextButton;
+        public Button whereButton;
         public Button skipButton;
 
         [Header("Capa y Visibilidad")]
@@ -43,17 +49,16 @@ namespace VillaDelChef.UI
         public GraphicRaycaster tutorialRaycaster;
         public Text skipButtonText;
 
-        /// <summary>
-        /// Orden de dibujo del tutorial: por encima del HUD (100) y del tablero de
-        /// comandas (200), por debajo de los modales deliberados (teléfono 850, pausa 5000).
-        /// </summary>
         public const int TutorialSortingOrder = 300;
-
-        /// <summary>Segundos que "Saltar" espera la segunda pulsación de confirmación.</summary>
         public const float SkipConfirmationSeconds = 3f;
 
-        private static string SkipLabel => MobileTouchControlsUI.IsMobilePlatform() ? "Saltar ✕" : "Saltar\nRetroceso / LB";
         private const string SkipConfirmLabel = "¿Seguro? ✕";
+        private static readonly Color ParchmentNormalColor = new Color(1f, 0.98f, 0.93f, 1f);
+        private static readonly Color ParchmentGoldGlowColor = new Color(1f, 0.93f, 0.66f, 1f);
+        private static readonly Color DotDoneColor = new Color(0.92f, 0.68f, 0.14f, 1f);
+        private static readonly Color DotActiveColor = new Color(1f, 0.84f, 0.24f, 1f);
+        private static readonly Color DotPendingColor = new Color(0.68f, 0.60f, 0.50f, 0.50f);
+
         private TutorialManager boundTutorialManager;
         private bool skipConfirmationArmed;
         private float skipConfirmationDeadline;
@@ -62,6 +67,61 @@ namespace VillaDelChef.UI
         private float layoutScale;
         private float layoutWidth;
         private Text nextButtonText;
+        private Text whereButtonText;
+
+        private RectTransform dotsContainer;
+        private readonly Image[] dotImages = new Image[ProgressDotCount];
+        private readonly Text[] dotChecks = new Text[ProgressDotCount];
+        private int currentActiveDotIndex = -1;
+
+        private float avatarBounceRemaining;
+        private bool celebrating;
+        private float celebrationEndTime;
+        private bool hasPendingStepAfterCelebration;
+        private TutorialStep pendingStep;
+        private string pendingMessage;
+        private float fadeInProgress = 1f;
+        private float autoClosePhoneAt = -1f;
+        private bool autoClosePhonePending;
+        private TutorialStep currentDisplayedStep = TutorialStep.Bienvenida;
+        private TutorialStep stickyBottomStep = TutorialStep.Completed;
+        private float comprarIngredientesEnteredAt = -1f;
+        private bool comprarIngredientesPhoneOpened;
+        private static Sprite roundDotSprite;
+
+        private static Sprite GetRoundDotSprite()
+        {
+            if (roundDotSprite != null) return roundDotSprite;
+            const int size = 32;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            tex.filterMode = FilterMode.Bilinear;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            float center = (size - 1) * 0.5f;
+            float radius = size * 0.45f;
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float dist = Vector2.Distance(new Vector2(x, y), new Vector2(center, center));
+                    float alpha = Mathf.Clamp01(radius - dist + 0.75f);
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
+                }
+            }
+            tex.Apply();
+            roundDotSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 32f);
+            roundDotSprite.hideFlags = HideFlags.DontSave;
+            return roundDotSprite;
+        }
+
+        private static string SkipLabel(TutorialStep step, float buttonWidth = 156f, float buttonHeight = 44f)
+        {
+            if (step == TutorialStep.Bienvenida) return "Ya sé jugar";
+            if (EntradaActual.EsPantalla || MobileTouchControlsUI.IsMobilePlatform()) return "Saltar";
+            // Solo mostrar la tecla si cabe cómodo sin tocar los bordes.
+            if (EntradaActual.Tipo == TipoEntrada.Mando)
+                return buttonWidth >= 140f && buttonHeight >= 42f ? "Saltar (LB)" : "Saltar";
+            return buttonWidth >= 130f && buttonHeight >= 44f ? "Saltar\n<size=11>(Retroceso)</size>" : "Saltar";
+        }
 
         private void Awake()
         {
@@ -86,9 +146,6 @@ namespace VillaDelChef.UI
 
         private void Update()
         {
-            // El orden de Start entre HUD, bootstrap y tutorial no está garantizado:
-            // si el TutorialManager se crea después, el panel sigue visible y se
-            // enlaza en cuanto exista.
             if (boundTutorialManager == null && TutorialManager.Instance != null &&
                 panelRoot != null && panelRoot.activeSelf)
             {
@@ -99,6 +156,18 @@ namespace VillaDelChef.UI
             {
                 ResetSkipConfirmation();
             }
+
+            if (autoClosePhonePending && Time.unscaledTime >= autoClosePhoneAt)
+            {
+                autoClosePhonePending = false;
+                autoClosePhoneAt = -1f;
+                if (PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput)
+                {
+                    PhoneUIController.Instance.ForceClosePhone();
+                }
+            }
+
+            UpdateVisualAnimations();
 
             if (tutorialCanvas != null && (layoutScale != tutorialCanvas.scaleFactor || layoutWidth != PanelWidth()))
                 LayoutPanel();
@@ -125,6 +194,61 @@ namespace VillaDelChef.UI
             if (next || skip || submit) HandleShortcut(next, skip, submit);
         }
 
+        private void UpdateVisualAnimations()
+        {
+            // Rebote suave de Don Mateo al hablar
+            if (avatarImage != null)
+            {
+                if (avatarBounceRemaining > 0f)
+                {
+                    avatarBounceRemaining = Mathf.Max(0f, avatarBounceRemaining - Time.unscaledDeltaTime);
+                    float p = 1f - (avatarBounceRemaining / 0.35f);
+                    float s = 1f + Mathf.Sin(p * Mathf.PI) * 0.14f;
+                    avatarImage.rectTransform.localScale = new Vector3(s, s, 1f);
+                }
+                else if (avatarImage.rectTransform.localScale != Vector3.one)
+                {
+                    avatarImage.rectTransform.localScale = Vector3.one;
+                }
+            }
+
+            // Latido del punto de avance actual
+            for (int i = 0; i < ProgressDotCount; i++)
+            {
+                if (dotImages[i] == null) continue;
+                if (i == currentActiveDotIndex)
+                {
+                    float pulse = 1.05f + Mathf.Sin(Time.unscaledTime * 6f) * 0.16f;
+                    dotImages[i].rectTransform.localScale = new Vector3(pulse, pulse, 1f);
+                }
+                else if (dotImages[i].rectTransform.localScale != Vector3.one)
+                {
+                    dotImages[i].rectTransform.localScale = Vector3.one;
+                }
+            }
+
+            // Celebración de 0,7 s "¡Bien hecho!" y entrada suave al siguiente paso
+            if (celebrating)
+            {
+                if (Time.unscaledTime >= celebrationEndTime)
+                {
+                    celebrating = false;
+                    if (innerParchment != null) innerParchment.color = ParchmentNormalColor;
+                    fadeInProgress = 0.6f;
+                    if (hasPendingStepAfterCelebration)
+                    {
+                        hasPendingStepAfterCelebration = false;
+                        ApplyStepImmediate(pendingStep, pendingMessage);
+                    }
+                }
+            }
+            else if (fadeInProgress < 1f && canvasGroup != null)
+            {
+                fadeInProgress = Mathf.Min(1f, fadeInProgress + Time.unscaledDeltaTime * 2.5f);
+                canvasGroup.alpha = fadeInProgress;
+            }
+        }
+
         private bool ShortcutsAllowed()
         {
             var kitchen = CookStationUI.Instance;
@@ -139,14 +263,14 @@ namespace VillaDelChef.UI
 
         private bool CanUseSubmit()
         {
-            // En los pasos jugables Enter/A sigue interactuando con el mundo.
-            return boundTutorialManager.currentStep >= TutorialStep.ExplainMarketAndFarming &&
-                boundTutorialManager.currentStep < TutorialStep.Completed &&
+            // Enter y A solo confirman Bienvenida o el paso final; en pasos de acción pertenecen al mundo.
+            if (boundTutorialManager == null) return false;
+            TutorialStep step = boundTutorialManager.currentStep;
+            return (step == TutorialStep.Bienvenida || step == TutorialStep.ExplainQuestsAndFinish) &&
                 !Input.GetKey(KeyCode.LeftAlt) && !Input.GetKey(KeyCode.RightAlt) &&
                 (EventSystem.current == null || EventSystem.current.currentSelectedGameObject == null);
         }
 
-        // PlayerController.Update puede correr antes o después del cierre del último paso.
         public static bool ConsumesWorldSubmit => submitConsumedFrame == Time.frameCount ||
             (Instance != null && Instance.ShortcutsAllowed() && Instance.CanUseSubmit());
 
@@ -158,17 +282,30 @@ namespace VillaDelChef.UI
                 submitConsumedFrame = Time.frameCount;
                 next = true;
             }
-            Button target = skip ? skipButton : next ? nextButton : null;
+
+            Button target = null;
+            if (skip)
+            {
+                target = skipButton;
+            }
+            else if (next)
+            {
+                if (nextButton != null && nextButton.isActiveAndEnabled) target = nextButton;
+                else if (whereButton != null && whereButton.isActiveAndEnabled) target = whereButton;
+            }
+
             if (target != null && target.isActiveAndEnabled && target.IsInteractable())
                 target.onClick.Invoke();
         }
 
-        /// <summary>
-        /// Sincroniza el panel con el estado real del TutorialManager. Es idempotente:
-        /// se invoca al inicio, al enlazar tarde el manager y desde pruebas EditMode.
-        /// </summary>
         public void RefreshTutorialPresentation()
         {
+            if (VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name))
+            {
+                HideTutorialPanel();
+                return;
+            }
+
             var save = (VillaDelChef.Save.SaveManager.ExistingInstance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             bool completedBySave = save != null
                 ? save.tutorialCompleted
@@ -182,8 +319,6 @@ namespace VillaDelChef.UI
             TutorialManager manager = TutorialManager.Instance;
             if (manager == null)
             {
-                // Aún no existe: mantener el panel visible con su texto por defecto
-                // en lugar de ocultarlo; Update reintenta el enlace.
                 ShowTutorialPanel();
                 return;
             }
@@ -199,8 +334,6 @@ namespace VillaDelChef.UI
             ShowTutorialPanel();
             manager.TriggerCurrentStepMessage();
 
-            // Si el evento se emitió antes de que existiera este panel, completar el
-            // contenido del paso actual de forma determinista.
             if (instructionText == null || string.IsNullOrWhiteSpace(instructionText.text))
             {
                 HandleStepChanged(manager.currentStep, manager.GetMessageForStep(manager.currentStep));
@@ -213,20 +346,18 @@ namespace VillaDelChef.UI
             if (boundTutorialManager != null)
             {
                 boundTutorialManager.OnTutorialStepChanged -= HandleStepChanged;
+                boundTutorialManager.OnStepCelebrated -= HandleStepCelebrated;
                 boundTutorialManager.OnTutorialFinished -= HandleTutorialFinished;
             }
             boundTutorialManager = manager;
             manager.OnTutorialStepChanged += HandleStepChanged;
+            manager.OnStepCelebrated += HandleStepCelebrated;
             manager.OnTutorialFinished += HandleTutorialFinished;
         }
 
         private static bool IsPhoneBlockingBanner =>
             PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput;
 
-        /// <summary>
-        /// Desactiva raycasts e interactividad del banner del tutorial mientras el teléfono está abierto,
-        /// restaurándolos al cerrarse si el panel sigue visible.
-        /// </summary>
         public void SyncPhoneRaycastBlock()
         {
             if (panelRoot == null || !panelRoot.activeSelf) return;
@@ -242,7 +373,6 @@ namespace VillaDelChef.UI
             }
         }
 
-        /// <summary>Muestra el panel y garantiza que no quede transparente ni bloqueado.</summary>
         public void ShowTutorialPanel()
         {
             if (panelRoot != null && !panelRoot.activeSelf) panelRoot.SetActive(true);
@@ -255,11 +385,14 @@ namespace VillaDelChef.UI
                 canvasGroup.interactable = allowTouches;
                 canvasGroup.blocksRaycasts = allowTouches;
             }
+            SyncCompetedHudVisibility(hideForTutorial: true);
         }
 
-        /// <summary>Oculta el panel del tutorial y su flecha guía.</summary>
         public void HideTutorialPanel()
         {
+            celebrating = false;
+            hasPendingStepAfterCelebration = false;
+            if (innerParchment != null) innerParchment.color = ParchmentNormalColor;
             if (canvasGroup != null)
             {
                 canvasGroup.alpha = 0f;
@@ -269,6 +402,33 @@ namespace VillaDelChef.UI
             if (tutorialRaycaster != null) tutorialRaycaster.enabled = false;
             if (panelRoot != null) panelRoot.SetActive(false);
             if (TutorialTargetIndicator.Instance != null) TutorialTargetIndicator.Instance.Hide();
+            SyncCompetedHudVisibility(hideForTutorial: false);
+        }
+
+        private static void SyncCompetedHudVisibility(bool hideForTutorial)
+        {
+            if (QuestHUDTrackerUI.Instance != null)
+            {
+                if (hideForTutorial)
+                {
+                    if (QuestHUDTrackerUI.Instance.trackerCanvasGroup != null)
+                    {
+                        QuestHUDTrackerUI.Instance.trackerCanvasGroup.alpha = 0f;
+                        QuestHUDTrackerUI.Instance.trackerCanvasGroup.interactable = false;
+                        QuestHUDTrackerUI.Instance.trackerCanvasGroup.blocksRaycasts = false;
+                    }
+                }
+                else
+                {
+                    QuestHUDTrackerUI.Instance.RefreshDisplay();
+                }
+            }
+
+            var miracleBtn = FindAnyObjectByType<MiracleHUDButton>(FindObjectsInactive.Include);
+            if (miracleBtn != null)
+            {
+                miracleBtn.RefreshStateFromManager();
+            }
         }
 
         private void OnDestroy()
@@ -276,6 +436,7 @@ namespace VillaDelChef.UI
             if (boundTutorialManager != null)
             {
                 boundTutorialManager.OnTutorialStepChanged -= HandleStepChanged;
+                boundTutorialManager.OnStepCelebrated -= HandleStepCelebrated;
                 boundTutorialManager.OnTutorialFinished -= HandleTutorialFinished;
                 boundTutorialManager = null;
             }
@@ -360,16 +521,15 @@ namespace VillaDelChef.UI
             {
                 innerParchment.sprite = parchSprite;
                 innerParchment.type = Image.Type.Sliced;
-                innerParchment.color = new Color(1f, 0.98f, 0.93f, 1f);
+                innerParchment.color = ParchmentNormalColor;
             }
             else
             {
-                innerParchment.color = new Color(0.96f, 0.92f, 0.84f, 0.95f);
+                innerParchment.color = ParchmentNormalColor;
             }
-            // El pergamino es el fondo
             parchTr.SetAsFirstSibling();
 
-            // 3. Avatar del Chef Mentor con marco
+            // 3. Avatar de Don Mateo (96 px de referencia)
             Transform avTr = panelRoot.transform.Find("Avatar");
             if (avTr == null)
             {
@@ -381,7 +541,7 @@ namespace VillaDelChef.UI
             avRT.anchorMin = new Vector2(0f, 0.5f);
             avRT.anchorMax = new Vector2(0f, 0.5f);
             avRT.pivot = new Vector2(0.5f, 0.5f);
-            avRT.sizeDelta = new Vector2(88f, 88f);
+            avRT.sizeDelta = new Vector2(96f, 96f);
             avatarImage = avTr.GetComponent<Image>();
             avatarImage.raycastTarget = false;
             avatarImage.preserveAspect = true;
@@ -393,7 +553,7 @@ namespace VillaDelChef.UI
 #endif
             if (chefSprite != null) avatarImage.sprite = chefSprite;
 
-            // 4. Etiqueta de Nombre del Orador (Speaker Name)
+            // 4. Nombre del Orador
             Transform spkTr = panelRoot.transform.Find("SpeakerName");
             if (spkTr == null)
             {
@@ -407,11 +567,12 @@ namespace VillaDelChef.UI
             spkRT.anchorMin = new Vector2(0f, 1f);
             spkRT.anchorMax = new Vector2(0f, 1f);
             spkRT.pivot = new Vector2(0f, 1f);
-            speakerNameText.text = $"{TutorialManager.MentorName} (Mentor)";
-            UIFontHelper.ApplyCozyStyle(speakerNameText, 20, new Color(0.24f, 0.10f, 0.04f), true); speakerNameText.fontStyle = FontStyle.Bold;
+            speakerNameText.text = TutorialManager.MentorName;
+            UIFontHelper.ApplyCozyStyle(speakerNameText, 20, new Color(0.24f, 0.10f, 0.04f), true);
+            speakerNameText.fontStyle = FontStyle.Bold;
             spkTr.SetAsLastSibling();
 
-            // 5. Etiqueta del Paso Actual (Step Badge)
+            // 5. Etiqueta de apoyo (oculta por compatibilidad; el progreso usa los 9 puntos)
             Transform stepTr = panelRoot.transform.Find("StepBadge");
             if (stepTr == null)
             {
@@ -421,14 +582,18 @@ namespace VillaDelChef.UI
             }
             stepBadgeText = stepTr.GetComponent<Text>();
             stepBadgeText.raycastTarget = false;
+            stepBadgeText.text = string.Empty;
             RectTransform stepRT = stepTr.GetComponent<RectTransform>();
             stepRT.anchorMin = new Vector2(0f, 1f);
             stepRT.anchorMax = new Vector2(0f, 1f);
             stepRT.pivot = new Vector2(0f, 1f);
-            UIFontHelper.ApplyCozyStyle(stepBadgeText, 15, new Color(0.55f, 0.20f, 0.05f), true); stepBadgeText.fontStyle = FontStyle.Bold;
-            stepTr.SetAsLastSibling();
+            UIFontHelper.ApplyCozyStyle(stepBadgeText, 15, new Color(0.55f, 0.20f, 0.05f), true);
+            stepBadgeText.gameObject.SetActive(false);
 
-            // 6. Texto de Instrucción / Diálogo Principal
+            // 5b. Fila de 9 puntos de avance
+            EnsureProgressDots();
+
+            // 6. Instrucción en letra grande (24..28 ref, mínimo 16), alineada a la izquierda
             Transform insTr = panelRoot.transform.Find("Instruction");
             if (insTr == null)
             {
@@ -442,66 +607,26 @@ namespace VillaDelChef.UI
             insRT.anchorMin = new Vector2(0f, 0f);
             insRT.anchorMax = new Vector2(1f, 1f);
             insRT.pivot = new Vector2(0f, 0.5f);
+            instructionText.alignment = TextAnchor.MiddleLeft;
             instructionText.horizontalOverflow = HorizontalWrapMode.Wrap;
-            instructionText.lineSpacing = 1.15f;
-            UIFontHelper.ApplyCozyStyle(instructionText, 18, new Color(0.12f, 0.07f, 0.03f), false); instructionText.fontStyle = FontStyle.Bold;
+            instructionText.verticalOverflow = VerticalWrapMode.Overflow;
+            instructionText.lineSpacing = 1.12f;
+            UIFontHelper.ApplyCozyStyle(instructionText, 24, new Color(0.12f, 0.07f, 0.03f), false);
+            instructionText.fontStyle = FontStyle.Bold;
+            instructionText.resizeTextForBestFit = true;
+            instructionText.resizeTextMinSize = 16;
+            instructionText.resizeTextMaxSize = Mathf.Max(28, UIFontHelper.ScaleFontSize(24));
             insTr.SetAsLastSibling();
 
-            // 7. Botón Siguiente (Next Button)
+            // 7. Botón Principal (solo Bienvenida y paso final)
             Sprite btnPrimarySprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice") is var spriteRef4 && spriteRef4 != null ? spriteRef4 : Resources.Load<Sprite>("UI/ui_button_primary_9slice"));
 #if UNITY_EDITOR
             if (btnPrimarySprite == null) btnPrimarySprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_button_primary_9slice.png");
 #endif
-            Transform nextTr = panelRoot.transform.Find("NextBtn");
-            if (nextTr == null)
-            {
-                GameObject btnGO = new GameObject("NextBtn", typeof(RectTransform), typeof(Image), typeof(Button));
-                btnGO.transform.SetParent(panelRoot.transform, false);
-                nextTr = btnGO.transform;
-            }
-            nextButton = nextTr.GetComponent<Button>();
-            Image btnImg = nextTr.GetComponent<Image>();
-            btnImg.raycastTarget = true;
-            if (btnPrimarySprite != null)
-            {
-                btnImg.sprite = btnPrimarySprite;
-                btnImg.type = Image.Type.Sliced;
-                btnImg.color = Color.white;
-            }
-            else
-            {
-                btnImg.color = new Color(0.2f, 0.65f, 0.35f, 1f);
-            }
-
-            RectTransform nextRT = nextTr.GetComponent<RectTransform>();
-            nextRT.pivot = new Vector2(1f, 1f);
-
-            Transform nextTxtTr = nextTr.Find("Text");
-            if (nextTxtTr == null)
-            {
-                GameObject txtGO = new GameObject("Text", typeof(RectTransform), typeof(Text));
-                txtGO.transform.SetParent(nextTr, false);
-                nextTxtTr = txtGO.transform;
-                RectTransform tRT = txtGO.GetComponent<RectTransform>();
-                tRT.anchorMin = Vector2.zero;
-                tRT.anchorMax = Vector2.one;
-                tRT.offsetMin = Vector2.zero;
-                tRT.offsetMax = Vector2.zero;
-            }
-            nextButtonText = nextTxtTr.GetComponent<Text>();
-            nextButtonText.raycastTarget = false;
-            nextButtonText.alignment = TextAnchor.MiddleCenter;
-            nextButtonText.text = "Siguiente ➜";
-            UIFontHelper.ApplyCozyStyle(nextButtonText, 15, Color.white, true);
-
-            UIFontHelper.SetupButton(nextButton);
-            // Evita que un clic deje el botón seleccionado y uGUI duplique Submit.
-            nextButton.navigation = new Navigation { mode = Navigation.Mode.None };
-            nextTr.SetAsLastSibling();
+            nextButton = EnsureActionButton("NextBtn", btnPrimarySprite, new Color(0.2f, 0.65f, 0.35f, 1f), "¡VAMOS!", out nextButtonText);
             nextButton.onClick.RemoveAllListeners();
             nextButton.onClick.AddListener(() =>
             {
-                Debug.Log("[TutorialUI] Botón Siguiente presionado.");
                 var tm = (TutorialManager.Instance is var tutorialManagerRef && tutorialManagerRef != null ? tutorialManagerRef : FindAnyObjectByType<TutorialManager>());
                 if (tm != null)
                 {
@@ -519,78 +644,32 @@ namespace VillaDelChef.UI
                 }
             });
 
-            // 8. Botón Saltar (Skip Button)
-            Transform skipTr = panelRoot.transform.Find("SkipBtn");
-            if (skipTr == null)
+            // 7b. Botón "¿DÓNDE?" (solo pasos de acción 1..8)
+            whereButton = EnsureActionButton("WhereBtn", btnPrimarySprite, new Color(0.85f, 0.58f, 0.14f, 1f), "¿DÓNDE?", out whereButtonText);
+            whereButton.onClick.RemoveAllListeners();
+            whereButton.onClick.AddListener(() =>
             {
-                GameObject skipGO = new GameObject("SkipBtn", typeof(RectTransform), typeof(Image), typeof(Button));
-                skipGO.transform.SetParent(panelRoot.transform, false);
-                skipTr = skipGO.transform;
-            }
-            skipButton = skipTr.GetComponent<Button>();
-            Image skipImg = skipTr.GetComponent<Image>();
-            skipImg.raycastTarget = true;
+                TutorialTargetIndicator.Instance?.PulseAndRefocus();
+            });
+
+            // 8. Botón Saltar / Ya sé jugar
             Sprite btnSecSprite = (Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice") is var spriteRef5 && spriteRef5 != null ? spriteRef5 : Resources.Load<Sprite>("UI/ui_button_secondary_9slice"));
 #if UNITY_EDITOR
             if (btnSecSprite == null) btnSecSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_button_secondary_9slice.png");
 #endif
-            if (btnSecSprite != null)
-            {
-                skipImg.sprite = btnSecSprite;
-                skipImg.type = Image.Type.Sliced;
-                skipImg.color = Color.white;
-            }
-            else
-            {
-                skipImg.color = new Color(0.4f, 0.35f, 0.3f, 0.8f);
-            }
-
-            RectTransform skipRT = skipTr.GetComponent<RectTransform>();
-            skipRT.pivot = new Vector2(1f, 1f);
-
-            Transform skipTxtTr = skipTr.Find("Text");
-            if (skipTxtTr == null)
-            {
-                GameObject txtGO = new GameObject("Text", typeof(RectTransform), typeof(Text));
-                txtGO.transform.SetParent(skipTr, false);
-                skipTxtTr = txtGO.transform;
-                RectTransform tRT = txtGO.GetComponent<RectTransform>();
-                tRT.anchorMin = Vector2.zero;
-                tRT.anchorMax = Vector2.one;
-                tRT.offsetMin = Vector2.zero;
-                tRT.offsetMax = Vector2.zero;
-            }
-            Text skipBtnTxt = skipTxtTr.GetComponent<Text>();
-            skipButtonText = skipBtnTxt;
-            skipBtnTxt.raycastTarget = false;
-            skipBtnTxt.alignment = TextAnchor.MiddleCenter;
-            skipBtnTxt.text = SkipLabel;
-            UIFontHelper.ApplyCozyStyle(skipBtnTxt, 15, new Color(0.92f, 0.9f, 0.85f), true);
-
-            UIFontHelper.SetupButton(skipButton);
-            skipButton.navigation = new Navigation { mode = Navigation.Mode.None };
-            skipTr.SetAsLastSibling();
+            skipButton = EnsureActionButton("SkipBtn", btnSecSprite, new Color(0.4f, 0.35f, 0.3f, 0.8f), SkipLabel(TutorialStep.Bienvenida), out skipButtonText);
+            if (skipButtonText != null) skipButtonText.color = new Color(0.92f, 0.9f, 0.85f);
             skipButton.onClick.RemoveAllListeners();
             skipButton.onClick.AddListener(() =>
             {
-                if (!skipConfirmationArmed)
+                if (!skipConfirmationArmed || Time.unscaledTime > skipConfirmationDeadline)
                 {
                     ArmSkipConfirmation();
                     return;
                 }
 
-                if (Time.unscaledTime > skipConfirmationDeadline)
-                {
-                    ArmSkipConfirmation();
-                    return;
-                }
-
-                Debug.Log("[TutorialUI] Botón Saltar confirmado.");
                 var tm = (TutorialManager.Instance is var tutorialManagerRef2 && tutorialManagerRef2 != null ? tutorialManagerRef2 : FindAnyObjectByType<TutorialManager>());
-                if (tm != null)
-                {
-                    tm.SkipTutorial();
-                }
+                if (tm != null) tm.SkipTutorial();
                 else
                 {
                     PlayerPrefs.SetInt("VillaDelChef_TutorialCompleted", 1);
@@ -599,7 +678,129 @@ namespace VillaDelChef.UI
                 ResetSkipConfirmation();
                 HideTutorialPanel();
             });
+
             LayoutPanel();
+        }
+
+        private Button EnsureActionButton(string objName, Sprite sprite, Color fallbackColor, string defaultLabel, out Text labelText)
+        {
+            Transform tr = panelRoot.transform.Find(objName);
+            if (tr == null)
+            {
+                GameObject go = new GameObject(objName, typeof(RectTransform), typeof(Image), typeof(Button));
+                go.transform.SetParent(panelRoot.transform, false);
+                tr = go.transform;
+            }
+            Button btn = tr.GetComponent<Button>();
+            Image img = tr.GetComponent<Image>();
+            img.raycastTarget = true;
+            if (sprite != null)
+            {
+                img.sprite = sprite;
+                img.type = Image.Type.Sliced;
+                img.color = Color.white;
+            }
+            else
+            {
+                img.color = fallbackColor;
+            }
+            RectTransform rt = tr.GetComponent<RectTransform>();
+            rt.pivot = new Vector2(1f, 1f);
+
+            Transform txtTr = tr.Find("Text");
+            if (txtTr == null)
+            {
+                GameObject txtGO = new GameObject("Text", typeof(RectTransform), typeof(Text));
+                txtGO.transform.SetParent(tr, false);
+                txtTr = txtGO.transform;
+                RectTransform tRT = txtGO.GetComponent<RectTransform>();
+                tRT.anchorMin = Vector2.zero;
+                tRT.anchorMax = Vector2.one;
+                tRT.offsetMin = Vector2.zero;
+                tRT.offsetMax = Vector2.zero;
+            }
+            labelText = txtTr.GetComponent<Text>();
+            labelText.raycastTarget = false;
+            labelText.alignment = TextAnchor.MiddleCenter;
+            labelText.text = defaultLabel;
+            UIFontHelper.ApplyCozyStyle(labelText, 16, Color.white, true);
+            UIFontHelper.SetupButton(btn);
+            btn.navigation = new Navigation { mode = Navigation.Mode.None };
+            tr.SetAsLastSibling();
+            return btn;
+        }
+
+        private void EnsureProgressDots()
+        {
+            Transform existing = panelRoot.transform.Find("ProgressDots");
+            if (existing != null)
+            {
+                dotsContainer = existing as RectTransform;
+            }
+            else
+            {
+                GameObject dotsGO = new GameObject("ProgressDots", typeof(RectTransform));
+                dotsGO.transform.SetParent(panelRoot.transform, false);
+                dotsContainer = dotsGO.GetComponent<RectTransform>();
+                HorizontalLayoutGroup hlg = dotsGO.AddComponent<HorizontalLayoutGroup>();
+                hlg.childAlignment = TextAnchor.MiddleLeft;
+                hlg.spacing = 6f;
+                hlg.childControlWidth = false;
+                hlg.childControlHeight = false;
+                hlg.childForceExpandWidth = false;
+                hlg.childForceExpandHeight = false;
+
+                Sprite dotSprite = GetRoundDotSprite();
+                for (int i = 0; i < ProgressDotCount; i++)
+                {
+                    GameObject dotGO = new GameObject("Dot_" + i, typeof(RectTransform), typeof(Image));
+                    dotGO.transform.SetParent(dotsContainer, false);
+                    RectTransform drt = dotGO.GetComponent<RectTransform>();
+                    drt.sizeDelta = new Vector2(18f, 18f);
+                    Image dImg = dotGO.GetComponent<Image>();
+                    dImg.sprite = dotSprite;
+                    dImg.color = DotPendingColor;
+                    dImg.raycastTarget = false;
+                    dotImages[i] = dImg;
+
+                    GameObject chkGO = new GameObject("Check", typeof(RectTransform), typeof(Text));
+                    chkGO.transform.SetParent(dotGO.transform, false);
+                    RectTransform crt = chkGO.GetComponent<RectTransform>();
+                    crt.anchorMin = Vector2.zero;
+                    crt.anchorMax = Vector2.one;
+                    crt.offsetMin = crt.offsetMax = Vector2.zero;
+                    Text chkTxt = chkGO.GetComponent<Text>();
+                    chkTxt.text = "✓";
+                    chkTxt.alignment = TextAnchor.MiddleCenter;
+                    chkTxt.raycastTarget = false;
+                    UIFontHelper.ApplyCozyStyle(chkTxt, 12, Color.white, true);
+                    chkGO.SetActive(false);
+                    dotChecks[i] = chkTxt;
+                }
+            }
+
+            dotsContainer.anchorMin = new Vector2(0f, 1f);
+            dotsContainer.anchorMax = new Vector2(0f, 1f);
+            dotsContainer.pivot = new Vector2(0f, 1f);
+            dotsContainer.SetAsLastSibling();
+        }
+
+        private void UpdateProgressDots(TutorialStep step)
+        {
+            if (dotsContainer == null) return;
+            int activeIdx = step >= TutorialStep.Moverse && step < TutorialStep.Completed
+                ? (int)step - 1
+                : (step >= TutorialStep.Completed ? ProgressDotCount : -1);
+            currentActiveDotIndex = activeIdx;
+
+            for (int i = 0; i < ProgressDotCount; i++)
+            {
+                if (dotImages[i] == null) continue;
+                bool done = activeIdx >= 0 && i < activeIdx;
+                bool current = i == activeIdx;
+                dotImages[i].color = done ? DotDoneColor : (current ? DotActiveColor : DotPendingColor);
+                if (dotChecks[i] != null) dotChecks[i].gameObject.SetActive(done);
+            }
         }
 
         private float PanelWidth()
@@ -616,47 +817,73 @@ namespace VillaDelChef.UI
             layoutWidth = PanelWidth();
             layoutScale = tutorialCanvas.scaleFactor;
             bool compact = layoutWidth < 800f;
-            // El CanvasScaler puede reducir las unidades de referencia en pantallas pequeñas.
             float buttonHeight = Mathf.Max(52f, Mathf.Ceil(44f / (layoutScale > 0f ? layoutScale : 1f)));
-            float buttonWidth = compact ? Mathf.Min(148f, (layoutWidth - 48f) / 2f) : 148f;
+            float buttonWidth = compact ? Mathf.Min(156f, (layoutWidth - 48f) / 2f) : 156f;
+
             var next = (RectTransform)nextButton.transform;
+            var where = (RectTransform)whereButton.transform;
             var skip = (RectTransform)skipButton.transform;
-            next.anchorMin = next.anchorMax = skip.anchorMin = skip.anchorMax = Vector2.one;
-            next.sizeDelta = skip.sizeDelta = new Vector2(buttonWidth, buttonHeight);
-            float labelHeight = Mathf.Max(nextButtonText.preferredHeight, skipButtonText.preferredHeight);
+            next.anchorMin = next.anchorMax = where.anchorMin = where.anchorMax = skip.anchorMin = skip.anchorMax = Vector2.one;
+            float labelHeight = Mathf.Max(nextButtonText.preferredHeight, Mathf.Max(whereButtonText.preferredHeight, skipButtonText.preferredHeight));
             buttonHeight = Mathf.Max(buttonHeight, Mathf.Ceil(labelHeight) + 12f);
-            next.sizeDelta = skip.sizeDelta = new Vector2(buttonWidth, buttonHeight);
+            next.sizeDelta = where.sizeDelta = skip.sizeDelta = new Vector2(buttonWidth, buttonHeight);
+
+            // Botón Saltar más chico en pasos de acción
+            float skipHeight = Mathf.Max(44f, buttonHeight * 0.78f);
+            skip.sizeDelta = new Vector2(buttonWidth, skipHeight);
+            if (!skipConfirmationArmed && skipButtonText != null)
+            {
+                TutorialStep curStep = boundTutorialManager != null ? boundTutorialManager.currentStep : currentDisplayedStep;
+                skipButtonText.text = SkipLabel(curStep, buttonWidth, skipHeight);
+            }
+
             root.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, layoutWidth);
 
             float speakerHeight = Mathf.Max(34f, Mathf.Ceil(speakerNameText.preferredHeight) + 4f);
-            float badgeHeight = Mathf.Max(compact ? 50f : 34f, Mathf.Ceil(stepBadgeText.preferredHeight) + 4f);
-            speakerNameText.rectTransform.anchoredPosition = new Vector2(116f, compact ? -24f : -12f);
-            speakerNameText.rectTransform.sizeDelta = new Vector2(compact ? layoutWidth - 132f : 256f, speakerHeight);
-            float badgeY = compact ? -(24f + speakerHeight) : -12f;
-            stepBadgeText.rectTransform.anchoredPosition = compact ? new Vector2(116f, badgeY) : new Vector2(372f, -12f);
-            stepBadgeText.rectTransform.sizeDelta = new Vector2(compact ? layoutWidth - 132f : layoutWidth - 548f, badgeHeight);
-            stepBadgeText.alignment = compact ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight;
+            float speakerWidth = Mathf.Clamp(Mathf.Ceil(speakerNameText.preferredWidth) + 12f, 110f, 180f);
+            float avatarLeft = 64f;
+            float textLeft = compact ? 20f : 124f;
+            speakerNameText.rectTransform.anchoredPosition = new Vector2(124f, compact ? -18f : -12f);
+            speakerNameText.rectTransform.sizeDelta = new Vector2(compact ? layoutWidth - 140f : speakerWidth, speakerHeight);
+
+            if (dotsContainer != null)
+            {
+                float dotsLeft = compact ? 124f : 124f + speakerWidth + 10f;
+                float dotsRightLimit = compact ? layoutWidth - 20f : layoutWidth - buttonWidth - 28f;
+                float dotsAvailW = Mathf.Max(140f, dotsRightLimit - dotsLeft);
+                dotsContainer.anchoredPosition = compact ? new Vector2(dotsLeft, -(18f + speakerHeight)) : new Vector2(dotsLeft, -14f);
+                dotsContainer.sizeDelta = new Vector2(dotsAvailW, 24f);
+
+                var hlg = dotsContainer.GetComponent<HorizontalLayoutGroup>();
+                float dotSize = Mathf.Clamp(Mathf.Floor((dotsAvailW - (ProgressDotCount - 1) * 4f) / ProgressDotCount), 12f, 18f);
+                float spacing = Mathf.Clamp(Mathf.Floor((dotsAvailW - ProgressDotCount * dotSize) / Mathf.Max(1, ProgressDotCount - 1)), 2f, 6f);
+                if (hlg != null) hlg.spacing = spacing;
+                for (int i = 0; i < ProgressDotCount; i++)
+                {
+                    if (dotImages[i] != null) dotImages[i].rectTransform.sizeDelta = new Vector2(dotSize, dotSize);
+                }
+            }
 
             float top = compact
-                ? Mathf.Max(110f, 24f + speakerHeight + badgeHeight + 6f)
-                : Mathf.Max(48f, 12f + Mathf.Max(speakerHeight, badgeHeight) + 6f);
+                ? Mathf.Max(114f, 18f + speakerHeight + 30f)
+                : Mathf.Max(48f, 12f + speakerHeight + 8f);
             float bottom = compact ? buttonHeight + 24f : 16f;
             var body = instructionText.rectTransform;
-            body.offsetMin = new Vector2(compact ? 20f : 116f, bottom);
-            body.offsetMax = new Vector2(compact ? -20f : -176f, -top);
-            float height = Mathf.Max(2f * buttonHeight + 36f, top + Mathf.Ceil(instructionText.preferredHeight) + bottom + 2f);
+            body.offsetMin = new Vector2(textLeft, bottom);
+            body.offsetMax = new Vector2(compact ? -20f : -(buttonWidth + 32f), -top);
+            float height = Mathf.Max(buttonHeight + skipHeight + 36f, top + Mathf.Ceil(instructionText.preferredHeight) + bottom + 4f);
             root.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
 
-            avatarImage.rectTransform.anchoredPosition = new Vector2(64f, compact ? height / 2f - 60f : 0f);
-            next.anchoredPosition = new Vector2(-20f, -(height - buttonHeight - 14f));
+            avatarImage.rectTransform.anchoredPosition = new Vector2(avatarLeft, compact ? height / 2f - 58f : 0f);
+            next.anchoredPosition = new Vector2(-18f, -(height - buttonHeight - 14f));
+            where.anchoredPosition = next.anchoredPosition;
             skip.anchoredPosition = compact
-                ? new Vector2(-layoutWidth + 20f + buttonWidth, next.anchoredPosition.y)
-                : new Vector2(-20f, -14f);
+                ? new Vector2(-layoutWidth + 18f + buttonWidth, -(height - skipHeight - 14f))
+                : new Vector2(-18f, -12f);
 
             RelocateIfOverlappingTarget();
         }
 
-        // Estático: RelocateIfOverlappingTarget corre cada frame con el panel visible
         private float TopClearOffset()
         {
             float scale = tutorialCanvas != null ? tutorialCanvas.scaleFactor : 0f;
@@ -684,37 +911,155 @@ namespace VillaDelChef.UI
 
             Rect parentRect = parentRT.rect;
             Vector2 size = rootRT.rect.size;
-            // Si falta altura, mantener el panel dentro de su padre siempre que quepa.
             float travel = Mathf.Max(0f, parentRect.height - size.y);
             topOffset = Mathf.Max(topOffset, -travel);
             float bottomOffset = BottomClearOffset();
+            float shiftX = ShiftLeftOfGoal(parentRT, parentRect, size.x);
 
-            // Solo cambiar de borde si se respetan ambas reservas del HUD.
-            if (size.x > 0f && size.y > 0f && travel >= bottomOffset - topOffset &&
-                TryGetTargetLocalRect(parentRT, out Rect targetRect) &&
-                ComputeCandidateLocalRect(parentRect, size, 1f, topOffset).Overlaps(targetRect) &&
-                !ComputeCandidateLocalRect(parentRect, size, 0f, bottomOffset).Overlaps(targetRect))
+            TutorialStep currentStep = boundTutorialManager != null ? boundTutorialManager.currentStep : currentDisplayedStep;
+            bool isStickyStep = currentStep == TutorialStep.TomarPedido ||
+                currentStep == TutorialStep.ServeCustomer ||
+                currentStep == TutorialStep.CobrarCuenta;
+            if (!isStickyStep) stickyBottomStep = TutorialStep.Completed;
+
+            if (currentStep == TutorialStep.ComprarIngredientes &&
+                PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput)
             {
-                SetPanelAnchor(rootRT, 0f, bottomOffset);
+                comprarIngredientesPhoneOpened = true;
+            }
+            bool holdBottomForComprar = currentStep == TutorialStep.ComprarIngredientes &&
+                !comprarIngredientesPhoneOpened &&
+                comprarIngredientesEnteredAt >= 0f &&
+                (Time.unscaledTime - comprarIngredientesEnteredAt) < 3f;
+
+            float bottomX = ResolveBottomShiftX(parentRT, parentRect, size.x, size.y, bottomOffset);
+            if (TryGetBottomHudClearOffset(parentRT, parentRect, size, bottomOffset, bottomX, out float raisedBottomOffset))
+            {
+                bottomOffset = raisedBottomOffset;
+                bottomX = ResolveBottomShiftX(parentRT, parentRect, size.x, size.y, bottomOffset);
+            }
+
+            bool alreadyStickyBottom = isStickyStep && stickyBottomStep == currentStep;
+            bool inUpperHalf = IsTargetInUpperHalf();
+            bool hasTargetRect = TryGetTargetLocalRect(parentRT, out Rect targetRect);
+            bool overlapsTop = hasTargetRect && ComputeCandidateLocalRect(parentRect, size, 1f, topOffset, shiftX).Overlaps(targetRect);
+            bool overlapsBottom = hasTargetRect && ComputeCandidateLocalRect(parentRect, size, 0f, bottomOffset, bottomX).Overlaps(targetRect);
+
+            if (size.x > 0f && size.y > 0f && travel >= bottomOffset - topOffset &&
+                !overlapsBottom &&
+                (alreadyStickyBottom || holdBottomForComprar || (isStickyStep && inUpperHalf) || overlapsTop))
+            {
+                if (isStickyStep) stickyBottomStep = currentStep;
+                SetPanelAnchor(rootRT, 0f, bottomOffset, bottomX);
                 return;
             }
 
-            SetPanelAnchor(rootRT, 1f, topOffset);
+            if (overlapsBottom && stickyBottomStep == currentStep)
+                stickyBottomStep = TutorialStep.Completed;
+
+            SetPanelAnchor(rootRT, 1f, topOffset, shiftX);
         }
 
-        private static void SetPanelAnchor(RectTransform rootRT, float anchorY, float posY)
+        private static bool TryGetBottomHudClearOffset(RectTransform parentRT, Rect parentRect, Vector2 size, float bottomOffset, float bottomX, out float raisedBottomOffset)
+        {
+            float raised = bottomOffset;
+            if (size.x <= 0f || size.y <= 0f)
+            {
+                raisedBottomOffset = raised;
+                return false;
+            }
+            Rect candidate = ComputeCandidateLocalRect(parentRect, size, 0f, bottomOffset, bottomX);
+            bool overlapped = false;
+
+            void CheckObstacle(RectTransform rt)
+            {
+                if (rt == null || !rt.gameObject.activeInHierarchy) return;
+                Bounds b = RectTransformUtility.CalculateRelativeRectTransformBounds(parentRT, rt);
+                Rect r = new Rect(b.min.x - 10f, b.min.y - 10f, b.size.x + 20f, b.size.y + 20f);
+                if (!candidate.Overlaps(r)) return;
+                overlapped = true;
+                raised = Mathf.Max(raised, r.yMax - parentRect.yMin);
+            }
+
+            if (PhoneUIController.Instance != null) CheckObstacle(PhoneUIController.Instance.PhoneTab);
+            if (MobileTouchControlsUI.Instance != null && MobileTouchControlsUI.Instance.isActiveAndEnabled)
+            {
+                CheckObstacle(MobileTouchControlsUI.Instance.joystickBase);
+                CheckObstacle(MobileTouchControlsUI.Instance.actionButtonRect);
+            }
+            raisedBottomOffset = raised;
+            return overlapped;
+        }
+
+        private static bool IsTargetInUpperHalf()
+        {
+            var indicator = TutorialTargetIndicator.Instance;
+            if (indicator == null || !indicator.HasActiveTarget) return false;
+            if (indicator.TryGetActiveWorldTargetPosition(out Vector3 worldPos))
+            {
+                Camera cam = VillaDelChef.Core.MainCameraCache.Get();
+                if (cam != null)
+                {
+                    Vector3 vp = cam.WorldToViewportPoint(worldPos);
+                    if (vp.z >= 0f && vp.y >= 0.48f) return true;
+                }
+            }
+            return false;
+        }
+
+        private static float ResolveBottomShiftX(RectTransform parentRT, Rect parentRect, float width, float height, float bottomOffset)
+        {
+            Rect candidate = ComputeCandidateLocalRect(parentRect, new Vector2(width, height), 0f, bottomOffset, 0f);
+            float minX = -Mathf.Max(0f, (parentRect.width - width) * 0.5f - 12f);
+            float maxX = -minX;
+            float shiftX = 0f;
+
+            void AvoidRect(RectTransform rt)
+            {
+                if (rt == null || !rt.gameObject.activeInHierarchy) return;
+                Bounds b = RectTransformUtility.CalculateRelativeRectTransformBounds(parentRT, rt);
+                Rect r = new Rect(b.min.x - 10f, b.min.y - 10f, b.size.x + 20f, b.size.y + 20f);
+                Rect shifted = new Rect(candidate.x + shiftX, candidate.y, candidate.width, candidate.height);
+                if (!shifted.Overlaps(r)) return;
+                if (r.center.x >= parentRect.center.x)
+                    shiftX = Mathf.Min(shiftX, r.xMin - (candidate.xMax));
+                else
+                    shiftX = Mathf.Max(shiftX, r.xMax - candidate.xMin);
+                shiftX = Mathf.Clamp(shiftX, minX, maxX);
+            }
+
+            if (PhoneUIController.Instance != null) AvoidRect(PhoneUIController.Instance.PhoneTab);
+            if (MobileTouchControlsUI.Instance != null && MobileTouchControlsUI.Instance.isActiveAndEnabled)
+            {
+                AvoidRect(MobileTouchControlsUI.Instance.joystickBase);
+                AvoidRect(MobileTouchControlsUI.Instance.actionButtonRect);
+            }
+            return shiftX;
+        }
+
+        private static float ShiftLeftOfGoal(RectTransform parentRT, Rect parentRect, float width)
+        {
+            var goal = QuestHUDTrackerUI.Instance;
+            if (goal == null || goal.trackerCard == null || !goal.IsVisible) return 0f;
+            float goalLeft = RectTransformUtility.CalculateRelativeRectTransformBounds(parentRT, goal.trackerCard).min.x;
+            float shift = goalLeft - 10f - (parentRect.center.x + width * 0.5f);
+            float room = Mathf.Max(0f, (parentRect.width - width) * 0.5f - 12f);
+            return shift < 0f && -shift <= room ? shift : 0f;
+        }
+
+        private static void SetPanelAnchor(RectTransform rootRT, float anchorY, float posY, float posX = 0f)
         {
             Vector2 anchor = new Vector2(0.5f, anchorY);
             if (rootRT.anchorMin != anchor) rootRT.anchorMin = anchor;
             if (rootRT.anchorMax != anchor) rootRT.anchorMax = anchor;
             if (rootRT.pivot != anchor) rootRT.pivot = anchor;
-            Vector2 pos = new Vector2(0f, posY);
+            Vector2 pos = new Vector2(posX, posY);
             if (rootRT.anchoredPosition != pos) rootRT.anchoredPosition = pos;
         }
 
-        private static Rect ComputeCandidateLocalRect(Rect parentRect, Vector2 panelSize, float anchorY, float posY)
+        private static Rect ComputeCandidateLocalRect(Rect parentRect, Vector2 panelSize, float anchorY, float posY, float posX = 0f)
         {
-            float xMin = parentRect.center.x - panelSize.x * 0.5f;
+            float xMin = parentRect.center.x + posX - panelSize.x * 0.5f;
             float yAnchor = Mathf.Lerp(parentRect.yMin, parentRect.yMax, anchorY);
             float yMin = yAnchor + posY - panelSize.y * anchorY;
             return new Rect(xMin, yMin, panelSize.x, panelSize.y);
@@ -748,7 +1093,7 @@ namespace VillaDelChef.UI
                             ? tutorialCanvas.worldCamera : null;
                         if (RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRT, screenPos, uiCam, out Vector2 localPt))
                         {
-                            localRect = new Rect(localPt.x - 48f, localPt.y - 48f, 96f, 96f);
+                            localRect = new Rect(localPt.x - 64f, localPt.y - 40f, 128f, 220f);
                             return true;
                         }
                     }
@@ -759,35 +1104,20 @@ namespace VillaDelChef.UI
             return false;
         }
 
-        /// <summary>
-        /// Asegura que el banner tenga Canvas propio con orden por encima del HUD,
-        /// GraphicRaycaster para sus botones y CanvasGroup de visibilidad.
-        /// </summary>
         private void EnsureTutorialCanvasAboveHud()
         {
             if (panelRoot == null) return;
 
             tutorialCanvas = panelRoot.GetComponent<Canvas>();
-            if (tutorialCanvas == null)
-            {
-                tutorialCanvas = panelRoot.AddComponent<Canvas>();
-            }
-            // Canvas anidado con orden propio: se dibuja por encima del HUD (100) y del
-            // tablero de comandas (200), sin importar el orden de los hermanos.
+            if (tutorialCanvas == null) tutorialCanvas = panelRoot.AddComponent<Canvas>();
             tutorialCanvas.overrideSorting = true;
             tutorialCanvas.sortingOrder = TutorialSortingOrder;
 
             tutorialRaycaster = panelRoot.GetComponent<GraphicRaycaster>();
-            if (tutorialRaycaster == null)
-            {
-                tutorialRaycaster = panelRoot.AddComponent<GraphicRaycaster>();
-            }
+            if (tutorialRaycaster == null) tutorialRaycaster = panelRoot.AddComponent<GraphicRaycaster>();
 
             canvasGroup = panelRoot.GetComponent<CanvasGroup>();
-            if (canvasGroup == null)
-            {
-                canvasGroup = panelRoot.AddComponent<CanvasGroup>();
-            }
+            if (canvasGroup == null) canvasGroup = panelRoot.AddComponent<CanvasGroup>();
             canvasGroup.alpha = 1f;
             canvasGroup.interactable = true;
             canvasGroup.blocksRaycasts = true;
@@ -809,32 +1139,63 @@ namespace VillaDelChef.UI
             skipConfirmationArmed = false;
             if (skipButtonText != null)
             {
-                skipButtonText.text = SkipLabel;
+                TutorialStep step = boundTutorialManager != null ? boundTutorialManager.currentStep : TutorialStep.Bienvenida;
+                skipButtonText.text = SkipLabel(step);
                 skipButtonText.color = new Color(0.92f, 0.9f, 0.85f);
             }
         }
 
+        private void HandleStepCelebrated(TutorialStep _)
+        {
+            if (!Application.isPlaying) return;
+            celebrating = true;
+            celebrationEndTime = Time.unscaledTime + CelebrationDurationSeconds;
+            hasPendingStepAfterCelebration = false;
+            if (instructionText != null) instructionText.text = "¡Bien hecho!";
+            if (innerParchment != null) innerParchment.color = ParchmentGoldGlowColor;
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayCoin();
+            avatarBounceRemaining = 0.35f;
+        }
+
         private void HandleStepChanged(TutorialStep step, string message)
         {
+            if (celebrating && Application.isPlaying)
+            {
+                hasPendingStepAfterCelebration = true;
+                pendingStep = step;
+                pendingMessage = message;
+                return;
+            }
             ShowStep(step, message);
         }
 
-        /// <summary>
-        /// Presenta un paso del tutorial: texto, insignia, botones y flecha guía.
-        /// Público para verificarlo en pruebas EditMode sin depender de Start.
-        /// </summary>
+        /// <summary>Presenta un paso del tutorial: texto, puntos de avance, botones y flecha guía.</summary>
         public void ShowStep(TutorialStep step, string message)
         {
+            ApplyStepImmediate(step, message);
+        }
+
+        private void ApplyStepImmediate(TutorialStep step, string message)
+        {
+            bool stepChanged = currentDisplayedStep != step;
+            currentDisplayedStep = step;
+            if (step == TutorialStep.ComprarIngredientes)
+            {
+                if (stepChanged || comprarIngredientesEnteredAt < 0f)
+                {
+                    comprarIngredientesEnteredAt = Time.unscaledTime;
+                    comprarIngredientesPhoneOpened = PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput;
+                }
+            }
+            else
+            {
+                comprarIngredientesEnteredAt = -1f;
+                comprarIngredientesPhoneOpened = false;
+            }
             ShowTutorialPanel();
             stepShownFrame = Time.frameCount;
             ResetSkipConfirmation();
-
-            if (stepBadgeText != null)
-            {
-                int stepNum = ((int)step) + 1;
-                string stepTitle = GetStepTitle(step);
-                stepBadgeText.text = $"Paso {stepNum} de 5: {stepTitle}";
-            }
+            UpdateProgressDots(step);
 
             if (instructionText != null)
             {
@@ -844,49 +1205,58 @@ namespace VillaDelChef.UI
                     resolved = TutorialManager.Instance.GetMessageForStep(step);
                 }
                 instructionText.text = string.IsNullOrWhiteSpace(resolved)
-                    ? $"¡Bienvenido a Villa del Chef! Soy {TutorialManager.MentorName}, tu mentor."
+                    ? $"¡Hola, chef! Soy {TutorialManager.MentorName}."
                     : resolved;
             }
 
+            avatarBounceRemaining = 0.35f;
+
+            bool hasAckButton = step == TutorialStep.Bienvenida || step == TutorialStep.ExplainQuestsAndFinish;
+            bool hasActionWhere = !hasAckButton && step != TutorialStep.Completed;
+
             if (nextButton != null)
             {
-                // Todos los pasos activos ofrecen "Siguiente": el jugador nunca debe
-                // quedar con "Saltar" como único botón disponible.
-                nextButton.gameObject.SetActive(step != TutorialStep.Completed);
+                nextButton.gameObject.SetActive(hasAckButton);
                 if (nextButtonText != null)
                 {
-                    string action = step == TutorialStep.ExplainQuestsAndFinish ? "Finalizar" : "Siguiente";
-                    nextButtonText.text = MobileTouchControlsUI.IsMobilePlatform() ? action : action +
-                        (step >= TutorialStep.ExplainMarketAndFarming ? "\nEnter / A" : "\nN / X");
+                    nextButtonText.text = step == TutorialStep.Bienvenida ? "¡VAMOS!" : "¡A COCINAR!";
                 }
+            }
+
+            if (whereButton != null)
+            {
+                whereButton.gameObject.SetActive(hasActionWhere);
             }
 
             if (skipButton != null)
             {
                 skipButton.gameObject.SetActive(step != TutorialStep.Completed);
+                if (skipButtonText != null)
+                {
+                    var skipRT = (RectTransform)skipButton.transform;
+                    skipButtonText.text = SkipLabel(step, skipRT.sizeDelta.x, skipRT.sizeDelta.y);
+                }
+            }
+
+            if (step == TutorialStep.ExplainQuestsAndFinish &&
+                PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput)
+            {
+                autoClosePhonePending = true;
+                autoClosePhoneAt = Time.unscaledTime + 1.5f;
+            }
+            else if (step != TutorialStep.ExplainQuestsAndFinish)
+            {
+                autoClosePhonePending = false;
+                autoClosePhoneAt = -1f;
             }
 
             LayoutPanel();
 
-            // Actualizar flecha guía en el mundo
             if (TutorialTargetIndicator.Instance != null)
             {
                 TutorialTargetIndicator.Instance.UpdateTargetForStep(step);
             }
             RelocateIfOverlappingTarget();
-        }
-
-        private string GetStepTitle(TutorialStep step)
-        {
-            switch (step)
-            {
-                case TutorialStep.HarvestFirstCrop: return VillaDelChef.Managers.QuestManager.IsCropsExpansionUnlocked() ? "Cosecha Fresca" : "Tienda del teléfono";
-                case TutorialStep.CookFirstDish: return "Cocina el Plato";
-                case TutorialStep.ServeCustomer: return "Servicio al Comensal";
-                case TutorialStep.ExplainMarketAndFarming: return "Ingredientes";
-                case TutorialStep.ExplainQuestsAndFinish: return "Misiones";
-                default: return "";
-            }
         }
 
         private void HandleTutorialFinished()

@@ -9,13 +9,28 @@ using VillaDelChef.Narrative;
 
 namespace VillaDelChef.Save
 {
-    /// <summary>Movimiento del Banco 5010: positivo entra al banco, negativo se deposita en la caja.</summary>
+    /// <summary>Movimiento del Banco Patito: positivo entra al banco, negativo se deposita en la caja.</summary>
     [System.Serializable]
     public class BankMovementSaveEntry
     {
         public int day;
         public string label = "";
         public int amount;
+    }
+
+    /// <summary>
+    /// Cuentas de luz, agua y gas. Las listas llevan pesos por cada tipo de gasto, en el orden de <c>GastoDeCasa</c>.
+    /// </summary>
+    [Serializable]
+    public class UtilityBillsSaveEntry
+    {
+        public List<int> uso = new List<int>();       // lo gastado desde la última boleta
+        public List<int> porPagar = new List<int>();  // la boleta que está esperando pago
+        public int diasContados = 0;  // días trabajados desde la última boleta
+        public int ultimoDia = 0;     // último día trabajado que ya se contó
+        public int diasAtraso = 0;    // días trabajados con la boleta sin pagar
+        public int recargo = 0;       // pesos agregados por atraso
+        public int emitidas = 0;      // cuántas boletas han llegado
     }
 
     /// <summary>Boleta de un cliente: a mano si pagó en efectivo, digital si pagó con tarjeta.</summary>
@@ -413,13 +428,14 @@ namespace VillaDelChef.Save
         // Villa Expansions Unlocked
         public List<string> unlockedExpansions = new List<string>();
 
-        // Caja y Banco 5010 (ficticio): dinero ya ganado que todavía no pasa a las monedas.
+        // Caja y Banco Patito (ficticio): dinero ya ganado que todavía no pasa a las monedas.
         public int cashPending = 0;
         public int bankPending = 0;
         public int bankSavings = 0;      // cuenta de ahorro
         public int bankInterestBase = 0; // lo que lleva guardado desde el último pago de interés
         public int bankInterestDay = 0;  // último día que pagó interés
         public List<BankMovementSaveEntry> bankMovements = new List<BankMovementSaveEntry>();
+        public UtilityBillsSaveEntry utilityBills = new UtilityBillsSaveEntry();
         public int lastReceiptNumber = 0;
         public List<ReceiptSaveEntry> receipts = new List<ReceiptSaveEntry>();
 
@@ -440,6 +456,10 @@ namespace VillaDelChef.Save
         // Tutorial
         public bool tutorialCompleted = false;
         public int tutorialStep = 0;
+        /// <summary>2 = tutorial del primer cliente (2026-12-26). Un avance de otra versión se reinicia.</summary>
+        public int tutorialVersion = 0;
+        /// <summary>Ya se le preguntó una vez si quiere practicar la pelea del VS.</summary>
+        public bool escuelaPeleaPreguntada = false;
 
         // Meta & Timestamps
         public long lastSaveTimestampSeconds;
@@ -620,6 +640,12 @@ namespace VillaDelChef.Save
             if (bankInterestBase < 0 || bankInterestBase > bankSavings) bankInterestBase = bankSavings;
             if (bankInterestDay < 0) bankInterestDay = 0;
             if (bankMovements == null) bankMovements = new List<BankMovementSaveEntry>();
+            if (creditLoans == null) creditLoans = new List<CreditLoanSaveEntry>();
+            if (recuerdosVistos == null) recuerdosVistos = new List<RecuerdoVistoEntry>();
+            if (savingsGoalId == null) savingsGoalId = "";
+            if (utilityBills == null) utilityBills = new UtilityBillsSaveEntry();
+            if (utilityBills.uso == null) utilityBills.uso = new List<int>();
+            if (utilityBills.porPagar == null) utilityBills.porPagar = new List<int>();
             if (lastReceiptNumber < 0) lastReceiptNumber = 0;
             if (receipts == null) receipts = new List<ReceiptSaveEntry>();
             if (unlockedRecipes == null) unlockedRecipes = new List<string>();

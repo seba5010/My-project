@@ -338,6 +338,8 @@ namespace VillaDelChef.Managers
 
             if (itemsToSpoil != null && itemsToSpoil.Count > 0)
             {
+                string spoiledName = null;
+                int spoiledKinds = 0;
                 foreach (var spoilID in itemsToSpoil)
                 {
                     activePerishableTimers[spoilID] = 0f;
@@ -351,7 +353,7 @@ namespace VillaDelChef.Managers
                         string displayName = spoiledIng != null && !string.IsNullOrWhiteSpace(spoiledIng.ingredientName)
                             ? spoiledIng.ingredientName
                             : spoilID;
-                        if (FloatingTextManager.Instance is var floatingTextManagerRef && floatingTextManagerRef != null) floatingTextManagerRef.Show($"⚠️ 1x {displayName} caducó a temp. ambiente", Vector3.up * 1.2f, new Color(1f, 0.5f, 0.2f));
+                        if (spoiledKinds++ == 0) spoiledName = displayName;
 #if UNITY_EDITOR
                         Debug.LogWarning($"[PreservationManager] {spoilID} caducó por estar a temperatura ambiente sin congelar/refrigerar.");
 #endif
@@ -360,6 +362,10 @@ namespace VillaDelChef.Managers
                     // del mismo id no debe heredar la antigüedad de un lote ya consumido.
                     if (!IsPerishableStillTracked(spoilID)) activePerishableTimers.Remove(spoilID);
                 }
+                // Un solo aviso aunque se echen a perder varias cosas a la vez.
+                var floating = FloatingTextManager.Instance;
+                if (spoiledKinds > 0 && floating != null)
+                    floating.Show("Se echó a perder: " + spoiledName + (spoiledKinds > 1 ? $" y {spoiledKinds - 1} más" : ""), Vector3.up * 1.2f, new Color(1f, 0.5f, 0.2f));
                 SyncToSave();
             }
         }

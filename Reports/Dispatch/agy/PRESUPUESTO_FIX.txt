@@ -1,0 +1,10 @@
+MUY IMPORTANTE: trabaja solo leyendo y editando archivos. Tienes la consola PROHIBIDA: no ejecutes ningun comando, ni git, ni Unity, ni python, ni instales nada, ni borres archivos. No toques imagenes, .meta, escenas, QuestSO.cs, SaveData.cs ni SaveManager.cs. Responde en espanol simple y corto.
+
+PROYECTO: Villa del Chef (Unity, C#), carpeta Assets/_Projet. TAREA PRESUPUESTO_FIX: correcciones a lo que hiciste en PRESUPUESTO.
+
+1. NO COMPILA: Scripts/UI/ExpansionUI.cs linea 185 usa levelMet y starsMet antes de declararlas (CS0841). Mueve el aviso despues de su declaracion, o sube las declaraciones, sin cambiar el comportamiento. Revisa que no quede nada duplicado.
+2. PRIMERA BOLETA: CuentasDelMes.EsPrimeraBoleta es verdadero cuando emitidas vale 1, o sea cuando la primera YA salio. Para proyectar la boleta que VIENE a mitad de precio hay que mirar emitidas igual a 0. Agrega en CuentasDelMes la propiedad ProximaEsLaPrimera (sin bills o emitidas igual a 0) y usala en Presupuesto.EstimadoProximaBoleta. NO cambies EsPrimeraBoleta, que la usa la boleta emitida. Prueba: con emitidas 0 sale a mitad; con emitidas 1 sale completa.
+3. PROYECCION A MITAD DEL DIA: LlevasGastado incluye el gasto del dia que se esta jugando, pero DiasParaProximaBoleta solo cuenta dias cerrados, asi que infla el estimado. En CuentasDelMes agrega HayDiaEnCurso (la boleta mas nueva de receipts tiene day mayor que bills.ultimoDia, igual que compara CerrarDia). En Presupuesto, si HayDiaEnCurso, suma 1 a los dias pasados, con tope de DiasPorBoleta. Prueba: 3 dias cerrados con 3000 gastados da 7000; con un cuarto dia en curso y 4000 gastados tambien da 7000.
+4. COLOR: en PhoneUIController.Presupuesto.cs el rojo oscuro sobre fondo azul no se lee cuando Te queda libre es 0. Usa CardSoftRedText y borra PresupuestoZeroDarkRed.
+5. CONSEJO sin meta (ya compro todas las ampliaciones): Vas bien. Guarda un poco cada día. Con su prueba.
+6. Los textos del jugador llevan tildes. Revisa los using. Al final: archivos cambiados y dudas, en pocas lineas.

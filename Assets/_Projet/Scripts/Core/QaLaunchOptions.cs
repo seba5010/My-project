@@ -31,6 +31,29 @@ namespace VillaDelChef.Core
 
         private static IEnumerator Run(string dir)
         {
+            if (Arg("-qaTransporte") == "1")
+            {
+                GameObject player = null;
+                yield return PrepararCiudadSecciones(p => player = p);
+                yield return QaTransporte.Ejecutar(dir, player);
+                Application.Quit();
+                yield break;
+            }
+
+            if (Arg("-qaCiudadSecciones") == "1")
+            {
+                yield return QaCiudadSecciones(dir);
+                Application.Quit();
+                yield break;
+            }
+
+            if (!string.IsNullOrEmpty(Arg("-qaIrA")))
+            {
+                yield return QaCiudadSecciones(dir);
+                Application.Quit();
+                yield break;
+            }
+
             float every = Number("-qaEvery", 3f);
             float total = Number("-qaSeconds", 60f);
             string scene = Arg("-qaScene");
@@ -49,6 +72,11 @@ namespace VillaDelChef.Core
                     if (Arg("-qaCampania") != null) yield return QaCampania.EntrarDesdeElMenu(scene);
                     else SceneManager.LoadScene(scene);
                 }
+                if (jumped && active == "02_Restaurant" && Arg("-qaEscuela") != null)
+                {
+                    yield return QaEscuela(dir);
+                    break;
+                }
                 if (jumped && active == "02_Restaurant" && !string.IsNullOrEmpty(Arg("-qaVs")))
                 {
                     yield return PartidaVs(dir);
@@ -64,6 +92,16 @@ namespace VillaDelChef.Core
                     yield return QaCampania.Ejecutar(dir, Number("-qaCampania", 300f), Number("-qaVelocidad", 4f));
                     break;
                 }
+                if (jumped && active == "02_Restaurant" && Arg("-qaTutorial") == "1")
+                {
+                    yield return QaTutorial.Correr(dir);
+                    break;
+                }
+                if (jumped && active == "02_Restaurant" && Arg("-qaSecretos") == "1")
+                {
+                    yield return QaSecretos(dir);
+                    break;
+                }
                 if (jumped && active == "02_Restaurant" && Arg("-qaTour") == "1")
                 {
                     yield return Tour(dir);
@@ -71,6 +109,184 @@ namespace VillaDelChef.Core
                 }
             }
             Application.Quit();
+        }
+
+        private static IEnumerator PrepararCiudadSecciones(Action<GameObject> onPlayerReady)
+        {
+            PlayerPrefs.SetInt("VillaDelChef_TutorialCompleted", 1);
+            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            {
+                SaveManager.Instance.CurrentSave.tutorialCompleted = true;
+                SaveManager.Instance.SaveGame();
+            }
+
+            SceneManager.LoadScene(VillaDelChef.URBAN.CiudadSecciones.EscenaBase);
+            while (SceneManager.GetActiveScene().name != VillaDelChef.URBAN.CiudadSecciones.EscenaBase)
+                yield return null;
+
+            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            {
+                SaveManager.Instance.CurrentSave.tutorialCompleted = true;
+                SaveManager.Instance.SaveGame();
+            }
+            if (TutorialManager.Instance != null)
+                TutorialManager.Instance.SkipTutorial();
+
+            yield return new WaitForSecondsRealtime(0.5f);
+
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player != null)
+                player.transform.position = new Vector3(56f, -5.5f, 0f);
+
+            // Esperar a que cargue la seccion inicial
+            float waitLimit = Time.realtimeSinceStartup + 15f;
+            while (VillaDelChef.URBAN.CiudadSeccionLoader.Instance != null &&
+                   VillaDelChef.URBAN.CiudadSeccionLoader.Instance.IsOperationInProgress &&
+                   Time.realtimeSinceStartup < waitLimit)
+            {
+                yield return null;
+            }
+            yield return new WaitForSecondsRealtime(0.5f);
+            onPlayerReady?.Invoke(player);
+        }
+
+        private static IEnumerator QaCiudadSecciones(string dir)
+        {
+            GameObject player = null;
+            yield return PrepararCiudadSecciones(p => player = p);
+            ScreenCapture.CaptureScreenshot(Path.Combine(dir, "ciudad_00_inicio.png"));
+
+            string irAId = Arg("-qaIrA");
+            if (!string.IsNullOrEmpty(irAId) && player != null)
+            {
+                yield return QaIrADestino(dir, player, irAId);
+                yield break;
+            }
+
+            string caminar = Arg("-qaCaminar");
+            if (!string.IsNullOrEmpty(caminar) && player != null)
+            {
+                string[] rawPoints = caminar.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries);
+                for (int i = 0; i < rawPoints.Length; i++)
+                {
+                    if (player == null || SceneManager.GetActiveScene().name == NPC.ShopTransitionManager.ShopInteriorSceneName)
+                        yield break;
+
+                    string[] xy = rawPoints[i].Split(',');
+                    if (xy.Length < 2) continue;
+                    if (!float.TryParse(xy[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float px)) continue;
+                    if (!float.TryParse(xy[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float py)) continue;
+
+                    Vector3 target = new Vector3(px, py, player.transform.position.z);
+                    float walkTimeout = Time.realtimeSinceStartup + 45f;
+                    while (player != null &&
+                           SceneManager.GetActiveScene().name != NPC.ShopTransitionManager.ShopInteriorSceneName &&
+                           Vector2.Distance(player.transform.position, target) > 0.25f &&
+                           Time.realtimeSinceStartup < walkTimeout)
+                    {
+                        player.transform.position = Vector3.MoveTowards(player.transform.position, target, 6f * Time.unscaledDeltaTime);
+                        yield return null;
+                    }
+                    if (player == null || SceneManager.GetActiveScene().name == NPC.ShopTransitionManager.ShopInteriorSceneName)
+                        yield break;
+
+                    yield return new WaitForSecondsRealtime(0.4f);
+                    ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"ciudad_{i + 1:00}_{px:0}_{py:0}.png"));
+                    yield return null;
+                }
+            }
+        }
+
+        private static IEnumerator QaIrADestino(string dir, GameObject player, string destinoId)
+        {
+            if (!VillaDelChef.URBAN.GuiaCiudad.ActivarGuia(destinoId, player.transform.position))
+            {
+                Debug.LogWarning($"[QA -qaIrA] No se encontro destino '{destinoId}'.");
+                yield break;
+            }
+
+            // Captura del mapa con la ruta activa
+            var phone = FindAnyObjectByType<PhoneUIController>(FindObjectsInactive.Include);
+            if (phone != null)
+            {
+                phone.OpenToView(PhoneUIController.View.Mapa);
+                yield return new WaitForSecondsRealtime(0.6f);
+                ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"qa_ira_{destinoId}_mapa.png"));
+                yield return null;
+                if (phone.IsOpenForTests) phone.TogglePhone();
+                yield return new WaitForSecondsRealtime(0.3f);
+            }
+
+            bool EntroAlLocal() =>
+                player == null ||
+                SceneManager.GetActiveScene().name == NPC.ShopTransitionManager.ShopInteriorSceneName;
+
+            IEnumerator CapturarEntradaYSalir()
+            {
+                yield return new WaitForSecondsRealtime(1f);
+                ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"qa_ira_{destinoId}_dentro.png"));
+                Debug.Log($"[QA -qaIrA] entro al local {destinoId}");
+            }
+
+            // Caminar siguiendo la ruta y capturar en cada cruce
+            var ruta = new List<Vector2>(VillaDelChef.URBAN.GuiaCiudad.RutaActual);
+            int cruceIdx = 0;
+            for (int i = 1; i < ruta.Count; i++)
+            {
+                if (EntroAlLocal())
+                {
+                    yield return CapturarEntradaYSalir();
+                    yield break;
+                }
+
+                Vector3 target = new Vector3(ruta[i].x, ruta[i].y, player.transform.position.z);
+                float timeout = Time.realtimeSinceStartup + 45f;
+                while (!EntroAlLocal() &&
+                       Vector2.Distance(player.transform.position, target) > 0.35f &&
+                       Time.realtimeSinceStartup < timeout &&
+                       VillaDelChef.URBAN.GuiaCiudad.GuiaActiva)
+                {
+                    player.transform.position = Vector3.MoveTowards(
+                        player.transform.position,
+                        target,
+                        VillaDelChef.URBAN.GuiaCiudad.VelocidadCaminata * Time.unscaledDeltaTime);
+                    VillaDelChef.URBAN.GuiaCiudad.ActualizarProgreso(
+                        player.transform.position,
+                        SceneManager.GetActiveScene().name);
+                    yield return null;
+                }
+
+                if (EntroAlLocal())
+                {
+                    yield return CapturarEntradaYSalir();
+                    yield break;
+                }
+
+                // Esperar si se esta cargando una seccion aditiva
+                float waitLoad = Time.realtimeSinceStartup + 8f;
+                while (VillaDelChef.URBAN.CiudadSeccionLoader.Instance != null &&
+                       VillaDelChef.URBAN.CiudadSeccionLoader.Instance.IsOperationInProgress &&
+                       Time.realtimeSinceStartup < waitLoad)
+                {
+                    yield return null;
+                }
+
+                yield return new WaitForSecondsRealtime(0.25f);
+                if (EntroAlLocal())
+                {
+                    yield return CapturarEntradaYSalir();
+                    yield break;
+                }
+
+                ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"qa_ira_{destinoId}_cruce_{cruceIdx++:00}.png"));
+                yield return null;
+                if (EntroAlLocal())
+                {
+                    yield return CapturarEntradaYSalir();
+                    yield break;
+                }
+                if (!VillaDelChef.URBAN.GuiaCiudad.GuiaActiva) break;
+            }
         }
 
         /// <summary>
@@ -85,7 +301,15 @@ namespace VillaDelChef.Core
             Network.Modes.ChefVsChefController.QaPlaytestUnlockEnabled = true;
             UI.Multiplayer.Junta3UI.PeleaAutomatica = true;
             UI.Multiplayer.Junta3UI.EmpateForzado = !string.IsNullOrEmpty(Arg("-qaEmpate"));
+            UI.Multiplayer.Junta3UI.EmpatePeleaForzado = Arg("-qaEmpatePelea") == "1";
+            if (!string.IsNullOrEmpty(Arg("-qaGanaAsaltos")))
+                UI.Multiplayer.Junta3UI.GanaAsaltosQa = Arg("-qaGanaAsaltos").Split(',');
+            UI.Multiplayer.Junta3UI.VotoEmpateQa = string.Equals(Arg("-qaVotoEmpate"), "empate", StringComparison.OrdinalIgnoreCase)
+                ? Network.Modes.EleccionEmpate.Empate
+                : Network.Modes.EleccionEmpate.Desempate;
             if (!string.IsNullOrEmpty(Arg("-qaChefs"))) UI.Multiplayer.Junta3UI.ChefsDePrueba = Arg("-qaChefs").Split(',');
+            UI.Multiplayer.Junta3UI.EscenarioDePrueba = Network.Modes.EscenarioPelea.Parse(Arg("-qaEscenario"));
+            UI.Multiplayer.Junta3UI.CieloDePrueba = Network.Modes.EscenarioPelea.ParseCielo(Arg("-qaCielo"));
             UI.Multiplayer.ControlesPelea.MostrarTactil = !string.IsNullOrEmpty(Arg("-qaTactil"));
             float.TryParse(Arg("-qaRonda"), out float corta); // segundos por ronda en la práctica
             UI.Multiplayer.ApuestaUI.Automatica = int.TryParse(Arg("-qaApuesta"), out int apuesta) ? apuesta : 0;
@@ -107,7 +331,23 @@ namespace VillaDelChef.Core
             var elegidos = UI.Multiplayer.Junta3UI.ChefsDePrueba;
             if (elegidos != null) SaveManager.Instance.CurrentSave.playerName = Characters.CharacterCatalog.Load(elegidos[0])?.displayName ?? elegidos[0];
 
-            if (papel == "practica") UI.Multiplayer.Junta3UI.Practicar();
+            var modoQa = ModoQa();
+            if (papel == "practica")
+            {
+                UI.Multiplayer.ElegirModoVsUI.Abrir("¿CÓMO QUIERES JUGAR?", m => UI.Multiplayer.Junta3UI.Practicar(m));
+                yield return new WaitForSecondsRealtime(grabadora != null ? 4.5f : 1.6f);
+                Foto("modos");
+                yield return null;
+                Tocar("Jugar_" + modoQa);
+                yield return null;
+                if (GameObject.Find("EscuelaNo") != null)
+                {
+                    yield return new WaitForSecondsRealtime(0.4f);
+                    Foto("escuela_pregunta");
+                    yield return null;
+                    Tocar("EscuelaNo");
+                }
+            }
             else
             {
                 UI.Multiplayer.MultiplayerLobbyUI.ShowLobby();
@@ -117,6 +357,18 @@ namespace VillaDelChef.Core
                 {
                     var red = Network.MultiplayerManager.Instance;
                     Tocar("CreateOnlineBtn");
+                    yield return new WaitForSecondsRealtime(0.5f);
+                    Foto("modos");
+                    yield return null;
+                    Tocar("Jugar_" + modoQa);
+                    yield return null;
+                    if (GameObject.Find("EscuelaNo") != null)
+                    {
+                        yield return new WaitForSecondsRealtime(0.4f);
+                        Foto("escuela_pregunta");
+                        yield return null;
+                        Tocar("EscuelaNo");
+                    }
                     for (float t = 0f; t < 20f && string.IsNullOrEmpty(red.OnlineCode); t += Time.unscaledDeltaTime) yield return null;
                     Debug.Log($"[QA vs] sala {(string.IsNullOrEmpty(red.OnlineCode) ? "NO creada" : "creada")}");
                     if (!string.IsNullOrEmpty(red.OnlineCode)) File.WriteAllText(archivo, red.OnlineCode);
@@ -166,9 +418,61 @@ namespace VillaDelChef.Core
             var banco = SaveManager.Instance.CurrentSave.bankMovements;
             Debug.Log($"[QA vs] {papel}: apuesta {apuesta}, monedas {monedas} -> {Economy.EconomyManager.Instance.Coins}, banco '{(banco.Count > 0 ? banco[0].label + " " + banco[0].amount : "sin movimientos")}'");
             yield return null;
-            Debug.Log($"[QA vs] {papel}: ventas {string.Join("+", vs.VentasPorRondaLocal)} contra {string.Join("+", vs.VentasPorRondaRival)}, rondas {vs.RondasLocal} a {vs.RondasRival}, pelea {vs.HayDesempate}, gana {vs.WinnerId}, récord '{GameObject.Find("Junta3_Canvas/Resultado/Cartel/Record")?.GetComponent<UnityEngine.UI.Text>().text}'");
+            Debug.Log($"[QA vs] {papel}: modo {vs.Modo}, ventas {string.Join("+", vs.VentasPorRondaLocal)} contra {string.Join("+", vs.VentasPorRondaRival)}, rondas {vs.RondasLocal} a {vs.RondasRival}, asaltos {UI.Multiplayer.Junta3UI.Activa?.AsaltosLocal ?? 0} a {UI.Multiplayer.Junta3UI.Activa?.AsaltosRival ?? 0}, pelea {vs.HayDesempate}, gana {vs.WinnerId}, récord '{GameObject.Find("Junta3_Canvas/Resultado/Cartel/Record")?.GetComponent<UnityEngine.UI.Text>().text}'");
             yield return new WaitForSecondsRealtime(grabadora != null ? 4f : 1.5f);
             if (grabadora != null) yield return grabadora.Terminar();
+        }
+
+        private static IEnumerator QaEscuela(string dir)
+        {
+            Network.Modes.ChefVsChefController.QaPlaytestUnlockEnabled = true;
+            UI.Multiplayer.EscuelaPelea.GuionAutomatico = true;
+            UI.Multiplayer.ControlesPelea.MostrarTactil = !string.IsNullOrEmpty(Arg("-qaTactil"));
+            yield return new WaitForSecondsRealtime(3f);
+            TutorialManager.Instance.SkipTutorial();
+            yield return new WaitForSecondsRealtime(1f);
+
+            var phone = FindAnyObjectByType<PhoneUIController>(FindObjectsInactive.Include);
+            phone.TogglePhone();
+            phone.ShowMultijugador();
+            yield return new WaitForSecondsRealtime(0.6f);
+            phone.TogglePhone();
+
+            UI.Multiplayer.ElegirModoVsUI.Abrir("¿CÓMO QUIERES JUGAR?", m => UI.Multiplayer.Junta3UI.Practicar(m));
+            yield return new WaitForSecondsRealtime(1f);
+            Tocar("EscuelaBtn");
+            yield return null;
+
+            int ultima = 0;
+            float limite = Time.realtimeSinceStartup + 240f;
+            while (UI.Multiplayer.EscuelaPelea.Abierta && Time.realtimeSinceStartup < limite)
+            {
+                var esc = UI.Multiplayer.EscuelaPelea.Activa;
+                if (esc.EnCierre)
+                {
+                    yield return new WaitForSecondsRealtime(0.8f);
+                    ScreenCapture.CaptureScreenshot(Path.Combine(dir, "escuela_final.png"));
+                    yield return new WaitForSecondsRealtime(0.4f);
+                    Tocar("EscuelaListo");
+                    break;
+                }
+                if (esc.LeccionNumero > ultima && esc.LeccionNumero <= 10)
+                {
+                    ultima = esc.LeccionNumero;
+                    yield return new WaitForSecondsRealtime(0.4f);
+                    ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"escuela_{ultima:00}.png"));
+                }
+                yield return null;
+            }
+            UI.Multiplayer.EscuelaPelea.GuionAutomatico = false;
+        }
+
+        private static Network.Modes.ModoVs ModoQa()
+        {
+            string raw = Arg("-qaModo");
+            if (string.Equals(raw, "conecta3", StringComparison.OrdinalIgnoreCase)) return Network.Modes.ModoVs.SoloConecta3;
+            if (string.Equals(raw, "pelea", StringComparison.OrdinalIgnoreCase)) return Network.Modes.ModoVs.SoloPelea;
+            return Network.Modes.ModoVs.Completo;
         }
 
         private static void Tocar(string boton)
@@ -178,7 +482,190 @@ namespace VillaDelChef.Core
             if (button != null && button.interactable) button.onClick.Invoke();
         }
 
-        /// <summary>Recorre los menús del restaurante, abre el local y deja jugar unos segundos.</summary>
+        private static IEnumerator QaSecretos(string dir)
+        {
+            int n = 0;
+            IEnumerator Step(string name, Action action, float wait = 0.8f)
+            {
+                try { action?.Invoke(); }
+                catch (Exception e) { Debug.LogException(e); }
+                yield return new WaitForSecondsRealtime(wait);
+                ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"secretos_{n++:00}_{name}.png"));
+                yield return null;
+            }
+
+            yield return new WaitForSecondsRealtime(3f);
+            if (TutorialManager.Instance != null) TutorialManager.Instance.SkipTutorial();
+            yield return new WaitForSecondsRealtime(1f);
+
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (save != null) save.level = 12;
+            var prog = Progression.ProgressionManager.Instance;
+            if (prog != null)
+            {
+                int guard = 0;
+                while (prog.CurrentLevel < 12 && guard++ < 50)
+                    prog.AddExperience(500);
+            }
+
+            var inv = Inventory.InventoryManager.Instance;
+            var rm = RecipeManager.Instance;
+            string[] targetIds =
+            {
+                "rec_dulce_papaya_elqui",
+                "rec_churrasca_queso_cabra",
+                "rec_empanada_secreta_elqui",
+                "rec_cabrito_al_jugo"
+            };
+            var usedByTargets = new HashSet<string>(StringComparer.Ordinal);
+            if (inv != null && rm != null)
+            {
+                foreach (string rid in targetIds)
+                {
+                    var rec = rm.GetRecipeByID(rid);
+                    if (rec == null || rec.requiredIngredients == null) continue;
+                    foreach (var req in rec.requiredIngredients)
+                    {
+                        if (req == null || req.ingredient == null || string.IsNullOrEmpty(req.ingredient.ingredientID)) continue;
+                        usedByTargets.Add(req.ingredient.ingredientID);
+                        inv.AddItem(req.ingredient.ingredientID, 12);
+                    }
+                }
+                inv.AddItem("ing_tomate", 10);
+                inv.AddItem("ing_lechuga", 10);
+            }
+
+            string badIngredientId = !usedByTargets.Contains("ing_tomate") ? "ing_tomate"
+                : (!usedByTargets.Contains("ing_lechuga") ? "ing_lechuga" : "ing_cebolla");
+
+            var targets = new (ScriptableObjects.StationType st, string recipeId, string label)[]
+            {
+                (ScriptableObjects.StationType.Parrilla, "rec_churrasca_queso_cabra", "parrilla"),
+                (ScriptableObjects.StationType.Cocina, "rec_dulce_papaya_elqui", "cocina"),
+                (ScriptableObjects.StationType.Horno, "rec_empanada_secreta_elqui", "horno")
+            };
+
+            var stations = FindObjectsByType<Cooking.CookingStation>(FindObjectsInactive.Exclude);
+            for (int t = 0; t < targets.Length; t++)
+            {
+                var target = targets[t];
+                Cooking.CookingStation station = null;
+                foreach (var s in stations)
+                {
+                    if (s == null) continue;
+                    if (s.stationType == target.st || (target.st == ScriptableObjects.StationType.Horno && s.stationType == ScriptableObjects.StationType.HornoIndustrial))
+                    {
+                        station = s;
+                        break;
+                    }
+                }
+                if (station == null || rm == null) continue;
+                var recipe = rm.GetRecipeByID(target.recipeId);
+                if (recipe == null) continue;
+
+                yield return Step($"{target.label}_abrir", () =>
+                {
+                    CookStationUI.Instance.OpenForStation(station);
+                    Tocar("ExperimentButton");
+                });
+
+                yield return Step($"{target.label}_pagina", () => Tocar("Page_" + recipe.recipeID), 0.4f);
+
+                // 1. Intento malo
+                int beforeBad = inv != null ? inv.GetItemCount(badIngredientId) : 0;
+                yield return Step($"{target.label}_malo", () =>
+                {
+                    Tocar("Pantry_" + badIngredientId);
+                    Tocar("BtnTry");
+                });
+                int afterBad = inv != null ? inv.GetItemCount(badIngredientId) : 0;
+                Debug.Log($"[QA secretos] {target.label} malo ({badIngredientId}): stock {beforeBad} -> {afterBad}, gastado={afterBad < beforeBad}");
+
+                // 2. Intento parcial (primer ingrediente real)
+                string firstRealId = recipe.requiredIngredients != null && recipe.requiredIngredients.Count > 0 && recipe.requiredIngredients[0]?.ingredient != null
+                    ? recipe.requiredIngredients[0].ingredient.ingredientID
+                    : null;
+                if (!string.IsNullOrEmpty(firstRealId))
+                {
+                    int beforePartial = inv != null ? inv.GetItemCount(firstRealId) : 0;
+                    yield return Step($"{target.label}_parcial", () =>
+                    {
+                        Tocar("BtnClear");
+                        Tocar("Pantry_" + firstRealId);
+                        Tocar("BtnTry");
+                    });
+                    int afterPartial = inv != null ? inv.GetItemCount(firstRealId) : 0;
+                    Debug.Log($"[QA secretos] {target.label} parcial ({firstRealId}): stock {beforePartial} -> {afterPartial}, gastado={afterPartial < beforePartial}");
+
+                    // 3. Intento repetido (misma combinacion que el parcial: no debe gastar)
+                    int beforeRep = inv != null ? inv.GetItemCount(firstRealId) : 0;
+                    yield return Step($"{target.label}_repetido", () =>
+                    {
+                        Tocar("Pantry_" + firstRealId);
+                        Tocar("BtnTry");
+                    });
+                    int afterRep = inv != null ? inv.GetItemCount(firstRealId) : 0;
+                    Debug.Log($"[QA secretos] {target.label} repetido ({firstRealId}): stock {beforeRep} -> {afterRep}, gastado={afterRep < beforeRep}");
+                }
+
+                // 4. Intento correcto
+                int beforeOk = !string.IsNullOrEmpty(firstRealId) && inv != null ? inv.GetItemCount(firstRealId) : 0;
+                yield return Step($"{target.label}_correcto", () =>
+                {
+                    Tocar("BtnClear");
+                    if (recipe.requiredIngredients != null)
+                    {
+                        foreach (var req in recipe.requiredIngredients)
+                        {
+                            if (req == null || req.ingredient == null) continue;
+                            for (int c = 0; c < req.amount; c++)
+                                Tocar("Pantry_" + req.ingredient.ingredientID);
+                        }
+                    }
+                    string targetTechLabel = Discovery.PistasExperimento.NombreTecnica(recipe.experimentMethod);
+                    for (int i = 0; i < 5; i++)
+                    {
+                        var techGo = GameObject.Find("Technique_" + i);
+                        if (techGo == null) continue;
+                        var txt = techGo.GetComponentInChildren<UnityEngine.UI.Text>(true);
+                        if (txt != null && txt.text == targetTechLabel)
+                        {
+                            Tocar("Technique_" + i);
+                            break;
+                        }
+                    }
+                    Tocar("BtnTry");
+                }, 1.0f);
+                int afterOk = !string.IsNullOrEmpty(firstRealId) && inv != null ? inv.GetItemCount(firstRealId) : 0;
+                Debug.Log($"[QA secretos] {target.label} correcto ({recipe.recipeID}): desbloqueada={rm.IsRecipeUnlocked(recipe.recipeID)}, gastado={afterOk < beforeOk}");
+
+                if (t == targets.Length - 1)
+                {
+                    yield return Step($"{target.label}_cocinar_ahora", () => Tocar("BtnCookNow"), 0.8f);
+                    yield return Step($"{target.label}_cerrar_cocina", () => CookStationUI.Instance?.Close(), 0.4f);
+                }
+                else
+                {
+                    yield return Step($"{target.label}_seguir", () => Tocar("BtnSeguirProbando"), 0.4f);
+                    yield return Step($"{target.label}_cerrar", () => Tocar("CloseBtn"), 0.4f);
+                }
+            }
+
+            var phone = FindAnyObjectByType<PhoneUIController>(FindObjectsInactive.Include);
+            if (phone != null)
+            {
+                yield return Step("telefono_cuaderno", () =>
+                {
+                    if (!phone.BlocksWorldInput) phone.TogglePhone();
+                    phone.ShowRecipeBookExperiment();
+                });
+                yield return Step("telefono_recetario", () => phone.ShowRecipeBook());
+                yield return Step("telefono_cerrar", () => phone.TogglePhone(), 0.4f);
+            }
+
+            Debug.Log("[QA secretos] COMPLETO");
+        }
+
         private static IEnumerator Tour(string dir)
         {
             int n = 0;
@@ -243,11 +730,66 @@ namespace VillaDelChef.Core
             yield return Step("pago_tarjeta", () => Economy.RestaurantPayments.Instance.Receive(5250, 500, 0, 0, "Seba", "Preparar Cazuela", "", dining, true), 0.8f);
             yield return Step("telefono_banco", () => { phone.TogglePhone(); phone.ShowHome(); });
             yield return Step("banco", () => phone.ShowBank());
+            yield return Step("banco_cuentas", () =>
+            {
+                // Una semana de trabajo de mentira, para ver la boleta de luz, agua y gas.
+                var cuentas = SaveManager.Instance.CurrentSave.utilityBills;
+                SaveManager.Instance.CurrentSave.tutorialCompleted = true;
+                Economy.CuentasDelMes.Anotar(Economy.GastoDeCasa.HornoIndustrial, 9400);
+                Economy.CuentasDelMes.Anotar(Economy.GastoDeCasa.CocinaGas, 12350);
+                Economy.CuentasDelMes.Anotar(Economy.GastoDeCasa.Lavado, 3175);
+                cuentas.diasContados = Economy.CuentasDelMes.DiasPorBoleta - 1;
+                cuentas.emitidas = 1;
+                cuentas.ultimoDia = 0;
+                Economy.CuentasDelMes.CerrarDia();
+                phone.ShowBank();
+                var lista = GameObject.Find("BankBills").GetComponentInParent<UnityEngine.UI.ScrollRect>();
+                if (lista != null) lista.verticalNormalizedPosition = 0.45f;
+            });
+            yield return Step("banco_pagadas", () => GameObject.Find("PillBtn_PAGAR")?.GetComponent<UnityEngine.UI.Button>().onClick.Invoke());
             int enCaja = Economy.EconomyManager.Instance.Coins;
             GameObject.Find("BankAmount").GetComponentInChildren<UnityEngine.UI.InputField>().text = "100000";
             yield return Step("banco_monto", null, 0.4f);
             yield return Step("banco_guardado", () => GameObject.Find("PillBtn_GUARDAR").GetComponent<UnityEngine.UI.Button>().onClick.Invoke());
             Debug.Log($"[QA banco] caja {enCaja} -> {Economy.EconomyManager.Instance.Coins}, ahorro {Economy.BancoAhorro.Saldo}");
+            yield return Step("banco_presupuesto", () =>
+            {
+                SaveManager.Instance.CurrentSave.tutorialCompleted = true;
+                phone.ShowBank();
+                var card = GameObject.Find("BankPresupuesto");
+                var scroll = card != null ? card.GetComponentInParent<UnityEngine.UI.ScrollRect>() : null;
+                if (scroll != null) scroll.verticalNormalizedPosition = 0.65f;
+            });
+            int cajaAntesCredito = Economy.EconomyManager.Instance.Coins;
+            yield return Step("banco_credito", () =>
+            {
+                var save = SaveManager.Instance.CurrentSave;
+                save.tutorialCompleted = true;
+                if (save.level < 5) save.level = 5;
+                var prog = Progression.ProgressionManager.Instance;
+                int guard = 0;
+                while (prog != null && prog.CurrentLevel < 5 && guard++ < 50)
+                    prog.AddExperience(500);
+                phone.ShowTarjetaPedir();
+                var campo = GameObject.Find("TarjetaAmount")?.GetComponentInChildren<UnityEngine.UI.InputField>();
+                if (campo != null) campo.text = "100000";
+                GameObject.Find("PillBtn_6 cuotas")?.GetComponent<UnityEngine.UI.Button>()?.onClick.Invoke();
+            });
+            yield return Step("banco_credito_confirmar", () => GameObject.Find("ActionBtn_PEDIR")?.GetComponent<UnityEngine.UI.Button>()?.onClick.Invoke(), 0.4f);
+            yield return Step("banco_credito_pedido", () => GameObject.Find("ActionBtn_PEDIR")?.GetComponent<UnityEngine.UI.Button>()?.onClick.Invoke());
+            Debug.Log($"[QA credito] caja {cajaAntesCredito} -> {Economy.EconomyManager.Instance.Coins}, deuda {Economy.TarjetaCtm.Deuda}");
+            yield return Step("banco_cuotas", () => phone.ShowTarjetaCuotas());
+            yield return Step("banco_mora", () =>
+            {
+                var prestamos = SaveManager.Instance.CurrentSave.creditLoans;
+                if (prestamos != null && prestamos.Count > 0)
+                {
+                    prestamos[0].vencidas = Math.Max(1, prestamos[0].vencidas);
+                    prestamos[0].diasMora = 3;
+                    if (prestamos[0].recargo <= 0) prestamos[0].recargo = 1750;
+                }
+                phone.ShowTarjetaCuotas();
+            });
             yield return Step("boletas", () => phone.ShowReceipts());
             yield return Step("boleta", () => GameObject.Find("ReceiptRow").GetComponent<UnityEngine.UI.Button>().onClick.Invoke());
             yield return Step("sin_telefono", () => phone.TogglePhone(), 0.5f);

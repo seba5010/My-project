@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.Cooking;
 using VillaDelChef.Core;
+using VillaDelChef.Customers;
 using VillaDelChef.Managers;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
@@ -13,10 +14,10 @@ using VillaDelChef.UI;
 namespace VillaDelChef.EditorTests
 {
     /// <summary>
-    /// Pruebas EditMode para FIX_TUTORIAL_GUIA:
+    /// Pruebas EditMode para FIX_TUTORIAL_GUIA (adaptadas al tutorial de 10 pasos):
     /// - Suscripción de TutorialManager a RestaurantOperatingManager y desuscripción en OnDisable.
-    /// - Instrucciones de retiro de plato y flecha hacia CookingStation cuando DishReady.
-    /// - Guía de apertura del teléfono y botón Siguiente en ExplainMarketAndFarming.
+    /// - Instrucciones de retiro de plato y flecha hacia CookingStation en RetirarPlato cuando DishReady.
+    /// - Guía del paso final ExplainQuestsAndFinish (recompensa + Misiones en el teléfono) y botón ¡A COCINAR!.
     /// - Guía de recuperación cuando un plato se quema durante el tutorial.
     /// - Tipografía >= 14 pt y resaltados con raycastTarget = false.
     /// </summary>
@@ -28,6 +29,7 @@ namespace VillaDelChef.EditorTests
         private bool previousSimulateMobile;
         private TutorialManager previousTutorialManager;
         private RestaurantOperatingManager previousOperatingManager;
+        private CustomerManager previousCustomerManager;
         private TutorialTargetIndicator previousIndicator;
         private HUDController previousHud;
         private TutorialUI previousTutorialUI;
@@ -39,6 +41,7 @@ namespace VillaDelChef.EditorTests
             previousSimulateMobile = MobileTouchControlsUI.simulateMobileInEditor;
             previousTutorialManager = TutorialManager.Instance;
             previousOperatingManager = RestaurantOperatingManager.Instance;
+            previousCustomerManager = CustomerManager.Instance;
             previousIndicator = TutorialTargetIndicator.Instance;
             previousHud = HUDController.Instance;
             previousTutorialUI = TutorialUI.Instance;
@@ -67,6 +70,7 @@ namespace VillaDelChef.EditorTests
 
             SetStaticProperty(typeof(TutorialManager), "Instance", previousTutorialManager);
             SetStaticProperty(typeof(RestaurantOperatingManager), "Instance", previousOperatingManager);
+            SetStaticProperty(typeof(CustomerManager), "Instance", previousCustomerManager);
             SetStaticProperty(typeof(TutorialTargetIndicator), "Instance", previousIndicator);
             SetStaticProperty(typeof(HUDController), "Instance", previousHud);
             SetStaticProperty(typeof(TutorialUI), "Instance", previousTutorialUI);
@@ -127,11 +131,11 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
-        public void ServeCustomer_RefreshesBannerOnOperatingStateChange_AndUnsubscribesOnDisable()
+        public void ServiceStep_RefreshesBannerOnOperatingStateChange_AndUnsubscribesOnDisable()
         {
             var op = CreateOperatingManager(RestaurantOperatingState.Open, true);
             var tm = CreateTutorialManager();
-            tm.currentStep = TutorialStep.ServeCustomer;
+            tm.currentStep = TutorialStep.TomarPedido;
 
             var receivedMessages = new List<string>();
             tm.OnTutorialStepChanged += (_, msg) => receivedMessages.Add(msg);
@@ -143,12 +147,12 @@ namespace VillaDelChef.EditorTests
 
             op.CloseRestaurant();
             Assert.AreEqual(2, receivedMessages.Count,
-                "Debe refrescar el texto del banner al cerrar el local durante ServeCustomer.");
+                "Debe refrescar el texto del banner al cerrar el local durante pasos de servicio.");
             StringAssert.Contains("CERRADO", receivedMessages[1]);
 
             op.OpenRestaurant();
             Assert.AreEqual(3, receivedMessages.Count,
-                "Debe refrescar el texto del banner al reabrir el local durante ServeCustomer.");
+                "Debe refrescar el texto del banner al reabrir el local durante pasos de servicio.");
             StringAssert.DoesNotContain("CERRADO", receivedMessages[2]);
 
             tm.gameObject.SetActive(false); // Dispara OnDisable
@@ -160,30 +164,32 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
-        public void ServeCustomer_ExplainsHowToWithdrawDish_MobileAndPC()
+        public void RetirarPlato_ExplainsHowToWithdrawDish_WhenReady()
         {
             CreateOperatingManager(RestaurantOperatingState.Open, true);
             var tm = CreateTutorialManager();
-            tm.currentStep = TutorialStep.ServeCustomer;
+            tm.currentStep = TutorialStep.RetirarPlato;
 
-            MobileTouchControlsUI.simulateMobileInEditor = true;
-            string mobileMsg = tm.GetMessageForStep(TutorialStep.ServeCustomer);
-            StringAssert.Contains("toca la estación", mobileMsg.ToLowerInvariant());
-            StringAssert.Contains("retirar", mobileMsg.ToLowerInvariant());
-            StringAssert.DoesNotContain("pulsa E", mobileMsg);
-            StringAssert.DoesNotContain("haz clic", mobileMsg.ToLowerInvariant());
+            var stationGO = TrackGO(new GameObject("Test_ReadyStation"));
+            var station = stationGO.AddComponent<CookingStation>();
+            typeof(CookingStation).GetMethod("OnEnable", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.Invoke(station, null);
+            var recipe = TrackAsset(ScriptableObject.CreateInstance<RecipeSO>());
+            recipe.recipeID = "rec_test_dish_ready";
+            recipe.outputIngredient = null;
+            station.currentRecipe = recipe;
+            station.currentState = StationState.DishReady;
 
-            MobileTouchControlsUI.simulateMobileInEditor = false;
-            string pcMsg = tm.GetMessageForStep(TutorialStep.ServeCustomer);
-            StringAssert.Contains("haz clic en la estación", pcMsg.ToLowerInvariant());
-            StringAssert.Contains("pulsa E", pcMsg);
-            StringAssert.Contains("retirar", pcMsg.ToLowerInvariant());
-            StringAssert.DoesNotContain("toca", pcMsg.ToLowerInvariant());
+            string msg = tm.GetMessageForStep(TutorialStep.RetirarPlato);
+            StringAssert.Contains("cocina", msg.ToLowerInvariant());
+            StringAssert.Contains("retirar", msg.ToLowerInvariant());
         }
 
         [Test]
-        public void ServeCustomer_IndicatorPointsToCookingStation_WhenDishIsReady()
+        public void RetirarPlato_IndicatorPointsToCookingStation_WhenDishIsReady()
         {
+            var tm = CreateTutorialManager();
+            tm.currentStep = TutorialStep.RetirarPlato;
             CreateOperatingManager(RestaurantOperatingState.Open, true);
 
             SetStaticProperty(typeof(TutorialTargetIndicator), "Instance", null);
@@ -206,7 +212,7 @@ namespace VillaDelChef.EditorTests
             station.currentState = StationState.DishReady;
             CollectionAssert.Contains(CookingStation.allActiveStations, station);
 
-            indicator.UpdateTargetForStep(TutorialStep.ServeCustomer);
+            indicator.UpdateTargetForStep(TutorialStep.RetirarPlato);
 
             Assert.IsTrue(indicator.HasActiveTarget, "Debe haber un objetivo activo cuando hay un plato listo en la estación.");
             Assert.IsTrue(indicator.TryGetActiveWorldTargetPosition(out Vector3 worldPos));
@@ -218,7 +224,7 @@ namespace VillaDelChef.EditorTests
         [TestCase(CityAccessMode.Bloqueada, false)]
         [TestCase(CityAccessMode.Abierta, true)]
         [TestCase(CityAccessMode.Abierta, false)]
-        public void ExplainMarketAndFarming_ExplainsPhoneTabAndNextButton(CityAccessMode mode, bool isMobile)
+        public void ExplainQuestsAndFinish_ExplainsRewardAndPhoneMissions_AndShowsConfirmButton(CityAccessMode mode, bool isMobile)
         {
             var city = TrackAsset(ScriptableObject.CreateInstance<CityAccessConfig>());
             city.mode = mode;
@@ -226,21 +232,29 @@ namespace VillaDelChef.EditorTests
             MobileTouchControlsUI.simulateMobileInEditor = isMobile;
 
             var tm = CreateTutorialManager();
-            string msg = tm.GetMessageForStep(TutorialStep.ExplainMarketAndFarming);
+            string msg = tm.GetMessageForStep(TutorialStep.ExplainQuestsAndFinish);
 
-            StringAssert.Contains("esquina inferior derecha", msg.ToLowerInvariant());
+            StringAssert.Contains("Misiones", msg);
             StringAssert.Contains("teléfono", msg.ToLowerInvariant());
-            StringAssert.Contains("Siguiente", msg);
-            if (isMobile)
-            {
-                StringAssert.DoesNotContain("haz clic", msg.ToLowerInvariant());
-                StringAssert.DoesNotContain("pulsa E", msg);
-            }
+            StringAssert.Contains("Abrir las puertas", msg);
+
+            SetStaticProperty(typeof(TutorialUI), "Instance", null);
+            var canvasGO = TrackGO(new GameObject("Test_FinishCanvas", typeof(RectTransform), typeof(Canvas)));
+            var panelGO = new GameObject("Test_FinishTutorialUI", typeof(RectTransform));
+            panelGO.transform.SetParent(canvasGO.transform, false);
+            var ui = panelGO.AddComponent<TutorialUI>();
+            typeof(TutorialUI).GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.Invoke(ui, null);
+            SetStaticProperty(typeof(TutorialUI), "Instance", ui);
+
+            ui.ShowStep(TutorialStep.ExplainQuestsAndFinish, msg);
+            Assert.IsTrue(ui.nextButton.gameObject.activeSelf, "El paso final debe mostrar el botón de confirmación.");
+            Assert.IsFalse(ui.whereButton.gameObject.activeSelf, "El paso final no debe mostrar ¿DÓNDE?.");
         }
 
         [TestCase(CityAccessMode.Bloqueada, true)]
         [TestCase(CityAccessMode.Abierta, false)]
-        public void BurntDishDuringTutorial_ExplainsCookingAnotherAndIngredients_AndRefreshesOnEvent(CityAccessMode mode, bool isMobile)
+        public void BurntDishDuringTutorial_ExplainsCleaningAndReCooking_AndRefreshesOnEvent(CityAccessMode mode, bool isMobile)
         {
             var city = TrackAsset(ScriptableObject.CreateInstance<CityAccessConfig>());
             city.mode = mode;
@@ -248,8 +262,16 @@ namespace VillaDelChef.EditorTests
             MobileTouchControlsUI.simulateMobileInEditor = isMobile;
 
             CreateOperatingManager(RestaurantOperatingState.Open, true);
+            var cmGO = TrackGO(new GameObject("Test_CustomerManager"));
+            var cm = cmGO.AddComponent<CustomerManager>();
+            SetStaticProperty(typeof(CustomerManager), "Instance", cm);
+            var custGO = TrackGO(new GameObject("Test_WaitingCustomer"));
+            var cust = custGO.AddComponent<CustomerController>();
+            cust.currentState = CustomerState.WaitingForFood;
+            cm.activeCustomers.Add(cust);
+
             var tm = CreateTutorialManager();
-            tm.currentStep = TutorialStep.ServeCustomer;
+            tm.currentStep = TutorialStep.RetirarPlato;
             typeof(TutorialManager).GetMethod("RegisterEvents", BindingFlags.Instance | BindingFlags.NonPublic)
                 ?.Invoke(tm, null);
 
@@ -265,14 +287,15 @@ namespace VillaDelChef.EditorTests
 
             Assert.IsNotNull(received, "Debe refrescar el mensaje del tutorial al quemarse un plato.");
             StringAssert.Contains("quemó", received.ToLowerInvariant());
-            StringAssert.Contains("cocinar otro", received.ToLowerInvariant());
-            StringAssert.Contains("ingredientes", received.ToLowerInvariant());
-            StringAssert.Contains("teléfono", received.ToLowerInvariant());
+            StringAssert.Contains("limpiarla", received.ToLowerInvariant());
+            StringAssert.Contains("prepara otro", received.ToLowerInvariant());
         }
 
         [Test]
         public void TutorialUI_TextsAtLeast14Pt_AndHighlightsHaveRaycastTargetFalse()
         {
+            var tm = CreateTutorialManager();
+            tm.currentStep = TutorialStep.AbrirRestaurante;
             SetStaticProperty(typeof(TutorialUI), "Instance", null);
             var canvasGO = TrackGO(new GameObject("Test_Canvas", typeof(RectTransform), typeof(Canvas)));
             var panelGO = new GameObject("Test_TutorialUI", typeof(RectTransform));
@@ -286,6 +309,7 @@ namespace VillaDelChef.EditorTests
             Assert.GreaterOrEqual(ui.stepBadgeText.fontSize, 14);
             Assert.GreaterOrEqual(ui.instructionText.fontSize, 14);
             Assert.GreaterOrEqual(ui.nextButton.GetComponentInChildren<Text>().fontSize, 14);
+            Assert.GreaterOrEqual(ui.whereButton.GetComponentInChildren<Text>().fontSize, 14);
             Assert.GreaterOrEqual(ui.skipButtonText.fontSize, 14);
 
             SetStaticProperty(typeof(TutorialTargetIndicator), "Instance", null);
@@ -303,7 +327,7 @@ namespace VillaDelChef.EditorTests
             hud.openCloseButton = btnGO.GetComponent<Button>();
 
             CreateOperatingManager(RestaurantOperatingState.Closed, false);
-            indicator.UpdateTargetForStep(TutorialStep.ServeCustomer);
+            indicator.UpdateTargetForStep(TutorialStep.AbrirRestaurante);
 
             Assert.IsNotNull(indicator.ActiveUIArrow);
             Assert.IsFalse(indicator.ActiveUIArrow.GetComponent<Image>().raycastTarget,

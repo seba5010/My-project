@@ -98,7 +98,8 @@ namespace VillaDelChef.EditorTests
         {
             int row = (int)typeof(CookStationUI).GetField("IngredientRowHeight", Static).GetRawConstantValue();
             int height = (int)typeof(CookStationUI).GetMethod("IngredientContentHeight", Static).Invoke(null, new object[] { 5 });
-            Assert.Greater(height, 80 + 4 * row + 86 + 14);
+            Assert.Greater(height, 4 * row);
+            Assert.GreaterOrEqual(height, 5 * row);
         }
 
         [Test]

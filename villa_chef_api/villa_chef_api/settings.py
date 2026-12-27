@@ -42,6 +42,12 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 3 * 1024 * 1024
 # Dominios separados por coma. Vacío solo sirve en desarrollo, con DEBUG y localhost.
 ALLOWED_HOSTS = [h.strip() for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if h.strip()]
 
+# Número de proxies confiables delante de Django para leer X-Forwarded-For desde la derecha (0 = solo REMOTE_ADDR).
+try:
+    PANEL_PROXIES_CONFIABLES = max(0, int(os.environ.get('PANEL_PROXIES_CONFIABLES', '0') or 0))
+except ValueError:
+    PANEL_PROXIES_CONFIABLES = 0
+
 
 # Application definition
 
@@ -61,6 +67,8 @@ INSTALLED_APPS = [
     'progress',
     'matches',
     'social',
+    'stats',
+    'panel',
     'web',
     # Terceros
     'corsheaders',

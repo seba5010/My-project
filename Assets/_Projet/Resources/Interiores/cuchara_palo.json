@@ -1,0 +1,677 @@
+{
+  "id": "cuchara_palo",
+  "nombre": "Restorán Cuchara de Palo",
+  "anchoPx": 640,
+  "altoPx": 416,
+  "fondo": "Interiores/cuchara_palo_fondo",
+  "entradaX": 320,
+  "entradaY": 24,
+  "salida": {
+    "x": 296,
+    "y": 0,
+    "ancho": 48,
+    "alto": 14
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 288,
+      "ancho": 640,
+      "alto": 128
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 632,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 292,
+      "alto": 18
+    },
+    {
+      "x": 348,
+      "y": 0,
+      "ancho": 292,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/cuchara_palo_mesa1",
+      "x": 226,
+      "pieY": 146,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 60,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_sur",
+      "x": 231,
+      "pieY": 176,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_norte",
+      "x": 231,
+      "pieY": 130,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_sur",
+      "x": 259,
+      "pieY": 176,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_norte",
+      "x": 259,
+      "pieY": 130,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_este",
+      "x": 204,
+      "pieY": 150,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_oeste",
+      "x": 289,
+      "pieY": 150,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_mesa0",
+      "x": 346,
+      "pieY": 146,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 60,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_sur",
+      "x": 351,
+      "pieY": 176,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_norte",
+      "x": 351,
+      "pieY": 130,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_sur",
+      "x": 379,
+      "pieY": 176,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_norte",
+      "x": 379,
+      "pieY": 130,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_este",
+      "x": 324,
+      "pieY": 150,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_oeste",
+      "x": 409,
+      "pieY": 150,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_mesa0",
+      "x": 226,
+      "pieY": 54,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 60,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_sur",
+      "x": 231,
+      "pieY": 84,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_norte",
+      "x": 231,
+      "pieY": 38,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_sur",
+      "x": 259,
+      "pieY": 84,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_norte",
+      "x": 259,
+      "pieY": 38,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_este",
+      "x": 204,
+      "pieY": 58,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_oeste",
+      "x": 289,
+      "pieY": 58,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_mesa1",
+      "x": 346,
+      "pieY": 54,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 60,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_sur",
+      "x": 351,
+      "pieY": 84,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_norte",
+      "x": 351,
+      "pieY": 38,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_sur",
+      "x": 379,
+      "pieY": 84,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_norte",
+      "x": 379,
+      "pieY": 38,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_este",
+      "x": 324,
+      "pieY": 58,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_silla_oeste",
+      "x": 409,
+      "pieY": 58,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_alta1",
+      "x": 482,
+      "pieY": 192,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 64,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_piso",
+      "x": 488,
+      "pieY": 212,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 16,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_piso",
+      "x": 488,
+      "pieY": 176,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 16,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_piso",
+      "x": 526,
+      "pieY": 212,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 16,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_piso",
+      "x": 526,
+      "pieY": 176,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 16,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_alta0",
+      "x": 482,
+      "pieY": 94,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 64,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_piso",
+      "x": 488,
+      "pieY": 114,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 16,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_piso",
+      "x": 488,
+      "pieY": 78,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 16,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_piso",
+      "x": 526,
+      "pieY": 114,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 16,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_piso",
+      "x": 526,
+      "pieY": 78,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 16,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_barra",
+      "x": 470,
+      "pieY": 254,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 144,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_arbol",
+      "x": 50,
+      "pieY": 140,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 32,
+        "y": 0,
+        "ancho": 49,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_agave",
+      "x": 14,
+      "pieY": 262,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_maceta",
+      "x": 154,
+      "pieY": 266,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_maceta",
+      "x": 426,
+      "pieY": 266,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_agave",
+      "x": 14,
+      "pieY": 18,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_maceta",
+      "x": 590,
+      "pieY": 18,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_alta1",
+      "x": 44,
+      "pieY": 54,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 64,
+        "alto": 20
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_piso",
+      "x": 50,
+      "pieY": 38,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 16,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_piso",
+      "x": 88,
+      "pieY": 38,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 16,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_piso",
+      "x": 50,
+      "pieY": 74,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 16,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/cuchara_palo_piso",
+      "x": 88,
+      "pieY": 74,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 16,
+        "alto": 7
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "mesero_barba",
+      "x": 545,
+      "pieY": 284,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "barra",
+      "x": 545,
+      "y": 242,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Todo se sirve con cuchara de palo, hasta el postre."
+    },
+    {
+      "id": "letrero",
+      "x": 298,
+      "y": 284,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "La cuchara más grande del pueblo, tallada en una sola pieza."
+    }
+  ]
+}

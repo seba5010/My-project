@@ -338,9 +338,10 @@ namespace VillaDelChef.EditorTools.Tests
             InvokeMethod(tm, "Start");
 
             Assert.IsTrue(tm.isTutorialActive);
-            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tm.currentStep);
+            Assert.AreEqual(TutorialStep.Bienvenida, tm.currentStep);
             string msg = tm.GetMessageForStep(tm.currentStep);
             Assert.IsFalse(string.IsNullOrWhiteSpace(msg), "Don Mateo debe mostrar instrucción inicial.");
+            StringAssert.Contains(TutorialManager.MentorName, msg);
         }
 
         private static object GetField(object target, string name)

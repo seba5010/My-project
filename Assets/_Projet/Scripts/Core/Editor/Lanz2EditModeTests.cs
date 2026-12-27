@@ -16,8 +16,8 @@ namespace VillaDelChef.EditorTests
 {
     /// <summary>
     /// LANZ2 (2026-12-17): lanzamiento solo restaurante, segunda pasada.
-    /// Cubre el paso 0 del tutorial con compra por teléfono cuando el huerto sigue
-    /// bloqueado y el reparto de los fragmentos pastel_abue_02/03 dentro de
+    /// Cubre el paso ComprarIngredientes del tutorial con compra por teléfono
+    /// y el reparto de los fragmentos pastel_abue_02/03 dentro de
     /// 02_Restaurant mientras CityAccessConfig mantenga cerrada la ciudad.
     /// Usa el mock polimórfico R19 de SaveManager: nunca toca el guardado real.
     /// </summary>
@@ -136,7 +136,7 @@ namespace VillaDelChef.EditorTests
         }
 
         // ------------------------------------------------------------------
-        // 1. Paso 0 del tutorial: cosecha o compra por teléfono según huerto
+        // 1. Paso ComprarIngredientes del tutorial: compra por teléfono
         // ------------------------------------------------------------------
 
         private TutorialManager StartShoppingTutorial()
@@ -144,13 +144,13 @@ namespace VillaDelChef.EditorTests
             save.CurrentSave.unlockedExpansions.Clear();
             UnityEditor.SessionState.SetBool("VDC.FirstSession.Memory", true);
             SetInstanceField(save, "currentSaveData", save.CurrentSave);
-            return CreateTutorialAtHarvestStep();
+            return CreateTutorialAtComprarIngredientesStep();
         }
 
         [TestCase("ing_tomate", "ing_tomate", false)]
         [TestCase("ing_tomate", "ing_tomate", true)]
         [TestCase("ing_lettuce", "ing_lettuce", false)]
-        public void TutorialStep0_DirectOrderUsesDeliveredId(string requested, string delivered, bool cart)
+        public void TutorialComprarIngredientes_DirectOrderUsesDeliveredId(string requested, string delivered, bool cart)
         {
             var manager = StartShoppingTutorial();
             var item = Resources.Load<IngredientSO>("Ingredients/" + requested);
@@ -172,26 +172,26 @@ namespace VillaDelChef.EditorTests
                 Assert.AreEqual(requested, purchased, "El recibo sigue identificando el producto solicitado.");
                 Assert.AreEqual(1, inventory.GetItemCount(delivered));
                 if (requested != delivered) Assert.Zero(inventory.GetItemCount(requested));
-                Assert.AreEqual(TutorialStep.CookFirstDish, manager.currentStep);
-                Assert.AreEqual(1, save.CurrentSave.tutorialStep);
+                Assert.AreEqual(TutorialStep.ExplainQuestsAndFinish, manager.currentStep);
+                Assert.AreEqual((int)TutorialStep.ExplainQuestsAndFinish, save.CurrentSave.tutorialStep);
             }
             finally { GameEvents.OnPhoneShopPurchased -= RecordPurchase; }
         }
 
         [Test]
-        public void TutorialStep0_RequiresStockOfDeliveredVariant()
+        public void TutorialComprarIngredientes_RequiresStockOfDeliveredVariant()
         {
-            var manager = CreateTutorialAtHarvestStep();
+            var manager = CreateTutorialAtComprarIngredientesStep();
             inventory.AddItem("ing_tomate", 1);
             GameEvents.TriggerPhoneShopDelivered("ing_tomate_congelado", 1);
-            Assert.AreEqual(TutorialStep.HarvestFirstCrop, manager.currentStep);
+            Assert.AreEqual(TutorialStep.ComprarIngredientes, manager.currentStep);
         }
 
         [Test]
-        public void TutorialStep0_FailedSaveDoesNotAnnounceDelivery()
+        public void TutorialComprarIngredientes_FailedSaveDoesNotAnnounceDelivery()
         {
             // El mock expone el catálogo y los datos, pero SaveGame no tiene datos base para guardar.
-            var manager = CreateTutorialAtHarvestStep();
+            var manager = CreateTutorialAtComprarIngredientesStep();
             var item = Resources.Load<IngredientSO>("Ingredients/ing_tomate");
             int deliveries = 0;
             void CountDelivery(string id, int amount) => deliveries++;
@@ -202,14 +202,14 @@ namespace VillaDelChef.EditorTests
                 StringAssert.Contains("guardado", message);
                 Assert.Zero(deliveries);
                 Assert.Zero(inventory.GetItemCount("ing_tomate_congelado"));
-                Assert.AreEqual(TutorialStep.HarvestFirstCrop, manager.currentStep);
+                Assert.AreEqual(TutorialStep.ComprarIngredientes, manager.currentStep);
             }
             finally { GameEvents.OnPhoneShopDelivered -= CountDelivery; }
         }
 
         [TestCase(false)]
         [TestCase(true)]
-        public void TutorialStep0_PackagePurchase_AdvancesOnlyWhenParcelClaimed(bool cart)
+        public void TutorialComprarIngredientes_PackagePurchase_AdvancesOnlyWhenParcelClaimed(bool cart)
         {
             var manager = StartShoppingTutorial();
             var item = Resources.Load<IngredientSO>("Ingredients/ing_tomate");
@@ -228,11 +228,11 @@ namespace VillaDelChef.EditorTests
 
             var order = save.CurrentSave.phoneShopOrders[0];
             Assert.AreEqual(PhoneOrderStatus.EnCamino, order.status);
-            Assert.AreEqual(TutorialStep.HarvestFirstCrop, manager.currentStep);
+            Assert.AreEqual(TutorialStep.ComprarIngredientes, manager.currentStep);
             order.availableAtUtc = 0;
             Assert.IsTrue(shop.TryClaim(order.orderID, out string message), message);
             Assert.AreEqual(2, inventory.GetItemCount("ing_tomate"));
-            Assert.AreEqual(TutorialStep.CookFirstDish, manager.currentStep);
+            Assert.AreEqual(TutorialStep.ExplainQuestsAndFinish, manager.currentStep);
         }
 
         [TestCase("ing_cebolla_congelada", "ing_cebolla")]
@@ -257,54 +257,62 @@ namespace VillaDelChef.EditorTests
                 Assert.IsTrue(shop.TryClaim("frozen", out string message), message);
                 Assert.AreEqual(expected, questId);
                 Assert.AreEqual(1, inventory.GetItemCount(delivered));
-                Assert.AreEqual(TutorialStep.CookFirstDish, manager.currentStep);
+                Assert.AreEqual(TutorialStep.ExplainQuestsAndFinish, manager.currentStep);
             }
             finally { GameEvents.OnQuestProgressMade -= Record; }
         }
 
         [Test]
-        public void TutorialStep0_StillRequiresHarvest_WhenCropsUnlocked()
+        public void TutorialComprarIngredientes_AdvancesByPhonePurchase_EvenWhenCropsUnlocked()
         {
             save.CurrentSave.unlockedExpansions.Clear();
             save.CurrentSave.unlockedExpansions.Add("exp_crops");
-            TutorialManager tutorialManager = CreateTutorialAtHarvestStep();
+            TutorialManager tutorialManager = CreateTutorialAtComprarIngredientesStep();
 
-            // Aun con el ingrediente ya en inventario, el huerto desbloqueado exige cosechar:
-            // así la prueba aísla la regla del huerto y no la del guard de inventario (C-03).
             inventory.AddItem("ing_tomate", 1);
             GameEvents.TriggerPhoneShopDelivered("ing_tomate", 1);
-            Assert.AreEqual(TutorialStep.HarvestFirstCrop, tutorialManager.currentStep,
-                "Con el huerto desbloqueado, comprar por teléfono no debe saltarse la cosecha.");
-
-            GameEvents.TriggerCropHarvested(null, null, 1);
-            Assert.AreEqual(TutorialStep.CookFirstDish, tutorialManager.currentStep,
-                "Con el huerto desbloqueado, el paso 0 se cumple cosechando como siempre.");
+            Assert.AreEqual(TutorialStep.ExplainQuestsAndFinish, tutorialManager.currentStep,
+                "El tutorial de 10 pasos completa ComprarIngredientes por teléfono sin depender del huerto.");
         }
 
         [Test]
-        public void TutorialStep0_PurePredicate_MatchesBothStates()
+        public void TutorialComprarIngredientes_PurePredicate_MatchesActiveAndStep()
         {
             Assert.IsTrue(TutorialManager.ShouldAdvanceAfterPhonePurchase(
-                TutorialStep.HarvestFirstCrop, active: true, cropsExpansionUnlocked: false));
+                TutorialStep.ComprarIngredientes, active: true));
             Assert.IsFalse(TutorialManager.ShouldAdvanceAfterPhonePurchase(
-                TutorialStep.HarvestFirstCrop, active: true, cropsExpansionUnlocked: true));
+                TutorialStep.CookFirstDish, active: true));
             Assert.IsFalse(TutorialManager.ShouldAdvanceAfterPhonePurchase(
-                TutorialStep.CookFirstDish, active: true, cropsExpansionUnlocked: false));
+                TutorialStep.ExplainQuestsAndFinish, active: true));
             Assert.IsFalse(TutorialManager.ShouldAdvanceAfterPhonePurchase(
-                TutorialStep.HarvestFirstCrop, active: false, cropsExpansionUnlocked: false));
+                TutorialStep.ComprarIngredientes, active: false));
         }
 
         [Test]
-        public void TutorialStep0_Message_GuidesToPhoneShop_OnlyWhenCropsLocked()
+        public void TutorialComprarIngredientes_Message_GuidesToPhoneAndDirecto()
         {
-            Assert.AreEqual(TutorialManager.HarvestPhoneShopMessage, TutorialManager.GetHarvestStepMessage(false));
-            StringAssert.Contains("teléfono", TutorialManager.GetHarvestStepMessage(false));
-            StringAssert.Contains("Directo", TutorialManager.GetHarvestStepMessage(false));
-            StringAssert.Contains("Paquete", TutorialManager.GetHarvestStepMessage(false));
-            StringAssert.Contains("2 min", TutorialManager.GetHarvestStepMessage(false));
+            TutorialManager manager = CreateTutorialAtComprarIngredientesStep();
+            var prevPhone = VillaDelChef.UI.PhoneUIController.Instance;
+            var phoneGO = new GameObject("Lanz2_Test_Phone");
+            var phone = phoneGO.AddComponent<VillaDelChef.UI.PhoneUIController>();
+            SetStaticField(typeof(VillaDelChef.UI.PhoneUIController), "active", phone);
+            try
+            {
+                SetInstanceField(phone, "opened", false);
+                string closedMsg = manager.GetMessageForStep(TutorialStep.ComprarIngredientes);
+                StringAssert.Contains("teléfono", closedMsg.ToLowerInvariant());
 
-            Assert.AreEqual(TutorialManager.HarvestCropMessage, TutorialManager.GetHarvestStepMessage(true));
-            StringAssert.Contains("cosechando", TutorialManager.GetHarvestStepMessage(true));
+                SetInstanceField(phone, "opened", true);
+                SetInstanceField(phone, "currentView", VillaDelChef.UI.PhoneUIController.View.Tienda);
+                string shopMsg = manager.GetMessageForStep(TutorialStep.ComprarIngredientes);
+                StringAssert.Contains("Directo", shopMsg);
+                StringAssert.Contains("al instante", shopMsg);
+            }
+            finally
+            {
+                SetStaticField(typeof(VillaDelChef.UI.PhoneUIController), "active", prevPhone);
+                Object.DestroyImmediate(phoneGO);
+            }
         }
 
         // ------------------------------------------------------------------
@@ -405,12 +413,12 @@ namespace VillaDelChef.EditorTests
         // Helpers
         // ------------------------------------------------------------------
 
-        private TutorialManager CreateTutorialAtHarvestStep()
+        private TutorialManager CreateTutorialAtComprarIngredientesStep()
         {
             tutorialGO = new GameObject("Lanz2_Test_TutorialManager");
             tutorial = tutorialGO.AddComponent<TutorialManager>();
             SetStaticField(typeof(TutorialManager), "_instance", tutorial);
-            tutorial.currentStep = TutorialStep.HarvestFirstCrop;
+            tutorial.currentStep = TutorialStep.ComprarIngredientes;
             tutorial.isTutorialActive = true;
             InvokePrivate(tutorial, "RegisterEvents");
             return tutorial;

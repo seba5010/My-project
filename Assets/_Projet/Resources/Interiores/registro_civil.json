@@ -1,0 +1,257 @@
+{
+  "id": "registro_civil",
+  "nombre": "Registro Civil",
+  "anchoPx": 560,
+  "altoPx": 400,
+  "fondo": "Interiores/registro_civil_fondo",
+  "entradaX": 280,
+  "entradaY": 34,
+  "salida": {
+    "x": 254,
+    "y": 0,
+    "ancho": 52,
+    "alto": 14
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 268,
+      "ancho": 560,
+      "alto": 132
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 400
+    },
+    {
+      "x": 552,
+      "y": 0,
+      "ancho": 8,
+      "alto": 400
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 252,
+      "alto": 18
+    },
+    {
+      "x": 308,
+      "y": 0,
+      "ancho": 252,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/registro_civil_modulo",
+      "x": 134,
+      "pieY": 194,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 232,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/registro_civil_archivo",
+      "x": 12,
+      "pieY": 252,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 36,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/registro_civil_archivo",
+      "x": 52,
+      "pieY": 252,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 36,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/registro_civil_banquito",
+      "x": 406,
+      "pieY": 240,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 16,
+        "alto": 7
+      }
+    },
+    {
+      "sprite": "Interiores/registro_civil_camara",
+      "x": 402,
+      "pieY": 172,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 19,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/registro_civil_turnero",
+      "x": 332,
+      "pieY": 34,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 18,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/registro_civil_butacas",
+      "x": 64,
+      "pieY": 124,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 96,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/registro_civil_butacas",
+      "x": 64,
+      "pieY": 74,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 96,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/registro_civil_butacas",
+      "x": 382,
+      "pieY": 110,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 96,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/registro_civil_butacas",
+      "x": 382,
+      "pieY": 60,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 96,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/registro_civil_planta",
+      "x": 504,
+      "pieY": 250,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/registro_civil_planta",
+      "x": 12,
+      "pieY": 26,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/registro_civil_monstera",
+      "x": 502,
+      "pieY": 26,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "funcionario",
+      "x": 192,
+      "pieY": 236,
+      "mirada": "abajo"
+    },
+    {
+      "personaje": "funcionaria",
+      "x": 308,
+      "pieY": 236,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "modulo1",
+      "x": 192,
+      "y": 184,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Número B 037... ¿No tiene número? Entonces espere sentado, igual que todos."
+    },
+    {
+      "id": "modulo2",
+      "x": 308,
+      "y": 184,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Su carnet llega en siete días hábiles. O sea, cuando llegue."
+    },
+    {
+      "id": "turnero",
+      "x": 347,
+      "y": 28,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Le tocó el B 412. Van en el B 037."
+    },
+    {
+      "id": "foto",
+      "x": 419,
+      "y": 224,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Telón de la foto: nadie en la historia ha salido bien aquí."
+    }
+  ]
+}

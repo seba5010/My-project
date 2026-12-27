@@ -1,0 +1,515 @@
+{
+  "id": "liceo_cancha",
+  "nombre": "Liceo El Despertar: la cancha techada",
+  "anchoPx": 1024,
+  "altoPx": 768,
+  "fondo": "Interiores/liceo_cancha_fondo",
+  "entradaX": 512,
+  "entradaY": 40,
+  "salida": {
+    "x": 0,
+    "y": 768,
+    "ancho": 0,
+    "alto": 0
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 444,
+      "ancho": 1024,
+      "alto": 324
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 768
+    },
+    {
+      "x": 1016,
+      "y": 0,
+      "ancho": 8,
+      "alto": 768
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 484,
+      "alto": 18
+    },
+    {
+      "x": 540,
+      "y": 0,
+      "ancho": 332,
+      "alto": 18
+    },
+    {
+      "x": 928,
+      "y": 0,
+      "ancho": 96,
+      "alto": 18
+    },
+    {
+      "x": 90,
+      "y": 0,
+      "ancho": 20,
+      "alto": 70
+    },
+    {
+      "x": 242,
+      "y": 0,
+      "ancho": 20,
+      "alto": 70
+    },
+    {
+      "x": 402,
+      "y": 0,
+      "ancho": 20,
+      "alto": 70
+    },
+    {
+      "x": 706,
+      "y": 0,
+      "ancho": 20,
+      "alto": 70
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/liceo_cancha_podio",
+      "x": 300,
+      "pieY": 416,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 10,
+        "y": 0,
+        "ancho": 41,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_bongos",
+      "x": 164,
+      "pieY": 424,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 50,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_bandera",
+      "x": 66,
+      "pieY": 420,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 10,
+        "y": 0,
+        "ancho": 17,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 32,
+      "pieY": 308,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 88,
+      "pieY": 308,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 144,
+      "pieY": 308,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 200,
+      "pieY": 308,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 256,
+      "pieY": 308,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 312,
+      "pieY": 308,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 40,
+      "pieY": 246,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 96,
+      "pieY": 246,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 152,
+      "pieY": 246,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 208,
+      "pieY": 246,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla_blanca",
+      "x": 264,
+      "pieY": 246,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 320,
+      "pieY": 246,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 36,
+      "pieY": 184,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 148,
+      "pieY": 184,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 204,
+      "pieY": 184,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 260,
+      "pieY": 184,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 316,
+      "pieY": 184,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 39,
+      "pieY": 122,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla_blanca",
+      "x": 95,
+      "pieY": 122,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 151,
+      "pieY": 122,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 207,
+      "pieY": 122,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_silla",
+      "x": 319,
+      "pieY": 122,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 6,
+        "y": 0,
+        "ancho": 25,
+        "alto": 8
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_aro_izq",
+      "x": 398,
+      "pieY": 166,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 30,
+        "alto": 86
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_aro_der",
+      "x": 912,
+      "pieY": 166,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 58,
+        "y": 0,
+        "ancho": 30,
+        "alto": 86
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_pelota",
+      "x": 736,
+      "pieY": 188,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 0,
+        "y": 0,
+        "ancho": 0,
+        "alto": 0
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_fierros",
+      "x": 774,
+      "pieY": 416,
+      "desdePieSprite": 8,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 77,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/liceo_cancha_escano",
+      "x": 560,
+      "pieY": 416,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 74,
+        "alto": 12
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "inspector",
+      "x": 330,
+      "pieY": 442,
+      "mirada": "abajo"
+    },
+    {
+      "personaje": "profesora",
+      "x": 118,
+      "pieY": 392,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "inspector",
+      "x": 330,
+      "y": 402,
+      "radio": 34,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Probando, probando... ¿Se escucha atrás? Los de atrás dicen que no, así que se escucha."
+    },
+    {
+      "id": "mural",
+      "x": 860,
+      "y": 428,
+      "radio": 34,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "El mural lo pintaron entre todos los cursos. Cada flor tiene un autor secreto."
+    },
+    {
+      "id": "bongos",
+      "x": 196,
+      "y": 410,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Los tambores del acto. El que los toca sin permiso termina tocándolos en el acto."
+    },
+    {
+      "id": "cancha",
+      "x": 702,
+      "y": 226,
+      "radio": 34,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "La cancha techada: baby fútbol, básquetbol, actos y todas las discusiones del recreo."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "cancha",
+      "x": 512,
+      "y": 16,
+      "radio": 26,
+      "destino": "liceo_despertar",
+      "destinoPaso": "cancha",
+      "texto": "Volver al patio",
+      "llegadaX": 512,
+      "llegadaY": 44
+    },
+    {
+      "id": "patio2",
+      "x": 900,
+      "y": 16,
+      "radio": 26,
+      "destino": "liceo_talleres",
+      "destinoPaso": "cancha",
+      "texto": "Ir a los talleres",
+      "llegadaX": 900,
+      "llegadaY": 44
+    }
+  ]
+}

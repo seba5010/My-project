@@ -554,13 +554,13 @@ namespace VillaDelChef.EditorTools
             TutorialManager manager = Require<TutorialManager>();
             TutorialUI ui = Require<TutorialUI>();
             manager.isTutorialActive = true;
-            manager.currentStep = TutorialStep.HarvestFirstCrop;
+            manager.currentStep = TutorialStep.Bienvenida;
             ui.gameObject.SetActive(true);
             if (ui.panelRoot != null) ui.panelRoot.SetActive(true);
             ui.EnsureVisualHierarchy();
             MethodInfo handleStep = typeof(TutorialUI).GetMethod("HandleStepChanged", BindingFlags.Instance | BindingFlags.NonPublic);
-            handleStep?.Invoke(ui, new object[] { TutorialStep.HarvestFirstCrop,
-                "¡Bienvenido a Villa del Chef! Comencemos cosechando tu primer ingrediente fresco." });
+            handleStep?.Invoke(ui, new object[] { TutorialStep.Bienvenida,
+                manager.GetMessageForStep(TutorialStep.Bienvenida) });
             manager.TriggerCurrentStepMessage();
         }
 

@@ -1,0 +1,185 @@
+{
+  "id": "optica_charqui",
+  "nombre": "Óptica Ojo al Charqui",
+  "anchoPx": 448,
+  "altoPx": 352,
+  "fondo": "Interiores/optica_charqui_fondo",
+  "entradaX": 224,
+  "entradaY": 40,
+  "salida": {
+    "x": 187,
+    "y": 0,
+    "ancho": 74,
+    "alto": 16
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 248,
+      "ancho": 448,
+      "alto": 104
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 352
+    },
+    {
+      "x": 440,
+      "y": 0,
+      "ancho": 8,
+      "alto": 352
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 182,
+      "alto": 18
+    },
+    {
+      "x": 266,
+      "y": 0,
+      "ancho": 182,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/optica_charqui_vitrina",
+      "x": 100,
+      "pieY": 186,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 2,
+        "y": 0,
+        "ancho": 243,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/optica_charqui_torre",
+      "x": 14,
+      "pieY": 202,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 40,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/optica_charqui_torre",
+      "x": 388,
+      "pieY": 202,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 40,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/optica_charqui_probador",
+      "x": 344,
+      "pieY": 102,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 11,
+        "y": 0,
+        "ancho": 48,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/optica_charqui_silla_sur",
+      "x": 30,
+      "pieY": 122,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/optica_charqui_silla_sur",
+      "x": 64,
+      "pieY": 122,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/optica_charqui_silla_sur",
+      "x": 98,
+      "pieY": 122,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/optica_charqui_maceta",
+      "x": 12,
+      "pieY": 24,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/optica_charqui_maceta",
+      "x": 396,
+      "pieY": 24,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "optica_ximena",
+      "x": 250,
+      "pieY": 230,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "meson",
+      "x": 250,
+      "y": 170,
+      "radio": 30,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Pase a probarse los que quiera. ¡Ojo al charqui con la vista!"
+    },
+    {
+      "id": "probador",
+      "x": 372,
+      "y": 90,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "La letra de arriba es una E. ¿La ves?"
+    }
+  ]
+}

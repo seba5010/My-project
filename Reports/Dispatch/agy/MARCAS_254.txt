@@ -1,0 +1,17 @@
+MUY IMPORTANTE: trabaja solo leyendo y editando archivos. La consola esta PROHIBIDA: no ejecutes comandos, no abras Unity, no uses git, no borres ni muevas archivos, no instales nada. No toques arte (.png ni .meta), escenas, SaveData.cs, SaveManager.cs, QuestSO.cs ni formulas.
+
+TAREA: quitar del codigo las ultimas fachadas con nombres de negocios reales. Yo (el supervisor) sacare despues los PNG de Resources; tu dejas el codigo y las pruebas listos para que nada las eche de menos.
+
+Archivos que dejaran de existir en Assets/_Projet/Resources/Exterior (todas sus variantes dawn, sunset, night, night_lit, night_unlit, closed, closed_lit): facade_hotel_terral_left, facade_comercio_vicuna_right, facade_comercio_vicuna_right_cruz_verde. Sus copias en Art/Exterior/Facades se quedan guardadas pero ningun codigo debe ponerlas en una escena.
+
+CAMBIOS:
+1. Scripts/Urban/VicunaCityWorldManager.cs lineas 798 y 872: usa Exterior/facade_hotel_viento_vicuna en vez de facade_hotel_terral_left y Exterior/facade_cafe_vicuna en vez de facade_comercio_vicuna_right. Comprueba en la carpeta que existan en Resources/Exterior; si el nombre es otro usa el que exista de la misma familia. Si el codigo asigna tamanos o variantes horarias, adapta sin inventar: si la variante no existe, deja el sprite de dia.
+2. Scripts/Core/Editor/PlazaCompositionBuilder.cs lineas 177, 185, 195, 219 y 229: cambia facade_comercio_vicuna_right.png por fachadas actuales sin nombre: Assets/_Projet/Art/Environment/SectoresV1/casa_hoy_verde.png, casa_hoy_porton.png, casa_hoy_balcon.png, casa_hoy_ocre.png y edificio_hoy_locales.png, una distinta en cada una.
+3. Scripts/Core/Editor/PlazaCompositionBuilder.VicunaCity2026.cs linea 2178: el respaldo de VIC-019 pasa a ser Assets/_Projet/Art/Exterior/Facades/facade_farmacia_vicuna.png. NO cambies nada mas de ese archivo.
+4. Scripts/Core/Editor/RestaurantSceneSetupEditor.cs lineas 2692 y 2693: usa facade_hotel_viento_vicuna.png y facade_cafe_vicuna.png de Art/Exterior/Facades.
+5. Scripts/Core/Editor/ScenePositioningAndTilemapRepairEditor.cs lineas 547 a 554 y 644 a 668: quita la lista de cruz_verde del sincronizador y usa Resources/Exterior/facade_farmacia_vicuna.png con respaldo al sprite de dia cuando no haya variante.
+6. Pruebas: ComprehensiveIntegrationRunner.cs 146 y 147, DayNightLightingEditModeTests.cs 704 a 710, ServingAndFacadesV2EditModeTests.cs 347, 348, 390 y 391. Cambialas para comprobar lo mismo con una fachada que siga existiendo y tenga esas variantes (busca en Resources/Exterior cuales tienen _dawn, _sunset y _night_lit; por ejemplo facade_casona_colonial_vicuna si las tiene). No borres pruebas ni las dejes sin comprobacion.
+7. Agrega una prueba nueva en Scripts/Core/Editor/SinMarcasRealesEditModeTests.cs (clase NUnit, espacio de nombres igual al de las otras pruebas de esa carpeta): recorre los nombres de archivo de Assets/_Projet/Resources y falla si alguno contiene spotify, youtube, cruz_verde, terral, bilbaina, unimarc, bancoestado o capel, y otra que lea los nombres visibles de Resources/Urban/Vicuna2026/city_map.json y falle si aparece alguno de esos nombres. No agregues los iconos: tambien los sacare yo.
+8. Busca en todos los .cs que no sean pruebas si algo carga UI/Phone/icon_spotify, icon_youtube o icon_app_music; si lo hay, cambialo por el icono de Radio Elqui que ya use el telefono.
+
+Al terminar escribe Reports/L4_12/MARCAS_254.md en espanol: que cambiaste, archivo y linea, y que quedo pendiente.

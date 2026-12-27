@@ -1,0 +1,36 @@
+REGLA PRINCIPAL: NO ejecutes ningun comando ni uses la consola (run_command, terminal, grep por consola, python, dotnet, git): no hay permiso y el encargo se corta entero. Usa solo tus herramientas de leer, buscar y escribir archivos. No compiles: yo compilo despues.
+
+Eres programador C# de Villa del Chef (Unity 6000.6). Responde en espanol y trabaja solo en los archivos indicados.
+
+ENCARGO: cuentas de luz, agua y gas del restaurante. Cada 7 dias trabajados llega una boleta con las tres cuentas al telefono, en la app Banco 5010.
+
+LEE ANTES: Assets/_Projet/Scripts/Economy/BancoAhorro.cs (sigue su mismo estilo: clase estatica corta, nombres en espanol, un summary breve), Assets/_Projet/Scripts/Economy/RestaurantPayments.cs, Assets/_Projet/Scripts/UI/PhoneUIController.Banco.cs, Assets/_Projet/Scripts/Core/Editor/BancoAhorroEditModeTests.cs, Assets/_Projet/Scripts/ScriptableObjects/StationSO.cs (enum StationType), Assets/_Projet/Scripts/Core/GameEvents.cs (OnCookingStarted, OnFoodWashed, OnDishDelivered), Assets/_Projet/Scripts/Save/SaveData.cs (clase UtilityBillsSaveEntry y campo utilityBills: YA ESTAN HECHOS, no los toques).
+
+PROHIBIDO: usar git, borrar archivos, instalar paquetes, abrir o correr Unity, tocar SaveData.cs, SaveManager.cs, QuestSO.cs, formulas de coccion, precios de recetas, arte, .meta, o cualquier archivo de UI/Multiplayer y Network (otra persona los esta editando ahora).
+
+ARCHIVOS QUE HACES:
+
+1) NUEVO Assets/_Projet/Scripts/Economy/CuentasDelMes.cs, namespace VillaDelChef.Economy.
+ public enum GastoDeCasa { CocinaGas = 0, Parrilla = 1, GasFijo = 2, HornoIndustrial = 3, Freidora = 4, Refrigeracion = 5, OtrosElectricos = 6, Lavado = 7, Vajilla = 8, AguaFija = 9 }
+ public enum CuentaDeCasa { Luz = 0, Agua = 1, Gas = 2 }
+ public static class CuentasDelMes con:
+ - const int DiasPorBoleta = 7, DiasDeGracia = 2; const float Recargo = 0.05f.
+ - Empresa(CuentaDeCasa): 'Chispa Electrica' con tilde en la e, 'Aguas Clarita', 'Gas Fogoncito' (inventadas).
+ - NombreGasto(GastoDeCasa): texto corto para el jugador, por ejemplo 'Horno industrial', 'Refrigerador y congelador', 'Lavar ingredientes', 'Lavar los platos', 'Cocina a gas'.
+ - CuentaDe(GastoDeCasa): Luz para HornoIndustrial, Freidora, Refrigeracion y OtrosElectricos; Agua para Lavado, Vajilla y AguaFija; Gas para el resto.
+ - CostoDeCocinar(StationType, out GastoDeCasa gasto): Cocina 130 CocinaGas; Parrilla 150 Parrilla; HornoIndustrial 200; Freidora 160; Microondas 60, Cafetera 50, Batidora, Juguera, Tostadora y Hervidor 40, todos OtrosElectricos; Horno a lena 0 (usa lena) y lo demas 0.
+ - Lavar cuesta 25 por unidad (Lavado) y cada plato entregado 30 (Vajilla). Por dia trabajado se suma fijo: Refrigeracion 600, AguaFija 200, GasFijo 150.
+ - Anotar(GastoDeCasa gasto, int pesos): suma en save.utilityBills.uso. Las listas pueden venir vacias de una partida vieja: rellenalas con ceros hasta el largo del enum. No anota nada si save.tutorialCompleted es false. Protege el int de desbordarse.
+ - bool CerrarDia(): se llama al cerrar el restaurante. Usa el dia de la ultima boleta de cliente igual que BancoAhorro.PagarDia, y cuenta cada dia trabajado una sola vez con ultimoDia. No hace nada antes de terminar el tutorial. Suma los gastos fijos, y diasContados++. Si habia boleta sin pagar, diasAtraso++, y al pasar DiasDeGracia agrega el recargo de 5 por ciento UNA sola vez por boleta (redondeado a 10 pesos). Al llegar a DiasPorBoleta emite la boleta: suma uso a porPagar (si habia una impaga se acumula, no se pierde ni se borra), limpia uso, diasContados = 0, emitidas++. La primera boleta de todas cobra la mitad, avisando que es de bienvenida. Devuelve true si hoy llego una boleta nueva. OJO con la regla: el recargo ya aplicado no se debe volver a aplicar a la misma deuda.
+ - int Total, int TotalDe(CuentaDeCasa) y bool HayPorPagar sobre porPagar mas recargo; int LlevasGastado sobre uso; GastoDeCasa MayorGasto(CuentaDeCasa) de la boleta; bool Atrasada (diasAtraso mayor que DiasDeGracia).
+ - bool Pagar(): descuenta Total con EconomyManager.Instance.SpendCoins(monto, CoinSpendSource.Otro); si no alcanza devuelve false y no cambia nada. Si alcanza limpia porPagar, recargo y diasAtraso, y anota en el banco con RestaurantPayments.AnotarMovimiento('Luz, agua y gas', -monto).
+ - Guarda con SaveManager.Instance.RequestSaveSoon('cuentas') cuando cambie algo importante (emitir, pagar, cerrar dia).
+ - Suscripcion a GameEvents: metodo estatico Escuchar() y DejarDeEscuchar() sin suscripcion doble. En OnCookingStarted el objeto es un CookingStation: usa station.stationData.stationType (mira en CookingStation.cs el dato correcto). NUNCA se le impide cocinar ni atender al jugador por deber plata.
+
+2) RestaurantPayments.cs: en Awake u OnEnable llama a CuentasDelMes.Escuchar() y en OnDestroy a DejarDeEscuchar(). En HandlePhase(Closed), despues del interes, llama a CerrarDia(): si llego una boleta nueva avisa con HUDController.NotifyPlayer('Llegaron tus cuentas de luz, agua y gas: X. Pagalas en el telefono, en Banco.', 6f) y si esta atrasada avisa que tiene un recargo. Cambios minimos.
+
+3) PhoneUIController.Banco.cs: en ShowBank, justo despues del ahorro, una tarjeta BankBills con el titulo 'Luz, agua y gas'. Si hay boleta: total grande, tres filas (empresa, monto y 'lo que mas gasto: ...'), linea del recargo si existe y un boton PAGAR hecho con CreateSmallPillButton (el objeto se llama PillBtn_PAGAR). Si no hay: 'Llevas $X en este periodo. La boleta llega en N dias de trabajo.' y antes del tutorial 'Tus cuentas empiezan cuando termines el tutorial.' Al pagar refresca la pantalla y muestra SetStatus con el resultado; si no alcanza la plata, dilo. Usa AddCard, AddLabel, SavingsRow y los colores que ya existen; ningun texto debe quedar cortado: cada linea con su alto (22 a 24 para letra 15). La pantalla se desliza, no te preocupes del largo total.
+
+4) NUEVO Assets/_Projet/Scripts/Core/Editor/CuentasDelMesEditModeTests.cs con el mismo armado de BancoAhorroEditModeTests: antes del tutorial no cuenta; cocinar, lavar y entregar suman a la cuenta correcta; el mismo dia no se cuenta dos veces; a los 7 dias llega y la primera es a mitad de precio; la segunda es completa; pagar descuenta y limpia; sin plata no cambia nada; pasada la gracia hay recargo una sola vez; dos boletas sin pagar se suman; una partida vieja con listas vacias o nulas no falla.
+
+Textos para el jugador en espanol con tildes y signos de apertura, simples, en pesos con ChileanCurrency.Format. Sin comentarios largos. Al terminar lista los archivos que cambiaste.

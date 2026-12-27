@@ -39,6 +39,8 @@ namespace VillaDelChef.EditorTests
             ShopTransitionManager.ResetTransitionStateForTests();
             EditModeSceneTestUtil.EnsureAdditiveSceneCreationAllowed("SceneSplitR1");
             previousScenePath = EditorSceneManager.GetActiveScene().path;
+            if (IsTempScenePath(previousScenePath))
+                previousScenePath = null;
 
             // Abrir primero una escena guardada en modo Single para evitar
             // "Cannot create a new scene additively with an untitled scene unsaved."
@@ -65,14 +67,27 @@ namespace VillaDelChef.EditorTests
             if (mockCityScene.IsValid() && mockCityScene.isLoaded && mockCityScene != mockRestaurantScene)
                 EditorSceneManager.CloseScene(mockCityScene, true);
 
-            if (!string.IsNullOrEmpty(previousScenePath) && File.Exists(previousScenePath))
+            if (!string.IsNullOrEmpty(previousScenePath) && !IsTempScenePath(previousScenePath) && File.Exists(previousScenePath))
             {
-                EditorSceneManager.OpenScene(previousScenePath, OpenSceneMode.Single);
+                try
+                {
+                    EditorSceneManager.OpenScene(previousScenePath, OpenSceneMode.Single);
+                    return;
+                }
+                catch (ArgumentException)
+                {
+                    // Fallback a escena vacia si la ruta previa no es reabrible
+                }
             }
-            else
-            {
-                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            }
+
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        }
+
+        private static bool IsTempScenePath(string path)
+        {
+            return !string.IsNullOrEmpty(path) &&
+                   (path.StartsWith("Temp/", StringComparison.OrdinalIgnoreCase) ||
+                    path.StartsWith("Temp\\", StringComparison.OrdinalIgnoreCase));
         }
 
         [Test]

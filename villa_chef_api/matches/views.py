@@ -15,18 +15,18 @@ MAX_HISTORIAL = 20
 
 
 class VsLeaderboardView(APIView):
-    """GET public/vs-leaderboard?period=week|all: más partidas ganadas."""
+    """GET public/vs-leaderboard?period=week|all: más partidas ganadas (solo modo completo)."""
 
     permission_classes = [AllowAny]
 
     def get(self, request):
         period = 'week' if request.query_params.get('period') == 'week' else 'all'
-        qs = MatchPlayer.objects.all()
+        qs = MatchPlayer.objects.filter(match__mode='completo')
         if period == 'week':
             qs = qs.filter(match__ended_at__gte=timezone.now() - timedelta(days=7))
         filas = qs.values('user_id').annotate(
             wins=Count('id', filter=Q(won=True)),
-            losses=Count('id', filter=Q(won=False)),
+            losses=Count('id', filter=Q(won=False, draw=False)),
             best_sales=Max('sales'),
         ).order_by('-wins', 'losses', '-best_sales', 'user_id')[:MAX_TOP]
         top = [
@@ -46,7 +46,14 @@ class MyMatchesView(APIView):
         return Response({
             **record_for(request.user.pk),
             'last': [
-                {'ended_at': p.match.ended_at, 'sales': p.sales, 'won': p.won, 'fight': p.match.fight}
+                {
+                    'ended_at': p.match.ended_at,
+                    'sales': p.sales,
+                    'won': p.won,
+                    'draw': p.draw,
+                    'fight': p.match.fight,
+                    'mode': p.match.mode,
+                }
                 for p in ultimas[:MAX_HISTORIAL]
             ],
         })

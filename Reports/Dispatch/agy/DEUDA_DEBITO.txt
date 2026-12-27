@@ -1,0 +1,42 @@
+MUY IMPORTANTE: trabajas sin pantalla. La herramienta de consola (run_command, command, terminal) esta PROHIBIDA: si la usas el sistema te corta. Usa solo grep_search, view_file y las herramientas de crear y editar archivos. Nada de git, borrar archivos, Unity, arte, .meta, SaveManager.cs, SaveData.cs, QuestSO.cs ni EditorApplication.Exit.
+
+Sigue el trabajo de la tarjeta CTM del Banco Patito (Villa del Chef). Lo pidio el dueno: penalizaciones si no se cumplen los plazos, y que ademas de la CTM (credito) exista la tarjeta de debito.
+LEE PRIMERO: Economy/TarjetaCtm.cs, Save/SaveData_TarjetaCtm.cs, Economy/BancoAhorro.cs, Economy/CuentasDelMes.cs, Economy/RestaurantPayments.cs, UI/PhoneUIController.TarjetaCtm.cs, UI/PhoneUIController.Banco.cs, UI/ReceiptPaperUI.cs y Core/Editor/TarjetaCtmEditModeTests.cs. Textos en espanol simple, con tildes y sin emojis.
+
+PARTE 1, PENALIZACIONES (en TarjetaCtm)
+Campos nuevos: en CreditLoanSaveEntry int diasMora e int recargoAcumulado; en la parte parcial de SaveData int creditPenaltyDays y bool creditReported. Las partidas viejas los reciben en cero; limpia negativos en AsegurarLista.
+Orden en CerrarDia, por dia trabajado:
+ a) Vence la cuota del dia, como ahora.
+ b) Cobro automatico: primero la caja sin bajar de CajaIntocable, como ahora. Si la caja no alcanza para una cuota completa, se cobra completa desde el ahorro (debito automatico): baja save.bankSavings y ajusta save.bankInterestBase con el minimo de los dos, igual que BancoAhorro.Retirar pero sin pasar la plata por la caja. Nunca se mezclan los dos en la misma cuota. El resumen dice cuanto salio del ahorro.
+ c) Si sigue atrasada: diasMora sube 1. Si quedo al dia: diasMora vuelve a 0.
+Escalones segun el mayor diasMora entre los prestamos (propiedad publica NivelMora de 0 a 4 y funcion pura NivelDeMora(dias) para probarla):
+ 1 dia: recargo unico del 5 por ciento de la cuota (ya existe) y tarjeta bloqueada para pedir mas (ya existe).
+ 2 dias o mas: ademas, interes por mora: 2 por ciento de lo atrasado por cada dia trabajado, redondeado a 10, sumado al recargo.
+ 3 dias o mas: ademas, el banco apaga la maquina de tarjetas: RestaurantPayments.RollCard devuelve false y los clientes pagan solo en efectivo hasta ponerse al dia.
+ 5 dias o mas: ademas, entra una sola vez por atraso en la lista negra del Patito: reputacion menos 10 con EconomyManager.ModifyReputation (que ya no baja de cero), y creditReported = true. Al ponerse al dia, creditReported vuelve a false y creditPenaltyDays = 7: durante los proximos 7 dias trabajados el cupo es la mitad (redondeado a 1000 hacia abajo).
+Limite: la suma de todos los recargos de un prestamo (recargoAcumulado) nunca pasa del 30 por ciento del capital pedido; al llegar deja de crecer. Nada de saldo negativo, nunca se corta la cocina, no se quitan muebles, recetas ni ingredientes. Dejalo dicho en un comentario corto.
+Ponerse al dia por cualquier via (cobro automatico, PAGAR ATRASO o PAGAR TODO) quita todos los castigos salvo los 7 dias de medio cupo.
+Mensajes al cerrar, uno solo por dia segun el escalon, con el monto:
+ 1: Tarjeta CTM: no alcanzó para tu cuota. Quedó atrasada con un recargo de MONTO.
+ 2: El patito te está buscando: debes MONTO atrasados y suben cada día.
+ 3 y 4: Banco Patito apagó tu máquina de tarjetas. Ponte al día para que vuelva.
+ 5: Entraste a la lista negra del Patito y tu reputación bajó. Paga MONTO para salir.
+ al ponerse al dia despues de un castigo: Quedaste al día. El patito te perdona, pero te mira.
+ cobro desde el ahorro: Tarjeta CTM: tu cuota de MONTO se pagó desde tu débito.
+
+PARTE 2, TARJETA DE DEBITO
+La Débito Patito es la tarjeta de la cuenta de ahorro que ya existe: usa la plata propia, sin comision ni cuotas. No hay saldo nuevo: su saldo es BancoAhorro.Saldo.
+- En BancoAhorro: PagarConDebito(int monto, string concepto): si alcanza, baja el ahorro (y ajusta bankInterestBase), anota el movimiento con el concepto y pide guardar. No pasa por la caja.
+- CuentasDelMes.Pagar y TarjetaCtm.PagarAtraso y PagarTodo reciben un parametro opcional bool conDebito = false.
+- En la pantalla del banco: el bloque del ahorro pasa a llamarse Tu débito y ahorro, con la imagen Resources/UI/Phone/tarjeta_debito (misma proporcion y mismo lugar para el nombre que la CTM; reutiliza la funcion que dibuja la CTM en vez de copiarla; si el dibujo no existe se ve una caja verde oscuro con el texto DÉBITO). Lo que ya hace el ahorro se queda igual. Debajo: Débito: tu plata. CTM: plata prestada.
+- Donde hoy se paga desde la caja (luz, agua y gas; pagar atraso; pagar todo) quedan dos botones en la misma fila: PAGAR CON CAJA y CON DÉBITO. En MIS CUOTAS el pagar todo muestra el monto en un texto aparte y mantiene el segundo toque para confirmar. Si no alcanza, el aviso dice de donde falta.
+- Los clientes que pagan con tarjeta: la boleta dice Débito o CTM. Se decide con el numero de la boleta (funcion pura TipoDeTarjeta(ReceiptSaveEntry): 6 de cada 10 debito, repartidos sin seguir un orden obvio), sin guardar nada nuevo. Muestralo en ReceiptPaperUI (boleta digital, donde hoy diga el medio de pago o en una linea libre) y en la lista de boletas en vez de Tarjeta.
+
+PARTE 3, QUE SE ENTIENDA ANTES DE FIRMAR
+- En PEDIR PLATA, bajo el recuadro, una tarjeta corta: Si no pagas a tiempo, con 4 lineas: Día 1: recargo de 5 %. / Día 2: sube 2 % por día. / Día 3: los clientes solo pagan en efectivo. / Día 5: baja tu reputación y tu cupo. Y al final: Nunca pierdes tu cocina.
+- En MIS CUOTAS, si hay atraso, el escalon actual arriba con su castigo y cuanto falta para el siguiente.
+- En el bloque del banco, si creditPenaltyDays es mayor que 0: Cupo a la mitad por N días más.
+
+PARTE 4, PRUEBAS en TarjetaCtmEditModeTests.cs y BancoAhorroEditModeTests.cs: cada escalon en su dia exacto; el interes no pasa del 30 por ciento ni con 60 dias de atraso; la maquina de tarjetas se apaga y vuelve; la reputacion baja una sola vez por atraso; medio cupo por 7 dias y luego normal; debito automatico antes de atrasar y sin mezclar; dias sin clientes no suman mora; partida vieja sin los campos; pagar con debito cuentas, atraso y todo; reparto de Débito y CTM en 1000 boletas cerca de 60 y 40 y siempre igual para la misma boleta. Revisa las pruebas viejas que ahora cambien por el cobro desde el ahorro.
+En QaLaunchOptions, despues de banco_cuotas, un paso banco_mora: pone el prestamo con 3 dias de atraso en memoria y muestra MIS CUOTAS.
+Al terminar responde que archivos cambiaste y que quedo dudoso.

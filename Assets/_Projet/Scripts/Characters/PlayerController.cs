@@ -44,6 +44,17 @@ namespace VillaDelChef.Characters
         }
         public Vector2 walkBoundsMin = new Vector2(-13.5f, -21.5f);
         public Vector2 walkBoundsMax = new Vector2(73.5f, 41.5f);
+        private bool limitesPropios;
+
+        /// <summary>
+        /// Fija límites de caminata propios (p. ej. interiores) para que Start() no los sobrescriba.
+        /// </summary>
+        public void FijarLimitesCaminata(Vector2 min, Vector2 max)
+        {
+            walkBoundsMin = min;
+            walkBoundsMax = max;
+            limitesPropios = true;
+        }
 
         [Header("Components")]
         [SerializeField] private Rigidbody2D rb;
@@ -155,16 +166,19 @@ namespace VillaDelChef.Characters
 
             // Garantizar que los límites de movimiento cubran toda la Plaza y el mundo de Vicuña
             enVicuna = gameObject.scene.name == NPC.ShopTransitionManager.CitySceneName;
-            if (enVicuna && CameraController2D.TryGetCityBounds(out Rect zona))
+            if (!limitesPropios)
             {
-                // Reservar espacio para el radio y el desplazamiento de los pies.
-                walkBoundsMin = zona.min + Vector2.one * 0.5f;
-                walkBoundsMax = zona.max - Vector2.one * 0.5f;
-            }
-            else if (walkBoundsMax.x < 70f)
-            {
-                walkBoundsMin = new Vector2(-13.5f, -21.5f);
-                walkBoundsMax = new Vector2(73.5f, 41.5f);
+                if (enVicuna && CameraController2D.TryGetCityBounds(out Rect zona))
+                {
+                    // Reservar espacio para el radio y el desplazamiento de los pies.
+                    walkBoundsMin = zona.min + Vector2.one * 0.5f;
+                    walkBoundsMax = zona.max - Vector2.one * 0.5f;
+                }
+                else if (walkBoundsMax.x < 70f)
+                {
+                    walkBoundsMin = new Vector2(-13.5f, -21.5f);
+                    walkBoundsMax = new Vector2(73.5f, 41.5f);
+                }
             }
 
             // 2. Registrar como objetivo primario para la cámara y centrar de inmediato

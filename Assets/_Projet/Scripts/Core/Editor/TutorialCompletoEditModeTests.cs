@@ -76,7 +76,7 @@ namespace VillaDelChef.EditorTests
             dish = ScriptableObject.CreateInstance<RecipeSO>();
             dish.recipeID = "rec_tutorial";
             StartTutorial();
-            Check(HarvestFirstCrop);
+            Check(Bienvenida);
         }
 
         private void StartTutorial()
@@ -148,44 +148,67 @@ namespace VillaDelChef.EditorTests
         private void UnrelatedActions(TutorialStep step)
         {
             int writes = save.Writes;
-            if (step != HarvestFirstCrop)
+            if (step != ComprarIngredientes)
             {
                 GameEvents.TriggerCropHarvested(null, null, 1);
                 GameEvents.TriggerPhoneShopDelivered(Item, 1);
             }
-            if (step != CookFirstDish) GameEvents.TriggerCookingStarted(null, dish);
+            if (step < AbrirRestaurante || step > CobrarCuenta) GameEvents.TriggerCookingStarted(null, dish);
             GameEvents.TriggerDishDelivered(dish, null);
             GameEvents.TriggerCustomerServed(null, false);
-            if (step != ServeCustomer) GameEvents.TriggerCustomerServed(null, true);
-            if (step == ServeCustomer || step == Completed) tutorial.NextStepFromButton();
+            if (step < AbrirRestaurante || step > CobrarCuenta) GameEvents.TriggerCustomerServed(null, true);
+            if (step != Bienvenida && step != ExplainQuestsAndFinish) tutorial.NextStepFromButton();
             Check(step);
             Assert.AreEqual(writes, save.Writes, step.ToString());
         }
 
-        // Las acciones anticipadas se recuerdan. Aislarlas del recorrido en orden.
+        // Las acciones anticipadas no alteran el paso actual.
         [TestCase(false)]
         [TestCase(true)]
-        public void AccionesAnticipadasNoCambianElPasoActual(bool afterPurchase)
+        public void AccionesAnticipadasNoCambianElPasoActual(bool afterWelcome)
         {
-            if (afterPurchase) Purchase();
-            UnrelatedActions(afterPurchase ? CookFirstDish : HarvestFirstCrop);
+            if (afterWelcome)
+            {
+                tutorial.NextStepFromButton();
+                Check(Moverse);
+            }
+            UnrelatedActions(afterWelcome ? Moverse : Bienvenida);
         }
 
         private void Purchase()
         {
+            Check(ComprarIngredientes);
             Assert.IsTrue(inventory.AddItem(Item, 1));
-            Check(HarvestFirstCrop);
             GameEvents.TriggerPhoneShopDelivered(Item, 1);
-            Check(CookFirstDish);
+            Check(ExplainQuestsAndFinish);
         }
 
         [TestCase(false)]
         [TestCase(true)]
         public void PartidaNuevaHastaSalida(bool resume)
         {
-            Purchase();
-            GameEvents.TriggerCookingStarted(null, dish);
-            Check(ServeCustomer);
+            UnrelatedActions(Bienvenida);
+            tutorial.NextStepFromButton();
+            Check(Moverse);
+            UnrelatedActions(Moverse);
+
+            Assert.IsFalse(tutorial.AccumulateWalkDistance(Vector3.zero));
+            Assert.IsFalse(tutorial.AccumulateWalkDistance(new Vector3(0.9f, 0f, 0f)));
+            Assert.IsFalse(tutorial.AccumulateWalkDistance(new Vector3(1.8f, 0f, 0f)));
+            Assert.IsTrue(tutorial.AccumulateWalkDistance(new Vector3(2.2f, 0f, 0f)));
+            tutorial.AdvanceStep(AbrirRestaurante);
+            Check(AbrirRestaurante);
+
+            tutorial.AdvanceStep(TomarPedido);
+            tutorial.AdvanceStep(CookFirstDish);
+            tutorial.AdvanceStep(RetirarPlato);
+            tutorial.AdvanceStep(ServeCustomer);
+            tutorial.AdvanceStep(CobrarCuenta);
+            Check(CobrarCuenta);
+
+            GameEvents.TriggerCustomerServed(null, true);
+            Check(ComprarIngredientes);
+
             if (resume)
             {
                 var snapshot = JsonUtility.FromJson<SaveData>(save.Snapshot);
@@ -196,15 +219,11 @@ namespace VillaDelChef.EditorTests
                 // Sin el gestor de prueba, Instance puede encontrar otro de la escena, incluso inactivo.
                 // Check verifica la puerta una vez restaurado el tutorial.
                 StartTutorial();
-                Check(ServeCustomer);
+                Check(ComprarIngredientes);
             }
 
-            UnrelatedActions(ServeCustomer);
-            GameEvents.TriggerCustomerServed(null, true);
-            Check(ExplainMarketAndFarming);
-            UnrelatedActions(ExplainMarketAndFarming);
-            tutorial.NextStepFromButton();
-            Check(ExplainQuestsAndFinish);
+            UnrelatedActions(ComprarIngredientes);
+            Purchase();
             UnrelatedActions(ExplainQuestsAndFinish);
             tutorial.NextStepFromButton();
             CheckFinalState();

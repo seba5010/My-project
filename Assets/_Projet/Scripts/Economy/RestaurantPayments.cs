@@ -17,7 +17,7 @@ namespace VillaDelChef.Economy
     /// Caja del restaurante con dos formas de pago (pedido del dueño 2026-12-24):
     /// - Efectivo: queda en la caja; cobrarlo a mano da un extra de propina. Si nadie lo cobra
     ///   se cobra solo, sin castigo.
-    /// - Tarjeta (desde el nivel 3): entra al Banco 5010, ficticio, con una comisión chica y
+    /// - Tarjeta (desde el nivel 3): entra al Banco Patito, ficticio, con una comisión chica y
     ///   se deposita al cerrar el restaurante.
     /// El dinero pendiente vive en SaveData, así que cerrar el juego a la mitad no lo pierde.
     /// Sin caja en la escena, o durante el tutorial, el cobro sigue siendo inmediato.
@@ -25,7 +25,7 @@ namespace VillaDelChef.Economy
     [DefaultExecutionOrder(-200)] // cobra antes de que SaveManager guarde al salir
     public sealed class RestaurantPayments : MonoBehaviour, IInteractable
     {
-        public const string BankName = "Banco 5010";
+        public const string BankName = "Banco Patito";
         public const int CardUnlockLevel = 3;
         public const float CardChance = 0.45f;
         public const float CardFeeRate = 0.02f;
@@ -45,12 +45,26 @@ namespace VillaDelChef.Economy
         private GameObject button;
         private Text buttonText;
         private Transform marker;
+        private GameObject flickerOverlay;
+        private Coroutine flickerRoutine;
 
         private static SaveData CurrentSave => SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
 
         // ------------------------------------------------------------- reglas puras
 
         public static bool UsesCard(int level, float roll) => level >= CardUnlockLevel && roll < CardChance;
+
+        /// <summary>
+        /// Reparte las boletas con tarjeta entre Débito (6 de cada 10) y CTM (4 de cada 10)
+        /// usando solo el número de boleta, sin guardar nada nuevo.
+        /// </summary>
+        public static string TipoDeTarjeta(ReceiptSaveEntry receipt)
+        {
+            int n = receipt != null ? Math.Max(0, receipt.number) : 0;
+            uint h = (uint)n * 2654435761u;
+            h ^= h >> 16;
+            return (h % 10u) < 6u ? "Débito" : "CTM";
+        }
 
         public static int CardFee(int amount) => Mathf.Max(0, Mathf.RoundToInt(amount * CardFeeRate));
 
@@ -62,10 +76,12 @@ namespace VillaDelChef.Economy
         // ------------------------------------------------------------- cobro de clientes
 
         /// <summary>Hay caja funcionando: los clientes piden la cuenta y pagan con boleta.</summary>
-        public static bool IsReady => Instance != null && Instance.isActiveAndEnabled && !TutorialManager.IsTutorialInProgress &&
+        public static bool IsReady => Instance != null && Instance.isActiveAndEnabled &&
             EconomyManager.Instance != null && CurrentSave != null;
 
         public static bool RollCard() =>
+            !TutorialManager.IsTutorialInProgress &&
+            TarjetaCtm.NivelMora < 3 &&
             UsesCard(ProgressionManager.Instance != null ? ProgressionManager.Instance.CurrentLevel : 1, UnityEngine.Random.value);
 
         /// <summary>
@@ -257,7 +273,11 @@ namespace VillaDelChef.Economy
 
         // ------------------------------------------------------------- ciclo de vida
 
-        private void Awake() => Instance = this;
+        private void Awake()
+        {
+            Instance = this;
+            CuentasDelMes.Escuchar();
+        }
 
         private void Start()
         {
@@ -301,8 +321,12 @@ namespace VillaDelChef.Economy
 
         private void OnApplicationQuit() => ChargeWaitingTables();
 
+        private void OnDisable() => LimpiarLuzTitila();
+
         private void OnDestroy()
         {
+            LimpiarLuzTitila();
+            if (Instance == this) CuentasDelMes.DejarDeEscuchar();
             Attach(null);
             if (button != null) Destroy(button);
             if (Instance == this) Instance = null;
@@ -317,13 +341,109 @@ namespace VillaDelChef.Economy
             HandlePhase(attachedManager.State);
         }
 
+        private void LimpiarLuzTitila()
+        {
+            if (flickerRoutine != null)
+            {
+                StopCoroutine(flickerRoutine);
+                flickerRoutine = null;
+            }
+            if (flickerOverlay != null)
+            {
+                Destroy(flickerOverlay);
+                flickerOverlay = null;
+            }
+        }
+
+        /// <summary>Con las cuentas atrasadas la luz titila un momento al abrir. Es solo un aviso: no corta nada ni tapa los botones.</summary>
+        private System.Collections.IEnumerator ParpadeaLaLuz()
+        {
+            if (flickerOverlay != null) yield break;
+            var go = new GameObject("LuzTitila", typeof(Canvas), typeof(UnityEngine.UI.Image));
+            flickerOverlay = go;
+            var canvas = go.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 20; // debajo de la barra y de las ventanas
+            var velo = go.GetComponent<UnityEngine.UI.Image>();
+            velo.raycastTarget = false;
+            foreach (float oscuro in new[] { 0.45f, 0f, 0.3f, 0f, 0.5f, 0.15f, 0f, 0.35f, 0f })
+            {
+                if (flickerOverlay == null) yield break;
+                velo.color = new Color(0.02f, 0.02f, 0.06f, oscuro);
+                yield return new WaitForSecondsRealtime(UnityEngine.Random.Range(0.06f, 0.18f));
+            }
+            if (flickerOverlay != null)
+            {
+                Destroy(flickerOverlay);
+                flickerOverlay = null;
+            }
+            flickerRoutine = null;
+        }
+
         private void HandlePhase(RestaurantOperatingState phase)
         {
+            if (phase == RestaurantOperatingState.Open && CuentasDelMes.Atrasada && flickerOverlay == null && flickerRoutine == null)
+                flickerRoutine = StartCoroutine(ParpadeaLaLuz());
             if (phase != RestaurantOperatingState.Closed) return;
             CollectCash(false);
             DepositBank();
+            if (TutorialManager.IsTutorialInProgress) return;
             int interes = BancoAhorro.PagarDia();
             if (interes > 0) HUDController.NotifyPlayer($"{BankName}: tu ahorro ganó {ChileanCurrency.Format(interes)}.", 5f);
+            bool nuevaBoleta = CuentasDelMes.CerrarDia();
+            var resumenTarjeta = TarjetaCtm.CerrarDia();
+            if (nuevaBoleta)
+            {
+                string bienvenida = CuentasDelMes.EsPrimeraBoleta ? " (¡Mitad de precio de bienvenida!)" : "";
+                HUDController.NotifyPlayer($"Llegaron tus cuentas de luz, agua y gas: {ChileanCurrency.Format(CuentasDelMes.Total)}{bienvenida}. Págalas en el teléfono, en Banco.", 6f);
+            }
+            else if (CuentasDelMes.Atrasada)
+            {
+                HUDController.NotifyPlayer($"Tus cuentas de luz, agua y gas están atrasadas y tienen un recargo de {ChileanCurrency.Format(CuentasDelMes.RecargoActual)}. Págalas en el teléfono, en Banco.", 6f);
+            }
+            if (resumenTarjeta.nivelMora >= 4)
+            {
+                HUDController.NotifyPlayer(
+                    $"Entraste a la lista negra del Patito y tu reputación bajó. Paga {ChileanCurrency.Format(resumenTarjeta.deudaAtrasada)} para salir.",
+                    6f);
+            }
+            else if (resumenTarjeta.nivelMora == 3)
+            {
+                HUDController.NotifyPlayer(
+                    "Banco Patito apagó tu máquina de tarjetas. Ponte al día para que vuelva.",
+                    6f);
+            }
+            else if (resumenTarjeta.nivelMora == 2)
+            {
+                HUDController.NotifyPlayer(
+                    $"El patito te está buscando: debes {ChileanCurrency.Format(resumenTarjeta.deudaAtrasada)} atrasados y suben cada día.",
+                    6f);
+            }
+            else if (resumenTarjeta.nivelMora == 1 || resumenTarjeta.atrasado > 0)
+            {
+                int recargoAviso = resumenTarjeta.recargoNuevo > 0 ? resumenTarjeta.recargoNuevo : resumenTarjeta.recargoTotal;
+                HUDController.NotifyPlayer(
+                    $"Tarjeta CTM: no alcanzó para tu cuota. Quedó atrasada con un recargo de {ChileanCurrency.Format(recargoAviso)}.",
+                    6f);
+            }
+            else if (resumenTarjeta.perdono)
+            {
+                HUDController.NotifyPlayer("Quedaste al día. El patito te perdona, pero te mira.", 5f);
+            }
+            else if (resumenTarjeta.cobradoDebito > 0)
+            {
+                HUDController.NotifyPlayer(
+                    $"Tarjeta CTM: tu cuota de {ChileanCurrency.Format(resumenTarjeta.cobradoDebito)} se pagó desde tu débito.",
+                    5f);
+            }
+            else if (resumenTarjeta.terminados > 0)
+            {
+                HUDController.NotifyPlayer("Tarjeta CTM: terminaste de pagar. El patito está orgulloso.", 5f);
+            }
+            else if (resumenTarjeta.cobrado > 0)
+            {
+                HUDController.NotifyPlayer($"Tarjeta CTM: se pagó tu cuota de {ChileanCurrency.Format(resumenTarjeta.cobrado)}.", 5f);
+            }
         }
 
         // ------------------------------------------------------------- visual

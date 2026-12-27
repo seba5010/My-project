@@ -46,8 +46,8 @@ namespace VillaDelChef.Core.Editor.Tests
             Assert.IsTrue(message.Contains("Vicuña"), "El mensaje con ciudad accesible debe nombrar a Vicuña");
 
             // El mensaje debe seguir siendo útil
-            Assert.IsTrue(message.Contains("pista"), "El mensaje debe mencionar que hay una pista");
-            Assert.IsTrue(message.Contains("hojas de recetas"), "El mensaje debe mencionar hojas de recetas");
+            Assert.IsTrue(message.Contains("vecinos"), "El mensaje debe invitar a hablar con vecinos");
+            Assert.IsTrue(message.Contains("recetas antiguas"), "El mensaje debe mencionar recetas antiguas");
         }
 
         [Test]

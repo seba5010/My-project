@@ -1,0 +1,2 @@
+Correccion de una linea en Villa del Chef (Unity, C#). No ejecutes ningun comando ni consola; solo leer y editar. No uses git ni borres archivos.
+Archivo: Assets/_Projet/Scripts/Core/Editor/FirstSessionSoloRestaurantePlayModeRunner.cs. El compilador dice en la linea 108: CS0165, uso de la variable local no asignada message. Arreglalo dandole un valor inicial (null) donde se declara, revisa que el valor se asigne antes de usarse en el mensaje de error, y revisa que no haya otra variable igual en el archivo. Nada mas.

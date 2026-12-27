@@ -6,6 +6,7 @@ using UnityEngine;
 using VillaDelChef.Cooking;
 using VillaDelChef.Managers;
 using VillaDelChef.ScriptableObjects;
+using VillaDelChef.UI;
 
 namespace VillaDelChef.Core.Editor
 {
@@ -24,6 +25,7 @@ namespace VillaDelChef.Core.Editor
         [TearDown]
         public void TearDown()
         {
+            EntradaActual.Fija = null;
             CookingStation.allActiveStations.Clear();
             if (savedActiveStations != null)
             {
@@ -169,12 +171,24 @@ namespace VillaDelChef.Core.Editor
         }
 
         [Test]
-        public void Tarea3_MensajePaso0YPaqueteIndicanAppPaquetesYDosMinutos()
+        public void Tarea3_MensajeComprarIngredientesIndicaTelefonoYDirecto()
         {
-            string msg = TutorialManager.GetHarvestStepMessage(cropsExpansionUnlocked: false);
-            Assert.That(msg, Does.Contain("Paquete"));
-            Assert.That(msg, Does.Contain("2 minutos"));
-            Assert.That(msg, Does.Contain("app Paquetes"));
+            var tmGO = new GameObject("TestTutorialManager");
+            createdObjects.Add(tmGO);
+            var tm = tmGO.AddComponent<TutorialManager>();
+
+            EntradaActual.Fija = TipoEntrada.Teclado;
+            string msgPc = tm.GetMessageForStep(TutorialStep.ComprarIngredientes);
+            Assert.That(msgPc, Does.Contain("teléfono"));
+            Assert.That(msgPc, Does.Contain("P"));
+
+            EntradaActual.Fija = TipoEntrada.Pantalla;
+            string msgTouch = tm.GetMessageForStep(TutorialStep.ComprarIngredientes);
+            Assert.That(msgTouch, Does.Contain("teléfono"));
+            Assert.That(msgTouch, Does.Contain("despensa"));
+
+            string msgFinish = tm.GetMessageForStep(TutorialStep.ExplainQuestsAndFinish);
+            Assert.That(msgFinish, Does.Contain("Misiones"));
         }
     }
 }

@@ -1,0 +1,47 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos con tus herramientas. No toques arte (.png ni .meta), escenas .unity existentes, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas del juego. Ningun .cs puede quedar sin compilar. No aflojes pruebas para que pasen.
+
+Proyecto: D:\escritorio\juego creado\My project (Unity 6, C#). Lee AGENTS.md (reglas 17 a 20, 24, 28 y 31) y Reports/Dispatch/agy/SECCIONES_239.txt: es el encargo anterior, que se corto por falta de cuota. Este lo continua. Lo que ya escribiste compila y no se rehace.
+
+RESULTADO DE PROBARLO (hoy, Unity real):
+ - Las 16 secciones, Ciudad_Base, resumen y fotos se generan sin errores.
+ - FALLA GRAVE: Ciudad_S10 quedo con 7.689 objetos y 208 MB, y las otras quince casi vacias (17 a 79 objetos). Ciudad_Base pesa solo 0,01 MB.
+ - Pruebas: CiudadSecciones 1 falla; ciudad 78 de 81.
+
+PARTE 1. Reparto (CiudadSeccionesBuilder.cs)
+ Causa comprobada: la raiz Vicuna_City_2026 (7.319 objetos) lleva un MonoBehaviour (VicunaChunkCuller u otro de gestion), IsPureContainer da false y se copia ENTERA a S10, incluidos otra vez los Tilemaps completos (Tilemap_GroundBase solo pesa 160 MB). Lo mismo puede pasarle a [City_Vicuna_World].
+ Arregla: una raiz o grupo con hijos cuyos componentes son solo de gestion (VicunaChunkCuller, VicunaCityWorldManager, VicunaPedestrianSpawner, VicunaGeoCityMapManager, mapas y similares) es contenedor: se desciende a sus hijos. Lo que gestiona toda la ciudad va a Ciudad_Base o se omite si las secciones lo reemplazan (el culler). Un edificio con hijos (puerta, vendedor, luces) sigue siendo UNA sola entidad. Regla de seguridad: ninguna entidad copiada puede contener un Tilemap, ni medir mas de 60 casillas en alguna direccion; si pasa, se desciende y, si no se puede, se escribe en el log como error y el resultado es Exito=false.
+ Ciudad_Base debe tener de verdad jugador, camara, HUD, EventSystem, ciclo dia y noche, reloj y cargador. Revisa que usa hoy 05_Vicuna al entrar desde el restaurante (puede crearlos RestaurantBootstrap en tiempo de ejecucion; si es asi, dilo y asegurate de que funcione tambien en Ciudad_Base).
+ Las escenas pesan 1,4 a 4,5 MB solo por casillas: esta bien.
+ Presupuesto: menos de 900 objetos y menos de 20 MB por seccion. Suma de objetos de las 16 = objetos repartibles de la fuente; escribelo en resumen.txt para comprobar que no se perdio nada, con la lista de lo que quedo fuera del centro (cantidad por grupo).
+ Agrega tambien las fachadas dibujadas como casillas: Tilemap_Manzanas y demas ya salen bien en las fotos, no lo cambies.
+
+PARTE 2. Prueba que falla
+ GeneradorEnMiniCiudad_ReparteObjetosAUnaSolaSeccion...: InvalidOperationException, Cannot create a new scene additively with an untitled scene unsaved. En pruebas usa EditorSceneManager.NewPreviewScene o el helper de EditModeSceneTestUtil.cs que ya resuelve esto. Agrega un caso con una raiz que tenga VicunaChunkCuller y 3 edificios en secciones distintas mas un Tilemap: cada uno va a su seccion y ninguna copia trae Tilemaps repetidos.
+
+PARTE 3. Orden real de la cuadra de Chacabuco (constructor de la ciudad, PlazaCompositionBuilder.VicunaCity2026.cs y donde haga falta; todo desde datos, no a mano en la escena)
+ Hoy la farmacia esta en la cuadra equivocada (19, -6.5), al otro lado de San Martin. En la realidad comparte edificio con el supermercado. De San Martin a Arturo Prat debe quedar asi, con la BASE de todas las fachadas en la misma linea, Y = -12 (ancho en casillas, X de inicio a fin):
+   Store_Supermercado_Unimarc  X 26..37  (11 de ancho, 6.5 de alto)   sprite Exterior/facade_supermercado_vicuna
+   Store_Farmacia_Cruz_Verde   X 37..45  (8 x 5)                       sprite Exterior/facade_farmacia_vicuna
+   Landmark_Casa_de_la_Cultura X 45..52  (7 x 4.5)                     sprite Exterior/facade_casa_cultura_vicuna_v2
+   RestaurantFacade            centro X 56, con lo que ya tiene (X 52..60). No lo muevas en X.
+   Landmark_Museo_Entomologico X 60..66  (6 x 4.5)                     sprite Exterior/facade_museo_entomologico_vicuna (hoy es un POI generico: ascendelo a edificio propio, VIC-009)
+   Tienda_Verduleria_Elena     centro X 68.5
+   Store_BancoPatito_Vicuna    X 71..79  tal como esta (centro 75, base -12)
+   Tienda_Pescaderia_Marina    centro X 81.5
+ Las otras tres tiendas del juego que estaban ahi (Tienda_Panaderia_Tomas, Tienda_Carniceria_Bruno, Tienda_Especias_Condimentos) pasan a la cuadra siguiente, al otro lado de Arturo Prat, tambien mirando igual y con base en Y = -12: centros X 97, 102 y 107, quitando las casas genericas que ocupen ese lugar. Con sus vendedores, puertas y horarios de siempre.
+ Esos cuatro sprites nuevos los estoy dibujando yo y pueden no estar todavia: cargalos por nombre y, si no existen, usa el que hoy tiene cada edificio, sin error. WindowLightController ya maneja las 5 variantes de hora. Colisionadores solidos del ancho de la fachada, segun la regla 21. No escribas nombres comerciales en codigo ni pongas letreros encima: el letrero viene dibujado.
+ Donde estaba la farmacia (19, -6.5) va el Cuerpo de Bomberos (VIC-031), que en la realidad esta en San Martin frente al supermercado: con el dibujo generico de siempre por ahora.
+ Actualiza las posiciones que esperan las pruebas de la ciudad, el mapa y guardados: si el jugador guardo parado donde ahora hay un muro, se le reubica en la vereda libre mas cercana.
+
+PARTE 4. Caminar por delante
+ Todas esas puertas miran al sur, asi que delante de ellas va un paseo peatonal continuo: Y -16..-12 (4 casillas), desde la vereda de San Martin (X 24) hasta la vereda de Arturo Prat (X 88), pavimentado con el mismo piso de vereda, sin colisionadores, conectado por los dos extremos, y con un pasaje de 3 casillas libres hacia Chacabuco si queda espacio. Igual para la cuadra de X 91..112, conectado con Prat. Detras de los edificios (Y -5..0) sigue la vereda de Chacabuco. Los patios y techos de la manzana parten bajo Y -16 y cubren lo que quede de tierra.
+ Con eso deben pasar por su causa:
+   CiudadVivaEditModeTests.BancoPatito_FrenteYPuerta_PasoLibreHastaChacabuco (puerta del banco inalcanzable)
+   CiudadVivaEditModeTests.Tiendas_PuertasEnBordeInferior... : ahora falla en Tienda_Bazar_Amelia, trigger (21, 17) no alcanzable. Revisa Amelia y Sofia en San Martin (20,18) y (20,12).
+   VicunaCity2026EditModeTests.Manzanas1_FachadasSolidasFueraDeCalzadaYVereda: hueco frente a Chacabuco en X 48. Si dejas el pasaje de 3 casillas, la prueba puede admitir ese pasaje, declarado con nombre y ancho en los datos, y ningun otro hueco.
+ No bajes el margen del jugador (0.35) para que pasen.
+
+PARTE 5. Cargador
+ Repasa CiudadSeccionLoader.cs contra la PARTE C del encargo 239 y completa lo que falte: 4 revisiones por segundo, de a una operacion, carga a 22 y descarga a 34 casillas, freno en el borde si la vecina no esta lista, cierre exterior, camara limitada, cartelito con el nombre de la seccion, tiempos en el log. Que -qaCiudadSecciones y -qaCaminar funcionen en el ejecutable, con una captura por punto.
+
+Escribe tu entrada en Assets/_Projet/Documentation/AI_SESSION_LOG.md. Al final responde en espanol, corto: que hiciste por parte, archivos y lineas, y tus dudas.

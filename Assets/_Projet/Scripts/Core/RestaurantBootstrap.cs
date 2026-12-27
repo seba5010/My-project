@@ -47,7 +47,67 @@ namespace VillaDelChef.Core
         public static bool IsCityScene()
         {
             string active = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-            return string.Equals(active, VillaDelChef.NPC.ShopTransitionManager.CitySceneName, System.StringComparison.OrdinalIgnoreCase);
+            return VillaDelChef.URBAN.CiudadSecciones.EsEscenaCiudad(active);
+        }
+
+        /// <summary>
+        /// Si el jugador quedo guardado o posicionado dentro de un muro/fachada solida en la ciudad,
+        /// lo reubica en la posicion libre mas cercana sin colisionadores solidos.
+        /// </summary>
+        public static bool RelocatePlayerIfInsideSolidWall(GameObject playerObj, float playerRadius = 0.35f)
+        {
+            if (playerObj == null) return false;
+            Vector2 origin = playerObj.transform.position;
+            if (!IsBlockedBySolidCollider(origin, playerRadius)) return false;
+
+            const float step = 0.5f;
+            const int maxSteps = 24;
+            for (int r = 1; r <= maxSteps; r++)
+            {
+                float dist = r * step;
+                // Primero probar en cruz cardinal (N/S/E/O) y luego en anillo
+                for (int angleIdx = 0; angleIdx < 16; angleIdx++)
+                {
+                    float rad = angleIdx * (Mathf.PI * 2f / 16f);
+                    Vector2 candidate = origin + new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * dist;
+                    if (string.Equals(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,
+                            VillaDelChef.URBAN.CiudadSecciones.EscenaBase, System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        RectInt lim = VillaDelChef.URBAN.CiudadSecciones.LimitesCentro;
+                        if (candidate.x < lim.xMin + 0.5f || candidate.x >= lim.xMax - 0.5f ||
+                            candidate.y < lim.yMin + 0.5f || candidate.y >= lim.yMax - 0.5f)
+                            continue;
+                    }
+
+                    if (!IsBlockedBySolidCollider(candidate, playerRadius))
+                    {
+                        Vector3 newPos = new Vector3(candidate.x, candidate.y, playerObj.transform.position.z);
+                        playerObj.transform.position = newPos;
+                        var rb2d = playerObj.GetComponent<Rigidbody2D>();
+                        if (rb2d != null)
+                        {
+                            rb2d.position = candidate;
+                            rb2d.linearVelocity = Vector2.zero;
+                        }
+                        Debug.Log($"[RestaurantBootstrap] Jugador reubicado desde muro ({origin.x:F2}, {origin.y:F2}) a vereda libre ({candidate.x:F2}, {candidate.y:F2}).");
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        private static bool IsBlockedBySolidCollider(Vector2 point, float radius)
+        {
+            Collider2D[] hits = Physics2D.OverlapCircleAll(point, radius);
+            for (int i = 0; i < hits.Length; i++)
+            {
+                Collider2D col = hits[i];
+                if (col == null || !col.enabled || col.isTrigger) continue;
+                if (col.gameObject.CompareTag("Player")) continue;
+                return true;
+            }
+            return false;
         }
 
         /// <summary>
@@ -69,6 +129,7 @@ namespace VillaDelChef.Core
                 rb2d.position = targetPos;
                 rb2d.linearVelocity = Vector2.zero;
             }
+            RelocatePlayerIfInsideSolidWall(playerObj);
             if (CameraController2D.Instance != null)
             {
                 CameraController2D.Instance.SetTarget(playerObj.transform, snapImmediately: true);
@@ -286,6 +347,12 @@ namespace VillaDelChef.Core
                 var episodesGO = new GameObject("StoryEpisodeService");
                 episodesGO.AddComponent<VillaDelChef.StoryEpisodes.StoryEpisodeService>();
                 DontDestroyOnLoad(episodesGO);
+            }
+            if (FindAnyObjectByType<VillaDelChef.StoryEpisodes.RecuerdosService>(FindObjectsInactive.Include) == null)
+            {
+                var recuerdosGO = new GameObject("RecuerdosService");
+                recuerdosGO.AddComponent<VillaDelChef.StoryEpisodes.RecuerdosService>();
+                DontDestroyOnLoad(recuerdosGO);
             }
             if (FindAnyObjectByType<VillaDelChef.Narrative.NotebookService>() == null)
             {
@@ -527,6 +594,7 @@ namespace VillaDelChef.Core
                 tnsObj.AddComponent<VillaDelChef.Restaurant.TableNumberingService>();
             }
 
+            EnsureHUDIfMissing();
             EnsureVendorUI();
             EnsureCraftingUI();
             EnsureExpansionUI();
@@ -600,10 +668,16 @@ namespace VillaDelChef.Core
             rt.anchoredPosition = mobile
                 ? new Vector2(MiracleHUDButton.DefaultAnchoredX, MiracleHUDButton.MobileAnchoredY)
                 : new Vector2(MiracleHUDButton.DefaultAnchoredX, MiracleHUDButton.DesktopAnchoredY);
-            rt.sizeDelta = new Vector2(150f, 56f);
+            rt.sizeDelta = new Vector2(190f, 64f);
 
             var bg = btnGO.GetComponent<Image>();
-            bg.color = new Color(0.98f, 0.86f, 0.45f, 1f);
+            Sprite woodSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice");
+            if (woodSprite != null)
+            {
+                bg.sprite = woodSprite;
+                bg.type = Image.Type.Sliced;
+            }
+            bg.color = Color.white;
             bg.raycastTarget = true;
 
             var iconGO = new GameObject("Icon", typeof(RectTransform), typeof(Image));
@@ -612,30 +686,46 @@ namespace VillaDelChef.Core
             iconRT.anchorMin = new Vector2(0f, 0.5f);
             iconRT.anchorMax = new Vector2(0f, 0.5f);
             iconRT.pivot = new Vector2(0f, 0.5f);
-            iconRT.anchoredPosition = new Vector2(4f, 0f);
-            iconRT.sizeDelta = new Vector2(48f, 48f);
+            iconRT.anchoredPosition = new Vector2(8f, 0f);
+            iconRT.sizeDelta = new Vector2(44f, 44f);
             var icon = iconGO.GetComponent<Image>();
             icon.raycastTarget = false;
             icon.preserveAspect = true;
             icon.enabled = false;
+
+            var captionGO = new GameObject("Caption", typeof(RectTransform), typeof(Text));
+            captionGO.transform.SetParent(btnGO.transform, false);
+            var captionRT = captionGO.GetComponent<RectTransform>();
+            captionRT.anchorMin = new Vector2(0f, 1f);
+            captionRT.anchorMax = new Vector2(1f, 1f);
+            captionRT.pivot = new Vector2(0f, 1f);
+            captionRT.offsetMin = new Vector2(58f, -22f);
+            captionRT.offsetMax = new Vector2(-8f, -4f);
+            var caption = captionGO.GetComponent<Text>();
+            UIFontHelper.ApplyCozyStyle(caption, MiracleHUDButton.MinFontSize, new Color(1.00f, 0.84f, 0.36f, 1f), false);
+            caption.text = "MILAGRO";
+            caption.alignment = TextAnchor.MiddleLeft;
+            caption.raycastTarget = false;
 
             var textGO = new GameObject("Label", typeof(RectTransform), typeof(Text));
             textGO.transform.SetParent(btnGO.transform, false);
             var textRT = textGO.GetComponent<RectTransform>();
             textRT.anchorMin = Vector2.zero;
             textRT.anchorMax = Vector2.one;
-            textRT.offsetMin = new Vector2(56f, 2f);
-            textRT.offsetMax = new Vector2(-4f, -2f);
+            textRT.offsetMin = new Vector2(58f, 6f);
+            textRT.offsetMax = new Vector2(-8f, -22f);
             var label = textGO.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(label, 16, new Color(0.20f, 0.12f, 0.08f), false);
+            UIFontHelper.ApplyCozyStyle(label, 15, UIDesignTheme.ColorTextLight, false);
             label.alignment = TextAnchor.MiddleLeft;
             label.raycastTarget = false;
 
             var hudButton = btnGO.AddComponent<MiracleHUDButton>();
             hudButton.buttonImage = bg;
             hudButton.iconImage = icon;
+            hudButton.captionText = caption;
             hudButton.buttonText = label;
             hudButton.button = btnGO.GetComponent<Button>();
+            hudButton.EnsureWoodAndGoldStyle();
             hudButton.button.onClick.RemoveListener(hudButton.TryActivate);
             hudButton.button.onClick.AddListener(hudButton.TryActivate);
             hudButton.RefreshStateFromManager();
@@ -706,7 +796,7 @@ namespace VillaDelChef.Core
                 Camera fallbackCam = MainCameraCache.Get();
                 result.worldCamera = fallbackCam != null ? fallbackCam : Object.FindAnyObjectByType<Camera>();
                 result.planeDistance = 10f;
-                result.sortingOrder = 100;
+                result.sortingOrder = VillaDelChef.UI.KitchenStationView.HudSortingOrder;
             }
 
             return result;
@@ -870,6 +960,10 @@ namespace VillaDelChef.Core
                 {
                     rb2d.position = designatedSpawn;
                     rb2d.linearVelocity = Vector2.zero;
+                }
+                if (inCity)
+                {
+                    RelocatePlayerIfInsideSolidWall(playerObj);
                 }
             }
 
@@ -2562,8 +2656,87 @@ namespace VillaDelChef.Core
             }
         }
 
+        private void EnsureHUDIfMissing()
+        {
+            if (HUDController.Instance != null) return;
+            if (FindAnyObjectByType<HUDController>(FindObjectsInactive.Include) != null) return;
+
+            var canvasGO = new GameObject("HUD_Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var canvas = canvasGO.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 100;
+
+            var scaler = canvasGO.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            scaler.matchWidthOrHeight = 0.5f;
+
+            var hudGO = new GameObject("HUD", typeof(RectTransform));
+            hudGO.transform.SetParent(canvasGO.transform, false);
+            var hudRT = hudGO.GetComponent<RectTransform>();
+            hudRT.anchorMin = Vector2.zero;
+            hudRT.anchorMax = Vector2.one;
+            hudRT.offsetMin = Vector2.zero;
+            hudRT.offsetMax = Vector2.zero;
+
+            var hud = hudGO.AddComponent<HUDController>();
+            Font font = UIFontHelper.GetCozyFont();
+
+            Text MakeText(string objName, string initialText)
+            {
+                var go = new GameObject(objName, typeof(RectTransform), typeof(Text));
+                go.transform.SetParent(hudGO.transform, false);
+                var txt = go.GetComponent<Text>();
+                txt.font = font;
+                txt.text = initialText;
+                txt.raycastTarget = false;
+                return txt;
+            }
+
+            hud.levelText = MakeText("LevelText", "Nivel 1");
+            hud.coinsText = MakeText("CoinsText", "$0");
+            hud.reputationText = MakeText("ReputationText", "0");
+            hud.xpText = MakeText("XPText", "0 / 100 XP");
+
+            var sliderGO = new GameObject("XPSlider", typeof(RectTransform), typeof(Slider));
+            sliderGO.transform.SetParent(hudGO.transform, false);
+            var bgGO = new GameObject("Background", typeof(RectTransform), typeof(Image));
+            bgGO.transform.SetParent(sliderGO.transform, false);
+            var bgRT = bgGO.GetComponent<RectTransform>();
+            bgRT.anchorMin = Vector2.zero;
+            bgRT.anchorMax = Vector2.one;
+            bgRT.offsetMin = Vector2.zero;
+            bgRT.offsetMax = Vector2.zero;
+            bgGO.GetComponent<Image>().raycastTarget = false;
+
+            var fillAreaGO = new GameObject("Fill Area", typeof(RectTransform));
+            fillAreaGO.transform.SetParent(sliderGO.transform, false);
+            var fillAreaRT = fillAreaGO.GetComponent<RectTransform>();
+            fillAreaRT.anchorMin = Vector2.zero;
+            fillAreaRT.anchorMax = Vector2.one;
+            fillAreaRT.offsetMin = Vector2.zero;
+            fillAreaRT.offsetMax = Vector2.zero;
+
+            var fillGO = new GameObject("Fill", typeof(RectTransform), typeof(Image));
+            fillGO.transform.SetParent(fillAreaGO.transform, false);
+            var fillRT = fillGO.GetComponent<RectTransform>();
+            fillRT.anchorMin = Vector2.zero;
+            fillRT.anchorMax = Vector2.one;
+            fillRT.offsetMin = Vector2.zero;
+            fillRT.offsetMax = Vector2.zero;
+            fillGO.GetComponent<Image>().raycastTarget = false;
+
+            var slider = sliderGO.GetComponent<Slider>();
+            slider.fillRect = fillRT;
+            slider.interactable = false;
+            slider.transition = Selectable.Transition.None;
+            hud.xpSlider = slider;
+        }
+
         private void EnsureTutorialUI()
         {
+            if (IsCityScene()) return;
             var save = (SaveManager.ExistingInstance is var saveManagerRef && saveManagerRef != null ? saveManagerRef.CurrentSave : null);
             if (save?.tutorialCompleted ?? (PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) == 1)) return;
 

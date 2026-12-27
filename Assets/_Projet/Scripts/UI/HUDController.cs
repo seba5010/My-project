@@ -42,11 +42,16 @@ namespace VillaDelChef.UI
         // debajo de la barra superior y del tracker de misiones, nunca encima de ellos.
         public const string MiracleTaughtPrefKey = "VDC_MiracleTaught";
         public const int MaxQueuedNotifications = 8;
+        private const float NotificationAnimDuration = 0.18f;
+        private const float NotificationMinWidth = 390f;
+        private const float NotificationMaxWidth = 560f;
         private GameObject notificationPanel;
         private Text notificationText;
         private RectTransform notificationRect;
+        private CanvasGroup notificationCanvasGroup;
         private float notificationTopOffset = 98f;
         private float notificationRemaining;
+        private float notificationAnimElapsed = -1f;
         private string currentNotificationMessage = string.Empty;
         private readonly System.Collections.Generic.Queue<(string message, float duration)> notificationQueue =
             new System.Collections.Generic.Queue<(string message, float duration)>();
@@ -97,42 +102,52 @@ namespace VillaDelChef.UI
             }
             HidePhoneOnlyButtons();
 
-            if (openCloseButton != null)
+            bool inCity = RestaurantBootstrap.IsCityScene();
+            if (inCity)
             {
-                openCloseButton.onClick.RemoveAllListeners();
-                openCloseButton.onClick.AddListener(OnOpenCloseClicked);
+                if (openCloseButton != null) openCloseButton.gameObject.SetActive(false);
+                if (staffButton != null) staffButton.gameObject.SetActive(false);
+                if (masteryButton != null) masteryButton.gameObject.SetActive(false);
             }
             else
             {
-                CreateFallbackOpenCloseButton();
-            }
-
-            if (staffButton != null)
-            {
-                staffButton.onClick.RemoveAllListeners();
-                staffButton.onClick.AddListener(() =>
+                if (openCloseButton != null)
                 {
-                    if (StaffMenuUI.Instance != null) StaffMenuUI.Instance.Toggle();
-                    else StaffMenuUI.CreateFallbackModal();
-                });
-            }
-            else
-            {
-                CreateFallbackStaffButton();
-            }
-
-            if (masteryButton != null)
-            {
-                masteryButton.onClick.RemoveAllListeners();
-                masteryButton.onClick.AddListener(() =>
+                    openCloseButton.onClick.RemoveAllListeners();
+                    openCloseButton.onClick.AddListener(OnOpenCloseClicked);
+                }
+                else
                 {
-                    if (RecipeMasteryUI.Instance != null) RecipeMasteryUI.Instance.Toggle();
-                    else RecipeMasteryUI.CreateFallbackModal();
-                });
-            }
-            else
-            {
-                CreateFallbackMasteryButton();
+                    CreateFallbackOpenCloseButton();
+                }
+
+                if (staffButton != null)
+                {
+                    staffButton.onClick.RemoveAllListeners();
+                    staffButton.onClick.AddListener(() =>
+                    {
+                        if (StaffMenuUI.Instance != null) StaffMenuUI.Instance.Toggle();
+                        else StaffMenuUI.CreateFallbackModal();
+                    });
+                }
+                else
+                {
+                    CreateFallbackStaffButton();
+                }
+
+                if (masteryButton != null)
+                {
+                    masteryButton.onClick.RemoveAllListeners();
+                    masteryButton.onClick.AddListener(() =>
+                    {
+                        if (RecipeMasteryUI.Instance != null) RecipeMasteryUI.Instance.Toggle();
+                        else RecipeMasteryUI.CreateFallbackModal();
+                    });
+                }
+                else
+                {
+                    CreateFallbackMasteryButton();
+                }
             }
 
             var opMgr = ResolveOperatingManager(createIfMissing: false);
@@ -283,6 +298,20 @@ namespace VillaDelChef.UI
             }
 
             bool isPaused = PauseMenuUI.IsPaused || Time.timeScale <= 0.001f;
+            if (notificationPanel != null && notificationPanel.activeSelf && notificationAnimElapsed >= 0f)
+            {
+                notificationAnimElapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(notificationAnimElapsed / NotificationAnimDuration);
+                float eased = Mathf.SmoothStep(0f, 1f, t);
+                if (notificationCanvasGroup != null) notificationCanvasGroup.alpha = eased;
+                if (notificationRect != null)
+                {
+                    float scale = Mathf.Lerp(0.92f, 1f, eased);
+                    notificationRect.localScale = new Vector3(scale, scale, 1f);
+                }
+                if (t >= 1f) notificationAnimElapsed = -1f;
+            }
+
             if (!isPaused && notificationRemaining > 0f)
             {
                 notificationRemaining -= Time.unscaledDeltaTime;
@@ -468,18 +497,72 @@ namespace VillaDelChef.UI
         {
             currentNotificationMessage = message;
             if (notificationText != null)
+            {
+                int baseSize = MobileTouchControlsUI.IsMobilePlatform() ? 18 : 20;
+                int scaledSize = UIFontHelper.ScaleFontSize(baseSize, 18);
+                notificationText.fontSize = scaledSize;
+                UIFontHelper.RegisterScaledText(notificationText, baseSize, 18);
                 notificationText.text = message;
+            }
             if (notificationPanel != null)
             {
-                RectTransform panelRect = notificationPanel.GetComponent<RectTransform>();
-                if (panelRect != null)
+                if (notificationRect == null) notificationRect = notificationPanel.GetComponent<RectTransform>();
+                if (notificationCanvasGroup == null)
                 {
-                    float desiredHeight = message.Length > 95 ? 116f : 76f;
-                    panelRect.sizeDelta = new Vector2(390f, desiredHeight);
+                    notificationCanvasGroup = notificationPanel.GetComponent<CanvasGroup>();
+                    if (notificationCanvasGroup == null) notificationCanvasGroup = notificationPanel.AddComponent<CanvasGroup>();
                 }
+
+                if (notificationRect != null)
+                {
+                    const float horizontalPadding = 36f;
+                    const float verticalPadding = 24f;
+                    float targetWidth = NotificationMinWidth;
+                    float targetHeight = 76f;
+
+                    RectTransform parentRect = notificationRect.parent as RectTransform;
+                    float maxAllowedWidth = parentRect != null && parentRect.rect.width > 0f
+                        ? Mathf.Min(NotificationMaxWidth, Mathf.Max(220f, parentRect.rect.width - 32f))
+                        : NotificationMaxWidth;
+                    float minAllowedWidth = Mathf.Min(NotificationMinWidth, maxAllowedWidth);
+
+                    if (notificationText != null)
+                    {
+                        float singleLineWidth = notificationText.preferredWidth + horizontalPadding;
+                        targetWidth = Mathf.Clamp(Mathf.Ceil(singleLineWidth), minAllowedWidth, maxAllowedWidth);
+
+                        float textAvailWidth = Mathf.Max(160f, targetWidth - horizontalPadding);
+                        TextGenerationSettings settings = notificationText.GetGenerationSettings(new Vector2(textAvailWidth, 0f));
+                        float ppu = Mathf.Max(1f, notificationText.pixelsPerUnit);
+                        float prefHeight = notificationText.cachedTextGeneratorForLayout.GetPreferredHeight(message, settings) / ppu;
+                        if (prefHeight <= 1f)
+                        {
+                            float lineHeight = notificationText.fontSize * 1.35f;
+                            int estimatedLines = Mathf.Max(1, Mathf.CeilToInt((message.Length * notificationText.fontSize * 0.55f) / textAvailWidth));
+                            prefHeight = estimatedLines * lineHeight;
+                        }
+                        targetHeight = Mathf.Clamp(Mathf.Ceil(prefHeight) + verticalPadding, 68f, 180f);
+                    }
+
+                    notificationRect.sizeDelta = new Vector2(targetWidth, targetHeight);
+                }
+
                 ApplyNotificationPlacement(notificationTopOffset);
                 notificationPanel.SetActive(true);
                 notificationPanel.transform.SetAsLastSibling();
+
+                if (Application.isPlaying)
+                {
+                    notificationCanvasGroup.alpha = 0f;
+                    if (notificationRect != null) notificationRect.localScale = new Vector3(0.92f, 0.92f, 1f);
+                    notificationAnimElapsed = 0f;
+                }
+                else
+                {
+                    notificationCanvasGroup.alpha = 1f;
+                    if (notificationRect != null) notificationRect.localScale = Vector3.one;
+                    notificationAnimElapsed = -1f;
+                }
             }
             notificationRemaining = Mathf.Max(1f, duration);
         }
@@ -557,8 +640,13 @@ namespace VillaDelChef.UI
                 parentTransform = canvasObj.transform;
             }
 
-            notificationPanel = new GameObject("HUDNotificationBanner", typeof(RectTransform), typeof(Image));
+            notificationPanel = new GameObject("HUDNotificationBanner", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
             notificationPanel.transform.SetParent(parentTransform, false);
+
+            notificationCanvasGroup = notificationPanel.GetComponent<CanvasGroup>();
+            notificationCanvasGroup.alpha = 1f;
+            notificationCanvasGroup.interactable = false;
+            notificationCanvasGroup.blocksRaycasts = false;
 
             RectTransform panelRect = notificationPanel.GetComponent<RectTransform>();
             notificationRect = panelRect;
@@ -566,24 +654,56 @@ namespace VillaDelChef.UI
             panelRect.anchorMin = new Vector2(0.5f, 1f);
             panelRect.anchorMax = new Vector2(0.5f, 1f);
             panelRect.pivot = new Vector2(0.5f, 1f);
-            panelRect.sizeDelta = new Vector2(390f, 76f);
+            panelRect.sizeDelta = new Vector2(NotificationMinWidth, 76f);
             panelRect.anchoredPosition = new Vector2(0f, -notificationTopOffset);
 
             Image bg = notificationPanel.GetComponent<Image>();
-            bg.color = new Color(0.95f, 0.91f, 0.79f, 0.96f);
+            Sprite parchment = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice")
+                ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice");
+            if (parchment != null)
+            {
+                bg.sprite = parchment;
+                bg.type = Image.Type.Sliced;
+            }
+            bg.color = new Color(1.0f, 0.96f, 0.86f, 0.98f);
             bg.raycastTarget = false;
+
+            GameObject borderObj = new GameObject("GoldBorder", typeof(RectTransform), typeof(Image));
+            borderObj.transform.SetParent(notificationPanel.transform, false);
+            RectTransform borderRect = borderObj.GetComponent<RectTransform>();
+            borderRect.anchorMin = Vector2.zero;
+            borderRect.anchorMax = Vector2.one;
+            borderRect.offsetMin = new Vector2(-2f, -2f);
+            borderRect.offsetMax = new Vector2(2f, 2f);
+            Image borderImg = borderObj.GetComponent<Image>();
+            Sprite woodFrame = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
+                ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice");
+            if (woodFrame != null)
+            {
+                borderImg.sprite = woodFrame;
+                borderImg.type = Image.Type.Sliced;
+            }
+            borderImg.fillCenter = false;
+            borderImg.pixelsPerUnitMultiplier = 3.5f;
+            borderImg.color = new Color(0.92f, 0.70f, 0.22f, 0.98f);
+            borderImg.raycastTarget = false;
+            borderImg.enabled = borderImg.sprite != null;
+            borderObj.transform.SetAsFirstSibling();
 
             GameObject textObj = new GameObject("NotificationText", typeof(RectTransform), typeof(Text));
             textObj.transform.SetParent(notificationPanel.transform, false);
             RectTransform textRect = textObj.GetComponent<RectTransform>();
             textRect.anchorMin = Vector2.zero;
             textRect.anchorMax = Vector2.one;
-            textRect.offsetMin = new Vector2(14f, 8f);
-            textRect.offsetMax = new Vector2(-14f, -8f);
+            textRect.offsetMin = new Vector2(18f, 10f);
+            textRect.offsetMax = new Vector2(-18f, -10f);
 
             notificationText = textObj.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(notificationText, 16, new Color(0.16f, 0.14f, 0.11f, 1f), false);
-            notificationText.alignment = TextAnchor.MiddleLeft;
+            int baseSize = MobileTouchControlsUI.IsMobilePlatform() ? 18 : 20;
+            UIFontHelper.ApplyCozyStyle(notificationText, baseSize, new Color(0.18f, 0.12f, 0.06f, 1f), false);
+            notificationText.fontSize = UIFontHelper.ScaleFontSize(baseSize, 18);
+            UIFontHelper.RegisterScaledText(notificationText, baseSize, 18);
+            notificationText.alignment = TextAnchor.MiddleCenter;
             notificationText.horizontalOverflow = HorizontalWrapMode.Wrap;
             notificationText.verticalOverflow = VerticalWrapMode.Overflow;
             notificationText.raycastTarget = false;

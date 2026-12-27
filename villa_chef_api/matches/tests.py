@@ -179,10 +179,12 @@ class MatchTests(TransactionTestCase):
                 if dos is not None:
                     await dos.disconnect()
 
-    async def jugar(self, token_rival, gane_ana, gane_beto):
+    async def jugar(self, token_rival, gane_ana, gane_beto, extra_ana=None, extra_beto=None, mine_ana=None, mine_beto=None):
         """Dos rondas de 90 s con el reloj adelantado. Devuelve lo que recibe cada uno al final."""
         reloj = mock.Mock()
         reloj.monotonic.return_value = 1000.0
+        mine_ana = mine_ana if mine_ana is not None else [6000, 3000]
+        mine_beto = mine_beto if mine_beto is not None else [4000, 1000]
         with mock.patch.object(consumers, 'time', reloj):
             ana = await self.conectar()
             propio, self.token = self.token, token_rival
@@ -195,8 +197,14 @@ class MatchTests(TransactionTestCase):
                 await beto.receive_json_from()
                 await ana.receive_json_from()
                 reloj.monotonic.return_value = 1190.0
-                await ana.send_json_to({'t': 'result', 'mine': [6000, 3000], 'theirs': [4000, 1000], 'won': gane_ana})
-                await beto.send_json_to({'t': 'result', 'mine': [4000, 1000], 'theirs': [6000, 3000], 'won': gane_beto})
+                msg_ana = {'t': 'result', 'mine': mine_ana, 'theirs': mine_beto, 'won': gane_ana}
+                msg_beto = {'t': 'result', 'mine': mine_beto, 'theirs': mine_ana, 'won': gane_beto}
+                if extra_ana:
+                    msg_ana.update(extra_ana)
+                if extra_beto:
+                    msg_beto.update(extra_beto)
+                await ana.send_json_to(msg_ana)
+                await beto.send_json_to(msg_beto)
                 if await beto.receive_nothing(timeout=0.6):
                     return None, None
                 return await ana.receive_json_from(), await beto.receive_json_from()
@@ -211,10 +219,25 @@ class MatchTests(TransactionTestCase):
     async def test_resultado_se_guarda_y_cada_uno_recibe_su_record(self):
         token = await database_sync_to_async(self.pase_de)('beto')
         ana, beto = await self.jugar(token, True, False)
-        self.assertEqual(ana, {'t': 'final', 'wins': 1, 'losses': 0})
-        self.assertEqual(beto, {'t': 'final', 'wins': 0, 'losses': 1})
+        self.assertEqual(ana, {'t': 'final', 'wins': 1, 'losses': 0, 'draws': 0})
+        self.assertEqual(beto, {'t': 'final', 'wins': 0, 'losses': 1, 'draws': 0})
         gana = await MatchPlayer.objects.select_related('user', 'match').aget(won=True)
-        self.assertEqual((gana.user.username, gana.sales, gana.match.fight), ('chef', 9000, False))
+        self.assertEqual((gana.user.username, gana.sales, gana.match.fight, gana.match.mode), ('chef', 9000, False, 'completo'))
+
+    async def test_empate_se_guarda_con_draw_y_no_cuenta_derrota(self):
+        token = await database_sync_to_async(self.pase_de)('beto')
+        ana, beto = await self.jugar(
+            token,
+            False,
+            False,
+            extra_ana={'draw': True, 'mode': 'completo'},
+            extra_beto={'draw': True, 'mode': 'completo'},
+            mine_ana=[9000, 1000],
+            mine_beto=[1000, 9000],
+        )
+        self.assertEqual(ana, {'t': 'final', 'wins': 0, 'losses': 0, 'draws': 1})
+        self.assertEqual(beto, {'t': 'final', 'wins': 0, 'losses': 0, 'draws': 1})
+        self.assertEqual(await MatchPlayer.objects.filter(draw=True, won=False).acount(), 2)
 
     async def test_dos_ganadores_no_se_guardan(self):
         token = await database_sync_to_async(self.pase_de)('beto')
@@ -250,7 +273,25 @@ class RankingVsTests(APITestCase):
         self.assertEqual(self.client.get('/api/v1/matches/me').status_code, 401)
         self.client.force_authenticate(self.beto)
         datos = self.client.get('/api/v1/matches/me').json()
-        self.assertEqual((datos['wins'], datos['losses'], len(datos['last'])), (1, 2, 3))
+        self.assertEqual((datos['wins'], datos['losses'], datos['draws'], len(datos['last'])), (1, 2, 0, 3))
+
+    def test_ranking_solo_cuenta_completo_y_empates_no_son_derrotas(self):
+        empate = Match.objects.create(mode='completo')
+        MatchPlayer.objects.create(match=empate, user=self.ana, sales=4000, won=False, draw=True)
+        MatchPlayer.objects.create(match=empate, user=self.beto, sales=4000, won=False, draw=True)
+        pelea = Match.objects.create(mode='pelea')
+        MatchPlayer.objects.create(match=pelea, user=self.beto, sales=2, won=True, draw=False)
+        MatchPlayer.objects.create(match=pelea, user=self.ana, sales=1, won=False, draw=False)
+
+        top = self.client.get('/api/v1/public/vs-leaderboard').json()['top']
+        ana_row = next(r for r in top if r['user_id'] == self.ana.pk)
+        beto_row = next(r for r in top if r['user_id'] == self.beto.pk)
+        self.assertEqual((ana_row['wins'], ana_row['losses']), (2, 1))
+        self.assertEqual((beto_row['wins'], beto_row['losses']), (1, 2))
+
+        self.client.force_authenticate(self.ana)
+        me = self.client.get('/api/v1/matches/me').json()
+        self.assertEqual((me['wins'], me['losses'], me['draws']), (2, 2, 1))
 
     def test_borrar_cuenta_conserva_el_resultado_del_rival(self):
         self.assertEqual(self.client.delete('/api/v1/account').status_code, 401)

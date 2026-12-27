@@ -1,0 +1,16 @@
+MUY IMPORTANTE: la consola esta PROHIBIDA. No ejecutes comandos, no abras Unity, no uses git, no borres archivos, no instales nada. Solo lee y edita archivos .cs con tus herramientas. No toques arte, escenas, QuestSO.cs, SaveData.cs, SaveManager.cs ni formulas. Todo debe compilar.
+
+Proyecto: D:\escritorio\juego creado\My project. Revision de tu entrega TERMINAL_256: ya existe Assets/_Projet/Resources/Ciudad/Terminal/terminal.json con sus dibujos, y Resources/Vehiculos. Lee ese json completo y corrige PlazaCompositionBuilder.Terminal.cs, SalidasTerminal.cs / TerminalHorarioController y las pruebas:
+
+1. Cada pieza trae un campo base (linea de apoyo en casillas del terreno). El orden de dibujo se calcula con oy + base, no con y. Agrega el campo a TerminalPiezaData.
+2. Cada pieza y cada persona trae un campo cuando con siempre, abierto o cerrado. Hoy se ignora y el porton abierto y el cerrado (porton y porton_cerrado) se verian a la vez. TerminalHorarioController debe prender las piezas y colisiones abierto solo de 06:00 a 22:00 y las cerrado solo fuera de ese horario; siempre queda igual. Al armar la escena deja activas las de dia.
+3. Hay piezas con id vacio que solo traen colisiones (muros invisibles del borde y cierre de noche del acceso por Prat). Hoy se saltan con continue: tienen que crear sus colisionadores igual, sin dibujo, respetando cuando.
+4. Quita tus dos colisionadores grandes Porton_Acceso_Prat y Porton_Salida_OHiggins: tapan todo el borde y ya vienen en el json.
+5. La boleteria no es una pieza llamada boleteria: esta dentro de la pieza oficinas. Crea un hijo Boleteria con trigger de 3.2 x 1.6 centrado en (14.6, 17.0) del terreno, que hable como la boletera.
+6. El colisionador de los vehiculos estacionados mide 3.2 x 1.8 y esta mal para la vista de frente. Calculalo con el dibujo: ancho 90 por ciento del sprite, alto 60 por ciento, apoyado en la base (el pivote esta abajo al centro). Para que se pueda hablar con el chofer agrega aparte un trigger un poco mas grande. Asegura que se pueda caminar entre los vehiculos del galpon y la reja.
+7. En vehiculos de noche usa {id}_{vista}_0_night si existe, pero los estacionados del terminal van con las ventanas apagadas: deja el dibujo de dia con tinte nocturno.
+8. El guardia tiene cuando siempre y esta fuera de la reja, en la vereda. Confirma que TerminalHorarioController no lo esconde.
+9. Ids nuevos en Resources/Vehiculos: colectivo_rural es el colectivo amarillo del terminal, que va a otras ciudades. No sale nunca en el trafico de la ciudad. Los de la ciudad son colectivo, negros.
+10. Prueba nueva: carga el json real y comprueba que no hay ids sin dibujo, que en horario abierto existe un camino a pie desde la vereda de Prat (terreno x 27.9, y 9.0) hasta la boleteria (14.6, 16.6) usando las colisiones con un radio de jugador de 0.3, y que de noche ese camino no existe.
+
+Al terminar, resume en 10 lineas.

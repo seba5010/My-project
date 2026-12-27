@@ -12,6 +12,12 @@ namespace VillaDelChef.UI
     // There is no rectangular recipe panel above the appliance.
     public class KitchenStationView : MonoBehaviour
     {
+        /// <summary>
+        /// Capa de la interfaz del restaurante. Los personajes llegan a 125 junto a la pared sur de la cocina
+        /// (ver PlayerController.GetDepthSortingOrder): con menos que eso se dibujan sobre los botones.
+        /// </summary>
+        public const int HudSortingOrder = 140;
+
         private IProductionFeedback station;
         private GameObject root;
         private RectTransform board;
@@ -19,8 +25,12 @@ namespace VillaDelChef.UI
         private RectTransform pointer;
         private Text caption;
         private Text stateText;
+        private Image captionBg;
+        private Image stateTextBg;
         private Text timerText;
         private Button dishAction;
+        private Button chefBtn;
+        private Button helperBtn;
         private Image dishIcon;
         private Image clockDish; // lo que se está cocinando, dentro del reloj
         private KitchenReferenceGraphic progressRing;
@@ -42,13 +52,42 @@ namespace VillaDelChef.UI
         private string ingredientLabel, stepPrompt;
         private int lastSeconds = -1, lastGrace = -1;
         private string graceLabel, destination, destinationLabel;
+        private static readonly List<KitchenStationView> views = new List<KitchenStationView>();
+        private static readonly List<Rect> busy = new List<Rect>();
         private Vector3 _lastClampCamPos;
         private float _lastClampCamOrtho = -1f;
 
-        private static void SetTextIfChanged(Text label, string value)
+        private static bool SetTextIfChanged(Text label, string value)
         {
-            if (label != null && label.text != value) label.text = value;
+            if (label == null || label.text == value) return false;
+            label.text = value;
+            return true;
         }
+
+        private static void SetTextWithPlaque(Text label, Image bg, string value)
+        {
+            if (label == null) return;
+            bool textChanged = SetTextIfChanged(label, value);
+            if (bg == null) return;
+            bool show = !string.IsNullOrEmpty(value) && label.gameObject.activeInHierarchy;
+            bool visibilityChanged = bg.gameObject.activeSelf != show;
+            if (visibilityChanged) bg.gameObject.SetActive(show);
+            if (show && (textChanged || visibilityChanged))
+            {
+                float w = Mathf.Clamp(label.preferredWidth + 24f, 80f, 450f);
+                var rt = bg.rectTransform;
+                if (!Mathf.Approximately(rt.sizeDelta.x, w))
+                    rt.sizeDelta = new Vector2(w, rt.sizeDelta.y);
+            }
+        }
+
+        /// <summary>True mientras la estación muestra sus propios controles o flechas en pantalla.</summary>
+        public bool HasVisibleControls =>
+            root != null && root.activeInHierarchy &&
+            ((steps != null && steps.gameObject.activeInHierarchy) ||
+             (pointer != null && pointer.gameObject.activeInHierarchy) ||
+             (dishAction != null && dishAction.gameObject.activeInHierarchy) ||
+             (clockGroup != null && clockGroup.gameObject.activeInHierarchy));
         private Vector3 _lastClampStationPos;
         private int _lastClampScreenW = -1;
         private int _lastClampScreenH = -1;
@@ -68,7 +107,8 @@ namespace VillaDelChef.UI
             station = appliance != null ? (IProductionFeedback)appliance : null;
         }
         private void Start(){Build();}
-        private void OnDisable(){if(root!=null && root.activeSelf)root.SetActive(false);}
+        private void OnEnable(){if(!views.Contains(this))views.Add(this);}
+        private void OnDisable(){views.Remove(this);if(root!=null && root.activeSelf)root.SetActive(false);}
         private void OnDestroy()
         {
             if (root == null) return;
@@ -80,28 +120,42 @@ namespace VillaDelChef.UI
             lastSeconds = -1;
             root=new GameObject("StationActionBubbles",typeof(RectTransform),typeof(Canvas),typeof(GraphicRaycaster));
             rootCanvas=root.GetComponent<Canvas>();
-            var canvas=rootCanvas;canvas.renderMode=RenderMode.WorldSpace;canvas.sortingOrder=120;canvas.worldCamera=VillaDelChef.Core.MainCameraCache.Get();
-            board=root.GetComponent<RectTransform>();board.sizeDelta=new Vector2(460,210);
-            steps=K.Rect(board,"PreparationSteps",230,105,460,210);
-            pointer=K.Shape(board,"ActiveStepPointer",230,30,72,37,KitchenGlyph.Arrow,K.Gold,new Color(1,0.61f,0.07f)).rectTransform;pointer.localRotation=Quaternion.Euler(0,0,-90);
-            caption=K.Text(board,"ActiveStepLabel",230,163,440,40,"",18,K.Cream);
-            stateText=K.Text(board,"TaskState",230,200,440,27,"",15,K.Cream);
-            dishAction=K.CircleButton(board,"ReadyOrSpoiledDish",230,100,98,()=>{if(station.State==StationState.DishReady)station.CollectResult();else station.Interact();},K.Green);
+            var canvas=rootCanvas;canvas.renderMode=RenderMode.WorldSpace;canvas.sortingOrder=HudSortingOrder+20;canvas.worldCamera=VillaDelChef.Core.MainCameraCache.Get();
+            board=root.GetComponent<RectTransform>();board.sizeDelta=new Vector2(460,250);
+            steps=K.Rect(board,"PreparationSteps",230,135,460,210);
+            pointer=K.Shape(board,"ActiveStepPointer",230,66,72,37,KitchenGlyph.Arrow,K.Gold,new Color(1,0.61f,0.07f)).rectTransform;pointer.localRotation=Quaternion.Euler(0,0,-90);
+            stateTextBg=CreateLabelPlaque(board,"TaskState_Bg",230,14,28);
+            stateText=K.Text(board,"TaskState",230,14,440,26,"",15,K.Cream);
+            captionBg=CreateLabelPlaque(board,"ActiveStepLabel_Bg",230,42,32);
+            caption=K.Text(board,"ActiveStepLabel",230,42,440,32,"",18,K.Cream);
+            dishAction=K.CircleButton(board,"ReadyOrSpoiledDish",230,135,98,()=>{if(station.State==StationState.DishReady)station.CollectResult();else station.Interact();},K.Green);
             dishIcon=K.Image(dishAction.transform,"Dish",49,49,77,77,null);
-            clockGroup=K.Rect(board,"ClockGroup",230,100,98,98);
+            clockGroup=K.Rect(board,"ClockGroup",230,135,98,98);
             K.Shape(clockGroup,"SilverClockRim",49,49,88,88,KitchenGlyph.Disc,new Color(0.93f,0.98f,0.98f));
             K.Shape(clockGroup,"BlueClockFace",49,49,76,76,KitchenGlyph.Disc,new Color(0.22f,0.5f,0.65f),new Color(0.03f,0.17f,0.28f));
             clockDish=K.Image(clockGroup,"CookingDish",49,49,62,62,null);
             progressRing=K.Shape(clockGroup,"CountdownRing",49,49,96,96,KitchenGlyph.Ring,K.Gold);progressRing.thickness=5;
             timerText=K.Text(clockGroup,"Countdown",49,104,160,31,"",22,new Color(0.77f,0.93f,1));
-            roleButtons=K.Rect(board,"RoleChoices",230,220,270,48);
-            var chefBtn=K.Button(roleButtons,"Chef",65,24,124,48,"Chef",()=>SelectRole(false),new Color(0.99f,0.97f,0.83f),new Color(0.77f,0.78f,0.65f));
+            roleButtons=K.Rect(board,"RoleChoices",230,224,270,48);
+            chefBtn=K.Button(roleButtons,"Chef",65,24,124,48,"Chef",()=>SelectRole(false),new Color(0.99f,0.97f,0.83f),new Color(0.77f,0.78f,0.65f));
             AddTouchHitZone(chefBtn,124f,48f);
-            var helperBtn=K.Button(roleButtons,"Helper",205,24,124,48,"Ayudante",()=>SelectRole(true),new Color(0.99f,0.97f,0.83f),new Color(0.77f,0.78f,0.65f));
+            helperBtn=K.Button(roleButtons,"Helper",205,24,124,48,"Ayudante",()=>SelectRole(true),new Color(0.99f,0.97f,0.83f),new Color(0.77f,0.78f,0.65f));
             AddTouchHitZone(helperBtn,124f,48f);
             cancel=K.Button(board,"CancelPreparation",435,33,48,48,"×",()=>{ if (station.TaskOwner is var kitchenActorRef && kitchenActorRef != null) kitchenActorRef.CancelTask(); },new Color(0.95f,0.94f,0.81f),new Color(0.67f,0.69f,0.6f)).transform;
             cancel.SetAsLastSibling();
             root.SetActive(false);
+        }
+
+        private static Image CreateLabelPlaque(Transform parent, string name, float x, float y, float h)
+        {
+            var rt = K.Rect(parent, name, x, y, 200, h);
+            var img = rt.gameObject.AddComponent<Image>();
+            img.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            if (img.sprite != null) img.type = Image.Type.Sliced;
+            img.color = new Color(0.08f, 0.05f, 0.03f, 0.80f);
+            img.raycastTarget = false;
+            rt.gameObject.SetActive(false);
+            return img;
         }
         private static void AddTouchHitZone(Button button,float width,float height)
         {
@@ -158,10 +212,8 @@ namespace VillaDelChef.UI
         }
         private void LayoutDishResult(bool showResult)
         {
-            float height = showResult ? 248f : 210f;
-            if (board.sizeDelta.y == height) return;
-            board.sizeDelta = new Vector2(460, height);
-            caption.rectTransform.anchoredPosition = new Vector2(230, showResult ? -172 : -163);
+            if (board.sizeDelta.y == 250f) return;
+            board.sizeDelta = new Vector2(460, 250f);
             _lastClampCamera = null;
         }
 
@@ -171,6 +223,75 @@ namespace VillaDelChef.UI
             bool overlaps = bar.height > 0f && center.x + half.x > bar.xMin && center.x - half.x < bar.xMax &&
                 center.y + half.y > bar.yMin && center.y - half.y < bar.yMax;
             return overlaps ? Mathf.Min(bar.yMax + half.y + 6f, Mathf.Max(center.y, top - half.y)) : center.y;
+        }
+
+        private static float LeftOf(Vector2 center, Vector2 half, Rect area)
+        {
+            bool overlaps = center.x + half.x > area.xMin && center.y + half.y > area.yMin && center.y - half.y < area.yMax;
+            return overlaps ? Mathf.Min(center.x, area.xMin - half.x - 6f) : center.x;
+        }
+
+        /// <summary>Corre la guía a la izquierda de las comandas y del objetivo para que no los tape.</summary>
+        private static float AvoidNotes(Vector2 center, Vector2 half, float min)
+        {
+            var notes = TableOrderNotesUI.Instance;
+            var goal = QuestHUDTrackerUI.Instance;
+            if (notes != null && notes.TryGetScreenRect(out Rect area)) center.x = LeftOf(center, half, area);
+            if (goal != null && TableOrderNotesUI.TryGetScreenRect(goal.trackerCard, float.MaxValue, out area)) center.x = LeftOf(center, half, area);
+            return Mathf.Max(min, center.x);
+        }
+
+        /// <summary>
+        /// Corre la guía de ingredientes lo menos posible (izquierda, derecha o arriba) para que el reloj o el
+        /// plato listo de otra estación no tape el círculo que hay que tocar. Si no cabe, la deja donde está.
+        /// </summary>
+        /// <param name="content">Zona útil de la guía, medida desde su centro.</param>
+        /// <param name="centers">Zona donde puede quedar el centro sin salirse de la pantalla.</param>
+        public static Vector2 AvoidStations(Vector2 center, Rect content, List<Rect> areas, Rect centers)
+        {
+            const float gap = 6f;
+            if (IsFree(center, content, areas)) return center;
+            Vector2 best = center;
+            float shortest = float.MaxValue;
+            foreach (Rect area in areas)
+                for (int side = 0; side < 3; side++)
+                {
+                    Vector2 option = center;
+                    if (side == 0) option.x = area.xMin - gap - content.xMax;
+                    else if (side == 1) option.x = area.xMax + gap - content.xMin;
+                    else option.y = area.yMax + gap - content.yMin;
+                    float distance = (option - center).magnitude;
+                    if (distance >= shortest || side == 2 && option.y < center.y ||
+                        option.x < centers.xMin || option.x > centers.xMax || option.y > centers.yMax ||
+                        !IsFree(option, content, areas)) continue;
+                    shortest = distance;
+                    best = option;
+                }
+            return best;
+        }
+
+        private static bool IsFree(Vector2 center, Rect content, List<Rect> areas)
+        {
+            content.position += center;
+            foreach (Rect area in areas) if (content.Overlaps(area)) return false;
+            return true;
+        }
+
+        /// <summary>Relojes y platos listos de las demás estaciones, en píxeles.</summary>
+        private void FindBusyStations()
+        {
+            busy.Clear();
+            foreach (var view in views)
+            {
+                if (view == null || view == this || view.root == null || !view.root.activeSelf) continue;
+                if (TableOrderNotesUI.TryGetScreenRect(view.clockGroup as RectTransform, float.MaxValue, out Rect area))
+                {
+                    area.yMin -= area.height * 0.22f; // los segundos van debajo del reloj
+                    busy.Add(area);
+                }
+                if (TableOrderNotesUI.TryGetScreenRect(view.dishAction.transform as RectTransform, float.MaxValue, out area)) busy.Add(area);
+                if (TableOrderNotesUI.TryGetScreenRect(view.roleButtons as RectTransform, float.MaxValue, out area)) busy.Add(area);
+            }
         }
 
         private void LateUpdate()
@@ -207,8 +328,12 @@ namespace VillaDelChef.UI
             Vector3 camPos = camera != null ? camera.transform.position : Vector3.zero;
             float camOrtho = camera != null ? camera.orthographicSize : 0f;
             Rect safe = Screen.safeArea;
+            // La guía queda debajo de la barra superior; el margen es para la flecha, que asoma por arriba.
+            safe.yMax = Mathf.Max(safe.yMin + 1f, Mathf.Min(safe.yMax, Screen.height - RestaurantHUDPresentation.HeaderPixels - 14f));
             Rect bar = MissingIngredientsBarUI.VisibleArea();
-            if (_lastClampCamera != camera || _lastClampStationPos != stationPos ||
+            // Mientras se prepara se recalcula siempre: otra estación puede empezar o terminar sin mover la cámara.
+            bool preparing = station.State == StationState.Preparing;
+            if (preparing || lastPrep || _lastClampCamera != camera || _lastClampStationPos != stationPos ||
                 _lastClampCamPos != camPos || !Mathf.Approximately(_lastClampCamOrtho, camOrtho) ||
                 _lastClampScreenW != Screen.width || _lastClampScreenH != Screen.height || _lastClampSafeArea != safe ||
                 _lastClampBar != bar)
@@ -235,6 +360,23 @@ namespace VillaDelChef.UI
                     screen.x=Mathf.Clamp(screen.x,safe.xMin+half.x+4,Mathf.Max(safe.xMin+half.x+4,safe.xMax-half.x-4));
                     screen.y=Mathf.Clamp(screen.y,safe.yMin+half.y+4,Mathf.Max(safe.yMin+half.y+4,safe.yMax-half.y-4));
                     screen.y=AvoidBar(screen,half,bar,safe.yMax-4);
+                    screen.x=AvoidNotes(screen,half,safe.xMin+half.x+4);
+                    if (preparing)
+                    {
+                        FindBusyStations();
+                        int shown = Mathf.Clamp(station.PreparationStepCount - station.PreparationStep / 5 * 5, 1, 5);
+                        // Mitad del arco de círculos; el mínimo es lo que ocupa el texto de abajo.
+                        float reach = Mathf.Max(130f, (shown - 1) * 0.5f * (shown <= 3 ? 102 : 86) + 43f) * pixelScale;
+                        var content = Rect.MinMaxRect(-reach, -95f * pixelScale, reach, 57f * pixelScale);
+                        var centers = Rect.MinMaxRect(safe.xMin + half.x + 4, 0f, safe.xMax - half.x - 4, safe.yMax - half.y - 4);
+                        Vector2 free = AvoidStations(screen, content, busy, centers);
+                        // Esquivar el reloj no puede volver a tapar las comandas, el objetivo ni la franja de compras.
+                        if (AvoidNotes(free, half, centers.xMin) == free.x && AvoidBar(free, half, bar, safe.yMax - 4) == free.y)
+                        {
+                            screen.x = free.x;
+                            screen.y = free.y;
+                        }
+                    }
                     board.position=camera.ScreenToWorldPoint(screen);
                 }
             }
@@ -242,9 +384,22 @@ namespace VillaDelChef.UI
             steps.gameObject.SetActive(prep);cancel.gameObject.SetActive(prep);
             dishAction.gameObject.SetActive(ready||burnt);clockGroup.gameObject.SetActive(!prep&&!ready&&!burnt);
             roleButtons.gameObject.SetActive(ready||burnt);
+            if (ready || burnt)
+            {
+                bool hasHelper = HasHiredHelper();
+                if (helperBtn != null && helperBtn.gameObject.activeSelf != hasHelper)
+                    helperBtn.gameObject.SetActive(hasHelper);
+                if (chefBtn != null)
+                {
+                    var chefRT = (RectTransform)chefBtn.transform;
+                    Vector2 targetPos = new Vector2(hasHelper ? 65f : 135f, -24f);
+                    if (chefRT.anchoredPosition != targetPos) chefRT.anchoredPosition = targetPos;
+                }
+            }
             bool canAdvance = prep && station.CanAdvancePreparation && station.PreparationStep < station.PreparationStepCount;
             pointer.gameObject.SetActive(canAdvance || ready);
             stateText.gameObject.SetActive(prep);
+            if (!prep && stateTextBg != null && stateTextBg.gameObject.activeSelf) stateTextBg.gameObject.SetActive(false);
             if(prep)
             {
                 if(!lastPrep||builtRecipe!=station.DisplayRecipe||builtPage!=station.PreparationStep/5)RebuildSteps();
@@ -275,7 +430,7 @@ namespace VillaDelChef.UI
                     }
                     Vector3 targetScale = Vector3.one * (active ? 1.15f : 0.88f);
                     if (stepButtons[i].transform.localScale != targetScale) stepButtons[i].transform.localScale = targetScale;
-                    if(active)pointer.anchoredPosition=new Vector2(((RectTransform)stepButtons[i].transform).anchoredPosition.x,-27+Mathf.Sin(Time.unscaledTime*4f)*5);
+                    if(active)pointer.anchoredPosition=new Vector2(((RectTransform)stepButtons[i].transform).anchoredPosition.x,-66+Mathf.Sin(Time.unscaledTime*4f)*5);
                 }
                 var reqs = builtRecipe != null ? builtRecipe.requiredIngredients : null;
                 int current = station.PreparationStep;
@@ -288,9 +443,9 @@ namespace VillaDelChef.UI
                         ingredientKey = key;
                         ingredientLabel = $"{ingredientKey.name} ×{ingredientKey.amount}";
                     }
-                    SetTextIfChanged(caption, ingredientLabel);
+                    SetTextWithPlaque(caption, captionBg, ingredientLabel);
                 }
-                else SetTextIfChanged(caption, station.FinalAction);
+                else SetTextWithPlaque(caption, captionBg, station.FinalAction);
                 if (canAdvance)
                 {
                     int count = station.PreparationStepCount;
@@ -299,9 +454,9 @@ namespace VillaDelChef.UI
                         promptKey = (current, count);
                         stepPrompt = $"Toca el círculo iluminado · Paso {Mathf.Min(current + 1, count)}/{count}";
                     }
-                    SetTextIfChanged(stateText, stepPrompt);
+                    SetTextWithPlaque(stateText, stateTextBg, stepPrompt);
                 }
-                else SetTextIfChanged(stateText, station.IsPreparingAtStation ? "Preparando…" : "Chef en camino…");
+                else SetTextWithPlaque(stateText, stateTextBg, station.IsPreparingAtStation ? "Preparando…" : "Chef en camino…");
             }
             else if(ready||burnt)
             {
@@ -321,10 +476,10 @@ namespace VillaDelChef.UI
                     rim.SetVerticesDirty();
                 }
                 dishAction.interactable=station.TaskOwner==null;
-                pointer.anchoredPosition=new Vector2(230,-25+Mathf.Sin(Time.unscaledTime*4f)*5);
-                if (burnt) SetTextIfChanged(caption, "Se estropeó · Toca para limpiar");
+                pointer.anchoredPosition=new Vector2(230,-66+Mathf.Sin(Time.unscaledTime*4f)*5);
+                if (burnt) SetTextWithPlaque(caption, captionBg, "Se estropeó · Toca para limpiar");
                 else if (station.TaskOwner != null)
-                    SetTextIfChanged(caption, station.TaskOwner.IsHelper ? "Ayudante viene a retirarlo" : "Chef viene a retirarlo");
+                    SetTextWithPlaque(caption, captionBg, station.TaskOwner.IsHelper ? "Ayudante viene a retirarlo" : "Chef viene a retirarlo");
                 else if (station.CanSpoil)
                 {
                     int seconds = Mathf.CeilToInt(Mathf.Max(0, station.GraceSeconds - station.ReadyAge));
@@ -333,7 +488,7 @@ namespace VillaDelChef.UI
                         lastGrace = seconds;
                         graceLabel = $"¡Listo! Retirar en {K.Duration(seconds)}";
                     }
-                    SetTextIfChanged(caption, graceLabel);
+                    SetTextWithPlaque(caption, captionBg, graceLabel);
                 }
                 else if (station is ApplianceWorkstation appliance)
                 {
@@ -343,9 +498,9 @@ namespace VillaDelChef.UI
                         destination = target;
                         destinationLabel = "¡Listo! Retirar · " + target;
                     }
-                    SetTextIfChanged(caption, destinationLabel);
+                    SetTextWithPlaque(caption, captionBg, destinationLabel);
                 }
-                else SetTextIfChanged(caption, station.DisplayRecipe != null && station.DisplayRecipe.outputIngredient != null
+                else SetTextWithPlaque(caption, captionBg, station.DisplayRecipe != null && station.DisplayRecipe.outputIngredient != null
                     ? "¡Listo! Retirar al inventario" : "¡Listo! Toca para llevar al mesón");
             }
             else
@@ -355,7 +510,7 @@ namespace VillaDelChef.UI
                     : null;
                 if (clockDish.sprite != cooking) clockDish.sprite = cooking;
                 if (clockDish.enabled != (cooking != null)) clockDish.enabled = cooking != null;
-                SetTextIfChanged(caption, station.State == StationState.Cleaning ? "Limpiando…" : "");
+                SetTextWithPlaque(caption, captionBg, station.State == StationState.Cleaning ? "Limpiando…" : "");
                 int seconds = station.State == StationState.Cooking
                     ? Mathf.CeilToInt(Mathf.Max(0, station.Duration - station.Elapsed)) : 2;
                 if (seconds != lastSeconds)
@@ -373,6 +528,15 @@ namespace VillaDelChef.UI
                 }
             }
             lastPrep=prep;
+        }
+
+        private static bool HasHiredHelper()
+        {
+            foreach (var actor in KitchenActor.ActiveActors)
+            {
+                if (actor != null && actor.IsHelper) return true;
+            }
+            return false;
         }
     }
 }

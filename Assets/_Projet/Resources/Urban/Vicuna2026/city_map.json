@@ -96,7 +96,7 @@
     },
     {
       "id": "VIC-010",
-      "name": "Heladería La Bilbaína Gabriela Mistral 383",
+      "name": "Heladería Doña Escarcha Gabriela Mistral 383",
       "category": "gastronomia",
       "evidence": "Contrastado",
       "status": "punto_documental_NO_huella_edificio",
@@ -105,7 +105,7 @@
     },
     {
       "id": "VIC-011",
-      "name": "Restaurante Halley Gabriela Mistral 404",
+      "name": "Restaurante La Olla Pelá Gabriela Mistral 404",
       "category": "gastronomia",
       "evidence": "Contrastado",
       "status": "punto_documental_NO_huella_edificio",
@@ -114,7 +114,7 @@
     },
     {
       "id": "VIC-012",
-      "name": "Café Zamora Gabriela Mistral, frente a la plaza",
+      "name": "Café La Once Gabriela Mistral, frente a la plaza",
       "category": "gastronomia",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -123,7 +123,7 @@
     },
     {
       "id": "VIC-013",
-      "name": "Club Social de Elqui Gabriela Mistral",
+      "name": "Club Social Los Compadres Gabriela Mistral",
       "category": "otros",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -132,7 +132,7 @@
     },
     {
       "id": "VIC-014",
-      "name": "Panadería Hornos del Valle Gabriela Mistral",
+      "name": "Panadería La Marraqueta Porfiada Gabriela Mistral",
       "category": "gastronomia",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -141,7 +141,7 @@
     },
     {
       "id": "VIC-015",
-      "name": "Fuente de Soda El Cobre Gabriela Mistral 507",
+      "name": "Fuente de Soda El Chuchoca Gabriela Mistral 507",
       "category": "gastronomia",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -150,7 +150,7 @@
     },
     {
       "id": "VIC-016",
-      "name": "Restaurante Tupananchis Gabriela Mistral 529",
+      "name": "Restaurante La Chancha Dorada Gabriela Mistral 529",
       "category": "gastronomia",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -159,7 +159,7 @@
     },
     {
       "id": "VIC-017",
-      "name": "Cafetería Antuan Gabriela Mistral",
+      "name": "Cafetería Tacita de Greda Gabriela Mistral",
       "category": "gastronomia",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -168,7 +168,7 @@
     },
     {
       "id": "VIC-018",
-      "name": "Farmacias del Dr. Simi Gabriela Mistral 514",
+      "name": "Farmacia Don Alivio Gabriela Mistral 514",
       "category": "comercio_servicios",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -177,7 +177,7 @@
     },
     {
       "id": "VIC-019",
-      "name": "Farmacia Cruz Verde Chacabuco 302",
+      "name": "Farmacia La Cataplasma Chacabuco 302",
       "category": "comercio_servicios",
       "evidence": "Contrastado",
       "status": "punto_documental_NO_huella_edificio",
@@ -186,7 +186,7 @@
     },
     {
       "id": "VIC-020",
-      "name": "Supermercado Unimarc Chacabuco 302",
+      "name": "Supermercado El Carrito Cojo Chacabuco 302",
       "category": "comercio_servicios",
       "evidence": "Contrastado",
       "status": "punto_documental_NO_huella_edificio",
@@ -195,7 +195,7 @@
     },
     {
       "id": "VIC-021",
-      "name": "BancoEstado Chacabuco 384",
+      "name": "Banco Patito Chacabuco 384",
       "category": "comercio_servicios",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -204,7 +204,7 @@
     },
     {
       "id": "VIC-022",
-      "name": "Bata Arturo Prat, junto a Chacabuco",
+      "name": "Zapatería El Callo Arturo Prat, junto a Chacabuco",
       "category": "comercio_servicios",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -213,7 +213,7 @@
     },
     {
       "id": "VIC-023",
-      "name": "SuperBodega aCuenta Arturo Prat / Yungay",
+      "name": "Bodega La Yapa Arturo Prat / Yungay",
       "category": "comercio_servicios",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -222,7 +222,7 @@
     },
     {
       "id": "VIC-024",
-      "name": "Terral Hotel & Spa San Martín 387",
+      "name": "Hotel Viento Tibio San Martín 387",
       "category": "alojamiento",
       "evidence": "Contrastado",
       "status": "punto_documental_NO_huella_edificio",
@@ -231,7 +231,7 @@
     },
     {
       "id": "VIC-025",
-      "name": "Hotel Halley Gabriela Mistral 542",
+      "name": "Hotel La Siesta Larga Gabriela Mistral 542",
       "category": "alojamiento",
       "evidence": "Contrastado",
       "status": "punto_documental_NO_huella_edificio",
@@ -240,7 +240,7 @@
     },
     {
       "id": "VIC-026",
-      "name": "Solar Madariaga Hotel Gabriela Mistral 683",
+      "name": "Hotel Casona del Damasco Gabriela Mistral 683",
       "category": "alojamiento",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -249,7 +249,7 @@
     },
     {
       "id": "VIC-027",
-      "name": "Hostel Michel Gabriela Mistral 573",
+      "name": "Hostal El Cachurero Gabriela Mistral 573",
       "category": "alojamiento",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -258,7 +258,7 @@
     },
     {
       "id": "VIC-028",
-      "name": "Aloe Restorán Gabriela Mistral 697",
+      "name": "Restorán Cuchara de Palo Gabriela Mistral 697",
       "category": "otros",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -267,7 +267,7 @@
     },
     {
       "id": "VIC-029",
-      "name": "Hostal Bayti Gabriela Mistral 718",
+      "name": "Hostal Sábana Corta Gabriela Mistral 718",
       "category": "alojamiento",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -276,7 +276,7 @@
     },
     {
       "id": "VIC-030",
-      "name": "Correos de Chile Gabriela Mistral 270",
+      "name": "Correo del Pueblo Gabriela Mistral 270",
       "category": "comercio_servicios",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -321,7 +321,7 @@
     },
     {
       "id": "VIC-035",
-      "name": "Óptica Valle del Elqui Gabriela Mistral",
+      "name": "Óptica Ojo al Charqui Gabriela Mistral",
       "category": "comercio_servicios",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -330,7 +330,7 @@
     },
     {
       "id": "VIC-036",
-      "name": "Restaurante La Torre Gabriela Mistral / San Martín",
+      "name": "Restaurante El Reloj Atrasado Gabriela Mistral / San Martín",
       "category": "gastronomia",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -339,7 +339,7 @@
     },
     {
       "id": "VIC-037",
-      "name": "Antawara Hostel Freire 384",
+      "name": "Hostal Cielo Raso Freire 384",
       "category": "alojamiento",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -348,7 +348,7 @@
     },
     {
       "id": "VIC-038",
-      "name": "Antawara Bar de Pisco Gabriela Mistral / Freire",
+      "name": "Bar El Guatero Gabriela Mistral / Freire",
       "category": "gastronomia",
       "evidence": "Aproximado",
       "status": "punto_documental_NO_huella_edificio",
@@ -357,7 +357,7 @@
     },
     {
       "id": "VIC-039",
-      "name": "Hostal Donde Rita Condell 443",
+      "name": "Hostal La Ñaña Condell 443",
       "category": "alojamiento",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -366,7 +366,7 @@
     },
     {
       "id": "VIC-040",
-      "name": "Liceo Carlos R. Mondaca Cortés Gabriela Mistral 617",
+      "name": "Liceo El Despertar Gabriela Mistral 617",
       "category": "educacion",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -375,7 +375,7 @@
     },
     {
       "id": "VIC-041",
-      "name": "Colegio Antonio Varas Baquedano 392",
+      "name": "Colegio Los Aplicados Baquedano 392",
       "category": "educacion",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -384,7 +384,7 @@
     },
     {
       "id": "VIC-042",
-      "name": "Colegio Domingo Santa María Baquedano 493",
+      "name": "Colegio El Recreo Baquedano 493",
       "category": "educacion",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -393,7 +393,7 @@
     },
     {
       "id": "VIC-043",
-      "name": "Elki Magic San Martín 472",
+      "name": "Tienda El Cachivache San Martín 472",
       "category": "comercio_servicios",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -402,7 +402,7 @@
     },
     {
       "id": "VIC-044",
-      "name": "Escuela de Lenguaje San Guillermo Baquedano 488",
+      "name": "Escuela de Lenguaje El Trabalenguas Baquedano 488",
       "category": "educacion",
       "evidence": "OSM",
       "status": "punto_documental_NO_huella_edificio",
@@ -411,12 +411,39 @@
     },
     {
       "id": "VIC-045",
-      "name": "Carnicería Corralero Elquino Sector Freire / Sargento Aldea",
+      "name": "Carnicería El Huachalomo Sector Freire / Sargento Aldea",
       "category": "gastronomia",
       "evidence": "Aproximado",
       "status": "punto_documental_NO_huella_edificio",
       "x": -283.573234,
       "y": 271.589838
+    },
+    {
+      "id": "EXT-CAFE",
+      "name": "Tienda Escondida del Café",
+      "category": "comercio_servicios",
+      "evidence": "Propietario",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 25.5,
+      "y": 240.0
+    },
+    {
+      "id": "EXT-ASPAHAY",
+      "name": "Hostal Aspahay",
+      "category": "alojamiento",
+      "evidence": "Propietario",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -111.0,
+      "y": 67.5
+    },
+    {
+      "id": "EXT-CASINO",
+      "name": "Casino El Peso Perdido",
+      "category": "comercio_servicios",
+      "evidence": "Propietario",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 50.0,
+      "y": -82.0
     }
   ],
   "roads": [

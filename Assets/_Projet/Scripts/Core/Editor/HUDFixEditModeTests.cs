@@ -122,12 +122,13 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void CookStationUI_ShadeRaycast_RemainsForbiddenToTouch_DocumentedOnly()
         {
-            // Hallazgo QA_HUD confirmado en código: CookStationUI.BuildReferenceView() fija
-            // shade.raycastTarget = true (línea ~120). No se corrige aquí porque CookStationUI.cs
-            // está en la lista de archivos prohibidos por la tarea; requiere cambio coordinado.
-            string src = ReadProjectFile("Assets/_Projet/Scripts/UI/CookStationUI.cs");
+            // Hallazgo QA_HUD confirmado en código: CookStationUI.Vista.cs (BuildReferenceView)
+            // arma el fondo oscuro RestaurantDim con shade.raycastTarget = true y un Button que cierra al tocar fuera.
+            string src = ReadProjectFile("Assets/_Projet/Scripts/UI/CookStationUI.Vista.cs");
             StringAssert.Contains("shade.raycastTarget = true;", src,
-                "Si este assert falla, el hallazgo fue resuelto; actualizar FIX_HUD.md y evaluar el fix.");
+                "El fondo oscuro RestaurantDim debe recibir el toque y no dejarlo pasar.");
+            StringAssert.Contains("shadeBtn.onClick.AddListener(Close);", src,
+                "El fondo oscuro RestaurantDim debe cerrar la vista al tocar fuera.");
         }
     }
 }

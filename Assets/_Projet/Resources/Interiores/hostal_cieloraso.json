@@ -1,0 +1,306 @@
+{
+  "id": "hostal_cieloraso",
+  "nombre": "Hostal Cielo Raso",
+  "anchoPx": 640,
+  "altoPx": 416,
+  "fondo": "Interiores/hostal_cieloraso_fondo",
+  "entradaX": 320,
+  "entradaY": 34,
+  "salida": {
+    "x": 294,
+    "y": 0,
+    "ancho": 52,
+    "alto": 14
+  },
+  "muros": [
+    {
+      "x": 0,
+      "y": 278,
+      "ancho": 640,
+      "alto": 138
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 632,
+      "y": 0,
+      "ancho": 8,
+      "alto": 416
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "ancho": 292,
+      "alto": 18
+    },
+    {
+      "x": 348,
+      "y": 0,
+      "ancho": 292,
+      "alto": 18
+    }
+  ],
+  "muebles": [
+    {
+      "sprite": "Interiores/hostal_cieloraso_recepcion",
+      "x": 24,
+      "pieY": 204,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 3,
+        "y": 0,
+        "ancho": 148,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_sofa",
+      "x": 250,
+      "pieY": 182,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 96,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_baul",
+      "x": 268,
+      "pieY": 132,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 58,
+        "alto": 24
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_sillon",
+      "x": 200,
+      "pieY": 126,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 40,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_sillon",
+      "x": 354,
+      "pieY": 126,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 40,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_tronco",
+      "x": 418,
+      "pieY": 116,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 18,
+        "y": 0,
+        "ancho": 21,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_taca",
+      "x": 500,
+      "pieY": 202,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 74,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_mesa",
+      "x": 484,
+      "pieY": 120,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 62,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_silla_este",
+      "x": 460,
+      "pieY": 123,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_silla_oeste",
+      "x": 550,
+      "pieY": 123,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_mesa",
+      "x": 484,
+      "pieY": 44,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 5,
+        "y": 0,
+        "ancho": 62,
+        "alto": 26
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_silla_este",
+      "x": 460,
+      "pieY": 47,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_silla_oeste",
+      "x": 550,
+      "pieY": 47,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 22,
+        "alto": 14
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_sofa_rojo",
+      "x": 66,
+      "pieY": 70,
+      "desdePieSprite": 5,
+      "colisionador": {
+        "x": 4,
+        "y": 0,
+        "ancho": 96,
+        "alto": 18
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_planta",
+      "x": 590,
+      "pieY": 246,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_cactus",
+      "x": 12,
+      "pieY": 116,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 10,
+        "y": 0,
+        "ancho": 25,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_agave",
+      "x": 12,
+      "pieY": 22,
+      "desdePieSprite": 6,
+      "colisionador": {
+        "x": 18,
+        "y": 0,
+        "ancho": 29,
+        "alto": 10
+      }
+    },
+    {
+      "sprite": "Interiores/hostal_cieloraso_planta",
+      "x": 592,
+      "pieY": 18,
+      "desdePieSprite": 4,
+      "colisionador": {
+        "x": 8,
+        "y": 0,
+        "ancho": 25,
+        "alto": 12
+      }
+    }
+  ],
+  "personas": [
+    {
+      "personaje": "artesana",
+      "x": 104,
+      "pieY": 240,
+      "mirada": "abajo"
+    }
+  ],
+  "puntos": [
+    {
+      "id": "recepcion",
+      "x": 104,
+      "y": 194,
+      "radio": 40,
+      "texto": "Hablar",
+      "accion": "decir",
+      "dice": "Bienvenido al Cielo Raso. Hay piscina, taca-taca y desayuno hasta las diez."
+    },
+    {
+      "id": "taca",
+      "x": 542,
+      "y": 190,
+      "radio": 30,
+      "texto": "Mirar",
+      "accion": "decir",
+      "dice": "Taca-taca. El que pierde lava la loza."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "patio",
+      "x": 222,
+      "y": 264,
+      "radio": 26,
+      "destino": "hostal_cieloraso_patio",
+      "destinoPaso": "living",
+      "texto": "Salir a la piscina",
+      "llegadaX": 222,
+      "llegadaY": 248
+    }
+  ]
+}

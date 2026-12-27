@@ -6,12 +6,15 @@ namespace VillaDelChef.Network.Modes
     /// <summary>
     /// Reglas del tablero "junta 3 platillos", sin nada de pantalla. Con la misma semilla y las mismas jugadas
     /// el resultado es idéntico, así cada equipo puede mostrar también el tablero del rival.
+    /// Los platillos se mueven y se juntan en las ocho direcciones, también en diagonal.
     /// </summary>
     public sealed class Junta3Logica
     {
         public const int Lado = 7;
-        public const int Tipos = 6;
+        public const int Tipos = 7; // con diagonales y solo 6 el tablero se jugaba solo en cadenas largas
         private const int Vacia = -1;
+        /// <summary>Derecha, arriba y las dos diagonales; las otras cuatro son las mismas al revés.</summary>
+        private static readonly (int X, int Y)[] Rumbos = { (1, 0), (0, 1), (1, 1), (1, -1) };
 
         public readonly struct Celda : IEquatable<Celda>
         {
@@ -19,7 +22,7 @@ namespace VillaDelChef.Network.Modes
             public readonly int Y; // 0 = fila de abajo
             public Celda(int x, int y) { X = x; Y = y; }
             public bool Dentro => X >= 0 && X < Lado && Y >= 0 && Y < Lado;
-            public bool EsVecina(Celda o) => Math.Abs(X - o.X) + Math.Abs(Y - o.Y) == 1;
+            public bool EsVecina(Celda o) => Math.Max(Math.Abs(X - o.X), Math.Abs(Y - o.Y)) == 1;
             public bool Equals(Celda o) => X == o.X && Y == o.Y;
             public override bool Equals(object obj) => obj is Celda c && Equals(c);
             public override int GetHashCode() => Y * Lado + X;
@@ -51,7 +54,7 @@ namespace VillaDelChef.Network.Modes
                 for (int x = 0; x < Lado; x++)
                     for (int y = 0; y < Lado; y++)
                         do _fichas[x, y] = _mezclar.Next(Tipos);
-                        while (Repetida(x, y, -1, 0) || Repetida(x, y, 0, -1));
+                        while (Repetida(x, y, -1, 0) || Repetida(x, y, 0, -1) || Repetida(x, y, -1, -1) || Repetida(x, y, -1, 1));
             }
             while (!BuscarJugada(out _, out _));
         }
@@ -134,10 +137,11 @@ namespace VillaDelChef.Network.Modes
                 for (int x = 0; x < Lado; x++)
                 {
                     var a = new Celda(x, y);
-                    var derecha = new Celda(x + 1, y);
-                    var arriba = new Celda(x, y + 1);
-                    if (JuntaAlgo(a, derecha)) jugadas.Add(new KeyValuePair<Celda, Celda>(a, derecha));
-                    if (JuntaAlgo(a, arriba)) jugadas.Add(new KeyValuePair<Celda, Celda>(a, arriba));
+                    foreach (var r in Rumbos)
+                    {
+                        var b = new Celda(x + r.X, y + r.Y);
+                        if (JuntaAlgo(a, b)) jugadas.Add(new KeyValuePair<Celda, Celda>(a, b));
+                    }
                 }
             return jugadas;
         }
@@ -151,7 +155,12 @@ namespace VillaDelChef.Network.Modes
             return junta;
         }
 
-        private bool Tramo(Celda c) => 1 + Contar(c, 1, 0) + Contar(c, -1, 0) >= 3 || 1 + Contar(c, 0, 1) + Contar(c, 0, -1) >= 3;
+        private bool Tramo(Celda c)
+        {
+            foreach (var r in Rumbos)
+                if (1 + Contar(c, r.X, r.Y) + Contar(c, -r.X, -r.Y) >= 3) return true;
+            return false;
+        }
 
         private int Contar(Celda c, int dx, int dy)
         {
@@ -161,7 +170,7 @@ namespace VillaDelChef.Network.Modes
         }
 
         private bool Repetida(int x, int y, int dx, int dy) =>
-            x + 2 * dx >= 0 && y + 2 * dy >= 0 && _fichas[x + dx, y + dy] == _fichas[x, y] && _fichas[x + 2 * dx, y + 2 * dy] == _fichas[x, y];
+            x + 2 * dx >= 0 && y + 2 * dy >= 0 && y + 2 * dy < Lado && _fichas[x + dx, y + dy] == _fichas[x, y] && _fichas[x + 2 * dx, y + 2 * dy] == _fichas[x, y];
 
         private List<Grupo> BuscarGrupos()
         {
@@ -170,7 +179,7 @@ namespace VillaDelChef.Network.Modes
                 for (int x = 0; x < Lado; x++)
                     if (_fichas[x, y] != Vacia) marcadas[x, y] = Tramo(new Celda(x, y));
 
-            // Las marcadas del mismo platillo que se tocan son una sola venta (también en L o en T).
+            // Las marcadas del mismo platillo que se tocan son una sola venta (también en L, en T o en X).
             var grupos = new List<Grupo>();
             var porVer = new Stack<Celda>();
             for (int y = 0; y < Lado; y++)
@@ -184,10 +193,11 @@ namespace VillaDelChef.Network.Modes
                     {
                         var c = porVer.Pop();
                         grupo.Celdas.Add(c);
-                        Visitar(new Celda(c.X + 1, c.Y));
-                        Visitar(new Celda(c.X - 1, c.Y));
-                        Visitar(new Celda(c.X, c.Y + 1));
-                        Visitar(new Celda(c.X, c.Y - 1));
+                        foreach (var r in Rumbos)
+                        {
+                            Visitar(new Celda(c.X + r.X, c.Y + r.Y));
+                            Visitar(new Celda(c.X - r.X, c.Y - r.Y));
+                        }
                     }
                     grupos.Add(grupo);
 

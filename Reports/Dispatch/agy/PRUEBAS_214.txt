@@ -1,0 +1,19 @@
+MUY IMPORTANTE: trabaja solo leyendo y editando archivos. Tienes la consola PROHIBIDA: no ejecutes ningun comando, ni git, ni Unity, ni python, ni instales nada, ni borres archivos. No toques imagenes, .meta, escenas, QuestSO.cs ni SaveManager.cs. No debilites ni borres pruebas: corrige la causa. Responde en espanol simple y corto.
+
+PROYECTO: Villa del Chef (Unity, C#), carpeta Assets/_Projet. TAREA PRUEBAS_214. Corri todas las pruebas: 3277 pasan y 31 fallan. Ya encontre las causas:
+
+1. FALLA REAL. SaveMigrationEditModeTests.QG10: SaveData.creditLoans queda en null al normalizar. Excepcion autorizada SOLO para esto: en Scripts/Save/SaveData.cs, dentro de NormalizeCollections, junto a la linea de bankMovements, agrega: si creditLoans es null, crear la lista; si savingsGoalId es null, cadena vacia. Nada mas en ese archivo. Mira que SaveManager.NormalizeCollections termine llamando a ese metodo.
+
+2. SecretosEditModeTests (6 fallas) y, por arrastre, ServiceRecoveryPresenterEditModeTests (18 fallas). En SetUp se asigna InventoryManager.Instance y despues se invoca Awake a mano: Awake ve que Instance no es null y llama a Destroy, que en modo edicion es un error. Quita la invocacion de Awake de InventoryManager (en EditMode AddComponent no llama Awake). Revisa si pasa lo mismo con los otros managers de ese SetUp. Ademas, cuando SetUp falla, TearDown no limpia y deja objetos SecTest_* e Instances cambiadas que rompen a las clases siguientes: envuelve el cuerpo de SetUp en try/catch que llame a la misma limpieza y vuelva a lanzar, y que TearDown restaure siempre todo y destruya lo creado aunque un paso falle (finally). Usa DestroyImmediate.
+
+3. BancoAhorroEditModeTests.CuentasDelMes_PagarConDebito: la deuda da 0 porque CerrarDia exige tutorialCompleted. Pon _save.tutorialCompleted = true en esa prueba.
+
+4. TarjetaCtmEditModeTests.CerrarDia_AtrasoConRecargoUnicoYCajaIntocable: la prueba es de antes de las penalizaciones. Hoy al segundo dia de mora se suma ademas 2 % diario sobre lo atrasado, y eso es correcto. Cambia la prueba: el recargo de 5 % de esa cuota no se repite, y la unica suma del segundo dia es ese 2 % redondeado a 10 (con esos datos: 2140, y el recargo queda en 3890). Renombrala para que diga eso.
+
+5. PresupuestoEditModeTests.Consejo_PrioridadCompletaDeLosSeisCasos: tras Pedir la caja tiene 110000, y la primera boleta va a mitad, asi que 30000 da un estimado de 105000 que no supera la caja. Anota 60000 y corrige el comentario. Revisa con calculadora los pasos 4, 5 y 6 con las reglas actuales (caja, ProximaEsLaPrimera, HayDiaEnCurso).
+
+6. PresupuestoEditModeTests.PartidaViejaYSinManagers: poner null en el campo de SaveManager no basta, porque el getter vuelve a encontrar el componente del _host. Destruye ese componente con DestroyImmediate antes de revisar los valores sin partida, y deja que TearDown siga funcionando.
+
+7. TarjetaCtmEditModeTests.BancoYCuotasUI y PresupuestoEditModeTests.UI_BancoYResumenDelDia: usan GameObject.Find, que no ve objetos inactivos, y el telefono en EditMode se construye apagado. Lee EnsureUIBuilt, ClearContent, BeginScreen y AddCard en PhoneUIController.cs para ver de donde cuelga la pantalla, y busca con un ayudante que recorra los hijos incluyendo inactivos (Resources.FindObjectsOfTypeAll filtrado a la escena, o GetComponentsInChildren con true desde la raiz correcta). Si ClearContent destruye con retraso en EditMode, toma la tarjeta MAS NUEVA (la ultima creada). Cuidado: en PresupuestoEditModeTests la primera revision debe seguir comprobando de verdad que antes del tutorial no existe el bloque, tambien entre los inactivos. En TearDown destruye lo que el telefono haya creado fuera de _host, para no ensuciar otras pruebas. Revisa que las alturas esperadas de la prueba de la tarjeta sigan siendo las del codigo actual; si el codigo esta mal, avisame en vez de cambiar el numero.
+
+Al final: archivos cambiados y dudas, en pocas lineas.
