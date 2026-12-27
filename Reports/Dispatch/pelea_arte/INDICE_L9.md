@@ -1,0 +1,1 @@
+CUOTA_429 | mario_negro_2 | HTTP 429 RESOURCE_EXHAUSTED ("You have exhausted your capacity on this model. Your quota will reset after 96h0m58s.", sello 2026-12-26T14:04:04Z / 2026-12-26 11:04:04 -03:00). Restablecimiento estimado: 2026-12-30 ~11:05:02 -03:00 (2026-12-30T14:05:02Z). Detenido inmediatamente; belial_negro_1 y maty_hermano_negro_1 no solicitados.
