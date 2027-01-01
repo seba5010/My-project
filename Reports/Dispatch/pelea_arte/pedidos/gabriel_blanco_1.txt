@@ -1,0 +1,18 @@
+MOST IMPORTANT RULE: this must be the SAME PERSON as in the reference, recognisable at a glance. Do not redesign, simplify or beautify. If a pose and the likeness conflict, keep the likeness.
+IMAGE 1 is the approved sheet of this same character in the black uniform: copy it EXACTLY (same 12 poses, positions, scale, face, hair, accessories) and change ONLY the uniform: jacket, apron, trousers and shoes become those of IMAGE 2 (trousers white or black exactly as IMAGE 2 shows). IMAGE 2 shows the white uniform to copy; ignore its pose, phone and backpack. White cloth needs visible soft grey-blue shading and dark outline so it never looks flat.
+
+CHARACTER IDENTITY, identical in all 12 figures:
+- HAIR: black hair with a choppy, pointed textured fringe over the upper forehead and lots of volume on top; sides and nape shaved in a fade (undercut). Draw it with the same outline, parting, length, volume and individual strands as the reference, not as a smooth round mass.
+- FACE: handsome young face, thick dark eyebrows, narrow confident eyes, full pinkish lips, no beard. Same eye shape and eyebrow shape as the reference; keep also the face shape (width, cheeks, jaw and chin) and the calm natural expression of the reference in every figure except (10), (11) and (12) when they ask for another one: no angry V-shaped eyebrows, no big round cartoon eyes, no generic chibi face.
+- ACCESSORIES: sunglasses with thin GOLD frame and dark lenses resting ON TOP OF THE HAIR, never on the eyes; small black wireless earbud; silver ring; black bracelet.
+- UNIFORM: WHITE chef uniform copied exactly from the uniform reference: white double-breasted jacket, the apron in the same colour and length as the reference (or no apron if it has none), and the same piping, buttons, trousers and shoes that the uniform reference shows.
+- SHOES: exactly the shoes of the white uniform reference, same model and colours.
+- NEVER DRAW: sunglasses over the eyes, missing sunglasses, long sides, beard. Also never draw the phone, the backpack or the hand gesture seen in the reference: both hands are bare fists.
+
+SHEET: one square 1:1 image, exactly 4 columns x 3 rows = 12 full-body figures of this one character, evenly spaced, wide empty gaps, nothing touching, nothing cropped, same scale everywhere. All figures face RIGHT in profile or three-quarter view (except the back view if listed).
+Row 1: (1) fighting guard, knees bent, both fists up. (2) low crouching guard, very low. (3) punch wind-up, rear fist pulled back. (4) straight punch, arm fully extended to the right.
+Row 2: (5) kick wind-up, front knee raised. (6) high kick, leg stretched to the right, only one foot on the floor. (7) jump with both knees tucked. (8) flying kick going down to the right.
+Row 3: (9) block, both forearms crossed in front of the face. (10) getting hit, head and torso thrown back, eyes shut, visible grimace of pain. (11) lying on the back on the floor, eyes closed, pained expression. (12) victory, one fist high, happy open smile.
+
+STYLE: hand-made pixel art, crisp square pixels, chibi proportion (head about 42% of the height), dark thin outline, light from the upper left, 5 to 8 tones per material, clear hair strands. One face, two arms, two legs, five-finger fists, no gloves.
+BACKGROUND: perfectly flat solid magenta #FF00FF. No grid lines, no text, no numbers, no floor, no shadows, no glow, no magenta light on the character. Family-friendly cartoon fight: no blood, no wounds, no weapons.

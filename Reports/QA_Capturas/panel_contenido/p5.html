@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Editar feria-de-noche — Panel Villa del Chef</title>
+  <link rel="icon" type="image/svg+xml" href="file:///D:/escritorio/juego creado/My project/villa_chef_api/panel/static/panel/favicon.svg">
+  <link rel="stylesheet" href="file:///D:/escritorio/juego creado/My project/villa_chef_api/panel/static/panel/panel.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a class="brand" href="/panel/">Villa del Chef · Panel</a>
+        
+        <nav class="panel-nav" aria-label="Secciones">
+          <a href="/panel/">Resumen</a>
+          <a href="/panel/contenido/">CONTENIDO</a>
+        </nav>
+        
+        
+      </div>
+      
+      <form method="post" action="/panel/salir/" class="logout-form">
+        <input type="hidden" name="csrfmiddlewaretoken" value="nDuC93vjtHYutPCe1ZqTIlfk6MzkAagqcnzr9PtTF9YbXhCkmSt8MvQ77MC08v7D">
+        <span class="user-badge">dueno</span>
+        <button type="submit" class="btn btn-secondary">Salir</button>
+      </form>
+      
+    </div>
+  </header>
+
+  <main class="container main-content">
+    
+    
+<section class="card formulario">
+  <h1>Editar escenario: feria-de-noche</h1>
+  
+  
+  <form method="post" enctype="multipart/form-data" class="campos">
+    <input type="hidden" name="csrfmiddlewaretoken" value="nDuC93vjtHYutPCe1ZqTIlfk6MzkAagqcnzr9PtTF9YbXhCkmSt8MvQ77MC08v7D">
+    <div>
+    <label for="id_codigo">Código:</label>
+
+<div class="helptext" id="id_codigo_helptext">Nombre corto para el juego, por ejemplo feria-de-noche. No se puede cambiar después.</div>
+
+<input type="text" name="codigo" value="feria-de-noche" maxlength="40" required disabled aria-describedby="id_codigo_helptext" id="id_codigo">
+    
+</div>
+
+  <div>
+    <label for="id_nombre">Nombre:</label>
+
+<div class="helptext" id="id_nombre_helptext">El nombre que ve el jugador, por ejemplo LA FERIA.</div>
+
+<input type="text" name="nombre" value="LA FERIA" maxlength="40" required aria-describedby="id_nombre_helptext" id="id_nombre">
+    
+</div>
+
+  <div>
+    <label for="id_orden">Orden:</label>
+
+<div class="helptext" id="id_orden_helptext">Los números menores aparecen primero.</div>
+
+<input type="number" name="orden" value="1" min="0" required aria-describedby="id_orden_helptext" id="id_orden">
+    
+</div>
+
+  <div>
+    <label for="id_dia">Imagen de día:</label>
+
+<div class="helptext" id="id_dia_helptext">PNG o JPG de 1600x760 exactos, máximo 4 MB.</div>
+
+<input type="file" name="dia" accept="image/png,image/jpeg" aria-describedby="id_dia_helptext" id="id_dia">
+    
+</div>
+
+  <div>
+    <label for="id_noche">Imagen de noche:</label>
+
+<div class="helptext" id="id_noche_helptext">Opcional. PNG o JPG de 1600x760 exactos, máximo 4 MB.</div>
+
+<input type="file" name="noche" accept="image/png,image/jpeg" aria-describedby="id_noche_helptext" id="id_noche">
+    
+</div>
+
+  <div>
+    <label for="id_publico">Mostrar público mirando la pelea:</label>
+
+
+
+<input type="checkbox" name="publico" id="id_publico" checked>
+    
+</div>
+
+  <div>
+    <label for="id_version_min">Desde la versión del juego:</label>
+
+<div class="helptext" id="id_version_min_helptext">Opcional. Déjalo vacío para todas las versiones.</div>
+
+<input type="text" name="version_min" maxlength="32" aria-describedby="id_version_min_helptext" id="id_version_min">
+    
+</div>
+
+  <div>
+    <label for="id_version_max">Hasta la versión del juego:</label>
+
+<div class="helptext" id="id_version_max_helptext">Opcional. Déjalo vacío para todas las versiones.</div>
+
+<input type="text" name="version_max" maxlength="32" aria-describedby="id_version_max_helptext" id="id_version_max">
+    
+</div>
+
+  <div>
+    <label for="id_confirmar">Sí, sé que está publicado y que los jugadores verán el cambio de inmediato:</label>
+
+
+
+<input type="checkbox" name="confirmar" required id="id_confirmar">
+    
+      
+    
+</div>
+    <div class="acciones">
+      <button type="submit" class="btn btn-primary">Guardar</button>
+      <a class="btn btn-secondary" href="/panel/contenido/escenarios/1/">Cancelar</a>
+    </div>
+  </form>
+</section>
+
+  </main>
+
+  <footer class="container panel-footer">
+    <span>Villa del Chef · Administración interna · Hora de Chile (America/Santiago)</span>
+  </footer>
+  
+</body>
+</html>

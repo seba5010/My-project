@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Contenido — Panel Villa del Chef</title>
+  <link rel="icon" type="image/svg+xml" href="file:///D:/escritorio/juego creado/My project/villa_chef_api/panel/static/panel/favicon.svg">
+  <link rel="stylesheet" href="file:///D:/escritorio/juego creado/My project/villa_chef_api/panel/static/panel/panel.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a class="brand" href="/panel/">Villa del Chef · Panel</a>
+        
+        <nav class="panel-nav" aria-label="Secciones">
+          <a href="/panel/">Resumen</a>
+          <a href="/panel/contenido/">CONTENIDO</a>
+        </nav>
+        
+        
+      </div>
+      
+      <form method="post" action="/panel/salir/" class="logout-form">
+        <input type="hidden" name="csrfmiddlewaretoken" value="NcvlkC0WOGiFTX1r22uwiTe4uR8nrwHTCWAakoYw08imnp1xnVxLm3PRvRb3ZRy6">
+        <span class="user-badge">dueno</span>
+        <button type="submit" class="btn btn-secondary">Salir</button>
+      </form>
+      
+    </div>
+  </header>
+
+  <main class="container main-content">
+    
+    
+<h1 class="titulo">CONTENIDO</h1>
+<div class="card ayuda">
+  <h2>Qué se puede cambiar desde aquí</h2>
+  <ul>
+    <li><strong>Desde este panel, sin sacar otra versión:</strong> escenarios de pelea, novedades y los interruptores (ciudad, multijugador y mensaje de mantenimiento).</li>
+    <li><strong>Necesita una versión nueva del juego:</strong> mecánicas, mapas y personajes nuevos.</li>
+  </ul>
+</div>
+
+
+<section class="card">
+  <h2>Interruptores</h2>
+  <ul>
+    <li>Ciudad: <strong>abierta</strong></li>
+    <li>Multijugador: <strong>activo</strong></li>
+    <li>Mensaje de mantenimiento: <strong>ninguno</strong></li>
+  </ul>
+  <div class="acciones">
+    <a class="btn btn-primary" href="/panel/contenido/interruptores/">Cambiar interruptores</a>
+    <a class="btn btn-secondary" href="/panel/contenido/historial/">Ver historial (revisión 0)</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Escenarios de pelea</h2>
+  <p><a class="btn btn-primary" href="/panel/contenido/escenarios/nuevo/">Nuevo escenario</a></p>
+  <ul class="lista-contenido">
+    
+    <li>
+      <a href="/panel/contenido/escenarios/1/">
+        <img src="file:///D:/escritorio/juego creado/My project/Reports/QA_Capturas/panel_contenido/media/contenido/escenarios/feria-de-noche-e3f3f50365e2ecd6758b33835a375cbe6ccacf6c2a47a772c64c6be9ae2898c4.png" alt="" loading="lazy">
+        <span><strong>LA FERIA</strong><small>feria-de-noche · orden 1</small></span>
+      </a>
+      <span class="status-pill online">Publicado</span>
+
+    </li>
+    
+    <li>
+      <a href="/panel/contenido/escenarios/2/">
+        <img src="file:///D:/escritorio/juego creado/My project/Reports/QA_Capturas/panel_contenido/media/contenido/escenarios/feria-de-noche-e3f3f50365e2ecd6758b33835a375cbe6ccacf6c2a47a772c64c6be9ae2898c4.png" alt="" loading="lazy">
+        <span><strong>EL MIRADOR</strong><small>rio-elqui · orden 2</small></span>
+      </a>
+      <span class="status-pill">Borrador</span>
+
+    </li>
+    
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Novedades</h2>
+  <p><a class="btn btn-primary" href="/panel/contenido/novedades/nuevo/">Nueva novedad</a></p>
+  <ul class="lista-contenido">
+    
+    <li>
+      <a href="/panel/contenido/novedades/1/">
+        
+        <span><strong>Fiesta de fin de año</strong><small>fin-de-ano · desde 27/12/2026 19:37</small></span>
+      </a>
+      <span class="status-pill online">Publicado</span>
+
+    </li>
+    
+  </ul>
+</section>
+
+  </main>
+
+  <footer class="container panel-footer">
+    <span>Villa del Chef · Administración interna · Hora de Chile (America/Santiago)</span>
+  </footer>
+  
+</body>
+</html>

@@ -1,0 +1,22 @@
+<template>
+  <style>@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Fredoka',sans-serif;font-weight:700;background:#070a20}
+.abs{position:absolute}
+.pix{image-rendering:pixelated}
+.ov{position:absolute;left:0;width:1080px;background-repeat:repeat;background-size:1080px 1920px}
+#root{background:transparent!important}</style>
+  <div id="root" data-composition-id="frontal" data-duration="9.0" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+    <div id="glx" class="abs" style="inset:0;z-index:2;opacity:0.35"><div id="gl" class="ov" style="left:-80px;width:1240px;top:-616px;height:2536px;background-image:url(assets/art/glitter_bokeh.png)"></div></div>
+    <div id="cfx" class="abs" style="inset:0;z-index:3;opacity:0"><div id="cf" class="ov pix" style="left:-100px;width:1280px;top:-1012px;height:2932px;background-image:url(assets/art/confeti_fino.png)"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#gl",{y:0},{y:616,duration:9.0,ease:"none"},0);
+    tl.fromTo("#glx",{x:-14},{x:14,duration:2.25,yoyo:true,repeat:3,ease:"sine.inOut"},0);
+    tl.fromTo("#cf",{y:0},{y:1012,duration:9.0,ease:"none"},0);
+    tl.fromTo("#cfx",{x:18},{x:-18,duration:2.25,yoyo:true,repeat:3,ease:"sine.inOut"},0);
+    tl.to("#cfx",{opacity:0.45,duration:0.22,ease:"none"},1.8);
+    tl.to("#cfx",{opacity:0.0,duration:0.30,ease:"none"},8.65);
+    window.__timelines["frontal"] = tl;
+  </script>
+</template>

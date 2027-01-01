@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Villa del Chef · Feliz Año Nuevo (v4)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070a20; }
+      #root { width: 100%; height: 100%; position: relative; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9.0" data-width="1080" data-height="1920">
+      <div id="fiesta" data-composition-id="fiesta" data-composition-src="compositions/fiesta.html" data-start="0" data-duration="9.0" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="frontal" data-composition-id="frontal" data-composition-src="compositions/frontal.html" data-start="0" data-duration="9.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:50"></div>
+      <audio id="musica" class="clip" src="assets/audio/musica_v4.wav" data-start="0.0" data-duration="9.0" data-volume="0.86" data-track-index="2"></audio>
+      <audio id="boing" class="clip" src="assets/audio/completo_caida_boing.wav" data-start="0.0" data-duration="1.15" data-volume="0.68" data-track-index="3"></audio>
+      <audio id="fuego_drop" class="clip" src="assets/audio/fuego_drop_v4.wav" data-start="1.8" data-duration="1.8" data-volume="0.64" data-track-index="4"></audio>
+      <audio id="corcho_pop" class="clip" src="assets/audio/corcho_pop_v4.wav" data-start="2.18" data-duration="0.42" data-volume="0.66" data-track-index="5"></audio>
+      <audio id="fuego_s1" class="clip" src="assets/audio/fuego_suave_v4.wav" data-start="4.1" data-duration="1.1" data-volume="0.3" data-track-index="6"></audio>
+      <audio id="fuego_s2" class="clip" src="assets/audio/fuego_suave_v4.wav" data-start="5.55" data-duration="1.1" data-volume="0.28" data-track-index="7"></audio>
+      <audio id="fuego_s3" class="clip" src="assets/audio/fuego_suave_v4.wav" data-start="7.15" data-duration="1.1" data-volume="0.26" data-track-index="8"></audio>
+      <audio id="pop_tw1" class="clip" src="assets/audio/touch_pop.wav" data-start="3.6" data-duration="0.08" data-volume="0.22" data-track-index="9"></audio>
+      <audio id="pop_tw2" class="clip" src="assets/audio/touch_pop.wav" data-start="6.1" data-duration="0.08" data-volume="0.22" data-track-index="10"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

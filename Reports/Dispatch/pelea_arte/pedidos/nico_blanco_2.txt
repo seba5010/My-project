@@ -1,0 +1,19 @@
+MOST IMPORTANT RULE: this must be the SAME PERSON as in the reference, recognisable at a glance. Do not redesign, simplify or beautify. If a pose and the likeness conflict, keep the likeness.
+IMAGE 1 is the approved sheet of this same character in the black uniform: copy it EXACTLY (same 12 poses, positions, scale, face, hair, accessories) and change ONLY the uniform: jacket, apron, trousers and shoes become those of IMAGE 2 (trousers white or black exactly as IMAGE 2 shows). IMAGE 2 shows the white uniform to copy; ignore its pose, phone and backpack. White cloth needs visible soft grey-blue shading and dark outline so it never looks flat.
+
+CHARACTER IDENTITY, identical in all 12 figures:
+- HAIR: black very messy hair in many sharp SPIKES pointing in all directions, uneven pointed fringe over the forehead, covering the top of the ears. Draw it with the same outline, parting, length, volume and individual strands as the reference, not as a smooth round mass.
+- BACK OF THE HEAD (figure 10): black messy spiky hair with pointed tips at the nape.
+- FACE: very thick black eyebrows, dark sleepy eyes, slightly crooked serious mouth, no beard. Same eye shape and eyebrow shape as the reference; keep also the face shape (width, cheeks, jaw and chin) and the calm natural expression of the reference in every figure except (10), (11) and (12) when they ask for another one: no angry V-shaped eyebrows, no big round cartoon eyes, no generic chibi face.
+- ACCESSORIES: none: no glasses, no jewellery.
+- UNIFORM: WHITE chef uniform copied exactly from the uniform reference: white double-breasted jacket, the apron in the same colour and length as the reference (or no apron if it has none), and the same piping, buttons, trousers and shoes that the uniform reference shows.
+- SHOES: exactly the shoes of the white uniform reference, same model and colours.
+- NEVER DRAW: curls, smooth round hair, glasses, combed hair. Also never draw the phone, the backpack or the hand gesture seen in the reference: both hands are bare fists.
+
+SHEET: one square 1:1 image, exactly 4 columns x 3 rows = 12 full-body figures of this one character, evenly spaced, wide empty gaps, nothing touching, nothing cropped, same scale everywhere. All figures face RIGHT in profile or three-quarter view (except the back view if listed).
+Row 1: (1) step in guard, fists up, front leg lifting. (2) step in guard, fists up, legs crossing while walking. (3) sweep wind-up, crouching. (4) sweep kick, crouching, one leg stretched along the floor to the right.
+Row 2: (5) uppercut wind-up, crouching, fist low. (6) uppercut rising. (7) uppercut finish, fist high above the head, body stretched, leaving the floor. (8) falling down after the uppercut.
+Row 3: (9) spinning kick start, torso twisted. (10) BACK VIEW in the middle of the spin, we see the back of the head and the apron knot, no face. (11) spinning kick, leg stretched very high to the right. (12) flying backwards through the air after a strong hit.
+
+STYLE: hand-made pixel art, crisp square pixels, chibi proportion (head about 42% of the height), dark thin outline, light from the upper left, 5 to 8 tones per material, clear hair strands. One face, two arms, two legs, five-finger fists, no gloves.
+BACKGROUND: perfectly flat solid magenta #FF00FF. No grid lines, no text, no numbers, no floor, no shadows, no glow, no magenta light on the character. Family-friendly cartoon fight: no blood, no wounds, no weapons.

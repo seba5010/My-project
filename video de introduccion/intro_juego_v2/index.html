@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka-Bold.ttf');font-weight:700}
+@font-face{font-family:'Caveat';src:url('assets/fonts/Caveat-Bold.ttf');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden}#lienzo{position:absolute;left:0;top:0;width:1920px;height:1080px}
+</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="23.0" data-width="1920" data-height="1080">
+  <canvas id="lienzo" class="clip" data-start="0" data-duration="23.0" data-track-index="0" width="2560" height="1440"></canvas>
+  <audio id="musica" class="clip" src="assets/audio/musica_23s.wav" data-start="0" data-duration="23.0" data-volume="0.85" data-track-index="1"></audio>
+  <audio id="fx0" class="clip" src="assets/audio/impact.wav" data-start="0.3" data-duration="0.9" data-volume="0.55" data-track-index="2"></audio>
+  <audio id="fx1" class="clip" src="assets/audio/whoosh_a.wav" data-start="1.45" data-duration="0.35" data-volume="0.5" data-track-index="3"></audio>
+  <audio id="fx2" class="clip" src="assets/audio/door_open.wav" data-start="1.82" data-duration="0.45" data-volume="0.5" data-track-index="4"></audio>
+  <audio id="fx3" class="clip" src="assets/audio/cooking_sizzle.wav" data-start="2.0" data-duration="1.5" data-volume="0.55" data-track-index="2"></audio>
+  <audio id="fx4" class="clip" src="assets/audio/dish_ready.wav" data-start="2.75" data-duration="0.8" data-volume="0.5" data-track-index="3"></audio>
+  <audio id="fx5" class="clip" src="assets/audio/touch_pop.wav" data-start="3.78" data-duration="0.08" data-volume="0.4" data-track-index="4"></audio>
+  <audio id="fx6" class="clip" src="assets/audio/whoosh_b.wav" data-start="4.4" data-duration="0.45" data-volume="0.4" data-track-index="2"></audio>
+  <audio id="fx7" class="clip" src="assets/audio/impact.wav" data-start="5.0" data-duration="0.9" data-volume="0.5" data-track-index="3"></audio>
+  <audio id="fx8" class="clip" src="assets/audio/coin_clink.wav" data-start="5.1" data-duration="0.35" data-volume="0.5" data-track-index="4"></audio>
+  <audio id="fx9" class="clip" src="assets/audio/coin_clink.wav" data-start="5.32" data-duration="0.35" data-volume="0.4" data-track-index="2"></audio>
+  <audio id="fx10" class="clip" src="assets/audio/whoosh_a.wav" data-start="5.3" data-duration="0.35" data-volume="0.3" data-track-index="3"></audio>
+  <audio id="fx11" class="clip" src="assets/audio/whoosh_a.wav" data-start="6.3" data-duration="0.35" data-volume="0.3" data-track-index="4"></audio>
+  <audio id="fx12" class="clip" src="assets/audio/whoosh_a.wav" data-start="7.3" data-duration="0.35" data-volume="0.3" data-track-index="2"></audio>
+  <audio id="fx13" class="clip" src="assets/audio/whoosh_a.wav" data-start="8.3" data-duration="0.35" data-volume="0.3" data-track-index="3"></audio>
+  <audio id="fx14" class="clip" src="assets/audio/whoosh_a.wav" data-start="9.3" data-duration="0.35" data-volume="0.3" data-track-index="4"></audio>
+  <audio id="fx15" class="clip" src="assets/audio/whoosh_a.wav" data-start="10.3" data-duration="0.35" data-volume="0.3" data-track-index="2"></audio>
+  <audio id="fx16" class="clip" src="assets/audio/whoosh_a.wav" data-start="11.3" data-duration="0.35" data-volume="0.3" data-track-index="3"></audio>
+  <audio id="fx17" class="clip" src="assets/audio/whoosh_a.wav" data-start="12.3" data-duration="0.35" data-volume="0.3" data-track-index="4"></audio>
+  <audio id="fx18" class="clip" src="assets/audio/whoosh_a.wav" data-start="13.3" data-duration="0.35" data-volume="0.3" data-track-index="2"></audio>
+  <audio id="fx19" class="clip" src="assets/audio/level_up.wav" data-start="12.5" data-duration="1.1" data-volume="0.38" data-track-index="3"></audio>
+  <audio id="fx20" class="clip" src="assets/audio/vs_choque.wav" data-start="14.5" data-duration="0.5" data-volume="0.5" data-track-index="4"></audio>
+  <audio id="fx21" class="clip" src="assets/audio/vs_puno.wav" data-start="15.06" data-duration="0.2" data-volume="0.7" data-track-index="2"></audio>
+  <audio id="fx22" class="clip" src="assets/audio/vs_nocaut.wav" data-start="15.55" data-duration="1.0" data-volume="0.6" data-track-index="3"></audio>
+  <audio id="fx23" class="clip" src="assets/audio/touch_pop.wav" data-start="16.15" data-duration="0.08" data-volume="0.5" data-track-index="4"></audio>
+  <audio id="fx24" class="clip" src="assets/audio/dish_ready.wav" data-start="16.3" data-duration="0.7" data-volume="0.45" data-track-index="2"></audio>
+  <audio id="fx25" class="clip" src="assets/audio/vs_aire.wav" data-start="17.12" data-duration="0.2" data-volume="0.5" data-track-index="3"></audio>
+  <audio id="fx26" class="clip" src="assets/audio/vs_choque.wav" data-start="17.36" data-duration="0.9" data-volume="0.45" data-track-index="4"></audio>
+  <audio id="fx27" class="clip" src="assets/audio/touch_pop.wav" data-start="18.3" data-duration="0.08" data-volume="0.6" data-track-index="2"></audio>
+  <audio id="fx28" class="clip" src="assets/audio/touch_pop.wav" data-start="18.42" data-duration="0.08" data-volume="0.6" data-track-index="3"></audio>
+  <audio id="fx29" class="clip" src="assets/audio/level_up.wav" data-start="18.56" data-duration="1.1" data-volume="0.45" data-track-index="4"></audio>
+  <audio id="fx30" class="clip" src="assets/audio/coin_clink.wav" data-start="18.66" data-duration="0.35" data-volume="0.45" data-track-index="2"></audio>
+  <audio id="fx31" class="clip" src="assets/audio/whoosh_b.wav" data-start="19.0" data-duration="0.45" data-volume="0.4" data-track-index="3"></audio>
+  <audio id="fx32" class="clip" src="assets/audio/touch_pop.wav" data-start="19.3" data-duration="0.08" data-volume="0.4" data-track-index="4"></audio>
+  <audio id="fx33" class="clip" src="assets/audio/dish_ready.wav" data-start="19.45" data-duration="0.8" data-volume="0.4" data-track-index="2"></audio>
+  <audio id="fx34" class="clip" src="assets/audio/impact.wav" data-start="20.0" data-duration="0.9" data-volume="0.5" data-track-index="3"></audio>
+  <audio id="fx35" class="clip" src="assets/audio/impact.wav" data-start="21.5" data-duration="0.9" data-volume="0.6" data-track-index="4"></audio>
+  <audio id="fx36" class="clip" src="assets/audio/level_up.wav" data-start="21.52" data-duration="1.1" data-volume="0.4" data-track-index="2"></audio>
+</div>
+<script src="datos.js"></script><script src="intro.js"></script>
+<script>window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true }); tl.to({ t: 0 }, { t: 1, duration: 23.0, ease: "none" }, 0); window.INTRO_LISTO.then(() => { window.__timelines["main"] = tl; });</script></body></html>
